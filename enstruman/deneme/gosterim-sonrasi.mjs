@@ -22,6 +22,8 @@
  *   SUS=0.7     soru, hoca sustuktan bu kadar saniye sonra başlar (boşsa sırayla 4 ve 2 sn)
  *   KAPI=1      sunucunun mikrofon kapısı burada çalışır (sunucu/worker.js mikrofonKapisi; yayından önce denemek için).
  *               1'den başka sayı ses_tepe_kat ayarıdır
+ *   ALTYAZI=1   yazı sesten ne kadar önce geliyor: her yanıtta yazının ve sesin aktığı süre iz satırına yazılır
+ *   DUZELT="…"  hoca aracı yazıyla çağırınca (cagri "yazili-…") gösterim yerine bu metin hata olarak gider (en çok 200 harf)
  *   RAPOR  "dinle"ye verilen rapor (varsayılan: öğrenci çalmadı; yerel sahte model buna hep "dinle" der, orada olumlu yazılır)
  *   YANSIT=1 GitHub'da sonucu iş bildirimi olarak yazar (günlük indirmeden okunur)
  * Çıkış kodu her durumda 0: karar "SONUÇ:" satırındadır, GitHub hata postası gitmez.
@@ -42,6 +44,7 @@ const DURT = process.env.DURT === "1";
 const SUS = Number(process.env.SUS) || 0;
 const KAPI = process.env.KAPI === "1" ? 1.5 : Number(process.env.KAPI) || 0;
 const RAPOR = process.env.RAPOR || "Öğrenci çalışı başlatmadı ya da durdurdu; telefon değerlendirmedi.";
+const ALTYAZI = process.env.ALTYAZI === "1", DUZELT = process.env.DUZELT || "";
 const AD = process.env.AD || (ERKEN ? "erken" : "uygulama");
 const PARCA = 3200; // 100 ms, 16 kHz PCM16
 const YANIT_BEKLE = 12000;
@@ -93,7 +96,7 @@ const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
 
 let basla = 0, hazir = false, kapandi = false, durdu = null;
 let motorBitis = 0; // hocanın sesi telefonda bu ana kadar çalar (24 kHz PCM16)
-let yanitVar = false, yanitBitti = 0, soz = "";
+let yanitVar = false, yanitBitti = 0, soz = "", yaziAkis = [], sesAkis = [0, 0, 0]; // sesAkis: ilk, son, toplam ms
 let gosterim = false; // örnek, birlikte çalma ya da vuruş gösterimi sürüyor: mikrofon kapalı
 let dinleme = false;
 let sonucT = 0; // son arac_bitti; hocanın ardından konuşması beklenir
@@ -119,6 +122,14 @@ async function hocaSussun(enCok = 15000) {
   }
 }
 async function goster(x) {
+  if (DUZELT && /^yazili-/.test(x.cagri || "")) {
+    izle(`YAZIYLA ÇAĞRI: ${x.ad}, düzeltme gitti`);
+    kapi?.iste(Date.now());
+    gonder({ type: "arac_bitti", ad: x.ad, cagri: x.cagri, hata: DUZELT });
+    sonucT = Date.now();
+    sonucSonrasi = false;
+    return;
+  }
   gosterim = true;
   const g = { ad: x.ad, vurus: x.vurus || null, cagri: sn(), devamSesi: 0, sonucYanitSurerken: false };
   gosterimler.push(g);
@@ -168,12 +179,15 @@ ws.addEventListener("message", (e) => {
     case "response.created":
       yanitVar = true;
       soz = "";
+      yaziAkis = [];
+      sesAkis = [0, 0, 0];
       if (selam && sonucSonrasi && !bekleyen && !konusan) kendi++;
       izle("yanıt+");
       break;
     case "response.output_audio.delta":
       if (!caliyor()) izle("ses+");
       if (!selam) selam = Date.now();
+      sesAkis = [sesAkis[0] || Date.now(), Date.now(), sesAkis[2] + (x.delta.length * 0.75) / 48];
       if (calis && !calis.kesildi) calis.kesildi = true;
       kapi?.calar((x.delta.length * 0.75) / 48, Date.now());
       motorBitis = Math.max(motorBitis, Date.now()) + ((x.delta.length * 0.75) / 48000) * 1000;
@@ -183,12 +197,14 @@ ws.addEventListener("message", (e) => {
       break;
     case "hoca.altyazi":
       soz += x.d || "";
+      yaziAkis.push([Date.now(), soz.length]);
       break;
     case "response.done":
       yanitVar = false;
       yanitBitti = Date.now();
       kapi?.bitti();
       izle(`yanıt- ${x.status || ""} (ses ${Math.max(0, (motorBitis - Date.now()) / 1000).toFixed(1)} sn daha) ${soz.trim().slice(0, 160)}`);
+      if (ALTYAZI && sesAkis[0]) izle(`  akış: ses ${((sesAkis[1] - sesAkis[0]) / 1000).toFixed(1)} sn içinde ${(sesAkis[2] / 1000).toFixed(1)} sn geldi; yazı ${yaziAkis.filter((_, i) => i % 3 === 0 || i === yaziAkis.length - 1).map(([t, n]) => `${((t - sesAkis[0]) / 1000).toFixed(1)}:${n}`).join(" ")}`);
       if (sorular.length && !sorular.at(-1).soz) sorular.at(-1).soz = soz.trim().slice(0, 160);
       break;
     case "speech_started":
@@ -198,7 +214,7 @@ ws.addEventListener("message", (e) => {
       else if (bekleyen) bekleyen.duydu = true;
       break;
     case "hoca.arac":
-      izle(`araç ${x.ad}${x.vurus ? ` ${x.vurus}` : ""}${yanitVar ? " (yanıt açık)" : ""}`);
+      izle(`araç ${x.ad}${x.vurus ? ` ${x.vurus}` : ""}${/^yazili-/.test(x.cagri || "") ? " (yazıyla)" : ""}${yanitVar ? " (yanıt açık)" : ""}`);
       yanitGeldi(x.ad);
       if (x.ad === "ornek" || x.ad === "birlikte" || x.ad === "vurus") void goster(x);
       else if (x.ad === "dinle") void dinle();
