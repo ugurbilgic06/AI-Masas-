@@ -80,6 +80,9 @@
   const giden = {};
   const gorunum = [];
   document.addEventListener("visibilitychange", () => gorunum.push(document.hidden ? "gizli" : "görünür"));
+  const ilk = Date.now();
+  const an = () => ((Date.now() - ilk) / 1000).toFixed(1);
+  let baglantiNo = 0;
   const AC = window.AudioContext;
   window.AudioContext = class extends AC {
     constructor(o) {
@@ -133,6 +136,11 @@
   window.WebSocket = class extends WS {
     constructor(u, p) {
       super(u, p);
+      const no = ++baglantiNo;
+      const t = Date.now();
+      let acildi = 0;
+      this.addEventListener("open", () => (acildi = Date.now()));
+      this.addEventListener("close", (e) => yaz(`bağlantı ${no}: ${an()}. sn'de kapandı, ${acildi ? `${acildi - t} ms'de açılmıştı` : "hiç açılmadı"}, ${((Date.now() - t) / 1000).toFixed(1)} sn sürdü, kod ${e.code}`));
       this.addEventListener("message", (e) => {
         try {
           const x = JSON.parse(e.data);
@@ -148,6 +156,25 @@
       } catch {}
       return super.send(d);
     }
+  };
+  /** Rehber geri gelmediyse: düz istek geçiyor mu, yoksa takılan yalnız WebSocket mi? */
+  const agYokla = async () => {
+    const dene = async (ad, f) => {
+      const t = Date.now();
+      const r = await Promise.race([f().catch((e) => `HATA ${e?.message ?? e}`), uyu(10000).then(() => "10 sn yanıt yok")]);
+      return `${ad} ${r} (${Date.now() - t} ms)`;
+    };
+    const kanal = (yol) =>
+      new Promise((c) => {
+        const w = new WS(yol);
+        w.onopen = () => (c("açıldı"), w.close());
+        w.onerror = () => c("hata");
+      });
+    yaz(`ağ yoklaması ${an()}. sn: ${(await Promise.all([
+      dene("sunucuya düz istek", () => asil("https://mantia.vardan.systems/api/saglik", { cache: "no-store" }).then((r) => r.status)),
+      dene("başka siteye düz istek", () => asil("https://www.apple.com/library/test/success.html", { mode: "no-cors", cache: "no-store" }).then(() => "geldi")),
+      dene("sunucuya WebSocket", () => kanal("wss://mantia.vardan.systems/api/canli?cihaz=yok")),
+    ])).join("; ")}`);
   };
   const acikIzler = () => medya.filter((t) => t.readyState === "live").map((t) => t.kind).sort().join();
   const say = (ad) => iletiler.filter((x) => x === ad).length;
@@ -248,7 +275,7 @@
       if (hazir) {
         sonuc("rehberin sesi geldi ve çalındı", await bekle(() => say("response.output_audio.delta") > 8 && calinan > 8, 30), `${say("response.output_audio.delta")} parça, ${calinan} ses`);
         await saatIlerliyor("ses saati ilerliyor");
-        const resim = await bekle(() => hepsi(".canli .kart:not(.kapali) img").find((i) => i.complete && i.naturalWidth > 300), 90); // ilk bakış kartlar kapalıyken anlatılır (45 sn sürebiliyor)
+        const resim = await bekle(() => hepsi(".canli .kart:not(.kapali) img").find((i) => i.complete && i.naturalWidth > 300), 150); // ilk bakış kartlar kapalıyken anlatılır; aygıtın uğultusu konuşma sayılınca 95 sn'yi buldu
         sonuc("rehber kartı çevirdi, resmi çizildi", resim, resim ? `${resim.naturalWidth}×${resim.naturalHeight}` : "");
         await uyu(1200);
         kenarlar("canlı okuma");
@@ -268,14 +295,14 @@
         // iOS 27'de çıkış olayı da dönüşte gelebiliyor: iki olay da "görünür" okunur. Yüklü makinede Ayarlar'ın açılması dakikalar alabiliyor.
         sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 240), gorunum.join(", "));
         const devam = await bekle(() => dugme(/^Continue$/) || say("mantia.hazir") > hazirOnce, 15);
-        sonuc("dönünce rehber bekliyordu", devam, devam?.click ? "Continue görünüyor" : "sesle kendiliğinden döndü");
+        sonuc("dönünce rehber bekliyordu", devam, devam?.click ? "Continue görünüyor" : devam ? "sesle kendiliğinden döndü" : `ne "Continue" var ne rehber: ${duz(bul(".kumanda, .canli")?.innerText).slice(0, 80)}`);
         const calOnce = calinan;
         const bitmisti = say("mantia.arac:bitti") > 0; // yavaş makinede kapanış sözü arka plana geçerken de bitebilir
         if (devam?.click) {
           await kare("bekleme");
           dugme(/^Continue$/)?.click();
         }
-        sonuc("rehber yeniden bağlandı", await bekle(() => say("mantia.hazir") > hazirOnce, 40), sesHali());
+        if (!sonuc("rehber yeniden bağlandı", await bekle(() => say("mantia.hazir") > hazirOnce, 40), sesHali())) await agYokla();
         const duyuldu = await bekle(() => calinan - calOnce > 8, 30);
         if (bitmisti && !duyuldu) yaz("yorum bitmişti: 0.6.1'den eski sunucuda geri çağrılan rehber ilk sözü kişiden bekler");
         else sonuc("rehberin sesi yeniden çalındı", duyuldu, `${calinan - calOnce} ses${bitmisti ? ", yorum bitmişti" : ""}`);
