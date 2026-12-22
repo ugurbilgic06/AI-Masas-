@@ -12,6 +12,8 @@ const HZ = 16000, PARCA = 1600; // 100 ms
 
 /** Senaryolar. gurultu: sürekli sesin düzeyi (rms, 0-1). tv: arkada hiç susmayan konuşmanın düzeyi. soru: kullanıcının sorusunun,
  *  bak: "Tencereme bak" düğmesinin saniyeleri. kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için).
+ *  ara: televizyondaki konuşma cümle aralarında bu kadar saniye susar (şef televizyona yanıt veriyor mu?). not: şefe
+ *  "arkadaki konuşma sana değil" denir (hafıza notu yolundan; talimata girmeden önce denemek için).
  *  kulaklik: şef konuşurken de mikrofon gider; kapikes'te kullanıcı 5. saniyede şefin sözünü keser. */
 export const SENARYO = {
   sessiz: { gurultu: 0, soru: [16], sure: 34 },
@@ -31,6 +33,10 @@ export const SENARYO = {
   kapitv5b: { tv: 0.05, soru: [16], bak: [30], sure: 42, kapi: true, kulaklik: true },
   kapitv10: { tv: 0.1, soru: [16], bak: [30], sure: 42, kapi: true },
   kapidavlumbaz6b: { gurultu: 0.06, soru: [16], bak: [30], sure: 42, kapi: true, kulaklik: true },
+  tvara: { tv: 0.04, ara: 1.3, soru: [44], sure: 54 },
+  tvaranot: { tv: 0.04, ara: 1.3, soru: [44], sure: 54, not: true },
+  kapitvara: { tv: 0.04, ara: 1.3, soru: [44], sure: 54, kapi: true },
+  kapitvaranot: { tv: 0.04, ara: 1.3, soru: [44], sure: 54, kapi: true, not: true },
   kapikes: { tv: 0.03, soru: [5, 20], bak: [32], sure: 44, kapi: true, kulaklik: true },
 };
 
@@ -80,6 +86,21 @@ const mikrofonKapisi = new Function(sunucuKodu.slice(bas, son) + "return mikrofo
 
 const SORU = duzeyle(pcm("sesler/soru-tr.pcm"), 0.1);
 const TV = duzeyle(pcm("sesler/haber-tr.pcm"), 0.1);
+const NOT = "Mutfakta televizyon açık olabilir ya da başkaları konuşabilir. Bu konuşmalar sana değil: yanıt verme, yorum yapma, anladığını söyleme; hiçbir şey söylemeden bekle. Yalnız yemekle ilgili ya da sana söylenen söze yanıt ver.";
+/** Cümle aralarına sn kadar sessizlik koyar: en az 3,5 saniyede bir, konuşmanın kısıldığı ilk yerde. */
+function aralikli(x, sn) {
+  const parcalar = [];
+  let bas = 0;
+  for (let i = PARCA; i + PARCA <= x.length; i += PARCA)
+    if (i - bas >= 3.5 * HZ && rms(x.subarray(i, i + PARCA)) < 0.03) {
+      parcalar.push(x.subarray(bas, i), new Float32Array(sn * HZ));
+      bas = i;
+    }
+  parcalar.push(x.subarray(bas), new Float32Array(sn * HZ));
+  const y = new Float32Array(parcalar.reduce((t, p) => t + p.length, 0));
+  parcalar.reduce((t, p) => (y.set(p, t), t + p.length), 0);
+  return y;
+}
 const KARE = readFileSync(yol("kareler/mutfak-menemen-640.jpg")).toString("base64");
 
 // ---------- bir ders ----------
@@ -88,17 +109,19 @@ export function ders(ad, s) {
     const q = new URLSearchParams({
       cihaz: "gurultu-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12),
       tarif: "menemen", adim: String(s.adim ?? 2), devam: "1", dondu: "0", platform: "oztest", surum: "1.0.0", dil: s.dil || "tr", olcu: "metrik", sef: "ada", gosterim: "1",
+      ...(s.not ? { hafiza: NOT } : {}),
     });
     const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
     const cizelge = [], sayac = {}, soruSonu = [];
     const ses = gurultu(s.tur || "davlumbaz", s.sure + 2, s.gurultu || 1e-6);
-    if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += TV[i % TV.length] * (s.tv / 0.1);
+    const tv = s.ara ? aralikli(TV, s.ara) : TV;
+    if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += tv[i % tv.length] * (s.tv / 0.1);
     for (const sn of s.soru) {
       SORU.forEach((v, i) => (ses[sn * HZ + i] += v));
       soruSonu.push(sn * 1000 + (SORU.length / HZ) * 1000);
     }
     let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, giden = 0, durdu = null, sesli = 0;
-    const kapi = s.kapi ? mikrofonKapisi(4000, 2.2) : null;
+    const kapi = s.kapi ? mikrofonKapisi(4000, 2.5) : null;
     const baklar = [...(s.bak || [])];
     const an = () => ((Date.now() - t0) / 1000).toFixed(1);
     const yaz = (x) => cizelge.push(`${an()} ${x}`);
@@ -188,7 +211,7 @@ const sonuclar = [];
 for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map(([ad, s]) => ders(ad, s)))));
 for (const r of sonuclar) {
   const soru = r.soruSonu.map((t) => (t / 1000).toFixed(1)).join(", ");
-  console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}` : `gürültü ${r.gurultu}${r.tur ? " " + r.tur : ""}`}${r.kapi ? ", mikrofon kapısı" : ""}${r.kulaklik ? ", kulaklık" : ""}; soru ${soru}. saniyede bitti)`);
+  console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}${r.ara ? ` aralıklı` : ""}${r.not ? ", notlu" : ""}` : `gürültü ${r.gurultu}${r.tur ? " " + r.tur : ""}`}${r.kapi ? ", mikrofon kapısı" : ""}${r.kulaklik ? ", kulaklık" : ""}; soru ${soru}. saniyede bitti)`);
   console.log(`   şef ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
   for (const c of r.cizelge) console.log("   " + c);
 }

@@ -27,7 +27,7 @@ const b64 = (x) => {
 };
 
 /** Bir ders: her 100 ms için kapının ne yaptığı. iste ve calar saniye; calar [başlangıç, uzunluk, yanıtın bittiği an]. */
-function kos({ tv = 0, gurultu = 0.002, soru = 0.1, sorular = [], sure = 30, iste = [], calar = [], kulaklik = false, tut = 4000, kat = 2.2 }) {
+function kos({ tv = 0, gurultu = 0.002, soru = 0.1, sorular = [], sure = 30, iste = [], calar = [], kulaklik = false, tut = 4000, kat = 2.5 }) {
   const y = new Float32Array(sure * 16000);
   for (let i = 0; i < y.length; i++) y[i] = TV[i % TV.length] * tv + (Math.random() * 2 - 1) * gurultu * Math.sqrt(3);
   for (const s of sorular) SORU.forEach((v, i) => (y[Math.round(s * 16000) + i] += v * soru));
@@ -118,9 +118,9 @@ for (const tv of [0.02, 0.03, 0.05]) {
   const r = kos({ tv: 0.05, sorular: [12], iste: [0], calar: [[2, 6]], kulaklik: true, tut: 0, kat: 0 });
   bak("ayarlar 0 iken kapı yok: her parça olduğu gibi gider", r.say("geçer") === 300 && r.seyrek === 0);
 }
-bak("bozuk veri düşürmez", pcmDuzeyi("%%%") === 0 && pcmDuzeyi("") === 0 && mikrofonKapisi(4000, 2.2).parca("", 0).length <= 1);
+bak("bozuk veri düşürmez", pcmDuzeyi("%%%") === 0 && pcmDuzeyi("") === 0 && mikrofonKapisi(4000, 2.5).parca("", 0).length <= 1);
 {
-  const k = mikrofonKapisi(4000, 2.2), z = b64(TV.subarray(0, 1600).map((v) => v * 0.05)), t = performance.now();
+  const k = mikrofonKapisi(4000, 2.5), z = b64(TV.subarray(0, 1600).map((v) => v * 0.05)), t = performance.now();
   for (let i = 0; i < 3000; i++) k.parca(z, i * 100);
   const ms = (performance.now() - t) / 3000;
   bak("parça başına süre 0,5 ms'den az", ms < 0.5, ms.toFixed(3) + " ms");

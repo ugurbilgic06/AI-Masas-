@@ -55,7 +55,7 @@ try {
   const kapali = oku(await ders("kapı kapalı", { tv: 0.05, soru: SORU, sure: SURE }));
   not("kapı kapalıyken şef susuyor (deneme kusuru görüyor)", kapali.selam === null && kapali.yanit === null, JSON.stringify(kapali));
 } finally {
-  await ayar({ ses_tut_ms: "4000", ses_kat: "2.2" });
+  await ayar({ ses_tut_ms: "4000", ses_kat: "2.5" });
   await fetch(`${MODEL}/ayar?dinle=0`);
 }
 console.log(`\n${sonuc.filter(Boolean).length} geçti, ${sonuc.filter((x) => !x).length} kaldı`);
