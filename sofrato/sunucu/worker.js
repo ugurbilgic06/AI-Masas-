@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.16.5";
+const SURUM = "0.16.6";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -30,6 +30,8 @@ const VARSAYILAN = {
   oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır (model bağlantısını yenile_sn tazeler)
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı.
   kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa pişirme kapanır, süresi işlemez (hiç yoklamadıysa 4 katı); 0 kapalı
+  ses_tut_ms: 4000, // arka plan sesliyken şeften söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
+  ses_kat: 2.2, // kullanıcının sözü, arka planın ortanca düzeyinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
   // Gemini Live her yanıtta bütün geçmişi yeniden sayıyor; uzun oturumda dakika maliyeti büyüyor (20 Ara ölçümü).
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
@@ -3081,8 +3083,11 @@ export class Oturum extends DurableObject {
         yukari.send(typeof x === "string" ? x : JSON.stringify(x));
       } catch {}
     };
+    // Arkada televizyon ya da konuşma varken şef susmasın.
+    const kapi = mikrofonKapisi(ayar.ses_tut_ms, ayar.ses_kat);
     const yanitIste = (metin) => {
       s.istekT = Date.now();
+      kapi.iste(s.istekT);
       yukariGonder({ type: "response.create", response: { instructions: metin + (o.dil !== "tr" ? ` ${DILLER[o.dil]} konuş.` : "") } });
     };
     const hazirOl = () => {
@@ -3101,6 +3106,7 @@ export class Oturum extends DurableObject {
         : tarif.raf === OKUL
         ? "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + `. Bugünkü dersin ${tarif.baslik} olduğunu ve ellerine bakıp tekniğini yerinde düzelteceğini söyle. Telefonu tezgâhın karşısına, ellerini ve tahtayı görecek şekilde yaslamasını iste; sonra şu anki adımı göstererek başlat (gösterim fotoğrafı varsa gosterimi_ac) ve kısaca anlat.`
         : "Kullanıcıyı tek kısa cümleyle selamla" + (SEFLER[o.sef] ? ` ve kendini ${SEFLER[o.sef].ad} olarak tanıt` : "") + ". Telefonu tezgâhı ve tencereyi görecek şekilde yerleştirmesini iste. Sonra şu anki adımı göstererek başlat (gösterim fotoğrafı varsa gosterimi_ac) ve kısaca anlat.") + dilde;
+      if (!o.devam || o.uyandi || o.dondu != null) kapi.iste(Date.now());
       if (!o.devam) yukariGonder({ type: "response.create", response: { instructions: ilk } });
       else if (o.uyandi) yukariGonder({ type: "response.create", response: { instructions: `"${o.uyandi}" zamanlayıcısının süresi doldu.${o.dondu > 0 ? " Kullanıcı bu arada uygulamadan uzak kaldı." : ""} Kullanıcıya tek cümleyle haber ver ve hemen kontrol et.${dilde}` } });
       else if (o.dondu != null) yukariGonder({ type: "response.create", response: { instructions: donusIstegi(o.dondu, o.koptu) + dilde } });
@@ -3132,6 +3138,7 @@ export class Oturum extends DurableObject {
       if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
         if (etkin) {
           s.cikisBayt += d.length;
+          kapi.basladi();
           gonder(d);
         }
         return;
@@ -3152,6 +3159,7 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
+          kapi.basladi();
           gonder(d);
           break;
         case "response.created":
@@ -3266,6 +3274,7 @@ export class Oturum extends DurableObject {
               cikti = { durum: "kaydedildi", mesaj: "Not kullanıcının telefonuna kaydedildi. Ayrıca söyleme; konuşmaya kaldığın yerden devam et." };
             }
           }
+          kapi.iste(Date.now());
           yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
           break;
         }
@@ -3444,7 +3453,7 @@ export class Oturum extends DurableObject {
         case "ses":
           if (typeof x.d === "string" && x.d.length < 80000) {
             s.sesBayt += x.d.length * 0.75;
-            yukariGonder({ type: "input_audio_buffer.append", audio: x.d });
+            for (const ses of kapi.parca(x.d, Date.now())) yukariGonder({ type: "input_audio_buffer.append", audio: ses });
           }
           break;
         case "kare":
@@ -3663,8 +3672,8 @@ async function ozTest(env, istek) {
 const SESSIZ_PARCA = btoa("\0".repeat(3200)); // 100 ms, 16 kHz
 /** 16 bit PCM parçasının düzeyi (rms, 0-1); dört örnekten biri yeter. */
 function pcmDuzeyi(b64) {
-  const b = atob(b64);
-  let t = 0, n = 0;
+  let b = "", t = 0, n = 0;
+  try { b = atob(b64); } catch {}
   for (let i = 0; i + 1 < b.length; i += 8, n++) {
     const v = ((b.charCodeAt(i) | (b.charCodeAt(i + 1) << 8)) << 16) >> 16;
     t += v * v;
