@@ -69,7 +69,8 @@
   const iletiler = [];
   const giden = {};
   const gorunum = [];
-  document.addEventListener("visibilitychange", () => gorunum.push(document.hidden ? "gizli" : "görünür"));
+  const saat = () => `${Math.round(performance.now() / 1000)}. sn`;
+  document.addEventListener("visibilitychange", () => gorunum.push(`${document.hidden ? "gizli" : "görünür"} ${saat()}`));
   const AC = window.AudioContext;
   window.AudioContext = class extends AC {
     constructor(o) {
@@ -227,10 +228,11 @@
 
         // Arka plan ve dönüş.
         const hazirOnce = say("hoca.hazir");
+        if (gorunum.length) yaz(`buraya kadarki görünürlük olayları: ${gorunum.join(", ")}`);
         izler.length = gorunum.length = 0;
-        yaz("arka plan");
+        yaz(`arka plan (${saat()})`);
         // Çıkış olayı bazen ancak dönüşte gelir: o zaman ikisi de "görünür" okunur (uygulama bunu da çıkış sayar).
-        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 60), gorunum.join(", "));
+        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.length > 1 && gorunum.at(-1).startsWith("görünür"), 120), gorunum.join(", "));
         const calOnce = calinan;
         sonuc("dönünce hoca yeniden bağlandı", await bekle(() => say("hoca.hazir") > hazirOnce, 40), `durum: ${sesHali()}, açık izler: ${acikIzler() || "yok"}`);
         sonuc("dönünce hocanın sesi çalındı", await bekle(() => calinan - calOnce > 8, 30), `${calinan - calOnce} ses`);
@@ -243,8 +245,9 @@
         const kapanan = iletiler.length;
         await bas(() => dugme(/^End live teacher$/), "End live teacher");
         sonuc("canlı ders kapandı", await bekle(() => iletiler.slice(kapanan).some((x) => /^kapandı/.test(x)), 12));
-        // Hoca o sırada bir çalış başlattıysa telefon onu sonuna kadar dinler, mikrofon sonra kapanır.
-        sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => !acikIzler(), 25), `ses oturumu: ${navigator.audioSession?.type ?? "yok"}`);
+        // Hoca o sırada bir çalış başlattıysa telefon onu sonuna kadar dinler (4 tur ağır tempoda 45 sn'yi bulur), mikrofon sonra kapanır.
+        const bitisT = Date.now();
+        sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => !acikIzler(), 70), `${((Date.now() - bitisT) / 1000).toFixed(1)} sn sonra, ses oturumu: ${navigator.audioSession?.type ?? "yok"}`);
       } else yaz(`ekranda: ${duz(bul(".sahne, .bilgi-kart")?.innerText).slice(0, 220)}`);
       yaz(`giden: ${JSON.stringify(giden)}`);
       yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);

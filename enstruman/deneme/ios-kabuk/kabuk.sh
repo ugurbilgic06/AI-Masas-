@@ -82,17 +82,19 @@ P
   xcrun simctl launch --console-pty "$U" $PAKET > "$CIKTI/$1-konsol.txt" 2>&1 &
   local surec=$! son=$((SECONDS + $3 * KAT)) alinan=0 istenen gitti=
   # Betik "KOPRU kare <ad>" yazınca ekran çekilir, "KOPRU arka plan" yazınca 8 saniyeliğine Ayarlar açılır.
+  # Arka plan önce gelir: yavaş makinede ekran çekmek uzun sürer, sırada bekleyen kareler onu geciktirmesin.
   while [ $SECONDS -lt $son ]; do
+    if [ -z "$gitti" ] && grep -aq 'KOPRU arka plan' "$CIKTI/$1-konsol.txt"; then
+      gitti=$SECONDS
+      xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep 8
+      xcrun simctl launch "$U" $PAKET > /dev/null
+      gitti="arka planda $((SECONDS - gitti)) sn kaldı"
+      continue
+    fi
     istenen=$(grep -ac 'KOPRU kare ' "$CIKTI/$1-konsol.txt")
     if [ "$istenen" -gt "$alinan" ]; then
       alinan=$((alinan + 1))
       xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$CIKTI/$1-$(grep -ao 'KOPRU kare [a-z0-9-]*' "$CIKTI/$1-konsol.txt" | sed -n "${alinan}p" | cut -d' ' -f3).png" > /dev/null 2>&1
-      continue
-    fi
-    if [ -z "$gitti" ] && grep -aq 'KOPRU arka plan' "$CIKTI/$1-konsol.txt"; then
-      gitti=1
-      xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep 8
-      xcrun simctl launch "$U" $PAKET > /dev/null
       continue
     fi
     grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" && break
@@ -100,7 +102,7 @@ P
   done
   xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$CIKTI/$1-son.png" > /dev/null 2>&1
   kill "$surec" 2>/dev/null
-  { echo "-- $1"; grep -a 'KOPRU' "$CIKTI/$1-konsol.txt" | grep -av 'KOPRU kare' | tr -d '\r' | sed 's/.*KOPRU //' || true; grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" || { echo "KALDI  deneme bitmedi"; tail -15 "$CIKTI/$1-konsol.txt"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -3; }; } | tee -a "$CIKTI/sonuc.txt"
+  { echo "-- $1${gitti:+ ($gitti)}"; grep -a 'KOPRU' "$CIKTI/$1-konsol.txt" | grep -av 'KOPRU kare' | tr -d '\r' | sed 's/.*KOPRU //' || true; grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" || { echo "KALDI  deneme bitmedi"; tail -15 "$CIKTI/$1-konsol.txt"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -3; }; } | tee -a "$CIKTI/sonuc.txt"
   xcrun simctl uninstall "$U" $PAKET
 }
 ac eski satin-alma.js 100
