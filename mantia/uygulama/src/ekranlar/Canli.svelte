@@ -16,7 +16,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Zamanlayicilar from "../tasarim/bilesenler/Zamanlayicilar.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
-  import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
+  import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
   import NetFotograf from "../tasarim/bilesenler/NetFotograf.svelte";
@@ -195,7 +195,7 @@
       {#if !d.kameraAcik}
         <!-- Kartlar, altıgram, çark ve sayılar sahnede durur. -->
       {:else if tur.id === "tarot" && d.kartlar.length}
-        <div class="kartlar" aria-label={t("Your cards")}>
+        <div class="kartlar" aria-label={t("Your cards")} {@attach kartYazilari}>
           {#each d.kartlar as k, i (i)}
             <div in:fly={{ y: 16, duration: gecis * 2 }}>
               <TarotKarti kart={k} boyut="kucuk" kapali={!d.acikMi(k.kart)} hal={!bolum?.kart ? null : bolum.kart === "hepsi" || bolum.kart === k.kart ? "parlak" : "sonuk"} />
@@ -648,6 +648,7 @@ video.gizli {
 }
 
 .kartlar > div {
+  flex: 0 1 6.5rem;
   min-width: 0;
 }
 

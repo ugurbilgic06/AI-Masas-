@@ -7,7 +7,7 @@ import { tarih } from "../dil/tarih";
 import type { YorumBolumu } from "../okuma/dayanak";
 import { altigram, type Cizgi } from "../okuma/iching";
 import { kartResmi } from "../okuma/deste";
-import { kartAdi } from "../okuma/tarot";
+import { kartAdiDuz } from "../okuma/tarot";
 import { fincanMi } from "../okuma/turler";
 import { hikayeKarti, type KartIcerigi } from "./kart";
 import type { Paylasim } from "./paylas";
@@ -42,7 +42,7 @@ export type OkumaOzu = {
  */
 export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
   const ag = o.cizgiler?.length === 6 ? altigram(o.cizgiler as Cizgi[]) : null;
-  const kartlar = (o.kartlar ?? []).map((c) => kartAdi(c.kart) + (c.ters ? ` (${t("reversed")})` : ""));
+  const kartlar = (o.kartlar ?? []).map((c) => kartAdiDuz(c.kart) + (c.ters ? ` (${t("reversed")})` : ""));
   const resimler = (o.kartlar ?? []).flatMap((c) => {
     const resim = kartResmi(c.kart);
     return resim ? [{ resim, ters: c.ters }] : [];

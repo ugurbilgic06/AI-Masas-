@@ -27,12 +27,16 @@ export function kartAdiEn(id: string): string {
   return m ? `${DERECE_AD[m[1]] ?? m[1]} of ${TAKIM_AD[m[2]] ?? m[2]}` : id;
 }
 
-/** Ekranda kart adı (çevrilir). Küçük arkana parçalardan kurulur: çevirmen sırayı "{1} {0}" diye değiştirebilir. */
+/** Ekranda kart adı (çevrilir). Küçük arkana parçalardan kurulur: çevirmen sırayı "{1} {0}" diye değiştirebilir.
+ *  Sözlükte uzun adların içinde yumuşak tire (U+00AD) vardır, dar kartta sözcük oradan bölünür: "Hohe-priesterin". */
 export function kartAdi(id: string): string {
   if (BUYUK_AD[id]) return t(BUYUK_AD[id]);
   const m = /^([a-z]+)-of-([a-z]+)$/.exec(id);
   return m ? t("{0} of {1}", t(DERECE_AD[m[1]] ?? m[1]), t(TAKIM_AD[m[2]] ?? m[2])) : id;
 }
+
+/** Uygulamadan çıkan metinde (paylaşım) yumuşak tiresiz ad: bazı mesaj uygulamaları onu görünür yazar. */
+export const kartAdiDuz = (id: string) => kartAdi(id).replace(/\u00ad/g, "");
 
 export type Acilim = "tek" | "uclu";
 export const ACILIM_KONUMLARI: Record<Acilim, string[]> = {

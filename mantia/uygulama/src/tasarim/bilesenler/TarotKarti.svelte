@@ -1,3 +1,10 @@
+<script module lang="ts">
+  import { sigdir } from "../sigdir";
+
+  /** Yan yana kartların kabına takılır: adlar ve etiketler kart enine sığana dek birlikte küçülür. */
+  export const kartYazilari = sigdir(".konum", "figcaption b", ".ters-yazi");
+</script>
+
 <script lang="ts">
   // Tarot kartı: Mantia'nın kendi destesinden resmi ve sayısı, altında konumu, adı ve ters duruşu. Uygulamanın çektiği kart
   // kapalı başlar, rehber anlatınca döner.
@@ -69,13 +76,14 @@
   width: min(10rem, 60%);
 }
 
+/* Kart küçülse de adı sıkışmaz: yazının enini kabı verir. */
 .kart.kucuk {
-  flex-basis: auto;
-  width: clamp(3.5rem, 17vw, 4.625rem);
+  --kart-en: clamp(3.5rem, 17vw, 4.625rem);
+  flex: none;
+  width: 100%;
   gap: 0.375rem;
 }
 
-/* Kart küçülse de adı sıkışmaz. */
 .kart.sahne {
   flex: none;
   width: max(var(--kart-en), min(30cqw, 6.5rem));
@@ -101,6 +109,7 @@
   transition: transform 0.95s var(--egri);
 }
 
+.kucuk .govde,
 .sahne .govde {
   width: var(--kart-en);
 }
@@ -245,7 +254,7 @@ figcaption {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  max-width: 100%;
+  width: 100%;
   font-size: 0.875rem;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -271,6 +280,8 @@ figcaption b {
   text-transform: uppercase;
 }
 
+.kucuk .konum,
+.kucuk .ters-yazi,
 .sahne .konum,
 .sahne .ters-yazi {
   letter-spacing: 0.01em;
@@ -278,7 +289,7 @@ figcaption b {
 
 @media (max-height: 720px) {
   .kart.kucuk {
-    width: 3.25rem;
+    --kart-en: 3.25rem;
   }
 }
 

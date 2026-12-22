@@ -354,6 +354,17 @@ dd {
   overflow-wrap: anywhere;
 }
 
+/* Korece satır boşluktan bölünür; öbür dillerin içinde geçen Çince ve Korece adlar da ("四柱", "사주") bütün kalır.
+   Japonca satır söz öbeğinin arasından bölünür (iPhone öbekleri bilmez, orada harf arasından). Kutusuna sığmayan sözcük
+   yine bölünür (overflow-wrap). */
+:root:not(:lang(ja), :lang(zh)) {
+  word-break: keep-all;
+}
+
+:root:lang(ja) {
+  word-break: auto-phrase;
+}
+
 ul,
 ol {
   padding: 0;

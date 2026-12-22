@@ -12,7 +12,7 @@
   import { okumaPaylasimi } from "../paylasim/icerik";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
+  import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
@@ -102,7 +102,7 @@
     {/if}
 
     {#if s.kartlar.length}
-      <div class="kartlar">
+      <div class="kartlar" {@attach kartYazilari}>
         {#each s.kartlar as k, i (i)}<TarotKarti kart={k} />{/each}
       </div>
     {/if}

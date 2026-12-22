@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { dilKur } from "../src/dil/dil";
 import { bolumEtiketleri } from "../src/icerik/dayanaklar";
 import type { YorumBolumu } from "../src/okuma/dayanak";
 import { altigram, altigramNo, altigramOzeti, altigramSimgesi, donusenCizgiler, paraAt } from "../src/okuma/iching";
 import { kartNo, kartResmi } from "../src/okuma/deste";
-import { DESTE, kartAdiEn, kartCek } from "../src/okuma/tarot";
+import { DESTE, kartAdi, kartAdiDuz, kartAdiEn, kartCek } from "../src/okuma/tarot";
 
 describe("I Ching", () => {
   it("bilinen altıgramlar", () => {
@@ -45,12 +46,20 @@ describe("I Ching", () => {
 });
 
 describe("tarot", () => {
+  afterEach(() => dilKur("en", {}));
+
   it("78 kart, adlar", () => {
     expect(DESTE).toHaveLength(78);
     expect(new Set(DESTE).size).toBe(78);
     expect(kartAdiEn("star")).toBe("The Star");
     expect(kartAdiEn("three-of-cups")).toBe("Three of Cups");
     expect(kartAdiEn("king-of-pentacles")).toBe("King of Pentacles");
+  });
+
+  it("uzun adın bölünme yeri ekranda kalır, paylaşılan metne geçmez", () => {
+    dilKur("de", { "The High Priestess": "Die Hohe\u00adpriesterin" });
+    expect(kartAdi("high-priestess")).toBe("Die Hohe\u00adpriesterin");
+    expect(kartAdiDuz("high-priestess")).toBe("Die Hohepriesterin");
   });
 
   it("kartın üstündeki sayı", () => {

@@ -14,7 +14,7 @@
   import type { Okuma } from "../../okuma/motor.svelte";
   import AltigramCizimi from "./AltigramCizimi.svelte";
   import HaritaCarki from "./HaritaCarki.svelte";
-  import TarotKarti from "./TarotKarti.svelte";
+  import TarotKarti, { kartYazilari } from "./TarotKarti.svelte";
 
   let { d, bolum = null, yaziyor = false }: { d: Okuma; bolum?: YorumBolumu | null; /** Yorum hazırlanıyor. */ yaziyor?: boolean } = $props();
 
@@ -61,7 +61,7 @@
       {/each}
     </ul>
   {:else if tur === "tarot"}
-    <div class={["kartlar", { tek: d.kartlar.length === 1 }]}>
+    <div class={["kartlar", { tek: d.kartlar.length === 1 }]} {@attach kartYazilari}>
       {#each d.kartlar as k (k.kart)}
         <TarotKarti kart={k} boyut="sahne" kapali={!d.acikMi(k.kart)} hal={kartHali(k.kart)} />
       {/each}

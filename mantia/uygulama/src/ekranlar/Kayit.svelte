@@ -10,7 +10,7 @@
   import { turBul } from "../okuma/turler";
   import { altigram, altigramSimgesi, type Cizgi } from "../okuma/iching";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
+  import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
@@ -97,7 +97,7 @@
       {/if}
 
       {#if k.kartlar?.length}
-        <div class="kartlar">{#each k.kartlar as c, i (i)}<TarotKarti kart={c} />{/each}</div>
+        <div class="kartlar" {@attach kartYazilari}>{#each k.kartlar as c, i (i)}<TarotKarti kart={c} />{/each}</div>
       {/if}
 
       {#if ag}

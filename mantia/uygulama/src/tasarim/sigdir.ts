@@ -17,6 +17,8 @@ export function sigdir(...seciciler: string[]) {
     /** Öğedeki en geniş sözcük; tek satıra yazılan yerde satırın tamamı. */
     const sozcuk = (e: HTMLElement) => {
       let genis = 0;
+      // Anlatılan kart büyür, ötekiler küçülür (transform): yazı kendi boyunda ölçülür.
+      const olcek = e.getBoundingClientRect().width / e.offsetWidth || 1;
       const parca = getComputedStyle(e).whiteSpace === "nowrap" ? /\S.*\S|\S/gs : /\S+/g;
       const yazilar = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
       const aralik = document.createRange();
@@ -24,7 +26,7 @@ export function sigdir(...seciciler: string[]) {
         for (const m of n.data.matchAll(parca)) {
           aralik.setStart(n, m.index);
           aralik.setEnd(n, m.index + m[0].length);
-          for (const k of aralik.getClientRects()) genis = Math.max(genis, k.width);
+          for (const k of aralik.getClientRects()) genis = Math.max(genis, k.width / olcek);
         }
       }
       return genis;
@@ -33,6 +35,7 @@ export function sigdir(...seciciler: string[]) {
     const olc = () => {
       en = kap.clientWidth;
       if (!en) return;
+      const japonca = document.documentElement.lang.startsWith("ja");
       for (const secici of seciciler.length ? seciciler : [""]) {
         const esler = secici ? [...kap.querySelectorAll<HTMLElement>(secici)] : [kap];
         for (const e of esler) e.style.fontSize = "";
@@ -42,6 +45,8 @@ export function sigdir(...seciciler: string[]) {
         for (const e of esler) {
           e.style.overflowWrap = "normal";
           e.style.hyphens = "manual";
+          // Japoncada boşluk yok: satıra sığmayan öbek yazıyı küçültmez, içinden bölünür.
+          if (japonca) e.style.wordBreak = "normal";
         }
         // Başlık yazısının harfleri küçük boyda genişler (optik boy): sığana dek en çok üç kez ölçülür.
         let oran = 1;
@@ -54,6 +59,7 @@ export function sigdir(...seciciler: string[]) {
         for (const e of esler) {
           e.style.overflowWrap = "";
           e.style.hyphens = "";
+          e.style.wordBreak = "";
         }
       }
     };

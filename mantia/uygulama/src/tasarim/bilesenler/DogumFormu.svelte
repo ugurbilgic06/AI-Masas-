@@ -149,8 +149,8 @@
 }
 
 .secili .bag {
-  flex: 0 1 auto;
-  max-width: 35%;
+  flex: none;
+  max-width: 45%;
 }
 
 .sonuclar {

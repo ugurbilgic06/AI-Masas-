@@ -177,6 +177,13 @@
   text-wrap: pretty;
 }
 
+/* iPhone Japonca söz öbeklerini bilmez: selam ile ad virgülden ayrılır. */
+@supports not (word-break: auto-phrase) {
+  :global(:root:lang(ja)) .bas .h1 {
+    word-break: keep-all;
+  }
+}
+
 .dakika {
   grid-column: 2;
   grid-row: 1;
