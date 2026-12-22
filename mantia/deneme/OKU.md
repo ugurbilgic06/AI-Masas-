@@ -21,7 +21,7 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
 
 ## Dene
 
-    node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (125 kontrol, ~8 dk)
+    node mantia/deneme/sunucu.mjs          # sunucu uçtan uca (134 kontrol, ~2,5 dk)
     node mantia/deneme/yorumlar.mjs [parçalar]   # yazılı harita portresi ve rehberin anlattığı yorum (102 kontrol, ~1,5 dk)
     node mantia/deneme/yenileme.mjs [süre_sn=75] [yenile_sn=20]   # model bağlantısının arka planda yenilenmesi (10 kontrol)
     node mantia/deneme/paket.mjs           # dakika paketleri ve abonelik dakikaları (12 kontrol, ~2,5 dk)
@@ -29,7 +29,7 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
     node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis,yas]   # canlı okuma uç durumları, iPhone'da satın alma, mağazanın yaş sinyali (41 kontrol, ~5 dk)
     node mantia/deneme/pencere.mjs [pencere adı]   # katlanan iPhone Duo, iPad pencereleri, tablet, küçük telefon: 13 boyda 30'ar ekran (~2 dk)
 
-- `sunucu.mjs`: sağlık, durum ve bölge kapıları (Türkiye, Pennsylvania, Baltimore, New York), davet kapalı, günlük burç (tek model çağrısı, gökyüzü sunucudaki aylık `web/gok/` dosyalarından), kişisel yorum ve uyum (yalnız Plus/Pro; önbellek), canlı kahve, tarot ve I Ching okumaları (araçlar, altyazı, yakın çekim, bekleyen zamanlayıcı, özet, süre düşümü), kota, bildirim, veri silme, yönetim ve gelir monitörü, site sayfaları.
+- `sunucu.mjs`: sağlık, durum ve bölge kapıları (Türkiye, Pennsylvania, Baltimore, New York), davet kapalı, günlük burç (tek model çağrısı, gökyüzü sunucudaki aylık `web/gok/` dosyalarından), kişisel yorum ve uyum (yalnız Plus/Pro; önbellek), canlı kahve, tarot ve I Ching okumaları (araçlar, altyazı, yakın çekim, bekleyen zamanlayıcı, özet, süre düşümü), kota, azalan yapay zekâ bütçesinde yalnız ücretsiz denemelerin durması (sahte modelde `/butce?kalan=3`), ülkenin kriz hattı, bildirim, veri silme, yönetim ve gelir monitörü, site sayfaları.
 - `yorumlar.mjs`: harita portresi (kapılar, plan, önbellek, sınırlar, model hatası) ve rehberin yorumu ayrı modele yazdırıp parça parça anlatması (harita, avuç fotoğrafı, soru üzerine derine inme, "dur" deme, araya girme, yorumun iki istekte yazılması (ilk söz hemen, kalanı düşünülerek), model hatası ve yavaşlığı, yeniden bağlanma, aynı telefonun açık kalan eski bağlantısını devralma, sessiz dinleyici, dakikaların bitmesi). Parça adları dosyanın başında; okumalar kendi içinde birlikte çalışır.
 - `sunucu.mjs` ve `yorumlar.mjs` aynı sunucunun ayarlarını değiştirir: aynı anda çalıştırılmaz. Ortak yardımcılar (sahte uygulama bağlantısı `canli`, `ayarla`, `d1`, model günlüğü) `ortak.mjs` içindedir.
 - `yenileme.mjs`: oturum kopmadan model bağlantısı yenilenir; yeni bağlantıya özet gider, selamlama tekrarlanmaz, maliyet bağlantıların toplamıdır.
