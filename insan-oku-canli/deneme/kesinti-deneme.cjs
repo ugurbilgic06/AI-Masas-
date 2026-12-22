@@ -1,4 +1,4 @@
-// Provanın yarıda kesilmesi (web 0.4.1): uygulamadan çıkış, uyuyan telefon, sesi kesen arama, kısa internet kopması.
+// Provanın yarıda kesilmesi (web 0.4.1): uygulamadan çıkış, uyuyan telefon, sesi kesen arama, kısa internet kopması. Ekran kilidi (0.4.2).
 // NODE_PATH=<ws ve playwright> WRANGLER=<wrangler> node kesinti-deneme.cjs   (sunucu, sahte model ve sahte-rc açıkken)
 const net = require("net");
 const { chromium } = require("playwright");
@@ -13,13 +13,21 @@ const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 const AYAR = { uygulama_acik: 1, satis_acik: 1, acik: 1, rc_ios: "appl_yerel", ucretsiz_sn: 300, ag_ucretsiz_sn: 9000, ucretsiz_gunluk_sn: 72000, gunluk_tavan_sn: 108000, harcama_tavan_usd: 100, web_surum: "-" };
 
 let tarayici;
-async function ac({ dil = "tr", telefon = true, ag = "", basla = true, hafiza = "hayir" } = {}) {
+async function ac({ dil = "tr", telefon = true, ag = "", basla = true, hafiza = "hayir", kilitRet = 0, kilitMs = 0 } = {}) {
   const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, permissions: ["camera", "microphone"], hasTouch: telefon, isMobile: telefon, bypassCSP: true }); // sahte ağ kapıları sayfanın kökeni dışında
-  await ctx.addInitScript(([ilkAg, delik]) => {
+  await ctx.addInitScript(([ilkAg, delik, kilitRet, kilitMs]) => {
     window.Capacitor = { getPlatform: () => "ios" };
     window.__ag = ilkAg; // "" açık, "yok": bağlantı hemen düşer, "delik": yanıt gelmez
     window.__kapilar = [];
     window.__medya = 0;
+    window.__kilitler = []; // ekran kilidi istekleri: o an kamera istenmiş miydi, dokunuş taze miydi, sonra bırakıldı mı
+    Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request: async () => {
+      const k = { medya: window.__medya, dokunus: navigator.userActivation.isActive, ret: window.__kilitler.length < kilitRet, birakildi: false };
+      window.__kilitler.push(k);
+      if (kilitMs) await new Promise((r) => setTimeout(r, kilitMs));
+      if (k.ret) throw new DOMException("ret", "NotAllowedError");
+      return { release: async () => { k.birakildi = true; } };
+    } } });
     const Asil = window.WebSocket;
     window.WebSocket = function (u) {
       const w = new Asil(window.__ag === "yok" ? "ws://127.0.0.1:8798/" : window.__ag === "delik" ? `ws://127.0.0.1:${delik}/` : u);
@@ -33,7 +41,7 @@ async function ac({ dil = "tr", telefon = true, ag = "", basla = true, hafiza = 
     };
     window.__durum = () => (document.querySelector("section:not([hidden]) #durum") || document.querySelector("#durum")).dataset.durum;
     window.__dinler = () => ["dinliyor", "konusuyor", "dusunuyor"].includes(window.__durum());
-  }, [ag, DELIK]);
+  }, [ag, DELIK, kilitRet, kilitMs]);
   const page = await ctx.newPage();
   await page.goto(`${TABAN}/?uygulama=1&dil=${dil}`);
   await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
@@ -127,6 +135,36 @@ async function cikis() {
   });
   await bekle(3000);
   await suruyor(p, "masaüstünde sekme değiştirmek provayı kapatmıyor");
+  await p.context().close();
+}
+
+// Provada ekrana dokunulmaz: ekran kilidi alınmazsa telefon ekranı kapatır, prova da kapanır.
+async function ekranKilidi() {
+  const oku = (page) => page.evaluate(() => window.__kilitler);
+  const bitir = async (page) => {
+    await page.evaluate(() => PROVA.bitir(null, "kullanici"));
+    await bekle(300);
+  };
+  let p = await ac();
+  let k = await oku(p);
+  yaz("ekran kilidi dokunuşla birlikte, izin penceresinden önce isteniyor", k.length === 1 && k[0].medya === 0 && k[0].dokunus && !k[0].birakildi, JSON.stringify(k));
+  await bitir(p);
+  yaz("prova bitince ekran kilidi bırakılıyor", (await oku(p))[0].birakildi);
+  await p.context().close();
+
+  p = await ac({ kilitRet: 1 });
+  k = await oku(p);
+  yaz("ilk istek reddedilirse kamera açılınca bir kez daha isteniyor", k.length === 2 && k[0].ret && k[1].medya === 1 && !k[1].ret && !k[1].birakildi, JSON.stringify(k));
+  await bitir(p);
+  yaz("ikinci kilit de prova bitince bırakılıyor", (await oku(p))[1].birakildi);
+  await p.context().close();
+
+  p = await ac({ kilitMs: 6000, basla: false });
+  await p.waitForFunction(() => window.__medya === 1 && window.__kapilar.length === 1, null, { timeout: 5000 });
+  await bitir(p);
+  await bekle(6500);
+  k = await oku(p);
+  yaz("kilit gelmeden biten provada geç gelen kilit tutulmuyor", k.length >= 1 && k.every((x) => x.birakildi), JSON.stringify(k));
   await p.context().close();
 }
 
@@ -233,7 +271,7 @@ async function internet() {
   const delik = net.createServer((s) => s.on("error", () => {})).listen(DELIK, "127.0.0.1");
   await fetch(`${TABAN}/yonetim/ayar?kod=yerel`, { method: "POST", body: new URLSearchParams(AYAR), redirect: "manual" });
   tarayici = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
-  for (const [ad, is] of [["cikis", cikis], ["ses", sesKesintisi], ["internet", internet]]) if (!process.env.YALNIZ || process.env.YALNIZ === ad) await is();
+  for (const [ad, is] of [["ekran", ekranKilidi], ["cikis", cikis], ["ses", sesKesintisi], ["internet", internet]]) if (!process.env.YALNIZ || process.env.YALNIZ === ad) await is();
   await tarayici.close();
   delik.close();
   console.log(kalan ? `KALDI: ${kalan}` : "HEPSİ GEÇTİ");

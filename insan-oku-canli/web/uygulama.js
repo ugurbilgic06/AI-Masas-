@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.4.1";
+const SURUM = "0.4.2";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -97,6 +97,7 @@ const M = {
     dk: (n) => `${n} dk`,
     gk_sira: (m) => `Sıradaki alıştırman: ${m}`,
     gk_bos: "Provanı bitirince karnen burada durur.",
+    gk_dil: "Karnelerin burada duruyor.",
     gk_kapali: "Koçun hafızası kapalı.",
     kayit_meta: (tarih, dk) => `${tarih} · ${dk} dk`,
     bugun: "Bugün",
@@ -222,6 +223,7 @@ const M = {
     dk: (n) => `${n} min`,
     gk_sira: (m) => `Your next exercise: ${m}`,
     gk_bos: "Finish a practice and your report stays here.",
+    gk_dil: "Your reports are kept here.",
     gk_kapali: "The coach's memory is off.",
     kayit_meta: (tarih, dk) => `${tarih} · ${dk} min`,
     bugun: "Today",
@@ -660,9 +662,11 @@ function girisCiz() {
   $("#gelisim-ac").hidden = !g;
   $("#ekran-giris").classList.toggle("dolu", !!y || g); // geri gelen kullanıcıda küre küçülür
   if (!g) return;
-  const son = HAFIZA.provalar[0];
-  $("#gk-metin").textContent = son ? (son.karne.alistirma ? t("gk_sira")(son.karne.alistirma) : son.karne.ozet) : HAFIZA.kapali ? t("gk_kapali") : t("gk_bos");
+  const son = sonKarne(HAFIZA.provalar);
+  $("#gk-metin").textContent = son ? (son.karne.alistirma ? t("gk_sira")(son.karne.alistirma) : son.karne.ozet) : HAFIZA.kapali ? t("gk_kapali") : t(HAFIZA.provalar.length ? "gk_dil" : "gk_bos");
 }
+// Alıştırma, provanın dilinde yazılmıştır: dilini değiştiren kullanıcıya öne çıkan yerde yalnız ekranın dilindeki karne gösterilir.
+const sonKarne = (provalar) => provalar.find((x) => !x.dil || x.dil === D.dil);
 const provaDk = (sn) => Math.max(1, Math.round((sn || 0) / 60));
 function tarihYaz(ms) {
   const d = new Date(ms);
@@ -707,7 +711,7 @@ function ritimCiz(provalar) {
   });
   kap.append(alan, oge("p", "ritim-aciklama", t("gelisim_ritim")));
 }
-// alistirmasiz: en yeni karnenin alıştırması ekranın başında ayrıca durduğu için kartında yinelenmez.
+// alistirmasiz: alıştırması ekranın başında ayrıca duran karnenin kartında yinelenmez.
 function kayitCiz(x, acik, alistirmasiz) {
   const k = x.karne;
   const d = oge("details", "kayit");
@@ -731,7 +735,7 @@ function kayitCiz(x, acik, alistirmasiz) {
 }
 function gelisimCiz() {
   const p = HAFIZA ? HAFIZA.provalar : [];
-  const son = p[0];
+  const son = sonKarne(p);
   const hedef = (p.find((x) => x.hedef) || {}).hedef;
   $("#gelisim-meta").hidden = !p.length;
   $("#gelisim-meta").textContent = t("gelisim_sayi")(p.length, p.reduce((a, x) => a + provaDk(x.sure_sn), 0));
@@ -748,7 +752,7 @@ function gelisimCiz() {
   const ilk = !liste.childElementCount;
   liste.textContent = "";
   p.forEach((x, i) => {
-    const d = kayitCiz(x, ilk ? i === 0 : acikKalan.has(String(x.zaman)), i === 0);
+    const d = kayitCiz(x, ilk ? i === 0 : acikKalan.has(String(x.zaman)), x === son);
     d.dataset.zaman = x.zaman;
     liste.append(d);
   });
@@ -858,6 +862,7 @@ class Prova {
     this.ctx = new AC({ latencyHint: "interactive" });
     this.ctx.resume();
     try { if (navigator.audioSession) navigator.audioSession.type = "play-and-record"; } catch {}
+    this.uyanikTut(); // WebKit ekran kilidini ancak dokunuşun hemen ardından verir, izin penceresini beklemeden istenir
     goster("canli");
     this.durum("baglaniyor");
     $("#ipucu").hidden = true;
@@ -881,7 +886,7 @@ class Prova {
       this.bitir(t(KABUK ? "izin_yok_uyg" : "izin_yok"), "izin");
       return;
     }
-    this.uyanikTut();
+    this.uyanikTut(); // ilk istek reddedildiyse (ör. izin penceresi) bir kez daha
     // İzin ekranındaki hafıza seçimi sunucuya yazılmadan bağlanılmaz (koç yeniden sormasın); en çok 2,5 sn beklenir.
     if (HAFIZA_YAZ) await Promise.race([HAFIZA_YAZ, bekle(2500)]);
     if (this.bitti) return;
@@ -1160,8 +1165,14 @@ class Prova {
     this.durum("baglaniyor");
     setTimeout(() => !this.bitti && this.baglan(true), YENIDEN_MS[this.deneme++]);
   }
+  // Prova sürerken ekrana dokunulmaz: telefon ekranı kapatırsa prova da kapanır.
   async uyanikTut() {
-    try { if (navigator.wakeLock) this.kilit = await navigator.wakeLock.request("screen"); } catch {}
+    if (!navigator.wakeLock || this.kilit) return;
+    try {
+      const kilit = await navigator.wakeLock.request("screen");
+      if (this.bitti || this.kilit) kilit.release();
+      else this.kilit = kilit;
+    } catch {}
   }
   bitir(neden, kod) {
     if (this.bitti) return;

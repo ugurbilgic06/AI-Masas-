@@ -1,4 +1,4 @@
-// Gelişimin ekranı, izin ekranındaki hafıza sorusu ve yarım kalan provaya dönüş (web 0.4.0).
+// Gelişimin ekranı, izin ekranındaki hafıza sorusu ve yarım kalan provaya dönüş (web 0.4.0, dil ayrımı 0.4.2).
 // Yerel wrangler dev + sahte model + sahte RevenueCat açık olmalı. CIKTI=klasör verilirse ekran görüntüleri yazılır.
 // Bölümler ayrı cihazlardır ve yan yana çalışır.
 const { chromium } = require("playwright");
@@ -256,6 +256,28 @@ const kopru = () => { window.IOCanli = { ekPaketAl: async () => ({ iptal: true }
     await page.waitForTimeout(300);
     yaz("C kapatma Esc ile iptal", !(await sunucu(cihaz)).kapali && (await page.getAttribute("#hafiza-anahtar", "aria-checked")) === "true");
     await page.close();
+    // Dilini değiştiren kullanıcı: Türkçe alıştırma İngilizce ekranın başına çıkmaz, kendi kartında durur.
+    const alistirmalar = () => page.$$eval(".kayit", (x) => x.map((e) => e.querySelectorAll(".kayit-alistirma").length).join());
+    page = await o.sayfa("?uygulama=1&dil=en");
+    await ekran(page, "giris");
+    await page.waitForSelector("#gelisim-ac:not([hidden])");
+    const enGiris = await yazi(page, "#gk-metin");
+    await cek(page, "g09-giris-dil-degisti");
+    await page.click("#gelisim-ac");
+    await ekran(page, "gelisim");
+    yaz("C başka dildeki alıştırma başa çıkmıyor, kartında duruyor", enGiris === "Your reports are kept here." && !(await page.isVisible("#gelisim-alistirma-blok")) && (await alistirmalar()) === "1,1,1,1", `${enGiris} | ${await alistirmalar()}`);
+    await page.close();
+    const enZaman = Math.round(simdi - 2 * gun);
+    d1(`INSERT INTO hafiza (kim, zaman, son, parca, dil, senaryo, sure_sn, karne, hedef) VALUES ('${K}', ${enZaman}, ${enZaman}, 0, 'en', 'tanisma', 150, '${JSON.stringify({ ozet: "You smiled early.", iyi: ["Warm smile"], gelistir: ["Slow down"], alistirma: "Say your name, then pause for two seconds." })}', NULL)`);
+    page = await o.sayfa("?uygulama=1&dil=en");
+    await ekran(page, "giris");
+    await page.waitForSelector("#gelisim-ac:not([hidden])");
+    const enSira = await yazi(page, "#gk-metin");
+    await page.click("#gelisim-ac");
+    await ekran(page, "gelisim");
+    yaz("C ekranın dilindeki en yeni alıştırma başta, kartında yinelenmiyor", enSira === "Your next exercise: Say your name, then pause for two seconds." && (await yazi(page, "#gelisim-alistirma")) === "Say your name, then pause for two seconds." && (await alistirmalar()) === "1,1,0,1,1", `${enSira} | ${await alistirmalar()}`);
+    await page.close();
+    d1(`DELETE FROM hafiza WHERE kim = '${K}' AND dil = 'en'`);
     // Uygulamadan doğrudan açılış ve İnsan Oku'ya dönüş
     page = await o.sayfa("?uygulama=1&dil=tr&ekran=gelisim&donus=%3Fdeneme%3Ddonus");
     await ekran(page, "gelisim");

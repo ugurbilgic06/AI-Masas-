@@ -87,7 +87,15 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   - Arama, Siri, alarm: ses hattı durursa her saniye yeniden açılmaya çalışılır. 8 sn durursa ya da kamera veya mikrofon izi
     biterse (2 sn) prova `ses_kesildi` metniyle kapanır, kullanıcı kaldığı yerden sürdürür. Eskiden koç "konuşuyor"da
     takılı kalıp dakika işleyebiliyordu. Gerçek aramayla denenmedi.
-  - Deneme: `kesinti-deneme.cjs` (22 kontrol, yaklaşık 5 dk; `YALNIZ=cikis`, `ses` ya da `internet`).
+  - Deneme: `kesinti-deneme.cjs` (27 kontrol; `YALNIZ=ekran`, `cikis`, `ses` ya da `internet`, dördü ayrı klasörlerde yan
+    yana yaklaşık 1,5 dk).
+- Sayfa 0.4.2 (Android 1.2.1 ve iPhone 1.2.2 için; mağazadaki yapı 24'te yok):
+  - Ekran kilidi (`navigator.wakeLock`) provayı başlatan dokunuşla birlikte istenir. Eskiden kamera izninden sonra
+    isteniyordu; WebKit ilk izni ancak dokunuşun hemen ardından verir. Reddedilirse kamera açılınca bir kez daha denenir,
+    prova bitince bırakılır. WebKit kamera çeken sayfada ekranı zaten açık tutar (245726).
+  - Dilini değiştiren kullanıcı: "Sıradaki alıştırman" yalnız ekranın dilindeki en yeni karneden gelir. O dilde karne yoksa
+    girişte "Karnelerin burada duruyor." yazar, alıştırma kendi kartında kalır.
+  - Kamera öğesinde saydam `poster`: Android WebView kamera açılana kadar ortada dev oynat simgesi gösterir.
 - Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet
