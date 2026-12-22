@@ -145,13 +145,15 @@ Google Play sınırı 500 karakter; ikisi de altında.
 
 TR:
 
-> Yeni: ana sayfada Tariflerim. TikTok'tan, fotoğraftan ya da yazıdan okutulan tarifler orada durur, silinebilir. Dolapta daha doğru öneriler, bütün dillerde düzeltilmiş yazı ve ölçüler. Telefon çalınca, internet kesilince ya da uygulamadan çıkınca pişirme kaldığın yerden sürer. Satış kapalı, satın alma ekranı görünmez. En çok canlı şefi merak ediyoruz: telefonu tezgâha yasla, tarif seç, "Şefle pişir"e dokun ve gerçekten pişir. Tencereyi doğru görüyor mu, sesi net mi, beklerken susuyor mu?
+> Yeni: ana sayfada Tariflerim. TikTok'tan, fotoğraftan ya da yazıdan okutulan tarifler orada durur, silinebilir. Dolapta daha doğru öneriler, bütün dillerde düzeltilmiş yazı ve ölçüler. Telefon çalınca, internet kesilince ya da uygulamadan çıkınca pişirme kaldığın yerden sürer. Abonelik ekranı inceleme için yakında açılacak. En çok canlı şefi merak ediyoruz: telefonu tezgâha yasla, tarif seç, "Şefle pişir"e dokun ve gerçekten pişir. Tencereyi doğru görüyor mu, sesi net mi, beklerken susuyor mu?
 
 EN:
 
-> New: My recipes on the home page. Recipes read from TikTok, a photo or text stay there and can be deleted. Better matches in Fridge, corrected wording and measures in every language. After a call, a lost connection or leaving the app, cooking picks up where you left off. Sales are closed, so the purchase screen is hidden. We most want to hear about the live chef: prop up your phone, pick a recipe, tap "Cook with the chef" and cook for real. Does it see the pan? Clear voice? Quiet when you wait?
+> New: My recipes on the home page. Recipes read from TikTok, a photo or text stay there and can be deleted. Better matches in Fridge, corrected wording and measures in every language. After a call, a lost connection or leaving the app, cooking picks up where you left off. The subscription screen will open soon for review. We most want to hear about the live chef: prop up your phone, pick a recipe, tap "Cook with the chef" and cook for real. Does it see the pan? Clear voice? Quiet when you wait?
 
-## Gönderimden önce (sırayla, her biri ayrı onayla)
+## Gönderimden önce (sırayla)
+
+Mirac 22 Aralık 2026 12.35'te satışı onayladı ("onay veriyorum satışa açılsın"). 2 ve 3 yapıldı (sunucu 0.16.4 12.37, metinler 12.38).
 
 1. Mirac RevenueCat'e App Store .p8 anahtarını ve Play hizmet hesabı JSON'unu yükler; denetim validate-app-credentials ile.
 2. Yasal sayfaların satış metni (yenileme, iptal, ek dakika, RevenueCat) Mirac'ın onayıyla yayınlanır.
