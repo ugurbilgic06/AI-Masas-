@@ -34,6 +34,7 @@ function kos({ tv = 0, tur = "", gurultu = 0.002, soru = 0.1, sorular = [], sure
   for (const s of sorular) SORU.forEach((v, i) => (y[Math.round(s * 16000) + i] += v * soru));
   const k = mikrofonKapisi(tut, kat);
   const adim = [], giden = [];
+  const konusan = []; // kapıya göre kullanıcının konuştuğu (ya da yanıt beklediği) 100 ms'ler
   let calan = 0, seyrek = 0;
   for (let p = 0; p < sure * 10; p++) {
     const t = 1e6 + p * 100; // sunucuda Date.now(): hiç 0 olmaz
@@ -52,11 +53,13 @@ function kos({ tv = 0, tur = "", gurultu = 0.002, soru = 0.1, sorular = [], sure
     }
     const parca = b64(y.subarray(p * 1600, (p + 1) * 1600));
     const c = k.parca(parca, t);
+    if (k.konusuyor(t)) konusan.push(p);
     giden.push(...c.map((x) => (x === SESSIZ_PARCA ? "sessiz" : x)));
     adim.push(!c.length ? "bekler" : c[0] === SESSIZ_PARCA ? "sessiz" : c.length > 1 ? "topluca" + c.length : c[0] === parca ? "geçer" : "?");
   }
   const say = (ne, bas = 0, son = sure) => adim.slice(Math.round(bas * 10), Math.round(son * 10)).filter((a) => a.startsWith(ne)).length;
-  return { adim, giden, say, seyrek, ilk: (ne, bas = 0) => { const i = adim.findIndex((a, j) => j >= bas * 10 && a.startsWith(ne)); return i < 0 ? null : i / 10; } };
+  const konusur = (bas, son) => konusan.filter((p) => p >= bas * 10 && p < son * 10).length;
+  return { adim, giden, say, seyrek, konusur, ilk: (ne, bas = 0) => { const i = adim.findIndex((a, j) => j >= bas * 10 && a.startsWith(ne)); return i < 0 ? null : i / 10; } };
 }
 
 let gecti = 0, kaldi = 0;
@@ -136,6 +139,19 @@ for (const tv of [0.005, 0.03]) {
   bak("kulaklık: yanıt kapanana dek televizyon gitmez", r.say("bekler", 2, 11) === 90 && r.ilk("topluca", 9) === 11, r.ilk("topluca", 9));
   const s = kos({ tv: 0.05, iste: [0], calar: [[2, 8, 99]], kulaklik: true, sure: 18 });
   bak("kulaklık: yanıt hiç kapanmazsa 2,5 saniye sonra mikrofon açılır", s.ilk("topluca", 9) > 12 && s.ilk("topluca", 9) < 13.2, s.ilk("topluca", 9));
+}
+// Bağlantı yenilenirken bakılır (worker.js sakin): kullanıcı konuşurken, yanıt beklerken "konuşuyor"; televizyon tek başına değil.
+for (const tv of [0, 0.005, 0.02, 0.04]) {
+  const ad = tv ? `televizyon ${tv}` : "sessiz mutfak";
+  let soz = 0, toplam = 0;
+  for (const bas of [12, 15.3, 18.7, 23.1]) {
+    const r = kos({ tv, sorular: [bas], iste: [0], calar: [[2, 6]], sure: 30 });
+    soz += r.konusur(bas + 0.5, bas + SORU_SN + 2);
+    toplam += (SORU_SN + 1.5) * 10;
+  }
+  bak(`${ad}: soru sürerken ve yanıtı beklenirken yenileme yapılmaz`, soz / toplam > 0.95, `yüzde ${Math.round((100 * soz) / toplam)}`);
+  const y = kos({ tv, iste: [0], calar: [[2, 6]], sure: 120 }).konusur(10, 120) / 1100;
+  bak(`${ad}: soran yokken yenileme yapılabilir`, y < 0.1, `sürenin yüzde ${Math.round(100 * y)}'inde bekler`);
 }
 // Kapalı ayar
 {

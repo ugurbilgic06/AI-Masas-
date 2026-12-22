@@ -2,7 +2,8 @@
 // Önce: sofrato/deneme/baslat.sh. Çalıştırma: node sofrato/deneme/yenileme.mjs [süre_sn=75] [yenile_sn=20]
 // İstemci 12 sn'de bir 1,5 sn yüksek sesle "konuşur", 2 sn'de bir kare gönderir. Beklenen: oturum kopmadan
 // (sofrato.durdu yok) model bağlantısı en az iki kez yenilenir; yeni bağlantı özetle ve selamlamadan açılır;
-// yenilemeden sonra da yanıtlar gelir; oturumun maliyeti bağlantıların birikimli maliyetlerinin toplamıdır.
+// yenilemeden sonra da yanıtlar gelir; oturumun maliyeti bağlantıların birikimli maliyetlerinin toplamıdır. Yenilemenin
+// vakti sorunun ortasına gelirse yenileme bekler.
 import { execFileSync } from "node:child_process";
 
 const D = process.env.SOFRATO_DENEME || "/tmp/sofrato-deneme";
@@ -111,6 +112,34 @@ kontrol("maliyet bağlantıların toplamı", Math.abs((k.maliyet_son || 0) - bek
 const kayit = d1(`SELECT COUNT(*) n FROM kayit WHERE tur = 'yenileme' AND instr(veri, (SELECT id FROM oturum WHERE cihaz = '${cihaz}' LIMIT 1)) > 0`)[0];
 kontrol("yenileme kayıtları", kayit && kayit.n === notlar.length, JSON.stringify(kayit));
 
+// ---------- soru yenilemenin vaktine denk geliyor ----------
+// Gerçek model kullanıcının konuştuğunu ancak o susunca bildirir (sahtesinde dinle=1). Sorunun başı eski, sonu yeni bağlantıya
+// giderse ikisi de yanıt vermez (22 Ara 2026, gerçek modelle Müzik Hocam'da ölçüldü).
+{
+  await ayarla({ yenile_sn: "8" });
+  await fetch(MODEL + "/ayar?dinle=1");
+  const bas = (await (await fetch(MODEL + "/gunluk")).text()).split("\n").length;
+  const yeni = async (aranan) => (await (await fetch(MODEL + "/gunluk")).text()).split("\n").slice(bas - 1).filter((l) => l.includes(aranan));
+  const s = new WebSocket(`ws://127.0.0.1:8787/api/canli?${new URLSearchParams({ cihaz: cihaz + "-soru", tarif: "mercimek-corbasi", adim: "1", devam: "0", platform: "deneme" })}`);
+  const yanitlar = [];
+  let basla = 0;
+  s.onmessage = (e) => {
+    const x = JSON.parse(e.data);
+    if (x.type === "sofrato.hazir") basla = Date.now();
+    if (x.type === "response.done") yanitlar.push(Date.now() - basla);
+  };
+  while (!basla) await bekle(50);
+  for (let p = 0; p < 240; p++) {
+    s.send(JSON.stringify({ type: "ses", d: p >= 70 && p < 110 ? SES : SESSIZ })); // 7. saniyeden 11. saniyeye
+    await bekle(Math.max(0, basla + (p + 1) * 100 - Date.now()));
+  }
+  s.close();
+  await fetch(MODEL + "/ayar?dinle=0");
+  const sozler = (await yeni("soz bitti")).map((l) => l.slice(13)), gecis = await yeni(" 1000 yenilendi");
+  kontrol("soru tek bağlantıya bütün gitti", sozler.length === 1 && /sn=(3\.[89]|4)/.test(sozler[0]), sozler.join(" | "));
+  kontrol("soruya yanıt geldi", yanitlar.some((t) => t > 11000 && t < 15000), yanitlar.map((t) => (t / 1000).toFixed(1)).join(" "));
+  kontrol("yenileme sorudan sonra yapıldı", gecis.length >= 1, `${gecis.length} geçiş`);
+}
 await ayarla({ yenile_sn: "300" });
 console.log(`\n${gecen}/${gecen + kalan.length} kontrol geçti`);
 if (kalan.length) console.log("Kalan:\n- " + kalan.join("\n- "));

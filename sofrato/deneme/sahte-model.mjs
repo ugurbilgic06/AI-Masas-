@@ -296,9 +296,9 @@ function baglanti(ws) {
             sonSes = s;
             if (yanitta && s - sozBas > 200) kes = true;
           } else if (sozBas && s - sonSes > 700) {
-            const uzun = sonSes - sozBas > 400;
+            const sn = (sonSes - sozBas) / 1000;
             sozBas = 0;
-            if (uzun) { log("soz bitti"); yanit("konusma"); }
+            if (sn > 0.4) { log("soz bitti", "baglanti=" + no, "sn=" + sn.toFixed(1)); yanit("konusma"); }
           }
           break;
         }

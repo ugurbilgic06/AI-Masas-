@@ -3362,6 +3362,8 @@ export class Oturum extends DurableObject {
     const sakin = () => {
       const t = Date.now();
       if (s.yanitta) return false;
+      // Model kullanıcının konuştuğunu ancak o susunca bildiriyor; başı eski, sonu yeni bağlantıya giden soru yanıtsız kalırdı.
+      if (kapi.konusuyor(t)) return false;
       if (s.konusuyor && t - s.sonKonusma < 15000) return false;
       return t - s.sonKonusma > 5000 && t - s.sonYanit > 3500 && t - s.sonArac > 4000 && !(s.istekT && t - s.istekT < 10000);
     };
@@ -3805,6 +3807,7 @@ function mikrofonKapisi(tutMs, kat) {
   let soz = null, sonSoz = 0; // kullanıcının süren (sessizlik giderken biten) sözü
   let bekleT = 0; // şeften söz isteniyor
   let susT = 0; // kullanıcının sözü bitti, modele sessizlik gidiyor
+  let sozT = 0; // kullanıcının sözü en son bu anda sürüyordu
   let sefSon = 0; // şefin iletilen sesi telefonda bu ana dek çalar
   let suruyor = false; // şefin yanıtı bitmedi: sesi çalınıp bitse de model kendini hâlâ konuşuyor sayar
   let birikim = []; // iletilmeyen son parçalar
@@ -3882,11 +3885,14 @@ function mikrofonKapisi(tutMs, kat) {
       sefSon = 0;
       suruyor = false;
     },
+    /** Kullanıcı konuşuyor, yeni sustu ya da sorusuna yanıt bekliyor (arka planda ses olmasa da bilinir). */
+    konusuyor: (t) => t - sozT < 5000 || (aday.length > 1 && t - aday.at(-1)[0] < 1200),
     /** Uygulamanın konuşma sandığı kadar yüksek arka plan var, kullanıcı konuşmuyor. */
     gurultulu: (t) => kat > 0 && zemin.length >= 6 && ust >= 0.018 && t - sonSoz > 2500,
     /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
     parca(ses, t) {
       const d = pcmDuzeyi(ses);
+      if (soz || susT) sozT = t;
       if (susT) {
         const y = d > sozSiniri();
         if (y) aday.push([t, d]);
