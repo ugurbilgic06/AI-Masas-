@@ -338,9 +338,13 @@ export class Ders {
     if (typeof this.sayac.ilmek === "number") q.set("ilmek", String(this.sayac.ilmek));
   }
 
-  /** Notu telefona yazar (yalnız hoca en az bir kez bağlandıysa). */
+  /** Notu ve dersin yerini telefona yazar (yalnız hoca en az bir kez bağlandıysa). Ders sürerken de yazılır: telefon
+   *  arkadaki uygulamayı haber vermeden kapatabilir, "Kaldığın yer" ilk adımda da görünsün. */
   private hafizaKaydet(kod?: string, son = Date.now()) {
-    if (!this.basladi || !this.b.hafizaKaydet) return;
+    if (!this.basladi) return;
+    this.ilerleme.son = son;
+    this.b.kaydet();
+    if (!this.b.hafizaKaydet) return;
     const h: Hafiza = { t: son, satirlar: this.satirlar.slice(-SATIR_SAYISI), ders: this.dersNo };
     const not = this.sonNot ?? this.hafizaNot;
     if (not) h.not = not;
@@ -749,7 +753,8 @@ export class Ders {
     this.hazir = false;
     clearTimeout(this.kareZ);
     if (this.cikisT) {
-      // Android 17 arka plandaki uygulamanın ağını kesiyor: orada denemek boşuna, kopukluk da telefonun internetinden değil.
+      // Android 15'ten beri sistem arka plandaki uygulamanın ağını kesiyor: orada denemek boşuna, kopukluk da telefonun
+      // internetinden değil.
       this.disarida = true;
       this.deneme = 0;
       this.hal = "baglaniyor";

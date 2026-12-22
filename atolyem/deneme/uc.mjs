@@ -1,5 +1,5 @@
 // Atölyem uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, ses kesintisi.
-// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,cikis,kota,geri,kesinti]
+// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,cikis,kapatma,kota,geri,kesinti]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -290,7 +290,7 @@ async function uzunCikis(sira, sn) {
   }
   await ctx.close();
 }
-// 3c) Android 17 arka plandaki uygulamayı uyutmadan ağını kesiyor: orada kopan ders "internetini kontrol et" diye bitmemeli.
+// 3c) Android 15'ten beri sistem arka plandaki uygulamanın ağını kesiyor: orada kopan ders "internetini kontrol et" diye bitmemeli.
 // Kısa çıkışta dönünce hemen bağlanır, 45 saniyeden uzun çıkışta "Ders duraklatıldı" yazar. Süreler gerçektir.
 async function agsizCikis(sn) {
   const ad = `arka planda ağ kesik, ${sn} sn`;
@@ -336,7 +336,48 @@ async function agsizCikis(sn) {
   }
   await ctx.close();
 }
+// 3d) Telefon arkadaki uygulamayı haber vermeden kapatabilir (Android uyuttuğu uygulamayı, iPhone belleği dolunca). Daha ilk
+// adımdayken de kaldığı yer telefonda olmalı: ana ekranda kart çıkar, hoca karttan kaldığı yerden sürdürür.
+async function kapatma() {
+  const { ctx, page } = await sayfa(t, true);
+  let kayit = "";
+  try {
+    await gir(page);
+    await derseGir(page);
+    await hocayiCagir(page);
+    await page.locator(".altyazi").waitFor({ timeout: 30000 });
+    await page.waitForFunction(() => !document.body.innerText.includes("Hoca konuşuyor"), null, { timeout: 20000 });
+    await bekle(600);
+    kayit = await page.evaluate(() => JSON.stringify(Object.entries(localStorage)));
+  } catch (e) {
+    not("kapatma: ders açıldı", false, e.message.split("\n")[0]);
+  }
+  await ctx.close();
+  if (!kayit) return;
+  const y = await sayfa(t, true, `if (!sessionStorage.getItem("k")) { sessionStorage.setItem("k", "1"); for (const [a, d] of ${kayit}) localStorage.setItem(a, d); }`);
+  const baglanti = [];
+  y.page.on("websocket", (w) => w.url().includes("/api/canli") && baglanti.push(new URL(w.url()).searchParams));
+  try {
+    await y.page.goto(ADRES);
+    const kart = y.page.locator("section.devam");
+    await kart.waitFor({ timeout: 15000 });
+    const yazi = (await kart.innerText()).replace(/\s+/g, " ");
+    not("kapatma: ilk adımda kapanan ders ana ekranda duruyor", /KALDIĞIN YER/i.test(yazi) && /0\/\d+ adım/i.test(yazi), yazi.slice(0, 100));
+    await ekran(y.page, "5d-kapatma");
+    await y.page.getByRole("button", { name: "Derse devam et" }).first().click();
+    await y.page.getByRole("button", { name: /Hocayı çağır|Derse devam/ }).first().waitFor({ timeout: 8000 });
+    await bekle(1200);
+    await y.page.getByRole("button", { name: /Hocayı çağır|Derse devam/ }).first().click();
+    await y.page.locator(".kontroller").waitFor({ timeout: 15000 });
+    not("kapatma: hoca arayı biliyor, kaldığı yerden sürdürüyor", baglanti.length === 1 && +baglanti[0].get("dondu") > 0 && baglanti[0].has("ders"), `dondu=${baglanti[0]?.get("dondu")}, ders=${baglanti[0]?.get("ders")}`);
+  } catch (e) {
+    not("kapatma: baştan açılınca derse dönülüyor", false, e.message.split("\n")[0]);
+    await ekran(y.page, "5d-hata").catch(() => {});
+  }
+  await y.ctx.close();
+}
 if (calis("cikis")) await Promise.all([uzunCikis("zamanında", 35), uzunCikis("zamanında", 3 * 3600), uzunCikis("geç", 62), uzunCikis("sayaç", 62), agsizCikis(9), agsizCikis(52)]);
+if (calis("kapatma")) await kapatma();
 
 // 4) Ücretsiz süre biterse (yerel sunucuda süre 45 sn'ye iner, sonra geri alınır)
 if (calis("kota")) {

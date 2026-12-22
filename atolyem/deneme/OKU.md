@@ -22,7 +22,7 @@ Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 ## Dene
 
     NODE_PATH=$(npm root -g) node atolyem/deneme/ekran.mjs [çıktı klasörü]
-    NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,cikis,kota,geri,kesinti]
+    NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,cikis,kapatma,kota,geri,kesinti]
     NODE_PATH=$(npm root -g) node atolyem/deneme/paylas.mjs
     NODE_PATH=$(npm root -g) node atolyem/deneme/davet.mjs
     NODE_PATH=$(npm root -g) node atolyem/deneme/hatirlatma.mjs
@@ -35,7 +35,7 @@ Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node atolyem/deneme/pencere.mjs [pencere adı]
 
 - `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, proje, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
-- `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), telefonun uyuttuğu uygulamaya uzun aradan sonra dönüş (`cikis`: kamera ve hoca kendiliğinden açılmaz), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu, ses kesintisi (iPhone'da arama ya da uygulama değişimi gibi: mikrofon ve kamera biter, ses saati durur; hat kendisi toparlanır, 20 saniyede dönmezse hoca bekler ve süre işlemez). Sonda "ÖZET: n / n geçti" yazar.
+- `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), telefonun uyuttuğu uygulamaya uzun aradan sonra dönüş (`cikis`: kamera ve hoca kendiliğinden açılmaz), telefonun ders sürerken kapattığı uygulamayı baştan açma (`kapatma`: "Kaldığın yer" kartı ilk adımda da çıkar), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu, ses kesintisi (iPhone'da arama ya da uygulama değişimi gibi: mikrofon ve kamera biter, ses saati durur; hat kendisi toparlanır, 20 saniyede dönmezse hoca bekler ve süre işlemez). Sonda "ÖZET: n / n geçti" yazar.
 - `paylas.mjs`: "Bitirdim" paylaşım kartı: biten projede kart (dersin son karesiyle), galeriden fotoğraf seçme, paylaşma (tarayıcıda indirme), ders sonunda ilerleme kartı, fotoğrafsız projede "Fotoğraf çek". Kartlar (1080×1350) ve ekranlar `paylas/` klasörüne yazılır.
 - `davet.mjs`: arkadaş daveti, iki cihazla: kod paylaşma, ilk açılışta "Davet kodun var mı?", yanlış ve geçersiz kod, kabul, ikinci kez/kendi kodu/karşılıklı davet reddi, eşik geçilince ikisine 10 dk ve bir kez duyuru, süre bitince ders sonunda davet düğmesi, davet kapalıyken hiçbir yerde görünmemesi. Denemede davet açılır (eşik 5 sn), sonda kapalı hâline döner.
 - `kare.mjs`: durgun görüntüde kare atlama, üç 20 saniyelik derste hocaya giden kareyi sayar: eşik 0 (her tur kare), durgun kamera eşik 3 (yalnız 3-6 sn'de bir), 3 sn'de bir değişen kamera (her değişimden sonra bir turda kare; sayfada parlaklık ölçülür, yakın çekim geri sayımı hariç). Sonda yerel ayar `kare_esik` 3'e döner.
