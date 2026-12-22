@@ -127,11 +127,12 @@ App Privacy'nin tek kaynağı `app-gizlilik.json`: App Store Connect'teki yanıt
 | Audio Data | Audio: Voice or sound recordings | App functionality | Yalnız canlı şefle pişirirken ve Şefe sor'da |
 | Photos or Videos | Photos and videos: Photos | App functionality | Canlı pişirmede kamera kareleri; tarif, yemek ve dolap fotoğrafları |
 | Other User Content | App activity: Other user-generated content | App functionality, Personalization | Dolap malzemeleri, mutfak profili, şefin notları, okunan tarif, bildirim notu |
-| Purchase History | Financial info: Purchase history | App functionality | Abonelik ve ek dakika (RevenueCat) |
+| Purchase History | Financial info: Purchase history | App functionality, Analytics | Abonelik ve ek dakika (RevenueCat) |
 | Device ID | Device or other IDs | App functionality, Analytics | Uygulamanın ürettiği rastgele kimlik |
 | Product Interaction | App activity: App interactions | App functionality, Analytics | Pişirme kayıtları; kimliksiz günlük açılış sayacı |
 
 - App Store: altısı da "linked to the user", hiçbiri izleme için değil.
+- Play'de iki türe bir amaç daha eklenir: "Device or other IDs" ve "Purchase history" için "Fraud prevention, security, and compliance" (ücretsiz sürenin yeniden başlamaması; satın alma kayıtlarının vergi ve tüketici mevzuatı için saklanması). Apple bunu App Functionality içinde sayar.
 - Play: altısı "collected"; "shared" değil (Google, OpenRouter ve RevenueCat adımıza işleyen hizmet sağlayıcı). Ses ve fotoğraf "processed ephemerally" işaretlenmez: Google 55 güne kadar tutabilir. Ses, fotoğraf, satın alma ve kullanıcı içeriği isteğe bağlı (kullanıcı şefi çağırmazsa gitmez); cihaz kimliği ve uygulama etkileşimi zorunlu.
 - Aktarımda şifreleme: evet. Silme: uygulamada Account > Delete my data ve https://sofrato.vardan.systems/support sayfasındaki e-posta yolu.
 - "Saklanmıyor" denmez: Sofrato saklamaz, Google kötüye kullanım denetimi için 55 güne kadar tutabilir.

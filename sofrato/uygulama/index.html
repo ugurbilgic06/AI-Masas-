@@ -10,14 +10,14 @@
 <body>
 <div id="uygulama"></div>
 <script>
-  // Güncellenmemiş Android WebView uygulamanın kodunu açamaz ve ekran boş kalır; ne yapılacağı söylenir. (Eski sözdizimi bilerek.)
+  // Güncellenmemiş Android WebView uygulamanın kodunu açamaz ve ekran boş kalır; ne yapılacağı söylenir. (Eski sözdizimi bilerek; #uygulama ekranı doldurduğu için yazı üstüne sabitlenir.)
   setTimeout(function () {
     var kok = document.getElementById("uygulama");
     if (kok.firstChild || !/Android/.test(navigator.userAgent)) return;
     var tr = /^tr/i.test(navigator.language || "");
     var p = document.createElement("p");
     p.id = "acilamadi";
-    p.style.cssText = "margin:0;padding:40vh 28px 0;font:600 17px/1.5 sans-serif;text-align:center;color:#241c17";
+    p.style.cssText = "position:fixed;top:0;right:0;bottom:0;left:0;margin:0;padding:40vh 28px 0;font:600 17px/1.5 sans-serif;text-align:center;color:#241c17;background:#fbf7f0";
     p.textContent = tr
       ? "Sofrato açılamadı. Google Play'de Android System WebView ve Chrome uygulamalarını güncelleyip yeniden dene."
       : "Sofrato couldn't start. Update Android System WebView and Chrome in Google Play, then try again.";

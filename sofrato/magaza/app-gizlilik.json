@@ -5,7 +5,7 @@
     { "apple": "Audio Data", "anahtar": "AudioData", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Yalnız canlı şefle pişirirken ve Şefe sor'da" },
     { "apple": "Photos or Videos", "anahtar": "PhotosorVideos", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Canlı pişirmede birkaç saniyede bir kamera karesi; tarif, yemek ve dolap fotoğrafları" },
     { "apple": "Other User Content", "anahtar": "OtherUserContent", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "ProductPersonalization"], "not": "Dolap malzemeleri, mutfak profili (vejetaryen ya da vegan, kaçınılan malzemeler, seviye), şefin notları ve defter özeti istekle birlikte gider; okunan tarif cihaz kimliğiyle en çok 365 gün, 'Şefi bildir' notu 30 gün" },
-    { "apple": "Purchase History", "anahtar": "PurchaseHistory", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "Abonelik ve ek dakika olayları (RevenueCat)" },
+    { "apple": "Purchase History", "anahtar": "PurchaseHistory", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Abonelik ve ek dakika olayları (RevenueCat); RevenueCat her müşterisinden bu iki amacı ister (revenuecat.com/docs, Apple App Privacy)" },
     { "apple": "Device ID", "anahtar": "DeviceID", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Uygulamanın ürettiği rastgele cihaz kimliği" },
     { "apple": "Product Interaction", "anahtar": "ProductInteraction", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Pişirme kayıtları (süre, tarif, adım); günlük açılış sayacı (kimliksiz: platform ve ilk açılış, gün başına toplam)" }
   ]
