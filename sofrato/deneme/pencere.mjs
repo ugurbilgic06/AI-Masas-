@@ -1,7 +1,8 @@
 // Alışılmış telefon boyunun dışındaki pencereler (yerel düzen; önce sofrato/deneme/baslat.sh): katlanan iPhone Duo'nun
 // duruşları, iPhone uygulamasının iPad'deki penceresi, Android tablet ve küçük telefon. Sistemin kapladığı kenarlar tarayıcıya
 // güvenli alan payı olarak verilir: Duo kapalıyken kamera, saat ve pil sağdaki 84 pt'lik şerittedir, uygulama o şeridin altına
-// da çizilir ve orada kalan düğmeye basılamaz (iOS 27.1 SDK'sı).
+// da çizilir ve orada kalan düğmeye basılamaz (iOS 27.1 SDK'sı). iPad'de sistem pencerenin sağ altına iki yuvarlak düğme
+// (büyüt, döndür) çizer; alttaki 72 pt'lik payı uygulamanın kabuğu verir (CapacitorView.swift).
 // Denetlenen: ilk açılış, bütün ekranlar, açılan paneller, bildirim ve canlı şefte düğme ve yazılar o kenarların dışında,
 // sayfa yana kaymıyor, sabit çubuklar üstteki ve alttaki paya uyuyor.
 // Kullanım: NODE_PATH=$(npm root -g) node sofrato/deneme/pencere.mjs [pencere adı] (görüntüler: $SOFRATO_DENEME/pencere)
@@ -25,6 +26,8 @@ const PENCERELER = [
   ["duo-bolunmus-sol", "fr", 475, 669, [0, 0, 20, 84]],
   ["duo-bolunmus-sag", "es", 475, 669, [0, 84, 20, 0]],
   ["ipad-pencere", "de", 375, 667, [28, 0, 0, 0]],
+  ["ipad-mini", "en", 378, 1158, [32, 0, 72, 0]],
+  ["ipad-air", "tr", 410, 1180, [32, 0, 72, 0]],
   ["kucuk-telefon", "de", 320, 568, [20, 0, 0, 0]],
   ["tablet-yatay", "tr", 1280, 800, [0, 0, 0, 0]],
 ].filter((x) => !process.argv[2] || x[0] === process.argv[2]);

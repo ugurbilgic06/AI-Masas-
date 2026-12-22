@@ -17,7 +17,6 @@ final class SofratoBridgeViewController: CAPBridgeViewController {
         let betik = "window.SOFRATO_YEREL={bolge:'\(bolge)',olcu:'\(olcu)',ilkGun:\(ilkGun)};"
         webView?.configuration.userContentController.addUserScript(
             WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        pencereDugmeleriPayi()
     }
 
     override func viewSafeAreaInsetsDidChange() {
@@ -25,13 +24,19 @@ final class SofratoBridgeViewController: CAPBridgeViewController {
         pencereDugmeleriPayi()
     }
 
-    /// On iPad an iPhone app opens in a window. Since iPadOS 26 the window controls (three dots, top left) are drawn over
-    /// the page without being part of the safe area; at least 28 pt stays free at the top so the back button is not under them.
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        pencereDugmeleriPayi()
+    }
+
+    /// On iPad an iPhone app opens in a window. The system draws two round buttons (enlarge, rotate) over its bottom right
+    /// corner; they are not part of the safe area and no API reports them (measured on iPadOS 27.3: up to 68 pt from the
+    /// bottom). The bottom inset is filled up to 72 pt so the menu and the bottom buttons stay above them. The three dots at
+    /// the top left are handled in SceneDelegate.
     private func pencereDugmeleriPayi() {
-        guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad") else { return }
-        let sistem = view.safeAreaInsets.top - additionalSafeAreaInsets.top
-        let ek = max(0, 28 - sistem)
-        if additionalSafeAreaInsets.top != ek { additionalSafeAreaInsets.top = ek }
+        guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
+        let ek = max(0, 72 - pencere.safeAreaInsets.bottom)
+        if additionalSafeAreaInsets.bottom != ek { additionalSafeAreaInsets.bottom = ek }
     }
 }
 
