@@ -1,6 +1,6 @@
 // Arkada televizyon, konuşma ya da uğultu varken rehber: gerçek sunucu ve gerçek modelle, uygulamanın yolladığı gibi 100 ms'lik
 // mikrofon sesi gider. Sorular: rehber selam veriyor mu, yorumun bölümlerini sesle anlatıyor mu, soruya ne kadar sürede yanıt veriyor?
-// GitHub'da koşar (.github/workflows/mantia-gurultu.yml); her senaryo canlı rehberden ~1,2 dakika harcar (~6 sent).
+// GitHub'da koşar (.github/workflows/mantia-gurultu.yml); her senaryo canlı rehberden 1,5 dakika harcar (~7 sent).
 //   node mantia/deneme/gurultu.mjs [senaryo,senaryo...]          hepsi: SENARYO
 //   SUNUCU=ws://127.0.0.1:8787 node mantia/deneme/gurultu.mjs    yerel sunucu (sahte model konuşmayı ses düzeyinden anlar)
 import { readFileSync } from "node:fs";
@@ -8,15 +8,16 @@ import { readFileSync } from "node:fs";
 const SUNUCU = process.env.SUNUCU || "wss://mantia.vardan.systems";
 const HZ = 16000, PARCA = 1600; // 100 ms
 
-/** Senaryolar. oda: düz uğultunun düzeyi (rms, 0-1). tv: hiç susmayan konuşmanın düzeyi. soru: kişinin sorusu (saniye).
+/** Senaryolar. oda: düz uğultunun düzeyi (rms, 0-1). tv: hiç susmayan konuşmanın düzeyi. soru: kişinin sorusu (saniye);
+ *  hoparlörde o andan sonra rehberin sustuğu ilk aralıkta sorulur, kulaklıkta tam o anda (araya girer).
  *  kulaklik: rehber konuşurken de mikrofon gider (uygulamanın kulaklık ayarı); değilse telefon hoparlöründeki gibi susar. */
 export const SENARYO = {
-  sessiz: { oda: 0.002, soru: [45], sure: 75 },
-  ugultu3: { oda: 0.03, soru: [45], sure: 75 },
-  tv2: { oda: 0.002, tv: 0.02, soru: [45], sure: 75 },
-  tv5: { oda: 0.002, tv: 0.05, soru: [45], sure: 75 },
-  tv2b: { oda: 0.002, tv: 0.02, soru: [45], sure: 75, kulaklik: true },
-  sessizb: { oda: 0.002, soru: [45], sure: 75, kulaklik: true },
+  sessiz: { oda: 0.002, soru: [25], sure: 90 },
+  ugultu3: { oda: 0.03, soru: [25], sure: 90 },
+  tv2: { oda: 0.002, tv: 0.02, soru: [25], sure: 90 },
+  tv5: { oda: 0.002, tv: 0.05, soru: [25], sure: 90 },
+  tv2b: { oda: 0.002, tv: 0.02, soru: [45], sure: 90, kulaklik: true },
+  sessizb: { oda: 0.002, soru: [45], sure: 90, kulaklik: true },
 };
 
 // ---------- ses ----------
@@ -71,10 +72,8 @@ export function okuma(ad, s) {
     const cizelge = [], sayac = {}, soruSonu = [];
     const ses = ugultu(s.sure + 2, s.oda || 1e-6);
     if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += TV[i % TV.length] * s.tv;
-    for (const sn of s.soru) {
-      SORU.forEach((v, i) => (ses[sn * HZ + i] += v));
-      soruSonu.push(sn + SORU.length / HZ);
-    }
+    const sorulacak = [...s.soru];
+    let soru = -1, yanitBekle = 0; // süren sorunun yeri; son sorunun bittiği an
     let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", ilkSes = true, durdu = null, sesli = 0, bitti = false;
     const bolum = []; // ekrana gelen bölümler: sesli söylendi mi
     const an = (t = Date.now()) => ((t - t0) / 1000).toFixed(1);
@@ -85,7 +84,7 @@ export function okuma(ad, s) {
       bitti = true;
       clearInterval(z);
       if (altyazi) yaz(`"${altyazi.trim()}"`);
-      coz({ ad, ...s, cizelge, sayac, soruSonu, sesli: +sesli.toFixed(1), bolum, durdu });
+      coz({ ad, ...s, cizelge, sayac, soruSonu, sorulmayan: sorulacak.length, yanitsiz: !!yanitBekle, sesli: +sesli.toFixed(1), bolum, durdu });
     };
     ws.onmessage = (e) => {
       const x = JSON.parse(e.data);
@@ -101,6 +100,20 @@ export function okuma(ad, s) {
               return bit();
             }
             const p = ses.subarray(n * PARCA, (n + 1) * PARCA);
+            if (soru < 0 && n / 10 >= sorulacak[0] && (s.kulaklik || Date.now() > calmaBitis + 1200)) {
+              sorulacak.shift();
+              soru = 0;
+              yaz("SORU");
+            }
+            if (soru >= 0) {
+              for (let i = 0; i < p.length; i++) p[i] += SORU[soru + i] || 0;
+              soru += PARCA;
+              if (soru >= SORU.length) {
+                soru = -1;
+                yanitBekle = Date.now();
+                yaz("SORU bitti");
+              }
+            }
             n++;
             // Telefon hoparlöründe rehber konuşurken ve sesi bittikten 0,35 sn sonrasına dek mikrofon gitmez (motor.svelte.ts).
             if (Date.now() < calmaBitis + 350 && calmaBitis && !s.kulaklik) continue;
@@ -116,6 +129,7 @@ export function okuma(ad, s) {
         sesli += sn;
         calmaBitis = Math.max(calmaBitis, Date.now()) + sn * 1000;
         if (ilkSes) yaz("ses");
+        if (ilkSes && yanitBekle) soruSonu.push(+((Date.now() - yanitBekle) / 1000).toFixed(1)), (yanitBekle = 0);
         ilkSes = false;
         if (bolum.length) bolum.at(-1).sn += sn;
       } else if (x.type === "mantia.altyazi") altyazi += x.d;
@@ -146,7 +160,7 @@ for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(li
 for (const r of sonuclar) {
   const ilk = r.cizelge.find((c) => c.endsWith(" ses"));
   const sesliBolum = r.bolum.filter((b) => b.sn > 1).length;
-  console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}` : `oda ${r.oda}`}${r.kulaklik ? ", kulaklık" : ""}; soru ${r.soruSonu.map((t) => t.toFixed(1)).join(", ")}. saniyede bitti)`);
-  console.log(`   ilk ses ${ilk ? ilk.split(" ")[0] + " sn" : "YOK"}; rehber ${r.sesli} sn konuştu; bölüm ${r.bolum.length}, sesli ${sesliBolum}; yanıt ${r.sayac["response.created"] || 0}; söz başladı ${r.sayac.speech_started || 0}; ses ${r.sayac.ses || 0} parça`);
+  console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}` : `oda ${r.oda}`}${r.kulaklik ? ", kulaklık" : ""})`);
+  console.log(`   ilk ses ${ilk ? ilk.split(" ")[0] + " sn" : "YOK"}; rehber ${r.sesli} sn konuştu; bölüm ${r.bolum.length}, sesli ${sesliBolum}; soruya yanıt ${r.sorulmayan ? "sorulamadı" : r.yanitsiz || !r.soruSonu.length ? "YOK" : r.soruSonu.map((x) => x + " sn").join(", ")}; söz başladı ${r.sayac.speech_started || 0}; ses ${r.sayac.ses || 0} parça`);
   for (const c of r.cizelge) console.log("   " + c);
 }
