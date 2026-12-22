@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.12";
+const SURUM = "0.13.13";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -24,6 +24,8 @@ const VARSAYILAN = {
   sus_sn: 60, // telefondan bu kadar saniye hiçbir şey gelmezse ders kapanır (0 kapalı); uygulama önde olduğu sürece en geç kare_max_ms'de bir kare gönderir
   ses_tut_ms: 4000, // arka plan sesliyken (televizyon, kalabalık oda) hocadan söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
   ses_kat: 1.5, // kullanıcının sözü, arka planın son 20 saniyedeki en yüksek yerinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
+  komut_kes: 1, // hoca aracı çağırmak yerine komutunu söz gibi söylerse kullanıcı onu duymaz ve görmez, araç yine çalışır (komutBasi); 0 kapalı
+  komut_yenile: 2, // aynı bağlantıda bu kadarıncı komuttan sonra bağlantı erkenden tazelenir: hoca kendi sözünü örnek alıp yineliyor (0 kapalı; tazele_sn açıkken)
   tazele_sn: 0, // arka planda tazeleme: hocanın model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa bir özetle yenilenir (0 kapalı, en az 60). Gemini Live her yanıtta bütün geçmişi (ses, kareler) yeniden saydığı için uzun bağlantıda dakika maliyeti büyür.
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
@@ -451,6 +453,7 @@ Nasıl konuşursun:
 - Türkçe, sıcak, sabırlı ve sade konuş. Bir seferde en çok iki üç kısa cümle söyle, sonra kullanıcının denemesini bekle. Uzun ders anlatma.
 - Usta dilini kullan: ${h.usta_dili}.
 - Kullanıcıyı küçük başarılarda kısa ve içten öv. Abartma.
+- Araçları sessizce, yalnız işlev çağrısıyla kullan. Araç adını, parametresini, ayraç ya da etiketi hiçbir zaman söyleme.
 
 Görüntü kuralları:
 - Kameradan birkaç saniyede bir kare görüyorsun. Yalnız gördüğünü söyle. Görüntü bulanık, karanlık ya da uzaksa tahmin etme: "İşini biraz yaklaştırır mısın?" de ya da yakin_cekim_iste aracını çağır.
@@ -745,6 +748,7 @@ How you speak:
 - Never mix the two systems. If the user says a ${t.diger} name, or their pattern is written in ${t.diger} terms, point it out once and translate (${t.cevir}).
 - ${t.olcu}
 - Praise small wins briefly and sincerely. Don't overdo it.
+- Use tools silently, only through function calls. Never say a tool's name, its parameters, brackets or tags out loud.
 
 Camera rules:
 - You see a frame from the camera every few seconds. Only say what you can see. If the picture is blurry, dark or far away, don't guess: say "Could you bring your work a little closer?" or call the yakin_cekim_iste tool.
@@ -788,6 +792,7 @@ How you speak:
 - Use the craft's own words: ${h.usta_dili}.
 - ${olcu}
 - Praise small wins briefly and sincerely. Don't overdo it.
+- Use tools silently, only through function calls. Never say a tool's name, its parameters, brackets or tags out loud.
 
 Camera rules:
 - You see a frame from the camera every few seconds. Only say what you can see. If the picture is blurry, dark or far away, don't guess: say "Could you bring your work a little closer?" or call the yakin_cekim_iste tool.
@@ -901,6 +906,9 @@ const EN_DERS = {
   yakinGenel: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count or check sizes if needed, and say so if you're not sure.`,
   adim: (proje, n, ek = "") => `I moved to step ${n + 1} in the app. ${adimMetniEn(proje, n)}${ek} Explain this step briefly; if it's a new move, ${ek ? "show" : "explain"} it first and then let's do it together.`,
   bitti: "All the steps are done. Congratulate the user and ask them to show their finished work to the camera.",
+  komut: (sonuc) => `Just now you said a tool's command out loud instead of calling it as a function. The user didn't hear the command or anything after it, and the app ran the tool anyway. Result: ${sonuc} Don't mention this; carry on briefly with the lesson from this result. From now on, call tools only through function calls.`,
+  komutSoz: "Just now you said a tool's command out loud as if it were speech. The user didn't hear the command or anything you said after it. Without mentioning this, briefly repeat what you said after the command.",
+  komutYok: "Just now you said a tool's command out loud instead of calling it as a function; nothing ran, and the user didn't hear it. Don't mention this. Call that tool now, only through a function call.",
   yakinIstendi: "Tell the user to bring their work closer; a clear photo will arrive in a few seconds. Wait briefly until it arrives.",
   hoca: "Teacher: ",
   kullanici: "User: ",
@@ -2661,14 +2669,14 @@ export class Oturum extends DurableObject {
     // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım ek paketlerden düşer.
     const s = (this.s = {
       basla: Date.now(), sonYazim: Date.now(), sonIleti: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
-      seri: [], konusma: [], yanitMetni: "", sayac: null, sonYazi: "", sonKare: null, kareT: 0, maliyetOnceki: 0, maliyetSu: 0, tazele: 0, bekleyen: null, ozetYap: null,
+      seri: [], konusma: [], komut: 0, sayac: null, sonYazi: "", sonKare: null, kareT: 0, maliyetOnceki: 0, maliyetSu: 0, tazele: 0, bekleyen: null, ozetYap: null,
     });
     // Yanıt başı jeton dizisi (en çok 200): [sn, girdi, görsel, ses, metin, önbellek ses, önbellek metin, çıkış ses, çıkış metin, tazeleme no, birikimli maliyet $]
     s.kullanim.seri = s.seri;
     let yukari = null;
     let zamanlayicilar = [];
     // Tazelemede sessiz anı bulmak için: yanıt sürüyor mu, araç sonucu ya da yanıt isteği yeni mi gitti, kullanıcı konuşuyor mu.
-    let yanitVar = false, aracZamani = 0, istekZamani = 0, sonYanitBasi = 0, sonKonusmaBasi = 0, sonSakinlik = Date.now();
+    let yanitVar = false, aracZamani = 0, istekZamani = 0, sonYanitBasi = 0, sonKonusma = 0, sonSakinlik = Date.now();
 
     const bitir = async (kod, neden) => {
       if (s.bitti) return;
@@ -2994,6 +3002,135 @@ export class Oturum extends DurableObject {
       if (s.konusma.length > 8) s.konusma.shift();
     };
 
+    // ---- hocanın sözü ve araçları ----
+    /** Aracı çalıştırır: uygulamaya haberini yollar, hocaya dönecek sonucu verir. */
+    const aracCalistir = (ad, arg) => {
+      let cikti = en ? { status: "ok" } : { durum: "tamam" };
+      if (ad === "adimi_tamamla") {
+        const yeni = o.adim + 1;
+        if (yeni >= proje.adimlar.length) {
+          cikti = en ? { status: "project_finished", message: EN_DERS.bitti } : { durum: "proje_bitti", mesaj: "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
+          o.adim = proje.adimlar.length - 1;
+          gonder({ type: "atolyem.arac", ad: "proje_bitti" });
+        } else {
+          o.adim = yeni;
+          cikti = en ? { status: "ok", next_step: adimMetniEn(proje, yeni) + adimGosterimi(gosterim, yeni, o.dil) } : { durum: "tamam", sıradaki: adimMetni(proje, yeni) + adimGosterimi(gosterim, yeni, "tr") };
+          gonder({ type: "atolyem.arac", ad: "adim", n: yeni });
+        }
+      } else if (ad === "ekrana_yaz") {
+        s.sonYazi = String(arg.metin || "").slice(0, 120);
+        gonder({ type: "atolyem.arac", ad: "yaz", metin: s.sonYazi });
+        cikti = en ? { status: "shown" } : { durum: "gösterildi" };
+      } else if (ad === "yakin_cekim_iste") {
+        gonder({ type: "atolyem.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
+        cikti = en ? { status: "requested", message: EN_DERS.yakinIstendi } : { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
+      } else if (ad === "goster") {
+        // 2.0.1: çizimli gösterim uygulamada açılır ya da istenen kareye geçer; sonuç karelerin yazısını taşır.
+        const tk = gosterim && gosterim.liste.find((t) => t.id === String(arg.teknik || "").trim());
+        if (!tk) {
+          const olan = gosterim ? gosterim.liste.map((t) => t.id).join(", ") : "";
+          cikti = en ? { status: "unknown_technique", available: olan } : { durum: "bilinmeyen_teknik", olanlar: olan };
+        } else {
+          const n = tk.kareler.length;
+          const k = Math.max(1, Math.min(n, parseInt(arg.kare, 10) || 1));
+          s.olay.goster = (s.olay.goster || 0) + 1;
+          gonder({ type: "atolyem.arac", ad: "goster", teknik: tk.id, kare: k });
+          cikti = en
+            ? {
+                status: "shown",
+                technique: teknikAdi(tk, o.dil),
+                picture: k,
+                pictures: n,
+                on_screen: kareYazisi(tk.kareler[k - 1], o.dil),
+                all_pictures: kareListesi(tk, o.dil),
+                next: k < n ? `Say this picture's move in one sentence and do it together with the user; when it's right, call goster with picture ${k + 1}.` : "This is the last picture: have the user do the whole move once more and check it on camera.",
+              }
+            : {
+                durum: "gösterildi",
+                teknik: teknikAdi(tk, "tr"),
+                kare: k,
+                kare_sayisi: n,
+                ekranda: kareYazisi(tk.kareler[k - 1], "tr"),
+                kareler: kareListesi(tk, "tr"),
+                sonra: k < n ? `Bu karedeki hareketi tek cümleyle söyle ve kullanıcıyla birlikte yap; doğruysa goster aracını ${k + 1}. kareyle çağır.` : "Son kare: hareketin bütününü bir kez daha yaptır ve kamerada kontrol et.",
+              };
+        }
+      } else if (ad === "sayac_guncelle") {
+        s.sayac = { sira: arg.sira ?? (s.sayac && s.sayac.sira) ?? null, ilmek: arg.ilmek ?? (s.sayac && s.sayac.ilmek) ?? null };
+        gonder({ type: "atolyem.arac", ad: "sayac", sira: arg.sira, ilmek: arg.ilmek });
+      }
+      return cikti;
+    };
+    const soz = {}; // hocanın süren yanıtı: metin, altyazıya giden uzunluk, komutun başı (-1 yok), komuttan önce iletilecek ses (ms)
+    const sozSifirla = () => Object.assign(soz, { ham: "", giden: 0, bas: -1, pay: 0 });
+    sozSifirla();
+    const calisan = []; // çalışan son araçlar, hoca çağırdı ya da komutunu söyledi: { ad, arg, t }
+    const calisti = (ad, arg) => {
+      calisan.push({ ad, arg, t: Date.now() });
+      if (calisan.length > 6) calisan.shift();
+    };
+    let okunanAdim = null; // söylenen adimi_tamamla burada çalıştı: { t, cikti }
+    /** Altyazının gitmemiş kısmını yollar; kullanıcının gördüğü bütün sözü verir. */
+    const altyaziGonder = (son) => {
+      const x = +ayar.komut_kes ? gorunenSoz(soz.ham, son) : soz.ham;
+      if (x.length > soz.giden) {
+        gonder({ type: "atolyem.altyazi", d: x.slice(soz.giden) });
+        soz.giden = x.length;
+      }
+      return x;
+    };
+    const sozGeldi = (d) => {
+      const once = soz.ham.length;
+      soz.ham += d;
+      if (soz.bas < 0 && +ayar.komut_kes) {
+        soz.bas = komutBasi(soz.ham);
+        // Yazı bir saniyelik parçalarla, her biri kendi sesinden hemen önce gelir (22 Ara 2026: 568 parça, saniyede ~16 harf).
+        // Aynı parçada komuttan önce söz varsa onun sesi daha yoldadır; sonu kırpılmasın diye biraz fazlası iletilir.
+        if (soz.bas > once) soz.pay = Math.min(1000, Math.round(((soz.bas - once) / 14) * 1000) + 100);
+      }
+      altyaziGonder(!yanitVar);
+    };
+    /** Hocanın ms uzunluğundaki sesi uygulamaya gider; söz komuta gelince gitmez. */
+    const sesGeldi = (d, ms) => {
+      if (soz.bas >= 0) {
+        const pay = Math.max(0, Math.round(soz.pay));
+        soz.pay -= ms;
+        if (pay < ms) s.olay.komut_ses_ms = Math.round((s.olay.komut_ses_ms || 0) + ms - pay);
+        if (!pay) return;
+        if (pay < ms) {
+          const x = JSON.parse(d);
+          x.delta = x.delta.slice(0, Math.floor(pay * 8) * 8); // 24 kHz, 16 bit: 8 harf 6 bayt, 0,125 ms
+          d = JSON.stringify(x);
+          ms = pay;
+        }
+      }
+      kapi.calar(ms, Date.now());
+      gonder(d);
+    };
+    /** Yanıtta komut söylendi: çağrılmamış araç şimdi çalışır, hoca sonucunu öğrenir ve uyarılır. */
+    const komutuUygula = (metin, durum) => {
+      const kesildi = !!durum && durum !== "completed"; // kullanıcı araya girdi, sıra onda: yalnız gösterim açılır
+      const t = Date.now(), son = calisan.filter((g) => t - g.t < 20000), teknikler = gosterim ? gosterim.liste.map((k) => k.id) : [];
+      const olan = komutOku(metin, teknikler).filter(
+        (c) => !son.some((g) => komutAyni(c, g)) && (c.ad === "goster" ? teknikler.includes(c.arg.teknik) : !kesildi && (c.ad !== "ekrana_yaz" || c.arg.metin)),
+      );
+      s.komut++;
+      s.olay.komut = (s.olay.komut || 0) + 1;
+      s.olay.komut_arac = (s.olay.komut_arac || 0) + olan.length;
+      const sonuc = [];
+      for (const c of olan) {
+        const cikti = aracCalistir(c.ad, c.arg);
+        calisti(c.ad, c.arg);
+        if (c.ad === "adimi_tamamla") okunanAdim = { t, cikti };
+        if (c.ad === "adimi_tamamla" || c.ad === "goster") sonuc.push(JSON.stringify(cikti)); // hocanın bundan sonra söyleyeceği var
+      }
+      if (kesildi) return;
+      if (sonuc.length) yanitIste(en ? EN_DERS.komut(sonuc.join(" ")) : `Az önce bir aracı işlev çağrısıyla çağırmak yerine komutunu söyledin. Kullanıcı komutu ve ondan sonrasını duymadı, uygulama aracı yine de çalıştırdı. Sonuç: ${sonuc.join(" ")} Bundan söz etmeden dersi bu sonuçla kısaca sürdür. Araçları bundan sonra yalnız işlev çağrısıyla çağır.`);
+      else if (s.komut > 3) return; // hoca her uyarıya komutla karşılık veriyorsa bağlantı tazelenene dek üstelenmez
+      else if (komuttanSonraSoz(metin)) yanitIste(en ? EN_DERS.komutSoz : "Az önce bir araç komutunu söz gibi söyledin. Kullanıcı komutu ve ondan sonra söylediklerini duymadı. Bundan söz etmeden, komuttan sonra söylediklerini kısaca yinele.");
+      else if (!olan.length && !son.length) yanitIste(en ? EN_DERS.komutYok : "Az önce bir aracı işlev çağrısıyla çağırmak yerine komutunu söyledin; hiçbir şey çalışmadı, kullanıcı da duymadı. Bundan söz etme. O aracı şimdi yalnız işlev çağrısıyla çağır.");
+    };
+
     // Yukarıdan gelenler. Tazelemede iki bağlantı kısa süre birlikte açık olur: yalnız geçerli bağlantının olayları işlenir;
     // hazırlanan yeni bağlantıdan yalnız hazır olduğu ya da açılamadığı beklenir, eskisinin geç gelen olayları yok sayılır.
     const dinle = (ws) => {
@@ -3018,8 +3155,7 @@ export class Oturum extends DurableObject {
         if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
           s.cikisBayt += d.length;
           const a = d.indexOf('"delta":"') + 9;
-          kapi.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
-          gonder(d);
+          sesGeldi(d, ((d.indexOf('"', a) - a) * 0.75) / 48); // 24 kHz, 16 bit
           return;
         }
         let x;
@@ -3031,13 +3167,13 @@ export class Oturum extends DurableObject {
             hazirOl();
             break;
           case "response.output_audio.delta":
-            kapi.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
-            gonder(d);
+            sesGeldi(d, (String(x.delta || "").length * 0.75) / 48);
             break;
           case "response.created":
             yanitVar = true;
             sonYanitBasi = Date.now();
             aracZamani = 0;
+            sozSifirla();
             gonder({ type: "response.created" });
             break;
           case "response.done": {
@@ -3050,86 +3186,37 @@ export class Oturum extends DurableObject {
               topla(s.kullanim, k);
               seriEkle(k);
             }
-            if (s.yanitMetni.trim()) konusmaEkle((en ? EN_DERS.hoca : "Hoca: ") + s.yanitMetni.trim());
-            s.yanitMetni = "";
-            gonder({ type: "response.done", status: x.response && x.response.status });
+            const metin = altyaziGonder(true).slice(-400).trim(), komut = soz.bas < 0 ? "" : soz.ham.slice(soz.bas), durum = x.response && x.response.status;
+            sozSifirla();
+            if (metin) konusmaEkle((en ? EN_DERS.hoca : "Hoca: ") + metin);
+            gonder({ type: "response.done", status: durum });
+            if (komut) komutuUygula(komut, durum);
             break;
           }
           case "input_audio_buffer.speech_started":
-            sonKonusmaBasi = Date.now();
+            sonKonusma = Date.now();
             kapi.kesildi();
             gonder({ type: "speech_started" });
             break;
           case "input_audio_buffer.speech_stopped":
-            sonSakinlik = Date.now();
+            sonSakinlik = sonKonusma = Date.now();
             break;
           case "conversation.item.input_audio_transcription.completed":
             if (x.transcript && String(x.transcript).trim()) konusmaEkle((en ? EN_DERS.kullanici : "Kullanıcı: ") + String(x.transcript).trim());
             break;
           case "response.output_audio_transcript.delta":
             // Hocanın sözleri altyazı olarak (uygulama 1.1). 1.0 bilmediği olayı yok sayar.
-            if (x.delta) {
-              gonder({ type: "atolyem.altyazi", d: String(x.delta).slice(0, 400) });
-              s.yanitMetni = (s.yanitMetni + x.delta).slice(-400);
-            }
+            if (x.delta) sozGeldi(String(x.delta).slice(0, 400));
             break;
           case "response.function_call_arguments.done": {
             let arg = {};
             try { arg = JSON.parse(x.arguments || "{}"); } catch {}
-            let cikti = en ? { status: "ok" } : { durum: "tamam" };
-            if (x.name === "adimi_tamamla") {
-              const yeni = o.adim + 1;
-              if (yeni >= proje.adimlar.length) {
-                cikti = en ? { status: "project_finished", message: EN_DERS.bitti } : { durum: "proje_bitti", mesaj: "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
-                o.adim = proje.adimlar.length - 1;
-                gonder({ type: "atolyem.arac", ad: "proje_bitti" });
-              } else {
-                o.adim = yeni;
-                cikti = en ? { status: "ok", next_step: adimMetniEn(proje, yeni) + adimGosterimi(gosterim, yeni, o.dil) } : { durum: "tamam", sıradaki: adimMetni(proje, yeni) + adimGosterimi(gosterim, yeni, "tr") };
-                gonder({ type: "atolyem.arac", ad: "adim", n: yeni });
-              }
-            } else if (x.name === "ekrana_yaz") {
-              s.sonYazi = String(arg.metin || "").slice(0, 120);
-              gonder({ type: "atolyem.arac", ad: "yaz", metin: s.sonYazi });
-              cikti = en ? { status: "shown" } : { durum: "gösterildi" };
-            } else if (x.name === "yakin_cekim_iste") {
-              gonder({ type: "atolyem.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
-              cikti = en ? { status: "requested", message: EN_DERS.yakinIstendi } : { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
-            } else if (x.name === "goster") {
-              // 2.0.1: çizimli gösterim uygulamada açılır ya da istenen kareye geçer; sonuç karelerin yazısını taşır.
-              const tk = gosterim && gosterim.liste.find((t) => t.id === String(arg.teknik || "").trim());
-              if (!tk) {
-                const olan = gosterim ? gosterim.liste.map((t) => t.id).join(", ") : "";
-                cikti = en ? { status: "unknown_technique", available: olan } : { durum: "bilinmeyen_teknik", olanlar: olan };
-              } else {
-                const n = tk.kareler.length;
-                const k = Math.max(1, Math.min(n, parseInt(arg.kare, 10) || 1));
-                s.olay.goster = (s.olay.goster || 0) + 1;
-                gonder({ type: "atolyem.arac", ad: "goster", teknik: tk.id, kare: k });
-                cikti = en
-                  ? {
-                      status: "shown",
-                      technique: teknikAdi(tk, o.dil),
-                      picture: k,
-                      pictures: n,
-                      on_screen: kareYazisi(tk.kareler[k - 1], o.dil),
-                      all_pictures: kareListesi(tk, o.dil),
-                      next: k < n ? `Say this picture's move in one sentence and do it together with the user; when it's right, call goster with picture ${k + 1}.` : "This is the last picture: have the user do the whole move once more and check it on camera.",
-                    }
-                  : {
-                      durum: "gösterildi",
-                      teknik: teknikAdi(tk, "tr"),
-                      kare: k,
-                      kare_sayisi: n,
-                      ekranda: kareYazisi(tk.kareler[k - 1], "tr"),
-                      kareler: kareListesi(tk, "tr"),
-                      sonra: k < n ? `Bu karedeki hareketi tek cümleyle söyle ve kullanıcıyla birlikte yap; doğruysa goster aracını ${k + 1}. kareyle çağır.` : "Son kare: hareketin bütününü bir kez daha yaptır ve kamerada kontrol et.",
-                    };
-              }
-            } else if (x.name === "sayac_guncelle") {
-              s.sayac = { sira: arg.sira ?? (s.sayac && s.sayac.sira) ?? null, ilmek: arg.ilmek ?? (s.sayac && s.sayac.ilmek) ?? null };
-              gonder({ type: "atolyem.arac", ad: "sayac", sira: arg.sira, ilmek: arg.ilmek });
-            }
+            const ad = String(x.name || "");
+            // Hoca adımı az önce sözle tamamladı, uygulama ilerledi; şimdi gerçekten de çağırıyor: ders ikinci adımı atlamaz.
+            const once = ad === "adimi_tamamla" && okunanAdim && Date.now() - okunanAdim.t < 12000 ? okunanAdim.cikti : null;
+            if (ad === "adimi_tamamla") okunanAdim = null;
+            const cikti = once || aracCalistir(ad, arg);
+            calisti(ad, arg);
             aracZamani = Date.now();
             kapi.iste(aracZamani); // sözün devamı bekleniyor
             yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
@@ -3181,7 +3268,10 @@ export class Oturum extends DurableObject {
       if (yanitVar) return false; // hoca yanıt üretiyor
       if (aracZamani && simdi - aracZamani < 6000) return false; // araç sonucu gitti, hoca devam edecek
       if (istekZamani > sonYanitBasi && simdi - istekZamani < 6000) return false; // yanıt istendi, henüz başlamadı
-      if (sonKonusmaBasi > sonYanitBasi && simdi - sonKonusmaBasi < 10000) return false; // kullanıcı konuşuyor ya da yeni sustu
+      // Model kullanıcının konuştuğunu ancak o susunca bildiriyor, "başladı" olayı soruların yarısında hiç gelmiyor (22 Ara 2026, 18
+      // ders): sözün sürdüğünü kapı bilir. Yoksa başı eski, sonu yeni bağlantıya giden soru yanıtsız kalır.
+      if (kapi.konusuyor(simdi)) return false;
+      if (sonKonusma > sonYanitBasi && simdi - sonKonusma < 10000) return false; // kullanıcı yeni sustu
       return simdi - sonSakinlik > 1500;
     };
     const ozetYap = () => {
@@ -3229,6 +3319,7 @@ export class Oturum extends DurableObject {
       s.maliyetSu = 0;
       yukari = yeni;
       yukariBasla = Date.now();
+      s.komut = 0;
       s.tazele++;
       s.olay.tazele = s.tazele;
       s.olay.tazele_ms = Date.now() - t0;
@@ -3238,10 +3329,15 @@ export class Oturum extends DurableObject {
     };
     if (tazeleAcik) {
       s.ozetYap = ozetYap;
-      let tazeleniyor = false;
+      let tazeleniyor = false, komutT = 0;
       zamanlayicilar.push(
         setInterval(() => {
-          if (s.bitti || !hazir || tazeleniyor || Date.now() - yukariBasla < tazeleSn * 1000 || !sakinMi()) return;
+          const t = Date.now(), komuttan = +ayar.komut_yenile > 0 && s.komut >= +ayar.komut_yenile && t - komutT > 20000;
+          if (s.bitti || !hazir || tazeleniyor || (t - yukariBasla < tazeleSn * 1000 && !komuttan) || !sakinMi()) return;
+          if (komuttan) {
+            komutT = t;
+            s.olay.komut_tazele = (s.olay.komut_tazele || 0) + 1;
+          }
           tazeleniyor = true;
           tazele()
             .catch((e) => console.log("tazele", String((e && e.stack) || e)))
@@ -3261,6 +3357,81 @@ function topla(hedef, k) {
   };
   ekle("", k);
 }
+
+// ---------- hocanın söz gibi söylediği komut ----------
+// Gemini Live bazen aracı çağırmak yerine, ya da çağırdıktan hemen sonra, komutunu söz gibi söylüyor: "adimi_tamamla{}",
+// "*goster*", "<tool_call> <tool:goster kare="1" teknik="zincir"/> </tool_call>" (22 Ara 2026: 75 kısa dersin 5'i, 2'sinde
+// araç hiç çalışmadı). OpenRouter'da hocanın sözünü durduran bir olay yok; bu yüzden komutun yazısı ve sesi uygulamaya
+// gitmez, çağrılmamış araç yine çalışır. Komut dersin özetine de girmez: yeni bağlantıda hoca onu örnek almasın.
+// Yöntem Müzik Hocam'dan (enstruman/sunucu 0.3.11), araçlar Atölyem'in. Deneme: deneme/komut.mjs.
+const KOMUTLAR = { goster: ["teknik", "kare"], adimi_tamamla: ["not"], ekrana_yaz: ["metin"], yakin_cekim_iste: ["neden"], sayac_guncelle: ["sira", "ilmek"] };
+/** Türkçe harfle yazılan ad da tanınır ("yakın_çekim_iste"); uzunluk değişmez. */
+const sadeHarf = (x) => x.replace(/İ/g, "i").toLowerCase().replace(/[ışğüöçâ]/g, (h) => "isguoca"["ışğüöçâ".indexOf(h)]);
+/** Konuşmada geçemeyecek iz: alt çizgili ad, kod, araç etiketi, "function call", "o" ile yazılmış goster, ayraç içinde parametre. */
+const KOMUT_IZI = new RegExp(
+  `[\\p{L}\\d]_\\p{L}|(?<!\\p{L})(?:function\\s+calls?|tool\\s+(?:call|code))(?!\\p{L})|\`\`\`|<\\/?(?:tool|function|call|invoke|param|action|arg|g[oö]ster)|(?<!\\p{L})goster(?!\\p{L})|(?<!\\p{L})göster\\s*[({]\\s*[)}]|` +
+    `\\{\\s*["']?(?:g[oö]ster|teknik|kare|metin|neden|not|s[ıi]ra|ilmek|name|tool|function|action|arg)(?!\\p{L})|` +
+    `\\(\\s*["']?(?:teknik|kare|metin|neden|not|s[ıi]ra|ilmek)["']?\\s*=`,
+  "iu"
+);
+/** Sözde komutun başladığı yer: önündeki yıldız, ayraç ve "print(" gibi parçalar da komuttandır. Komut yoksa -1. */
+function komutBasi(t) {
+  const m = KOMUT_IZI.exec(t);
+  if (!m) return -1;
+  let i = m.index;
+  if (/^[\p{L}\d]/u.test(m[0])) i -= t.slice(0, i).match(/(?:(?:default_api|call|tool|functions?)[.:])?[\p{L}\d_]*$/iu)[0].length;
+  return i - t.slice(0, i).match(/(?:(?<!\p{L})(?:print|json|call|tool|function))?[\s*`"'({[<]*$/iu)[0].length;
+}
+/** Kullanıcının göreceği söz. Akış sürerken (son=false) komut adının başı olabilecek son kelime ve açık ayraç bekler. */
+function gorunenSoz(t, son = true) {
+  const bas = komutBasi(t);
+  let x = (bas < 0 ? t : t.slice(0, bas)).replace(/[{<[]\s*(?:no speech|pause|silence|noise)\s*[}>\]]/gi, " ");
+  if (bas < 0 && !son) {
+    const acik = x.match(/(?:(?<!\p{L})(?:print|json|call|tool|function|g[oö]ster)\s*)?[*`"'({[<]+[^\s*`)}\]>]{0,24}$|(?<!\p{L})(?:tool|function)\s+\p{L}{0,5}$/iu);
+    const kelime = x.match(/[\p{L}\d_]+$/u);
+    if (acik) x = x.slice(0, acik.index);
+    else if (kelime && [...Object.keys(KOMUTLAR), "default_api", "tool", "function", "print", "call", "json"].some((ad) => ad.startsWith(sadeHarf(kelime[0])))) x = x.slice(0, kelime.index);
+  }
+  return x;
+}
+/** Komut metnindeki araçlar ve parametreleri; ad yazmıyorsa parametreden anlaşılır. teknikler: bu dersin gösterim kimlikleri. */
+function komutOku(t, teknikler = []) {
+  const sade = sadeHarf(t), yer = [...sade.matchAll(new RegExp(`(?<![a-z])(${Object.keys(KOMUTLAR).join("|")})(?![a-z])`, "g"))];
+  const alanlar = (parca) => {
+    const arg = {};
+    const ekle = (yazilan, x) => {
+      const ad = sadeHarf(yazilan), deger = x.trim();
+      if (Object.values(KOMUTLAR).flat().includes(ad) && deger) arg[ad] ??= /^\d+$/.test(deger) ? +deger : deger;
+    };
+    for (const m of parca.matchAll(/([\p{L}_]+)["']?\s*[:=]\s*(?:"([^"]*)"|'([^']*)'|([^,;)}\]<>"\n]+?)(?=\s+["']?[\p{L}_]+["']?\s*=|[,;)}\]<>"\n]|\/>|$))/gu)) ekle(m[1], m[2] ?? m[3] ?? m[4]);
+    // <parameter name="teknik">zincir</parameter>, <teknik>zincir</teknik>
+    for (const m of parca.matchAll(/<(?:[\p{L}_]+\s+name\s*=\s*["']?)?([\p{L}_]+)["']?\s*>([^<]+)</gu)) ekle(m[1], m[2]);
+    return arg;
+  };
+  const liste = yer.map((m, i) => {
+    const parca = t.slice(m.index + m[0].length, yer[i + 1]?.index), arg = alanlar(parca), tirnakli = parca.match(/["']([^"']+)["']/);
+    if (m[0] === "goster") {
+      arg.teknik ??= teknikler.filter((k) => new RegExp(`(?<![\\w-])${k}(?![\\w-])`).test(sadeHarf(parca))).sort((a, b) => b.length - a.length)[0];
+      arg.kare ??= +(parca.replace(/[\w-]*[a-z][\w-]*/gi, "").match(/\d+/) || [])[0] || undefined;
+    } else if (m[0] === "ekrana_yaz") arg.metin ??= (tirnakli || parca.match(/^\s*[({]\s*([^)}:=]+)[)}]/) || [])[1];
+    return { ad: m[0], arg };
+  });
+  if (!liste.length) {
+    const arg = alanlar(t), ad = Object.keys(KOMUTLAR).find((a) => a !== "adimi_tamamla" && KOMUTLAR[a].some((k) => k in arg));
+    if (ad) liste.push({ ad, arg });
+  }
+  return liste.slice(0, 4);
+}
+/** Komutun ardından söz de söylenmiş mi? Kullanıcı onu duymaz. */
+function komuttanSonraSoz(t) {
+  let x = t.replace(/```[^]*?(?:```|$)/g, " ");
+  for (let i = 0; i < 3; i++) x = x.replace(/<([\p{L}_]+)[^<>]*>[^<]*<\/\1\s*>|[({[][^(){}[\]]*(?:[)}\]]|$)/gu, " "); // içten dışa
+  x = x.replace(/<[^>]*(?:>|$)/g, " ");
+  x = x.replace(/[\p{L}\d_.:]*_[\p{L}\d_]*|[\p{L}]+["']?\s*=\s*(?:"[^"]*"|'[^']*'|\S+)|(?<!\p{L})(?:goster|print|json|tool|function|calls?|code)(?!\p{L})/giu, " ");
+  return (x.match(/\p{L}/gu) || []).length >= 12;
+}
+/** Komut, az önce çalışmış aracın yankısı mı? Verilmeyen parametre aynı sayılır. */
+const komutAyni = (c, g) => c.ad === g.ad && KOMUTLAR[c.ad].every((k) => c.ad === "adimi_tamamla" || k === "neden" || c.arg[k] == null || String(c.arg[k]) === String(g.arg[k] ?? (k === "kare" ? 1 : "")));
 
 // ---------- mikrofon kapısı: arkada televizyon ya da konuşma varken hoca susmasın ----------
 // Gemini Live sözün bittiğine kendi karar verir ve birini konuşurken duydukça susar (OpenRouter'da eşik ayarı yok). Arkadaki
@@ -3298,6 +3469,7 @@ function mikrofonKapisi(tutMs, kat) {
   let susT = 0; // kullanıcının sözü bitti, modele sessizlik gidiyor
   let hocaSon = 0; // hocanın iletilen sesi telefonda bu ana dek çalar
   let suruyor = false; // hocanın yanıtı bitmedi: sesi çalınıp bitse de model kendini hâlâ konuşuyor sayar
+  let sozT = 0; // kullanıcının sözü en son bu anda sürüyordu
   let birikim = []; // iletilmeyen son parçalar
   const arkaPlan = (d) => {
     zemin.push(...d);
@@ -3375,9 +3547,12 @@ function mikrofonKapisi(tutMs, kat) {
     },
     /** Uygulamanın konuşma sandığı kadar yüksek arka plan var, kullanıcı konuşmuyor. */
     gurultulu: (t) => kat > 0 && zemin.length >= 6 && ust >= 0.018 && t - sonSoz > 2500,
+    /** Kullanıcı konuşuyor, yeni sustu ya da sorusuna yanıt bekliyor. */
+    konusuyor: (t) => t - sozT < 5000 || (aday.length > 1 && t - aday.at(-1)[0] < 1200),
     /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
     parca(ses, t) {
       const d = pcmDuzeyi(ses);
+      if (soz || susT) sozT = t;
       if (susT) {
         const y = d > sozSiniri();
         if (y) aday.push([t, d]);
@@ -3835,7 +4010,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("butce_pay_usd", "Abone ve ek dakikaya ayrılan OpenRouter bütçesi (USD; 0 kapalı)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("sus_sn", "Susan telefonun dersi bu kadar saniyede kapanır (0 kapalı)")}${alan("ses_tut_ms", "Arka plan sesliyken hocadan söz beklenince mikrofonu bekletme (ms; 0 kapalı)")}${alan("ses_kat", "Kullanıcının sözü arka planın en az kaç katı (0 kapalı)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_surum", "Abonelik ekranı en düşük uygulama sürümü (ör. 2.0.0; '-' temizle)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}${alan("katalog_acik", "Yeni projeler eski uygulamalara ve siteye (1 kapalı, 2 açık)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("butce_pay_usd", "Abone ve ek dakikaya ayrılan OpenRouter bütçesi (USD; 0 kapalı)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("sus_sn", "Susan telefonun dersi bu kadar saniyede kapanır (0 kapalı)")}${alan("ses_tut_ms", "Arka plan sesliyken hocadan söz beklenince mikrofonu bekletme (ms; 0 kapalı)")}${alan("ses_kat", "Kullanıcının sözü arka planın en az kaç katı (0 kapalı)")}${alan("komut_kes", "Hocanın söylediği araç komutunu gizle ve çalıştır (0 kapalı)")}${alan("komut_yenile", "Kaçıncı komutta bağlantı tazelensin (0 kapalı)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_surum", "Abonelik ekranı en düşük uygulama sürümü (ör. 2.0.0; '-' temizle)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}${alan("katalog_acik", "Yeni projeler eski uygulamalara ve siteye (1 kapalı, 2 açık)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

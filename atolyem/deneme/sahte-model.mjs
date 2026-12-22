@@ -26,6 +26,9 @@ let sagir = false;
 // /dinle/1: Gemini gibi dinler: birini konuşurken duydukça söze başlamaz, sözü kesilir; konuşma 0,7 sn susunca yanıtlar
 // (arka-ses.mjs); /dinle/0: eski hâli.
 let dinle = false;
+// POST /soyle {parca, araclar, kesildi, ardindan}: sıradaki yanıt isteğinde hoca bunu söyler, sonrakinde ardindan'ı (komut-ders.mjs). Gerçek modeldeki gibi her
+// parçanın yazısı kendi bir saniyelik sesinden hemen önce gelir; n. parçanın sesi hep n×1000 değerindedir, denemede tanınsın.
+const soylenecek = [];
 // /ret/3/402/openrouter_credits: sıradaki 3 bağlantı bu durum kodu ve nedenle geri çevrilir (429: eşzamanlı ders sınırı; 402:
 // openrouter_in_flight_budget geçici, openrouter_credits bakiye bitti; 403: openrouter_key_limit).
 let ret = { kac: 0, durum: 429 };
@@ -35,6 +38,11 @@ const srv = http.createServer((req, res) => {
   if (req.url.startsWith("/ret/")) { const [, , kac, durum, kaynak] = req.url.split("/"); ret = { kac: +kac, durum: +durum || 429, kaynak }; res.writeHead(200); return res.end(JSON.stringify(ret)); }
   if (req.url.startsWith("/butce/")) { kalan = +req.url.split("/")[2]; res.writeHead(200); return res.end(String(kalan)); }
   if (req.url.startsWith("/dinle/")) { dinle = req.url.endsWith("1"); res.writeHead(200); return res.end(String(dinle)); }
+  if (req.url === "/soyle" && req.method === "POST") {
+    let g = "";
+    req.on("data", (c) => (g += c));
+    return req.on("end", () => { soylenecek.push(JSON.parse(g)); res.writeHead(200); res.end(String(soylenecek.length)); });
+  }
   if (req.url.startsWith("/sagir/")) { sagir = req.url.endsWith("1"); res.writeHead(200); return res.end(String(sagir)); }
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
@@ -158,6 +166,25 @@ function baglanti(ws) {
     gonder({ type: "response.done", response: { id: rid, status: "completed", usage: { total_tokens: 900, input_tokens: 800, output_tokens: 100, input_token_details: { audio_tokens: 300, image_tokens: 266, text_tokens: 234, cached_tokens: 0 }, output_token_details: { audio_tokens: 100 } } } });
     yanitta = false; sonCevap = Date.now();
   }
+  async function soyle({ parca, araclar = [], kesildi = false, ardindan }) {
+    yanitta = true; tur++;
+    if (ardindan) soylenecek.unshift(ardindan);
+    const rid = "resp_" + tur;
+    log("soyle", JSON.stringify(parca.join("")));
+    gonder({ type: "response.created", response: { id: rid } });
+    for (const [i, metin] of parca.entries()) {
+      gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: metin });
+      const ses = Buffer.alloc(4800);
+      for (let j = 0; j < ses.length; j += 2) ses.writeInt16LE((i + 1) * 1000, j);
+      for (let j = 0; j < 10; j++) { // 100 ms ses, beş kat hızlı
+        gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.toString("base64") });
+        await new Promise((c) => setTimeout(c, 20));
+      }
+    }
+    for (const a of araclar) gonder({ type: "response.function_call_arguments.done", name: a.ad, call_id: "call_" + ++aracSira, arguments: JSON.stringify(a.arg) });
+    gonder({ type: "response.done", response: { id: rid, status: kesildi ? "cancelled" : "completed" } });
+    yanitta = false; sonCevap = Date.now();
+  }
   ws.on("message", (veri) => {
     let x; try { x = JSON.parse(veri.toString()); } catch { return; }
     if (x.type === "session.update") {
@@ -194,7 +221,8 @@ function baglanti(ws) {
         const ag = ins.match(/(?:Bu adımın gösterimi|Demo for this step): ([a-z0-9-]+)/);
         if (ag) adimGos = ag[1];
         // Kullanıcı Göster'e dokundu: hoca 1. kareyi anlatıp birlikte yaptırır, sonra 2. kareye geçer.
-        if (adimGos && /gösterimini açtım|demo on my screen/.test(ins)) yanit("goster", [{ ad: "goster", arg: { teknik: adimGos, kare: 2 } }]);
+        if (soylenecek.length && !yanitta) soyle(soylenecek.shift());
+        else if (adimGos && /gösterimini açtım|demo on my screen/.test(ins)) yanit("goster", [{ ad: "goster", arg: { teknik: adimGos, kare: 2 } }]);
         else yanit("istek");
         break;
       }

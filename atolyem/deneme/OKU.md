@@ -51,6 +51,8 @@ Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `paket.mjs`: ek dakika paketinin sunucu tarafı (bakiyeye bir kez yazılma, önce plan ya da ücretsiz sürenin harcanması, geri yüklemede cihaz değişimi). Yaklaşık 2,5 dakika sürer.
 - `kapi.mjs`: arkada televizyon varken hocanın susmaması için sunucudaki mikrofon kapısı (`mikrofonKapisi`, sunucu 0.13.12), modelsiz ve ağsız: kısık ve yüksek televizyonda sorunun bittiği anlaşılır, sessiz odada ve atölye seslerinde (dikiş makinesi, çekiç, zımpara) kapı hiçbir şeye karışmaz, kulaklıkta televizyon hocanın sözünü kesmez. `baslat.sh` gerekmez, birkaç saniye sürer. Sesleri `ses.mjs` üretir.
 - `arka-ses.mjs`: aynı kapı sunucunun içinde, sahte modelle (`/dinle/1`: model konuşma duydukça yanıt vermez). Kapı kapalıyken dersin bozulduğunu da gösterir. Yaklaşık 1 dakika.
+- `komut.mjs`: hocanın aracı çağırmak yerine söz gibi söylediği komut (`KOMUTLAR` ile başlayan bölüm, sunucu 0.13.13), modelsiz ve ağsız: görülen bütün yazılışlarda araç ve parametreleri bulunur, komutun hiçbir harfi ekrana gitmez, olağan hoca sözü ve bütün proje metinleri değişmez. `baslat.sh` gerekmez. `gurultu.mjs` günlüğü verilirse gerçek hoca sözlerinde komut arar. Hoca yeni bir yazılış bulursa önce buraya eklenir.
+- `komut-ders.mjs`: aynı iş sunucunun içinde, sahte modelle (`POST /soyle`: hocanın sıradaki sözü): komutun sesi ve yazısı telefona gitmez, araç yine çalışır ve bir kez çalışır, hoca uyarılır, ikinci komuttan sonra bağlantı temiz bir özetle tazelenir, soru sorulurken tazelenmez. Ayar (`komut_kes`) kapalıyken kusurun göründüğü de denenir. Yaklaşık 1 dakika.
 - Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
 
 ## Canlı sunucuyla denemeler (GitHub Actions)
