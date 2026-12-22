@@ -64,9 +64,10 @@
     const acildi = await bekle(() => v.height < boy - 150, 60); // yeni açılan benzetici ilk klavyeyi 40 saniyede getirebiliyor
     const sn = ((Date.now() - t0) / 1000).toFixed(1);
     await uyu(1500);
+    // iPhone'da klavye sayfayı kaydırınca bu ölçü zaten ekrana göredir (Mac 2'de ekran görüntüsüyle karşılaştırıldı); kayma ayrıca çıkarılmaz.
     const yer = (e) => {
       const k = e.getBoundingClientRect();
-      return [k.top - v.offsetTop, k.bottom - v.offsetTop].map(Math.round);
+      return [Math.round(k.top), Math.round(k.bottom)];
     };
     const gorunuyor = (e) => {
       const k = e.getBoundingClientRect();

@@ -83,7 +83,7 @@ export function ders(ad, s) {
               return bit();
             }
             const t = n * 100, sustu = !yanitVar && Date.now() > calmaBitis + 1500, sonSoru = (soruSonu.at(-1) ?? 0) * 1000;
-            if (sorular.length && t >= sorular[0] * 1000 && t > sonSoru + 6000 && (sustu || (s.kes && !soruSonu.length) || t > sorular[0] * 1000 + 10000)) {
+            if (sorular.length && t >= sorular[0] * 1000 && t > sonSoru + 6000 && (sustu || (s.kes && !soruSonu.length) || t > sorular[0] * 1000 + 20000)) {
               sorular.shift();
               SORU.forEach((v, i) => (ses[n * PARCA + i] += v));
               soruSonu.push(t / 1000 + SORU.length / HZ);
