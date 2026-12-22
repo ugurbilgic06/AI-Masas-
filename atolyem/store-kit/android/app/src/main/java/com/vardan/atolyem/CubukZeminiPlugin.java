@@ -68,7 +68,16 @@ public class CubukZeminiPlugin extends Plugin {
             katmanlar.setLayerHeight(1, pay);
             ustPay = pay;
             zemin = katmanlar;
+            // Zemin değişince Android pencerenin kenar paylarını sıfırlar. WebView 140'tan eskiyse sayfayı çubukların
+            // altından çıkaran, Capacitor'ün verdiği bu paylardır: korunur ve yeniden hesaplatılır, yoksa sayfa saatin
+            // altına kayar.
+            int sol = kok.getPaddingLeft();
+            int yukari = kok.getPaddingTop();
+            int sag = kok.getPaddingRight();
+            int asagi = kok.getPaddingBottom();
             kok.setBackground(katmanlar);
+            kok.setPadding(sol, yukari, sag, asagi);
+            ViewCompat.requestApplyInsets(kok);
         }
         WindowInsetsControllerCompat cubuk = WindowCompat.getInsetsController(pencere, kok);
         if (cubuk.isAppearanceLightStatusBars() != acikRenk(ust)) cubuk.setAppearanceLightStatusBars(acikRenk(ust));

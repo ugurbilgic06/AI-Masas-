@@ -221,6 +221,19 @@ strong {
   min-width: 0;
 }
 
+/* Kaydırılan yazı saatin ve pilin altından geçmesin: üst pay kâğıt rengi şeritle örtülür. Karşılama ekranında fotoğraf
+   oraya kadar uzanır, orada şerit yoktur (canlı ders .ekran değildir). */
+.ekran:not(.giris)::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 6;
+  height: var(--ust);
+  background: var(--kagit);
+}
+
 .ust-cubuk {
   min-height: 54px;
   flex: none;

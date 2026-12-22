@@ -59,9 +59,17 @@ function saatKarsitligi() {
     }
   return (enCok + 0.05) / (enAz + 0.05);
 }
-function saatOkunuyor(ad) {
-  const k = saatKarsitligi();
-  sonuc(`${ad}: durum çubuğundaki saat okunuyor`, k >= 3, `karşıtlık ${k.toFixed(1)}`);
+/** Yeni açılmış öykünücüde sistemin çubuğu uygulamanın rengini birkaç saniye geç alabilir (Android 17, ilk açılış):
+ *  en çok 10 sn beklenir ve kaç saniye sürdüğü yazılır. */
+async function saatOkunuyor(ad) {
+  const bas = Date.now();
+  let k = saatKarsitligi();
+  while (k < 3 && Date.now() - bas < 10e3) {
+    await uyu(700);
+    k = saatKarsitligi();
+  }
+  const sn = (Date.now() - bas) / 1000;
+  sonuc(`${ad}: durum çubuğundaki saat okunuyor`, k >= 3, `karşıtlık ${k.toFixed(1)}${sn > 2.5 ? `, ${sn.toFixed(1)} sn sonra` : ""}`);
 }
 
 // ---------- ekrandaki öğeler (erişilebilirlik ağacı): sistemin pencereleri ve WebView içi ----------
@@ -179,7 +187,7 @@ if (basla) {
     await agacta(KUTU);
   }
   await uyu(600);
-  saatOkunuyor("A, onay ekranı");
+  await saatOkunuyor("A, onay ekranı");
   // Kutunun kendisi 1 piksellik gizli öğedir; dokunuş çizilen karenin içine gider. İkinci kutu ekranın altında kalabilir.
   let isaretli = 0;
   for (let i = 0; i < 2; i++) {
@@ -235,12 +243,17 @@ if (basla) {
     sonuc("A: ikinci açılış doğrudan Keşfet'e geldi", !!(await agacta(/^Trending now$/, 40)));
     await uyu(3000);
     kare("magaza-ikinci-acilis");
-    saatOkunuyor("A, ikinci açılış");
+    await saatOkunuyor("A, ikinci açılış");
+    // WebView 140'tan eskiyse sayfayı çubukların altından pencerenin payı çıkarır; zemin boyanınca o pay kaybolmamalı.
+    const yer = () => agac().find((k) => gorunen(k) && k.yazi === "Trending now")?.y1 ?? -1;
+    const ilkYer = yer();
     for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
       if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
       await uyu(3500);
       kare(`magaza-${mod === "yes" ? "karanlik" : "acik"}-mod`);
-      saatOkunuyor(`A, ${ad}`);
+      await saatOkunuyor(`A, ${ad}`);
+      const y = yer();
+      sonuc(`A, ${ad}: sayfa yerinden oynamadı`, ilkYer > 0 && Math.abs(y - ilkYer) <= 4, `${ilkYer} → ${y}`);
     }
   }
 }
@@ -528,8 +541,14 @@ try {
   sonuc("B: kamera görüntüsü açık", !!(await bekle(`document.querySelector(".canli video")?.videoWidth > 0`, 20)));
   await uyu(1500);
   kare("masa-kontrolu");
+  /** Sayfa sistem çubuklarının altında kalmıyor: ya pencerenin payı var (WebView 140'tan eski) ya sayfa payı kendisi bilir. */
+  const payVar = async (ad) => {
+    const p = await s.deger(`(() => { const e = document.createElement("div"); e.style.cssText = "position:fixed;top:0;height:env(safe-area-inset-top,0px)"; document.body.append(e); const pay = e.getBoundingClientRect().height; e.remove(); return { pay, sayfa: innerHeight, ekran: screen.height }; })()`);
+    sonuc(`B, ${ad}: sayfa saatin altında kalmıyor`, p.pay >= 20 || p.ekran - p.sayfa >= 40, `üst pay ${p.pay}, sayfa ${p.sayfa} / ekran ${p.ekran}`);
+  };
+  await payVar("masa kontrolü");
   // WebView 140'tan önce çubuğun arkasında uygulamanın boyadığı zemin vardır; sonra kamera görüntüsü (karşıtlık görüntüye bağlı).
-  if (parseInt(WEBVIEW, 10) < 140) saatOkunuyor("B, masa kontrolü");
+  if (parseInt(WEBVIEW, 10) < 140) await saatOkunuyor("B, masa kontrolü");
   else not(`masa kontrolünde saatin karşıtlığı ${saatKarsitligi().toFixed(1)} (arkası kamera görüntüsü)`);
   if (CANLI) {
     await basYazi("/^Call the teacher$/", "Call the teacher");
@@ -559,6 +578,7 @@ try {
     ac();
     await onde(new RegExp(`^${PAKET}/`), 8);
     await akiyor("uygulamadan çıkıp dönünce", 25);
+    await payVar("derse dönünce");
     kare("canli-donus");
     const once = await s.deger("window.__calinan");
     await basYazi("/^Close-up$/", "Yakından bak");
@@ -569,7 +589,8 @@ try {
   sonuc("B: ders bitince kamera ve mikrofon kapandı", !!(await bekle(`!window.__iz.some((t) => t.readyState === "live")`, 5)));
   await uyu(1000);
   kare("ozet");
-  saatOkunuyor("B, ders sonu");
+  await saatOkunuyor("B, ders sonu");
+  await payVar("ders sonu");
   not(`giden: ${JSON.stringify(await s.deger("window.__giden"))}, iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
 
   // ---------- satın alma eklentisi (sahte anahtar): hata döner, uygulama kapanmaz ----------

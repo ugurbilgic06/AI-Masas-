@@ -2,8 +2,8 @@
 // iPad'deki penceresi, Android tablet ve küçük telefon; sistemin kapladığı kenarlar tarayıcıya güvenli alan payı olarak
 // verilir. Duo kapalıyken kamera, saat ve pil sağdaki 84 pt'lik şerittedir ve uygulama o şeridin altına da çizilir
 // (iOS 27.1 SDK'sı): orada kalan düğmeye basılamaz.
-// Denetlenen: bütün ekranlarda, panellerde, bildirimde ve canlı derste düğme ve yazılar o kenarların dışında; sayfa yana
-// kaymıyor, sekme adları kesilmiyor. Boylar: developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
+// Denetlenen: bütün ekranlarda, panellerde, bildirimde ve canlı derste düğme ve yazılar o kenarların dışında; kaydırılan yazı
+// saatin altından geçmiyor; sayfa yana kaymıyor, sekme adları kesilmiyor. Boylar: developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/pencere.mjs [pencere adı]
 // Ekranlar: $ATOLYEM_DENEME/pencere (ya da CIKTI).
 import { createRequire } from "node:module";
@@ -26,6 +26,8 @@ const PENCERELER = [
   ["ipad-26", "tr", 375, 667, [28, 0, 0, 0]],
   ["ipad-mini", "en", 378, 1158, [32, 0, 76, 0]],
   ["ipad-air", "tr", 410, 1180, [32, 0, 76, 0]],
+  ["ipad-yatay", "tr", 410, 820, [32, 0, 140, 0]],
+  ["ipad-yatay", "en", 410, 820, [32, 0, 140, 0]],
   ["kucuk-telefon", "tr", 320, 568, [20, 0, 0, 0]],
   ["kucuk-telefon", "en", 320, 568, [20, 0, 0, 0]],
   ["tablet-dikey", "tr", 800, 1280, [24, 0, 16, 0]],
@@ -70,6 +72,23 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
   return [...new Set(kotu)];
 }
 
+/** Sayfa kaydırılınca saatin ve pilin durduğu üst paya sayfanın yazısı ya da görseli giriyor mu (sayfada çalışır). */
+async function saatinAltinda([en, [ust]]) {
+  if (!ust || !document.querySelector(".ekran:not(.giris)") || document.querySelector(".perde")) return "";
+  const y = scrollY;
+  const gorulen = new Set();
+  for (const k of [40, 90, 150, 260]) {
+    scrollTo(0, k);
+    await new Promise((c) => requestAnimationFrame(c));
+    for (let x = 12; x < en - 12; x += 24) {
+      const e = document.elementFromPoint(x, ust / 2);
+      if (e && !e.matches(".ekran, html, body, .kok")) gorulen.add((e.innerText || e.tagName).replace(/\s+/g, " ").trim().slice(0, 30));
+    }
+  }
+  scrollTo(0, y);
+  return [...gorulen].slice(0, 3).join(", ");
+}
+
 const tarayici = await chromium.launch({
   args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"],
 });
@@ -112,6 +131,8 @@ async function pencere([ad, dil, en, boy, paylar]) {
       await s.evaluate(() => document.fonts.ready);
       await s.screenshot({ path: `${CIKTI}/${ad}-${dil}-${ekran}.jpg`, type: "jpeg", quality: 82 });
       for (const k of await s.evaluate(ortulenler, [en, boy, paylar])) bulunan.push(`${ekran}: ${k}`);
+      const altta = await s.evaluate(saatinAltinda, [en, paylar]);
+      if (altta) bulunan.push(`${ekran}: kaydırınca saatin altından geçiyor: ${altta}`);
     };
     /** Uygulamanın gezinme işlevini çağırır: git("abonelik"), atolyeAc("kil")... */
     const cagir = async (islev, girdi, ekran) => {

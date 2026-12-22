@@ -23,13 +23,17 @@ class AtolyemViewController: CAPBridgeViewController {
     /// iPhone uygulaması iPad'de bir pencerede açılır; sistem kendi düğmelerini sayfanın üstüne çizer, yerlerini bildiren
     /// bir API yoktur (benzeticide ölçüldü):
     /// - iPadOS 26: güvenli pay 0, sol üstteki üç nokta ilk 28 pt'nin içinde. Üst pay 28 pt'ye tamamlanır.
-    /// - iPadOS 27: üst pay 32 (üç noktayı SceneDelegate oraya alır). Sağ altta iki yuvarlak düğme (büyüt, döndür) alttan
-    ///   68 pt yukarıya kadar çıkar; sekmeler üstlerinde kalsın diye alt pay 76 pt'ye tamamlanır.
+    /// - iPadOS 27: üst pay 32 (üç noktayı SceneDelegate oraya alır). Sağ altta iki yuvarlak düğme (büyüt, döndür) durur:
+    ///   iPad dikken yan yana, alttan 68 pt'ye kadar (pencere 410 x 1180); yatıkken üst üste, 133 pt'ye kadar (410 x 820).
+    ///   Sekmeler üstlerinde kalsın diye alt pay 76 ya da 140 pt'ye tamamlanır.
     private func pencereDugmeleriPayi() {
         guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
         var ek = UIEdgeInsets.zero
         ek.top = max(0, 28 - pencere.safeAreaInsets.top)
-        if #available(iOS 27.0, *) { ek.bottom = max(0, 76 - pencere.safeAreaInsets.bottom) }
+        if #available(iOS 27.0, *) {
+            let alt: CGFloat = pencere.bounds.height < pencere.bounds.width * 2.5 ? 140 : 76
+            ek.bottom = max(0, alt - pencere.safeAreaInsets.bottom)
+        }
         if additionalSafeAreaInsets != ek { additionalSafeAreaInsets = ek }
     }
 }
