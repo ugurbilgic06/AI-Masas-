@@ -391,6 +391,8 @@ try {
       else ws.connectToServer();
     });
     try {
+      await page.reload(); // yönlendirme sayfa açılırken yerleşir
+      await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
       await okumayaGir(page);
       const d = page.getByRole("button", { name: "Call Selene" });
       await d.waitFor({ timeout: 20000 });
