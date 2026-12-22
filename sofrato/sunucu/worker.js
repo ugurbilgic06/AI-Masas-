@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.16.3";
+const SURUM = "0.16.4";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -1541,7 +1541,7 @@ Kurallar:
 - Kullanıcının elindeki malzemeleri kullan. Listede olmayan ana malzeme ekleme; en çok 2 küçük eksik olabilir. Ancak "kaynak" "sohbet" ise kullanıcı bu yemeği canlı şefle konuşurken istedi: yemeği bilinen tarifiyle yaz, listedeki malzemeleri öne al ama eksik malzemeyi ekleyebilirsin. "temel" evet ise şunlar evde var: ${DOLAP_TEMEL}.
 - Tarif 2 kişilik olsun; miktarları 2 kişiye göre ver.
 - "profil" varsa uy: "kacin" listesindekileri ve onları içeren malzemeleri kullanma (süt: tereyağı, peynir, yoğurt, krema da sayılır; gluten: un, bulgur, makarna, ekmek de sayılır), gerekirse ikame koy; "diyet" vejetaryense et, tavuk, balık ve et suyu yok, vegansa hiçbir hayvansal ürün yok; "seviye" Çırak ise adımları daha ayrıntılı anlat.
-- malzemeler (en çok 16): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
+- malzemeler (en çok 16): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam, diş, demet, dal, avuç, dilim ya da paket (yoksa boş); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
 - adimlar: 3 ile 14 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et); hazırlığı ilk adımlara koy. "baslik" kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi °C). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk"); yoksa boş. "bekle_dk": ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika, yoksa 0.
 - sure_dk toplam süre, aktif_dk başında durulan süre (dakika). raf: tarifin kategorisi. seviye: Çırak, Kalfa ya da Usta.
 - guvenlik: en çok 3 kısa not (kızgın yağ, tavuk 74 °C iç sıcaklık, çiğ yumurta gibi); gerekmiyorsa boş liste.
@@ -1559,7 +1559,7 @@ function dolapMalzemeleri(x, dil = "tr") {
 /** Türkçe dışında modelden gelen tarif ve önerilerin dili (sabit alanlar şemadaki Türkçe değerlerle kalır). */
 function yanitDili(dil) {
   if (dil === "tr" || !DILLER[dil]) return "";
-  return `\n\nYANIT DİLİ: Kullanıcı ${DILLER[dil]} konuşuyor ve Türkçe bilmiyor. JSON'daki bütün yazıları (baslik, alt, malzeme adları ve notları, adım yazıları, güvenlik notları, ekipman, kullanilan, eksik, belirsiz, neden) ${DILLER[dil]} yaz. Şu alanlar şemadaki Türkçe değerlerle kalır: seviye (Çırak, Kalfa, Usta), raf, diyet ve alerjen değerleri, birim (su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, g, kg, ml, litre, adet, diş, demet, dilim, tutam; uygulama kullanıcının ölçüsüne çevirir). Un, şeker, pirinç, bulgur, mercimek, irmik gibi kuru malzemeyi su bardağıyla değil gramla ver (birim g); teaspoon için tatlı kaşığı, tablespoon için yemek kaşığı yaz. Türk ev yemeklerinin yanında kullanıcının mutfağında bilinen yemekleri de düşün.`;
+  return `\n\nYANIT DİLİ: Kullanıcı ${DILLER[dil]} konuşuyor ve Türkçe bilmiyor. JSON'daki bütün yazıları (baslik, alt, malzeme adları ve notları, adım yazıları, güvenlik notları, ekipman, kullanilan, eksik, belirsiz, neden) ${DILLER[dil]} yaz. Şu alanlar şemadaki Türkçe değerlerle kalır: seviye (Çırak, Kalfa, Usta), raf, diyet ve alerjen değerleri, birim (su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, g, kg, ml, litre, adet, diş, demet, dal, avuç, dilim, paket, tutam; uygulama kullanıcının ölçüsüne çevirir). Un, şeker, pirinç, bulgur, mercimek, irmik gibi kuru malzemeyi su bardağıyla değil gramla ver (birim g); teaspoon için tatlı kaşığı, tablespoon için yemek kaşığı yaz. Türk ev yemeklerinin yanında kullanıcının mutfağında bilinen yemekleri de düşün.`;
 }
 
 function dolapOneriTemizle(v) {
@@ -1735,7 +1735,7 @@ Kurallar:
 - Kaynaktaki tarife sadık kal: malzemeleri, miktarları, sıcaklıkları ve süreleri oradan al. Kaynak eksikse (miktar söylenmiyor, açıklama kısa) yemeğin bilinen, güvenilir bir ev tarifiyle tamamla ve tamamladığın yerleri "belirsiz" listesine kısaca yaz (en çok 5 madde, ör. "Miktarlar videoda söylenmiyor; 2 kişilik ölçü verdim.").
 - Tarifi kendi cümlelerinle yaz; kaynaktaki metni olduğu gibi kopyalama. Kişi adlarını, reklamları, indirim kodlarını, etiketleri (#) ve bağlantıları tarife koyma.
 - kisi: kaynaktaki porsiyon (1 ile 12 arası); yazmıyorsa 2 kişilik yaz ve miktarları buna göre ver.
-- malzemeler (en çok 20): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam ya da diş (yoksa boş); kup, oz, lb ve °F'yi gram, ml ve °C'ye çevir (teaspoon = tatlı kaşığı, tablespoon = yemek kaşığı); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
+- malzemeler (en çok 20): ad küçük harfle (ör. "kırmızı mercimek"); miktar sayı (yoksa 0); birim gram, ml, adet, su bardağı, yemek kaşığı, tatlı kaşığı, çay kaşığı, tutam, diş, demet, dal, avuç, dilim ya da paket (yoksa boş); kup, oz, lb ve °F'yi gram, ml ve °C'ye çevir (teaspoon = tatlı kaşığı, tablespoon = yemek kaşığı); not kısa hazırlık notu (ör. "ince doğranmış", yoksa boş); yan: tuz, baharat ve süsleme gibi kişi sayısıyla ölçeklenmeyen malzemede true.
 - adimlar: 3 ile 16 arası. Her adım mutfakta tek bir iş olsun (doğra, kavur, ekle, pişir, dinlendir, servis et); hazırlığı ilk adımlara koy. "baslik" kısa ad (en çok 40 karakter). "anlatim": ne yapılacağı, şef diliyle 1-3 kısa cümle; ölçüleri ve ısıyı yaz (kısık, orta, yüksek ateş; fırın derecesi °C). "kontrol": şefin kamerada neye bakacağı, tek cümle (ör. "Soğanlar pembeleşti mi?"). "hedef": adımın sonundaki kısa hedef (ör. "altın rengi kabuk"); yoksa boş. "bekle_dk": ocakta ya da fırında beklemek, dinlendirmek ya da soğutmak gerekiyorsa dakika, yoksa 0.
 - sure_dk toplam süre, aktif_dk başında durulan süre (dakika). raf: tarifin kategorisi. seviye: Çırak, Kalfa ya da Usta.
 - alerjen: tarifte bulunanlar (süt: tereyağı, peynir, yoğurt ve krema da sayılır; gluten: un, bulgur, makarna ve ekmek de sayılır). diyet: et, tavuk, balık ve et suyu yoksa "vejetaryen"; hiçbir hayvansal ürün yoksa "vejetaryen" ve "vegan".
