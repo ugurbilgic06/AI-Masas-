@@ -19,6 +19,9 @@ const bul = (s: Record<string, Ceviri>, bas: string) => {
   return (typeof v === "string" ? v : Object.values(v ?? {}).join(" ")).toLowerCase();
 };
 
+const yazilar = (x: unknown): string[] =>
+  typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(yazilar) : [];
+
 const CIKTIN = "Uygulamadan çıktığın için şefi beklemeye aldım";
 const BASLAR = "Süren şef bağlanınca işlemeye başlar";
 
@@ -83,14 +86,37 @@ it("Bengalce, Tamilce, Telugu ve Marathi hep siz diyor", () => {
   // Rıza ve gizlilik metinleri onaylandığı gibi durur.
   const ONAYLI = /açık rıza|yurt dışı|<b>kaydetmez<\/b>|birkaç saniyede bir kare/;
   const tarifler = import.meta.glob("../../web/diller/{bn,ta,te,mr}/tarifler.json", { eager: true, import: "default" });
-  const yazilar = (x: unknown): string[] =>
-    typeof x === "string" ? [x] : x && typeof x === "object" ? Object.values(x).flatMap(yazilar) : [];
   const kalan: string[] = [];
   for (const [dil, sozcukler] of Object.entries(SEN)) {
     const sen = new RegExp(`(^|[^\\p{L}\\p{M}])(${sozcukler})(?![\\p{L}\\p{M}])`, "u");
     const s = sozlukler.find((x) => x.dil === dil)!.s;
     for (const [k, v] of Object.entries(s)) if (!ONAYLI.test(k)) for (const x of yazilar(v)) if (sen.test(x)) kalan.push(`${dil}: ${x}`);
     for (const x of yazilar(tarifler[`../../web/diller/${dil}/tarifler.json`])) if (sen.test(x)) kalan.push(`${dil} tarif: ${x}`);
+  }
+  expect(kalan).toEqual([]);
+});
+
+it("Slav dillerinde tarifler uygulama gibi sen diyor, İbranice tarifler hep çoğul", () => {
+  // Hitabı farklı çevrilen bir tarif bu fiillerden en az birini kullanır. İbranicede tekil emir yalnız erkeğe seslenir.
+  const SIZ: Record<string, string> = {
+    ru: "добавьте|нарежьте|перемешайте|обжарьте|обжаривайте|выложите|подавайте|посыпьте|разогрейте|варите|накройте|оставьте|снимите|влейте|смешайте|покажите",
+    uk: "додайте|додавайте|наріжте|перемішайте|обсмажте|обсмажуйте|викладіть|подавайте|посипте|розігрійте|варіть|накрийте|залиште|зніміть|влийте|змішайте|покажіть|використовуйте",
+    cs: "přidejte|nakrájejte|promíchejte|nechte|pečte|podávejte|posypte|rozpalte|přikryjte|smíchejte|ukažte|vložte",
+    sk: "pridajte|nakrájajte|premiešajte|nechajte|pečte|podávajte|posypte|rozpáľte|prikryte|zmiešajte|ukážte|vložte|oprite",
+    bg: "добавете|нарежете|разбъркайте|запържете|оставете|варете|сервирайте|поръсете|загрейте|похлупете|покажете|сложете",
+    hr: "dodajte|narežite|promiješajte|ostavite|pecite|poslužite|pospite|zagrijte|poklopite|pokažite|stavite|ispecite",
+    sl: "dodajte|narežite|premešajte|pustite|pecite|postrezite|potresite|segrejte|pokrijte|pokažite|uporabite|popecite",
+    pl: "dodajcie|pokrójcie|wymieszajcie|smażcie|pieczcie|podawajcie|odstawcie",
+    he: "ערבב|הנמך|חמם|העבר|הנח|טגן|כסה|הראה|המתן|הסר",
+  };
+  const tarifler = import.meta.glob("../../web/diller/{ru,uk,cs,sk,bg,hr,sl,pl,he}/tarifler.json", { eager: true, import: "default" });
+  const kalan: string[] = [];
+  for (const [dil, fiiller] of Object.entries(SIZ)) {
+    const siz = new RegExp(`(?<!\\p{L})(?:${fiiller})(?!\\p{L})`, "iu");
+    for (const x of yazilar(tarifler[`../../web/diller/${dil}/tarifler.json`])) if (siz.test(x)) kalan.push(`${dil} tarif: ${x}`);
+    if (dil === "he") continue;
+    const s = sozlukler.find((q) => q.dil === dil)!.s;
+    for (const v of Object.values(s)) for (const x of yazilar(v)) if (siz.test(x)) kalan.push(`${dil}: ${x}`);
   }
   expect(kalan).toEqual([]);
 });
