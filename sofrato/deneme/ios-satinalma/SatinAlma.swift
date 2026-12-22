@@ -75,6 +75,14 @@ class SatinAlmaTemel: XCTestCase {
         try await olana(web, "window.__yazi('\(secici)').includes('\(parca)')", saniye: saniye)
     }
 
+    /// Yazıların hepsi görünene dek bekler. (`&&` ile birleştirilmez: Swift, async çağrıyı `&&` işaretinin sağında derlemez.)
+    @MainActor func hepsiYazana(_ web: WKWebView, _ secici: String, _ parcalar: [String], saniye: Int = 40) async throws -> Bool {
+        for parca in parcalar {
+            guard try await yazana(web, secici, parca, saniye: saniye) else { return false }
+        }
+        return true
+    }
+
     /// Düğme görünene dek bekler ve basar.
     @MainActor func bas(_ web: WKWebView, _ secici: String, _ yazi: String) async throws -> String {
         var son = "yok"
@@ -137,7 +145,7 @@ final class Alim: SatinAlmaTemel {
 
         // Abonelik açılınca ekran kapanır, Hesap'a dönülür; plan ve ek dakika orada görünür.
         try await al(magaza, web, "abonelik", urun: "sofrato_bassef_aylik", plan: "Head Chef", dugme: "Continue with Head Chef")
-        let plan = try await yazana(web, ".hesap .sure", "Head Chef subscription") && yazana(web, ".hesap .sure", "65 min") && yazana(web, ".hesap .sure", "Your extra minutes: 30 min")
+        let plan = try await hepsiYazana(web, ".hesap .sure", ["Head Chef subscription", "65 min", "Your extra minutes: 30 min"])
         await acildi(web, "abonelik", plan)
         try await cek("abone")
 
@@ -158,7 +166,7 @@ final class GeriYukle: SatinAlmaTemel {
         await islem.finish()
         yaz("önceki alım: \(islemler(magaza)), plan listesi duruyor: \(await js(web, "document.querySelectorAll('.teklif .plan').length"))")
         yaz("geri yükleme: düğme \(try await bas(web, ".teklif .bag", "Restore purchases"))")
-        let plan = try await yazana(web, ".hesap .sure", "Chef subscription", saniye: 60) && yazana(web, ".hesap .sure", "45 min")
+        let plan = try await hepsiYazana(web, ".hesap .sure", ["Chef subscription", "45 min"], saniye: 60)
         await acildi(web, "geri yükleme", plan)
     }
 }
