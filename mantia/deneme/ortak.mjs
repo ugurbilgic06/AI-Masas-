@@ -1,6 +1,6 @@
 // Yerel denemelerin ortak araçları: istekler, ayarlar, yerel veritabanı, sahte modelin günlüğü ve uygulama gibi davranan
 // canlı okuma istemcisi. Kullananlar: sunucu.mjs, yorumlar.mjs. Önce: mantia/deneme/baslat.sh.
-import { execFileSync } from "node:child_process";
+import { execFile, execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
 export const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
@@ -39,8 +39,12 @@ export async function ayarla(ayar) {
   const r = await fetch(`${SUNUCU}/yonetim/ayar?kod=${encodeURIComponent(KOD)}`, { method: "POST", body: new URLSearchParams(ayar), redirect: "manual" });
   if (r.status >= 400) throw new Error("ayar kaydedilemedi: " + r.status);
 }
+const D1_KOMUT = (sql) => ["npx", ["wrangler", "d1", "execute", "mantia-db", "--local", "--json", "--command", sql]];
 export const d1 = (sql) =>
-  JSON.parse(execFileSync("npx", ["wrangler", "d1", "execute", "mantia-db", "--local", "--json", "--command", sql], { cwd: `${D}/sunucu`, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))[0].results;
+  JSON.parse(execFileSync(...D1_KOMUT(sql), { cwd: `${D}/sunucu`, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))[0].results;
+/** Okumalar sürerken kullanılır: d1 birkaç saniye süreci durdurur, o sırada mikrofon sesi kesilir ve sunucu rehberin sözünü bitmiş sayar. */
+export const d1Bekle = (sql) =>
+  new Promise((coz, at) => execFile(...D1_KOMUT(sql), { cwd: `${D}/sunucu`, encoding: "utf8" }, (hata, cikti) => (hata ? at(hata) : coz(JSON.parse(cikti)[0].results))));
 export const modelGunlugu = async () => (await (await fetch(MODEL + "/gunluk")).text()).split("\n");
 
 // 100 ms'lik PCM16 16 kHz: yüksek ton (konuşma) ya da sessizlik.

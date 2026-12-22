@@ -6,7 +6,7 @@
 // hata, asama, devam, devral, cagri, sessiz, sure, yoklama, yavas. Boşsa hepsi.
 // Sahte model davranışını kişinin sorusundaki işaretlerden seçer ([derin], [dur], [uzun], [hata], [ucu] …; sahte-model.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
-import { D, MODEL, HARITA, KARE, ayarla, bekle, canli, d1, gonder, kok, kontrol, modelGunlugu, ozet } from "./ortak.mjs";
+import { D, MODEL, HARITA, KARE, ayarla, bekle, canli, d1, d1Bekle, gonder, kok, kontrol, modelGunlugu, ozet } from "./ortak.mjs";
 
 const secilen = (process.argv[2] || "").split(",").filter(Boolean);
 const calisir = (ad) => !secilen.length || secilen.includes(ad);
@@ -155,7 +155,7 @@ try {
     const yeni = await gunlukte(["notlu", "okuma=harita", "anlatilan=true", "Why do I always leave early?"], 25000);
     kontrol("harita: yenilenen bağlantı anlatılanları bilir, sırada bölüm yok", /arac=true anlatilan=true sirada=false/.test(yeni) && !c.durdu, yeni);
     await c.kapat();
-    const ot = d1(`SELECT kullanim, bulunan, yanit FROM oturum WHERE cihaz = 'yorum-harita-${kok}'`)[0];
+    const ot = (await d1Bekle(`SELECT kullanim, bulunan, yanit FROM oturum WHERE cihaz = 'yorum-harita-${kok}'`))[0];
     const ku = JSON.parse(ot?.kullanim || "{}");
     kontrol("harita: yorumun maliyeti oturum kaydında ayrı durur", ku.not_n === 1 && ku.not_maliyet === 0.02 && ku.maliyet_son > 0, JSON.stringify(ku).slice(0, 300));
   });
@@ -467,7 +467,7 @@ try {
 
   birlikte("sure", async () => {
     const cihaz = `yorum-sure-${kok}`;
-    d1(`INSERT INTO cihaz (id, ilk, son, kullanilan_sn) VALUES ('${cihaz}', ${Date.now()}, ${Date.now()}, 120)`);
+    await d1Bekle(`INSERT INTO cihaz (id, ilk, son, kullanilan_sn) VALUES ('${cihaz}', ${Date.now()}, ${Date.now()}, 120)`);
     const c = await ac("sure", { tur: "harita", niyet: "Am I in time?" });
     const h = await c.bekleHazir();
     const son = await c.bekleBir(() => c.bolumler().find((x) => x.tip === "son"), 40000);
@@ -490,7 +490,7 @@ try {
     const h = await c2.bekleHazir();
     await c1.bekleBir(() => false, 3000);
     kontrol("yeniden bağlanan telefon eski bağlantının yerine geçer", !!h && !c2.durdu && c1.durdu?.kod === "devralindi", JSON.stringify([!!h, c1.durdu, c2.durdu]));
-    const kayit = d1(`SELECT kapanis, sure_sn FROM oturum WHERE cihaz = 'yorum-devral-${kok}' ORDER BY basla`);
+    const kayit = await d1Bekle(`SELECT kapanis, sure_sn FROM oturum WHERE cihaz = 'yorum-devral-${kok}' ORDER BY basla`);
     kontrol("eski bağlantının süresi yazılır", kayit[0]?.kapanis === "devralindi" && kayit[0].sure_sn > 0, JSON.stringify(kayit));
     await bekle(1500);
     kontrol("yeni bağlantı açık kalır", !c2.durdu && c2.yanit > 0, JSON.stringify([c2.durdu, c2.yanit]));
@@ -526,7 +526,7 @@ try {
     const sure = Date.now() - son;
     kontrol("susan telefonun okuması kapanır", yeni.durdu?.kod === "kopuk" && sure > 12500 && sure < 17500, JSON.stringify([yeni.durdu, sure]));
     await bekle(800);
-    const kayit = d1(`SELECT kapanis, sure_sn FROM oturum WHERE cihaz = 'yorum-yoklayan-${kok}'`)[0];
+    const kayit = (await d1Bekle(`SELECT kapanis, sure_sn FROM oturum WHERE cihaz = 'yorum-yoklayan-${kok}'`))[0];
     kontrol("süre son iletiden 10 sn sonrasına kadar sayılır", kayit?.kapanis === "kopuk" && Math.abs(kayit.sure_sn - (son - bas) / 1000 - 10) < 1.6, JSON.stringify([kayit, (son - bas) / 1000]));
     kontrol("yoklamayan eski uygulamanın okuması açık kalır", !eski.durdu && !eski.kapandi, JSON.stringify(eski.durdu));
     await eski.kapat();
