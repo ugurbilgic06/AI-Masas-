@@ -1,23 +1,29 @@
 # Atölyem 2.0.3 Android: Google Play metinleri ve form yanıtları (22 Ara 2026)
 
-Play uygulaması 4973926046971213007 (com.vardan.atolyem, Vardan.Studios, ana dil tr-TR). Yükleme, incelemeye gönderim, satış ve yayın Mirac'ın kart onayıyla yapılır (MK-012). Uzunluklar `node atolyem/magaza/metin-denetle-2.0.mjs` ile denetlenir.
+Play uygulaması 4973926046971213007 (com.vardan.atolyem, Vardan.Studios, varsayılan dil en-US, 1.0.0'da tr-TR idi). Yükleme, incelemeye gönderim, satış ve yayın Mirac'ın kart onayıyla yapılır (MK-012). Uzunluklar `node atolyem/magaza/metin-denetle-2.0.mjs` ile denetlenir.
 
-## Durum (22 Ara 04.50 UTC)
+## Durum (22 Ara 08.10 UTC)
 
-- 1.0.0 (9) iç testte ve kapalı testte (Alpha) yayında, üretim sürümü yalnız Türkiye için 19 Ara 16.04 UTC'den beri incelemede. Yönetilen yayın açık: onay gelse de "Publish" denmeden yayına girmez.
-- 1.0.0 YAYINLANMAZ: yaş hedefi 13+, eski tasarım. Gemini API 18 yaş altını yasakladığı için 2.0'dan beri uygulama 18+.
+- Mirac 07.18 UTC'de onayladı ("Evet, gönder ve yayınla"): 1.0.0'ın yerine 2.0.3 incelemeye gider, onaylanınca 169 ülkede satışa açılır.
+- Yapıldı, Google'a daha gönderilmedi (Publishing overview'da 11 değişiklik, Google'ın ön denetimi sorun bulmadı): iç testte 2.0.3 (67); beş ürün etkin; hedef yaş 18+; Data safety; uygulama erişimi; mağaza sayfası iki dilde, varsayılan dil en-US, 15 görselde yapay zekâ etiketi; 169 ülke; üretim ve kapalı test (Alpha) sürümü 67 (2.0.3), sürüm notları iki dilde.
+- Kaldı: içerik derecesi formu (IARC koşullarını kabul için Mirac'ın yanıtı bekleniyor, 07.45 UTC kartı), 1.0.0'ı incelemeden çekmek, tek seferde göndermek.
+- 1.0.0 (9) 19 Ara 16.04 UTC'den beri yalnız Türkiye için incelemede. YAYINLANMAZ: yaş hedefi 13+, eski tasarım. Gemini API 18 yaş altını yasakladığı için 2.0'dan beri uygulama 18+. Yönetilen yayın açık: onay gelse de "Publish" denmeden yayına girmez.
 - İnceleme sürerken yeni değişiklik gönderilirse süre son gönderimden yeniden sayılır (Play Console Help 9859654; en çok 7 gün, bazen uzun). Bu yüzden 1.0.0 "Remove changes" ile çekilir, bütün 2.0 değişiklikleri tek seferde gönderilir.
-- Abonelik ürünü, faturalandırma izni olan bir paket yüklenmeden tanımlanamıyor (Subscriptions sayfası "Upload a new APK" diyor). İzin 2.0.3 paketinde var, 1.0.0'da yok.
-- Paket: `atolyem-derleme` dalındaki `atolyem-2.0.3-67-imzasiz.aab` (kaynak `5ac4ed37`, derleme 50993077907). Android 13, 15, 16 ve 17 öykünücüsünde gerçek dersle bütün denetimler geçti (22 Ara 07.04 UTC, çalıştırma 50994747663). Yerel kitaplık (.so) yok: 16 KB sayfa boyu şartı etkilemez. targetSdk 37.
+- Paket: `atolyem-derleme` dalındaki `atolyem-2.0.3-67-imzasiz.aab` (kaynak `5ac4ed37`, derleme 50993077907), yükleme anahtarıyla imzalı hâli Play'de. Android 13, 15, 16 ve 17 öykünücüsünde gerçek dersle bütün denetimler geçti (22 Ara 07.04 UTC, çalıştırma 50994747663; yeni sunucuyla 16 ve 17 yeniden, 50999679463). Yerel kitaplık (.so) yok: 16 KB sayfa boyu şartı etkilemez. targetSdk 37.
 
-## Sıra (onaydan sonra)
+## Kalan sıra
 
-1. AAB'yi yükleme anahtarıyla imzala, iç teste yükle (iç test incelemesizdir).
-2. Beş ürünü aç, fiyatları gir, etkinleştir; RevenueCat'te ürünlerin göründüğünü denetle.
-3. Formlar: hedef yaş, içerik derecesi, uygulama erişimi; Data safety taslağı kayıtlı (22 Ara 05.07 UTC), Preview adımında "Save".
-4. Mağaza sayfası: TR ve en-US metinleri ile 14 görsel taslak olarak kayıtlı (22 Ara 05.04 UTC). "Next" > "Label assets as created or edited using AI" > iki tanıtım görseli ve on iki ekran > "Label assets and submit". Sonra varsayılan dil en-US yapılır (Manage languages > Change default language): yoksa öteki ülkeler Türkçe sayfa görür.
-5. Üretim: 1.0.0'ı incelemeden çek, 2.0.3'ü koy, ülkeleri aç, kapalı testi de 2.0.3'e taşı, hepsini birlikte gönder.
-6. Onaylanınca "Publish"; sunucuda `magaza_android` 1, sitede Google Play düğmesi (ayrıntı /mnt/project-files/site-uygulama-karti/atolyem/OKU.md).
+1. İçerik derecesi (yalnız IARC koşulları onaylanınca): App content > Content ratings > yeni form, yanıtlar aşağıda.
+2. OpenRouter anahtarında 5 $'dan çok kaldığına bak: incelemeci ücretsiz kullanıcıdır.
+3. Publishing overview: 1.0.0'ı incelemeden çek, sonra bütün değişiklikleri birlikte gönder.
+4. Onaylanınca "Publish"; sunucuda `magaza_android` 1, sitede Google Play düğmesi (ayrıntı /mnt/project-files/site-uygulama-karti/atolyem/OKU.md).
+
+## Sonraki sürümler için notlar
+
+- Abonelik ürünü, faturalandırma izni olan bir paket yüklenmeden tanımlanamıyor.
+- Türkiye fiyatı vergisiz girilir (÷1,2): 291,66 = 349,99 TL; 2499,99 = 2.999,99; 416,66 = 499,99; 83,33 = 99,99; 208,33 = 249,99.
+- "Save" yalnız Publishing overview'a koyar; Google'a giden tek adım oradaki "Submit … changes for review".
+- Varsayılan dil değişince simge yeni varsayılan dilde yeniden seçilir.
 
 ## Google Play, Türkçe (tr-TR)
 
@@ -61,7 +67,7 @@ My Workshop 2.0: every craft in one workshop.
 
 ## Görseller
 
-Türkçe `gorseller-2.0/play-1..6.png`, İngilizce `gorseller-2.0-en/play-1..6.png` (1080×2160), tanıtım görseli `play-tanitim-1024x500.png` (iki dilde ayrı), simge `gorseller/play-simge-512.png` (değişmez). Play'in "yapay zekâ ile üretildi" sorusu: karelerdeki proje ve kamera fotoğrafları yapay zekâ ile üretildi, 1-6 numaralı kareler ve tanıtım görseli "AI-generated" işaretlenir.
+Türkçe `gorseller-2.0/play-1..6.png`, İngilizce `gorseller-2.0-en/play-1..6.png` (1080×2160), tanıtım görseli `play-tanitim-1024x500.png` (iki dilde ayrı), simge `gorseller/play-simge-512.png` (değişmez). Play'in yapay zekâ etiketi 15 görselin hepsinde var: karelerdeki proje ve kamera fotoğrafları ile simge yapay zekâ ile üretildi.
 
 ## Ürünler ve fiyatlar
 
@@ -73,22 +79,24 @@ Türkçe `gorseller-2.0/play-1..6.png`, İngilizce `gorseller-2.0-en/play-1..6.p
 | atolyem_ek_10 | Tek seferlik, tüketilebilir | 99,99 TL | 1,99 $ | 10 dakika, süresi dolmaz |
 | atolyem_ek_30 | Tek seferlik, tüketilebilir | 249,99 TL | 4,99 $ | 30 dakika, süresi dolmaz |
 
-Kimlikler RevenueCat'teki (proj239d25c8, Android app565a6918f1) `atolyem_hoca:aylik`, `atolyem_usta:aylik`, `atolyem_hoca:yillik` ile birebir aynı olmalı. Vergi kategorisi "Digital app sales".
+Kimlikler RevenueCat'teki (proj239d25c8, Android app565a6918f1) `atolyem_hoca:aylik`, `atolyem_usta:aylik`, `atolyem_hoca:yillik` ile birebir aynı olmalı. Vergi kategorisi "Digital app sales". Hepsi "Service" sınıfında (AB cayma hakkı kuralı için; ek dakika da canlı hizmettir). Tek seferlik ürünlerin satın alma seçeneği `satin-al`, "Backwards compatible" açık. Yıllık planın ödeme gecikmesi süresi 14 gün.
 
 ## Ülkeler
 
-169 yer açık. Kapalı: Çin, Hong Kong, Makao, Rusya, Belarus, Myanmar, Afganistan (Play'de yalnız "Rest of World" içinde), İran, Küba. Dayanak: ai.google.dev/gemini-api/docs/available-regions; gönderimden hemen önce liste yeniden okunur.
+169 yer açık. Kapalı: Çin, Hong Kong, Makao, Rusya, Belarus, Myanmar, Afganistan (Play'de yalnız "Rest of World" içinde), İran, Küba. Dayanak: aistudio.google.com/docs/available-regions (22 Ara 07.56 UTC'de okundu: açık 169 yerin hepsi listede).
 
 ## Uygulama içeriği formları
 
 - Target audience: yalnız 18 and over (bugün 13+ yazılı). "Restrict Minor Access" açık. Çocuklara çekici mi: hayır.
-- Content rating (IARC): "All other app types"; şiddet, cinsellik, küfür, kumar, korku, nefret, alkol ve tütün yok; kullanıcılar birbiriyle etkileşmez, konum paylaşılmaz, sınırsız web erişimi yok; DİJİTAL SATIN ALMA VAR (1.0.0'da yoktu). Üretken yapay zekâ sorulursa: evet, el işi konusuyla sınırlı sesli hoca; uygunsuz yanıt ders panelinden, özet ekranından ve Ayarlar'dan bildirilir.
+- Content rating (IARC), e-posta info@vardan.systems: "All other app types"; şiddet, cinsellik, küfür, kumar, korku, nefret, alkol ve tütün yok; kullanıcılar birbiriyle etkileşmez, konum paylaşılmaz, sınırsız web erişimi yok; DİJİTAL SATIN ALMA VAR (1.0.0'da yoktu). Üretken yapay zekâ sorulursa: evet, el işi konusuyla sınırlı sesli hoca; uygunsuz yanıt ders panelinden, özet ekranından ve Ayarlar'dan bildirilir.
 - Ads: yok. Advertising ID: kullanılmıyor (paketin manifestinde AD_ID izni yok). Health, Financial features, Government: yok (değişmez).
 - Privacy policy: https://atolyem.vardan.systems/gizlilik (değişmez).
 
-### Uygulama erişimi (EN)
+### Uygulama erişimi (EN, Play'e girilen metin, 499 karakter)
 
-> No sign-in, no codes. Everything works right after install: choose Türkçe or English on the first screen, check both consent boxes (the user confirms being 18 or older) and continue. Every install gets 10 free live minutes once; nothing else is behind the paywall except more live minutes. To start a lesson: Discover tab, "Start" on the first-lesson card, "Start lesson", allow camera and microphone, "Call the teacher". From a photo: the middle tab. Subscriptions and one-time extra minute packs: tap the minutes chip at the top right. Internet is required; works from any network.
+Ad: "No account needed, free allowance"
+
+> No sign-in and no codes. Choose Türkçe or English, tick both consent boxes (one confirms age 18+) and continue: every screen is open. Each install gets 10 free live minutes and 1 free photo reading, so every feature can be reviewed without paying; plans and packs only add more of the same. Live lesson: Discover > Start on the first-lesson card > Start lesson > allow camera and microphone > Call the teacher. Photo: middle tab. Plans and packs: minutes chip at the top right. Internet is required.
 
 ### Data safety
 
