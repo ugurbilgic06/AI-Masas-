@@ -1,11 +1,13 @@
 <script lang="ts">
   // Sofra kur: 2-4 yemek, servis günü ve saati, kişi sayısı; tek zaman çizelgesi, birleşik alışveriş listesi ve
   // "Şefle sofrayı yönet". Tasarım: GPT-6.3 Astra (tur 6), Claude denetimi.
+  import { onMount } from "svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifSatiri from "../tasarim/bilesenler/TarifSatiri.svelte";
   import { t } from "../dil/dil";
   import { tarihBicimi } from "../dil/bicim";
   import { geri, git, kaydirmaYeri } from "../cekirdek/uygulama.svelte";
+  import { okurkenAcik } from "../cekirdek/platform";
   import { saatDakika } from "../cekirdek/yardimci";
   import { REYON_SIRASI, reyonAdi } from "../icerik/alisveris";
   import { marketAc, seciliMarket } from "../cekirdek/market.svelte";
@@ -74,6 +76,9 @@
   const reyonlar = $derived(
     REYON_SIRASI.map((reyon) => ({ reyon, kalemler: liste.filter((kalem) => kalem.reyon === reyon) })).filter((grup) => grup.kalemler.length > 0),
   );
+
+  // Zaman çizelgesi yemekler ocaktayken de okunur.
+  onMount(okurkenAcik);
 
   // "Emin misin?" 4 saniye sonra kendiliğinden "Temizle"ye döner.
   $effect(() => {

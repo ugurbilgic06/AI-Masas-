@@ -948,7 +948,8 @@ export class Ders {
     // Uygulamaya dönülünce şef kendiliğinden kaldığı yerden sürer (elleri meşgul kullanıcı bir şeye dokunmasın);
     // arka plandayken süresi dolan zamanlayıcı varsa onu kontrol eder.
     if (this.hal === "bekliyor" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
-    else if (this.disarida) this.baglan(this.basladi || this.kaldigiYer);
+    // Çıkılmışken kopan ya da açılamayan bağlantı beklenmez, yenisi kurulur.
+    else if (this.disarida || (this.hal === "baglaniyor" && this.ws?.readyState === 0)) this.baglan(this.basladi || this.kaldigiYer);
     this.sesBekcisi();
   }
 
