@@ -101,8 +101,8 @@ for (const p of katalog) {
     eksik.push(p.id + " " + JSON.stringify(o));
 }
 bak(`${katalog.length} tarif sayfası tam`, !eksik.length, eksik.slice(0, 3).join(" ; "));
-const yok = await s.goto(`${ALAN}/p/dikis-olmayan-proje`);
-bak("olmayan proje 404 veriyor", yok.status() === 404);
+const kapali = oku("web/atolyeler/dikis.json").projeler[0].id; // atölyesi henüz açılmadı
+for (const id of ["olmayan-proje", kapali]) bak(`${id}: 404`, (await s.goto(`${ALAN}/p/${id}`)).status() === 404);
 await c.close();
 {
   const { s, bozuk, kapat } = await ac("/p/" + katalog.find((p) => p.atolye.id === "nakis").id, PC, "tarif-bilgisayar");

@@ -95,19 +95,19 @@ try {
   const pe = await al("/api/projeler?dil=en-US");
   not("İngilizce katalog da yalnız ilk dokuz", pe.durum === 200 && pe.j.projeler.map((p) => p.id).join() === ILK, pe.j && String(pe.j.projeler.length));
 
-  // 2b) 1.2 uygulaması k=2 ile hepsini alır; site ve site haritası ayar açılana kadar yeni projeyi göstermez
+  // 2b) 1.2 uygulaması k=2 ile hepsini alır; site ve site haritası ayardan bağımsız hepsini gösterir (0.13.10: mağazadaki
+  // uygulama 2.0'dan beri hepsini açıyor)
   const yeniProje = katalog.find((p) => +p.katalog > 1);
   const pk = await al("/api/projeler?k=2");
   not("k=2 bütün katalog", pk.durum === 200 && JSON.stringify(pk.j.projeler) === JSON.stringify(katalog), pk.j && String(pk.j.projeler.length));
   const pke = await al("/api/projeler?k=2&dil=en-GB");
   not("k=2 İngilizce bütün katalog", pke.durum === 200 && pke.j.projeler.map((p) => p.id).join() === katalog.map((p) => p.id).join());
   const metin = async (yol) => { const r = await fetch(S + yol); return { durum: r.status, t: await r.text() }; };
-  let sp = await metin(`/p/${yeniProje.id}`), sh = await metin("/sitemap.xml"), si = await metin("/indir");
-  not("site yeni projeyi göstermez", sp.durum === 404 && !sh.t.includes(`/p/${yeniProje.id}`) && sh.t.includes("/p/tig-ilk-adim") && !si.t.includes(`/p/${yeniProje.id}`) && si.t.includes("/p/tig-ilk-adim"), `${sp.durum}`);
+  const sp = await metin(`/p/${yeniProje.id}`), sh = await metin("/sitemap.xml"), si = await metin("/indir");
+  not("site yeni projeyi de gösterir", sp.durum === 200 && ["tig-ilk-adim", yeniProje.id].every((id) => sh.t.includes(`/p/${id}<`) && si.t.includes(`/p/${id}"`)), `${sp.durum}`);
   await ayar({ katalog_acik: "2" });
   const p4 = await al("/api/projeler");
-  sp = await metin(`/p/${yeniProje.id}`); sh = await metin("/sitemap.xml"); si = await metin("/indir");
-  not("katalog_acik 2: herkese açık", p4.j && p4.j.projeler.length === katalog.length && sp.durum === 200 && sh.t.includes(`/p/${yeniProje.id}`) && si.t.includes(`/p/${yeniProje.id}`), `${p4.j && p4.j.projeler.length} ${sp.durum}`);
+  not("katalog_acik 2: eski uygulamaya da açık", p4.j && p4.j.projeler.length === katalog.length, String(p4.j && p4.j.projeler.length));
   await ayar({ katalog_acik: "1" });
   const p5 = await al("/api/projeler");
   not("katalog_acik 1'e dönünce yine kapalı", p5.j && p5.j.projeler.map((p) => p.id).join() === ILK);
