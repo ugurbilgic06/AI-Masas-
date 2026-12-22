@@ -3653,6 +3653,85 @@ async function ozTest(env, istek) {
   return sonuc;
 }
 
+// ---------- Mikrofon kapısı: arkada televizyon ya da konuşma varken şef susmasın ----------
+// Gemini Live sözün bittiğine kendi karar verir ve birini konuşurken duydukça susar (OpenRouter'da eşik ayarı yok). Arkadaki
+// konuşma hiç bitmeyince selam vermiyor, istenen yanıtı yarıda bırakıyor, soruyu yanıtlamıyor; davlumbaz ve kızartma sesi bunu
+// yapmıyor (22 Ara 2026, deneme/gurultu.mjs). Kapı yalnız arka plan sesliyken iki yerde araya girer:
+// 1. Şeften söz beklenirken (uygulama istedi ya da araç sonucu verildi) ses başlayana dek mikrofon bekletilir. Söz gelmezse
+//    biriken ses topluca iletilir: kullanıcının dediği kaybolmaz.
+// 2. Kullanıcının arka plandan belirgin yüksek sözü bitince, şef başlayana dek modele sessizlik gider.
+const SESSIZ_PARCA = btoa("\0".repeat(3200)); // 100 ms, 16 kHz
+/** 16 bit PCM parçasının düzeyi (rms, 0-1); dört örnekten biri yeter. */
+function pcmDuzeyi(b64) {
+  const b = atob(b64);
+  let t = 0, n = 0;
+  for (let i = 0; i + 1 < b.length; i += 8, n++) {
+    const v = ((b.charCodeAt(i) | (b.charCodeAt(i + 1) << 8)) << 16) >> 16;
+    t += v * v;
+  }
+  return n ? Math.sqrt(t / n) / 32768 : 0;
+}
+/** tutMs: şeften söz beklerken en uzun bekletme (0 kapalı). kat: kullanıcının sesi arka planın ortancasının kaç katı (0 kapalı). */
+function mikrofonKapisi(tutMs, kat) {
+  const zemin = []; // arka planın düzeyleri: son 10 sn, kullanıcının belirgin sözü sayılmaz
+  let sesli = true; // arka plan sesli mi; ilk saniyede bilinmez, sesli sayılır
+  let esik = Infinity;
+  let bekleT = 0, birikim = [];
+  let yuksek = [], sozBas = 0, sozSon = 0, susT = 0;
+  const sifirla = () => {
+    yuksek = [];
+    bekleT = sozBas = sozSon = susT = 0;
+  };
+  return {
+    /** Şeften söz bekleniyor. */
+    iste(t) {
+      sifirla();
+      if (tutMs > 0) bekleT = t;
+    },
+    /** Şefin sesi başladı: bekletilen ses atılır (uygulama da şef konuşurken mikrofonu göndermez). */
+    basladi() {
+      sifirla();
+      birikim = [];
+    },
+    /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
+    parca(ses, t) {
+      const d = pcmDuzeyi(ses);
+      const y = d > esik;
+      if (y) {
+        yuksek = [...yuksek.filter((x) => t - x < 1200), t];
+        if (yuksek.length >= 4) (sozSon = t), (sozBas ||= t);
+      }
+      // 10 saniyeyi aşan yüksek ses söz değil, yükselen arka plandır.
+      if (!y || (sozBas && t - sozBas > 10000)) {
+        zemin.push(d);
+        if (zemin.length > 100) zemin.shift();
+        if (zemin.length >= 10) {
+          const orta = [...zemin].sort((a, b) => a - b)[zemin.length >> 1];
+          sesli = orta >= 0.008;
+          esik = kat > 0 ? Math.max(0.02, orta * kat) : Infinity;
+        }
+      }
+      if (bekleT) {
+        if (sesli && t - bekleT < tutMs) {
+          birikim.push(ses);
+          return [];
+        }
+        const hepsi = [...birikim, ses];
+        birikim = [];
+        bekleT = 0;
+        return hepsi;
+      }
+      if (sozSon && t - sozSon >= 800) {
+        if (sesli) susT = t;
+        sozBas = sozSon = 0;
+        yuksek = [];
+      }
+      if (susT && (yuksek.length > 1 || t - susT > 3000)) susT = 0; // kullanıcı sürdürüyor ya da yanıt gelmedi
+      return [susT ? SESSIZ_PARCA : ses];
+    },
+  };
+}
+
 // ---------- Uzun pişirme denemesi (yalnız yönetim kanalından) ----------
 // Gerçek oturum yolundan (Oturum DO, arka plan yenilemesi dahil) geçen tarayıcısız bir istemci. Kareler kare_ms'de bir,
 // mikrofon sesi 100 ms'lik parçalarla gerçek zamanlı akar; aralık_sn'de bir önceden seslendirilmiş bir soru sorulur.
