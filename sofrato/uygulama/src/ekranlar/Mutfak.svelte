@@ -460,6 +460,7 @@
 
   .marka {
     flex-shrink: 0;
+    direction: ltr; /* yaprak sağdan sola yazıda da son harfin üstünde dursun */
     padding-bottom: 4px;
     color: var(--murekkep);
     font-family: var(--baslik);

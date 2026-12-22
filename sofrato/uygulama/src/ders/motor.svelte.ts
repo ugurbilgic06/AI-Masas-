@@ -72,6 +72,9 @@ export type DersBaglami = {
 const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
+/** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
+const YOKLA_MS = 8000;
+const KOPUK_MS = 20_000;
 /** Şef zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */
 const BEKLET_EN_GEC_MS = 15_000;
 /** Zamanlayıcı beklemesinde sesle uyandırmak için gereken net konuşma (mutfak gürültüsü yüzünden uzun). */
@@ -158,6 +161,10 @@ export class Ders {
   private ws: WebSocket | null = null;
   private hazir = false;
   private deneme = 0;
+  private sonGelen = 0;
+  private yoklamaT = 0;
+  /** Sunucu yoklamayı yanıtlıyor (0.16.1 ve sonrası). */
+  private yanitliyor = false;
   private kareMs = 2000;
   // Hareket algılama (sunucu ayarı): eşik 0 ise her kare gider (1.0 davranışı).
   private kareEsik = 0;
@@ -194,6 +201,8 @@ export class Ders {
   private uyandiran: string | null = null;
   /** Bir sonraki bağlantıda şefe "kaç dakika sonra dönüldü" söylenir; şef hazır olunca silinir. */
   private dondu: number | null = null;
+  /** Ara verilmedi, telefonun interneti kısa süre koptu: şef dönünce bunu söyler. */
+  private koptu = false;
   /** Uygulamanın arka plana geçtiği an (arka plan molası). */
   private araT = 0;
   private izYazZ = 0;
@@ -343,6 +352,7 @@ export class Ders {
       const ozet = izOzeti(this.ilerleme.iz);
       if (ozet) q.set("ozet", ozet);
       if (this.dondu != null) q.set("dondu", String(this.dondu));
+      if (this.koptu) q.set("koptu", "1");
     }
     if (this.b.hafizaAcik()) {
       const h = this.b.hafiza();
@@ -357,6 +367,8 @@ export class Ders {
     if (zaman) q.set("zaman", zaman);
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
+    this.sonGelen = this.yoklamaT = Date.now();
+    this.yanitliyor = false;
     ws.onmessage = (e) => {
       if (this.ws === ws) this.mesaj(e.data);
     };
@@ -383,6 +395,7 @@ export class Ders {
   }
 
   private mesaj(veri: unknown) {
+    this.sonGelen = Date.now();
     if (typeof veri !== "string") return;
     let x: Olay;
     try {
@@ -393,6 +406,9 @@ export class Ders {
     switch (x.type) {
       case "response.output_audio.delta":
         if (!this.susturuldu && x.delta) this.ses?.cal(x.delta);
+        break;
+      case "sofrato.nabiz":
+        this.yanitliyor = true;
         break;
       case "sofrato.hazir":
         this.hazir = true;
@@ -409,6 +425,7 @@ export class Ders {
         this.hal = "canli";
         this.alt = "dinliyor";
         this.dondu = null;
+        this.koptu = false;
         this.mola = null;
         this.kareDongusu();
         // Bağlantı kurulurken uygulamadan çıkıldıysa şef hemen beklemeye geçer (süre işlemesin).
@@ -724,9 +741,20 @@ export class Ders {
 
   private saniye() {
     this.zamanKontrol();
+    const an = Date.now();
+    if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && an - this.sonGelen > KOPUK_MS) {
+      this.sustu(Math.round((an - this.sonGelen) / 60000));
+      this.kapatKanal(false);
+      this.kopukluk();
+      return;
+    }
     if (this.hal !== "canli") return;
-    this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
-    const sessiz = Date.now() - this.sonKonusma;
+    if (an - this.yoklamaT >= YOKLA_MS) {
+      this.yoklamaT = an;
+      this.gonder({ type: "ping" });
+    }
+    this.kalan = Math.max(0, this.kalanBaz - (an - this.kalanT) / 1000);
+    const sessiz = an - this.sonKonusma;
     const sefSusuyor = this.alt !== "konusuyor";
     if (sefSusuyor && sessiz > SESSIZ_UYARI_MS && !this.sessizUyarildi) {
       this.sessizUyarildi = true;
@@ -761,13 +789,21 @@ export class Ders {
       window.setTimeout(() => !this.bitirildi && this.baglan(true), 300);
       return;
     }
-    if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum") {
+    if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum" || kod === "kopuk") {
       this.ws = null;
+      if (kod === "kopuk") this.sustu(0);
       this.kopukluk();
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
     this.bitir(x.neden ? t(x.neden) : t("Pişirme bitti."), kod);
+  }
+
+  /** Bağlantı kapanmadan sustu (dk dakika): yeniden bağlanan şef ilk sözü kendisi söyler. */
+  private sustu(dk: number) {
+    if (this.dondu != null) return;
+    this.dondu = dk;
+    this.koptu = dk < 1;
   }
 
   private kopukluk() {
@@ -780,7 +816,8 @@ export class Ders {
     }
     this.deneme++;
     this.hal = "baglaniyor";
-    window.setTimeout(() => !this.bitirildi && this.baglan(true), 1200 * this.deneme);
+    // İlk bağlantı hiç hazır olmadıysa şef yine baştan karşılar.
+    window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1200 * this.deneme);
   }
 
   mikrofonDegistir() {

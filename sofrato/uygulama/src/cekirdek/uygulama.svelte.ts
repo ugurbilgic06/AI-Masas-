@@ -387,8 +387,12 @@ export async function baslat() {
     if (p) git("tarif", p);
     else if (ek.ekran === "dolap" || ek.ekran === "plan") git(ek.ekran, null);
   });
+  let gizliydi = document.hidden;
   document.addEventListener("visibilitychange", () => {
-    ders.etkin?.gorunurluk(document.hidden);
+    // iOS çıkışı bazen ancak dönüşte, sayfa yeniden görünürken haber verir: yine de çıkılmıştır.
+    if (document.hidden || !gizliydi) ders.etkin?.gorunurluk(true);
+    gizliydi = document.hidden;
+    if (!gizliydi) ders.etkin?.gorunurluk(false);
     // Gece açık kalıp ertesi gün dönülen uygulama da o günün açılışı sayılır (günde en çok bir kez).
     if (!document.hidden) void acilisBildir();
   });

@@ -31,11 +31,11 @@ final class SofratoBridgeViewController: CAPBridgeViewController {
 
     /// On iPad an iPhone app opens in a window. The system draws two round buttons (enlarge, rotate) over its bottom right
     /// corner; they are not part of the safe area and no API reports them (measured on iPadOS 27.3: up to 68 pt from the
-    /// bottom). The bottom inset is filled up to 72 pt so the menu and the bottom buttons stay above them. The three dots at
+    /// bottom). The bottom inset is filled up to 76 pt so the menu and the bottom buttons stay above them. The three dots at
     /// the top left are handled in SceneDelegate.
     private func pencereDugmeleriPayi() {
         guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
-        let ek = max(0, 72 - pencere.safeAreaInsets.bottom)
+        let ek = max(0, 76 - pencere.safeAreaInsets.bottom)
         if additionalSafeAreaInsets.bottom != ek { additionalSafeAreaInsets.bottom = ek }
     }
 }

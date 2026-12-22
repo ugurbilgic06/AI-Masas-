@@ -130,7 +130,7 @@
     height: 100%;
   }
   /* Sayfa kayınca içeriği saatin ve pencere düğmelerinin altından geçmesin (iPhone Duo açıkken, iPad penceresinde).
-     Öteki telefonlarda sayfa zaten durum çubuğunun altından başlar, pay sıfırdır. */
+     Öteki telefonlarda durum çubuğunun arkası zaten aynı renktedir. */
   .saat-alani {
     position: fixed;
     inset-block-start: 0;
