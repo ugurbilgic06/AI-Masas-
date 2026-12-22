@@ -8,6 +8,9 @@ Mağazadaki paket 4b0728a (1.0.0, yapı 7). Buradaki işler dalda durur, bir son
 
 ## Görüldü, yapılmadı
 
+- Gürültülü mutfak: uygulamanın gürültü tabanı (`taban`, motor.svelte.ts ve sohbet.svelte.ts) yalnız "sessizken" öğreniyor; 0,03'ten yüksek sürekli seste (davlumbaz, televizyon) her an konuşma sanıyor. Sonuçlar: saniyede bir kare (sunucu 0.16.6 fazlasını atıyor), sessizlikte beklemeye geçiş hiç başlamıyor, dakikalar boşa işliyor. Ölçüt sunucudaki `mikrofonKapisi`nden alınabilir (arka plandan sıçrayarak başlayan söz).
+- Arkada televizyon varken bir ipucu: "Arkada konuşma duyuyorum; mikrofonu kapatıp Tencereme bak düğmesini kullanabilirsin." Şef televizyonun sustuğu anlarda ona da yanıt veriyor (yemeğe dönerek); talimatla azalmadı, sunucudan çözülemez.
+
 - 320×568 ekranda aramanın ilk sonucu klavyenin 17-57 px altında kalıyor (kaydırınca görünüyor); "Tarifini çıkar" düğmesi yazarken klavyenin arkasında.
 - Eski motorlarda `dialog::backdrop` karartması yok; iPhone SE'de adım başlığı boşluğu; pişirme defteri sayaçları SE'de Almanca, Yunanca ve Flemenkçede iki sıra; Malaycada hazırlık kartı ipucu düğmenin altında.
 - "2'si harca, 2'si üstüne" gibi notlar porsiyonla ölçeklenmiyor; alışveriş listesi unun gramlarını birleştirmiyor.

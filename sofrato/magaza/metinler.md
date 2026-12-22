@@ -157,7 +157,7 @@ EN:
 
 ## Gönderimden önce (sırayla)
 
-Mirac 22 Aralık 2026 12.35'te satışı onayladı ("onay veriyorum satışa açılsın"). 2 ve 3 yapıldı (sunucu 0.16.4 12.37, metinler 12.38).
+Mirac 22 Aralık 2026 12.35'te satışı onayladı ("onay veriyorum satışa açılsın"). Hepsi yapıldı: App Store 14.55'te, Google Play 15.11'de incelemede. Yalnız 5. adım yapılmadı: Mirac 17.24'te kartta sınırın 50 $ kalmasını seçti.
 
 1. Mirac RevenueCat'e App Store .p8 anahtarını ve Play hizmet hesabı JSON'unu yükler; denetim validate-app-credentials ile.
 2. Yasal sayfaların satış metni (yenileme, iptal, ek dakika, RevenueCat) Mirac'ın onayıyla yayınlanır.
