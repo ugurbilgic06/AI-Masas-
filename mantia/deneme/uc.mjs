@@ -1,6 +1,6 @@
 // Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, arka plana geçiş ve kaldığın yerden devam, ücretsiz süre
-// bitişi, Android geri tuşu. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
-// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,arka,kota,geri]
+// bitişi, Android geri tuşu, iPhone'da satın alma. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
+// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,arka,kota,geri,satis]
 // Yerel sunucuda deneme boyunca ağ başına günlük sınır kaldırılır, ücretsiz süre 10 dk olur; sonunda varsayılana döner.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -339,6 +339,57 @@ try {
     } catch (e) {
       not("geri tuşu akışı", false, e.message.split("\n")[0]);
       await ekran(page, "9-hata");
+    }
+    await ctx.close();
+  }
+
+  // 6) iPhone'da satın alma: köprü taklidi, iPhone'un web görünümü gibi veriyi yapısal kopyayla alır (sarılı nesne geçmez).
+  if (calis("satis")) {
+    const { ctx, page } = await sayfa(t, true, () => {
+      const paket = (id, tur, fiyat, donem) => ({ identifier: id, packageType: tur, product: { identifier: id, priceString: fiyat, subscriptionPeriod: donem } });
+      const liste = [paket("mantia_plus_aylik", "MONTHLY", "$6.99", "P1M"), paket("mantia_plus_yillik", "ANNUAL", "$44.99", "P1Y"), paket("mantia_pro_aylik", "MONTHLY", "$14.99", "P1M"), paket("mantia_pro_yillik", "ANNUAL", "$89.99", "P1Y")];
+      window.__alinan = [];
+      // Capacitor iOS: postMessage hatası yalnız konsola yazılır, söz hiç sonuçlanmaz.
+      const yerel = (f) => (veri) => new Promise((ok, hata) => { try { f(structuredClone(veri), ok, hata); } catch (e) { console.error(e); } });
+      window.Capacitor = {
+        getPlatform: () => "ios",
+        Plugins: {
+          Purchases: {
+            configure: yerel((_, ok) => ok()),
+            getOfferings: yerel((_, ok) => ok({ current: { availablePackages: liste }, all: { dakika: { availablePackages: [paket("mantia_dk_15", "CUSTOM", "$3.99"), paket("mantia_dk_45", "CUSTOM", "$9.99")] } } })),
+            purchasePackage: yerel((v, _, hata) => { window.__alinan.push(v.aPackage.product.identifier); hata({ userCancelled: true }); }),
+            restorePurchases: yerel((_, ok) => ok({})),
+            getCustomerInfo: yerel((_, ok) => ok({})),
+          },
+        },
+      };
+    });
+    const al = async () => {
+      await page.locator(".satin-al").click();
+      await page.waitForFunction(() => document.querySelector(".satin-al")?.getAttribute("aria-busy") === "false", null, { timeout: 5000 });
+      return page.evaluate(() => window.__alinan.at(-1) ?? "");
+    };
+    try {
+      await ayar({ satis_acik: "1", rc_ios: "appl_yerel_sahte" });
+      await page.reload();
+      await page.waitForFunction(() => !!window.__mantia);
+      await page.evaluate(() => window.__mantia.git("abonelik"));
+      await page.locator(".satin-al").waitFor({ timeout: 10000 });
+      const plus = await al();
+      await page.locator(".donem label", { hasText: "Yearly" }).click();
+      await page.locator(".planlar label", { hasText: "Mantia Pro" }).click();
+      const pro = await al();
+      not("iPhone satın alma: seçilen plan mağazaya ulaşır", plus === "mantia_plus_aylik" && pro === "mantia_pro_yillik", `${plus}, ${pro}`);
+      await page.evaluate(() => { window.__mantia.ui.panel = "dakika"; });
+      const panel = page.getByRole("dialog");
+      await panel.locator(".satin-al").click();
+      await page.waitForFunction(() => window.__alinan.at(-1) === "mantia_dk_15", null, { timeout: 5000 });
+      not("iPhone satın alma: dakika paketi mağazaya ulaşır", true);
+    } catch (e) {
+      not("iPhone satın alma akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "10-hata");
+    } finally {
+      await ayar({ satis_acik: "0" });
     }
     await ctx.close();
   }

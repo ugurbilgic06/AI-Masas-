@@ -166,7 +166,7 @@ function notYaz(x, sistem, res) {
   if (typeof icerik === "string") try { g = JSON.parse(icerik); } catch {}
   const soru = String(g.soru || "");
   const dil = (sistem.match(/ in ([A-Z][^.,(]*?)(?: \(|\.| saying)/) || [])[1] || "?";
-  log("not", ad, "model=" + x.model, "efor=" + x.reasoning?.effort, "dil=" + dil, "gorsel=" + (gorsel ? Math.round(gorsel.length * 0.75 / 1024) + "KB" : "yok"), "soru=" + JSON.stringify(soru), "kisa=" + !!g.kisa, "soylenen=" + String(g.soylenen || "").length + "kr", "onceki_el=" + !!g.onceki_el, "sahne=" + (g.sahne || []).length, "acilis=" + !!g.acilis, "hitap=" + ((sistem.match(/Address the person as "([^"]+)"/) || [])[1] || "-"), "el=" + JSON.stringify(g.el || ""), "notlar=" + String(g.notlar || "").length + "kr",
+  log("not", ad, "model=" + x.model, "efor=" + x.reasoning?.effort, "dil=" + dil, "gorsel=" + (gorsel ? Math.round(gorsel.length * 0.75 / 1024) + "KB" : "yok"), "soru=" + JSON.stringify(soru), "kisa=" + !!g.kisa, "soylenen=" + String(g.soylenen || "").length + "kr", "onceki_el=" + !!g.onceki_el, "sahne=" + (g.sahne || []).length, "hal=" + (g.hal || []).length, "acilis=" + !!g.acilis, "asama=" + (/write only the FIRST line/.test(sistem) ? "ilk" : /Don't write FIRST again/.test(sistem) ? "devam" : "tek"), "ilk=" + String(g.ilk || "").length + "kr", "hitap=" + ((sistem.match(/Address the person as "([^"]+)"/) || [])[1] || "-"), "el=" + JSON.stringify(g.el || ""), "notlar=" + String(g.notlar || "").length + "kr",
     ...(g.fincan != null ? ["fincan=" + JSON.stringify(g.fincan), "onceki_fincan=" + !!g.onceki_fincan] : []), ...(g.kartlar != null ? ["kartlar=" + JSON.stringify(g.kartlar), "yeni=" + JSON.stringify(g.yeni || ""), "kapali=" + /other cards are still face down/.test(sistem)] : []), ...(g.altigram != null ? ["altigram=" + JSON.stringify(g.altigram)] : []));
   if (/\[hep-hata\]/.test(soru) || (/\[hata\]/.test(soru) && !denenen.has(soru))) {
     denenen.add(soru);
@@ -181,6 +181,9 @@ function notYaz(x, sistem, res) {
       satirlar = ["CLEAR: no", "FIX: A little more light, please, and closer."];
     } else satirlar = gercek ? BAKIS_SAG : BAKIS;
   } else satirlar = (gercek && !g.soylenen && OKUMALAR[ad]) || NOTLAR(ad, soru, g, sistem);
+  // İki istekte yazılan yorum: önce yalnız ilk söz, sonra kalanı.
+  if (/write only the FIRST line/.test(sistem)) satirlar = satirlar.filter((s) => /^FIRST/.test(s));
+  else if (/Don't write FIRST again/.test(sistem)) satirlar = /\[ikinci-bos\]/.test(soru) && x.reasoning?.effort !== "minimal" ? [] : satirlar.filter((s) => !/^FIRST/.test(s));
   res.writeHead(200, { "Content-Type": "text/event-stream" });
   const yaz = (o) => res.write(`data: ${JSON.stringify(o)}\n\n`);
   // Satırlar parçalara bölünür (satır sonu parçanın ortasına da düşer); arada bekletme yorumu gelir.
@@ -195,7 +198,7 @@ function notYaz(x, sistem, res) {
     }
     yaz({ id: "gen-n", choices: [{ delta: {}, finish_reason: "stop" }], usage: { prompt_tokens: 2300, completion_tokens: 850, cost: /^bakis/.test(ad) ? 0.003 : 0.01 } });
     res.end("data: [DONE]\n\n");
-  }, /\[yavas\]/.test(soru) ? 6000 : /^bakis/.test(ad) && bakisMs ? bakisMs : 250);
+  }, /\[yavas\]/.test(soru) ? 6000 : /\[gec\]/.test(soru) && g.ilk ? 11000 : /^bakis/.test(ad) && bakisMs ? bakisMs : 250);
 }
 
 const wss = new WebSocketServer({ noServer: true });

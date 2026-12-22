@@ -16,7 +16,8 @@
     vazgec,
   }: { baslik: string; aciklama?: string; teklif?: "abonelik" | "dakika"; vazgec?: () => void } = $props();
 
-  let paketler = $state<magaza.Paket[]>([]);
+  // Paketler mağazadan geldiği gibi durur (raw): Svelte'in sardığı nesne iPhone'da mağazaya geçmiyor (magaza.ts, satinAl).
+  let paketler = $state.raw<magaza.Paket[]>([]);
   let secili = $state<string | null>(null);
   let yukleniyor = $state(true);
   let mesgul = $state(false);

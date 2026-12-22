@@ -68,9 +68,13 @@ export async function paketler(planlar?: Planlar, teklif: "abonelik" | "dakika" 
   }
 }
 
+/**
+ * Paket telefona düz bir kopya olarak gider. iPhone'da Capacitor veriyi web görünümünün postMessage'ına verir; o, ekranın
+ * durumundan gelen sarılı (Proxy) nesneyi reddeder, hata yalnız konsola düşer ve alım hiç başlamadan düğme beklemede kalır.
+ */
 export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
   try {
-    await rc()!.purchasePackage({ aPackage: p });
+    await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string };

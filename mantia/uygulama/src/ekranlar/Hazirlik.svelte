@@ -82,7 +82,7 @@
           <h2 class="h3">{t("Spread")}</h2>
           <div class="segment genis" role="radiogroup" aria-label={t("Spread")}>
             <button role="radio" aria-checked={acilim === "tek"} class={{ sec: acilim === "tek" }} onclick={() => (acilim = "tek")}>{t("One card")}</button>
-            <button role="radio" aria-checked={acilim === "uclu"} class={{ sec: acilim === "uclu" }} onclick={() => (acilim = "uclu")}>{t("Past · Present · Future")}</button>
+            <button role="radio" aria-checked={acilim === "uclu"} class={{ sec: acilim === "uclu" }} onclick={() => (acilim = "uclu")}>{t("Past · Present · Future").replaceAll(" · ", "\u00a0· ")}</button>
           </div>
           <div class="segment genis" role="radiogroup" aria-label={t("Cards")}>
             <button role="radio" aria-checked={!benimIcin} class={{ sec: !benimIcin }} onclick={() => (benimIcin = false)}>{t("I have a deck")}</button>

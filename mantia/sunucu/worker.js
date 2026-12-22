@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.0";
+const SURUM = "0.6.1";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -47,6 +47,7 @@ const VARSAYILAN = {
   not_acik: 1,
   not_model: "google/gemini-helium", // yorumu yazan model
   not_efor: "minimal", // düşünme düzeyi (minimal: ilk söz ~2 sn)
+  not_devam_efor: "low", // rehber ilk sözü söylerken kalan bölümler ayrı istekte, bu düzeyde düşünülerek yazılır ("-": hepsi tek istekte, not_efor ile)
   not_el_model: "google/gemini-helium", // el falında önce net fotoğrafa bakan model (yalnız ne görüldüğü; flash çizgi uçlarını kaçırıyor)
   not_el_efor: "low",
   not_bekle_sn: 12, // ilk söz bu kadar saniyede gelmezse rehber notsuz okur (el falında iki katı: önce fotoğrafa bakılır)
@@ -950,6 +951,30 @@ const SAHNELER = [
   "a colleague's credit for their idea", "directions given to a tourist", "the notes app at two in the morning", "a haircut decided in the salon chair", "a plant that refuses to die", "the friend's new partner", "an old photo album",
   "someone else's crying child on a plane", "the menu read to the last page", "a queue somebody jumps", "the group photo they take instead of being in it", "a password only they know", "leftovers labelled with a date",
 ];
+/** Herkesin başından geçen anlar: insan bunlarda kendini ele verir. Elde, kartta, fincanda ve altıgramda her okumaya birkaçı
+ *  gider; yoksa model hep aynı eşyaya (telefon, çaydanlık, soğuyan kahve) dönüyor ve okumalar birbirine benziyor. */
+const HALLER = [
+  "how they leave a party", "how they pack a bag", "how they order when everybody else has chosen", "how they stand in a queue", "how they show a stranger the way", "which seat they take and what they say about it",
+  "how they answer 'how are you'", "how they split a bill", "how they take a compliment", "how they wrap a present", "how they look for something they've lost", "what they do with the instructions", "how they say no", "how they say sorry",
+  "how they tell a story", "how they lose at a board game", "how they win an argument", "how they pick a film for others", "how they share a dessert", "how they behave in a lift", "how they say goodbye on the phone", "what they write on a birthday card",
+  "how they get into cold water", "how they find their way in a strange town", "how they tidy up before somebody comes round", "how they walk through a museum", "where they stand in a group photo", "how they carry the shopping home", "how they put furniture together",
+  "how they start a book and how they end one", "how they help somebody move house", "how they hold an umbrella for two", "what they do when the wrong dish arrives", "how they choose fruit at the market", "how they get ready when it's late", "how they sit in the passenger seat",
+  "how they take a surprise", "how they ask for a favour", "how they lend something", "how they cook for guests", "how they sit through a long meeting", "whether the best bite comes first or last", "how they dance when others are watching", "how they keep a secret",
+  "how they make a list", "how they buy shoes", "how they run for a bus", "how they send something back in a shop", "how they talk to themselves", "how they get through a silence", "how they turn up: early or late, and with what in their hands", "how they hang a picture",
+  "how they spend the last day of a holiday", "how they correct somebody", "how they sing along", "how they plan a weekend", "how they choose a present", "how they sleep in a strange bed", "how they listen to advice", "how they raise a glass", "how they treat the last biscuit on the plate",
+  "how they paint a wall", "how they wait for somebody who's late", "how they walk next to somebody slower", "how they read a menu", "how they win a small prize", "how they hand something over at work",
+];
+/** Haritanın ve sayıların bölümlerinde konu bellidir (sevgi, iş ve para): genel anların yanına o konudan anlar da gider,
+ *  yoksa "nasıl seviyorsun" bölümü ayakkabı almaya dönüyor. */
+const SEVGI_HALLERI = [
+  "how they show somebody that they like them", "how they say goodbye after a first evening", "how they make up after a quarrel", "how they answer 'what are you thinking about'", "what they notice first about somebody new", "how they say 'I missed you'",
+  "how they share a blanket", "how they listen when somebody they love is upset", "how they flirt without calling it that", "how they let somebody look after them", "how they tell somebody that something bothered them", "what they do in the first five minutes together",
+  "how they introduce somebody they like to their friends", "how they fall asleep during a film together", "how they pay a compliment", "how they behave when they're a little jealous",
+];
+const IS_HALLERI = [
+  "how they begin a piece of work", "how they finish one", "how they name a price", "how they explain something for the third time", "how they take praise for their work", "how they buy something for themselves", "how they check a receipt", "how they save up for something",
+  "how they take over when somebody does it too slowly", "how they answer 'have you got a minute'", "how they ask for more", "how they hand over a task", "how they read the small print", "how they get through a dull hour", "how they behave on the first day somewhere", "how they put off a dull form",
+];
 const karistir = (liste, n) => {
   const d = liste.slice();
   for (let i = d.length - 1; i > 0; i--) {
@@ -967,7 +992,7 @@ const DIL_NOTU = {
  *  sahne: girdide gündelik durum önerisi var (el, kart, fincan ve altıgramda yok: sahne görülenden çıkar). */
 const USLUP = (dil, ornek, ton, ek = "", sahne = true) => `How it sounds:
 - Like an old friend who sees through people, likes them a lot and has a sense of humour. Every part holds something to be pleased about and something that makes them laugh because it's true. Never scold, pity, warn or diagnose.
-- Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ...").${sahne ? ' "sahne" in the input lists one or two everyday situations to start from: use them only where they fit without pushing, and invent the rest.' : ""} Never the same kind of scene twice.
+- Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they do again and again ("you ..."), never as a comparison ("it's like when ...") and never as an event they'd know didn't happen ("last week you ...").${sahne ? ' "sahne" in the input lists one or two everyday situations to start from: use them only where they fit without pushing, and invent the rest.' : ""} Never the same kind of scene twice.
 - The tone, from texts for other people (never reuse or translate them):
 ${(ton[dil] || ton.en || ton).map((x) => `  «${x}»`).join("\n")}
 - Join two features in every claim (${ornek}). Never write a sentence the person next door could also nod at.
@@ -1951,23 +1976,22 @@ export class Merkez extends DurableObject {
 // İlk sözün açılışı: her okuma aynı kalıpla ("bir yanın… öbür yanın…") başlamasın.
 const ACILISLAR = [
   "with the scene first, and only then the two things it comes from",
-  "with something people only find out about them at the third dinner",
-  "with a habit their best friend teases them about",
+  "with something people find out about them only after a while",
+  "with a habit that others tease them about",
   "with the one thing that doesn't fit the rest",
   "with what they do when nobody is waiting for them",
   "with something they would never admit, told with a grin",
   "with a tiny decision they make differently from everyone else",
 ];
-const NOT_ACILIS = ` "acilis" in the input says how FIRST opens.`;
-const NOT_GIRDI_KISA = `"soru": "<what they want to know; may be empty>", "soylenen": "<what the guide already said; may be empty>", "kisa": true or false`;
-const NOT_GIRDI = `${NOT_GIRDI_KISA}, "acilis": "...", "sahne": ["..."]`;
-const NOT_KAPANIS = `ASK: a playful question the guide asks after the second beat: it picks up something just told and asks for the story behind it ("So who got the last coffee?"), never a yes or no question, at most 16 words
-ASK: another one for after the last beat, about something told there
+const NOT_GIRDI_KISA = `"soru": "<what they want to know; may be empty>", "soylenen": "<what the guide already said; may be empty>", "kisa": true or false, "hal": ["<everyday moments in which people give themselves away>"]`;
+const NOT_GIRDI = `${NOT_GIRDI_KISA}, "acilis": "<how FIRST opens>"`;
+const NOT_KAPANIS = `ASK: a playful question the guide asks after the second beat: it takes the habit just told and asks for their own story about it ("So who was the last one to talk you into that?"). Anybody can answer it from their own life, even if your scene never happened: never ask about a detail you made up. Not a yes or no question, at most 16 words
+ASK: another one for after the last beat, made the same way
 EXTRA: one more sharp observation for later, one sentence
 EXTRA: another
 EXTRA: another
 SUM: two plain sentences for their journal, to them: what this reading caught them doing, with its things and places, not what it means; no advice, no promise
-LAST: one dry sentence of at most 14 words, said to them ("you ..."), true of this person only, that they would send to a friend; no advice, no promise, no motto`;
+LAST: one dry sentence of at most 14 words, said to them ("you ..."), that a friend of theirs would answer with "that's so you". It makes sense to somebody who hasn't heard the reading; no advice, no promise, no motto`;
 const NOT_SATIRLAR = (parca, ek, say = 'four BEAT lines that build one story from FIRST; only two when "kisa" is true') => `FIRST: 40 to 55 words, the first thing the guide says: ${parca}
 ${ek}
 (${say})
@@ -1976,12 +2000,22 @@ ${NOT_KAPANIS}`;
 const NOT_SORU_YAZ = (ilk = true) => `If "soru" isn't empty, ${ilk ? "FIRST already answers it and " : ""}every beat stays with it. If they ask about something that hurts, begin with what is good about the way they do it: a habit that costs them something also gives them something, and both belong in the same beat. If "soylenen" isn't empty, don't repeat any of it, its scenes included; go on from there.`;
 const NOT_SORU = NOT_SORU_YAZ();
 
+/** Kişiyi tanımayan rehber "geçen hafta şunu yaptın" derse kişi "yapmadım" der ve büyü bozulur: olay değil alışkanlık anlatılır. */
+const ALISKANLIK = `You have never met them. All you know is what the input says; the rest is how they are. So tell what they do every time and not what happened once ("you're the one who ...", "somebody asks ... and you ...", "before anybody ... you have already ..."). Nothing they could answer with "that never happened" or "I haven't got one": no "last week", no dates, no messages, purchases, trips, relatives, jobs or belongings they haven't told you about. What makes it exact is how they do it: the order of things, the gesture, the words they say. And catch them at something they don't mind being caught at: they grin because it's true, and there's something in it that others like them for.`;
+
+const NOT_SON_BAKIS = `Before you write a BEAT down, hear it once: a thing you can see, a gesture, words somebody says. Sentences short enough for one breath. No sentence that explains the scene, sums it up or tells them what they fear or avoid. If a line would fit any other person with this question, write a stranger one that is just as true.`;
+
+/** Bütün okumalarda kişinin sahnesi nasıl anlatılır: alışkanlık, her okumada görülen eşyalar yok, açıklama yok. */
+const NOT_SAHNE = `- The phone, the notes app, the kettle, a drink going cold and the kitchen at midnight are in everybody's reading: leave them out.
+- ${ALISKANLIK}
+- And stop. Never explain a scene or say what it means, shows, proves or comes from ("that's why", "in fact", "what it's really about", "you keep putting off the one step"): they'll get it by themselves, and they'll laugh.`;
+
 /** Elde, kartta, fincanda ve altıgramda bölümün kuruluşu: önce resim, tek cümle gelenek, en az yarısı bu kişinin sahnesi, açıklama yok. */
-const NOT_KURULUS = (ne, resim, gelenek, ornek, gunluk) => `How a ${ne} is told, in this order:
+const NOT_KURULUS = (ne, resim, gelenek, ornek) => `How a ${ne} is told, in this order:
 - ${resim}
 - At most one short sentence on ${gelenek}, told like gossip and not like a dictionary ("${ornek}").
-- Then, for at least half of the words, this person: one scene with a place, a thing and a moment in it, the one this ${ne} gives away here and with this question. Something from the picture turns up in it in everyday clothes (${gunluk}). Tell it as plain facts in short sentences, exact enough to be checked (how many, which day of the week, what the thing is called), and let the last one turn it.
-- And stop. Never explain a scene or say what it means, shows, proves or comes from ("that's why", "in fact", "what it's really about", "you keep putting off the one step"): they'll get it by themselves, and they'll laugh.`;
+- Then, for at least half of the words, this person: one small scene that shows how they go about things, the one this ${ne} gives away here and with this question. What the picture does, they do: the same movement in the same order, in an ordinary place and in everyday clothes, so that they think "how do you know that". The moment comes from "hal", each at most once in a reading, or is a better one of that kind. The things on the picture stay on the picture. Short, plain sentences, and the last one turns it.
+${NOT_SAHNE}`;
 
 /** El falının ilk adımı: fotoğrafta ne var. Yorum yok; metin İngilizce, yalnız FIX kişinin dilinde. */
 const NOT_EL_BAK = (dil) => `You look at hands for Mantia, an app with palm readings. The person has just taken a photo of their open palm. Report exactly what is in the photo. Someone else writes the reading from your notes and never sees the photo, so a line reported wrongly means a wrong reading.
@@ -2016,7 +2050,6 @@ ${NOT_KURULUS(
   `One or two short sentences that send their eyes to it on their own palm, with the detail that makes it this hand's and nobody else's ("look at the line under your fingers, the one that climbs and then thinks better of it").`,
   "what palm readers have always made of it",
   "they call that a slow yes",
-  "the thumb that stands off is the one holding the lift for strangers, the long line the message that takes three screens",
 )}
 
 What palmistry makes of it (use what fits this hand, in your own words; the scene of a beat always follows from the meaning of its own feature):
@@ -2032,17 +2065,19 @@ What palmistry makes of it (use what fits this hand, in your own words; the scen
 
 ${USLUP(dil, '"this heart line with that thumb"', { en: [
   "Your thumb stands off as if it's hailing a taxi, and right under it the life line hugs the corner. So you're the one who books a trip for six people in a single evening, and then asks for the window seat, if nobody minds. Everybody minds. Nobody says so, because you also brought the sandwiches.",
-  "Look at the line under your fingers, the one that climbs and then thinks better of it. Palm readers have always called that a slow yes. You've had the same three people in your phone under 'favourites' for eleven years, and the fourth has been on trial since spring.",
+  "Look at the line under your fingers, the one that climbs and then thinks better of it. Palm readers have always called that a slow yes. Somebody new gets a chair at your table on the first evening and your nickname in the second year. After that they can ring at three in the morning, and you'll ask whether they've eaten.",
 ], Turkish: [
   "Başparmağın taksi çevirir gibi açık duruyor, hemen altında hayat çizgisi köşeye yapışmış gidiyor. Altı kişilik tatili bir akşamda ayarlayan sensin, biletler alınınca cam kenarını isteyen de sen. Herkes fark ediyor. Kimse bir şey demiyor, çünkü sandviçleri de sen getiriyorsun.",
-  "Parmaklarının altındaki çizgiye bak, önce tırmanıyor, sonra vazgeçmiş gibi dönüyor. El falına bakanlar buna ağırdan alınmış evet der. Telefonunda on bir yıldır aynı üç kişi sık kullanılanlarda duruyor, dördüncüsü bahardan beri deneme süresinde.",
+  "Parmaklarının altındaki çizgiye bak, önce tırmanıyor, sonra vazgeçmiş gibi dönüyor. El falına bakanlar buna ağırdan alınmış evet der. Yeni tanıştığın biri ilk akşam sofrana oturuyor, lakabını ikinci yılda öğreniyor. Ondan sonra gecenin üçünde arasa 'aç mısın' diye soruyorsun.",
 ] }, "", false)}
 - The hand tells one story: from the second beat on, a feature meets one that came before, and the two don't agree (the thumb has already said yes, the head line still wants to ask the family). Four beats, four different places: not everything happens at a table. Leave out whatever the notes call unclear. Don't say whether it's the left or the right hand.
 - Call each line by its usual palmistry name in ${dil}, the same name every time${dil === "Turkish" ? " (kalp çizgisi, akıl çizgisi, hayat çizgisi, kader çizgisi)" : ""}.
 
 ${NOT_SORU}
 
-${SINIR} The life line never shows how long someone lives. Nothing about skin, nails, scars, jewellery, age, gender, ethnicity or occupation. No measurements of the hand in what is said.`;
+${SINIR} The life line never shows how long someone lives. Nothing about skin, nails, scars, jewellery, age, gender, ethnicity or occupation. No measurements of the hand in what is said.
+
+${NOT_SON_BAKIS}`;
 
 const NOT_HARITA = (dil) => `You prepare birth chart readings for Mantia, an app where a live voice guide talks with people about their chart. The guide says your words out loud, so write for the ear, in ${dil}.
 
@@ -2050,12 +2085,17 @@ Input: {"notlar": "<their chart, today's sky and the year ahead, calculated by t
 Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
 ${NOT_SATIRLAR(
   "what is odd at the heart of this chart, so exact that they put the phone down and listen",
-  'BEAT: title in 1 to 4 words | the points it rests on, in English, copied from the notes (for example "Moon, Pluto") | 60 to 85 words to say',
+  'BEAT: title in 1 to 4 words, a tease and not the name of the moment | the points it rests on, in English, copied from the notes (for example "Moon, Pluto") | 60 to 85 words to say',
 )}
 
 With a question, every beat answers it from the chart: love rests on Venus, Mars, the Moon and house 7; work and money on the Midheaven, Saturn, the Sun and houses 2, 6 and 10; the year ahead on the slow transits, eclipses and houses in the notes: the three or four strongest seasons, one per beat, in order, with their months. Without a question: who they are when nobody is looking, how they love, what they do with work and money, what the coming months are good for.
 
 Before you write (keep it to yourself): find what carries this chart: a cluster, the tightest aspects, the contrast between Sun, Moon and Ascendant, what is missing. Decide what makes this person unlike others with the same Sun sign and let every beat add to it.
+
+How a beat is told, in this order:
+- One short sentence that says which two points of the chart meet here and what they do to each other, in plain words and with a wink.
+- Then the person: one small scene that shows how they go about things, the one only these two points together produce. The moment comes from "hal" where one of them goes with the topic of the beat, each at most once in a reading, or is a better one of that kind. The topic comes first: a beat on love shows them with somebody they like, one on work and money shows them at it. Short, plain sentences, and the last one turns it.
+${NOT_SAHNE}
 
 ${NOT_SORU}
 
@@ -2065,11 +2105,13 @@ ${USLUP(dil, '"that Moon with this Saturn"', { en: [
 ], Turkish: [
   "'Bana fark etmez, sen seç' diyorsun, on dakika sonra bütün masa senin aklındaki yerde oturuyor. Terazi yükselenin ile arkasında bekleyen Oğlak Mars'ı, dünyanın en kibar buldozeri. İnsanlar bunu eve dönerken fark ediyor, akşam da çok güzel geçmiş oluyor.",
   "Mart'ta çabuk sorulan sorulara cevap vermeyi bırakıyorsun. Satürn Güneş'ine yaslanınca 'beş dakikanı alacağım' diyen iş arkadaşın güler yüzlü, kısacık bir hayır duyuyor. Sen de eve bir durak fazla yürüyorsun, sırf hoşuna gittiği için.",
-] }, NOT_ACILIS)}
-- Say where a thing comes from in a few plain words when it adds colour ("with the Moon in Aquarius and Pluto pulling at it"), once per beat at most. Never read out degrees, orbs or a list of placements, and never name an aspect (opposition, square, trine, conjunction): say what the two do to each other ("Jupiter and Saturn pull at the two ends of the same table").
+] }, "", false)}
+- Say where a thing comes from in a few plain words when it adds colour ("with the Moon in Aquarius and Pluto pulling at it"), once per beat at most. Never read out degrees, orbs or a list of placements, and never name an aspect (opposition, square, trine, conjunction): say in everyday words what the two do to each other.
 - ${AY_ISIGI} Name the month.
 
-${SINIR} If the birth time is unknown, don't use the Ascendant, Midheaven or houses. If the Moon sign is uncertain, don't rely on it.`;
+${SINIR} If the birth time is unknown, don't use the Ascendant, Midheaven or houses. If the Moon sign is uncertain, don't rely on it.
+
+${NOT_SON_BAKIS}`;
 
 const NOT_SAYI = (dil) => `You prepare numerology readings (Pythagorean) for Mantia, an app where a live voice guide talks with people about their numbers. The guide says your words out loud, so write for the ear, in ${dil}.
 
@@ -2077,10 +2119,15 @@ Input: {"notlar": "<their numbers and personal year, month and day, calculated b
 Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
 ${NOT_SATIRLAR(
   "what happens when their numbers live in the same person, so exact that they put the phone down and listen",
-  'BEAT: title in 1 to 4 words | the numbers it rests on, in English, copied from the notes (for example "Life Path 7, Soul Urge 3") | 60 to 85 words to say',
+  'BEAT: title in 1 to 4 words, a tease and not the name of the moment | the numbers it rests on, in English, copied from the notes (for example "Life Path 7, Soul Urge 3") | 60 to 85 words to say',
 )}
 
 Use only the numbers in the notes; never recalculate or invent one. Life Path is the road, Birthday the gift they were handed, Expression what they do with their talents, Soul Urge what they want when nobody asks, Personality the first impression; the personal year and month are the season they are in. What the tradition makes of them: 1 starts things and hates waiting; 2 reads the room and remembers who sat where; 3 talks, plays, leaves things half done with charm; 4 builds, keeps lists, distrusts shortcuts; 5 needs a way out of every plan; 6 looks after everyone and keeps count; 7 checks the source and disappears for a day; 8 wants results and pays its own way; 9 gives things away and finds it hard to finish; 11, 22 and 33 turn 2, 4 and 6 up a notch. Most of the reading lives in how two of their numbers get along.
+
+How a beat is told, in this order:
+- One short sentence that says which numbers meet here, what they stand for, and how they get along, with a wink.
+- Then the person: one small scene that shows how they go about things, the one only these numbers together produce. The moment comes from "hal" where one of them goes with the topic of the beat, each at most once in a reading, or is a better one of that kind. Short, plain sentences, and the last one turns it.
+${NOT_SAHNE}
 
 ${NOT_SORU} Without a question: the road they are on, what they want when nobody asks, how people meet them first, what this personal year is good for.
 
@@ -2090,12 +2137,14 @@ ${USLUP(dil, '"a 7 road with a 3 heart"', { en: [
 ], Turkish: [
   "Yaşam yolun, yürüdüğün yolun sayısı, 4; kimse sormadığında ne istediğini söyleyen sayın ise 5. Tatilin tablosunu renk renk hazırlayan sensin, sonra manzarası daha güzel diye trenden bir istasyon önce inen de sen. Arkadaşların artık programı sormuyor, neredesin diye soruyor.",
   "İnsanların sende ilk gördüğü sayı 1, o yüzden mikrofonu eline tutuşturuyorlar. Gece yarısı da senden mesaj alıyorlar, çünkü ayın 2'sinde doğmuşsun: bütün akşam ağzını açmayan kişiyi bir tek sen fark ettin.",
-] }, NOT_ACILIS)}
+] }, "", false)}
 - A bare number means nothing to them ("you walk with a 1"). The first time one comes up, say which number it is and what it stands for ("your life path, the road you're on, is a 1"; "you were born on a 5"); after that "that 1" will do. At most two numbers per beat, and never do arithmetic out loud. ${AY_ISIGI}
 
-${SINIR}`;
+${SINIR}
 
-const NOT_KARAR = `A question about a decision is answered with how they go about it: what they've already done (a name thought up, a price asked, a friend sounded out "just in general"), what they tell themselves, what they keep checking. Never with what to do.`;
+${NOT_SON_BAKIS}`;
+
+const NOT_KARAR = `A question about a decision is answered with how they go about it: what the way they ask already gives away (how long they've waited, what they mention first, what they leave out), what they tell themselves, what they do with their hands meanwhile, how they know when they know. Never with what to do, and never with steps you can't know they've taken. That they hesitate, put it off, wait for the right moment, are afraid, rehearse the talk in the shower, ask everybody what they would do or want somebody's approval is what everybody gets told: leave it out.`;
 
 /** Tarot. Uygulamanın çektiği açılım bir kerede yazılır (kartlar kapalı durur, anlatıldıkça açılır). Kişi kendi destesini
  *  açıyorsa her kart çevrildikçe yazılır (n.yeni); n.kapali: masada hâlâ kapalı duran kart. n.kisa: sorulan konu. */
@@ -2128,9 +2177,8 @@ ${NOT_KURULUS(
   "Two short sentences of picture: what goes on on the card, the way the classic Rider-Waite-Smith deck has it, with one or two things that really are in it (the small dog at the Fool's heels, the snail in the garden of the Nine of Pentacles). They may not have that picture in front of them, so let them see it. Never add a detail the card doesn't have.",
   "what card readers have always made of it",
   "readers call it moving on without slamming anything",
-  "the lamp is the torch on a phone, the second cup a coffee going cold",
 )}
-- ALL is no summary: it's one ordinary day of theirs, with the question in their pocket, in which the pictures of all the cards turn up one after the other in everyday clothes (something falls off a shelf at breakfast, somebody pours a second glass, a lamp is still on at midnight). No meanings, and nothing the other beats have told.
+- ALL is no summary: it's what only shows when the cards lie side by side. Who looks at whom, what goes on from one picture to the next, what every one of them has or what all of them lack: say it in one or two sentences, true to the pictures, so that they look again. Then the one habit of theirs that runs through it, with a moment no other beat has told.
 
 - Past is what they bring along, a habit older than the question. Present is what they are doing right now, whether they've noticed or not. Future is where it leans if they go on the way they are: a habit getting louder or a choice that is theirs, never an event. Guidance is the one thing worth looking at.
 - Reversed is the same scene from the back: held in, late, turned inwards or overdone, and usually funnier. Never worse.
@@ -2141,15 +2189,17 @@ ${NOT_KURULUS(
 ${NOT_SORU_YAZ(!n.yeni)} Without a question: what they carry around at the moment and how they go about it.
 
 ${USLUP(dil, '"this card right after that one"', { en: [
-  "Eight cups stand in a row at night, and somebody in a red cloak is walking away from them. The cups are stacked so neatly that you can tell it took a while to leave. Card readers call it moving on without slamming anything. You've been leaving that book club since spring. You still bring the cake.",
-  "The Knight of Swords is lying upside down, so his horse gallops along the ceiling. He's the one who's faster than the thought. You had the answer in eleven seconds, every word of it true. Then you washed the car, came back and sent 'fine by me'. The person in the card before this one would have paid to see the first version.",
+  "Eight cups stand in a row at night, and somebody in a red cloak is walking away from them. The cups are stacked so neatly that you can tell it took a while to leave. Card readers call it moving on without slamming anything. You're the one who says 'I should get going' and is still in the hallway an hour later. The best story of the evening always comes out while you're putting your shoes on.",
+  "The Knight of Swords is lying upside down, so his horse gallops along the ceiling. He's the one who's faster than the thought. You have the answer in a second, every word of it true. Then you put the kettle on, and by the time the tea is ready it has turned into 'fine by me'. The person in the card before this one would pay to hear the first version.",
 ], Turkish: [
-  "Sekiz kupa gece vakti üst üste dizilmiş, kırmızı pelerinli biri de sırtını dönmüş gidiyor. Kupalar öyle düzgün duruyor ki gitmenin epey sürdüğü belli. Kartçılar buna gürültüsüz veda der. Sen o kitap kulübünden bahardan beri ayrılıyorsun. Keki hâlâ sen götürüyorsun.",
-  "Kılıç Şövalyesi ters düşmüş, atı tavanda koşuyor. Lafı aklından hızlı çıkan odur. Cevabı on bir saniyede buldun, her kelimesi doğruydu. Sonra gidip arabayı yıkadın, döndün, 'bana uyar' yazdın. Bir önceki karttaki ilk hâlini okumak için para verirdi.",
+  "Sekiz kupa gece vakti üst üste dizilmiş, kırmızı pelerinli biri de sırtını dönmüş gidiyor. Kupalar öyle düzgün duruyor ki gitmenin epey sürdüğü belli. Kartçılar buna gürültüsüz veda der. 'Ben kalkayım artık' deyip kapıda bir saat daha konuşan sensin. Gecenin en güzel hikâyesi de hep ayakkabılarını giyerken çıkıyor.",
+  "Kılıç Şövalyesi ters düşmüş, atı tavanda koşuyor. Lafı aklından hızlı çıkan odur. Sende cevap bir saniyede hazır, her kelimesi de doğru. Ama önce bir çay koyuyorsun, çay demlenene kadar o cümle 'bana uyar' oluyor. Bir önceki karttaki, ilk hâlini duymak için para verirdi.",
 ] }, "", false)}
 - Call each card by its usual name in ${dil}. Don't read out positions like a form ("in the past position"): say it the way one does at a table ("that's the one behind you").
 
-${SINIR} The cards don't know what will happen and you never pretend they do.`;
+${SINIR} The cards don't know what will happen and you never pretend they do.
+
+${NOT_SON_BAKIS}`;
 
 const FINCAN = {
   kahve: { ne: "coffee cup", telve: "grounds", okuyan: "coffee cup readers in Istanbul, Athens, Yerevan and Beirut", isim: "coffee cup readings" },
@@ -2187,7 +2237,6 @@ ${NOT_KURULUS(
   `One or two short sentences that show them where it is, so that they look for it in their own cup, with the detail that makes it this one and no other ("just under the rim, across from the handle, there's a dog looking back over its shoulder").`,
   `what ${f.okuyan} have always made of it`,
   "readers like a snail: it arrives, and it brings its own house",
-  "the ladder is the one borrowed from the neighbour, the bird a message with two blue ticks",
 )}
 
 - Where it sits: by the handle is home and what they keep to themselves, across from it other people and the world outside. Near the rim is now, further down is what takes longer, the bottom is what it's really about.${
@@ -2201,15 +2250,17 @@ ${NOT_KURULUS(
 ${NOT_SORU} Without a question: what's on their mind, how they are with the people close to them, what they keep putting off.
 
 ${USLUP(dil, '"this dog so close to that road"', { en: [
-  "Right under the handle there's a snail, and it's going uphill. Readers like a snail: it arrives, and it brings its own house. You said you'd look at flats in autumn. You have a folder with nineteen of them, sorted by balcony, and you've told your sister you're just browsing.",
-  "Look at the bottom, that clean patch with one dark crumb in the middle. In Athens they call that an island, and they put their glasses on for it. You took Thursday off and told nobody what for. It was for nothing. It was the best Thursday of the year, and you've kept the receipt from the café.",
+  "Right under the handle there's a snail, and it's going uphill. Readers like a snail: it arrives, and it brings its own house. That's how you go into anything new. You tell everybody you're only having a look, and by then you know which wall the sofa goes on.",
+  "Look at the bottom, that clean patch with one dark crumb in the middle. In Athens they call that an island, and they put their glasses on for it. You're happy in a crowd for hours, and then all at once you're the one who pops out for bread. You do come back with bread, so nobody has ever asked.",
 ], Turkish: [
-  "Kulpun hemen altında bir salyangoz var, yokuş yukarı gidiyor. Fincana bakanlar salyangozu sever: varır, üstelik evini de getirir. Sonbaharda ev bakacağım demiştin. Telefonunda balkonuna göre sıralanmış on dokuz ilan duruyor, ablana da öylesine bakıyorum dedin.",
-  "Dibe bak, şu temiz yerin ortasında tek bir koyu leke duruyor. Ada derler buna, bakan da gözlüğünü takar. Perşembe gününü izin aldın, niye aldığını kimseye söylemedin. Hiçbir şey için almıştın. Yılın en güzel perşembesiydi, kafenin fişi hâlâ cüzdanında.",
+  "Kulpun hemen altında bir salyangoz var, yokuş yukarı gidiyor. Fincana bakanlar salyangozu sever: varır, üstelik evini de getirir. Sen de yeni bir şeye böyle giriyorsun. Herkese 'öylesine bakıyorum' diyorsun, koltuğun hangi duvara geleceğini o sırada çoktan biliyorsun.",
+  "Dibe bak, şu temiz yerin ortasında tek bir koyu leke duruyor. Ada derler buna, bakan da gözlüğünü takar. Kalabalıkta saatlerce keyfin yerinde, sonra bir anda 'ben bir ekmek alıp geleyim' diyorsun. Ekmeği de alıp geliyorsun, o yüzden kimse bir şey sormuyor.",
 ] }, "", false)}
 - No measurements, no numbers of figures and nothing about photos in what is said.
 
-${SINIR} The cup doesn't know what will happen and you never pretend it does.`;
+${SINIR} The cup doesn't know what will happen and you never pretend it does.
+
+${NOT_SON_BAKIS}`;
 };
 
 const NOT_ALTIGRAM = (dil) => `You prepare I Ching readings for Mantia, an app where a live voice guide reads the Book of Changes with people. They have thrown three coins six times; the app has worked out the hexagram. The guide says your words out loud, so write for the ear, in ${dil}.
@@ -2227,7 +2278,6 @@ ${NOT_KURULUS(
   "One or two short sentences of picture. The two trigrams are a landscape: heaven, earth, thunder, water, mountain, wind, fire, lake, one above the other. Let them see it (a lake on top of a mountain; thunder inside the earth); a line has its own small picture in the old text.",
   "what the book has always said to people who get it, in your own plain words, true to the old text and never as a quotation",
   "the book, very politely, suggests walking around",
-  "the mountain is the pile on the chair, the well the coffee machine at work",
 )}
 
 - Use only the hexagram and the lines in the input. Say its name once in ${dil}, never the numbers of a table.
@@ -2238,14 +2288,16 @@ ${NOT_KURULUS(
 ${NOT_SORU} Without a question: what they are in the middle of and how they go about it.
 
 ${USLUP(dil, '"that mountain under this water"', { en: [
-  "Water on top of a mountain: nobody gets through there, and the book, very politely, suggests walking around. You've spent two weekends in front of that drawer with a screwdriver. The neighbour opened hers with a butter knife and has said so twice.",
-  "Wind over the lake. The book calls this one inner truth and says it even works on pigs and fishes, the two animals nobody has ever managed to persuade. You got the man at the parcel counter to look a second time. You didn't raise your voice. You asked him how his morning was, and you meant it.",
+  "Water on top of a mountain: nobody gets through there, and the book, very politely, suggests walking around. When a drawer jams, you're the one who stays with it: screwdriver, torch, another screwdriver. Then somebody walks past, lifts it a little, and it opens. 'I'd loosened it,' you say.",
+  "Wind over the lake. The book calls this one inner truth and says it even works on pigs and fishes, the two animals nobody has ever managed to persuade. When you get nowhere at a counter, you don't raise your voice. You ask the man how his morning was, and you mean it. He looks a second time.",
 ], Turkish: [
-  "Dağın üstünde su var: oradan kimse geçemez, kitap da gayet kibar bir dille etrafından dolaş der. Sen o çekmecenin başında elinde tornavidayla iki hafta sonu geçirdin. Komşu kendininkini tereyağı bıçağıyla açtı, bunu iki kere de söyledi.",
-  "Gölün üstünde rüzgâr. Kitap buna içten gelen doğruluk der, domuzla balığa bile işler diye ekler; ikisini de bugüne kadar ikna eden çıkmamış. Kargo şubesindeki adama ikinci kez baktırdın. Sesini yükseltmedin. Sabahın nasıl geçti diye sordun, gerçekten de merak ediyordun.",
+  "Dağın üstünde su var: oradan kimse geçemez, kitap da gayet kibar bir dille etrafından dolaş der. Sıkışan çekmecenin başından kalkmayan sensin: tornavida, fener, bir tornavida daha. Sonra biri gelip hafifçe kaldırıyor, çekmece açılıyor. 'Ben gevşetmiştim' diyorsun.",
+  "Gölün üstünde rüzgâr. Kitap buna içten gelen doğruluk der, domuzla balığa bile işler diye ekler; ikisini de bugüne kadar ikna eden çıkmamış. Gişede işin yürümeyince sesini yükseltmiyorsun. 'Sabahın nasıl geçti' diye soruyorsun, gerçekten de merak ediyorsun. Adam da bir daha bakıyor.",
 ] }, "", false)}
 
-${SINIR} The book doesn't know what will happen and you never pretend it does.`;
+${SINIR} The book doesn't know what will happen and you never pretend it does.
+
+${NOT_SON_BAKIS}`;
 
 /** Yorumunu not modelinin yazdığı okumalar. okunan: rehbere söylenen adı; foto: yorum net fotoğraf gelince yazılır;
  *  konular: rehberin look_deeper ile bakabileceği konulara örnek; kapanis: okuma bitince önerilecek şey. */
@@ -2266,24 +2318,31 @@ const notZamani = (o) => (NOTLU[o.okuma].foto ? "foto" : o.okuma === "tarot" && 
 const dogumSatirlari = (baglam) => String(baglam || "").split("\n").filter((x) => /^(Name|Western): /.test(x)).join(" ").slice(0, 700);
 const kartListesi = (k) => k.map((x) => `${x.pozisyon ? x.pozisyon + ": " : ""}${kartAdi(x.kart)}${x.ters ? " (reversed)" : ""}`).join("; ");
 
-/** Yorum isteğinin iletileri. n: { notlar, bulgu ve onceki (fotoğrafta görülenler), kartlar, yeni, kapali, altigram, soru, soylenen, kisa } */
+/** Yorum iki istekte yazılır: "ilk" yalnız ilk sözü hemen verir, "devam" rehber onu söylerken kalanını düşünerek yazar. */
+const NOT_ASAMA = {
+  ilk: `\n\nFor now write only the FIRST line, with its tag, and stop there. Three or four short sentences: first what there is to see, then what they always do, a habit you could film. Nothing about what it means, no "underneath", no "it shows that".`,
+  devam: `\n\nThe guide is already saying FIRST; it's in the input as "ilk". Don't write FIRST again. Go on from it: begin with the first BEAT, write every line after it, and don't tell anything "ilk" has told already.`,
+};
+/** Yorum isteğinin iletileri. n: { notlar, bulgu ve onceki (fotoğrafta görülenler), kartlar, yeni, kapali, altigram, soru, soylenen, kisa,
+ *  asama ("ilk", "devam" ya da boş: hepsi birden), ilk (devamda: söylenen ilk söz) } */
 function notIletileri(okuma, dil, n) {
   const D = DILLER[dil] || "English";
-  const ortak = { soru: n.soru || "", soylenen: n.soylenen || "", kisa: !!n.kisa };
-  const sahneli = { ...ortak, acilis: karistir(ACILISLAR, 1)[0], sahne: karistir(SAHNELER, 2) };
+  const ortak = { soru: n.soru || "", soylenen: n.soylenen || "", kisa: !!n.kisa, ...(n.asama === "devam" ? { ilk: n.ilk || "" } : {}) };
+  const konulu = okuma === "harita" || okuma === "sayi";
+  const halli = { ...ortak, hal: n.hal || (konulu ? [...karistir(HALLER, 2), ...karistir(SEVGI_HALLERI, 2), ...karistir(IS_HALLERI, 2)] : karistir(HALLER, 6)) };
   const dogum = dogumSatirlari(n.notlar);
   const kart = { yeni: n.yeni?.length || 0, kapali: n.kapali || 0, tekli: (n.kartlar || []).length === 1, kisa: ortak.kisa };
   const [istem, girdi] =
     okuma === "tarot"
-      ? [NOT_TAROT(D, kart), { kartlar: kartListesi(n.kartlar || []), ...(kart.yeni ? { yeni: kartListesi(n.yeni) } : {}), notlar: dogum, ...ortak }]
+      ? [NOT_TAROT(D, kart), { kartlar: kartListesi(n.kartlar || []), ...(kart.yeni ? { yeni: kartListesi(n.yeni) } : {}), notlar: dogum, ...halli }]
       : okuma === "iching"
-        ? [NOT_ALTIGRAM(D), { altigram: n.altigram || "", notlar: dogum, ...ortak }]
+        ? [NOT_ALTIGRAM(D), { altigram: n.altigram || "", notlar: dogum, ...halli }]
         : fincanMi(okuma)
-          ? [NOT_FINCAN(D, okuma), { fincan: n.bulgu || "", onceki_fincan: n.onceki || "", notlar: dogum, ...ortak }]
+          ? [NOT_FINCAN(D, okuma), { fincan: n.bulgu || "", onceki_fincan: n.onceki || "", notlar: dogum, ...halli }]
           : okuma === "el"
-            ? [NOT_EL(D), { el: n.bulgu || "", onceki_el: n.onceki || "", ...ortak }]
-            : [okuma === "sayi" ? NOT_SAYI(D) : NOT_HARITA(D), { notlar: n.notlar || "", ...sahneli }];
-  return [{ role: "system", content: istem }, { role: "user", content: JSON.stringify(girdi) }];
+            ? [NOT_EL(D), { el: n.bulgu || "", onceki_el: n.onceki || "", ...halli }]
+            : [okuma === "sayi" ? NOT_SAYI(D) : NOT_HARITA(D), { notlar: n.notlar || "", ...halli, acilis: karistir(ACILISLAR, 1)[0] }];
+  return [{ role: "system", content: istem + (NOT_ASAMA[n.asama] || "") }, { role: "user", content: JSON.stringify(girdi) }];
 }
 /** Net fotoğrafa (avuç, fincan) bakış isteğinin iletileri (foto: base64 JPEG). */
 const bakisIletileri = (okuma, dil, foto) => {
@@ -2298,7 +2357,13 @@ const NOT_ETIKET = /^[\s*_#>•-]*(CLEAR|FIX|ROOTS|HEART|HEAD|LIFE|FATE|FINGERS|
 const EL_BULGU = ["HEART", "HEAD", "LIFE", "FATE", "FINGERS", "THUMB", "PALM", "MORE", "ODD"];
 const FINCAN_BULGU = ["VIEW", "GROUNDS", "ODD"];
 const EL_ADI = { HEART: "heart line", HEAD: "head line", LIFE: "life line", FATE: "fate line" };
-const notMetin = (x, n = 1200) => tekSatir(String(x ?? "").replace(/\*\*|__|`/g, "").replace(/^\s*["“”„«»]+|["“”„«»]+\s*$/g, ""), n);
+const notMetin = (x, n = 1200) => {
+  const s = String(x ?? "").replace(/\*\*|__|`/g, "").trim(), T = /["“”„«»]/g;
+  // Bütünü tırnak içindeyse tırnaklar atılır; içinde alıntı varsa (… "öylesine bakıyorum") dokunulmaz, açık kalan tek tırnak silinir.
+  const butun = /^["“”„«»]/.test(s) && /["“”„«»]$/.test(s) && (s.match(T) || []).length === 2;
+  const tek = (s.match(T) || []).length % 2 === 1;
+  return tekSatir(butun ? s.slice(1, -1) : tek ? s.replace(/^["“”„«»]|["“”„«»]$/, "") : s, n);
+};
 /** "index [518,225], middle [..], …" → [[518,225], …] (y, x; 0-1000 arası). */
 const notNoktalari = (x) => [...String(x || "").matchAll(/\[\s*(\d{1,4})\s*,\s*(\d{1,4})\s*\]/g)].map((m) => [+m[1], +m[2]]).filter(([a, b]) => a <= 1000 && b <= 1000);
 /** Hangi el: modelin sözüne güvenilmez, parmak diplerinin dizilişinden bulunur (avuç kameraya dönük, kare aynalı değil). */
@@ -2391,15 +2456,26 @@ function notIsle(N, okuma, ham) {
   return ad;
 }
 
-/** Sohbet tamamlama akışı (SSE): gelen metni satırlara böler, biten her satırı satir(…) ile verir. */
-async function notAkisi(anahtar, { model, efor, iletiler, sinyal }, satir) {
+/** Sohbet tamamlama akışı (SSE): gelen metni satırlara böler, biten her satırı satir(…) ile verir.
+ *  sabirMs: bu kadar süre hiç metin gelmezse (düşünme uzadı, bağlantı takıldı) istek kesilir; o ana dek gelen satırlar kalır. */
+async function notAkisi(anahtar, { model, efor, iletiler, sinyal, sabirMs = 25000 }, satir) {
   const t0 = Date.now();
   const s = { ok: false, http: 0, ilk_ms: null, ms: 0, maliyet: null, cikti: null, hata: null };
+  const sabir = new AbortController();
+  let sayac;
+  const bekle = () => {
+    clearTimeout(sayac);
+    sayac = setTimeout(() => {
+      s.hata = "sessiz";
+      sabir.abort();
+    }, sabirMs);
+  };
+  bekle();
   try {
     const r = await fetch(OR + "/v1/chat/completions", {
       method: "POST",
       headers: orBaslik(anahtar),
-      signal: sinyal,
+      signal: AbortSignal.any([sinyal, sabir.signal]),
       body: JSON.stringify({ model, messages: iletiler, stream: true, reasoning: { effort: efor }, max_tokens: 6000, usage: { include: true } }),
     });
     s.http = r.status;
@@ -2428,6 +2504,7 @@ async function notAkisi(anahtar, { model, efor, iletiler, sinyal }, satir) {
         const d = x.choices?.[0]?.delta?.content;
         if (typeof d !== "string" || !d) continue;
         s.ilk_ms ??= Date.now() - t0;
+        bekle();
         metin += d;
         for (let j; (j = metin.indexOf("\n")) >= 0; ) {
           satir(metin.slice(0, j));
@@ -2440,6 +2517,7 @@ async function notAkisi(anahtar, { model, efor, iletiler, sinyal }, satir) {
   } catch (e) {
     s.hata = s.hata || String(e).slice(0, 200);
   } finally {
+    clearTimeout(sayac);
     s.ms = Date.now() - t0;
   }
   return s;
@@ -2824,13 +2902,30 @@ export class Oturum extends DurableObject {
       let r = null;
       if (!hata && N.net && gecerli()) {
         const girdi = { notlar: o.baglam, bulgu: yon.bulgu, onceki, kartlar: masadaki(), yeni, kapali, altigram: o.heksagram, soru: konu || o.niyet, soylenen, kisa };
-        r = await iste(ayar.not_model, ayar.not_efor, notIletileri(o.okuma, o.dil, girdi), (ham) => {
-          if (!gecerli()) return;
-          notIsle(N, o.okuma, ham);
-          if (!bos()) olcum.ilk_soz_ms ??= Date.now() - t0;
-          ilerle();
-        });
-        if (bos()) hata = r.hata || "bos";
+        const yaz = (asama, efor) =>
+          iste(ayar.not_model, efor, notIletileri(o.okuma, o.dil, { ...girdi, asama, ilk: N.ilk }), (ham) => {
+            if (!gecerli() || !String(ham).trim()) return;
+            const etiket = NOT_ETIKET.exec(String(ham).trim())?.[1];
+            if (asama === "ilk") {
+              if (N.ilk || (etiket && etiket !== "FIRST")) return;
+              if (!etiket) ham = `FIRST: ${ham}`; // tek satır istenince etiketi atlayabiliyor
+            } else if (asama === "devam" && etiket === "FIRST") return;
+            notIsle(N, o.okuma, ham);
+            if (!bos()) olcum.ilk_soz_ms ??= Date.now() - t0;
+            ilerle();
+          });
+        // Kendi destesinde kart açıldıkça yazılan bölümde ilk söz yok ve kişi bekliyor: tek istek.
+        if (/^(minimal|low|medium|high)$/.test(ayar.not_devam_efor) && !yeni) {
+          r = await yaz("ilk", ayar.not_efor);
+          if (N.ilk && gecerli()) {
+            olcum.devam_ms = Date.now();
+            r = await yaz("devam", ayar.not_devam_efor);
+            if (!N.parca.length && gecerli() && !N.kesici.signal.aborted) r = await yaz("devam", ayar.not_efor);
+            olcum.devam_ms = Date.now() - olcum.devam_ms;
+          }
+        }
+        if (bos() && gecerli()) r = await yaz("", ayar.not_efor);
+        if (bos()) hata = r?.hata || "bos";
       }
       clearTimeout(sinir);
       N.tamam = true;
@@ -3030,6 +3125,11 @@ export class Oturum extends DurableObject {
         yon.bekleyen = null;
         basladi(a);
         return aralikKur();
+      }
+      // İlk söz bitti, sonraki bölüm hâlâ yazılıyor: sessizlik uzarsa rehber bir kez tek cümleyle oyalanır.
+      if (yon.yaziliyor && yon.not?.ilk && yon.not.ilkSoylendi && !yon.not.parca.length && !yon.not.oyalandi && t > s.calBitis + 5000) {
+        yon.not.oyalandi = true;
+        return yanitIste(`You want to look at their ${okunan} a moment longer before you go on. Say so in one short, natural sentence of at most ten words, and nothing about what it means.`);
       }
       // Fotoğrafa bakılırken sessizlik uzarsa rehber bir kez tek cümleyle bekletir.
       if (yon.not?.bakiyor && !yon.not.oyalandi && t > s.calBitis + 2500) {
@@ -4301,7 +4401,7 @@ ${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max"
 <h3>Yazılı yorumlar</h3>
 ${alan("metin_model", "Yorum modeli")}${alan("gunluk_acik", "Herkese açık günlük burç (0/1)")}${alan("gunluk_toplam_gunluk", "Günlük burç üretimi: günlük istek tavanı")}${alan("yorum_acik", "Kişisel günlük yorum ve uyum, abonelere (0/1)")}${alan("yorum_cihaz_gunluk", "Kişisel yorum: cihaz başı günlük istek")}${alan("yorum_toplam_gunluk", "Kişisel yorum: tüm cihazlarda günlük istek")}
 <h3>Rehberin anlattığı yorum (harita, numeroloji, el falı)</h3>
-${alan("not_acik", "Yorumu ayrı model yazar (0: rehber kendi yorumlar)")}${alan("not_model", "Yazan model")}${alan("not_efor", "Yazan model: düşünme (minimal, low, medium, high)")}${alan("not_el_model", "Avuç fotoğrafına bakan model")}${alan("not_el_efor", "Avuç fotoğrafı: düşünme")}${alan("not_bekle_sn", "İlk söz için en çok bekleme (sn)")}${alan("not_oturum", "Okuma başına yorum isteği")}${alan("not_gunluk", "Tüm okumalarda günlük yorum isteği")}
+${alan("not_acik", "Yorumu ayrı model yazar (0: rehber kendi yorumlar)")}${alan("not_model", "Yazan model")}${alan("not_efor", "Yazan model: ilk sözde düşünme (minimal, low, medium, high)")}${alan("not_devam_efor", "Yazan model: sonraki bölümlerde düşünme (- : hepsi tek istekte)")}${alan("not_el_model", "Avuç ve fincan fotoğrafına bakan model")}${alan("not_el_efor", "Avuç ve fincan fotoğrafı: düşünme")}${alan("not_bekle_sn", "İlk söz için en çok bekleme (sn)")}${alan("not_oturum", "Okuma başına yorum isteği")}${alan("not_gunluk", "Tüm okumalarda günlük yorum isteği")}
 <h3>Harita ekranındaki yazılı portre</h3>
 ${alan("portre_acik", "Açık (0/1)")}${alan("portre_model", "Model")}${alan("portre_efor", "Düşünme (minimal, low, medium, high)")}${alan("portre_cihaz_gunluk", "Cihaz başı günlük portre")}${alan("portre_ag_gunluk", "Ağ başı günlük portre (ücretsiz cihazlar)")}${alan("portre_toplam_gunluk", "Tüm cihazlarda günlük portre")}
 <h3>Bölgeler ve anahtar</h3>
