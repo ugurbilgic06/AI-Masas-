@@ -19,7 +19,9 @@
  *   Çare denemeleri: ARA=5 (çalma ile soru arasında saniye, varsayılan 0,3), DOLGU=4 (çalma bitince bir anda giden sessizlik, sn),
  *   SUSTUR=1 (çalınan ve arkadaki ses yerine sessizlik; soru sürerken arkadaki ses kalır), DURT=1 (2,5 sn yanıt gelmezse uygulama
  *   hocaya öğrencinin konuştuğunu yazar)
- *   KAPI=1      sunucunun mikrofon kapısı burada çalışır (sunucu/worker.js mikrofonKapisi; yayından önce denemek için)
+ *   SUS=0.7     soru, hoca sustuktan bu kadar saniye sonra başlar (boşsa sırayla 4 ve 2 sn)
+ *   KAPI=1      sunucunun mikrofon kapısı burada çalışır (sunucu/worker.js mikrofonKapisi; yayından önce denemek için).
+ *               1'den başka sayı ses_kat ayarıdır
  *   RAPOR  "dinle"ye verilen rapor (varsayılan: öğrenci çalmadı; yerel sahte model buna hep "dinle" der, orada olumlu yazılır)
  *   YANSIT=1 GitHub'da sonucu iş bildirimi olarak yazar (günlük indirmeden okunur)
  * Çıkış kodu her durumda 0: karar "SONUÇ:" satırındadır, GitHub hata postası gitmez.
@@ -37,7 +39,8 @@ const ARA = Number(process.env.ARA) || 0.3;
 const DOLGU = Number(process.env.DOLGU) || 0;
 const SUSTUR = process.env.SUSTUR === "1";
 const DURT = process.env.DURT === "1";
-const KAPI = process.env.KAPI === "1";
+const SUS = Number(process.env.SUS) || 0;
+const KAPI = process.env.KAPI === "1" ? 1.5 : Number(process.env.KAPI) || 0;
 const RAPOR = process.env.RAPOR || "Öğrenci çalışı başlatmadı ya da durdurdu; telefon değerlendirmedi.";
 const AD = process.env.AD || (ERKEN ? "erken" : "uygulama");
 const PARCA = 3200; // 100 ms, 16 kHz PCM16
@@ -77,7 +80,7 @@ function mikrofon(soz, calan) {
   }
   return b;
 }
-const kapi = KAPI ? kapiKodu().mikrofonKapisi(4000, 2.5) : null;
+const kapi = KAPI ? kapiKodu().mikrofonKapisi(4000, KAPI) : null;
 function sesGonder(b) {
   const d = b.toString("base64");
   for (const p of kapi ? kapi.parca(d, Date.now()) : [d]) gonder({ type: "ses", d: p });
@@ -247,7 +250,7 @@ if (hazir) {
       gonder({ type: "rapor", metin: "Öğrenci az önce hocaya konuştu ama yanıt almadı. Son söylediğini şimdi yanıtla; duymadıysan tekrar etmesini iste." });
       izle("dürtüldü");
     }
-    if (bekleyen && ((bekleyen.yanit && bos && t0 - Math.max(yanitBitti, motorBitis) > 1000) || (!bekleyen.yanit && t0 - bekleyen.bitti > YANIT_BEKLE))) {
+    if (bekleyen && ((bekleyen.yanit && bos && t0 - Math.max(yanitBitti, motorBitis) > Math.min(1000, SUS * 1000 || 1000)) || (!bekleyen.yanit && t0 - bekleyen.bitti > YANIT_BEKLE))) {
       if (!bekleyen.yanit) izle("YANIT GELMEDİ");
       bekleyen = null;
     }
@@ -257,7 +260,7 @@ if (hazir) {
       if (sira >= SORULAR.length) break;
       const s = SORULAR[sira];
       const sessizMs = t0 - Math.max(yanitBitti, motorBitis, sonucT);
-      const sakin = (sonucSonrasi || t0 - sonucT > 7000) && sessizMs > (s.no % 2 ? 4000 : 2000);
+      const sakin = (sonucSonrasi || t0 - sonucT > 7000) && sessizMs > (SUS * 1000 || (s.no % 2 ? 4000 : 2000));
       if (CALGI && !calis) {
         if (sakin) {
           calis = { kalan: 50, kesildi: false, basladi: sn() };
