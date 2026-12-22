@@ -4,7 +4,8 @@
 // söyler, sunucu eski oturumu kapatır ve süresi işlemeye devam etmez. Uygulamadan 45 sn'den uzun çıkılınca ise pişirme
 // duraklar: telefon uygulamayı uyutup sayaçları durdursa da dönüşte kamera ve şef kendiliğinden açılmaz.
 // Bağlanırken çıkılırsa arka planda denenmez, dönünce hemen bağlanılır. Unutulan mola yarım saatte kapanır.
-// Parçalar üç sırada aynı anda çalışır (yaklaşık 100 sn).
+// Şef ilk sözünü bitirmeden bağlantı kapanırsa yenisinde o sözü baştan söyler.
+// Parçalar dört sırada aynı anda çalışır (yaklaşık 110 sn).
 // Kullanım: NODE_PATH=$(npm root -g) node sofrato/deneme/baglanti.mjs
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -82,7 +83,7 @@ async function telefonSustu() {
 
 /** Uygulamada canlı şef. `baglantilar[i].olu` true olunca o bağlantı iki yönde de susar ama açık kalır; `ag.kesik` true
  *  iken telefonun interneti yok gibidir: açık bağlantı düşer, yenisi kurulamaz, sunucu bunu duymaz. */
-async function uygulama(tarayici, ad, kesik = false, cagir = true) {
+async function uygulama(tarayici, ad, kesik = false, cagir = true, yer = {}) {
   const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, locale: "tr", hasTouch: true, reducedMotion: "reduce", permissions: ["microphone", "camera"] });
   const s = await ctx.newPage();
   s.on("pageerror", (h) => sonuc(`${ad}: sayfa hatası`, false, h.message));
@@ -101,7 +102,7 @@ async function uygulama(tarayici, ad, kesik = false, cagir = true) {
     istemciUcu.onClose((kod, neden) => { if (!b.olu) sunucuUcu.close({ code: kod === 1005 ? 1000 : kod, reason: neden }); });
     sunucuUcu.onClose((kod, neden) => { if (!b.olu) istemciUcu.close({ code: kod === 1005 ? 1000 : kod, reason: neden }); });
   });
-  const kayit = { cihaz: yeniCihaz(ad), ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme: { menemen: { adim: 2, tamam: [0, 1], son: Date.now() - 36e5 } }, son_tarif: "menemen" };
+  const kayit = { cihaz: yeniCihaz(ad), ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme: { menemen: { adim: 2, tamam: [0, 1], son: Date.now() - 36e5, ...yer } }, son_tarif: "menemen" };
   await ctx.addInitScript((k) => localStorage.getItem("sofrato") || localStorage.setItem("sofrato", k), JSON.stringify(kayit));
   // Uyutulan uygulama: sayaçlar işlemeden saat ilerler (__ileri), çıkış istenen anda haber verilir (__gizli).
   await ctx.addInitScript(() => {
@@ -176,6 +177,31 @@ async function kesinti(tarayici) {
   sonuc("kesinti: internet gelince kendiliğinden bağlandı", !!hazir, hazir ? `${((hazir.t - t0) / 1000).toFixed(1)} sn sonra` : "kurulmadı");
   sonuc("kesinti: dönünce ilk sözü şef söyledi", !!hazir && /[?&]koptu=1/.test(u.baglantilar[1].adres) && !!(await u.gelince(1, "response.output_audio.delta", 8)));
   sonuc("kesinti: arada süresi dolan zamanlayıcı şefe söylendi", /[?&]uyandi=Makarna/.test(u.baglantilar[1]?.adres ?? ""));
+  await u.ctx.close();
+}
+
+/** Şef ilk sözünü bitirmeden uygulamadan çıkılır ya da internet kopar: dönünce susup beklemez, sözünü yeniden söyler. */
+async function yarimSoz(tarayici, geri) {
+  const ad = geri ? "yarıda kalan tekrar hoş geldin" : "yarıda kalan karşılama";
+  const u = await uygulama(tarayici, geri ? "yarim-geri" : "yarim", false, true, geri ? { iz: ["Şef: Soğanı pembeleştir."], izT: Date.now() - 20 * 60e3 } : {});
+  const olay = () => document.dispatchEvent(new Event("visibilitychange"));
+  const cikDon = async () => {
+    await u.s.evaluate(`window.__gizli = true; (${olay})()`);
+    await bekle(600);
+    await u.s.evaluate(`window.__gizli = false; (${olay})()`);
+  };
+  const beklenen = geri ? /[?&]devam=1.*[?&]dondu=20/ : /[?&]devam=0/;
+  if (!(await u.gelince(0, "response.output_audio.delta", 25))) return sonuc(`${ad}: oturum açıldı`, false);
+  await cikDon();
+  const yarim = !u.baglantilar[0].gelen.some((x) => x.tip === "response.done");
+  sonuc(`${ad}: çıkıp dönünce şef yeniden söyledi`, yarim && !!(await u.gelince(1, "response.output_audio.delta", 10)) && beklenen.test(u.baglantilar[1].adres), yarim ? u.baglantilar[1]?.adres.match(/[?&](devam|dondu)=\d+/g)?.join("") : "çıkış geç kaldı");
+  u.baglantilar[1].dusur();
+  sonuc(`${ad}: bağlantı kopunca da yeniden söyledi`, !!(await u.gelince(2, "response.output_audio.delta", 10)) && beklenen.test(u.baglantilar[2].adres), u.baglantilar[2]?.adres.match(/[?&](devam|dondu)=\d+/g)?.join(""));
+  await u.gelince(2, "response.done", 10);
+  await bekle(300);
+  await cikDon();
+  const hazir = await u.gelince(3, "sofrato.hazir", 10);
+  sonuc(`${ad}: söz bittikten sonraki kısa çıkışta şef sessizce sürdü`, !!hazir && /[?&]devam=1/.test(u.baglantilar[3].adres) && !/[?&]dondu=/.test(u.baglantilar[3].adres), u.baglantilar[3]?.adres.match(/[?&](devam|dondu)=\d+/g)?.join(""));
   await u.ctx.close();
 }
 
@@ -280,10 +306,11 @@ const tarayici = await chromium.launch({
   args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"],
 });
 const hepsi = (l) => Promise.all(l.map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
-const YALNIZ = process.env.YALNIZ; // "cikis" ya da "mola": yalnız o parça
+const YALNIZ = process.env.YALNIZ; // "cikis", "mola" ya da "yarim": yalnız o parça
 if (!YALNIZ) await hepsi([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)]);
-if (YALNIZ !== "cikis") await hepsi([agsizCikis(tarayici), uzunMola(tarayici)]);
-if (YALNIZ !== "mola") await hepsi([uzunCikis(tarayici, "zamaninda", 35), uzunCikis(tarayici, "zamaninda", 3 * 3600, true), uzunCikis(tarayici, "gec", 62), uzunCikis(tarayici, "sayac", 62)]);
+if (!YALNIZ || YALNIZ === "yarim") await hepsi([yarimSoz(tarayici, false), yarimSoz(tarayici, true)]);
+if (!YALNIZ || YALNIZ === "mola") await hepsi([agsizCikis(tarayici), uzunMola(tarayici)]);
+if (!YALNIZ || YALNIZ === "cikis") await hepsi([uzunCikis(tarayici, "zamaninda", 35), uzunCikis(tarayici, "zamaninda", 3 * 3600, true), uzunCikis(tarayici, "gec", 62), uzunCikis(tarayici, "sayac", 62)]);
 await tarayici.close();
 console.log(`\nÖZET: ${gecen} / ${gecen + kalan} geçti`);
 process.exit(kalan ? 1 : 0);
