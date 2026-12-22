@@ -164,6 +164,18 @@ try {
       } catch {
         not("yeniden bağlanınca rehber konuşmaya devam ediyor", false);
       }
+      // 2a2: internet yokken dolan zamanlayıcı; ilk iki deneme reddedilir, rehber haberi yine de alır
+      reddet = true;
+      await page.evaluate(() => window.__mantia.okuma.etkin.zamanlayiciKur(0.03, "Let the cup cool", false));
+      const kopan = kanallar.at(-1);
+      await kopan.ws.close();
+      kopan.server?.close();
+      await bekle(4600);
+      reddet = false;
+      await canliBekle(page, 20000).catch(() => {});
+      const adres = new URL(kanallar.at(-1).ws.url()).searchParams;
+      not("internet yokken dolan zamanlayıcıyı rehber öğrenir", !kanallar.at(-1).red && adres.get("uyandi") === "Let the cup cool", `uyandi=${adres.get("uyandi")}, ${kanallar.filter((k) => k.red).length} ret`);
+      const redOnce = kanallar.filter((k) => k.red).length;
       // 2b: kalıcı kopma
       reddet = true;
       const son2 = kanallar.at(-1);
@@ -171,7 +183,7 @@ try {
       await son2.ws.close();
       son2.server?.close();
       await page.getByText("The connection dropped.").waitFor({ timeout: 60000 });
-      const redler = kanallar.filter((k) => k.red).length;
+      const redler = kanallar.filter((k) => k.red).length - redOnce;
       not("kalıcı kopma → 40 sn'de 7 denemeden sonra bitiş ekranı", redler === 7, `${redler} deneme, ${Date.now() - t1} ms`);
       await ekran(page, "3-kopma-bitis");
       // 2c: okuma başlamıştı: "Continue where you left off" ile aynı okuma, internet gelince kaldığı yerden bağlanır

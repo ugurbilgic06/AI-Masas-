@@ -296,6 +296,8 @@ export class Okuma {
   private bekletilecek: { z: Zamanlayici; t: number } | null = null;
   /** Yeniden bağlanırken sunucuya söylenecek, süresi dolan zamanlayıcı. */
   private uyandiran: string | null = null;
+  /** Rehberin bağlantı adresinde giden zamanlayıcı haberi. */
+  private soylenen: string | null = null;
   private readonly uyanik = new Uyanik();
 
   constructor(tur: TurBilgisi, b: OkumaBaglami) {
@@ -454,7 +456,7 @@ export class Okuma {
     if (this.ozet) q.set("bitti", "1");
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
     else if (this.cagrildi) q.set("cagri", "1");
-    this.uyandiran = null;
+    this.soylenen = this.uyandiran;
     // Yeniden bağlanan ya da devam eden rehber konuşmanın nerede kaldığını bilsin (kısa iz, yalnız rehberin sözleri ve olaylar).
     if (devam) {
       const iz = this.izOzeti();
@@ -515,6 +517,9 @@ export class Okuma {
       case "mantia.hazir":
         this.hazir = true;
         this.cagrildi = false;
+        // Dolan zamanlayıcının haberi ancak rehber katılınca silinir; bağlantı kurulurken dolan şimdi söylenir.
+        if (this.uyandiran && this.uyandiran !== this.soylenen) this.gonder({ type: "zaman", etiket: this.uyandiran });
+        this.uyandiran = null;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 2000;
         this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
@@ -896,6 +901,7 @@ export class Okuma {
       if (this.bekletilecek?.z.id === z.id) this.bekletilecek = null;
       this.notGoster(t("Time's up: {0}", z.etiket));
       if (this.hal === "canli") this.gonder({ type: "zaman", etiket: z.etiket });
+      else if (this.hal === "baglaniyor") this.uyandiran = z.etiket;
       this.izEkle(`- The "${z.etiket}" timer ended.`);
     }
     const beklenen = this.bekleme && biten.find((z) => z.etiket === this.bekleme!.etiket);

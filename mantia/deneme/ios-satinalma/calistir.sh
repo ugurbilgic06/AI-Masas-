@@ -44,8 +44,9 @@ for S in $2; do
   read -r R T < <(xcrun simctl list runtimes -j | python3 -c '
 import json, re, sys
 for r in json.load(sys.stdin)["runtimes"]:
-    if r.get("isAvailable") and r["version"] == sys.argv[1] and ".iOS-" in r["identifier"]:
-        t = [d for d in r["supportedDeviceTypes"] if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])]
+    # Bir sürümün iki kaydı olabiliyor (biri yalnız katlanan iPhone için): numaralı iPhone bulunan alınır.
+    t = [d for d in r.get("supportedDeviceTypes", []) if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])]
+    if t and r.get("isAvailable") and r["version"] == sys.argv[1] and ".iOS-" in r["identifier"]:
         print(r["identifier"], max(t, key=lambda d: int(d["name"].split()[1]))["identifier"]); break
 ' "$S") || { echo "[$S] bu iOS bu makinede yok" | tee -a "$CIKTI/sonuc.txt"; GECTI=0; continue; }
   U=$(xcrun simctl create "satinalma-$S" "$T" "$R")

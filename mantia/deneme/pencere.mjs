@@ -160,6 +160,7 @@ async function pencere([ad, dil, en, boy, paylar]) {
   await s.waitForTimeout(300);
   await bak("20-bildirim");
   await s.evaluate(() => (window.__mantia.ui.bildirim = ""));
+  await s.waitForSelector(".bildirim", { state: "detached" });
   // Mağazanın yaş sinyali: 18 altı ve doğrulama ekranı.
   for (const [yas, no] of [["kucuk", "29"], ["dogrulama", "30"]]) {
     await s.evaluate((y) => (window.__mantia.ui.yas = y), yas);

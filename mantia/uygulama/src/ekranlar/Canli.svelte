@@ -122,6 +122,9 @@
     else d.mikrofonDegistir();
   }
 
+  // Android WebView, görüntü gelene kadar videonun yerine dev bir oynat simgesi çizer; saydam kapak bunu önler.
+  const SAYDAM = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
   onMount(() => {
     void d.hazirla(video);
   });
@@ -129,7 +132,7 @@
 
 <div class="canli">
   <div class={["vizor", { sesli: !d.kameraAcik }]}>
-    <video bind:this={video} playsinline muted autoplay class={{ ayna: d.ayna, gizli: !d.kameraAcik }} aria-label={t("Live camera preview")}></video>
+    <video bind:this={video} poster={SAYDAM} playsinline muted autoplay class={{ ayna: d.ayna, gizli: !d.kameraAcik }} aria-label={t("Live camera preview")}></video>
 
     {#if fotoGoster && d.foto}
       <div class="net-foto" transition:fade={{ duration: gecis }}>
