@@ -28,7 +28,7 @@ const VARSAYILAN = {
   inceleme_desen_ag: 40, // inceleme sürerken aynı ağdan günlük okuma denemesi
   oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır (model bağlantısını yenile_sn tazeler)
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı.
-  kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa pişirme kapanır, süresi işlemez; 0 kapalı
+  kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa pişirme kapanır, süresi işlemez (hiç yoklamadıysa 4 katı); 0 kapalı
   // Gemini Live her yanıtta bütün geçmişi yeniden sayıyor; uzun oturumda dakika maliyeti büyüyor (20 Ara ölçümü).
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
@@ -3342,8 +3342,9 @@ export class Oturum extends DurableObject {
       }, izinliSn * 1000)
     );
     zamanlayicilar.push(setInterval(() => yaz(false), 30000));
-    // Yoklama 1.0.0 (5) ve sonrasında var; eski uygulamanın susması bir şey anlatmaz.
-    if (ayar.kopuk_sn > 0) zamanlayicilar.push(setInterval(() => { if (s.yokluyor && Date.now() - s.sonGelen > ayar.kopuk_sn * 1000) bitir("kopuk", null); }, 1000));
+    // Yoklama 1.0.0 (5) ve sonrasında var. İlk yoklamasından önce kaybolan telefon ve eski uygulama için sınır dört katıdır:
+    // canlı şefte telefon ses ve kare yolladığı için o kadar uzun susmaz.
+    if (ayar.kopuk_sn > 0) zamanlayicilar.push(setInterval(() => { if (Date.now() - s.sonGelen > ayar.kopuk_sn * (s.yokluyor ? 1000 : 4000)) bitir("kopuk", null); }, 1000));
     if (ayar.yenile_sn > 0)
       zamanlayicilar.push(
         setInterval(() => {
