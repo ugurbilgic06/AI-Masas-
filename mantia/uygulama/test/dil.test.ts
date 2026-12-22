@@ -1,5 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { numaralar } from "../src/cekirdek/yardimci";
 import { DILLER, dilEslestir, dilKur, t, tb, yerel } from "../src/dil/dil";
+import { DOKUZ_YILDIZ, GUN_USTASI, SAYI_TIPI } from "../src/icerik/sozler";
+import { ALTIGRAM_ADLARI } from "../src/okuma/iching";
 
 afterEach(() => dilKur("en", {}));
 
@@ -107,20 +110,21 @@ describe("dil", () => {
 
   it("sözlükler okumaya ve rehbere tek ad verir: bırakılan sözcükler geri gelmez", () => {
     // Çeviri modeli aynı şeye her seferinde başka ad verebiliyor ("Reading", "Lesung", "Deutung"); falcılık çağrıştıran
-    // sözcükler de danışman çerçevesine uymaz. Kullanılan adlar sözlükteki "Your reading", "Your guide" ve "Palm reading".
+    // sözcükler de danışman çerçevesine uymaz. "Live" kimi dilde "yayında" ya da "gerçek kişi" oluyordu; rehber yapay zekâ.
+    // Kullanılan adlar sözlükteki "Your reading", "Your guide" ve "Palm reading".
     const BIRAKILAN: Record<string, RegExp> = {
       az: /seans|rəhbər|baxım/i, bg: /четене|сесия|сеанс|консултац|гид(?!\p{L})/iu, bs: /čitanj|sesij|seans|proric/i,
       ca: /\bsessi|la teva guia/i, cs: /sezení|relac|seanc/i, da: /tydning|session|vejleder/i,
       de: /lesung|deutung|legung|sitzung|begleiter/i, el: /ερμηνεί|σύμβουλ/i, es: /\bsesi[oó]n|\b(el|del) guía/i,
       et: /sessioon|giid|ennustami(?!se)/i, fi: /luenta|istunto|kädestäennust/i, fil: /sesyon|interpretasyon/i,
-      fr: /séance|session|consultation|voyance|interprétation/i, he: /סשן|פענוח|פירוש/, hi: /सत्र|पठन|भविष्यफल|मार्गदर्शक/,
-      hr: /sesij|seans|proric/i, hu: /olvasás|kalauz|értelmezés/i, hy: /սեանս/i, it: /sessione|seduta|consulto|interpretazion/i,
-      ja: /鑑定|セッション/, ka: /მკითხაობ/, kk: /болжау|гид(?!\p{L})/iu, ko: /세션|풀이/, lt: /sesij|seans|interpretacij|\bgid(as|o)\b/i,
+      fr: /séance|session|consultation|voyance|interprétation/i, he: /סשן|פענוח|פירוש|שידור/, hi: /सत्र|पठन|भविष्यफल|मार्गदर्शक/,
+      hr: /sesij|seans|proric/i, hu: /olvasás|kalauz|értelmezés/i, hy: /սեանս|եթեր/i, it: /sessione|seduta|consulto|interpretazion/i,
+      ja: /鑑定|セッション/, ka: /მკითხაობ|(^|\s)ეთერ/, kk: /болжау|эфир|гид(?!\p{L})/iu, ko: /세션|풀이/, lt: /sesij|seans|interpretacij|\bgid(as|o)\b/i,
       lv: /seans|sesij|interpretācij/i, mk: /толкувањ|сесиј|сеанс/i, nb: /tydning|direkteøkt|veileder|live-les/i,
       nl: /lezing|sessie|duiding|begeleider|live-reading/i, pl: /interpretacj|sesj|seans|wróż/i, pt: /sess[aã]o|interpretaç/i,
       ro: /interpretar|\bsesiun|ghicit/i, ru: /сесси|толковани|трактовк|гид(?!\p{L})/iu, sk: /sedeni|seans|relác/i,
       sl: /tolmačenj|seans/i, sq: /seanc|interpretim/i, sr: /čitanj|sesij|seans|proric/i, sv: /läsning|session|tydning/i,
-      th: /การอ่าน|เซสชัน/, tr: /seans|falcı|kehanet/i, uk: /читанн|сесі|ворож|гаданн|трактуванн/i, "zh-Hant": /嚮導|占星師|導覽/,
+      th: /การอ่าน|เซสชัน|ไลฟ์/, tr: /seans|falcı|kehanet/i, uk: /читанн|сесі|ворож|гаданн|трактуванн/i, "zh-Hant": /嚮導|占星師|導覽|(?<!並非)真人/,
     };
     const sozlukler = import.meta.glob<Record<string, unknown>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
     const bozuk: string[] = [];
@@ -133,6 +137,73 @@ describe("dil", () => {
       }
     }
     expect(bozuk).toEqual([]);
+  });
+
+  it("ad listelerinde iki ayrı ad aynı sözcükle çevrilmez", () => {
+    // Bağlamsız ad listelerinde çeviri modeli iki işarete aynı adı verebiliyor ("Exceeding" ve "Taming" çiftleri gibi).
+    const LISTELER = [
+      ALTIGRAM_ADLARI.slice(1),
+      ["Birch", "Rowan", "Ash", "Alder", "Willow", "Hawthorn", "Oak", "Holly", "Hazel", "Vine", "Ivy", "Reed", "Elder"],
+      ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"],
+      ["Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig"],
+      ["Fire", "Earth", "Air", "Water", "Wood", "Metal", "Cardinal", "Fixed", "Mutable"],
+      ["Total", "Annular", "Partial", "Penumbral", "Hybrid"],
+      ["New Moon", "Waxing crescent", "First quarter", "Waxing gibbous", "Full Moon", "Waning gibbous", "Last quarter", "Waning crescent"],
+      Object.values(SAYI_TIPI),
+      Object.values(DOKUZ_YILDIZ).map((x) => x[0]),
+      Object.values(GUN_USTASI).map((x) => x[0]),
+    ];
+    // Karşıt açının "Opposition"u ile 38. işaret ayrı anahtardır: bir sözcük iki anlama çevrilemez.
+    expect(ALTIGRAM_ADLARI).not.toContain("Opposition");
+    const sozlukler = import.meta.glob<Record<string, string>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const bozuk: string[] = [];
+    for (const [dosya, s] of Object.entries(sozlukler)) {
+      for (const liste of LISTELER) {
+        const gorulen = new Map<string, string>();
+        for (const k of liste) {
+          const v = s[k]?.toLowerCase();
+          if (!v) bozuk.push(`${dosya}: ${k} çevrilmemiş`);
+          else if (gorulen.has(v)) bozuk.push(`${dosya}: ${gorulen.get(v)} = ${k} → ${s[k]}`);
+          else gorulen.set(v, k);
+        }
+      }
+    }
+    expect(bozuk).toEqual([]);
+  });
+
+  it("Maya günleri her dilde \"ad · anlam\" biçiminde yazılır", () => {
+    // Adın yerleşik yazımı olan dillerde ad o yazıyla, ötekilerde özgün hâliyle durur.
+    const KENDI_YAZISI = ["ru", "uk", "bg", "hy", "ko", "ja"];
+    const kaynak = (Object.values(import.meta.glob<{ metinler: { k: string }[] }>("../src/diller/kaynak.json", { eager: true, import: "default" }))[0]?.metinler ?? []).map((m) => m.k);
+    const gunler = kaynak.filter((k) => /^[A-Z][a-z']+ · [A-Z][a-z]+$/.test(k));
+    expect(gunler.length).toBe(20);
+    const sozlukler = import.meta.glob<Record<string, string>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const bozuk: string[] = [];
+    for (const [dosya, s] of Object.entries(sozlukler)) {
+      const kendi = KENDI_YAZISI.includes(dosya.replace(/^.*\/|\.json$/g, ""));
+      for (const k of gunler) {
+        const [ad, anlam, ...fazla] = s[k]!.split(" · ");
+        if (!anlam || fazla.length || (!kendi && ad !== k.split(" · ")[0])) bozuk.push(`${dosya}: ${k} → ${s[k]}`);
+      }
+    }
+    expect(bozuk).toEqual([]);
+  });
+
+  it("rehber unvanları rehberin cinsiyetine uyar (Selene ve Nova dişil, Orion eril)", () => {
+    const UNVAN: Record<string, [string, string, string]> = {
+      ru: ["Теплая", "Спокойный", "Игривая"], uk: ["Тепла", "Спокійний", "Грайлива"], bg: ["Топла", "Спокоен", "Игрива"],
+      mk: ["Топла", "Смирен", "Разиграна"], sr: ["Topla", "Miran", "Razigrana"], bs: ["Topla", "Miran", "Razigrana"],
+      hr: ["Topla", "Miran", "Razigrana"], sl: ["Topla", "Umirjen", "Igriva"], cs: ["Vřelá", "Klidný", "Hravá"],
+      sk: ["Hrejivá", "Pokojný", "Hravá"], pl: ["Ciepła", "Spokojny", "Figlarna"], lt: ["Šilta", "Ramus", "Žaisminga"],
+      lv: ["Silta", "Mierīgs", "Rotaļīga"], ro: ["Caldă", "Calm", "Jucăușă"], it: ["Calorosa", "Calmo", "Vivace"],
+      es: ["Cálida", "Sereno", "Juguetona"], ca: ["Càlida", "Tranquil", "Juganera"], pt: ["Acolhedora", "Calmo", "Brincalhona"],
+      fr: ["Chaleureuse", "Calme", "Espiègle"], el: ["Ζεστή", "Ήρεμος", "Παιχνιδιάρικη"], he: ["חמה", "רגוע", "שובבה"], sq: ["E", "I", "Lojcake"],
+    };
+    const sozlukler = import.meta.glob<Record<string, string>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const ilk = (d: string, k: string) => sozlukler[`../src/diller/${d}.json`]![k]!.split(/[ ,]/)[0];
+    for (const [d, unvan] of Object.entries(UNVAN)) {
+      expect([d, ilk(d, "Warm and intuitive"), ilk(d, "Calm and grounded"), ilk(d, "Playful and curious")]).toEqual([d, ...unvan]);
+    }
   });
 
   it("doğum haritasının her dilde tek adı var", () => {
@@ -159,6 +230,63 @@ describe("dil", () => {
     }
     expect(bakilan).toBeGreaterThan(1500);
     expect(bozuk).toEqual([]);
+  });
+
+  it("zor durumda aranacak numaralar doğrulanmış listeden (çeviri numara uyduruyor: çocuk hattı, kapanmış hat)", () => {
+    // 22 Aralık 2026'da findahelpline.com'un ülke sayfalarından ve resmî sitelerden denetlendi. Değiştirmeden önce kaynağına bakılır.
+    const HATLAR: Record<string, string> = {
+      en: "988 116123 131114",
+      az: "103 988 116123",
+      bg: "080011466 112",
+      bs: "124 988 116123",
+      ca: "024 988 116123",
+      cs: "116123 112",
+      da: "70201201 112",
+      de: "08001110111 142 112",
+      el: "1018 80007773 112",
+      es: "024 8009112000 988",
+      et: "116123 6558088 112",
+      fi: "0925250111 112",
+      fil: "1553 988 116123",
+      fr: "3114 080032123 988",
+      he: "1201 101",
+      hi: "14416 988 116123",
+      hr: "012376470 112",
+      hu: "116123 112",
+      hy: "080000900 112 988 116123",
+      id: "119",
+      it: "0223272327 112",
+      ja: "0120279338 0570064556 119",
+      ka: "112 988 116123",
+      kk: "112 988 116123",
+      ko: "109 119",
+      lt: "116123 112",
+      lv: "116123 112",
+      mk: "112 988 116123",
+      nb: "116123 22400040 113",
+      nl: "113 08000113 1813 112",
+      pl: "116123 112",
+      pt: "188 1411",
+      ro: "0374456420 0800801200 112",
+      ru: "988 116123 1201 112",
+      sk: "0800800566 0800500333 112",
+      sl: "116123 015209900 112",
+      sq: "127 112 988 116123",
+      sr: "0800309309 194",
+      sv: "90101 0925250112 112",
+      th: "1323 1669",
+      tr: "988 116123 08001110111 113",
+      uk: "0800100102 112",
+      "zh-Hant": "1925 119",
+    };
+    const sozlukler = import.meta.glob<Record<string, string>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const cumleler = Object.entries(sozlukler).map(([dosya, s]) => {
+      const [en, ceviri] = Object.entries(s).find(([k]) => k.startsWith("If you're struggling")) ?? ["", ""];
+      return [dosya.replace(/^.*\/|\.json$/g, ""), en, ceviri] as const;
+    });
+    cumleler.push(["en", "", cumleler[0]?.[1] ?? ""]);
+    const ekranda = Object.fromEntries(cumleler.map(([dil, , cumle]) => [dil, numaralar(cumle).flatMap(([, n]) => n ?? []).join(" ")]));
+    expect(ekranda).toEqual(HATLAR);
   });
 
   it("her sözlüğün dil listesinde yeri var (yoksa seçilemez, cihaz dili de eşleşmez)", () => {

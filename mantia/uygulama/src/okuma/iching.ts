@@ -21,12 +21,13 @@ const TABLO = [
   [43, 17, 47, 31, 45, 28, 49, 58],
 ];
 
+/** Wilhelm'in adları. 38 orada "Opposition"; o sözcük karşıt açının anahtarı olduğundan burada "Estrangement". */
 export const ALTIGRAM_ADLARI = [
   "", "The Creative", "The Receptive", "Difficulty at the Beginning", "Youthful Folly", "Waiting", "Conflict", "The Army", "Holding Together",
   "Small Taming", "Treading", "Peace", "Standstill", "Fellowship", "Great Possession", "Modesty", "Enthusiasm", "Following",
   "Work on What Has Been Spoiled", "Approach", "Contemplation", "Biting Through", "Grace", "Splitting Apart", "Return", "Innocence",
   "Great Taming", "Nourishment", "Great Exceeding", "The Abysmal Water", "The Clinging Fire", "Influence", "Duration", "Retreat",
-  "Great Power", "Progress", "Darkening of the Light", "The Family", "Opposition", "Obstruction", "Deliverance", "Decrease", "Increase",
+  "Great Power", "Progress", "Darkening of the Light", "The Family", "Estrangement", "Obstruction", "Deliverance", "Decrease", "Increase",
   "Breakthrough", "Coming to Meet", "Gathering Together", "Pushing Upward", "Oppression", "The Well", "Revolution", "The Cauldron",
   "The Arousing Thunder", "Keeping Still", "Development", "The Marrying Maiden", "Abundance", "The Wanderer", "The Gentle Wind",
   "The Joyous Lake", "Dispersion", "Limitation", "Inner Truth", "Small Exceeding", "After Completion", "Before Completion",

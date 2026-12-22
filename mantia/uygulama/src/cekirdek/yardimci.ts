@@ -17,6 +17,13 @@ export function rastgeleId(): string {
     .replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, "$1-$2-$3-$4-$5");
 }
 
+/** Cümledeki telefon numaraları ayrı parça olur ([yazı, aranacak numara]): dokununca arama açılır. "24 saat" gibi iki haneli sayılar metin kalır. */
+export const numaralar = (s: string) =>
+  s.split(/(\d[\d \u00a0-]*\d)/).map((yazi, i): [string, string | null] => {
+    const numara = yazi.replace(/\D/g, "");
+    return [yazi, i % 2 && numara.length > 2 ? numara : null];
+  });
+
 export function b64(buf: ArrayBuffer): string {
   const u = new Uint8Array(buf);
   let s = "";

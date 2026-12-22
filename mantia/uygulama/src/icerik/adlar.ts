@@ -8,7 +8,6 @@ export const ADLAR = [
   "Rat", "Ox", "Tiger", "Rabbit", "Dragon", "Snake", "Horse", "Goat", "Monkey", "Rooster", "Dog", "Pig",
   "Conjunction", "Sextile", "Square", "Trine", "Opposition",
   "Waxing crescent", "First quarter", "Waxing gibbous", "Waning gibbous", "Last quarter", "Waning crescent",
-  "Wolf", "Snow", "Worm", "Pink", "Flower", "Strawberry", "Buck", "Sturgeon", "Corn", "Harvest", "Hunter's", "Beaver", "Cold",
   "Total", "Annular", "Partial", "Penumbral", "Hybrid",
   "Birch", "Rowan", "Ash", "Alder", "Willow", "Hawthorn", "Oak", "Holly", "Hazel", "Vine", "Ivy", "Reed", "Elder",
 ] as const;

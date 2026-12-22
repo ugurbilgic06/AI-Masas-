@@ -346,10 +346,6 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
-   "k": "Beaver",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "Before Completion",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -411,7 +407,7 @@
   },
   {
    "k": "Born on a {0}. In Thailand, people wear their birthday color for luck.",
-   "n": "{0} = tay.gun · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = cumledeGun(tay.gun) · ekran: ekranlar/Harita.svelte"
   },
   {
    "k": "Both {0}: you get each other quickly.",
@@ -436,10 +432,6 @@
   {
    "k": "Bring it closer to the camera",
    "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Buck",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
    "k": "Buy {0} for {1}",
@@ -610,10 +602,6 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
-   "k": "Cold",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "Coming to Meet",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -668,10 +656,6 @@
   {
    "k": "Copied. Paste it anywhere you like.",
    "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
-  },
-  {
-   "k": "Corn",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
    "k": "Couldn't connect. Check your internet and try again.",
@@ -910,6 +894,10 @@
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
   {
+   "k": "Estrangement",
+   "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
    "k": "Etz'nab' · Flint",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -1051,10 +1039,6 @@
   },
   {
    "k": "Fixed",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
-   "k": "Flower",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
@@ -1254,10 +1238,6 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
-   "k": "Harvest",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "Hawthorn",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -1338,10 +1318,6 @@
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
   {
-   "k": "Hunter's",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "Hybrid",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -1382,7 +1358,7 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
-   "k": "If you're struggling or thinking about harming yourself, please reach out now: in the US call or text 988, in the UK and Ireland call Samaritans on 116 123, or contact local emergency services.",
+   "k": "If you're struggling or thinking about harming yourself, please reach out now: in the US and Canada call or text 988, in the UK and Ireland call Samaritans on 116 123, in Australia call Lifeline on 13 11 14, or contact your local emergency services.",
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
@@ -2143,7 +2119,7 @@
   },
   {
    "k": "Opposition",
-   "n": "sabit değer · ekran: icerik/adlar.ts, okuma/iching.ts"
+   "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
    "k": "Oppression",
@@ -2227,11 +2203,11 @@
   },
   {
    "k": "Payment is charged to your {0} account when you confirm the purchase. Minute packs are a one-time purchase, not a subscription, and they never expire.",
-   "n": "{0} = ios ? \"Apple ID\" : \"Google Play\" · ekran: cekirdek/magaza.ts"
+   "n": "{0} = ios ? \"Apple\" : \"Google Play\" · ekran: cekirdek/magaza.ts"
   },
   {
    "k": "Payment is charged to your {0} account when you confirm the purchase. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel anytime in your {1} subscription settings. Monthly live minutes don't roll over; minute packs never expire.",
-   "n": "{0} = ios ? \"Apple ID\" : \"Google Play\"; {1} = ios ? \"App Store\" : \"Google Play\" · ekran: cekirdek/magaza.ts"
+   "n": "{0} = ios ? \"Apple\" : \"Google Play\"; {1} = ios ? \"App Store\" : \"Google Play\" · ekran: cekirdek/magaza.ts"
   },
   {
    "k": "Payment received. Adding your minutes…",
@@ -2327,10 +2303,6 @@
   },
   {
    "k": "Pig",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
-   "k": "Pink",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
@@ -2806,10 +2778,6 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
-   "k": "Snow",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "So you can talk with your guide during a live reading. Mantia doesn't record your voice.",
    "n": "ekran: cekirdek/izinler.ts"
   },
@@ -2906,20 +2874,12 @@
    "n": "ekran: App.svelte"
   },
   {
-   "k": "Strawberry",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "Strength",
    "n": "sabit değer · ekran: okuma/tarot.ts"
   },
   {
    "k": "Strong chemistry with some friction, the kind that pushes you both to grow.",
    "n": "ekran: ekranlar/Uyum.svelte"
-  },
-  {
-   "k": "Sturgeon",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
    "k": "Subscribe for {0}/{1}",
@@ -3954,10 +3914,6 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
-   "k": "Wolf",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "Wood",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -3968,10 +3924,6 @@
   {
    "k": "Work on What Has Been Spoiled",
    "n": "sabit değer · ekran: okuma/iching.ts"
-  },
-  {
-   "k": "Worm",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
    "k": "Write my portrait",
@@ -4802,10 +4754,6 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
-   "k": "altı çizgi gerekir",
-   "n": "sabit değer · ekran: okuma/iching.ts"
-  },
-  {
    "k": "ambition and unusual new paths",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -5211,7 +5159,7 @@
   },
   {
    "k": "{0} Moon",
-   "n": "{0} = t(bas(e.ad === \"hunters\" ? \"hunter's\" :  | {0} = o.ay · ekran: ekranlar/Bugun.svelte, paylasim/icerik.ts"
+   "n": "{0} = bas(e.ad === \"hunters\" ? \"hunter's\" : e. | {0} = o.ay · ekran: ekranlar/Bugun.svelte, paylasim/icerik.ts"
   },
   {
    "k": "{0} Rising",
@@ -5231,11 +5179,11 @@
   },
   {
    "k": "{0} and {1} feed each other.",
-   "n": "{0} = bas(ea); {1} = eb · ekran: ekranlar/Uyum.svelte"
+   "n": "{0} = ilkBuyuk(ea); {1} = eb · ekran: ekranlar/Uyum.svelte"
   },
   {
    "k": "{0} and {1} work differently, which can teach you both.",
-   "n": "{0} = bas(ea); {1} = eb · ekran: ekranlar/Uyum.svelte"
+   "n": "{0} = ilkBuyuk(ea); {1} = eb · ekran: ekranlar/Uyum.svelte"
   },
   {
    "k": "{0} challenges your {1}",

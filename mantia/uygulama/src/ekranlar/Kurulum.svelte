@@ -86,7 +86,7 @@
       <p class="cumle">
         {t("Your Sun shows how you shine, your Moon how you feel, and your rising sign how you meet the world.")}
       </p>
-      <dl class="diger">
+      <dl class="diger" {@attach sigdir("dt", "dd")}>
         <div>
           <dt>{t("Chinese zodiac")}</dt>
           <dd>{t("{0} {1}", t(bas(k.cin.sutun.element)), t(bas(k.cin.sutun.hayvan)))}</dd>

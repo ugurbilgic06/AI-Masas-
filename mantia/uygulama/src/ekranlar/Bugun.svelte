@@ -120,7 +120,7 @@
   // Dolunayın halk adı (Cold Moon, Wolf Moon) İngilizcede yerleşiktir, öteki dillerde yalnız "dolunay" denir.
   const evreYazi = (e: AnaEvre) =>
     e.tur === "full"
-      ? (e.ad && dil() === "en" ? t("{0} Moon", t(bas(e.ad === "hunters" ? "hunter's" : e.ad))) : t("Full Moon")) + (e.super ? ` · ${t("supermoon")}` : "") + (e.mavi ? ` · ${t("blue moon")}` : "")
+      ? (e.ad && dil() === "en" ? t("{0} Moon", bas(e.ad === "hunters" ? "hunter's" : e.ad)) : t("Full Moon")) + (e.super ? ` · ${t("supermoon")}` : "") + (e.mavi ? ` · ${t("blue moon")}` : "")
       : e.tur === "new"
         ? t("New Moon")
         : e.tur === "first-quarter"

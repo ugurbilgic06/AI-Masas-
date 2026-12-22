@@ -217,7 +217,7 @@ function anahtarlar() {
     const kaynak = ts.createSourceFile("x.ts", kod, ts.ScriptTarget.ES2022, true);
     const yer = relative(SRC, f);
     const gez = (n) => {
-      if (ts.isImportDeclaration(n) || ts.isExportDeclaration(n)) return;
+      if (ts.isImportDeclaration(n) || ts.isExportDeclaration(n) || ts.isThrowStatement(n)) return;
       if (ts.isStringLiteralLike(n)) {
         const p = n.parent;
         const anahtarMi = p && (ts.isPropertyAssignment(p) || ts.isPropertySignature(p)) && p.name === n;

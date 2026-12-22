@@ -4,6 +4,7 @@
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import { bildir, geri, kayit, okuma, sonNotlar, ui } from "../cekirdek/uygulama.svelte";
   import { bildirGonder } from "../cekirdek/api";
+  import { numaralar } from "../cekirdek/yardimci";
 
   const NEDENLER: [string, string][] = [
     ["uygunsuz", t("Inappropriate or hurtful")],
@@ -12,6 +13,9 @@
     ["teknik", t("Technical problem")],
     ["diger", t("Something else")],
   ];
+  const kriz = numaralar(
+    t("If you're struggling or thinking about harming yourself, please reach out now: in the US and Canada call or text 988, in the UK and Ireland call Samaritans on 116 123, in Australia call Lifeline on 13 11 14, or contact your local emergency services."),
+  );
   let neden = $state("");
   let not = $state("");
   let gonderiliyor = $state(false);
@@ -44,7 +48,7 @@
   </div>
   <textarea class="alan" bind:value={not} maxlength="500" rows="3" placeholder={t("What happened? (optional)")}></textarea>
   <button class="dugme orta" disabled={!neden || gonderiliyor} onclick={gonder}>{gonderiliyor ? t("Sending…") : t("Send report")}</button>
-  <p class="kriz">{t("If you're struggling or thinking about harming yourself, please reach out now: in the US call or text 988, in the UK and Ireland call Samaritans on 116 123, or contact local emergency services.")}</p>
+  <p class="kriz">{#each kriz as [yazi, numara], i (i)}{#if numara}<a href="tel:{numara}">{yazi}</a>{:else}{yazi}{/if}{/each}</p>
 </Yaprak>
 
 <style>
@@ -101,5 +105,9 @@ textarea {
   font-size: 1rem;
   line-height: 1.55;
   text-wrap: pretty;
+}
+
+.kriz a {
+  white-space: nowrap;
 }
 </style>

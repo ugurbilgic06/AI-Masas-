@@ -118,6 +118,6 @@ export function yasalMetin(tekSeferlik = false): string {
   const ios = PLATFORM === "ios";
   // Dakika paketi panelinde abonelik yenileme yazısı yanıltır: tek seferlik alımın kendi metni.
   if (tekSeferlik)
-    return t("Payment is charged to your {0} account when you confirm the purchase. Minute packs are a one-time purchase, not a subscription, and they never expire.", ios ? "Apple ID" : "Google Play");
-  return t("Payment is charged to your {0} account when you confirm the purchase. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel anytime in your {1} subscription settings. Monthly live minutes don't roll over; minute packs never expire.", ios ? "Apple ID" : "Google Play", ios ? "App Store" : "Google Play");
+    return t("Payment is charged to your {0} account when you confirm the purchase. Minute packs are a one-time purchase, not a subscription, and they never expire.", ios ? "Apple" : "Google Play");
+  return t("Payment is charged to your {0} account when you confirm the purchase. The subscription renews automatically at the same price unless you cancel at least 24 hours before the period ends. Manage or cancel anytime in your {1} subscription settings. Monthly live minutes don't roll over; minute packs never expire.", ios ? "Apple" : "Google Play", ios ? "App Store" : "Google Play");
 }

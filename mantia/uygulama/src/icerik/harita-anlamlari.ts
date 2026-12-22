@@ -90,8 +90,11 @@ export const cinElementAnlami = (e: CinElement) => t(CIN_ELEMENT[e]);
 
 export const gunUstasiAnlami = (g: Gok) => ({ imge: t(GUN_USTASI[g][0]), anlam: t(GUN_USTASI[g][1]) });
 
-/** Yıl yıldızının adı ("1 White Water") ve sözü. */
-export const dokuzYildizAnlami = (n: number) => ({ ad: `${n} ${t(DOKUZ_YILDIZ[n][0])}`, soz: t(DOKUZ_YILDIZ[n][1]) });
+/** Yıl yıldızının adı ("1 White Water") ve sözü. Japonca, Korece ve Çince ad sayıyı içinde taşır (一白水星): önüne yazılmaz. */
+export const dokuzYildizAnlami = (n: number) => {
+  const ad = t(DOKUZ_YILDIZ[n][0]);
+  return { ad: /^[一二三四五六七八九일이삼사오육칠팔구]/.test(ad) ? ad : `${n} ${ad}`, soz: t(DOKUZ_YILDIZ[n][1]) };
+};
 
 // ---------- numeroloji ve diğerleri ----------
 export const sayiAnlami = (n: number) => t(SAYI[n] ?? SAYI[n % 9 || 9]);

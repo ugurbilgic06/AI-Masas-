@@ -137,7 +137,7 @@
 
       <section class="rehber yuzey" aria-label={t("Your guide")}>
         <RehberYuzu {rehber} boyut={54} />
-        <div class="dolgu">
+        <div class="dolgu" {@attach sigdir(".etiket", "small")}>
           <span class="etiket">{t("Reading with you")}</span>
           <b>{rehber.ad}</b>
           <small>{rehber.unvan()}</small>
