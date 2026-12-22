@@ -1,7 +1,7 @@
 // Ders motoru: canlı dersin bütün hâlleri tek yerde.
 //
 //   hazırlık ──Şefi çağır──▶ bağlanıyor ──hazır──▶ canlı ──sessizlik / bekleyen zamanlayıcı──▶ bekliyor
-//                                  ▲  │kopukluk (3 deneme)        │  konuşunca / Şefi çağır / süre dolunca
+//                                  ▲  │kopukluk (3-8 deneme)      │  konuşunca / Şefi çağır / süre dolunca
 //                                  └──┴─────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
 //
@@ -75,6 +75,8 @@ const ARKA_PLAN_MS = 45_000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
 const KOPUK_MS = 20_000;
+/** Kopan bağlantı bu aralıklarla (sn) yeniden denenir. Şef hiç bağlanmadıysa yalnız ilk üçü: hata çabuk görünsün. */
+const TEKRAR_SN = [1.2, 2.4, 3.6, 5, 6, 7, 8, 8];
 /** Şef zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */
 const BEKLET_EN_GEC_MS = 15_000;
 /** Zamanlayıcı beklemesinde sesle uyandırmak için gereken net konuşma (mutfak gürültüsü yüzünden uzun). */
@@ -199,6 +201,8 @@ export class Ders {
   private bekletilecek: { z: Zamanlayici; t: number } | null = null;
   /** Yeniden bağlanırken sunucuya söylenecek, süresi dolan zamanlayıcı. */
   private uyandiran: string | null = null;
+  /** Bağlantı yokken süresi dolan zamanlayıcılar: ilki bir sonraki bağlantıyla, kalanı şef hazır olunca söylenir. */
+  private bitenler: string[] = [];
   /** Bir sonraki bağlantıda şefe "kaç dakika sonra dönüldü" söylenir; şef hazır olunca silinir. */
   private dondu: number | null = null;
   /** Ara verilmedi, telefonun interneti kısa süre koptu: şef dönünce bunu söyler. */
@@ -346,8 +350,8 @@ export class Ders {
       q.set("kisi", String(this.tarif.sofra.kisi));
     }
     for (const [k, v] of Object.entries(profilGonder(this.b.profil) ?? {})) q.set(k, v);
+    this.uyandiran ??= this.bitenler.shift() ?? null;
     if (this.uyandiran) q.set("uyandi", this.uyandiran);
-    this.uyandiran = null;
     if (devam) {
       const ozet = izOzeti(this.ilerleme.iz);
       if (ozet) q.set("ozet", ozet);
@@ -426,7 +430,9 @@ export class Ders {
         this.alt = "dinliyor";
         this.dondu = null;
         this.koptu = false;
+        this.uyandiran = null;
         this.mola = null;
+        for (const etiket of this.bitenler.splice(0)) this.gonder({ type: "zaman", etiket });
         this.kareDongusu();
         // Bağlantı kurulurken uygulamadan çıkıldıysa şef hemen beklemeye geçer (süre işlemesin).
         if (document.hidden) this.arkaPlanMolasi();
@@ -724,6 +730,7 @@ export class Ders {
       if (this.bekletilecek?.z.id === z.id) this.bekletilecek = null;
       this.notGoster(t("Süre doldu: {0}", z.etiket));
       if (this.hal === "canli") this.gonder({ type: "zaman", etiket: z.etiket });
+      else if (this.hal === "baglaniyor") this.bitenler.push(z.etiket);
     }
     const beklenen = this.bekleme && biten.find((z) => z.etiket === this.bekleme!.etiket);
     if (this.hal === "bekliyor" && beklenen) {
@@ -810,14 +817,17 @@ export class Ders {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
-    if (this.deneme >= 3) {
+    const sn = TEKRAR_SN[this.deneme];
+    if (!sn || (!this.basladi && this.deneme >= 3)) {
       this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
       return;
     }
     this.deneme++;
+    // Ara uzadıysa kullanıcı ekrana bakıp bekliyordur: dönünce ilk sözü şef söyler.
+    if (this.deneme > 3) this.sustu(0);
     this.hal = "baglaniyor";
     // İlk bağlantı hiç hazır olmadıysa şef yine baştan karşılar.
-    window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1200 * this.deneme);
+    window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1000 * sn);
   }
 
   mikrofonDegistir() {

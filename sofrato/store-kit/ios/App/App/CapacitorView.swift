@@ -29,14 +29,23 @@ final class SofratoBridgeViewController: CAPBridgeViewController {
         pencereDugmeleriPayi()
     }
 
-    /// On iPad an iPhone app opens in a window. The system draws two round buttons (enlarge, rotate) over its bottom right
-    /// corner; they are not part of the safe area and no API reports them (measured on iPadOS 27.3: up to 68 pt from the
-    /// bottom). The bottom inset is filled up to 76 pt so the menu and the bottom buttons stay above them. The three dots at
-    /// the top left are handled in SceneDelegate.
+    /// On iPad an iPhone app opens in a window and the system draws its own buttons over the page; no API reports where they
+    /// are. Measured in the simulator:
+    /// - iPadOS 26: no safe area at all, the three dots at the top left sit within the first 28 pt. The top inset is filled
+    ///   up to 28 pt.
+    /// - iPadOS 27: the top inset is already 32 pt (the dots are handled in SceneDelegate). Two round buttons (enlarge,
+    ///   rotate) cover the bottom right corner: side by side up to 68 pt in portrait (window 410 x 1180), stacked up to
+    ///   133 pt in landscape (410 x 820). The bottom inset is filled up to 76 or 140 pt, so the menu and the bottom buttons
+    ///   stay above them.
     private func pencereDugmeleriPayi() {
         guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
-        let ek = max(0, 76 - pencere.safeAreaInsets.bottom)
-        if additionalSafeAreaInsets.bottom != ek { additionalSafeAreaInsets.bottom = ek }
+        var ek = UIEdgeInsets.zero
+        ek.top = max(0, 28 - pencere.safeAreaInsets.top)
+        if #available(iOS 27.0, *) {
+            let alt: CGFloat = pencere.bounds.height < pencere.bounds.width * 2.5 ? 140 : 76
+            ek.bottom = max(0, alt - pencere.safeAreaInsets.bottom)
+        }
+        if additionalSafeAreaInsets != ek { additionalSafeAreaInsets = ek }
     }
 }
 

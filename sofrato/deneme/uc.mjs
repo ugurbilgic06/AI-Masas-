@@ -165,9 +165,9 @@ if (calis("kopma")) {
     const t1 = Date.now();
     await son2.ws.close();
     son2.server?.close();
-    await page.getByText("Bağlantı koptu.").waitFor({ timeout: 25000 });
+    await page.getByText("Bağlantı koptu.").waitFor({ timeout: 60000 });
     const redler = kanallar.filter((k) => k.red).length;
-    not("kalıcı kopma → 3 denemeden sonra bitiş ekranı", redler === 3, `${redler} deneme, ${Date.now() - t1} ms`);
+    not("kalıcı kopma → 40 saniye boyunca 8 denemeden sonra bitiş ekranı", redler === 8, `${redler} deneme, ${Date.now() - t1} ms`);
     await ekran(page, "3-kopma-bitis");
     // 2c: "Tekrar bağlan"
     reddet = false;
