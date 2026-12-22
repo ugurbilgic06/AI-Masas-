@@ -335,7 +335,7 @@
           <button class="dugme ince" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>
         {:else if hazir}
           {#if !onayli}
-            <OnayKutusu bind:checked={riza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.")} <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
+            <OnayKutusu bind:checked={riza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Sofrato fotoğrafları saklamaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")} <button type="button" class="bag satir-ici" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
             </OnayKutusu>
           {/if}
           <button class="dugme" disabled={!onayli && !riza} onclick={oku}>{kip === "yemek" ? t("Tarifini çıkar") : t("Tarifi oku")}<Simge ad="ileri" boyut={24} /></button>

@@ -50,6 +50,8 @@ export type Kayit = {
   desen_onay?: number;
   /** Gördüğünü pişir açık rızası (bağlantı, yazı ve fotoğraflar; tarif fotoğrafını da kapsar). */
   gor_onay?: number;
+  /** Onaylanan metnin sürümü (OKUMA_ONAY_SURUM); yoksa 1. */
+  gor_surum?: number;
   son_tarif?: string;
   /** Tarif başına seçilen porsiyon (kişi). */
   kisi?: Record<string, number>;

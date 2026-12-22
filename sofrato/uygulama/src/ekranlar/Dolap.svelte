@@ -321,7 +321,7 @@
           </div>
           {#if rizaSor}
             <div class="foto-riza">
-              <OnayKutusu bind:checked={fotoRiza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.")} <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
+              <OnayKutusu bind:checked={fotoRiza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Sofrato fotoğrafları saklamaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")} <button type="button" class="bag satir-ici" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
               </OnayKutusu>
               <button type="button" class="dugme orta" disabled={!fotoRiza} onclick={rizaylaFotografla}><Simge ad="foto" boyut={20} />{t("Fotoğraf çek")}</button>
             </div>

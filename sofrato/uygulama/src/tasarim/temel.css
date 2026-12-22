@@ -425,6 +425,35 @@ hr {
   text-underline-offset: 0.2em;
 }
 
+/* Satır içi bağlantı: genel düğme yüksekliği satırı büyütmesin; dokunma alanı ::after ile 44 px. */
+.bag.satir-ici {
+  position: relative;
+  display: inline;
+  min-height: 0;
+  height: auto;
+  vertical-align: baseline;
+  padding: 0;
+  border: 0;
+  background: var(--saydam);
+  color: var(--vurgu-yazi);
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.bag.satir-ici::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
 .soluk-yazi {
   color: var(--ikincil);
 }

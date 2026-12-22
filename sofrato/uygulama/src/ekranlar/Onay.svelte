@@ -288,7 +288,7 @@
             <OnayKutusu bind:checked={aktarim}>
               {@html kalin(riza[0] ?? "")}<button
                 type="button"
-                class="bag metin-bagi"
+                class="bag satir-ici"
                 onclick={(e) => {
                   e.preventDefault();
                   disAc(yasalAdres("gizlilik"));
@@ -862,35 +862,6 @@
     block-size: 1px;
     margin-inline-start: 36px;
     background: var(--cizgi);
-  }
-
-  /* Satır içi bağlantı: genel düğme yüksekliği satırı büyütmesin; dokunma alanı ::after ile 44 px. */
-  .metin-bagi {
-    position: relative;
-    display: inline;
-    min-height: 0;
-    height: auto;
-    vertical-align: baseline;
-    padding: 0;
-    border: 0;
-    background: var(--saydam);
-    color: var(--vurgu-yazi);
-    font-size: inherit;
-    font-weight: 700;
-    line-height: inherit;
-    text-align: start;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    overflow-wrap: anywhere;
-  }
-
-  .metin-bagi::after {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 50%;
-    height: 44px;
-    transform: translateY(-50%);
   }
 
   .guvenlik,

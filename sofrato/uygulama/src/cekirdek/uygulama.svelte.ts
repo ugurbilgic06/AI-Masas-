@@ -445,9 +445,13 @@ export function tarifBul(id?: string | null): Tarif | null {
 // ---------- kendi desenin ----------
 /** Desen okuma sunucuda açık mı (hak bitmiş olsa da giriş görünür; ekran planı anlatır). */
 export const desenAcik = () => !!durum.desen?.acik;
-export const desenOnayli = () => !!kayit.gor_onay;
+/** Okuma onayının metni değişince artar; eski metni onaylayan bir kez daha görür.
+ * 2: fotoğrafları Google'ın 55 güne kadar tutabileceği de yazıyor (22 Aralık 2026). */
+export const OKUMA_ONAY_SURUM = 2;
+export const desenOnayli = () => !!kayit.gor_onay && (kayit.gor_surum ?? 1) >= OKUMA_ONAY_SURUM;
 export function desenOnayVer() {
   kayit.gor_onay = Date.now();
+  kayit.gor_surum = OKUMA_ONAY_SURUM;
   kaydet();
 }
 /** Kendi desenlerin, en yenisi başta. */
