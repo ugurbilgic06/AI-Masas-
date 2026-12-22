@@ -2,7 +2,7 @@
 
 Kullanıcı ön kamerayla prova yapar (iş görüşmesi, sunum, ilk tanışma, zor konuşma, satış, serbest).
 Telefon iki saniyede bir kamera karesi ve mikrofon sesini gönderir; hoca (Gemini Live 1, OpenRouter
-üzerinden) sesli ipucu verir, en önemli ipucunu ekrana yazar, prova sonunda karne çıkarır.
+üzerinden) sesli ipucu verir, prova sonunda karne çıkarır. En önemli ipucu koçun sözünden çıkarılıp ekrana yazılır.
 Türkçe (İnsan Oku) ve İngilizce (Read Anybody) aynı kodla çalışır.
 
 Adı (Mirac 20 Ara 2026 17.01 Amsterdam, kart): **Beden Dili Koçu** / **Body Language Coach**. Uygulamaya giren
@@ -176,10 +176,18 @@ kaldığı yerden devam ve hafıza kuralı). Uygulama güncellemesi gerekmez: he
     görünür. İlk kez gelen büyük küreyi görür.
   - Canlı altyazı (`aracYazisi`): model ara sıra aracı çağırmak yerine çağrıyı yazıya döküyor (21 Ara'da dokuz gerçek
     denemenin birinde "ekrana_yaz(metin=…", 0.3.8 denemesinde iki yanıtta <tool_code> … </tool_code> içinde). Sayfa bunu
-    altyazıdan ayıklar, ipucunu araç çağrılmış gibi ekrana koyar. Sunucu 0.3.9 aynı ayıklamayı istemciye göndermeden
+    altyazıdan ayıklar. Sunucu 0.3.9 aynı ayıklamayı istemciye göndermeden
     yapar, çünkü mağazadaki 1.2.0 kendi paketindeki eski sayfayı kullanır ve altyazıyı olduğu gibi gösterir. İki kopya
-    aynı kalmalı (`yazi-deneme.cjs` denetler). `oturum.olay.yaziya_arac` kaç yanıtta olduğunu sayar; yazının kendisi
-    saklanmaz. Yazıya dökülen `hafiza(hatirla=false)` da hafızayı siler (gerçek çağrı yoksa).
+    aynı kalmalı (`yazi-deneme.cjs` denetler). Yazıya dökülen `hafiza(hatirla=false)` da hafızayı siler (gerçek çağrı
+    yoksa).
+  - Ekrandaki ipucu (sunucu 0.3.12): koçun `ekrana_yaz` aracı kalktı. Gemini Live her araç sonucuna istenmeden bir yanıt
+    daha veriyor (22 Ara, 12 gerçek deneme: on sessiz provanın beşinde; aynı söz ikinci kez, bir kez 50 sn boyunca kendi
+    İngilizce notları) ve OpenRouter sonucu "sessiz" gönderme ayarını geçirmiyor. İpucunu artık koçun biten sözünden
+    küçük bir yazı modeli çıkarır (`ipucuCikar`, ayar `ipucu_model`, '-' kapatır; çağrısı ~0,0001 USD) ve `io.not` ile
+    aynı yere yazılır. Öneri yoksa ya da 4 sn'de yanıt gelmezse ipucu görünmez, prova sürer (`olay.ipucu_hata`).
+  - Koç yine de araç adı ya da kendine not okumaya başlarsa (`IC_NOT`: alt çizgili ad, `{`, "• **Tone:**", "### ") o
+    yanıtın kalanı telefona gitmez, sesi de susar. `oturum.olay.ic_not` kaç yanıtta olduğunu sayar; yazının kendisi
+    saklanmaz. 22 Ara'daki 215 gerçek koç sözünde yanlış alarm yok.
   - Görüntü yoksa (sunucu 0.3.9): "Nasıl görünüyorum?" anında son karenin üstünden 12 sn geçmişse koça göremediğini
     söylemesi istenir; provada hiç kare gelmediyse karne yalnız konuşmadan yazılır.
   - Uygulama `&ekran=gelisim` ile bu ekranı doğrudan açabilir; geri tuşu `donus` adresine döner.
@@ -251,7 +259,7 @@ curl -X POST "http://127.0.0.1:8787/yonetim/ayar?kod=yerel" --data-urlencode "ko
 # curl "http://127.0.0.1:8787/api/hak?cihaz=cihaz-0000-0000-0001&uye=test-pro-aylik-0001"
 node e2e-uygulama.cjs   # Playwright: uygulama modu, ek paket ekranı, köprü, kabuk taklidi, kod modu (36 kontrol)
 # Sıra: önce hafiza-deneme.cjs (rc_ios=appl_yerel ayarını o yazar), sonra e2e-uygulama.cjs.
-NODE_PATH=<ws> node yazi-deneme.cjs   # yazıya dökülen araç çağrısı ve görüntüsüz prova, ham akışta (10 kontrol, 10 sn)
+NODE_PATH=<ws> node yazi-deneme.cjs   # yazıya dökülen araç çağrısı, okunan notlar, ipucu ve görüntüsüz prova, ham akışta (13 kontrol, 25 sn)
 NODE_PATH=<ws> WRANGLER=<wrangler> node tavan-deneme.cjs   # süre ve harcama tavanları (31 kontrol, 70 sn; ayarları kendi yazar)
 # İki deneme yan yana: klasörü kopyala, her zinciri kendi ağ alanında çalıştır (unshare -rn + lo'yu aç): portlar çakışmaz.
 # workers.cloudflare.com'a erişilemeyen ortamda wrangler dev Request.cf yerine ülkesi US olan yer tutucu kullanır ve

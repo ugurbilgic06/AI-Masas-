@@ -1,4 +1,5 @@
-// Koçun yazıya döktüğü araç çağrıları ve görüntüsüz prova (sunucu 0.3.9): yerel wrangler dev + sahte model, ham WebSocket.
+// Koçun yazıya döktüğü araç çağrıları ve görüntüsüz prova (sunucu 0.3.9), yinelenen söz, sesli okunan notlar ve ekrandaki
+// ipucu (0.3.12): yerel wrangler dev + sahte model, ham WebSocket.
 // NODE_PATH=<ws paketinin node_modules'u> node yazi-deneme.cjs   (yaklaşık 20 sn)
 // Mağazadaki 1.2.0 altyazıyı olduğu gibi gösterir; bu yüzden ayıklamanın sunucuda yapıldığı ham akışta denetlenir.
 const WebSocket = require("ws");
@@ -40,11 +41,12 @@ const ORNEK = [
 
 function baglan(dil, cihaz) {
   const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?k=TEST01&dil=${dil}&senaryo=gorusme&cihaz=${cihaz}&platform=web&surum=yazi-deneme&izin=3`);
-  const b = { ws, tur: [], notlar: [], karne: null, hazir: false, bitti: 0, kapandi: false };
+  const b = { ws, tur: [], ses: [], notlar: [], karne: null, hazir: false, bitti: 0, kapandi: false };
   ws.on("message", (d) => {
     const x = JSON.parse(d.toString());
     if (x.type === "io.hazir") b.hazir = true;
-    else if (x.type === "response.created") b.tur.push([]);
+    else if (x.type === "response.created") b.ses[b.tur.push([]) - 1] = 0;
+    else if (x.type === "response.output_audio.delta") b.ses[b.tur.length - 1] += (x.delta.length * 0.75) / 48000;
     else if (x.type === "io.altyazi") b.tur[b.tur.length - 1].push(x.d);
     else if (x.type === "io.not") b.notlar.push([b.tur.length, x.metin]);
     else if (x.type === "io.karne") b.karne = x.karne;
@@ -63,14 +65,16 @@ async function kosul(f, ms = 12000) {
   }
   return false;
 }
-// Bir istek gönderir, yanıtı bitince o yanıtın altyazı parçalarını ve ipuçlarını döndürür.
+// Bir istek gönderir, yanıtı bitip ipucu geldikten sonra (en çok 1 sn) o yanıtın altyazı parçalarını, sesini (sn) ve
+// ipuçlarını döndürür. Bu sürede başlayan başka yanıt "fazla" sayılır.
 async function sor(b, istek) {
   const n = b.bitti;
   gonder(b, istek);
   await kosul(() => b.bitti > n);
+  await bekle(1000);
   const p = b.tur[n] || [];
   const ara = p.map((_, i) => p.slice(0, i + 1).join(""));
-  return { metin: p.join(""), ara, notlar: b.notlar.filter(([t]) => t === n + 1).map(([, m]) => m) };
+  return { metin: p.join(""), ara, ses: b.ses[n], fazla: b.tur.length - n - 1, notlar: b.notlar.filter(([t]) => t === n + 1).map(([, m]) => m) };
 }
 const kayit = async () => (await (await fetch(`${MODEL}/kayit?bas=0`)).json()).satirlar.filter((x) => x.startsWith("metin "));
 
@@ -94,14 +98,14 @@ const kayit = async () => (await (await fetch(`${MODEL}/kayit?bas=0`)).json()).s
   await fetch(`${TABAN}/yonetim/ayar?kod=yerel`, { method: "POST", body: new URLSearchParams({ uygulama_acik: "1", satis_acik: "1", kodlar: "TEST01:120:Yerel", ucretsiz_sn: "300" }), redirect: "manual" });
   const cihaz = (a) => `yazi-${a}-` + crypto.randomBytes(6).toString("hex");
 
-  // A) İngilizce: çağrı yalnız yazıda. Altyazıda iz yok, ipucu ekrana düşer; görüntü varken olağan komut gider.
+  // A) İngilizce: çağrı yalnız yazıda. Altyazıda iz yok, ipucu koçun sözünden çıkarılır; görüntü varken olağan komut gider.
   {
     const b = baglan("en", cihaz("a"));
     await kosul(() => b.bitti >= 1);
     gonder(b, { type: "kare", d: KARE });
     const r = await sor(b, { type: "kontrol" });
     yaz("A yazıya dökülen çağrı istemciye gitmiyor", r.metin === "Your posture is upright, nice." && r.ara.every((x) => !SIZINTI.test(x)), JSON.stringify(r.ara));
-    yaz("A yazıdaki ipucu ekrana düşüyor", r.notlar.length === 1 && r.notlar[0] === "Keep your hands visible", JSON.stringify(r.notlar));
+    yaz("A ipucu ekrana düşüyor (tırnaksız, noktasız)", r.notlar.length === 1 && r.notlar[0] === "Keep your hands visible", JSON.stringify(r.notlar));
     const k = await sor(b, { type: "karne" });
     yaz("A karne geliyor, görüntülü komutla", !!b.karne && k.metin.length > 5);
     gonder(b, { type: "bitir" });
@@ -111,15 +115,20 @@ const kayit = async () => (await (await fetch(`${MODEL}/kayit?bas=0`)).json()).s
   yaz("A görüntü varken olağan komutlar", s.some((x) => /Look at the latest frames/.test(x)) && s.some((x) => /only behavior you saw and heard/.test(x)) && !s.some((x) => /no picture/.test(x)));
   const once = s.length;
 
-  // B) Türkçe, hiç kare yok: koça göremediği söylenir. Aynı ipucu hem çağrı hem yazı ise bir kez; benzer sözler durur.
+  // B) Türkçe, hiç kare yok: koça göremediği söylenir. Söz yinelenmez, notlar okunmaz, ipucu bir kez gelir; benzer sözler durur.
   {
     const c = cihaz("b");
     await fetch(`${TABAN}/api/hafiza`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz: c, islem: "ac" }) });
     const b = baglan("tr", c);
     await kosul(() => b.bitti >= 1);
-    await sor(b, { type: "kontrol" });
-    const cift = await sor(b, { type: "metin", d: "çift ipucu" });
-    yaz("B aynı ipucu çağrıda ve yazıda: ekrana bir kez", cift.notlar.length === 1 && cift.notlar[0] === "Aralarda nefes al" && cift.metin === "Güzel gidiyorsun. Peki, neden bu iş?", JSON.stringify([cift.metin, cift.notlar]));
+    const kontrol = await sor(b, { type: "kontrol" });
+    yaz("B koç sözünü yinelemiyor, ipucu bir kez", kontrol.fazla === 0 && kontrol.metin === "Duruşun dik, güzel. Ellerini biraz daha görünür tut." && kontrol.notlar.join() === "Ellerini kadrajda tut", JSON.stringify([kontrol.fazla, kontrol.metin, kontrol.notlar]));
+    const notlar = await sor(b, { type: "metin", d: "notlarını oku" });
+    yaz("B kendi notlarını okuyunca sesi ve yazısı kesiliyor", notlar.metin === "Güzel gidiyorsun, sürdür." && notlar.ses < 0.8 && !notlar.notlar.length, JSON.stringify([notlar.metin, notlar.ses]));
+    const uydurma = await sor(b, { type: "metin", d: "uydurma araç" });
+    yaz("B uydurma araç adı ve içeriği söylenmiyor", /^Bize kendinden biraz bahseder misin\?( kamera)?$/.test(uydurma.metin) && uydurma.ses < 1.4, JSON.stringify([uydurma.metin, uydurma.ses]));
+    const bozuk = await sor(b, { type: "metin", d: "ipucu bozuk" });
+    yaz("B ipucu çıkarılamazsa prova sürüyor", bozuk.metin === "Bu sözde ipucu bozuk, prova yine de sürüyor." && bozuk.ses > 1.5 && !bozuk.notlar.length && !b.kapandi, JSON.stringify([bozuk.metin, bozuk.ses]));
     const benzer = await sor(b, { type: "metin", d: "benzer söz" });
     yaz("B araç adına benzeyen sözler altyazıda duruyor", benzer.metin === "Karne birazdan hazır. Ekranda ellerin görünsün, sonra yüzünü dön ekrana", benzer.metin);
     const ac = await (await fetch(`${TABAN}/api/hafiza?cihaz=${c}`)).json();

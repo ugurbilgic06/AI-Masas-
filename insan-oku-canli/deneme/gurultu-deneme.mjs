@@ -87,7 +87,7 @@ function prova(ad, s) {
       platform: "oztest", surum: "oztest", devam: "0", izin: "3",
     });
     const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
-    const cizelge = [], ozet = { selam: null, araya: 0, yanit: null, kontrol: null }, soz = SOZ[s.soz];
+    const cizelge = [], ozet = { selam: null, araya: 0, yanit: null, kontrol: null, sesli: 0, ipucu: 0 }, soz = SOZ[s.soz];
     const kapi = s.kapi ? mikrofonKapisi(4000, 0.45) : null;
     let t0 = 0, z = 0, n = 0, sonKare = -1e9, calmaBitis = 0, yanitVar = false, sesVar = false, altyazi = "", bitti = false;
     let yanitNo = 0, parcalar = [], yazilar = [], sesMs = 0;
@@ -176,7 +176,10 @@ function prova(ad, s) {
         if (SES) parcalar.push(Buffer.from(x.delta, "base64"));
         calmaBitis = Math.max(calmaBitis, Date.now() + 80) + ms;
         kapi?.calar(ms, Date.now());
-        if (!sesVar) kocBasladi();
+        if (!sesVar) {
+          ozet.sesli++;
+          kocBasladi();
+        }
         sesVar = true;
       } else if (x.type === "io.altyazi") {
         altyazi += x.d;
@@ -192,8 +195,8 @@ function prova(ad, s) {
         if (x.status !== "completed") yaz(`yanıt ${x.status}`);
       } else if (x.type === "speech_started") yaz("model: söz başladı");
       else if (x.type === "io.not") {
+        ozet.ipucu++;
         yaz(`ekran: ${x.metin}`);
-        kapi?.iste(Date.now()); // sunucu aracın sonucunu verdi: sözün devamı bekleniyor
       } else if (x.type === "io.durdu" || x.type === "io.hata") {
         yaz(`${x.type} ${x.kod}`);
         if (x.type === "io.durdu") bit();
@@ -218,5 +221,6 @@ for (const r of sonuclar) {
   console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}` : r.ugultu ? `uğultu ${r.ugultu}` : "sessiz oda"}, ${r.soz}${r.kapi ? ", mikrofon kapısı" : ""})`);
   for (const c of r.cizelge) console.log("   " + c);
 }
-console.log("\nSENARYO        SELAM      SÖZE GİRME  CEVAPTAN SONRA  NASIL GÖRÜNÜYORUM");
-for (const { ad, ozet: o } of sonuclar) console.log(`${ad.padEnd(14)} ${sn(o.selam).padEnd(10)} ${String(o.araya).padEnd(11)} ${sn(o.yanit).padEnd(15)} ${sn(o.kontrol)}`);
+// Yanıt sayısı üçten çoksa koç istenmeden konuşmuştur (ya da sözü bölünmüştür).
+console.log("\nSENARYO        SELAM      SÖZE GİRME  CEVAPTAN SONRA  NASIL GÖRÜNÜYORUM  SESLİ YANIT (3 OLMALI)  İPUCU");
+for (const { ad, ozet: o } of sonuclar) console.log(`${ad.padEnd(14)} ${sn(o.selam).padEnd(10)} ${String(o.araya).padEnd(11)} ${sn(o.yanit).padEnd(15)} ${sn(o.kontrol).padEnd(18)} ${String(o.sesli).padEnd(23)} ${o.ipucu}`);

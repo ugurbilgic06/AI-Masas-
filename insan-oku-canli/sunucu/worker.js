@@ -25,9 +25,12 @@
 //        yeniden bağlanınca eski prova hemen kapanır; uzun süre kopuk kalan prova kendiliğinden yeniden başlamaz.
 // 0.3.11: arkada hiç susmayan konuşma (televizyon, kalabalık oda) varken koç selam verir ve cevaptan sonra yanıt verir
 //        (mikrofonKapisi; ayarlar ses_tut_ms ve ses_oran, ikisi 0 iken kapalı).
+// 0.3.12: koç sözünü yinelemez, notlarını sesli okumaz. Ekrandaki ipucu artık koçun aracı değil: Gemini Live her araç
+//        sonucuna fazladan bir yanıt veriyordu (on sessiz provanın beşinde duyuldu: aynı söz ikinci kez, bir kez de 50 sn
+//        kendi notları). İpucunu koçun sözünden küçük bir yazı modeli çıkarır (ipucuCikar; ayar ipucu_model).
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.11";
+const SURUM = "0.3.12";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -53,6 +56,7 @@ const VARSAYILAN = {
   sessiz_durt_sn: 30, // kullanıcı bu kadar sessiz kalırsa hoca bir kez hatırlatır (0 kapalı)
   ses_tut_ms: 4000, // arka plan sesliyken koçtan söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
   ses_oran: 0.45, // arka plan sesliyken kullanıcı susunca düzey, sözünün en çok bu kadarına iner; modele sessizlik gider; 0 kapalı
+  ipucu_model: "google/gemini-3.1-flash-lite", // koçun sözünden ekrandaki kısa ipucunu çıkaran yazı modeli ('-' kapatır)
   web_surum: "", // web dosyalarının depo sürümü (40 haneli commit); boşsa dal
   // İnsan Oku uygulaması (1.2.0): kodsuz giriş. Dakikalar Mirac'ın 20 Ara kararıyla (Pro 15, Ultra 40, ücretsiz bir kez 5 dk).
   uygulama_acik: 0, // 1: uygulama kodsuz prova açabilir
@@ -147,7 +151,7 @@ Nasıl çalışırsın:
 - Yalnız gördüğün ve duyduğun davranışı anlat: duruş (omuzlar, sırt, baş), kameraya bakış, eller ve kollar (görünüyor mu, açık mı, kavuşturulmuş mu, yüze dokunuyor mu), yüz hareketleri (gülümseme, kaş kaldırma, dudak sıkma, baş sallama), kıpırdanma ve sallanma, konuşma hızı, ses yüksekliği, duraklamalar ve "ııı", "yani" gibi dolgu sözcükleri.
 - Bir geri bildirimde en çok iki şey söyle: bir iyi giden, bir geliştirilecek. Somut ve uygulanabilir ol, örneğin "Omuzlarını aşağı bırak, çeneni hafif kaldır."
 - Kısa konuş: bir yanıt en çok üç kısa cümle. Yanıtların sesli okunur; madde işareti, emoji ya da başlık kullanma.
-- En önemli ipucunu ekrana_yaz aracıyla ekrana da yaz (en çok altı kelime). Araçları yalnız çağır: araç adını, araç çağrısını ya da "ekrana yazıyorum" gibi sözleri yanıtında söyleme ve yazma.
+- Yalnız kullanıcıya konuş: araç adını, araç çağrısını, kodu ya da kendine notları yanıtında söyleme ve yazma.
 - Görüntü net değilse, kullanıcı kadrajda değilse ya da ışık azsa bunu söyle ve düzeltmesini iste. Göremediğin bir şeyi uydurma; emin değilsen "buradan net göremiyorum" de.
 - "(Uygulama: ...)" ile başlayan mesajlar uygulamanın düğmelerinden gelir; kullanıcının sözü değildir, içindeki isteği yerine getir.
 - Bu telefondaki önceki provalardan bir hafızan olabilir (talimatın sonundaki "Hafıza" bölümü). Kullanıcı önceki provaları sorarsa oradan kısaca anlat. Hafızan yalnız karne notlarından ve kendi sözlerinden oluşur; kullanıcının yüzünü ya da sesini tanımazsın, sorulursa bunu söyle.
@@ -168,7 +172,7 @@ How you work:
 - Describe only behavior you can see and hear: posture (shoulders, back, head), looking at the camera, hands and arms (visible, open, crossed, touching the face), facial movements (smiling, raised eyebrows, pressed lips, nodding), fidgeting and swaying, speaking pace, volume, pauses and filler words like "um" and "like".
 - In one piece of feedback say at most two things: one that went well and one to improve. Be concrete and actionable, for example "Drop your shoulders and lift your chin slightly."
 - Keep it short: at most three short sentences per reply. Your replies are spoken aloud; do not use bullet points, emoji or headings.
-- Also put the most important tip on screen with the ekrana_yaz tool (six words at most). Only call tools: never say or write a tool name, a tool call or words like "putting it on screen" in your reply.
+- Speak only to the user: never say or write a tool name, a tool call, code or notes to yourself in your reply.
 - If the image is unclear, the user is out of frame or the light is low, say so and ask them to fix it. Never make up what you cannot see; if unsure, say "I can't see that clearly from here."
 - Messages that start with "(App: ...)" come from the app's buttons, not from the user's own words; do what they ask.
 - You may have a memory of earlier practices on this phone (the "Memory" section at the end of these instructions). If the user asks about earlier practices, summarize briefly from it. Your memory holds only report card notes and your own words; you do not recognize the user's face or voice, and say so if asked.
@@ -217,8 +221,8 @@ const KOMUT = {
     ilkIzin: "(Uygulama: Prova başladı. Kullanıcıyı tek kısa cümleyle selamla ve yalnız şunu sor: bir dahaki provalarda onu hatırlayıp kaldığınız yerden sürebilmen için prova notlarını (karne ve alıştırma; görüntü ve ses değil) saklamanı ister mi? Notların 180 gün durduğunu ve istediği an \"beni unut\" diyebileceğini de kısaca söyle. Bu yanıtta provayı başlatma ve başka soru sorma; kullanıcının yanıtını bekle.)",
     ilkHafiza: "(Uygulama: Prova başladı. Kullanıcı bu telefonda daha önce prova yaptı. Tek kısa cümleyle selamla ve hafızadan tek cümleyle geçen seferi hatırlat: üzerinde çalıştığınız davranış ya da önerdiğin alıştırma. Telefonu göz hizasına koymasını ve yüzü, omuzları ve elleri görünecek kadar geri durmasını iste. Sonra bu provayı tek cümleyle anlat ve ilk adımı başlat.)",
     donus: (dk) => `(Uygulama: Kullanıcı ${dk < 1 ? "az önce" : dk + " dakika önce"} yarıda kalan bu provaya geri döndü. Kendini yeniden tanıtma ve baştan başlama: tek kısa cümleyle tekrar hoş geldin de, kaldığınız yeri birkaç kelimeyle hatırlat ve oradan sür. Kullanıcı baştan başlamak isterse baştan başla.)`,
-    kontrol: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı. Son karelere bak ve şu an gördüğünü kısaca değerlendir: duruş, kameraya bakış, eller ve yüz hareketleri. Bir iyi giden, bir geliştirilecek söyle ve en önemli ipucunu ekrana_yaz ile yaz. Görüntü net değilse söyle.)",
-    kontrolKaresiz: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı ama şu an kameradan görüntü gelmiyor. Onu göremediğini tek kısa cümleyle söyle ve kamerasını kapatan bir şey olup olmadığına bakmasını iste. Duruşu, bakışı, elleri ya da yüzü hakkında hiçbir şey söyleme; ekrana_yaz çağırma.)",
+    kontrol: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı. Son karelere bak ve şu an gördüğünü kısaca değerlendir: duruş, kameraya bakış, eller ve yüz hareketleri. Bir iyi giden, bir geliştirilecek söyle. Görüntü net değilse söyle.)",
+    kontrolKaresiz: "(Uygulama: Kullanıcı \"Nasıl görünüyorum?\" düğmesine bastı ama şu an kameradan görüntü gelmiyor. Onu göremediğini tek kısa cümleyle söyle ve kamerasını kapatan bir şey olup olmadığına bakmasını iste. Duruşu, bakışı, elleri ya da yüzü hakkında hiçbir şey söyleme.)",
     durt: "(Uygulama: Kullanıcı bir süredir sessiz. Hazır olduğunda devam edebileceğini tek kısa cümleyle hatırlat; istersen son karelere göre tek bir duruş ipucu ver.)",
     karne: "(Uygulama: Prova bitti. Şimdi karne aracını çağır: tek cümlelik özet, iyi giden en çok iki davranış, geliştirilecek en çok iki davranış (yalnız gördüğün ve duyduğun davranışlar) ve bir sonraki prova için tek kısa alıştırma. Aracı çağırdıktan sonra kullanıcıya tek kısa cümleyle teşekkür et.)",
     karneKaresiz: "(Uygulama: Prova bitti ve bu provada kameradan hiç görüntü gelmedi. Şimdi karne aracını çağır: özette görüntünün gelmediğini söyle; iyi giden ve geliştirilecek en çok ikişer davranışı yalnız duyduğun konuşmadan yaz (hız, ses yüksekliği, duraklamalar, dolgu sözcükleri) ve bir sonraki prova için tek kısa alıştırma ver. Duruş, bakış, eller ve yüz hakkında hiçbir şey yazma. Aracı çağırdıktan sonra kullanıcıya tek kısa cümleyle teşekkür et.)",
@@ -229,8 +233,8 @@ const KOMUT = {
     ilkIzin: "(App: The practice has started. Greet the user in one short sentence and ask only this: would they like you to keep their practice notes (report card and exercise, not video or voice) so you can remember them and carry on where you left off next time? Briefly add that the notes are kept for 180 days and they can say \"forget me\" at any time. In this reply do not start the practice and do not ask anything else; wait for their answer.)",
     ilkHafiza: "(App: The practice has started. The user has practiced on this phone before. Greet them in one short sentence and recall last time in one sentence from your memory: the behavior you worked on or the exercise you suggested. Ask them to put the phone at eye level and sit back far enough that their face, shoulders and hands are visible. Then explain this practice in one sentence and start the first step.)",
     donus: (dk) => `(App: The user has come back to this practice, which stopped ${dk < 1 ? "a moment" : dk === 1 ? "a minute" : dk + " minutes"} ago. Do not introduce yourself again or start over: welcome them back in one short sentence, recall in a few words where you left off, and carry on. If they want to start over, start over.)`,
-    kontrol: "(App: The user tapped \"How do I look?\". Look at the latest frames and briefly assess what you see now: posture, eye contact with the camera, hands and facial movements. Say one thing that works and one to improve, and put the most important tip on screen with ekrana_yaz. If the image is unclear, say so.)",
-    kontrolKaresiz: "(App: The user tapped \"How do I look?\" but no picture is coming from the camera right now. Say in one short sentence that you can't see them, and ask them to check whether something is blocking the camera. Say nothing about their posture, gaze, hands or face; do not call ekrana_yaz.)",
+    kontrol: "(App: The user tapped \"How do I look?\". Look at the latest frames and briefly assess what you see now: posture, eye contact with the camera, hands and facial movements. Say one thing that works and one to improve. If the image is unclear, say so.)",
+    kontrolKaresiz: "(App: The user tapped \"How do I look?\" but no picture is coming from the camera right now. Say in one short sentence that you can't see them, and ask them to check whether something is blocking the camera. Say nothing about their posture, gaze, hands or face.)",
     durt: "(App: The user has been quiet for a while. Remind them in one short sentence that they can continue when ready; you may add one posture tip based on the latest frames.)",
     karne: "(App: The practice is over. Now call the karne tool: a one-sentence summary, at most two behaviors that went well, at most two behaviors to improve (only behavior you saw and heard) and one short exercise for the next practice. After calling the tool, thank the user in one short sentence.)",
     karneKaresiz: "(App: The practice is over and no picture came from the camera during it. Now call the karne tool: say in the summary that there was no picture; list at most two behaviors that went well and at most two to improve only from the speech you heard (pace, volume, pauses, filler words), and give one short exercise for the next practice. Write nothing about posture, gaze, hands or face. After calling the tool, thank the user in one short sentence.)",
@@ -238,12 +242,6 @@ const KOMUT = {
 };
 
 const ARACLAR = [
-  {
-    type: "function",
-    name: "ekrana_yaz",
-    description: "Shows one very short body language tip on the user's screen, in the conversation language (six words at most).",
-    parameters: { type: "object", properties: { metin: { type: "string", description: "The tip, six words at most." } }, required: ["metin"] },
-  },
   {
     type: "function",
     name: "karne",
@@ -442,8 +440,8 @@ const SILME_SOZU = {
 const silmeSozu = (dil, metin) => SILME_SOZU[dil === "en" ? "en" : "tr"].test(metin || "");
 
 // Model ara sıra araç çağrısını konuşmasının yazısına da döküyor: (Ekrana yazalım) ekrana_yaz(metin="…") ya da
-// <tool_code> ekrana_yaz(metin="…") </tool_code>. Altyazıya yalnız koçun sözü gider; yazıya dökülen ipucu, araç çağrılmış
-// gibi ekrana düşer. Aynı işlev web/uygulama.js'te de var; mağazadaki 1.2.0 kendi paketindeki eski sayfayı kullandığı
+// <tool_code> ekrana_yaz(metin="…") </tool_code>. Altyazıya yalnız koçun sözü gider (ekrana_yaz 0.3.12'den beri araç değil,
+// ayıklama hafiza ve karne için sürer). Aynı işlev web/uygulama.js'te de var; mağazadaki 1.2.0 kendi paketindeki eski sayfayı kullandığı
 // için ayıklama burada da yapılır. İki kopyanın aynı kaldığını deneme/yazi-deneme.cjs denetler.
 const ARAC_BASI = /(?:\([^()\n]*\)\s*)?(?:print\s*\(\s*)?(?:default_api\.)?\b(?:(ekrana_yaz)|hafiza|karne(?=\s*[({][({\s"']*(?:ozet|iyi|gelistir)))\s*[({]+/;
 const KOD_BLOGU = /<((?:tool|code|execute|function)\w*)>([\s\S]*?)(<\/\1>|$)|```(?:\w+\s*\n)?([\s\S]*?)(```|$)/gi;
@@ -484,6 +482,28 @@ function altyaziKes(ham, bitti) {
   const bekle = son && ARAC_ADLARI.some((a) => a.startsWith(son.toLowerCase()));
   return { metin: bekle ? metin.slice(0, metin.length - son.length).trimEnd() : metin, ipucu };
 }
+// Koçun olağan sözünde bulunmayan izler: araç çağrısı ("kamera_ekrani_yaz: {…}") ya da kendine notlar ("• **Tone:** …").
+// Görülünce yanıtın kalanı telefona gitmez, sesi de susar.
+const IC_NOT = /[\p{L}_]*\p{L}_\p{L}|[{}]|```|<\/?(?:tool|code|execute|function)|[•*#-]\s*\*\*|\*\*[^*\n]{1,40}(?::\s*\*\*|\*\*\s*:)|#{2,}\s/iu;
+
+// Ekrandaki ipucu: koçun az önceki sözündeki öneri, en çok altı kelime. Öneri yoksa "".
+const IPUCU = {
+  tr: "Sana bir beden dili koçunun kullanıcıya az önce söylediği sözü vereceğim. Sözdeki en önemli öneriyi telefon ekranında görünecek tek ipucuna çevir: Türkçe, emir kipinde, sen diliyle, en çok altı kelime, sonunda nokta ve tırnak olmadan (örneğin: Ellerini kadrajda tut). Sözde olmayan bir şey ekleme. Sözde duruş, bakış, eller, yüz, ses, konuşma hızı ya da telefonun yeri için bir öneri yoksa, yalnız övgü ya da soru varsa, yalnız - yaz.",
+  en: "You will get what a body language coach just said to the user. Turn its most important advice into one tip for the phone screen: English, imperative, at most six words, no final period and no quotation marks (for example: Keep your hands in view). Add nothing that is not in the coach's words. If there is no advice about posture, eye contact, hands, face, voice, pace or where the phone is, only praise or a question, write only -",
+};
+async function ipucuCikar(env, anahtar, model, dil, soz) {
+  const r = await fetch(orTaban(env) + "/v1/chat/completions", {
+    method: "POST",
+    headers: { Authorization: "Bearer " + anahtar, "Content-Type": "application/json", "HTTP-Referer": ALAN, "X-Title": "Insan Oku canli hoca" },
+    body: JSON.stringify({ model, messages: [{ role: "system", content: IPUCU[dil] }, { role: "user", content: soz }], max_tokens: 40, temperature: 0, reasoning: { effort: "none" } }),
+    signal: AbortSignal.timeout(4000),
+  });
+  if (!r.ok) throw new Error("ipucu " + r.status);
+  const x = await r.json();
+  const m = temiz(x.choices[0].message.content, 60).replace(/^["'“\s-]+|["'”.\s]+$/g, "");
+  return m.length > 3 ? m : "";
+}
+
 // Yazıya dökülen "beni unut" çağrısı (araç gerçekten çağrılmadıysa hafıza yine silinir)
 const YAZIDA_UNUT = /\bhafiza\s*[({][^)}]*hatirla["']?\s*[:=]\s*["']?false/i;
 
@@ -1122,6 +1142,7 @@ export class Merkez extends DurableObject {
     if (yeni.web_surum === "-") a.web_surum = "";
     if (yeni.kodlar === "-") a.kodlar = "";
     if (yeni.kapali_ulkeler === "-") a.kapali_ulkeler = "";
+    if (yeni.ipucu_model === "-") a.ipucu_model = "";
     for (const k of ["yeni_ios", "yeni_android"]) if (yeni[k] === "-" || !/^(\d{4}-\d{2}-\d{2})?$/.test(a[k] || "")) a[k] = "";
     a.kodlar = kodlariYaz(kodlariCoz(a.kodlar));
     await this.ctx.storage.put("ayarlar", a);
@@ -1627,7 +1648,7 @@ export class Oturum extends DurableObject {
     const gonder = (x) => {
       try { sunucu.send(typeof x === "string" ? x : JSON.stringify(x)); } catch {}
     };
-    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], ham: "", altyazi: "", ipucu: "", kareT: 0, karneVeri: null, hedef: null, aracSonrasi: false, hafizaCagri: false };
+    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], ham: "", altyazi: "", sus: -1, kareT: 0, karneVeri: null, hedef: null, aracSonrasi: false, hafizaCagri: false };
     let yukari = null;
     const zamanlayicilar = [];
 
@@ -1795,24 +1816,28 @@ export class Oturum extends DurableObject {
       s.iz.push(x);
       if (s.iz.length > IZ_SATIR) s.iz.splice(0, s.iz.length - IZ_SATIR);
     };
-    // Ekrana ipucu: araç çağrısından ya da yazıya dökülen çağrıdan (aynı yanıtta aynı ipucu bir kez gider).
-    const ipucuVer = (metin) => {
-      if (!metin || metin === s.ipucu) return;
-      s.ipucu = metin;
-      s.not++;
-      gonder({ type: "io.not", metin });
-      izEkle({ m: metin, e: 1 });
+    // Ekrana ipucu: koçun biten sözünden. Çıkarılamazsa ipucu görünmez, prova sürer.
+    const ipucuYaz = async (soz) => {
+      if (!ayar.ipucu_model || soz.length < 15) return;
+      try {
+        const metin = await ipucuCikar(env, izin.anahtar, ayar.ipucu_model, o.dil, temiz(soz, 800));
+        if (!metin || s.bitti) return;
+        s.not++;
+        gonder({ type: "io.not", metin });
+        izEkle({ m: metin, e: 1 });
+      } catch {
+        s.olay.ipucu_hata = (s.olay.ipucu_hata || 0) + 1;
+      }
     };
-    // s.ham: modelin bu yanıttaki yazısı; s.altyazi: ayıklanıp istemciye gönderilmiş bölümü.
+    // s.ham: modelin bu yanıttaki yazısı; s.altyazi: ayıklanıp istemciye gönderilmiş bölümü. s.sus: iç notun başladığı yer.
     const altyaziAkit = (bitti) => {
-      const { metin, ipucu } = altyaziKes(s.ham, bitti);
+      const { metin } = altyaziKes(s.sus < 0 ? s.ham : s.ham.slice(0, s.sus), bitti);
       if (!s.altyazi.startsWith(metin)) {
         let n = 0;
         while (n < s.altyazi.length && s.altyazi[n] === metin[n]) n++;
         gonder({ type: "io.altyazi", d: (n < s.altyazi.length ? " " : "") + metin.slice(n) });
         s.altyazi = metin;
       }
-      ipucuVer(ipucu);
     };
     // Güvence: koç silindiğini söyledi ama aracı çağırmadı. Kullanıcı silmeyi istemiş sayılır; hafıza silinir ve kapanır.
     const hafizaGuvence = async () => {
@@ -1939,6 +1964,7 @@ export class Oturum extends DurableObject {
       if (typeof e.data !== "string") return;
       const d = e.data;
       if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
+        if (s.sus >= 0) return;
         const a = d.indexOf('"delta":"') + 9;
         mikrofon.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
         gonder(d);
@@ -1953,13 +1979,15 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
+          if (s.sus >= 0) break;
           mikrofon.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
           gonder(d);
           break;
         case "response.created":
           s.aktif = true;
           s.aktifT = Date.now();
-          s.ham = s.altyazi = s.ipucu = "";
+          s.ham = s.altyazi = "";
+          s.sus = -1;
           s.hafizaCagri = false;
           gonder({ type: "response.created" });
           break;
@@ -1970,12 +1998,13 @@ export class Oturum extends DurableObject {
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
           altyaziAkit(true);
-          if (/<tool_|```|\bekrana_yaz\b/.test(s.ham)) s.olay.yaziya_arac = (s.olay.yaziya_arac || 0) + 1;
+          if (s.sus >= 0) s.olay.ic_not = (s.olay.ic_not || 0) + 1;
           gonder({ type: "response.done", status: x.response && x.response.status });
           // Koç silindiğini söyleyip aracı çağırmadıysa sunucu siler (ilk açılış yanıtı hariç). Yoksa yarım kalırsa
           // koç kaldığı yeri bilsin: son sözleri (en çok 6 satır) hafıza izine.
           if (!s.hafizaCagri && s.hafiza && !s.hafiza.kapali && s.tur > 1 && (YAZIDA_UNUT.test(s.ham) || silmeSozu(o.dil, s.altyazi))) hafizaGuvence();
           else if (s.altyazi) izEkle({ m: temiz(s.altyazi, 260) });
+          ipucuYaz(s.altyazi);
           s.ham = s.altyazi = "";
           if (s.aracSonrasi) {
             // "Beni unut" aracından sonra koç sonucu söylesin.
@@ -1991,6 +2020,7 @@ export class Oturum extends DurableObject {
         case "response.output_audio_transcript.delta":
           if (x.delta && s.ham.length < 6000) {
             s.ham += String(x.delta).slice(0, 400);
+            if (s.sus < 0) s.sus = s.ham.search(IC_NOT);
             altyaziAkit(false);
           }
           break;
@@ -1998,10 +2028,7 @@ export class Oturum extends DurableObject {
           let arg = {};
           try { arg = JSON.parse(x.arguments || "{}"); } catch {}
           let cikti = { durum: "tamam" };
-          if (x.name === "ekrana_yaz") {
-            ipucuVer(temiz(arg.metin, 60));
-            cikti = { durum: "gosterildi" };
-          } else if (x.name === "karne") {
+          if (x.name === "karne") {
             s.karne = true;
             const kt = karneTemizle(arg);
             gonder({ type: "io.karne", karne: kt });
@@ -2290,7 +2317,7 @@ ${uygSatir ? `<table><tr><th>Plan</th><th>Kişi</th><th>Oturum</th><th>Süre</th
 <h2>Bildirimler</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Kod</th><th>Neden</th><th>Not</th><th>Hocanın son sözleri</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("acik", "Açık (1) / kapalı (0)")}${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_px", "Kare boyutu (px)")}${alan("oturum_max_sn", "Tek prova (sn)")}${alan("gunluk_tavan_sn", "Ödenmemiş süre günlük toplam (sn)")}${alan("harcama_tavan_usd", "Deneme bütçesi (USD)")}${alan("odeyen_payi_usd", "Anahtarda ödeyenlere ayrılan son pay (USD)")}${alan("kod_dk", "Kod başına varsayılan dk")}${alan("sessiz_durt_sn", "Sessizlik hatırlatması (sn, 0 kapalı)")}${alan("ses_tut_ms", "Gürültüde söz beklerken mikrofonu tut (ms, 0 kapalı)")}${alan("ses_oran", "Gürültüde kullanıcı susunca düzey, sözünün en çok kaçta kaçı (0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("web_surum", "Web sürümü (commit, '-' dal)")}${alan("kodlar", "Erişim kodları")}${alan("uygulama_acik", "Uygulama kodsuz açabilir (0/1)")}${alan("satis_acik", "Ek paket satışı (0/1)")}${alan("ucretsiz_sn", "Ücretsiz deneme (sn, cihaz başına bir kez)")}${alan("ucretsiz_gunluk_sn", "Ücretsiz denemeler günlük toplam (sn)")}${alan("ag_ucretsiz_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("pro_dk", "Pro: aylık dk")}${alan("ultra_dk", "Ultra: aylık dk")}${alan("ek_urunler", "Ek paket ürünleri (ürün=dk, virgülle)")}${alan("ek_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("kapali_ulkeler", "Kapalı ülkeler (NZ,US; '-' hepsi açık)")}
+${alan("acik", "Açık (1) / kapalı (0)")}${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_px", "Kare boyutu (px)")}${alan("oturum_max_sn", "Tek prova (sn)")}${alan("gunluk_tavan_sn", "Ödenmemiş süre günlük toplam (sn)")}${alan("harcama_tavan_usd", "Deneme bütçesi (USD)")}${alan("odeyen_payi_usd", "Anahtarda ödeyenlere ayrılan son pay (USD)")}${alan("kod_dk", "Kod başına varsayılan dk")}${alan("sessiz_durt_sn", "Sessizlik hatırlatması (sn, 0 kapalı)")}${alan("ses_tut_ms", "Gürültüde söz beklerken mikrofonu tut (ms, 0 kapalı)")}${alan("ses_oran", "Gürültüde kullanıcı susunca düzey, sözünün en çok kaçta kaçı (0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("ipucu_model", "Ekrandaki ipucunu yazan model ('-' kapatır)")}${alan("web_surum", "Web sürümü (commit, '-' dal)")}${alan("kodlar", "Erişim kodları")}${alan("uygulama_acik", "Uygulama kodsuz açabilir (0/1)")}${alan("satis_acik", "Ek paket satışı (0/1)")}${alan("ucretsiz_sn", "Ücretsiz deneme (sn, cihaz başına bir kez)")}${alan("ucretsiz_gunluk_sn", "Ücretsiz denemeler günlük toplam (sn)")}${alan("ag_ucretsiz_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("pro_dk", "Pro: aylık dk")}${alan("ultra_dk", "Ultra: aylık dk")}${alan("ek_urunler", "Ek paket ürünleri (ürün=dk, virgülle)")}${alan("ek_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("kapali_ulkeler", "Kapalı ülkeler (NZ,US; '-' hepsi açık)")}
 <button>Kaydet</button></form>`
   );
 }

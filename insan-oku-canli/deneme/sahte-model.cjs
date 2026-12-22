@@ -1,6 +1,6 @@
 // Yerel deneme: OpenRouter Realtime'ı taklit eden sahte model + web ve test dosyaları için küçük sunucu.
 // Çalıştırma: NODE_PATH=<ws paketinin node_modules'u> node sahte-model.cjs
-// 8790: sahte OpenRouter (/v1/key, /v1/auth/keys, /alpha/realtime WebSocket)
+// 8790: sahte OpenRouter (/v1/key, /v1/auth/keys, /v1/chat/completions, /alpha/realtime WebSocket)
 // 8791: /web/* ve /test/* dosyaları (insan-oku-canli klasöründen)
 const http = require("http");
 const fs = require("fs");
@@ -27,6 +27,13 @@ function ton(sn, hz = 330) {
   for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(Math.sin((2 * Math.PI * hz * i) / 24000) * 6000 * Math.min(1, i / 2400, (n - i) / 2400)), i * 2);
   return b;
 }
+
+// Koçun sözünde geçen parça -> yazı modelinin yanıtı ("" : 500 döner)
+const IPUCLARI = [
+  ["Ellerini biraz daha görünür tut", "Ellerini kadrajda tut"],
+  ["Your posture is upright", '"Keep your hands visible."'],
+  ["ipucu bozuk", ""],
+];
 
 const sahte = http.createServer((req, res) => {
   if (req.url.startsWith("/v1/key")) {
@@ -59,6 +66,22 @@ const sahte = http.createServer((req, res) => {
   if (req.url.startsWith("/v1/auth/keys")) {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ key: "sahte-anahtar", user_id: "u" }));
+    return;
+  }
+  // Ekrandaki ipucunu çıkaran yazı modeli: bilinen sözlere ipucu, ötekilere "-" (gerçek model gibi arada tırnak ve nokta ekler)
+  if (req.url === "/v1/chat/completions") {
+    let g = "";
+    req.on("data", (c) => (g += c));
+    req.on("end", () => {
+      const x = JSON.parse(g);
+      const soz = x.messages[1].content;
+      log("ipucu_istek", { model: x.model, dil: /^Sana/.test(x.messages[0].content) ? "tr" : "en", soz });
+      const bul = IPUCLARI.find(([a]) => soz.includes(a));
+      const y = bul ? bul[1] : "-";
+      if (!y) return res.writeHead(500).end("{}");
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ choices: [{ message: { role: "assistant", content: y } }] }));
+    });
     return;
   }
   if (req.url === "/kayit") {
@@ -100,6 +123,8 @@ function oturum(ws) {
   let n = 0;
   let sonArac = false; // son öğe araç çıktısıysa (ör. "beni unut"), sıradaki yanıt araçsız bir onay olur
   let sonHatirla = null; // son hafiza aracının hatirla değeri (onay cümlesi için)
+  let araclar = []; // modele tanıtılan araçlar
+  let sonSoz = "";
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   gonder({ type: "session.created", session: { id: "sahte" } });
   gonder({ type: "openrouter.session.started" });
@@ -110,6 +135,7 @@ function oturum(ws) {
       return;
     }
     yanitta = true;
+    sonSoz = metin;
     const id = "resp_" + ++n;
     gonder({ type: "response.created", response: { id } });
     const parcalar = metin.match(/[\s\S]{1,16}/g) || [metin]; // gerçekte de sözcük ortasından bölünür
@@ -136,9 +162,10 @@ function oturum(ws) {
     if (x.type === "session.update") {
       const ins = x.session.instructions || "";
       const hi = ins.search(/\n(Hafıza|Memory) \(/);
+      araclar = (x.session.tools || []).map((t) => t.name);
       log("session.update", {
         talimat_uzunluk: ins.length,
-        araclar: (x.session.tools || []).map((t) => t.name),
+        araclar,
         bas: ins.slice(0, 60),
         hafiza: hi >= 0,
         yarim: /Yarım kalan prova:|Interrupted practice:/.test(ins),
@@ -155,8 +182,10 @@ function oturum(ws) {
         sonArac = false;
         log("metin", c.text.slice(0, 400));
       } else if (x.item && x.item.type === "function_call_output") {
-        sonArac = true;
         log("arac_cikti", x.item.output);
+        // Gerçek modelde görülen hata: ekrana_yaz sonucundan sonra istenmeden ikinci yanıt (aynı söz yeniden)
+        if (/gosterildi/.test(x.item.output) && araclar.includes("ekrana_yaz")) setTimeout(() => yanit(sonSoz), 300);
+        else sonArac = true;
       }
     } else if (x.type === "response.create") {
       const m = sonMetin;
@@ -168,9 +197,12 @@ function oturum(ws) {
       else if (/prova notlarını|keep their practice notes/i.test(m)) yanit("Merhaba! Başlamadan sorayım: bir dahaki sefere seni hatırlamam için prova notlarını saklayayım mı?");
       // Gerçek modelde görülen hata: aracı çağırmadan "sildim" demek (sunucu güvencesi denenir)
       else if (/araçsız unut/i.test(m)) yanit("Tamam, tüm notlarını sildim ve hafızamı kapattım.");
-      // Yazıya dökülen çağrılar (yazi-deneme.cjs): unutma, gerçek çağrıyla birlikte aynı ipucu, araç adına benzeyen söz
+      // Yazıya dökülen çağrılar ve iç notlar (yazi-deneme.cjs): unutma, notların sesli okunması, uydurma araç adı,
+      // araç adına benzeyen söz, ipucu modelinin hata verdiği söz
       else if (/yazıya unut/i.test(m)) yanit("Peki.\n<tool_code>\nhafiza(hatirla=false)\n</tool_code>");
-      else if (/çift ipucu/i.test(m)) yanit("Güzel gidiyorsun.\n\n<tool_code>\nekrana_yaz(metin=\"Aralarda nefes al\")\n</tool_code>\nPeki, neden bu iş?", { ad: "ekrana_yaz", arg: { metin: "Aralarda nefes al" } });
+      else if (/notlarını oku/i.test(m)) yanit("Güzel gidiyorsun, sürdür. • **Language:** Turkish. • **Tone:** Warm and encouraging. • **Length:** Short, within the limit. ### Tool Use: ekrana_yaz is called after the reply, then wait for the user.");
+      else if (/uydurma araç/i.test(m)) yanit("Bize kendinden biraz bahseder misin? kamera_ekrani_yaz: {\"metin\": \"Kamerayı göz hizana yerleştir\", \"sure\": 10, \"renk\": \"beyaz\"}");
+      else if (/ipucu bozuk/i.test(m)) yanit("Bu sözde ipucu bozuk, prova yine de sürüyor.");
       else if (/benzer söz/i.test(m)) yanit("Karne birazdan hazır. Ekranda ellerin görünsün, sonra yüzünü dön ekrana");
       else if (/unutkan/i.test(m)) yanit("Söylemeyi unuttum, ellerini kadrajda tut.");
       else if (/beni unut|forget me/i.test(m)) yanit("Peki.", { ad: "hafiza", arg: { hatirla: false } });
@@ -180,7 +212,7 @@ function oturum(ws) {
       else if (/karne|report card/i.test(m)) yanit("Harika iş çıkardın, teşekkürler.", { ad: "karne", arg: { ozet: "Kameraya bakarak net konuştun; ellerin çoğu zaman görünmedi.", iyi: ["Kameraya düzenli baktın", "Sakin bir hızla konuştun"], gelistir: ["Ellerini kadrajda tut ve açık kullan", "Omuzlarını aşağı bırak"], alistirma: "Kameraya bakarak kendini 20 saniyede tanıt.", hedef: "Ocak başında iş görüşmesi" } });
       // Gerçek modelde görülen hata: aracı çağırmak yerine çağrıyı konuşmasının yazısına dökmek (sayfa ayıklar)
       else if (/How do I look/i.test(m)) yanit("Your posture is upright, nice.\n\n(Let me put it on screen)\n<tool_code>\nekrana_yaz(metin=\"Keep your hands visible\")\n</tool_code>");
-      else if (/Nasıl görünüyorum/i.test(m)) yanit("Duruşun dik, güzel. Ellerini biraz daha görünür tut.", { ad: "ekrana_yaz", arg: { metin: "Ellerini kadrajda tut" } });
+      else if (/Nasıl görünüyorum/i.test(m)) yanit("Duruşun dik, güzel. Ellerini biraz daha görünür tut.", araclar.includes("ekrana_yaz") && { ad: "ekrana_yaz", arg: { metin: "Ellerini kadrajda tut" } });
       else if (/sessiz|quiet/i.test(m)) yanit("Hazır olduğunda devam edebilirsin.");
       else yanit("Merhaba! Telefonu göz hizasına koy ve biraz geri dur. İlk soru: bize kendinden bahseder misin?");
     } else if (x.type === "input_audio_buffer.append") {
