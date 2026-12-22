@@ -90,6 +90,10 @@
     <Okul />
   {/if}
 
+  {#if ekran !== "ders" && ekran !== "onay"}
+    <div class="saat-alani" aria-hidden="true"></div>
+  {/if}
+
   {#if sekme}
     <AltMenu aktif={sekme} />
   {/if}
@@ -124,6 +128,16 @@
      gövde (overflow: hidden) hiçbir şeyi kaydırmaz. */
   .kok {
     height: 100%;
+  }
+  /* Sayfa kayınca içeriği saatin ve pencere düğmelerinin altından geçmesin (iPhone Duo açıkken, iPad penceresinde).
+     Öteki telefonlarda sayfa zaten durum çubuğunun altından başlar, pay sıfırdır. */
+  .saat-alani {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 30;
+    block-size: var(--ust);
+    background: var(--kagit);
   }
   .bildirim {
     position: fixed;

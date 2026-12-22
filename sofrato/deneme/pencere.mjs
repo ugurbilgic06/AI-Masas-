@@ -4,7 +4,7 @@
 // da çizilir ve orada kalan düğmeye basılamaz (iOS 27.1 SDK'sı). iPad'de sistem pencerenin sağ altına iki yuvarlak düğme
 // (büyüt, döndür) çizer; alttaki 72 pt'lik payı uygulamanın kabuğu verir (CapacitorView.swift).
 // Denetlenen: ilk açılış, bütün ekranlar, açılan paneller, bildirim ve canlı şefte düğme ve yazılar o kenarların dışında,
-// sayfa yana kaymıyor, sabit çubuklar üstteki ve alttaki paya uyuyor.
+// sayfa yana kaymıyor, sabit çubuklar üstteki ve alttaki paya uyuyor, kaydırılan sayfa saatin altından geçmiyor.
 // Kullanım: NODE_PATH=$(npm root -g) node sofrato/deneme/pencere.mjs [pencere adı] (görüntüler: $SOFRATO_DENEME/pencere)
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -69,6 +69,25 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
   return [...kotu];
 }
 
+/** Sayfa kaydırılınca saatin altında kalan yazı ve düğmeler (sayfada çalışır; kaydırma yerine geri konur). */
+async function kayanlar([en, [ust, sag, , sol]]) {
+  const kaydirilan = [...document.querySelectorAll(".ekran, .ekran *")].filter((e) => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY));
+  const kotu = new Set();
+  for (const e of kaydirilan) {
+    const ilk = e.scrollTop;
+    for (const y of [90, 210, 330]) {
+      e.scrollTop = y;
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      for (let x = sol + 24; x < en - sag; x += 48) {
+        const u = document.elementFromPoint(x, ust / 2);
+        if (u?.closest(".ekran") && !u.matches(".ekran") && !u.closest(".ust-cubuk")) kotu.add(`kayınca saatin altında: ${(u.innerText || u.className || u.tagName).toString().replace(/\s+/g, " ").trim().slice(0, 30)}`);
+      }
+    }
+    e.scrollTop = ilk;
+  }
+  return [...kotu].slice(0, 3);
+}
+
 const gun = (k) => new Date(Date.now() + k * 864e5).toLocaleDateString("sv-SE");
 const KAYIT = {
   onay: { t: Date.now(), surum: 2 },
@@ -102,6 +121,7 @@ async function pencere([ad, dil, en, boy, paylar]) {
       await s.waitForTimeout(350);
       await s.screenshot({ path: `${CIKTI}/${ad}-${dil}-${String(++sayi).padStart(2, "0")}-${ekran.replace(":", "_")}.jpg`, type: "jpeg", quality: 82 });
       for (const k of await s.evaluate(ortulenler, [en, boy, paylar])) bulunan.push(`${ekran}: ${k}`);
+      if (ust && EKRANLAR.includes(ekran)) for (const k of await s.evaluate(kayanlar, [en, paylar])) bulunan.push(`${ekran}: ${k}`);
     };
     return { ctx, s, bak };
   };
