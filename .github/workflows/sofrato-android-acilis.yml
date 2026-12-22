@@ -11,7 +11,7 @@ on:
         description: Denenecek Android API düzeyleri (JSON dizisi)
         default: '[35, 36, 37]'
       yalniz:
-        description: "dokunus: yalnız rastgele dokunuşlar (çökme arama); izin: kamera izni, canlı pişirme, uygulamadan çıkış; ekran: ekranın açık tutulması, bağlanırken çıkış; boş: bütün deneme"
+        description: "dokunus: yalnız rastgele dokunuşlar (çökme arama); izin: kamera izni, canlı pişirme, uygulamadan çıkış; ekran: ekranın açık tutulması, bağlanırken çıkış; klavye: klavyenin kendi 'bitti' ve 'ara' tuşları; boş: bütün deneme"
         default: ''
 permissions:
   contents: write

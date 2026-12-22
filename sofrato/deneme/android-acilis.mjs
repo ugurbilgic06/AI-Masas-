@@ -9,6 +9,7 @@
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
 // YALNIZ=dokunus: yalnız A'nın açılışı ve rastgele dokunuşlar, 5 ayrı tohumla (çökme arama, ~5 dk).
 // YALNIZ=ekran: ekranın hangi sayfada açık tutulduğu, bağlanırken uygulamadan çıkış, kesinti ve kısa çıkış (~4 dk).
+// YALNIZ=klavye: ekran klavyesinin kendi "bitti" ve "ara" tuşları Dolap'ta, Keşfet'te ve plan aramasında ne yapıyor (~2 dk).
 // YALNIZ=izin: A'nın ilk ekranı, yarıda kalan kamera izni, fotoğraf, pano, canlı pişirme, kesinti, uygulamadan çıkış (~5 dk).
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -20,7 +21,7 @@ const SURUM_KODU = process.env.SURUM_KODU || "6"; // denenen paketin sürüm kod
 const KAPI = 9333;
 const YALNIZ = process.env.YALNIZ || "";
 const KISA = YALNIZ === "ekran";
-const DAR = KISA || YALNIZ === "izin";
+const DAR = KISA || YALNIZ === "izin" || YALNIZ === "klavye";
 mkdirSync(CIKTI, { recursive: true });
 
 const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -453,6 +454,22 @@ try {
     await bekle(sonra, 8);
   };
   const gec = (re, ad, sonra) => gecYer(DUGME(re), ad, sonra);
+  const klavye = () => /mInputShown=true/.test(dene(() => kabuk("dumpsys", "input_method")));
+  /** Yazı alanına dokunur, klavye açılınca yazar. */
+  const yaz = async (alan, metin, ad) => {
+    await bas(alan, ad);
+    for (let i = 0; i < 20 && !klavye(); i++) await uyu(400);
+    const acildi = klavye();
+    kabuk("input", "text", metin);
+    return acildi;
+  };
+  /** Telefondaki gibi klavyenin kendi eylem tuşuna ("ara", "bitti"; sağ alt köşe) dokunur. `input keyevent ENTER` yetmez:
+   *  Gboard'ın yazıyı düzeltme kipinde (altı çizili) tutup tutmadığı ancak kendi tuşunda görülür. */
+  const eylemTusu = async () => {
+    const [, en, boy] = kabuk("wm", "size").match(/(\d+)x(\d+)/).map(Number);
+    const ust = (yer?.y1 ?? 0) + (await s.deger("(visualViewport.offsetTop + visualViewport.height) * devicePixelRatio"));
+    dokun(en * 0.92, ust + (boy - ust) * 0.752);
+  };
   const uygulamayaDon = async () => {
     if (ondeki().startsWith(PAKET)) return true;
     geriTusu();
@@ -460,6 +477,43 @@ try {
     ac();
     return !!(await onde(new RegExp(`^${PAKET}/`), 6));
   };
+  if (YALNIZ === "klavye") {
+    await s.deger(`localStorage.setItem("sofrato", JSON.stringify({ cihaz: "c".repeat(24), onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme: {}, ayar: { dil: "en" } }))`);
+    await s.gonder("Page.reload");
+    await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 20);
+    await uyu(1500);
+    await s.deger(`(() => { window.__tus = []; for (const t of ["keydown", "beforeinput", "compositionend"]) addEventListener(t, (e) => window.__tus.push([t, e.key ?? e.inputType ?? "", e.isComposing ? "yazım sürüyor" : ""].filter(Boolean).join(" ")), true); })()`);
+    const tuslar = async () => (await s.deger("window.__tus.splice(0).join(' | ')")).split(" | ").slice(-4).join(" | ");
+    await bas(`[...document.querySelectorAll("nav.alt-menu button")][3]`, "alt menü: dolap");
+    const DOLAP = `document.querySelector(".ekleme-satiri input")`;
+    for (const [metin, ad] of [["tomato", "ilk malzeme"], ["onion", "ikinci malzeme"]]) {
+      const acildi = await yaz(DOLAP, metin, "malzeme alanı");
+      await uyu(900);
+      kare(`dolap-${metin}-klavye`);
+      await tuslar();
+      const once = await s.deger(`document.querySelectorAll(".mevcut-cip").length`);
+      await eylemTusu();
+      const eklendi = await bekle(`document.querySelectorAll(".mevcut-cip").length > ${once} && !${DOLAP}.value ? 1 : 0`, 4);
+      sonuc(`B: Dolap'ta klavyenin "bitti" tuşu ${metin} malzemesini ekledi`, acildi && !!eklendi, `${acildi ? "" : "klavye açılmadı, "}${ad}; tuş: ${await tuslar()}`);
+      kare(`dolap-${metin}-sonra`);
+      if (!eklendi) await s.deger(`(() => { const e = ${DOLAP}; e.value = ""; e.dispatchEvent(new Event("input", { bubbles: true })); e.blur(); })()`);
+      await uyu(800);
+    }
+    await s.deger(`document.activeElement?.blur()`);
+    await uyu(800);
+    await bas(`[...document.querySelectorAll("nav.alt-menu button")][1]`, "alt menü: keşfet");
+    const acildi = await yaz(`document.querySelector(".kesfet input[type=search], input[type=search]")`, "pizza", "Keşfet araması");
+    await uyu(900);
+    kare("kesfet-klavye");
+    await tuslar();
+    await eylemTusu();
+    for (let i = 0; i < 12 && klavye(); i++) await uyu(400);
+    sonuc('B: Keşfet\'te klavyenin "ara" tuşu klavyeyi kapattı', acildi && !klavye(), `tuş: ${await tuslar()}`);
+    kare("kesfet-sonra");
+    sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
+    cokmeDenetle("B");
+    bitir();
+  }
   // Sistemin izin pencereleri: "Uygulamayı kullanırken" ile verilir. Art arda birden çok pencere gelebilir.
   const izinVer = async (ad, enCok = 1) => {
     const sorulan = [];
@@ -793,23 +847,15 @@ try {
   if (await bekle(`document.querySelector(".yaprak input[type=search]") ? 1 : 0`, 8)) {
     await uyu(700);
     const tam = await s.deger("innerHeight");
-    await bas(`document.querySelector(".yaprak input[type=search]")`, "tarif arama kutusu");
-    const klavye = () => /mInputShown=true/.test(dene(() => kabuk("dumpsys", "input_method")));
-    for (let i = 0; i < 20 && !klavye(); i++) await uyu(400);
-    const acildi = klavye();
-    kabuk("input", "text", "pitsa");
+    const acildi = await yaz(`document.querySelector(".yaprak input[type=search]")`, "pitsa", "tarif arama kutusu");
     const tek = await bekle(`document.querySelectorAll(".yaprak li").length === 1 ? 1 : 0`, 8);
     await uyu(800);
     const y = await s.deger(`(() => { const a = (e) => { const r = document.querySelector(e)?.getBoundingClientRect(); return r ? [Math.round(r.top), Math.round(r.bottom)] : null; }; return { kutu: a(".yaprak .arama"), sonuc: a(".yaprak li"), gorunen: Math.round(visualViewport.offsetTop + visualViewport.height), ust: Math.round(visualViewport.offsetTop) }; })()`);
     kare("plan-arama-klavye");
     sonuc("B: yemek ararken arama kutusu ve sonuç klavyenin üstünde", acildi && !!tek && !!y?.kutu && !!y.sonuc && y.kutu[0] >= y.ust && y.sonuc[1] <= y.gorunen, `${acildi ? "klavye açık" : "klavye açılmadı"}, sayfa ${tam}, ${JSON.stringify(y)}`);
-    // Telefondaki gibi klavyenin kendi "ara" tuşuna (sağ alt köşe) dokunulur. `input keyevent ENTER` eski Gboard'da
-    // (Android 13) yazı hâlâ düzeltme kipindeyken (altı çizili) sayfaya "yazım sürüyor" diye gelir ve bilerek sayılmaz.
-    const [, en, boy] = kabuk("wm", "size").match(/(\d+)x(\d+)/).map(Number);
-    const klavyeUst = (yer?.y1 ?? 0) + y.gorunen * (await s.deger("devicePixelRatio"));
-    dokun(en * 0.92, klavyeUst + (boy - klavyeUst) * 0.752);
+    await eylemTusu();
     for (let i = 0; i < 12 && klavye(); i++) await uyu(400);
-    sonuc("B: Ara tuşu klavyeyi kapattı", !klavye(), `dokunulan yer ${Math.round(en * 0.92)},${Math.round(klavyeUst + (boy - klavyeUst) * 0.752)}`);
+    sonuc("B: Ara tuşu klavyeyi kapattı", !klavye());
     await uyu(700);
     kare("plan-arama-klavyesiz");
   } else sonuc("B: yemek seçme penceresi açıldı", false);
