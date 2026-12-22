@@ -387,6 +387,10 @@ h3 {
   flex-wrap: wrap;
   gap: 6px 18px;
 }
+.alt-bilgi p {
+  flex-basis: 100%;
+  font-size: 13px;
+}
 
 /* Tarif sayfası düzeni: telefonda fotoğraf en üstte, çağrı adımlardan sonra */
 .tarif .duzen {
