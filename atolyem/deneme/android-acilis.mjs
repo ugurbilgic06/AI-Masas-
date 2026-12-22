@@ -460,7 +460,10 @@ try {
     const onay = await agacta(/done_button|retake_button/, 12);
     kare("foto-cekildi");
     const tamamDugme = onay && agac().find((k) => /done_button/.test(k.kimlik));
-    if (tamamDugme) dokunDugum(tamamDugme);
+    if (tamamDugme) {
+      dokunDugum(tamamDugme);
+      await onde(new RegExp(`^${PAKET}/`), 10); // kamera kapanmadan basılan geri tuşu uygulamaya gider
+    }
   }
   await uygulamayaDon();
   const desen = await bekle(`(() => { const o = document.querySelector(".fotograf .olcu"); return o ? o.innerText : (document.querySelector(".fotograf .hata")?.innerText ? "hata: " + document.querySelector(".fotograf .hata").innerText : 0); })()`, 12);
