@@ -90,7 +90,7 @@ Kimlikler RevenueCat'teki (proj239d25c8, Android app565a6918f1) `atolyem_hoca:ay
 - Target audience: yalnız 18 and over (bugün 13+ yazılı). "Restrict Minor Access" açık. Çocuklara çekici mi: hayır.
 - Content rating (IARC), e-posta info@vardan.systems: "All other app types"; şiddet, cinsellik, küfür, kumar, korku, nefret, alkol ve tütün yok; kullanıcılar birbiriyle etkileşmez, konum paylaşılmaz, sınırsız web erişimi yok; DİJİTAL SATIN ALMA VAR (1.0.0'da yoktu). Üretken yapay zekâ sorulursa: evet, el işi konusuyla sınırlı sesli hoca; uygunsuz yanıt ders panelinden, özet ekranından ve Ayarlar'dan bildirilir.
 - Ads: yok. Advertising ID: kullanılmıyor (paketin manifestinde AD_ID izni yok). Health, Financial features, Government: yok (değişmez).
-- Privacy policy: https://atolyem.vardan.systems/gizlilik (değişmez).
+- Privacy policy: https://myworkshop.si/privacy (varsayılan sayfa dili İngilizce olduğu için 22 Ara'da /gizlilik'ten çevrildi; iki uygulama adını da anar, Türkçe aydınlatma metnine bağlantısı var). Terms of Service: https://myworkshop.si/terms.
 
 ### Uygulama erişimi (EN, Play'e girilen metin, 499 karakter)
 
@@ -111,5 +111,5 @@ Ad: "No account needed, free allowance"
 | Location: Approximate location | EKLENECEK | App functionality, Analytics | Yalnız ülke: RevenueCat, IP adresinden belirler; konum izni istenmez, kesin konum yok |
 
 - Hepsi "collected"; "shared" yok (Google, OpenRouter ve RevenueCat adımıza işleyen hizmet sağlayıcı). "Processed ephemerally" işaretlenmez: Google kötüye kullanım denetimi için 55 güne kadar tutabilir.
-- Aktarımda şifreleme: evet. Silme: uygulamada "Verilerimi sil" ve https://atolyem.vardan.systems/veri-silme.
+- Aktarımda şifreleme: evet. Silme: uygulamada "Verilerimi sil" ve https://myworkshop.si/delete-data.
 - Kaynak: revenuecat.com/docs, "Google Play's Data Safety" (satın alma geçmişi ve IP'den ülke zorunlu yazıyor).
