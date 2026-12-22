@@ -1,0 +1,41 @@
+name: Atölyem · iPhone satın alma denemesi (dal)
+# Yalnız claude/project-thread-bl9i9y dalında çalışır. Uygulamanın kendisi iPhone benzeticisinde açılır, abonelik ve ek
+# dakika Xcode'un sahte mağazasıyla alınır (para geçmez). "eski" yayındaki 2.0.0 (yapı 8), "yeni" bu commit.
+on:
+  push:
+    branches: [claude/project-thread-bl9i9y]
+    paths: ['.github/workflows/atolyem-ios-satinalma.yml', 'atolyem/deneme/ios-satinalma/**']
+permissions:
+  contents: read
+concurrency:
+  group: atolyem-ios-satinalma
+  cancel-in-progress: true
+jobs:
+  dene:
+    name: ${{ matrix.kaynak }} · ${{ matrix.makine.ad }}
+    runs-on: ${{ matrix.makine.ad }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        kaynak: [yeni, eski]
+        makine:
+          - { ad: macos-26, ios: '26.5' }
+          - { ad: macos-15, ios: '18.6 26.1' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          path: kaynak
+          ref: ${{ matrix.kaynak == 'eski' && 'bfe962e428a803363d9871494cd59e892fff1dad' || github.sha }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Xcode 26
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+      - name: Satın almayı dene
+        run: bash atolyem/deneme/ios-satinalma/calistir.sh kaynak "$RUNNER_TEMP/cikti" "${{ matrix.makine.ios }}"
+      - name: Yeni pakette iki alım da mağazaya ulaşmalı
+        if: matrix.kaynak == 'yeni'
+        run: |
+          cat "$RUNNER_TEMP/cikti/sonuc.txt"
+          for s in ${{ matrix.makine.ios }}; do grep -q "^\[$s\] SONUÇ 2 işlem" "$RUNNER_TEMP/cikti/sonuc.txt" || { echo "iOS $s: alım mağazaya ulaşmadı"; exit 1; }; done
