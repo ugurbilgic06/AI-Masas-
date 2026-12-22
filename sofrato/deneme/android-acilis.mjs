@@ -803,9 +803,13 @@ try {
     const y = await s.deger(`(() => { const a = (e) => { const r = document.querySelector(e)?.getBoundingClientRect(); return r ? [Math.round(r.top), Math.round(r.bottom)] : null; }; return { kutu: a(".yaprak .arama"), sonuc: a(".yaprak li"), gorunen: Math.round(visualViewport.offsetTop + visualViewport.height), ust: Math.round(visualViewport.offsetTop) }; })()`);
     kare("plan-arama-klavye");
     sonuc("B: yemek ararken arama kutusu ve sonuç klavyenin üstünde", acildi && !!tek && !!y?.kutu && !!y.sonuc && y.kutu[0] >= y.ust && y.sonuc[1] <= y.gorunen, `${acildi ? "klavye açık" : "klavye açılmadı"}, sayfa ${tam}, ${JSON.stringify(y)}`);
-    kabuk("input", "keyevent", "KEYCODE_ENTER");
+    // Telefondaki gibi klavyenin kendi "ara" tuşuna (sağ alt köşe) dokunulur. `input keyevent ENTER` eski Gboard'da
+    // (Android 13) yazı hâlâ düzeltme kipindeyken (altı çizili) sayfaya "yazım sürüyor" diye gelir ve bilerek sayılmaz.
+    const [, en, boy] = kabuk("wm", "size").match(/(\d+)x(\d+)/).map(Number);
+    const klavyeUst = (yer?.y1 ?? 0) + y.gorunen * (await s.deger("devicePixelRatio"));
+    dokun(en * 0.92, klavyeUst + (boy - klavyeUst) * 0.752);
     for (let i = 0; i < 12 && klavye(); i++) await uyu(400);
-    sonuc("B: Ara tuşu klavyeyi kapattı", !klavye());
+    sonuc("B: Ara tuşu klavyeyi kapattı", !klavye(), `dokunulan yer ${Math.round(en * 0.92)},${Math.round(klavyeUst + (boy - klavyeUst) * 0.752)}`);
     await uyu(700);
     kare("plan-arama-klavyesiz");
   } else sonuc("B: yemek seçme penceresi açıldı", false);
