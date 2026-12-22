@@ -115,12 +115,11 @@ const anaEkran = () => kabuk("input", "keyevent", "3");
 const simge = () => dene(() => kabuk("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-f", "0x10200000", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 /** Öndeki etkinlik: "paket/etkinlik". */
 const ondeki = () => dene(() => kabuk("dumpsys", "activity", "activities")).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*? ([\w.]+\/[\w.$]+)/)?.[1] ?? "";
-/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok 5 saniye beklenir. */
-async function ekranAcik(istenen) {
-  for (let i = 0; i < 10; i++) {
+/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok `sn` saniye beklenir. */
+async function ekranAcik(istenen, sn = 5) {
+  for (const son = Date.now() + sn * 1000; Date.now() < son; await uyu(500)) {
     const g = dene(() => kabuk("dumpsys", "power")) || "";
     if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return true;
-    await uyu(500);
   }
   return false;
 }
@@ -364,6 +363,9 @@ const KANCA = `(() => {
     }
     send(d) { try { const x = JSON.parse(d); w.__ws.push({ y: "gon", t: performance.now(), tip: x.type }); } catch {} return super.send(d); }
   };
+  // Sistemden gelen dokunuşların sayfaya ulaşıp ulaşmadığı.
+  w.__dok = [];
+  for (const t of ["pointerdown", "pointercancel", "click"]) addEventListener(t, (e) => w.__dok.push(t + " " + (e.target.closest?.("button")?.getAttribute("aria-label") || e.target.className || e.target.tagName) + " " + Math.round(e.clientX) + "," + Math.round(e.clientY)), true);
   const b = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...a) { w.__calinan++; return b.apply(this, a); };
 })()`;
@@ -478,7 +480,10 @@ try {
   sonuc("B: ana ekran açıldı", !!(await bekle(MUTFAK)));
   await uyu(1500);
   kare("mutfak");
-  sonuc("B: ana ekranda ekran telefonun süresine bırakıldı", await ekranAcik(false));
+  // Android oynayan video varken ekranı kapatmaz: hareketli şef yarım dakika dokunulmayınca durmalı.
+  const oynayan = `[...document.querySelectorAll("video")].filter((v) => !v.paused).map((v) => v.className + " " + v.currentSrc.split("/").pop()).join(", ") || "yok"`;
+  const anaKilit = await ekranAcik(false, 45);
+  sonuc("B: ana ekranda ekran telefonun süresine bırakıldı", anaKilit, anaKilit ? "" : `oynayan video: ${await s.deger(oynayan)}`);
 
   if (!KISA) {
   // ---------- Gördüğünü pişir: kamera ve galeri (fotoğraf okutulmaz) ----------
@@ -602,6 +607,10 @@ try {
     await uyu(500);
     const canliMi = await s.deger(`document.querySelector(".canli") ? 1 : 0`);
     sonuc("B: bağlanırken çıkılınca pişirme bitmedi", !!canliMi, canliMi ? "" : await s.deger(`document.body.innerText.replace(/\\s+/g, " ").slice(0, 160)`));
+    // Sunucu eski oturumu 20 saniye açık sayabilir (0.15.1): şef o sürede dönmez.
+    const cikistan = Date.now();
+    const dondu = await bekle(`/is (listening|speaking)/.test(document.querySelector(".canli .durum")?.innerText ?? "") ? 1 : 0`, 45);
+    sonuc("B: bağlanırken çıkıp dönünce şef kendiliğinden geldi", !!dondu, `${((Date.now() - cikistan) / 1000).toFixed(1)} sn`);
   }
   sonuc("B: canlı şef bağlandı", !!(await bekle(ws(`k.tip === "sofrato.hazir"`), 40)), await s.deger(`(document.querySelector(".canli")?.innerText || document.body.innerText).replace(/\\s+/g, " ").slice(0, 160)`));
   sonuc("B: şefin sesi geldi ve hoparlöre verildi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8 && window.__calinan > 4`, 25)), `${await s.deger("window.__calinan")} parça`);
@@ -615,8 +624,10 @@ try {
   // İnternet 8 saniye kesilir: pişirme bitmez, internet dönünce şef kendiliğinden bağlanır ve konuşur.
   const hazirSayisi = `(window.__ws || []).filter((k) => k.tip === "sofrato.hazir").length`;
   const sesSayisi = `(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length`;
+  const kapanan = `(window.__ws || []).filter((k) => k.y === "kapandi").length`;
+  const [ilkHazir, ilkKapanan] = [await s.deger(hazirSayisi), await s.deger(kapanan)];
   ucak(true);
-  const koptu = await bekle(ws(`k.y === "kapandi"`), 25);
+  const koptu = await bekle(`${kapanan} > ${ilkKapanan} ? 1 : 0`, 25);
   await uyu(8000);
   sonuc("B: internet yokken pişirme ekranı açık kaldı", !!(await bekle(`document.querySelector(".canli .durum") ? 1 : 0`, 2)), await s.deger(`document.querySelector(".canli .durum")?.innerText || document.body.innerText.slice(0, 120)`));
   kare("kesinti");
@@ -627,7 +638,7 @@ try {
   let sefGeldi = 0;
   while (!sefGeldi && Date.now() - donus < (koptu ? 45e3 : 5e3)) {
     if (!agGeldi && (await s.deger(`fetch("${SUNUCU}/api/saglik", { mode: "no-cors", signal: AbortSignal.timeout(1500) }).then(() => 1, () => 0)`).catch(() => 0))) agGeldi = Date.now();
-    if ((await s.deger(hazirSayisi).catch(() => 0)) >= 2) sefGeldi = Date.now();
+    if ((await s.deger(hazirSayisi).catch(() => 0)) > ilkHazir) sefGeldi = Date.now();
     await uyu(250);
   }
   const sn = (t) => (t ? `${((t - donus) / 1000).toFixed(1)} sn` : "gelmedi");
@@ -694,11 +705,21 @@ try {
   }
   sonuc("B, canlı pişirme: ekran açık tutuluyor", await ekranAcik(true));
 
+  kare("bitirmeden");
+  await s.deger("(window.__dok = []).length");
   await basYazi("/^Finish cooking$/", "Finish cooking");
-  sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
+  const bitti = `!document.querySelector(".canli") ? 1 : 0`;
+  const kapandi = await bekle(bitti, 12);
+  const gelen = `${await s.deger(`window.__dok.join(" | ") || "sayfaya dokunuş gelmedi"`)}; öndeki pencere ${dene(() => kabuk("dumpsys", "window")).match(/mCurrentFocus=([^\n]*)/)?.[1] ?? "?"}`;
+  sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!kapandi, kapandi ? "" : gelen);
+  if (!kapandi) {
+    kare("bitirme-dokunusu");
+    await basYazi("/^Finish cooking$/", "Finish cooking");
+    not(`ikinci dokunuşta ${(await bekle(bitti, 6)) ? "kapandı" : "kapanmadı"}: ${await s.deger(`window.__dok.join(" | ")`)}`);
+  }
   await uyu(1000);
   kare("ozet");
-  sonuc("B: pişirme bitince ekran telefonun süresine bırakıldı", await ekranAcik(false));
+  sonuc("B: pişirme bitince ekran telefonun süresine bırakıldı", await ekranAcik(false, 45));
   not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
 
   // ---------- satın alma eklentisi (sahte anahtar): hata döner, uygulama kapanmaz ----------
