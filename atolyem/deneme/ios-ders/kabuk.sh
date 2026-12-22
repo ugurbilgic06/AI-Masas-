@@ -1,6 +1,8 @@
 #!/bin/bash
 # Atölyem'in kendi iOS kabuğunda canlı ders denemesi (macOS, benzetici): ders.js, uygulamanın sayfasına eklenir.
 # Kullanım: kabuk.sh <çıktı klasörü> "<iOS sürümleri>"   ör. "18.6 26.1" ya da "27" (o ana sürümün en yenisi)
+# Sürümün yanına aygıt yazılabilir: "26.5:ipad" (mağaza incelemesi iPhone uygulamasını iPad'de açabilir), "27:duo"
+# (katlanan iPhone, kapalı hâliyle: iOS 27.1 SDK'sıyla derlenen uygulama kamera şeridinin altına da çizilir).
 # KAT: yavaş makinede süre katsayısı. Gerçek sunucuyla sürüm başına yaklaşık 2 dakikalık ders açılır (10 sent kadar).
 set -u
 BURASI=$(cd "$(dirname "$0")" && pwd)
@@ -26,17 +28,19 @@ open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__ka
 P
 
 : > "$CIKTI/sonuc.txt"
-for S in $2; do
+for IS in $2; do
+  S=${IS/:/-}; AYGIT='^iPhone [0-9]+$'; EKRAN=()
+  case $IS in *:ipad) AYGIT='^iPad Air 11';; *:duo) AYGIT='^iPhone Duo'; EKRAN=(--display=primary);; esac
   read -r R CIHAZ <<< "$(xcrun simctl list runtimes -j | python3 -c '
 import json, re, sys
 r = [x for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and ".iOS-" in x["identifier"] and (x["version"] + ".").startswith(sys.argv[1] + ".")]
 r.sort(key=lambda x: [int(p) for p in x["version"].split(".")])
 sayi = lambda d: [int(p) for p in re.findall(r"\d+", d["name"])]
 for x in reversed(r):
-    t = [d for d in x["supportedDeviceTypes"] if re.search(r"^iPhone [0-9]+$", d["name"])]
+    t = [d for d in x["supportedDeviceTypes"] if re.search(sys.argv[2], d["name"])]
     if t:
         print(x["identifier"], max(t, key=sayi)["identifier"])
-        break' "$S")"
+        break' "${IS%%:*}" "$AYGIT")"
   [ -n "$R" ] || { echo "KALDI  iOS $S bu makinede yok" | tee -a "$CIKTI/sonuc.txt"; continue; }
   U=$(xcrun simctl create "atolyem-ders-$S" "$CIHAZ" "$R") && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" > /dev/null
   echo "== iOS $S ${R##*.} ${CIHAZ##*.}" | tee -a "$CIKTI/sonuc.txt"
@@ -50,7 +54,7 @@ for x in reversed(r):
     ISTENEN=$(grep -ac 'KOPRU kare ' "$K")
     if [ "$ISTENEN" -gt "$ALINAN" ]; then
       ALINAN=$((ALINAN + 1))
-      xcrun simctl io "$U" screenshot "$CIKTI/$S-$(grep -ao 'KOPRU kare [a-z0-9-]*' "$K" | sed -n "${ALINAN}p" | cut -d' ' -f3).png" > /dev/null 2>&1
+      xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$CIKTI/$S-$(grep -ao 'KOPRU kare [a-z0-9-]*' "$K" | sed -n "${ALINAN}p" | cut -d' ' -f3).png" > /dev/null 2>&1
       continue
     fi
     if [ -z "$GITTI" ] && grep -aq 'KOPRU arka plan' "$K"; then

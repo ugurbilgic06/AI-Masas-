@@ -13,6 +13,7 @@ import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, 
 import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, atolyesi, desenMi, yeniMi, type Piksel, type Proje } from "../icerik/tipler";
+import { usYazim } from "../icerik/yazim";
 import { vitrinCoz, type AtolyeDosyasi, type AtolyeOzet, type AtolyeTanimi, type NeOzet, type Vitrin } from "../icerik/vitrin";
 import yedekTr from "../../../web/projeler.json";
 import atolyeTanimlari from "../../../web/atolyeler.json";
@@ -69,11 +70,13 @@ export const sonNotlar: { t: number; adim: number | null; metin: string }[] = []
 export const kaydet = () => kayitYaz($state.snapshot(kayit) as Kayit);
 
 const DOSYA = atolyeTanimlari as AtolyeDosyasi;
-/** Paketteki kataloglar (ilk açılış çevrimdışıysa). İngilizcede İngiliz yazımı; sunucuya ulaşınca yerini alır. */
+/** Paketteki İngilizce metinler İngiliz yazımıyladır; ABD'de sunucu yanıtıyla aynı görünsün. */
+const yazim = <T>(v: T): T => (ICERIK_DILI === "en-US" ? usYazim(v) : v);
+/** Paketteki kataloglar (ilk açılışta, sunucu yanıt verene kadar ya da internetsizken); sunucununki gelince yerini alır. */
 const YEDEK_KATALOG: Record<string, { projeler: Proje[] }> = INGILIZCE
   ? { nakis: nakisEn, boncuk: boncukEn, kil: kilEn }
   : { nakis: nakisTr, boncuk: boncukTr, kil: kilTr };
-const yedekKatalog = (id: string): Proje[] => (YEDEK_KATALOG[id]?.projeler ?? []).map((p) => ({ ...p, atolye: id }));
+const yedekKatalog = (id: string): Proje[] => yazim(YEDEK_KATALOG[id]?.projeler ?? []).map((p) => ({ ...p, atolye: id }));
 
 /** Paketteki atölye tanımından vitrin (ilk açılış çevrimdışıysa). Koşullar Türkçe katalogla çözülür. */
 function yerelVitrin(id = "orgu"): Vitrin | null {
@@ -81,14 +84,14 @@ function yerelVitrin(id = "orgu"): Vitrin | null {
   if (!at) return null;
   const tr: Record<string, { projeler: Proje[] }> = { orgu: yedekTr as { projeler: Proje[] }, nakis: nakisTr, boncuk: boncukTr, kil: kilTr };
   const katalog = tr[id]?.projeler ?? [];
-  return vitrinCoz(at, katalog, INGILIZCE, Date.now(), DOSYA);
+  return yazim(vitrinCoz(at, katalog, INGILIZCE, Date.now(), DOSYA));
 }
 
 /** Paketteki akış: dil alanları burada seçilir (sunucudaki akisIstek ile aynı). */
 function yerelAkis(): AkisKarti[] {
   type K = Record<string, string | undefined>;
   const sec = (k: K, ad: string) => (INGILIZCE ? k[ad + "_en"] : k[ad]) ?? null;
-  return ((akisDosyasi as { kartlar: K[] }).kartlar ?? [])
+  return yazim((akisDosyasi as { kartlar: K[] }).kartlar ?? [])
     .map((k) => ({
       id: k.id ?? "",
       tur: k.tur === "kultur" ? ("kultur" as const) : ("akim" as const),

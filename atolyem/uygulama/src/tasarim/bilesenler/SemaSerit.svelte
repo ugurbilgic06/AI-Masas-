@@ -37,6 +37,7 @@
     min-height: 51px;
     padding: 7px 0;
     border-top: 1px solid var(--cizgi);
+    container-type: inline-size;
   }
 
   .isaretler {
@@ -54,6 +55,7 @@
     place-items: center;
     flex: none;
     width: clamp(22px, 6.8vw, 29px);
+    width: clamp(19px, calc((100cqi - 118px) / 10), 29px); /* on ilmek sayacın yanında tek satıra sığsın */
     height: 32px;
     color: var(--cizgi-guclu);
   }
@@ -86,8 +88,7 @@
   }
 
   .sayi {
-    flex: 0 1 auto;
-    min-width: 0;
+    flex: none;
     margin-left: auto;
     padding-left: 9px;
     border-left: 1px solid var(--cizgi);
@@ -117,7 +118,6 @@
     }
 
     .isaretler > span {
-      width: 21px;
       height: 29px;
     }
 

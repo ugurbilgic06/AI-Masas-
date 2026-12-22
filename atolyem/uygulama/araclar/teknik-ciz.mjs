@@ -194,7 +194,7 @@ const okSok = (x) => ok(`M${x - 56} ${SY - 60} C${x - 44} ${SY - 46} ${x - 30} $
 T.kaydirma = () => {
   const H = 110, S = 138;
   const k1 = () => { const t = tigIcinde(); return sahne({ t, ilmekler: [{ lx: 96 }], hedefX: H, govdeler: [govde(S, t, 96)], oklar: [okSok(H)], rozetN: 1 }); };
-  const k2 = () => { const t = tigIcinde(); return sahne({ t, ilmekler: [{ lx: 96 }], hedefX: H, govdeler: [govde(S, t, 96)], dolan: true, oklar: [okTig(t, 10, 112)], rozetN: 1 }); };
+  const k2 = () => { const t = tigIcinde(); return sahne({ t, ilmekler: [{ lx: 96 }], hedefX: H, govdeler: [govde(S, t, 96)], dolan: true, oklar: [okTig(t, 10, 78)], rozetN: 1 }); };
   const k3 = () => {
     const t = tigDisinda(10);
     const yeni = ip(`M${H - 10} ${SY - 3} C${H - 4} ${SY - 12} ${t.P(66, 30)} ${t.P(68, 16)}`, "ip");
@@ -667,7 +667,7 @@ T["papatya-isi"] = () => {
   const k2 = () => {
     const [tx, ty] = nokta2(U[0], U[1], a, 58);
     return [kumasZemin(), halka(26, 12), ince(`M${U[0]} ${U[1]} C${U[0] + 12} ${U[1] - 4} ${tx - 30} ${ty + 20} ${tx - 6} ${ty + 4}`), igne(tx, ty, a + 180, 58, 5),
-      delik(B[0], B[1], 1, 12, 12), delik(U[0], U[1], 2, -12, 4)].join("");
+      delik(B[0], B[1], 1, 12, 12), delik(U[0], U[1], 2, -7, 21)].join("");
   };
   const k3 = () => [kumasZemin(), halka(20, 2), tuttur(), delik(B[0], B[1], null), ok("M206 74 C200 60 190 50 178 44", [178, 44, -150])].join("");
   const k4 = () => {
@@ -729,12 +729,12 @@ T["saten-isi"] = () => {
   const dikis = (t) => { const [x0, y0] = kenar(t, -1), [x1, y1] = kenar(t, 1); return ince(`M${x0} ${y0} L${x1} ${y1}`); };
   const k1 = () => {
     const [x0, y0] = kenar(0.5, -1), [x1, y1] = kenar(0.5, 1);
-    return [kumasZemin(), sekil, dikis(0.5), delik(x0, y0, 1, 10, 10), delik(x1, y1, 2, -10, -4)].join("");
+    return [kumasZemin(), sekil, dikis(0.5), delik(x0, y0, 1, -10, 2), delik(x1, y1, 2, 6, 20)].join("");
   };
   const k2 = () => {
     const [x1, y1] = kenar(0.5, 1), [x3, y3] = kenar(0.56, -1), [x4, y4] = kenar(0.56, 1);
     return [kumasZemin(), sekil, `<path class="alt-ip" d="M${x1} ${y1} C${x1 + 30} ${y1 + 10} ${x3 + 34} ${y3 + 26} ${x3 + 3} ${y3 + 3}"/>`, dikis(0.5), dikis(0.56),
-      delik(x3, y3, 3, -10, 2), delik(x4, y4, 4, 10, 10), ok(`M${x1 + 16} ${y1 + 4} C${x1 + 46} ${y1 - 8} ${x3 + 50} ${y3 + 12} ${x3 + 16} ${y3 + 2}`, [x3 + 16, y3 + 2, -170])].join("");
+      delik(x3, y3, 3, -10, 2), delik(x4, y4, 4, 6, 20), ok(`M${x1 + 26} ${y1 - 6} C${x1 + 46} ${y1 - 18} ${x3 + 50} ${y3 + 12} ${x3 + 16} ${y3 + 2}`, [x3 + 16, y3 + 2, -170])].join("");
   };
   const k3 = () => {
     let s = kumasZemin() + sekil;

@@ -179,8 +179,9 @@
     vertical-align: 1px;
   }
 
-  /* Kısa ekran (iPhone SE): çizim biraz küçülür, dört satırlık kare yazısı alttaki düğmelerin altında kalmaz. */
-  @media (max-height: 700px) {
+  /* Kısa ekran (iPhone SE): çizim biraz küçülür, dört satırlık kare yazısı alttaki düğmelerin altında kalmaz.
+     Enine geniş pencerede çizim yandaki sayfadadır, yer vardır. */
+  @media (max-height: 700px) and (orientation: portrait) {
     .gosterim {
       margin-top: 0;
     }
@@ -192,6 +193,12 @@
 
     .alt {
       margin-top: 2px;
+    }
+  }
+
+  @media (max-height: 600px) and (orientation: portrait) {
+    .sahne {
+      width: 66%;
     }
   }
 </style>

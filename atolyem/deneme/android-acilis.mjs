@@ -15,7 +15,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const [, , MAGAZA, DENETIM, CIKTI = "cikti"] = process.argv;
 const PAKET = "com.vardan.atolyem";
 const SUNUCU = "https://atolyem.vardan.systems";
-const SURUM = process.env.SURUM || "2.0.2"; // denenen paketin sürümü
+const SURUM = process.env.SURUM || "2.0.3"; // denenen paketin sürümü
 const SURUM_KODU = process.env.SURUM_KODU || "1"; // sürüm kodu (ikisini de iş akışı dosya adından verir)
 const KAPI = 9333;
 mkdirSync(CIKTI, { recursive: true });

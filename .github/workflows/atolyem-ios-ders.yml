@@ -1,6 +1,7 @@
 name: Atölyem · iPhone'da canlı ders denemesi (dal)
 # Yalnız claude/project-thread-bl9i9y dalında çalışır. Uygulamanın kendi iOS kabuğu benzeticide açılır, gerçek sunucuyla
 # kısa bir ders sürerken mikrofon, kamera ve ses kesilir, uygulama arka plana gidip döner: ders kendini toparlamalı.
+# iPad'de ve kapalı iPhone Duo'da da bakılır: düğmeler sistemin kapladığı kenarların altında kalmamalı.
 # Bu iş akışının kendisi değişince de (betikler sabitken) yeniden çalışır. macOS makineleri az ve ortak: gereksiz itme.
 on:
   push:
@@ -10,7 +11,7 @@ on:
     inputs:
       makineler:
         description: Makineler ve iOS sürümleri (JSON)
-        default: '[{"ad":"macos-15","ios":"18.6 26.1"},{"ad":"macos-26","ios":"26.5"},{"ad":"xcode-27","ios":"27","kat":4}]'
+        default: '[{"ad":"macos-15","ios":"18.6 26.1"},{"ad":"macos-26","ios":"26.5 26.5:ipad"},{"ad":"xcode-27","ios":"27:duo","kat":4}]'
 permissions:
   contents: read
 concurrency:
@@ -24,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        makine: ${{ fromJSON(inputs.makineler || '[{"ad":"macos-15","ios":"18.6 26.1"},{"ad":"macos-26","ios":"26.5"},{"ad":"xcode-27","ios":"27","kat":4}]') }}
+        makine: ${{ fromJSON(inputs.makineler || '[{"ad":"macos-15","ios":"18.6 26.1"},{"ad":"macos-26","ios":"26.5 26.5:ipad"},{"ad":"xcode-27","ios":"27:duo","kat":4}]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

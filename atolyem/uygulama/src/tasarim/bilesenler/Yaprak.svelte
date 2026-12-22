@@ -38,6 +38,7 @@
     flex-direction: column;
     min-width: 0;
     max-height: calc(100dvh - var(--ust) - 16px);
+    padding: 0 var(--sag) 0 var(--sol);
     overflow: hidden;
     border-radius: var(--sayfa-kose) var(--sayfa-kose) 0 0;
     background: var(--beyaz);
@@ -52,7 +53,7 @@
     justify-content: space-between;
     gap: 10px;
     min-height: 64px;
-    padding: 5px 8px 3px var(--kenar);
+    padding: 5px calc(var(--kenar) - 12px) 3px var(--kenar);
   }
 
   header::after {

@@ -129,30 +129,32 @@
       </div>
     {/if}
 
-    {#each gorunen as k (k.id)}
-      {const p = $derived(projeBul(k.proje))}
-      {#if p}
-        {const renk = $derived(vurguRenkleri(p.renk ?? VARSAYILAN_VURGU))}
-        <article class="kart" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
-          <button class="kart-foto" onclick={() => git("proje", p)} aria-label={p.baslik}>
-            <ProjeGorsel proje={p} />
-            <span class="kaynak-etiket mono" lang={k.tur === "kultur" ? undefined : "en"}>{etiketi(k)}</span>
-            <span class="ornek mono">{t("Örnek çalışma")}</span>
-          </button>
-          <h3 class="kart-baslik">{k.baslik}</h3>
-          <p class="kart-metin">{k.metin}</p>
-          {#if k.kaynak}<p class="kaynak mono">{t("Kaynak: {kaynak}", { kaynak: k.kaynak })}</p>{/if}
-          <p class="proje-meta mono" style:--kare={atolyeBilgi(atolyesi(p))?.renk ?? "var(--cizgi-guclu)"}><i class="renk-kare"></i>{meta(p)}</p>
-          <div class="eylem">
-            <button class="dugme" onclick={() => git("proje", p)}>{t("Hocayla yap")}<Simge ad="ileri" boyut={22} /></button>
-            <button class={["ikon-dugme kutu", { dolu: kaydedildiMi(p.id) }]} onclick={() => kaydetDegistir(p)} aria-pressed={kaydedildiMi(p.id)} aria-label={kaydedildiMi(p.id) ? t("Kaydedildi") : t("Kaydet")}>
-              <Simge ad={kaydedildiMi(p.id) ? "kaydedildi" : "kaydet"} />
+    <div class="kartlar">
+      {#each gorunen as k (k.id)}
+        {const p = $derived(projeBul(k.proje))}
+        {#if p}
+          {const renk = $derived(vurguRenkleri(p.renk ?? VARSAYILAN_VURGU))}
+          <article class="kart" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+            <button class="kart-foto" onclick={() => git("proje", p)} aria-label={p.baslik}>
+              <ProjeGorsel proje={p} />
+              <span class="kaynak-etiket mono" lang={k.tur === "kultur" ? undefined : "en"}>{etiketi(k)}</span>
+              <span class="ornek mono">{t("Örnek çalışma")}</span>
             </button>
-            <button class="ikon-dugme kutu" onclick={() => paylas(k, p)} aria-label={t("Paylaş")}><Simge ad="paylas" /></button>
-          </div>
-        </article>
-      {/if}
-    {/each}
+            <h3 class="kart-baslik">{k.baslik}</h3>
+            <p class="kart-metin">{k.metin}</p>
+            {#if k.kaynak}<p class="kaynak mono">{t("Kaynak: {kaynak}", { kaynak: k.kaynak })}</p>{/if}
+            <p class="proje-meta mono" style:--kare={atolyeBilgi(atolyesi(p))?.renk ?? "var(--cizgi-guclu)"}><i class="renk-kare"></i>{meta(p)}</p>
+            <div class="eylem">
+              <button class="dugme" onclick={() => git("proje", p)}>{t("Hocayla yap")}<Simge ad="ileri" boyut={22} /></button>
+              <button class={["ikon-dugme kutu", { dolu: kaydedildiMi(p.id) }]} onclick={() => kaydetDegistir(p)} aria-pressed={kaydedildiMi(p.id)} aria-label={kaydedildiMi(p.id) ? t("Kaydedildi") : t("Kaydet")}>
+                <Simge ad={kaydedildiMi(p.id) ? "kaydedildi" : "kaydet"} />
+              </button>
+              <button class="ikon-dugme kutu" onclick={() => paylas(k, p)} aria-label={t("Paylaş")}><Simge ad="paylas" /></button>
+            </div>
+          </article>
+        {/if}
+      {/each}
+    </div>
 
     <button class="dugme ikincil hepsi" onclick={() => sekmeAc("atolyeler")}>
       <span>{t("Bütün atölyeler")}<small class="mono">{t("{n} proje", { n: projeSayisi })}</small></span>
@@ -267,8 +269,12 @@
     height: 9px;
   }
 
+  .kartlar {
+    margin: 0 var(--kenar);
+  }
+
   .kart {
-    margin: 22px var(--kenar) 0;
+    margin-top: 22px;
     padding-bottom: 22px;
     border-bottom: 1px solid var(--cizgi);
   }
@@ -391,5 +397,24 @@
     font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
+  }
+
+  /* Açılmış iPhone Duo ve tablet: kartlar iki sütun, düğmeler aynı hizada. */
+  @media (min-width: 600px) {
+    .kartlar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 20px;
+    }
+
+    .kart {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .eylem {
+      margin-top: auto;
+      padding-top: 14px;
+    }
   }
 </style>

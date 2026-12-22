@@ -90,8 +90,8 @@
 
   .bildirim {
     position: fixed;
-    left: var(--kenar);
-    right: var(--kenar);
+    left: calc(var(--kenar) + var(--sol));
+    right: calc(var(--kenar) + var(--sag));
     bottom: calc(84px + var(--alt));
     z-index: 60;
     padding: 14px 16px;

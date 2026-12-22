@@ -31,6 +31,29 @@
     return !!d;
   };
 
+  /** Sistemin kapladığı kenar (pt), CSS'in gördüğü güvenli alan payı. */
+  const pay = (kenar) => {
+    const d = document.createElement("i");
+    d.style.cssText = `position:fixed;padding-top:env(safe-area-inset-${kenar},0px)`;
+    document.body.append(d);
+    const v = parseFloat(getComputedStyle(d).paddingTop);
+    d.remove();
+    return v;
+  };
+  /** Sistemin yan şeridinin (katlanan iPhone'da kamera, saat, pil) altında kalan düğmeler. */
+  const seritAltinda = () =>
+    [...document.querySelectorAll("button, a[href], label")]
+      .filter((e) => {
+        const k = e.getBoundingClientRect();
+        for (let y = e.parentElement; y; y = y.parentElement) if (y.scrollWidth > y.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(y).overflowX)) return false;
+        return k.width && (k.right > innerWidth - pay("right") + 1 || k.left < pay("left") - 1);
+      })
+      .map((e) => duz(e.getAttribute("aria-label") || e.innerText).slice(0, 24));
+  const kenarlar = (ekran) => {
+    const a = seritAltinda();
+    sonuc(`${ekran}: hiçbir düğme sistem şeridinin altında değil`, !a.length, a.slice(0, 5).join(", "));
+  };
+
   localStorage.setItem("atolyem.dil", "tr");
   localStorage.setItem("atolyem", JSON.stringify({ cihaz: "ci-ios-" + crypto.randomUUID(), ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 99 } }));
 
@@ -144,16 +167,31 @@
     try {
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, getUserMedia ${!!md?.getUserMedia}`);
       sonuc("Keşfet açıldı", await bekle(() => bul(".ekran.kesfet .kart"), 40));
+      yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
+      kenarlar("Keşfet");
+      await kare("kesfet");
+      await bas(() => dugme(/^Hesap ve ayarlar$/), "Hesap ve ayarlar");
+      await bekle(() => bul(".yaprak header button"));
+      await uyu(600);
+      kenarlar("Hesap");
+      await kare("hesap");
+      bul(".yaprak header button")?.click();
       await bas(() => dugme(/^Başla$/), "Başla");
+      await bekle(() => bul(".ekran.proje"));
+      yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt`);
+      kenarlar("proje");
+      await kare("proje");
       await bas(() => dugme(/^Derse başla$/), "Derse başla");
       sonuc("masa kontrolü: kamera görüntüsü geldi", await bekle(() => bul(".canli video")?.videoWidth > 0, 25), `${bul(".canli video")?.videoWidth || 0}×${bul(".canli video")?.videoHeight || 0}, ${istekler.join(" | ") || "izin istenmedi"}`);
       sonuc("masa kontrolü: mikrofon duyuyor", await bekle(() => parca > 10 && tepe > 0.002, 15), `${parca} parça, tepe ${tepe.toFixed(3)}, ${hal()}`);
+      kenarlar("masa kontrolü");
       await kare("masa");
 
       await bas(() => dugme(/^Hocayı çağır$/), "Hocayı çağır");
       const t0 = Date.now();
       if (!sonuc("canlı hoca bağlandı", await bekle(() => say("atolyem.hazir"), 40), `${((Date.now() - t0) / 1000).toFixed(1)} sn`)) throw new Error("ders başlamadı: " + duz(document.body.innerText).slice(0, 200));
       sonuc("hocanın sesi geldi ve çalındı", await bekle(() => say("response.output_audio.delta") > 8 && calinan > 8, 25), `${calinan} parça`);
+      kenarlar("canlı ders");
       await kare("canli");
       await akiyor("ders sürerken");
 
@@ -195,6 +233,8 @@
 
       await bas(() => dugme(/^Dersi bitir$/), "Dersi bitir");
       sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => bul(".ekran.son") && !acikIzler(), 12));
+      kenarlar("ders sonu");
+      await kare("ders-sonu");
       yaz(`giden: ${JSON.stringify(giden)}`);
       yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);
       yaz(`izinler: ${istekler.join(" | ")}; ses hattı ${baglam}`);

@@ -29,6 +29,13 @@
     if (altyazi && d.altyazi) altyazi.scrollTop = altyazi.scrollHeight;
   });
 
+  // Küçük ekranda yaprak kaydırılmış kalabilir (ör. Hocayı çağır'a inince): içerik değişince başa döner.
+  let yaprak: HTMLElement | undefined = $state();
+  $effect(() => {
+    void [d.basladi, d.hal === "bekliyor", d.ilerleme.adim, d.gosterim?.teknik];
+    yaprak?.scrollTo(0, 0);
+  });
+
   // Android WebView, görüntü gelene kadar videonun yerine dev bir oynat simgesi çizer; saydam kapak bunu önler.
   const SAYDAM = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
@@ -86,7 +93,7 @@
     {/if}
   </div>
 
-  <section class="yaprak">
+  <section class="yaprak" bind:this={yaprak}>
     {#if !d.basladi}
       <div class="hoca">
         <span class="etiket">{t("Hazırlık")}</span>
@@ -199,7 +206,7 @@
     flex: 1 1 auto;
     flex-direction: column;
     min-height: 0;
-    padding: calc(var(--ust) + 4px) 14px 26px;
+    padding: calc(var(--ust) + 4px) calc(14px + var(--sag)) 26px calc(14px + var(--sol));
     overflow: hidden;
   }
 
@@ -403,7 +410,7 @@
     min-width: 0;
     max-height: calc(100dvh - var(--ust) - 196px);
     margin-top: -14px;
-    padding: 16px var(--kenar) 0;
+    padding: 16px calc(var(--kenar) + var(--sag)) 0 calc(var(--kenar) + var(--sol));
     overflow-y: auto;
     overscroll-behavior: contain;
     border-radius: var(--sayfa-kose) var(--sayfa-kose) 0 0;
@@ -735,8 +742,8 @@
 
   @media (max-width: 359px) {
     .kadraj {
-      padding-left: 10px;
-      padding-right: 10px;
+      padding-left: calc(10px + var(--sol));
+      padding-right: calc(10px + var(--sag));
     }
 
     .ust {
@@ -854,6 +861,60 @@
     .sayim small {
       padding: 6px 10px;
       font-size: 16px;
+    }
+  }
+
+  /* Enine geniş pencere (açılmış iPhone Duo, tablet): kamera solda, hocanın sayfası sağda; altta ince şerit kalmaz. */
+  @media (min-width: 720px) and (orientation: landscape) {
+    .canli {
+      --kenar: 20px;
+      flex-direction: row;
+    }
+
+    .kadraj {
+      flex: 1 1 0;
+      min-width: 0;
+      padding-right: 28px;
+      padding-bottom: calc(14px + var(--alt));
+    }
+
+    .yaprak {
+      display: flex;
+      flex: 0 0 calc(390px + var(--sag));
+      flex-direction: column;
+      max-height: none;
+      margin: 0 0 0 -14px;
+      padding-top: calc(16px + var(--ust));
+      border-radius: var(--sayfa-kose) 0 0 var(--sayfa-kose);
+    }
+
+    .yaprak > :global(*) {
+      flex: none;
+    }
+
+    .kontroller,
+    .iki-dugme,
+    .yaprak > .dugme {
+      margin-top: auto;
+    }
+
+    .goster {
+      align-self: flex-start;
+    }
+
+    .h2 {
+      font-size: 33px;
+    }
+
+    .anlatim,
+    .not p {
+      font-size: 21px;
+      line-height: 1.38;
+    }
+
+    .anlatim.kisa {
+      -webkit-line-clamp: 8;
+      line-clamp: 8;
     }
   }
 </style>

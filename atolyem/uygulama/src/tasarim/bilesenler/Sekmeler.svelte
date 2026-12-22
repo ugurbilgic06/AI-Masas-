@@ -32,7 +32,7 @@
     z-index: 20;
     display: grid;
     grid-template-columns: 1fr 1fr 1.25fr 1fr;
-    padding: 6px 6px calc(6px + var(--alt));
+    padding: 6px calc(var(--kenar) - 14px + var(--sag)) calc(6px + var(--alt)) calc(var(--kenar) - 14px + var(--sol));
     background: var(--beyaz);
     border-top: 1px solid var(--cizgi);
   }
