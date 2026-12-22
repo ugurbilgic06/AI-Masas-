@@ -1,7 +1,7 @@
 // Müzik Hocam mağaza görselleri (yön A "Canlı ve neşeli"): App Store 6,9" (1290×2796), Google Play telefon (1080×2160)
 // ve Play öne çıkan görsel (1024×500). Ekranlar magaza/ekran.mjs'den (yerel deneme düzeni, 3x, 390×844 nokta, güvenli
 // alanlar açık); üstteki 54 noktaya durum çubuğu ve ada, alttaki 34 noktaya ev çizgisi çizilir.
-// Çalıştırma: NODE_PATH=$(npm root -g) node enstruman/magaza/gorsel.mjs [--dil=en]  → magaza/gorseller(-en)/
+// Çalıştırma: NODE_PATH=$(npm root -g) node enstruman/magaza/gorsel.mjs [--dil=en] [--kare=1]  → magaza/gorseller(-en)/
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,6 +12,9 @@ const { chromium } = require("playwright");
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const EN = process.argv.includes("--dil=en");
+// --kare=1,3: yalnız bu kareler (Play öne çıkan görseli de yapılmaz).
+const YALNIZ = (process.argv.find((a) => a.startsWith("--kare=")) || "").slice(7).split(",").filter(Boolean).map(Number);
+const secili = (i) => !YALNIZ.length || YALNIZ.includes(i + 1);
 const DIL = EN ? "en" : "tr";
 const EKRAN = join(process.env.ENSTRUMAN_MAGAZA || "/tmp/enstruman-magaza", DIL);
 const CIKTI = join(BURASI, EN ? "gorseller-en" : "gorseller");
@@ -132,7 +135,7 @@ function tanitim() {
 </body></html>`;
 }
 
-for (const k of KARELER) if (!existsSync(k.resim)) throw new Error(`ekran görüntüsü yok: ${k.resim} (önce magaza/ekran.mjs)`);
+for (const [i, k] of KARELER.entries()) if (secili(i) && !existsSync(k.resim)) throw new Error(`ekran görüntüsü yok: ${k.resim} (önce magaza/ekran.mjs)`);
 const tarayici = await chromium.launch();
 async function cek(html, W, H, yol) {
   const ctx = await tarayici.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
@@ -146,7 +149,7 @@ async function cek(html, W, H, yol) {
   await ctx.close();
   console.log("yazıldı", yol);
 }
-for (const b of BOYUTLAR) for (const [i, k] of KARELER.entries()) await cek(sayfa(k, i, b.W, b.H), b.W, b.H, join(CIKTI, `${b.ad}-${i + 1}.png`));
-await cek(tanitim(), 1024, 500, join(CIKTI, "play-tanitim-1024x500.png"));
+for (const b of BOYUTLAR) for (const [i, k] of KARELER.entries()) if (secili(i)) await cek(sayfa(k, i, b.W, b.H), b.W, b.H, join(CIKTI, `${b.ad}-${i + 1}.png`));
+if (!YALNIZ.length) await cek(tanitim(), 1024, 500, join(CIKTI, "play-tanitim-1024x500.png"));
 await tarayici.close();
 rmSync(GECICI, { recursive: true, force: true });

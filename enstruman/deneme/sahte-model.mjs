@@ -144,8 +144,8 @@ function baglanti(ws) {
       return iyi
         ? yanit("rapor-iyi", s("Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", "Your phone says every note was right and your timing was steady. Great, let's move on."), [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
         : yanit("rapor-hata", gitarEzgi
-            ? s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. 2. perdeye basmışsın, Re 3. perdede. Bir kez daha çal.", "Your phone heard the second note a half step flat. You pressed fret 2, but D is on fret 3. Play it once more.")
-            : s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Ekrandaki yerine bir daha bak ve bir kez daha çal.", "Your phone heard the second note a half step flat. Check its place on the screen and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
+            ? s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını bir perde ileri al ve bir kez daha çal.", "Your phone heard the second note a half step flat. Move your finger up one fret and play it once more.")
+            : s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Ekrandaki yerine bir daha bak ve bir kez daha çal.", "Your phone heard the second note a half step flat. Check its place on the screen and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }], 0, gitarEzgi ? 2500 : 0);
     }
     if (t.includes("duruşuna ve eline bakmanı istedi")) {
       if (soylenecek.length) {

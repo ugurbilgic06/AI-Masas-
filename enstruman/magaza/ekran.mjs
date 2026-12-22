@@ -99,7 +99,7 @@ const durum = (dil, ad, ek = {}) => {
 };
 
 const EKRANLAR = [
-  // Hocanın düzeltmesi ("2. perdeye basmışsın, Re 3. perdede") sap resmindeki notalarla birlikte görünsün.
+  // Hocanın düzeltmesi ("parmağını bir perde ileri al") sap resmindeki notalarla birlikte görünsün.
   { ad: "canli", ses: "sessiz", git: { ad: "ders", id: "gitar-6", adim: 0, canli: true }, canli: true,
     kayit: { ilerleme: { "gitar-1": { tamam: [0, 1, 2, 3, 4], adim: 4 }, "gitar-6": { tamam: [], adim: 0 } }, son_ders: "gitar-6" } },
   { ad: "bul", ses: "do4", git: { ad: "ders", id: "piyano-1", adim: 2 }, bul: true, kayit: { ilerleme: { "piyano-1": { tamam: [0, 1], adim: 2 } } } },
@@ -133,7 +133,7 @@ for (const e of EKRANLAR) {
     // Hoca selam verir, dinler; mikrofon sessiz olduğu için rapor "duymadı" der ve hoca düzeltme cümlesini söyler.
     // Cümle tamamlanınca hemen çekilir: hoca susunca yeniden "dinle" sayımı başlar.
     const son = DIL === "en" ? "play it once more." : "bir kez daha çal.";
-    await p.waitForFunction((m) => (document.querySelector(".sahne")?.textContent || "").includes(m), son, { timeout: 45000, polling: "raf" });
+    await p.waitForFunction((m) => (document.querySelector(".sahne")?.textContent || "").toLowerCase().includes(m), son, { timeout: 45000, polling: "raf" });
     // Sap resmi hoca şeridinin hemen altından başlasın (üstündeki cümle yarım görünmesin).
     await p.evaluate(() => {
       const ek = document.querySelector(".ekran"), r = document.querySelector(".ekran .sap"), h = document.querySelector(".sahne");
