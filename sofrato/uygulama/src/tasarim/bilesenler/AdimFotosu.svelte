@@ -241,10 +241,10 @@
 
   dialog {
     position: fixed;
-    inset: 0;
+    inset: 0 var(--sag) 0 var(--sol);
     box-sizing: border-box;
-    inline-size: min(100%, max(16rem, calc((100dvb - 5rem) * 4 / 3)));
-    max-inline-size: 100%;
+    inline-size: max(16rem, calc((100dvb - 5rem) * 4 / 3));
+    max-inline-size: calc(100% - var(--sol) - var(--sag));
     max-block-size: 100dvb;
     margin: auto;
     padding: 0;

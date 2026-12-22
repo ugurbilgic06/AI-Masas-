@@ -641,6 +641,7 @@
     min-block-size: 0;
     inline-size: 100%;
     overflow: hidden;
+    padding: 0 var(--sag) 0 var(--sol);
     background: var(--kamera);
     color: var(--murekkep);
     font-family: var(--govde);
@@ -703,12 +704,13 @@
     color: var(--kamera-yazi);
   }
 
+  /* Görüntü yandaki sistem şeridinin altına da uzar; düğmeler ve yazılar şeridin dışında kalır. */
   .vizor video,
   .flas {
     position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    inline-size: 100%;
+    inset: 0 calc(-1 * var(--sag)) auto calc(-1 * var(--sol));
+    inline-size: calc(100% + var(--sol) + var(--sag));
+    max-inline-size: none;
     block-size: calc(100% + 28px);
     pointer-events: none;
   }

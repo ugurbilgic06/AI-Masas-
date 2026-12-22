@@ -238,9 +238,11 @@ if (calis("kota")) {
     await page.getByRole("button", { name: "Mutfağa dön" }).first().click();
     await bekle(300);
     await ekran(page, "8-kota-mutfak");
-    const hemen = await page.getByText("Deneme bitti", { exact: true }).isVisible();
+    // Süre düğmesinde yazının görünmez bir ölçü kopyası da var: görünen yazı .sure içinde.
+    const bitti = async () => (await page.locator(".dakika .sure").innerText().catch(() => "")) === "Deneme bitti";
+    const hemen = await bitti();
     await bekle(2500);
-    const sonra = await page.getByText("Deneme bitti", { exact: true }).isVisible();
+    const sonra = await bitti();
     not("Mutfak'ta hemen \"Deneme bitti\" yazıyor", hemen && sonra, `hemen: ${hemen}, 2,5 sn sonra: ${sonra}`);
   } catch (e) {
     not("süre bitişi akışı", false, e.message.split("\n")[0]);

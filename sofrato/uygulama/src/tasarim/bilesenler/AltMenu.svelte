@@ -68,7 +68,7 @@
     inset: auto 0 0;
     box-sizing: border-box;
     height: var(--menu);
-    padding: 0 0 var(--alt);
+    padding: 0 var(--sag) var(--alt) var(--sol);
     background: var(--beyaz);
     border-top: 1px solid var(--cizgi);
   }

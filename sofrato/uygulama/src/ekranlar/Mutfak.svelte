@@ -521,6 +521,7 @@
 
   .dakika .sure-olcusu {
     position: absolute;
+    inset-inline-end: 0;
     visibility: hidden;
   }
 

@@ -17,6 +17,21 @@ final class SofratoBridgeViewController: CAPBridgeViewController {
         let betik = "window.SOFRATO_YEREL={bolge:'\(bolge)',olcu:'\(olcu)',ilkGun:\(ilkGun)};"
         webView?.configuration.userContentController.addUserScript(
             WKUserScript(source: betik, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        pencereDugmeleriPayi()
+    }
+
+    override func viewSafeAreaInsetsDidChange() {
+        super.viewSafeAreaInsetsDidChange()
+        pencereDugmeleriPayi()
+    }
+
+    /// On iPad an iPhone app opens in a window. Since iPadOS 26 the window controls (three dots, top left) are drawn over
+    /// the page without being part of the safe area; at least 28 pt stays free at the top so the back button is not under them.
+    private func pencereDugmeleriPayi() {
+        guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad") else { return }
+        let sistem = view.safeAreaInsets.top - additionalSafeAreaInsets.top
+        let ek = max(0, 28 - sistem)
+        if additionalSafeAreaInsets.top != ek { additionalSafeAreaInsets.top = ek }
     }
 }
 

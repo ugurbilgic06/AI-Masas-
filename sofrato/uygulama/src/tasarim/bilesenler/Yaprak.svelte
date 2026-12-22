@@ -58,7 +58,7 @@
     height: 100dvh;
     max-height: none;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--sag) 0 var(--sol);
     border: 0;
     background: var(--saydam);
     color: var(--murekkep);

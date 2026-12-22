@@ -127,8 +127,8 @@
   }
   .bildirim {
     position: fixed;
-    left: 16px;
-    right: 16px;
+    left: calc(16px + var(--sol));
+    right: calc(16px + var(--sag));
     bottom: calc(24px + var(--alt));
     z-index: 60;
     padding: 13px 16px;
