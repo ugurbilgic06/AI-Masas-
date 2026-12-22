@@ -8,7 +8,7 @@ Play uygulaması 4973926046971213007 (com.vardan.atolyem, Vardan.Studios, ana di
 - 1.0.0 YAYINLANMAZ: yaş hedefi 13+, eski tasarım. Gemini API 18 yaş altını yasakladığı için 2.0'dan beri uygulama 18+.
 - İnceleme sürerken yeni değişiklik gönderilirse süre son gönderimden yeniden sayılır (Play Console Help 9859654; en çok 7 gün, bazen uzun). Bu yüzden 1.0.0 "Remove changes" ile çekilir, bütün 2.0 değişiklikleri tek seferde gönderilir.
 - Abonelik ürünü, faturalandırma izni olan bir paket yüklenmeden tanımlanamıyor (Subscriptions sayfası "Upload a new APK" diyor). İzin 2.0.3 paketinde var, 1.0.0'da yok.
-- Paket: `atolyem-derleme` dalındaki `atolyem-2.0.3-59-imzasiz.aab` (kaynak `bd8d78c8`). Android 13, 15, 16 ve 17 öykünücüsünde gerçek dersle bütün denetimler geçti (çalıştırma 50973336722). Yerel kitaplık (.so) yok: 16 KB sayfa boyu şartı etkilemez. targetSdk 37.
+- Paket: `atolyem-derleme` dalındaki `atolyem-2.0.3-67-imzasiz.aab` (kaynak `5ac4ed37`, derleme 50993077907). Android 13, 15, 16 ve 17 öykünücüsünde gerçek dersle bütün denetimler geçti (22 Ara 07.04 UTC, çalıştırma 50994747663). Yerel kitaplık (.so) yok: 16 KB sayfa boyu şartı etkilemez. targetSdk 37.
 
 ## Sıra (onaydan sonra)
 
