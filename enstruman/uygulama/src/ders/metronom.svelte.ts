@@ -1,6 +1,7 @@
 // Metronom: tıklar ses saatinde önceden planlanır (her 25 ms'de önümüzdeki 150 ms), ekrandaki vuruş saatle eşlenir.
 
 import { sesMotoru } from "./ses";
+import { Uyanik } from "../cekirdek/platform";
 import { ui } from "../cekirdek/uygulama.svelte";
 
 export class Metronom {
@@ -15,6 +16,7 @@ export class Metronom {
   private sayac = 0;
   private planlanan: { t: number; i: number }[] = [];
   private dokunuslar: number[] = [];
+  private readonly uyanik = new Uyanik();
 
   baslat() {
     if (this.calisiyor) return;
@@ -23,6 +25,7 @@ export class Metronom {
     this.sayac = 0;
     this.planlanan = [];
     this.calisiyor = true;
+    void this.uyanik.iste();
     this.z = window.setInterval(() => this.planla(), 25);
     this.planla();
   }
@@ -45,7 +48,10 @@ export class Metronom {
 
   durdur() {
     clearInterval(this.z);
-    if (this.calisiyor) sesMotoru().planliDurdur();
+    if (this.calisiyor) {
+      sesMotoru().planliDurdur();
+      this.uyanik.birak();
+    }
     this.calisiyor = false;
     this.vurus = -1;
     this.planlanan = [];

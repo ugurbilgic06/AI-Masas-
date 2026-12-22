@@ -149,6 +149,19 @@
     const o = giden.kare || 0;
     return bekle(() => (giden.kare || 0) > o, sn);
   };
+  // Uygulamanın Ekran eklentisi: derste ve araçlarda iPhone'un otomatik kilidi kapalı, başka sayfada açık olmalı.
+  let ekranAcik = null;
+  const ekraniIzle = () => {
+    const e = window.Capacitor?.Plugins?.Ekran;
+    if (!e) return sonuc("Ekran eklentisi yerinde", false);
+    const asil = e.acikTut.bind(e);
+    e.acikTut = async (o) => {
+      const y = await asil(o);
+      ekranAcik = y?.acik;
+      return y;
+    };
+  };
+  const ekranDenetimi = async (ad, istenen) => sonuc(ad, await bekle(() => ekranAcik === istenen, 5), `eklentinin yanıtı ${ekranAcik}`);
   const acikIzler = () => medya.filter((t) => t.readyState === "live").map((t) => t.kind).sort().join();
   const say = (ad) => iletiler.filter((x) => x === ad).length;
   const sesHali = () => (ses ? `${ses.state}, ${ses.sampleRate} Hz` : "ses motoru yok");
@@ -156,6 +169,7 @@
   addEventListener("load", async () => {
     try {
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, güvenli bağlam ${isSecureContext}, getUserMedia ${!!md?.getUserMedia}`);
+      ekraniIzle();
       sonuc("karşılama", await bekle(() => dugme(/^Start$/), 30));
       yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
       kenarlar("karşılama");
@@ -166,6 +180,7 @@
 
       // ---------- akort aleti ----------
       await bas(() => dugme(/^Tools$/), "Tools");
+      await ekranDenetimi("akort sayfasında ekran açık tutuluyor", true);
       const okunan = [];
       for (let i = 0; i < 24; i++) {
         const hz = duz(bul(".gosterge .hz")?.innerText);
@@ -180,8 +195,11 @@
 
       // ---------- ders: örnek ve dinleme ----------
       await bas(() => dugme(/^Practice$/), "Practice");
+      await bekle(() => bul(".devam-dugme"));
+      await ekranDenetimi("çalışma ekranında kapanma iPhone'a bırakıldı", false);
       await bas(() => bul(".devam-dugme"), "ilk ders");
       sonuc("ders açıldı, oturuş resmi çizildi", await bekle(() => bul("svg.durus")?.getBoundingClientRect().height > 100));
+      await ekranDenetimi("derste ekran açık tutuluyor", true);
       yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt`);
       kenarlar("ders");
       await kare("ders-basi");
@@ -268,6 +286,9 @@
       yaz(`giden: ${JSON.stringify(giden)}`);
       yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);
       await kare("ders-sonu");
+      await bas(() => bul(".ust-cubuk button"), "geri");
+      await bekle(() => bul(".devam-dugme"));
+      await ekranDenetimi("dersten çıkınca kapanma iPhone'a bırakıldı", false);
       sonuc("sayfada hata yok", !hatalar.length, hatalar.slice(0, 5).join(" || "));
     } catch (e) {
       sonuc("deneme sonuna kadar sürdü", false, String(e?.stack ?? e).slice(0, 400));

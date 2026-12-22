@@ -7,8 +7,6 @@ class AppDelegate: NSObject, UIApplicationDelegate {
         // Mikrofon açıkken (akort, alıştırma, canlı ders) hocanın sesi, metronom ve örnekler ahizeden değil hoparlörden gelsin.
         let oturum = AVAudioSession.sharedInstance()
         try? oturum.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth, .allowBluetoothA2DP])
-        // Eller çalgıdayken (akort, metronom, ders) ekran kararmasın.
-        application.isIdleTimerDisabled = true
         return true
     }
 

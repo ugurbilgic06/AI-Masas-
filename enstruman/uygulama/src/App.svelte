@@ -3,7 +3,7 @@
   import { onMount } from "svelte";
   import { fade } from "svelte/transition";
   import { ui } from "./cekirdek/uygulama.svelte";
-  import { durumCubugu, geriTusu, durumDegisti } from "./cekirdek/platform";
+  import { durumCubugu, geriTusu, durumDegisti, Uyanik } from "./cekirdek/platform";
   import Karsilama from "./ekranlar/Karsilama.svelte";
   import Calis from "./ekranlar/Calis.svelte";
   import Kesfet from "./ekranlar/Kesfet.svelte";
@@ -18,6 +18,7 @@
 
   onMount(() => {
     void ui.yukle();
+    new Uyanik().birak(); // iPhone sayfayı ders ortasında yeniden yüklediyse ekran açık tutulmuş kalmasın
     // Uygulama gün değişince arka plandan dönerse o gün de bir kez sayılır (kimliksiz açılış sayacı).
     durumDegisti((aktif) => {
       if (aktif) void ui.gunlukSay();

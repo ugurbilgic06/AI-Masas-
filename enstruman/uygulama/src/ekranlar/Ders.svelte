@@ -9,7 +9,7 @@
   import { ui } from "../cekirdek/uygulama.svelte";
   import { yasDenetle } from "../cekirdek/yas";
   import { yasalAdres } from "../cekirdek/ortam";
-  import { disAc } from "../cekirdek/platform";
+  import { calisirkenAcik, disAc } from "../cekirdek/platform";
   import { adimMetni, adimYeri, dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
@@ -145,12 +145,14 @@
       if (!gizliydi) hoca?.gorunurluk(false);
     };
     document.addEventListener("visibilitychange", gorunurluk);
+    const ekraniBirak = calisirkenAcik();
     // Açılan alıştırma kalınan yer olur (Çalış'taki "Devam et" ve hocanın kaldığı yerden devamı buna bakar).
     if (!tanis && no !== il.adim) ui.adimYaz(dersId, no);
     if (canliIste || tanis) void hocaHazirla();
     return () => {
       ekranda = false;
       document.removeEventListener("visibilitychange", gorunurluk);
+      ekraniBirak();
       hoca?.bitir(null, "istemci_kapatti");
       alistirma.kapat();
       metronom.durdur();

@@ -1,7 +1,8 @@
 <script lang="ts">
   // Araçlar (yön A, kare 11): akort (telefon dinler) ve metronom. Enstrüman alttan açılan panelden seçilir.
-  import { onDestroy } from "svelte";
+  import { onMount } from "svelte";
   import { t } from "../dil/dil";
+  import { calisirkenAcik } from "../cekirdek/platform";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { enstrumanAdi } from "../icerik/katalog";
   import { Metronom } from "../ders/metronom.svelte";
@@ -31,9 +32,13 @@
   // svelte-ignore state_referenced_locally
   metronom.degistir(80);
 
-  onDestroy(() => {
-    metronom.durdur();
-    sesMotoru().mikrofonKapat();
+  onMount(() => {
+    const ekraniBirak = calisirkenAcik();
+    return () => {
+      ekraniBirak();
+      metronom.durdur();
+      sesMotoru().mikrofonKapat();
+    };
   });
 
   function sekmeSec(s: "akort" | "metronom") {
