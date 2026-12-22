@@ -766,7 +766,7 @@ export async function planBekle(durumYaz: (m: string) => void): Promise<boolean>
     await durumYenile(true);
     if (aboneMi()) {
       // Pişirme sonunda alındıysa o ekranın başlığı değişir ve "Pişirmeye dön" gelir; bildirim düğmeyi örtmesin.
-      if (ui.ekran !== "son") bildir(t("{0} aboneliğin etkin. İyi çalışmalar!", planAdi(durum.plan)));
+      if (ui.ekran !== "son") bildir(t("{0} aboneliğin etkin. Mutfakta keyifli saatler!", planAdi(durum.plan)));
       if (ui.ekran === "abonelik") geri();
       return true;
     }

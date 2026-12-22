@@ -234,7 +234,7 @@
           >
             <span class="sayim mono">{d.yakinSayim}</span>
             <span class="sayim-metin">
-              {t("Tencereyi kameraya yaklaştır")}
+              {t("Kameraya yakından göster")}
             </span>
           </div>
         {/if}

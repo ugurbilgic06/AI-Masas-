@@ -35,7 +35,7 @@
 </script>
 
 <Yaprak baslik={t("Şefi bildir")} kapat={geri}>
-  <p class="aciklama">{t("Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son dersindeki ekran notları gider; görüntü ve ses gitmez.")}</p>
+  <p class="aciklama">{t("Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son pişirmendeki ekran notları gider; görüntü ve ses gitmez.")}</p>
   <div role="radiogroup" aria-label={t("Bildirim nedeni")}>
     {#each NEDENLER as [deger, metin]}
       <button class="satir" role="radio" aria-checked={neden === deger} onclick={() => (neden = deger)}>
@@ -44,7 +44,7 @@
     {/each}
   </div>
   <textarea bind:value={not} maxlength="500" rows="3" placeholder={t("İstersen ne olduğunu kısaca yaz")}></textarea>
-  <button class="dugme orta" disabled={!neden || gonderiliyor} onclick={gonder}>{gonderiliyor ? t("Gönderiliyor…") : t("Gönder")}</button>
+  <button class="dugme" disabled={!neden || gonderiliyor} onclick={gonder}>{gonderiliyor ? t("Gönderiliyor…") : t("Gönder")}</button>
 </Yaprak>
 
 <style>

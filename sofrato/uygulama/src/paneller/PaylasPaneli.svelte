@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from "../dil/dil";
-  // Paylaşım kartı: kendi işinin fotoğrafı, tarif adı ve şema şeridi. Kart telefonda çizilir;
+  // Paylaşım kartı: kendi tabağının fotoğrafı, tarif adı ve adım şeridi. Kart telefonda çizilir;
   // fotoğraf sunucuya gitmez, yalnız kullanıcının seçtiği uygulamaya paylaşılır.
   import { onDestroy } from "svelte";
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
@@ -76,7 +76,7 @@
   });
 </script>
 
-<Yaprak baslik={bitti ? t("İşini paylaş") : t("İlerlemeni paylaş")} kapat={geri}>
+<Yaprak baslik={bitti ? t("Tabağını paylaş") : t("İlerlemeni paylaş")} kapat={geri}>
   <div class="kart">
     {#if onizleme}
       <img src={onizleme} alt={t("Paylaşım kartı: {0}", p.baslik)} />
@@ -84,7 +84,7 @@
       <p>
         {hazirlaniyor
           ? t("Kart hazırlanıyor…")
-          : t("Kartta kendi işinin fotoğrafı olur. İşini masaya koy, ışığı önden al ve bir fotoğraf çek.")}
+          : t("Kartta kendi tabağının fotoğrafı olur. Tabağını masaya koy, ışığı önden al ve bir fotoğraf çek.")}
       </p>
     {/if}
   </div>
@@ -94,13 +94,13 @@
   <input bind:this={galeriGirdi} type="file" accept="image/*" hidden onchange={sec} />
 
   {#if onizleme}
-    <button class="dugme orta" disabled={gonderiliyor || hazirlaniyor} onclick={gonder}><Simge ad="paylas" />{t("Paylaş")}</button>
+    <button class="dugme" disabled={gonderiliyor || hazirlaniyor} onclick={gonder}><Simge ad="paylas" />{t("Paylaş")}</button>
     <div class="ikili">
       <button class="dugme ince" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}>{t("Yeni fotoğraf çek")}</button>
       <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
     </div>
   {:else}
-    <button class="dugme orta" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}><Simge ad="foto" />{t("Fotoğraf çek")}</button>
+    <button class="dugme" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}><Simge ad="foto" />{t("Fotoğraf çek")}</button>
     <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
   {/if}
   <small>{t("Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.")}</small>

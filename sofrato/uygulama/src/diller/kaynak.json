@@ -1382,6 +1382,10 @@
    "n": "ekran: ders/motor.svelte.ts"
   },
   {
+   "k": "Kameraya yakından göster",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Kamerayla bakan canlı şef",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
@@ -1414,7 +1418,7 @@
    "n": "ekran: cekirdek/uygulama.svelte.ts"
   },
   {
-   "k": "Kartta kendi işinin fotoğrafı olur. İşini masaya koy, ışığı önden al ve bir fotoğraf çek.",
+   "k": "Kartta kendi tabağının fotoğrafı olur. Tabağını masaya koy, ışığı önden al ve bir fotoğraf çek.",
    "n": "ekran: paneller/PaylasPaneli.svelte"
   },
   {
@@ -1883,7 +1887,7 @@
   },
   {
    "k": "Pişirmeye kaldığın yerden devam edebilirsin.",
-   "n": "ekran: ders/motor.svelte.ts, ekranlar/DersSonu.svelte"
+   "n": "ekran: ders/motor.svelte.ts, ekranlar/Canli.svelte, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Pişirmeyi bitir",
@@ -2175,7 +2179,7 @@
   },
   {
    "k": "Tabağını paylaş",
-   "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Tarif.svelte"
+   "n": "ekran: ekranlar/DersSonu.svelte, ekranlar/Tarif.svelte, paneller/PaylasPaneli.svelte"
   },
   {
    "k": "Tabağının fotoğrafını ekle",
@@ -2395,10 +2399,6 @@
   },
   {
    "k": "Tencereni kameraya göster, ne pişirdiğini söyle; şef kurtarma yolunu adım adım söyler.",
-   "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Tencereyi kameraya yaklaştır",
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
@@ -2786,7 +2786,7 @@
    "n": "{0} = planAdi(durum.plan) · ekran: ekranlar/Abonelik.svelte, ekranlar/Hesap.svelte"
   },
   {
-   "k": "{0} aboneliğin etkin. İyi çalışmalar!",
+   "k": "{0} aboneliğin etkin. Mutfakta keyifli saatler!",
    "n": "{0} = planAdi(durum.plan) · ekran: cekirdek/uygulama.svelte.ts"
   },
   {
@@ -3011,7 +3011,7 @@
   },
   {
    "k": "{0} seni bekliyor.",
-   "n": "{0} = sef.ad · ekran: ekranlar/Hazirlik.svelte"
+   "n": "{0} = sef.ad · ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "{0} seçimini kaldır",
@@ -3350,10 +3350,6 @@
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
-   "k": "İşini paylaş",
-   "n": "ekran: paneller/PaylasPaneli.svelte"
-  },
-  {
    "k": "Şef",
    "n": "ekran: cekirdek/magaza.ts, cekirdek/uygulama.svelte.ts"
   },
@@ -3582,7 +3578,7 @@
    "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
-   "k": "Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son dersindeki ekran notları gider; görüntü ve ses gitmez.",
+   "k": "Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son pişirmendeki ekran notları gider; görüntü ve ses gitmez.",
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
