@@ -51,6 +51,11 @@ Site (tanıtım ve proje sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `paket.mjs`: ek dakika paketinin sunucu tarafı (bakiyeye bir kez yazılma, önce plan ya da ücretsiz sürenin harcanması, geri yüklemede cihaz değişimi). Yaklaşık 2,5 dakika sürer.
 - Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
 
+## Canlı sunucuyla denemeler (GitHub Actions)
+
+- `atolyem-android-acilis.yml` (`canli`: 1) ve `atolyem-ios-ders.yml`: mağazaya giden paketin kendisi öykünücüde ve benzeticide açılır, canlı sunucuda iki kısa ders yapar. Sunucu yayınlandıktan sonra koşulur.
+- Cihaz kimlikleri `ci-android-` ve `ci-ios-` ile başlar; `/api/durum` sunucuya gitmez, günlük kullanıcı sayacı kirlenmez. Dersler ise canlı kayda düşer: panelde ders yapan kişi görünür ve günün ücretsiz 300 dakikasını yer (22 Ara 2026'da 57 cihaz 78 dakika). Denemeler bitince canlı D1'de bu kimliklerin `oturum`, `davet_kod` ve `cihaz` satırları silinir, süreleri o günün `gunluk` ve `ip_gun` (ip = '*') satırından düşülür.
+
 ## Durdur
 
     atolyem/deneme/durdur.sh
