@@ -1927,7 +1927,7 @@
   },
   {
    "k": "Mostly {0}: {1}.",
-   "n": "{0} = t(bas(denge.enCokEl)).toLowerCase(); {1} = elementAnlami(denge.enCokEl) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = kucuk(t(bas(denge.enCokEl))); {1} = elementAnlami(denge.enCokEl) · ekran: ekranlar/Harita.svelte"
   },
   {
    "k": "Muluk · Water",
@@ -4755,11 +4755,11 @@
   },
   {
    "k": "Your strongest mode is {0}, {1}.",
-   "n": "{0} = t(bas(denge.enCokNi)).toLowerCase(); {1} = nitelikAnlami(denge.enCokNi) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = kucuk(t(bas(denge.enCokNi))); {1} = nitelikAnlami(denge.enCokNi) · ekran: ekranlar/Harita.svelte"
   },
   {
    "k": "Your {0} {1} their {2}",
-   "n": "{0} = cisimAdi(x.ben); {1} = aciAdi(x.tur).toLowerCase(); {2} = cisimAdi(x.o) · ekran: ekranlar/Uyum.svelte"
+   "n": "{0} = cisimAdi(x.ben); {1} = kucuk(aciAdi(x.tur)); {2} = cisimAdi(x.o) · ekran: ekranlar/Uyum.svelte"
   },
   {
    "k": "Youthful Folly",
@@ -5423,7 +5423,7 @@
   },
   {
    "k": "{0} {1} {2}",
-   "n": "{0} = cisimAdi(a.a); {1} = aciAdi(a.tur).toLowerCase(); {2} = cisimAdi(a.b) | {0} = cisimAdi(d.a); {1} = aciAdi(d.aci).toLowerCase(); {2} = cisimAdi(d.b) · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "{0} = cisimAdi(a.a); {1} = kucuk(aciAdi(a.tur)); {2} = cisimAdi(a.b) | {0} = cisimAdi(d.a); {1} = kucuk(aciAdi(d.aci)); {2} = cisimAdi(d.b) · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "{0} · {1}",

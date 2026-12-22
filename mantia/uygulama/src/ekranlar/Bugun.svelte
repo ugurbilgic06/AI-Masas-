@@ -2,7 +2,7 @@
   // Bugün: Ay, kişiye özel ya da burca göre günlük yorum, transitler, numeroloji, retrolar, yaklaşan gök olayları,
   // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (yoksa telefondaki kısa anlamlardan).
   import { onMount } from "svelte";
-  import { t } from "../dil/dil";
+  import { dil, t } from "../dil/dil";
   import { saatDakika, tarih } from "../dil/tarih";
   import { aboneMi, benimHaritam, git, gunlukYorum, isaretAdi, kaydirmaYeri, kayit, kisiselYorum, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -111,11 +111,10 @@
       ay: t("Moon in {0}", isaretAdi(ay.isaret)),
     });
 
+  // Dolunayın halk adı (Cold Moon, Wolf Moon) İngilizcede yerleşiktir, öteki dillerde yalnız "dolunay" denir.
   const evreYazi = (e: AnaEvre) =>
     e.tur === "full"
-      ? e.ad
-        ? t("{0} Moon", t(bas(e.ad === "hunters" ? "hunter's" : e.ad))) + (e.super ? ` · ${t("supermoon")}` : "") + (e.mavi ? ` · ${t("blue moon")}` : "")
-        : t("Full Moon")
+      ? (e.ad && dil() === "en" ? t("{0} Moon", t(bas(e.ad === "hunters" ? "hunter's" : e.ad))) : t("Full Moon")) + (e.super ? ` · ${t("supermoon")}` : "") + (e.mavi ? ` · ${t("blue moon")}` : "")
       : e.tur === "new"
         ? t("New Moon")
         : e.tur === "first-quarter"

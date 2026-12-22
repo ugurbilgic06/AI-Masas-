@@ -85,8 +85,8 @@
 .daire {
   display: grid;
   place-items: center;
-  width: 3.125rem;
-  height: 3.125rem;
+  width: min(3.125rem, 100%);
+  aspect-ratio: 1;
   border-radius: 50%;
   color: var(--marka-glif);
   transition: transform var(--hizli) var(--egri);
@@ -142,6 +142,7 @@ small {
   }
 
   small {
+    padding-inline: 0.0625rem;
     letter-spacing: -0.005em;
   }
 }

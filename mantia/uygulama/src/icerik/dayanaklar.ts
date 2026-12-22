@@ -1,6 +1,6 @@
 // Yorum bölümlerinin dayanak etiketleri: çizimde parlayan gezegenin, açının, sayının, kartın ya da çizginin kişinin dilindeki adı.
 
-import { t } from "../dil/dil";
+import { kucuk, t } from "../dil/dil";
 import { CISIM_SEMBOL } from "../gok/temel";
 import { altigramYeri, haritaNoktalari, portreDayanagi, sayiDayanaklari, type HaritaNoktasi, type SayiAdi, type YorumBolumu } from "../okuma/dayanak";
 import { altigram, type Cizgi } from "../okuma/iching";
@@ -44,6 +44,6 @@ export function portreEtiketleri(kodlar: string[] | undefined): Etiket[] {
   return (kodlar ?? []).flatMap((kod) => {
     const d = portreDayanagi(kod);
     if (!d) return [];
-    return [{ glif: glif(d.a), ad: d.aci && d.b ? t("{0} {1} {2}", cisimAdi(d.a), aciAdi(d.aci).toLowerCase(), cisimAdi(d.b)) : cisimAdi(d.a) }];
+    return [{ glif: glif(d.a), ad: d.aci && d.b ? t("{0} {1} {2}", cisimAdi(d.a), kucuk(aciAdi(d.aci)), cisimAdi(d.b)) : cisimAdi(d.a) }];
   });
 }

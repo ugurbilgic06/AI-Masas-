@@ -1,7 +1,7 @@
 <script lang="ts">
   // Uyum: kişinin eklediği insanlar (sevgili, arkadaş, aile) ve seçilen kişiyle uyum özeti. Hesaplar telefonda
   // (iki haritanın açıları, burç elementleri, Çin burcu ilişkisi, yaşam yolu); uzun yorum abonelerde sunucudan.
-  import { t } from "../dil/dil";
+  import { kucuk, t } from "../dil/dil";
   import type { Kisi } from "../cekirdek/depo";
   import { aboneMi, benimHaritam, geri, git, isaretAdi, kayit, kisiHaritasi, kisiler, ui, uyumYorumu } from "../cekirdek/uygulama.svelte";
   import { buyukUclu, type KisiHaritasi } from "../gok/kisi";
@@ -57,12 +57,12 @@
     if (s.has("mars")) return t("passion and initiative");
     return t("feelings and closeness");
   }
-  const aciSatiri = (x: CaprazAci) => t("Your {0} {1} their {2}", cisimAdi(x.ben), aciAdi(x.tur).toLowerCase(), cisimAdi(x.o));
+  const aciSatiri = (x: CaprazAci) => t("Your {0} {1} their {2}", cisimAdi(x.ben), kucuk(aciAdi(x.tur)), cisimAdi(x.o));
 
   function elementCumlesi(a: Isaret, b: Isaret) {
     const r = elementIliskisi(a, b);
-    const ea = t(bas(ELEMENT[a])).toLowerCase();
-    const eb = t(bas(ELEMENT[b])).toLowerCase();
+    const ea = kucuk(t(bas(ELEMENT[a])));
+    const eb = kucuk(t(bas(ELEMENT[b])));
     return r === "same" ? t("Both {0}: you get each other quickly.", ea) : r === "complementary" ? t("{0} and {1} feed each other.", bas(ea), eb) : t("{0} and {1} work differently, which can teach you both.", bas(ea), eb);
   }
 

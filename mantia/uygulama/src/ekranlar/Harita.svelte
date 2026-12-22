@@ -3,7 +3,7 @@
   // Vedik (Ay burcu, nakşatra, lagna, daşalar), Çin (yıl burcu, BaZi dört sütun, gün ustası, element dengesi,
   // Nine Star Ki; Kore Saju'su aynı sütunları okur), Daha fazla (numeroloji, Maya, Tay rengi, Kelt ağacı).
   // Hepsi telefonda hesaplanır; rehberle konuşma "harita" okuması olarak açılır.
-  import { t } from "../dil/dil";
+  import { kucuk, t } from "../dil/dil";
   import { saatDakika, tarih } from "../dil/tarih";
   import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { buyukUclu, yerelDogum } from "../gok/kisi";
@@ -209,7 +209,7 @@
                 <li class="aci-satir">
                   <span class={["glif", "isaret", "aci", { uyumlu, gergin: a.tur === "square" || a.tur === "opposition" }]} aria-hidden="true">{ACI_SEMBOL[a.tur]}</span>
                   <span class="dolgu">
-                    <b>{t("{0} {1} {2}", cisimAdi(a.a), aciAdi(a.tur).toLowerCase(), cisimAdi(a.b))}</b>
+                    <b>{t("{0} {1} {2}", cisimAdi(a.a), kucuk(aciAdi(a.tur)), cisimAdi(a.b))}</b>
                     <small>{aciSozu(a.tur)} · {t("orb {0}°", a.orb.toFixed(1))}</small>
                   </span>
                 </li>
@@ -229,7 +229,7 @@
                   <b>{n}</b>
                 </div>
               {/each}
-              <p class="denge-not">{t("Mostly {0}: {1}.", t(bas(denge.enCokEl)).toLowerCase(), elementAnlami(denge.enCokEl))} {t("Your strongest mode is {0}, {1}.", t(bas(denge.enCokNi)).toLowerCase(), nitelikAnlami(denge.enCokNi))}</p>
+              <p class="denge-not">{t("Mostly {0}: {1}.", kucuk(t(bas(denge.enCokEl))), elementAnlami(denge.enCokEl))} {t("Your strongest mode is {0}, {1}.", kucuk(t(bas(denge.enCokNi))), nitelikAnlami(denge.enCokNi))}</p>
             </div>
           </section>
         {/if}

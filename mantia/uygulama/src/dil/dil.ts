@@ -83,6 +83,8 @@ let cogul = new Intl.PluralRules("en");
 export const dil = (): DilKodu => kod;
 /** Intl ve toLocale... işlevleri için yerel etiketi. */
 export const yerel = (): string => kod;
+/** Cümle içinde küçük harfle yazılan çeviri ("trine", "water"). Almancada adlar büyük harfle başlar, olduğu gibi kalır. */
+export const kucuk = (s: string): string => (kod === "de" ? s : s.toLocaleLowerCase(kod));
 export const sagdanMi = (): boolean => SAGDAN.has(kod);
 
 /** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Sayı alan metinlerde ilk argüman sayıdır. */
