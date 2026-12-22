@@ -1648,7 +1648,7 @@ export class Oturum extends DurableObject {
     const gonder = (x) => {
       try { sunucu.send(typeof x === "string" ? x : JSON.stringify(x)); } catch {}
     };
-    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], ham: "", altyazi: "", sus: -1, kareT: 0, karneVeri: null, hedef: null, aracSonrasi: false, hafizaCagri: false };
+    const s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, sesBayt: 0, tur: 0, kontrol: 0, olay: {}, kullanim: {}, bitti: false, aktif: false, aktifT: 0, kuyruk: [], karne: false, karneIstendi: false, not: 0, uygulama: false, havuzlar: null, kayitKod: null, hesap: null, hafiza: null, iz: [], ham: "", altyazi: "", sus: -1, susMs: 0, kareT: 0, karneVeri: null, hedef: null, aracSonrasi: false, hafizaCagri: false };
     let yukari = null;
     const zamanlayicilar = [];
 
@@ -1839,6 +1839,14 @@ export class Oturum extends DurableObject {
         s.altyazi = metin;
       }
     };
+    // Koçun sesi. Yazı, kendi sesinden hemen önce yaklaşık bir saniyelik parçalarla gelir (saniyede 16 harf): iç not
+    // başlayınca yalnız o parçada nottan önce duran sözün sesi (susMs) gider.
+    const sesAkit = (ileti, boy) => {
+      const ms = (boy * 0.75) / 48; // 24 kHz, 16 bit, base64
+      if (s.sus >= 0 && (s.susMs -= ms) < 0) return;
+      mikrofon.calar(ms, Date.now());
+      gonder(ileti);
+    };
     // Güvence: koç silindiğini söyledi ama aracı çağırmadı. Kullanıcı silmeyi istemiş sayılır; hafıza silinir ve kapanır.
     const hafizaGuvence = async () => {
       s.hafiza.kapali = true;
@@ -1964,10 +1972,8 @@ export class Oturum extends DurableObject {
       if (typeof e.data !== "string") return;
       const d = e.data;
       if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
-        if (s.sus >= 0) return;
         const a = d.indexOf('"delta":"') + 9;
-        mikrofon.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
-        gonder(d);
+        sesAkit(d, d.indexOf('"', a) - a);
         return;
       }
       let x;
@@ -1979,9 +1985,7 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
-          if (s.sus >= 0) break;
-          mikrofon.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
-          gonder(d);
+          sesAkit(d, String(x.delta || "").length);
           break;
         case "response.created":
           s.aktif = true;
@@ -2019,8 +2023,12 @@ export class Oturum extends DurableObject {
           break;
         case "response.output_audio_transcript.delta":
           if (x.delta && s.ham.length < 6000) {
+            const once = s.ham.length;
             s.ham += String(x.delta).slice(0, 400);
-            if (s.sus < 0) s.sus = s.ham.search(IC_NOT);
+            if (s.sus < 0) {
+              s.sus = s.ham.search(IC_NOT);
+              s.susMs = Math.max(0, s.sus - once) * 62;
+            }
             altyaziAkit(false);
           }
           break;
