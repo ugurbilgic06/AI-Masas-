@@ -14,7 +14,7 @@ const HZ = 16000, PARCA = 1600; // 100 ms
  *  bak: "Tencereme bak" düğmesinin saniyeleri. kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için).
  *  ara: televizyondaki konuşma cümle aralarında bu kadar saniye susar (şef her susuşta televizyona da yanıt verir ama
  *  yemeğe döner; talimata "arkadaki konuşmaya yanıt verme" yazmak bunu azaltmadı, 22 Ara 2026).
- *  kulaklik: şef konuşurken de mikrofon gider; kapikes'te kullanıcı 5. saniyede şefin sözünü keser. */
+ *  kulaklik: şef konuşurken de mikrofon gider; tvkes ve kapikes'te kullanıcı 5. saniyede şefin sözünü keser. */
 export const SENARYO = {
   sessiz: { gurultu: 0, soru: [16], sure: 34 },
   davlumbaz3: { gurultu: 0.03, soru: [16], sure: 40 },
@@ -26,6 +26,7 @@ export const SENARYO = {
   tv5: { tv: 0.05, soru: [16], bak: [28], sure: 40 },
   tv10: { tv: 0.1, soru: [16], bak: [28], sure: 40 },
   tv5b: { tv: 0.05, soru: [16], bak: [28], sure: 40, kulaklik: true },
+  tvkes: { tv: 0.03, soru: [5, 20], bak: [32], sure: 44, kulaklik: true },
   kapisessiz: { gurultu: 0, soru: [16], bak: [30], sure: 42, kapi: true },
   kapidavlumbaz6: { gurultu: 0.06, soru: [16], bak: [30], sure: 42, kapi: true },
   kapitv2: { tv: 0.02, soru: [16], bak: [30], sure: 42, kapi: true },
