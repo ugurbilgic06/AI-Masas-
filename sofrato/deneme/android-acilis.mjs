@@ -311,8 +311,10 @@ class Denetim {
   }
 }
 async function baglan() {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 80; i++) {
     const pid = surec();
+    // Yeni kurulan paketin ilk açılış komutu bazen boşa gidiyor (Android 13): uygulama açılmadıysa yeniden açılır.
+    if (!pid && i % 20 === 19) not(`uygulama açılmamıştı, yeniden açıldı: ${ac().replace(/\s+/g, " ").slice(0, 200)}`);
     if (pid) {
       dene(() => adb("forward", `tcp:${KAPI}`, `localabstract:webview_devtools_remote_${pid}`));
       const sayfalar = await fetch(`http://127.0.0.1:${KAPI}/json`).then((r) => r.json()).catch(() => []);
@@ -325,7 +327,7 @@ async function baglan() {
     }
     await uyu(500);
   }
-  throw new Error("WebView denetimine bağlanılamadı");
+  throw new Error(`WebView denetimine bağlanılamadı (süreç ${surec() || "yok"}, önde ${ondeki() || "okunamadı"})`);
 }
 
 // Sayfa yüklenmeden: canlı pişirmenin iletileri ve hoparlöre giden sesler sayılır.
