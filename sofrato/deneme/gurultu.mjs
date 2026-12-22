@@ -14,7 +14,7 @@ const HZ = 16000, PARCA = 1600; // 100 ms
  *  kadar saniye susar (şef her susuşta televizyona da yanıt verir ama yemeğe döner; talimata "arkadaki konuşmaya yanıt verme"
  *  yazmak bunu azaltmadı, 22 Ara 2026). soru: kullanıcının sorularının en erken saniyesi (şef susunca sorar), ondan sonra
  *  "Tencereme bak" düğmesi. kulaklik: şef konuşurken de mikrofon gider. kes: ilk soru şef konuşurken, tam o saniyede sorulur.
- *  kapi…: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için; canlıdaki eski kapı da açıktır).
+ *  kapi…: sunucunun mikrofon kapısı ve söz süzgeci burada çalışır (yayından önce denemek için; canlıdaki eskileri de açıktır).
  *  ozet: şefe giden konuşma izi. */
 const DERS = { soru: [12] };
 /** Şefin aracı çağırmak yerine komutu okuduğu bir iz: kendi sözünden örnek alıp yine okur (kendiliğinden 79 dersin 5'inde oldu). */
@@ -76,11 +76,10 @@ const pcmB64 = (x) => {
   return b.toString("base64");
 };
 
-// Kapının kendisi (sunucu/worker.js): deneme yayındakiyle aynı kodu kullanır.
+// Kapının ve süzgecin kendisi (sunucu/worker.js): deneme yayındakiyle aynı kodu kullanır.
 const sunucuKodu = readFileSync(yol("../sunucu/worker.js"), "utf8");
-const bas = sunucuKodu.indexOf("const SESSIZ_PARCA"), son = sunucuKodu.indexOf("// ---------- Uzun pişirme denemesi");
-const mikrofonKapisi = new Function(sunucuKodu.slice(bas, son) + "return mikrofonKapisi;")();
-const KOMUT_IZI = new Function(/^const KOMUT_IZI = .*$/m.exec(sunucuKodu)[0] + "return KOMUT_IZI;")();
+const bas = sunucuKodu.indexOf("const KOMUT_IZI"), son = sunucuKodu.indexOf("// ---------- Uzun pişirme denemesi");
+const { mikrofonKapisi, sozSuzgeci, pcmDuzeyi } = new Function(sunucuKodu.slice(bas, son) + "return { mikrofonKapisi, sozSuzgeci, pcmDuzeyi };")();
 const KAT = +/^\s*ses_kat: ([\d.]+)/m.exec(sunucuKodu)[1];
 
 const SORU = duzeyle(pcm("sesler/soru-tr.pcm"), 0.1);
@@ -115,9 +114,8 @@ export function ders(ad, s) {
     const tv = s.ara ? aralikli(TV, s.ara) : TV;
     if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += tv[i % tv.length] * (s.tv / 0.1);
     let t0 = 0, z = 0, n = 0, calmaBitis = 0, yanitVar = false, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, giden = 0, durdu = null, sesli = 0;
-    let duzey = "", yaziAn = [], parcaMs = new Set();
-    let yanitSes = 0, iz = null; // bu yanıtta gelen ses (sn); okunmuş komutun yazıda göründüğü an
-    const kapi = s.kapi ? mikrofonKapisi(4000, KAT) : null;
+    const kapi = s.kapi ? mikrofonKapisi(4000, KAT) : null, suzgec = s.kapi ? sozSuzgeci(1) : null;
+    let ham = "", duzey = ""; // süzgeçten önce: bu yanıtın yazısı ve 50 ms'lik ses düzeyleri; "|" sesin kesildiği yer
     const sorular = [...s.soru];
     let bak = 0, bitis = EN_COK * 1000;
     const yaz = (tur, ek = "") => {
@@ -127,14 +125,9 @@ export function ders(ad, s) {
     };
     const soz = () => {
       if (altyazi.trim()) cizelge.push(`     "${altyazi.replace(/\s+/g, " ").trim()}"`);
-      if (iz) cizelge.push(`     komut okundu: iz görülmeden yazının yüzde ${Math.round((iz.yazi.length / altyazi.length) * 100)}'i ("…${iz.yazi.slice(-30)}") ve ${yanitSes.toFixed(1)} sn sesin ${iz.ses.toFixed(1)} sn'si geldi`);
-      if (s.ozet && duzey) cizelge.push(`     düzey ${duzey}`, `     yazı ${yaziAn.join(" ")} | parça ms ${[...parcaMs].join(",")}`);
-      duzey = "";
-      yaziAn = [];
-      parcaMs = new Set();
-      altyazi = "";
-      yanitSes = 0;
-      iz = null;
+      const { komut } = suzgec?.bitti() || {};
+      if (komut) cizelge.push(`     komut okundu: "${ham.replace(/\s+/g, " ").trim()}"`, `     not "${komut.not}" araç "${komut.arac}" ses ${duzey}`);
+      altyazi = ham = duzey = "";
     };
     const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
     const bit = () => {
@@ -191,28 +184,24 @@ export function ders(ad, s) {
         }, 50);
       } else if (x.type === "response.created") {
         yaz("yanıt");
+        suzgec?.yeni();
         ilkSes = yanitVar = true;
       } else if (x.type === "response.output_audio.delta" && x.delta) {
-        const sn = (x.delta.length * 0.75) / 48000;
-        sesli += sn;
-        yanitSes += sn;
-        const pb = Buffer.from(x.delta, "base64");
-        parcaMs.add(Math.round(pb.length / 48));
-        for (let i = 0; i + 1 < pb.length; i += 2400) {
-          let t = 0, n = 0;
-          for (let j = i; j + 1 < Math.min(pb.length, i + 2400); j += 2, n++) t += (pb.readInt16LE(j) / 32768) ** 2;
-          const r = Math.sqrt(t / n);
-          duzey += r < 0.003 ? "." : r < 0.012 ? "-" : r < 0.04 ? "+" : "#";
+        const gecen = suzgec ? suzgec.ses(x.delta) : x.delta, sn = (gecen.length * 0.75) / 48000;
+        for (let i = 0; i + 3200 <= x.delta.length; i += 3200) {
+          if (i >= gecen.length && !duzey.includes("|")) duzey += "|";
+          const d = pcmDuzeyi(x.delta.slice(i, i + 3200));
+          duzey += d < 0.003 ? "." : d < 0.012 ? "-" : d < 0.04 ? "+" : "#";
         }
+        if (!gecen) return;
+        sesli += sn;
         calmaBitis = Math.max(calmaBitis, Date.now()) + sn * 1000;
         kapi?.calar(sn * 1000, Date.now());
         if (ilkSes) yaz("ses");
         ilkSes = false;
       } else if (x.type === "sofrato.altyazi") {
-        if (!yanitVar) yaz("geç yazı", x.d);
-        yaziAn.push(`${yanitSes.toFixed(2)}:${JSON.stringify(x.d)}`);
-        if (!iz && KOMUT_IZI.test(altyazi + x.d)) iz = { yazi: altyazi, ses: yanitSes };
-        altyazi += x.d;
+        ham += x.d;
+        altyazi += suzgec ? suzgec.yazi(x.d) : x.d;
       } else if (x.type === "response.done") {
         soz();
         yanitVar = false;

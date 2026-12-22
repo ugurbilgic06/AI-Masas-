@@ -32,7 +32,7 @@ const VARSAYILAN = {
   kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa pişirme kapanır, süresi işlemez (hiç yoklamadıysa 4 katı); 0 kapalı
   ses_tut_ms: 4000, // arka plan sesliyken şeften söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
   ses_kat: 1.5, // kullanıcının sözü, arka planın son 20 saniyedeki en yüksek yerinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
-  komut_kes: 1, // şef aracı çağırmak yerine komutu sesli okursa o sesi iletme, notu yine ekrana yaz (komutAyikla); 0 kapalı
+  komut_kes: 1, // şef bir aracı çağırmak yerine adını sesli okursa o sesi iletme, işini yine yap (sozSuzgeci); 0 kapalı
   // Gemini Live her yanıtta bütün geçmişi yeniden sayıyor; uzun oturumda dakika maliyeti büyüyor (20 Ara ölçümü).
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
@@ -2922,7 +2922,7 @@ export class Oturum extends DurableObject {
     };
     // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım ek paketlerden düşer.
     const s = (this.s = { basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null, ucretsiz: false,
-      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, sonGelen: Date.now(), yokluyor: false, sonKare: 0, sustu: false, yanitArac: false });
+      ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, sonGelen: Date.now(), yokluyor: false, sonKare: 0, yanitArac: false, aracT: {} });
     let yukari = null; // etkin yukarı bağlantı
     const ustBilgi = new Map(); // yukarı bağlantı -> { maliyet, hazir, kapandi } (arka plan yenilemesinde birden çok)
     let zamanlayicilar = [];
@@ -3036,7 +3036,6 @@ export class Oturum extends DurableObject {
     // ---- Konuşma izi: bağlantı arka planda yenilenince şefe giden kısa özet ----
     // Kullanıcının sesi yazıya dökülmez. Şefin söyledikleri ve uygulama olayları yalnız oturum boyunca bellekte durur.
     s.gecmis = [];
-    s.simdiki = "";
     // Telefon da bu satırları saklar (en çok 24): uygulamadan çıkılıp dönülünce ozet olarak geri gelir.
     const gecmisEkle = (kim, metin) => {
       let m = String(metin || "").replace(/\s+/g, " ").trim();
@@ -3086,6 +3085,7 @@ export class Oturum extends DurableObject {
     };
     // Arkada televizyon ya da konuşma varken şef susmasın.
     const kapi = mikrofonKapisi(ayar.ses_tut_ms, ayar.ses_kat);
+    const suzgec = sozSuzgeci(+ayar.komut_kes);
     const yanitIste = (metin) => {
       s.istekT = Date.now();
       kapi.iste(s.istekT);
@@ -3095,19 +3095,26 @@ export class Oturum extends DurableObject {
       gecmisEkle("uyg", `Ekrana yazıldı: "${metin}"`);
       gonder({ type: "sofrato.arac", ad: "yaz", metin });
     };
-    /** Şefin biten sözü ize girer; içinde okunmuş komut varsa ayıklanır ki şef kendi izinden örnek almasın. */
+    /** Şefin biten sözü ize girer. Okuduğu komut izden çıkarılır (kendi sözünden örnek alıp yine okuyor), işi yine yapılır. */
     const sozuKapat = (tam) => {
-      const k = +ayar.komut_kes ? komutAyikla(s.simdiki) : null;
-      gecmisEkle("sef", k ? k.soz : s.simdiki);
-      s.simdiki = "";
-      if (!k) return;
+      const { soz, komut } = suzgec.bitti();
+      gecmisEkle("sef", soz);
+      if (!komut) return;
       const kac = (s.olay.okunan_komut = (s.olay.okunan_komut || 0) + 1);
-      if (kac <= 3) s.ustBasla = 0; // ilk sessiz anda temiz özetle yeni bağlantı
+      if (kac <= 3) s.ustBasla = 0; // ilk sessiz anda temiz izle yeni bağlantı
       if (!tam) return; // yarım kalan söz: not eksik olabilir
-      if (k.sonra) gonder({ type: "sofrato.altyazi", d: ` ${k.sonra}` });
-      if (k.not) ekranaYaz(k.not);
-      // Zamanlayıcı, adım ve gösterim tahminle çalıştırılmaz: şef gerçekten çağırsın.
-      if (k.arac && !s.yanitArac && kac <= 3) yanitIste("Az önce bir aracı çağırmak yerine adını sesli okudun, araç çalışmadı. O aracı şimdi gerçekten çağır; adını söyleme, bundan söz etme.");
+      if (komut.sonra) gonder({ type: "sofrato.altyazi", d: ` ${komut.sonra}` });
+      if (komut.not) ekranaYaz(komut.not);
+      // Zamanlayıcı, adım ve gösterim tahminle çalıştırılmaz, şef gerçekten çağırsın; az önce çağırıp bir de okuduysa gerekmez.
+      if (komut.arac && kac <= 3 && !s.yanitArac && Date.now() - (s.aracT[komut.arac] || 0) > 15000)
+        yanitIste("Az önce bir aracı çağırmak yerine adını sesli okudun, araç çalışmadı. O aracı şimdi gerçekten çağır; adını söyleme, bundan söz etme.");
+    };
+    /** Şefin ses parçası telefona gider. d: modelden gelen olay, ses: içindeki base64. */
+    const sesIlet = (d, ses) => {
+      kapi.calar((ses.length * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
+      const giden = suzgec.ses(ses);
+      if (giden === ses) gonder(d);
+      else if (giden) gonder({ type: "response.output_audio.delta", delta: giden });
     };
     const hazirOl = () => {
       if (hazir) return;
@@ -3158,8 +3165,7 @@ export class Oturum extends DurableObject {
         if (etkin) {
           s.cikisBayt += d.length;
           const a = d.indexOf('"delta":"') + 9;
-          kapi.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
-          if (!s.sustu) gonder(d);
+          sesIlet(d, d.slice(a, d.indexOf('"', a)));
         }
         return;
       }
@@ -3179,21 +3185,21 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
-          kapi.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
-          if (!s.sustu) gonder(d);
+          sesIlet(d, String(x.delta || ""));
           break;
         case "response.created":
           s.yanitta = true;
           s.istekT = 0;
-          if (s.simdiki) sozuKapat(false); // önceki yanıtın geç gelen yazısı
-          s.sustu = s.yanitArac = false;
+          sozuKapat(false); // önceki yanıtın geç gelen yazısı varsa
+          suzgec.yeni();
+          s.yanitArac = false;
           gonder({ type: "response.created" });
           break;
         case "response.done": {
           s.yanitta = false;
           s.sonYanit = Date.now();
           kapi.bitti();
-          sozuKapat(x.response?.status === "completed");
+          sozuKapat(!x.response?.status || x.response.status === "completed");
           s.tur++;
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
@@ -3213,13 +3219,12 @@ export class Oturum extends DurableObject {
         case "response.output_audio_transcript.delta":
           // Şefin sözleri altyazı olarak (uygulama 1.1). 1.0 bilmediği olayı yok sayar.
           if (x.delta) {
-            if (s.simdiki.length < 2000) s.simdiki += String(x.delta);
-            if (+ayar.komut_kes && KOMUT_IZI.test(s.simdiki)) s.sustu = true;
-            if (!s.sustu) gonder({ type: "sofrato.altyazi", d: String(x.delta).slice(0, 400) });
+            const giden = suzgec.yazi(String(x.delta));
+            if (giden) gonder({ type: "sofrato.altyazi", d: giden.slice(0, 400) });
           }
           break;
         case "response.function_call_arguments.done": {
-          s.sonArac = Date.now();
+          s.sonArac = s.aracT[x.name] = Date.now();
           s.yanitArac = true;
           let arg = {};
           try { arg = JSON.parse(x.arguments || "{}"); } catch {}
@@ -3689,28 +3694,31 @@ async function ozTest(env, istek) {
   return sonuc;
 }
 
-// ---------- Okunan komut: şef ekran notunu ekrana_yaz ile yollamak yerine söylerse ----------
-// Gemini Live ara sıra aracı çağırmıyor, komutu okuyor ("Ekrana_yaz metin: 6-8 dk · Orta ateş"): kullanıcı tuhaf bir cümle duyuyor,
-// not ekrana gelmiyor ve aynı bağlantıda her notta yineleniyor (22 Ara 2026: gerçek şefle 79 dersin 5'inde, deneme/gurultu.mjs).
-// Şefin yazısı sesinden önde gelir: iz görülünce yanıtın kalanı kullanıcıya gitmez, not yine ekrana yazılır, ilk sessiz anda
-// bağlantı temiz özetle yenilenir. İz: alt çizgili ad ya da iki yanı boşluklu orta nokta (Korece, Yunanca ve Katalancada boşluksuzdur).
+// ---------- Okunan komut: şef aracı çağırmak yerine adını ve yazısını söylerse ----------
+// Gemini Live ara sıra ekrana_yaz'ı çağırmıyor, okuyor ("Ekrana_yaz metin: 6-8 dk · Orta ateş"): kullanıcı tuhaf bir cümle duyuyor,
+// not ekrana gelmiyor ve aynı bağlantıda yineleniyor (22 Ara 2026: gerçek şefle 79 dersin 5'inde; izinde okunmuş komut bulunan
+// şef daha sık okuyor, adimi_tamamla'yı da: deneme/gurultu.mjs, senaryo "komut"). İz: alt çizgili ad ya da iki yanı boşluklu orta
+// nokta (Korece, Yunanca ve Katalancada nokta boşluksuz yazılır).
 const KOMUT_IZI = /\p{L}_\p{L}|(?:^|\s)·(?:\s|$)/u;
-/** Şefin sözünde okunmuş komut varsa { soz: komutsuz söz, sonra: komuttan sonra söylenen, not: ekran notu, arac: çağrılmamış öbür
- *  aracın adı }; yoksa null. */
+/** Şefin sözünde okunmuş komut varsa { bas: başladığı yer, soz: komutsuz söz, sonra: komuttan sonra söylenen, not: ekran notu,
+ *  arac: çağrılmamış öbür aracın adı }; yoksa null. */
 function komutAyikla(t) {
   if (!KOMUT_IZI.test(t)) return null;
   const soz = [];
-  let sonra = [], not = "", arac = "";
+  let bas = -1, yer = 0, sonra = [], not = "", arac = "";
   for (const c of t.split(/(?<=[。！？])|(?<=[.!?…।؟]["”»')*]*)\s+|(?<=["”»)}*])\s+(?=\p{Lu})|\n+/u)) {
+    const i = t.indexOf(c, yer);
+    yer = i + c.length;
     if (!KOMUT_IZI.test(c)) {
       soz.push(c);
       sonra.push(c);
       continue;
     }
+    if (bas < 0) bas = i;
     sonra = [];
     const ad = /\p{L}+(?:_\p{L}+)+/u.exec(c);
     if (ad && !/^ekran/i.test(ad[0]) && !c.includes("·")) {
-      arac = ad[0];
+      arac = ad[0].toLowerCase().replace(/ı/g, "i").normalize("NFD").replace(/\p{M}/gu, "");
       continue;
     }
     // Not adın ardında ("ekrana_yaz: …", "metin: …") ya da önünde ("… ekran_yaz metni olmalı"); ad hiç söylenmemiş de olabilir.
@@ -3719,7 +3727,48 @@ function komutAyikla(t) {
     const n = ham.replace(/^(?:(?!-\d)[^\p{L}\d])+|[^\p{L}\p{M}\d°%]+$/gu, "").replace(/\s+/g, " ");
     if (n && n.length <= 90) not = n;
   }
-  return { soz: soz.join(" "), sonra: sonra.join(" ").trim(), not, arac };
+  return { bas, soz: soz.join(" "), sonra: sonra.join(" ").trim(), not, arac };
+}
+/** Şefin telefona giden sözü. Yazısı sesinden 0,4-1,8 sn önde gelir: komut yazıda görününce ses hemen değil, ondan önceki
+ *  cümlenin bittiği ilk durakta kesilir; yoksa asıl cümlenin sonu da giderdi (ölçülen 11 cümle sonunun 11'inde doğru yer). */
+function sozSuzgeci(acik) {
+  let yazi = "", sessiz = 0;
+  let kes = ""; // "" iletiliyor, "durakta" ilk durakta kesilecek, "evet" yanıtın sonuna dek iletilmiyor
+  return {
+    /** Yeni yanıt başladı. */
+    yeni() {
+      kes = "";
+    },
+    /** Yazı parçasının telefona gidecek kısmı. */
+    yazi(d) {
+      const once = yazi.length;
+      if (once < 2000) yazi += d;
+      if (kes) return "";
+      const k = acik ? komutAyikla(yazi) : null;
+      if (!k) return d;
+      // Yanıt komutla başlıyorsa hiçbir sesi gitmez.
+      kes = yazi.slice(0, k.bas).trim() || yazi.search(KOMUT_IZI) > 25 ? "durakta" : "evet";
+      sessiz = 0;
+      return yazi.slice(once, k.bas).trimEnd();
+    },
+    /** Ses parçasının (base64, 24 kHz, 16 bit) telefona gidecek kısmı. */
+    ses(d) {
+      if (kes !== "durakta") return kes ? "" : d;
+      for (let i = 640; i <= d.length; i += 640) { // 10 ms
+        sessiz = pcmDuzeyi(d.slice(i - 640, i)) < 0.012 ? sessiz + 10 : 0;
+        if (sessiz < 200) continue;
+        kes = "evet";
+        return d.slice(0, i);
+      }
+      return d;
+    },
+    /** Yanıt bitti: izde kalacak söz ve varsa okunmuş komut. */
+    bitti() {
+      const t = yazi, komut = acik ? komutAyikla(t) : null;
+      yazi = "";
+      return { soz: komut ? komut.soz : t, komut };
+    },
+  };
 }
 
 // ---------- Mikrofon kapısı: arkada televizyon ya da konuşma varken şef susmasın ----------
