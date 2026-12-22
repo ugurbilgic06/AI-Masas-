@@ -1,25 +1,32 @@
 // Rehberin yorumunun bölümleri ve her birinin neye dayandığı. Sunucu dayanağı İngilizce, haritadaki ve sayılardaki adlarla
-// yazar ("Moon, Pluto", "Life Path 7, Soul Urge 3", "HEART"); ekran buradan çizimi vurgular ve kişinin dilinde etiket yazar.
+// yazar ("Moon, Pluto", "Life Path 7, Soul Urge 3", "HEART", "LINE 3"); ekran buradan çizimi vurgular ve kişinin dilinde
+// etiket yazar.
 
 import type { AciTuru } from "../gok/harita";
 import type { Cisim } from "../gok/temel";
 
+export type Kutu = [number, number, number, number];
+
 /**
- * Rehberin anlattığı yorumun bir bölümü (el falı, harita ve numeroloji okumaları). Metni sunucudaki yazar model hazırlar,
- * rehber sesli anlatır; ekranda başlığı ve neye dayandığı görünür, metni deftere girer.
+ * Rehberin anlattığı yorumun bir bölümü. Metni sunucudaki yazar model hazırlar, rehber sesli anlatır; ekranda başlığı ve
+ * neye dayandığı görünür, metni deftere girer.
  */
 export type YorumBolumu = {
   tip: "ilk" | "parca" | "son";
   metin: string;
   baslik?: string;
-  /** El falı: bulunan özelliğin kısa anlamı. */
+  /** El falı ve fincan: bulunan özelliğin ya da şeklin kısa anlamı. */
   anlam?: string;
-  /** Dayandığı yer (İngilizce): el "HEART", harita "Moon, Pluto", sayılar "Life Path 7, Soul Urge 3". */
+  /** Dayandığı yer (İngilizce): el "HEART", harita "Moon, Pluto", sayılar "Life Path 7, Soul Urge 3", I Ching "LINE 3". */
   yer?: string;
+  /** Tarot: anlatılan kartın kimliği ya da "hepsi". */
+  kart?: string;
   /** Kişinin okuma sırasında sorduğu konu (asıl yorumun bölümü değilse). */
   konu?: string;
   /** El falı: fotoğraftaki el sol ise çizim de sol eli gösterir. */
   sol?: boolean;
+  /** Fincan: şeklin, okumayla saklanan fotoğraftaki kutusu [sol, üst, sağ, alt], binde bir. */
+  kutu?: Kutu;
 };
 
 /** Yazılı yorum için sıra: önce asıl yorum, arkasından okuma sırasında sorulan konular (soruldukları sırayla). */
@@ -87,3 +94,12 @@ export type ElBolgesi = "HEART" | "HEAD" | "LIFE" | "FATE" | "THUMB" | "FINGERS"
 
 /** Avuçtaki yer: "HEART" ya da "HEART, HEAD" (ilk tanınan). */
 export const elBolgesi = (yer: string | undefined): ElBolgesi | null => (yer?.match(/\b(HEART|HEAD|LIFE|FATE|THUMB|FINGERS|MOUNT)\b/)?.[1] as ElBolgesi | undefined) ?? null;
+
+/** I Ching'de anlatılan yer: altıgramın bir çizgisi (1 en altta), dönüştüğü altıgram ya da altıgramın kendisi. */
+export type AltigramYeri = number | "donusen" | "butun";
+
+/** "LINE 3" → 3, "SECOND" → "donusen", "HEXAGRAM" → "butun". */
+export function altigramYeri(yer: string | undefined): AltigramYeri | null {
+  const m = /\bLINE\s*([1-6])\b|\b(SECOND)\b|\b(HEXAGRAM)\b/i.exec(yer ?? "");
+  return m ? (m[1] ? +m[1] : m[2] ? "donusen" : "butun") : null;
+}

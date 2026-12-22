@@ -1,6 +1,6 @@
 // Rehberin yorumunun dayanakları: sunucunun İngilizce yazdığı yer bilgisinden ekranda vurgulanacak nokta, sayı ve el bölgesi.
 import { describe, expect, it } from "vitest";
-import { elBolgesi, haritaNoktalari, konularaBol, portreDayanagi, sayiDayanaklari, type YorumBolumu } from "../src/okuma/dayanak";
+import { altigramYeri, elBolgesi, haritaNoktalari, konularaBol, portreDayanagi, sayiDayanaklari, type YorumBolumu } from "../src/okuma/dayanak";
 
 describe("yorumun dayanakları", () => {
   it("harita noktaları metindeki sırayla gelir, en çok dört", () => {
@@ -25,6 +25,14 @@ describe("yorumun dayanakları", () => {
     expect(elBolgesi("the HEAD, LIFE")).toBe("HEAD");
     expect(elBolgesi("wrist")).toBeNull();
     expect(elBolgesi(undefined)).toBeNull();
+  });
+
+  it("altıgramda anlatılan yer: çizgi, dönüşen altıgram ya da bütünü", () => {
+    expect(altigramYeri("LINE 3")).toBe(3);
+    expect(altigramYeri("the sixth line, LINE 6")).toBe(6);
+    expect(altigramYeri("SECOND")).toBe("donusen");
+    expect(altigramYeri("HEXAGRAM")).toBe("butun");
+    for (const y of ["LINE 7", "line", "", undefined]) expect(altigramYeri(y)).toBeNull();
   });
 
   it("portrenin dayanak kodları: nokta, açı, tanınmayan", () => {

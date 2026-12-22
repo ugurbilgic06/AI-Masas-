@@ -66,7 +66,7 @@
     notKaydedildi = true;
   }
 
-  // Paylaşım: rehberin kapanış sözü ve özeti (yoksa son notu), kartlar, altıgram ya da semboller ve okumanın son karesi.
+  // Paylaşım: rehberin kapanış sözü ve özeti (yoksa son notu), kartlar, altıgram ya da semboller ve okumanın fotoğrafı.
   const paylasilir = !engel && !!(s.ozet || s.sonNot || s.kartlar.length || s.semboller.length || s.bolumler.length || ag);
   const bitisAni = Date.now();
   const kartHazirla = () =>
@@ -96,7 +96,7 @@
     {#if aciklama}<p class="aciklama">{aciklama}</p>{/if}
 
     {#if s.kare && !engel}
-      <img class="kare" src={s.kare} alt={t("The last view from your reading")} />
+      <img class="kare" src={s.kare} alt={t("Photo from your reading")} />
     {/if}
 
     {#if s.kartlar.length}
@@ -131,7 +131,7 @@
     {/if}
 
     {#if s.bolumler.length && tur}
-      <YorumMetni tur={tur.id} bolumler={s.bolumler} kisa />
+      <YorumMetni tur={tur.id} bolumler={s.bolumler} cizgiler={s.cizgiler} foto={s.kare} kisa />
     {:else if s.semboller.length}
       <section class="bolum">
         <h2 class="h3">{tur?.id === "cay" ? t("In your leaves") : tur?.id === "el" ? t("In your palm") : t("In your cup")}</h2>

@@ -21,7 +21,9 @@ export type TurBilgisi = {
   /** Vurgu rengi. */
   renk: string;
   simge: SimgeAdi;
-  /** Okumanın son karesi alınmaz (deftere, okuma sonuna ve paylaşım kartına fotoğraf girmez): el falı. */
+  /** Yorum net bir fotoğraftan yapılır (avuç, fincan): fotoğraf okuma sürerken ekranda durur, anlatılan yer aydınlanır. */
+  netFoto?: boolean;
+  /** Okumanın fotoğrafı alınmaz (deftere, okuma sonuna ve paylaşım kartına girmez): el falı. */
   kareSaklanmaz?: boolean;
 };
 
@@ -41,6 +43,7 @@ export const TURLER: readonly TurBilgisi[] = [
     ],
     renk: "#C88D62",
     simge: "fincan",
+    netFoto: true,
   },
   {
     id: "cay",
@@ -57,6 +60,7 @@ export const TURLER: readonly TurBilgisi[] = [
     ],
     renk: "#89A979",
     simge: "yaprak",
+    netFoto: true,
   },
   {
     id: "tarot",
@@ -105,6 +109,7 @@ export const TURLER: readonly TurBilgisi[] = [
     ],
     renk: "#D59A86",
     simge: "el",
+    netFoto: true,
     kareSaklanmaz: true,
   },
   {
@@ -137,5 +142,8 @@ export const TURLER: readonly TurBilgisi[] = [
     simge: "sayi",
   },
 ];
+
+/** Fincana bakılan okumalar: kişi fincanı önceden hazırlamış olabilir. */
+export const fincanMi = (id: string) => id === "kahve" || id === "cay";
 
 export const turBul = (id?: string | null): TurBilgisi => TURLER.find((x) => x.id === id) ?? TURLER[0];

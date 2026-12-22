@@ -15,7 +15,7 @@ export type Kisi = { id: string; ad: string; dogum: Dogum; iliski?: "partner" | 
 
 export type OkumaTuru = "kahve" | "cay" | "tarot" | "iching" | "el" | "harita" | "sayi";
 
-/** Defterdeki bir okuma ya da not. Fotoğraf (okumanın son karesi) ayrı durur (kareAl). */
+/** Defterdeki bir okuma ya da not. Fotoğraf (fincan ya da okumanın son karesi) ayrı durur (kareAl). */
 export type DefterKaydi = {
   id: string;
   tur: OkumaTuru | "not" | "gunluk";
@@ -28,7 +28,7 @@ export type DefterKaydi = {
   kartlar?: { kart: string; ters: boolean; pozisyon?: string }[];
   /** I Ching: altı çizgi (6, 7, 8, 9), alttan üste. */
   cizgiler?: number[];
-  /** Rehberin anlattığı yorumun tam metni, bölüm bölüm (el, harita, sayılar). Son okumalarda durur; eskilerde özet kalır. */
+  /** Rehberin anlattığı yorumun tam metni, bölüm bölüm. Son okumalarda durur; eskilerde özet kalır. */
   bolumler?: YorumBolumu[];
   foto?: boolean;
   /** Kullanıcının sonradan eklediği not. */
@@ -68,10 +68,11 @@ export type DevamKaydi = {
   acilim?: "tek" | "uclu";
   cekilen?: { kart: string; ters: boolean; pozisyon?: string }[];
   atilan?: number[];
+  fincanHazir?: boolean;
   semboller: { ad: string; anlam?: string }[];
   kartlar: { kart: string; ters: boolean; pozisyon?: string }[];
   cizgiler: number[];
-  /** Rehberin anlattığı bölümler (el, harita, sayılar). */
+  /** Rehberin anlattığı bölümler. */
   bolumler?: YorumBolumu[];
   /** Rehberin okuma sonu özeti (kaydettiyse). */
   ozet: string | null;

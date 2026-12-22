@@ -6,8 +6,24 @@
   import { elBolgesi, konularaBol, type YorumBolumu } from "../../okuma/dayanak";
   import Dayanaklar from "./Dayanaklar.svelte";
   import ElCizimi from "./ElCizimi.svelte";
+  import SekilKesiti from "./SekilKesiti.svelte";
 
-  let { tur, bolumler, kisa = false }: { tur: string; bolumler: YorumBolumu[]; /** Uzunsa kısaltılmış başlar. */ kisa?: boolean } = $props();
+  let {
+    tur,
+    bolumler,
+    cizgiler = [],
+    foto = null,
+    kisa = false,
+  }: {
+    tur: string;
+    bolumler: YorumBolumu[];
+    /** I Ching atışları (etiketteki altıgram adları için). */
+    cizgiler?: number[];
+    /** Okumanın saklanan fotoğrafı (data: adresi): fincandaki şekillerin kesitleri buradan. */
+    foto?: string | null;
+    /** Uzunsa kısaltılmış başlar. */
+    kisa?: boolean;
+  } = $props();
 
   /** Bundan uzun yazı kısaltılır (px; .kapali yüksekliğinden belirgin uzun olsun ki açılan yer boşa çıkmasın). */
   const SINIR = 460;
@@ -32,11 +48,11 @@
             {const bolge = $derived(tur === "el" ? elBolgesi(b.yer) : null)}
             <article>
               <header>
-                {#if bolge}<ElCizimi vurgu={bolge} boyut={50} sol={b.sol} />{/if}
+                {#if bolge}<ElCizimi vurgu={bolge} boyut={50} sol={b.sol} />{:else if foto && b.kutu}<SekilKesiti {foto} kutu={b.kutu} boyut={58} />{/if}
                 <div>
                   {#if b.baslik}<h3 class="h3">{b.baslik}</h3>{/if}
                   {#if b.anlam}<p class="anlam">{b.anlam}</p>{/if}
-                  <Dayanaklar etiketler={bolumEtiketleri(tur, b.yer)} />
+                  <Dayanaklar etiketler={bolumEtiketleri(tur, b, cizgiler)} />
                 </div>
               </header>
               <p>{b.metin}</p>

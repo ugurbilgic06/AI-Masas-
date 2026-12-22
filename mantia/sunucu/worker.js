@@ -1980,7 +1980,7 @@ const NOT_SORU = NOT_SORU_YAZ();
 const NOT_KURULUS = (ne, resim, gelenek, ornek, gunluk) => `How a ${ne} is told, in this order:
 - ${resim}
 - At most one short sentence on ${gelenek}, told like gossip and not like a dictionary ("${ornek}").
-- Then, for at least half of the words, this person: one scene with a place, a thing and a moment in it, the one this ${ne} gives away here and with this question. Something from the picture turns up in it in everyday clothes (${gunluk}). Tell it as plain facts in short sentences, exact enough to be checked (four tabs still open, Thursday's receipt, the second drawer from the top), and let the last one turn it.
+- Then, for at least half of the words, this person: one scene with a place, a thing and a moment in it, the one this ${ne} gives away here and with this question. Something from the picture turns up in it in everyday clothes (${gunluk}). Tell it as plain facts in short sentences, exact enough to be checked (how many, which day of the week, what the thing is called), and let the last one turn it.
 - And stop. Never explain a scene or say what it means, shows, proves or comes from ("that's why", "in fact", "what it's really about", "you keep putting off the one step"): they'll get it by themselves, and they'll laugh.`;
 
 /** El falının ilk adımı: fotoğrafta ne var. Yorum yok; metin İngilizce, yalnız FIX kişinin dilinde. */
@@ -2954,10 +2954,12 @@ export class Oturum extends DurableObject {
       const toplam = Math.max((s.calBitis - p.bas) / 1000, p.a.metin.length / 15); // sesin tamamı henüz gelmediyse yazının uzunluğundan
       yon.kesilen = { a: p.a, oran: p.bas ? Math.max(0, Math.min(1, (t - p.bas) / 1000 / toplam)) : 0 };
     };
+    const zamanIsliyor = (t) => [...s.zamanlar.values()].some((x) => x > t);
     /** Avuç ve hazır fincan: rehber istedikten sonra net fotoğrafı uygulama kendiliğinden çeker (canlı model kendi başına istemiyor). */
     const fotoIste = (t) => {
       if (!NOTLU[o.okuma].foto || !yon.fotoAcik || yon.foto || yon.yaziliyor || o.bitti || yon.yakinN > 4) return;
       if (yon.yakinT && t - yon.yakinT < 14000) return; // istenen fotoğraf yolda
+      if (zamanIsliyor(t)) return; // fincan daha soğuyor
       if (!s.yanit || t < s.calBitis + 2500) return; // önce rehberin isteği duyulsun, el ya da fincan kalksın
       if (yon.yakinN === 4) {
         yon.yakinN++;
@@ -2973,7 +2975,7 @@ export class Oturum extends DurableObject {
     const durt = (t) => {
       const z = notZamani(o);
       if (z === "bas" || o.bitti || yon.yaziliyor || yon.fotoAcik || yon.foto || yon.duraklat || yon.durtN > 1 || !s.yanit || !s.kare) return;
-      if ((z === "kart" && !kapaliKart()) || (yon.not && !yon.not.bitti) || [...s.zamanlar.values()].some((x) => x > t)) return;
+      if ((z === "kart" && !kapaliKart()) || (yon.not && !yon.not.bitti) || zamanIsliyor(t)) return;
       const bekle = z === "foto" ? 25 : (z === "kart" ? o.kartlar.length : s.cizgi) ? 9 : 20;
       if (t - Math.max(s.calBitis, yon.kisiSes, s.sonYanit, yon.durtT) < bekle * (yon.durtN ? 3 : 1) * 1000) return;
       yon.durtN++;
@@ -3059,7 +3061,8 @@ export class Oturum extends DurableObject {
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
-      gonder({ type: "mantia.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn });
+      // notlu: yorum yazılı gelecek (uygulama kapalı kartları ancak anlatıldıkça çevirir).
+      gonder({ type: "mantia.hazir", notlu: o.notlu, kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn });
       const z = o.notlu ? notZamani(o) : "";
       if (!o.devam && (z === "bas" || (z === "foto" && yon.fotoAcik))) {
         const selam = o.hafiza

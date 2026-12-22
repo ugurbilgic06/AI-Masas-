@@ -40,7 +40,7 @@ const srv = http.createServer((req, res) => {
     if (q.has("bulanik")) bulanik = Number(q.get("bulanik")) || 0;
     if (q.has("portre_eksik")) portreEksik = Number(q.get("portre_eksik")) || 0;
     if (q.has("bakis_ms")) bakisMs = Number(q.get("bakis_ms")) || 0;
-    if (q.has("sag")) sagEl = q.get("sag") === "1";
+    if (q.has("gercek")) gercek = q.get("gercek") === "1";
     log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik, "portre_eksik=" + portreEksik, "bakis_ms=" + bakisMs);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
@@ -103,7 +103,7 @@ function PORTRE(harita) {
 }
 
 // Okuma notları: satır satır akış (SSE). Avuç fotoğrafına bakışta /ayar?bulanik=N sıradaki N fotoğrafı "net değil" yapar,
-// /ayar?bakis_ms=N bakışı geciktirir, /ayar?sag=1 girdi/avuc.jpg'deki sağ elin gerçek çizgi noktalarını verir (ekran görüntüleri).
+// /ayar?bakis_ms=N bakışı geciktirir, /ayar?gercek=1 girdi/avuc.jpg ve girdi/fincan.jpg için gerçek modelin yanıtlarını verir (ekran görüntüleri).
 let bulanik = 0, bakisMs = 0;
 const denenen = new Set();
 const NOTLAR = (ad, soru, g, sistem) => {
@@ -132,7 +132,7 @@ const NOTLAR = (ad, soru, g, sistem) => {
   ];
 };
 const BAKIS_SAG = ["CLEAR: yes", "ROOTS: index [395, 610], middle [385, 490], ring [420, 370], little [500, 255], web [590, 700], wrist [900, 520]", "HEART: start [516, 226], middle [489, 384], end [434, 614] | ends between index and middle | gently curved | deep | no forks", "HEAD: start [562, 646], middle [627, 480], end [708, 272] | starts joined to the life line | gently sloping | reaches below the little finger | medium", "LIFE: start [562, 646], widest point [714, 548], end [884, 490] | wide sweep around the thumb | reaches the wrist | deep", "FATE: bottom [850, 446], top [530, 510] | starts at the wrist | ends at the heart line | faint", "FINGERS: long | spread", "THUMB: wide angle | long", "PALM: square | ball of the thumb", "MORE: unclear", "ODD: the thumb stands far out"];
-let sagEl = false;
+let gercek = false;
 const BAKIS = ["CLEAR: yes", "ROOTS: index [410, 400], middle [395, 495], ring [410, 595], little [445, 690], web [540, 315], wrist [835, 470]", "HEART: start [575, 735], middle [550, 630], end [520, 530] | ends between index and middle | gently curved | medium | no forks", "HEAD: start [495, 360], middle [540, 480], end [565, 530] | starts joined to the life line | gently sloping | reaches below the ring finger | deep", "LIFE: start [510, 345], widest point [620, 480], end [780, 510] | narrow sweep around the thumb | stops earlier | unclear", "FATE: NONE", "FINGERS: long | held together | unclear", "THUMB: close to the hand | short", "PALM: long | ball of the thumb", "MORE: unclear", "ODD: the thumb is tucked in"];
 const BAKIS_FINCAN = [
   "CLEAR: yes", "VIEW: inside of the cup | right",
@@ -141,6 +141,15 @@ const BAKIS_FINCAN = [
   "SHAPE: a small sail | at the bottom | a clean triangle",
   "GROUNDS: thick on the left side | a clean band under the rim | a long line from the handle to the bottom",
   "ODD: the dog stands on the ladder",
+];
+// Kutular, uygulamanın sahte kameradan çektiği kare kesite göredir (girdi/fincan.jpg'nin ortası).
+const BAKIS_FINCAN_GERCEK = [
+  "CLEAR: yes", "VIEW: inside of the cup | right",
+  "SHAPE: a small ring | at the bottom; by the handle | [626,525,700,590] | a tiny white circle cleanly ringed by dark grounds",
+  "SHAPE: a winding river | on the side; opposite the handle | [287,320,713,440] | a bright white squiggly line cutting through dark grounds",
+  "SHAPE: a gliding bird | near the rim; between | [87,320,200,770] | a dark arched mass tapering off into a wing on the right",
+  "GROUNDS: thick cracked grounds pool at the bottom and climb up the left wall, the side toward the handle stays clean",
+  "ODD: a tiny, almost perfectly round white ring sitting alone near the bottom edge of the clean patch",
 ];
 function notYaz(x, sistem, res) {
   const icerik = (x.messages || [])[1]?.content;
@@ -158,12 +167,12 @@ function notYaz(x, sistem, res) {
     return res.end(JSON.stringify({ error: { message: "sahte yoğunluk" } }));
   }
   let satirlar;
-  if (ad === "bakis-fincan") satirlar = Buffer.from(gorsel.slice(-24).replace(/^[^,]*,/, ""), "base64").toString("latin1").includes("bulanik]") ? ["CLEAR: no", "FIX: Tilt the cup towards the lamp, please."] : BAKIS_FINCAN;
+  if (ad === "bakis-fincan") satirlar = Buffer.from(gorsel.slice(-24).replace(/^[^,]*,/, ""), "base64").toString("latin1").includes("bulanik]") ? ["CLEAR: no", "FIX: Tilt the cup towards the lamp, please."] : gercek ? BAKIS_FINCAN_GERCEK : BAKIS_FINCAN;
   else if (ad === "bakis") {
     if (bulanik > 0) {
       bulanik--;
       satirlar = ["CLEAR: no", "FIX: A little more light, please, and closer."];
-    } else satirlar = sagEl ? BAKIS_SAG : BAKIS;
+    } else satirlar = gercek ? BAKIS_SAG : BAKIS;
   } else satirlar = NOTLAR(ad, soru, g, sistem);
   res.writeHead(200, { "Content-Type": "text/event-stream" });
   const yaz = (o) => res.write(`data: ${JSON.stringify(o)}\n\n`);

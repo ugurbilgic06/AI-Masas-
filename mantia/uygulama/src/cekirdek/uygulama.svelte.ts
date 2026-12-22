@@ -307,7 +307,7 @@ function sayiBaglami(k: KisiHaritasi | null, simdi: Date): string {
   return `Numbers (calculated by the app):\nLife Path ${n.yasamYolu}, Birthday ${n.dogumGunu}. ${ad}\nPersonal year ${dongu.yil} (${simdi.getFullYear()}), personal month ${dongu.ay}, personal day ${dongu.gun} (today).`;
 }
 
-export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: Kart[]; atilan?: Cizgi[]; devam?: DevamKaydi };
+export type OkumaSecenegi = { niyet: string; acilim?: "tek" | "uclu"; cekilen?: Kart[]; atilan?: Cizgi[]; /** Kahve ve çay: fincan hazır. */ fincanHazir?: boolean; devam?: DevamKaydi };
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
 export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
@@ -337,6 +337,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
     acilim: s.acilim,
     cekilen: s.cekilen,
     atilan: s.atilan,
+    fincanHazir: s.fincanHazir,
     rehber: d?.rehber,
     elOnay: !!kayit.elOnay,
     devam: d
@@ -361,6 +362,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
         ...(s.acilim ? { acilim: s.acilim } : {}),
         ...(s.cekilen?.length ? { cekilen: s.cekilen } : {}),
         ...(s.atilan?.length ? { atilan: s.atilan } : {}),
+        ...(s.fincanHazir ? { fincanHazir: true } : {}),
         ...x,
         ...(defterId ? { defterId } : {}),
         t: Date.now(),
@@ -425,7 +427,7 @@ export function okumayaDevam() {
     bildir(t("That reading can't be continued anymore. Start a new one anytime."), 4500);
     return;
   }
-  okumaBaslat(turBul(d.tur), { niyet: d.niyet, acilim: d.acilim, cekilen: d.cekilen as Kart[] | undefined, atilan: d.atilan as Cizgi[] | undefined, devam: d });
+  okumaBaslat(turBul(d.tur), { niyet: d.niyet, acilim: d.acilim, cekilen: d.cekilen as Kart[] | undefined, atilan: d.atilan as Cizgi[] | undefined, fincanHazir: d.fincanHazir, devam: d });
 }
 
 /** Yarım okumanın kaydını siler (kullanıcı vazgeçti ya da süresi geçti). */

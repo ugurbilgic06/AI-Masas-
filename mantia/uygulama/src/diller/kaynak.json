@@ -302,6 +302,10 @@
    "n": "ekran: paneller/RehberSecPaneli.svelte"
   },
   {
+   "k": "All the cards together",
+   "n": "tarot: label of the part of the reading that is about all the drawn cards at once · sabit değer · ekran: icerik/dayanaklar.ts"
+  },
+  {
    "k": "Ambitious, patient and responsible.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -974,6 +978,10 @@
    "n": "ekran: okuma/turler.ts"
   },
   {
+   "k": "Drink up, turn the cup over on its saucer and let it rest. When it's ready, hold it up and tap {0}.",
+   "n": "coffee or tea cup reading; {0} is the name of a button on the screen, not a number; quotation marks around it are fine · {0} = t(\"Closer look\") · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Duration",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -1076,6 +1084,10 @@
   {
    "k": "Expression",
    "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+  },
+  {
+   "k": "Face-down card",
+   "n": "spoken description of a tarot card that lies face down · ekran: tasarim/bilesenler/TarotKarti.svelte"
   },
   {
    "k": "Fair, charming and harmony-seeking.",
@@ -1322,6 +1334,10 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Got your photo. You can put the cup down now.",
+   "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Grace",
    "n": "sabit değer · ekran: okuma/iching.ts"
   },
@@ -1404,6 +1420,14 @@
   {
    "k": "Hold the card closer",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Hold the cup so the camera looks right into it. The photo takes itself, or tap {0}.",
+   "n": "{0} is the name of a button on the screen, not a number; quotation marks around it are fine · {0} = t(\"Closer look\") · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Hold the cup still, looking right into it",
+   "n": "countdown before the photo: the camera has to look straight into the cup · ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Hold your open hand flat towards the camera, about a forearm's length away.",
@@ -1606,6 +1630,10 @@
    "n": "ekran: okuma/motor.svelte.ts"
   },
   {
+   "k": "It's ready to read",
+   "n": "first choice under 'Your cup': the cup has been drunk, turned over and cooled, so the grounds or leaves can be read · ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
    "k": "Ivy",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -1756,6 +1784,10 @@
   {
    "k": "Limitation",
    "n": "sabit değer · ekran: okuma/iching.ts"
+  },
+  {
+   "k": "Line {0}",
+   "n": "I Ching: label of one line of the hexagram; {0} is its number from 1 (bottom) to 6, not a count · {0} = yer | sabit değer · ekran: icerik/dayanaklar.ts"
   },
   {
    "k": "Listening",
@@ -2298,6 +2330,10 @@
    "n": "ekran: ekranlar/Kisi.svelte"
   },
   {
+   "k": "Other hand",
+   "n": "button that shows the guide the person's other hand (palm reading); a noun phrase, no verb · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Our compatibility on Mantia.",
    "n": "ekran: paylasim/icerik.ts"
   },
@@ -2427,7 +2463,7 @@
   },
   {
    "k": "Photo from your reading",
-   "n": "ekran: ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "Pick up your last reading",
@@ -2496,6 +2532,10 @@
   {
    "k": "Precise, helpful and thoughtful.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
+  },
+  {
+   "k": "Prepare it with my guide",
+   "n": "second choice under 'Your cup', in the person's own voice: I prepare the cup during the live reading with my guide's help · ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Present",
@@ -2754,6 +2794,10 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
+   "k": "Saucer",
+   "n": "button that shows the guide the saucer of the coffee cup; a noun, no verb · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Save",
    "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kisi.svelte, ekranlar/Kurulum.svelte"
   },
@@ -2898,10 +2942,6 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
-   "k": "Show the cup from the handle around to the bottom.",
-   "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
    "k": "Show the cup, cards, coins or your open hand, never your face. Palm reading asks for its own consent first, and Mantia never reads faces.",
    "n": "ekran: ekranlar/Onay.svelte"
   },
@@ -3024,10 +3064,6 @@
   {
    "k": "Start typing a city",
    "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
-  },
-  {
-   "k": "Start with the inside of the cup, then the saucer.",
-   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Start with your own chart",
@@ -3446,10 +3482,6 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
-   "k": "The last view from your reading",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
-  },
-  {
    "k": "The leader: independent, driven and original.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -3763,10 +3795,6 @@
   },
   {
    "k": "Turn mic on",
-   "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Turn the cup slowly. Tap Closer look for a detail.",
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
@@ -4158,8 +4186,16 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "Your cup",
+   "n": "heading over two choices: the coffee or tea cup is ready to be read, or the person prepares it together with the guide · ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
    "k": "Your cup in view",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Your cup photo",
+   "n": "spoken description of the photo of the person's coffee or tea cup · ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Your cup, your cards, your sky.",
@@ -4234,6 +4270,10 @@
    "n": "ekran: paneller/DilPaneli.svelte"
   },
   {
+   "k": "Your guide turns the cards over one by one. Cut in whenever you like.",
+   "n": "tarot; 'cut in' means the person may interrupt the guide while they talk · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Your guide, every month",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
@@ -4287,7 +4327,7 @@
   },
   {
    "k": "Your palm photo",
-   "n": "ekran: tasarim/bilesenler/AvucFotografi.svelte"
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Your personal daily reading",
@@ -4854,8 +4894,20 @@
    "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "{0} is studying your cards",
+   "n": "status line while the guide ({0} is a name) looks closely at the person's tarot cards · {0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "{0} is studying your chart",
    "n": "status line while the guide ({0} is a name) looks closely at the birth chart · {0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is studying your cup",
+   "n": "status line while the guide ({0} is a name) looks closely at the photo of the person's coffee or tea cup · {0} = rehber.ad · ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "{0} is studying your hexagram",
+   "n": "status line while the guide ({0} is a name) looks closely at the person's I Ching hexagram · {0} = rehber.ad · ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "{0} is studying your palm",

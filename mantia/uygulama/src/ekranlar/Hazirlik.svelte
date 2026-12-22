@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Okuma öncesi hazırlık: adımlar, niyet (soru), tarot açılımı ya da "benim için çek", I Ching "benim için at",
-  // rehber seçimi. "Başla" dokunuşun içinde okumayı açar (iOS sesi ancak böyle açılır).
+  // Okuma öncesi hazırlık: adımlar, fincan hazır mı, niyet (soru), tarot açılımı ya da "benim için çek", I Ching "benim
+  // için at", rehber seçimi. "Başla" dokunuşun içinde okumayı açar (iOS sesi ancak böyle açılır).
   import { t } from "../dil/dil";
   import { durum, elKapali, elOnayGeriAl, elOnayVer, geri, git, hafizaVar, kayit, okumaBaslat, panelAc, profilVar, servisMesaji, ucretsizDolu, ui, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -9,7 +9,7 @@
   import { rehberBul } from "../okuma/rehberler";
   import { kartCek } from "../okuma/tarot";
   import { paraAt, type Cizgi } from "../okuma/iching";
-  import type { TurBilgisi } from "../okuma/turler";
+  import { fincanMi, type TurBilgisi } from "../okuma/turler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
@@ -30,6 +30,9 @@
   let niyet = $state("");
   let acilim = $state<"tek" | "uclu">("uclu");
   let benimIcin = $state(false);
+  let fincanHazir = $state(true);
+  /** Kartları uygulama çekiyor ya da paraları atıyorsa kamera açılmaz. */
+  const sesli = $derived(!tur.kamera || ((tur.id === "tarot" || tur.id === "iching") && benimIcin));
 
   const ONERILER = [
     () => t("Love and relationships"),
@@ -47,6 +50,7 @@
       secenek.acilim = acilim;
       if (benimIcin) secenek.cekilen = kartCek(acilim === "uclu" ? 3 : 1);
     }
+    if (fincanMi(tur.id)) secenek.fincanHazir = fincanHazir;
     if (tur.id === "iching" && benimIcin) secenek.atilan = Array.from({ length: 6 }, () => paraAt()) as Cizgi[];
     okumaBaslat(tur, secenek);
   }
@@ -91,6 +95,14 @@
           <div class="segment genis" role="radiogroup" aria-label={t("Coins")}>
             <button role="radio" aria-checked={!benimIcin} class={{ sec: !benimIcin }} onclick={() => (benimIcin = false)}>{t("I have coins")}</button>
             <button role="radio" aria-checked={benimIcin} class={{ sec: benimIcin }} onclick={() => (benimIcin = true)}>{t("Throw for me")}</button>
+          </div>
+        </section>
+      {:else if fincanMi(tur.id)}
+        <section class="bolum secim">
+          <h2 class="h3">{t("Your cup")}</h2>
+          <div class="segment genis" role="radiogroup" aria-label={t("Your cup")}>
+            <button role="radio" aria-checked={fincanHazir} class={{ sec: fincanHazir }} onclick={() => (fincanHazir = true)}>{t("It's ready to read")}</button>
+            <button role="radio" aria-checked={!fincanHazir} class={{ sec: !fincanHazir }} onclick={() => (fincanHazir = false)}>{t("Prepare it with my guide")}</button>
           </div>
         </section>
       {:else if elMi}
@@ -151,7 +163,7 @@
       <small>{t("Your numbers come from your birth date and full birth name.")}</small>
     {:else}
     <button class="dugme" disabled={(!!mesaj && (ucretliKapali() || !durum.servis)) || !elHazir} onclick={basla}>
-      <Simge ad={tur.kamera ? "kamera" : "mik"} boyut={22} />
+      <Simge ad={sesli ? "mik" : "kamera"} boyut={22} />
       {tur.kamera ? t("Start live reading") : t("Start conversation")}
     </button>
     <small>

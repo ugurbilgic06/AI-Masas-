@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { altigram, altigramNo, altigramOzeti, altigramSimgesi, paraAt } from "../src/okuma/iching";
+import { bolumEtiketleri } from "../src/icerik/dayanaklar";
+import type { YorumBolumu } from "../src/okuma/dayanak";
+import { altigram, altigramNo, altigramOzeti, altigramSimgesi, donusenCizgiler, paraAt } from "../src/okuma/iching";
 import { DESTE, kartAdiEn, kartCek } from "../src/okuma/tarot";
+import { kartYuzu } from "../src/okuma/yuz";
 
 describe("I Ching", () => {
   it("bilinen altıgramlar", () => {
@@ -30,6 +33,12 @@ describe("I Ching", () => {
     expect(altigramOzeti(a)).toBe("Hexagram 11 Peace (earth over heaven); changing lines 1, 6 → hexagram 18 Work on What Has Been Spoiled");
   });
 
+  it("dönüşen altıgramın çizgileri sabittir ve kendi altıgramını verir", () => {
+    const c = donusenCizgiler([9, 7, 7, 8, 8, 6]);
+    expect(c).toEqual([8, 7, 7, 8, 8, 7]);
+    expect(altigram(c)).toMatchObject({ no: 18, degisenler: [], donusen: null });
+  });
+
   it("para atışı 6-9", () => {
     for (let i = 0; i < 50; i++) expect([6, 7, 8, 9]).toContain(paraAt());
   });
@@ -44,8 +53,42 @@ describe("tarot", () => {
     expect(kartAdiEn("king-of-pentacles")).toBe("King of Pentacles");
   });
 
+  it("kartın yüzü: sayı ve takım", () => {
+    expect(kartYuzu("fool")).toEqual({ no: "0", takim: null });
+    expect(kartYuzu("wheel-of-fortune")).toEqual({ no: "X", takim: null });
+    expect(kartYuzu("world")).toEqual({ no: "XXI", takim: null });
+    expect(kartYuzu("ace-of-wands")).toEqual({ no: "I", takim: "wands" });
+    expect(kartYuzu("ten-of-swords")).toEqual({ no: "X", takim: "swords" });
+    expect(kartYuzu("queen-of-pentacles")).toEqual({ no: "", takim: "pentacles" });
+  });
+
   it("çekilen kartlar tekrarsız", () => {
     const c = kartCek(10);
     expect(new Set(c.map((x) => x.kart)).size).toBe(10);
+  });
+});
+
+describe("yorum bölümünün etiketi", () => {
+  const b = (x: Partial<YorumBolumu>): YorumBolumu => ({ tip: "parca", metin: "…", ...x });
+
+  it("tarotta anlatılan kartın adı ya da bütün kartlar", () => {
+    expect(bolumEtiketleri("tarot", b({ kart: "hermit" }))).toEqual([{ glif: "", ad: "The Hermit" }]);
+    expect(bolumEtiketleri("tarot", b({ kart: "hepsi" }))).toEqual([{ glif: "", ad: "All the cards together" }]);
+    expect(bolumEtiketleri("tarot", b({}))).toEqual([]);
+  });
+
+  it("I Ching'de çizgi, altıgram ya da dönüştüğü altıgram", () => {
+    const c = [9, 7, 7, 8, 8, 6];
+    expect(bolumEtiketleri("iching", b({ yer: "LINE 1" }), c)).toEqual([{ glif: "", ad: "Line 1" }]);
+    expect(bolumEtiketleri("iching", b({ yer: "HEXAGRAM" }), c)).toEqual([{ glif: "11", ad: "Peace" }]);
+    expect(bolumEtiketleri("iching", b({ yer: "SECOND" }), c)).toEqual([{ glif: "18", ad: "Work on What Has Been Spoiled" }]);
+    // Değişen çizgi yoksa dönüşen altıgram da yoktur; çizgiler eksikse etiket yazılmaz.
+    expect(bolumEtiketleri("iching", b({ yer: "SECOND" }), [7, 7, 7, 8, 8, 8])).toEqual([]);
+    expect(bolumEtiketleri("iching", b({ yer: "LINE 1" }), [7, 7])).toEqual([]);
+  });
+
+  it("elde ve fincanda etiket yok: fotoğraf gösterir", () => {
+    expect(bolumEtiketleri("el", b({ yer: "HEART" }))).toEqual([]);
+    expect(bolumEtiketleri("kahve", b({ yer: "2" }))).toEqual([]);
   });
 });

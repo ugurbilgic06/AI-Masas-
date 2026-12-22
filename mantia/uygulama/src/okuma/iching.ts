@@ -35,6 +35,9 @@ export const ALTIGRAM_ADLARI = [
 const yangMi = (c: Cizgi) => c === 7 || c === 9;
 const degisen = (c: Cizgi) => c === 6 || c === 9;
 
+/** Değişen çizgiler dönünce çıkan altıgramın çizgileri. */
+export const donusenCizgiler = (c: Cizgi[]): Cizgi[] => c.map((x) => (x === 6 ? 7 : x === 9 ? 8 : x));
+
 /** Altı yang/yin değerinden (alttan üste) altıgram numarası. */
 export function altigramNo(yang: boolean[]): number {
   const s = yang.map((y) => (y ? "1" : "0")).join("");

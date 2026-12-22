@@ -1,13 +1,32 @@
 <script lang="ts">
-  // Rehberin o an anlattığı bölüm, canlı okumanın alt sayfasında: el falında avuç çizimi, haritada ve sayılarda
-  // dayandığı yerler; ilk izlenimde ve kapanışta sözün kendisi. Metnin tamamı okuma sonunda ve defterde durur.
+  // Rehberin o an anlattığı bölüm, canlı okumanın alt sayfasında: el falında avuç çizimi, fincanda şeklin fotoğraftaki
+  // kesiti, ötekilerde dayandığı kart, çizgi, gezegen ya da sayı; ilk izlenimde ve kapanışta sözün kendisi. Metnin tamamı
+  // okuma sonunda ve defterde durur.
   import { dil, t } from "../../dil/dil";
   import { bolumEtiketleri } from "../../icerik/dayanaklar";
-  import { elBolgesi, type YorumBolumu } from "../../okuma/dayanak";
+  import { elBolgesi, type Kutu, type YorumBolumu } from "../../okuma/dayanak";
   import Dayanaklar from "./Dayanaklar.svelte";
   import ElCizimi from "./ElCizimi.svelte";
+  import SekilKesiti from "./SekilKesiti.svelte";
 
-  let { tur, bolum, kaydedildi = false }: { tur: string; bolum: YorumBolumu; /** Yorum deftere yazıldı: kapanışın altında söylenir. */ kaydedildi?: boolean } = $props();
+  let {
+    tur,
+    bolum,
+    cizgiler = [],
+    foto = null,
+    kutu = null,
+    kaydedildi = false,
+  }: {
+    tur: string;
+    bolum: YorumBolumu;
+    /** I Ching atışları (etiketteki altıgram adları için). */
+    cizgiler?: number[];
+    /** Fincanın net fotoğrafı (base64) ve anlatılan şeklin ondaki kutusu. */
+    foto?: string | null;
+    kutu?: Kutu | null;
+    /** Yorum deftere yazıldı: kapanışın altında söylenir. */
+    kaydedildi?: boolean;
+  } = $props();
 
   /** Metnin ilk cümlesi (kişinin dilinin kurallarıyla; eski WebView'de metnin kendisi, stil üç satırda keser). */
   function ilkCumle(metin: string): string {
@@ -22,13 +41,13 @@
 </script>
 
 <div class={["yorum-karti", bolum.tip]}>
-  {#if bolge}<ElCizimi vurgu={bolge} boyut={74} sol={bolum.sol} />{/if}
+  {#if bolge}<ElCizimi vurgu={bolge} boyut={74} sol={bolum.sol} />{:else if foto && kutu}<SekilKesiti foto={`data:image/jpeg;base64,${foto}`} {kutu} boyut={78} />{/if}
   <div class="yazi" aria-live="polite">
     {#if ust}<p class="ust-yazi">{ust}</p>{/if}
     {#if bolum.tip === "parca"}
       {#if bolum.baslik}<h2>{bolum.baslik}</h2>{/if}
       {#if bolum.anlam}<p class="anlam">{bolum.anlam}</p>{/if}
-      <Dayanaklar etiketler={bolumEtiketleri(tur, bolum.yer)} />
+      <Dayanaklar etiketler={bolumEtiketleri(tur, bolum, cizgiler)} />
     {:else}
       {#if bolum.tip === "ilk" && bolum.konu}<h2 class="konu">{bolum.konu}</h2>{/if}
       <p class="soz">{bolum.tip === "ilk" ? ilkCumle(bolum.metin) : bolum.metin}</p>

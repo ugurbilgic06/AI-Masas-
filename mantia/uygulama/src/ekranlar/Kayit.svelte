@@ -54,7 +54,7 @@
     geri();
   }
 
-  // Paylaşım kartı: okumanın özü (kartlar, altıgram, semboller, özet, son kare). Kişinin kendi notları paylaşılmaz.
+  // Paylaşım kartı: okumanın özü (kartlar, altıgram, semboller, özet, fotoğraf). Kişinin kendi notları paylaşılmaz.
   const paylasilir = $derived(!!k && k.tur !== "not" && !!(k.ozet || k.kartlar?.length || k.semboller?.length || k.bolumler?.length || ag));
   function kartHazirla() {
     if (!k) return Promise.resolve(null);
@@ -120,7 +120,7 @@
       {#if k.bolumler?.length}
         <section class="bolum kucuk-bolum okunan">
           <h2 class="etiket-baslik">{t("Your reading")}</h2>
-          <YorumMetni tur={k.tur} bolumler={k.bolumler} />
+          <YorumMetni tur={k.tur} bolumler={k.bolumler} cizgiler={k.cizgiler} {foto} />
         </section>
       {:else if k.semboller?.length}
         <section class="bolum kucuk-bolum">

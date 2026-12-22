@@ -16,7 +16,7 @@ export type KartIcerigi = {
   metin?: string;
   /** Altta etiketler (semboller, kartlar). */
   etiketler?: string[];
-  /** Okumanın son karesi (fincan, kartlar; data: adresi). */
+  /** Okumanın fotoğrafı (fincan, kartlar; data: adresi). */
   foto?: string | null;
   /** I Ching: altı çizgi (6, 7, 8, 9), alttan üste; başlığın üstüne çizilir. */
   cizgiler?: number[];

@@ -1,7 +1,7 @@
 <script lang="ts">
-  // Canlı okuma: kamera (ya da sesli sohbette gece göğü), rehberin altyazısı, bulunan semboller, kartlar ve
-  // I Ching çizgileri; altta hazırlık, mola ya da okuma sayfası. El, harita ve numerolojide rehber yorumu bölüm bölüm
-  // anlatır: sahnede avucun fotoğrafı, haritanın çarkı ya da sayılar, alt sayfada o anki bölüm durur.
+  // Canlı okuma: kamera (ya da sesli okumada gece göğü), rehberin altyazısı, kartlar ve I Ching çizgileri; altta hazırlık,
+  // mola ya da okuma sayfası. Rehber yorumu bölüm bölüm anlatır: sahnede avucun ya da fincanın fotoğrafı, kartlar, altıgram,
+  // haritanın çarkı ya da sayılar (anlatılan yer aydınlık), alt sayfada o anki bölüm durur.
   import { t } from "../dil/dil";
   import { onMount } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
@@ -9,7 +9,9 @@
   import type { Okuma } from "../okuma/motor.svelte";
   import { benimHaritam } from "../cekirdek/uygulama.svelte";
   import { saat } from "../cekirdek/yardimci";
+  import { altigramYeri } from "../okuma/dayanak";
   import { altigramSimgesi } from "../okuma/iching";
+  import { fincanMi } from "../okuma/turler";
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Zamanlayicilar from "../tasarim/bilesenler/Zamanlayicilar.svelte";
@@ -17,7 +19,7 @@
   import TarotKarti from "../tasarim/bilesenler/TarotKarti.svelte";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
-  import AvucFotografi from "../tasarim/bilesenler/AvucFotografi.svelte";
+  import NetFotograf from "../tasarim/bilesenler/NetFotograf.svelte";
   import YorumKarti from "../tasarim/bilesenler/YorumKarti.svelte";
   import YorumSahnesi from "../tasarim/bilesenler/YorumSahnesi.svelte";
 
@@ -35,41 +37,57 @@
   const gecis = $derived(prefersReducedMotion.current ? 0 : 140);
   const kalanDakika = $derived(Math.ceil(Math.max(0, d.kalan) / 60));
 
-  // Rehberin yorumu (el, harita, sayılar): önce hazırlanır, sonra bölüm bölüm anlatılır.
-  const yorumlu = $derived(tur.id === "el" || tur.id === "harita" || tur.id === "sayi");
+  // Rehberin yorumu: önce hazırlanır, sonra bölüm bölüm anlatılır.
   const bolum = $derived(d.bolumler.at(-1) ?? null);
   const yaziyor = $derived(d.yorumHali === "yaziliyor" && !konusuyor && !baglaniyor);
-  const cizimli = $derived(d.basladi && (tur.id === "harita" || tur.id === "sayi") && !!benimHaritam());
+  /** Sesli sahnede çizim var: çekilen kartlar ve atılan altıgram baştan, harita ve sayılar rehber katılınca. */
+  const cizimli = $derived(tur.kamera ? d.sesli : d.basladi && !!benimHaritam());
+  /** Kendi destesi ve paraları: anlatılan kart ya da çizgi küçük resimde de parlar. */
+  const cizgiYeri = $derived(altigramYeri(bolum?.yer));
 
-  // El falı: rehber avuca bakarken çekilen fotoğraf durur, kişi elini indirebilir. Yorum bitince, yeniden çekilirken ya
-  // da kişi isteyince canlı görüntüye dönülür. Fotoğraf okunamadıysa da: el yeniden kadraja girsin.
+  // Avuç ve fincan: rehber bakarken çekilen fotoğraf durur, kişi elini ya da fincanı indirebilir. Yorum bitince, yeniden
+  // çekilirken ya da kişi isteyince canlı görüntüye dönülür. Fotoğraf okunamadıysa da: el ya da fincan yeniden kadraja girsin.
   let gizlenenFoto = $state<string | null>(null);
-  const avucGoster = $derived(
-    !!d.avuc && d.avuc !== gizlenenFoto && d.kameraAcik && !d.yakinSayim && (d.yorumHali === "yaziliyor" || (d.yorumHali === "anlatiyor" && bolum?.tip !== "son")),
+  const fotoGoster = $derived(
+    !!d.foto && d.foto !== gizlenenFoto && d.kameraAcik && !d.yakinSayim && (d.yorumHali === "yaziliyor" || (d.yorumHali === "anlatiyor" && bolum?.tip !== "son")),
   );
+
+  function bakiyorYazisi() {
+    if (tur.id === "el") return t("{0} is studying your palm", rehber.ad);
+    if (tur.id === "sayi") return t("{0} is working through your numbers", rehber.ad);
+    if (tur.id === "tarot") return t("{0} is studying your cards", rehber.ad);
+    if (tur.id === "iching") return t("{0} is studying your hexagram", rehber.ad);
+    if (fincanMi(tur.id)) return t("{0} is studying your cup", rehber.ad);
+    return t("{0} is studying your chart", rehber.ad);
+  }
 
   const durumYazisi = $derived.by(() => {
     if (baglaniyor) return t("Reconnecting");
     if (konusuyor) return t("{0} is speaking", rehber.ad);
-    if (yaziyor) return tur.id === "el" ? t("{0} is studying your palm", rehber.ad) : tur.id === "sayi" ? t("{0} is working through your numbers", rehber.ad) : t("{0} is studying your chart", rehber.ad);
+    if (yaziyor) return bakiyorYazisi();
     if (d.alt === "bakiyor") return t("{0} is looking", rehber.ad);
     if (!d.mikrofonAcik) return t("Your mic is off");
     return t("{0} is listening", rehber.ad);
   });
 
   const kadraj = $derived.by(() => {
+    if (d.sesli && tur.kamera) return { baslik: t("A quiet place"), metin: tur.id === "tarot" ? t("Mantia drew your cards. Your guide will turn them over with you.") : t("Mantia threw the coins for you. Your guide will read the hexagram with you.") };
     if (tur.id === "kahve") return { baslik: t("Cup and saucer in view"), metin: t("Lean the phone so the camera looks into the cup. Light from the front, not behind.") };
     if (tur.id === "cay") return { baslik: t("Your cup in view"), metin: t("A light-colored cup on a plain surface works best. Hold the handle toward you.") };
-    if (tur.id === "tarot") return { baslik: t("Cards on a plain surface"), metin: d.kartlar.length ? t("Mantia drew your cards. Your guide will turn them over with you.") : t("Keep your cards face down until your guide asks you to turn one over.") };
-    if (tur.id === "iching") return { baslik: t("Coins on a flat surface"), metin: d.cizgiler.length ? t("Mantia threw the coins for you. Your guide will read the hexagram with you.") : t("Throw all three coins, let them settle, then hold still so your guide can see them.") };
+    if (tur.id === "tarot") return { baslik: t("Cards on a plain surface"), metin: t("Keep your cards face down until your guide asks you to turn one over.") };
+    if (tur.id === "iching") return { baslik: t("Coins on a flat surface"), metin: t("Throw all three coins, let them settle, then hold still so your guide can see them.") };
     if (tur.id === "el") return { baslik: t("Your open palm in view"), metin: t("Show the hand you write with, fingers slightly apart, so that it fills the picture. Light from the front, not behind.") };
     if (tur.id === "sayi") return { baslik: t("A quiet place"), metin: t("This one is a voice conversation. Your guide already has your numbers.") };
     return { baslik: t("A quiet place"), metin: t("This one is a voice conversation. Turn the camera on anytime to show something.") };
   });
 
   const ipucu = $derived.by(() => {
-    if (tur.id === "kahve") return d.semboller.length ? t("Turn the cup slowly. Tap Closer look for a detail.") : t("Start with the inside of the cup, then the saucer.");
-    if (tur.id === "cay") return t("Show the cup from the handle around to the bottom.");
+    if (fincanMi(tur.id)) {
+      if (d.yorumHali) return t("Got your photo. You can put the cup down now.");
+      if (d.fincanHazir) return t("Hold the cup so the camera looks right into it. The photo takes itself, or tap {0}.", t("Closer look"));
+      return t("Drink up, turn the cup over on its saucer and let it rest. When it's ready, hold it up and tap {0}.", t("Closer look"));
+    }
+    if (tur.id === "tarot" && d.sesli) return t("Your guide turns the cards over one by one. Cut in whenever you like.");
     if (tur.id === "tarot") return d.kartlar.length >= (d.kartlar[0]?.pozisyon === "guidance" ? 1 : 3) ? t("Ask about any card, or what they say together.") : t("Turn your next card over and hold it up.");
     if (tur.id === "iching") return d.altigram ? t("Ask what the hexagram means for your question.") : t("Throw the coins and show them. Line {0} of 6.", d.cizgiler.length + 1);
     if (tur.id === "el") return d.yorumHali ? t("Got your photo. You can lower your hand now.") : t("Hold your open palm up to the camera. The photo takes itself.");
@@ -77,10 +95,13 @@
     return t("Ask anything about your chart, a relationship, timing or today's sky.");
   });
 
-  const sayimYazisi = $derived(tur.id === "tarot" ? t("Hold the card closer") : tur.id === "iching" ? t("Hold still over the coins") : tur.id === "el" ? t("Hold your open palm steady") : t("Bring it closer to the camera"));
+  const sayimYazisi = $derived(tur.id === "tarot" ? t("Hold the card closer") : tur.id === "iching" ? t("Hold still over the coins") : tur.id === "el" ? t("Hold your open palm steady") : fincanMi(tur.id) ? t("Hold the cup still, looking right into it") : t("Bring it closer to the camera"));
+
+  /** Yorum bitince rehber öteki eli ya da tabağı da görebileceğini söyler. */
+  const yakinYazisi = $derived(d.ozet && tur.id === "el" ? t("Other hand") : d.ozet && tur.id === "kahve" ? t("Saucer") : t("Closer look"));
 
   // Kahve falında fincanın soğuması için öneri (zamanlayıcı yoksa ve okuma başlamamışsa).
-  const oneri = $derived(tur.id === "kahve" && !d.zamanlayicilar.length && !d.semboller.length ? { dk: 5, etiket: t("Cup cooling") } : null);
+  const oneri = $derived(tur.id === "kahve" && !d.zamanlayicilar.length && !d.semboller.length && !d.yorumHali && !d.fincanHazir ? { dk: 5, etiket: t("Cup cooling") } : null);
 
   function iki(n: number) {
     return String(n).padStart(2, "0");
@@ -110,17 +131,17 @@
   <div class={["vizor", { sesli: !d.kameraAcik }]}>
     <video bind:this={video} playsinline muted autoplay class={{ ayna: d.ayna, gizli: !d.kameraAcik }} aria-label={t("Live camera preview")}></video>
 
-    {#if avucGoster && d.avuc}
-      <div class="avuc" transition:fade={{ duration: gecis }}>
-        <AvucFotografi foto={d.avuc} ayna={d.ayna} taraniyor={d.yorumHali === "yaziliyor"} iz={d.avucIzi} />
+    {#if fotoGoster && d.foto}
+      <div class="net-foto" transition:fade={{ duration: gecis }}>
+        <NetFotograf foto={d.foto} aciklama={tur.id === "el" ? t("Your palm photo") : t("Your cup photo")} ayna={d.ayna} taraniyor={d.yorumHali === "yaziliyor"} yer={d.fotoYeri} />
       </div>
     {/if}
 
     {#if !d.kameraAcik}
-      <div class={["ses-sahnesi", { cizimli }]} aria-hidden="true">
+      <div class={["ses-sahnesi", { cizimli, altyazisiz: !d.basladi }]} aria-hidden={!tur.kamera}>
         <Yildizlar adet={70} tohum={5} />
         {#if cizimli}
-          <div class="cizim" in:fade={{ duration: gecis * 3 }}><YorumSahnesi tur={tur.id === "sayi" ? "sayi" : "harita"} {bolum} {yaziyor} /></div>
+          <div class="cizim" in:fade={{ duration: gecis * 3 }}><YorumSahnesi {d} {bolum} {yaziyor} /></div>
         {:else}
           <RehberYuzu {rehber} boyut={112} {konusuyor} />
         {/if}
@@ -143,8 +164,8 @@
       </div>
 
       <div class="kamera-dugmeleri">
-        {#if avucGoster}
-          <button class="kamera-dugme" aria-label={t("Back to the live camera")} onclick={() => (gizlenenFoto = d.avuc)}>
+        {#if fotoGoster}
+          <button class="kamera-dugme" aria-label={t("Back to the live camera")} onclick={() => (gizlenenFoto = d.foto)}>
             <Simge ad="kamera" boyut={26} />
           </button>
         {:else if d.kameraAcik}
@@ -168,15 +189,19 @@
         </div>
       {/if}
 
-      {#if tur.id === "tarot" && d.kartlar.length}
+      {#if !d.kameraAcik}
+        <!-- Kartlar, altıgram, çark ve sayılar sahnede durur. -->
+      {:else if tur.id === "tarot" && d.kartlar.length}
         <div class="kartlar" aria-label={t("Your cards")}>
           {#each d.kartlar as k, i (i)}
-            <div in:fly={{ y: 16, duration: gecis * 2 }}><TarotKarti kart={k} kucuk /></div>
+            <div in:fly={{ y: 16, duration: gecis * 2 }}>
+              <TarotKarti kart={k} boyut="kucuk" kapali={!d.acikMi(k.kart)} hal={!bolum?.kart ? null : bolum.kart === "hepsi" || bolum.kart === k.kart ? "parlak" : "sonuk"} />
+            </div>
           {/each}
         </div>
       {:else if tur.id === "iching" && d.cizgiler.length}
         <div class="altigram" aria-live="polite">
-          <AltigramCizimi cizgiler={d.cizgiler} genislik={92} />
+          <AltigramCizimi cizgiler={d.cizgiler} genislik={92} vurgu={typeof cizgiYeri === "number" ? cizgiYeri : null} />
           {#if d.altigram}
             <div class="altigram-ad">
               <span class="hanzi">{altigramSimgesi(d.altigram.no)}</span>
@@ -290,7 +315,7 @@
           </div>
         </div>
 
-        <div class={{ "yorum-alani": yorumlu }}>
+        <div class="yorum-alani">
           {#if d.not}
             <div class="rehber-notu" aria-live="polite">
               <div class="not-baslik"><Simge ad="kalem" boyut={18} />{t("{0}'s note", rehber.ad)}</div>
@@ -298,7 +323,7 @@
             </div>
           {:else if bolum}
             {#key bolum}
-              <div in:fade={{ duration: gecis * 2 }}><YorumKarti tur={tur.id} {bolum} kaydedildi={!!d.ozet} /></div>
+              <div in:fade={{ duration: gecis * 2 }}><YorumKarti tur={tur.id} {bolum} cizgiler={d.cizgiler} foto={d.foto} kutu={d.fotoYeri && "kutu" in d.fotoYeri ? d.fotoYeri.kutu : null} kaydedildi={!!d.ozet} /></div>
             {/key}
           {:else}
             <p class="anlatim">{ipucu}</p>
@@ -329,10 +354,10 @@
           <span>{konusuyor ? t("Interrupt") : d.mikrofonAcik ? t("Listening") : t("Mic off")}</span>
         </button>
 
-        {#if d.kameraAcik && !(d.ozet && tur.id === "el")}
+        {#if d.kameraAcik}
           <button class="kumanda-dugme" disabled={d.hal !== "canli" || d.yakinSayim > 0} onclick={() => d.yakindanBak()}>
             <Simge ad="yakin" boyut={24} kalinlik={1.9} />
-            <span>{t("Closer look")}</span>
+            <span>{yakinYazisi}</span>
           </button>
         {:else if !d.ozet}
           <button class="kumanda-dugme" disabled={d.hal === "bitti"} onclick={() => d.kameraAc()}>
@@ -383,7 +408,7 @@
 }
 
 video,
-.avuc {
+.net-foto {
   position: absolute;
   inset: 0 auto auto 0;
   width: 100%;
@@ -402,7 +427,7 @@ video.ayna {
   transform: scaleX(-1);
 }
 
-.avuc {
+.net-foto {
   z-index: -1;
 }
 
@@ -441,9 +466,14 @@ video.gizli {
   opacity: 0.45;
 }
 
-/* Çark ya da sayılar: üst düğmelerle altyazının arasında, ikisine de değmeden. */
+/* Çark, sayılar, kartlar ya da altıgram: üst düğmelerle altyazının arasında, ikisine de değmeden. */
 .ses-sahnesi.cizimli {
   padding: calc(var(--ust) + 4.125rem) 0 9.5rem;
+}
+
+/* Rehber katılmadan altyazı yoktur, çizim onun yerini de kullanır. */
+.ses-sahnesi.cizimli.altyazisiz {
+  padding-bottom: 3rem;
 }
 
 .cizimli::before,
@@ -1204,6 +1234,10 @@ video.gizli {
   .bekleme-suresi {
     font-size: 3.125rem;
   }
+
+  .yorum-alani {
+    min-height: 6.25rem;
+  }
 }
 
 @media (orientation: landscape) and (max-height: 620px) {
@@ -1222,7 +1256,7 @@ video.gizli {
     inset: 0 -1.5rem 0 0;
   }
 
-  .avuc {
+  .net-foto {
     width: calc(100% + 1.5rem);
     height: 100%;
   }

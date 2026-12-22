@@ -162,8 +162,14 @@
   --tarot-zemin:
     radial-gradient(ellipse at 50% 40%, #37364f 0%, transparent 85%),
     linear-gradient(155deg, #242e46, #131a2d);
+  --tarot-sirt:
+    var(--yildiz-tozu),
+    radial-gradient(ellipse at 50% 50%, #4b4468 0%, transparent 78%),
+    linear-gradient(155deg, #232a45, #12182a);
   --tarot-golge: 0 4px 10px rgb(4 9 21 / 16%),
     inset 0 0 0 1px rgb(235 204 148 / 65%);
+  --tarot-parlak: 0 0 30px rgb(235 204 148 / 42%),
+    inset 0 0 0 2px var(--gok-altin);
 
   /* Paylaşım düğmeleri: markaların kendi renkleri (iki görünümde aynı), simge beyaz. */
   --whatsapp: #25d366;

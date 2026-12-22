@@ -1,14 +1,24 @@
 <script lang="ts">
-  // Sesli okumanın sahnesi: harita sohbetinde kişinin çarkı, numerolojide sayıları durur; rehber neyi anlatıyorsa o
-  // parlar. Zemin iki görünümde de gece göğüdür, çizimin renkleri burada gökyüzü renklerine çevrilir.
+  // Sesli okumanın sahnesi: harita sohbetinde kişinin çarkı, numerolojide sayıları, uygulamanın çektiği tarot kartları ya da
+  // attığı paraların altıgramı durur; rehber neyi anlatıyorsa o parlar, kartlar anlatıldıkça döner. Zemin iki görünümde de
+  // gece göğüdür, çizimin renkleri burada gökyüzü renklerine çevrilir.
+  import { prefersReducedMotion } from "svelte/motion";
+  import { fade } from "svelte/transition";
   import { benimHaritam, kayit } from "../../cekirdek/uygulama.svelte";
+  import { t } from "../../dil/dil";
   import { kisiselDongu } from "../../gok/sayi";
   import { tarihCoz } from "../../gok/zaman";
   import { sayiAdi } from "../../icerik/dayanaklar";
-  import { haritaNoktalari, sayiDayanaklari, type SayiAdi, type YorumBolumu } from "../../okuma/dayanak";
+  import { altigramYeri, haritaNoktalari, sayiDayanaklari, type SayiAdi, type YorumBolumu } from "../../okuma/dayanak";
+  import { donusenCizgiler } from "../../okuma/iching";
+  import type { Okuma } from "../../okuma/motor.svelte";
+  import AltigramCizimi from "./AltigramCizimi.svelte";
   import HaritaCarki from "./HaritaCarki.svelte";
+  import TarotKarti from "./TarotKarti.svelte";
 
-  let { tur, bolum = null, yaziyor = false }: { tur: "harita" | "sayi"; bolum?: YorumBolumu | null; /** Yorum hazırlanıyor. */ yaziyor?: boolean } = $props();
+  let { d, bolum = null, yaziyor = false }: { d: Okuma; bolum?: YorumBolumu | null; /** Yorum hazırlanıyor. */ yaziyor?: boolean } = $props();
+
+  const tur = $derived(d.tur.id);
 
   const k = $derived(benimHaritam());
   const noktalar = $derived(tur === "harita" ? haritaNoktalari(bolum?.yer) : []);
@@ -27,6 +37,15 @@
       ...(n.ad ? ([{ ad: "ifade", sayi: n.ad.ifade }, { ad: "ruh", sayi: n.ad.ruh }, { ad: "kisilik", sayi: n.ad.kisilik }] as const) : []),
     ];
   });
+
+  /** Şimdi anlatılan kart ("hepsi": bütün kartlar parlar). */
+  const kart = $derived(tur === "tarot" ? (bolum?.kart ?? null) : null);
+  const kartHali = (id: string) => (!kart ? null : kart === "hepsi" || kart === id ? "parlak" : "sonuk");
+
+  const altigramda = $derived(tur === "iching" ? altigramYeri(bolum?.yer) : null);
+  /** Rehber dönüşen altıgrama geçince sahnedeki altıgram da ona döner. */
+  const gorunen = $derived(altigramda === "donusen" && d.altigram?.donusen ? { ...d.altigram.donusen, cizgiler: donusenCizgiler(d.cizgiler) } : d.altigram ? { ...d.altigram, cizgiler: d.cizgiler } : null);
+  const gecis = $derived(prefersReducedMotion.current ? 0 : 600);
 </script>
 
 <div class={["sahne", { yaziyor }]}>
@@ -41,6 +60,19 @@
         </li>
       {/each}
     </ul>
+  {:else if tur === "tarot"}
+    <div class={["kartlar", { tek: d.kartlar.length === 1 }]}>
+      {#each d.kartlar as k (k.kart)}
+        <TarotKarti kart={k} boyut="sahne" kapali={!d.acikMi(k.kart)} hal={kartHali(k.kart)} />
+      {/each}
+    </div>
+  {:else if tur === "iching" && gorunen}
+    {#key gorunen.no}
+      <div class="altigram" in:fade={{ duration: gecis }}>
+        <AltigramCizimi cizgiler={gorunen.cizgiler} vurgu={typeof altigramda === "number" ? altigramda : null} />
+        <p><b>{gorunen.no}</b>{t(gorunen.ad)}</p>
+      </div>
+    {/key}
   {/if}
 </div>
 
@@ -130,6 +162,99 @@
   border: 2px solid var(--vurgu-yazi);
   background: var(--vurgu-zemin);
   transform: scale(1.12);
+}
+
+.kartlar {
+  --kart-en: min(28cqw, calc((100cqh - 5.25rem) * 0.61), 11rem);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: min(4cqw, 1.25rem);
+  width: 100%;
+}
+
+.kartlar.tek {
+  --kart-en: min(48cqw, calc((100cqh - 5.25rem) * 0.61), 14rem);
+}
+
+.altigram {
+  display: grid;
+  gap: clamp(0.5rem, 5cqh, 1.25rem);
+  justify-items: center;
+  width: 100%;
+}
+
+.altigram :global(svg) {
+  width: min(58cqw, calc((100cqh - 4.5rem) * 1.08), 17rem);
+  height: auto;
+}
+
+.altigram p {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  max-width: 88cqw;
+  color: var(--murekkep);
+  font-family: var(--baslik);
+  font-size: 1.25rem;
+  font-weight: 480;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.altigram b {
+  color: var(--vurgu-yazi);
+  font-weight: 560;
+}
+
+/* Kısa telefon: tek kartın adı yanına geçer, üç kartta açılan kartın konumu yazılmaz, altıgramın adı küçülür. */
+@container (max-height: 13rem) {
+  .kartlar {
+    --kart-en: min(28cqw, calc((100cqh - 4rem) * 0.61), 11rem);
+  }
+
+  .kartlar :global(.kart:not(.kapali) .konum) {
+    display: none;
+  }
+
+  .kartlar.tek {
+    --kart-en: min(40cqw, calc(100cqh * 0.57), 14rem);
+  }
+
+  .kartlar.tek :global(.kart) {
+    flex-direction: row;
+    gap: 1.125rem;
+    width: auto;
+    text-align: left;
+  }
+
+  .kartlar.tek :global(.kart .konum) {
+    display: block;
+  }
+
+  .altigram {
+    gap: 0.625rem;
+  }
+
+  .altigram :global(svg) {
+    width: min(58cqw, calc((100cqh - 2.5rem) * 1.08), 17rem);
+  }
+
+  .altigram p {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Kapanışta sayfa büyür: üç kartın adı da yazılmaz, kart okunur kalır. */
+@container (max-height: 9rem) {
+  .kartlar:not(.tek) {
+    --kart-en: min(28cqw, calc(100cqh * 0.57), 11rem);
+  }
+
+  .kartlar:not(.tek) :global(figcaption) {
+    display: none;
+  }
 }
 
 @keyframes dusunur {
