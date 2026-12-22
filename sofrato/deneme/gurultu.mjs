@@ -86,7 +86,7 @@ const mikrofonKapisi = new Function(sunucuKodu.slice(bas, son) + "return mikrofo
 
 const SORU = duzeyle(pcm("sesler/soru-tr.pcm"), 0.1);
 const TV = duzeyle(pcm("sesler/haber-tr.pcm"), 0.1);
-const NOT = "Mutfakta televizyon açık olabilir ya da başkaları konuşabilir. Bu konuşmalar sana değil: yanıt verme, yorum yapma, anladığını söyleme; hiçbir şey söylemeden bekle. Yalnız yemekle ilgili ya da sana söylenen söze yanıt ver.";
+const NOT = "Mutfakta televizyon açık olabilir ya da başkaları konuşabilir. Bu konuşmalar sana değil: yanıt verme, yorum yapma, anladığını söyleme; hiçbir şey söylemeden bekle. Yemekle ilgili ya da sana söylenen söze yanıt ver; emin değilsen yanıt ver.";
 /** Cümle aralarına sn kadar sessizlik koyar: en az 3,5 saniyede bir, konuşmanın kısıldığı ilk yerde. */
 function aralikli(x, sn) {
   const parcalar = [];
@@ -206,7 +206,7 @@ export function ders(ad, s) {
 
 const istenen = (process.argv[2] || "").split(",").filter(Boolean);
 const dogrudan = process.argv[1] === fileURLToPath(import.meta.url); // değilse başka bir deneme yalnız ders'i kullanıyor
-const liste = Object.entries(SENARYO).filter(([ad]) => dogrudan && (!istenen.length || istenen.includes(ad)));
+const liste = dogrudan ? (istenen.length ? istenen : Object.keys(SENARYO)).filter((ad) => SENARYO[ad]).map((ad) => [ad, SENARYO[ad]]) : [];
 const sonuclar = [];
 for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map(([ad, s]) => ders(ad, s)))));
 for (const r of sonuclar) {
