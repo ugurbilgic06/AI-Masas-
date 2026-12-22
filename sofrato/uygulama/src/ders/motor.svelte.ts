@@ -213,10 +213,14 @@ export class Ders {
   private uyandiran: string | null = null;
   /** Bağlantı yokken süresi dolan zamanlayıcılar: ilki bir sonraki bağlantıyla, kalanı şef hazır olunca söylenir. */
   private bitenler: string[] = [];
-  /** Bir sonraki bağlantıda şefe "kaç dakika sonra dönüldü" söylenir; şef hazır olunca silinir. */
+  /** Bir sonraki bağlantıda şefe "kaç dakika sonra dönüldü" söylenir; şef ilk sözünü bitirince silinir. */
   private dondu: number | null = null;
   /** Ara verilmedi, telefonun interneti kısa süre koptu: şef dönünce bunu söyler. */
   private koptu = false;
+  /** Şef bu pişirmede en az bir sözünü bitirdi (sesli: bu bağlantıda sesi geldi). Karşılaması yarıda kesilen şef yeniden
+   *  bağlanınca susup beklemez, baştan karşılar. */
+  private konustu = false;
+  private sesli = false;
   /** Uygulamanın arka plana geçtiği an (arka plan molası). */
   private araT = 0;
   /** Molanın ya da hazırlığın başladığı an (MOLA_SON_MS). */
@@ -325,8 +329,7 @@ export class Ders {
     if (this.bitirildi) return;
     if (yas !== "serbest") return this.bitir(yasMesaji(yas), `yas_${yas}`);
     this.deneme = 0;
-    // Bu tarifte yakın zamanda konuşulduysa şef baştan başlamaz: iz ve ara süresiyle bağlanır.
-    this.baglan(this.kaldigiYer);
+    this.baglan();
   }
 
   devamEt() {
@@ -343,13 +346,16 @@ export class Ders {
     this.mola = null;
     this.sonKonusma = Date.now();
     this.deneme = 0;
-    this.baglan(true);
+    this.baglan();
   }
 
-  private baglan(devam: boolean) {
+  private baglan() {
     if (this.bitirildi) return;
+    // Bu pişirmede ya da bu tarifte yakın zamanda konuşulduysa şef baştan başlamaz: iz ve ara süresiyle bağlanır.
+    const devam = this.konustu || this.kaldigiYer;
     clearTimeout(this.tekrarZ);
     this.disarida = false;
+    this.sesli = false;
     this.hal = "baglaniyor";
     this.hazir = false;
     this.kapatKanal(false);
@@ -434,6 +440,7 @@ export class Ders {
     }
     switch (x.type) {
       case "response.output_audio.delta":
+        this.sesli = true;
         if (!this.susturuldu && x.delta) this.ses?.cal(x.delta);
         break;
       case "sofrato.nabiz":
@@ -453,9 +460,6 @@ export class Ders {
         this.sonKonusma = Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";
-        this.dondu = null;
-        this.koptu = false;
-        this.uyandiran = null;
         this.mola = null;
         for (const etiket of this.bitenler.splice(0)) this.gonder({ type: "zaman", etiket });
         this.kareDongusu();
@@ -471,6 +475,12 @@ export class Ders {
       case "response.done":
         this.yanitVar = false;
         this.susturuldu = false;
+        if (this.sesli) {
+          this.konustu = true;
+          this.dondu = null;
+          this.koptu = false;
+          this.uyandiran = null;
+        }
         if (!this.ses?.caliyor) this.konusmaBitti(300);
         this.altyaziSil(9000);
         break;
@@ -859,7 +869,7 @@ export class Ders {
     const kod = x.kod || "";
     if (kod === "yenile") {
       this.ws = null; // eski kanalın kapanışı ikinci bir yeniden bağlanma başlatmasın
-      this.tekrarZ = window.setTimeout(() => this.baglan(true), 300);
+      this.tekrarZ = window.setTimeout(() => this.baglan(), 300);
       return;
     }
     if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum" || kod === "kopuk") {
@@ -900,8 +910,7 @@ export class Ders {
     // Ara uzadıysa kullanıcı ekrana bakıp bekliyordur: dönünce ilk sözü şef söyler.
     if (this.deneme > 3) this.sustu(0);
     this.hal = "baglaniyor";
-    // İlk bağlantı hiç hazır olmadıysa şef yine baştan karşılar.
-    this.tekrarZ = window.setTimeout(() => this.baglan(this.basladi || this.kaldigiYer), 1000 * sn);
+    this.tekrarZ = window.setTimeout(() => this.baglan(), 1000 * sn);
   }
 
   mikrofonDegistir() {
@@ -949,7 +958,7 @@ export class Ders {
     // arka plandayken süresi dolan zamanlayıcı varsa onu kontrol eder.
     if (this.hal === "bekliyor" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
     // Çıkılmışken kopan ya da açılamayan bağlantı beklenmez, yenisi kurulur.
-    else if (this.disarida || (this.hal === "baglaniyor" && this.ws?.readyState === 0)) this.baglan(this.basladi || this.kaldigiYer);
+    else if (this.disarida || (this.hal === "baglaniyor" && this.ws?.readyState === 0)) this.baglan();
     this.sesBekcisi();
   }
 
