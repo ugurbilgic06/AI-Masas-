@@ -54,12 +54,30 @@ const VARSAYILAN = {
   rc_ios: "", // RevenueCat iOS genel SDK anahtarı (gizli değil)
   rc_android: "", // RevenueCat Android genel SDK anahtarı (gizli değil)
   anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (Mirac 21 Ara 12.23 UTC: en çok 20 USD test)
+  butce_pay_usd: 5, // anahtarda bu kadardan az kalınca ücretsiz denemeler durur, kalan parası ödenmiş dakikalara ayrılır
   rapor_max: 1600, // telefon raporunun en uzun hâli (karakter)
   yayin_ios: 0, // 1: tanıtım sayfasında App Store düğmesi görünür (uygulama mağazada yayına girince)
   yayin_android: 0, // 1: tanıtım sayfasında Google Play düğmesi görünür
   yasal_acik: 0, // 1: /gizlilik, /privacy, /kosullar, /terms yayında (yayın Mirac'ın onayıyla, MK-019)
   panel_ip: "178.105.28.169", // /api/panel-ozet'i okuyabilen Vardan paneli adres(ler)i, virgülle
 };
+
+// Model bağlantısı kurulamayınca telefona giden ileti. Uygulamanın çevirilerinde yok, bu yüzden öğrencinin dilinde yollanır.
+const YOGUN = {
+  tr: "Canlı hoca şu an çok yoğun. Biraz sonra tekrar dene.",
+  en: "The live teacher is very busy right now. Try again a little later.",
+  de: "Der Live-Lehrer ist gerade sehr ausgelastet. Versuche es gleich noch einmal.",
+  fr: "Le prof en direct est très sollicité en ce moment. Réessaie un peu plus tard.",
+  es: "El profe en vivo está muy ocupado ahora mismo. Inténtalo un poco más tarde.",
+  it: "Il maestro dal vivo è molto occupato in questo momento. Riprova più tardi.",
+  pt: "O professor ao vivo está muito ocupado agora. Tente novamente mais tarde.",
+  id: "Guru AI sedang sangat sibuk saat ini. Coba lagi nanti.",
+  ja: "AI先生はただいま大変混み合っています。しばらくしてからもう一度お試しください。",
+  ko: "지금은 AI 선생님이 매우 바빠요. 잠시 후 다시 시도해 주세요.",
+};
+// OpenRouter bağlantıyı geri çevirdi; birkaç saniye sonra yeniden denemek işe yarar mı? 429: hesapta aynı anda en çok 30 canlı
+// ders ve anahtar başına dakikada 20 bağlantı var. 402'nin yalnız "in_flight" olanı (henüz düşmemiş harcama) kendiliğinden geçer.
+const geciciRed = (r) => !r.durum || r.durum === 429 || r.durum >= 500 || (r.durum === 402 && /in_flight/i.test(r.govde || ""));
 
 const TURLER = {
   ".html": "text/html; charset=utf-8",
@@ -849,6 +867,8 @@ const ana = {
         ])
       );
     }
+    // Anahtarda kalan bütçe: ücretsiz denemelerin durması ve Vardan paneli bunu okur.
+    if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 3) ctx.waitUntil(merkez(env).anahtarDurumu().catch(() => {}));
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (öz test, uzun test, ayar).
     const r = await env.DB.prepare("SELECT rowid, veri FROM kayit WHERE tur = 'iste' AND zaman > ? ORDER BY zaman LIMIT 3").bind(Date.now() - 3600e3).all();
     for (const satir of r.results || []) {
@@ -1035,6 +1055,8 @@ async function panelOzet(req, env, url) {
     olcum_ts: simdi,
     olcum_bas: PANEL_BAS,
     ekip_dahil: true,
+    // Canlı hocanın OpenRouter anahtarı: sınır dolunca hoca herkese kapanır. Ölçüm yoksa null.
+    butce: await merkez(env).butce(),
     gunler,
     adlar: { canli_ders: "Canlı ders (toplam)", ...Object.fromEntries(PANEL_ENST.map(([id, ad]) => [panelAnahtar(id), `Canlı ders: ${ad}`])), canli_diger: "Canlı ders: diğer enstrümanlar" },
   });
@@ -1302,6 +1324,7 @@ export class Merkez extends DurableObject {
     if (Date.parse(a.inceleme_bitis) > Date.now()) {
       a.ucretsiz_sn = Math.max(a.ucretsiz_sn, a.inceleme_sn);
       a.ip_gunluk_sn = Math.max(a.ip_gunluk_sn, a.inceleme_ip_sn);
+      a.butce_pay_usd = 0; // incelemeci ücretsiz kullanıcıdır, ona da kapanmasın
     }
     return a;
   }
@@ -1354,6 +1377,7 @@ export class Merkez extends DurableObject {
     await this.ctx.storage.put("or_anahtar", j.key);
     await this.ctx.storage.put("or_baglanti", { t: Date.now() });
     await this.ctx.storage.delete("pkce");
+    await this.ctx.storage.delete("butce"); // eski anahtarın ölçümü yenisini durdurmasın
     return { ok: true };
   }
   async anahtarDurumu() {
@@ -1362,10 +1386,20 @@ export class Merkez extends DurableObject {
     const r = await fetch(OR + "/v1/key", { headers: { Authorization: "Bearer " + k } });
     const j = await r.json().catch(() => ({}));
     const d = j.data || {};
+    if (r.ok) await this.ctx.storage.put("butce", { kalan_usd: d.limit_remaining ?? null, limit_usd: d.limit ?? null, olcum_ts: Date.now() });
     return {
       bagli: r.ok, http: r.status, kaynak: this.env.OPENROUTER_API_KEY ? "secret" : "oauth", etiket: d.label, limit: d.limit, kalan: d.limit_remaining,
       kullanim: d.usage, gunluk: d.usage_daily, baglanti: await this.ctx.storage.get("or_baglanti"),
     };
+  }
+  /** OpenRouter anahtarında kalan bütçenin son ölçümü (on dakikada bir tazelenir); ölçüm yoksa null. */
+  async butce() {
+    return (await this.ctx.storage.get("butce")) || null;
+  }
+  /** Bütçe azaldıysa ücretsiz denemeler durur ki parasını ödeyen derssiz kalmasın. Bir saatten eski ölçüm kimseyi durdurmaz. */
+  async butceAz(a) {
+    const b = await this.butce();
+    return !!b && typeof b.kalan_usd === "number" && Date.now() - b.olcum_ts < 3600e3 && b.kalan_usd < a.butce_pay_usd;
   }
   /** Bugünkü canlı süre (sn): toplam ve yalnız ücretsiz denemeler (ip_gun'daki "*" satırı bütün ağların toplamıdır). */
   async gunSuresi() {
@@ -1420,7 +1454,7 @@ export class Merkez extends DurableObject {
   /** Canlı hoca açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük tavan doldu). */
   async servisDurumu(a, g, odemeli) {
     if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
-    if (this.tavanDoldu(a, g, odemeli)) return { servis: false, servis_neden: "yogun" };
+    if (this.tavanDoldu(a, g, odemeli) || (!odemeli && (await this.butceAz(a)))) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
   async oturumBasla(cihaz, ip, oturum, ulke = "") {
@@ -1437,7 +1471,7 @@ export class Merkez extends DurableObject {
     const d = await this.cihazDurumu(cihaz, ulke);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı hoca süren doldu." : "Bu ayki canlı hoca süren doldu." };
     const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
-    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli)) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
+    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli) || (!odemeli && ip !== "oztest" && (await this.butceAz(a)))) return { ok: false, kod: "gunluk_tavan", neden: "Canlı hoca bugün çok yoğun. Yarın tekrar dene." };
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da derse girer.
     // Sunucu içi denemeler (_ip "oztest", dışarıdan gelemez) ağ tavanına takılmaz; günlük tavan yine geçerli.
     if (!odemeli && ip !== "oztest") {
@@ -1540,9 +1574,10 @@ export class Oturum extends DurableObject {
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
       const simdi = Date.now();
-      const ek = Math.round((simdi - s.sonYazim) / 1000);
+      // Hoca bağlanana kadar süre işlemez.
+      const ek = yukari ? Math.round((simdi - s.sonYazim) / 1000) : 0;
       s.sonYazim = simdi;
-      const sure = Math.round((simdi - s.basla) / 1000);
+      const sure = yukari ? Math.round((simdi - s.basla) / 1000) : 0;
       try {
         let tabandan = s.taban == null ? ek : Math.min(ek, Math.max(0, s.taban));
         if (s.taban != null) s.taban -= tabandan;
@@ -1605,6 +1640,8 @@ export class Oturum extends DurableObject {
 
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
+    // Telefon buraya gelene kadar kapandıysa haberi kaçtı: ders boşuna açık kalıp süre işlemesin.
+    if (sunucu.readyState > 1) return bitir("istemci_kapatti");
 
     // ---- Konuşma izi: bağlantı yenilenince hocaya giden kısa özet; telefon da saklar (kaldığı yerden devam) ----
     s.gecmis = [];
@@ -2019,7 +2056,12 @@ export class Oturum extends DurableObject {
       kaydet(env, "yenileme", { oturum: o.id, n: s.yenileme, sn: Math.round((Date.now() - s.basla) / 1000), hazirlik_ms: Date.now() - t0, ozet_kr: ozet.length, maliyet: s.kullanim.maliyet_son ?? null });
     };
 
-    const ilkUst = await ustAc();
+    let ilkUst = await ustAc();
+    for (const sn of [2, 4]) {
+      if (ilkUst.ws || s.bitti || !geciciRed(ilkUst)) break;
+      await uyu(sn * 1000);
+      if (!s.bitti) ilkUst = await ustAc();
+    }
     if (s.bitti) {
       try { if (ilkUst.ws) ilkUst.ws.close(1000, "bitti"); } catch {}
       return;
@@ -2027,10 +2069,13 @@ export class Oturum extends DurableObject {
     if (!ilkUst.ws) {
       s.hata = `yukari ${ilkUst.durum} ${ilkUst.govde}`;
       await kaydet(env, "yukari_hata", { durum: ilkUst.durum, govde: ilkUst.govde, model: ayar.model });
-      return bitir("yukari_" + ilkUst.durum, "Hoca şu an bağlanamıyor. Biraz sonra tekrar dene.");
+      // Kopan ders yeniden bağlanıyorsa telefon denemeyi sürdürür ("yukari_"). Öbür türlü uygulama "internetini kontrol et"
+      // diyordu; sorun öğrencinin internetinde değil.
+      if (o.dondu != null && geciciRed(ilkUst)) return bitir("yukari_" + ilkUst.durum, null);
+      return bitir("yogun", YOGUN[o.dil] || YOGUN.en);
     }
     yukari = ilkUst.ws;
-    s.ustBasla = Date.now();
+    s.basla = s.sonYazim = s.ustBasla = Date.now();
     yukari.send(JSON.stringify(oturumAyari(ders, enst, o.adim, o.devam, ayar, { ...ekBilgi(), ozet: o.ozet, dondu: o.dondu })));
     zamanlayicilar.push(setTimeout(hazirOl, 1500)); // bazı modeller session.updated göndermeyebilir
 

@@ -6,6 +6,8 @@ import { WebSocketServer } from "ws";
 const PORT = 8790;
 const gunluk = [];
 let tanisDeseni = "maksum";
+// Denemede OpenRouter'ın bağlantıyı geri çevirmesi: /red?durum=429&kac=1&govde=... (sonraki "kac" bağlantı), kalan bütçe: /butce?kalan=3
+let red = { durum: 429, kac: 0, govde: "" }, kalanButce = 19.58;
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -16,7 +18,14 @@ function tonPcm(ms, hz = 220) {
 const srv = http.createServer((req, res) => {
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: 19.58 } }));
+    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: kalanButce } }));
+  }
+  if (req.url.startsWith("/red") || req.url.startsWith("/butce")) {
+    const q = new URL(req.url, "http://x").searchParams;
+    if (q.has("kalan")) kalanButce = Number(q.get("kalan"));
+    if (q.has("kac")) red = { durum: Number(q.get("durum")) || 429, kac: Number(q.get("kac")), govde: q.get("govde") || "" };
+    res.writeHead(200);
+    return res.end(JSON.stringify({ red, kalanButce }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
   // Denemede tanışma dersinde gösterilecek desen: /desen?ad=ciftetelli (varsayılan maksum).
@@ -57,6 +66,11 @@ const wss = new WebSocketServer({ noServer: true });
 srv.on("upgrade", (req, sock, head) => {
   log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));
   if (!req.url.startsWith("/api/alpha/realtime")) return sock.destroy();
+  if (red.kac > 0) {
+    red.kac--;
+    log("geri-cevrildi", red.durum);
+    return sock.end(`HTTP/1.1 ${red.durum} Geri\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(red.govde)}\r\nConnection: close\r\n\r\n${red.govde}`);
+  }
   wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws));
 });
 let baglantiNo = 0;

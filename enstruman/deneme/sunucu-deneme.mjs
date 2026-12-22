@@ -485,6 +485,99 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("boş gövde sunucuyu düşürmez", bos.every((k) => k === 400), bos.join(" "));
 }
 
+// 13) OpenRouter bağlantıyı geri çevirirse (0.3.7): geçici retleri sunucu kendisi yeniden dener; olmazsa öğrenciye kendi dilinde
+//     "çok yoğun" denir ("internetini kontrol et" değil) ve süresi işlemez. Bütçe azalınca ücretsiz denemeler durur, ödeyen girer.
+{
+  const fs = await import("node:fs");
+  const { execFileSync } = await import("node:child_process");
+  const RC = D + "/kayit/rc-durum.json";
+  const d1 = (sorgu) => execFileSync("npx", ["wrangler", "d1", "execute", "enstruman-db", "--local", "--json", "--command", sorgu], { cwd: D + "/sunucu", encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  const ayar = (alanlar) => fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  const durumAl = (c, yokla = false) => fetch(`${YEREL}/api/durum?cihaz=${c}${yokla ? "&yokla=1" : ""}`).then((r) => r.json());
+  const model = (yol) => fetch(MODEL + yol).then((r) => r.json());
+  const modelGunluk = () => fetch(MODEL + "/gunluk").then((r) => r.text());
+  const YARIN = new Date(Date.now() + 86400e3).toISOString(), GECMIS = "2026-01-01";
+  const ANAHTAR_DOLU = JSON.stringify({ error: { code: 402, message: "Key limit exceeded", metadata: { limit_source: "openrouter_key_limit" } } });
+  const HARCAMA = JSON.stringify({ error: { code: 402, message: "In-flight budget", metadata: { limit_source: "openrouter_in_flight_budget" } } });
+  await ayar({ ip_gunluk_sn: "14400", ucretsiz_sn: "600", inceleme_bitis: GECMIS });
+  const gir = async (ek = {}, cihaz = rastgeleCihaz(), ms = 15000) => {
+    const t0 = Date.now();
+    const d = ders({ cihaz, enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "ios", dil: "tr", ...ek });
+    await d.acildi;
+    const x = await d.bekleOlay((x) => x.type === "hoca.hazir" || x.type === "hoca.durdu", ms, "giriş").catch(() => ({ type: "yok" }));
+    const sn = (Date.now() - t0) / 1000;
+    if (x.type === "hoca.hazir") d.gonder({ type: "bitir" });
+    await bekle(500);
+    d.ws.close();
+    return { ...x, sn, cihaz };
+  };
+
+  await model("/red?durum=429&kac=1");
+  const r1 = await gir();
+  not("model bir kez meşgul: sunucu yeniden dener, ders açılır", r1.type === "hoca.hazir" && r1.sn >= 2 && r1.sn < 6, `${r1.type}, ${r1.sn.toFixed(1)} sn`);
+  await model("/red?durum=402&kac=1&govde=" + encodeURIComponent(HARCAMA));
+  const r2 = await gir();
+  not("henüz düşmemiş harcama (402) geçicidir", r2.type === "hoca.hazir", `${r2.type}, ${r2.sn.toFixed(1)} sn`);
+  await model("/red?durum=402&kac=9&govde=" + encodeURIComponent(ANAHTAR_DOLU));
+  const r3 = await gir({ dil: "de" }), k3 = await durumAl(r3.cihaz);
+  not("anahtar bütçesi bitti: beklemeden, öğrencinin dilinde söylenir", r3.kod === "yogun" && /ausgelastet/.test(r3.neden) && r3.sn < 2, `${r3.kod}: ${r3.neden} ${r3.sn.toFixed(1)} sn`);
+  not("bağlanamayan derste süre işlemez", k3.kalan_sn === 600, `${k3.kalan_sn} sn`);
+  const r4 = await gir({ devam: "1", dondu: "0" });
+  not("bütçe bittiyse kopan ders de boşuna denemez", r4.kod === "yogun", r4.kod);
+  await model("/red?durum=503&kac=9");
+  const r5 = await gir({ devam: "1", dondu: "0" }), r6 = await gir({ dil: "ja" }), k6 = await durumAl(r6.cihaz);
+  not("geçici arıza: kopan derste telefon denemeyi sürdürür", r5.kod === "yukari_503", r5.kod);
+  not("geçici arıza geçmezse yeni derste çok yoğun denir, süre işlemez", r6.kod === "yogun" && /混み合/.test(r6.neden) && r6.sn > 5 && r6.sn < 10 && k6.kalan_sn === 600, `${r6.kod}, ${r6.sn.toFixed(1)} sn, ${k6.kalan_sn} sn kaldı`);
+  {
+    const cihaz = rastgeleCihaz();
+    const d = ders({ cihaz, enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "ios", dil: "tr" });
+    await d.acildi;
+    await bekle(4000);
+    d.ws.close();
+    await bekle(3500);
+    const k = await durumAl(cihaz);
+    not("hoca bağlanmadan vazgeçilen derste süre işlemez", k.kalan_sn === 600, `${k.kalan_sn} sn kaldı`);
+  }
+  await model("/red?durum=429&kac=0");
+
+  // Telefon bağlanır bağlanmaz kapanırsa ders açık kalmaz.
+  {
+    const cihaz = rastgeleCihaz();
+    const d = ders({ cihaz, enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "ios", dil: "tr" });
+    await d.acildi;
+    d.ws.close();
+    await bekle(3500);
+    const k = await durumAl(cihaz), acik = (await modelGunluk()).split("\n").filter((s) => /^\S+ (upgrade|kapandi)/.test(s)).slice(-2).join(" | ");
+    not("hemen kapanan ders açık kalmaz", k.kalan_sn >= 598, `${k.kalan_sn} sn kaldı; ${acik.slice(0, 120)}`);
+  }
+
+  // Kalan bütçe: on dakikada bir ölçülür (scheduled); burada yönetim kanalından ölçtürülür.
+  const olc = async (kalan) => {
+    await model("/butce?kalan=" + kalan);
+    d1(`INSERT INTO kayit (zaman, tur, veri) VALUES (${Date.now()}, 'iste', '{"is":"anahtar_durumu"}')`);
+    await fetch(YEREL + "/__scheduled?cron=*+*+*+*+*");
+    await bekle(1500);
+  };
+  await olc(3.2);
+  const b1 = await gir(), b1d = await durumAl(b1.cihaz);
+  not("bütçe azaldı: ücretsiz deneme durur", b1.kod === "gunluk_tavan" && b1d.servis === false && b1d.servis_neden === "yogun", `${b1.kod}, servis ${b1d.servis}`);
+  await ayar({ inceleme_bitis: YARIN });
+  const b2 = await gir();
+  not("bütçe az ama mağaza incelemesi sürüyor: ders açılır", b2.type === "hoca.hazir", b2.kod || b2.type);
+  await ayar({ inceleme_bitis: GECMIS, satis_acik: "1", rc_ios: "appl_yerel_deneme" });
+  const odeyen = rastgeleCihaz();
+  fs.writeFileSync(RC, JSON.stringify({ ...JSON.parse(fs.readFileSync(RC, "utf8")), [odeyen]: { entitlements: {}, subscriptions: {}, non_subscriptions: { enstruman_ek_10: [{ id: "paket-" + odeyen, purchase_date: new Date().toISOString(), store: "app_store", is_sandbox: true }] } } }));
+  await durumAl(odeyen, true);
+  const b3 = await gir({}, odeyen), b4 = await gir();
+  not("bütçe az: ek dakikası olan derse girer, ücretsiz deneme girmez", b3.type === "hoca.hazir" && b4.kod === "gunluk_tavan", `${b3.kod || b3.type}, ${b4.kod || b4.type}`);
+  const po = await fetch(`${YEREL}/api/panel-ozet?_ip=178.105.28.169`).then((r) => r.json());
+  not("panel özetinde kalan bütçe", po.butce?.kalan_usd === 3.2 && po.butce?.limit_usd === 20 && Date.now() - po.butce?.olcum_ts < 60000, JSON.stringify(po.butce));
+  await olc(19.58);
+  const b5 = await gir();
+  not("sınır yükselince ücretsiz deneme yeniden açılır", b5.type === "hoca.hazir", b5.kod || b5.type);
+  await ayar({ satis_acik: "0", inceleme_bitis: GECMIS });
+}
+
 const kalan = sonuc.filter((s) => !s.ok).length;
 console.log(`\n${sonuc.length - kalan}/${sonuc.length} geçti`);
 process.exit(kalan ? 1 : 0);
