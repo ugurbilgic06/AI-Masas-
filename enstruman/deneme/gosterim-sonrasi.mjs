@@ -13,6 +13,9 @@
  *   TV=0.03     arkada hiç susmayan konuşma (televizyon), düzeyi rms olarak 0-1 (soru yaklaşık 0,13)
  *   MUZIK=0.03  arkada hiç susmayan gitar (başkası çalıyor ya da kayıt açık)
  *   CALGI=0.1   öğrenci her sorudan önce 5 sn çalar, hemen ardından sorar
+ *   Çare denemeleri: ARA=5 (çalma ile soru arasında saniye, varsayılan 0,3), DOLGU=4 (çalma bitince bir anda giden sessizlik, sn),
+ *   SUSTUR=1 (çalınan ve arkadaki ses yerine sessizlik; soru sürerken arkadaki ses kalır), DURT=1 (2,5 sn yanıt gelmezse uygulama
+ *   hocaya öğrencinin konuştuğunu yazar)
  *   KAPI=1      sunucunun mikrofon kapısı burada çalışır (sunucu/worker.js mikrofonKapisi; yayından önce denemek için)
  *   RAPOR  "dinle"ye verilen rapor (varsayılan: öğrenci çalmadı; yerel sahte model buna hep "dinle" der, orada olumlu yazılır)
  *   YANSIT=1 GitHub'da sonucu iş bildirimi olarak yazar (günlük indirmeden okunur)
@@ -27,6 +30,10 @@ const UGULTU = process.env.UGULTU === "1";
 const TV = Number(process.env.TV) || 0;
 const MUZIK = Number(process.env.MUZIK) || 0;
 const CALGI = Number(process.env.CALGI) || 0;
+const ARA = Number(process.env.ARA) || 0.3;
+const DOLGU = Number(process.env.DOLGU) || 0;
+const SUSTUR = process.env.SUSTUR === "1";
+const DURT = process.env.DURT === "1";
 const KAPI = process.env.KAPI === "1";
 const RAPOR = process.env.RAPOR || "Öğrenci çalışı başlatmadı ya da durdurdu; telefon değerlendirmedi.";
 const AD = process.env.AD || (ERKEN ? "erken" : "uygulama");
@@ -53,6 +60,10 @@ function mikrofon(soz, calan) {
   for (let i = 0; i < PARCA / 2; i++) {
     let v = soz && i * 2 + 1 < soz.length ? soz.readInt16LE(i * 2) / 32768 : 0;
     if (UGULTU) v += (Math.random() - 0.5) * 0.0034;
+    if (SUSTUR && !soz) {
+      b.writeInt16LE(Math.round(v * 32767), i * 2);
+      continue;
+    }
     if (TV) v += TV_SES[(parcaNo * 1600 + i) % TV_SES.length] * TV;
     if (MUZIK) v += GITAR[(parcaNo * 1600 + i) % GITAR.length] * MUZIK;
     if (calan) v += GITAR[(parcaNo * 1600 + i) % GITAR.length] * CALGI;
@@ -219,11 +230,17 @@ if (hazir) {
       calis.kalan = calis.kesildi ? 0 : calis.kalan - 1;
       if (!calis.kalan) {
         calis.bitti = Date.now();
+        for (let i = 0; i < DOLGU * 10 && !kapali; i++) gonder({ type: "ses", d: Buffer.alloc(PARCA).toString("base64") });
         izle(calis.kesildi ? "öğrenci sustu (hoca söze girdi)" : "öğrenci çalmayı bitirdi");
       }
     } else if (!kapali) sesGonder(mikrofon());
 
     const bos = !yanitVar && !gosterim && !dinleme && !caliyor();
+    if (DURT && bekleyen && !bekleyen.yanit && !bekleyen.durt && t0 - bekleyen.bitti > 2500) {
+      bekleyen.durt = true;
+      gonder({ type: "rapor", metin: "Öğrenci az önce hocaya konuştu ama yanıt almadı. Son söylediğini şimdi yanıtla; duymadıysan tekrar etmesini iste." });
+      izle("dürtüldü");
+    }
     if (bekleyen && ((bekleyen.yanit && bos && t0 - Math.max(yanitBitti, motorBitis) > 1000) || (!bekleyen.yanit && t0 - bekleyen.bitti > YANIT_BEKLE))) {
       if (!bekleyen.yanit) izle("YANIT GELMEDİ");
       bekleyen = null;
@@ -241,7 +258,7 @@ if (hazir) {
           calislar.push(calis);
           izle("öğrenci çalıyor");
         }
-      } else if (CALGI ? t0 - Math.max(calis.bitti, motorBitis) > 300 : sakin) {
+      } else if (CALGI ? t0 - Math.max(calis.bitti, motorBitis) > ARA * 1000 : sakin) {
         sira++;
         calis = null;
         konusan = { ...s, i: 0, duydu: false, yanit: null, ms: null, soz: "", gosterimdenSonra: oncekiGosterim, sonucSozsuz: !sonucSonrasi, erkenSonuc: oncekiGosterim && !!gosterimler.at(-1)?.sonucYanitSurerken, basladi: sn() };
@@ -257,7 +274,7 @@ if (hazir) {
 }
 try { ws.close(); } catch {}
 
-const satir = (s) => `${s.basladi.padStart(6)} sn  ${s.gosterimdenSonra ? "gösterimden sonra" : "                 "} ${s.duydu ? "duydu " : "DUYMADI"} ${s.yanit ? `${(s.ms / 1000).toFixed(1)} sn (${s.yanit})` : "YANITSIZ"}  ${s.metin} → ${s.soz || "-"}`;
+const satir = (s) => `${s.basladi.padStart(6)} sn  ${s.gosterimdenSonra ? "gösterimden sonra" : "                 "} ${s.duydu ? "duydu " : "DUYMADI"} ${s.yanit ? `${(s.ms / 1000).toFixed(1)} sn (${s.yanit}${s.durt ? ", dürtülünce" : ""})` : "YANITSIZ"}  ${s.metin} → ${s.soz || "-"}`;
 const gs = sorular.filter((s) => s.gosterimdenSonra), ot = sorular.filter((s) => !s.gosterimdenSonra);
 const yok = (l) => l.filter((s) => !s.yanit).length;
 const sonuc = [
