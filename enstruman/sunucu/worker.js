@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.9";
+const SURUM = "0.3.10";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -40,7 +40,7 @@ const VARSAYILAN = {
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
   kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa ders kapanır, süresi işlemez; 0 kapalı
   ses_tut_ms: 4000, // arka plan sesliyken hocadan söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
-  ses_kat: 2.5, // öğrencinin sözü, arka planın ortanca düzeyinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
+  ses_tepe_kat: 1.5, // öğrencinin sözü, arka planın son 20 saniyedeki en yüksek yerinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
   ses: "", // boşsa modelin varsayılan sesi
   usd_tl: 51.3,
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
@@ -171,9 +171,10 @@ function temizMetin(x, n) {
 
 // ---------- hocanın sözü: sahne notu ve yazıyla yazılmış araç çağrısı ----------
 // Gemini bazen aracı işlev çağrısı yerine yazıyla "çağırıyor" (ör. "*(Sessizce aracı çağırır)*", <invoke_call> ornek_cal ...,
-// ya da yalnız parametresi: {vurus:D}, {metin:Düm vuruşu}).
+// ya da yalnız parametresi: {vurus:D}, (vurus="D"), {metin:Düm vuruşu}).
 // Bunlar öğrencinin ekranına ve konuşma geçmişine (yenilemede modelin kendini taklit etmesine) gitmesin.
 const ARAC_ADI = /\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste|metronom|hatirla)\b/;
+const ARAC_ALANI = /^\W*(vurus|tekrar|metin)\W{0,3}[:=]/i;
 const SAHNE = /çağır|araç|arac[ıi]|\btool|function|invoke|sessizce|silently|\bcalls?\b|\bcalling\b/i;
 /** Hocanın konuşma metnini ekran ve geçmiş için temizler. Akışta (son=false) kapanmamış yapı tutulur; yanıt bitince atılır. */
 function konusmaTemizle(t, son = false) {
@@ -182,14 +183,14 @@ function konusmaTemizle(t, son = false) {
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/\{[^{}]{0,400}\}/g, " ")
     .replace(/\{[^{}]{0,400}\}/g, " ") // iç içe JSON: içteki silinince dıştaki de kapanır
-    .replace(/\*?\(([^()\n]{0,160})\)\*?/g, (m, ic) => (SAHNE.test(ic) || ARAC_ADI.test(ic) ? " " : m))
+    .replace(/\*?\(([^()\n]{0,160})\)\*?/g, (m, ic) => (SAHNE.test(ic) || ARAC_ADI.test(ic) || ARAC_ALANI.test(ic) ? " " : m))
     .replace(/<\/?[A-Za-z_][^<>\n]{0,200}>/g, " ")
     .replace(/\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste)\b/g, " ");
   const acik = x.search(/<[A-Za-z_/][^<>]*$|<$|`+[^`]*$|\{[^{}]*$|\*?\([^()\n]*$|\*$/);
   if (acik >= 0) {
     const kuyruk = x.slice(acik);
     // Yanıt bitti: kapanmamış parantez sahne notu değilse metne döner; etiket, kod, JSON ve tek yıldız atılır.
-    x = x.slice(0, acik) + (son && /^\*?\(/.test(kuyruk) && !SAHNE.test(kuyruk) && !ARAC_ADI.test(kuyruk) ? kuyruk.replace(/^\*/, "") : "");
+    x = x.slice(0, acik) + (son && /^\*?\(/.test(kuyruk) && !SAHNE.test(kuyruk) && !ARAC_ADI.test(kuyruk) && !ARAC_ALANI.test(kuyruk) ? kuyruk.replace(/^\*/, "") : "");
   }
   return x.replace(/[ \t]{2,}/g, " ").replace(/ +\n/g, "\n").replace(/\n{3,}/g, "\n\n");
 }
@@ -197,13 +198,14 @@ function konusmaTemizle(t, son = false) {
 function yaziliAraclar(t) {
   t = String(t || "");
   // Yalnız parametre yazılmış: araç alan adından belli. Vuruş gösterilecekse adı rehberde zaten yazar, metin gerekmez.
-  const alan = (ad) => [...t.matchAll(new RegExp(`\\{\\s*"?${ad}"?\\s*:\\s*"?([^{}",]{1,80})"?[^{}]*\\}`, "gi"))];
-  const vuruslar = alan("vurus").map((m) => ({ harf: m[1].trim().toUpperCase().slice(0, 1), tekrar: (m[0].match(/"?tekrar"?\s*:\s*(\d)/i) || [])[1] })).filter((v) => /^[DTKSH]$/.test(v.harf));
+  const govde = (ad, disi) => `\\s*"?${ad}"?\\s*[:=]\\s*"?([^${disi}",]{1,80})"?[^${disi}]*`;
+  const alan = (ad) => [...t.matchAll(new RegExp(`\\{${govde(ad, "{}")}\\}|\\(${govde(ad, "()")}\\)`, "gi"))].map((m) => [m[0], (m[1] || m[2]).trim()]);
+  const vuruslar = alan("vurus").map((m) => ({ harf: m[1].toUpperCase().slice(0, 1), tekrar: (m[0].match(/"?tekrar"?\s*[:=]\s*(\d)/i) || [])[1] })).filter((v) => /^[DTKSH]$/.test(v.harf));
   if (vuruslar.length) return vuruslar.slice(0, 3).map((v) => ({ ad: "vurus_goster", arg: { vurus: v.harf, ...(v.tekrar ? { tekrar: +v.tekrar } : {}) } }));
   const calma = yaziliCalma(t);
   if (calma) return [calma];
   const metin = alan("metin")[0];
-  return metin ? [{ ad: "ekrana_yaz", arg: { metin: metin[1].trim() } }] : [];
+  return metin ? [{ ad: "ekrana_yaz", arg: { metin: metin[1] } }] : [];
 }
 /** Yazıyla "çağrılmış" çalma aracı (örnek, birlikte, dinle) ya da null. */
 function yaziliCalma(t) {
@@ -1714,7 +1716,7 @@ export class Oturum extends DurableObject {
         yukari.send(typeof x === "string" ? x : JSON.stringify(x));
       } catch {}
     };
-    const kapi = mikrofonKapisi(+ayar.ses_tut_ms || 0, +ayar.ses_kat || 0);
+    const kapi = mikrofonKapisi(+ayar.ses_tut_ms || 0, +ayar.ses_tepe_kat || 0);
     // Uygulama olayları hocaya öğrenci mesajı olarak değil, "[Uygulama]" etiketli metin olarak gider; ardından yanıt istenir.
     // (response.create'e talimat yazılmaz: hocanın oturum talimatı her yanıtta geçerli kalsın.)
     const uygulamaMesaji = (metin, yanit = true) => {
@@ -2254,9 +2256,11 @@ export class Oturum extends DurableObject {
 }
 
 // ---------- mikrofon kapısı: arkada hiç susmayan konuşma (televizyon) varken hoca susmasın ----------
-// Gemini Live, arkada konuşma sürdükçe öğrencinin sözünün bittiğini anlamıyor: selam vermiyor, soruya yanıt vermiyor (OpenRouter'da
-// eşik ayarı yok). Arka plan sesliyken hocadan söz beklenirken mikrofon tutulur, öğrencinin sözü bitince modele sessizlik gider.
-// Sessiz odada hiçbir parça değişmez. Kaynak: sofrato/sunucu/worker.js (dal claude/project-thread-mihzwy); deneme: deneme/kapi.mjs.
+// Gemini Live, arkada konuşma sürdükçe (0,005 rms'lik kısık televizyonda bile) öğrencinin sözünün bittiğini anlamıyor: selam vermiyor,
+// soruya yanıt vermiyor (OpenRouter'da eşik ayarı yok). Arka planda konuşma gibi inip çıkan ses varken hocadan söz beklenirken
+// mikrofon tutulur, öğrencinin sözü bitince modele sessizlik gider. Sessiz odada hiçbir parça değişmez.
+// Kaynak: sofrato/sunucu/worker.js, arka planın ölçütü atolyem/sunucu/worker.js. Buraya özgü olan: çalgı sesi söz sayılmaz (yoksa
+// hoca, öğrenci çalmayı bırakır bırakmaz söze girip sorusunu kesiyordu). Deneme: deneme/kapi.mjs, deneme/kapi-olcum.mjs.
 const SESSIZ_PARCA = btoa("\0".repeat(3200)); // 100 ms, 16 kHz
 /** 16 bit PCM parçasının düzeyi (rms, 0-1); dört örnekten biri yeter. */
 function pcmDuzeyi(b64) {
@@ -2269,15 +2273,27 @@ function pcmDuzeyi(b64) {
   return n ? Math.sqrt(t / n) / 32768 : 0;
 }
 const ortanca = (dizi) => [...dizi].sort((a, b) => a - b)[dizi.length >> 1];
-/** tutMs: hocadan söz beklerken en uzun bekletme (0 kapalı). kat: öğrencinin sözü arka planın ortancasının en az kaç katı (0 kapalı). */
+/** Düzeyleri verilen ses (100 ms'lik parçalar; arka: arka planın düzeyi) çalgıya benziyor mu? Söz hecelerle inip çıkar; vurmalı
+ *  çalgıda vuruşların arası boştur, telli ve nefesli çalgı düz sürer. Sözse boş metin. */
+function calgiTuru(d, arka) {
+  const l = d.map((v) => Math.sqrt(Math.max(0, v * v - arka * arka))), s = [...l].sort((a, b) => a - b);
+  const ust = s[Math.floor(s.length * 0.9)];
+  if (s[s.length >> 1] < ust * 0.27) return "vurmalı";
+  const oynama = l.reduce((t, v, i) => t + (i ? Math.abs(v - l[i - 1]) : 0), 0) / (l.length - 1);
+  return s[Math.floor(s.length * 0.1)] > ust * 0.42 && oynama < ust * 0.22 ? "düz" : "";
+}
+/** Biten ses çalgı mıydı? Emin olunmayan her ses (2,5 saniyeden kısası da) söz sayılır; çalışın ardından gelen soru çalgı
+ *  sayılmasın diye son 1,5 saniyeye ayrıca bakılır. */
+const calgiMi = (d, arka) => d.length >= 25 && !!calgiTuru(d.slice(-25), arka) && !!calgiTuru(d.slice(-15), arka);
+/** tutMs: hocadan söz beklerken en uzun bekletme (0 kapalı). kat: öğrencinin sözü, arka planın son 20 saniyedeki en yüksek yerinin
+ *  en az kaç katı (0 kapalı). */
 function mikrofonKapisi(tutMs, kat) {
-  const zemin = []; // arka planın düzeyleri: son 10 sn, öğrencinin belirgin sözü (ya da kısa çalışı) sayılmaz
-  let orta = 0, tepe = Infinity, esik = Infinity; // ortancaları, son 5 saniyenin tepesi, sözün eşiği
-  let sesli = true; // arka plan sesli mi; ilk saniyede bilinmez, sesli sayılır
-  let dalgali = true; // düzeyi konuşma gibi inip çıkıyor mu (vantilatör düzdür); ilk 3 saniyede bilinmez
+  const zemin = []; // arka planın düzeyleri: son 20 sn, öğrencinin sözü ve çaldığı sayılmaz
+  let orta = 0, ust = 0, tepe = Infinity, esik = Infinity; // ortancaları, onda dokuzunun altında kaldığı düzey, en yükseği, sözün eşiği
+  let sesli = true; // arka planda konuşma gibi inip çıkan ses var mı; ilk 0,8 saniyede bilinmez, var sayılır
   let son = []; // son 0,8 saniyenin düzeyleri
   let aday = []; // eşiği aşan ama henüz söz sayılmayan parçalar: [an, düzey]
-  let soz = null, sonSoz = 0; // öğrencinin süren (sessizlik giderken biten) sözü
+  let soz = null; // öğrencinin süren (sessizlik giderken biten) sözü
   let bekleT = 0; // hocadan söz isteniyor
   let susT = 0; // öğrencinin sözü bitti, modele sessizlik gidiyor
   let hocaSon = 0; // hocanın iletilen sesi telefonda bu ana dek çalar
@@ -2285,16 +2301,26 @@ function mikrofonKapisi(tutMs, kat) {
   let birikim = []; // iletilmeyen son parçalar
   const arkaPlan = (d) => {
     zemin.push(...d);
-    zemin.splice(0, zemin.length - 100);
-    if (zemin.length < 10) return;
+    // Beş saniyedir belirgin alçalmışsa (uzun bir çalış bitti) eskisi unutulur.
+    const alcaldi = zemin.length > 50 && Math.max(...zemin.slice(-50)) < ust * 0.5;
+    zemin.splice(0, zemin.length - (alcaldi ? 50 : 200));
+    const n = zemin.length;
+    if (n < 6) return;
     const sirali = [...zemin].sort((a, b) => a - b);
-    orta = sirali[zemin.length >> 1];
-    tepe = Math.max(...zemin.slice(-50));
-    sesli = orta >= 0.008;
-    dalgali = zemin.length < 30 || sirali[Math.floor(zemin.length * 0.9)] > orta * 1.25;
-    esik = kat > 0 ? Math.max(0.02, orta * kat) : Infinity;
+    orta = sirali[n >> 1];
+    ust = sirali[Math.floor(n * 0.9)];
+    tepe = sirali[n - 1];
+    // Düz uğultu (vantilatör) hocayı susturmaz; onun düzeyi inip çıkmaz. Az dinlenmişse küçük oynama da konuşma sayılır.
+    sesli = ust >= 0.002 && (n < 8 || ust > orta * (n < 30 ? 1.1 : orta < 0.008 ? 1.25 : 1.15));
+    esik = kat > 0 ? Math.max(0.015, ust * 1.2) : Infinity;
   };
-  const sozSiniri = () => Math.max(soz.esik, soz.tepe * 0.45);
+  const sozBasla = (t) => {
+    const d = aday.map((a) => a[1]);
+    soz = { bas: aday[0][0], son: t, esik, orta, ust, arka: tepe, tepe: Math.max(...d), tanimsiz: zemin.length < 30, d, uz: d.length };
+    aday = [];
+  };
+  // Televizyon yüksekse söz erken bitmiş sayılır; arka plan kısıksa cümlenin alçalan sonu da sözdendir.
+  const sozSiniri = () => soz.sinir || Math.max(soz.esik, Math.min(soz.tepe * 0.45, soz.arka * 1.5));
   /** Öğrencinin sözünü izler; az önce bittiyse true. Televizyonun yükselen sesi söz sayılmasın diye söz, arka plandan
    *  belirgin bir sıçrayışla başlar ve bitince düzey eski yerine döner (ya da söz zaten çok daha yüksektir). */
   const sozBitti = (d, t) => {
@@ -2302,19 +2328,37 @@ function mikrofonKapisi(tutMs, kat) {
     if (!soz) {
       if (d > esik) aday.push([t, d]);
       else arkaPlan([d]);
-      while (aday.length && t - aday[0][0] >= 1200) arkaPlan([aday.shift()[1]]); // söze dönüşmedi: arka planın tepesi
-      const enYuksek = Math.max(0, ...aday.map((a) => a[1]));
-      if (d <= esik || aday.length < 3 || enYuksek < tepe * 1.6) return false;
-      soz = { bas: aday[0][0], son: t, esik, orta, arka: tepe, tepe: enYuksek, d: aday.map((a) => a[1]) };
-      aday = [];
-      sonSoz = t;
+      // Söze dönüşmedi: arka planın tepesi. Tek tek vuruşlar arka planı yüksek göstermesin diye payı sınırlıdır.
+      while (aday.length && t - aday[0][0] >= 1200) arkaPlan([Math.min(aday.shift()[1], esik * 1.5)]);
+      if (d > esik && aday.length >= 3 && Math.max(...aday.map((a) => a[1])) >= tepe * kat) sozBasla(t);
       return false;
     }
     soz.d.push(d);
     soz.tepe = Math.max(soz.tepe, d);
-    if (d > sozSiniri()) soz.son = sonSoz = t;
-    if (t - soz.son >= 800 && (soz.tepe >= soz.arka * 2.2 || ortanca(son) <= Math.max(0.008, soz.orta * 1.6))) return true;
-    if (t - soz.son >= 800 || t - soz.bas > 20000) {
+    if (d > sozSiniri()) {
+      soz.son = t;
+      soz.uz = soz.d.length;
+    }
+    // Arka plan daha tanınmadan başlayan söz: 1,2 saniyedir kendi en yüksek yerlerinin yarısını bulmuyorsa bitmiştir.
+    const yarisi = soz.tanimsiz && soz.d.length > 12 ? [...soz.d].sort((a, b) => b - a).slice(0, 3).reduce((a, b) => a + b, 0) / 6 : 0;
+    const erken = Math.max(...soz.d.slice(-12)) < yarisi;
+    // Tek vuruştan ya da vurmalı çalgıdan sonra daha uzun beklenir: sıradaki vuruş aynı çalıştandır.
+    const vurus = t - soz.son >= 800 && (soz.uz <= 3 || calgiTuru(soz.d.slice(Math.max(0, soz.uz - 25), soz.uz), soz.orta) === "vurmalı");
+    const sustu = t - soz.son >= (vurus ? 1700 : 800);
+    if (erken || (sustu && (soz.tepe >= soz.arka * 2.2 || ortanca(son) <= Math.max(0.008, soz.ust * 1.2)))) {
+      if (calgiMi(soz.d.slice(0, erken ? -12 : soz.uz), soz.orta)) {
+        soz = null;
+        return false;
+      }
+      if (erken) soz.sinir = yarisi;
+      return true;
+    }
+    if (!sustu && t - soz.bas > 20000 && calgiMi(soz.d.slice(0, soz.uz), soz.orta)) {
+      // Uzun çalış arka plan sayılmaz: izlenmeyi sürdürür.
+      soz.bas = t;
+      soz.uz -= soz.d.length - 50;
+      soz.d = soz.d.slice(-50);
+    } else if (sustu || t - soz.bas > 20000) {
       arkaPlan(soz.d);
       soz = null;
     }
@@ -2353,17 +2397,18 @@ function mikrofonKapisi(tutMs, kat) {
     parca(ses, t) {
       const d = pcmDuzeyi(ses);
       if (susT) {
-        const y = d > sozSiniri();
+        // Yeni söz, biten sesin (belki bir vuruşun) yüksekliğine göre değil arka plana göre tanınır.
+        const y = d > Math.min(sozSiniri(), Math.max(esik, tepe * kat));
+        aday = aday.filter((a) => t - a[0] < 1200);
         if (y) aday.push([t, d]);
         else arkaPlan([d]);
-        if (y && aday.length > 1 && t - aday.at(-2)[0] < 1200) {
-          // Kısa bir ara vermiş, sürdürüyor: aynı söz. Yutulan başı da iletilir.
+        if (y && aday.length > 1) {
+          // Kısa bir ara vermiş, sürdürüyor: yutulan başı da iletilir.
           susT = 0;
-          soz.son = sonSoz = t;
-          aday = [];
+          sozBasla(t);
         } else if (t - susT > 5000) yeniden(); // yanıt gelmedi
         else {
-          birikim = [...birikim, ses].slice(-3);
+          birikim = [...birikim, ses].slice(-8);
           return [SESSIZ_PARCA];
         }
       } else if (sozBitti(d, t)) {
@@ -2379,7 +2424,7 @@ function mikrofonKapisi(tutMs, kat) {
       } else if (sesli && bekleT && t - bekleT < tutMs) {
         birikim.push(ses);
         return [];
-      } else if (sesli && dalgali && tutMs > 0 && !soz && t < hocaSon + (suruyor ? 2500 : 0)) {
+      } else if (sesli && tutMs > 0 && !soz && t < hocaSon + (suruyor ? 2500 : 0)) {
         birikim = [...birikim, ses].slice(-12);
         return [];
       }
@@ -2852,7 +2897,7 @@ async function yonetim(req, env, url, ctx) {
 <h2>Bugün</h2><p>${Math.round(((bugun && bugun.sn) || 0) / 60)} dk canlı ders, ${(bugun && bugun.oturum) || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("kopuk_sn", "Bağlantısı kopan telefonun dersini kapat (sn, 0 kapalı)")}${alan("ses_tut_ms", "Arkada televizyon varken hocadan söz beklenince mikrofonu tut (ms, 0 kapalı)")}${alan("ses_kat", "Televizyonlu odada öğrencinin sözü, arka planın kaç katı (0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_android", "Abonelik ekranı Android'de de (Play ürünleri etkinleşince 1)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}${alan("yayin_ios", "Tanıtım sayfasında App Store düğmesi (0 yakında, 1 yayında)")}${alan("yayin_android", "Tanıtım sayfasında Google Play düğmesi (0 yakında, 1 yayında)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("kopuk_sn", "Bağlantısı kopan telefonun dersini kapat (sn, 0 kapalı)")}${alan("ses_tut_ms", "Arkada televizyon varken hocadan söz beklenince mikrofonu tut (ms, 0 kapalı)")}${alan("ses_tepe_kat", "Televizyonlu odada öğrencinin sözü, arka planın en yüksek yerinin kaç katı (0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_android", "Abonelik ekranı Android'de de (Play ürünleri etkinleşince 1)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}${alan("yayin_ios", "Tanıtım sayfasında App Store düğmesi (0 yakında, 1 yayında)")}${alan("yayin_android", "Tanıtım sayfasında Google Play düğmesi (0 yakında, 1 yayında)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Ders/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Enstrüman</th><th>Ders</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur/rapor</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

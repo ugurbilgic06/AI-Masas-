@@ -264,7 +264,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   d.ws.close();
 }
 
-// 8b) Darbukada aracın yalnız parametresi söze karışınca ("{vurus:D}"): ekrana yazılmaz, vuruşlar sırayla resimle gösterilir.
+// 8b) Darbukada aracın yalnız parametresi söze karışınca ("{vurus:D}", '(vurus="T")'): ekrana yazılmaz, vuruşlar sırayla resimle gösterilir.
 {
   const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");
   const d = ders({ cihaz: rastgeleCihaz(), enstruman: "darbuka", ders: "tanis-darbuka", adim: "0", platform: "android", dil: "tr", gosterim: "1", rehber: "1" });
@@ -291,7 +291,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
     const v2 = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "vurus" && x.vurus === "T", 6000, "ayraçla yazılan tek").catch(() => null);
     not("ayraç: ikinci vuruş da sırayla gösterilir", !!v2, v2 ? v2.cagri : "gelmedi");
     const alt = d.gelen.filter((x) => x.type === "hoca.altyazi").map((x) => x.d).join("");
-    not("ayraç: ekrana parametre gitmez", /Güzel gidiyor\./.test(alt) && /tek vuruşuna bak/.test(alt) && !/[{}]|vurus|metin|Dwm/.test(alt), JSON.stringify(alt).slice(0, 140));
+    not("ayraç: ekrana parametre gitmez", /Güzel gidiyor\./.test(alt) && /tek vuruşuna bak/.test(alt) && !/[{}()*]|vurus|metin|Dwm/.test(alt), JSON.stringify(alt).slice(0, 140));
     const g = (await gunluk()).length;
     d.gonder({ type: "arac_bitti", ad: "vurus", cagri: v2 && v2.cagri, sure: 2, ozet: "tek gösterildi" });
     await bekle(1200);

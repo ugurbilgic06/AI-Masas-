@@ -1,4 +1,4 @@
-// Arkada televizyon varken canlı hoca, yerel düzende: sunucunun mikrofon kapısı (0.3.9). Sahte model Gemini gibi dinler (/dinle?acik=1):
+// Arkada televizyon varken canlı hoca, yerel düzende: sunucunun mikrofon kapısı. Sahte model Gemini gibi dinler (/dinle?acik=1):
 // birini konuşurken duydukça söze başlamaz, konuşma susunca yanıtlar. Kapı kapalıyken aynı dersin bozulduğu da denenir; yoksa
 // deneme bir şey kanıtlamaz. Önce: deneme/baslat.sh. Çalıştırma: node enstruman/deneme/arka-ses.mjs (~1 dakika)
 import { execFile } from "node:child_process";
@@ -30,12 +30,12 @@ try {
     bak(`${ad}: hoca selam verir`, r.selam < 4, `${r.selam}. saniye`);
     bak(`${ad}: sorular yanıtlanır`, r.soru === 2 && r.yanitsiz === 0, `${r.soru} soru, ${r.yanitsiz} yanıtsız`);
   }
-  await ayar({ ses_tut_ms: "0", ses_kat: "0" });
+  await ayar({ ses_tut_ms: "0", ses_tepe_kat: "0" });
   const kapali = await ders({ TV: "0.05" });
   bak("kapı kapalıyken hoca susuyor (deneme kusuru görüyor)", !(kapali.selam < 4) && kapali.yanitsiz > 0, `selam ${kapali.selam}, ${kapali.yanitsiz} yanıtsız`);
   if (kaldi) for (const r of [sessiz, tv, calan, kapali]) console.log("\n----\n" + r.cikti.slice(-2500));
 } finally {
-  await ayar({ ses_tut_ms: "4000", ses_kat: "2.5" });
+  await ayar({ ses_tut_ms: "4000", ses_tepe_kat: "1.5" });
   await fetch(`${MODEL}/dinle?acik=0`);
 }
 console.log(`\n${gecti} geçti, ${kaldi} kaldı`);

@@ -21,7 +21,7 @@
  *   hocaya öğrencinin konuştuğunu yazar)
  *   SUS=0.7     soru, hoca sustuktan bu kadar saniye sonra başlar (boşsa sırayla 4 ve 2 sn)
  *   KAPI=1      sunucunun mikrofon kapısı burada çalışır (sunucu/worker.js mikrofonKapisi; yayından önce denemek için).
- *               1'den başka sayı ses_kat ayarıdır
+ *               1'den başka sayı ses_tepe_kat ayarıdır
  *   RAPOR  "dinle"ye verilen rapor (varsayılan: öğrenci çalmadı; yerel sahte model buna hep "dinle" der, orada olumlu yazılır)
  *   YANSIT=1 GitHub'da sonucu iş bildirimi olarak yazar (günlük indirmeden okunur)
  * Çıkış kodu her durumda 0: karar "SONUÇ:" satırındadır, GitHub hata postası gitmez.
