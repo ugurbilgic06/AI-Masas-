@@ -108,6 +108,8 @@ try {
   await page.locator(".canli .ana-dugme:not([disabled])").first().click({ timeout: 20000 });
   const canli = () => page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli", null, { timeout: 45000 });
   await canli();
+  // Şef ilk sözünü söylesin: karşılaması bile başlamadan kopan bağlantı yeni pişirme sayılır, yoğunluk kullanıcıya söylenir.
+  await page.waitForFunction(() => window.__sofrato.ders.etkin?.konustu, null, { timeout: 20000 });
   await red(503, 4);
   await page.evaluate(() => window.__kanal.close());
   await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "baglaniyor", null, { timeout: 5000 });
@@ -116,7 +118,7 @@ try {
   sonuc("uygulama: pişirirken model bir süre meşgulse şef kendiliğinden döner", true, `${Math.round((Date.now() - t0) / 1000)} sn`);
 } catch (e) {
   sonuc("uygulama akışı", false, e.message.split("\n")[0]);
-  await page.screenshot({ path: "/tmp/sofrato-deneme/yogun-hata.png" });
+  await page.screenshot({ path: `${D}/yogun-hata.png` });
 }
 await red(503, 0);
 await t.close();
