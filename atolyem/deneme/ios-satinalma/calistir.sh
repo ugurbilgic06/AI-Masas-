@@ -59,6 +59,10 @@ for r in json.load(sys.stdin)["runtimes"]:
   U=$(xcrun simctl create "atolyem-$S" "$T" "$R")
   xcrun simctl boot "$U"; sureli 240 xcrun simctl bootstatus "$U" > /dev/null 2>&1 || true
   SATIRLAR="/tmp/satinalma-$U.txt" # test buraya yazar (SatinAlma.swift, yaz)
+  # iOS 27'nin yeni açılmış benzeticisinde ilk koşan deneme sahte mağazaya bağlanmıyor: hangi deneme olursa olsun, uygulamanın
+  # kodu olmayan Dogrudan'da bile "Sign in to Apple Account" çıkıyor ve alım düşmüyor; ikinci koşu bağlanıyor (Mac 2, iOS 27.2,
+  # 22 Ara 2026). İlk koşu ısınmadır, sonucu yazılmaz.
+  if [ "${S%%.*}" -ge 27 ]; then dene "$U" Dogrudan "$D/$S-isinma.log"; fi
   for SINIF in Alim Dogrudan Pencere; do
     KAYIT="$D/$S-$SINIF.log"
     rm -f "$SATIRLAR"
