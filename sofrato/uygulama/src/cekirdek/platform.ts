@@ -5,6 +5,8 @@ import { eklenti } from "./ortam";
 
 import { t } from "../dil/dil";
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
+/** Uygulamanın Android eklentisi (CubukZeminiPlugin.java); iPhone'da ve tarayıcıda yoktur. */
+type CubukZemini = { boya(o: { ust: string; alt: string }): Promise<void> };
 type Uygulama = { addListener(ad: string, f: () => void): Promise<unknown> | unknown; minimizeApp(): Promise<void> };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
@@ -37,16 +39,21 @@ export async function panoOku(): Promise<string> {
 }
 
 let sonCubuk = "";
-/** Üst çubuk: canlı derste kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı. */
-export function durumCubugu(koyu: boolean, zemin = "#FBF7F0") {
+/**
+ * Üst çubuk: canlı derste kamerayla aynı (siyah), diğer ekranlarda sayfa zemini; koyu zeminde açık yazı.
+ * alt: gezinme çubuğunun arkası (Android), her ekranda sayfa zemini.
+ */
+export function durumCubugu(koyu: boolean, zemin = "#FBF7F0", alt = zemin) {
   const renk = zemin;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
   const sb = eklenti<DurumCubugu>("StatusBar");
-  const anahtar = renk + (koyu ? "k" : "a");
+  const anahtar = renk + alt + (koyu ? "k" : "a");
   if (!sb || sonCubuk === anahtar) return;
   sonCubuk = anahtar;
   sessiz(sb.setStyle({ style: koyu ? "DARK" : "LIGHT" }));
   sessiz(sb.setBackgroundColor({ color: renk }));
+  // Android 15'ten beri yukarıdaki arka plan çağrısı etkisiz; çubukların arkasını uygulamanın kendi eklentisi boyar.
+  sessiz(eklenti<CubukZemini>("CubukZemini")?.boya({ ust: renk, alt }));
 }
 
 /** Kısa dokunsal geri bildirim: adım tamamlanınca, fotoğraf çekilince. */

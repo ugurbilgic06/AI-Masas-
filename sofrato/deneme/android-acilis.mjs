@@ -1,6 +1,7 @@
 // Mağaza paketinin Android'de açılış denemesi (GitHub Actions öykünücüsü: .github/workflows/sofrato-android-acilis.yml).
 // Play'e giden yapı küçültülür (R8); hata ayıklama APK'sı küçültülmediği için yalnız burada denenir. İki aşama:
-//   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, onay, şef seçimi, tarif, rastgele dokunuşlar.
+//   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, onay, şef seçimi, tarif, ikinci açılış, karanlık
+//      mod, durum çubuğundaki saatin okunması, rastgele dokunuşlar.
 //   B) denetim.apk: aynı kod, yalnız WebView denetimi açık. Eklentiler, dış bağlantı, fotoğraf çekme ve galeri, paylaşım,
 //      bildirim, kamera ve mikrofon izni, gerçek sunucuyla kısa canlı pişirme, geri tuşu, arka plana gidip dönme.
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/acilis engellenir. Fotoğraf okutulmaz (modele gitmez).
@@ -34,6 +35,29 @@ let kareNo = 0;
 function kare(ad) {
   const png = dene(() => execFileSync("adb", ["exec-out", "screencap", "-p"], { maxBuffer: 64e6, timeout: 60e3 }), null);
   if (png) writeFileSync(`${CIKTI}/${String(++kareNo).padStart(2, "0")}-${ad}.png`, png);
+}
+
+/** Durum çubuğundaki saatin zeminiyle karşıtlığı (WCAG oranı): ham ekran görüntüsünde saatin durduğu sol üst köşe okunur. */
+function saatKarsitligi() {
+  const ham = dene(() => execFileSync("adb", ["exec-out", "screencap"], { maxBuffer: 64e6, timeout: 60e3 }), null);
+  if (!ham || ham.length < 16) return 0;
+  const [g, y] = [ham.readUInt32LE(0), ham.readUInt32LE(4)];
+  const bas = ham.length - g * y * 4;
+  if (bas < 12 || bas > 64) return 0;
+  const kanal = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  let [enAz, enCok] = [1, 0];
+  for (let j = Math.round(y * 0.017); j < y * 0.041; j++)
+    for (let i = Math.round(g * 0.05); i < g * 0.17; i++) {
+      const n = bas + (j * g + i) * 4;
+      const p = 0.2126 * kanal(ham[n]) + 0.7152 * kanal(ham[n + 1]) + 0.0722 * kanal(ham[n + 2]);
+      enAz = Math.min(enAz, p);
+      enCok = Math.max(enCok, p);
+    }
+  return (enCok + 0.05) / (enAz + 0.05);
+}
+function saatOkunuyor(ad) {
+  const k = saatKarsitligi();
+  sonuc(`${ad}: durum çubuğundaki saat okunuyor`, k >= 3, `karşıtlık ${k.toFixed(1)}`);
 }
 
 // ---------- ekrandaki öğeler (erişilebilirlik ağacı): sistemin pencereleri ve WebView içi ----------
@@ -149,14 +173,33 @@ if (basla) {
   if (tamam) {
     dokunDugum(await agacta(/^Explore$/));
     await uyu(1500);
-    const kart = await agacta((k) => k.sinif === "android.widget.Button" && /\d+ min\b/.test(k.yazi) && k.y2 - k.y1 > 40);
-    sonuc("A: internetsiz Keşfet'te tarifler var", !!kart, kart?.yazi.slice(0, 80));
     kare("magaza-kesfet");
+    const kategori = await agacta((k) => k.sinif === "android.widget.Button" && /\b\d+ recipes\b/.test(k.yazi) && !/^Viral/.test(k.yazi));
+    sonuc("A: internetsiz Keşfet'te kategoriler var", !!kategori, kategori?.yazi.slice(0, 80));
+    if (kategori) dokunDugum(kategori);
+    await uyu(1500);
+    const kart = await agacta((k) => k.sinif === "android.widget.Button" && /\d+ min\b/.test(k.yazi) && k.y2 - k.y1 > 40);
+    sonuc("A: internetsiz kategoride tarifler var", !!kart, kart?.yazi.slice(0, 80));
+    kare("magaza-kategori");
     if (kart) {
       dokunDugum(kart);
       sonuc("A: tarif açıldı", !!(await agacta(/^(Cook with the chef|Start lesson)$/)));
       await uyu(800);
       kare("magaza-tarif");
+    }
+    // Onayını vermiş kullanıcının soğuk açılışı: açılış ekranı kapanırken sistem saatin rengini değiştirir.
+    dene(() => kabuk("am", "force-stop", PAKET));
+    await uyu(800);
+    ac();
+    sonuc("A: ikinci açılış doğrudan ana ekrana geldi", !!(await agacta(/^Explore$/, 40)));
+    await uyu(3000);
+    kare("magaza-ikinci-acilis");
+    saatOkunuyor("A, ikinci açılış");
+    for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
+      if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
+      await uyu(3500);
+      kare(`magaza-${mod === "yes" ? "karanlik" : "acik"}-mod`);
+      saatOkunuyor(`A, ${ad}`);
     }
   }
 }
@@ -303,7 +346,7 @@ try {
   // ---------- eklentiler: yayın yapısında adları ve yöntemleri duruyor mu ----------
   const eklentiler = await bekle(`(() => { const h = window.Capacitor?.PluginHeaders; return h ? Object.fromEntries(h.map((p) => [p.name, p.methods.map((m) => m.name)])) : null; })()`);
   const GEREK = {
-    App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"],
+    App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"],
     YasSinyali: ["kontrol"], Clipboard: ["read"], Filesystem: ["writeFile"], Share: ["share"], LocalNotifications: ["checkPermissions", "requestPermissions", "schedule", "cancel", "addListener"],
     Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"],
   };
@@ -418,6 +461,7 @@ try {
   sonuc("B: şefin sesi geldi ve hoparlöre verildi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8 && window.__calinan > 4`, 25)), `${await s.deger("window.__calinan")} parça`);
   await uyu(3000);
   kare("canli-pisirme");
+  saatOkunuyor("B, canlı pişirme");
   not(`canlı ekran: ${await s.deger(`(document.querySelector(".canli")?.innerText || "").replace(/\\s+/g, " ").slice(0, 260)`)}`);
   await uyu(5000);
   kare("canli-pisirme-2");

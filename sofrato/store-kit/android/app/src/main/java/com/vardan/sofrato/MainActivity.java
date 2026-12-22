@@ -12,6 +12,7 @@ import android.os.SystemClock;
 import android.view.WindowManager;
 import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
+import com.getcapacitor.PluginHandle;
 
 public class MainActivity extends BridgeActivity {
 
@@ -24,11 +25,13 @@ public class MainActivity extends BridgeActivity {
     private AudioManager.OnCommunicationDeviceChangedListener cihazSecimDinleyici;
     private int zorlama = 0;
     private long zorlamaT = 0;
+    private CubukZeminiPlugin cubuk;
 
     private final Runnable yokla = new Runnable() {
         @Override
         public void run() {
             hoparloreYonlendir();
+            if (cubuk != null) cubuk.denetle();
             ana.postDelayed(this, 1000);
         }
     };
@@ -49,8 +52,11 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Uygulamaya özel eklentiler köprü kurulmadan önce kaydedilir.
         registerPlugin(YasSinyaliPlugin.class);
+        registerPlugin(CubukZeminiPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        PluginHandle cubukEklentisi = getBridge() == null ? null : getBridge().getPlugin("CubukZemini");
+        if (cubukEklentisi != null) cubuk = (CubukZeminiPlugin) cubukEklentisi.getInstance();
         // Canlı derste eller iş başındayken ekran kararmasın.
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ses = (AudioManager) getSystemService(Context.AUDIO_SERVICE);

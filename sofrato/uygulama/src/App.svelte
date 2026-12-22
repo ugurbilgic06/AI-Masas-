@@ -50,7 +50,8 @@
   // Gece modu: temel.css koyu paleti açar; üst çubuk canlı derste siyah, gece modunda koyu zemin.
   $effect(() => {
     document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
-    durumCubugu(ekran === "ders" || gece, ekran === "ders" ? KAMERA_CUBUK : gece ? GECE_ZEMIN : GUNDUZ_ZEMIN);
+    const sayfa = gece ? GECE_ZEMIN : GUNDUZ_ZEMIN;
+    durumCubugu(ekran === "ders" || gece, ekran === "ders" ? KAMERA_CUBUK : sayfa, sayfa);
   });
 </script>
 
