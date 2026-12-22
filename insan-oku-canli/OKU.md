@@ -61,7 +61,15 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   - Bu kodlar bilerek `yukari` ile başlamaz: uygulama 1.2.0 ve 1.2.1 `yukari…` ve `sunucu` kodlarında üç kez yeniden
     bağlanıp sonunda "İnternetini kontrol edip tekrar dene" der. Öteki kodlarda sunucunun yazdığı nedeni gösterir.
   - Bağlantı kurulurken (hak, hafıza okunurken ya da yeniden deneme beklenirken) kapanan telefon koçta açık oturum,
-    kayıt ve kilit bırakmaz. Deneme: `yogun-deneme.cjs` (24 kontrol; 0.3.9 aynı denemede 18'inde kalır).
+    kayıt ve kilit bırakmaz.
+- Ağı sessizce kopan telefon (0.3.10): kapanış hiç gelmeyebilir. Canlı telefon `kare_ms`'de bir kare gönderir (mikrofon
+  kapalıyken de), bu yüzden kare göndermiş bir telefondan 20 sn hiçbir şey gelmezse prova `istemci_sustu` ile biter
+  (hiç kare gelmemişse 180 sn). Dakika son gelen veriden en çok 4 sn sonrasına kadar düşülür; 0.3.9'da koç oturumu
+  kendiliğinden kapanana kadar işliyordu.
+  - Uygulamaya yalnız kapanış gider: telefon aslında açıksa kendisi yeniden bağlanıp sürdürür (1.2.0'da da). Sitede
+    nedeni yazılır.
+  - Kendi kendini deneme (`oz_test`) az kare gönderdiği için 5 sn'de bir `ping` atar.
+- Deneme: `yogun-deneme.cjs` (33 kontrol, `YALNIZ=ekran` yalnız tarayıcı bölümü).
 - Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet

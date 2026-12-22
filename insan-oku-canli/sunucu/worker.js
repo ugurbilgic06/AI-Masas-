@@ -21,7 +21,7 @@
 //        yanıtına yazmaması söylenir.
 // 0.3.10: koça bağlanılamayınca (429, geçici hata) sunucu kendisi yeniden dener, olmazsa nedeni söyler (önce uygulama
 //        "internetini kontrol et" diyordu); bekleme dakikadan düşmez. Bağlantı kurulurken kapanan telefon koçta açık
-//        oturum bırakmaz.
+//        oturum bırakmaz. Ağı sessizce kopan telefonun provası 20 sn'de biter, süresi son gelen veride durur.
 import { DurableObject } from "cloudflare:workers";
 
 const SURUM = "0.3.10";
@@ -87,6 +87,7 @@ const MESAJ = {
     yukari: "Koç şu an bağlanamıyor. Biraz sonra tekrar dene.",
     yogun: "Koç şu an çok yoğun. Dakikaların duruyor, birkaç dakika sonra tekrar dene.",
     koptu: "Bağlantı koptu, yeniden bağlanıyorum.",
+    sustu: "Cihazından görüntü ve ses gelmiyor; süren boşa gitmesin diye provayı kapattık.",
     sunucu: "Beklenmeyen bir sorun oldu. Tekrar dene.",
     sure: "Bu provanın süresi doldu.",
     uygulama_kapali: "Beden Dili Koçu uygulamada çok yakında açılıyor.",
@@ -111,6 +112,7 @@ const MESAJ = {
     yukari: "The coach can't connect right now. Please try again a little later.",
     yogun: "The coach is very busy right now. Your minutes are safe. Please try again in a few minutes.",
     koptu: "The connection dropped, reconnecting.",
+    sustu: "No picture or sound is coming from your device, so we closed the practice to save your time.",
     sunucu: "Something unexpected went wrong. Please try again.",
     sure: "This practice session's time is up.",
     uygulama_kapali: "The Body Language Coach is coming to the app very soon.",
@@ -1440,6 +1442,10 @@ export class Merkez extends DurableObject {
 
 // ---------- Oturum: tek prova, iki WebSocket arasında aktarım ----------
 const YENIDEN_MS = [2000, 3500, 5000]; // koça bağlanılamazsa yeniden deneme aralıkları
+// Ağı kopan telefondan kapanış gelmeyebilir. Canlı telefon kare_ms'de bir kare gönderir (mikrofon kapalıyken de): bu kadar
+// süre hiçbir şey gelmezse prova biter. Hiç kare gelmemişse uygulamanın kendi sessizlik sınırından (150 sn) uzun beklenir.
+const SUSTU_MS = 20e3;
+const SUSTU_KARESIZ_MS = 180e3;
 export class Oturum extends DurableObject {
   async fetch(req) {
     const q = new URL(req.url).searchParams;
@@ -1489,7 +1495,8 @@ export class Oturum extends DurableObject {
 
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
-      const simdi = Date.now();
+      // Süre telefondan veri geldiği sürece işler: bağlantısı sessizce kopan telefonun son verisinden sonrası düşülmez.
+      const simdi = Math.max(s.sonYazim, s.kare || kod === "istemci_sustu" ? Math.min(Date.now(), s.gelenT + Math.max(4000, 2 * s.kareMs)) : Date.now());
       const ek = Math.max(0, Math.round((simdi - s.sonYazim) / 1000));
       s.sonYazim = simdi;
       const sure = Math.round((simdi - s.basla) / 1000);
@@ -1529,8 +1536,9 @@ export class Oturum extends DurableObject {
       try { yukari && yukari.close(1000, "bitti"); } catch {}
       // Önce merkezden düş: istemci hemen yeniden bağlanırsa "açık oturum" sanılmasın.
       await m.oturumBitti(o.kod, o.id).catch(() => {});
-      const neden = { tavan: s.uygulama ? T.ucretsiz_tavan : T.tavan, sure: T.sure, kota: s.uygulama ? T.hak_bitti : T.kota, yukari_kapandi: T.koptu, yukari_hata: T.koptu, sunucu: T.sunucu, yogun: T.yogun, kredi_bitti: T.kredi_bitti, koc_yok: T.yukari }[kod] || null;
-      gonder({ type: "io.durdu", kod, neden });
+      const neden = { tavan: s.uygulama ? T.ucretsiz_tavan : T.tavan, sure: T.sure, kota: s.uygulama ? T.hak_bitti : T.kota, yukari_kapandi: T.koptu, yukari_hata: T.koptu, sunucu: T.sunucu, yogun: T.yogun, kredi_bitti: T.kredi_bitti, koc_yok: T.yukari, istemci_sustu: T.sustu }[kod] || null;
+      // Uygulamaya "sustu" denmez: telefon aslında açıksa yalnız kapanışı görür ve kaldığı yerden yeniden bağlanır.
+      if (kod !== "istemci_sustu" || o.platform === "web") gonder({ type: "io.durdu", kod, neden });
       try { sunucu.close(1000, String(kod || "bitti").slice(0, 60)); } catch {}
       // Koça hiç bağlanamayan prova kayda ve dakika hesabına girmez.
       if (s.acildi) await yaz(true, kod);
@@ -1609,7 +1617,8 @@ export class Oturum extends DurableObject {
     }
     // Süre koça bağlanınca başlar.
     s.acildi = true;
-    s.basla = s.sonYazim = Date.now();
+    s.basla = s.sonYazim = s.gelenT = Date.now();
+    s.kareMs = +ayar.kare_ms || 2000;
     const yukariGonder = (x) => {
       try { yukari.send(typeof x === "string" ? x : JSON.stringify(x)); } catch {}
     };
@@ -1717,6 +1726,7 @@ export class Oturum extends DurableObject {
     if (izinliSn > 60) zamanlayicilar.push(setTimeout(() => gonder({ type: "io.uyari", kalan_sn: 45, kota: kotaBiter }), (izinliSn - 45) * 1000));
     zamanlayicilar.push(setTimeout(() => bitir(kotaBiter ? "kota" : "sure"), izinliSn * 1000));
     zamanlayicilar.push(setInterval(() => { yaz(false); m.canliSinyal(o.kod); }, 30000));
+    zamanlayicilar.push(setInterval(() => { if (Date.now() - s.gelenT > (s.kare ? Math.max(SUSTU_MS, 4 * s.kareMs) : SUSTU_KARESIZ_MS)) bitir("istemci_sustu"); }, 5000));
     // Deneme bütçesi: dakikada bir bakılır. Plan ya da ek paket dakikası olan prova kesilmez.
     if (!(s.havuzlar || []).some((x) => x.tur !== "ucretsiz"))
       zamanlayicilar.push(
@@ -1728,6 +1738,7 @@ export class Oturum extends DurableObject {
 
     // İstemciden gelenler: yalnız tanınan olaylar yukarı gider.
     sunucu.addEventListener("message", (e) => {
+      s.gelenT = Date.now();
       if (typeof e.data !== "string" || e.data.length > 400000) return;
       let x;
       try { x = JSON.parse(e.data); } catch { return; }
@@ -2011,6 +2022,8 @@ async function ozTest(env, istek) {
     return { ...sonuc, ok: false, neden: "hazır olmadı" };
   }
   sonuc.hazirMs = Date.now() - t0;
+  // Gerçek telefon 2 sn'de bir kare gönderir; deneme az kare gönderdiği için bağlantının canlı olduğunu ayrıca bildirir.
+  const nabiz = setInterval(() => { try { ws.send(JSON.stringify({ type: "ping" })); } catch {} }, 5000);
   kareGonder();
   await adim("selam", null);
   kareGonder();
@@ -2022,6 +2035,7 @@ async function ozTest(env, istek) {
     await adim("soru", { type: "metin", d: String(metin).slice(0, 300) });
   }
   if (istek.karne !== false) await adim("karne", { type: "karne" }, 30000);
+  clearInterval(nabiz);
   try { ws.send(JSON.stringify({ type: "bitir" })); } catch {}
   await bekle(500);
   try { ws.close(1000, "test"); } catch {}

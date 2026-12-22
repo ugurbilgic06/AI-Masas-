@@ -1,5 +1,5 @@
 // Koça bağlanamama ve erken kapanma denemesi (0.3.10): yerel wrangler dev + sahte model.
-// NODE_PATH=<ws ve playwright> WRANGLER=<wrangler> node yogun-deneme.cjs
+// NODE_PATH=<ws ve playwright> WRANGLER=<wrangler> node yogun-deneme.cjs   (YALNIZ=ekran: yalnız tarayıcı bölümü)
 // Kural: 429 ve geçici hatada sunucu kendisi yeniden dener; olmazsa neden kullanıcının dilinde söylenir, dakika işlemez.
 // Telefon bağlantı kurulurken kapanırsa koçta açık oturum, kayıt ve kilit kalmaz.
 const WebSocket = require("ws");
@@ -25,8 +25,8 @@ const ayar = async (alanlar) => (await fetch(`${TABAN}/yonetim/ayar?kod=yerel`, 
 const model = async (durum, n, gecikme = 0) => (await fetch(`${MODEL}/yogun?durum=${durum}&n=${n}&gecikme=${gecikme}`)).json();
 const acik = async () => (await fetch(`${MODEL}/acik`)).json();
 const hak = async (cihaz, ip) => (await fetch(`${TABAN}/api/hak?cihaz=${cihaz}&platform=ios&dil=tr`, { headers: { "CF-Connecting-IP": ip } })).json();
-function baglan({ cihaz = rast(), dil = "tr", ip = yeniIp(), uye = "" } = {}) {
-  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?uye=${uye}&dil=${dil}&senaryo=gorusme&cihaz=${cihaz}&platform=ios&surum=yogun-deneme&izin=3`, { headers: { "CF-Connecting-IP": ip } });
+function baglan({ cihaz = rast(), dil = "tr", ip = yeniIp(), uye = "", platform = "ios" } = {}) {
+  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?uye=${uye}&dil=${dil}&senaryo=gorusme&cihaz=${cihaz}&platform=${platform}&surum=yogun-deneme&izin=3`, { headers: { "CF-Connecting-IP": ip } });
   const b = { ws, cihaz, ip, olaylar: [], kapandi: false, t: Date.now(), son: 0 };
   ws.on("message", (d) => {
     try { b.olaylar.push(JSON.parse(d.toString())); b.son = Date.now(); } catch {}
@@ -40,6 +40,15 @@ const sonuclan = async (b, ms = 25000) => {
   while (Date.now() - b.t < ms && !bul(b, "io.hazir") && !bul(b, "io.durdu")) await bekle(50);
   return bul(b, "io.hazir") ? "hazır" : (bul(b, "io.durdu") || {}).kod || "yanıt yok";
 };
+const kareler = (b, sure) => {
+  // Canlı telefon gibi 2 sn'de bir kare gönderir; süre dolunca hiçbir şey göndermez ama kapanmaz (ağı kopan telefon).
+  const bas = Date.now();
+  b.ws.send(JSON.stringify({ type: "kare", d: "AAAA" }));
+  const z = setInterval(() => {
+    if (b.ws.readyState !== 1 || Date.now() - bas > sure) return clearInterval(z);
+    b.ws.send(JSON.stringify({ type: "kare", d: "AAAA" }));
+  }, 2000);
+};
 const satir = (b) => d1(`SELECT sure_sn, kapanis, olay FROM oturum WHERE cihaz = '${b.cihaz.slice(0, 12)}'`);
 const bitir = async (b) => {
   if (b.ws.readyState === 1) b.ws.send(JSON.stringify({ type: "bitir" }));
@@ -47,8 +56,9 @@ const bitir = async (b) => {
   await bekle(400);
 };
 
-(async () => {
-  await ayar({ uygulama_acik: 1, satis_acik: 1, acik: 1, rc_ios: "appl_yerel", ucretsiz_sn: 300, ag_ucretsiz_sn: 9000, ucretsiz_gunluk_sn: 72000, gunluk_tavan_sn: 108000, harcama_tavan_usd: 100, web_surum: "-" });
+const AYAR = { uygulama_acik: 1, satis_acik: 1, acik: 1, rc_ios: "appl_yerel", ucretsiz_sn: 300, ag_ucretsiz_sn: 9000, ucretsiz_gunluk_sn: 72000, gunluk_tavan_sn: 108000, harcama_tavan_usd: 100, web_surum: "-" };
+
+async function sunucuDenemesi() {
 
   // 1. İki kez 429, sonra açılıyor: kullanıcı yalnız bekler, dakikası bekleme süresince işlemez
   await model(429, 2);
@@ -155,7 +165,36 @@ const bitir = async (b) => {
   yaz("beklerken kapanan telefon için yeniden denenmiyor", a6.denenen === 1, JSON.stringify(a6));
   await model(0, 0);
 
-  // 8. Ekran: 1.2.0 ve sonrası uygulamalar "internetini kontrol et" demiyor, nedeni gösteriyor
+  // 8. Telefon sessizce kopuyor (kapanış gelmiyor): prova 20 sn'de biter, süre son gelen veride durur
+  const giden = baglan();
+  const site = baglan({ platform: "web", dil: "en" });
+  const canli = baglan();
+  const karesiz = baglan();
+  for (const x of [giden, site, canli, karesiz]) await sonuclan(x);
+  const t8 = Date.now();
+  kareler(giden, 7000);
+  kareler(site, 7000);
+  kareler(canli, 90000);
+  while (Date.now() - t8 < 45000 && !(giden.kapandi && site.kapandi)) await bekle(200);
+  yaz("ağı kopan telefonun provası bitiyor", giden.kapandi && Date.now() - t8 < 36000, `${Math.round((Date.now() - t8) / 1000)} sn`);
+  await bekle(600);
+  s = satir(giden)[0] || {};
+  yaz("ağı kopan telefonun süresi son veride duruyor", s.kapanis === "istemci_sustu" && s.sure_sn >= 6 && s.sure_sn <= 14 && (await hak(giden.cihaz, giden.ip)).ucretsiz_kalan_sn >= 286, `${s.kapanis} ${s.sure_sn} sn, kalan ${(await hak(giden.cihaz, giden.ip)).ucretsiz_kalan_sn}`);
+  yaz("uygulamaya yalnız kapanış gidiyor (kendisi yeniden bağlanır)", !bul(giden, "io.durdu"));
+  yaz("sitede neden gösteriliyor", bul(site, "io.durdu")?.kod === "istemci_sustu" && /save your time/.test(bul(site, "io.durdu").neden), bul(site, "io.durdu")?.neden);
+  while (Date.now() - t8 < 42000) await bekle(200);
+  yaz("yalnız kare gönderen telefon kesilmiyor", !canli.kapandi && !bul(canli, "io.durdu"));
+  yaz("kamerası gelmeyen telefon hemen kesilmiyor", !karesiz.kapandi && !bul(karesiz, "io.durdu"));
+  const a8 = await acik();
+  yaz("koçta yalnız süren iki prova açık", a8.acik === 2, JSON.stringify(a8));
+  const gecen = Math.round((Date.now() - canli.t) / 1000);
+  await bitir(canli);
+  await bitir(karesiz);
+  yaz("süren provaların süresi tam işliyor", [canli, karesiz].every((x) => Math.abs((satir(x)[0] || {}).sure_sn - gecen) <= 3), `${(satir(canli)[0] || {}).sure_sn} ve ${(satir(karesiz)[0] || {}).sure_sn} sn, geçen ${gecen}`);
+}
+
+async function ekranDenemesi() {
+  // 9. Ekran: 1.2.0 ve sonrası uygulamalar "internetini kontrol et" demiyor, nedeni gösteriyor
   const { chromium } = require("playwright");
   const tarayici = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
   for (const dil of ["tr", "en"]) {
@@ -166,15 +205,54 @@ const bitir = async (b) => {
     await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
     await page.click("#basla");
     await page.waitForSelector("#ekran-izin:not([hidden])");
-    await page.check("#onay-yas"); await page.check("#onay-riza"); await page.check("input[name=hafiza][value=hayir]");
-    await page.click("#izin-kabul");
+    await izinVer(page);
     await page.waitForSelector("#ekran-mesaj:not([hidden])", { timeout: 25000 }).catch(() => {});
     const metin = (await page.locator("section:not([hidden]), main > div:not([hidden])").allTextContents().catch(() => [])).join(" ").replace(/\s+/g, " ");
     yaz(`ekranda neden (${dil})`, (dil === "tr" ? /çok yoğun/ : /very busy/).test(metin) && !/İnternetini kontrol|Check your internet/.test(metin), metin.slice(0, 160));
     if (process.env.CIKTI) await page.screenshot({ path: `${process.env.CIKTI}/yogun-${dil}.png` });
     await ctx.close();
   }
+  // Uygulamada ağ 20 sn'den uzun takılıp geri geliyor: sunucu eski provayı bitirir, telefon kendisi yeniden bağlanıp sürdürür
+  await model(0, 0);
+  const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, permissions: ["camera", "microphone"] });
+  await ctx.addInitScript(() => {
+    window.Capacitor = { getPlatform: () => "ios" };
+    const gonder = WebSocket.prototype.send;
+    WebSocket.prototype.send = function (d) { if (!window.__takildi) return gonder.call(this, d); };
+  });
+  const page = await ctx.newPage();
+  const adresler = [];
+  page.on("websocket", (w) => adresler.push(w.url()));
+  await page.goto(`${TABAN}/?uygulama=1&dil=tr`);
+  await page.waitForSelector("#ekran-giris:not([hidden])", { timeout: 8000 });
+  await page.click("#basla");
+  await page.waitForSelector("#ekran-izin:not([hidden])");
+  await izinVer(page);
+  const dinler = () => ["dinliyor", "konusuyor", "dusunuyor"].includes(document.querySelector("#durum").dataset.durum);
+  await page.waitForFunction(dinler, null, { timeout: 15000 });
+  await bekle(5000);
+  await page.evaluate(() => (window.__takildi = true));
+  const tk = Date.now();
+  while (adresler.length < 2 && Date.now() - tk < 40000) await bekle(200);
+  await page.evaluate(() => (window.__takildi = false));
+  await page.waitForFunction(dinler, null, { timeout: 15000 }).catch(() => {});
+  await bekle(3000);
+  yaz("ağı takılan uygulama kendisi yeniden bağlanıp sürüyor", adresler.length === 2 && /devam=1/.test(adresler[1]) && /platform=ios/.test(adresler[1]) && (await page.isVisible("#ekran-canli")) && (await page.evaluate(dinler)), `${adresler.length} bağlantı, ${Math.round((Date.now() - tk) / 1000)} sn, durum ${await page.evaluate(() => document.querySelector("#durum").dataset.durum)}`);
+  await ctx.close();
   await tarayici.close();
+}
+async function izinVer(page) {
+  await page.check("#onay-yas");
+  await page.check("#onay-riza");
+  // Hafıza sorusu web 0.4.0 ile geldi (mağazadaki 1.2.0'da yok).
+  if (await page.locator("input[name=hafiza]").count()) await page.check("input[name=hafiza][value=hayir]");
+  await page.click("#izin-kabul");
+}
+
+(async () => {
+  await ayar(AYAR);
+  if (process.env.YALNIZ !== "ekran") await sunucuDenemesi();
+  await ekranDenemesi();
   await model(0, 0);
   console.log(kalan ? `KALDI: ${kalan}` : "HEPSİ GEÇTİ");
   process.exit(kalan ? 1 : 0);
