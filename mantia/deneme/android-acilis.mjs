@@ -389,8 +389,20 @@ try {
   // ---------- karşılama, onay (dış bağlantı) ----------
   await basYazi("/^Begin$/", "Begin");
   await bekle(`document.querySelectorAll(".riza input[type=checkbox]").length === 2`);
+  // Dokunuş mu ulaşmadı, uygulama mı açmadı: sayfanın gördüğü olaylar kaldığında yazılır.
+  await s.deger(`(() => { const g = (window.__dokunus = []); for (const o of ["pointerdown", "pointercancel", "click"]) addEventListener(o, (e) => g.push(o + ":" + (e.target?.innerText ?? "").trim().slice(0, 24)), true); const ac = window.open; window.open = (...a) => { g.push("open:" + a[0]); return ac.apply(window, a); }; return 1; })()`);
+  const TARAYICI = new RegExp(`^(?!${PAKET.replace(/\./g, "\\.")}/)[\\w.]+/`);
   await basYazi("/^Privacy Policy$/", "Privacy Policy");
-  const dis = await onde(new RegExp(`^(?!${PAKET.replace(/\./g, "\\.")}/)[\\w.]+/`), 12);
+  let dis = await onde(TARAYICI, 12);
+  if (!dis) {
+    const gorulen = await s.deger("JSON.stringify(window.__dokunus)").catch(String);
+    not(`bağlantıya dokunuşta sayfanın gördükleri: ${gorulen}`);
+    // Dokunuş sayfaya hiç ulaşmadıysa (öykünücü) bir kez daha denenir; ulaştıysa kusur uygulamadadır.
+    if (!/click|open/.test(gorulen)) {
+      await basYazi("/^Privacy Policy$/", "Privacy Policy");
+      dis = await onde(TARAYICI, 12);
+    }
+  }
   await uyu(2500);
   kare("dis-baglanti");
   sonuc("B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı", !!dis && !!surec(), dis);

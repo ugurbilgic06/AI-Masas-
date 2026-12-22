@@ -400,6 +400,20 @@ try {
   kontrol("kapalı ülkeden tanıtım bağlantısı mağazaya gitmez", baglantiTr.status === 451, String(baglantiTr.status));
   const tanitimDe = await fetch(`${SUNUCU}/?_ulke=DE`);
   kontrol("açık ülkeden tanıtım sayfası", tanitimDe.status === 200 && (await tanitimDe.text()).includes("Mantia"), String(tanitimDe.status));
+  // Mağaza açılınca: telefon kampanya koduyla mağazaya gider, bilgisayardaki sayfada mağaza düğmeleri çıkar.
+  const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148", MASAUSTU = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15";
+  const git = (yol, ua) => fetch(`${SUNUCU}${yol}`, { redirect: "manual", headers: { "User-Agent": ua } });
+  const kapaliyken = await git("/i/deneme?_ulke=DE", IPHONE);
+  kontrol("mağaza kapalıyken bağlantı tanıtım sayfasını açar", kapaliyken.status === 200 && (await kapaliyken.text()).includes("Coming soon to the App Store and Google Play"), String(kapaliyken.status));
+  await ayarla({ magaza_ios: 1 });
+  const iosGit = await git("/i/deneme?_ulke=DE", IPHONE);
+  kontrol("App Store açılınca iPhone uygulama sayfasına gider", iosGit.status === 302 && /^https:\/\/apps\.apple\.com\/app\/id6850153082/.test(iosGit.headers.get("location") || ""), String(iosGit.headers.get("location")));
+  const tekMagaza = await (await git("/indir?_ulke=DE", MASAUSTU)).text();
+  kontrol("sayfada açık mağazanın düğmesi, ötekinin yakında yazısı", tekMagaza.includes('href="https://apps.apple.com/app/id6850153082"') && tekMagaza.includes("Coming soon to Google Play") && !tekMagaza.includes("Coming soon to the App Store"), tekMagaza.match(/<div class="magaza">.*?<\/div>/)?.[0]);
+  await ayarla({ magaza_android: 1 });
+  const ikiMagaza = await (await git("/indir?_ulke=DE", MASAUSTU)).text();
+  kontrol("iki mağaza açıkken iki düğme", ikiMagaza.includes("Get it on the App Store") && ikiMagaza.includes("https://play.google.com/store/apps/details?id=com.vardan.mantia&amp;referrer=") && !ikiMagaza.includes("Coming soon"), ikiMagaza.match(/<div class="magaza">.*?<\/div>/)?.[0]);
+  await ayarla({ magaza_ios: 0, magaza_android: 0 });
   const gizlilikTr = await fetch(`${SUNUCU}/privacy?_ulke=TR`);
   kontrol("gizlilik sayfası kapalı ülkeden de okunur", gizlilikTr.status === 200, String(gizlilikTr.status));
 

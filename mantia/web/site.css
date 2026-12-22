@@ -41,6 +41,8 @@ nav.alt span { color: var(--ikincil); flex-basis: 100%; font-size: 13px; }
 .kahraman h1 { font-size: 42px; margin: 20px 0 10px; }
 .kahraman p { color: var(--ikincil); font-size: 19px; max-width: 34em; margin: 0 auto; }
 .rozet { display: inline-block; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: var(--altin); color: var(--gece); font-weight: 650; text-decoration: none; }
+.magaza { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+.magaza span { flex-basis: 100%; margin-top: 14px; color: var(--ikincil); font-size: 15px; }
 .kartlar { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 28px 0; }
 .kartlar div { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px; }
 .kartlar h3 { margin: 0 0 6px; color: var(--altin-acik); }

@@ -646,7 +646,7 @@ async function yolTest(env, ctx, istek) {
 // (App Store ct, Play utm_source) gönderir; bilgisayar, önizleme botları ve mağaza henüz açılmadıysa tanıtım sayfası gelir.
 // Kişisel veri tutulmaz: yalnız gün, kod ve platform başına tıklama sayısı.
 const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|whatsapp|telegram|twitter|slack|discord|linkedin|pinterest|embedly|preview|headless|lighthouse|curl|wget|python|go-http|okhttp|java\//i;
-const IOS_ID = ""; // App Store kaydı açılınca Apple kimliği yazılır
+const IOS_ID = "6850153082"; // App Store Connect'teki Apple kimliği
 const PAKET = "com.vardan.mantia";
 const magazaIos = (ayar, kod) =>
   !+ayar.magaza_ios || !IOS_ID ? null : ayar.apple_pt ? `https://apps.apple.com/app/apple-store/id${IOS_ID}?pt=${encodeURIComponent(ayar.apple_pt)}&ct=${encodeURIComponent(kod)}&mt=8` : `https://apps.apple.com/app/id${IOS_ID}`;
@@ -669,7 +669,12 @@ async function baglanti(req, env, ctx, ham, say = true) {
   const ios = magazaIos(ayar, kod), android = magazaAndroid(ayar, kod);
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
-  return statik(env, "/index.html");
+  const sayfa = await statik(env, "/index.html");
+  if (!sayfa.ok || !(ios || android)) return sayfa;
+  // Mağaza açıldı: "Coming soon" yazısının yerine mağaza düğmeleri gelir.
+  const dugme = (adres, yazi) => (adres ? `<a class="rozet" href="${adres.replace(/&/g, "&amp;")}">${yazi}</a>` : "");
+  const magaza = `<div class="magaza">${dugme(ios, "Get it on the App Store")}${dugme(android, "Get it on Google Play")}${ios && android ? "" : `<span>Coming soon to ${ios ? "Google Play" : "the App Store"}</span>`}</div>`;
+  return new Response((await sayfa.text()).replace(/<span class="rozet">[^<]*<\/span>/, () => magaza), { headers: sayfa.headers });
 }
 
 function robots() {
