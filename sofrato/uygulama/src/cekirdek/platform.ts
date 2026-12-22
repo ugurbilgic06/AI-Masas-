@@ -90,6 +90,8 @@ type Kilit = { released?: boolean; release(): Promise<void> };
 
 /** Ekranı açık tutmak isteyenler; sonuncusu bırakınca telefonun kendi süresi işler. */
 const uyaniklar = new Set<Uyanik>();
+/** Uygulama ekranı şu an bilerek açık tutuyor mu (pişirme, sesli sohbet, tarif okuma)? */
+export const ekranTutuluyor = () => uyaniklar.size > 0;
 
 /** Eller iş başındayken ekran kararmasın. Telefonda uygulamanın eklentisiyle: WebKit sayfanın isteğini ilk kez ancak bir
  *  dokunuştan sonraki birkaç saniyede kabul ediyor, ilk pişirmede araya izin pencereleri giriyor. */

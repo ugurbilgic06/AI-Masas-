@@ -734,6 +734,18 @@
     background: var(--flas);
   }
 
+  /* Saat ve pil beyazdır: aydınlık mutfakta görüntünün üstünde kaybolmasın diye arkaları koyulur. */
+  .vizor::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-1 * var(--sag)) auto calc(-1 * var(--sol));
+    block-size: var(--ust);
+    background: var(--kamera);
+    opacity: 0.62;
+    pointer-events: none;
+  }
+
   .kamera-ust,
   .plakalar,
   /* Kamerayı çevir ile bitir arasında geniş boşluk: ıslak elle yanlışlıkla bitirilmesin. */
