@@ -9,7 +9,7 @@
 // (eski Android görüntüleri; webview-al.sh). UYARI=1: WebView'u hiç güncellenmemiş, uygulamayı açamayan telefon; yalnız
 // ekranda ne yapılacağının yazdığına bakılır.
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 
 const [, , MAGAZA, DENETIM, CIKTI = "cikti"] = process.argv;
 const PAKET = "com.vardan.enstruman";
@@ -120,8 +120,18 @@ function cokmeler() {
     eksik: kendi.filter((l) => /ClassNotFoundException|NoClassDefFoundError|NoSuchMethod|NoSuchField|VerifyError|AbstractMethodError|PluginLoadException|PluginInvocationException|InvalidPluginMethod/.test(l)).slice(0, 8).join("\n"),
   };
 }
+/** Uygulama yanıt vermeyi kesmişse (ANR) nedeni saklanır: o sıradaki işlemci yükü ve ana iş parçacığının yığını. */
+function anrYaz() {
+  if (existsSync(`${CIKTI}/anr.txt`)) return;
+  const yuk = dene(() => adb("logcat", "-d", "-v", "time", "ActivityManager:E", "WindowManager:I", "Choreographer:I", "OpenGLRenderer:I", "cr_WebViewChromium:V", "WebViewFactory:V", "*:S"));
+  dene(() => { adb("root"); adb("wait-for-device"); });
+  const yigin = dene(() => kabuk("cat $(ls -t /data/anr/* | head -1)"), "yığın okunamadı");
+  writeFileSync(`${CIKTI}/anr.txt`, `${yuk.slice(-60_000)}\n\n==== yığın ====\n${yigin.slice(0, 200_000)}`);
+  not(`yük: ${(yuk.match(/Load: [^\n]*/)?.[0] ?? "yazmıyor").trim()}`);
+}
 function cokmeDenetle(ad) {
   const c = cokmeler();
+  if (c.anr) anrYaz();
   sonuc(`${ad}: çökme yok`, !c.cokme && !c.anr, (c.cokme || c.anr).slice(0, 1500));
   sonuc(`${ad}: eksik sınıf ya da yöntem yok`, !c.eksik, c.eksik);
 }
@@ -419,11 +429,20 @@ try {
     // Ders sürerken internetin gidip gelmesi (tünel, kablosuzdan hücresele geçiş): ders bitmemeli, hoca kendiliğinden dönmeli.
     sonuc("B: ders sürerken bağlantı yoklanıyor", !!(await bekle(`${giden("ping")} > 0`, 15)));
     const hazir2 = await s.deger(adet(`k.tip === "hoca.hazir"`));
-    const kesik = Date.now();
+    const [kesik, uc] = [Date.now(), await s.deger("window.__ws.length")];
     ucak(true);
     await uyu(8000);
     ucak(false);
-    sonuc("B: internet 8 saniye kesilince ders bitmedi, hoca yeniden bağlandı", !!(await bekle(`${adet(`k.tip === "hoca.hazir"`)} > ${hazir2}`, 60)), `${Math.round((Date.now() - kesik) / 1000)} sn, ${(await s.deger(`(document.querySelector(".sahne")?.innerText || "").replace(/\\s+/g, " ").slice(0, 120)`))}`);
+    let surdu = !!(await bekle(`${adet(`k.tip === "hoca.hazir"`)} > ${hazir2}`, 40));
+    let nasil = "yeniden bağlandı";
+    if (!surdu && !(await s.deger(adet(`k.y === "kapandi"`, uc)))) {
+      // Öykünücü 8 saniyede açık bağlantıyı hiç koparmayabiliyor: o zaman hoca kendisine sorulana yanıt verebilmeli.
+      const son = await s.deger("window.__ws.length");
+      await bas(DUGME("/^Check my posture$/"), "Check my posture");
+      surdu = !!(await bekle(`${adet(`k.tip === "response.output_audio.delta"`, son)} > 8`, 30));
+      nasil = "bağlantı hiç kopmadı, hoca sorulana yanıt verdi";
+    }
+    sonuc("B: internet 8 saniye kesilince ders bitmedi, hoca sürüyor", surdu, `${nasil}, ${Math.round((Date.now() - kesik) / 1000)} sn, ${(await s.deger(`(document.querySelector(".sahne")?.innerText || "").replace(/\\s+/g, " ").slice(0, 120)`))}`);
     const n2 = await s.deger(`window.__ws.map((k) => k.tip).lastIndexOf("hoca.hazir")`);
     sonuc("B: internet gelince hocanın sesi geldi", !!(await bekle(`${adet(`k.tip === "response.output_audio.delta"`, n2)} > 8`, 30)));
     kare("canli-ag");
