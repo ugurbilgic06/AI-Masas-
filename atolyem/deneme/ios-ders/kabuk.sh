@@ -58,8 +58,9 @@ for x in reversed(r):
   xcrun simctl privacy "$U" grant microphone $PAKET
   xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$T/ilk.png" > /dev/null 2>&1 # ilk çekim yavaş makinede bir dakikayı bulur
   xcrun simctl launch --console-pty "$U" $PAKET > "$K" 2>&1 &
-  SUREC=$!; SON=$((SECONDS + 420 * KAT)); ALINAN=0; GITTI=
-  # Betik "KOPRU kare <ad>" yazınca ekran çekilir, "KOPRU arka plan" yazınca 8 saniyeliğine Ayarlar açılır.
+  SUREC=$!; SON=$((SECONDS + 500 * KAT)); ALINAN=0; GITTI=; UZUN=
+  # Betik "KOPRU kare <ad>" yazınca ekran çekilir; "KOPRU arka plan" yazınca 8, "KOPRU uzun çıkış" yazınca 58 saniyeliğine
+  # Ayarlar açılır.
   while [ $SECONDS -lt $SON ]; do
     ISTENEN=$(grep -ac 'KOPRU kare ' "$K")
     if [ "$ISTENEN" -gt "$ALINAN" ]; then
@@ -70,6 +71,12 @@ for x in reversed(r):
     if [ -z "$GITTI" ] && grep -aq 'KOPRU arka plan' "$K"; then
       GITTI=1
       xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep 8
+      xcrun simctl launch "$U" $PAKET > /dev/null
+      continue
+    fi
+    if [ -z "$UZUN" ] && grep -aq 'KOPRU uzun çıkış' "$K"; then
+      UZUN=1
+      xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep 58
       xcrun simctl launch "$U" $PAKET > /dev/null
       continue
     fi

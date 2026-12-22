@@ -1,7 +1,8 @@
 // Gerçek iOS kabuğunda canlı ders: index.html'in sonuna eklenir (kabuk.sh). İlk proje açılır, masa kontrolü yapılır, gerçek
 // sunucuyla kısa bir ders başlar. Ders sürerken sırayla: sistem mikrofonu ve kamerayı bitirir, ses saati askıya alınır,
 // uygulama 8 saniye arka plana gider ("KOPRU arka plan" yazınca kabuk.sh yapar), uzun bir görüşme gibi ses 25 saniye
-// açılmaz. Her birinden sonra hocaya yeniden ses ve kare gitmeli. Benzeticinin web görünümü mikrofon ve kamera yerine
+// açılmaz. Her birinden sonra hocaya yeniden ses ve kare gitmeli. En sonda 58 saniye çıkılır ("KOPRU uzun çıkış"): ders
+// duraklamalı, dönünce kamera ve hoca kendiliğinden açılmamalı. Benzeticinin web görünümü mikrofon ve kamera yerine
 // kendi deneme aygıtlarını verir (sürekli uğultu, renk çubukları); gerçek arama ve hoparlör ancak telefonda denenir.
 // Açılış sayacı kirlenmesin diye /api/durum burada yanıtlanır. Yavaş makinede (window.__kat) bekleme süreleri uzar.
 (function () {
@@ -234,6 +235,16 @@
       sonuc("hoca geri geldi", await bekle(() => bul(".kontroller") && !dugme(/^Devam et$/), 40), devam ? "Devam et ile" : "sesle");
       await akiyor("kesintiden sonra", 45);
       await kare("son-ders");
+
+      const hazirSon = say("atolyem.hazir");
+      gorunum.length = 0;
+      yaz("uzun çıkış");
+      sonuc("58 saniye çıkınca ders duraklatıldı", await bekle(() => gorunum.at(-1) !== "gizli" && /Ders duraklatıldı/.test(bul(".ekran.son")?.innerText), 150), gorunum.join(", "));
+      await uyu(4000);
+      sonuc("dönünce kamera, mikrofon ve hoca kendiliğinden açılmadı", !acikIzler() && say("atolyem.hazir") === hazirSon, `açık: ${acikIzler() || "yok"}, ${say("atolyem.hazir") - hazirSon} yeni bağlantı`);
+      await kare("duraklatildi");
+      await bas(() => dugme(/^Kaldığın yerden devam et$/), "Kaldığın yerden devam et");
+      sonuc("devam edince masa kontrolüne dönüldü", await bekle(() => bul(".canli video")?.videoWidth > 0, 25));
 
       await bas(() => dugme(/^Dersi bitir$/), "Dersi bitir");
       sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => bul(".ekran.son") && !acikIzler(), 12));

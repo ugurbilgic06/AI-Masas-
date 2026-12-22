@@ -43,5 +43,6 @@ jobs:
         run: |
           O="$RUNNER_TEMP/cikti/sonuc.txt"; cat "$O"
           for s in ${{ matrix.makine.ios }}; do
-            grep -q "^\[$s\] iPhone tarafına ulaşan satın alma çağrısı: 2" "$O" && grep -qE "^\[$s\] SONUÇ $([[ $s == 18.* ]] && echo '[12]' || echo 2) işlem" "$O" || { echo "iOS $s: alım mağazaya ulaşmadı"; exit 1; }
+            case $s in 18.*) N='[12]';; 27.*) N='[012]';; *) N=2;; esac # neden: calistir.sh'nin başı
+            grep -q "^\[$s\] iPhone tarafına ulaşan satın alma çağrısı: 2" "$O" && grep -qE "^\[$s\] SONUÇ $N işlem" "$O" || { echo "iOS $s: alım mağazaya ulaşmadı"; exit 1; }
           done

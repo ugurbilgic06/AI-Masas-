@@ -4,6 +4,8 @@
 # eklenir. Kullanım (macOS): calistir.sh <depo kopyası> <çıktı klasörü> "<iOS sürümleri>"   ör. "18.6 26.1"
 # iOS 26.3-26.5 benzeticisinde komut satırından başlatılan test sahte mağazaya bağlanmıyor (Apple FB22237318): alım
 # gerçek App Store'a gider ve "Sign in to Apple Account" penceresi açılır. O sürümlerde yalnız bu pencereye bakılır.
+# GitHub'ın Xcode 27.2 makinesinde de öyle: ölçüt çağrının iki kez ulaşması, ekran görüntüsünde ödeme penceresinin doğru ürün
+# ve fiyatla görünmesidir (22 Ara 2026). iOS 27'de tam alım Mac'te, Xcode 27.3 ile denenir.
 # iOS 18.6 benzeticisinin sahte mağazası çok yavaş: uygulamanın kodu olmadan yapılan alım bile (Dogrudan) 42 sn sürdü,
 # uygulamadaki 12-200 sn (22 Ara 2026). Orada ölçüt, çağrının iPhone tarafına ulaşması ve en az bir alımın düşmesidir.
 # DİKKAT: verilen depo kopyasının Xcode projesi değişir; geçici bir kopya ver.
