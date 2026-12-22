@@ -10,6 +10,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const [, , MAGAZA, DENETIM, CIKTI = "cikti"] = process.argv;
 const PAKET = "com.vardan.enstruman";
+const SURUM_KODU = process.env.SURUM_KODU || "1"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
 const KAPI = 9333;
 mkdirSync(CIKTI, { recursive: true });
 
@@ -93,7 +94,7 @@ dene(() => adb("uninstall", PAKET));
 ucak(true);
 adb("install", MAGAZA);
 const bilgi = kabuk("dumpsys", "package", PAKET);
-sonuc("A: paket 1.0.0 (1), hata ayıklama kapalı", /versionCode=1\b/.test(bilgi) && /versionName=1\.0\.0/.test(bilgi) && !/pkgFlags=\[[^\]]*DEBUGGABLE/.test(bilgi), bilgi.match(/versionCode=[^\n]*/)?.[0]);
+sonuc(`A: paket 1.0.0 (${SURUM_KODU}), hata ayıklama kapalı`, new RegExp(`versionCode=${SURUM_KODU}\\b`).test(bilgi) && /versionName=1\.0\.0/.test(bilgi) && !/pkgFlags=\[[^\]]*DEBUGGABLE/.test(bilgi), bilgi.match(/versionCode=[^\n]*/)?.[0]);
 adb("logcat", "-c");
 const acilis = ac();
 sonuc("A: internetsiz ilk açılış", /Status: ok/.test(acilis), `ilk ekran ${acilis.match(/TotalTime: (\d+)/)?.[1] ?? "?"} ms`);
@@ -101,9 +102,11 @@ const basla = await agacta(/^Start$/, 45);
 sonuc("A: karşılama ekranı çizildi", !!basla);
 kare("magaza-karsilama");
 if (basla) {
+  // Android 17'de soğuk açılışın ilk anındaki dokunuş iki denemede de kayboldu; insan gibi 3 saniye sonra dokunulur.
+  // Yine kaybolursa ikinci kez dokunulur ve yazılır.
+  await uyu(3000);
   dokunDugum(basla);
   let gitar = await agacta(/^Guitar\b/, 10);
-  // Soğuk açılışta sistemin açılış ekranı kapanırken gelen ilk dokunuş kaybolabilir; bir kez daha dokunulur ve yazılır.
   if (!gitar) {
     not("ilk dokunuş işlenmedi, ikinci kez dokunuldu");
     dokunDugum((await agacta(/^Start$/, 5)) ?? basla);
@@ -255,7 +258,7 @@ try {
   sonuc("B: bütün eklentiler ve yöntemleri yerinde", !!eklentiler && !eksik.length, eksik.join(", ") || Object.keys(eklentiler ?? {}).join(", "));
   const cagri = (ad, ifade) => s.deger(`Promise.race([${ifade}, new Promise((_, h) => setTimeout(() => h(new Error("zaman aşımı")), 25000))]).then((r) => "tamam " + JSON.stringify(r ?? null).slice(0, 220), (e) => "hata " + (e?.code ?? "") + " " + String(e?.message ?? e).slice(0, 220))`).catch((e) => `köprü hatası ${e.message.slice(0, 200)}`).then((r) => (not(`${ad}: ${r}`), r));
   const P = "window.Capacitor.Plugins";
-  sonuc("B: App.getInfo", /"build":"1"/.test(await cagri("App.getInfo", `${P}.App.getInfo()`)));
+  sonuc("B: App.getInfo", new RegExp(`"build":"${SURUM_KODU}"`).test(await cagri("App.getInfo", `${P}.App.getInfo()`)));
   sonuc("B: titreşim ve durum çubuğu", [await cagri("Haptics.impact", `${P}.Haptics.impact({ style: "LIGHT" })`), await cagri("StatusBar.setBackgroundColor", `${P}.StatusBar.setBackgroundColor({ color: "#FFFEF9" })`)].every((r) => r.startsWith("tamam")));
   sonuc("B: yaş sinyali yanıt veriyor", (await cagri("YasSinyali.kontrol", `${P}.YasSinyali.kontrol()`)).startsWith("tamam {"));
 

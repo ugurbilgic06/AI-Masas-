@@ -19,8 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 35 ve 36, 1.0.0 (1) paketiyle 22 Ara'da geçti (50939782920). Yeni pakette üçü birden: [35, 36, 37].
-        api: [37]
+        api: [35, 36, 37] # Android 15, 16, 17
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -34,6 +33,7 @@ jobs:
           P="$RUNNER_TEMP/paket"; mkdir -p "$P"
           git fetch -q --depth=1 origin enstruman-derleme
           A=$(git ls-tree --name-only FETCH_HEAD | grep -m1 -- '-imzasiz.aab$')
+          echo "$A" | sed -E 's/.*-([0-9]+)-imzasiz\.aab$/SURUM_KODU=\1/' | tee -a "$GITHUB_ENV"
           git show "FETCH_HEAD:$A" > "$P/yayin.aab"
           git show FETCH_HEAD:BILGI.txt | head -4; sha256sum "$P/yayin.aab"
           cd "$P"
