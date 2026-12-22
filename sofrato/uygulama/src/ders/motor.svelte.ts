@@ -78,6 +78,8 @@ const SES_BEKLE_MS = 20_000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
 const KOPUK_MS = 20_000;
+/** Ağ yeni dönerken başlayan deneme takılı kalabiliyor: henüz açılmamış bağlantı bu kadar beklenir, sonra yenisi denenir. */
+const ACILMA_MS = 10_000;
 /** Kopan bağlantı bu aralıklarla (sn) yeniden denenir. Şef hiç bağlanmadıysa yalnız ilk üçü: hata çabuk görünsün. */
 const TEKRAR_SN = [1.2, 2.4, 3.6, 5, 6, 7, 8, 8];
 /** Şef zamanlayıcı kurup beklemeye geçeceğini söyledikten sonra en geç bu kadar konuşur. */
@@ -638,8 +640,24 @@ export class Ders {
     this.izYazZ = window.setTimeout(() => {
       this.izYazZ = 0;
       this.izYazT = Date.now();
-      if (!this.bitirildi) this.b.kaydet();
+      if (!this.bitirildi) this.yeriYaz();
     }, bekle);
+  }
+
+  /** Kaldığı yeri ve zamanlayıcıları telefona yazar. Yalnız pişirme bitince değil, sürerken ve uygulamadan çıkınca da:
+   *  telefon arkadaki uygulamayı haber vermeden kapatabilir. */
+  private yeriYaz(son = Date.now()) {
+    const il = this.ilerleme;
+    if (this.baslaT) il.son = son;
+    // Süresi dolduğu şefe henüz söylenemeyenler de kalır: dönüşte şef önce onu kontrol eder.
+    const dolan = this.uyandiran ? [this.uyandiran, ...this.bitenler] : this.bitenler;
+    const zaman = [
+      ...this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis })),
+      ...dolan.map((etiket, i) => ({ id: this.zamanNo + 1 + i, etiket, bitis: son })),
+    ];
+    if (zaman.length) il.zaman = zaman;
+    else delete il.zaman;
+    this.b.kaydet();
   }
 
   private notGoster(metin: string) {
@@ -775,7 +793,7 @@ export class Ders {
     if (an - onceki > ARKA_PLAN_MS) return this.duraklat(onceki);
     if (!document.hidden) void this.kamera.denetle();
     this.zamanKontrol();
-    if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && an - this.sonGelen > KOPUK_MS) {
+    if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && an - this.sonGelen > (this.ws.readyState === 0 ? ACILMA_MS : KOPUK_MS)) {
       this.sustu(Math.round((an - this.sonGelen) / 60000));
       this.kapatKanal(false);
       this.kopukluk();
@@ -887,6 +905,7 @@ export class Ders {
     if (gizli) {
       this.cikisT = this.saniyeT || Date.now();
       this.arkaPlanMolasi();
+      this.yeriYaz(this.cikisT);
       this.gizliZ = window.setTimeout(() => this.duraklat(this.cikisT), ARKA_PLAN_MS);
       return;
     }
@@ -916,23 +935,16 @@ export class Ders {
     this.kamera.kapat();
     this.uyanik.birak();
     const il = this.ilerleme;
-    if (this.baslaT) il.son = son;
     const tamam = il.tamam.length;
     const tarifBitti = !this.serbest && tamam >= this.tarif.adimlar.length;
+    this.yeriYaz(son);
     if (tarifBitti) {
       // Biten tarifte iz ve zamanlayıcı kalmaz: yeniden pişirilince şef baştan başlar.
       delete il.iz;
       delete il.izT;
-    } else {
-      // Süresi dolduğu şefe henüz söylenemeyenler de kalır: dönüşte şef önce onu kontrol eder.
-      const dolan = this.uyandiran ? [this.uyandiran, ...this.bitenler] : this.bitenler;
-      const zaman = [
-        ...this.zamanlayicilar.map((z) => ({ id: z.id, etiket: z.etiket, bitis: z.bitis })),
-        ...dolan.map((etiket) => ({ id: ++this.zamanNo, etiket, bitis: son })),
-      ];
-      if (zaman.length) il.zaman = zaman;
+      delete il.zaman;
+      this.b.kaydet();
     }
-    this.b.kaydet();
     this.hal = "bitti";
     this.b.bitti({
       kod,

@@ -31,6 +31,7 @@
   import { sonDers } from "../cekirdek/yardimci";
   import { eslesenler, malzemeler } from "../cekirdek/dolap.svelte";
   import { tarifFoto } from "../icerik/gorseller";
+  import { izGecerli } from "../icerik/hafiza";
   import { rafOzetleri } from "../icerik/kesfet";
   import { raftaMi, SERBEST, yeniMi } from "../icerik/tipler";
   import { dersSirasi } from "../icerik/okul";
@@ -108,7 +109,8 @@
     const ilerleme = kayit.ilerleme[p.id];
     if (!ilerleme?.son) return null;
     if (simdi - ilerleme.son >= 24 * 60 * 60 * 1000) return null;
-    if (ilerleme.adim <= 0 && ilerleme.tamam.length === 0) return null;
+    // Şefle başlanmış pişirme ilk adımdayken de sürdürülür: fırın ısınırken telefon uygulamayı kapatmış olabilir.
+    if (ilerleme.adim <= 0 && ilerleme.tamam.length === 0 && !izGecerli(ilerleme, simdi)) return null;
     if (p.adimlar.every((_, i) => ilerleme.tamam.includes(i))) return null;
 
     const sira = Math.max(0, Math.min(ilerleme.adim, p.adimlar.length - 1));
