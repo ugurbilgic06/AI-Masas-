@@ -374,8 +374,19 @@ try {
   // WebView'in ekrandaki yeri: dokunuşlar gerçek parmak gibi sistemden gider.
   let yer = null;
   const DUGME = (re) => `[...document.querySelectorAll("button,a,[role=button]")].find((e) => ${re}.test((e.getAttribute("aria-label") || e.innerText).replace(/\\s+/g, " ").trim()) && e.getBoundingClientRect().width)`;
+  /** Düğme yerinde durunca (iki bakışta aynı yer) ve üstünü başka bir şey örtmüyorsa ortasına dokunur. */
   const bas = async (ifade, ad, kay = null) => {
-    const k = await bekle(`(() => { const e = ${ifade}; if (!e || e.disabled) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); const kay = ${JSON.stringify(kay)}; return { x: kay ? r.left + kay[0] : r.left + r.width / 2, y: kay ? r.top + kay[1] : r.top + r.height / 2, o: devicePixelRatio }; })()`, 15);
+    const k = await bekle(`(() => {
+      const e = ${ifade};
+      if (!e || e.disabled) return null;
+      e.scrollIntoView({ block: "center", behavior: "instant" });
+      const r = e.getBoundingClientRect();
+      const kay = ${JSON.stringify(kay)};
+      const x = r.left + (kay ? kay[0] : r.width / 2), y = r.top + (kay ? kay[1] : r.height / 2);
+      const onceki = window.__yer;
+      window.__yer = Math.round(x) + "," + Math.round(y);
+      return onceki === window.__yer && e.contains(document.elementFromPoint(x, y)) ? { x, y, o: devicePixelRatio } : null;
+    })()`, 15);
     if (!k) { sonuc(`B: "${ad}" düğmesi bulundu`, false); return false; }
     yer ??= agac().find((d) => d.sinif === "android.webkit.WebView" && gorunen(d)) ?? { x1: 0, y1: 0 };
     await uyu(250);
