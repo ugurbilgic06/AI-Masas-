@@ -644,8 +644,8 @@ export class Ders {
     }, bekle);
   }
 
-  /** Kaldığı yeri ve zamanlayıcıları telefona yazar. Yalnız pişirme bitince değil, sürerken ve uygulamadan çıkınca da:
-   *  telefon arkadaki uygulamayı haber vermeden kapatabilir. */
+  /** Kaldığı yeri ve zamanlayıcıları telefona yazar. Yalnız pişirme bitince değil, sürerken, zamanlayıcı kurulunca ve
+   *  uygulamadan çıkınca da: telefon arkadaki uygulamayı haber vermeden kapatabilir, iPhone çıkışı geç bildirebilir. */
   private yeriYaz(son = Date.now()) {
     const il = this.ilerleme;
     if (this.baslaT) il.son = son;
@@ -717,6 +717,7 @@ export class Ders {
     const z: Zamanlayici = { id: ++this.zamanNo, etiket: e, bitis: Date.now() + sn * 1000, sn, bekle };
     this.zamanlayicilar = [...this.zamanlayicilar.filter((x) => x !== eski), z].sort((a, b) => a.bitis - b.bitis);
     this.simdi = Date.now();
+    this.yeriYaz();
     titres("hafif");
     void zamanBildirimiKur(z.id, new Date(z.bitis), t("Süre doldu"), `${e} · ${this.tarif.baslik}`);
     if (!şeften) this.gonder({ type: "zaman_kur", sn, etiket: e, bekle });
@@ -730,6 +731,7 @@ export class Ders {
     if (!z) return;
     this.zamanlayicilar = this.zamanlayicilar.filter((x) => x.id !== id);
     if (this.bekletilecek?.z.id === id) this.bekletilecek = null;
+    this.yeriYaz();
     void zamanBildirimiIptal(id);
     if (this.hal === "canli") this.gonder({ type: "zaman_sil", etiket: z.etiket });
     // Beklenen zamanlayıcı silindiyse beklemenin anlamı kalmadı: şef geri gelir.
