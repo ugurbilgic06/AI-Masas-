@@ -63,7 +63,10 @@ public class CubukZeminiPlugin extends Plugin {
     protected void handleOnConfigurationChanged(Configuration yeni) {
         super.handleOnConfigurationChanged(yeni);
         // Capacitor'ün SystemBars eklentisi aynı anda zemini ve simgeleri temaya döndürür; ondan sonra boyanır.
-        if (ust != null) getActivity().getWindow().getDecorView().postDelayed(this::uygula, 100);
+        if (ust == null) return;
+        View pencere = getActivity().getWindow().getDecorView();
+        pencere.post(() -> pencere.post(this::uygula));
+        pencere.postDelayed(this::uygula, 100);
     }
 
     private void uygula() {
@@ -76,7 +79,15 @@ public class CubukZeminiPlugin extends Plugin {
         LayerDrawable zemin = new LayerDrawable(new Drawable[] { new ColorDrawable(alt), new ColorDrawable(ust) });
         zemin.setLayerGravity(1, Gravity.TOP);
         zemin.setLayerHeight(1, ustPay);
+        // Zemin değişince Android pencerenin kenar paylarını sıfırlar. Eski WebView'da sayfayı çubukların altından
+        // çıkaran, Capacitor'ün verdiği bu paylardır: korunur ve yeniden hesaplatılır, yoksa sayfa yukarı kayar.
+        int sol = pencere.getPaddingLeft();
+        int yukari = pencere.getPaddingTop();
+        int sag = pencere.getPaddingRight();
+        int asagi = pencere.getPaddingBottom();
         pencere.setBackground(zemin);
+        pencere.setPadding(sol, yukari, sag, asagi);
+        ViewCompat.requestApplyInsets(pencere);
         WindowInsetsControllerCompat c = cubuklar();
         c.setAppearanceLightStatusBars(acikRenk(ust));
         c.setAppearanceLightNavigationBars(acikRenk(alt));

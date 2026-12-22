@@ -93,7 +93,7 @@
   gap: 0.5625rem;
   width: 100%;
   overflow-x: auto;
-  padding: 0.375rem 0.875rem 0.5rem;
+  padding: 0.375rem calc(0.875rem + var(--yan-sag, 0px)) 0.5rem calc(0.875rem + var(--yan-sol, 0px));
   scroll-snap-type: x proximity;
   scroll-padding-inline: 0.875rem;
   overscroll-behavior-x: contain;
@@ -168,7 +168,8 @@
 
 @media (max-width: 370px) {
   .zamanlayicilar {
-    padding-inline: 0.625rem;
+    padding-right: calc(0.625rem + var(--yan-sag, 0px));
+    padding-left: calc(0.625rem + var(--yan-sol, 0px));
   }
 
   .zaman {

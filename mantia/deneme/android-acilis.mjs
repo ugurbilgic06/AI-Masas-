@@ -209,11 +209,15 @@ if (basla) {
     await uyu(3000);
     kare("magaza-ikinci-acilis");
     saatOkunuyor("A, ikinci açılış");
+    const yer = (await agacta(FORM, 6))?.y1;
     for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
       if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
       await uyu(3500);
       kare(`magaza-${mod === "yes" ? "karanlik" : "acik"}-mod`);
       saatOkunuyor(`A, ${ad}`);
+      // Pencerenin zemini değişince eski WebView'da kenar payı kaybolup sayfa saatin altına kayıyordu.
+      const simdi = (await agacta(FORM, 6))?.y1;
+      sonuc(`A, ${ad}: sayfa yerinden oynamadı`, Math.abs(simdi - yer) < 4, `${yer} → ${simdi}`);
     }
   }
 }
@@ -387,6 +391,8 @@ try {
   sonuc("B: titreşim ve durum çubuğu", [await cagri("Haptics.impact", `${P}.Haptics.impact({ style: "LIGHT" })`), await cagri("StatusBar.setBackgroundColor", `${P}.StatusBar.setBackgroundColor({ color: "#F6F0E5" })`)].every((r) => r.startsWith("tamam")));
 
   // ---------- karşılama, onay (dış bağlantı) ----------
+  // Çubukların rengi ekrana göre değişir; sayfanın boyu o sırada değişmemeli (sayfa zıplar, dokunuş yanlış yere gider).
+  await s.deger("(window.__boylar = [innerHeight], addEventListener('resize', () => window.__boylar.push(innerHeight)), 1)");
   await basYazi("/^Begin$/", "Begin");
   await bekle(`document.querySelectorAll(".riza input[type=checkbox]").length === 2`);
   // Dokunuş mu ulaşmadı, uygulama mı açmadı: sayfanın gördüğü olaylar kaldığında yazılır.
@@ -414,6 +420,8 @@ try {
 
   // ---------- doğum bilgisi: klavye, telefonun takvimi, şehir araması, harita ----------
   sonuc("B: doğum bilgisi formu açıldı", !!(await bekle(`document.querySelector(".form-ekrani") ? 1 : 0`)));
+  const boylar = JSON.parse(await s.deger("JSON.stringify(window.__boylar)"));
+  sonuc("B: ekran değişirken sayfa zıplamadı", new Set(boylar).size === 1, boylar.slice(0, 8).join(" → "));
   await bas(`document.querySelector("#kurulum-ad")`, "ad alanı");
   await uyu(1200);
   kabuk("input", "text", "Ava");

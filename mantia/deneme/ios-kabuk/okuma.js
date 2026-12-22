@@ -37,6 +37,31 @@
     for (const o of ["input", "change"]) e.dispatchEvent(new Event(o, { bubbles: true }));
   };
 
+  /** Sistemin kapladığı kenar (pt), CSS'in gördüğü güvenli alan payı. */
+  const pay = (kenar) => {
+    const d = document.createElement("i");
+    d.style.cssText = `position:fixed;padding-top:env(safe-area-inset-${kenar},0px)`;
+    document.body.append(d);
+    const v = parseFloat(getComputedStyle(d).paddingTop);
+    d.remove();
+    return v;
+  };
+  /** Sistemin kapladığı yerde kalan düğmeler: katlanan iPhone'da yandaki şerit (kamera, saat, pil), üstte saat ya da iPad'in
+   *  pencere düğmeleri. Üst çubuk yalnız sayfa başındayken sayılır. */
+  const ortulu = () =>
+    hepsi("button, a[href]")
+      .filter((e) => {
+        const k = e.getBoundingClientRect();
+        for (let y = e.parentElement; y; y = y.parentElement) if (y.scrollWidth > y.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(y).overflowX)) return false;
+        const ustte = e.closest(".ust-cubuk, .kamera-ust") && !(bul(".ekran")?.scrollTop > 0) && k.top < pay("top") - 1;
+        return k.width && (k.right > innerWidth - pay("right") + 1 || k.left < pay("left") - 1 || ustte);
+      })
+      .map((e) => duz(e.getAttribute("aria-label") || e.innerText).slice(0, 24));
+  const kenarlar = (ekran) => {
+    const a = ortulu();
+    sonuc(`${ekran}: hiçbir düğme sistemin altında değil`, !a.length, a.slice(0, 5).join(", "));
+  };
+
   const hatalar = [];
   addEventListener("error", (e) => hatalar.push(String(e.message || e.type)));
   addEventListener("unhandledrejection", (e) => hatalar.push("söz: " + String(e.reason?.message ?? e.reason)));
@@ -140,9 +165,13 @@
 
       // ---------- ilk açılış ----------
       sonuc("karşılama", await bekle(() => dugme(/^Begin$/), 30));
+      yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
+      kenarlar("karşılama");
       await kare("karsilama");
       await bas(() => dugme(/^Begin$/), "Begin");
       await bekle(() => hepsi(".riza input[type=checkbox]").length === 2);
+      yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt`);
+      kenarlar("onay");
       for (const k of hepsi(".riza .kare")) k.click();
       sonuc("iki onay kutusu işaretlendi", await bekle(() => hepsi(".riza input").every((k) => k.checked), 5));
       bul(".riza")?.scrollIntoView({ block: "center" });
@@ -169,6 +198,7 @@
         await sekme(ad);
         sonuc(`${ad} sekmesi`, await bekle(() => duz(bul(".alt-menu .etkin")?.innerText) === ad, 6));
         await uyu(800);
+        kenarlar(ad);
         await kare(`acik-${ad.toLowerCase()}`);
       }
       const tasan = document.documentElement.scrollWidth - innerWidth;
@@ -186,6 +216,7 @@
       await tur("Tarot");
       await bas(() => hepsi("[role=radio]").find((e) => duz(e.innerText) === "Draw for me"), "Draw for me");
       await uyu(500);
+      kenarlar("hazırlık");
       await kare("tarot-hazirlik");
       await bas(() => dugme(/^Start (live reading|conversation)$/), "Start live reading");
       await bekle(() => bul(".canli .ana-dugme:not([disabled])"));
@@ -201,6 +232,7 @@
         const resim = await bekle(() => hepsi(".canli .kart:not(.kapali) img").find((i) => i.complete && i.naturalWidth > 300), 90); // ilk bakış kartlar kapalıyken anlatılır (45 sn sürebiliyor)
         sonuc("rehber kartı çevirdi, resmi çizildi", resim, resim ? `${resim.naturalWidth}×${resim.naturalHeight}` : "");
         await uyu(1200);
+        kenarlar("canlı okuma");
         await kare("canli-kart");
 
         // Sistem mikrofonu bitirdi (telefon görüşmesi, Siri): uygulama kendisi yeniden açmalı.
@@ -214,7 +246,8 @@
         const hazirOnce = say("mantia.hazir");
         izler.length = gorunum.length = 0;
         yaz("arka plan");
-        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", 60), gorunum.join(", "));
+        // iOS 27'de çıkış olayı da dönüşte gelebiliyor: iki olay da "görünür" okunur.
+        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 90), gorunum.join(", "));
         const devam = await bekle(() => dugme(/^Continue$/) || say("mantia.hazir") > hazirOnce, 15);
         sonuc("dönünce rehber bekliyordu", devam, devam?.click ? "Continue görünüyor" : "sesle kendiliğinden döndü");
         const calOnce = calinan;
@@ -246,6 +279,7 @@
       await bas(() => dugme(/^Start live reading$/), "Start live reading");
       const video = await bekle(() => (bul(".canli video")?.videoWidth > 0 ? bul(".canli video") : null), 25);
       sonuc("kamera görüntüsü açık", video, `${video?.videoWidth}×${video?.videoHeight}; ${izler.join(" | ")}`);
+      kenarlar("kamera");
       await kare("kahve-kamera");
       izler.length = 0;
       medya.forEach((t) => t.stop());

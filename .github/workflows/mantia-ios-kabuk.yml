@@ -2,8 +2,9 @@ name: Mantia · gerçek iOS kabuğunda deneme (dal)
 # Yalnız claude/project-thread-xc7599 dalında çalışır. Uygulamanın kendi iOS kabuğu benzeticide açılır: gerçek RevenueCat
 # eklentisiyle satın alma çağrısı, ilk açılış, harita, sekmeler, gerçek sunucuyla kısa canlı tarot (birkaç sent), kesilen
 # mikrofon, arka plandan dönüş, kamera. Mağaza incelemesi iPhone uygulamasını iPad'de de açabilir: aynı deneme bir iPad'de
-# de yapılır. iOS 27 makinesi yavaştır (benzetici 6-8 dakikada açılır). Sonuç ve ekranlar mantia-derleme dalında
-# acilis/ios-kabuk-<ad>/, her makine bitince kendininkini yazar; uygulama derlemesi o dalı baştan yazar.
+# ve kapalı hâliyle katlanan iPhone Duo'da da yapılır. iOS 27 makinesi yavaştır (benzetici 6-8 dakikada açılır). Sonuç ve
+# ekranlar mantia-derleme dalında acilis/ios-kabuk-<ad>/, her makine bitince kendininkini yazar; uygulama derlemesi o dalı
+# baştan yazar.
 # Tek bir aygıt için: gh api ... /dispatches -f 'inputs[aygitlar]=[{"ad":"26.5","makine":"macos-26","ios":"26.5"}]'
 on:
   push:
@@ -31,7 +32,8 @@ jobs:
             {"ad":"18.6","makine":"macos-15","ios":"18.6"},
             {"ad":"26.5","makine":"macos-26","ios":"26.5"},
             {"ad":"26.5-ipad","makine":"macos-26","ios":"26.5","aygit":"^iPad Air 11"},
-            {"ad":"27","makine":"xcode-27","ios":"27","kat":4}
+            {"ad":"27","makine":"xcode-27","ios":"27","kat":4},
+            {"ad":"27-duo","makine":"xcode-27","ios":"27","kat":4,"aygit":"^iPhone Duo"}
           ]') }}
     steps:
       - uses: actions/checkout@v4

@@ -38,6 +38,8 @@ else:
 [ -n "$R" ] || exit 1
 U=$(xcrun simctl create mantia-kabuk "$CIHAZ" "$R") && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" > /dev/null
 echo "== $R ${CIHAZ##*.}" | tee "$CIKTI/sonuc.txt"
+# Katlanan iPhone'un iki ekranı var; kapalı açılır, dış ekranı "primary" adını taşır.
+EKRAN=(); [[ $CIHAZ == *Duo* ]] && EKRAN=(--display=primary)
 
 ac() { # ad, sayfa betiği, en çok saniye
   [[ $BOLUM == *$1* ]] || return 0
@@ -57,17 +59,17 @@ P
   xcrun simctl launch --console-pty "$U" $PAKET > "$kayit" 2>&1 &
   local surec=$! son=$((SECONDS + $3 * KAT)) yapilan=0 istek
   # Betiğin istekleri sırayla: "kare <ad>" ekran çeker, "karanlik" ve "aydinlik" telefonun görünümünü değiştirir,
-  # "arka plan" 8 saniyeliğine Ayarlar'ı açar.
+  # "arka plan" 8 saniyeliğine (yavaş makinede KAT katı) Ayarlar'ı açar.
   while [ $SECONDS -lt $son ]; do
     istek=$(grep -aoE 'KOPRU (kare [a-z0-9-]+|karanlik|aydinlik|arka plan)' "$kayit" | sed -n "$((yapilan + 1))p" | cut -d' ' -f2-)
     if [ -n "$istek" ]; then
       yapilan=$((yapilan + 1))
       echo "$(date +%T) $istek" >> "$CIKTI/$1-istekler.txt"
       case $istek in
-        kare*) xcrun simctl io "$U" screenshot "$CIKTI/$1-$(printf %02d $yapilan)-${istek#kare }.png" > /dev/null 2>&1 ;;
+        kare*) xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$CIKTI/$1-$(printf %02d $yapilan)-${istek#kare }.png" > /dev/null 2>&1 ;;
         karanlik) xcrun simctl ui "$U" appearance dark ;;
         aydinlik) xcrun simctl ui "$U" appearance light ;;
-        'arka plan') xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep 8; xcrun simctl launch "$U" $PAKET > /dev/null ;;
+        'arka plan') xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep $((8 * KAT)); xcrun simctl launch "$U" $PAKET > /dev/null ;;
       esac
       continue
     fi

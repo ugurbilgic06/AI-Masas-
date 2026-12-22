@@ -405,6 +405,9 @@
   min-width: 0;
   min-height: 0;
   --odak: var(--kamera-vurgu);
+  /* Görüntü yandaki sistem şeridinin altına uzar, düğmeler ve yazılar uzamaz. */
+  --yan-sol: var(--sol);
+  --yan-sag: var(--sag);
 }
 
 video,
@@ -468,7 +471,7 @@ video.gizli {
 
 /* Çark, sayılar, kartlar ya da altıgram: üst düğmelerle altyazının arasında, ikisine de değmeden. */
 .ses-sahnesi.cizimli {
-  padding: calc(var(--ust) + 4.125rem) 0 9.5rem;
+  padding: calc(var(--ust) + 4.125rem) var(--yan-sag) 9.5rem var(--yan-sol);
 }
 
 /* Rehber katılmadan altyazı yoktur, çizim onun yerini de kullanır. */
@@ -504,7 +507,7 @@ video.gizli {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: calc(var(--ust) + 0.75rem) 0.875rem 0.5rem;
+  padding: calc(var(--ust) + 0.75rem) calc(0.875rem + var(--yan-sag)) 0.5rem calc(0.875rem + var(--yan-sol));
 }
 
 .plakalar,
@@ -589,7 +592,7 @@ video.gizli {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 0.25rem 0.875rem 0.875rem;
+  padding: 0.25rem calc(0.875rem + var(--yan-sag)) 0.875rem calc(0.875rem + var(--yan-sol));
   overscroll-behavior: contain;
   scrollbar-width: none;
 }
@@ -781,7 +784,7 @@ video.gizli {
   max-height: min(52%, calc(100% - var(--ust) - 15rem));
   min-height: 0;
   overflow: hidden;
-  padding-bottom: calc(0.875rem + var(--alt));
+  padding: 0 var(--sag) calc(0.875rem + var(--alt)) var(--sol);
   border-top: 1px solid var(--cizgi);
   border-radius: 1.75rem 1.75rem 0 0;
   background: var(--panel-isik);
@@ -1159,7 +1162,8 @@ video.gizli {
 @media (max-width: 370px) {
   .kamera-ust {
     gap: 0.375rem;
-    padding-inline: 0.625rem;
+    padding-right: calc(0.625rem + var(--yan-sag));
+    padding-left: calc(0.625rem + var(--yan-sol));
   }
 
   .kamera-dugmeleri,
@@ -1262,7 +1266,7 @@ video.gizli {
   }
 
   .ses-sahnesi.cizimli {
-    padding: calc(var(--ust) + 3.5rem) 1.5rem 6rem 0;
+    padding: calc(var(--ust) + 3.5rem) 1.5rem 6rem var(--sol);
   }
 
   .yorum-alani {
@@ -1270,8 +1274,10 @@ video.gizli {
   }
 
   .vizor {
-    padding-left: env(safe-area-inset-left, 0px);
+    padding-left: var(--sol);
     padding-bottom: var(--alt);
+    --yan-sol: 0px;
+    --yan-sag: 0px;
   }
 
   .kamera-ust {
@@ -1301,9 +1307,7 @@ video.gizli {
     width: 48%;
     height: 100%;
     max-height: 100%;
-    padding-top: var(--ust);
-    padding-right: env(safe-area-inset-right, 0px);
-    padding-bottom: calc(0.5625rem + var(--alt));
+    padding: var(--ust) var(--sag) calc(0.5625rem + var(--alt)) 0;
     border-radius: 1.5rem 0 0 1.5rem;
   }
 
@@ -1343,7 +1347,8 @@ video.gizli {
   }
 
   .kamera-ust {
-    padding-inline: 1.5rem;
+    padding-right: calc(1.5rem + var(--yan-sag));
+    padding-left: calc(1.5rem + var(--yan-sol));
   }
 }
 

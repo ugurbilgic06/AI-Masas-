@@ -185,6 +185,9 @@
 
   --ust: env(safe-area-inset-top, 0px);
   --alt: env(safe-area-inset-bottom, 0px);
+  /* Katlanan iPhone kapalıyken kamera, saat ve pil sağdaki şerittedir (84 pt): iki yan eşit değildir. */
+  --sol: env(safe-area-inset-left, 0px);
+  --sag: env(safe-area-inset-right, 0px);
   --kenar: clamp(1rem, 5.13vw, 2.25rem);
   --menu: calc(max(4.625rem, 74px) + var(--alt));
   --egri: cubic-bezier(0.22, 0.72, 0.28, 1);
@@ -444,7 +447,7 @@ hr {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding-top: var(--ust);
+  padding: var(--ust) var(--sag) 0 var(--sol);
   background-color: var(--kagit);
   background-image: var(--sayfa-isik);
   background-repeat: no-repeat;
@@ -726,13 +729,12 @@ button.yuzey:not(:disabled):active {
   transform: scale(0.99);
 }
 
+/* Zemini yandaki sistem şeridinin altına uzar, içindekiler uzamaz. */
 .alt-alan {
   flex-shrink: 0;
-  width: 100%;
-  padding: 0.875rem max(
-    var(--kenar),
-    calc((100% - var(--okuma-genislik)) / 2 + var(--kenar))
-  ) calc(0.875rem + var(--alt));
+  margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
+  --yan: max(var(--kenar), calc((100% - var(--sol) - var(--sag) - var(--okuma-genislik)) / 2 + var(--kenar)));
+  padding: 0.875rem calc(var(--yan) + var(--sag)) calc(0.875rem + var(--alt)) calc(var(--yan) + var(--sol));
   border-top: 1px solid var(--cizgi);
   background: var(--kagit);
   box-shadow: var(--alt-golge);

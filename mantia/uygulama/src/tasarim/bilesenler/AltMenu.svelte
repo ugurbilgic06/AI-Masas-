@@ -44,7 +44,7 @@
   z-index: 40;
   inset: auto 0 0;
   height: var(--menu);
-  padding: 0 0 var(--alt);
+  padding: 0 var(--sag) var(--alt) var(--sol);
   border-top: 1px solid var(--cizgi);
   background: var(--menu-zemin);
   box-shadow: var(--menu-golge);
@@ -57,8 +57,7 @@
   max-width: 37.5rem;
   height: 100%;
   margin-inline: auto;
-  padding-inline: max(0.25rem, env(safe-area-inset-left, 0px))
-    max(0.25rem, env(safe-area-inset-right, 0px));
+  padding-inline: 0.25rem;
 }
 
 .sekme {

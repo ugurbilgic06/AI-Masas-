@@ -710,7 +710,11 @@ export async function baslat() {
   bildirimDokunusu((ek) => {
     if (ek.ekran === "bugun") git("bugun");
   });
+  let gizliydi = document.hidden;
   document.addEventListener("visibilitychange", () => {
+    // Çıkış olayı bazen ancak dönüşte geliyor (iOS 27), sayfa o an yeniden görünür: yine de çıkılmıştır, rehber bekler.
+    if (!document.hidden && !gizliydi) okuma.etkin?.gorunurluk(true);
+    gizliydi = document.hidden;
     okuma.etkin?.gorunurluk(document.hidden);
     if (document.hidden) return;
     void acilisSay();

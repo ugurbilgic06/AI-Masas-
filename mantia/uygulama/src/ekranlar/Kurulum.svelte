@@ -220,8 +220,9 @@
   display: grid;
   place-items: center;
   min-height: clamp(17rem, 39dvh, 27rem);
+  margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
   overflow: hidden;
-  padding: calc(var(--ust) + 2rem) 0.875rem 2rem;
+  padding: calc(var(--ust) + 2rem) calc(0.875rem + var(--sag)) 2rem calc(0.875rem + var(--sol));
   border-radius: 0 0 2.25rem 2.25rem;
   background: var(--gok-sahne);
   color: var(--gok-yazi);

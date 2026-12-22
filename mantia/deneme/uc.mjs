@@ -276,6 +276,14 @@ try {
       await page.getByRole("button", { name: "Continue", exact: true }).click();
       await canliBekle(page, 20000);
       not("kısa sürede dönünce Continue ile sürüyor", (await hal(page)) === "canli");
+      await bekle(2000);
+      // Yavaş telefonda iki olay da dönüşten sonra gelir: ikisinde de sayfa görünürdür.
+      await page.evaluate(() => { for (let i = 0; i < 2; i++) document.dispatchEvent(new Event("visibilitychange")); });
+      await bekle(500);
+      const h2 = await page.evaluate(() => [window.__mantia.okuma.etkin?.hal, window.__mantia.okuma.etkin?.molaNedeni].join());
+      not("çıkış olayı dönüşte gelirse de rehber bekler", h2 === "bekliyor,arka_plan", h2);
+      await page.getByRole("button", { name: "Continue", exact: true }).click();
+      await canliBekle(page, 20000);
       await bekle(3000);
       await gizle(page, true);
       const t0 = Date.now();

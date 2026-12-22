@@ -93,8 +93,9 @@
 .sahne {
   position: relative;
   isolation: isolate;
+  margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
   overflow: hidden;
-  padding: 1.25rem 0 1.375rem;
+  padding: 1.25rem var(--sag) 1.375rem var(--sol);
   background: var(--gok-sahne);
   color: var(--gok-yazi);
 }

@@ -148,8 +148,19 @@
   overflow: hidden;
 }
 
+/* Sahne yandaki sistem şeridinin altına uzar: payları kökün yerine içindekiler taşır. */
 .giris {
-  padding-top: 0;
+  padding: 0;
+}
+
+.giris .alt-alan {
+  margin-inline: 0;
+}
+
+.giris .bas {
+  max-width: calc(var(--okuma-genislik) + var(--sol) + var(--sag));
+  padding-right: calc(var(--kenar) + var(--sag));
+  padding-left: calc(var(--kenar) + var(--sol));
 }
 
 .akis {
@@ -167,7 +178,7 @@
   place-items: center;
   min-height: clamp(12.5rem, 27dvh, 22rem);
   overflow: hidden;
-  padding: calc(var(--ust) + 2rem) var(--kenar) 2.25rem;
+  padding: calc(var(--ust) + 2rem) calc(var(--kenar) + var(--sag)) 2.25rem calc(var(--kenar) + var(--sol));
   border-radius: 0 0 2.25rem 2.25rem;
   background: var(--gok-sahne);
   color: var(--gok-yazi);
@@ -181,11 +192,11 @@
   position: absolute;
   z-index: 1;
   top: calc(var(--ust) + 0.625rem);
-  inset-inline-end: calc(var(--kenar) - 0.25rem);
+  inset-inline-end: calc(var(--kenar) - 0.25rem + max(var(--sol), var(--sag)));
   display: inline-flex;
   align-items: center;
   gap: 0.4375rem;
-  max-width: calc(100% - 2 * var(--kenar));
+  max-width: calc(100% - 2 * var(--kenar) - var(--sol) - var(--sag));
   padding-inline: 0.75rem 0.9375rem;
   border: 1px solid var(--gok-ince);
   border-radius: 99px;

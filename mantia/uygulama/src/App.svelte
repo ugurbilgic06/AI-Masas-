@@ -155,11 +155,11 @@
 .bildirim {
   position: fixed;
   z-index: 60;
-  right: var(--kenar);
+  right: calc(var(--kenar) + var(--sag));
   bottom: calc(1.5rem + var(--alt));
-  left: var(--kenar);
+  left: calc(var(--kenar) + var(--sol));
   width: fit-content;
-  max-width: min(32rem, calc(100% - 2 * var(--kenar)));
+  max-width: min(32rem, calc(100% - 2 * var(--kenar) - var(--sol) - var(--sag)));
   margin-inline: auto;
   padding: 0.9375rem 1.125rem;
   border: 1px solid var(--sinir);
