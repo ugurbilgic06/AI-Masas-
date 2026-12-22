@@ -1,12 +1,12 @@
 name: Sofrato · iPhone derleme denetimi (dal)
-# Yalnız claude/project-thread-mihzwy dalında ve yalnız iPhone kabuğunun dosyaları değişince çalışır: imzasız derlemeyle
+# Yalnız claude/project-thread-mihzwy dalında ve yalnız iPhone kabuğunun dosyaları ya da bu dosya değişince çalışır: imzasız derlemeyle
 # Xcode projesinin derlendiğini doğrular. Mağaza yapısı Mac'te alınır. Her gönderimde çalışmaz, çünkü GitHub'ın Mac
 # makinesi 15 dakikada boşalmazsa iş hiç başlamadan düşüyor ve hata postası gidiyordu. Boş Mac 12 dakikada bulunamazsa
 # bekci işi çalıştırmayı iptal eder (posta gitmez); gerçek derleme hatası kırmızı kalır.
 on:
   push:
     branches: [claude/project-thread-mihzwy]
-    paths: ['sofrato/store-kit/ios/**', 'sofrato/store-kit/package.json', 'sofrato/store-kit/package-lock.json', 'sofrato/store-kit/capacitor.config.*']
+    paths: ['.github/workflows/sofrato-ios.yml', 'sofrato/store-kit/ios/**', 'sofrato/store-kit/package.json', 'sofrato/store-kit/package-lock.json', 'sofrato/store-kit/capacitor.config.*']
   workflow_dispatch:
 permissions:
   contents: read
