@@ -33,11 +33,13 @@ export const SENARYO = {
   erken: { ...DERS, erken: true },
   erkentv: { ...DERS, erken: true, tv: 0.03 },
   erkentvb: { ...DERS, erken: true, tv: 0.03, kulaklik: true },
+  ing: { ...DERS, dil: "en-US" },
 };
 for (const [ad, s] of Object.entries(SENARYO)) SENARYO["kapi" + ad] = { ...s, kapi: true };
 const KARE = readFileSync(yol("../test/uzun/k03.jpg")).toString("base64");
 const { mikrofonKapisi } = kapiKodu();
 
+const soyledi = (y) => y.alt.map((a) => a[2]).join("").trim();
 /** Bir ders. Uygulamanın ölçütleri motor.svelte.ts'ten (2.0): konuşma eşiği, hoca konuşurken kapanan mikrofon, kare aralığı. */
 export function ders(ad, s) {
   return new Promise((coz) => {
@@ -58,6 +60,7 @@ export function ders(ad, s) {
     // Hocanın her yanıtı: altyazı parçaları [an, o ana dek gelen ses (sn), metin] ve toplam ses. Komut okursa ne kadarı duyuldu?
     const yanitlar = [];
     let suan = { alt: [], ses: 0 };
+    const pcm = new Map(); // yanıt → ses parçaları (yalnız OLCUM açıkken): komut okunan yanıt günlüğe yazılır
     const yaz = (tur, ek = "") => {
       const t = +((Date.now() - t0) / 1000).toFixed(1);
       olay.push({ t, tur });
@@ -71,7 +74,8 @@ export function ders(ad, s) {
     const bit = () => {
       clearInterval(z);
       soz();
-      coz({ ad, ...s, cizelge, olay, sayac, soruSonu, yanitlar, sesli: +sesli.toFixed(1), durdu });
+      const okunan = [...pcm].filter(([y]) => KOMUT_IZI.test(soyledi(y))).map(([y, p]) => [y, Buffer.concat(p)]);
+      coz({ ad, ...s, cizelge, olay, sayac, soruSonu, yanitlar, okunan, sesli: +sesli.toFixed(1), durdu });
     };
     ws.onmessage = (e) => {
       const x = JSON.parse(e.data);
@@ -127,6 +131,7 @@ export function ders(ad, s) {
         const sn = (x.delta.length * 0.75) / 48000;
         sesli += sn;
         suan.ses += sn;
+        if (process.env.OLCUM) pcm.set(suan, [...(pcm.get(suan) || []), Buffer.from(x.delta, "base64")]);
         calmaBitis = Math.max(calmaBitis, Date.now()) + sn * 1000;
         kapi?.calar(sn * 1000, Date.now());
         if (ilkSes) yaz("ses");
@@ -187,8 +192,18 @@ if (dogrudan) {
     console.log(`   hoca ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
     for (const c of r.cizelge) console.log("   " + c);
   }
-  if (process.env.OLCUM) for (const r of sonuclar) console.log(`OLCUM ${r.ad} ${JSON.stringify(r.yanitlar)}`);
-  const okunan = sonuclar.flatMap((r) => (r.yanitlar || []).map((y) => [r.ad, y.alt.map((a) => a[2]).join("").trim()])).filter(([, m]) => KOMUT_IZI.test(m));
+  if (process.env.OLCUM)
+    for (const r of sonuclar) {
+      console.log(`OLCUM ${r.ad} ${JSON.stringify(r.yanitlar)}`);
+      // Komut okunan yanıtın sesi, 24 kHz'ten 8 kHz'e indirilmiş 16 bit PCM: günlükten geri çevrilip dinlenir.
+      for (const [y, p] of r.okunan || []) {
+        const a = new Int16Array(p.buffer.slice(p.byteOffset, p.byteOffset + (p.length & ~1))), k = new Int16Array(Math.floor(a.length / 3));
+        for (let i = 0; i < k.length; i++) k[i] = (a[3 * i] + a[3 * i + 1] + a[3 * i + 2]) / 3;
+        const m = Buffer.from(k.buffer).toString("base64"), no = r.yanitlar.indexOf(y);
+        for (let i = 0; i < m.length; i += 4000) console.log(`SES ${r.ad}-${no} ${i} ${m.slice(i, i + 4000)}`);
+      }
+    }
+  const okunan = sonuclar.flatMap((r) => (r.yanitlar || []).map((y) => [r.ad, soyledi(y)])).filter(([, m]) => KOMUT_IZI.test(m));
   console.log(`\nhocanın sesli okuduğu komut: ${new Set(okunan.map(([ad]) => ad)).size} ders${okunan.map(([ad, m]) => `\n   ${ad}: ${m.slice(-160)}`).join("")}`);
   console.log("\nözet (saniye; yok: hoca konuşmadı)");
   const v = (x) => (x === null ? "yok" : String(x)).padEnd(6);
