@@ -188,6 +188,87 @@ h3 {
   text-transform: uppercase;
 }
 
+/* Uygulamayı indir: telefonda altta duran şerit, bilgisayarda karekod */
+.serit {
+  position: sticky;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 8px 8px 8px 10px;
+  border-radius: 18px;
+  background: var(--murekkep);
+  color: #c9c9c1;
+  font-size: 14px;
+  line-height: 1.3;
+  text-decoration: none;
+  box-shadow: 0 12px 30px -10px rgba(20, 20, 19, 0.55);
+}
+.serit img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.serit b {
+  display: block;
+  color: var(--beyaz);
+  font-size: 16px;
+  font-weight: 680;
+}
+.serit i {
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: var(--beyaz);
+  color: var(--murekkep);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+.devam > .serit {
+  margin: 0 var(--kenar) 24px;
+}
+.kare {
+  display: none;
+}
+@media (min-width: 820px) {
+  .serit {
+    display: none;
+  }
+  .al {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .al > div {
+    flex: 1 1 auto;
+    max-width: 380px;
+  }
+  .kare {
+    display: block;
+    flex: none;
+    width: 132px;
+  }
+  .al .kare {
+    margin-top: 28px;
+  }
+  .proje .cagri .kare {
+    margin-top: 18px;
+  }
+  .kare img {
+    width: 132px;
+    height: 132px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--cizgi);
+  }
+  .kare figcaption {
+    margin-top: 8px;
+  }
+}
+
 /* Kahraman bölümü */
 .kahraman .kap {
   display: grid;
