@@ -18,14 +18,15 @@
   }
 
   // iPhone'da klavye sayfayı kısaltmaz, altını örter. Örtülen pay gövdenin altına boşluk olur: son satır ve düğmeler
-  // klavyenin üstüne kadar kayar. Android'de pencere zaten kısalır, pay sıfır çıkar.
+  // klavyenin üstüne kadar kayar. Android'de pencere zaten kısalır, pay sıfır çıkar. Pencere sayfanın en üstünden başlar,
+  // alt kenarı kendi boyudur; getBoundingClientRect olmaz: iPhone sayfayı klavye için kaydırınca kaymayı ondan da düşer.
   function klavyePayi(node: HTMLDialogElement) {
     const gorunen = window.visualViewport;
     if (!gorunen) return;
     const olc = () => {
       const yazilan = document.activeElement;
       const yaziyor = !!yazilan && node.contains(yazilan) && yazilan.matches("input, textarea") && gorunen.scale < 1.05;
-      const ortulen = yaziyor ? node.getBoundingClientRect().bottom - gorunen.offsetTop - gorunen.height : 0;
+      const ortulen = yaziyor ? node.offsetHeight - gorunen.offsetTop - gorunen.height : 0;
       node.style.setProperty("--klavye", `${Math.max(0, Math.round(ortulen))}px`);
     };
     gorunen.addEventListener("resize", olc);
