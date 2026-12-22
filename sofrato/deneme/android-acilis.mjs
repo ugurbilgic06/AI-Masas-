@@ -569,11 +569,11 @@ try {
   await gec("/^I agree$/", "I agree", DUGME("/^Continue$/") + " ? 1 : 0");
   await gec("/^Continue$/", "Continue", DUGME("/^Go to the kitchen$/") + " ? 1 : 0");
   await gec("/^Go to the kitchen$/", "Go to the kitchen", MUTFAK);
-  const anaEkran = !!(await bekle(MUTFAK));
-  sonuc("B: ana ekran açıldı", anaEkran);
+  const mutfakta = !!(await bekle(MUTFAK));
+  sonuc("B: ana ekran açıldı", mutfakta);
   await uyu(1500);
   kare("mutfak");
-  if (!anaEkran) {
+  if (!mutfakta) {
     not("ana ekrana varılamadı, sonraki denetimler yapılmadı");
     bitir();
   }
