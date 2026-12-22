@@ -454,6 +454,8 @@ try {
     await uyu(3000);
     kare("canli-ders");
     sonuc("B: kamera görüntüsü açık", !!(await s.deger(`document.querySelector(".sahne video")?.videoWidth > 0`)));
+    // Sunucu 0.3.7'den beri uygulamanın yoklamasına yanıt verir: ölen bağlantı böyle 20 saniyede anlaşılır.
+    sonuc("B: sunucu bağlantı yoklamasına yanıt veriyor", !!(await bekle(ws(`k.y === "al" && k.tip === "hoca.nabiz"`), 30)));
     not(`canlı ekran: ${await s.deger(`(document.querySelector(".sahne")?.innerText || "").replace(/\\s+/g, " ").slice(0, 260)`)}`);
     await uyu(6000);
     kare("canli-ders-2");
