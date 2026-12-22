@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.10";
+const SURUM = "0.3.11";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -41,6 +41,8 @@ const VARSAYILAN = {
   kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa ders kapanır, süresi işlemez; 0 kapalı
   ses_tut_ms: 4000, // arka plan sesliyken hocadan söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
   ses_tepe_kat: 1.5, // öğrencinin sözü, arka planın son 20 saniyedeki en yüksek yerinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
+  yazili_duzelt: 1, // hoca aracı çağırmak yerine komutu sesli okursa bir sonraki uygulama mesajı onu uyarır; 0 kapalı
+  yazili_yenile: 2, // aynı bağlantıda bu kadarıncı sesli komuttan sonra bağlantı, gösterim sürerken temiz özetle yenilenir; 0 kapalı
   ses: "", // boşsa modelin varsayılan sesi
   usd_tl: 51.3,
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
@@ -170,57 +172,139 @@ function temizMetin(x, n) {
 }
 
 // ---------- hocanın sözü: sahne notu ve yazıyla yazılmış araç çağrısı ----------
-// Gemini bazen aracı işlev çağrısı yerine yazıyla "çağırıyor" (ör. "*(Sessizce aracı çağırır)*", <invoke_call> ornek_cal ...,
-// dinle(desen="DTDT"), vurus_goster(vurus=D) ya da yalnız parametresi: {vurus:D}, (vurus="D"), {metin:Düm vuruşu}).
+// Gemini bazen aracı işlev çağrısı yerine yazıyla "çağırıyor" ve yazdığını sesli okuyor: vurus_goster(vurus=D),
+// {dinle(baslik="Dum-Tek", desen="DTDT", bolum=2)}, ornek_cal{desen: "dum",tekrar: 2}, <tool_call>vurus_goster{vurus:"D"}</tool_call>,
+// "*(Sessizce aracı çağırır)*" ya da yalnız parametresi: {vurus:D}, (vurus="D"), {metin:Düm vuruşu}.
 // Bunlar öğrencinin ekranına ve konuşma geçmişine (yenilemede modelin kendini taklit etmesine) gitmesin.
 const ARAC_ADI = /\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste|metronom|hatirla)\b/;
-const ALAN_ADI = "vurus|tekrar|metin|desen|notalar|baslik|tempo|acik|neden|not";
-const ARAC_ALANI = new RegExp(`(^|\\()\\W*(${ALAN_ADI})\\W{0,3}[:=]`, "i");
-/** Kapanmamış etiket, kod, JSON, parantez ya da yıldız: devamı gelmeden ekrana gitmez. */
-const ACIK_YAPI = new RegExp(`<[A-Za-z_/][^<>]*$|<$|\`\`\`[\\s\\S]*$|\`+[^\`]*$|\\{[^{}]*$|\\*?(?:\\b\\w+)?\\((?:[^()\\n]*|\\s*"?(?:${ALAN_ADI})"?\\s*[:=][\\s\\S]*)$|\\*$`, "i");
-/** İşlev çağrısı gibi yazılmış araç: 1 adı (olmayabilir), 2 parametreleri. */
-const YAZILI_CAGRI = new RegExp(`\\*?(?:\\b([a-z]\\w*))?\\(\\s*((?:"?(?:${ALAN_ADI})"?\\s*[:=]\\s*(?:"[^"\\n]*"|'[^'\\n]*'|[^()"',\\n]*)\\s*,?\\s*)+)\\)\\*?`, "gi");
+const ARAC_ADLARI = ["ornek_cal", "birlikte_cal", "dinle", "vurus_goster", "adimi_tamamla", "ekrana_yaz", "yakin_cekim_iste", "metronom", "hatirla"];
+const ARAC_ALANLARI = ["vurus", "desen", "notalar", "baslik", "metin", "bolum", "olcu", "sureler", "tekrar", "tempo", "acik", "neden", "not"];
+const CALMA_ARACI = new Set(["ornek_cal", "birlikte_cal", "dinle", "vurus_goster"]);
+const ALAN_ADI = ARAC_ALANLARI.join("|");
+/** Kapanmamış etiket, kod, parantez ya da yıldız: devamı gelmeden ekrana gitmez. */
+const ACIK_YAPI = new RegExp(`<[A-Za-z_/][^<>]*$|<$|\`\`\`[\\s\\S]*$|\`+[^\`]*$|\\*?(?:\\b\\w+)?\\((?:[^()\\n]*|\\s*"?(?:${ALAN_ADI})"?\\s*[:=][\\s\\S]*)$|\\*$`, "i");
+/** Sözde geçemeyecek komut izi: buradan sonrasının sesi öğrenciye gitmez. "{pause}" gibi işaretler komut değildir. */
+const KOMUT_IZI = new RegExp(
+  `[a-z]_[a-z]|\`\`\`|<\\/?(?:function|tool|invoke|param|call)|\\{\\s*["']?(?:${ARAC_ADLARI.join("|")}|${ALAN_ADI}|name|tool|function|action)\\b|\\b(?:dinle|metronom|hatirla)[({]|\\(\\s*["']?(?:${ALAN_ADI})["']?\\s*=|[{<]\\s*$`,
+  "i"
+);
 const SAHNE = /çağır|araç|arac[ıi]|\btool|function|invoke|sessizce|silently|\bcalls?\b|\bcalling\b/i;
+/** Ad ve alanlar Türkçe harfle de yazılabiliyor: "vuruş_göster", "başlık". */
+const sadeAd = (x) => String(x || "").toLowerCase().replace(/[ışğüöçâ]/g, (h) => "isguoca"["ışğüöçâ".indexOf(h)]);
+/** t[i]'deki ayracın kapandığı yer; kapanmadıysa -1. Tırnak içindekiler sayılmaz (Maksum'un kesme işareti tırnak değildir). */
+function ayracSonu(t, i) {
+  const yigin = [];
+  let tirnak = "";
+  for (; i < t.length; i++) {
+    const c = t[i];
+    if (tirnak) {
+      if (c === tirnak && t[i - 1] !== "\\" && /^\s*([,)}\]:=]|$)/.test(t.slice(i + 1, i + 12))) tirnak = "";
+    } else if ((c === '"' || c === "'") && /[=:,([{]\s*$/.test(t.slice(Math.max(0, i - 6), i))) tirnak = c;
+    else if (c === "(" || c === "{" || c === "[") yigin.push(c === "(" ? ")" : c === "{" ? "}" : "]");
+    else if (c === yigin.at(-1)) {
+      yigin.pop();
+      if (!yigin.length) return i;
+    }
+  }
+  return -1;
+}
+/** "vurus: D, tekrar=2", JSON: { ad (JSON'da yazıyorsa), arg }. */
+function komutAlanlari(ic) {
+  let ad = "";
+  const arg = {};
+  for (const m of ic.matchAll(/["']?([\p{L}_]+)["']?\s*[:=]\s*(?:"(.*?)"(?=\s*(?:[,)}\]]|$))|'(.*?)'(?=\s*(?:[,)}\]]|$))|\[([^\]]*)\]|([^,{}\n]*))/gu)) {
+    const alan = sadeAd(m[1]), ham = (m[5] ?? "").trim();
+    const deger = m[2] ?? m[3] ?? (m[4] != null ? m[4].replace(/["',\s]+/g, " ").trim() : /^(true|false)$/i.test(ham) ? /^t/i.test(ham) : ham !== "" && Number.isFinite(+ham) ? +ham : ham);
+    if (ARAC_ALANLARI.includes(alan)) arg[alan] ??= deger;
+    else if (/^(name|tool|tool_name|function|function_name|action)$/.test(alan) && ARAC_ADLARI.includes(sadeAd(deger))) ad = sadeAd(deger);
+  }
+  return { ad, arg };
+}
+/** Hangi çalma aracı olduğu yazılmamış: hemen önceki sözden çıkar. */
+function sozdenArac(once) {
+  once = once.slice(-200).toLocaleLowerCase("tr");
+  if (/birlikte|together/.test(once)) return "birlikte_cal";
+  if (/tek başına|sıra sende|şimdi sen|your turn|on your own|by yourself/.test(once)) return "dinle";
+  return /önce ben|ben çal|izle|takip et|dinleyelim|watch|let me play|i'll play|listen first/.test(once) ? "ornek_cal" : "";
+}
+/** Sözün içinde işlev çağrısı gibi yazılmış komutlar: { bas, son, ad ("" tanınmadı), arg, acik (kapanmadı) }. */
+function yaziliCagrilar(t) {
+  const liste = [];
+  for (let i = 0; i < t.length; i++) {
+    if (t[i] !== "(" && t[i] !== "{") continue;
+    const once = t.slice(0, i).match(/[\p{Script=Latin}_][\p{Script=Latin}\d_.:]*$/u) || t.slice(0, i).match(new RegExp(`\\b(?:${ARAC_ADLARI.join("|")})[ \\t]+$`));
+    const tamAd = once ? once[0].trim() : "", yazilan = sadeAd(tamAd.split(/[.:]/).pop());
+    const kapanis = ayracSonu(t, i), ic = t.slice(i + 1, kapanis < 0 ? undefined : kapanis);
+    const alan = ic.match(/^\s*["']?([\p{L}]+)["']?\s*([:=])/u), alanAdi = alan ? sadeAd(alan[1]) : "";
+    const alanli = ARAC_ALANLARI.includes(alanAdi), bilinen = ARAC_ADLARI.includes(yazilan);
+    // Olağan parantez ("dinle (dikkatle)", "(tempo: 60)") komut değildir; süslü ayraç sözde hiç geçmez.
+    const komut = t[i] === "{" || yazilan.includes("_") || (bilinen && (!ic.trim() || alanli)) || /[a-z]_[a-z]+\s*[({]/i.test(ic)
+      || (alanli && (alan[2] === "=" || ["vurus", "desen", "notalar", "baslik", "metin"].includes(alanAdi)));
+    if (!komut) continue;
+    let bas = i - (once && (bilinen || yazilan.includes("_") || alanli || t[i] === "(") ? once[0].length : 0), son = kapanis < 0 ? t.length : kapanis + 1;
+    while (bas > 0 && /[*`[]/.test(t[bas - 1])) bas--;
+    while (son < t.length && /[*`\]]/.test(t[son])) son++;
+    const icteki = yaziliCagrilar(ic).filter((c) => c.ad);
+    if (icteki.length) liste.push(...icteki.map((c, n) => ({ ...c, bas: n ? son : bas, son, acik: kapanis < 0 })));
+    else {
+      const { ad: yazdigi, arg } = komutAlanlari(ic);
+      let ad = bilinen ? yazilan : yazdigi;
+      if (!ad) ad = "vurus" in arg ? "vurus_goster" : "desen" in arg || "notalar" in arg ? sozdenArac(t.slice(0, bas)) || "ornek_cal" : "metin" in arg ? "ekrana_yaz" : "neden" in arg ? "yakin_cekim_iste" : "not" in arg ? "hatirla" : "acik" in arg ? "metronom" : "";
+      if (ad === "vurus_goster") {
+        arg.vurus = sadeAd(arg.vurus).slice(0, 1).toUpperCase();
+        if (!/^[DTKSH]$/.test(arg.vurus)) ad = "";
+      } else if ((ad === "ekrana_yaz" && !arg.metin) || (ad === "hatirla" && !arg.not) || (ad === "metronom" && !("acik" in arg))) ad = "";
+      liste.push({ bas, son, ad, arg, acik: kapanis < 0 });
+    }
+    i = son - 1;
+  }
+  return liste;
+}
+/** Komutu sesli okuyan hocaya giden uyarı: gösterimin sonucuna eklenir; hiçbir şey çalıştırılamadıysa kendi başına gider. */
+const KOMUT_UYARI = " Not: bu aracı işlev çağrısıyla çağırmadın, adını ve parametrelerini sesli okudun; öğrenci anlamsız sözler duydu. Araç adını, parametreyi ve ayracı bir daha söyleme; bundan sonraki her aracı yalnız gerçek işlev çağrısıyla çağır. Bu nottan öğrenciye söz etme.";
+const KOMUT_YENIDEN = "[Uygulama] Az önce bir aracı işlev çağrısıyla çağırmak yerine sesli okudun; hiçbir şey çalışmadı, öğrenci anlamsız sözler duydu. Bundan öğrenciye söz etme. O aracı şimdi yalnız gerçek işlev çağrısıyla çağır.";
 /** Hocanın konuşma metnini ekran ve geçmiş için temizler. Akışta (son=false) kapanmamış yapı tutulur; yanıt bitince atılır. */
 function konusmaTemizle(t, son = false) {
   let x = String(t || "")
     .replace(/<(invoke_call|tool_call|function_call|invoke|tool_code|function_calls)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/\{[^{}]{0,400}\}/g, " ")
-    .replace(/\{[^{}]{0,400}\}/g, " ") // iç içe JSON: içteki silinince dıştaki de kapanır
-    .replace(YAZILI_CAGRI, " ")
+    .replace(/```[\s\S]*?```/g, " ");
+  const komutlar = yaziliCagrilar(x);
+  if (komutlar.length) {
+    let y = "", yer = 0;
+    for (const k of komutlar) {
+      if (k.bas > yer) y += x.slice(yer, k.bas);
+      y += " ";
+      yer = Math.max(yer, k.son);
+    }
+    x = y + x.slice(yer);
+  }
+  x = x
     .replace(/\b\w*\(\s*\)/g, " ")
-    .replace(/\*?\(([^()\n]{0,160})\)\*?/g, (m, ic) => (SAHNE.test(ic) || ARAC_ADI.test(ic) || ARAC_ALANI.test(ic) ? " " : m))
+    .replace(/\*?\(([^()\n]{0,160})\)\*?/g, (m, ic) => (SAHNE.test(ic) || ARAC_ADI.test(ic) ? " " : m))
     .replace(/<\/?[A-Za-z_][^<>\n]{0,200}>/g, " ")
     .replace(/\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste)\b/g, " ");
   // Söz akarken sondaki kelime araç adının başı olabilir ("dinle", ardından "("): devamı gelene kadar bekler.
-  if (!son) x = x.replace(/[\p{Script=Latin}_][\p{Script=Latin}\d_.]*$/u, "");
+  if (!son) x = x.replace(/[\p{Script=Latin}_][\p{Script=Latin}\d_.:]*$/u, "").replace(/\b(?:dinle|metronom|hatirla)\s+$/, "");
   const acik = x.search(ACIK_YAPI);
   if (acik >= 0) {
     const kuyruk = x.slice(acik);
-    // Yanıt bitti: kapanmamış parantez sahne notu değilse metne döner; etiket, kod, JSON ve tek yıldız atılır.
-    x = x.slice(0, acik) + (son && /^\*?\w*\(/.test(kuyruk) && !SAHNE.test(kuyruk) && !ARAC_ADI.test(kuyruk) && !ARAC_ALANI.test(kuyruk) ? kuyruk.replace(/^\*/, "") : "");
+    // Yanıt bitti: kapanmamış parantez sahne notu değilse metne döner; etiket, kod ve tek yıldız atılır.
+    x = x.slice(0, acik) + (son && /^\*?\w*\(/.test(kuyruk) && !SAHNE.test(kuyruk) && !ARAC_ADI.test(kuyruk) ? kuyruk.replace(/^\*/, "") : "");
   }
-  return x.replace(/[ \t]{2,}/g, " ").replace(/ +\n/g, "\n").replace(/\n{3,}/g, "\n\n");
+  // Sondaki boşluk gitmez: ardından silinen bir komut gelirse gönderilmiş metnin devamı tutmaz, altyazı orada kalırdı.
+  return x.replace(/[ \t]{2,}/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trimEnd();
 }
 /** Model aracı işlev çağrısı yerine yazıyla "çağırdıysa" hangi araçlar olduğunu bulur (yoksa boş dizi). */
 function yaziliAraclar(t) {
   t = String(t || "");
-  // İşlev çağrısı gibi yazılmış. Adı düşmüşse ya da uydurmaysa araç alanından belli olur.
-  const cagrilar = [...t.matchAll(YAZILI_CAGRI)].map((m) => {
-    const arg = Object.fromEntries([...m[2].matchAll(/(\w+)"?\s*[:=]\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^,]*))/g)].map((a) => [a[1].toLowerCase(), (a[2] ?? a[3] ?? a[4]).trim()]));
-    const ad = String(m[1] || "").toLowerCase();
-    return { yer: m.index, ad: ["ornek_cal", "birlikte_cal", "dinle"].includes(ad) ? ad : arg.vurus ? "vurus_goster" : arg.metin ? "ekrana_yaz" : "", arg };
-  });
-  // Yalnız parametre yazılmış: araç alan adından belli. Vuruş gösterilecekse adı rehberde zaten yazar, metin gerekmez.
-  const alan = (ad) => [...t.matchAll(new RegExp(`\\{\\s*"?${ad}"?\\s*:\\s*"?([^{}",]{1,80})"?[^{}]*\\}`, "gi"))];
-  for (const m of alan("vurus")) cagrilar.push({ yer: m.index, ad: "vurus_goster", arg: { vurus: m[1].trim(), tekrar: (m[0].match(/"?tekrar"?\s*:\s*(\d)/i) || [])[1] } });
-  const gecerli = cagrilar.filter((c) => c.ad && (c.ad !== "vurus_goster" || /^[DTKSH]/i.test(c.arg.vurus))).sort((a, b) => a.yer - b.yer);
-  if (gecerli.length) return gecerli.slice(0, 3).map(({ ad, arg }) => ({ ad, arg }));
+  let c = yaziliCagrilar(t).filter((x) => x.ad);
+  // Vuruş gösterilecekse adı rehberde zaten yazar, ekrana yazı gerekmez.
+  if (c.some((x) => x.ad === "vurus_goster")) c = c.filter((x) => x.ad !== "ekrana_yaz");
+  const gorulen = new Set();
+  c = c.filter((x) => !gorulen.has(x.ad + JSON.stringify(x.arg)) && gorulen.add(x.ad + JSON.stringify(x.arg)));
+  if (c.length) return c.slice(0, 3).map(({ ad, arg }) => ({ ad, arg }));
   const calma = yaziliCalma(t);
-  if (calma) return [calma];
-  const metin = alan("metin")[0];
-  return metin ? [{ ad: "ekrana_yaz", arg: { metin: metin[1].trim() } }] : [];
+  return calma ? [calma] : [];
 }
 /** Yazıyla "çağrılmış" çalma aracı (örnek, birlikte, dinle) ya da null. */
 function yaziliCalma(t) {
@@ -233,11 +317,8 @@ function yaziliCalma(t) {
     const notlar = t.match(/\(([^()\n]{0,160})\)/g) || [];
     const n = notlar.find((p) => SAHNE.test(p));
     if (!n) return null;
-    const once = t.slice(Math.max(0, t.indexOf(n) - 200), t.indexOf(n)).toLocaleLowerCase("tr");
-    if (/birlikte|together/.test(once)) ad = "birlikte_cal";
-    else if (/tek başına|sıra sende|şimdi sen|your turn|on your own|by yourself/.test(once)) ad = "dinle";
-    else if (/önce ben|ben çal|izle|takip et|watch|let me play|i'll play|listen first/.test(once)) ad = "ornek_cal";
-    else return null;
+    ad = sozdenArac(t.slice(0, t.indexOf(n)));
+    if (!ad) return null;
   }
   let arg = {};
   const j = t.match(/\{[^{}]*\}/);
@@ -609,7 +690,7 @@ function vurmaliBilgisi(enst, ek = {}) {
     : k === "hint" ? "D pes (büyük davul), T tiz (küçük davul), K tiz (öbür el)"
     : "D düm (bas, derinin ortası, güçlü el), T tek (tiz, kenar, güçlü el), K ka (tiz, kenar, zayıf el), S şak (slap)" + (["def", "riq", "daf"].includes(enst.id) ? ", H zil" : "");
   const rehber = ek.rehber
-    ? `Ekranda resimli vuruş rehberi var: enstrümanın çizimi üstünde her vuruşun yeri, hangi el ve elin neresi (düz parmaklar, yüzük parmağı, avuç) görünür; örnek ve birlikte çalarken her vuruşta çizimdeki el o yere gider ve yer yanar. Bir vuruşu ilk kez öğretirken, öğrenci "nereye", "hangi elle", "nasıl vuruyorum" diye sorduğunda ya da raporda bir vuruşun tınısı yanlış çıktığında vurus_goster aracını işlev çağrısıyla çağır (parametre vurus: D, T, K, S ya da H); bu harfi söze karıştırma. Vuruşun yerini ve elini asla yalnız sözle anlatma ("elinin ortası", "sağ taraf" gibi sözler tek başına anlaşılmıyor); önce resmi göster, sonuç gelince en çok bir kısa cümle ekle. Sıra: tek tek vuruşları resimle göster → deseni ornek_cal ile çal → birlikte_cal → dinle.\n`
+    ? `Ekranda resimli vuruş rehberi var: enstrümanın çizimi üstünde her vuruşun yeri, hangi el ve elin neresi (düz parmaklar, yüzük parmağı, avuç) görünür; örnek ve birlikte çalarken her vuruşta çizimdeki el o yere gider ve yer yanar. Bir vuruşu ilk kez öğretirken, öğrenci "nereye", "hangi elle", "nasıl vuruyorum" diye sorduğunda ya da raporda bir vuruşun tınısı yanlış çıktığında vurus_goster aracını işlev çağrısıyla çağır; vuruşun harfini söze karıştırma. Vuruşun yerini ve elini asla yalnız sözle anlatma ("elinin ortası", "sağ taraf" gibi sözler tek başına anlaşılmıyor); önce resmi göster, sonuç gelince en çok bir kısa cümle ekle. Sıra: tek tek vuruşları resimle göster → deseni ornek_cal ile çal → birlikte_cal → dinle.\n`
     : "";
   return `Bu bir vurmalı enstrüman. Desenler harflerle yazılır: ${adlar}; "-" sus. Varsayılan olarak her harf bir sekizlik (bolum 2); onaltılık için bolum 4. Hazır ritimler (desen alanına adını yazman yeter): ${HAZIR_RITIMLER}. Başlangıç sırası: düm ve tek sesini ayrı ayrı çıkarmak (dum, dum-tek) → tek-ka → maksum → öbür ritimler. Telefon vuruşların zamanını ve tınısını (pes ya da tiz) ölçer. Enstrüman elinde değilse öğrenci deseni masaya ya da dizine vurarak deneyebilir: telefon o zaman yalnız zamanlamayı ölçer, tını satırlarını yok say.\n${rehber}`;
 }
@@ -1608,7 +1689,7 @@ export class Oturum extends DurableObject {
     const s = (this.s = {
       basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, rapor: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
       ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, dinleniyor: 0, bekleyenArac: null, gosterim: 0,
-      kuyruk: [], tutulan: [], yaziliNo: 0, yazili: 0, yanitArac: false, giden: "", sonlandirZ: null, sonGelen: Date.now(), yokluyor: false,
+      kuyruk: [], tutulan: [], yaziliNo: 0, yazili: 0, ustYazili: 0, yanitArac: false, giden: "", sonlandirZ: null, sustu: false, kesik: false, sonuclar: [], sonucYanit: false, uyar: false, sonGelen: Date.now(), yokluyor: false,
     });
     let yukari = null;
     const ustBilgi = new Map();
@@ -1856,10 +1937,28 @@ export class Oturum extends DurableObject {
         kapi.iste(Date.now());
         yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
       }
+      return cikti;
+    };
+    // Yazıyla "çağrılan" aracın sonucu uygulama mesajı olarak gider; hoca o sırada hâlâ konuşuyorsa sözü bitince.
+    const komutSonucu = (metin, yanit) => {
+      if (metin) s.sonuclar.push(metin);
+      s.sonucYanit ||= yanit;
+      if (!s.yanitta) sonuclariGonder();
+    };
+    const sonuclariGonder = () => {
+      const metin = s.sonuclar.splice(0).join(" ") + (+ayar.yazili_duzelt && s.uyar ? KOMUT_UYARI : ""), yanit = s.sonucYanit;
+      s.sonucYanit = s.uyar = false;
+      if (metin) uygulamaMesaji(`[Uygulama] ${metin.trim()}`, yanit);
     };
     // Çalma araçları (göster, birlikte çal, dinle) uygulamada sırayla çalınır. Çıktılar sıra boşalınca birlikte gider:
     // Gemini her çıktıdan sonra kendiliğinden konuşur; çalma sürerken konuşmasın.
     const calmaIste = (c) => {
+      const b = s.bekleyenArac;
+      if (c.call_id && b && !b.call_id && b.ad === c.ad && b.vurus === c.vurus && JSON.stringify(b.ek) === JSON.stringify(c.ek)) {
+        b.call_id = c.call_id; // komutu hem okudu hem çağırdı: gösterim sürüyor, sonucu gerçek çağrıya gider
+        return;
+      }
+      if (!c.call_id && b && b.call_id) return; // gerçek çağrı sürerken yazılan komut onun tekrarıdır
       c.id = c.call_id || `yazili-${++s.yaziliNo}`;
       if (s.bekleyenArac) {
         if (s.kuyruk.length < 3) s.kuyruk.push(c);
@@ -1924,7 +2023,7 @@ export class Oturum extends DurableObject {
       if (gercek.length) kapi.iste(Date.now());
       for (const x of gercek) yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.c.call_id, output: JSON.stringify(x.cikti) } });
       // Yazıyla "çağrılmış" araç: sonucu uygulama mesajı olarak gider (gerçek çıktı da varsa Gemini zaten sürer).
-      if (yazili.length) uygulamaMesaji(`[Uygulama] ${yazili.map((x) => `${x.cikti.rapor ? `${x.cikti.rapor} ` : ""}${x.cikti.mesaj || ""}`.trim()).join(" ")}`, !gercek.length);
+      if (yazili.length) komutSonucu(yazili.map((x) => `${x.cikti.rapor ? `${x.cikti.rapor} ` : ""}${x.cikti.mesaj || ""}`.trim()).join(" "), !gercek.length);
     };
     // Hocanın sözü ekrana temizlenmiş gider: sahne notu ve yazıyla yazılmış araç çağrısı öğrenciye görünmez.
     const altyaziGonder = (son) => {
@@ -1934,7 +2033,7 @@ export class Oturum extends DurableObject {
         s.giden = temiz;
       }
     };
-    const sonlandir = () => {
+    const sonlandir = (yeniYanit) => {
       clearTimeout(s.sonlandirZ);
       s.sonlandirZ = null;
       if (!s.simdiki) return;
@@ -1947,12 +2046,48 @@ export class Oturum extends DurableObject {
       // Model aracı yazıyla "çağırdıysa" (gerçek çağrı yok) uygulama yine de çalar: öğrenci boş "duydun mu"yla kalmasın.
       if (s.yanitArac || !o.gosterim || s.bitti) return;
       const yazilar = yaziliAraclar(ham);
-      if (yazilar.length || /[{}<>`]|\(\s*\w+\s*[:=]/.test(ham)) kaydet(env, "yazili_arac", { ad: yazilar.map((y) => y.ad).join(",") || "tanınmadı", metin: ham.slice(-400), oturum: o.id });
+      if (!yazilar.length && !KOMUT_IZI.test(ham)) return;
+      s.ustYazili++;
+      s.uyar = true;
+      s.olay.yazili = (s.olay.yazili || 0) + 1;
+      kaydet(env, "yazili_arac", { ad: yazilar.map((y) => y.ad).join(",") || "tanınmadı", metin: ham.slice(-400), oturum: o.id, sira: s.ustYazili });
+      if (!yazilar.length) {
+        // Ne istediği anlaşılmıyor: aracı gerçekten çağırması istenir (aynı bağlantıda en çok iki kez).
+        s.uyar = false;
+        if (+ayar.yazili_duzelt && s.ustYazili <= 2 && !yeniYanit && !s.bekleyenArac) uygulamaMesaji(KOMUT_YENIDEN);
+        return;
+      }
+      let calmayan = false;
       for (const y of yazilar) {
         s.yazili++;
         gonder({ type: "hoca.yazili", ad: y.ad });
-        aracCalistir({ name: y.ad, arguments: JSON.stringify(y.arg), call_id: null });
+        const cikti = aracCalistir({ name: y.ad, arguments: JSON.stringify(y.arg), call_id: null });
+        // Çalma başladıysa sonucu bitince gider (aracBitti).
+        if (!cikti) continue;
+        calmayan = true;
+        if (y.ad === "adimi_tamamla") komutSonucu(cikti.sıradaki ? `Alıştırma tamamlandı. Sıradaki alıştırma: ${cikti.sıradaki}` : cikti.mesaj, true);
+        else if (CALMA_ARACI.has(y.ad)) komutSonucu(cikti.mesaj, true);
       }
+      if (calmayan && !s.bekleyenArac && s.uyar && !s.yanitta) komutSonucu("", false);
+    };
+    // Komut okumaya başlayan hocanın sesi öğrenciye gitmez. Gösterim komutu tamamlanınca yanıt uygulama için biter ve gösterim başlar;
+    // hocanın o yanıtta sonra söyledikleri (ses ve metin) atılır.
+    const komutaBak = () => {
+      if (!o.gosterim) return;
+      s.sustu = KOMUT_IZI.test(s.simdiki);
+      if (!s.sustu || s.yanitArac) return;
+      const k = yaziliCagrilar(s.simdiki);
+      const tamam = k.some((x) => CALMA_ARACI.has(x.ad)) && !k.some((x) => x.acik);
+      if (!tamam && !s.yanitta) return; // yanıt bitti: bekleyen kapanış yeter
+      clearTimeout(s.sonlandirZ);
+      s.sonlandirZ = tamam ? setTimeout(sozuKes, 300) : null; // art arda yazılmış ikinci komut da gelsin
+    };
+    const sozuKes = () => {
+      if (s.yanitta) {
+        s.kesik = true;
+        gonder({ type: "response.done", status: "completed" });
+      }
+      sonlandir();
     };
     const ustMesaj = (ws, e) => {
       if (typeof e.data !== "string") return;
@@ -1963,7 +2098,8 @@ export class Oturum extends DurableObject {
           s.cikisBayt += d.length;
           const a = d.indexOf('"delta":"') + 9;
           kapi.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
-          gonder(d);
+          if (s.sustu) s.olay.susan_kb = (s.olay.susan_kb || 0) + Math.round(d.length / 1024);
+          else gonder(d);
         }
         return;
       }
@@ -1983,13 +2119,14 @@ export class Oturum extends DurableObject {
           break;
         case "response.output_audio.delta":
           kapi.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
-          gonder(d);
+          if (s.sustu) s.olay.susan_kb = (s.olay.susan_kb || 0) + Math.round(d.length / 1024);
+          else gonder(d);
           break;
         case "response.created":
-          sonlandir(); // önceki yanıtın sözü (geç gelen altyazı dahil) şimdi kapanır
           s.yanitta = true;
+          sonlandir(true); // önceki yanıtın sözü (geç gelen altyazı dahil) şimdi kapanır
           s.istekT = 0;
-          s.yanitArac = false;
+          s.yanitArac = s.sustu = s.kesik = false;
           gonder({ type: "response.created" });
           break;
         case "response.done": {
@@ -1999,10 +2136,13 @@ export class Oturum extends DurableObject {
           s.tur++;
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
+          if (s.sonuclar.length) sonuclariGonder();
+          if (s.kesik) break;
           gonder({ type: "response.done", status: x.response && x.response.status });
           // Altyazı yanıt bittikten sonra da gelebiliyor: söz kısa süre sonra ya da yeni yanıt başlayınca kapanır.
           clearTimeout(s.sonlandirZ);
           s.sonlandirZ = setTimeout(sonlandir, 1500);
+          komutaBak(); // komut tamamsa bekletmez
           break;
         }
         case "input_audio_buffer.speech_started":
@@ -2016,9 +2156,10 @@ export class Oturum extends DurableObject {
           s.sonKonusma = Date.now();
           break;
         case "response.output_audio_transcript.delta":
-          if (x.delta) {
+          if (x.delta && !s.kesik) {
             if (s.simdiki.length < 4000) s.simdiki += String(x.delta);
             altyaziGonder(false);
+            komutaBak();
           }
           break;
         case "response.function_call_arguments.done":
@@ -2078,7 +2219,9 @@ export class Oturum extends DurableObject {
     const sakin = () => {
       const t = Date.now();
       if (s.yanitta) return false;
-      if (s.bekleyenArac) return false; // hoca örnek ya da birlikte çalmanın bitmesini bekliyor: araç çağrısı yarım kalmasın
+      // Hoca örnek ya da birlikte çalmanın bitmesini bekliyor: araç çağrısı yarım kalmasın. Komutu sesli okuduysa bekleyen çağrı
+      // yok, mikrofon da kapalı: bağlantıyı değiştirmenin en sakin anı.
+      if (s.bekleyenArac) return ayar.yazili_yenile > 0 && s.ustYazili >= ayar.yazili_yenile && ![s.bekleyenArac, ...s.kuyruk, ...s.tutulan.map((x) => x.c)].some((c) => c.call_id);
       if (s.gosterim && t - s.gosterim < 60000) return false;
       if (s.dinleniyor && t - s.dinleniyor < 60000) return false; // öğrenci çalarken ya da rapor beklenirken yenileme yok
       if (s.konusuyor && t - s.sonKonusma < 15000) return false;
@@ -2093,6 +2236,7 @@ export class Oturum extends DurableObject {
       }
       if (!r.ws) {
         s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 60) * 1000;
+        s.ustYazili = 0;
         kaydet(env, "yenileme_hata", { oturum: o.id, durum: r.durum, govde: String(r.govde || "").slice(0, 200) });
         return;
       }
@@ -2110,11 +2254,14 @@ export class Oturum extends DurableObject {
       if (s.bitti || b.kapandi || !sakin()) {
         try { yeni.close(1000, "vazgecildi"); } catch {}
         if (!s.bitti) s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 30) * 1000;
+        s.ustYazili = 0;
         return;
       }
       const eski = yukari;
       yukari = yeni;
       s.ustBasla = Date.now();
+      s.ustYazili = 0;
+      s.uyar = false; // yeni bağlantı o sözleri görmedi
       s.yenileme++;
       s.kullanim.yenileme = s.yenileme;
       zamanlayicilar.push(setTimeout(() => { try { eski.close(1000, "yenilendi"); } catch {} }, 4000));
@@ -2157,11 +2304,12 @@ export class Oturum extends DurableObject {
     zamanlayicilar.push(setInterval(() => yaz(false), 30000));
     // Yoklama 1.0.0 (2) ve sonrasında var; eski uygulamanın susması bir şey anlatmaz.
     if (ayar.kopuk_sn > 0) zamanlayicilar.push(setInterval(() => { if (s.yokluyor && Date.now() - s.sonGelen > ayar.kopuk_sn * 1000) bitir("kopuk", null); }, 1000));
-    if (ayar.yenile_sn > 0)
+    if (ayar.yenile_sn > 0 || ayar.yazili_yenile > 0)
       zamanlayicilar.push(
         setInterval(() => {
           if (s.bitti || s.yenileniyor || !hazir) return;
-          if (Date.now() - s.ustBasla < ayar.yenile_sn * 1000) return;
+          const komuttan = ayar.yazili_yenile > 0 && s.ustYazili >= ayar.yazili_yenile;
+          if (!komuttan && !(ayar.yenile_sn > 0 && Date.now() - s.ustBasla >= ayar.yenile_sn * 1000)) return;
           if (izinliSn * 1000 - (Date.now() - s.basla) < 60000) return;
           if (!sakin()) return;
           s.yenileniyor = true;

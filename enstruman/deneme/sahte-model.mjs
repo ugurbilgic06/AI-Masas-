@@ -10,6 +10,8 @@ let tanisDeseni = "maksum";
 let dinle = false;
 // Denemede OpenRouter'ın bağlantıyı geri çevirmesi: /red?durum=429&kac=1&govde=... (sonraki "kac" bağlantı), kalan bütçe: /butce?kalan=3
 let red = { durum: 429, kac: 0, govde: "" }, kalanButce = 19.58;
+// Sıradaki "Duruşuma bak" isteklerinde hocanın söyleyecekleri: POST /soyle {cumle, uzun} (uzun: metin bittikten sonra süren ses, ms).
+const soylenecek = [];
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -30,6 +32,11 @@ const srv = http.createServer((req, res) => {
     return res.end(JSON.stringify({ red, kalanButce }));
   }
   if (req.url.startsWith("/dinle")) { dinle = new URL(req.url, "http://x").searchParams.get("acik") === "1"; res.writeHead(200); return res.end(String(dinle)); }
+  if (req.url === "/soyle" && req.method === "POST") {
+    let g = "";
+    req.on("data", (p) => (g += p));
+    return req.on("end", () => { soylenecek.push(JSON.parse(g)); res.writeHead(200); res.end(String(soylenecek.length)); });
+  }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
   // Denemede tanışma dersinde gösterilecek desen: /desen?ad=ciftetelli (varsayılan maksum).
   if (req.url.startsWith("/desen")) { tanisDeseni = new URL(req.url, "http://x").searchParams.get("ad") || "maksum"; res.writeHead(200); return res.end(tanisDeseni); }
@@ -89,7 +96,7 @@ function baglanti(ws) {
   let sozBas = 0, sonSes = 0, kes = false; // dinle kipi: gelen konuşma
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
-  async function yanit(neden, cumle, araclar = [], gec = 0) {
+  async function yanit(neden, cumle, araclar = [], gec = 0, uzun = 0) {
     if (yanitta) return;
     yanitta = true; kes = false; tur++;
     const rid = "resp_" + tur;
@@ -103,16 +110,16 @@ function baglanti(ws) {
     };
     if (dinle) await new Promise((c) => setTimeout(c, 800)); // gerçek model de söze 0,5-2 sn'de başlar
     if (dinle && kes) return kesildi();
-    const ses = tonPcm(1200, 200 + 40 * (tur % 5));
+    const ses = tonPcm(1200 + uzun, 200 + 40 * (tur % 5));
     const hepsi = cumle.match(/\S+\s*/g);
     // Gerçek model gibi: son "gec" sözcüğün altyazısı yanıt bittikten sonra gelir.
     const kelimeler = gec ? hepsi.slice(0, -gec) : hepsi;
     const gecKalan = gec ? hepsi.slice(-gec) : [];
-    const parca = Math.ceil(ses.length / 4800);
+    const parca = 12; // metin ilk 1,2 saniyenin sesiyle gelir
     for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
       if (dinle && kes) return kesildi();
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
-      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
+      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.min(kelimeler.length, Math.floor(((j + 1) * kelimeler.length) / parca));
       if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
       await new Promise((c) => setTimeout(c, 40));
     }
@@ -125,6 +132,7 @@ function baglanti(ws) {
     maliyet = +(maliyet + 0.002).toFixed(4);
     gonder({ type: "openrouter.session.cost", cost: maliyet });
     yanitta = false; sonCevap = Date.now();
+    log("yanit-bitti", neden);
     if (gecKalan.length) setTimeout(() => gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: gecKalan.join("") }), 300);
   }
   function karar() {
@@ -136,6 +144,10 @@ function baglanti(ws) {
         : yanit("rapor-hata", s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", "Your phone heard the second note a half step flat. Move your finger closer to the fret and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
     }
     if (t.includes("duruşuna ve eline bakmanı istedi")) {
+      if (soylenecek.length) {
+        const x = soylenecek.shift();
+        return yanit("istenen", x.cumle, [], 0, x.uzun || 0);
+      }
       kontrolSay++;
       // Gerçek denemede görüldü (0.3.5, parantezlisi 0.3.9): darbukada aracın yalnız parametresi söze karıştı, vuruş gösterilmedi.
       if (kontrolSay === 1 && rehberli) return yanit("ayracli-cagri", "Güzel gidiyor. {metin:Dwm vuruşu} {vurus:D} Bir de tek vuruşuna bak. *(vurus=\"T\")*");
@@ -204,7 +216,8 @@ function baglanti(ws) {
         else {
           const metin = (x.item.content || []).filter((c) => c.type === "input_text").map((c) => c.text).join(" ");
           if (metin) sonMetin = metin;
-          log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : "")).join(","), JSON.stringify(metin.slice(0, 160)));
+          if (/adını ve parametrelerini sesli okudun/.test(metin)) log("uyari", "baglanti=" + no);
+          log("oge", x.item.type, (x.item.content || []).map((c) => c.type + (c.image_url ? ":" + Math.round(c.image_url.length * 0.75 / 1024) + "KB" : "")).join(","), `#${no} ` + JSON.stringify(metin.slice(0, 160)));
         }
         break;
       case "input_audio_buffer.append": {

@@ -21,10 +21,11 @@ function ders(params) {
   const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?${new URLSearchParams(params)}`, { headers: { Origin: "capacitor://localhost" } });
   const gelen = [];
   const bekleyen = [];
+  let ses = 0; // gelen ses parçası; kendisi saklanmaz
   ws.on("message", (v) => {
     let x;
     try { x = JSON.parse(v.toString()); } catch { return; }
-    if (x.type === "response.output_audio.delta") return;
+    if (x.type === "response.output_audio.delta") return void ses++;
     gelen.push(x);
     for (const b of [...bekleyen]) if (b.kosul(x)) { bekleyen.splice(bekleyen.indexOf(b), 1); b.coz(x); }
   });
@@ -37,7 +38,7 @@ function ders(params) {
     });
   const gonder = (x) => ws.send(JSON.stringify(x));
   const acildi = new Promise((c, r) => { ws.on("open", c); ws.on("error", r); });
-  return { ws, gelen, bekleOlay, gonder, acildi, temizle: () => gelen.splice(0) };
+  return { ws, gelen, bekleOlay, gonder, acildi, temizle: () => gelen.splice(0), ses: () => ses };
 }
 
 // 1) Sağlık, katalog, tanıtım sayfası
@@ -301,6 +302,75 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
     await bekle(500);
   } catch (e) {
     not("ayraçlı çağrı", false, e.message);
+  }
+  d.ws.close();
+}
+
+// 8b2) Hoca komutu çağırmak yerine sesli okursa (22 Aralık'ta canlı derslerde görüldü): okuduğu öğrenciye gitmez, gösterim komut
+// tamamlanınca başlar, sonucu hoca susunca uyarıyla gider; ikincide bağlantı gösterim sürerken temiz özetle yenilenir (0.3.11).
+{
+  const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");
+  const soyle = (cumle, uzun = 0) => fetch(MODEL + "/soyle", { method: "POST", body: JSON.stringify({ cumle, uzun }) });
+  const saat = (l) => { const [h, m, sn] = l.slice(0, 12).split(":"); return (+h * 3600 + +m * 60 + +sn) * 1000; };
+  const d = ders({ cihaz: rastgeleCihaz(), enstruman: "gitar", ders: "gitar-1", adim: "3", platform: "android", dil: "tr", gosterim: "1", rehber: "1" });
+  await d.acildi;
+  try {
+    await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır");
+    await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 10000, "dinle");
+    d.gonder({ type: "rapor", metin: "Öğrenci çalışı başlatmadı." });
+    await bekle(2500);
+    d.gonder({ type: "rapor", metin: "Öğrenci çalışı başlatmadı." });
+    await bekle(2500);
+
+    const komutlu = async (cumle, uzun) => {
+      await soyle(cumle, uzun);
+      d.temizle();
+      const g = (await gunluk()).length - 1, once = d.ses();
+      d.gonder({ type: "kontrol" });
+      const arac = await d.bekleOlay((x) => x.type === "hoca.arac", 8000, "yazıyla istenen gösterim").catch(() => null);
+      return { g, arac, bitti: d.gelen.some((x) => x.type === "response.done"), once, ses: d.ses() - once };
+    };
+    const a = await komutlu('Bak, şöyle çalıyoruz, ekrandan izle.\n\nornek_cal{baslik: "İlk üç",desen: "", notalar: "E2 A2 D3", tempo: 60}', 4000);
+    const suruyor = !(await gunluk()).slice(a.g).some((l) => / yanit-bitti /.test(l));
+    not("komut okundu: gösterim hoca susmadan başlar", a.arac && a.arac.ad === "ornek" && a.arac.ek && a.arac.ek.notalar === "E2 A2 D3" && a.bitti && suruyor, a.arac ? `${a.arac.ad} ${JSON.stringify(a.arac.ek)}, hoca ${suruyor ? "sürüyor" : "susmuş"}` : "gelmedi");
+    await bekle(1500); // hoca komutu okumayı sürdürüyor
+    const sonra = d.ses() - a.once - a.ses;
+    d.gonder({ type: "arac_bitti", ad: "ornek", cagri: a.arac && a.arac.cagri, sure: 3, ozet: "ilk üç" });
+    await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 9000, "sonraki araç").catch(() => null);
+    const alt = d.gelen.filter((x) => x.type === "hoca.altyazi").map((x) => x.d).join("");
+    not("komut okundu: sesi ve yazısı öğrenciye gitmez", a.ses > 0 && a.ses <= 9 && sonra === 0 && !/ornek_cal|baslik|[{}]/.test(alt) && /ekrandan izle\./.test(alt), `komuta kadar ${a.ses} ses parçası, sonra ${sonra}; yazı ${JSON.stringify(alt.slice(0, 60))}`);
+    const g1 = (await gunluk()).slice(a.g), biter = g1.find((l) => / yanit-bitti istenen/.test(l)), mesaj = g1.find((l) => / oge message /.test(l) && /Örnek bitti/.test(l));
+    not("komut okundu: sonuç hoca susunca gider", biter && mesaj && saat(mesaj) >= saat(biter), `${biter ? biter.slice(0, 12) : "yok"} → ${mesaj ? mesaj.slice(0, 12) : "yok"}`);
+    not("komut okundu: sonuçla birlikte uyarı gider", g1.some((l) => / uyari /.test(l)), "");
+    d.gonder({ type: "rapor", metin: "Öğrenci çalışı başlatmadı." });
+    await bekle(2500);
+    d.gonder({ type: "rapor", metin: "Öğrenci çalışı başlatmadı." });
+    await bekle(2500);
+
+    const b = await komutlu("Şimdi birlikte, yavaşça.\n\n{birlikte_cal(baslik=\"Boş teller\", notalar=\"E2 A2\", tempo=50)}", 500);
+    await bekle(3500); // gösterim sürüyor: bağlantı bu arada değişir
+    const yeniBag = (await gunluk()).slice(b.g).find((l) => / session\.update /.test(l));
+    d.gonder({ type: "arac_bitti", ad: "birlikte", cagri: b.arac && b.arac.cagri, sure: 4, ozet: "boş teller" });
+    const sonraki = await d.bekleOlay((x) => x.type === "hoca.arac" && x.ad === "dinle", 9000, "yeni bağlantıda araç").catch(() => null);
+    const g2 = (await gunluk()).slice(b.g);
+    const no = yeniBag && (yeniBag.match(/baglanti=(\d+)/) || [])[1];
+    not("komut ikinci kez okundu: bağlantı gösterim sürerken yenilenir", b.arac && b.arac.ad === "birlikte" && !!yeniBag && /Bağlantı arka planda yenilendi/.test(yeniBag), yeniBag ? `bağlantı ${no}` : "yenilenmedi");
+    not("komut ikinci kez okundu: sonuç yeni bağlantıya uyarısız gider, ders sürer", !!sonraki && g2.some((l) => new RegExp(` oge message .*#${no} `).test(l) && /Birlikte çalma bitti/.test(l)) && !g2.some((l) => / uyari /.test(l)), sonraki ? "dinle geldi" : "gelmedi");
+    d.gonder({ type: "rapor", metin: "Öğrenci çalışı başlatmadı." });
+    await bekle(2500);
+    d.gonder({ type: "rapor", metin: "Öğrenci çalışı başlatmadı." });
+    await bekle(2500);
+
+    await soyle("Pes sestir, ortaya vurulur.\n\n{function_call}");
+    d.temizle();
+    const g3 = (await gunluk()).length - 1;
+    d.gonder({ type: "kontrol" });
+    const gercek = await d.bekleOlay((x) => x.type === "hoca.arac", 9000, "gerçek çağrı").catch(() => null);
+    not("anlaşılmayan komut: hocadan aracı gerçekten çağırması istenir", gercek && !/^yazili-/.test(gercek.cagri || "") && (await gunluk()).slice(g3).some((l) => /Az önce bir aracı işlev çağrısıyla/.test(l)), gercek ? `${gercek.ad} ${gercek.cagri}` : "gelmedi");
+    d.gonder({ type: "bitir" });
+    await bekle(500);
+  } catch (e) {
+    not("sesli okunan komut", false, e.message);
   }
   d.ws.close();
 }
