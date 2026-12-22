@@ -21,6 +21,7 @@ Uygulama yalnız iPhone (iPad görseli gerekmez). Paket kimliği iki mağazada c
 - İngilizce `metinler-en.json` (en-US), Türkçe `metinler-tr.json` (tr), öbür diller `yerel/<dil>.json`. Biçim: `appstore{name,subtitle,promo,keywords,description}`, `play{title,short,full}`, `urunler{grup, <ürün>{ad,aciklama}}`.
 - Mağaza kodları: App Store es → es-ES ve es-MX, pt → pt-BR, de → de-DE, fr → fr-FR ve fr-CA, it, ja, ko, id. Play es → es-ES ve es-419, pt → pt-BR, de → de-DE, fr → fr-FR ve fr-CA, it → it-IT, ja → ja-JP, ko → ko-KR, id, tr → tr-TR.
 - Görseller: `gorseller-en/` ana dilde, `gorseller/` yalnız Türkçe sayfada; öbür diller İngilizceyi kullanır. App Store 6,9 inç `apple-1..6.png` (1290×2796), Play telefon `play-1..6.png` (1080×2160), `play-tanitim-1024x500.png`, `play-simge-512.png`. Sıra dosya numarasıdır.
+- App Store geniş başlığı ("Header", isteğe bağlı, iOS 27 ve sonrasında sayfanın üstünde): `gorseller/apple-baslik-3840x1646.png`. Yazısızdır, bütün dillerde aynısı kullanılır; `baslik.mjs` çizer.
 - Play'in "yapay zekâ ile üretildi" sorusu: karelerdeki yemek ve kamera fotoğrafları yapay zekâ ile üretildi, bu yüzden 1, 2, 3, 4, 5, 6 numaralı kareler ve tanıtım görseli için "AI-generated" işaretlenir. Simge çizimdir, işaretlenmez.
 - Ürün inceleme görselleri: `gorseller-en/inceleme-<ürün>.jpg` (ürün kimliğinden "sofrato_" atılmış hâli).
 
