@@ -146,6 +146,8 @@ const WEBVIEW = dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebV
 not(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${WEBVIEW || "okunamadı"}`);
 const yogunluk = Number(kabuk("wm", "density").match(/(\d+)\s*$/)?.[1] ?? 420) / 160;
 dene(() => adb("uninstall", PAKET));
+// Yavaş açılan öykünücüde başka uygulamanın "isn't responding" penceresi (Pixel Launcher) ekranı örtmesin.
+kabuk("settings", "put", "global", "hide_error_dialogs", "1");
 ucak(true);
 adb("install", MAGAZA);
 const bilgi = kabuk("dumpsys", "package", PAKET);
@@ -466,6 +468,20 @@ try {
   // ---------- Fotoğraftan yap: kamera, ütü boncuğu deseni, galeri (fotoğraf telefonda kalır) ----------
   await basYazi("/^From a photo$/", "From a photo");
   await bas(`document.querySelector(".satir.mod")`, "Make a fuse bead pattern");
+  // İzin penceresi açıkken ana ekrana çıkıp simgeden dönmek: Android isteği boş sonuçla bitirir. Capacitor bunu "izin
+  // verildi" sayınca kamera izinsiz açılıyor ve uygulama çöküyordu.
+  await basYazi("/^Take photo$/", "Take photo");
+  const yarim = await agacta(/permission_message/, 12);
+  const oncekiSurec = surec();
+  kabuk("input", "keyevent", "3");
+  await uyu(1500);
+  dene(() => kabuk("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-f", "0x10200000", "-n", `${PAKET}/.MainActivity`));
+  await uyu(3000);
+  const yarimda = agac().some((k) => /permission_message/.test(k.kimlik));
+  sonuc("B: yarıda kalan izin isteği uygulamayı kapatmadı", !!yarim && !!surec() && surec() === oncekiSurec && !/camera/i.test(ondeki()), `${ondeki()}${yarimda ? ", pencere duruyor" : ""}`);
+  kare("izin-yarida");
+  if (yarimda) geriTusu();
+  await uyu(800);
   await basYazi("/^Take photo$/", "Take photo");
   await izinVer("kamera");
   const kamera = await onde(/camera/i, 12);
@@ -583,6 +599,21 @@ try {
     const once = await s.deger("window.__calinan");
     await basYazi("/^Close-up$/", "Yakından bak");
     sonuc("B: dönünce hoca yanıt veriyor", !!(await bekle(`window.__calinan > ${once} + 4`, 30)), `${(await s.deger("window.__calinan")) - once} parça`);
+    // 45 saniyeden uzun çıkış: telefon uygulamayı uyutsa da dönünce kamera ve hoca kendiliğinden açılmamalı.
+    const HAZIR = `(window.__ws || []).filter((k) => k.tip === "atolyem.hazir").length`;
+    const hazirOnce = await s.deger(HAZIR);
+    kabuk("input", "keyevent", "3");
+    await uyu(55000);
+    ac();
+    await onde(new RegExp(`^${PAKET}/`), 8);
+    sonuc("B: 55 saniye çıkınca ders duraklatıldı", !!(await bekle(`/Lesson paused/.test(document.querySelector(".ekran.son")?.innerText || "") ? 1 : 0`, 10)));
+    await uyu(4000);
+    const acikIz = await s.deger(`window.__iz.filter((t) => t.readyState === "live").length`);
+    sonuc("B: dönünce kamera, mikrofon ve hoca kendiliğinden açılmadı", !acikIz && (await s.deger(HAZIR)) === hazirOnce, `${acikIz} açık iz, ${(await s.deger(HAZIR)) - hazirOnce} yeni bağlantı`);
+    kare("duraklatildi");
+    await basYazi("/^Continue where you left off$/", "Continue where you left off");
+    sonuc("B: devam edince masa kontrolüne dönüldü", !!(await bekle(`document.querySelector(".canli video")?.videoWidth > 0`, 20)));
+    await uyu(800);
   }
   await basYazi("/^End lesson$/", "End lesson");
   sonuc("B: ders kapandı, özet ekranı geldi", !!(await bekle(`document.querySelector(".ekran.son") && !document.querySelector(".canli") ? 1 : 0`, 12)));

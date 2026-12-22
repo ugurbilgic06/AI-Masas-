@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.9";
+const SURUM = "0.13.10";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -912,6 +912,7 @@ const EN_METIN = {
   "Ders bilgisi alınamadı. Biraz sonra tekrar dene.": "Couldn't load the lesson. Please try again in a moment.",
   "Bu desen artık sunucuda yok. Desenini yeniden okutman gerekiyor.": "This pattern is no longer on our server. Please scan your pattern again.",
   "Hoca şu an bağlanamıyor. Biraz sonra tekrar dene.": "Your teacher can't connect right now. Please try again in a moment.",
+  "Canlı hoca şu an çok yoğun. Birkaç dakika sonra tekrar dene.": "The live teacher is very busy right now. Please try again in a few minutes.",
   "Bu ayki canlı ders süren doldu.": "You've used this month's live lesson time.",
   "Ücretsiz canlı ders süren doldu.": "Your free live lesson time is up.",
   "Bağlantı koptu, yeniden bağlanıyorum.": "The connection dropped. Reconnecting.",
@@ -2587,6 +2588,7 @@ export class Oturum extends DurableObject {
     const bitir = async (kod, neden) => {
       if (s.bitti) return;
       s.bitti = true;
+      if (!yukari) s.basla = s.sonYazim = Date.now(); // hoca bağlanamadan biten derste süre işlemez
       if (yanitVar && kod !== "istemci_bitirdi") s.olay.yarim = 1; // hocanın sözü yarıda kaldı (donusBul)
       zamanlayicilar.forEach((t) => clearTimeout(t) || clearInterval(t));
       try { yukari && yukari.close(1000, "bitti"); } catch {}
@@ -2715,6 +2717,8 @@ export class Oturum extends DurableObject {
     // İstemci kapanırsa her şeyi kapat.
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
+    // Dinleyiciler bağlanmadan kapanan telefonun haberi gelmez: hoca boş yere konuşur, süre işler.
+    if (sunucu.readyState > 1) return bitir("istemci_kapatti");
 
     // Arka planda tazeleme (tazele_sn): Gemini Live her yanıtta bütün geçmişi (ses, kareler) yeniden saydığından uzun
     // bağlantıda dakika maliyeti büyür. Açıkken hocanın model bağlantısı bu sürede bir, sessiz bir anda yenilenir; yeni
@@ -2738,7 +2742,15 @@ export class Oturum extends DurableObject {
         return { status: 0, err: String(e) };
       }
     };
-    const r = await yukariAc();
+    let r = await yukariAc();
+    // OpenRouter aynı anda sınırlı sayıda canlı bağlantı açar (hesaptaki bütün uygulamalar birlikte) ve fazlasını 429 ile
+    // geri çevirir. Yer çoğu zaman saniyeler içinde açılır; uygulama 15 saniye bekler.
+    for (const ara of [1500, 2500, 3500]) {
+      if (s.bitti || r.status !== 429) break;
+      s.olay.yogun = (s.olay.yogun || 0) + 1;
+      await new Promise((c) => setTimeout(c, ara));
+      if (!s.bitti) r = await yukariAc();
+    }
     if (s.bitti) {
       // Bağlanırken ders kapandı: açılan model bağlantısı boşta kalmasın.
       try { r.webSocket.accept(); r.webSocket.close(1000, "bitti"); } catch {}
@@ -2749,10 +2761,14 @@ export class Oturum extends DurableObject {
       try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
       s.hata = `yukari ${r.status} ${govde}`;
       await kaydet(env, "yukari_hata", { durum: r.status, govde, model: ayar.model });
-      return bitir("yukari_" + r.status, "Hoca şu an bağlanamıyor. Biraz sonra tekrar dene.");
+      // Yeniden denemenin işe yaramayacağı durumda kod "yukari_" ile başlamaz: uygulama nedeni hemen gösterir, "yukari_"da ise
+      // birkaç kez yeniden bağlanıp (2.0.2 ve öncesi) "İnternetini kontrol et" der.
+      if (r.status === 429) return bitir("yogun", "Canlı hoca şu an çok yoğun. Birkaç dakika sonra tekrar dene.");
+      return bitir(r.status === 402 ? "hoca_yok" : "yukari_" + r.status, "Hoca şu an bağlanamıyor. Biraz sonra tekrar dene.");
     }
     yukari = r.webSocket;
     yukari.accept();
+    s.basla = s.sonYazim = Date.now(); // süre hoca bağlanınca başlar
     yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet, hoca, o.dil, hocaEn, o.devam ? null : o.hafiza, gosterim)));
     let yukariBasla = Date.now();
     const yukariGonder = (x) => {

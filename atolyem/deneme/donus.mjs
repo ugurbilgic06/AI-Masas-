@@ -151,6 +151,9 @@ await ctx.addInitScript(() => {
   const simdi = Date.now.bind(Date);
   Date.now = () => simdi() + kayma;
   window.__ileri = (ms) => void (kayma += ms);
+  // Saniyede bir yapılan denetimler sık yapılır: saat ileri alınırken sayaçlar işlemeye devam eder.
+  const aralik = window.setInterval.bind(window);
+  window.setInterval = (f, ms, ...a) => aralik(f, ms === 1000 ? 200 : ms, ...a);
   const md = navigator.mediaDevices;
   const al = md.getUserMedia.bind(md);
   md.getUserMedia = async (k) => {
@@ -204,7 +207,12 @@ const canli = () => page.locator(".kontroller").isVisible();
 const sussun = async () => (await bekle(600), page.waitForFunction(() => !document.body.innerText.includes("Hoca konuşuyor"), null, { timeout: 15000 }));
 async function beklemeyeAl() {
   await sussun();
-  await page.evaluate(() => window.__ileri(215_000));
+  // Tek adımda 45 saniyeyi aşan boşluk, telefonun uygulamayı uyutması sayılır (uc.mjs cikis). Hoca bu arada bir daha
+  // konuşursa sessizlik baştan sayılır.
+  for (let i = 0; i < 18 && !(await page.getByText("Hoca bekliyor").isVisible()); i++) {
+    await page.evaluate(() => window.__ileri(36_000));
+    await bekle(300);
+  }
   await page.getByText("Hoca bekliyor").waitFor({ timeout: 8000 });
 }
 

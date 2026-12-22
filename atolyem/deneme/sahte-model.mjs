@@ -23,7 +23,10 @@ function tonPcm(ms, hz = 220) {
 }
 // /sagir/1: kullanıcının sesi modele gelir ama söz sanılmaz (donus.mjs); /sagir/0: eski hâli.
 let sagir = false;
+// /ret/3/429: sıradaki 3 bağlantı bu durum koduyla geri çevrilir (OpenRouter'ın eşzamanlı ders sınırı 429, bakiye 402).
+let ret = { kac: 0, durum: 429 };
 const srv = http.createServer((req, res) => {
+  if (req.url.startsWith("/ret/")) { const [, , kac, durum] = req.url.split("/"); ret = { kac: +kac, durum: +durum || 429 }; res.writeHead(200); return res.end(JSON.stringify(ret)); }
   if (req.url.startsWith("/sagir/")) { sagir = req.url.endsWith("1"); res.writeHead(200); return res.end(String(sagir)); }
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
@@ -96,6 +99,12 @@ function desenOku(req, res) {
 
 const wss = new WebSocketServer({ noServer: true });
 srv.on("upgrade", (req, sock, head) => {
+  if (ret.kac > 0) {
+    ret.kac--;
+    log("geri çevrildi", ret.durum);
+    const g = JSON.stringify({ error: { code: ret.durum, message: "sahte ret" } });
+    return sock.end(`HTTP/1.1 ${ret.durum} Ret\r\nContent-Type: application/json\r\nContent-Length: ${g.length}\r\nConnection: close\r\n\r\n${g}`);
+  }
   log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));
   if (!req.url.startsWith("/api/alpha/realtime")) return sock.destroy();
   wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws));

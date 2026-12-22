@@ -1,5 +1,5 @@
 // Atölyem uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, ses kesintisi.
-// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,kota,geri,kesinti]
+// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,cikis,kota,geri,kesinti]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -210,6 +210,87 @@ if (calis("arka")) {
   }
   await ctx.close();
 }
+
+// 3b) Telefon arka plandaki uygulamayı uyutursa sayaçlar durur: 45 saniyeden uzun çıkışta dönünce kamera ve hoca kendiliğinden
+// açılmamalı. Saat ileri alınır, sayaçlar işlemez. "zamanında": çıkış anında haber gelir; "geç": iOS çıkışı ve dönüşü ancak
+// dönüşte haber verir (document.hidden false kalır); "sayaç": önce saniye sayacı işler, haber sonra gelir.
+async function uzunCikis(sira, sn) {
+  const ad = `uzun çıkış, ${sira}, ${sn} sn`;
+  const { ctx, page } = await sayfa(t, true, () => {
+    window.__ileri = 0;
+    const asil = Date.now;
+    Date.now = () => asil() + window.__ileri;
+    window.__baglanti = [];
+    window.__izler = [];
+    const WS = window.WebSocket;
+    window.WebSocket = class extends WS {
+      constructor(u, ...x) {
+        super(u, ...x);
+        if (String(u).includes("/api/canli")) window.__baglanti.push(String(u));
+      }
+    };
+    const m = navigator.mediaDevices;
+    const al = m.getUserMedia.bind(m);
+    m.getUserMedia = async (i) => {
+      const a = await al(i);
+      window.__izler.push(...a.getTracks());
+      return a;
+    };
+  });
+  const olay = () => page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+  const ileri = () => page.evaluate((ms) => void (window.__ileri += ms), sn * 1000);
+  try {
+    await gir(page);
+    await derseGir(page);
+    await hocayiCagir(page);
+    await bekle(4000);
+    if (sira === "zamanında") {
+      await gizle(page, true);
+      await bekle(600);
+      // Saatin ilerlemesi ile dönüş haberi aynı anda: arada sayaç işlemez.
+      await page.evaluate((ms) => {
+        window.__ileri += ms;
+        Object.defineProperty(document, "hidden", { configurable: true, get: () => false });
+        document.dispatchEvent(new Event("visibilitychange"));
+      }, sn * 1000);
+    } else if (sira === "geç") {
+      await page.evaluate((ms) => {
+        window.__ileri += ms;
+        document.dispatchEvent(new Event("visibilitychange"));
+        document.dispatchEvent(new Event("visibilitychange"));
+      }, sn * 1000);
+    } else {
+      await ileri();
+      await bekle(1500);
+      await olay();
+    }
+    await bekle(3500);
+    const d = await page.evaluate(() => ({ baglanti: window.__baglanti.length, acik: window.__izler.filter((i) => i.readyState === "live").length, toplam: window.__izler.length }));
+    const durdu = await page.getByText("Ders duraklatıldı.").isVisible();
+    if (sn < 45) {
+      not(`${ad}: ders sürüyor`, !durdu && (await page.locator(".kontroller").isVisible()) && d.acik >= 2, `${d.baglanti} bağlantı, ${d.acik}/${d.toplam} iz açık`);
+    } else {
+      not(`${ad}: ders duraklatıldı, hoca kendiliğinden bağlanmadı`, durdu && d.baglanti === 1, `${d.baglanti} bağlantı`);
+      not(`${ad}: kamera ve mikrofon kapandı`, d.toplam > 0 && d.acik === 0, `${d.acik}/${d.toplam} iz açık`);
+      const yazi = (await page.locator(".ekran.son").innerText()).match(/(\d+) DK/)?.[1];
+      not(`${ad}: ara derse yazılmadı`, yazi === "1", `${yazi} dk`);
+      await ekran(page, `5b-${sira}`);
+      await page.getByRole("button", { name: "Kaldığın yerden devam et" }).first().click();
+      await page.getByRole("button", { name: /Hocayı çağır|Derse devam/ }).first().waitFor({ timeout: 8000 }).catch(() => {});
+      await bekle(1200);
+      await page.getByRole("button", { name: /Hocayı çağır|Derse devam/ }).first().click();
+      await page.locator(".kontroller").waitFor({ timeout: 15000 });
+      const son = new URL((await page.evaluate(() => window.__baglanti)).at(-1)).searchParams;
+      const ara = +son.get("dondu");
+      not(`${ad}: dokununca sürdü, hoca arayı biliyor`, Math.abs(ara - sn) < 20, `dondu=${ara}`);
+    }
+  } catch (e) {
+    not(ad, false, e.message.split("\n")[0]);
+    await ekran(page, `5b-hata-${sira}`).catch(() => {});
+  }
+  await ctx.close();
+}
+if (calis("cikis")) await Promise.all([uzunCikis("zamanında", 35), uzunCikis("zamanında", 3 * 3600), uzunCikis("geç", 62), uzunCikis("sayaç", 62)]);
 
 // 4) Ücretsiz süre biterse (yerel sunucuda süre 45 sn'ye iner, sonra geri alınır)
 if (calis("kota")) {
