@@ -214,11 +214,16 @@ if (basla) {
     await uyu(3000);
     kare("magaza-ikinci-acilis");
     saatOkunuyor("A, ikinci açılış");
+    // Üstteki düğmenin üst, alt menünün alt kenarı: tema değişince sayfa sistem çubuklarının altına kaymamalı.
+    const yeri = async () => [(await agacta(/^Ask the chef$/, 10))?.y1, (await agacta(/^Explore$/, 10))?.y2];
+    const ilkYer = await yeri();
     for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
       if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
       await uyu(3500);
       kare(`magaza-${mod === "yes" ? "karanlik" : "acik"}-mod`);
       saatOkunuyor(`A, ${ad}`);
+      const y = await yeri();
+      sonuc(`A, ${ad}: sayfa yerinden oynamadı`, y.every((v, i) => Math.abs(v - ilkYer[i]) <= 2), `${ilkYer} → ${y}`);
     }
   }
 }
@@ -340,6 +345,13 @@ try {
     return true;
   };
   const basYazi = (re, ad) => bas(DUGME(re), ad);
+  // Yeni çizilen ekrana gelen dokunuş kaybolabiliyor (Android 13): sonraki ekran gelmezse bir kez daha dokunulur.
+  const gec = async (re, ad, sonra) => {
+    if (!(await basYazi(re, ad)) || (await bekle(sonra, 6)) || !(await s.deger(`!!(${DUGME(re)})`))) return;
+    not(`"${ad}" dokunuşu işlenmedi, ikinci kez dokunuldu`);
+    await basYazi(re, ad);
+    await bekle(sonra, 8);
+  };
   const uygulamayaDon = async () => {
     if (ondeki().startsWith(PAKET)) return true;
     geriTusu();
@@ -391,10 +403,11 @@ try {
   await bas(`document.querySelectorAll(".riza input[type=checkbox]")[0]`, "1. onay kutusu", 11);
   await bas(`document.querySelectorAll(".riza input[type=checkbox]")[1]`, "2. onay kutusu", 11);
   sonuc("B: iki kutu işaretlendi", !!(await bekle(`[...document.querySelectorAll(".riza input")].every((k) => k.checked)`, 5)));
-  await basYazi("/^I agree$/", "I agree");
-  await basYazi("/^Continue$/", "Continue");
-  await basYazi("/^Go to the kitchen$/", "Go to the kitchen");
-  sonuc("B: ana ekran açıldı", !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`)));
+  const MUTFAK = `document.querySelector(".mutfak .kart") ? 1 : 0`;
+  await gec("/^I agree$/", "I agree", DUGME("/^Continue$/") + " ? 1 : 0");
+  await gec("/^Continue$/", "Continue", DUGME("/^Go to the kitchen$/") + " ? 1 : 0");
+  await gec("/^Go to the kitchen$/", "Go to the kitchen", MUTFAK);
+  sonuc("B: ana ekran açıldı", !!(await bekle(MUTFAK)));
   await uyu(1500);
   kare("mutfak");
 
