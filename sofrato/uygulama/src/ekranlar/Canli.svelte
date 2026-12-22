@@ -433,6 +433,11 @@
             <p>
               {t("Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.")}
             </p>
+          {:else if d.mola === "ses"}
+            <!-- Telefon görüşmesi ya da başka bir uygulamanın sesi araya girdi. -->
+            <h1 class="h1">{t("Mola")}</h1>
+            <p>{t("{0} seni bekliyor.", sef.ad)}</p>
+            <p>{t("Pişirmeye kaldığın yerden devam edebilirsin.")}</p>
           {:else}
             <h1 class="h1">{t("Mola")}</h1>
             <p>

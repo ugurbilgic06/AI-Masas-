@@ -1485,18 +1485,20 @@
 
   .sil {
     display: grid;
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
+    min-width: 44px;
+    max-width: 136px;
+    min-height: 44px;
+    flex: none;
     padding: 0;
     place-items: center;
-    border-radius: 50%;
+    border-radius: 22px;
     color: var(--ikincil);
     font-size: 14px;
     font-weight: 720;
   }
 
   .sil.onay {
+    padding: 4px 12px;
     background: var(--vurgu-zemin);
   }
 

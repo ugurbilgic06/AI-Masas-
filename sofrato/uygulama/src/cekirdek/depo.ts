@@ -121,9 +121,22 @@ export function kayitYukle(): Kayit {
 
 export function kayitYaz(k: Kayit) {
   try {
-    localStorage.setItem(ANAHTAR, JSON.stringify(k));
+    yaz(ANAHTAR, JSON.stringify(k));
   } catch {
-    // Depo doluysa ilerleme bu oturumda bellekte kalır.
+    // Yer açılamadıysa ilerleme bu oturumda bellekte kalır.
+  }
+}
+
+/** Depoya yazar; doluysa yer açıp bir kez daha dener. */
+function yaz(ad: string, deger: string) {
+  try {
+    localStorage.setItem(ad, deger);
+  } catch {
+    // Önce katalog önbellekleri gider (dil başına bir tane; katalog uygulamayla da gelir), yoksa birkaç kapak karesi.
+    const adlar = Object.keys(localStorage);
+    const onbellek = adlar.filter((x) => x.startsWith(TARIF_ONBELLEK));
+    for (const a of onbellek.length ? onbellek : adlar.filter((x) => x.startsWith(KARE)).slice(0, 3)) localStorage.removeItem(a);
+    localStorage.setItem(ad, deger);
   }
 }
 
@@ -182,14 +195,8 @@ export function kareAl(tarifId: string): string | null {
 
 export function kareYaz(tarifId: string, dataUrl: string) {
   try {
-    localStorage.setItem(KARE + tarifId, dataUrl);
-  } catch {
-    // Yer yoksa en eski kareleri silip bir kez daha dene.
-    try {
-      for (const a of Object.keys(localStorage).filter((x) => x.startsWith(KARE)).slice(0, 3)) localStorage.removeItem(a);
-      localStorage.setItem(KARE + tarifId, dataUrl);
-    } catch {}
-  }
+    yaz(KARE + tarifId, dataUrl);
+  } catch {}
 }
 
 export function kareSil(tarifId: string) {

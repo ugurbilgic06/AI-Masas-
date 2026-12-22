@@ -452,6 +452,8 @@ export function desenOnayVer() {
 }
 /** Kendi desenlerin, en yenisi başta. */
 export const desenler = (): Tarif[] => kayit.desenler ?? [];
+/** "Tariflerim": bağlantıdan ya da fotoğraftan okutulanlar, en yenisi başta (şefin yazdıkları Dolap'ta durur). */
+export const okunanTarifler = (): Tarif[] => desenler().filter((p) => !p.dolap);
 
 export type DesenOkuma = { ok: true; tarif: Tarif; belirsiz: string[] } | { ok: false; kod: string; neden: string };
 
@@ -508,7 +510,10 @@ export async function gorOku(g: { tur: "baglanti"; baglanti: string; metin: stri
 export function desenKaldir(p: Tarif) {
   kayit.desenler = desenler().filter((x) => x.id !== p.id);
   delete kayit.ilerleme[p.id];
-  if (kayit.son_tarif === p.id) delete kayit.son_tarif;
+  if (kayit.son_tarif === p.id) {
+    delete kayit.son_tarif;
+    if (kayit.hatirlatma) void hatirlatmaIptal(); // silinen tarif için "yarım kaldı" bildirimi gelmesin
+  }
   kaydet();
   kareSil(p.id);
   void desenSunucudaSil(kayit.cihaz, p.id);

@@ -6,6 +6,7 @@
     favoriMi,
     bildir,
     dersBaslat,
+    desenKaldir,
     geri,
     git,
     hazirlikGerekli,
@@ -23,6 +24,7 @@
   import { planGunleri, bugun } from "../cekirdek/plan.svelte";
   import { gunAdi } from "../cekirdek/yardimci";
   import { kareAl } from "../cekirdek/depo";
+  import { dolapTarifiSil } from "../cekirdek/dolap.svelte";
   import { okurkenAcik } from "../cekirdek/platform";
   import { desenMi, etiketAdi } from "../icerik/tipler";
   import { dersSirasi } from "../icerik/okul";
@@ -105,12 +107,25 @@
 
   let acikAdim = $state<number | null>(null);
   let onayTarifi = $state<string | null>(null);
+  let silOnayi = $state<string | null>(null);
   let onaySaati: ReturnType<typeof setTimeout> | undefined;
 
   function onayiKapat() {
     if (onaySaati !== undefined) clearTimeout(onaySaati);
     onaySaati = undefined;
     onayTarifi = null;
+    silOnayi = null;
+  }
+
+  /** Okutulan ya da şefin yazdığı tarif telefondan ve sunucudan silinir (iki dokunuş). */
+  function sil() {
+    if (silOnayi === p.id) {
+      onayiKapat();
+      return p.dolap ? dolapTarifiSil(p) : desenKaldir(p);
+    }
+    onayiKapat();
+    silOnayi = p.id;
+    onaySaati = setTimeout(onayiKapat, 4000);
   }
 
   function bastanBasla() {
@@ -203,6 +218,16 @@
             <Simge ad="defter" boyut={17} kalinlik={2} />
             {t("Pişirdim")}
           </button>
+          {#if desenMi(p)}
+            <button
+              class={["hap", "sil", { onay: silOnayi === p.id }]}
+              aria-label={silOnayi === p.id ? t("{0} silmeyi onayla", p.baslik) : t("{0} sil", p.baslik)}
+              onclick={sil}
+            >
+              <Simge ad="sil" boyut={17} kalinlik={2} />
+              {#if silOnayi === p.id}{t("Sil?")}{/if}
+            </button>
+          {/if}
         </div>
       {/if}
 
@@ -763,6 +788,10 @@
 
   .hap.favori.secili :global(svg) {
     fill: currentColor;
+  }
+
+  .hap.sil.onay {
+    color: var(--tehlike);
   }
 
   .profil-uyari {

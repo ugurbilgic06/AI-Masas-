@@ -20,6 +20,7 @@
     kaydirmaYeri,
     kayit,
     kesfeteGit,
+    okunanTarifler,
     panelAc,
     profileUyar,
     satisMumkun,
@@ -124,6 +125,8 @@
     };
   });
 
+  // Tariflerim: bağlantıdan ya da fotoğraftan okutulan tariflerin hepsi (başka bir yerde listelenmezler).
+  let okunanlar = $derived(okunanTarifler());
   // Favorilerim: en son eklenen başta, en çok 12 (hepsi Keşfet'te "Tümü" ile).
   let favoriListe = $derived(favoriTarifler().slice(0, 12));
   // Ana sayfada yalnız seçili raflar şerit olarak durur; bütün kategoriler Keşfet'te.
@@ -190,7 +193,7 @@
           onclick={() => git("tarif", p)}
         >
           <span class="kart-resim">
-            <TarifGorsel tarif={p} />
+            <TarifGorsel tarif={p} kare={p.desen ? kareAl(p.id) : null} />
             {#if yeniMi(p)}
               <span class="yeni">{t("Yeni")}</span>
             {/if}
@@ -382,6 +385,15 @@
       <button class="bag davet" onclick={() => panelAc("davet")}> {t("Davet kodun var mı?")} </button>
     {/if}
   </div>
+
+  {#if okunanlar.length}
+    <section class="raf" aria-labelledby="raf-tariflerim">
+      <div class="raf-baslik">
+        <h2 class="h2" id="raf-tariflerim">{t("Tariflerim")}</h2>
+      </div>
+      {@render serit(okunanlar)}
+    </section>
+  {/if}
 
   {#if favoriListe.length}
     <section class="raf favoriler" aria-labelledby="raf-favoriler">

@@ -1883,7 +1883,7 @@
   },
   {
    "k": "Pişirmeye kaldığın yerden devam edebilirsin.",
-   "n": "ekran: ekranlar/DersSonu.svelte"
+   "n": "ekran: ders/motor.svelte.ts, ekranlar/DersSonu.svelte"
   },
   {
    "k": "Pişirmeyi bitir",
@@ -2023,7 +2023,7 @@
   },
   {
    "k": "Sil?",
-   "n": "ekran: ekranlar/Dolap.svelte"
+   "n": "ekran: ekranlar/Dolap.svelte, ekranlar/Tarif.svelte"
   },
   {
    "k": "Silinecek. Emin misin? Tekrar dokun",
@@ -2316,6 +2316,10 @@
   {
    "k": "Tarifler aynı, anlatış farklı. Her şefin kendi sesi ve tarzı var.",
    "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
+  },
+  {
+   "k": "Tariflerim",
+   "n": "ekran: ekranlar/Mutfak.svelte"
   },
   {
    "k": "Tariften yeterince adım çıkaramadım. Başka bir kaynak dener misin?",
@@ -3015,11 +3019,11 @@
   },
   {
    "k": "{0} sil",
-   "n": "{0} = p.baslik · ekran: ekranlar/Dolap.svelte"
+   "n": "{0} = p.baslik · ekran: ekranlar/Dolap.svelte, ekranlar/Tarif.svelte"
   },
   {
    "k": "{0} silmeyi onayla",
-   "n": "{0} = p.baslik · ekran: ekranlar/Dolap.svelte"
+   "n": "{0} = p.baslik · ekran: ekranlar/Dolap.svelte, ekranlar/Tarif.svelte"
   },
   {
    "k": "{0} tabak",
