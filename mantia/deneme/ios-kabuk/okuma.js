@@ -1,6 +1,6 @@
 // Gerçek iOS kabuğunda Mantia: index.html'in sonuna eklenir (kabuk.sh). İlk açılıştan başlar: onay, doğum bilgisi,
 // harita, sekmeler (açık ve koyu), gerçek sunucuyla kısa canlı tarot; okuma sürerken mikrofon kesilir, sonra uygulama arka
-// plana geçip döner ("KOPRU arka plan" yazınca kabuk.sh yapar): ses hattı toparlanmalı. Sonra kahve okumasının hazırlığında
+// plana geçip döner ("KOPRU arka plan" ve "KOPRU uzun cikis" yazınca kabuk.sh yapar): ses hattı toparlanmalı. Sonra kahve okumasının hazırlığında
 // kamera açılır ve kesilir; rehber çağrılmaz. Benzeticinin web görünümü mikrofon ve kamera yerine kendi deneme aygıtlarını
 // verir (sürekli uğultu, renk çubukları): gerçek mikrofon, hoparlör ve kamera ancak telefonda denenir.
 // Yavaş makinede (window.__kat) bekleme süreleri uzar. Açılış sayacı kirlenmesin diye /api/acilis engellenir.
@@ -267,6 +267,22 @@
         await saatIlerliyor("dönünce ses saati ilerliyor");
         sonuc("dönünce mikrofon duyuyor", await duyuyor(), `${duyulan()}, yeniden açılan: ${izler.map((x) => x.split('"')[0].trim()).join(", ") || "yok"}`);
         await kare("donus");
+
+        // Uzun çıkış (75 sn): iOS uygulamayı uyutur, sayaçları işlemez. Dönüşte okuma kapanmış olmalı; mikrofon ve rehber
+        // kendiliğinden açılmaz, dokununca kaldığı yerden sürer.
+        const hazirUzun = say("mantia.hazir");
+        gorunum.length = 0;
+        yaz("uzun cikis");
+        await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 150);
+        await uyu(3000);
+        sonuc("uzun çıkıştan dönünce okuma kapalı, mikrofon ve rehber kendiliğinden açılmadı", gorunum.length > 1 && !bul(".canli") && !acikIzler() && say("mantia.hazir") === hazirUzun, `${gorunum.join(", ")}; açık izler: ${acikIzler() || "yok"}; ${duz(bul(".ekran")?.innerText).slice(0, 80)}`);
+        await kare("uzun-cikis");
+        if (!bul(".canli")) {
+          await bas(() => dugme(/^Continue where you left off$/), "Continue where you left off");
+          await bas(() => bul(".canli .ana-dugme:not([disabled])"), "Continue with Selene");
+          sonuc("uzun çıkıştan sonra dokununca okuma sürüyor", await bekle(() => say("mantia.hazir") > hazirUzun, 40));
+          await uyu(2000);
+        }
         const kapanan = iletiler.length;
         await bas(() => dugme(/^End reading$/), "End reading");
         sonuc("okuma kapandı", await bekle(() => iletiler.slice(kapanan).some((x) => /^kapandı/.test(x)) && !bul(".canli"), 12));

@@ -57,6 +57,7 @@ echo "== $R ${CIHAZ##*.}, derleme $SDK" | tee "$CIKTI/sonuc.txt"
 # Katlanan iPhone'un iki ekranı var; kapalı açılır, dış ekranı "primary" adını taşır.
 EKRAN=(); [[ $CIHAZ == *Duo* ]] && EKRAN=(--display=primary)
 
+cik() { xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep "$1"; xcrun simctl launch "$U" $PAKET > /dev/null; } # saniye
 ac() { # ad, sayfa betiği, en çok saniye
   [[ $BOLUM == *$1* ]] || return 0
   cp -R "$UYG" "$T/$1.app"
@@ -76,9 +77,9 @@ P
   xcrun simctl launch --console-pty "$U" $PAKET > "$kayit" 2>&1 &
   local surec=$! son=$((SECONDS + $3 * KAT)) yapilan=0 istek
   # Betiğin istekleri sırayla: "kare <ad>" ekran çeker, "karanlik" ve "aydinlik" telefonun görünümünü değiştirir,
-  # "arka plan" 8 saniyeliğine (yavaş makinede KAT katı) Ayarlar'ı açar.
+  # "arka plan" 8, "uzun cikis" 75 saniyeliğine Ayarlar'ı açar (45 saniyeyi geçen çıkışta okuma kapanır).
   while [ $SECONDS -lt $son ]; do
-    istek=$(grep -aoE 'KOPRU (kare [a-z0-9-]+|karanlik|aydinlik|arka plan)' "$kayit" | sed -n "$((yapilan + 1))p" | cut -d' ' -f2-)
+    istek=$(grep -aoE 'KOPRU (kare [a-z0-9-]+|karanlik|aydinlik|arka plan|uzun cikis)' "$kayit" | sed -n "$((yapilan + 1))p" | cut -d' ' -f2-)
     if [ -n "$istek" ]; then
       yapilan=$((yapilan + 1))
       echo "$(date +%T) $istek" >> "$CIKTI/$1-istekler.txt"
@@ -86,7 +87,8 @@ P
         kare*) xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$CIKTI/$1-$(printf %02d $yapilan)-${istek#kare }.png" > /dev/null 2>&1 ;;
         karanlik) xcrun simctl ui "$U" appearance dark ;;
         aydinlik) xcrun simctl ui "$U" appearance light ;;
-        'arka plan') xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep $((8 * KAT)); xcrun simctl launch "$U" $PAKET > /dev/null ;;
+        'arka plan') cik 8 ;;
+        'uzun cikis') cik 75 ;;
       esac
       continue
     fi
@@ -98,6 +100,6 @@ P
   xcrun simctl uninstall "$U" $PAKET
 }
 ac satin satin-alma.js 100
-ac okuma okuma.js 420
+ac okuma okuma.js 540
 xcrun simctl delete "$U"
 ! grep -q '^KALDI' "$CIKTI/sonuc.txt"
