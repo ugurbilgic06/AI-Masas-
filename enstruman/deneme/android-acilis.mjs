@@ -1,16 +1,19 @@
 // Mağaza paketinin Android'de açılış denemesi (GitHub Actions öykünücüsü: .github/workflows/enstruman-android-acilis.yml).
 // Play'e giden yapı küçültülür (R8); hata ayıklama APK'sı küçültülmediği için yalnız burada denenir. İki aşama:
-//   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, karşılama, ilk ders, rastgele dokunuşlar.
+//   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, karşılama, ilk ders, ikinci açılış, telefonun
+//      gece modu, durum çubuğundaki saatin okunması, rastgele dokunuşlar.
 //   B) denetim.apk: aynı kod, yalnız WebView denetimi açık. Eklentiler, mikrofon ve kamera izni, örnek çalma, dinleme,
-//      gerçek sunucuyla kısa canlı ders, geri tuşu, arka plana gidip dönme.
+//      gerçek sunucuyla kısa canlı ders (arada arka plana gidip dönme), geri tuşu, uygulamanın koyu görünümü.
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/sayac engellenir.
-// Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
+// Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü. WEBVIEW: varsa içindeki güncel WebView kurulur
+// (eski Android görüntüleri; webview-al.sh).
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 
 const [, , MAGAZA, DENETIM, CIKTI = "cikti"] = process.argv;
 const PAKET = "com.vardan.enstruman";
 const SURUM_KODU = process.env.SURUM_KODU || "1"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
+const CANLI = process.env.CANLI !== "0"; // canlı ders gerçek modelle konuşur (kısa ama ücretli): bazı sürümlerde atlanır
 const KAPI = 9333;
 mkdirSync(CIKTI, { recursive: true });
 
@@ -33,6 +36,25 @@ let kareNo = 0;
 function kare(ad) {
   const png = dene(() => execFileSync("adb", ["exec-out", "screencap", "-p"], { maxBuffer: 64e6, timeout: 60e3 }), null);
   if (png) writeFileSync(`${CIKTI}/${String(++kareNo).padStart(2, "0")}-${ad}.png`, png);
+}
+
+/** Durum çubuğundaki saat zemininden ayrılıyor mu (WCAG karşıtlığı): ham ekran görüntüsünün sol üst köşesi okunur. */
+function saatOkunuyor(ad) {
+  const ham = dene(() => execFileSync("adb", ["exec-out", "screencap"], { maxBuffer: 64e6, timeout: 60e3 }), null);
+  const [g, y] = ham?.length > 16 ? [ham.readUInt32LE(0), ham.readUInt32LE(4)] : [0, 0];
+  const bas = (ham?.length ?? 0) - g * y * 4; // Android sürümüne göre 12 ya da 16 baytlık başlık
+  if (!g || bas < 12 || bas > 64) return sonuc(`${ad}: durum çubuğundaki saat okunuyor`, false, "ekran okunamadı");
+  const kanal = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+  let [enAz, enCok] = [1, 0];
+  for (let j = Math.round(y * 0.017); j < y * 0.041; j++)
+    for (let i = 0; i < g * 0.17; i++) {
+      const n = bas + (j * g + i) * 4;
+      const p = 0.2126 * kanal(ham[n]) + 0.7152 * kanal(ham[n + 1]) + 0.0722 * kanal(ham[n + 2]);
+      enAz = Math.min(enAz, p);
+      enCok = Math.max(enCok, p);
+    }
+  const k = (enCok + 0.05) / (enAz + 0.05);
+  sonuc(`${ad}: durum çubuğundaki saat okunuyor`, k >= 3, `karşıtlık ${k.toFixed(1)}`);
 }
 
 // ---------- ekrandaki öğeler (erişilebilirlik ağacı): sistemin izin pencereleri ve WebView içi ----------
@@ -58,6 +80,13 @@ async function agacta(re, sn = 25) {
     agacSon = agac();
     const d = agacSon.find((k) => gorunen(k) && (re.test(k.yazi) || re.test(k.kimlik)));
     if (d) return d;
+    // Yavaş öykünücüde sistemin ana ekranı takılıp uyarısını uygulamanın üstüne açabiliyor: "Bekle" denir ve yazılır.
+    const takilan = agacSon.find((k) => /^(?!Music Teacher|Müzik Hocam).+ isn't responding$/.test(k.yazi));
+    if (takilan) {
+      not(`sistem uyarısı kapatıldı: ${takilan.yazi}`);
+      const bekle = agacSon.find((k) => k.yazi === "Wait");
+      if (bekle) dokunDugum(bekle);
+    }
     await uyu(600);
   } while (Date.now() < son);
   not(`ekranda bulunamadı: ${re}; görünenler: ${agacSon.filter((k) => k.yazi).slice(0, 14).map((k) => k.yazi.slice(0, 40)).join(" | ") || "hiç yazı yok"}`);
@@ -85,11 +114,20 @@ function cokmeDenetle(ad) {
   sonuc(`${ad}: çökme yok`, !c.cokme && !c.anr, (c.cokme || c.anr).slice(0, 1500));
   sonuc(`${ad}: eksik sınıf ya da yöntem yok`, !c.eksik, c.eksik);
 }
-const ucak = (acik) => kabuk("cmd", "connectivity", "airplane-mode", acik ? "enable" : "disable");
+function ucak(acik) {
+  if (API >= 30) return kabuk("cmd", "connectivity", "airplane-mode", acik ? "enable" : "disable");
+  for (const ag of ["wifi", "data"]) kabuk("svc", ag, acik ? "disable" : "enable");
+}
 const ac = () => dene(() => kabuk("am", "start", "-W", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 
+const API = +kabuk("getprop", "ro.build.version.sdk").trim();
+if (process.env.WEBVIEW) {
+  for (const a of readdirSync(process.env.WEBVIEW).sort()) console.log(`${a}: ${dene(() => adb("install", "-r", "-d", `${process.env.WEBVIEW}/${a}`).trim(), "KURULAMADI")}`);
+  console.log(dene(() => kabuk("cmd", "webviewupdate", "set-webview-implementation", "com.google.android.webview").trim()));
+}
+
 // ==================== A) Play'e giden paketin kendisi ====================
-console.log(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${kabuk("getprop", "ro.build.version.sdk").trim()}), WebView ${dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0])}`);
+console.log(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0])}`);
 dene(() => adb("uninstall", PAKET));
 ucak(true);
 adb("install", MAGAZA);
@@ -124,6 +162,20 @@ if (basla) {
       sonuc("A: ilk ders açıldı", !!(await agacta(/Sitting and holding/)));
       await uyu(800);
       kare("magaza-ders");
+    }
+    // Soğuk açılışta sayfa açılış ekranından önce hazır olabilir; o ekran kapanırken sistem saatin rengini değiştirir.
+    dene(() => kabuk("am", "force-stop", PAKET));
+    await uyu(800);
+    ac();
+    sonuc("A: ikinci açılış çalışma ekranına geldi", !!(await agacta(/^(Start lesson|Continue)$/, 40)));
+    await uyu(3000);
+    kare("magaza-ikinci-acilis");
+    saatOkunuyor("A, ikinci açılış");
+    for (const [ad, mod] of [["telefonun gece modu", "yes"], ["gündüz modu", "no"]]) {
+      if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
+      await uyu(3500);
+      if (mod === "yes") kare("magaza-gece-modu");
+      saatOkunuyor(`A, ${ad}`);
     }
   }
 }
@@ -253,7 +305,7 @@ try {
 
   // ---------- eklentiler: yayın yapısında adları ve yöntemleri duruyor mu ----------
   const eklentiler = await bekle(`(() => { const h = window.Capacitor?.PluginHeaders; return h ? Object.fromEntries(h.map((p) => [p.name, p.methods.map((m) => m.name)])) : null; })()`);
-  const GEREK = { App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], YasSinyali: ["kontrol"], Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"] };
+  const GEREK = { App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"], YasSinyali: ["kontrol"], Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"] };
   const eksik = Object.entries(GEREK).flatMap(([p, y]) => y.filter((m) => !eklentiler?.[p]?.includes(m)).map((m) => `${p}.${m}`));
   sonuc("B: bütün eklentiler ve yöntemleri yerinde", !!eklentiler && !eksik.length, eksik.join(", ") || Object.keys(eklentiler ?? {}).join(", "));
   const cagri = (ad, ifade) => s.deger(`Promise.race([${ifade}, new Promise((_, h) => setTimeout(() => h(new Error("zaman aşımı")), 25000))]).then((r) => "tamam " + JSON.stringify(r ?? null).slice(0, 220), (e) => "hata " + (e?.code ?? "") + " " + String(e?.message ?? e).slice(0, 220))`).catch((e) => `köprü hatası ${e.message.slice(0, 200)}`).then((r) => (not(`${ad}: ${r}`), r));
@@ -283,23 +335,37 @@ try {
   kare("ders-sonuc");
 
   // ---------- gerçek sunucuyla kısa canlı ders ----------
-  await bas(`document.querySelector(".hocaya-sor")`, "Ask your live teacher");
-  await bekle(DUGME("/^I'm 18 or older/") + " ? 1 : 0", 15);
-  kare("canli-onay");
-  await bas(DUGME("/^I'm 18 or older/"), "18+ onayı");
-  if (await bekle(DUGME("/^Call the teacher$/") + " ? 1 : 0", 15)) await bas(DUGME("/^Call the teacher$/"), "Call the teacher");
-  await izinVer("kamera");
-  sonuc("B: canlı hoca bağlandı", !!(await bekle(ws(`k.tip === "hoca.hazir"`), 30)), await s.deger(`(document.querySelector(".sahne")?.innerText || document.querySelector(".bilgi-kart")?.innerText || "").replace(/\\s+/g, " ").slice(0, 160)`));
-  sonuc("B: hocanın sesi geldi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8`, 25)));
-  await uyu(3000);
-  kare("canli-ders");
-  sonuc("B: kamera görüntüsü açık", !!(await s.deger(`document.querySelector(".sahne video")?.videoWidth > 0`)));
-  not(`canlı ekran: ${await s.deger(`(document.querySelector(".sahne")?.innerText || "").replace(/\\s+/g, " ").slice(0, 260)`)}`);
-  await uyu(6000);
-  kare("canli-ders-2");
-  await bas(DUGME("/^End live teacher$/"), "End live teacher");
-  sonuc("B: canlı ders kapandı", !!(await bekle(ws(`k.y === "kapandi"`), 12)));
-  not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
+  if (CANLI) {
+    await bas(`document.querySelector(".hocaya-sor")`, "Ask your live teacher");
+    await bekle(DUGME("/^I'm 18 or older/") + " ? 1 : 0", 15);
+    kare("canli-onay");
+    await bas(DUGME("/^I'm 18 or older/"), "18+ onayı");
+    if (await bekle(DUGME("/^Call the teacher$/") + " ? 1 : 0", 15)) await bas(DUGME("/^Call the teacher$/"), "Call the teacher");
+    await izinVer("kamera");
+    sonuc("B: canlı hoca bağlandı", !!(await bekle(ws(`k.tip === "hoca.hazir"`), 30)), await s.deger(`(document.querySelector(".sahne")?.innerText || document.querySelector(".bilgi-kart")?.innerText || "").replace(/\\s+/g, " ").slice(0, 160)`));
+    sonuc("B: hocanın sesi geldi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8`, 25)));
+    await uyu(3000);
+    kare("canli-ders");
+    sonuc("B: kamera görüntüsü açık", !!(await s.deger(`document.querySelector(".sahne video")?.videoWidth > 0`)));
+    not(`canlı ekran: ${await s.deger(`(document.querySelector(".sahne")?.innerText || "").replace(/\\s+/g, " ").slice(0, 260)`)}`);
+    await uyu(6000);
+    kare("canli-ders-2");
+    // Ders sürerken ana ekrana çıkıp dönmek: hoca kaldığı yerden bağlanmalı, ses ve kamera karesi yeniden gitmeli.
+    const adet = (kosul, bas = 0) => `(window.__ws || []).slice(${bas}).filter((k) => ${kosul}).length`;
+    const hazirOnce = await s.deger(adet(`k.tip === "hoca.hazir"`));
+    kabuk("input", "keyevent", "3");
+    await uyu(7000);
+    ac();
+    sonuc("B: derste arka plana gidip dönünce hoca yeniden bağlandı", !!(await bekle(`${adet(`k.tip === "hoca.hazir"`)} > ${hazirOnce}`, 40)));
+    const n = await s.deger("window.__ws.length");
+    const giden = (tip) => adet(`k.y === "gon" && k.tip === "${tip}"`, n);
+    sonuc("B: dönünce ses ve kare hocaya gidiyor", !!(await bekle(`${giden("ses")} >= 5 && ${giden("kare")} > 0`, 45)), `${await s.deger(giden("ses"))} ses, ${await s.deger(giden("kare"))} kare`);
+    kare("canli-donus");
+    const son = await s.deger("window.__ws.length");
+    await bas(DUGME("/^End live teacher$/"), "End live teacher");
+    sonuc("B: canlı ders kapandı", !!(await bekle(`${adet(`k.y === "kapandi"`, son)} > 0`, 12)));
+    not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
+  }
 
   // ---------- satın alma eklentisi (sahte anahtar): hata döner, uygulama kapanmaz ----------
   const rc = [await cagri("Purchases.configure", `${P}.Purchases.configure({ apiKey: "goog_DenemeAnahtariGecersiz", appUserID: "deneme-ci" })`), await cagri("Purchases.getOfferings", `${P}.Purchases.getOfferings()`), await cagri("Purchases.getCustomerInfo", `${P}.Purchases.getCustomerInfo()`)];
@@ -318,6 +384,12 @@ try {
   await uyu(1500);
   sonuc("B: geri dönünce kaldığı yerde", surec() === pid && !!(await bekle(`document.querySelector(".devam-dugme") ? 1 : 0`, 8)));
   kare("donus");
+  saatOkunuyor("B, açık görünüm");
+  await bas(DUGME("/^Settings$/"), "Settings");
+  await bas(DUGME("/^Dark$/"), "Dark");
+  await uyu(1500);
+  kare("koyu-gorunum");
+  saatOkunuyor("B, uygulamanın koyu görünümü");
   sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
 } catch (e) {
   sonuc("B: deneme sonuna kadar sürdü", false, String(e?.stack || e).slice(0, 600));

@@ -1,11 +1,13 @@
 name: Enstrüman · mağaza paketi açılış denemesi (dal)
 # Yalnız claude/project-thread-ehulwo dalında çalışır. Play'e giden yayın paketini (.aab, enstruman-derleme dalı) Android
 # öykünücüsünde açar: yayın yapısı küçültüldüğü (R8) için hata ayıklama APK'sından farklıdır ve yalnız burada denenir.
-# Paket yeniden derlenmez; geçici bir anahtarla imzalanıp kurulur. Sonuç ve ekranlar enstruman-derleme dalında acilis/.
+# Paket yeniden derlenmez; geçici bir anahtarla imzalanıp kurulur. Android 15, 16, 17 kendi WebView'uyla; 10-14 ise
+# Android 17 görüntüsünden alınan güncel WebView ile (telefonlarda Play günceller; öykünücülerinki yıllar öncesinden).
+# Sonuç ve ekranlar enstruman-derleme dalında acilis/.
 on:
   push:
     branches: [claude/project-thread-ehulwo]
-    paths: ['.github/workflows/enstruman-android-acilis.yml', 'enstruman/deneme/android-acilis.mjs']
+    paths: ['.github/workflows/enstruman-android-acilis.yml', 'enstruman/deneme/android-acilis.mjs', 'enstruman/deneme/webview-al.sh']
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,15 +15,51 @@ concurrency:
   group: enstruman-android-acilis
   cancel-in-progress: true
 jobs:
+  webview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - id: onbellek
+        uses: actions/cache@v4
+        with: { path: webview, key: webview-x86_64-android-37-1 }
+      - if: steps.onbellek.outputs.cache-hit != 'true'
+        uses: actions/checkout@v4
+        with: { path: depo }
+      - if: steps.onbellek.outputs.cache-hit != 'true'
+        id: sec
+        run: |
+          SM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          S=$("$SM" --list 2>/dev/null | grep -oE 'system-images;android-37(\.[0-9]+)?;google_apis;x86_64' | sort -uV | tail -1)
+          echo "seçilen: $S"
+          echo "goruntu=$(echo "$S" | cut -d';' -f2 | sed 's/^android-//')" >> "$GITHUB_OUTPUT"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - if: steps.onbellek.outputs.cache-hit != 'true'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ steps.sec.outputs.goruntu }}
+          system-image-api-level: ${{ steps.sec.outputs.goruntu }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash depo/enstruman/deneme/webview-al.sh webview
+      - run: ls -la webview
   ac:
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        api: [35, 36, 37] # Android 15, 16, 17
-    steps:
+        # Android 15, 16, 17. canli 0: gerçek modelle konuşan (ücretli) kısa ders atlanır.
+        include: [{ api: 35 }, { api: 36, canli: 0 }, { api: 37 }]
+    steps: &adimlar
       - uses: actions/checkout@v4
+      - name: Güncel WebView (Android 14 ve öncesi)
+        if: matrix.api < 35
+        uses: actions/cache/restore@v4
+        with: { path: webview, key: webview-x86_64-android-37-1, fail-on-cache-miss: true }
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - uses: actions/setup-java@v4
@@ -71,6 +109,9 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Öykünücüde aç
+        env:
+          WEBVIEW: ${{ matrix.api < 35 && 'webview' || '' }}
+          CANLI: ${{ matrix.canli }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ steps.sec.outputs.platform }}
@@ -92,8 +133,18 @@ jobs:
         with:
           name: android-${{ matrix.api }}
           path: ${{ runner.temp }}/cikti
+  eski:
+    needs: webview
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 10, 11, 12, 13, 14
+        include: [{ api: 29 }, { api: 30, canli: 0 }, { api: 31, canli: 0 }, { api: 33 }, { api: 34, canli: 0 }]
+    steps: *adimlar
   yaz:
-    needs: ac
+    needs: [ac, eski]
     if: always()
     runs-on: ubuntu-latest
     steps:
