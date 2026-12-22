@@ -375,6 +375,10 @@ export async function baslat() {
   icerik.akis = akisOnbellek() ?? yerelAkis();
   geriTusu(geri);
   document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
+  // Android'de kamera izni verilmeyince "Fotoğraf çek" sessizce kapanır; MainActivity haber verir. Canlı dersin kendi iletisi var.
+  window.addEventListener("kameraIzniYok", () => {
+    if (!ders.etkin) bildir(t("Fotoğraf çekmek için kamera izni gerekiyor. Telefonun ayarlarından Atölyem'e izin verebilirsin."), 6000);
+  });
   const [p, v, a] = await Promise.all([projelerGetir(), vitrinGetir(), akisGetir(), durumYenile(), davetYenile()]);
   if (p) {
     icerik.projeler = p;

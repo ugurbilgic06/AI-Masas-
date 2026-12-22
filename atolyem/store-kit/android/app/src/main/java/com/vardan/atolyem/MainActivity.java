@@ -2,6 +2,7 @@ package com.vardan.atolyem;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
@@ -95,12 +96,18 @@ public class MainActivity extends BridgeActivity {
 
     // Yarıda kalan izin isteğinde (izin penceresi açıkken ana ekrana çıkıp uygulamayı simgesinden yeniden açmak gibi)
     // Android boş sonuç bildirir. Capacitor boş sonucu "izin verildi" sayıyor; "Fotoğraf çek"te kamera izinsiz açılmaya
-    // kalkınca uygulama çöküyor. Boş sonuç yerine izinlerin gerçek durumu iletilir.
+    // kalkınca uygulama çöküyor. Boş sonuç yerine izinlerin gerçek durumu iletilir. Kamera izni verilmezse sayfaya haber
+    // gider: "Fotoğraf çek" o zaman hiçbir şey söylemeden kapanıyor.
     @Override
     public void onRequestPermissionsResult(int istek, @NonNull String[] izinler, @NonNull int[] sonuclar) {
         if (izinler.length == 0) {
             izinler = new String[] { Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO };
             sonuclar = new int[] { checkSelfPermission(izinler[0]), checkSelfPermission(izinler[1]) };
+        } else if (getBridge() != null) {
+            for (int i = 0; i < izinler.length; i++) {
+                boolean verildi = sonuclar[i] == PackageManager.PERMISSION_GRANTED;
+                if (Manifest.permission.CAMERA.equals(izinler[i]) && !verildi) getBridge().triggerWindowJSEvent("kameraIzniYok");
+            }
         }
         super.onRequestPermissionsResult(istek, izinler, sonuclar);
     }

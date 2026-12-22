@@ -131,6 +131,9 @@ export class Ders {
   private hazir = false;
   private deneme = 0;
   private kopukT = 0;
+  private tekrarZ = 0;
+  /** Bağlantı uygulamadan çıkılmışken koptu: dönünce kurulur. */
+  private disarida = false;
   private kareMs = 2000;
   // Hareket algılama (sunucu ayarı): eşik 0 ise her kare gider (1.0 davranışı).
   private kareEsik = 0;
@@ -274,6 +277,8 @@ export class Ders {
 
   private baglan(devam: boolean) {
     if (this.bitirildi) return;
+    clearTimeout(this.tekrarZ);
+    this.disarida = false;
     if (devam && this.donus === "yok" && this.yanitVar && !this.susturuldu) {
       this.donus = "yarim";
       this.sozEkle(); // söyleyebildiği kadarı özete girer
@@ -717,7 +722,7 @@ export class Ders {
     if (kod === "yenile") {
       this.ws = null; // eski kanalın kapanışı ikinci bir yeniden bağlanma başlatmasın
       this.hazir = false;
-      window.setTimeout(() => !this.bitirildi && this.baglan(true), 300);
+      this.tekrarZ = window.setTimeout(() => this.baglan(true), 300);
       return;
     }
     if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum") {
@@ -734,6 +739,13 @@ export class Ders {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
+    if (this.cikisT) {
+      // Android 17 arka plandaki uygulamanın ağını kesiyor: orada denemek boşuna, kopukluk da telefonun internetinden değil.
+      this.disarida = true;
+      this.deneme = 0;
+      this.hal = "baglaniyor";
+      return;
+    }
     if (!this.deneme) this.kopukT = Date.now();
     if (this.hocaKonustu ? Date.now() - this.kopukT > TEKRAR_MS : this.deneme >= 3) {
       if (this.hocaYok) this.bitir(t("Hoca şu an bağlanamıyor. Biraz sonra tekrar dene."), "hoca_yok");
@@ -743,7 +755,7 @@ export class Ders {
     this.deneme++;
     this.hal = "baglaniyor";
     if (this.deneme === 4) this.uyar(t("Bağlantı koptu, yeniden kuruyorum. Ders kaldığı yerden sürecek."));
-    window.setTimeout(() => !this.bitirildi && this.baglan(this.hocaKonustu), Math.min(1200 * this.deneme, TEKRAR_ARA_MS));
+    this.tekrarZ = window.setTimeout(() => this.baglan(this.hocaKonustu), Math.min(1200 * this.deneme, TEKRAR_ARA_MS));
   }
 
   mikrofonDegistir() {
@@ -761,7 +773,10 @@ export class Ders {
   gorunurluk(gizli: boolean) {
     if (this.bitirildi || this.uzunCikis()) return;
     this.cikisT = gizli ? this.saniyeT || Date.now() : 0;
-    if (!gizli) void this.uyanik.iste();
+    if (!gizli) {
+      void this.uyanik.iste();
+      if (this.disarida) this.baglan(this.hocaKonustu);
+    }
     this.sesBekcisi();
   }
 
@@ -781,7 +796,7 @@ export class Ders {
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
-    [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ].forEach(clearTimeout);
+    [this.tekrarZ, this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ].forEach(clearTimeout);
     this.kapatKanal(true);
     this.ses?.kapat();
     this.kamera.kapat();

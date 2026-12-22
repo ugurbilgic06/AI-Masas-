@@ -53,6 +53,7 @@ export const EN: Record<string, Karsilik> = {
   "Ödemen alındı, dakikaların birkaç dakika içinde görünür.": "Payment received. Your minutes will appear within a few minutes.",
   "Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi.": "Your lesson history, progress, patterns and photos have been deleted.",
   "Ders geçmişin, ilerlemen ve fotoğrafların silindi.": "Your lesson history, progress and photos have been deleted.",
+  "Fotoğraf çekmek için kamera izni gerekiyor. Telefonun ayarlarından Atölyem'e izin verebilirsin.": "My Workshop needs camera access to take a photo. You can allow it in your phone's Settings.",
   // canlı ders motoru
   "Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene.":
     "A live lesson can't start without camera and microphone access. Allow My Workshop to use the camera and microphone in your phone's Settings, then try again.",
