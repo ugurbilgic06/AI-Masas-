@@ -14,7 +14,11 @@
 
   let ac;
   const magaza = new Promise((c) => (ac = c));
-  window.__magazaHazir = () => (ac(), "tamam");
+  window.__magazaHazir = () => {
+    window.Capacitor?.nativePromise?.("Purchases", "setLogLevel", { level: "VERBOSE" })?.catch?.(() => {}); // mağaza kaydı (calistir.sh)
+    ac();
+    return "tamam";
+  };
   const json = (veri, status = 200) => new Response(JSON.stringify(veri), { status, headers: { "content-type": "application/json" } });
   const asil = window.fetch.bind(window);
   window.fetch = async (girdi, ayar) => {

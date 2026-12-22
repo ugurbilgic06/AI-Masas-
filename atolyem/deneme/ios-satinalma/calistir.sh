@@ -40,7 +40,7 @@ TEST=$(find "$D/dd/Build/Products" -name "*.xctestrun" | head -1)
 echo "derlendi: $(basename "$TEST")"
 
 dene() { # benzetici, test sınıfı, xcodebuild kaydı
-  sureli 300 xcodebuild test-without-building -xctestrun "$TEST" -destination "platform=iOS Simulator,id=$1" \
+  sureli 500 xcodebuild test-without-building -xctestrun "$TEST" -destination "platform=iOS Simulator,id=$1" \
     -only-testing:"SatinAlmaDenemesi/$2" > "$3" 2>&1 || true
 }
 : > "$CIKTI/sonuc.txt"
@@ -55,8 +55,12 @@ for r in json.load(sys.stdin)["runtimes"]:
   U=$(xcrun simctl create "atolyem-$S" "$T" "$R")
   xcrun simctl boot "$U"; sureli 240 xcrun simctl bootstatus "$U" > /dev/null 2>&1 || true
   SATIRLAR="/tmp/satinalma-$U.txt" # test buraya yazar (SatinAlma.swift, yaz)
-  for SINIF in Pencere Alim; do
+  for SINIF in ${SINIFLAR:-Pencere Alim}; do
     KAYIT="$D/$S-$SINIF.log"
+    # Mağazanın ve RevenueCat'in kendi kaydı: alım gelmezse nerede kaldığı buradan okunur.
+    xcrun simctl spawn "$U" log stream --level debug --style compact --predicate \
+      'process == "storekitd" OR process == "storekitagent" OR subsystem CONTAINS[c] "revenuecat" OR (process == "App" AND subsystem BEGINSWITH "com.apple.storekit")' > "$D/magaza-$S-$SINIF.log" 2>/dev/null &
+    KP=$!
     rm -f "$SATIRLAR"
     dene "$U" "$SINIF" "$KAYIT" &
     P=$!
@@ -73,6 +77,12 @@ for r in json.load(sys.stdin)["runtimes"]:
     done
     wait "$P" || true
     if [ -s "$SATIRLAR" ]; then sed "s/^SATINALMA/[$S]/" "$SATIRLAR"; else echo "[$S] $SINIF: test satır yazmadı"; tail -25 "$KAYIT"; fi | tee -a "$CIKTI/sonuc.txt"
+    kill "$KP" 2>/dev/null || true
+    if [ -n "${TANI:-}" ]; then
+      echo "-- $S $SINIF: köprü ve mağaza kaydı ($(wc -l < "$D/magaza-$S-$SINIF.log") satır)"
+      { grep -ahoE "(To Native|TO JS|Native ->).*Purchases.*" "$KAYIT" || true; } | cut -c1-200 | tail -12
+      { grep -aiE "purchas|error|fail|timed? ?out|connection|dialog|payment" "$D/magaza-$S-$SINIF.log" || true; } | grep -aivE "GetProductEntitlementMapping|diagnostic" | cut -c1-330 | tail -110
+    fi
     { grep -hE "Test Case .*(passed|failed)|error: -\[|Testing failed|crashed" "$KAYIT" || true; } | head -8 | sed "s/^/[$S] /" | tee -a "$CIKTI/sonuc.txt"
   done
   xcrun simctl shutdown "$U"; xcrun simctl delete "$U"; rm -f "$SATIRLAR"

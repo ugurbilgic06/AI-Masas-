@@ -23,6 +23,8 @@ class SatinAlmaTemel: XCTestCase {
         }
     }
 
+    var enCok: Double { UIDevice.current.systemVersion.hasPrefix("18.") ? 150 : 40 }
+
     func bekle(_ saniye: Double) async throws {
         try await Task.sleep(nanoseconds: UInt64(saniye * 1_000_000_000))
     }
@@ -103,7 +105,30 @@ final class Pencere: SatinAlmaTemel {
     }
 }
 
-/// Pencere onaylanmış sayılarak abonelik ve ek dakika alınır; alımın mağazaya düşmesi en çok 40 sn beklenir.
+/// Karşılaştırma: aynı ürün uygulamanın kodu ve RevenueCat olmadan alınır. Bu da bitmiyorsa takılan, benzeticinin mağazasıdır.
+final class Dogrudan: SatinAlmaTemel {
+    @MainActor func testDogrudan() async throws {
+        let magaza = try SKTestSession(contentsOf: Bundle(for: type(of: self)).url(forResource: "Urunler", withExtension: "storekit")!)
+        magaza.resetToDefaultState()
+        magaza.clearTransactions()
+        magaza.disableDialogs = true
+        guard let urun = try await Product.products(for: ["atolyem_ek_10"]).first else { return yaz("doğrudan: ürün yok") }
+        let bas = Date()
+        let alim = Task { @MainActor in
+            do {
+                let sonuc = try await urun.purchase()
+                self.yaz("doğrudan: \(Int(Date().timeIntervalSince(bas))) sn sonra yanıt \(String(describing: sonuc).prefix(60))")
+            } catch { self.yaz("doğrudan: \(Int(Date().timeIntervalSince(bas))) sn sonra hata \(error)") }
+        }
+        while magaza.allTransactions().isEmpty, Date().timeIntervalSince(bas) < enCok { try await bekle(0.5) }
+        yaz("doğrudan: \(Int(Date().timeIntervalSince(bas))) sn, StoreKit işlemleri \(islemler(magaza))")
+        try await bekle(3)
+        alim.cancel()
+    }
+}
+
+/// Pencere onaylanmış sayılarak abonelik ve ek dakika alınır; alımın mağazaya düşmesi en çok 40 sn beklenir (iOS 18
+/// benzeticisinde mağaza çok yavaş: 150 sn).
 final class Alim: SatinAlmaTemel {
     @MainActor func testAlim() async throws {
         let (magaza, web) = try await abonelikEkrani(pencereli: false)
@@ -111,7 +136,7 @@ final class Alim: SatinAlmaTemel {
             let once = magaza.allTransactions().count
             let bas = Date()
             yaz("\(ad): düğme \(await js(web, "window.__bas('.teklif > .dugme', '\(dugme)')"))")
-            while magaza.allTransactions().count == once, Date().timeIntervalSince(bas) < 40 { try await bekle(0.5) }
+            while magaza.allTransactions().count == once, Date().timeIntervalSince(bas) < enCok { try await bekle(0.5) }
             yaz("\(ad): \(Int(Date().timeIntervalSince(bas))) sn, StoreKit işlemleri \(islemler(magaza))")
             try await bekle(5)
             yaz("\(ad): ekran \(await js(web, "window.__durumOku()"))")
