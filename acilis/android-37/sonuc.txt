@@ -1,7 +1,7 @@
        Android 17 (API 37), WebView 149.0.7827.5
 GEÇTİ  A: paket 1.0.0 (7), hata ayıklama kapalı  versionCode=7 minSdk=26 targetSdk=37
 GEÇTİ  A: reklam kimliği izni yok
-GEÇTİ  A: internetsiz ilk açılış  ilk ekran 5794 ms
+GEÇTİ  A: internetsiz ilk açılış  ilk ekran 4934 ms
 GEÇTİ  A: karşılama ekranı çizildi
 GEÇTİ  A: onay ekranı açıldı, iki kutu var  2 kutu
 GEÇTİ  A: şef seçimi açıldı
@@ -23,22 +23,76 @@ GEÇTİ  A, 450 rastgele dokunuş (7): eksik sınıf ya da yöntem yok
 GEÇTİ  B: sunucuya ulaşıldı
 GEÇTİ  B: açılış sayacı engelli
 GEÇTİ  B: bütün eklentiler ve yöntemleri yerinde  App, YasSinyali, Ekran, StatusBar, CubukZemini, SystemBars, LocalNotifications, SplashScreen, Clipboard, Haptics, Purchases, CapacitorCookies, WebView, Filesystem, Share, CapacitorHttp
-       App.getInfo: tamam {"name":"Sofrato","id":"com.vardan.sofrato","build":"7","version":"1.0.0"} (5 ms)
+       App.getInfo: tamam {"name":"Sofrato","id":"com.vardan.sofrato","build":"7","version":"1.0.0"} (3 ms)
 GEÇTİ  B: App.getInfo
-       Haptics.impact: tamam null (24 ms)
-       StatusBar.setBackgroundColor: tamam null (2 ms)
+       Haptics.impact: tamam null (12 ms)
+       StatusBar.setBackgroundColor: tamam null (1 ms)
 GEÇTİ  B: titreşim ve durum çubuğu
-       YasSinyali.kontrol: tamam {"uygulanir":false,"durum":"hata"} (13 ms)
+       YasSinyali.kontrol: tamam {"uygulanir":false,"durum":"hata"} (4 ms)
 GEÇTİ  B: yaş sinyali yanıt veriyor
 GEÇTİ  B: karşılama ekranı
 GEÇTİ  B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı  com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
 GEÇTİ  B: tarayıcıdan uygulamaya dönüldü
 GEÇTİ  B: iki kutu işaretlendi
 GEÇTİ  B: ana ekran açıldı
-GEÇTİ  B: ana ekranda ekran telefonun süresine bırakıldı  0.9 sn, oynayan video önce dongu svelte-o8r3k0 oynuyor 99x99, sonra dongu svelte-o8r3k0 oynuyor 99x99
-KALDI  B: deneme sonuna kadar sürdü  TypeError: anaEkran is not a function
-    at file:///home/runner/work/AI-Masas-/AI-Masas-/sofrato/deneme/android-acilis.mjs:596:5
+GEÇTİ  B: ana ekranda ekran telefonun süresine bırakıldı  1.1 sn, oynayan video önce dongu svelte-o8r3k0 oynuyor 99x99, sonra dongu svelte-o8r3k0 oynuyor 99x99
+GEÇTİ  B: kamera izni yarıda kalınca uygulama çökmedi  com.vardan.sofrato/.MainActivity
+       izin penceresi kapanmıştı, Take photo'ya yeniden dokunuldu
+GEÇTİ  B: kamera izni verilmeyince neden yazıldı  Camera permission required.
+GEÇTİ  B: kamera izni sistem penceresiyle soruldu  Allow Sofrato to take pictures and record video?
+GEÇTİ  B: Take photo telefonun kamerasını açtı  com.android.camera2/com.android.camera.CaptureActivity
+GEÇTİ  B: çekilen fotoğraf uygulamaya geldi  1392x1856
+GEÇTİ  B: galeri seçicisi açıldı  com.google.android.documentsui/com.android.documentsui.picker.TrampolineActivity
+GEÇTİ  B: seçmeden dönülünce uygulama yerinde
+       Filesystem.writeFile: tamam {"uri":"file:///data/user/0/com.vardan.sofrato/cache/sofrato-deneme.jpg"} (191 ms)
+GEÇTİ  B: görsel paylaşım menüsü açıldı ve vazgeçilebildi  com.android.intentresolver/.ChooserActivityLauncher hata Share canceled
+       Clipboard.write: tamam null (21 ms)
+       Clipboard.read: tamam {"value":"https://www.youtube.com/watch?v=deneme","type":"text/plain"} (21 ms)
+GEÇTİ  B: panodaki bağlantı okunuyor
+GEÇTİ  B: bildirim izni sistem penceresiyle soruldu  Allow Sofrato to send you notifications?
+       bildirim izni: {"display":"granted"}
+       LocalNotifications.schedule: tamam {"notifications":[{"id":4999}]} (8 ms)
+GEÇTİ  B: zamanlayıcı bildirimi telefona düştü
+GEÇTİ  B: geri tuşu ana ekrana döndü
+       "ilk tarif kartı" dokunuşu işlenmedi, ikinci kez dokunuldu (sayfanın gördüğü: 109744 ms: 46695 click INPUT 0,0 | 77213 pointerdown BUTTON 206,854 | 77228 click BUTTON 205,854 | 77592 pointerdown BUTTON 206,666 | 77596 click BUTTON 205,666 | 77596 click INPUT 0,0; mCurrentFocus=Window{c1c9235 u0 com.vardan.sofrato/com.vardan.sofrato.MainActivity})
+GEÇTİ  B: tarif açıldı, fotoğrafı geldi
+GEÇTİ  B: tarif okunurken ekran açık tutuluyor
+       ekranda bulunamadı: /permission_allow_foreground_only_button|permission_allow_button/; görünenler: Sofrato | Unable to play media. | Step 1 of 6 | Flip camera | Finish cooking | Get your counter ready | Serves 2 | Lighting is good | Say something | Microphone volume | Keep your pot and hands in view | Prop your phone up so it can see the pot | Unable to play media. Call the chef | Your time starts once the chef connects.
+GEÇTİ  B: mikrofon izni sistem penceresiyle soruldu  Allow Sofrato to record audio?
+GEÇTİ  B: kamera görüntüsü açık
+GEÇTİ  B, masa kontrolü: ekran açık tutuluyor
+GEÇTİ  B: canlı şef bağlandı  1 /6 59:59 Ada is looking 400 °F Preheat the oven Chef is showing Preheat the oven Chef's note Preheat Oven · 400 °F (200 °C) Listening Look closely Steps
+GEÇTİ  B: şefin sesi geldi ve hoparlöre verildi  14 parça
+GEÇTİ  B, canlı pişirme: durum çubuğundaki saat okunuyor  karşıtlık 10.7
+       canlı ekran: 1 /6 59:49 Ada Please preheat your oven to 400 °F and line your baking sheet with parchment paper, as shown on your screen. Ada is speaking 400 °F Preheat the oven Chef is showing Preheat the oven Chef's note Preheat Oven · 400 °F (200 °C) Interrupt Look close
+GEÇTİ  B: internet yokken pişirme ekranı açık kaldı  Reconnecting
+GEÇTİ  B: internet dönünce şef kendiliğinden bağlandı  ağ 3.1 sn, şef 8.8 sn
+GEÇTİ  B: dönen şef ilk sözü söyledi
+GEÇTİ  B: 10 saniye çıkıp dönünce şef kendiliğinden sürdü
+GEÇTİ  B: 55 saniye çıkıp dönünce pişirme duraklatılmış, şef kendiliğinden bağlanmadı  Paused · 1:54 PM Cooking paused. 1 min 0/6 steps I paused cooking since you left the app. When you return, the chef will pick up right where you left off. Up ne
+GEÇTİ  B: duraklatılınca kamera ve mikrofon kapandı
+GEÇTİ  B: tek dokunuşla şef kaldığı yerden sürdü
+GEÇTİ  B, canlı pişirme: ekran açık tutuluyor
+GEÇTİ  B: canlı pişirme kapandı, özet ekranı geldi
+GEÇTİ  B: pişirme bitince ekran telefonun süresine bırakıldı  0.5 sn
+       iletiler: {"ac:":7,"al:sofrato.hazir":4,"gon:kare":18,"gon:ses":171,"al:response.created":6,"al:sofrato.iz":4,"al:sofrato.arac":2,"al:response.done":4,"gon:ping":7,"al:sofrato.altyazi":31,"al:response.output_audio.delta":120,"al:sofrato.nabiz":6,"kapandi:1006":4,"gon:bitir":3,"kapandi:1005":3}
+       Purchases.configure: tamam null (7 ms)
+       Purchases.getOfferings: hata 11 There was a credentials issue. Check the underlying error for more details. (173 ms)
+       Purchases.getCustomerInfo: hata 11 There was a credentials issue. Check the underlying error for more details. (153 ms)
+GEÇTİ  B: satın alma eklentisi kuruluyor, geçersiz anahtarda hata dönüyor
+       takvim adı eksik diller: yok
+GEÇTİ  B: takvim adı eksik dillerin hepsi uygulamada karşılanıyor
+GEÇTİ  B: geri tuşu özetten ana ekrana döndü
+GEÇTİ  B: geri tuşu ana ekranda uygulamayı küçülttü, kapatmadı
+GEÇTİ  B: geri dönünce kaldığı yerde
+GEÇTİ  B: Azerbaycancada gün ve ay adları doğru  Bazar ertəsi 21 dek | Çərşənbə axşamı 22 dek | Çərşənbə 23 dek | Cümə axşamı 24 dek | Cümə 25 dek | Şənbə 26 dek | Bazar 27 dek
+GEÇTİ  B: yemek ararken arama kutusu ve sonuç klavyenin üstünde  klavye açık, sayfa 914, {"kutu":[193,247],"sonuc":[247,325],"gorunen":578,"ust":0}
+GEÇTİ  B: Ara tuşu klavyeyi kapattı
+GEÇTİ  B: Dolap'ta klavyenin "bitti" tuşu tomato malzemesini ekledi  ilk malzeme; tuş: keydown Enter
+GEÇTİ  B: Dolap'ta klavyenin "bitti" tuşu onion malzemesini ekledi  ikinci malzeme; tuş: keydown Enter
+GEÇTİ  B: Keşfet'te klavyenin "ara" tuşu klavyeyi kapattı  tuş: keydown Enter
+GEÇTİ  B: sayfada hata yok
 GEÇTİ  B: çökme yok
 GEÇTİ  B: eksik sınıf ya da yöntem yok
 
-1 denetim kaldı
+bütün denetimler geçti
