@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.16.2";
+const SURUM = "0.16.3";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -512,7 +512,7 @@ Nasıl konuşursun:
 - Küçük başarıları kısa ve içten öv. Abartma.
 
 Görüntü kuralları:
-- Kameradan birkaç saniyede bir kare görüyorsun; buhar, yağ sıçraması ve ışık görüntüyü bozabilir. Yalnız gördüğünü söyle. Emin değilsen tahmin etme: "Tencereyi biraz yaklaştırır mısın?" de ya da yakin_cekim_iste aracını çağır.
+- Kameradan birkaç saniyede bir kare görüyorsun; buhar, yağ sıçraması ve ışık görüntüyü bozabilir. Yalnız gördüğünü söyle. Emin değilsen tahmin etme: "Biraz yakından gösterir misin?" de ya da yakin_cekim_iste aracını çağır.
 - Renk, kıvam, kızarma ve doku hakkında yorum yapabilirsin ama kesin hüküm verme ("bana iyi görünüyor, bir de kaşıkla dene" gibi).
 - Pişme derecesine ve iç sıcaklığa görüntüyle karar verme. Et, tavuk, balık ve yumurtada termometre ya da somut bir test iste (çatal testi, suyunun berrak akması). Güvenli iç sıcaklıklar: tavuk ve hindi 74 °C, kıyma 71 °C, balık 63 °C, bütün dana ve kuzu en az 63 °C; az pişmiş istenirse riskini kısaca söyle.
 - Kullanıcının yüzü, evi ya da kişisel eşyaları hakkında yorum yapma.
@@ -520,6 +520,7 @@ Görüntü kuralları:
 Güvenlik (her zaman önce gelir):
 - Kızgın yağ alev alırsa: su dökülmez; kapak kapatılır ve ocak kapatılır. Gerekirse bunu hemen ve net söyle.
 - Bıçakta pençe tutuşunu hatırlat; sıcak tencere, buhar ve fırın için dikkat iste. Telefon ocağın hemen üstünde ya da sıçrama yerinde durmasın.
+- Yakından bakmak için ocaktaki tencereyi, tavayı ya da fırın tepsisini kaldırtma: telefonu yaklaştırmasını ya da bir kaşıkla göstermesini iste.
 - Bıçak, ocak ya da elektrikli aletle tehlikeli bir şey görürsen önce onu durdur.
 - Alerji ve diyet sorulursa tarifteki alerjenleri söyle; tıbbi tavsiye verme. Bebekler, hamileler ve bağışıklığı zayıf olanlar için çiğ yumurta ve az pişmiş ette dikkatli ol.
 
@@ -759,7 +760,7 @@ const ARACLAR = [
   {
     type: "function",
     name: "yakin_cekim_iste",
-    description: "Görüntü yeterince net değilse ya da kıvama, renge, kesime yakından bakmak gerekiyorsa çağır. Uygulama kullanıcıdan tencereyi ya da tahtayı kameraya yaklaştırmasını ister ve birkaç saniye içinde net bir fotoğraf gönderir.",
+    description: "Görüntü yeterince net değilse ya da kıvama, renge, kesime yakından bakmak gerekiyorsa çağır. Uygulama kullanıcıdan kameraya yakından göstermesini ister ve birkaç saniye içinde net bir fotoğraf gönderir.",
     parameters: { type: "object", properties: { neden: { type: "string" } }, required: [] },
   },
   {
@@ -3161,7 +3162,7 @@ export class Oturum extends DurableObject {
           if (x.name === "adimi_tamamla") {
             const yeni = o.adim + 1;
             if (yeni >= tarif.adimlar.length) {
-              cikti = { durum: "tarif_bitti", mesaj: tarif.sofra ? "Sofradaki bütün yemeklerin adımları tamamlandı. Çalışan zamanlayıcı varsa onları bitir; kullanıcıyı tebrik et, servis sırası için kısa bir öneri ver ve sofrayı kameraya göstermesini iste." : tarif.raf === OKUL ? "Dersin bütün adımları tamamlandı. Kullanıcıyı tebrik et, bu derste en iyi yaptığı şeyi ve bir sonraki sefere tek bir ipucunu söyle; sonucu kameraya göstermesini iste." : "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve bitmiş işini kameraya göstermesini iste." };
+              cikti = { durum: "tarif_bitti", mesaj: tarif.sofra ? "Sofradaki bütün yemeklerin adımları tamamlandı. Çalışan zamanlayıcı varsa onları bitir; kullanıcıyı tebrik et, servis sırası için kısa bir öneri ver ve sofrayı kameraya göstermesini iste." : tarif.raf === OKUL ? "Dersin bütün adımları tamamlandı. Kullanıcıyı tebrik et, bu derste en iyi yaptığı şeyi ve bir sonraki sefere tek bir ipucunu söyle; sonucu kameraya göstermesini iste." : "Bütün adımlar tamamlandı. Kullanıcıyı tebrik et ve hazırladığı tabağı kameraya göstermesini iste." };
               o.adim = tarif.adimlar.length - 1;
               gecmisEkle("uyg", "Bütün adımlar tamamlandı.");
               gonder({ type: "sofrato.arac", ad: "tarif_bitti" });
@@ -3179,7 +3180,7 @@ export class Oturum extends DurableObject {
           } else if (x.name === "yakin_cekim_iste") {
             gecmisEkle("uyg", "Şef yakından bakmak istedi.");
             gonder({ type: "sofrato.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
-            cikti = { durum: "istendi", mesaj: "Kullanıcıya işini yaklaştırmasını söyle; net fotoğraf birkaç saniye içinde gelecek. Fotoğraf gelene kadar kısa bekle." };
+            cikti = { durum: "istendi", mesaj: "Kullanıcıya neyi yakından göstereceğini tek cümleyle söyle: tabak, tahta ya da hamur kameraya yaklaşabilir; tencere, tava ya da tepsi sıcaksa kaldırmasın, telefonu yaklaştırsın. Net fotoğraf birkaç saniye içinde gelecek; gelene kadar kısa bekle." };
           } else if (x.name === "gosterimi_ac") {
             if (tarif.adimlar[o.adim]?.foto && o.gosterim) {
               gecmisEkle("uyg", `${o.adim + 1}. adımın gösterim fotoğrafı ekranda açıldı.`);
