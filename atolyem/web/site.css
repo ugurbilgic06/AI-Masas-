@@ -103,6 +103,7 @@ img {
 
 h1,
 .h1 {
+  overflow-wrap: anywhere;
   font-weight: 780;
   font-stretch: 74%;
   letter-spacing: -0.015em;
@@ -298,6 +299,7 @@ h3 {
 .telefon figcaption {
   margin-top: 10px;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* Bölümler: çizgiyle ayrılır */
@@ -388,6 +390,50 @@ h3 {
   outline-offset: 3px;
 }
 
+.foto-notu {
+  margin-top: 28px;
+}
+
+/* Sorular: dokununca açılır */
+.sorular details {
+  border-top: 1px solid var(--cizgi);
+}
+.sorular details:first-child {
+  border-top: 0;
+}
+.sorular summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 10px 0;
+  font-size: 19px;
+  font-weight: 680;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+.sorular summary::-webkit-details-marker {
+  display: none;
+}
+.sorular summary::after {
+  content: "+";
+  font: 600 20px/1 var(--mono);
+}
+.sorular details[open] summary::after {
+  content: "−";
+}
+.sorular summary:focus-visible {
+  outline: 3px solid var(--murekkep);
+  outline-offset: 3px;
+}
+.sorular p {
+  max-width: 38em;
+  padding-bottom: 18px;
+  color: var(--ikincil);
+}
+
 /* Proje listesi */
 .projeler {
   list-style: none;
@@ -459,6 +505,19 @@ h3 {
   display: block;
   font-size: 18px;
 }
+.desen svg {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+}
+.desen circle {
+  stroke: var(--murekkep);
+  stroke-width: 0.6;
+}
+.desen .etiket {
+  margin-top: 12px;
+}
 .malzeme {
   padding-left: 1.1em;
 }
@@ -518,7 +577,11 @@ h3 {
 .alt-bilgi nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 0 18px;
+  margin: -12px 0;
+}
+.alt-bilgi nav a {
+  padding: 12px 0;
 }
 .alt-bilgi p {
   flex-basis: 100%;
@@ -563,6 +626,43 @@ h3 {
 
 main.proje {
   padding-bottom: 56px;
+}
+
+/* Destek ve yasal sayfalar */
+.metin .kap {
+  max-width: 760px;
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+.metin h1 {
+  font-size: clamp(40px, 9vw, 64px);
+}
+.metin h2 {
+  margin-top: 36px;
+  font-size: clamp(24px, 4.5vw, 30px);
+}
+.metin h3 {
+  margin-top: 24px;
+}
+.metin p,
+.metin ul,
+.metin ol,
+.metin table {
+  margin-top: 12px;
+}
+.metin ul,
+.metin ol {
+  padding-left: 1.2em;
+}
+.metin li + li {
+  margin-top: 6px;
+}
+.metin .kucuk {
+  font-size: 14px;
+  color: var(--ikincil);
+}
+.metin a {
+  overflow-wrap: anywhere;
 }
 
 @media (min-width: 820px) {

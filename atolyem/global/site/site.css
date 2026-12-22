@@ -104,6 +104,7 @@ h1 {
   letter-spacing: -0.015em;
   line-height: 0.95;
   font-size: clamp(46px, 11vw, 92px);
+  overflow-wrap: anywhere;
 }
 h2 {
   font-weight: 760;
@@ -492,6 +493,7 @@ h3 {
 .phone figcaption {
   margin-top: 10px;
   text-align: center;
+  text-wrap: balance;
 }
 
 /* Sections are separated by a rule */
@@ -550,6 +552,10 @@ h3 {
   max-width: 420px;
   margin-top: 10px;
   font-size: 15px;
+}
+.features .terms {
+  padding: 0;
+  border-top: 0;
 }
 .terms > * {
   padding: 5px 0;
@@ -744,7 +750,11 @@ h3 {
 .foot nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 0 18px;
+  margin: -12px 0;
+}
+.foot nav a {
+  padding: 12px 0;
 }
 .foot p {
   flex-basis: 100%;
