@@ -23,7 +23,7 @@
  *   KAPI=1      sunucunun mikrofon kapısı burada çalışır (sunucu/worker.js mikrofonKapisi; yayından önce denemek için).
  *               1'den başka sayı ses_tepe_kat ayarıdır
  *   ALTYAZI=1   yazı sesten ne kadar önce geliyor: her yanıtta yazının ve sesin aktığı süre iz satırına yazılır
- *   DUZELT="…"  hoca aracı yazıyla çağırınca (cagri "yazili-…") gösterim yerine bu metin hata olarak gider (en çok 200 harf)
+ *   DUZELT="…"  hoca aracı yazıyla çağırınca (cagri "yazili-…") gösterim yerine bu metin hata olarak gider (en çok 200 harf; boşluk yerine _)
  *   RAPOR  "dinle"ye verilen rapor (varsayılan: öğrenci çalmadı; yerel sahte model buna hep "dinle" der, orada olumlu yazılır)
  *   YANSIT=1 GitHub'da sonucu iş bildirimi olarak yazar (günlük indirmeden okunur)
  * Çıkış kodu her durumda 0: karar "SONUÇ:" satırındadır, GitHub hata postası gitmez.
@@ -44,7 +44,7 @@ const DURT = process.env.DURT === "1";
 const SUS = Number(process.env.SUS) || 0;
 const KAPI = process.env.KAPI === "1" ? 1.5 : Number(process.env.KAPI) || 0;
 const RAPOR = process.env.RAPOR || "Öğrenci çalışı başlatmadı ya da durdurdu; telefon değerlendirmedi.";
-const ALTYAZI = process.env.ALTYAZI === "1", DUZELT = process.env.DUZELT || "";
+const ALTYAZI = process.env.ALTYAZI === "1", DUZELT = (process.env.DUZELT || "").replaceAll("_", " ");
 const AD = process.env.AD || (ERKEN ? "erken" : "uygulama");
 const PARCA = 3200; // 100 ms, 16 kHz PCM16
 const YANIT_BEKLE = 12000;
