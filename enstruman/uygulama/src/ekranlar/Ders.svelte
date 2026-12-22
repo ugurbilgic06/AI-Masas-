@@ -21,7 +21,7 @@
   import { Alistirma } from "../ders/alistirma.svelte";
   import { CanliHoca, type AracSonucu, type HocaAlistirmasi } from "../ders/canli.svelte";
   import { Metronom } from "../ders/metronom.svelte";
-  import { sesMotoru } from "../ders/ses";
+  import { mikrofonBirak, sesMotoru } from "../ders/ses";
   import AkortPaneli from "../ders/AkortPaneli.svelte";
   import BulPaneli from "../ders/BulPaneli.svelte";
   import CanliKatman from "../ders/CanliKatman.svelte";
@@ -59,6 +59,7 @@
   const h = $derived(adim?.hedef ?? {});
   const alistirma = new Alistirma(e, () => gecici ?? adimlar[no]);
   const metronom = new Metronom();
+  let ekranda = true;
   let digerSonuc = $state<Sonuc | null>(null);
   let bitti = $state(false);
   let hoca = $state<CanliHoca | null>(null);
@@ -144,6 +145,7 @@
     if (!tanis && no !== il.adim) ui.adimYaz(dersId, no);
     if (canliIste || tanis) void hocaHazirla();
     return () => {
+      ekranda = false;
       document.removeEventListener("visibilitychange", gorunurluk);
       hoca?.bitir(null, "istemci_kapatti");
       alistirma.kapat();
@@ -167,6 +169,7 @@
     const hocadan = !!gecici;
     resimGorunsun();
     const s = await alistirma.baslat({ tempo, tekrar });
+    mikrofonSal();
     if (s && !hocadan) sonucKaydet(s, adimNo);
     return s;
   }
@@ -217,9 +220,15 @@
     if (hocadan && !il.tamam.includes(no)) ui.adimTamam(dersId, no, null);
     no = Math.max(0, n);
     bitti = false;
+    mikrofonSal();
     ui.adimYaz(dersId, no);
     if (!hocadan) hoca?.adimDegisti(no);
     if (hoca?.hal !== "canli" || !adimlar[no]?.cizim) kaydirici?.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /** Telefon dinlemiyorsa mikrofonu bırakır: iPhone'da örnekler görüşme sesiyle değil medya sesiyle çalar, mikrofon işareti yanık kalmaz. */
+  function mikrofonSal() {
+    if (ekranda && !hoca && !calisiyor && adim?.tur !== "akort" && adim?.tur !== "bul") mikrofonBirak();
   }
 
   // ---------- resimli vuruş rehberi ----------
@@ -522,6 +531,7 @@
         bitti: (neden, kod) => {
           hoca = null;
           metronom.durdur();
+          mikrofonSal();
           if (neden && kod !== "istemci_kapatti" && kod !== "istemci_bitirdi") hocaNeden = neden;
           sureBitti = kod === "kota" || kod === "ip_tavan";
           void ui.durumYenile();

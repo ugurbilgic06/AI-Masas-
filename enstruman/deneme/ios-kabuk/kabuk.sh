@@ -4,6 +4,7 @@
 #   yeni  bu daldaki içerik, aynı deneme
 #   ders  bu daldaki içerik: akort aleti, örnek çalma, dinleme, gerçek sunucuyla kısa canlı ders (ders.js)
 # Kullanım: kabuk.sh çıktı-klasörü iOS-sürümü (ör. 18.6 ya da 26) [eski commit]
+# Ortam: AYGIT (düzenli ifade; yoksa en yeni iPhone Pro), KAT (yavaş makinede süre katsayısı), BOLUM (açılacak içerikler).
 set -u
 BURASI=$(cd "$(dirname "$0")" && pwd)
 KOK=$(cd "$BURASI/../../.." && pwd)
@@ -11,6 +12,9 @@ mkdir -p "$1"
 CIKTI=$(cd "$1" && pwd)
 SURUM=$2
 ESKI=${3:-cadc0a2db55bca5025c0f30c77fc8b75d6ac60ba} # 1.0.0 (1)
+AYGIT=${AYGIT:-^iPhone [0-9]+ Pro$}
+KAT=${KAT:-1}
+BOLUM=${BOLUM:-eski yeni ders}
 PAKET=com.vardan.enstruman
 T=$(mktemp -d)
 
@@ -23,37 +27,47 @@ UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"
 [ -d "$UYG/public" ] || { echo "web klasörü yok"; ls "$UYG"; exit 1; }
 
 # Eski yayın yapısının web içeriği
-cd "$KOK" && git fetch -q --depth=1 origin "$ESKI" && git worktree add -q "$T/eski" "$ESKI" || exit 1
-(cd "$T/eski/enstruman/uygulama" && npm ci --no-audit --no-fund --loglevel=error && npx vite build | tail -1) || exit 1
+if [[ $BOLUM == *eski* ]]; then
+  cd "$KOK" && git fetch -q --depth=1 origin "$ESKI" && git worktree add -q "$T/eski" "$ESKI" || exit 1
+  (cd "$T/eski/enstruman/uygulama" && npm ci --no-audit --no-fund --loglevel=error && npx vite build | tail -1) || exit 1
+fi
 
 read -r R CIHAZ <<< "$(xcrun simctl list runtimes -j | python3 -c '
-import json, sys
+import json, re, sys
 r = [x for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and ".iOS-" in x["identifier"] and (x["version"] + ".").startswith(sys.argv[1] + ".")]
-x = max(r, key=lambda x: [int(p) for p in x["version"].split(".")])
-t = [d for d in x["supportedDeviceTypes"] if "iPhone" in d["name"]]
-print(x["identifier"], t[-1]["identifier"])' "$SURUM")"
+r.sort(key=lambda x: [int(p) for p in x["version"].split(".")])
+sayi = lambda d: [int(p) for p in re.findall(r"\d+", d["name"])]
+for x in reversed(r):
+    t = [d for d in x["supportedDeviceTypes"] if re.search(sys.argv[2], d["name"])]
+    if t:
+        print(x["identifier"], max(t, key=sayi)["identifier"])
+        break
+else:
+    sys.exit("uygun benzetici yok: " + str([[x["version"], [d["name"] for d in x["supportedDeviceTypes"]]] for x in r]))' "$SURUM" "$AYGIT")"
+[ -n "$R" ] || exit 1
 U=$(xcrun simctl create kabuk "$CIHAZ" "$R") && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" > /dev/null
 echo "== $R ${CIHAZ##*.}" | tee "$CIKTI/sonuc.txt"
 
 ac() { # ad, sayfa betiği, en çok saniye
+  [[ $BOLUM == *$1* ]] || return 0
   cp -R "$UYG" "$T/$1.app"
   if [ "$1" = eski ]; then
     find "$T/$1.app/public" -mindepth 1 -maxdepth 1 ! -name 'cordova*' ! -name plugins -exec rm -rf {} +
     cp -R "$T/eski/enstruman/uygulama/dist/." "$T/$1.app/public/"
   fi
   # Sayfa betiği uygulamanın kendi betiğinden önce çalışır (modül betikleri sayfa çözülünce başlar).
-  python3 - "$T/$1.app/public/index.html" "$BURASI/$2" <<'P'
+  python3 - "$T/$1.app/public/index.html" "$BURASI/$2" "$KAT" <<'P'
 import sys
-yol, betik = sys.argv[1:]
+yol, betik, kat = sys.argv[1:]
 s = open(yol, encoding="utf8").read()
 assert "</body>" in s
-open(yol, "w", encoding="utf8").write(s.replace("</body>", "<script>" + open(betik, encoding="utf8").read() + "</script></body>"))
+open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat};</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
 P
   xcrun simctl install "$U" "$T/$1.app"
   xcrun simctl privacy "$U" grant microphone $PAKET
   xcrun simctl launch --console-pty "$U" $PAKET > "$CIKTI/$1-konsol.txt" 2>&1 &
-  local surec=$! son=$((SECONDS + $3)) alinan=0 istenen
-  # Betik "KOPRU kare <ad>" yazınca ekran çekilir.
+  local surec=$! son=$((SECONDS + $3 * KAT)) alinan=0 istenen gitti=
+  # Betik "KOPRU kare <ad>" yazınca ekran çekilir, "KOPRU arka plan" yazınca 8 saniyeliğine Ayarlar açılır.
   while [ $SECONDS -lt $son ]; do
     istenen=$(grep -ac 'KOPRU kare ' "$CIKTI/$1-konsol.txt")
     if [ "$istenen" -gt "$alinan" ]; then
@@ -61,18 +75,27 @@ P
       xcrun simctl io "$U" screenshot "$CIKTI/$1-$(grep -ao 'KOPRU kare [a-z0-9-]*' "$CIKTI/$1-konsol.txt" | sed -n "${alinan}p" | cut -d' ' -f3).png" > /dev/null 2>&1
       continue
     fi
+    if [ -z "$gitti" ] && grep -aq 'KOPRU arka plan' "$CIKTI/$1-konsol.txt"; then
+      gitti=1
+      xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep 8
+      xcrun simctl launch "$U" $PAKET > /dev/null
+      continue
+    fi
     grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" && break
     sleep 0.5
   done
   xcrun simctl io "$U" screenshot "$CIKTI/$1-son.png" > /dev/null 2>&1
   kill "$surec" 2>/dev/null
-  { echo "-- $1"; grep -a 'KOPRU' "$CIKTI/$1-konsol.txt" | grep -av 'KOPRU kare' | tr -d '\r' | sed 's/.*KOPRU //' || true; grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" || { echo "KALDI  deneme bitmedi"; tail -15 "$CIKTI/$1-konsol.txt"; }; } | tee -a "$CIKTI/sonuc.txt"
+  { echo "-- $1"; grep -a 'KOPRU' "$CIKTI/$1-konsol.txt" | grep -av 'KOPRU kare' | tr -d '\r' | sed 's/.*KOPRU //' || true; grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" || { echo "KALDI  deneme bitmedi"; tail -15 "$CIKTI/$1-konsol.txt"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -3; }; } | tee -a "$CIKTI/sonuc.txt"
   xcrun simctl uninstall "$U" $PAKET
 }
 ac eski satin-alma.js 100
 ac yeni satin-alma.js 100
-ac ders ders.js 240
+ac ders ders.js 420
+# WebKit'in seçtiği ses oturumu (kategori ve kip): mikrofon kapalıyken ve açıkken.
+xcrun simctl spawn "$U" log show --last 9m --info --debug --style compact --predicate 'subsystem == "com.apple.WebKit" AND eventMessage CONTAINS[c] "category"' 2>/dev/null > "$CIKTI/oturum.txt"
+grep -aio 'AudioSession[A-Za-z]*::[^ ]*.*' "$CIKTI/oturum.txt" | sed 's/([0-9A-Fa-fx, ]*)//' | cut -c1-200 | uniq | tail -40
 xcrun simctl delete "$U"
-cd "$KOK" && git worktree remove --force "$T/eski"
+cd "$KOK" && if [[ $BOLUM == *eski* ]]; then git worktree remove --force "$T/eski"; fi
 sed -n '/^-- yeni/,$p' "$CIKTI/sonuc.txt" > "$T/yeni.txt"
 grep -q 'yanıt geldi' "$T/yeni.txt" && ! grep -q '^KALDI' "$T/yeni.txt"

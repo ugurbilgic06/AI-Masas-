@@ -28,7 +28,7 @@
   const P = window.Capacitor?.Plugins?.Purchases;
   if (P) P.getOfferings = async () => ({ current: teklif, all: { default: teklif } });
   const bekle = async (f, sn = 15) => {
-    for (let i = 0; i < sn * 5; i++) {
+    for (let i = 0; i < sn * 5 * (window.__kat || 1); i++) {
       const v = f();
       if (v) return v;
       await uyu(200);

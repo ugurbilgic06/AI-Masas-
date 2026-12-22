@@ -31,6 +31,8 @@ export class Metronom {
     const motor = sesMotoru();
     const simdi = motor.simdi;
     const ses = ui.kayit.ayar.metronom ?? 0.8;
+    // Kesintiden sonra ses saati baştan başlamış olabilir.
+    if (this.sonraki > simdi + 3) this.sonraki = simdi + 0.12;
     while (this.sonraki < simdi + 0.15) {
       const i = this.sayac % Math.max(1, this.olcu);
       motor.tik(this.sonraki, i === 0 && this.olcu > 1, ses);

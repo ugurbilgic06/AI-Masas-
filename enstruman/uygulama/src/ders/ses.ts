@@ -3,17 +3,39 @@
 // ölçer, canlı derste aynı sesten hocaya 100 ms'lik 16 bit parçalar çıkar. Metronom tıkları, örnek çalma ve hocanın
 // 24 kHz sesi aynı saatle çalar: vuruş zamanlaması bu saate göre ölçülür.
 // AudioContext iOS'ta yalnız bir dokunuşun içinde açılabildiği için ilk dokunuşta kurulur (sesMotoru()).
+// iOS arka plandan, telefon görüşmesinden ya da Siri'den dönüşte ses saatini durdurabiliyor, mikrofon izini susturabiliyor
+// ya da bitirebiliyor (WebKit 263627, 276016): ekrana dönünce ve mikrofon açıkken 2 saniyede bir toparla() bakar.
 
 import { b64Bayt } from "../cekirdek/yardimci";
 import { Cozumleyici, SR } from "../muzik/ozellik";
 import { tikSesi } from "../muzik/sentez";
 
+const BEKCI_MS = 2000;
+
+const uyu = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
+/** Sözün sonucunu en çok ms bekler (iOS'ta resume() hiç dönmeyebiliyor). */
+const enCok = (p: Promise<unknown>, ms: number) => Promise.race([p.catch(() => {}), uyu(ms)]);
+
+/** iOS ses oturumu: mikrofon kapalıyken "playback" (medya sesi, hoparlör), açıkken "play-and-record". */
+function oturumTuru(tur: "playback" | "play-and-record") {
+  try {
+    const o = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (o && o.type !== tur) o.type = tur;
+  } catch {}
+}
+
 export class SesMotoru {
-  readonly ctx: AudioContext;
+  ctx!: AudioContext;
   private akis: MediaStream | null = null;
   private kaynak: MediaStreamAudioSourceNode | null = null;
   private dugum: AudioWorkletNode | null = null;
   private modulHazir: Promise<void> | null = null;
+  private acilis: Promise<void> | null = null;
+  /** Mikrofon açık kalmalı: iz kendiliğinden biterse yeniden açılır. */
+  private istenen = false;
+  private bekciZ = 0;
+  private toparlaniyor = false;
+  private durukTur = 0;
   private sonraki = 0;
   private calan = new Set<AudioBufferSourceNode>();
   private planli = new Set<AudioBufferSourceNode>();
@@ -21,7 +43,7 @@ export class SesMotoru {
   private pcm = new Int16Array(1600);
   private pcmN = 0;
   private pcmE = 0;
-  private cikis: GainNode;
+  private cikis!: GainNode;
 
   /** Notaları ölçen çözümleyici (enstrümana göre kurulur). */
   cozumleyici: Cozumleyici | null = null;
@@ -33,19 +55,22 @@ export class SesMotoru {
   onCalma: (caliyor: boolean) => void = () => {};
 
   constructor() {
+    this.kur();
+    document.addEventListener("visibilitychange", () => void this.toparla());
+  }
+
+  private kur() {
+    oturumTuru(this.istenen ? "play-and-record" : "playback");
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     this.ctx = new AC({ latencyHint: "interactive" });
     this.cikis = this.ctx.createGain();
     this.cikis.connect(this.ctx.destination);
-    void this.ctx.resume();
-    try {
-      const n = navigator as Navigator & { audioSession?: { type: string } };
-      if (n.audioSession) n.audioSession.type = "play-and-record";
-    } catch {}
+    this.modulHazir = null;
+    void this.ctx.resume().catch(() => {});
   }
 
   uyandir() {
-    if (this.ctx.state !== "running") void this.ctx.resume();
+    if (this.ctx.state !== "running") void this.ctx.resume().catch(() => {});
   }
 
   get simdi() {
@@ -56,16 +81,36 @@ export class SesMotoru {
     return !!this.akis;
   }
 
-  /** Mikrofonu açar. İzin verilmezse hata fırlatır. */
+  /** Mikrofonu açar; açıksa bir şey yapmaz, izi bittiyse yeniden açar. İzin verilmezse hata fırlatır. */
   async mikrofonAc(): Promise<void> {
-    if (this.akis) return;
     this.uyandir();
+    this.istenen = true;
+    if (this.akis?.getAudioTracks().some((iz) => iz.readyState === "live")) return;
+    this.acilis ??= this.ac().finally(() => (this.acilis = null));
+    return this.acilis;
+  }
+
+  private async ac() {
+    this.birak();
+    oturumTuru("play-and-record");
     this.modulHazir ??= this.ctx.audioWorklet.addModule("dinleyici.js");
-    const [akis] = await Promise.all([
-      navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } }),
-      this.modulHazir,
-    ]);
+    const durdur = (a: MediaStream) => a.getTracks().forEach((iz) => iz.stop());
+    let istek: Promise<MediaStream> | undefined;
+    let akis: MediaStream;
+    try {
+      istek = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+      [akis] = await Promise.all([istek, this.modulHazir]);
+    } catch (e) {
+      this.modulHazir = null;
+      istek?.then(durdur, () => {});
+      // Açıkken kesilen mikrofonda bekçi yeniden dener; ilk açılışta (izin yok) vazgeçilir.
+      if (!this.bekciZ) this.mikrofonKapat();
+      throw e;
+    }
+    // İzin beklenirken ekrandan çıkıldı.
+    if (!this.istenen) return durdur(akis);
     this.akis = akis;
+    for (const iz of akis.getAudioTracks()) iz.addEventListener("ended", () => void this.toparla());
     this.kaynak = this.ctx.createMediaStreamSource(akis);
     this.dugum = new AudioWorkletNode(this.ctx, "dinleyici");
     this.kaynak.connect(this.dugum);
@@ -74,9 +119,18 @@ export class SesMotoru {
     sifir.gain.value = 0;
     this.dugum.connect(sifir).connect(this.ctx.destination);
     this.dugum.port.onmessage = (e: MessageEvent<{ d: Float32Array; t: number }>) => this.parca(e.data.d, e.data.t);
+    if (!this.bekciZ) this.bekciZ = window.setInterval(() => void this.toparla(), BEKCI_MS);
   }
 
   mikrofonKapat() {
+    this.istenen = false;
+    clearInterval(this.bekciZ);
+    this.bekciZ = 0;
+    this.birak();
+    oturumTuru("playback");
+  }
+
+  private birak() {
     try {
       this.kaynak?.disconnect();
       this.dugum?.disconnect();
@@ -86,6 +140,55 @@ export class SesMotoru {
     this.akis = null;
     this.kaynak = null;
     this.dugum = null;
+  }
+
+  // ---------- kesintiden sonra toparlanma ----------
+
+  private async saatDurdu() {
+    const t = this.ctx.currentTime;
+    await uyu(400);
+    return this.ctx.currentTime === t;
+  }
+
+  /** Mikrofon isteniyor ama iz yok, bitmiş ya da sistem susturmuş. */
+  private get sagir() {
+    return this.istenen && !this.akis?.getAudioTracks().some((iz) => iz.readyState === "live" && !iz.muted);
+  }
+
+  /** Ses saati ya da mikrofon durduysa yeniden çalıştırır (çoğu kesintiden sistem kendisi döner; ona önce fırsat verilir). */
+  private async toparla() {
+    if (this.toparlaniyor || document.hidden || this.ctx.state === "closed") return;
+    this.toparlaniyor = true;
+    try {
+      this.uyandir();
+      if (!(await this.saatDurdu())) this.durukTur = 0;
+      else if (!document.hidden) {
+        // Durum "running" görünürken saat donmuş olabilir: durdurup sürdürmek çoğu kez açar.
+        this.durukTur++;
+        await enCok(this.ctx.suspend(), 500);
+        await enCok(this.ctx.resume(), 800);
+        // Görüşme sürerken de saat durur: bağlam ancak birkaç tur sonra, giderek seyrek yenilenir (3., 6., 12. tur...).
+        if (!document.hidden && Number.isInteger(Math.log2(this.durukTur / 3)) && (await this.saatDurdu())) this.yenidenKur();
+        if (!this.bekciZ) window.setTimeout(() => void this.toparla(), BEKCI_MS);
+      }
+      if (!this.sagir || this.acilis) return;
+      await uyu(1200);
+      if (this.sagir && !this.acilis && !document.hidden) {
+        this.birak();
+        await this.mikrofonAc().catch(() => {});
+      }
+    } finally {
+      this.toparlaniyor = false;
+    }
+  }
+
+  private yenidenKur() {
+    const eski = this.ctx;
+    this.birak();
+    this.kes();
+    this.planliDurdur();
+    this.kur();
+    void eski.close().catch(() => {});
   }
 
   private parca(d: Float32Array, t: number) {
@@ -216,6 +319,11 @@ export function sesMotoru(): SesMotoru {
   if (!tek || tek.ctx.state === "closed") tek = new SesMotoru();
   tek.uyandir();
   return tek;
+}
+
+/** Dinleme bitti: mikrofonu bırakır (motor hiç kurulmadıysa kurmaz). */
+export function mikrofonBirak() {
+  tek?.mikrofonKapat();
 }
 
 export { SR };

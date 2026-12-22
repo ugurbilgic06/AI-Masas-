@@ -657,6 +657,7 @@ export class CanliHoca {
 
   private saniye() {
     if (this.hal !== "canli") return;
+    if (this.kameraAcik && !document.hidden) void this.kamera.denetle();
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
     if (this.alt !== "konusuyor" && !this.b.caliyorMu() && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl("sessiz");
@@ -676,7 +677,8 @@ export class CanliHoca {
 
   devamEt() {
     if (this.hal !== "bekliyor") return;
-    sesMotoru().uyandir();
+    // Beklerken iz bitmiş olabilir (iOS): mikrofon gerekirse yeniden açılır.
+    void sesMotoru().mikrofonAc().catch(() => {});
     if (this.mola === "arka_plan" && this.araT) {
       const dk = Math.round((Date.now() - this.araT) / 60000);
       if (dk >= 1) this.dondu = dk;

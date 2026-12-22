@@ -49,6 +49,8 @@ export class Alistirma {
   private cozumleyici: Cozumleyici | null = null;
   private z = 0;
   private t0 = 0;
+  /** t0'ın saati: kesintiden sonra ses bağlamı yenilenirse süren çalış iptal edilir. */
+  private saat: AudioContext | null = null;
   private tiklar: number[] = [];
   private bitis = 0;
   private cozum: ((s: Sonuc | null) => void) | null = null;
@@ -105,6 +107,7 @@ export class Alistirma {
     const b = 60 / plan.tempo;
     const simdi = motor.simdi;
     this.t0 = simdi + 0.4 + plan.sayim * b;
+    this.saat = motor.ctx;
     this.tiklar = [];
     const ses = ui.kayit.ayar.metronom ?? 0.8;
     for (let i = 0; i < plan.sayim; i++) {
@@ -134,6 +137,7 @@ export class Alistirma {
     const simdi = motor.simdi;
     const p = this.plan;
     if (!p) return;
+    if (motor.ctx !== this.saat) return this.iptal();
     const b = 60 / p.tempo;
     if (simdi < this.t0) {
       this.hal = "sayim";
@@ -327,6 +331,7 @@ export class Alistirma {
     const sayim = Math.max(2, Math.min(plan.olcu ?? 4, 4));
     this.plan = plan;
     this.t0 = motor.simdi + 0.4 + sayim * b;
+    this.saat = motor.ctx;
     const ses = ui.kayit.ayar.metronom ?? 0.8;
     for (let i = 0; i < sayim; i++) motor.tik(this.t0 - (sayim - i) * b, i === 0, ses);
     this.bitis = this.rehberKur(plan, this.t0, plan.tur === "vurmali" ? 0.7 : 0.6, this.metronomAcik ? ses * 0.6 : 0) + 0.3;

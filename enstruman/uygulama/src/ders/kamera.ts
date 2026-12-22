@@ -13,6 +13,9 @@ export class Kamera {
   private video: HTMLVideoElement | null = null;
   private tuval = document.createElement("canvas");
   private kucuk = document.createElement("canvas");
+  private donuk = 0;
+  private sonT = -1;
+  private yenileniyor = false;
 
   async ac(yon: Yon) {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error("medya yok");
@@ -26,6 +29,34 @@ export class Kamera {
     v.muted = true;
     v.playsInline = true;
     await v.play().catch(() => {});
+  }
+
+  /** Saniyede bir bakılır: iOS arka plandan ya da görüşmeden dönünce görüntü durmuş olabilir (video duraklar, iz susar ya da
+   *  biter). 3 saniye üst üste donuksa kamera yeniden açılır; yoksa hocaya hep aynı eski kare giderdi. */
+  async denetle() {
+    const v = this.video;
+    if (!v || !this.akis || this.yenileniyor) return;
+    if (v.paused) void v.play().catch(() => {});
+    const canli = v.currentTime !== this.sonT && this.akis.getVideoTracks().some((t) => t.readyState === "live" && !t.muted);
+    this.sonT = v.currentTime;
+    this.donuk = canli ? 0 : this.donuk + 1;
+    if (this.donuk < 3) return;
+    this.donuk = 0;
+    this.yenileniyor = true;
+    const eski = this.akis;
+    try {
+      eski.getTracks().forEach((t) => t.stop());
+      const yeni = await navigator.mediaDevices.getUserMedia({ video: goruntu(this.yon) });
+      // Beklerken ders kapandıysa ya da kamera çevrildiyse yeni akış kullanılmaz.
+      if (this.akis !== eski) yeni.getTracks().forEach((t) => t.stop());
+      else {
+        this.akis = yeni;
+        await this.bagla(v);
+      }
+    } catch {
+    } finally {
+      this.yenileniyor = false;
+    }
   }
 
   /** Ön ↔ arka kamera. */

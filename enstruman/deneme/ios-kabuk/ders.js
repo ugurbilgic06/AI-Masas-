@@ -1,15 +1,18 @@
 // Gerçek iOS kabuğunda ders: index.html'in sonuna eklenir (kabuk.sh). Karşılamadan başlar; akort aleti, örnek çalma,
-// sayım ve dinleme, sonra gerçek sunucuyla kısa bir canlı ders. Benzeticinin web görünümü mikrofon ve kamera yerine
-// kendi deneme aygıtlarını verir (sürekli 150 Hz uğultu, renk çubukları): ses hattının (AudioWorklet, örnekleme hızı)
-// doğru işlediği akort aletinin okuduğu frekanstan anlaşılır. Gerçek mikrofon ancak telefonda denenir.
+// sayım ve dinleme, sonra gerçek sunucuyla kısa bir canlı ders; ders sürerken mikrofon ve kamera kesilir, sonra
+// uygulama arka plana geçip döner ("KOPRU arka plan" yazınca kabuk.sh yapar): ses hattı toparlanmalı. Benzeticinin web
+// görünümü mikrofon ve kamera yerine kendi deneme aygıtlarını verir (sürekli 150 Hz uğultu, renk çubukları): ses hattının
+// (AudioWorklet, örnekleme hızı) doğru işlediği akort aletinin okuduğu frekanstan anlaşılır. Gerçek mikrofon ancak
+// telefonda denenir. Yavaş makinede (window.__kat) bekleme süreleri uzar.
 // Günlük açılış sayacı kirlenmesin diye /api/sayac engellenir.
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
   const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
   const sonuc = (ad, ok, ayrinti) => (yaz(`${ok ? "GEÇTİ" : "KALDI"}  ${ad}${ayrinti ? "  " + ayrinti : ""}`), !!ok);
   const kare = async (ad) => (yaz("kare " + ad), uyu(2500));
+  const kat = window.__kat || 1;
   const bekle = async (f, sn = 20) => {
-    const son = Date.now() + sn * 1000;
+    const son = Date.now() + sn * kat * 1000;
     for (;;) {
       let v = null;
       try {
@@ -39,7 +42,11 @@
   let ses = null;
   let calinan = 0;
   const izler = [];
+  const medya = [];
   const iletiler = [];
+  const giden = {};
+  const gorunum = [];
+  document.addEventListener("visibilitychange", () => gorunum.push(document.hidden ? "gizli" : "görünür"));
   const AC = window.AudioContext;
   window.AudioContext = class extends AC {
     constructor(o) {
@@ -47,6 +54,31 @@
       ses = this;
     }
   };
+  // Mikrofondan uygulamaya gelen 16 ms'lik parçalar ve en yüksek düzeyleri.
+  let parca = 0;
+  let tepe = 0;
+  const AWN = window.AudioWorkletNode;
+  window.AudioWorkletNode = class extends AWN {
+    constructor(...a) {
+      super(...a);
+      this.port.addEventListener("message", (e) => {
+        if (!e.data?.d) return;
+        parca++;
+        for (const v of e.data.d) tepe = Math.max(tepe, Math.abs(v));
+      });
+    }
+  };
+  /** Uygulama mikrofondan ses alıyor mu (hoca konuşurken de sürer). */
+  const duyuyor = async (sn = 10) => {
+    const son = Date.now() + sn * 1000;
+    do {
+      parca = tepe = 0;
+      await uyu(1500);
+      if (parca > 60 && tepe > 0.002) return true;
+    } while (Date.now() < son);
+    return false;
+  };
+  const duyulan = () => `1,5 sn'de ${parca} parça, tepe ${tepe.toFixed(3)}`;
   const baslat = AudioBufferSourceNode.prototype.start;
   AudioBufferSourceNode.prototype.start = function (...a) {
     calinan++;
@@ -58,6 +90,7 @@
     md.getUserMedia = async (k) => {
       try {
         const a = await al(k);
+        medya.push(...a.getTracks());
         for (const t of a.getTracks()) izler.push(`${t.kind} "${t.label}" ${JSON.stringify(t.getSettings?.() ?? {}).replace(/"(deviceId|groupId)":"[^"]*",?/g, "")}`);
         return a;
       } catch (e) {
@@ -78,7 +111,20 @@
       });
       this.addEventListener("close", (e) => iletiler.push("kapandı:" + e.code));
     }
+    send(d) {
+      try {
+        const x = JSON.parse(d);
+        giden[x.type] = (giden[x.type] || 0) + 1;
+      } catch {}
+      return super.send(d);
+    }
   };
+  /** Hocaya yeni kamera karesi gidiyor mu. */
+  const kareGidiyor = async (sn = 25) => {
+    const o = giden.kare || 0;
+    return bekle(() => (giden.kare || 0) > o, sn);
+  };
+  const acikIzler = () => medya.filter((t) => t.readyState === "live").map((t) => t.kind).sort().join();
   const say = (ad) => iletiler.filter((x) => x === ad).length;
   const sesHali = () => (ses ? `${ses.state}, ${ses.sampleRate} Hz` : "ses motoru yok");
 
@@ -138,11 +184,37 @@
         yaz(`canlı ekran: ${duz(bul(".sahne")?.innerText).slice(0, 220)}`);
         yaz(`kamera: ${bul(".sahne video")?.videoWidth || 0}×${bul(".sahne video")?.videoHeight || 0}`);
         await kare("canli");
-        await uyu(4000);
+        sonuc("mikrofon duyuyor", await duyuyor(), duyulan());
+        sonuc("kamera karesi hocaya gidiyor", await kareGidiyor());
         yaz(`canlı ekran: ${duz(bul(".sahne")?.innerText).slice(0, 220)}`);
+
+        // Sistem mikrofonu ve kamerayı bitirdi (telefon görüşmesi gibi): uygulama kendisi yeniden açmalı.
+        izler.length = 0;
+        medya.forEach((t) => t.stop());
+        sonuc("biten mikrofon ve kamera yeniden açıldı", await bekle(() => acikIzler() === "audio,video", 20), izler.map((x) => x.split('"')[0].trim()).join(", "));
+        sonuc("yeniden açılan mikrofon duyuyor", await duyuyor(), duyulan());
+        sonuc("yeniden açılan kameradan kare gidiyor", await kareGidiyor());
+
+        // Arka plan ve dönüş.
+        const hazirOnce = say("hoca.hazir");
+        izler.length = gorunum.length = 0;
+        yaz("arka plan");
+        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", 60), gorunum.join(", "));
+        const calOnce = calinan;
+        sonuc("dönünce hoca yeniden bağlandı", await bekle(() => say("hoca.hazir") > hazirOnce, 40), `durum: ${sesHali()}, açık izler: ${acikIzler() || "yok"}`);
+        sonuc("dönünce hocanın sesi çalındı", await bekle(() => calinan - calOnce > 8, 30), `${calinan - calOnce} ses`);
+        const t1 = ses.currentTime;
+        await uyu(1500);
+        sonuc("dönünce ses saati ilerliyor", ses.currentTime - t1 > 1, `${(ses.currentTime - t1).toFixed(2)} sn, ${sesHali()}`);
+        sonuc("dönünce mikrofon duyuyor", await duyuyor(), duyulan());
+        sonuc("dönünce kamera karesi gidiyor", await kareGidiyor(), `açık izler: ${acikIzler() || "yok"}, yeniden açılan: ${izler.map((x) => x.split('"')[0].trim()).join(", ") || "yok"}`);
+        await kare("donus");
+        const kapanan = iletiler.length;
         await bas(() => dugme(/^End live teacher$/), "End live teacher");
-        sonuc("canlı ders kapandı", await bekle(() => iletiler.some((x) => /^kapandı/.test(x)), 12));
+        sonuc("canlı ders kapandı", await bekle(() => iletiler.slice(kapanan).some((x) => /^kapandı/.test(x)), 12));
+        sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => !acikIzler(), 5), `ses oturumu: ${navigator.audioSession?.type ?? "yok"}`);
       } else yaz(`ekranda: ${duz(bul(".sahne, .bilgi-kart")?.innerText).slice(0, 220)}`);
+      yaz(`giden: ${JSON.stringify(giden)}`);
       yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);
       await kare("ders-sonu");
       sonuc("sayfada hata yok", !hatalar.length, hatalar.slice(0, 5).join(" || "));
