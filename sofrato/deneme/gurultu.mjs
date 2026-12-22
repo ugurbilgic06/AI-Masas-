@@ -12,8 +12,8 @@ const HZ = 16000, PARCA = 1600; // 100 ms
 
 /** Senaryolar. gurultu: sürekli sesin düzeyi (rms, 0-1). tv: arkada hiç susmayan konuşmanın düzeyi. soru: kullanıcının sorusunun,
  *  bak: "Tencereme bak" düğmesinin saniyeleri. kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için).
- *  ara: televizyondaki konuşma cümle aralarında bu kadar saniye susar (şef televizyona yanıt veriyor mu?). not: şefe
- *  "arkadaki konuşma sana değil" denir (hafıza notu yolundan; talimata girmeden önce denemek için).
+ *  ara: televizyondaki konuşma cümle aralarında bu kadar saniye susar (şef her susuşta televizyona da yanıt verir ama
+ *  yemeğe döner; talimata "arkadaki konuşmaya yanıt verme" yazmak bunu azaltmadı, 22 Ara 2026).
  *  kulaklik: şef konuşurken de mikrofon gider; kapikes'te kullanıcı 5. saniyede şefin sözünü keser. */
 export const SENARYO = {
   sessiz: { gurultu: 0, soru: [16], sure: 34 },
@@ -34,9 +34,7 @@ export const SENARYO = {
   kapitv10: { tv: 0.1, soru: [16], bak: [30], sure: 42, kapi: true },
   kapidavlumbaz6b: { gurultu: 0.06, soru: [16], bak: [30], sure: 42, kapi: true, kulaklik: true },
   tvara: { tv: 0.04, ara: 1.3, soru: [44], sure: 54 },
-  tvaranot: { tv: 0.04, ara: 1.3, soru: [44], sure: 54, not: true },
   kapitvara: { tv: 0.04, ara: 1.3, soru: [44], sure: 54, kapi: true },
-  kapitvaranot: { tv: 0.04, ara: 1.3, soru: [44], sure: 54, kapi: true, not: true },
   kapikes: { tv: 0.03, soru: [5, 20], bak: [32], sure: 44, kapi: true, kulaklik: true },
 };
 
@@ -86,7 +84,6 @@ const mikrofonKapisi = new Function(sunucuKodu.slice(bas, son) + "return mikrofo
 
 const SORU = duzeyle(pcm("sesler/soru-tr.pcm"), 0.1);
 const TV = duzeyle(pcm("sesler/haber-tr.pcm"), 0.1);
-const NOT = "Mutfakta televizyon açık olabilir ya da başkaları konuşabilir. Bu konuşmalar sana değil: yanıt verme, yorum yapma, anladığını söyleme; hiçbir şey söylemeden bekle. Yemekle ilgili ya da sana söylenen söze yanıt ver; emin değilsen yanıt ver.";
 /** Cümle aralarına sn kadar sessizlik koyar: en az 3,5 saniyede bir, konuşmanın kısıldığı ilk yerde. */
 function aralikli(x, sn) {
   const parcalar = [];
@@ -109,7 +106,6 @@ export function ders(ad, s) {
     const q = new URLSearchParams({
       cihaz: "gurultu-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12),
       tarif: "menemen", adim: String(s.adim ?? 2), devam: "1", dondu: "0", platform: "oztest", surum: "1.0.0", dil: s.dil || "tr", olcu: "metrik", sef: "ada", gosterim: "1",
-      ...(s.not ? { hafiza: NOT } : {}),
     });
     const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
     const cizelge = [], sayac = {}, soruSonu = [];
@@ -211,7 +207,7 @@ const sonuclar = [];
 for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map(([ad, s]) => ders(ad, s)))));
 for (const r of sonuclar) {
   const soru = r.soruSonu.map((t) => (t / 1000).toFixed(1)).join(", ");
-  console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}${r.ara ? ` aralıklı` : ""}${r.not ? ", notlu" : ""}` : `gürültü ${r.gurultu}${r.tur ? " " + r.tur : ""}`}${r.kapi ? ", mikrofon kapısı" : ""}${r.kulaklik ? ", kulaklık" : ""}; soru ${soru}. saniyede bitti)`);
+  console.log(`\n== ${r.ad} (${r.tv ? `televizyon ${r.tv}${r.ara ? " aralıklı" : ""}` : `gürültü ${r.gurultu}${r.tur ? " " + r.tur : ""}`}${r.kapi ? ", mikrofon kapısı" : ""}${r.kulaklik ? ", kulaklık" : ""}; soru ${soru}. saniyede bitti)`);
   console.log(`   şef ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
   for (const c of r.cizelge) console.log("   " + c);
 }
