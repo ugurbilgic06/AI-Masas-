@@ -4,7 +4,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun, tarifBul } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, sureAlinabilir, tarifBul } from "../cekirdek/uygulama.svelte";
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { ACIL, adimsizMi, SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -23,18 +23,26 @@
   const n = p?.adimlar.length ?? 0;
 
   // Sürenin bitmesi ya da şefin kapalı olması pişirmeye dönmeyi engeller.
-  const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok"];
-  const engel = ENGEL.includes(s.kod);
-  const kota = s.kod === "kota";
-  const teklif = $derived(kota && !aboneMi() && satisMumkun());
+  const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "yas_kucuk"];
+  // Süre bitince bu ekranda plan ya da ek dakika alınırsa engel kalkar, kaldığı yerden sürdürülür.
+  const sureGeldi = $derived(s.kod === "kota" && (durum.kalan_sn ?? 0) >= 15);
+  const engel = $derived(ENGEL.includes(s.kod) && !sureGeldi);
+  const kota = $derived(s.kod === "kota" && !sureGeldi);
+  const teklif = $derived(kota && sureAlinabilir());
+  // Abone yalnız ek dakika alır; diğerleri önce planları görür, isterse ek dakikaya geçer.
+  let ekSecildi = $state(false);
+  const ekTeklif = $derived(aboneMi() || (ekSecildi && ekSatisMumkun()));
   const davetEt = $derived(kota && !aboneMi() && davetHakkiVar());
 
   // Şef okulu dersi bitince: başlık, küçük karne (ilk kez bitirilen dersin damgası basılır) ve sıradaki ders.
   const okulDersi = !!p && s.tarifBitti && okulDersiMi(p.id);
 
   const baslik = $derived.by(() => {
+    if (sureGeldi) return t("Dakikaların hazır.");
     if (kota) return aboneMi() ? t("Bu ayki süren doldu.") : t("Deneme süren bitti.");
     if (s.kod === "izin") return t("Kamera izni gerekli.");
+    if (s.kod === "yas_kucuk") return t("Şef 18 yaş ve üstü için.");
+    if (s.kod === "yas_dogrulama") return t("Yaş aralığın gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
     if (s.kod === "arka_plan") return t("Pişirme duraklatıldı.");
     if (engel) return t("Pişirme durdu.");
@@ -46,6 +54,7 @@
   });
 
   const aciklama = $derived.by(() => {
+    if (sureGeldi) return t("Pişirmeye kaldığın yerden devam edebilirsin.");
     if (kota) {
       if (aboneMi()) return t("Bu ayki canlı şef süren bitti.") + (durum.yenilenme ? " " + t("{0} günü yenilenir.", tarihYaz(durum.yenilenme)) : "");
       if (durum.donem === "ay") return t("Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.");
@@ -68,7 +77,7 @@
   });
   const sirada = $derived(!serbest && p && il && !s.tarifBitti ? p.adimlar[il.adim]?.baslik : null);
 
-  const paylasilir = !!(p && s.kare && !engel && !s.tarifBitti && !acil);
+  const paylasilir = $derived(!!(p && s.kare && !engel && !s.tarifBitti && !acil));
 
   // Pişirme defterine düşen kayıt ve bu pişirmeyle kazanılan rozetler (bir kez kutlanır).
   const defterKaydi = ders.defter;
@@ -84,9 +93,9 @@
   const ilkKez = !!okul && !!defterKaydi && okul.dersler.find((d) => d.tarif.id === p?.id)?.bitti === kayitBul(defterKaydi.id)?.zaman;
 
   // Acil şef bitince (kopma, izin ve duraklatma dışında) aynı 3 dakikayı yinelemek yerine şefle serbest pişirmeye geçilir.
-  const acilDevam = acil && !["izin", "baglanti", "arka_plan"].includes(s.kod);
+  const acilDevam = acil && !["izin", "baglanti", "arka_plan", "yas_dogrulama"].includes(s.kod);
   const donusYazi = $derived(
-    s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : acilDevam ? t("Şefle pişirmeye devam et") : t("Pişirmeye dön"),
+    s.kod === "izin" || s.kod === "yas_dogrulama" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : acilDevam ? t("Şefle pişirmeye devam et") : t("Pişirmeye dön"),
   );
   // Duraklatılan ya da kopan pişirmeye dönüşte şef masa kontrolü beklemeden kaldığı yerden sürdürür.
   function donus() {
@@ -100,7 +109,7 @@
   const kutlama = $derived(s.tarifBitti && baslik === t("Afiyet olsun!"));
 
   // Yarım kalan tarif için hatırlatma yalnızca bir kez sorulur.
-  const hatirlatSor = !engel && !s.tarifBitti && s.sureDk > 0 && hatirlatmaSor(p);
+  const hatirlatSor = !ENGEL.includes(s.kod) && !s.tarifBitti && s.sureDk > 0 && hatirlatmaSor(p);
   const simdi = new Date();
   const onizleme = hatirlatmaZamani(simdi);
   const zamanYazi = (z: Date) => t("{0} {1} civarında", gunAdi(z, simdi), saatDakika(z));
@@ -258,15 +267,19 @@
 
     {#if teklif && p}
       <div class="teklif-yer">
-        <Teklif
-          baslik={serbest
-            ? t("Şefinle pişirmeye devam et.")
-            : p.sure_dk
-              ? t("Bu tarifi bitirmene yaklaşık {0} dakika kaldı.", kalanDk(p))
-              : t("Bu tarifte {0} adım kaldı.", Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length))}
-          aciklama={t("Abonelikle her ay canlı şef süren olur.")}
-          vazgec={() => git("mutfak")}
-        />
+        {#key ekTeklif}
+          <Teklif
+            tur={ekTeklif ? "ek" : "abonelik"}
+            baslik={serbest
+              ? t("Şefinle pişirmeye devam et.")
+              : p.sure_dk
+                ? t("Bu tarifi bitirmene yaklaşık {0} dakika kaldı.", kalanDk(p))
+                : t("Bu tarifte {0} adım kaldı.", Math.max(1, p.adimlar.length - ilerlemeOku(p.id).tamam.length))}
+            aciklama={ekTeklif ? t("Ek dakikayla hemen devam edebilirsin.") : t("Abonelikle her ay canlı şef süren olur.")}
+            vazgec={() => git("mutfak")}
+            digeri={!aboneMi() && ekSatisMumkun() ? { yazi: ekTeklif ? t("Abonelik planlarına bak") : t("Yalnız ek dakika al"), sec: () => (ekSecildi = !ekSecildi) } : undefined}
+          />
+        {/key}
         {#if davetEt}
           <button class="dugme ince davet" onclick={() => panelAc("davet")}> {t("Ya da arkadaşını davet et: ikinize {0}'ar dk", davetDk())} </button>
         {/if}

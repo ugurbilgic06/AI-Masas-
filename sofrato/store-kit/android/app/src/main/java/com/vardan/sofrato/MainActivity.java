@@ -47,6 +47,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Uygulamaya özel eklentiler köprü kurulmadan önce kaydedilir.
+        registerPlugin(YasSinyaliPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // Canlı derste eller iş başındayken ekran kararmasın.

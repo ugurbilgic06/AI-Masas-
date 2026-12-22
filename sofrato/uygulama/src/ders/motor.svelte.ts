@@ -20,6 +20,7 @@ import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar, Ilerleme } from "../cekirdek/depo";
 import { b64, bekle } from "../cekirdek/yardimci";
 import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekirdek/platform";
+import { yasDenetle, yasMesaji } from "../cekirdek/yas";
 import { ACIL, ACIL_SN, adimsizMi, type Tarif } from "../icerik/tipler";
 import { profilGonder, type Profil } from "../icerik/profil";
 import { Kamera } from "./kamera";
@@ -275,13 +276,18 @@ export class Ders {
       window.setInterval(() => this.saniye(), 1000),
     );
     // Duraklatılan pişirmeye dönüşte masa kontrolü beklenmez: şef hemen kaldığı yerden sürdürür.
-    if (this.b.hemen && !document.hidden) this.sefiCagir();
+    if (this.b.hemen && !document.hidden) void this.sefiCagir();
   }
 
-  sefiCagir() {
+  async sefiCagir() {
     if (this.hal !== "hazirlik") return;
     this.ses?.uyandir();
     titres("hafif");
+    this.hal = "baglaniyor";
+    // Mağaza 18 yaş altı diyorsa (ya da yaşı paylaşmadıysa) şefe hiç bağlanılmaz.
+    const yas = await yasDenetle();
+    if (this.bitirildi) return;
+    if (yas !== "serbest") return this.bitir(yasMesaji(yas), `yas_${yas}`);
     this.deneme = 0;
     // Bu tarifte yakın zamanda konuşulduysa şef baştan başlamaz: iz ve ara süresiyle bağlanır.
     this.baglan(this.kaldigiYer);

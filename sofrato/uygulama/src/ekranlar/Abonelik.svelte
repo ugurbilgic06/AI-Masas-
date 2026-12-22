@@ -1,13 +1,21 @@
 <script lang="ts">
   import { t } from "../dil/dil";
-  // Abonelik: mevcut planın yönetimi veya mağazadaki seçenekler.
+  // Abonelik: mevcut planın yönetimi ya da mağazadaki planlar; ikisinin altında tek seferlik ek dakika paketleri.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { abonelikYonet, aboneMi, durum, geri, planAdi, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, durum, ekDkKalan, ekSatisMumkun, geri, planAdi, satisMumkun, tabanDkKalan } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
 
-  const dk = $derived(Math.max(0, Math.floor((durum.kalan_sn ?? 0) / 60)));
+  // Plan dakikası ek dakikadan ayrı gösterilir: biri ay başında yenilenir, diğerinin süresi dolmaz.
+  const dk = $derived(tabanDkKalan() ?? 0);
+  const ekDk = $derived(ekDkKalan());
 </script>
+
+{#snippet ekBakiye()}
+  {#if ekDk > 0}
+    <p class="ek-bakiye"><Simge ad="saat" boyut={18} /><span>{t("Ek dakikan: {0} dk. Süresi dolmaz.", ekDk)}</span></p>
+  {/if}
+{/snippet}
 
 <div class="ekran abonelik">
   <header class="ust-cubuk">
@@ -31,10 +39,16 @@
           <span class="plan-ikon" aria-hidden="true"><Simge ad="sef" boyut={23} /></span>
         </div>
         <b class="kalan">{dk} <span>{t("dk")}</span></b>
-        <small>{t("Bu ay kalan canlı şef süren.{0}", durum.yenilenme ? ` ${tarihYaz(durum.yenilenme)} günü yenilenir.` : "")}</small>
+        <small>{t("Bu ay kalan canlı şef süren.")}{durum.yenilenme ? " " + t("{0} günü yenilenir.", tarihYaz(durum.yenilenme)) : ""}</small>
+        {@render ekBakiye()}
         <button class="dugme ikincil" onclick={abonelikYonet}> {t("Aboneliği yönet ya da iptal et")}<Simge ad="disari" boyut={18} />
         </button>
       </section>
+      {#if ekSatisMumkun()}
+        <div class="teklif-yer ek">
+          <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin.")} />
+        </div>
+      {/if}
     {:else}
       <ul class="faydalar">
         <li>
@@ -49,6 +63,12 @@
         <div class="teklif-yer">
           <Teklif baslik={t("Plan seç")} />
         </div>
+        {#if ekSatisMumkun()}
+          <div class="teklif-yer ek">
+            <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Abonelik istemiyorsan yalnız dakika alabilirsin.")} />
+            {@render ekBakiye()}
+          </div>
+        {/if}
       {:else}
         <div class="bilgi" role="status">
           <span aria-hidden="true"><Simge ad="uyari" boyut={21} /></span>
@@ -132,6 +152,26 @@
   .teklif-yer {
     padding-top: 23px;
     border-top: 1px solid var(--cizgi);
+  }
+
+  .teklif-yer.ek {
+    margin-top: 30px;
+  }
+
+  .ek-bakiye {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 14px 0 0;
+    color: var(--murekkep);
+    font-size: 15px;
+    font-weight: 610;
+    line-height: 1.4;
+  }
+
+  .ek-bakiye :global(svg) {
+    flex: none;
+    color: var(--vurgu-yazi);
   }
 
   .plan {

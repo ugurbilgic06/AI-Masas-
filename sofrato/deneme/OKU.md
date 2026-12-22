@@ -32,6 +32,8 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node sofrato/deneme/desen.mjs
     node sofrato/deneme/paket.mjs
     node sofrato/deneme/tavan.mjs
+    NODE_PATH=$(npm root -g) node sofrato/deneme/satin-alma.mjs [--dil=en]
+    NODE_PATH=$(npm root -g) node sofrato/deneme/yas.mjs
 
 - `ekran.mjs`: 15 ekran, iPhone 13 boyutunda (390×844, 3x): giriş, izin, masa, tarif, hazırlık, canlı ders (altyazı, yakın çekim, sayaç, not), adımlar, ders sonu, hesap, abonelik teklifi (sahte mağaza eklentisiyle).
 - `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Deneme boyunca sahte modelin bekleme modu kapatılır. Sonda "ÖZET: n / n geçti" yazar.
@@ -44,6 +46,8 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `desen.mjs`: "Kendi desenin": masada giriş, en çok 3 fotoğraf, ilk okumadan önce açık rıza, "desen değil" yanıtında hakkın düşmemesi, okuma (modele giden görsellerin boyutu, şema), okunan tarifle ders (şef talimatında desen ve "desenine güven" notu), "Kendi işin" satırı, deneme hakkının bitmesi (sunucu da 402 döner), günlük tavanlı plan yazısı, sunucu doğrulaması, "Deseni sil" (sunucuda tarif NULL, silinen desenle ders 4004 ile kapanır), okuma kayıtları ve ayar kapalıyken gizlenme. Denemede desen açılır, sonda kapalı hâline döner.
 - `paket.mjs`: ek dakika paketi: satın alma bir kez yazılır, ücretsiz ya da plan süresi bitince ders paketten düşer, abonede paket bekler, geri yüklemede kalan süre yeni cihaza geçer.
 - `tavan.mjs`: süre tavanları: ağın ücretsiz süresi ya da ücretsiz denemelerin günlük bütçesi dolunca yalnız ücretsiz deneme durur, abone ve ek dakikası olan girer; ücretli süre ücretsiz sayaçlara yazılmaz; ücretli sürenin kendi güvenlik tavanı vardır.
+- `satin-alma.mjs`: satın alma ekranları, sahte mağaza eklentisiyle: planlar ve ek dakika paketleri, vazgeçme, mağaza hatası, süre bitince ek dakika alıp kaldığı adımdan sürdürme, abonelik ekranından geri dönüş, abonenin yalnız ek dakika görmesi, paketler yüklenemezse yeniden deneme. Denemede satış açılır, sonda kapanır.
+- `yas.mjs`: mağazanın yaş sinyali, sahte eklentiyle: 18 yaş altında ve yaş paylaşılmadığında canlı şef ve Şefe sor açılmaz, sunucuya bağlanılmaz; 18 ve üstünde, eklenti yokken ve mağaza zorunlu demezken şef olağan başlar.
 - Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
 
 ## Durdur

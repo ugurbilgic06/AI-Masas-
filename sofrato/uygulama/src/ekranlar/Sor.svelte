@@ -8,7 +8,7 @@
   import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import { oneriyiAc, sohbet, sohbetiKapat, sorBaslat } from "../cekirdek/sohbet.svelte";
-  import { aboneMi, git, hareketAcik, kayit, satisMumkun, tarifBul } from "../cekirdek/uygulama.svelte";
+  import { git, hareketAcik, kayit, sureAlinabilir, tarifBul } from "../cekirdek/uygulama.svelte";
   import { sefBul } from "../icerik/sefler";
   import type { Tarif } from "../icerik/tipler";
 
@@ -53,7 +53,7 @@
     }
   });
   const kota = $derived(sohbet.son?.kod === "kota");
-  const sureEkle = $derived(kota && !aboneMi() && satisMumkun());
+  const sureEkle = $derived(kota && sureAlinabilir());
 
   let altyaziAlani = $state<HTMLDivElement>();
 
@@ -186,7 +186,7 @@
     <footer class="alt-cubuk bitis-eylemleri">
       {#if sureEkle}
         <button type="button" class="dugme" onclick={() => git("abonelik", null)}>{t("Süre ekle")}</button>
-      {:else if !kota}
+      {:else if !kota && sohbet.son?.kod !== "yas_kucuk"}
         <button type="button" class="dugme" onclick={sorBaslat}>
           <Simge ad="mik" boyut={22} kalinlik={2} />
           <span>{t("Yeniden sor")}</span>

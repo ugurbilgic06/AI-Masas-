@@ -80,6 +80,8 @@
     if (kalan === null) return null;
     if (kalan < 15 && !abone) return t("Deneme bitti");
     const dk = kalan < 15 ? 0 : Math.ceil(kalan / 60);
+    // Satın alınmış ek dakika varsa süre ne yalnız bu ayın ne de denemenin.
+    if ((durum.paket_sn ?? 0) > 0) return t("{0} dk", dk);
     return abone ? t("{0} dk bu ay", dk) : t("{0} dk deneme", dk);
   });
 

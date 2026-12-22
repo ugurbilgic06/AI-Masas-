@@ -85,6 +85,8 @@ export type Kayit = {
 };
 
 const ANAHTAR = "sofrato";
+/** Mağazanın yaş kararı (yas.ts yazar); "Verilerimi sil" bunu da siler. */
+export const YAS_ANAHTARI = "sofrato-yas";
 const TARIF_ONBELLEK = "sofrato-tarifler";
 const KARE = "sofrato-kare:";
 const ACILIS = "sofrato-acilis";
@@ -199,7 +201,7 @@ export function kareSil(tarifId: string) {
 /** "Verilerimi sil": ilerleme, onay, kareler ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle yapılır). */
 export function yereliSil(cihaz: string): Kayit {
   try {
-    for (const a of Object.keys(localStorage)) if (a.startsWith(KARE)) localStorage.removeItem(a);
+    for (const a of Object.keys(localStorage)) if (a.startsWith(KARE) || a === YAS_ANAHTARI) localStorage.removeItem(a);
   } catch {}
   const k: Kayit = { cihaz, ilerleme: {}, ayar: ilkAyar() };
   kayitYaz(k);

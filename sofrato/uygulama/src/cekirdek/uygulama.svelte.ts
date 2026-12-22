@@ -78,6 +78,17 @@ function ilerlemeAl(id: string): Ilerleme {
 
 export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
 export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
+/** Ek dakika paketi satılabilir mi: satış açık ve sunucu ürün listesini gönderiyor. */
+export const ekSatisMumkun = () => satisMumkun() && Object.keys(durum.paketler ?? {}).length > 0;
+/** Ek dakika bakiyesi (dk); yoksa 0. */
+export const ekDkKalan = () => Math.floor((durum.paket_sn ?? 0) / 60);
+/** Plandan ya da ücretsiz süreden kalan (dk), ek dakika hariç; durum henüz gelmediyse null. */
+export function tabanDkKalan(): number | null {
+  const sn = durum.taban_kalan_sn ?? durum.kalan_sn;
+  return sn == null ? null : Math.max(0, Math.floor(sn / 60));
+}
+/** Satın alma ekranının işi var mı: plan ya da aboneye ek dakika. */
+export const sureAlinabilir = () => (aboneMi() ? ekSatisMumkun() : satisMumkun());
 export const planAdi = (p?: string) => (p === "bassef" ? t("Baş Şef") : p === "sef" ? t("Şef") : t("Ücretsiz"));
 
 /** Canlı şef kapalıysa kullanıcıya gösterilecek cümle; açıksa (ya da durum henüz gelmediyse) null. */
@@ -152,11 +163,15 @@ export function gorunumSec(g: "sistem" | "acik" | "koyu") {
 /** Tarif sofra ya da Şef okulu ekranından açıldıysa geri tuşu oraya döner. */
 let tarifDonusu: Ekran | null = null;
 const DONULEN = new Set<Ekran>(["sofra", "okul"]);
+/** Abonelik ekranından geri tuşu, açıldığı ekrana döner. */
+let abonelikDonusu: Ekran = "mutfak";
+const ABONELIK_ACAN = new Set<Ekran>(["mutfak", "hesap", "desen", "son"]);
 
 /** donus verilirse tariften geri tuşu o ekrana döner (ör. ders sonundan açılan sıradaki ders → Şef okulu). */
 export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif, donus?: Ekran | null) {
   if (ekran === "tarif" && donus !== undefined) tarifDonusu = donus;
   else if (ekran === "tarif" && (DONULEN.has(ui.ekran) || sekmeMi(ui.ekran))) tarifDonusu = DONULEN.has(ui.ekran) ? ui.ekran : null;
+  if (ekran === "abonelik" && ui.ekran !== "abonelik") abonelikDonusu = ABONELIK_ACAN.has(ui.ekran) ? ui.ekran : "mutfak";
   ui.panel = null;
   ui.tarif = tarif;
   ui.ekran = ekran;
@@ -229,7 +244,7 @@ export function geri() {
   if (pencere) return pencere.close();
   if (ui.panel) return void (ui.panel = ui.panel === "bildir" && ders.etkin ? "adimlar" : null);
   if (ui.ekran === "ders" && ders.etkin) return ders.etkin.bitir(null, "kullanici");
-  if (ui.ekran === "abonelik") return git(ders.sonuc ? "son" : "mutfak");
+  if (ui.ekran === "abonelik") return git(abonelikDonusu);
   if (ui.ekran === "tarif") return git(tarifDonusu ?? ui.sekme, null);
   if (ui.ekran === "sofra" || ui.ekran === "okul") return git(ui.sekme, null);
   if (ui.ekran === "hazirlik") return git("tarif");
@@ -734,13 +749,29 @@ export async function planBekle(durumYaz: (m: string) => void): Promise<boolean>
   for (let i = 0; i < 12; i++) {
     await durumYenile(true);
     if (aboneMi()) {
-      bildir(t("{0} aboneliğin etkin. İyi çalışmalar!", planAdi(durum.plan)));
-      git("mutfak");
+      // Pişirme sonunda alındıysa o ekranın başlığı değişir ve "Pişirmeye dön" gelir; bildirim düğmeyi örtmesin.
+      if (ui.ekran !== "son") bildir(t("{0} aboneliğin etkin. İyi çalışmalar!", planAdi(durum.plan)));
+      if (ui.ekran === "abonelik") geri();
       return true;
     }
     await bekle(2500);
   }
   durumYaz(t("Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun."));
+  return false;
+}
+
+/** Ek dakika alındıktan sonra sunucu satın almayı RevenueCat'ten okur; bakiye artınca döner. */
+export async function ekBekle(onceki: number, durumYaz: (m: string) => void): Promise<boolean> {
+  for (let i = 0; i < 12; i++) {
+    await durumYenile(true);
+    const yeni = durum.paket_sn ?? 0;
+    if (yeni > onceki) {
+      if (ui.ekran !== "son") bildir(t("{0} dakika eklendi.", Math.round((yeni - onceki) / 60)));
+      return true;
+    }
+    await bekle(2500);
+  }
+  durumYaz(t("Ödemen alındı, dakikaların birkaç dakika içinde görünür."));
   return false;
 }
 

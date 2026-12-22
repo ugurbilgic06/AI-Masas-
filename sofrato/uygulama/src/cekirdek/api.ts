@@ -2,6 +2,7 @@
 // Biçim 1.0 ile aynıdır; sunucu iki sürümü birlikte karşılar.
 
 import { API, PLATFORM, SURUM } from "./ortam";
+import { yasDenetle, yasMesaji } from "./yas";
 import type { Katalog, Tarif } from "../icerik/tipler";
 
 import { dil, t } from "../dil/dil";
@@ -19,6 +20,12 @@ export type Durum = {
   rc?: Partial<Record<"ios" | "android", string>>;
   planlar?: { sef_dk?: number; bassef_dk?: number };
   yenilenme?: number;
+  /** Ek dakika paketleri: kalan bakiye (sn), en yakın bitiş (süresizse null) ve satıştaki ürünler (ürün = dakika). */
+  paket_sn?: number;
+  paket_bitis?: number | null;
+  paketler?: Record<string, number> | null;
+  /** Yalnız plandan ya da ücretsiz süreden kalan (sn); kalan_sn buna ek dakikayı da katar. */
+  taban_kalan_sn?: number;
   desen?: DesenHakki;
   /** Dolap: şefin önerileri açık mı (kapalıyken katalog eşleştirmesi yine çalışır). */
   dolap?: { acik: boolean };
@@ -115,8 +122,16 @@ export async function davetGonder(cihaz: string, kod: string): Promise<DavetSonu
   }
 }
 
+/** Modele giden her istekten önce: mağaza 18 yaş altı dediyse ya da yaşı paylaşmadıysa istek hiç gönderilmez. */
+async function yasEngeli(): Promise<{ ok: false; kod: string; neden: string } | null> {
+  const k = await yasDenetle();
+  return k === "serbest" ? null : { ok: false, kod: `yas_${k}`, neden: yasMesaji(k) };
+}
+
 /** Desen fotoğraflarını (JPEG veri adresleri) okutur. Model yarım dakika kadar sürebilir. */
 export async function desenOkut(cihaz: string, gorseller: string[]): Promise<DesenSonucu> {
+  const yas = await yasEngeli();
+  if (yas) return yas;
   const iptal = new AbortController();
   const z = setTimeout(() => iptal.abort(), 150_000);
   try {
@@ -138,6 +153,8 @@ export async function desenOkut(cihaz: string, gorseller: string[]): Promise<Des
 /** Gördüğünü pişir: bağlantı ya da yazı (baglanti) veya yemek fotoğrafı (yemek). Model video izlerse 1-2 dk sürebilir. */
 export type GorGovde = { cihaz: string; tur: "baglanti" | "yemek"; baglanti?: string; metin?: string; gorseller?: string[] };
 export async function gorOkut(govde: GorGovde): Promise<DesenSonucu> {
+  const yas = await yasEngeli();
+  if (yas) return yas;
   const iptal = new AbortController();
   const z = setTimeout(() => iptal.abort(), 180_000);
   try {
@@ -159,6 +176,8 @@ export async function gorOkut(govde: GorGovde): Promise<DesenSonucu> {
 /** Dolabı fotoğrafla: fotoğrafta görünen malzemeler (emin: false olanlar öneri olarak gösterilir). */
 export type DolapFotoSonucu = { ok: boolean; kod?: string; neden?: string; malzemeler?: { ad: string; emin: boolean }[] };
 export async function dolapFotoOkut(cihaz: string, gorseller: string[]): Promise<DolapFotoSonucu> {
+  const yas = await yasEngeli();
+  if (yas) return yas;
   const iptal = new AbortController();
   const z = setTimeout(() => iptal.abort(), 90_000);
   try {
@@ -212,6 +231,8 @@ type DolapGovde = {
 
 /** Dolap: "oneri" 4 yemek önerisi, "tarif" seçilen öneriden adım adım tarif. Model 5-20 sn sürebilir. */
 export async function dolapIste(tur: "oneri" | "tarif", govde: DolapGovde): Promise<DolapSonucu> {
+  const yas = await yasEngeli();
+  if (yas) return yas;
   const iptal = new AbortController();
   const z = setTimeout(() => iptal.abort(), 90_000);
   try {

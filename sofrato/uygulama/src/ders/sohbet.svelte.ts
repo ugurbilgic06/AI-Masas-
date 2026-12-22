@@ -5,6 +5,7 @@ import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar } from "../cekirdek/depo";
 import { b64 } from "../cekirdek/yardimci";
 import { titres, Uyanik } from "../cekirdek/platform";
+import { yasDenetle, yasMesaji } from "../cekirdek/yas";
 import { profilGonder, type Profil } from "../icerik/profil";
 import { dil, t } from "../dil/dil";
 import { olcuSistemi } from "../icerik/olcu";
@@ -85,6 +86,10 @@ export class Sohbet {
 
   /** Mikrofonu açar ve şefi bağlar. */
   async baslat() {
+    // Mağaza 18 yaş altı diyorsa (ya da yaşı paylaşmadıysa) mikrofon açılmaz, şefe bağlanılmaz.
+    const yas = await yasDenetle();
+    if (this.bitirildi) return;
+    if (yas !== "serbest") return this.bitir({ tur: "kapat", kod: `yas_${yas}`, neden: yasMesaji(yas) });
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error("medya yok");
       this.akis = await navigator.mediaDevices.getUserMedia({

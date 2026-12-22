@@ -2,7 +2,7 @@
   import { t, dil, DILLER, turkceMi } from "../dil/dil";
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, git, gorunumSec, hafizaAcik, hafizaAyarla, hareketAyari, hareketAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, ekDkKalan, ekSatisMumkun, git, gorunumSec, hafizaAcik, hafizaAyarla, hareketAyari, hareketAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, tabanDkKalan, verileriSil } from "../cekirdek/uygulama.svelte";
   import { DIYETLER, SEVIYELER } from "../icerik/kesfet";
   import { KACINILANLAR, type Diyet, type Seviye } from "../icerik/profil";
   import { etiketAdi } from "../icerik/tipler";
@@ -17,7 +17,9 @@
   const sef = $derived(sefBul(kayit.ayar.sef));
   const gorunum = $derived(kayit.ayar.gorunum ?? "sistem");
 
-  const dk = $derived(durum.kalan_sn == null ? null : Math.max(0, Math.floor(durum.kalan_sn / 60)));
+  // Büyük sayı plandan ya da ücretsiz süreden kalan; satın alınan ek dakika altında ayrı yazar.
+  const dk = $derived(tabanDkKalan());
+  const ekDk = $derived(ekDkKalan());
   const altMetin = $derived(
     aboneMi()
       ? t("Bu ay kalan canlı şef süren.") + (durum.yenilenme ? " " + t("{0} günü yenilenir.", tarihYaz(durum.yenilenme)) : "")
@@ -125,8 +127,17 @@
       {/if}
     </b>
     <small>{altMetin}</small>
+    {#if ekDk > 0}
+      <small class="ek-dakika">{t("Ek dakikan: {0} dk. Süresi dolmaz.", ekDk)}</small>
+    {/if}
 
     {#if aboneMi()}
+      {#if ekSatisMumkun()}
+        <button class="satir yonet" onclick={() => git("abonelik")}>
+          <span class="dolgu">{t("Ek dakika al")}</span>
+          <Simge ad="sag" boyut={18} />
+        </button>
+      {/if}
       <button class="satir yonet" onclick={abonelikYonet}>
         <span class="dolgu">{t("Aboneliği yönet ya da iptal et")}</span>
         <Simge ad="disari" boyut={18} />
@@ -188,9 +199,9 @@
           <Simge ad="asagi" boyut={16} />
         </span>
       </label>
-      <div class="satir">
+      <div class="satir dikey">
         <span class="dolgu">{t("Görünüm")} <small>{t("Gece modu göz yormaz; sistem seçiliyse telefonunu izler.")}</small></span>
-        <span class="segment" role="radiogroup" aria-label={t("Görünüm")}>
+        <span class="segment uclu" role="radiogroup" aria-label={t("Görünüm")}>
           {#each [["sistem", t("Sistem")], ["acik", t("Açık")], ["koyu", t("Koyu")]] as [k, ad] (k)}
             <button role="radio" aria-checked={gorunum === k} class={{ sec: gorunum === k }} onclick={() => gorunumSec(k as "sistem" | "acik" | "koyu")}>{ad}</button>
           {/each}
@@ -440,6 +451,12 @@
     line-height: 1.5;
   }
 
+  .sure > .ek-dakika {
+    margin-top: 5px;
+    color: var(--murekkep);
+    font-weight: 610;
+  }
+
   .satir {
     display: flex;
     align-items: center;
@@ -494,6 +511,10 @@
     border-bottom: 0;
     color: var(--vurgu-yazi);
     font-weight: 680;
+  }
+
+  .yonet + .yonet {
+    margin-top: 10px;
   }
 
   .yonet > :global(svg) {

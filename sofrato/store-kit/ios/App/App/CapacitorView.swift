@@ -8,6 +8,7 @@ import WebKit
 final class SofratoBridgeViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         super.capacitorDidLoad()
+        bridge?.registerPluginInstance(YasSinyaliPlugin())
         let yerel = Locale.current
         var bolge = yerel.region?.identifier ?? ""
         if bolge.count != 2 || !bolge.allSatisfy({ $0.isASCII && $0.isUppercase }) { bolge = "" }

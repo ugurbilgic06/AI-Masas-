@@ -34,8 +34,16 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
+   "k": "Abonelik istemiyorsan yalnız dakika alabilirsin.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Abonelik planları",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Abonelik planlarına bak",
+   "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
    "k": "Abonelik seçenekleri",
@@ -192,6 +200,10 @@
   {
    "k": "Aydınlatma metnini",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Aylık süren bitince ek dakikayla devam edersin.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
    "k": "Aylık {0}",
@@ -395,11 +407,7 @@
   },
   {
    "k": "Bu ay kalan canlı şef süren.",
-   "n": "ekran: ekranlar/Hesap.svelte"
-  },
-  {
-   "k": "Bu ay kalan canlı şef süren.{0}",
-   "n": "{0} = durum.yenilenme ? ` ${tarihYaz(durum.yen · ekran: ekranlar/Abonelik.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Hesap.svelte"
   },
   {
    "k": "Bu ayki canlı şef süren bitti.",
@@ -658,6 +666,14 @@
    "n": "ekran: tasarim/bilesenler/SefSahnesi.svelte"
   },
   {
+   "k": "Dakikaların hazır.",
+   "n": "ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Dakikası {0}",
+   "n": "{0} = birim · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
    "k": "Davet ettiğin kişinin kodunu kullanamazsın.",
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
@@ -896,6 +912,34 @@
   {
    "k": "Düşünüyor",
    "n": "ekran: ekranlar/Sor.svelte"
+  },
+  {
+   "k": "Ek dakika",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Ek dakika al",
+   "n": "ekran: ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Ek dakika paketleri",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ek dakika paketleri yüklenemedi. İnternetini kontrol edip tekrar dene.",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "n": "{0} = hesapAdi() · ekran: cekirdek/magaza.ts"
+  },
+  {
+   "k": "Ek dakikan: {0} dk. Süresi dolmaz.",
+   "n": "{0} = ekDk · ekran: ekranlar/Abonelik.svelte, ekranlar/Hesap.svelte"
+  },
+  {
+   "k": "Ek dakikayla hemen devam edebilirsin.",
+   "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
    "k": "Ekipman",
@@ -1742,6 +1786,14 @@
    "n": "{0} = p.adimlar.length · ekran: ekranlar/Desen.svelte"
   },
   {
+   "k": "Paket seç",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Paketler yükleniyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
    "k": "Paylaş",
    "n": "ekran: cekirdek/platform.ts, paneller/PaylasPaneli.svelte"
   },
@@ -1831,6 +1883,10 @@
   },
   {
    "k": "Pişirmeye dön",
+   "n": "ekran: ekranlar/DersSonu.svelte"
+  },
+  {
+   "k": "Pişirmeye kaldığın yerden devam edebilirsin.",
    "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
@@ -2290,6 +2346,10 @@
    "n": "ekran: paneller/TarifSecPaneli.svelte"
   },
   {
+   "k": "Tek seferlik",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
    "k": "Teknik sorun",
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
@@ -2474,12 +2534,24 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Yalnız ek dakika al",
+   "n": "ekran: ekranlar/DersSonu.svelte"
+  },
+  {
    "k": "Yanlış ya da tehlikeli bilgi",
    "n": "ekran: paneller/BildirPaneli.svelte"
   },
   {
    "k": "Yapay zekâ hata yapabilir. Bıçakta, ocakta ve kızgın yağda dikkat senin elinde.",
    "n": "ekran: ekranlar/Onay.svelte"
+  },
+  {
+   "k": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
+   "n": "ekran: cekirdek/yas.ts"
+  },
+  {
+   "k": "Yapay zekâ şefini kullanmak için uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp tekrar dene.",
+   "n": "ekran: cekirdek/yas.ts"
   },
   {
    "k": "Yapıştır",
@@ -2516,6 +2588,10 @@
   {
    "k": "Yağ ve baharat",
    "n": "ekran: icerik/malzemeler.ts"
+  },
+  {
+   "k": "Yaş aralığın gerekli.",
+   "n": "ekran: ekranlar/DersSonu.svelte"
   },
   {
    "k": "Yemek",
@@ -2616,6 +2692,10 @@
   {
    "k": "Zaten dolabında",
    "n": "ekran: ekranlar/Dolap.svelte"
+  },
+  {
+   "k": "ay",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "balık",
@@ -2754,6 +2834,18 @@
    "n": "{0} = platformAdi(bulunan.platform) · ekran: ekranlar/Desen.svelte"
   },
   {
+   "k": "{0} dakika",
+   "n": "{0} = dk · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "{0} dakika al",
+   "n": "{0} = dk · ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "{0} dakika eklendi.",
+   "n": "{0} = Math.round((yeni - onceki) / 60) · ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
    "k": "{0} dal",
    "n": "ekran: icerik/olcu.ts"
   },
@@ -2779,7 +2871,7 @@
   },
   {
    "k": "{0} dk",
-   "n": "{0} = kalan | {0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = d.tarif.sure_dk | {0} = aktifDk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Canli.svelte"
+   "n": "{0} = kalan | {0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = s.sureDk | {0} = sure | {0} = p.sure_dk | {0} = dk | {0} = d.tarif.sure_dk | {0} = aktifDk | {0} = tarif.sure_dk | {0} = p.aktif_dk | {0} = adim.bekle_dk · ekran: cekirdek/sofra.svelte.ts, cekirdek/yardimci.ts, ekranlar/Canli.svelte"
   },
   {
    "k": "{0} dk bekleme",
@@ -2815,7 +2907,7 @@
   },
   {
    "k": "{0} günü yenilenir.",
-   "n": "{0} = tarihYaz(durum.yenilenme) · ekran: ekranlar/DersSonu.svelte, ekranlar/Hesap.svelte"
+   "n": "{0} = tarihYaz(durum.yenilenme) · ekran: ekranlar/Abonelik.svelte, ekranlar/DersSonu.svelte, ekranlar/Hesap.svelte"
   },
   {
    "k": "{0} hangi akşam pişsin?",
@@ -2827,7 +2919,7 @@
   },
   {
    "k": "{0} ile devam et",
-   "n": "{0} = bilgi(secilen).ad · ekran: tasarim/bilesenler/Teklif.svelte"
+   "n": "{0} = b.ad · ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "{0} için eksikler",
@@ -3099,7 +3191,7 @@
   },
   {
    "k": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
-   "n": "{0} = ios ? \"Apple Kimliği\" : \"Google Play\"; {1} = ios ? \"App Store\" : \"Google Play\" · ekran: cekirdek/magaza.ts"
+   "n": "{0} = hesapAdi(); {1} = PLATFORM === \"ios\" ? \"App Store\" : \"Goog · ekran: cekirdek/magaza.ts"
   },
   {
    "k": "Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.",
@@ -3107,6 +3199,14 @@
   },
   {
    "k": "Ödemen alındı, aboneliğin açılıyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ödemen alındı, dakikaların birkaç dakika içinde görünür.",
+   "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Ödemen alındı, dakikaların ekleniyor…",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
@@ -3258,6 +3358,10 @@
    "n": "ekran: cekirdek/magaza.ts, cekirdek/uygulama.svelte.ts"
   },
   {
+   "k": "Şef 18 yaş ve üstü için.",
+   "n": "ekran: ekranlar/DersSonu.svelte"
+  },
+  {
    "k": "Şef 3 dakikada tencerene bakar, kurtarma yolunu söyler.",
    "n": "ekran: cekirdek/uygulama.svelte.ts, tasarim/bilesenler/AcilSef.svelte"
   },
@@ -3395,7 +3499,7 @@
   },
   {
    "k": "Şef, yıllık",
-   "n": "ekran: cekirdek/magaza.ts, tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: cekirdek/magaza.ts"
   },
   {
    "k": "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez.",

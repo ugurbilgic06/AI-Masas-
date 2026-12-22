@@ -1,18 +1,19 @@
-// Mağaza aboneliği (RevenueCat). Yalnız mağaza uygulamasında ve sunucu satışı açtığında kullanılır.
+// Mağaza aboneliği ve ek dakika paketleri (RevenueCat). Yalnız mağaza uygulamasında ve sunucu satışı açtığında kullanılır.
 // Plan ve dakikalar sunucuda tutulur; RevenueCat bildirimi cihaz kimliğiyle gelir, sunucu doğrular.
 
 import { eklenti, PLATFORM } from "./ortam";
 
-import { t } from "../dil/dil";
+import { t, yerel } from "../dil/dil";
 export type Paket = {
   identifier: string;
   packageType?: string;
-  product: { identifier: string; priceString: string; pricePerMonthString?: string; subscriptionPeriod?: string };
+  product: { identifier: string; priceString: string; price?: number; currencyCode?: string; pricePerMonthString?: string; subscriptionPeriod?: string };
 };
 type MusteriBilgisi = { entitlements?: { active?: Record<string, unknown> }; managementURL?: string | null };
+type TeklifListesi = { availablePackages?: Paket[] };
 type Purchases = {
   configure(o: { apiKey: string; appUserID: string }): Promise<void>;
-  getOfferings(): Promise<{ current?: { availablePackages?: Paket[] } | null }>;
+  getOfferings(): Promise<{ current?: TeklifListesi | null; all?: Record<string, TeklifListesi> }>;
   purchasePackage(o: { aPackage: Paket }): Promise<unknown>;
   restorePurchases(): Promise<{ customerInfo?: MusteriBilgisi }>;
   getCustomerInfo(): Promise<{ customerInfo?: MusteriBilgisi }>;
@@ -59,6 +60,38 @@ export async function paketler(planlar?: { sef_dk?: number; bassef_dk?: number }
   }
 }
 
+// ---------- ek dakika paketleri (tek seferlik) ----------
+/** RevenueCat'te ek dakika ürünlerinin durduğu teklif; abonelikler varsayılan tekliftedir. */
+const EK_TEKLIF = "ek_dakika";
+
+/** Paketin dakikası: sunucunun haritasından (ürün = dakika), yoksa ürün kimliğinin sonundaki sayı. */
+export function ekDk(p: Paket, harita?: Record<string, number> | null): number {
+  const kok = (p.product?.identifier || "").split(":")[0];
+  return harita?.[kok] || Number(kok.match(/(\d+)$/)?.[1] ?? 0);
+}
+
+export async function ekPaketler(harita?: Record<string, number> | null): Promise<Paket[]> {
+  const r = rc();
+  if (!r || !(await hazir)) return [];
+  try {
+    const o = await r.getOfferings();
+    return (o.all?.[EK_TEKLIF]?.availablePackages || []).filter((p) => ekDk(p, harita) > 0).sort((a, b) => ekDk(a, harita) - ekDk(b, harita));
+  } catch {
+    return [];
+  }
+}
+
+/** Dakika başı fiyat, mağazanın para biriminde; mağaza fiyatı sayı olarak vermezse null. */
+export function dkBasiFiyat(p: Paket, dk: number): string | null {
+  const { price, currencyCode } = p.product;
+  if (!price || !currencyCode || dk <= 0) return null;
+  try {
+    return new Intl.NumberFormat(yerel(), { style: "currency", currency: currencyCode }).format(price / dk);
+  } catch {
+    return null;
+  }
+}
+
 export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
   try {
     await rc()!.purchasePackage({ aPackage: p });
@@ -101,7 +134,13 @@ export async function yonetimAdresi(): Promise<string> {
   return adres;
 }
 
+// Marka adları çevrilmez: "Apple hesabından", "your Google Play account".
+const hesapAdi = () => (PLATFORM === "ios" ? "Apple" : "Google Play");
+
+export function ekYasalMetin(): string {
+  return t("Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.", hesapAdi());
+}
+
 export function yasalMetin(): string {
-  const ios = PLATFORM === "ios";
-  return t("Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.", ios ? "Apple Kimliği" : "Google Play", ios ? "App Store" : "Google Play");
+  return t("Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.", hesapAdi(), PLATFORM === "ios" ? "App Store" : "Google Play");
 }
