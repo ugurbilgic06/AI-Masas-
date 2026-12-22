@@ -8,14 +8,18 @@ on:
   workflow_dispatch:
     inputs:
       senaryo:
-        description: 'Virgülle senaryo adları (boş: hepsi)'
+        description: 'Virgülle senaryo adları (boş: hepsi; sessiz*6: altı kez)'
         default: ''
+      ses:
+        description: 'Koçun sesi yazıya çevrilsin (komutu sesli okuyor mu?)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   dene:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
@@ -28,5 +32,7 @@ jobs:
           node-version: 22
       - run: node insan-oku-canli/deneme/gurultu-deneme.mjs "$SENARYO"
         env:
-          # İlk koşu (dosya değişince): önce kusur var mı, kapıyla düzeliyor mu.
-          SENARYO: ${{ inputs.senaryo || 'sessiz,tv2,ugultu6,tv5,kapitv2,kapitv5' }}
+          SENARYO: ${{ inputs.senaryo || 'sessiz' }}
+          SES: ${{ inputs.ses && '/tmp/koc-ses' || '' }}
+      - if: inputs.ses
+        run: pip install -q faster-whisper && python insan-oku-canli/deneme/ses-yazi.py /tmp/koc-ses

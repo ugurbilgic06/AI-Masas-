@@ -3,8 +3,10 @@
 // GitHub'da koşar (.github/workflows/insan-oku-canli-gurultu.yml); her senaryo koçtan yaklaşık bir dakika harcar (~5 sent).
 //   node insan-oku-canli/deneme/gurultu-deneme.mjs [senaryo,senaryo...]     boş: hepsi
 //   SUNUCU=ws://127.0.0.1:8787 node insan-oku-canli/deneme/gurultu-deneme.mjs   yerel sunucu
+//   SES=klasor node … "sessiz*6"   aynı senaryo altı kez; koçun her yanıtı klasöre wav olarak yazılır, ses-yazi.py onları
+//                                 yazıya çevirir (koç araç komutunu sesli okuyor mu?)
 // Oturumlar canlı D1'e cihaz "oztest-gurul…", platform "oztest" diye yazılır (panelde sayılmaz); iş bitince silinir.
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const SUNUCU = process.env.SUNUCU || "wss://canli.insanoku.com";
 const yol = (ad) => new URL(ad, import.meta.url);
@@ -60,6 +62,16 @@ const b64 = (x) => {
   return b.toString("base64");
 };
 const KARE = readFileSync(yol("kare.jpg")).toString("base64");
+/** Koçun bir yanıtı: 24 kHz wav ve altyazının hangi anda geldiği (o ana dek gelen sesin ms'si). */
+const SES = process.env.SES || "";
+if (SES) mkdirSync(SES, { recursive: true });
+const sesYaz = (ad, parcalar, yazilar) => {
+  const veri = Buffer.concat(parcalar), b = Buffer.alloc(44);
+  b.write("RIFF"), b.writeUInt32LE(36 + veri.length, 4), b.write("WAVEfmt ", 8), b.writeUInt32LE(16, 16), b.writeUInt16LE(1, 20), b.writeUInt16LE(1, 22);
+  b.writeUInt32LE(24000, 24), b.writeUInt32LE(48000, 28), b.writeUInt16LE(2, 32), b.writeUInt16LE(16, 34), b.write("data", 36), b.writeUInt32LE(veri.length, 40);
+  writeFileSync(`${SES}/${ad}.wav`, Buffer.concat([b, veri]));
+  writeFileSync(`${SES}/${ad}.json`, JSON.stringify(yazilar));
+};
 
 // Kapının kendisi (sunucu/worker.js): deneme yayına gidecek kodu kullanır.
 const sunucuKodu = readFileSync(yol("../sunucu/worker.js"), "utf8");
@@ -78,6 +90,7 @@ function prova(ad, s) {
     const cizelge = [], ozet = { selam: null, araya: 0, yanit: null, kontrol: null }, soz = SOZ[s.soz];
     const kapi = s.kapi ? mikrofonKapisi(4000, 0.45) : null;
     let t0 = 0, z = 0, n = 0, sonKare = -1e9, calmaBitis = 0, yanitVar = false, sesVar = false, altyazi = "", bitti = false;
+    let yanitNo = 0, parcalar = [], yazilar = [], sesMs = 0;
     let asama = "selam", asamaT = 0, sozBas = 0; // asama: selam, soz, yanit, kontrol
     const an = () => ((Date.now() - t0) / 1000).toFixed(1);
     const yaz = (x) => cizelge.push(`${an()} ${x}`);
@@ -154,18 +167,28 @@ function prova(ad, s) {
       } else if (x.type === "response.created") {
         yanitVar = true;
         sesVar = false;
+        parcalar = [];
+        yazilar = [];
+        sesMs = 0;
       } else if (x.type === "response.output_audio.delta" && x.delta) {
         const ms = (x.delta.length * 0.75) / 48;
+        sesMs += ms;
+        if (SES) parcalar.push(Buffer.from(x.delta, "base64"));
         calmaBitis = Math.max(calmaBitis, Date.now() + 80) + ms;
         kapi?.calar(ms, Date.now());
         if (!sesVar) kocBasladi();
         sesVar = true;
-      } else if (x.type === "io.altyazi") altyazi += x.d;
+      } else if (x.type === "io.altyazi") {
+        altyazi += x.d;
+        yazilar.push([Math.round(sesMs), x.d]);
+      }
       else if (x.type === "response.done") {
         yanitVar = false;
         kapi?.bitti();
         if (altyazi.trim()) yaz(`"${altyazi.trim()}"`);
         altyazi = "";
+        if (SES && parcalar.length) sesYaz(`${ad}-${String(++yanitNo).padStart(2, "0")}`, parcalar, yazilar);
+        parcalar = [];
         if (x.status !== "completed") yaz(`yanıt ${x.status}`);
       } else if (x.type === "speech_started") yaz("model: söz başladı");
       else if (x.type === "io.not") {
@@ -182,8 +205,11 @@ function prova(ad, s) {
   });
 }
 
-const istenen = (process.argv[2] || "").split(",").filter(Boolean);
-const liste = Object.entries(SENARYO).filter(([ad]) => !istenen.length || istenen.includes(ad));
+const istenen = (process.argv[2] || Object.keys(SENARYO).join(",")).split(",").filter(Boolean);
+const liste = istenen.flatMap((x) => {
+  const [ad, kez] = x.split("*");
+  return SENARYO[ad] ? Array.from({ length: +kez || 1 }, (_, i) => [kez ? `${ad}${i + 1}` : ad, SENARYO[ad]]) : [];
+});
 const sn = (x) => (typeof x === "number" ? `${x} sn` : x ?? "bakılmadı");
 const sonuclar = [];
 // İkişer ikişer: canlı oturum sınırı bütün uygulamalar için ortak.
