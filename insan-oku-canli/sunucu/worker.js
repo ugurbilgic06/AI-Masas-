@@ -23,9 +23,11 @@
 //        "internetini kontrol et" diyordu); bekleme dakikadan düşmez. Bağlantı kurulurken kapanan telefon koçta açık
 //        oturum bırakmaz. Ağı sessizce kopan telefonun provası 20 sn'de biter, süresi son gelen veride durur. Aynı telefon
 //        yeniden bağlanınca eski prova hemen kapanır; uzun süre kopuk kalan prova kendiliğinden yeniden başlamaz.
+// 0.3.11: arkada hiç susmayan konuşma (televizyon, kalabalık oda) varken koç selam verir ve cevaptan sonra yanıt verir
+//        (mikrofonKapisi; ayarlar ses_tut_ms ve ses_kat, ikisi 0 iken kapalı).
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.10";
+const SURUM = "0.3.11";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -49,6 +51,8 @@ const VARSAYILAN = {
   kodlar: "", // "KOD:dk:ad,KOD2:dk:ad" (deneme erişim kodları; depoda değil, yönetimden girilir)
   ses: "", // boşsa modelin varsayılan sesi
   sessiz_durt_sn: 30, // kullanıcı bu kadar sessiz kalırsa hoca bir kez hatırlatır (0 kapalı)
+  ses_tut_ms: 4000, // arka plan sesliyken koçtan söz beklenince mikrofon en çok bu kadar bekletilir (mikrofonKapisi); 0 kapalı
+  ses_kat: 2.5, // kullanıcının sözü, arka planın ortanca düzeyinin en az bu kadar katı; bitince modele sessizlik gider; 0 kapalı
   web_surum: "", // web dosyalarının depo sürümü (40 haneli commit); boşsa dal
   // İnsan Oku uygulaması (1.2.0): kodsuz giriş. Dakikalar Mirac'ın 20 Ara kararıyla (Pro 15, Ultra 40, ücretsiz bir kez 5 dk).
   uygulama_acik: 0, // 1: uygulama kodsuz prova açabilir
@@ -1461,6 +1465,143 @@ export class Merkez extends DurableObject {
   }
 }
 
+// ---------- Mikrofon kapısı (0.3.11): arkada televizyon ya da konuşma varken koç susmasın ----------
+// Gemini Live sözün bittiğine kendi karar verir ve birini konuşurken duydukça susar (OpenRouter'da eşik ayarı yok). Arkadaki
+// konuşma hiç bitmeyince selam vermiyor, cevaptan sonra susuyor; uğultu bunu yapmıyor. Kusur ve çözüm Sofrato'da bulundu
+// (sofrato/sunucu/worker.js mikrofonKapisi, dal claude/project-thread-mihzwy). Kapı yalnız arka plan sesliyken araya girer:
+// 1. Koçtan söz beklenirken (uygulama istedi ya da araç sonucu verildi) ses başlayana dek mikrofon bekletilir. Söz gelmezse
+//    biriken ses topluca iletilir: kullanıcının dediği kaybolmaz.
+// 2. Kullanıcının arka plandan belirgin yüksek sözü bitince, koç başlayana dek modele sessizlik gider.
+// 3. Koçun sesi telefona ulaşıp mikrofon kapanana dek yolda kalan parçalar koçun sözünü kesmez.
+const SESSIZ_PARCA = btoa("\0".repeat(3200)); // 100 ms, 16 kHz
+const SOZ_EN_UZUN_MS = 90e3; // sunum provasında kullanıcı bir dakikadan uzun konuşabilir
+/** 16 bit PCM parçasının düzeyi (rms, 0-1); dört örnekten biri yeter. */
+function pcmDuzeyi(b64) {
+  let b = "", t = 0, n = 0;
+  try { b = atob(b64); } catch {}
+  for (let i = 0; i + 1 < b.length; i += 8, n++) {
+    const v = ((b.charCodeAt(i) | (b.charCodeAt(i + 1) << 8)) << 16) >> 16;
+    t += v * v;
+  }
+  return n ? Math.sqrt(t / n) / 32768 : 0;
+}
+const ortanca = (dizi) => [...dizi].sort((a, b) => a - b)[dizi.length >> 1];
+/** tutMs: koçtan söz beklerken en uzun bekletme (0 kapalı). kat: kullanıcının sözü arka planın ortancasının en az kaç katı (0 kapalı). */
+function mikrofonKapisi(tutMs, kat) {
+  const zemin = []; // arka planın düzeyleri: son 10 sn, kullanıcının belirgin sözü sayılmaz
+  let orta = 0, tepe = Infinity, esik = Infinity; // ortancaları, son 5 saniyenin tepesi, sözün eşiği
+  let sesli = true; // arka plan sesli mi; ilk saniyede bilinmez, sesli sayılır
+  let dalgali = true; // düzeyi konuşma gibi inip çıkıyor mu (uğultu düzdür); ilk 3 saniyede bilinmez
+  let son = []; // son 0,8 saniyenin düzeyleri
+  let aday = []; // eşiği aşan ama henüz söz sayılmayan parçalar: [an, düzey]
+  let soz = null; // kullanıcının süren (sessizlik giderken biten) sözü
+  let bekleT = 0; // koçtan söz isteniyor
+  let susT = 0; // kullanıcının sözü bitti, modele sessizlik gidiyor
+  let kocSon = 0; // koçun iletilen sesi telefonda bu ana dek çalar
+  let suruyor = false; // koçun yanıtı bitmedi: sesi çalınıp bitse de model kendini hâlâ konuşuyor sayar
+  let birikim = []; // iletilmeyen son parçalar
+  const arkaPlan = (d) => {
+    zemin.push(...d);
+    zemin.splice(0, zemin.length - 100);
+    if (zemin.length < 10) return;
+    const sirali = [...zemin].sort((a, b) => a - b);
+    orta = sirali[zemin.length >> 1];
+    tepe = Math.max(...zemin.slice(-50));
+    sesli = orta >= 0.008;
+    dalgali = zemin.length < 30 || sirali[Math.floor(zemin.length * 0.9)] > orta * 1.25;
+    esik = kat > 0 ? Math.max(0.02, orta * kat) : Infinity;
+  };
+  const sozSiniri = () => Math.max(soz.esik, soz.tepe * 0.45);
+  /** Kullanıcının sözünü izler; az önce bittiyse true. Televizyonun yükselen sesi söz sayılmasın diye söz, arka plandan
+   *  belirgin bir sıçrayışla başlar ve bitince düzey eski yerine döner (ya da söz zaten çok daha yüksektir). */
+  const sozBitti = (d, t) => {
+    son = [...son, d].slice(-8);
+    if (!soz) {
+      if (d > esik) aday.push([t, d]);
+      else arkaPlan([d]);
+      while (aday.length && t - aday[0][0] >= 1200) arkaPlan([aday.shift()[1]]); // söze dönüşmedi: arka planın tepesi
+      const enYuksek = Math.max(0, ...aday.map((a) => a[1]));
+      if (d <= esik || aday.length < 3 || enYuksek < tepe * 1.6) return false;
+      soz = { bas: aday[0][0], son: t, esik, orta, arka: tepe, tepe: enYuksek, d: aday.map((a) => a[1]) };
+      aday = [];
+      return false;
+    }
+    soz.d.push(d);
+    soz.tepe = Math.max(soz.tepe, d);
+    if (d > sozSiniri()) soz.son = t;
+    if (t - soz.son >= 800 && (soz.tepe >= soz.arka * 2.2 || ortanca(son) <= Math.max(0.008, soz.orta * 1.6))) return true;
+    if (t - soz.son >= 800 || t - soz.bas > SOZ_EN_UZUN_MS) {
+      arkaPlan(soz.d);
+      soz = null;
+    }
+    return false;
+  };
+  const yeniden = () => {
+    soz = null;
+    aday = [];
+    bekleT = susT = 0;
+  };
+  return {
+    /** Koçtan söz bekleniyor. */
+    iste(t) {
+      yeniden();
+      if (tutMs > 0) bekleT = t;
+    },
+    /** Koçun ms uzunluğunda sesi geldi. Söz yeni başlıyorsa bekletilen ses atılır. */
+    calar(ms, t) {
+      if (bekleT || susT || t >= kocSon) {
+        yeniden();
+        birikim = [];
+      }
+      kocSon = Math.max(kocSon, t + 300) + ms; // telefon çalmaya biraz geç başlar; önceki sözü sürüyorsa ardına eklenir
+      suruyor = true;
+    },
+    /** Koçun yanıtı bitti (sesi telefonda sürüyor olabilir). */
+    bitti() {
+      suruyor = false;
+    },
+    /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
+    parca(ses, t) {
+      const d = pcmDuzeyi(ses);
+      if (susT) {
+        const y = d > sozSiniri();
+        if (y) aday.push([t, d]);
+        else arkaPlan([d]);
+        if (y && aday.length > 1 && t - aday.at(-2)[0] < 1200) {
+          // Kısa bir ara vermiş, sürdürüyor: aynı söz. Yutulan başı da iletilir.
+          susT = 0;
+          soz.son = t;
+          aday = [];
+        } else if (t - susT > 5000) yeniden(); // yanıt gelmedi
+        else {
+          birikim = [...birikim, ses].slice(-3);
+          return [SESSIZ_PARCA];
+        }
+      } else if (sozBitti(d, t)) {
+        if (sesli) {
+          // Söz, koçtan yanıt beklenirken söylendiyse bekletilmişti: önce o gider.
+          const cikan = [...birikim, SESSIZ_PARCA];
+          birikim = [];
+          bekleT = 0;
+          susT = t;
+          return cikan;
+        }
+        soz = null;
+      } else if (sesli && bekleT && t - bekleT < tutMs) {
+        birikim.push(ses);
+        return [];
+      } else if (sesli && dalgali && tutMs > 0 && !soz && t < kocSon + (suruyor ? 2500 : 0)) {
+        birikim = [...birikim, ses].slice(-12);
+        return [];
+      }
+      const cikan = [...birikim, ses];
+      birikim = [];
+      bekleT = 0;
+      return cikan;
+    },
+  };
+}
+
 // ---------- Oturum: tek prova, iki WebSocket arasında aktarım ----------
 const YENIDEN_MS = [2000, 3500, 5000]; // koça bağlanılamazsa yeniden deneme aralıkları
 const BAGLAN_EN_COK_MS = 20e3; // kullanıcı bağlanmayı en çok bu kadar bekler
@@ -1664,6 +1805,7 @@ export class Oturum extends DurableObject {
       try { yukari.send(typeof x === "string" ? x : JSON.stringify(x)); } catch {}
     };
     yukariGonder(oturumAyari(o.dil, o.senaryo, ayar, (s.hafiza && !s.hafiza.kapali && s.hafiza.metin) || ""));
+    const mikrofon = mikrofonKapisi(ayar.ses_tut_ms, ayar.ses_kat);
 
     // Uygulama düğmelerinden gelen istekler kullanıcı mesajı olarak eklenir (oturum talimatı korunur).
     // Hoca konuşurken gelen istek sıraya girer, konuşma bitince gönderilir.
@@ -1673,6 +1815,7 @@ export class Oturum extends DurableObject {
         if (!yalnizBosken && s.kuyruk.length < 3) s.kuyruk.push(metin);
         return;
       }
+      mikrofon.iste(Date.now());
       yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: metin }] } });
       yukariGonder({ type: "response.create" });
       s.aktif = true;
@@ -1745,6 +1888,7 @@ export class Oturum extends DurableObject {
           console.log("hafiza araci", String(e));
         }
       }
+      mikrofon.iste(Date.now());
       yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: callId, output: JSON.stringify(cikti) } });
       if (s.aktif) s.aracSonrasi = true;
       else yukariGonder({ type: "response.create" });
@@ -1788,7 +1932,7 @@ export class Oturum extends DurableObject {
         case "ses":
           if (typeof x.d === "string" && x.d.length < 80000) {
             s.sesBayt += x.d.length * 0.75;
-            yukariGonder({ type: "input_audio_buffer.append", audio: x.d });
+            for (const ses of mikrofon.parca(x.d, Date.now())) yukariGonder({ type: "input_audio_buffer.append", audio: ses });
           }
           break;
         case "kare":
@@ -1827,6 +1971,8 @@ export class Oturum extends DurableObject {
       if (typeof e.data !== "string") return;
       const d = e.data;
       if (d.length > 1500 && d.includes('"response.output_audio.delta"')) {
+        const a = d.indexOf('"delta":"') + 9;
+        mikrofon.calar(((d.indexOf('"', a) - a) * 0.75) / 48, Date.now()); // 24 kHz, 16 bit
         gonder(d);
         return;
       }
@@ -1839,6 +1985,7 @@ export class Oturum extends DurableObject {
           hazirOl();
           break;
         case "response.output_audio.delta":
+          mikrofon.calar((String(x.delta || "").length * 0.75) / 48, Date.now());
           gonder(d);
           break;
         case "response.created":
@@ -1851,6 +1998,7 @@ export class Oturum extends DurableObject {
         case "response.done": {
           s.tur++;
           s.aktif = false;
+          mikrofon.bitti();
           const k = x.response && x.response.usage;
           if (k) topla(s.kullanim, k);
           altyaziAkit(true);
@@ -1864,6 +2012,7 @@ export class Oturum extends DurableObject {
           if (s.aracSonrasi) {
             // "Beni unut" aracından sonra koç sonucu söylesin.
             s.aracSonrasi = false;
+            mikrofon.iste(Date.now());
             yukariGonder({ type: "response.create" });
           } else if (s.kuyruk.length) istekGonder(s.kuyruk.shift());
           break;
@@ -1897,6 +2046,7 @@ export class Oturum extends DurableObject {
             hafizaAraci(x.call_id, arg.hatirla === true || arg.hatirla === "true");
             break;
           }
+          mikrofon.iste(Date.now());
           yukariGonder({ type: "conversation.item.create", item: { type: "function_call_output", call_id: x.call_id, output: JSON.stringify(cikti) } });
           break;
         }
@@ -2172,7 +2322,7 @@ ${uygSatir ? `<table><tr><th>Plan</th><th>Kişi</th><th>Oturum</th><th>Süre</th
 <h2>Bildirimler</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Kod</th><th>Neden</th><th>Not</th><th>Hocanın son sözleri</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("acik", "Açık (1) / kapalı (0)")}${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_px", "Kare boyutu (px)")}${alan("oturum_max_sn", "Tek prova (sn)")}${alan("gunluk_tavan_sn", "Ödenmemiş süre günlük toplam (sn)")}${alan("harcama_tavan_usd", "Deneme bütçesi (USD)")}${alan("odeyen_payi_usd", "Anahtarda ödeyenlere ayrılan son pay (USD)")}${alan("kod_dk", "Kod başına varsayılan dk")}${alan("sessiz_durt_sn", "Sessizlik hatırlatması (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("web_surum", "Web sürümü (commit, '-' dal)")}${alan("kodlar", "Erişim kodları")}${alan("uygulama_acik", "Uygulama kodsuz açabilir (0/1)")}${alan("satis_acik", "Ek paket satışı (0/1)")}${alan("ucretsiz_sn", "Ücretsiz deneme (sn, cihaz başına bir kez)")}${alan("ucretsiz_gunluk_sn", "Ücretsiz denemeler günlük toplam (sn)")}${alan("ag_ucretsiz_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("pro_dk", "Pro: aylık dk")}${alan("ultra_dk", "Ultra: aylık dk")}${alan("ek_urunler", "Ek paket ürünleri (ürün=dk, virgülle)")}${alan("ek_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("kapali_ulkeler", "Kapalı ülkeler (NZ,US; '-' hepsi açık)")}
+${alan("acik", "Açık (1) / kapalı (0)")}${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_px", "Kare boyutu (px)")}${alan("oturum_max_sn", "Tek prova (sn)")}${alan("gunluk_tavan_sn", "Ödenmemiş süre günlük toplam (sn)")}${alan("harcama_tavan_usd", "Deneme bütçesi (USD)")}${alan("odeyen_payi_usd", "Anahtarda ödeyenlere ayrılan son pay (USD)")}${alan("kod_dk", "Kod başına varsayılan dk")}${alan("sessiz_durt_sn", "Sessizlik hatırlatması (sn, 0 kapalı)")}${alan("ses_tut_ms", "Gürültüde söz beklerken mikrofonu tut (ms, 0 kapalı)")}${alan("ses_kat", "Gürültüde söz, arka planın en az kaç katı (0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("web_surum", "Web sürümü (commit, '-' dal)")}${alan("kodlar", "Erişim kodları")}${alan("uygulama_acik", "Uygulama kodsuz açabilir (0/1)")}${alan("satis_acik", "Ek paket satışı (0/1)")}${alan("ucretsiz_sn", "Ücretsiz deneme (sn, cihaz başına bir kez)")}${alan("ucretsiz_gunluk_sn", "Ücretsiz denemeler günlük toplam (sn)")}${alan("ag_ucretsiz_sn", "Ağ başına günlük ücretsiz (sn)")}${alan("pro_dk", "Pro: aylık dk")}${alan("ultra_dk", "Ultra: aylık dk")}${alan("ek_urunler", "Ek paket ürünleri (ürün=dk, virgülle)")}${alan("ek_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("kapali_ulkeler", "Kapalı ülkeler (NZ,US; '-' hepsi açık)")}
 <button>Kaydet</button></form>`
   );
 }

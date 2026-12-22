@@ -1,0 +1,32 @@
+name: İnsan Oku koçu gürültü denemesi
+# Canlı sunucu ve gerçek modelle, sayfanın yolladığı gibi ses ve kare göndererek dener (insan-oku-canli/deneme/gurultu-deneme.mjs).
+# Tetik: elle; ilk kez de bu dosya değişince. Sonuç işin günlüğündedir, iş her zaman yeşil biter.
+on:
+  push:
+    branches: [claude/project-thread-8i84rw]
+    paths: ['.github/workflows/insan-oku-canli-gurultu.yml']
+  workflow_dispatch:
+    inputs:
+      senaryo:
+        description: 'Virgülle senaryo adları (boş: hepsi)'
+        default: ''
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            insan-oku-canli/deneme
+            insan-oku-canli/sunucu
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node insan-oku-canli/deneme/gurultu-deneme.mjs "$SENARYO"
+        env:
+          # İlk koşu (dosya değişince): önce kusur var mı, kapıyla düzeliyor mu.
+          SENARYO: ${{ inputs.senaryo || 'sessiz,tv2,ugultu6,tv5,kapitv2,kapitv5' }}
