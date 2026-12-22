@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#e6e1fb}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from "three";
+const G=960,r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(G,G);r.setPixelRatio(1);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12;document.body.append(r.domElement);
+const s=new T.Scene();s.background=new T.Color("#e6e1fb");const k=new T.PerspectiveCamera(26,1,.1,100);
+s.add(new T.HemisphereLight("#ffffff","#b9a6e6",1.9));const g=new T.DirectionalLight("#fff3e2",3.1);g.position.set(-5,8,9);g.castShadow=true;g.shadow.mapSize.set(2048,2048);Object.assign(g.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});g.shadow.radius=6;g.shadow.bias=-.0006;s.add(g);const g2=new T.DirectionalLight("#c9d4ff",1.1);g2.position.set(6,-2,5);s.add(g2);
+const grup=new T.Group();s.add(grup);const V=(x,y,z)=>new T.Vector3(x,y,z),N=5,R=.15;
+// Üç katlı ip: orta çizgi etrafında sarmal
+function ip(P,renk,uz){const c=new T.CatmullRomCurve3(P,false,"centripetal"),L=c.getLength(),n=Math.round(L*34),f=c.computeFrenetFrames(n,false);
+ for(let kat=0;kat<3;kat++){const Q=[];for(let i=0;i<=n;i++){const u=i/n,p=c.getPointAt(u),a=u*L*4.6+kat*Math.PI*2/3;Q.push(p.addScaledVector(f.normals[i],Math.cos(a)*R*.5).addScaledVector(f.binormals[i],Math.sin(a)*R*.5))}
+  const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(Q),n*2,R*.6,9,false),new T.MeshPhysicalMaterial({color:renk,roughness:.92,sheen:.7,sheenRoughness:.6,sheenColor:new T.Color(renk).lerp(new T.Color("#fff"),.5)}));m.castShadow=m.receiveShadow=true;grup.add(m)}}
+const C=[V(-1.5,.5,-.2),V(-.9,.25,-.3),V(-.4,.12,-.34)];
+for(let i=0;i<N;i++){const x=i;C.push(V(x,.13,-.22),V(x+.16,.17,.04),V(x+.6,.40,.2),V(x+1.08,.33,.1),V(x+1.3,0,-.02),V(x+1.08,-.33,.1),V(x+.6,-.40,.2),V(x+.16,-.17,.04),V(x,-.13,-.22),V(x+.5,-.02,-.36))}
+ip(C,"#f1dfc6");
+const X=N;ip([V(X-.5,.05,-.36),V(X-.1,.14,-.26),V(X+.16,.16,.06),V(X+.45,.13,.45),V(X+.85,.08,.72),V(X+1.27,.03,.52),V(X+1.4,-.02,.12),V(X+1.12,-.06,-.2),V(X+.65,-.12,-.3),V(X+.2,-.4,-.35),V(X+.5,-1.1,-.3),V(X+1.5,-1.75,-.2),V(X+3.2,-2.1,-.3),V(X+5,-2,-.4)],"#d8323e");
+// Tığ
+{const h=new T.Group(),sh=new T.Shape();const q=.034;[["M",.8,1.6],["C",.5,-4.5,4.8,-7.4,11.5,-7.7],["L",26,-8],["L",60,-8],["L",60,8],["L",36,8],["C",31.5,8,28,4.8,24,3.4],["L",17.6,2.8],["C",16.4,4.3,16.1,6.4,15.7,8],["C",11.2,8.9,5.9,7.9,3.2,6.1],["C",1.6,5.1,.9,3.5,.8,1.6]].forEach(([t,...a])=>{a=a.map(v=>v*q);t==="M"?sh.moveTo(...a):t==="L"?sh.lineTo(...a):sh.bezierCurveTo(...a)});
+ const m=new T.MeshStandardMaterial({color:"#aeb6c8",metalness:.75,roughness:.28}),b=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.16,bevelSize:.0,bevelOffset:-.0,bevelSegments:8,curveSegments:18}),m);
+ const e=new T.Mesh(new T.ExtrudeGeometry(sh,{depth:.1,bevelEnabled:true,bevelThickness:.215,bevelSize:.12,bevelOffset:-.12,bevelSegments:10,curveSegments:20}),m);e.position.z=-.05;h.add(e);
+ const c=new T.Mesh(new T.CylinderGeometry(.272,.272,3.4,40),m);c.rotation.z=Math.PI/2;c.position.set(1.55+1.7,0,0);h.add(c);
+ const w=new T.Mesh(new T.CapsuleGeometry(.4,6,12,40),new T.MeshStandardMaterial({color:"#c98f4e",roughness:.55}));w.rotation.z=Math.PI/2;w.position.set(7.9,0,0);h.add(w);
+ h.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true});h.rotation.z=-Math.PI/2;h.position.set(X+.95,1.55,.23);h.rotation.order="ZYX";grup.add(h);h.visible=true}
+const z=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({opacity:.17,color:"#3b2a78"}));z.position.z=-1.5;z.receiveShadow=true;s.add(z);
+grup.rotation.set(0,0,.5);grup.position.set(-3.15,-1.95,0);
+window.ciz=(a=-.38,e=.22,u=13.2)=>{k.position.set(Math.sin(a)*Math.cos(e)*u,Math.sin(e)*u-1.2,Math.cos(a)*Math.cos(e)*u);k.lookAt(.35,.05,.1);r.render(s,k)};
+try{ciz();window.hazir=1}catch(e){console.log("HATA",e.message)}
+</script>

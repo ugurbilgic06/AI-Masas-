@@ -1,0 +1,12 @@
+import { createRequire } from "node:module"; import http from "node:http"; import { readFileSync, existsSync } from "node:fs";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const T={html:"text/html; charset=utf-8",webp:"image/webp"}; const kapi=+process.argv[2]||8098;
+const s=http.createServer((q,r)=>{const y="sayfa"+(q.url==="/"?"/index.html":q.url);if(!existsSync(y)){r.writeHead(404);return r.end()}r.writeHead(200,{"content-type":T[y.split(".").pop()]||"text/plain"});r.end(readFileSync(y))}).listen(kapi);
+const t=await chromium.launch();
+await Promise.all([[390,"dark"],[320,"light"],[360,"light"],[720,"light"]].map(async([w,tema])=>{const c=await t.newContext({viewport:{width:w,height:800},colorScheme:tema,deviceScaleFactor:1});const p=await c.newPage();await p.goto(`http://localhost:${kapi}/`);
+ await p.evaluate(async()=>{await document.fonts.ready;for(const i of document.images){i.loading="eager";if(!i.complete)await new Promise(r=>{i.onload=i.onerror=r})}});
+ const dar=await p.evaluate(()=>[...document.querySelectorAll("label:has(input[type=radio],input[type=checkbox]),button,summary")].filter(e=>e.offsetParent).map(e=>{const b=e.getBoundingClientRect();return[Math.round(b.width),Math.round(b.height)]}).filter(x=>x[0]<40||x[1]<44).length);
+ console.log(w,tema,"dar dokunma:",dar,"taşma:",await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth));
+ for(const id of ["gorunus-dokuma","parca-isik","parca-renk","ust-pahali","ust-akici","gorunus-olmasin-dergi","begeni-nike","hoca-ip","duzen-tam","yon-ikisi","ekran-kesfet","goster-model","kisi-hepsi","kapsam-iki"])await p.evaluate(i=>document.getElementById(i).click(),id);
+ await p.waitForTimeout(350);await p.addStyleTag({content:".cubuk{position:static!important}"});await p.screenshot({path:`cik/g-${w}.png`,fullPage:true});await c.close()}));
+await t.close();s.close();

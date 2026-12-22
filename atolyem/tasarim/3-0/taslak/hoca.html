@@ -1,0 +1,49 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="ortak.css"><link rel="stylesheet" href="teknik.css">
+<style>
+body{flex-wrap:wrap;width:1100px}
+.tel{width:480px;height:480px;font-family:"Onest Variable",sans-serif}
+#ip{background:#fbe3e4}#usta{background:#dfe9f5}#yumak{background:#d9efdf}#eller{background:#fde9b8}
+.soz{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:650;font-size:33px;letter-spacing:-.025em;color:#201a1a}
+#ip svg{position:absolute;left:0;top:112px;width:480px;height:200px}
+#usta .yuz{position:absolute;left:50%;top:44px;width:304px;height:304px;margin-left:-152px;border-radius:50%;background:url(g/ada.jpg) 18% 10%/134%;box-shadow:0 0 0 7px #fff,0 0 0 15px #3b6fd1,0 0 0 25px rgba(59,111,209,.26)}
+#yumak canvas{position:absolute;left:0;top:0;width:480px;height:480px}
+#eller img{position:absolute;left:-14px;top:-268px;width:508px}
+#eller .soz{left:26px;right:auto;bottom:30px;text-align:left;font-size:31px;line-height:1.1}
+:root{--murekkep:#17171a;--vurgu:#d8323e;--beyaz:#fff;--cizgi:#c9c9cf;--kagit:#fff;--ikincil:#5c5c64}
+#cizim{background:#eef0f4}#cizim .ic{position:absolute;left:26px;right:26px;top:74px;height:332px;border-radius:30px;background:#fff;overflow:hidden;display:grid;place-items:center}#cizim svg{width:428px;height:auto}
+#model{background:url(g/uc.webp) center/cover}#model svg{position:absolute;left:0;top:0;width:480px;height:480px}
+</style>
+<div class="tel" id="ip"><svg viewBox="0 0 480 200"></svg><div class="soz">Güzel gidiyor.</div></div>
+<div class="tel" id="usta"><div class="yuz"></div><div class="soz">Güzel gidiyor.</div></div>
+<div class="tel" id="yumak"><canvas width="960" height="960"></canvas><div class="soz">Güzel gidiyor.</div></div>
+<div class="tel" id="eller"><img src="g/eller-kesik.webp"></div>
+<div class="tel" id="cizim"><div class="ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 160" class="teknik-svg"><g class="kare" data-k="2"><g transform="rotate(148.6 96 104)"><ellipse class="ipk" cx="96" cy="104" rx="13.5" ry="8"/><ellipse class="es" cx="96" cy="104" rx="13.5" ry="8"/></g><g transform="rotate(148.6 72 118.7)"><ellipse class="ipk" cx="72" cy="118.7" rx="13.5" ry="8"/><ellipse class="es" cx="72" cy="118.7" rx="13.5" ry="8"/></g><g transform="rotate(148.6 48 133.3)"><ellipse class="ipk" cx="48" cy="133.3" rx="13.5" ry="8"/><ellipse class="es" cx="48" cy="133.3" rx="13.5" ry="8"/></g><g transform="rotate(148.6 24 148)"><ellipse class="ipk" cx="24" cy="148" rx="13.5" ry="8"/><ellipse class="es" cx="24" cy="148" rx="13.5" ry="8"/></g><g transform="rotate(0 114 92)"><ellipse class="ipk" cx="114" cy="92" rx="13.5" ry="8"/><ellipse class="ip" cx="114" cy="92" rx="13.5" ry="8"/></g><path class="ipk" d="M127.4 64.9 C124.6 75.3 120 84 114 92"/><path class="ip" d="M127.4 64.9 C124.6 75.3 120 84 114 92"/><path class="ipk" d="M134.2 63 C152.9 75.8 200 120 262 132"/><path class="ip" d="M134.2 63 C152.9 75.8 200 120 262 132"/><g transform="translate(52 58) rotate(-7)"><g transform="rotate(14 78 0)"><ellipse class="ipk" cx="78" cy="0" rx="7" ry="16.5"/><ellipse class="ip" cx="78" cy="0" rx="7" ry="16.5"/></g></g><g transform="translate(52 58) rotate(-7)"><path class="tig" d="M0.8 1.6 C0.5 -4.5 4.8 -7.4 11.5 -7.7 L26 -8 L340 -8 L340 8 L36 8 C31.5 8 28 4.8 24 3.4 L17.6 2.8 C16.4 4.3 16.1 6.4 15.7 8 C11.2 8.9 5.9 7.9 3.2 6.1 C1.6 5.1 0.9 3.5 0.8 1.6 Z"/><rect class="tig" x="150" y="-10" width="70" height="20" rx="4"/><path class="tig-cizgi" d="M44 -3.4 L146 -3.4 M224 -3.4 L340 -3.4"/></g><g transform="translate(52 58) rotate(-7)"><g transform="rotate(14 78 0)"><path class="ipk kesik" d="M78 -16.5 A7 16.5 0 0 0 78 16.5"/><path class="ip kesik" d="M78 -16.5 A7 16.5 0 0 0 78 16.5"/></g></g></g>
+</svg></div></div>
+<div class="tel" id="model"><svg viewBox="0 0 480 480" fill="none" stroke="#33206f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M98 388C132 432 300 440 366 392"/><path d="M100 412L96 385L123 389"/><path d="M341 393L369 389L366 417"/></svg></div>
+<script>
+function iplik(P,g,re){ // P: noktalar, g: kalınlık
+ const d="M"+P.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L");let b="",t=0,adim=g*.62;
+ for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],u=Math.hypot(dx,dy);t+=u;while(t>=adim){t-=adim;const nx=-dy/u,ny=dx/u,tx=dx/u,ty=dy/u,X=P[i][0],Y=P[i][1],k=g*.37,q=g*.26;b+=`M${(X+nx*k-tx*q).toFixed(1)} ${(Y+ny*k-ty*q).toFixed(1)}Q${X.toFixed(1)} ${Y.toFixed(1)} ${(X-nx*k+tx*q).toFixed(1)} ${(Y-ny*k+ty*q).toFixed(1)}`}}
+ return `<path d="${d}" fill="none" stroke="rgba(90,30,30,.2)" stroke-width="${g}" transform="translate(${g*.2} ${g*.55})"/><path d="${d}" fill="none" stroke="${re[0]}" stroke-width="${g}"/><path d="${d}" fill="none" stroke="${re[1]}" stroke-width="${g*.72}"/><path d="${b}" fill="none" stroke="${re[0]}" stroke-width="${g*.13}" stroke-opacity=".75" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${re[2]}" stroke-opacity=".55" stroke-width="${g*.15}" transform="translate(${-g*.08} ${-g*.2})"/>`}
+{const P=[];for(let x=-10;x<=490;x+=2){const z=Math.exp(-Math.pow((x-240)/112,2));P.push([x,100+Math.sin(x/12.700)*74*z*(.72+.28*Math.sin(x/31))+Math.sin(x/46)*4])}
+ document.querySelector("#ip svg").innerHTML=iplik(P,17,["#9c1d28","#cc3a44","#f6b3b3"])}
+// Yumak karakteri
+{const c=document.querySelector("canvas"),x=c.getContext("2d");x.scale(2,2);const X=240,Y=196,R=132;
+ const tel=(path,g,k)=>{x.lineCap="round";[["#a3452a",1],["#ea7a4b",.74],["#f8a77f",.2]].forEach(([re,o],i)=>{x.strokeStyle=re;x.lineWidth=g*o;x.save();if(i===2)x.translate(-g*.12,-g*.16);x.stroke(path);x.restore()});
+ };
+ // gölge
+ x.fillStyle="rgba(20,70,45,.2)";x.filter="blur(9px)";x.beginPath();x.ellipse(X+6,Y+R+4,108,15,0,0,7);x.fill();x.filter="none";
+ // kuyruk ip
+ const k=new Path2D("M330 262C372 306 392 322 420 300S430 246 402 250s-20 52 22 66 60-14 70-26");tel(k,17);
+ x.save();x.beginPath();x.arc(X,Y,R,0,7);x.clip();x.fillStyle="#a3452a";x.fillRect(X-R,Y-R,2*R,2*R);
+ const grup=(aci,kay,n,yay,ra)=>{x.save();x.translate(X,Y);x.rotate(aci);for(let i=0;i<n;i++){const p=new Path2D();const o=(i-(n-1)/2)*15.500+kay;p.moveTo(-R*1.150,o-yay*(o/R));p.quadraticCurveTo(0,o+yay*.6,R*1.150,o-yay*(o/R));tel(p,17.500)}x.restore()};
+ grup(-.62,0,20,22);
+ x.save();x.beginPath();x.ellipse(X+34,Y-46,122,74,.5,0,7);x.clip();grup(.72,-30,18,-26);x.restore();
+ x.save();x.beginPath();x.ellipse(X-52,Y+56,112,60,.36,0,7);x.clip();grup(.18,52,12,20);x.restore();
+ const g=x.createRadialGradient(X-44,Y-54,20,X,Y,R);g.addColorStop(0,"rgba(255,235,215,.3)");g.addColorStop(.5,"rgba(255,235,215,0)");g.addColorStop(.8,"rgba(110,30,10,.1)");g.addColorStop(1,"rgba(90,20,5,.5)");x.fillStyle=g;x.fillRect(X-R,Y-R,2*R,2*R);x.restore();
+ // yüz
+ const goz=(a,b)=>{x.fillStyle="#1f1412";x.beginPath();x.ellipse(a,b,10.500,12.500,0,0,7);x.fill();x.fillStyle="#fff";x.beginPath();x.ellipse(a+3.600,b-4.600,3.600,4,0,0,7);x.fill()};
+ goz(X-36,Y+2);goz(X+34,Y+2);
+ x.strokeStyle="#1f1412";x.lineWidth=5.500;x.lineCap="round";x.beginPath();x.moveTo(X-14,Y+22);x.quadraticCurveTo(X-1,Y+36,X+12,Y+22);x.stroke();
+ x.fillStyle="rgba(255,120,120,.55)";x.beginPath();x.ellipse(X-62,Y+22,13,8.500,0,0,7);x.ellipse(X+60,Y+22,13,8.500,0,0,7);x.fill()}
+</script>

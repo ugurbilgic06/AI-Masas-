@@ -1,0 +1,20 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="ortak.css">
+<style>
+body{flex-wrap:wrap;width:1360px;gap:20px}
+.tel{width:640px;height:480px}
+#renk{display:grid;grid-template-columns:repeat(3,1fr)}#renk div{display:grid;place-items:center;overflow:hidden}
+#renk img{filter:drop-shadow(0 18px 14px rgba(0,0,0,.28))}
+#yama{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 92px;background:url(g/d-keten.webp)}
+#yama span{border-radius:22px;background-size:cover;background-position:center;position:relative;box-shadow:0 8px 14px rgba(80,48,24,.36)}
+#yama span:after{content:"";position:absolute;inset:8px;border-radius:15px;border:3px dashed rgba(255,250,240,.88)}
+.kisi{width:480px;height:360px;display:grid;place-items:center}
+.kisi img{filter:drop-shadow(0 16px 14px rgba(30,20,10,.26))}
+#k-yeni{background:#ffd9a8}#k-genc{background:#cfe0ff}#k-usta{background:#d8ecd2}#k-hepsi{background:#ffd3dc}
+#k-hepsi{position:relative}#k-hepsi img{position:absolute}
+</style>
+<div class="tel" id="renk"><div style="background:#0f7a52"><img src="g/canta.webp" style="width:206px"></div><div style="background:#ff9fbb"><img src="g/cilek.webp" style="width:168px"></div><div style="background:#2a3bdc"><img src="g/civciv.webp" style="width:186px"></div></div>
+<div class="tel" id="yama"><span style="background-image:url(g/d-yamaorgu.webp)"></span><span style="background-image:url(g/d-yamanakis.webp)"></span><span style="background-image:url(g/d-yamaboncuk.webp)"></span><span style="background:url(g/tabak.webp) center/84% no-repeat,radial-gradient(#cbb9a0,#a88f72)"></span></div>
+<div class="tel kisi" id="k-yeni"><img src="g/civciv.webp" style="width:262px"></div>
+<div class="tel kisi" id="k-genc"><img src="g/aski.webp" style="width:222px"></div>
+<div class="tel kisi" id="k-usta"><img src="g/sepet.webp" style="width:290px"></div>
+<div class="tel kisi" id="k-hepsi"><img src="g/sepet.webp" style="width:196px;right:18px;bottom:18px"><img src="g/civciv.webp" style="width:178px;left:26px;top:20px"><img src="g/aski.webp" style="width:128px;right:96px;top:8px"></div>

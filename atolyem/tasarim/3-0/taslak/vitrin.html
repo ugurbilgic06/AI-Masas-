@@ -1,0 +1,58 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="ortak.css">
+<style>
+.tel{font-family:"Host Grotesk Variable",sans-serif;letter-spacing:0}
+/* ana sayfa */
+#ana{background:#0b6b47;color:#fff}
+#ana .zemin{position:absolute;inset:0;background:radial-gradient(90% 46% at 50% 38%,#17905f 0,#0b6b47 72%)}
+#ana .bas{position:absolute;top:56px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+#ana .ad{font-weight:800;font-size:23px;letter-spacing:-.025em}
+#ana .prof{width:40px;height:40px;border-radius:50%;background:#ffb9cb;color:#0b6b47;display:grid;place-items:center;font-weight:750;font-size:16px}
+#ana .dev{position:absolute;top:84px;left:-6px;right:-6px;text-align:center;font-weight:800;font-size:141px;line-height:1;letter-spacing:-.05em;color:#ffb9cb;z-index:1}
+#ana .urun{position:absolute;left:53px;top:142px;width:326px;z-index:3;filter:drop-shadow(0 26px 22px rgba(0,30,18,.42)) saturate(1.12) contrast(1.05)}
+#ana .golge{position:absolute;left:64px;right:58px;top:498px;height:26px;border-radius:50%;background:rgba(0,35,20,.5);filter:blur(13px);z-index:2}
+#ana .yan{position:absolute;right:-86px;top:286px;width:132px;transform:rotate(14deg);z-index:2;filter:drop-shadow(0 14px 12px rgba(0,30,18,.35))}
+#ana h1{position:absolute;left:22px;right:22px;top:518px;text-align:center;font-weight:750;font-size:29px;line-height:1.05;letter-spacing:-.018em;z-index:4}
+#ana .say{position:absolute;left:0;right:0;top:586px;display:flex;justify-content:center;gap:7px;z-index:4}#ana .say i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.34)}#ana .say i:first-child{width:22px;border-radius:4px;background:#ffb9cb}#ana .alt{position:absolute;left:0;right:0;top:554px;text-align:center;font-weight:550;font-size:15.500px;color:#bfe7d2;z-index:4}
+#ana .git{position:absolute;left:22px;right:22px;top:606px;height:60px;border-radius:30px;background:#fff;color:#0a2c1e;font-weight:750;font-size:19px;display:grid;place-items:center;z-index:4}
+#ana .kart{position:absolute;left:10px;right:10px;top:679px;height:88px;border-radius:26px;background:#075337;display:flex;align-items:center;gap:13px;padding:0 16px 0 11px;z-index:4}
+#ana .kart .r{width:66px;height:66px;border-radius:18px;background:url(g/eller.jpg) 46% 45%/215px}
+#ana .kart b{display:block;font-weight:700;font-size:16.500px;letter-spacing:-.005em}
+#ana .kart small{display:block;font-size:14px;font-weight:500;color:#a9dcc2;margin-top:3px}
+#ana .cb{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:9px;width:216px}
+#ana .cb i{display:block;height:100%;width:32%;border-radius:3px;background:#ffb9cb}
+.sek{position:absolute;left:0;right:0;bottom:0;height:75px;display:flex;justify-content:space-around;padding:4px 8px 0;z-index:5}
+.sek div{width:88px;text-align:center;font-size:11.500px;font-weight:600;letter-spacing:0;color:rgba(255,255,255,.66)}
+.sek svg{margin:0 auto 4px}.sek .on{color:#fff}
+/* ders */
+#ders{background:#2a3bdc;color:#fff}
+#ders .kam{position:absolute;left:10px;right:10px;top:10px;height:452px;border-radius:44px 44px 34px 34px;background:url(g/eller.jpg) 50% 47%/112%;overflow:hidden}
+#ders .kam:before{content:"";position:absolute;inset:0;background:linear-gradient(#10165acc 0,#10165a00 24%)}
+#ders .dur{color:#fff}
+#ders .ust{position:absolute;left:24px;right:24px;top:57px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+#ders .ust em{margin-left:auto;margin-right:8px;font-style:normal;height:42px;padding:0 15px;border-radius:21px;background:rgba(16,22,90,.62);font-weight:700;font-size:16px;display:grid;place-items:center}#ders .ust b{height:42px;padding:0 18px;border-radius:21px;background:#fff;color:#1a2496;font-weight:750;font-size:16px;display:grid;place-items:center}
+#ders .ust span{width:42px;height:42px;border-radius:50%;background:#fff;color:#1a2496;display:grid;place-items:center}
+#ders .say{position:absolute;left:22px;top:474px;font-weight:800;font-size:112px;line-height:1;letter-spacing:-.07em;color:#ffd3df}
+#ders .hed{position:absolute;left:166px;top:500px;font-weight:700;font-size:31px;line-height:1.05;letter-spacing:-.02em}
+#ders .hed small{display:block;font-weight:550;font-size:17px;letter-spacing:-.01em;color:#c4caff;margin-top:6px}
+#ders .nok{position:absolute;left:22px;right:22px;top:590px;display:flex;gap:6px}
+#ders .nok i{flex:1;height:14px;border-radius:7px;background:rgba(255,255,255,.2)}#ders .nok i.d{background:#ffd3df}
+#ders .soz{position:absolute;left:22px;right:22px;top:624px;font-weight:680;font-size:32px;line-height:1.13;letter-spacing:-.018em}
+#ders .alt{position:absolute;left:22px;right:22px;bottom:29px;display:flex;gap:10px}
+#ders .alt div{height:62px;border-radius:31px;background:#4152f0;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:700;font-size:15.500px;white-space:nowrap}
+#ders .alt .m{background:#fff;color:#1a2496;flex:none;width:62px}
+</style>
+<div class="tel" id="ana"><div class="dur"></div><div class="zemin"></div>
+ <div class="bas"><div class="ad">Atölyem</div><div class="prof">M</div></div>
+ <div class="dev">Çanta</div>
+ <div class="golge"></div><img class="urun" src="g/canta.webp">
+ <h1 data-t>Büyükanne karesi çanta</h1><div class="alt">Orta, 7 saat, 9 adım</div>
+ <div class="say"><i></i><i></i><i></i><i></i><i></i></div><div class="git">Canlı derse başla</div>
+ <div class="kart"><div class="r"></div><div><b>Tığ işine ilk adım</b><small>Zincir çekmede kaldın</small><div class="cb"><i></i></div></div></div>
+ <div class="sek"><div class="on" data-i="pusula,25,2">Keşfet</div><div data-i="kare,25,2">Atölyeler</div><div data-i="kamera,25,2">Fotoğraftan</div><div data-i="raf,25,2">Projelerim</div></div><div class="ev"></div></div>
+<div class="tel" id="ders"><div class="kam"></div><div class="dur"></div>
+ <div class="ust"><b>3. adım / 8</b><em>9:40</em><span data-i="carpi,20,2.600"></span></div>
+ <div class="say">14</div><div class="hed">/ 15 zincir<small>Zincir çekme</small></div>
+ <div class="nok"></div>
+ <div class="soz" data-t>Güzel gidiyor.<br>Son bir tane kaldı:<br>ipi dola, halkadan çek.</div>
+ <div class="alt"><div class="m" data-i="mik,25,2.200"></div><div data-i="oynat,21,2.400">Göster</div><div style="flex:1.32" data-i="buyut,22,2.200">Yakından bak</div></div><div class="ev"></div></div>
+<script>document.querySelector(".nok").innerHTML=Array.from({length:15},(_,i)=>`<i class="${i<14?"d":""}"></i>`).join("")</script><script src="simge.js"></script>

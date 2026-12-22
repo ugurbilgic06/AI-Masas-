@@ -1,0 +1,46 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "ad",
+  "fikir",
+  "ana_html",
+  "ders_html",
+  "hareket",
+  "renkler",
+  "yazilar",
+  "zayif"
+ ],
+ "properties": {
+  "ad": {
+   "type": "string"
+  },
+  "fikir": {
+   "type": "string"
+  },
+  "ana_html": {
+   "type": "string"
+  },
+  "ders_html": {
+   "type": "string"
+  },
+  "hareket": {
+   "type": "string"
+  },
+  "renkler": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "yazilar": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "zayif": {
+   "type": "string"
+  }
+ }
+}

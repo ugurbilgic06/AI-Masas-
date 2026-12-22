@@ -1,0 +1,38 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "sira",
+  "secim",
+  "neden",
+  "alinacak",
+  "risk",
+  "eksik"
+ ],
+ "properties": {
+  "sira": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "secim": {
+   "type": "string"
+  },
+  "neden": {
+   "type": "string"
+  },
+  "alinacak": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "risk": {
+   "type": "string"
+  },
+  "eksik": {
+   "type": "string"
+  }
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "ozet",
+  "puan",
+  "sorunlar",
+  "en_guclu",
+  "ele_veren"
+ ],
+ "properties": {
+  "ozet": {
+   "type": "string"
+  },
+  "puan": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "ozgunluk",
+    "urun",
+    "okunurluk",
+    "tipografi",
+    "iscilik"
+   ],
+   "properties": {
+    "ozgunluk": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "urun": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "okunurluk": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "tipografi": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    },
+    "iscilik": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 10
+    }
+   }
+  },
+  "sorunlar": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "ekran",
+     "ne",
+     "neden",
+     "duzeltme",
+     "onem"
+    ],
+    "properties": {
+     "ekran": {
+      "type": "string"
+     },
+     "ne": {
+      "type": "string"
+     },
+     "neden": {
+      "type": "string"
+     },
+     "duzeltme": {
+      "type": "string"
+     },
+     "onem": {
+      "type": "string",
+      "enum": [
+       "y\u00fcksek",
+       "orta",
+       "d\u00fc\u015f\u00fck"
+      ]
+     }
+    }
+   }
+  },
+  "en_guclu": {
+   "type": "string"
+  },
+  "ele_veren": {
+   "type": "string"
+  }
+ }
+}

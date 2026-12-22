@@ -1,0 +1,62 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="ortak.css">
+<style>
+.tel{font-family:"Jost Variable",sans-serif;color:#33211c;background:url(g/d-keten.webp) 0 0/390px 844px}
+#ana .bant{position:absolute;left:0;top:0;width:390px;height:142px;filter:drop-shadow(0 5px 7px rgba(70,40,20,.34));z-index:4}
+#ana .dur{color:#fff}
+#ana .golge{position:absolute;left:90px;right:70px;top:392px;height:34px;border-radius:50%;background:rgba(88,56,30,.42);filter:blur(12px)}
+#ana .urun{position:absolute;left:58px;top:103px;width:276px;z-index:3;filter:drop-shadow(10px 16px 11px rgba(80,48,24,.42))}
+/* dokuma etiket */
+.etiket{position:absolute;background:repeating-linear-gradient(90deg,rgba(120,80,40,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,rgba(120,80,40,.05) 0 1px,transparent 1px 3px),#fff;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 4px 9px rgba(80,48,24,.28);border-radius:5px;z-index:5}
+.etiket:before,.etiket:after{content:"";position:absolute;top:50%;width:3px;height:34px;margin-top:-17px;border-radius:2px;background:#c23a40}.etiket:before{left:9px}.etiket:after{right:9px}
+#ana .etiket{left:34px;top:374px;width:322px;padding:18px 20px 17px;transform:rotate(-1.200deg);text-align:center}
+#ana h1{font-weight:650;font-size:26px;white-space:nowrap;line-height:1.04;letter-spacing:-.012em}
+#ana .etiket p{font-size:16.500px;font-weight:450;margin-top:4px;color:#6d5247}
+/* keçe düğme */
+.kece{position:absolute;display:grid;place-items:center;color:#fffaf0;font-weight:600;border-radius:31px;background:radial-gradient(120% 160% at 30% 0,#cf3b43,#a9232e);box-shadow:0 1px 0 rgba(255,255,255,.32) inset,0 -2px 5px rgba(70,5,12,.35) inset,0 6px 11px rgba(80,30,20,.34)}
+.kece:before{content:"";position:absolute;inset:5px;border:2px dashed rgba(255,240,222,.82);border-radius:27px}
+#ana .kece{left:20px;right:20px;top:481px;height:62px;font-size:21px}
+#ana h2{position:absolute;left:21px;top:567px;font-weight:600;font-size:21px;letter-spacing:-.01em}
+#ana .yam{position:absolute;left:20px;right:20px;top:606px;display:flex;justify-content:space-between}
+#ana .yam div{width:80px;text-align:center;font-weight:550;font-size:16px}
+#ana .yam span{display:block;width:80px;height:80px;border-radius:13px;background-size:cover;background-position:center;margin-bottom:6px;position:relative;box-shadow:0 5px 9px rgba(80,48,24,.36),0 0 0 1px rgba(70,40,20,.12)}
+
+.sek{position:absolute;left:0;right:0;bottom:0;height:92px;background:url(g/d-keten.webp) 0 -300px/390px,#fff;box-shadow:0 -1px 0 rgba(90,60,30,.18),0 -8px 16px rgba(90,60,30,.12);display:flex;justify-content:space-around;padding:11px 6px 0;z-index:5}
+.sek div{width:88px;text-align:center;font-size:13.500px;font-weight:500;color:#6d5247}.sek svg{margin:0 auto 3px}.sek .on{color:#b1262f;font-weight:600}
+/* ders */
+#ders .kam{position:absolute;left:0;top:0;width:390px;height:462px;background:url(g/eller.jpg) 50% 45%/112%}
+#ders .kam:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(45,20,10,.55),transparent 20%)}
+#ders .dur{color:#fff}
+#ders .kenar{position:absolute;left:0;top:452px;width:390px;height:26px;background:url(g/d-kenar.webp) 0 0/390px 26px;filter:drop-shadow(0 4px 5px rgba(70,40,20,.36));z-index:4}
+#ders .etiket{left:16px;top:54px;height:50px;padding:0 22px;display:grid;place-items:center;font-weight:600;font-size:18px}
+#ders .etiket:before,#ders .etiket:after{display:none}
+#ders .sure{left:auto;right:74px;padding:0 16px}#ders .kap{position:absolute;right:16px;top:54px;width:50px;height:50px;border-radius:50%;background:#fffaf0;display:grid;place-items:center;z-index:5;box-shadow:0 4px 9px rgba(60,30,10,.3)}
+#ders .bas{position:absolute;left:22px;right:22px;top:490px;display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:23px}
+#ders .bas em{font-style:normal;color:#b1262f}#ders .bas b{font-size:56px;line-height:.8;font-weight:650;letter-spacing:-.03em}
+#ders .ser{position:absolute;left:20px;top:545px;width:350px;height:38px;border-radius:8px;background:url(g/d-ilerleme.webp) 0 0/100% 100%;box-shadow:0 5px 9px rgba(80,48,24,.32)}
+#ders .soz{position:absolute;left:22px;right:18px;top:597px;font-weight:550;font-size:31px;line-height:1.1;letter-spacing:-.016em}
+#ders .ip{position:absolute;left:0;top:700px;width:390px;height:44px}
+#ders .alt{position:absolute;left:20px;right:20px;bottom:27px;display:flex;gap:10px}
+#ders .alt .kece{position:relative;height:62px;flex:1;font-size:16.500px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+#ders .alt .m{flex:none;width:62px}
+#ders .alt .acik{background:#fff;color:#2a1c1a;box-shadow:0 1px 0 #fff inset,0 6px 11px rgba(80,48,24,.28)}#ders .alt .acik:before{display:none}
+</style>
+<div class="tel" id="ana"><img class="bant" src="g/d-bant.webp"><div class="dur"></div>
+ <div class="golge"></div><img class="urun" src="g/canta.webp">
+ <div class="etiket"><h1 data-t>Büyükanne karesi çanta</h1><p>Orta, 7 saat, 9 adım</p></div>
+ <div class="kece">Canlı derse başla</div>
+ <h2>Atölyeler</h2>
+ <div class="yam"><div><span style="background-image:url(g/d-yamaorgu.webp)"></span>Örgü</div><div><span style="background-image:url(g/d-yamanakis.webp)"></span>Nakış</div><div><span style="background-image:url(g/d-yamaboncuk.webp)"></span>Boncuk</div><div><span style="background:url(g/tabak.webp) center/84% no-repeat,radial-gradient(#cbb9a0,#a88f72)"></span>Kil</div></div>
+ <div class="sek"><div class="on" data-i="pusula,26,1.900">Keşfet</div><div data-i="kare,26,1.900">Atölyeler</div><div data-i="kamera,26,1.900">Fotoğraftan</div><div data-i="raf,26,1.900">Projelerim</div></div><div class="ev"></div></div>
+<div class="tel" id="ders"><div class="kam"></div><div class="dur"></div><div class="kenar"></div>
+ <div class="etiket">3. adım / 8</div><div class="etiket sure">9:40</div><div class="kap" data-i="carpi,22,2.400"></div>
+ <div class="bas"><span>Zincir çekme</span><em><b>14</b> / 15 zincir</em></div><div class="ser"></div>
+ <div class="soz" data-t>Güzel gidiyor.<br>Son bir tane kaldı:<br>ipi dola, halkadan çek.</div>
+ <svg class="ip" viewBox="0 0 390 44"></svg>
+ <div class="alt"><div class="kece m" data-i="mik,26,2.200"></div><div class="kece acik" data-i="oynat,20,2.300">Göster</div><div class="kece acik" style="flex:1.36" data-i="buyut,21,2.100">Yakından bak</div></div><div class="ev"></div></div>
+<script>
+// İp ses çizgisi: kalın iplik + büküm izleri
+{const s=document.querySelector(".ip");let d="M-6 24";const P=[];for(let x=-6;x<=396;x+=2){const z=Math.exp(-Math.pow((x-195)/92,2));const y=23+Math.sin(x/9.500)*15*z+Math.sin(x/38)*2.500;P.push([x,y])}
+ d="M"+P.map(p=>p[0]+" "+p[1].toFixed(2)).join("L");
+ let b="";let t=0;for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],u=Math.hypot(dx,dy);t+=u;while(t>=4.600){t-=4.600;const nx=-dy/u,ny=dx/u,tx=dx/u,ty=dy/u;const X=P[i][0],Y=P[i][1];b+=`M${(X+nx*3-tx*2).toFixed(1)} ${(Y+ny*3-ty*2).toFixed(1)}L${(X-nx*3+tx*2).toFixed(1)} ${(Y-ny*3+ty*2).toFixed(1)}`}}
+ s.innerHTML=`<path d="${d}" fill="none" stroke="rgba(80,40,20,.28)" stroke-width="8" transform="translate(1.500 4)"/><path d="${d}" fill="none" stroke="#9c1d28" stroke-width="8"/><path d="${d}" fill="none" stroke="#c93a43" stroke-width="5.600"/><path d="${b}" stroke="#8d1722" stroke-width="1.100" stroke-opacity=".7" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#f0a3a3" stroke-opacity=".5" stroke-width="1.200" transform="translate(-.6 -1.700)"/>`}
+</script><script src="simge.js"></script>
