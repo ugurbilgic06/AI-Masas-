@@ -4,7 +4,10 @@
 import { dalga, duzeyle, gitar, kapiKodu, sesOku } from "./ses-araclari.mjs";
 
 const { mikrofonKapisi, SESSIZ_PARCA, pcmDuzeyi } = kapiKodu();
-const TV = duzeyle(dalga(sesOku("haber-tr.pcm"))), SORU = duzeyle(dalga(sesOku("gosterim-2.wav"))), GITAR = gitar(32);
+// Sesler doğal: SES=espeak eski robot seslerle dener.
+const ESPEAK = process.env.SES === "espeak";
+const TV = duzeyle(dalga(sesOku(ESPEAK ? "haber-tr.pcm" : "tv-tr.wav"))), SORU = duzeyle(dalga(sesOku(ESPEAK ? "gosterim-2.wav" : "fettah-1.wav")));
+const GITAR = ESPEAK ? gitar(32) : duzeyle(dalga(sesOku(`calis-${process.env.CALIS || "gitar"}.wav`)));
 const SORU_SN = SORU.length / 16000;
 const b64 = (x) => {
   const b = Buffer.alloc(x.length * 2);
