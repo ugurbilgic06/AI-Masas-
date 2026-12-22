@@ -1,0 +1,44 @@
+       Android 17 (API 37), WebView 149.0.7827.5
+GEÇTİ  A: paket 1.0.0 (7), hata ayıklama kapalı  versionCode=7 minSdk=26 targetSdk=37
+GEÇTİ  A: reklam kimliği izni yok
+GEÇTİ  A: internetsiz ilk açılış  ilk ekran 5794 ms
+GEÇTİ  A: karşılama ekranı çizildi
+GEÇTİ  A: onay ekranı açıldı, iki kutu var  2 kutu
+GEÇTİ  A: şef seçimi açıldı
+GEÇTİ  A: mutfak profili açıldı
+GEÇTİ  A: ana ekran açıldı
+GEÇTİ  A: internetsiz Keşfet'te kategoriler var  Homestyle cooking 10 recipes
+GEÇTİ  A: internetsiz kategoride tarifler var  New Turkish red lentil soup Smooth, lemony, restaurant-style classic 40 min Appr
+GEÇTİ  A: tarif açıldı
+GEÇTİ  A: ikinci açılış doğrudan ana ekrana geldi
+GEÇTİ  A, ikinci açılış: durum çubuğundaki saat okunuyor  karşıtlık 19.7
+GEÇTİ  A, karanlık mod: durum çubuğundaki saat okunuyor  karşıtlık 18.6
+GEÇTİ  A, karanlık mod: sayfa yerinden oynamadı  1197,2338 → 1197,2338
+GEÇTİ  A, açık mod: durum çubuğundaki saat okunuyor  karşıtlık 19.7
+GEÇTİ  A, açık mod: sayfa yerinden oynamadı  1197,2338 → 1197,2338
+GEÇTİ  A, açılış: çökme yok
+GEÇTİ  A, açılış: eksik sınıf ya da yöntem yok
+GEÇTİ  A, 450 rastgele dokunuş (7): çökme yok
+GEÇTİ  A, 450 rastgele dokunuş (7): eksik sınıf ya da yöntem yok
+GEÇTİ  B: sunucuya ulaşıldı
+GEÇTİ  B: açılış sayacı engelli
+GEÇTİ  B: bütün eklentiler ve yöntemleri yerinde  App, YasSinyali, Ekran, StatusBar, CubukZemini, SystemBars, LocalNotifications, SplashScreen, Clipboard, Haptics, Purchases, CapacitorCookies, WebView, Filesystem, Share, CapacitorHttp
+       App.getInfo: tamam {"name":"Sofrato","id":"com.vardan.sofrato","build":"7","version":"1.0.0"} (5 ms)
+GEÇTİ  B: App.getInfo
+       Haptics.impact: tamam null (24 ms)
+       StatusBar.setBackgroundColor: tamam null (2 ms)
+GEÇTİ  B: titreşim ve durum çubuğu
+       YasSinyali.kontrol: tamam {"uygulanir":false,"durum":"hata"} (13 ms)
+GEÇTİ  B: yaş sinyali yanıt veriyor
+GEÇTİ  B: karşılama ekranı
+GEÇTİ  B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı  com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+GEÇTİ  B: tarayıcıdan uygulamaya dönüldü
+GEÇTİ  B: iki kutu işaretlendi
+GEÇTİ  B: ana ekran açıldı
+GEÇTİ  B: ana ekranda ekran telefonun süresine bırakıldı  0.9 sn, oynayan video önce dongu svelte-o8r3k0 oynuyor 99x99, sonra dongu svelte-o8r3k0 oynuyor 99x99
+KALDI  B: deneme sonuna kadar sürdü  TypeError: anaEkran is not a function
+    at file:///home/runner/work/AI-Masas-/AI-Masas-/sofrato/deneme/android-acilis.mjs:596:5
+GEÇTİ  B: çökme yok
+GEÇTİ  B: eksik sınıf ya da yöntem yok
+
+1 denetim kaldı
