@@ -498,6 +498,8 @@ try {
     kare("foto-cekildi");
     const tamamDugme = onay && agac().find((k) => /done_button/.test(k.kimlik));
     if (tamamDugme) dokunDugum(tamamDugme);
+    // Kamera yavaş kapanabilir: hemen geri tuşuna basılırsa tuş uygulamaya düşer, ekrandan çıkılır ve fotoğraf kaybolur.
+    await onde(new RegExp(`^${PAKET}/`), 20);
   }
   await uygulamayaDon();
   const cekilen = await bekle(`(() => { const i = document.querySelector(".foto img"); return i && i.complete && i.naturalWidth > 0 ? i.naturalWidth + "x" + i.naturalHeight : 0; })()`, 10);

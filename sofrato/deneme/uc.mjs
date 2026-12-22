@@ -1,5 +1,5 @@
-// Sofrato uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu.
-// Önce: sofrato/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri]
+// Sofrato uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, telefon görüşmesi.
+// Önce: sofrato/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri,arama]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -317,6 +317,100 @@ if (calis("geri")) {
   await ctx.close();
 }
 
+// 6) Telefon sesi ve kamerayı keserse (arama, Siri, uygulama değişimi; iPhone'da görülen hâllerin taklidi)
+if (calis("arama")) {
+  const { ctx, page } = await sayfa(t, true, () => {
+    window.__izler = [];
+    window.__giden = {};
+    window.__kapanan = 0;
+    const md = navigator.mediaDevices;
+    const al = md.getUserMedia.bind(md);
+    md.getUserMedia = async (k) => {
+      if (window.__gorusme) throw new DOMException("görüşme sürüyor", "NotReadableError");
+      const a = await al(k);
+      window.__izler.push(...a.getTracks());
+      return a;
+    };
+    // Görüşme sürerken ses bağlamı askıdadır ve sürdürülemez.
+    const AC = window.AudioContext;
+    window.AudioContext = class extends AC {
+      constructor(o) {
+        super(o);
+        window.__ses = this;
+        if (window.__gorusme) void super.suspend();
+      }
+      async resume() {
+        if (!window.__gorusme) return super.resume();
+      }
+    };
+    const WS = window.WebSocket;
+    window.WebSocket = class extends WS {
+      constructor(u, p) {
+        super(u, p);
+        if (String(u).includes("/api/canli")) this.addEventListener("close", () => window.__kapanan++);
+      }
+      send(d) {
+        try {
+          const x = JSON.parse(d).type;
+          window.__giden[x] = (window.__giden[x] || 0) + 1;
+        } catch {}
+        return super.send(d);
+      }
+    };
+  });
+  const giden = () => page.evaluate(() => ({ ses: window.__giden.ses || 0, kare: window.__giden.kare || 0 }));
+  /** sn saniye içinde şefe yeni ses ve kare gitti mi. */
+  const akiyor = async (sn) => {
+    const o = await giden();
+    let g = o;
+    for (const son = Date.now() + sn * 1000; Date.now() < son && (g.ses - o.ses < 10 || g.kare <= o.kare); g = await giden()) await bekle(300);
+    return { ok: g.ses - o.ses >= 10 && g.kare > o.kare, ek: `${g.ses - o.ses} ses, ${g.kare - o.kare} kare` };
+  };
+  const izleriBitir = () => page.evaluate(() => window.__izler.forEach((x) => x.stop()));
+  try {
+    await gir(page);
+    await derseGir(page);
+    await sefiCagir(page);
+    const once = await akiyor(25);
+    not("arama: pişirirken şefe ses ve kare gidiyor", once.ok, once.ek);
+
+    await izleriBitir();
+    const canliIzler = () => window.__izler.filter((x) => x.readyState === "live").map((x) => x.kind).sort().join() === "audio,video";
+    not("arama: sistemin bitirdiği mikrofon ve kamera yeniden açılıyor", await page.waitForFunction(canliIzler, null, { timeout: 15000 }).then(() => true, () => false));
+    const a1 = await akiyor(25);
+    not("arama: yeniden açılınca şefe ses ve kare gidiyor", a1.ok, a1.ek);
+
+    // Görüşme uzun sürüyor: ses saati durdu, şef bekletilir
+    const kapanan = await page.evaluate(() => ((window.__gorusme = true), void window.__ses.suspend(), window.__kapanan));
+    const t0 = Date.now();
+    await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "bekliyor", null, { timeout: 40000 });
+    const sn = Math.round((Date.now() - t0) / 1000);
+    const mola = await page.evaluate(() => window.__sofrato.ders.etkin.mola);
+    not("arama: ses 20 saniye dönmezse şef bekliyor, bağlantı kapanıyor", mola === "ses" && (await page.evaluate(() => window.__kapanan)) > kapanan && sn >= 19, `${sn} sn`);
+    await ekran(page, "10-ses-kesildi");
+    await page.evaluate(() => (window.__gorusme = false));
+    await page.waitForFunction(() => window.__ses.state === "running", null, { timeout: 30000 });
+    await bekle(2500);
+    await page.getByRole("button", { name: "Devam et" }).click({ timeout: 2000 }).catch(() => {}); // sesle kendiliğinden dönmüş olabilir
+    await canliBekle(page, 15000);
+    const a2 = await akiyor(25);
+    not("arama: görüşme bitince pişirme kaldığı yerden sürüyor", a2.ok, a2.ek);
+
+    // Başka uygulamaya bakıp dönmek (kamera ve mikrofon arka planda bitti)
+    await gizle(page, true);
+    await izleriBitir();
+    await bekle(6000);
+    await gizle(page, false);
+    const a3 = await akiyor(25);
+    not("arama: uygulamaya dönünce şefe ses ve kare gidiyor", a3.ok, a3.ek);
+  } catch (e) {
+    not("arama akışı", false, e.message.split("\n")[0]);
+    await ekran(page, "10-hata");
+  }
+  await ctx.close();
+}
+
 await t.close();
-await fetch(`${MODEL}/ayar?bekle=1`);
+// Bölümler ayrı süreçlerde aynı anda çalıştırılırsa (KOSUT=1) ilk biten ötekilerin ayarını değiştirmesin.
+if (!process.env.KOSUT) await fetch(`${MODEL}/ayar?bekle=1`);
 console.log("\nÖZET:", sonuc.filter((s) => s.ok).length, "/", sonuc.length, "geçti");
