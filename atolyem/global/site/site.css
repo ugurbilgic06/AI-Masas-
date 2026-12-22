@@ -209,6 +209,85 @@ h3 {
   color: var(--muted);
 }
 
+/* Get the app: a QR code on computers, a bar at the bottom of the screen on iPhones */
+.qr {
+  display: none;
+}
+.stick {
+  display: none;
+}
+@media (max-width: 819px) {
+  /* Only iOS browsers know -webkit-touch-callout, so other phones never see a store they can't use */
+  @supports (-webkit-touch-callout: none) {
+    .stick {
+      position: sticky;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      margin: 0 var(--edge) 24px;
+      padding: 8px 8px 8px 10px;
+      border-radius: 18px;
+      background: var(--ink);
+      color: #c9c9c1;
+      font-size: 14px;
+      line-height: 1.3;
+      text-decoration: none;
+      box-shadow: 0 12px 30px -10px rgba(20, 20, 19, 0.55);
+    }
+  }
+}
+.stick img {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+}
+.stick b {
+  display: block;
+  color: var(--white);
+  font-size: 16px;
+  font-weight: 680;
+}
+.stick i {
+  padding: 13px 18px;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+}
+@media (min-width: 820px) {
+  .get {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .get > div {
+    flex: 1 1 auto;
+    max-width: 380px;
+  }
+  .qr {
+    display: block;
+    flex: none;
+    width: 132px;
+    margin-top: 28px;
+  }
+  .qr svg {
+    display: block;
+    width: 132px;
+    height: 132px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .qr figcaption {
+    margin-top: 8px;
+  }
+}
+
 /* Phone: a live lesson, drawn in HTML so the words stay in the page's language */
 .phone {
   justify-self: center;

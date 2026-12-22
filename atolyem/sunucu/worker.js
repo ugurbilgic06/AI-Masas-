@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.7";
+const SURUM = "0.13.8";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -1069,7 +1069,7 @@ const ana = {
       if (yol === "/api/saglik") return json({ ok: true, surum: SURUM });
       if ((yol === "/" || yol === "/index.html") && !yerelMi(url)) return await baglanti(req, env, ctx, "site", false);
       if (yol === "/indir" || yol.startsWith("/i/")) return await baglanti(req, env, ctx, yol === "/indir" ? "site" : yol.slice(3));
-      if (yol.startsWith("/p/")) return await projeSayfasi(env, yol.slice(3).replace(/\/$/, ""));
+      if (yol.startsWith("/p/")) return await projeSayfasi(req, env, yol.slice(3).replace(/\/$/, ""));
       if (yol === "/robots.txt") return robots();
       if (yol === "/sitemap.xml") return await siteHaritasi(env);
       if (yol.startsWith("/yonetim")) return await yonetim(req, env, url, ctx);
@@ -1142,6 +1142,14 @@ const magazaIos = (ayar, kod) =>
 const magazaAndroid = (ayar, kod) =>
   !+ayar.magaza_android ? null : `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${kod}&utm_medium=baglanti&utm_campaign=${kod}`)}`;
 
+const platformu = (ua) => (/iphone|ipad|ipod/i.test(ua) ? "ios" : /android/i.test(ua) ? "android" : "masaustu");
+
+// Telefonda altta duran indirme şeridi: yalnız o telefonun mağazası açıksa. Bulunduğu bölümle birlikte belirir ve biter.
+const indirSeridi = (adres, baslik) =>
+  !adres ? "" : `<a class="serit" href="${kacis(adres)}"><img src="/simge-192.png" alt="" width="44" height="44"><span><b>${kacis(baslik)}</b>İlk 10 dakika ücretsiz</span><i>İndir</i></a>`;
+// Bilgisayarda karekod: /i/qr telefonu kendi mağazasına gönderir.
+const KAREKOD = `<figure class="kare"><img src="/site/qr.svg" alt="Karekod: atolyem.vardan.systems/i/qr" width="132" height="132"><figcaption class="etiket">Telefonunun kamerasıyla okut</figcaption></figure>`;
+
 // Sitede mağaza durumu: yalnız açık olan mağaza "...'da" yazar, kapalı olan "yakında".
 const magazaYazisi = (ios, android) =>
   ios && android ? "App Store'da ve Google Play'de" : ios ? "App Store'da, yakında Google Play'de" : android ? "Google Play'de, yakında App Store'da" : "Yakında App Store ve Google Play'de";
@@ -1152,7 +1160,7 @@ async function baglanti(req, env, ctx, ham, say = true) {
   kod = kod.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 32) || "genel";
   const ua = req.headers.get("user-agent") || "";
   const bot = BOT_UA.test(ua);
-  const platform = /iphone|ipad|ipod/i.test(ua) ? "ios" : /android/i.test(ua) ? "android" : "masaustu";
+  const platform = platformu(ua);
   if (say && !bot)
     ctx.waitUntil(
       env.DB.prepare("INSERT INTO tiklama (gun, kod, platform, adet) VALUES (?, ?, ?, 1) ON CONFLICT(gun, kod, platform) DO UPDATE SET adet = adet + 1")
@@ -1199,7 +1207,7 @@ function projeResmi(p, boyut) {
     : `<span class="yer" style="background:${siteRenk(p.renk).vurgu}"></span>`;
 }
 
-function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum = 200, renk = null }) {
+function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum = 200, renk = null, ios = false }) {
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${kacis(baslik)}</title>
 <meta name="description" content="${kacis(aciklama)}">
@@ -1207,7 +1215,7 @@ function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum =
 <meta property="og:type" content="website"><meta property="og:site_name" content="Atölyem"><meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="${kacis(baslik)}"><meta property="og:description" content="${kacis(aciklama)}">
 <meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${kacis(gorsel || ALAN + "/simge-512.png")}"><meta name="twitter:card" content="${gorsel ? "summary_large_image" : "summary"}">
-<meta name="theme-color" content="#f6f6f3"><link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">
+<meta name="theme-color" content="#f6f6f3"><link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">${ios ? `<meta name="apple-itunes-app" content="app-id=${IOS_ID}">` : ""}
 <link rel="preload" href="/fontlar/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
 </head><body>
@@ -1245,9 +1253,10 @@ function tanitimSayfasi({ kod, ios, android, platform, liste = [] }) {
 <div><span class="etiket renk">Yapay zekâ hoca · Türkçe · Sesli</span>
 <h1>Kameranı aç, usta yanında.</h1>
 <p class="giris">${kacis(SITE_ACIKLAMA)}</p>
-${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}</div>
+<div class="al"><div>${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}</div>${masaustu && (ios || android) ? KAREKOD : ""}</div></div>
 <figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Atölyem'de canlı ders: hoca örgüye bakıp konuşuyor" width="600" height="1298"></div><figcaption class="etiket">Görüntü temsilîdir</figcaption></figure>
 </div></section>
+<div class="devam">
 <section class="bolum"><div class="kap"><div><span class="etiket">Nasıl çalışır</span><h2>Üç adımda derse başla</h2></div>
 <ol class="sira">
 <li><span class="no">01</span><h3>Telefonu yasla</h3><p>Telefonu bir bardağa daya; ellerin ve işin kamerada görünsün.</p></li>
@@ -1255,12 +1264,14 @@ ${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}</div>
 <li><span class="no">03</span><h3>Adım adım ör</h3><p>İlmek kaçınca söyler, turu sayar, sıradaki adıma geçirir. Kaldığın yerden devam edersin.</p></li>
 </ol></div></section>
 ${projelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Projeler</span><h2>Bitirilebilir işler</h2></div><ul class="projeler">${projelerHtml}</ul></div></section>` : ""}
+${indirSeridi(platform === "ios" ? ios : platform === "android" ? android : null, "Atölyem")}
+</div>
 </main>`;
   // /i/<kod> adreslerinin hepsi aynı sayfadır: arama motoruna tek adres gösterilir.
-  return sitedenSayfa({ baslik: "Atölyem · Canlı örgü ve tığ hocası", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde });
+  return sitedenSayfa({ baslik: "Atölyem · Canlı örgü ve tığ hocası", aciklama: SITE_ACIKLAMA, adres: ALAN + "/", govde, ios: !!ios });
 }
 
-async function projeSayfasi(env, id) {
+async function projeSayfasi(req, env, id) {
   const liste = listeProjeleri(kataloga(await projeler(env).catch(() => []), await acikKatalog(env)));
   const p = liste.find((x) => x.id === id);
   if (!p)
@@ -1273,10 +1284,13 @@ async function projeSayfasi(env, id) {
     });
   const ayar = await merkez(env).ayarlar();
   const ios = +ayar.magaza_ios, android = +ayar.magaza_android;
+  // Mağazası açık olmayan telefonda indirme düğmesi çıkmaz; bilgisayarda düğmenin yanında karekod durur.
+  const platform = platformu(req.headers.get("user-agent") || "");
+  const indirilir = platform === "ios" ? ios : platform === "android" ? android : ios || android;
   const renk = siteRenk(p.renk);
   const iki = (i) => String(i + 1).padStart(2, "0");
   const cagri = `<div class="cagri"><h3>Bu projeyi canlı hocayla yap</h3><p>Kameranı aç; hocan ilmeklerini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
-    ios || android ? `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>` : ""
+    !indirilir ? "" : platform === "masaustu" ? KAREKOD : `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>`
   }<p class="yakinda">${magazaYazisi(ios, android)}</p></div>`;
   const foto = fotoluMu(p) ? `${ALAN}/projeler/${p.id}.jpg` : null;
   const ld = {
@@ -1300,6 +1314,7 @@ ${(p.malzemeler || []).length ? `<section><h2>Malzemeler</h2><ul class="malzeme"
 <section><h2>Adımlar</h2><ol class="adimlar">${p.adimlar
     .map((a, i) => `<li><span class="no">${iki(i)}</span><h3>${kacis(a.baslik)}</h3><p>${kacis(a.anlatim)}</p>${a.hedef ? `<span class="etiket">Hedef: ${kacis(a.hedef)}</span>` : ""}</li>`)
     .join("")}</ol></section>
+${indirSeridi(indirilir && platform !== "masaustu" ? `/i/p-${p.id}` : null, "Bu projeyi hocayla yap")}
 </div>
 <aside class="yan">${fotoluMu(p) ? `<figure><img src="/projeler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
 </div>
@@ -1311,6 +1326,7 @@ ${(p.malzemeler || []).length ? `<section><h2>Malzemeler</h2><ul class="malzeme"
     gorsel: foto,
     renk,
     govde,
+    ios: !!ios,
     ek: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
   });
 }
