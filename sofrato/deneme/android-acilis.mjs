@@ -446,11 +446,11 @@ try {
   };
   const basYazi = (re, ad) => bas(DUGME(re), ad);
   // Yeni çizilen ekrana gelen dokunuş kaybolabiliyor (Android 13, 17): sonraki ekran gelmezse bir kez daha dokunulur.
-  const gecYer = async (ifade, ad, sonra) => {
-    if (!(await bas(ifade, ad)) || (await bekle(sonra, 6)) || !(await s.deger(`!!(${ifade})`))) return;
+  const gecYer = async (ifade, ad, sonra, kay = 0) => {
+    if (!(await bas(ifade, ad, kay)) || (await bekle(sonra, 6)) || !(await s.deger(`!!(${ifade})`))) return;
     const odak = dene(() => kabuk("dumpsys", "window")).match(/mCurrentFocus=[^\n]*/)?.[0] ?? "";
     not(`"${ad}" dokunuşu işlenmedi, ikinci kez dokunuldu (sayfanın gördüğü: ${await s.deger(`Math.round(performance.now()) + " ms: " + (window.__dok.slice(-6).join(" | ") || "yok")`)}; ${odak.trim()})`);
-    await bas(ifade, ad);
+    await bas(ifade, ad, kay);
     await bekle(sonra, 8);
   };
   const gec = (re, ad, sonra) => gecYer(DUGME(re), ad, sonra);
@@ -560,16 +560,23 @@ try {
   sonuc("B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı", !!dis && !!surec(), dis);
   sonuc("B: tarayıcıdan uygulamaya dönüldü", await uygulamayaDon());
   await uyu(1200);
-  await bas(`document.querySelectorAll(".riza input[type=checkbox]")[0]`, "1. onay kutusu", 11);
-  await bas(`document.querySelectorAll(".riza input[type=checkbox]")[1]`, "2. onay kutusu", 11);
+  for (const i of [0, 1]) {
+    const kutu = `document.querySelectorAll(".riza input[type=checkbox]")[${i}]`;
+    await gecYer(kutu, `${i + 1}. onay kutusu`, `${kutu}.checked ? 1 : 0`, 11);
+  }
   sonuc("B: iki kutu işaretlendi", !!(await bekle(`[...document.querySelectorAll(".riza input")].every((k) => k.checked)`, 5)));
   const MUTFAK = `document.querySelector(".mutfak .kart") ? 1 : 0`;
   await gec("/^I agree$/", "I agree", DUGME("/^Continue$/") + " ? 1 : 0");
   await gec("/^Continue$/", "Continue", DUGME("/^Go to the kitchen$/") + " ? 1 : 0");
   await gec("/^Go to the kitchen$/", "Go to the kitchen", MUTFAK);
-  sonuc("B: ana ekran açıldı", !!(await bekle(MUTFAK)));
+  const anaEkran = !!(await bekle(MUTFAK));
+  sonuc("B: ana ekran açıldı", anaEkran);
   await uyu(1500);
   kare("mutfak");
+  if (!anaEkran) {
+    not("ana ekrana varılamadı, sonraki denetimler yapılmadı");
+    bitir();
+  }
   // Büyük bir video oynarken Android ekranı kapatmaz; süs döngüleri yarım dakika dokunulmayınca durur.
   const oynayan = () => s.deger(`[...document.querySelectorAll("video")].filter((v) => !v.paused).map((v) => v.className + " " + Math.round(v.clientWidth) + "x" + Math.round(v.clientHeight)).join(", ") || "yok"`);
   const [onceOynayan, ana] = [await oynayan(), await s.ekran(false, 45)];
