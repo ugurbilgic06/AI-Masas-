@@ -96,7 +96,13 @@ const t = await tarayiciAc(true);
 
 // 2) Bağlantı kopması
 if (calis("kopma")) {
-  const { ctx, page } = await sayfa(t, true);
+  const { ctx, page } = await sayfa(t, true, () => {
+    // __ileri(ms) saati ilerletir: 40 saniyelik deneme süresinin dolması beklenmez.
+    let kayma = 0;
+    const simdi = Date.now.bind(Date);
+    Date.now = () => simdi() + kayma;
+    window.__ileri = (ms) => void (kayma += ms);
+  });
   const kanallar = [];
   let reddet = false;
   await page.routeWebSocket(/\/api\/canli/, (ws) => {
@@ -106,8 +112,14 @@ if (calis("kopma")) {
       return;
     }
     const server = ws.connectToServer();
-    kanallar.push({ ws, server });
+    kanallar.push({ ws, server, donus: new URL(ws.url()).searchParams.get("donus") });
   });
+  const redler = () => kanallar.filter((k) => k.red).length;
+  const kopar = async () => {
+    const k = kanallar.at(-1);
+    await k.ws.close();
+    k.server?.close();
+  };
   try {
     await gir(page);
     await derseGir(page);
@@ -115,9 +127,7 @@ if (calis("kopma")) {
     await page.locator(".altyazi").waitFor({ timeout: 30000 });
     // 2a: tek kopma
     const once = kanallar.length;
-    const son = kanallar.at(-1);
-    await son.ws.close();
-    son.server?.close();
+    await kopar();
     const t0 = Date.now();
     let goruldu = false;
     try {
@@ -136,17 +146,29 @@ if (calis("kopma")) {
     } catch {
       not("yeniden bağlanınca hoca konuşmaya devam ediyor", false);
     }
-    // 2b: kalıcı kopma
+    // 2b: internet 9 saniye yok (asansör)
+    await page.waitForFunction(() => !document.body.innerText.includes("Hoca konuşuyor"), null, { timeout: 15000 });
     reddet = true;
-    const son2 = kanallar.at(-1);
-    const t1 = Date.now();
-    await son2.ws.close();
-    son2.server?.close();
-    await page.getByText("Bağlantı koptu.").waitFor({ timeout: 25000 });
-    const redler = kanallar.filter((k) => k.red).length;
-    not("kalıcı kopma → 3 denemeden sonra bitiş ekranı", redler === 3, `${redler} deneme, ${Date.now() - t1} ms`);
+    await kopar();
+    await page.getByText("Bağlantı koptu, yeniden kuruyorum").waitFor({ timeout: 12000 });
+    await ekran(page, "3-internetsiz");
+    await bekle(1500);
+    reddet = false;
+    await page.getByText("Hoca konuşuyor").waitFor({ timeout: 12000 });
+    // Deneme mikrofonu bipler: söylenmiş söz sayılır, hoca ona yanıt verir. Sessiz bekleyen kullanıcı: donus.mjs.
+    not("internet 9 saniye gidince ders sürüyor, hoca yanıt veriyor", redler() === 3 && kanallar.at(-1).donus === "ses", `${redler()} başarısız deneme`);
+    // 2c: internet hiç gelmiyor
+    await page.waitForFunction(() => !document.body.innerText.includes("Hoca konuşuyor"), null, { timeout: 15000 });
+    reddet = true;
+    const once2 = redler();
+    await kopar();
+    await bekle(8500);
+    const surduruyor = await page.getByText("Bağlantı tazeleniyor").isVisible();
+    await page.evaluate(() => window.__ileri(40_000));
+    await page.getByText("Bağlantı koptu.", { exact: true }).waitFor({ timeout: 6000 });
+    not("internet hiç gelmezse ders 40 saniye sonra bitiyor", surduruyor && redler() - once2 >= 4, `${redler() - once2} deneme`);
     await ekran(page, "3-kopma-bitis");
-    // 2c: "Tekrar bağlan"
+    // 2d: "Tekrar bağlan"
     reddet = false;
     const once3 = kanallar.length;
     await page.getByRole("button", { name: "Tekrar bağlan" }).click();

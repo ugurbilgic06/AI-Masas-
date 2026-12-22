@@ -64,6 +64,7 @@ export const EN: Record<string, Karsilik> = {
   "Bir süredir sessizsin. Yarım dakika içinde hocayı beklemeye alacağım; konuşunca geri gelir.": "You've been quiet for a while. I'll pause the teacher in half a minute; it comes back when you speak.",
   "Ders bitti.": "Lesson over.",
   "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.": "Couldn't connect. Check your internet and try again.",
+  "Bağlantı koptu, yeniden kuruyorum. Ders kaldığı yerden sürecek.": "The connection dropped. Reconnecting now; your lesson will pick up where it left off.",
   "Kamera değiştirilemedi.": "Couldn't switch the camera.",
   "Uygulamadan çıktığın için dersi duraklattım. Hoca kaldığın yeri hatırlıyor, hazır olunca devam et.": "You left the app, so I paused the lesson. Your teacher remembers where you left off; carry on whenever you're ready.",
   // ana ekran (Masa)

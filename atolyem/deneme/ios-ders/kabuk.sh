@@ -1,8 +1,11 @@
 #!/bin/bash
 # Atölyem'in kendi iOS kabuğunda canlı ders denemesi (macOS, benzetici): ders.js, uygulamanın sayfasına eklenir.
 # Kullanım: kabuk.sh <çıktı klasörü> "<iOS sürümleri>"   ör. "18.6 26.1" ya da "27" (o ana sürümün en yenisi)
-# Sürümün yanına aygıt yazılabilir: "26.5:ipad" (mağaza incelemesi iPhone uygulamasını iPad'de açabilir), "27:duo"
-# (katlanan iPhone, kapalı hâliyle: iOS 27.1 SDK'sıyla derlenen uygulama kamera şeridinin altına da çizilir).
+# Sürümün yanına aygıt yazılabilir: "27:ipad" (mağaza incelemesi iPhone uygulamasını iPad'de açabilir; pencere düğmeleri
+# sayfanın üstüne çizilir, resme gözle bakılmalı), "27:duo" (katlanan iPhone, kapalı hâliyle: iOS 27.1 SDK'sıyla derlenen
+# uygulama kamera şeridinin altına da çizilir).
+# Yalnız derlemek: kabuk.sh <çıktı klasörü> derle → App.tar.gz. HAZIR=<App.tar.gz>: derlenmiş uygulama denenir (mağaza
+# paketi Xcode 27 ile derlenir, eski iOS'ta da o SDK'yla derlenen uygulamaya bakılmalı).
 # KAT: yavaş makinede süre katsayısı. Gerçek sunucuyla sürüm başına yaklaşık 2 dakikalık ders açılır (10 sent kadar).
 set -u
 BURASI=$(cd "$(dirname "$0")" && pwd)
@@ -12,12 +15,18 @@ KAT=${KAT:-1}
 PAKET=com.vardan.atolyem
 T=$(mktemp -d)
 
-cd "$KOK/atolyem/store-kit" || exit 1
-npm ci --no-audit --no-fund --loglevel=error && npm run web | tail -1 && npx cap sync ios | tail -2 || exit 1
-xcodebuild -version | head -1
-xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
-  -destination 'generic/platform=iOS Simulator' -derivedDataPath "$T/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$T/derleme.txt" 2>&1 || { tail -40 "$T/derleme.txt"; exit 1; }
-UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"
+if [ -n "${HAZIR:-}" ]; then
+  tar -xzf "$HAZIR" -C "$T" || exit 1
+  UYG="$T/App.app"
+else
+  cd "$KOK/atolyem/store-kit" || exit 1
+  npm ci --no-audit --no-fund --loglevel=error && npm run web | tail -1 && npx cap sync ios | tail -2 || exit 1
+  xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$T/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$T/derleme.txt" 2>&1 || { tail -40 "$T/derleme.txt"; exit 1; }
+  UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"
+fi
+echo "uygulama $(plutil -extract CFBundleShortVersionString raw "$UYG/Info.plist"), derleme $(plutil -extract DTSDKName raw "$UYG/Info.plist")"
+[ "$2" = derle ] && { tar -czf "$CIKTI/App.tar.gz" -C "${UYG%/*}" App.app; exit; }
 # Sayfa betiği uygulamanın kendi betiğinden önce çalışır (modül betikleri sayfa çözülünce başlar).
 python3 - "$UYG/public/index.html" "$BURASI/ders.js" "$KAT" <<'P'
 import sys
@@ -47,6 +56,7 @@ for x in reversed(r):
   K="$CIKTI/$S-konsol.txt"
   xcrun simctl install "$U" "$UYG"
   xcrun simctl privacy "$U" grant microphone $PAKET
+  xcrun simctl io "$U" screenshot ${EKRAN[@]+"${EKRAN[@]}"} "$T/ilk.png" > /dev/null 2>&1 # ilk çekim yavaş makinede bir dakikayı bulur
   xcrun simctl launch --console-pty "$U" $PAKET > "$K" 2>&1 &
   SUREC=$!; SON=$((SECONDS + 420 * KAT)); ALINAN=0; GITTI=
   # Betik "KOPRU kare <ad>" yazınca ekran çekilir, "KOPRU arka plan" yazınca 8 saniyeliğine Ayarlar açılır.

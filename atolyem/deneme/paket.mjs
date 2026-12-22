@@ -30,15 +30,18 @@ const satinAlma = (id, gunOnce = 0) => ({ id: `${id}-${CALISMA}`, purchase_date:
 function ders(cihaz, sureMs) {
   return new Promise((coz) => {
     const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?cihaz=${cihaz}&proje=serbest&adim=0&platform=deneme`);
-    let kod = null, hazir = null;
+    let kod = null, hazir = null, nabiz;
     ws.onmessage = (m) => {
       let x = {};
       try { x = JSON.parse(m.data); } catch {}
-      if (x.type === "atolyem.hazir") hazir = x.kalan_sn;
+      if (x.type === "atolyem.hazir") {
+        hazir = x.kalan_sn;
+        nabiz = setInterval(() => ws.send('{"type":"ping"}'), 2000); // susan telefonun süresi işlemez (0.13.9)
+      }
       if (x.type === "atolyem.durdu") kod = x.kod;
     };
     const t = setTimeout(() => ws.close(1000, "bitti"), sureMs);
-    ws.onclose = () => { clearTimeout(t); setTimeout(() => coz({ kod, hazir }), 1500); };
+    ws.onclose = () => { clearTimeout(t); clearInterval(nabiz); setTimeout(() => coz({ kod, hazir }), 1500); };
   });
 }
 

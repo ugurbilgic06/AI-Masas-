@@ -8,7 +8,7 @@
   const yaz = (s) => console.log("KOPRU " + s);
   const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
   const sonuc = (ad, ok, ayrinti) => (yaz(`${ok ? "GEÇTİ" : "KALDI"}  ${ad}${ayrinti ? "  " + ayrinti : ""}`), !!ok);
-  const kare = async (ad) => (yaz("kare " + ad), uyu(2500));
+  const kare = async (ad) => (yaz("kare " + ad), uyu(2500 * Math.min(2, kat)));
   const kat = window.__kat || 1;
   const bekle = async (f, sn = 20) => {
     const son = Date.now() + sn * kat * 1000;
@@ -168,6 +168,10 @@
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, getUserMedia ${!!md?.getUserMedia}`);
       sonuc("Keşfet açıldı", await bekle(() => bul(".ekran.kesfet .kart"), 40));
       yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
+      // iPadOS 27 (penceresinin üst payı 32 pt) sağ alta iki yuvarlak düğme çizer, alttan 68 pt'ye kadar çıkarlar.
+      const altBosluk = Math.round(innerHeight - bul(".sekmeler button").getBoundingClientRect().bottom);
+      yaz(`sekmelerin altında ${altBosluk} pt`);
+      if (pay("top") === 32) sonuc("iPad: sekmeler sistemin pencere düğmelerinin üstünde", altBosluk >= 68);
       kenarlar("Keşfet");
       await kare("kesfet");
       await bas(() => dugme(/^Hesap ve ayarlar$/), "Hesap ve ayarlar");
@@ -211,7 +215,7 @@
       const [istekOnce, baglamOnce] = [istekler.length, baglam];
       gorunum.length = 0;
       yaz("arka plan");
-      sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", 60), gorunum.join(", "));
+      sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", 120), gorunum.join(", "));
       await akiyor("arka plandan dönünce", 45);
       yaz(`dönüşte: ${say("atolyem.hazir") - hazirOnce} yeniden bağlanma, yenilenen izin ${istekler.slice(istekOnce).join(" | ") || "yok"}, yeni ses hattı ${baglam - baglamOnce}`);
       await kare("donus");

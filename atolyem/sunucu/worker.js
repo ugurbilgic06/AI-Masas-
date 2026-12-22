@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.8";
+const SURUM = "0.13.9";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -20,6 +20,7 @@ const VARSAYILAN = {
   odemeli_tavan_sn: 180000, // abone ve ek dakika alanlar için güvenlik tavanı: günün toplam canlı süresi (3000 dk)
   ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı
   oturum_max_sn: 600, // tek oturum en çok; uygulama sessizce yeniden bağlanır
+  sus_sn: 60, // telefondan bu kadar saniye hiçbir şey gelmezse ders kapanır (0 kapalı); uygulama önde olduğu sürece en geç kare_max_ms'de bir kare gönderir
   tazele_sn: 0, // arka planda tazeleme: hocanın model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa bir özetle yenilenir (0 kapalı, en az 60). Gemini Live her yanıtta bütün geçmişi (ses, kareler) yeniden saydığı için uzun bağlantıda dakika maliyeti büyür.
   ses: "", // boşsa modelin varsayılan sesi
   abone_katki_tl: 541, // gelir monitörü: bir abonenin ömür boyu net katkısı (TL); başa baş ölçütü
@@ -520,6 +521,30 @@ const hafizaDonusMu = (h) => !!h && h.dondu != null && h.dondu < HAFIZA_DONUS_SN
 const TR_SELAM = "Kullanıcıyı tek kısa cümleyle selamla. Telefonu, ellerini ve işini görecek şekilde yerleştirmesini iste. Sonra şu anki adımı kısaca anlat.";
 const TR_TEKRAR = "Kullanıcı bu projeye geri döndü. Tek kısa cümleyle tekrar hoş geldin de; hafızadaki notlara bakarak geçen dersten kaldığınız yeri bir cümleyle hatırlat (adım, varsa sayaç ya da üzerinde durduğunuz şey). Telefonu, ellerini ve işini görecek şekilde yerleştirmesini iste, sonra şu anki adımla devam et.";
 const TR_DONUS = "Kullanıcı kısa bir aradan sonra aynı derse döndü. Selamlama ve tanıtım yapma. Tek kısa cümleyle kaldığınız yeri söyle (ör. adım ya da sayaç) ve şu anki adımla devam et.";
+// Aradan dönüş (0.13.9). Hoca beklemeye alınınca bağlantı kapanır; kullanıcı konuşunca ya da Devam et'e dokununca yenisi
+// açılır. O sırada söylediği duyulmadığı için hoca susarsa iki taraf da bekler: dönüşte ilk sözü hoca söyler.
+const TR_MOLA = "Kullanıcı kısa bir aradan sonra derse döndü. Selamlama ve tanıtım yapma. Tek kısa cümleyle kaldığınız yeri söyle (ör. adım ya da sayaç), sonra bir şey soracaksa dinlediğini söyle ve bekle. Dönerken bir şey söylediyse onu duymadın; duymuş gibi yapma.";
+const TR_YARIM = "Bağlantı kısa süre koptu ve sözün yarıda kaldı. Selamlama yapma, bağlantıdan söz etme. Son söylediğini kısaca yeniden söyle ve şu anki adımla devam et.";
+const donusMetni = (donus, en) => (donus === "yarim" ? (en ? EN_DERS.yarim : TR_YARIM) : en ? EN_DERS.mola : TR_MOLA);
+/**
+ * Yeniden bağlanan derste (devam=1) ilk söz kimin? "mola": aradan döndü, "yarim": hocanın sözü sürerken koptu; ikisinde
+ * de hoca konuşur. Ötekilerde kullanıcı konuşunca yanıtlar: "ses" (konuşarak döndü, söylediği geliyor) ve "yok".
+ * Uygulama 2.0.3'ten beri kendisi bildirir; eski sürümlerde cihazın önceki oturumuna bakılır. "yeni": hoca ilk sözünü
+ * bitiremedi (ilk bağlantı tutmadı), ders baştan başlar.
+ */
+async function donusBul(env, o) {
+  if (o.donus) return o.donus;
+  const x = await env.DB.prepare("SELECT kapanis, tur, olay FROM oturum WHERE cihaz = ? AND id <> ? ORDER BY basla DESC LIMIT 1").bind(o.cihaz, o.id).first().catch(() => ({}));
+  if (!x) return "yeni";
+  if (x.kapanis === "istemci_bitirdi") return "mola";
+  if (x.tur === 0) return "yeni";
+  try {
+    return JSON.parse(x.olay || "{}").yarim ? "yarim" : "yok";
+  } catch {
+    return "yok";
+  }
+}
+
 /** Yeni dersin ilk yanıtı: hafıza varsa hoca kaldığınız yeri hatırlatarak başlar. */
 function selamMetni(h, en) {
   if (!h) return en ? EN_DERS.selam : TR_SELAM;
@@ -861,6 +886,9 @@ const EN_DERS = {
   // 2.0 hoca hafızası: telefonda not varken yeni ders ve 30 dakika içindeki dönüş
   tekrar: "The user is back to this project. Welcome them back in one short sentence and say that you are My Workshop's AI teacher. Using the memory notes, remind them in one sentence where they left off last time (the step, and the counter or what you were working on, if there is one). Ask them to set up the phone so you can see their hands and their work, then carry on with the current step.",
   donus: "The user is back to the same lesson after a short break. Don't greet them again. In one short sentence, say that you're still their My Workshop AI teacher and where you left off (for example the step or the counter), then carry on with the current step.",
+  // 0.13.9 aradan dönüş (TR_MOLA, TR_YARIM)
+  mola: "The user is back in the lesson after a short pause. Don't greet them or introduce yourself again. In one short sentence, say where you left off (for example the step or the counter), then tell them you're listening if they have a question, and wait. You didn't hear anything they said on their way back, so don't act as if you did.",
+  yarim: "The connection dropped for a moment and cut you off. Don't greet the user or mention the connection. Briefly say again what you were just telling them, then carry on with the current step.",
   yakin: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count the stitches if needed, and say so if you're not sure.`,
   kontrol: (proje, adim) => `Look at my work and give me a short assessment for the current step. ${adimMetniEn(proje, adim)}`,
   yakinGenel: (proje, adim) => `This is a clear close-up photo of my work. ${adimMetniEn(proje, adim)} Give me a short assessment based on it: is it right, is there a mistake? Count or check sizes if needed, and say so if you're not sure.`,
@@ -879,6 +907,7 @@ const EN_METIN = {
   "Atölyem yalnız telefon uygulamasında çalışır.": "My Workshop only works in the phone app.",
   "Geçersiz cihaz.": "Invalid device.",
   "Beklenmeyen bir sorun oldu. Tekrar dene.": "Something unexpected went wrong. Please try again.",
+  "Telefonundan bir süredir ses ve görüntü gelmiyor. Süren boşa işlemesin diye dersi durdurdum.": "No sound or picture has reached me from your phone for a while, so I stopped the lesson to save your minutes.",
   "Bu atölye şu an kapalı.": "This workshop isn't open right now.",
   "Ders bilgisi alınamadı. Biraz sonra tekrar dene.": "Couldn't load the lesson. Please try again in a moment.",
   "Bu desen artık sunucuda yok. Desenini yeniden okutman gerekiyor.": "This pattern is no longer on our server. Please scan your pattern again.",
@@ -887,7 +916,6 @@ const EN_METIN = {
   "Ücretsiz canlı ders süren doldu.": "Your free live lesson time is up.",
   "Bağlantı koptu, yeniden bağlanıyorum.": "The connection dropped. Reconnecting.",
   "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene.": "The live teacher isn't available yet. Please try again in a moment.",
-  "Bu cihazda açık bir canlı ders var.": "A live lesson is already open on this device.",
   "Canlı hoca bugün çok yoğun. Yarın tekrar dene.": "The live teacher is very busy today. Please try again tomorrow.",
   "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.": "Today's free time on this network is used up. Please try again tomorrow.",
   "Davet şu an kapalı.": "Invites are turned off right now.",
@@ -2248,7 +2276,7 @@ async function canliBaglan(req, env, url) {
 export class Merkez extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.aktif = new Map(); // cihaz -> {oturum, t}
+    this.aktif = new Map(); // cihaz -> süren oturumun kimliği
   }
   async ayarlar() {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
@@ -2442,10 +2470,12 @@ export class Merkez extends DurableObject {
     const a = await this.ayarlar();
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene." };
+    // Telefonun ağı değişince (kablosuzdan mobile) eski bağlantının koptuğu burada geç görülür, uygulama ise hemen yeniden
+    // bağlanır. Yeni bağlantı dersi devralır: eskisi kapanır ve süresi yazılır, aynı cihazda iki ders birden sürmez.
     const eski = this.aktif.get(cihaz);
-    if (eski && Date.now() - eski.t < (a.oturum_max_sn + 60) * 1000) {
-      // Aynı cihazın eski oturumu düzgün kapanmadıysa yenisine izin ver ama eskisini unut.
-      if (Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı ders var." };
+    if (eski && eski !== oturum) {
+      const o = this.env.OTURUM.get(this.env.OTURUM.idFromString(eski));
+      await Promise.race([o.devret().catch(() => {}), new Promise((c) => setTimeout(c, 3000))]);
     }
     const d = await this.cihazDurumu(cihaz);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı ders süren doldu." : "Bu ayki canlı ders süren doldu." };
@@ -2456,17 +2486,16 @@ export class Merkez extends DurableObject {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
       if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
     }
-    this.aktif.set(cihaz, { oturum, t: Date.now(), son: Date.now() });
+    this.aktif.set(cihaz, oturum);
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
     return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn, taban_kalan_sn: d.taban_kalan_sn, plan: d.plan };
   }
-  async canliSinyal(cihaz) {
-    const x = this.aktif.get(cihaz);
-    if (x) x.son = Date.now();
+  /** Süren ders 30 saniyede bir haber verir: Merkez bellekte kalır, yeniden başladıysa dersin kaydı geri gelir. */
+  async canliSinyal(cihaz, oturum) {
+    if (!this.aktif.has(cihaz)) this.aktif.set(cihaz, oturum);
   }
   async oturumBitti(cihaz, oturum) {
-    const x = this.aktif.get(cihaz);
-    if (x && x.oturum === oturum) this.aktif.delete(cihaz);
+    if (this.aktif.get(cihaz) === oturum) this.aktif.delete(cihaz);
   }
   async aktifSayisi() {
     return this.aktif.size;
@@ -2508,6 +2537,8 @@ export class Oturum extends DurableObject {
       deneme: (q.get("deneme") || "").slice(0, 60),
       adim: Math.max(0, parseInt(q.get("adim") || "0", 10) || 0),
       devam: q.get("devam") === "1",
+      // 2.0.3: yeniden bağlanınca ilk söz kimin (donusBul); eski sürümler göndermez.
+      donus: (q.get("donus") || "").slice(0, 10),
       // 2.0: telefonun hoca hafızası (yoksa null; 1.x göndermez).
       hafiza: hafizaAl(q),
       // 2.0.1: uygulama teknik gösterimini çizebiliyor (yetenek=goster); eski sürümler göndermez.
@@ -2525,6 +2556,11 @@ export class Oturum extends DurableObject {
     return new Response(null, { status: 101, webSocket: istemci });
   }
 
+  /** Aynı cihaz yeniden bağlandı (Merkez çağırır): bu ders kapanır, süresi yazılır. */
+  async devret() {
+    if (this.kapat) await this.kapat("devralindi");
+  }
+
   async baslat(sunucu, o) {
     const env = this.env;
     const m = merkez(env);
@@ -2538,7 +2574,7 @@ export class Oturum extends DurableObject {
     };
     // taban: oturum başında kalan plan/ücretsiz süre (sn); bitince kullanım ek paketlerden düşer.
     const s = (this.s = {
-      basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
+      basla: Date.now(), sonYazim: Date.now(), sonIleti: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
       seri: [], konusma: [], yanitMetni: "", sayac: null, sonYazi: "", sonKare: null, maliyetOnceki: 0, maliyetSu: 0, tazele: 0, bekleyen: null, ozetYap: null,
     });
     // Yanıt başı jeton dizisi (en çok 200): [sn, girdi, görsel, ses, metin, önbellek ses, önbellek metin, çıkış ses, çıkış metin, tazeleme no, birikimli maliyet $]
@@ -2551,6 +2587,7 @@ export class Oturum extends DurableObject {
     const bitir = async (kod, neden) => {
       if (s.bitti) return;
       s.bitti = true;
+      if (yanitVar && kod !== "istemci_bitirdi") s.olay.yarim = 1; // hocanın sözü yarıda kaldı (donusBul)
       zamanlayicilar.forEach((t) => clearTimeout(t) || clearInterval(t));
       try { yukari && yukari.close(1000, "bitti"); } catch {}
       try { s.bekleyen && s.bekleyen.ws.close(1000, "bitti"); } catch {}
@@ -2569,10 +2606,12 @@ export class Oturum extends DurableObject {
         console.log("davet", String(e));
       }
     };
+    this.kapat = bitir;
 
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
-      const simdi = Date.now();
+      // Telefon sustuysa sayaç son iletisinde durur: ağı giden telefonun süresi işlemez.
+      const simdi = o.olcum ? Date.now() : Math.max(s.sonYazim, Math.min(Date.now(), s.sonIleti + 10e3));
       const ek = Math.round((simdi - s.sonYazim) / 1000);
       s.sonYazim = simdi;
       const sure = Math.round((simdi - s.basla) / 1000);
@@ -2613,6 +2652,8 @@ export class Oturum extends DurableObject {
     }
     const ayar = izin.ayar;
     s.model = ayar.model;
+    const donus = o.devam ? await donusBul(env, o) : "";
+    if (donus === "yeni") o.devam = false;
     // Hoca hafızası (2.0): ayar 0 ise telefonun notu yok sayılır. Sayaç sunucu özetine de girer (tazeleme).
     if (+ayar.hafiza === 0) o.hafiza = null;
     if (o.hafiza) {
@@ -2698,7 +2739,11 @@ export class Oturum extends DurableObject {
       }
     };
     const r = await yukariAc();
-    if (s.bitti) return;
+    if (s.bitti) {
+      // Bağlanırken ders kapandı: açılan model bağlantısı boşta kalmasın.
+      try { r.webSocket.accept(); r.webSocket.close(1000, "bitti"); } catch {}
+      return;
+    }
     if (r.status !== 101 || !r.webSocket) {
       let govde = "";
       try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
@@ -2710,15 +2755,27 @@ export class Oturum extends DurableObject {
     yukari.accept();
     yukari.send(JSON.stringify(oturumAyari(proje, o.adim, o.devam, ayar, ilkOzet, hoca, o.dil, hocaEn, o.devam ? null : o.hafiza, gosterim)));
     let yukariBasla = Date.now();
+    const yukariGonder = (x) => {
+      try {
+        yukari.send(typeof x === "string" ? x : JSON.stringify(x));
+      } catch {}
+    };
+    const yanitIste = (metin) => {
+      istekZamani = Date.now();
+      yukariGonder({ type: "response.create", response: { instructions: metin } });
+    };
+    /** Aradan dönüşte ilk sözü hoca söyler. */
+    const ilkSoz = () => {
+      s.olay.donus = 1;
+      yanitIste(donusMetni(donus, en));
+    };
     let hazir = false;
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
-      gonder({ type: "atolyem.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
-      if (!o.devam) {
-        istekZamani = Date.now();
-        yukari.send(JSON.stringify({ type: "response.create", response: { instructions: selamMetni(o.hafiza, en) } }));
-      }
+      gonder({ type: "atolyem.hazir", nabiz: 1, kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
+      if (!o.devam) yanitIste(selamMetni(o.hafiza, en));
+      else if (donus === "mola" || donus === "yarim") ilkSoz();
     };
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
     zamanlayicilar.push(setTimeout(hazirOl, 1500));
@@ -2733,20 +2790,19 @@ export class Oturum extends DurableObject {
         else bitir("yenile", null);
       }, izinliSn * 1000)
     );
-    zamanlayicilar.push(setInterval(() => { yaz(false); m.canliSinyal(o.cihaz); }, 30000));
-
-    const yukariGonder = (x) => {
-      try {
-        yukari.send(typeof x === "string" ? x : JSON.stringify(x));
-      } catch {}
-    };
-    const yanitIste = (metin) => {
-      istekZamani = Date.now();
-      yukariGonder({ type: "response.create", response: { instructions: metin } });
-    };
+    // Arka plandaki uygulama 45 saniye sonra dersi kendisi bitirir: daha uzun susan telefonun ağı gitmiştir.
+    if (+ayar.sus_sn > 0 && !o.olcum)
+      zamanlayicilar.push(setInterval(() => {
+        if (Date.now() - s.sonIleti > ayar.sus_sn * 1000) bitir("istemci_sustu", "Telefonundan bir süredir ses ve görüntü gelmiyor. Süren boşa işlemesin diye dersi durdurdum.");
+      }, 5000));
+    zamanlayicilar.push(setInterval(() => {
+      yaz(false);
+      m.canliSinyal(o.cihaz, o.id);
+    }, 30000));
 
     // İstemciden gelenler: yalnız tanınan olaylar yukarı gider.
     sunucu.addEventListener("message", (e) => {
+      s.sonIleti = Date.now();
       if (typeof e.data !== "string" || e.data.length > 600000) return;
       let x;
       try { x = JSON.parse(e.data); } catch { return; }
@@ -2800,7 +2856,11 @@ export class Oturum extends DurableObject {
           );
           break;
         }
-        case "ping":
+        case "donus": // 2.0.3: konuşarak döndü ama söylediği hocaya ulaşmadı
+          ilkSoz();
+          break;
+        case "ping": // 2.0.3: bağlantı yaşıyor mu (hazır iletisindeki nabiz)
+          gonder({ type: "pong" });
           break;
         case "bitir":
           bitir("istemci_bitirdi");
@@ -3499,7 +3559,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_surum", "Abonelik ekranı en düşük uygulama sürümü (ör. 2.0.0; '-' temizle)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}${alan("katalog_acik", "Yeni projeler eski uygulamalara ve siteye (1 kapalı, 2 açık)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("sus_sn", "Susan telefonun dersi bu kadar saniyede kapanır (0 kapalı)")}${alan("tazele_sn", "Arka planda tazeleme (sn; 0 kapalı, en az 60)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_surum", "Abonelik ekranı en düşük uygulama sürümü (ör. 2.0.0; '-' temizle)")}${alan("hoca_dk", "Hoca: aylık dakika")}${alan("usta_dk", "Usta: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce yapacağı ders (sn)")}${alan("davet_gun", "Davet kodu ilk dersten sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Desen: günlük tavanla okuyan planlar (usta / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("atolye_durum", "Atölye durumu (dikis=deneme; '-' temizle)")}${alan("atolye_deneme", "Atölye deneme kodları (dikis=KOD; '-' temizle)")}${alan("katalog_acik", "Yeni projeler eski uygulamalara ve siteye (1 kapalı, 2 açık)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Proje/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Proje</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`

@@ -1,7 +1,7 @@
 // Ders motoru: canlı dersin bütün hâlleri tek yerde.
 //
 //   hazırlık ──Hocayı çağır──▶ bağlanıyor ──hazır──▶ canlı ──sessizlik──▶ bekliyor
-//                                  ▲  │kopukluk (3 deneme)        │  konuşunca / Devam et
+//                                  ▲  │kopukluk                   │  konuşunca / Devam et
 //                                  └──┴─────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
 //
@@ -17,6 +17,7 @@ import { titres, Uyanik } from "../cekirdek/platform";
 import { yasDenetle } from "../cekirdek/yas";
 import { SERBEST, type Proje } from "../icerik/tipler";
 import { teknikBul } from "../icerik/teknikler";
+import { BEKLERKEN, SesBirikimi } from "./birikim";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
 import { Ses } from "./ses";
@@ -54,6 +55,15 @@ const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
 const SES_BEKLE_MS = 20_000;
+const YANIT_BEKLE_MS = 4_000;
+/** Bağlantı yoklaması: sunucu bu kadar susunca sorulur, bu kadar yanıtsız kalırsa kopmuş sayılır. */
+const SUNUCU_SUS_MS = 4_000;
+const PONG_BEKLE_MS = 6_000;
+const BAGLAN_BEKLE_MS = 15_000;
+/** Kopan bağlantı en çok bu arayla yeniden denenir: süren derste 40 saniye boyunca (asansör, ağ değişimi), ilk bağlantıda
+ *  üç kez. */
+const TEKRAR_ARA_MS = 4_000;
+const TEKRAR_MS = 40_000;
 const ALTYAZI_UZUNLUK = 170;
 
 /** Uzun metnin sonunu cümle ya da kelime başından keser: "…aynı ilmeğe ikinci sık iğneyi yap." */
@@ -76,6 +86,7 @@ type Olay = {
   kare_max_ms?: number;
   kalan_sn?: number;
   kota?: boolean;
+  nabiz?: number;
   kod?: string;
   neden?: string;
   ad?: string;
@@ -119,6 +130,7 @@ export class Ders {
   private ws: WebSocket | null = null;
   private hazir = false;
   private deneme = 0;
+  private kopukT = 0;
   private kareMs = 2000;
   // Hareket algılama (sunucu ayarı): eşik 0 ise her kare gider (1.0 davranışı).
   private kareEsik = 0;
@@ -147,6 +159,19 @@ export class Ders {
   private gizliZ = 0;
   private sessizUyarildi = false;
   private devamSes = 0;
+  /** Yeniden bağlanınca ilk söz kimin (sunucu 0.13.9; hoca konuşunca "yok" olur): "mola" dokunarak dönüldü, "yarim" hocanın
+   *  sözü sürerken koptu, ikisinde de hoca konuşur; "ses" konuşarak dönüldü, birikim gider ve hoca ona yanıt verir. */
+  private donus: "yok" | "mola" | "ses" | "yarim" = "yok";
+  private readonly birikim = new SesBirikimi();
+  private hazirT = 0;
+  /** Sunucu yoklamaya yanıt veriyor mu (0.13.9), son iletisi, yanıt beklenen yoklama, bağlanmanın başı, son saniye(). */
+  private nabiz = false;
+  private iletiT = 0;
+  private pingT = 0;
+  private baglanT = 0;
+  private saniyeT = 0;
+  /** Hoca bu dersteki ilk sözünü bitirdi mi; ondan önce kopan bağlantı dersi baştan açar, hoca yine selamlar. */
+  private hocaKonustu = false;
   private bitirildi = false;
   private readonly uyanik = new Uyanik();
   // Hoca hafızası (2.0): önceki dersin ve bu dersin son sözleri, son not, ders sayısı. Bağlanırken sunucuya gider.
@@ -234,8 +259,9 @@ export class Ders {
     this.baglan(false);
   }
 
-  devamEt() {
+  devamEt(donus: "mola" | "ses" = "mola") {
     if (this.hal !== "bekliyor") return;
+    this.donus = donus;
     this.ses?.uyandir();
     this.sonKonusma = Date.now();
     this.deneme = 0;
@@ -244,6 +270,14 @@ export class Ders {
 
   private baglan(devam: boolean) {
     if (this.bitirildi) return;
+    if (devam && this.donus === "yok" && this.yanitVar && !this.susturuldu) {
+      this.donus = "yarim";
+      this.sozEkle(); // söyleyebildiği kadarı özete girer
+    } else if (devam && this.deneme > 3 && this.donus !== "yarim") {
+      // Uzun kopmada kullanıcı bekliyordur: konuştuysa sözü hocaya gider, konuşmadıysa ilk sözü hoca söyler.
+      this.donus = this.birikim.soz ? "ses" : "mola";
+    }
+    this.yanitVar = this.susturuldu = false;
     this.hal = "baglaniyor";
     this.hazir = false;
     this.kapatKanal(false);
@@ -260,12 +294,17 @@ export class Ders {
     // 2.0: örgü dışındaki atölyenin katalog projesi o atölyenin hocasıyla açılır (desenlerde sunucu kendisi bilir).
     if (this.proje.atolye && this.proje.atolye !== "orgu" && !this.proje.desen && !this.proje.id.startsWith("desen-")) q.set("atolye", this.proje.atolye);
     this.hafizaParametreleri(q);
+    if (devam) q.set("donus", this.donus);
     // 2.0.1: bu uygulama teknik gösterimlerini çizebilir; sunucu hocaya goster aracını yalnız buna verir.
     q.set("yetenek", "goster");
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
+    this.baglanT = Date.now();
     ws.onmessage = (e) => {
-      if (this.ws === ws) this.mesaj(e.data);
+      if (this.ws !== ws) return;
+      this.iletiT = Date.now();
+      this.pingT = 0;
+      this.mesaj(e.data);
     };
     ws.onclose = () => {
       if (this.ws !== ws || this.bitirildi) return;
@@ -341,6 +380,7 @@ export class Ders {
         break;
       case "atolyem.hazir":
         this.hazir = true;
+        this.nabiz = !!x.nabiz;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 2000;
         this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
@@ -349,18 +389,17 @@ export class Ders {
         if (typeof x.kalan_sn === "number") this.kalan = this.kalanBaz = x.kalan_sn;
         this.kalanT = Date.now();
         this.baslaT ||= Date.now();
-        if (!this.basladi) {
-          this.basladi = true;
-          this.dersNo++;
-          this.hafizaKaydet();
-        }
-        this.sonKonusma = Date.now();
+        this.basladi = true;
+        this.sonKonusma = this.hazirT = Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";
+        if (this.donus === "ses" || this.donus === "yok") for (const p of this.birikim.al()) this.gonder({ type: "ses", d: b64(p) });
+        this.birikim.bosalt();
         this.kareDongusu();
         break;
       case "response.created":
         this.yanitVar = true;
+        this.donus = "yok";
         this.yanitSozu = false;
         this.susturuldu = false;
         this.yeniYanit = true;
@@ -369,6 +408,10 @@ export class Ders {
       case "response.done":
         this.yanitVar = false;
         this.susturuldu = false;
+        if (!this.hocaKonustu) {
+          this.hocaKonustu = true;
+          this.dersNo++;
+        }
         this.sozEkle();
         if (!this.ses?.caliyor) this.konusmaBitti(300);
         this.altyaziSil(9000);
@@ -426,16 +469,18 @@ export class Ders {
       if (konusma) this.sesDuyuldu = true;
       return;
     }
+    if (!this.mikrofonAcik || document.hidden) return;
+    const net = rms > Math.max(0.03, this.taban * 4);
     if (this.hal === "bekliyor") {
       // Eller meşgulken sesle geri dönülür: 0,3 sn net konuşma yeter.
-      const net = rms > Math.max(0.03, this.taban * 4);
-      this.devamSes = net && this.mikrofonAcik ? this.devamSes + 100 : 0;
-      if (this.devamSes >= 300) this.devamEt();
+      this.birikim.ekle(pcm, net, BEKLERKEN);
+      this.devamSes = net ? this.devamSes + 100 : 0;
+      if (this.devamSes >= 300) this.devamEt("ses");
       return;
     }
-    if (!this.hazir || !this.mikrofonAcik || document.hidden) return;
     if (this.alt === "konusuyor" && !this.kulaklik) return; // yankı olmasın diye hoca konuşurken dinlemeyiz
-    this.gonder({ type: "ses", d: b64(pcm) });
+    if (this.hazir) this.gonder({ type: "ses", d: b64(pcm) });
+    else if (this.hocaKonustu) this.birikim.ekle(pcm, net);
   }
 
   private kareDongusu() {
@@ -603,11 +648,38 @@ export class Ders {
     if (!document.hidden && this.hal === "canli" && (this.ses?.bozukMs ?? 0) > SES_BEKLE_MS) this.beklemeyeAl("ses");
   }
 
+  /** iPhone, ağ değişince kopan bağlantıyı dakikalarca bildirmeyebiliyor: sunucu susunca yoklanır, yanıt gelmezse ya da
+   *  bağlanma uzarsa yeniden bağlanılır. */
+  private baglantiBak() {
+    const simdi = Date.now();
+    const uyudu = simdi - this.saniyeT > 3000; // uygulama arka plandaydı: geçen süre bekleme sayılmaz
+    this.saniyeT = simdi;
+    if (!this.ws) return;
+    let koptu = false;
+    if (!this.hazir) {
+      if (uyudu) this.baglanT = simdi;
+      koptu = simdi - this.baglanT > BAGLAN_BEKLE_MS;
+    } else if (this.nabiz && (uyudu || (!this.pingT && simdi - this.iletiT > SUNUCU_SUS_MS))) {
+      this.pingT = simdi;
+      this.gonder({ type: "ping" });
+    } else koptu = !!this.pingT && simdi - this.pingT > PONG_BEKLE_MS;
+    if (koptu) {
+      this.kapatKanal(false);
+      this.kopukluk();
+    }
+  }
+
   private saniye() {
     if (!document.hidden) void this.kamera.denetle();
+    this.baglantiBak();
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
+    // Konuşarak dönüldü ama hoca yanıt vermedi (duyulan söz değildi ya da anlaşılmadı): ilk sözü o söylesin.
+    if (this.donus === "ses" && (sessiz > YANIT_BEKLE_MS || Date.now() - this.hazirT > 3 * YANIT_BEKLE_MS)) {
+      this.donus = "mola";
+      this.gonder({ type: "donus" });
+    }
     const hocaSusuyor = this.alt !== "konusuyor";
     if (hocaSusuyor && sessiz > SESSIZ_UYARI_MS && !this.sessizUyarildi) {
       this.sessizUyarildi = true;
@@ -629,12 +701,14 @@ export class Ders {
     this.uyari = null;
     this.sessizUyarildi = false;
     this.devamSes = 0;
+    this.birikim.bosalt();
   }
 
   private durdu(x: Olay) {
     const kod = x.kod || "";
     if (kod === "yenile") {
       this.ws = null; // eski kanalın kapanışı ikinci bir yeniden bağlanma başlatmasın
+      this.hazir = false;
       window.setTimeout(() => !this.bitirildi && this.baglan(true), 300);
       return;
     }
@@ -651,13 +725,15 @@ export class Ders {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
-    if (this.deneme >= 3) {
+    if (!this.deneme) this.kopukT = Date.now();
+    if (this.hocaKonustu ? Date.now() - this.kopukT > TEKRAR_MS : this.deneme >= 3) {
       this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
       return;
     }
     this.deneme++;
     this.hal = "baglaniyor";
-    window.setTimeout(() => !this.bitirildi && this.baglan(true), 1200 * this.deneme);
+    if (this.deneme === 4) this.uyar(t("Bağlantı koptu, yeniden kuruyorum. Ders kaldığı yerden sürecek."));
+    window.setTimeout(() => !this.bitirildi && this.baglan(this.hocaKonustu), Math.min(1200 * this.deneme, TEKRAR_ARA_MS));
   }
 
   mikrofonDegistir() {

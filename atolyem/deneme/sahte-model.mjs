@@ -21,7 +21,10 @@ function tonPcm(ms, hz = 220) {
   for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(6000 * Math.sin(2 * Math.PI * hz * i / 24000) * Math.min(1, i / 2400, (n - i) / 2400)), i * 2);
   return b;
 }
+// /sagir/1: kullanıcının sesi modele gelir ama söz sanılmaz (donus.mjs); /sagir/0: eski hâli.
+let sagir = false;
 const srv = http.createServer((req, res) => {
+  if (req.url.startsWith("/sagir/")) { sagir = req.url.endsWith("1"); res.writeHead(200); return res.end(String(sagir)); }
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: 39.58 } }));
@@ -181,7 +184,7 @@ function baglanti(ws) {
         let t = 0; for (let i = 0; i < b.length; i += 2) { const v = b.readInt16LE(i); t += v * v; }
         const rms = Math.sqrt(t / (b.length / 2));
         if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
-        if (rms > 250 && !konusma && Date.now() - sonCevap > 5000 && !yanitta) {
+        if (rms > 250 && !sagir && !konusma && Date.now() - sonCevap > 5000 && !yanitta) {
           konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
           setTimeout(() => {
           konusma = false;

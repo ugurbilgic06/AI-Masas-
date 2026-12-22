@@ -88,10 +88,10 @@ try {
   not("İngilizce 30 dk içinde dönüş: selamsız ama yapay zekâ beyanı kalır", r.selam.includes("back to the same lesson") && r.selam.includes("AI teacher") && r.memory.includes("5 minutes ago"), r.selam.slice(13, 200));
 
   // 5) Yeniden bağlanma (devam=1): sunucu özeti yoksa telefonun notu özet olur; hafıza bölümü ve selam yok
-  r = await dersGunlugu(`cihaz=${cihaz()}&proje=tig-ilk-adim&devam=1&ozet=${enc(OZET)}&dondu=40&ders=1&sira=5`);
+  r = await dersGunlugu(`cihaz=${cihaz()}&proje=tig-ilk-adim&devam=1&donus=yok&ozet=${enc(OZET)}&dondu=40&ders=1&sira=5`);
   not("yeniden bağlanma: telefonun notu özet olur", !r.hafiza && r.ozet.includes("Ekrandaki sayaç: 5. sıra/tur.") && r.ozet.includes("Şimdi ikinci tura geç."), r.ozet.slice(0, 200));
   not("yeniden bağlanma: selam yok", !r.selam, r.selam.slice(13, 100));
-  r = await dersGunlugu(`cihaz=${cihaz()}&proje=tig-ilk-adim&devam=1&dil=en-US&ozet=${enc("Teacher: Pull the ring tight.")}&dondu=40`);
+  r = await dersGunlugu(`cihaz=${cihaz()}&proje=tig-ilk-adim&devam=1&donus=yok&dil=en-US&ozet=${enc("Teacher: Pull the ring tight.")}&dondu=40`);
   not("İngilizce yeniden bağlanma: telefonun notu özet olur", !r.memory && r.summary.includes("Pull the ring tight"), r.summary.slice(0, 200));
 
   // 6) Ayar kapalıyken not yok sayılır

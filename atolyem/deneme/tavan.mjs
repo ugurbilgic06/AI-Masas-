@@ -29,15 +29,19 @@ const durum = async (c, yokla = false) => (await fetch(`${S}/api/durum?cihaz=${c
 function ders(c, ip, sureMs = 800) {
   return new Promise((coz) => {
     const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?cihaz=${c}&proje=serbest&adim=0&platform=deneme`, { headers: { "cf-connecting-ip": ip } });
-    let kod = "yok";
+    let kod = "yok", nabiz;
     ws.onmessage = (m) => {
       let x = {};
       try { x = JSON.parse(m.data); } catch {}
-      if (x.type === "atolyem.hazir") { kod = "hazir"; setTimeout(() => ws.close(1000, "bitti"), sureMs); }
+      if (x.type === "atolyem.hazir") {
+        kod = "hazir";
+        setTimeout(() => ws.close(1000, "bitti"), sureMs);
+        nabiz = setInterval(() => ws.send('{"type":"ping"}'), 2000); // susan telefonun süresi işlemez (0.13.9)
+      }
       if (x.type === "atolyem.durdu" && kod !== "hazir") kod = x.kod;
     };
     const t = setTimeout(() => ws.close(1000, "bitti"), sureMs + 15_000);
-    ws.onclose = () => { clearTimeout(t); setTimeout(() => coz(kod), 1200); };
+    ws.onclose = () => { clearTimeout(t); clearInterval(nabiz); setTimeout(() => coz(kod), 1200); };
   });
 }
 
