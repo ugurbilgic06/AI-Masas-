@@ -52,6 +52,16 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
     sonuna 0,3 $ kala açılmaz; açık prova dakikada bir bakılır, plan ya da ek paketle süren prova kesilmez.
   - `odeyen_payi_usd` (5): anahtarın sınırından son bu kadar dolar ödeyenlere kalır, kod ve ücretsiz deneme önce durur.
   - 0.3.6'ya kadar günlük tavan ve bütçe herkesi durduruyordu. Deneme: `tavan-deneme.cjs` (31 kontrol).
+- Koça bağlanılamazsa (0.3.10): OpenRouter hesabında aynı anda açık canlı oturum ve anahtar başına dakikada açılan yeni
+  bağlantı sayısı sınırlıdır (canlı oturum sınırı bütün uygulamalarda ortak); aşılınca bağlantı 429 ile geri çevrilir.
+  - Sunucu 429, 408, 5xx ve ağ hatasında 2, 3,5 ve 5 sn arayla üç kez daha dener. Bekleme dakikadan düşmez, süre koça
+    bağlanınca başlar.
+  - Yine olmazsa `io.durdu` kodu: `yogun` (429, "çok yoğun, dakikaların duruyor"), `kredi_bitti` (402 ve 403; yeniden
+    denenmez), `koc_yok` (ötekiler). Kayda ve dakikaya girmez; ayrıntı D1 `kayit` tablosunda `yukari_hata` satırı.
+  - Bu kodlar bilerek `yukari` ile başlamaz: uygulama 1.2.0 ve 1.2.1 `yukari…` ve `sunucu` kodlarında üç kez yeniden
+    bağlanıp sonunda "İnternetini kontrol edip tekrar dene" der. Öteki kodlarda sunucunun yazdığı nedeni gösterir.
+  - Bağlantı kurulurken (hak, hafıza okunurken ya da yeniden deneme beklenirken) kapanan telefon koçta açık oturum,
+    kayıt ve kilit bırakmaz. Deneme: `yogun-deneme.cjs` (24 kontrol; 0.3.9 aynı denemede 18'inde kalır).
 - Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet

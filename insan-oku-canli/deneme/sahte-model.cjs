@@ -12,6 +12,8 @@ const KAYIT = [];
 let harcama = 0;
 let sinir = 20; // anahtarın kendi sınırı (null: sınırsız)
 let suskun = false; // true: /v1/key yanıt vermez
+let ret = { durum: 0, n: 0, gecikme: 0 }; // sıradaki n bağlantı bu durumla geri çevrilir; gecikme: kabul etmeden önce beklenen ms
+let denenen = 0; // açılmak istenen bağlantı sayısı
 const log = (...a) => {
   const s = a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ");
   KAYIT.push(s);
@@ -43,6 +45,17 @@ const sahte = http.createServer((req, res) => {
     res.end(JSON.stringify({ harcama, sinir }));
     return;
   }
+  // /yogun?durum=429&n=2&gecikme=0: sıradaki n bağlantıyı geri çevirir (yogun-deneme.cjs). /acik: açık ve denenen bağlantılar.
+  if (req.url.startsWith("/yogun?")) {
+    const q = new URL(req.url, "http://x").searchParams;
+    ret = { durum: +(q.get("durum") || 0), n: +(q.get("n") || 0), gecikme: +(q.get("gecikme") || 0) };
+    denenen = 0;
+  }
+  if (req.url.startsWith("/yogun?") || req.url === "/acik") {
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ ...ret, denenen, acik: wss.clients.size }));
+    return;
+  }
   if (req.url.startsWith("/v1/auth/keys")) {
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify({ key: "sahte-anahtar", user_id: "u" }));
@@ -69,7 +82,13 @@ sahte.on("upgrade", (req, sock, head) => {
   log("upgrade", req.url, "auth=" + (req.headers.authorization || "").slice(0, 14));
   // Sınırı biten anahtar: OpenRouter bağlantıyı 403 ile geri çevirir
   if (sinir != null && harcama >= sinir) return sock.end("HTTP/1.1 403 Forbidden\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n" + JSON.stringify({ error: { code: 403, message: "Key limit exceeded" } }));
-  wss.handleUpgrade(req, sock, head, (ws) => oturum(ws));
+  denenen++;
+  if (ret.n > 0) {
+    ret.n--;
+    return sock.end(`HTTP/1.1 ${ret.durum} Sahte\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n` + JSON.stringify({ error: { code: ret.durum, message: "sahte ret" } }));
+  }
+  if (ret.gecikme) setTimeout(() => wss.handleUpgrade(req, sock, head, (ws) => oturum(ws)), ret.gecikme);
+  else wss.handleUpgrade(req, sock, head, (ws) => oturum(ws));
 });
 
 function oturum(ws) {

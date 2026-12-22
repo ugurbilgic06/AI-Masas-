@@ -19,9 +19,12 @@
 // 0.3.8: hafıza ucuna "sifirla" işlemi: uygulamada sosyal veriler silinince koçun hafızası, kabul kaydı ve "beni unut"
 //        işareti birlikte silinir (telefon hiç prova yapmamış gibi olur, soru baştan sorulur). Koça araç çağrısını
 //        yanıtına yazmaması söylenir.
+// 0.3.10: koça bağlanılamayınca (429, geçici hata) sunucu kendisi yeniden dener, olmazsa nedeni söyler (önce uygulama
+//        "internetini kontrol et" diyordu); bekleme dakikadan düşmez. Bağlantı kurulurken kapanan telefon koçta açık
+//        oturum bırakmaz.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.9";
+const SURUM = "0.3.10";
 const ALAN = "https://canli.insanoku.com";
 const DEPO = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-";
 const DAL = "refs/heads/claude/project-thread-8i84rw";
@@ -82,6 +85,7 @@ const MESAJ = {
     tavan: "Deneme bütçesi doldu, deneme provaları durduruldu.",
     kredi_bitti: "Beden Dili Koçu şu an bağlanamıyor. Dakikaların duruyor, daha sonra tekrar dene.",
     yukari: "Koç şu an bağlanamıyor. Biraz sonra tekrar dene.",
+    yogun: "Koç şu an çok yoğun. Dakikaların duruyor, birkaç dakika sonra tekrar dene.",
     koptu: "Bağlantı koptu, yeniden bağlanıyorum.",
     sunucu: "Beklenmeyen bir sorun oldu. Tekrar dene.",
     sure: "Bu provanın süresi doldu.",
@@ -105,6 +109,7 @@ const MESAJ = {
     tavan: "The trial budget is used up, so trial sessions have stopped.",
     kredi_bitti: "The Body Language Coach can't connect right now. Your minutes are safe. Please try again later.",
     yukari: "The coach can't connect right now. Please try again a little later.",
+    yogun: "The coach is very busy right now. Your minutes are safe. Please try again in a few minutes.",
     koptu: "The connection dropped, reconnecting.",
     sunucu: "Something unexpected went wrong. Please try again.",
     sure: "This practice session's time is up.",
@@ -1434,12 +1439,19 @@ export class Merkez extends DurableObject {
 }
 
 // ---------- Oturum: tek prova, iki WebSocket arasında aktarım ----------
+const YENIDEN_MS = [2000, 3500, 5000]; // koça bağlanılamazsa yeniden deneme aralıkları
 export class Oturum extends DurableObject {
   async fetch(req) {
     const q = new URL(req.url).searchParams;
     const [istemci, sunucu] = Object.values(new WebSocketPair());
     sunucu.accept();
+    // Hak ve hafıza okunurken (ilk yarım saniye) kapanan telefonu kaçırma: yoksa prova sahipsiz sürer, dakika işler.
+    const kapi = { kapandi: false };
+    const kapaniyor = () => { kapi.kapandi = true; };
+    sunucu.addEventListener("close", kapaniyor);
+    sunucu.addEventListener("error", kapaniyor);
     const o = {
+      kapi,
       kod: kodTemiz(q.get("k")),
       cihaz: temiz(q.get("cihaz"), 64).replace(/[^\w-]/g, ""),
       uye: temiz(q.get("uye"), 100),
@@ -1517,10 +1529,11 @@ export class Oturum extends DurableObject {
       try { yukari && yukari.close(1000, "bitti"); } catch {}
       // Önce merkezden düş: istemci hemen yeniden bağlanırsa "açık oturum" sanılmasın.
       await m.oturumBitti(o.kod, o.id).catch(() => {});
-      const neden = { tavan: s.uygulama ? T.ucretsiz_tavan : T.tavan, sure: T.sure, kota: s.uygulama ? T.hak_bitti : T.kota, yukari_kapandi: T.koptu, yukari_hata: T.koptu, sunucu: T.sunucu }[kod] || (String(kod).startsWith("yukari_") ? T.yukari : null);
+      const neden = { tavan: s.uygulama ? T.ucretsiz_tavan : T.tavan, sure: T.sure, kota: s.uygulama ? T.hak_bitti : T.kota, yukari_kapandi: T.koptu, yukari_hata: T.koptu, sunucu: T.sunucu, yogun: T.yogun, kredi_bitti: T.kredi_bitti, koc_yok: T.yukari }[kod] || null;
       gonder({ type: "io.durdu", kod, neden });
       try { sunucu.close(1000, String(kod || "bitti").slice(0, 60)); } catch {}
-      await yaz(true, kod);
+      // Koça hiç bağlanamayan prova kayda ve dakika hesabına girmez.
+      if (s.acildi) await yaz(true, kod);
     };
 
     if (!o.cihaz || o.cihaz.length < 8) {
@@ -1558,25 +1571,45 @@ export class Oturum extends DurableObject {
 
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
+    if (o.kapi.kapandi || sunucu.readyState > 1) return bitir("istemci_kapatti");
 
-    // Yukarı bağlantı (OpenRouter Realtime)
+    // Yukarı bağlantı (OpenRouter Realtime). Hesapta aynı anda açık oturum ve dakikada açılan bağlantı sayısı sınırlı
+    // (bütün uygulamalar ortak): 429 ve geçici hatalarda birkaç saniye arayla yeniden denenir. Beklenen süre dakikadan
+    // düşmez. Son yanıt "yukari" ile başlamaz: uygulama yeniden bağlanmayı denemez, nedeni gösterir.
     let r;
-    try {
-      r = await fetch(`${orTaban(env)}/alpha/realtime?model=${encodeURIComponent(ayar.model)}`, {
-        headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Insan Oku canli hoca" },
-      });
-    } catch (e) {
-      r = { status: 0, err: String(e) };
-    }
-    if (s.bitti) return;
-    if (r.status !== 101 || !r.webSocket) {
-      let govde = "";
-      try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
-      await kaydet(env, "yukari_hata", { durum: r.status, govde, model: ayar.model });
-      return bitir("yukari_" + r.status);
+    for (let i = 0; ; i++) {
+      try {
+        r = await fetch(`${orTaban(env)}/alpha/realtime?model=${encodeURIComponent(ayar.model)}`, {
+          headers: { Upgrade: "websocket", Authorization: `Bearer ${izin.anahtar}`, "HTTP-Referer": ALAN, "X-Title": "Insan Oku canli hoca" },
+        });
+      } catch (e) {
+        r = { status: 0, err: String(e) };
+      }
+      if (r.status === 101 && r.webSocket) break;
+      if (s.bitti) return;
+      const gecici = r.status === 0 || r.status === 408 || r.status === 429 || r.status >= 500;
+      if (!gecici || i >= YENIDEN_MS.length) {
+        let govde = "";
+        try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
+        await kaydet(env, "yukari_hata", { durum: r.status, deneme: i + 1, govde, model: ayar.model });
+        return bitir(r.status === 429 ? "yogun" : r.status === 402 || r.status === 403 ? "kredi_bitti" : "koc_yok");
+      }
+      s.olay.yeniden = i + 1;
+      s.olay["yukari_" + r.status] = (s.olay["yukari_" + r.status] || 0) + 1;
+      try { r.body && (await r.body.cancel()); } catch {}
+      await new Promise((c) => setTimeout(c, YENIDEN_MS[i]));
+      if (s.bitti) return;
     }
     yukari = r.webSocket;
     yukari.accept();
+    if (s.bitti) {
+      // Bağlantı kurulurken telefon kapandı: açılan oturum hemen bırakılır (hesaptaki eşzamanlı oturum sınırını tutmasın).
+      try { yukari.close(1000, "bitti"); } catch {}
+      return;
+    }
+    // Süre koça bağlanınca başlar.
+    s.acildi = true;
+    s.basla = s.sonYazim = Date.now();
     const yukariGonder = (x) => {
       try { yukari.send(typeof x === "string" ? x : JSON.stringify(x)); } catch {}
     };

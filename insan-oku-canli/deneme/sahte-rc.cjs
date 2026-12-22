@@ -32,7 +32,10 @@ http
     console.log(new Date().toISOString().slice(11, 19), "rc", id, "okuma", sayac[id], req.headers["x-platform"] || "");
     const f = yanitlar[id];
     const abone = { original_app_user_id: id, entitlements: {}, subscriptions: {}, non_subscriptions: {}, ...(f ? f() : {}) };
-    res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ request_date: iso(Date.now()), subscriber: abone }));
+    // "test-yavas-" ile başlayan üyelik geç yanıtlanır: hak okunurken kapanan telefon denemesi (yogun-deneme.cjs).
+    setTimeout(() => {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify({ request_date: iso(Date.now()), subscriber: abone }));
+    }, id.startsWith("test-yavas-") ? 900 : 0);
   })
   .listen(8792, "127.0.0.1", () => console.log("sahte RevenueCat 8792"));
