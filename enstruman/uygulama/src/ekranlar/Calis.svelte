@@ -253,7 +253,8 @@
     max-width: min(220px, 62%);
     margin-top: 6px;
     font-family: var(--baslik);
-    font-size: 27px;
+    /* Dar telefonda (360 ve altı) uzun sözcük bölünmesin, yazı çizimin üstüne binmesin. */
+    font-size: clamp(21px, 7vw, 27px);
     font-weight: 800;
     line-height: 1.04;
     letter-spacing: -0.033em;

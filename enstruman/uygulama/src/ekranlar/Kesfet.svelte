@@ -366,7 +366,7 @@
     width: 100%;
     height: 100%;
     min-height: 118px;
-    padding: 11px;
+    padding: 11px 9px 11px 10px;
     border-radius: 17px;
     text-align: start;
     transition: transform var(--hizli) var(--egri);
@@ -377,9 +377,13 @@
   }
 
   .aile b {
+    max-width: 100%;
     font-size: 13.5px;
     font-weight: 750;
     line-height: 1.2;
+    letter-spacing: -0.01em;
+    -webkit-hyphens: auto;
+    hyphens: auto;
     overflow-wrap: anywhere;
   }
 

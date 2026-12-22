@@ -343,7 +343,7 @@ hr {
 }
 
 .h1 {
-  font-size: 32px;
+  font-size: clamp(27px, 8.4vw, 32px);
   line-height: 1.09;
   letter-spacing: -0.035em;
 }

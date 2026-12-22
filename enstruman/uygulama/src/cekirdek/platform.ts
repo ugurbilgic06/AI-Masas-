@@ -4,13 +4,15 @@
 import { eklenti } from "./ortam";
 
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
+/** Uygulamanın Android eklentisi (CubukZeminiPlugin.java); iPhone'da ve tarayıcıda yoktur. */
+type CubukZemini = { boya(o: { zemin: string }): Promise<void> };
 type Uygulama = { addListener(ad: string, f: (...a: unknown[]) => void): Promise<unknown> | unknown };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
 let sonCubuk = "";
-/** Üst çubuk rengi; koyu zeminde açık yazı. */
+/** Üst çubuk rengi; koyu zeminde açık yazı. Android'de alt çubuk da. */
 export function durumCubugu(koyu: boolean, zemin: string) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", zemin);
   const sb = eklenti<DurumCubugu>("StatusBar");
@@ -19,6 +21,8 @@ export function durumCubugu(koyu: boolean, zemin: string) {
   sonCubuk = anahtar;
   sessiz(sb.setStyle({ style: koyu ? "DARK" : "LIGHT" }));
   sessiz(sb.setBackgroundColor({ color: zemin }));
+  // Android 15'ten beri üstteki arka plan çağrısı etkisiz; açılış ekranı kapanırken de sistem simge rengini değiştiriyor.
+  sessiz(eklenti<CubukZemini>("CubukZemini")?.boya({ zemin }));
 }
 
 /** Kısa dokunsal geri bildirim. */

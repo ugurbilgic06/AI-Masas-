@@ -362,4 +362,19 @@
     gap: 12px;
     padding-bottom: 8px;
   }
+
+  /* Çok dar ekranda (yakınlaştırılmış iPhone SE) seçenekler yazının altına iner. */
+  @media (max-width: 345px) {
+    .satir:has(.segment) {
+      flex-wrap: wrap;
+    }
+
+    .satir:has(.segment) .dolgu {
+      flex-basis: 70%;
+    }
+
+    .segment {
+      margin-inline-start: auto;
+    }
+  }
 </style>
