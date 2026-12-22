@@ -20,8 +20,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { makine: macos-15, xcode: '26', ios: '26.1' }
-          - { makine: xcode-27, xcode: '27.2', ios: '27.2' }
+          - { makine: macos-15, xcode: '26', ios: '26.1', siniflar: 'Alim Pencere' }
+          - { makine: xcode-27, xcode: '27.2', ios: '27.2', siniflar: 'Pencere' } # bu makinede alım Apple hesabı istiyor
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,6 +29,7 @@ jobs:
       - name: Xcode ${{ matrix.xcode }}
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_${{ matrix.xcode }}*.app | sort -V | tail -1)"
       - name: Satın almayı dene
+        env: { SINIFLAR: '${{ matrix.siniflar }}' }
         run: bash mantia/deneme/ios-satinalma/calistir.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
       - name: Sonucu dala yaz
         if: always()

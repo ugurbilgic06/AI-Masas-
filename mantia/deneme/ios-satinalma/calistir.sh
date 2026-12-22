@@ -4,14 +4,16 @@
 # köprü ve RevenueCat eklentisi mağazaya gidenle aynıdır. RevenueCat'in sunucusu yerine sahte-rc.mjs, Mantia'nın sunucusu
 # yerine deneme.js yanıt verir: anahtar gerekmez, gerçek projeye kayıt düşmez. Ürünler magaza/liste.en.json'dan gelir.
 # Kullanım (macOS): calistir.sh <çıktı klasörü> "<iOS sürümleri>"   ör. "26.1"
-# iOS 26.3-26.5 benzeticisi komut satırından başlayan testte sahte mağazaya bağlanmıyor (Apple FB22237318), 18.6'nınki çok
-# yavaş: 26.1 ve 27.2 kullanılır.
+# SINIFLAR="Pencere" yalnız satın alma penceresini açar. iOS 26.3-26.5 benzeticisi komut satırından başlayan testte sahte
+# mağazaya bağlanmıyor (Apple FB22237318), pencere açılıyor ama Apple hesabı istiyor; GitHub makinesindeki 27.2 (Xcode 27.2)
+# de öyle. 18.6'nınki çok yavaş. Tam alım 26.1'de, iOS 27'de ise Xcode 27.3'lü bir Mac'te denenir.
 # DİKKAT: bu depo kopyasının Xcode projesi değişir; işi bitince atılacak bir kopyada çalıştır.
 set -euo pipefail
 BURASI=$(cd "$(dirname "$0")" && pwd)
 SK=$(cd "$BURASI/../../store-kit" && pwd)
 mkdir -p "$1"; CIKTI=$(cd "$1" && pwd)
 D=$(mktemp -d)
+SINIFLAR=${SINIFLAR:-Alim Pencere}
 sureli() { local sn=$1; shift; perl -e 'alarm shift; exec @ARGV' "$sn" "$@"; }
 
 node "$BURASI/urunler.mjs" "$BURASI/Urunler.storekit"
@@ -52,7 +54,7 @@ for r in json.load(sys.stdin)["runtimes"]:
   U=$(xcrun simctl create "satinalma-$S" "$T" "$R")
   xcrun simctl boot "$U"; sureli 600 xcrun simctl bootstatus "$U" > /dev/null 2>&1 || true
   SATIRLAR="/tmp/satinalma-$U.txt" # test buraya yazar (SatinAlma.swift, yaz)
-  for SINIF in Alim Pencere; do
+  for SINIF in $SINIFLAR; do
     KAYIT="$D/$S-$SINIF.log"
     rm -f "$SATIRLAR"
     node "$BURASI/sahte-rc.mjs" "$CIKTI/rc-$S-$SINIF.txt" & RC=$!
@@ -72,9 +74,16 @@ for r in json.load(sys.stdin)["runtimes"]:
     { grep -hE "Test Case .*(passed|failed)|error: -\[|Testing failed|crashed" "$KAYIT" || true; } | head -6 | sed "s/^/[$S] /" | tee -a "$CIKTI/sonuc.txt"
     { grep '/v1/receipts' "$CIKTI/rc-$S-$SINIF.txt" || true; } | sed "s/^/[$S] makbuz: /" | tee -a "$CIKTI/sonuc.txt"
   done
-  for k in "abonelik: ALINDI" "abonelik: uygulamada AÇILDI" "dakika paketi: ALINDI" "dakika paketi: uygulamada AÇILDI" "SONUÇ 2 işlem"; do
-    grep -qF "[$S] $k" "$CIKTI/sonuc.txt" || { echo "[$S] KALDI: $k" | tee -a "$CIKTI/sonuc.txt"; GECTI=0; }
-  done
+  if [[ " $SINIFLAR " == *" Alim "* ]]; then
+    for k in "abonelik: ALINDI" "abonelik: uygulamada AÇILDI" "dakika paketi: ALINDI" "dakika paketi: uygulamada AÇILDI" "SONUÇ 2 işlem"; do
+      grep -qF "[$S] $k" "$CIKTI/sonuc.txt" || { echo "[$S] KALDI: $k" | tee -a "$CIKTI/sonuc.txt"; GECTI=0; }
+    done
+  fi
+  # Pencere açıkken düğme kilitli bekler ve hata yazmaz; pencerenin kendisine pencere-<sürüm>.jpg'de gözle bakılır.
+  if [[ " $SINIFLAR " == *" Pencere "* ]]; then
+    grep -F "[$S] pencere: 30 sn sonra" "$CIKTI/sonuc.txt" | grep -F "(kilitli)" | grep -qF '"hatalar":[]' \
+      || { echo "[$S] KALDI: satın alma penceresi" | tee -a "$CIKTI/sonuc.txt"; GECTI=0; }
+  fi
   xcrun simctl shutdown "$U"; xcrun simctl delete "$U"; rm -f "$SATIRLAR"
 done
 [ "$GECTI" = 1 ] && echo "satın alma denemesi geçti" | tee -a "$CIKTI/sonuc.txt"
