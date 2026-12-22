@@ -28,7 +28,7 @@ const KARELER = [
   { resim: ekran("canli-kahve"), etiket: "Coffee cup", baslik: "Show your cup.<br>See what’s in it.", alt: "Every shape lights up in your photo while your guide tells you about it.", not: "Cup photo is illustrative. For entertainment and self-reflection, 18+." },
   { resim: ekran("canli-el"), etiket: "Palm reading", baslik: "Your palm,<br>line by line", alt: "Hold up your hand and hear what palm readers have always seen in it.", not: "Palm photo is illustrative. Not offered in Illinois, Texas or Washington. For entertainment, 18+." },
   { resim: ekran("oku"), etiket: "Readings", baslik: "Coffee, tea, tarot<br>and I Ching", alt: "Pick a reading and a guide: warm Selene, grounded Orion or playful Nova." },
-  { resim: ekran("portre"), etiket: "Your chart in words", baslik: "A portrait<br>only you could get", alt: "Written from your birth chart in plain words. No horoscope clichés." },
+  { resim: ekran("portre"), etiket: "Your chart in words", baslik: "A portrait<br>only you could get", alt: "Written from your birth chart in plain words. No horoscope clichés.", not: "The opening is free, all five chapters come with Mantia Plus and Pro. For entertainment, 18+." },
   { resim: ekran("harita-bati"), etiket: "Birth chart", baslik: "Your chart,<br>three ways", alt: "Western, Vedic and Chinese astrology, calculated on your phone." },
   { resim: ekran("bugun"), etiket: "Today", baslik: "Your sky,<br>every day", alt: "Moon phases, retrogrades and a free daily horoscope for every sign." },
   { resim: ekran("gokyuzu"), etiket: "Star map", baslik: "The night<br>you were born", alt: "The real sky over your birthplace, ready to save and share." },
