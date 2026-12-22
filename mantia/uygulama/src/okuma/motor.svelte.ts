@@ -252,6 +252,8 @@ export class Okuma {
   private ws: WebSocket | null = null;
   private hazir = false;
   private deneme = 0;
+  /** Son kopuklukta sunucu modele bağlanamadığını bildirdi (yoğunluk): denemeler bitince kişiye internet değil yoğunluk söylenir. */
+  private modelYogun = false;
   private kareMs = 2000;
   // Hareket algılama (sunucu ayarı): eşik 0 ise her kare gider (1.0 davranışı).
   private kareEsik = 0;
@@ -521,6 +523,7 @@ export class Okuma {
         if (this.uyandiran && this.uyandiran !== this.soylenen) this.gonder({ type: "zaman", etiket: this.uyandiran });
         this.uyandiran = null;
         this.deneme = 0;
+        this.modelYogun = false;
         this.kareMs = x.kare_ms || 2000;
         this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
         this.kareMaxMs = Math.max(this.kareMs, x.kare_max_ms || 6000);
@@ -954,6 +957,7 @@ export class Okuma {
     }
     if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum") {
       this.ws = null;
+      this.modelYogun = /^yukari_(0|402|429|5\d\d)$/.test(kod);
       this.kopukluk();
       return;
     }
@@ -980,7 +984,8 @@ export class Okuma {
     clearTimeout(this.kareZ);
     const sira = this.basladi ? TEKRAR_SN : TEKRAR_SN.slice(0, 5);
     if (this.deneme >= sira.length) {
-      this.bitir(t("Couldn't connect. Check your internet and try again."), "baglanti");
+      if (this.modelYogun) this.bitir(t("Live readings are very busy right now. Please try again in a few minutes."), "yogun");
+      else this.bitir(t("Couldn't connect. Check your internet and try again."), "baglanti");
       return;
     }
     const sn = sira[this.deneme++];

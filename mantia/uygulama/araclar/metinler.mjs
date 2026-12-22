@@ -48,6 +48,8 @@ const IPUCU = {
   "Your guide turns the cards over one by one. Cut in whenever you like.": "tarot; 'cut in' means the person may interrupt the guide while they talk",
   "All the cards together": "tarot: label of the part of the reading that is about all the drawn cards at once",
   "Line {0}": "I Ching: label of one line of the hexagram; {0} is its number from 1 (bottom) to 6, not a count",
+  "All our guides are busy right now.": "heading after a live reading couldn't start because too many people are reading at the same moment; guides = the app's voice advisors",
+  "Live readings are very busy right now. Please try again in a few minutes.": "shown under that heading; not the person's internet connection, simply too many readings at once",
   "Face-down card": "spoken description of a tarot card that lies face down",
   "{0} is studying your chart": "status line while the guide ({0} is a name) looks closely at the birth chart",
   "{0} is working through your numbers": "status line while the guide ({0} is a name) looks closely at the numerology numbers",

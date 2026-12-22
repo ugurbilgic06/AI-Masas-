@@ -665,6 +665,20 @@ button.ikon-dugme {
   line-height: 1.15;
 }
 
+/* font-variant-emoji'yi tanımayan tarayıcı (131'den eski Android WebView) burç işaretlerini renkli emoji çizer; orada on iki
+   işaret küçük bir yazı tipinden gelir (Noto Sans Symbols'tan alındı, SIL Open Font License 1.1). */
+@font-face {
+  font-family: 'Mantia Burc';
+  src: url('./burc-isaretleri.woff2') format('woff2');
+  unicode-range: U+2648-2653, U+FE0E;
+}
+
+@supports not (font-variant-emoji: text) {
+  .isaret {
+    font-family: 'Mantia Burc', var(--govde);
+  }
+}
+
 .bolum {
   margin-top: 2rem;
 }

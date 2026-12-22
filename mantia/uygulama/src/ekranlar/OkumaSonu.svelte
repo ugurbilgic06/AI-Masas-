@@ -36,12 +36,13 @@
     if (!d || d.kimlik !== okuma.kimlik || DEVAMSIZ.includes(s.kod) || ucretliKapali()) return false;
     return durum.kalan_sn == null || durum.kalan_sn >= 15;
   });
-  const yeniden = s.kod === "izin" || s.kod === "baglanti" || s.kod === "arka_plan";
+  const yeniden = s.kod === "izin" || s.kod === "baglanti" || s.kod === "arka_plan" || s.kod === "yogun";
 
   const baslik = (() => {
     if (kota) return aboneMi() ? t("This month's live minutes are used up.") : t("Your free minutes are used up.");
     if (s.kod === "izin") return t("Mantia needs camera and microphone access.");
     if (s.kod === "baglanti") return t("The connection dropped.");
+    if (s.kod === "yogun") return t("All our guides are busy right now.");
     if (s.kod === "arka_plan") return t("The reading ended while you were away.");
     if (engel) return t("The reading stopped.");
     if (s.ozet) return t("Your reading");

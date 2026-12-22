@@ -226,6 +226,10 @@
    "n": "ekran: paneller/RehberSecPaneli.svelte"
   },
   {
+   "k": "All our guides are busy right now.",
+   "n": "heading after a live reading couldn't start because too many people are reading at the same moment; guides = the app's voice advisors · ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
    "k": "All the cards together",
    "n": "tarot: label of the part of the reading that is about all the drawn cards at once · sabit değer · ekran: icerik/dayanaklar.ts"
   },
@@ -1660,6 +1664,10 @@
   {
    "k": "Live readings are paused right now. Try again in a little while.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Live readings are very busy right now. Please try again in a few minutes.",
+   "n": "shown under that heading; not the person's internet connection, simply too many readings at once · ekran: okuma/motor.svelte.ts"
   },
   {
    "k": "Live readings are very busy today. Please try again tomorrow.",
