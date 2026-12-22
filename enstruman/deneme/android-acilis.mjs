@@ -414,6 +414,17 @@ try {
     const gelen = adet(`k.tip === "response.output_audio.delta"`, n);
     sonuc("B: dönünce hocanın sesi geldi ve çalındı", !!(await bekle(`${gelen} > 8 && window.__calinan - ${calan} > 5`, 30)), `${await s.deger(gelen)} parça geldi, ${await s.deger(`window.__calinan - ${calan}`)} ses çalındı`);
     kare("canli-donus");
+    // Ders sürerken internetin gidip gelmesi (tünel, kablosuzdan hücresele geçiş): ders bitmemeli, hoca kendiliğinden dönmeli.
+    sonuc("B: ders sürerken bağlantı yoklanıyor", !!(await bekle(`${giden("ping")} > 0`, 15)));
+    const hazir2 = await s.deger(adet(`k.tip === "hoca.hazir"`));
+    const kesik = Date.now();
+    ucak(true);
+    await uyu(8000);
+    ucak(false);
+    sonuc("B: internet 8 saniye kesilince ders bitmedi, hoca yeniden bağlandı", !!(await bekle(`${adet(`k.tip === "hoca.hazir"`)} > ${hazir2}`, 60)), `${Math.round((Date.now() - kesik) / 1000)} sn, ${(await s.deger(`(document.querySelector(".sahne")?.innerText || "").replace(/\\s+/g, " ").slice(0, 120)`))}`);
+    const n2 = await s.deger(`window.__ws.map((k) => k.tip).lastIndexOf("hoca.hazir")`);
+    sonuc("B: internet gelince hocanın sesi geldi", !!(await bekle(`${adet(`k.tip === "response.output_audio.delta"`, n2)} > 8`, 30)));
+    kare("canli-ag");
     const son = await s.deger("window.__ws.length");
     await bas(DUGME("/^End live teacher$/"), "End live teacher");
     sonuc("B: canlı ders kapandı", !!(await bekle(`${adet(`k.y === "kapandi"`, son)} > 0`, 12)));
