@@ -1,10 +1,12 @@
 <script lang="ts">
   // Ana sayfa (Oku): günün göğünden kısa bir şerit ve canlı okuma türleri.
   import { t } from "../dil/dil";
+  import { yuzde } from "../dil/sayi";
   import { aboneMi, defterdenDevam, devamiBirak, devamKaydi, durum, elKapali, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { sonZaman, tarihYaz, vurguRenkleri } from "../cekirdek/yardimci";
   import { TURLER, turBul } from "../okuma/turler";
   import { ayDurumu, geriGidenler } from "../gok/gunluk";
+  import { evreAdi } from "../icerik/anlamlar";
   import { CISIM_SEMBOL } from "../gok/temel";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
@@ -63,7 +65,7 @@
       <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={52} />
       <span class="dolgu">
         <b>{t("Moon in {0}", isaretAdi(ay.isaret))}</b>
-        <small>{t(bas(ay.evre.replace(/-/g, " ")))} · {Math.round(ay.aydinlik * 100)}%</small>
+        <small>{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</small>
         {#if geri.length}
           <span class="retrolar">
             {#each geri as c (c)}

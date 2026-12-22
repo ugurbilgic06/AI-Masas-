@@ -379,6 +379,39 @@ try {
     await ctx.close();
   }
 
+  // 4a) Android 15'ten beri sistem arkadaki uygulamanın ağını keser. Bağlanırken çıkılırsa denemeler orada tüketilip okuma
+  // "internetini kontrol et" diye bitmemeli; dönünce hemen bağlanmalı.
+  if (calis("arka")) {
+    const { ctx, page } = await sayfa(t, true);
+    let kesik = false;
+    let denenen = 0;
+    await page.routeWebSocket(/\/api\/canli/, (ws) => {
+      denenen++;
+      if (kesik) ws.close();
+      else ws.connectToServer();
+    });
+    try {
+      await okumayaGir(page);
+      const d = page.getByRole("button", { name: "Call Selene" });
+      await d.waitFor({ timeout: 20000 });
+      await bekle(1200);
+      kesik = true;
+      await gizle(page, true);
+      await d.click();
+      await bekle(9000);
+      const h = await hal(page);
+      not("bağlanırken çıkılınca denemeler arkada tüketilmez", h === "baglaniyor" && denenen === 1, `hâl: ${h}, ${denenen} deneme`);
+      kesik = false;
+      await gizle(page, false);
+      await canliBekle(page, 6000);
+      not("dönünce hemen bağlanır", denenen === 2, `${denenen} deneme`);
+    } catch (e) {
+      not("bağlanırken uygulamadan çıkış", false, e.message.split("\n")[0]);
+      await ekran(page, "5g-hata");
+    }
+    await ctx.close();
+  }
+
   // 4b) Telefon uygulamayı uyutunca sayaçlar işlemez, yalnız saat ilerler: 45 sn kuralına dönüşte ve saniye sayacında da
   // bakılır. Kimse dokunmadan kamera ve rehber açılmaz, ara okuma süresine yazılmaz. Rehberi bekletip kalkan kişinin
   // okuması 10 dk sonra kapanır.
@@ -398,7 +431,15 @@ try {
         const g = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
         window.__izler = [];
         navigator.mediaDevices.getUserMedia = async (k) => { const a = await g(k); window.__izler.push(...a.getTracks()); return a; };
+        window.__ekran = [];
+        const request = async () => {
+          const k = { released: false, release: async () => { k.released = true; window.__ekran.push("bıraktı"); } };
+          window.__ekran.push("tuttu");
+          return k;
+        };
+        Object.defineProperty(navigator, "wakeLock", { configurable: true, value: { request } });
       });
+      const ekranKilidi = () => page.evaluate(() => window.__ekran.join());
       const basla = async (devam) => {
         if (devam) {
           await page.locator(".eylemler").getByRole("button", { name: "Back to readings" }).click();
@@ -417,11 +458,15 @@ try {
         const d = await durum();
         not(ad, d.ekran === "son" && d.kod === "arka_plan" && d.dk <= 2 && d.izler === 0, JSON.stringify(d));
       };
+      const once = await ekranKilidi();
       await basla(false);
+      const okurken = await ekranKilidi();
       await olay(true);
       await uyut(180);
       await olay(false);
       await bitti("uyuyan telefon: dönüşte okuma kapalı, kamera ve mikrofon kapalı, ara süreye yazılmaz");
+      const sonra = await ekranKilidi();
+      not("ekran yalnız okumada açık tutulur", once === "" && okurken === "tuttu" && sonra === "tuttu,bıraktı", `önce "${once}", okurken "${okurken}", sonra "${sonra}"`);
       await basla(true);
       await uyut(180);
       await bitti("çıkış haberi hiç gelmezse saniye sayacı fark eder");

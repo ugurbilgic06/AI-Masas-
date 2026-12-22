@@ -29,10 +29,13 @@ export function tarih(d: Date, b: TarihBicimi): string {
   });
 }
 
+// Saatin iki haneyle yazıldığı diller ("00:58"). WebKit "numeric" istenince baştaki sıfırı atar, Chromium atmaz.
+const IKI_HANE = new Set("da de et fr hr id it lt lv nb nl pl pt ro ru sl sr sv th tr uk".split(" "));
+
 /** Saat ve dakika, seçili dilde ("6:30 PM", "18:30"). */
 export function saatDakika(d: Date): string {
   const v = VERI[dil()];
-  if (!v) return d.toLocaleTimeString(yerel(), { hour: "numeric", minute: "2-digit" });
+  if (!v) return d.toLocaleTimeString(yerel(), { hour: IKI_HANE.has(dil()) ? "2-digit" : "numeric", minute: "2-digit" });
   const s = d.getHours();
   const dk = String(d.getMinutes()).padStart(2, "0");
   return v.yari ? `${s % 12 || 12}:${dk} ${v.yari[s < 12 ? 0 : 1]}` : `${s}:${dk}`;

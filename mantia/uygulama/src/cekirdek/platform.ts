@@ -7,6 +7,8 @@ import { t } from "../dil/dil";
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
 /** Uygulamanın Android eklentisi (CubukZeminiPlugin.java); iPhone'da ve tarayıcıda yoktur. */
 type CubukZemini = { boya(o: { ust: string; alt: string }): Promise<void> };
+/** Uygulamanın eklentisi (EkranPlugin.java, EkranPlugin CapacitorView.swift'te): ekranı açık tutar; tarayıcıda yoktur. */
+type Ekran = { acikTut(o: { acik: boolean }): Promise<unknown> };
 type Uygulama = { addListener(ad: string, f: () => void): Promise<unknown> | unknown; minimizeApp(): Promise<void> };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
@@ -71,16 +73,27 @@ export function disAc(adres: string) {
   window.open(adres, "_blank", "noopener");
 }
 
-/** Derste ekran kararmasın. */
+type Kilit = { released?: boolean; release(): Promise<void> };
+
+/** Canlı okumada ekran kararmasın, öteki ekranlarda telefonun kendi süresi işlesin. Telefonda uygulamanın eklentisiyle: WebKit
+ *  sayfanın isteğini (wakeLock) ilk kez ancak dokunuştan sonraki birkaç saniyede kabul eder, araya izin pencereleri girer. */
 export class Uyanik {
-  private kilit: { release(): Promise<void> } | null = null;
+  private kilit: Kilit | null = null;
+  private acik = false;
   async iste() {
+    this.acik = true;
+    const ekran = eklenti<Ekran>("Ekran");
+    if (ekran) return void sessiz(ekran.acikTut({ acik: true }));
     try {
-      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<{ release(): Promise<void> }> } }).wakeLock;
-      if (wl) this.kilit = await wl.request("screen");
+      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<Kilit> } }).wakeLock;
+      // Uygulamadan çıkınca sistem kilidi kendisi bırakır (released): dönünce yeniden istenir.
+      if (wl && (!this.kilit || this.kilit.released)) this.kilit = await wl.request("screen");
+      if (!this.acik) this.birak(); // beklerken okuma bitti
     } catch {}
   }
   birak() {
+    this.acik = false;
+    sessiz(eklenti<Ekran>("Ekran")?.acikTut({ acik: false }));
     if (this.kilit) sessiz(this.kilit.release());
     this.kilit = null;
   }

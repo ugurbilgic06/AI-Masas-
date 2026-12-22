@@ -160,8 +160,22 @@
   const sekme = (ad) => bas(() => hepsi(".alt-menu .sekme").find((e) => duz(e.innerText) === ad), ad);
   const tur = (ad) => bas(() => hepsi(".turler .tur").find((e) => duz(e.innerText).startsWith(ad)), ad);
 
+  // Uygulamanın Ekran eklentisi: iPhone'un otomatik kilidi okumada kapalı, başka ekranda açık olmalı.
+  let ekranAcik = null;
+  const ekraniIzle = () => {
+    const e = window.Capacitor?.Plugins?.Ekran;
+    if (!e) return sonuc("Ekran eklentisi yerinde", false);
+    const asil = e.acikTut.bind(e);
+    e.acikTut = async (o) => {
+      const y = await asil(o);
+      ekranAcik = y?.acik;
+      return y;
+    };
+  };
+
   addEventListener("load", async () => {
     try {
+      ekraniIzle();
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, ekran ${innerWidth}×${innerHeight}, getUserMedia ${!!md?.getUserMedia}`);
 
       // ---------- ilk açılış ----------
@@ -230,6 +244,7 @@
       await bas(() => bul(".canli .ana-dugme"), "Call Selene");
       const hazir = await bekle(() => say("mantia.hazir"), 40);
       sonuc("canlı rehber bağlandı", hazir, `${((Date.now() - t0) / 1000).toFixed(1)} sn`);
+      sonuc("okumada ekran açık tutuluyor", ekranAcik === true, `eklentinin yanıtı ${ekranAcik}`);
       if (hazir) {
         sonuc("rehberin sesi geldi ve çalındı", await bekle(() => say("response.output_audio.delta") > 8 && calinan > 8, 30), `${say("response.output_audio.delta")} parça, ${calinan} ses`);
         await saatIlerliyor("ses saati ilerliyor");
@@ -287,6 +302,7 @@
         await bas(() => dugme(/^End reading$/), "End reading");
         sonuc("okuma kapandı", await bekle(() => iletiler.slice(kapanan).some((x) => /^kapandı/.test(x)) && !bul(".canli"), 12));
         sonuc("okuma bitince mikrofon kapandı", await bekle(() => !acikIzler(), 5));
+        sonuc("okuma bitince ekran bırakıldı", await bekle(() => ekranAcik === false, 5), `eklentinin yanıtı ${ekranAcik}`);
         sonuc("bitiş ekranında kartlar ve yorum", await bekle(() => hepsi(".kart img").length === 3 && duz(bul(".ekran")?.innerText).length > 200), duz(bul(".ekran")?.innerText).slice(0, 160));
         await kare("son");
       } else yaz(`ekranda: ${duz(document.body.innerText).slice(0, 240)}`);

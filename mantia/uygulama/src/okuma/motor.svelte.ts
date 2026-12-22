@@ -289,6 +289,8 @@ export class Okuma {
   /** Saniye sayacının son işlediği an. Telefon arka plandaki uygulamayı uyutunca sayaçlar durur: çıkışın gerçek anı budur. */
   private saniyeT = 0;
   private cikisT = 0;
+  /** Bağlantı uygulamadan çıkılmışken koptu: dönünce kurulur. */
+  private disarida = false;
   /** Rehberin beklemeye geçtiği an. */
   private molaT = 0;
   private sessizUyarildi = false;
@@ -440,6 +442,7 @@ export class Okuma {
 
   private baglan(devam: boolean) {
     if (this.bitirildi) return;
+    this.disarida = false;
     this.hal = "baglaniyor";
     this.hazir = false;
     this.kapatKanal(false);
@@ -931,7 +934,10 @@ export class Okuma {
     if (simdi - son > ARKA_PLAN_MS) return this.uzunCikis(son);
     if (this.hal === "bekliyor" && !this.bekleme && simdi - this.molaT > MOLA_SON_MS) return this.uzunCikis(this.molaT);
     this.zamanKontrol();
-    if (!document.hidden) void this.kamera.denetle();
+    if (!document.hidden) {
+      void this.kamera.denetle();
+      if (this.disarida) this.baglan(true); // dönüş haberi gelmediyse
+    }
     this.baglantiYokla();
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
@@ -998,6 +1004,13 @@ export class Okuma {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
+    if (document.hidden) {
+      // Android 15'ten beri sistem arkadaki uygulamanın ağını keser: orada denemek boşuna, dönünce hemen bağlanılır.
+      this.disarida = true;
+      this.deneme = 0;
+      this.hal = "baglaniyor";
+      return;
+    }
     const sira = this.basladi ? TEKRAR_SN : TEKRAR_SN.slice(0, 5);
     if (this.deneme >= sira.length) {
       if (this.modelYogun) this.bitir(t("Live readings are very busy right now. Please try again in a few minutes."), "yogun");
@@ -1037,6 +1050,7 @@ export class Okuma {
       if (cikis && Date.now() - cikis > ARKA_PLAN_MS) return this.uzunCikis(cikis);
       void this.uyanik.iste();
       void this.ses?.toparla();
+      if (this.disarida) this.baglan(true);
       // Arka plandayken biten zamanlayıcının rehberi şimdi gelir.
       if (this.hal === "bekliyor" && this.uyandiran) this.devamEt();
     }

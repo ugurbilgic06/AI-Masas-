@@ -3,6 +3,7 @@
   // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (yoksa telefondaki kısa anlamlardan).
   import { onMount } from "svelte";
   import { dil, t } from "../dil/dil";
+  import { ondalik, yuzde } from "../dil/sayi";
   import { saatDakika, tarih } from "../dil/tarih";
   import { aboneMi, benimHaritam, git, gunlukYorum, isaretAdi, kaydirmaYeri, kayit, kisiselYorum, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
@@ -54,13 +55,18 @@
     if (k && aboneMi()) {
       const r = await kisiselYorum();
       if (r.ok && r.metin) yorum = { baslik: r.baslik, metin: r.metin, kisisel: true };
-      else yorumHatasi = r.neden ?? t("Couldn't load your reading. Pull down to try again later.");
+      else yorumHatasi = r.neden ?? t("Couldn't write your reading right now. Try again in a moment.");
     }
     if (!yorum) {
       const r = await gunlukYorum(isaret);
       yorum = r?.metin ? { baslik: r.baslik, metin: r.metin, kisisel: false } : null;
     }
     yorumYukleniyor = false;
+  }
+
+  function yenidenDene() {
+    yorum = null;
+    void yorumYukle();
   }
 
   async function isaretSec(i: Isaret) {
@@ -134,7 +140,7 @@
       <div class="ay-ust">
         <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} />
         <div>
-          <p class="ust-yazi">{evreAdi(ay.evre)} · {Math.round(ay.aydinlik * 100)}%</p>
+          <p class="ust-yazi">{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</p>
           <h2>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret">{ISARET_SEMBOL[ay.isaret]}</span></h2>
         </div>
       </div>
@@ -172,9 +178,11 @@
           {#if yorum.baslik}<h3 class="h3">{yorum.baslik}</h3>{/if}
           <p>{yorum.metin}</p>
         {:else}
-          <p>{yedek}</p>
+          <!-- Ay'ın sözleri yukarıdaki kartta duruyor: burada yinelenmez. -->
+          <p>{dongu ? kisiselGunAnlami(dongu.gun) : t("Couldn't write your reading right now. Try again in a moment.")}</p>
         {/if}
         {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
+        {#if !yorumYukleniyor && (yorumHatasi || !yorum)}<button class="dugme ikincil tekrar" onclick={yenidenDene}>{t("Try again")}</button>{/if}
       </article>
 
       {#if !yorumYukleniyor}
@@ -209,7 +217,7 @@
                 <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[x.transit]}</span>
                 <span class="dolgu">
                   <b>{c.baslik}</b>
-                  <small>{c.tema} · {x.orb.toFixed(1)}° · {x.yaklasiyor ? t("building") : t("easing")}</small>
+                  <small>{c.tema} · {ondalik(x.orb)}° · {x.yaklasiyor ? t("building") : t("easing")}</small>
                 </span>
               </li>
             {/each}

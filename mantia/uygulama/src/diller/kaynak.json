@@ -682,10 +682,6 @@
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
-   "k": "Couldn't load your reading. Pull down to try again later.",
-   "n": "ekran: ekranlar/Bugun.svelte"
-  },
-  {
    "k": "Couldn't prepare the image. Please try again.",
    "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
   },
@@ -719,7 +715,7 @@
   },
   {
    "k": "Couldn't write your reading right now. Try again in a moment.",
-   "n": "ekran: ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Uyum.svelte"
   },
   {
    "k": "Counted from the stems and branches of your pillars. Elements you have little of are often the ones you seek out.",
@@ -1138,12 +1134,8 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
-   "k": "Full",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "Full Moon",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/anlamlar.ts"
   },
   {
    "k": "Full compatibility readings",
@@ -1986,12 +1978,8 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
-   "k": "New",
-   "n": "sabit değer · ekran: icerik/adlar.ts"
-  },
-  {
    "k": "New Moon",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/anlamlar.ts"
   },
   {
    "k": "New people get a careful look first and a snack second. Soon they're telling you about their mother and can't remember how it started.",
@@ -3675,7 +3663,7 @@
   },
   {
    "k": "Try again",
-   "n": "ekran: App.svelte, ekranlar/OkumaSonu.svelte, tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: App.svelte, ekranlar/Bugun.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "Tuesday",
@@ -5063,7 +5051,7 @@
   },
   {
    "k": "orb {0}°",
-   "n": "{0} = a.orb.toFixed(1) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = ondalik(a.orb) · ekran: ekranlar/Harita.svelte"
   },
   {
    "k": "passion and action",

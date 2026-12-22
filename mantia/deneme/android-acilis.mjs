@@ -106,6 +106,9 @@ async function onde(re, sn = 12) {
   return "";
 }
 
+/** Uygulamanın penceresi telefonun ekranını açık tutuyor mu (FLAG_KEEP_SCREEN_ON)? */
+const ekranTutuluyor = () => /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(dene(() => kabuk("dumpsys", "power")));
+
 // ---------- çökme ve küçültme hataları ----------
 const surec = () => dene(() => kabuk("pidof", PAKET).trim().split(/\s+/)[0]);
 function cokmeler() {
@@ -147,6 +150,8 @@ const API = Number(kabuk("getprop", "ro.build.version.sdk").trim());
 const WEBVIEW = dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*?, ([\d.]+)\)/)?.[1]) || "";
 not(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${WEBVIEW || "okunamadı"}`);
 dene(() => adb("uninstall", PAKET));
+// Uygulama ekranı yalnız okumada açık tutar; uzun beklemelerde öykünücünün ekranı kapanmasın.
+dene(() => kabuk("settings", "put", "system", "screen_off_timeout", "1800000"));
 ucak(true);
 adb("install", MAGAZA);
 const bilgi = kabuk("dumpsys", "package", PAKET);
@@ -457,6 +462,7 @@ try {
   kare("harita-acilis");
   await basYazi("/^Enter Mantia/", "Enter Mantia");
   sonuc("B: ana ekran açıldı", !!(await bekle(`document.querySelectorAll(".turler .tur").length >= 6 ? 1 : 0`)));
+  sonuc("B: ana ekranda telefonun ekranı kendi süresinde kapanabilir", !ekranTutuluyor());
   await uyu(1500);
   kare("oku");
   for (const ad of ["Today", "Chart", "Journal", "You", "Read"]) {
@@ -483,6 +489,7 @@ try {
   sonuc("B: rehberin sesi geldi ve hoparlöre verildi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8 && window.__calinan > 4`, 30)), `${await s.deger("window.__calinan")} parça`);
   await uyu(2500);
   kare("canli-tarot");
+  sonuc("B: okuma sürerken ekran açık tutuluyor", ekranTutuluyor());
   saatOkunuyor("B, canlı okuma");
   const kart = await bekle(`(() => { const i = [...document.querySelectorAll(".canli .kart:not(.kapali) img")].find((i) => i.complete && i.naturalWidth > 300); return i ? i.naturalWidth + "x" + i.naturalHeight : 0; })()`, 90); // ilk bakış kartlar kapalıyken anlatılır (45 sn sürebiliyor)
   await uyu(1500);
@@ -509,6 +516,7 @@ try {
   sonuc("B: okuma kapandı, son ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
   await uyu(1200);
   kare("son");
+  sonuc("B: okuma bitince ekran bırakıldı", !ekranTutuluyor());
   not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
   geriTusu();
   sonuc("B: geri tuşu ana ekrana döndü", !!(await bekle(`document.querySelector(".turler") ? 1 : 0`, 8)));

@@ -16,6 +16,7 @@ public struct CapacitorView: UIViewControllerRepresentable {
 class MantiaViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
+        bridge?.registerPluginInstance(EkranPlugin())
     }
 
     override func viewIsAppearing(_ animated: Bool) {
@@ -40,5 +41,26 @@ class MantiaViewController: CAPBridgeViewController {
         if #available(iOS 27.0, *) { altta = pencere.bounds.height < pencere.bounds.width * 2.5 ? 140 : 76 }
         let ek = UIEdgeInsets(top: max(0, 28 - pencere.safeAreaInsets.top), left: 0, bottom: max(0, altta - pencere.safeAreaInsets.bottom), right: 0)
         if additionalSafeAreaInsets != ek { additionalSafeAreaInsets = ek }
+    }
+}
+
+/// Canlı okumada (telefon fincana ya da kartlara bakarken) ekran kararmaz; başka ekranda iPhone'un kendi süresi işler.
+/// Sayfanın kendi isteği (navigator.wakeLock) yetmez: WebKit ilk izni ancak dokunuştan sonraki birkaç saniyede verir, ilk
+/// okumada araya kamera ve mikrofon izni pencereleri girer.
+@objc(EkranPlugin)
+public class EkranPlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "EkranPlugin"
+    public let jsName = "Ekran"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "acikTut", returnType: CAPPluginReturnPromise)
+    ]
+
+    /// { acik }: true ise uygulama öndeyken ekran kapanmaz. Yanıt sistemdeki son durumdur.
+    @objc func acikTut(_ call: CAPPluginCall) {
+        let acik = call.getBool("acik") ?? false
+        DispatchQueue.main.async {
+            UIApplication.shared.isIdleTimerDisabled = acik
+            call.resolve(["acik": UIApplication.shared.isIdleTimerDisabled])
+        }
     }
 }

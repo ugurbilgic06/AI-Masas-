@@ -8,7 +8,9 @@ import type { Cisim, Isaret } from "../gok/temel";
 import type { MelekDeseni } from "../gok/sayi";
 import { AY_BURCU, EVRE, GERI, GUN } from "./sozler";
 
-export const evreAdi = (e: AyEvresi) => t(e.charAt(0).toUpperCase() + e.slice(1).replace(/-/g, " "));
+/** Ay evresinin adı. "New" ve "Full" tek başına çevrilince anlamını yitirir (Türkçede "Yeni"), o ikisi tam adıyla yazılır. */
+export const evreAdi = (e: AyEvresi) =>
+  e === "new" ? t("New Moon") : e === "full" ? t("Full Moon") : t(e.charAt(0).toUpperCase() + e.slice(1).replace(/-/g, " "));
 
 export const evreAnlami = (e: AyEvresi) => t(EVRE[e]);
 

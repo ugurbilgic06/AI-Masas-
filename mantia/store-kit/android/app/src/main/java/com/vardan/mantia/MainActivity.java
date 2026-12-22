@@ -9,7 +9,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.view.WindowManager;
 import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.PluginHandle;
@@ -56,12 +55,12 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(CubukZeminiPlugin.class);
         // Google Play'in yaş sinyali (ABD'nin yaş yasaları; 18+ uygulama).
         registerPlugin(YasSinyaliPlugin.class);
+        // Canlı okumada ekranın açık kalması.
+        registerPlugin(EkranPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         PluginHandle cubukEklentisi = getBridge() == null ? null : getBridge().getPlugin("CubukZemini");
         if (cubukEklentisi != null) cubuk = (CubukZeminiPlugin) cubukEklentisi.getInstance();
-        // Canlı derste eller iş başındayken ekran kararmasın.
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ses = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
     }
 

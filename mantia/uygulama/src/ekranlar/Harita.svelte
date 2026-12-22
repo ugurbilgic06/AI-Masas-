@@ -4,6 +4,7 @@
   // Nine Star Ki; Kore Saju'su aynı sütunları okur), Daha fazla (numeroloji, Maya, Tay rengi, Kelt ağacı).
   // Hepsi telefonda hesaplanır; rehberle konuşma "harita" okuması olarak açılır.
   import { kucuk, t } from "../dil/dil";
+  import { ondalik } from "../dil/sayi";
   import { saatDakika, tarih } from "../dil/tarih";
   import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { buyukUclu, yerelDogum } from "../gok/kisi";
@@ -210,7 +211,7 @@
                   <span class={["glif", "isaret", "aci", { uyumlu, gergin: a.tur === "square" || a.tur === "opposition" }]} aria-hidden="true">{ACI_SEMBOL[a.tur]}</span>
                   <span class="dolgu">
                     <b>{t("{0} {1} {2}", cisimAdi(a.a), kucuk(aciAdi(a.tur)), cisimAdi(a.b))}</b>
-                    <small>{aciSozu(a.tur)} · {t("orb {0}°", a.orb.toFixed(1))}</small>
+                    <small>{aciSozu(a.tur)} · {t("orb {0}°", ondalik(a.orb))}</small>
                   </span>
                 </li>
               {/each}
