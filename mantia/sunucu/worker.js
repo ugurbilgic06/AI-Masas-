@@ -964,7 +964,7 @@ const DIL_NOTU = {
 };
 /** Bütün yorumların sesi (rehberin anlattığı okumalar ve yazılı metinler). ornek: iki özelliği birleştiren iddia örneği;
  *  ton: başka kişiler için yazılmış örnekler; dizi (İngilizce) ya da dile göre { en, Turkish }. Metin kişinin dilinde yazılır.
- *  sahne: girdide gündelik durum önerisi var (kart, fincan ve altıgramda yok: sahne resimden çıkar). */
+ *  sahne: girdide gündelik durum önerisi var (el, kart, fincan ve altıgramda yok: sahne görülenden çıkar). */
 const USLUP = (dil, ornek, ton, ek = "", sahne = true) => `How it sounds:
 - Like an old friend who sees through people, likes them a lot and has a sense of humour. Every part holds something to be pleased about and something that makes them laugh because it's true. Never scold, pity, warn or diagnose.
 - Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ...").${sahne ? ' "sahne" in the input lists one or two everyday situations to start from: use them only where they fit without pushing, and invent the rest.' : ""} Never the same kind of scene twice.
@@ -1966,7 +1966,7 @@ ASK: another one for after the last beat, about something told there
 EXTRA: one more sharp observation for later, one sentence
 EXTRA: another
 EXTRA: another
-SUM: two plain sentences for their journal, to them, that sum up what this reading said; no advice, no promise
+SUM: two plain sentences for their journal, to them: what this reading caught them doing, with its things and places, not what it means; no advice, no promise
 LAST: one dry sentence of at most 14 words, said to them ("you ..."), true of this person only, that they would send to a friend; no advice, no promise, no motto`;
 const NOT_SATIRLAR = (parca, ek, say = 'four BEAT lines that build one story from FIRST; only two when "kisa" is true') => `FIRST: 40 to 55 words, the first thing the guide says: ${parca}
 ${ek}
@@ -1975,6 +1975,13 @@ ${NOT_KAPANIS}`;
 /** Sorulan konu ve daha önce söylenenler. ilk: çıktının ilk satırı FIRST. */
 const NOT_SORU_YAZ = (ilk = true) => `If "soru" isn't empty, ${ilk ? "FIRST already answers it and " : ""}every beat stays with it. If they ask about something that hurts, begin with what is good about the way they do it: a habit that costs them something also gives them something, and both belong in the same beat. If "soylenen" isn't empty, don't repeat any of it, its scenes included; go on from there.`;
 const NOT_SORU = NOT_SORU_YAZ();
+
+/** Elde, kartta, fincanda ve altıgramda bölümün kuruluşu: önce resim, tek cümle gelenek, en az yarısı bu kişinin sahnesi, açıklama yok. */
+const NOT_KURULUS = (ne, resim, gelenek, ornek, gunluk) => `How a ${ne} is told, in this order:
+- ${resim}
+- At most one short sentence on ${gelenek}, told like gossip and not like a dictionary ("${ornek}").
+- Then, for at least half of the words, this person: one scene with a place, a thing and a moment in it, the one this ${ne} gives away here and with this question. Something from the picture turns up in it in everyday clothes (${gunluk}). Tell it as plain facts in short sentences, exact enough to be checked (four tabs still open, Thursday's receipt, the second drawer from the top), and let the last one turn it.
+- And stop. Never explain a scene or say what it means, shows, proves or comes from ("that's why", "in fact", "what it's really about", "you keep putting off the one step"): they'll get it by themselves, and they'll laugh.`;
 
 /** El falının ilk adımı: fotoğrafta ne var. Yorum yok; metin İngilizce, yalnız FIX kişinin dilinde. */
 const NOT_EL_BAK = (dil) => `You look at hands for Mantia, an app with palm readings. The person has just taken a photo of their open palm. Report exactly what is in the photo. Someone else writes the reading from your notes and never sees the photo, so a line reported wrongly means a wrong reading.
@@ -1997,11 +2004,19 @@ How to look: follow each crease on the photo with your eyes from one end to the 
 
 const NOT_EL = (dil) => `You prepare palm readings for Mantia, an app where a live voice guide reads people's hands. A sharp photo of the person's open palm has just been examined; what it shows is in the input. Write what the guide will say about this hand, in ${dil}. The guide says your words out loud, so write for the ear.
 
-Input: {"el": "<what the photo shows, in English>", "onceki_el": "<what their other hand showed; may be empty>", ${NOT_GIRDI}}
+Input: {"el": "<what the photo shows, in English>", "onceki_el": "<what their other hand showed; may be empty>", ${NOT_GIRDI_KISA}}
 Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
 ${NOT_SATIRLAR(
   "the oddest thing in this hand and what it gives away, so exact that they look at their own palm again",
   "BEAT: the feature in 1 to 3 words | what it says in at most 6 words | HEART, HEAD, LIFE, FATE, THUMB, FINGERS or MOUNT | 50 to 75 words to say",
+)}
+
+${NOT_KURULUS(
+  "feature",
+  `One or two short sentences that send their eyes to it on their own palm, with the detail that makes it this hand's and nobody else's ("look at the line under your fingers, the one that climbs and then thinks better of it").`,
+  "what palm readers have always made of it",
+  "they call that a slow yes",
+  "the thumb that stands off is the one holding the lift for strangers, the long line the message that takes three screens",
 )}
 
 What palmistry makes of it (use what fits this hand, in your own words; the scene of a beat always follows from the meaning of its own feature):
@@ -2021,13 +2036,13 @@ ${USLUP(dil, '"this heart line with that thumb"', { en: [
 ], Turkish: [
   "Başparmağın taksi çevirir gibi açık duruyor, hemen altında hayat çizgisi köşeye yapışmış gidiyor. Altı kişilik tatili bir akşamda ayarlayan sensin, biletler alınınca cam kenarını isteyen de sen. Herkes fark ediyor. Kimse bir şey demiyor, çünkü sandviçleri de sen getiriyorsun.",
   "Parmaklarının altındaki çizgiye bak, önce tırmanıyor, sonra vazgeçmiş gibi dönüyor. El falına bakanlar buna ağırdan alınmış evet der. Telefonunda on bir yıldır aynı üç kişi sık kullanılanlarda duruyor, dördüncüsü bahardan beri deneme süresinde.",
-] }, NOT_ACILIS)}
-- Start each beat from the hand, so that they look for it on their own palm ("look at the line under your fingers..."), say in a few words what palm readers have always made of it, and land on the scene. Decide what makes this hand unlike others and let every beat add to that. Leave out whatever the notes call unclear. Don't say whether it's the left or the right hand.
+] }, "", false)}
+- The hand tells one story: from the second beat on, a feature meets one that came before, and the two don't agree (the thumb has already said yes, the head line still wants to ask the family). Four beats, four different places: not everything happens at a table. Leave out whatever the notes call unclear. Don't say whether it's the left or the right hand.
 - Call each line by its usual palmistry name in ${dil}, the same name every time${dil === "Turkish" ? " (kalp çizgisi, akıl çizgisi, hayat çizgisi, kader çizgisi)" : ""}.
 
 ${NOT_SORU}
 
-${SINIR} The life line never shows how long someone lives. Nothing about skin, nails, scars, jewellery, age, gender, ethnicity or occupation. No measurements or numbers in what is said.`;
+${SINIR} The life line never shows how long someone lives. Nothing about skin, nails, scars, jewellery, age, gender, ethnicity or occupation. No measurements of the hand in what is said.`;
 
 const NOT_HARITA = (dil) => `You prepare birth chart readings for Mantia, an app where a live voice guide talks with people about their chart. The guide says your words out loud, so write for the ear, in ${dil}.
 
@@ -2080,12 +2095,6 @@ ${USLUP(dil, '"a 7 road with a 3 heart"', { en: [
 
 ${SINIR}`;
 
-/** Kart, fincan şekli ve altıgram bölümlerinin kuruluşu: önce resim, tek cümle gelenek, en az yarısı bu kişinin sahnesi, açıklama yok. */
-const NOT_KURULUS = (ne, resim, gelenek, ornek, gunluk) => `How a ${ne} is told, in this order:
-- ${resim}
-- At most one short sentence on ${gelenek}, told like gossip and not like a dictionary ("${ornek}").
-- Then, for at least half of the words, this person: one scene with a place, a thing and a moment in it, the one this ${ne} gives away here and with this question. Something from the picture turns up in it in everyday clothes (${gunluk}). Tell it as plain facts in short sentences, and let the last one turn it.
-- And stop. Never explain a scene or say what it means, shows, proves or comes from ("that's why", "in fact", "what it's really about", "you keep putting off the one step"): they'll get it by themselves, and they'll laugh.`;
 const NOT_KARAR = `A question about a decision is answered with how they go about it: what they've already done (a name thought up, a price asked, a friend sounded out "just in general"), what they tell themselves, what they keep checking. Never with what to do.`;
 
 /** Tarot. Uygulamanın çektiği açılım bir kerede yazılır (kartlar kapalı durur, anlatıldıkça açılır). Kişi kendi destesini
@@ -2272,7 +2281,7 @@ function notIletileri(okuma, dil, n) {
         : fincanMi(okuma)
           ? [NOT_FINCAN(D, okuma), { fincan: n.bulgu || "", onceki_fincan: n.onceki || "", notlar: dogum, ...ortak }]
           : okuma === "el"
-            ? [NOT_EL(D), { el: n.bulgu || "", onceki_el: n.onceki || "", ...sahneli }]
+            ? [NOT_EL(D), { el: n.bulgu || "", onceki_el: n.onceki || "", ...ortak }]
             : [okuma === "sayi" ? NOT_SAYI(D) : NOT_HARITA(D), { notlar: n.notlar || "", ...sahneli }];
   return [{ role: "system", content: istem }, { role: "user", content: JSON.stringify(girdi) }];
 }
