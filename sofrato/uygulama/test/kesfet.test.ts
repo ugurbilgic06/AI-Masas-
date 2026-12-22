@@ -132,6 +132,12 @@ describe("dolap eşleştirmesi", () => {
     for (let i = 1; i < l.length; i++) expect(l[i].eksik.length).toBeGreaterThanOrEqual(l[i - 1].eksik.length);
   });
 
+  it("yalnız teknik öğreten dersler yemek diye önerilmez, omlet ve pilav kalır", () => {
+    const l = eslestir(tarifler, ["soğan", "havuç", "yumurta", "tereyağı", "pirinç", "tavuk"], true).map((e) => e.tarif.id);
+    for (const id of ["sogan-dograma", "julyen-dograma", "bicak-tutusu", "besamel-sos", "hamur-yogurma", "tabaga-sunum"]) expect(l).not.toContain(id);
+    for (const id of ["yumurta-haslama", "fransiz-omleti", "pirinc-pilavi"]) expect(l).toContain(id);
+  });
+
   it("katalogdaki her malzeme okunabiliyor: tam dolapla her tarif tamamlanır", () => {
     const hepsi = GRUPLAR.flatMap((g) => g.kalemler);
     for (const p of tarifler.filter((x) => x.id !== SERBEST)) {

@@ -6,7 +6,7 @@
 
 import { t, yerel } from "../dil/dil";
 import { sadelestir } from "./kesfet";
-import { malzemeOku, SERBEST, type Malzeme, type Tarif } from "./tipler";
+import { malzemeOku, SERBEST, teknikDersMi, type Malzeme, type Tarif } from "./tipler";
 
 export type Grup = "sebze" | "et" | "sut" | "kiler" | "yesil" | "tatli" | "temel";
 
@@ -307,7 +307,7 @@ export function tarifEslestir(p: Tarif, elde: string[], temel: boolean): Eslesme
 export function eslestir(tarifler: Tarif[], elde: string[], temel: boolean, enCokEksik = 3): Eslesme[] {
   if (!elde.length) return [];
   return tarifler
-    .filter((p) => p.id !== SERBEST && p.malzemeler.length > 0)
+    .filter((p) => p.id !== SERBEST && p.malzemeler.length > 0 && !teknikDersMi(p))
     .map((p) => tarifEslestir(p, elde, temel))
     .filter((e) => e.kullanilan.length > 0 && e.eksik.length <= enCokEksik)
     .sort((a, b) => a.eksik.length - b.eksik.length || b.kullanilan.length - a.kullanilan.length || b.oran - a.oran);

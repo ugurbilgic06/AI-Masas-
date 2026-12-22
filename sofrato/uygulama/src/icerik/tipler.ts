@@ -97,6 +97,8 @@ export const desenMi = (p: Pick<Tarif, "id" | "desen">) => !!p.desen || p.id.sta
 
 /** Tarif bu rafta mı: ana raf ya da ek raf. */
 export const raftaMi = (p: Pick<Tarif, "raf" | "raflar">, raf: string) => p.raf === raf || !!p.raflar?.includes(raf);
+/** Yalnız teknik öğreten şef okulu dersi (bıçak tutuşu, soğan doğrama): dolaptan "ne pişirsem" listesine girmez. */
+export const teknikDersMi = (p: Pick<Tarif, "raf" | "raflar">) => p.raf === "okul" && !p.raflar?.length;
 
 /** Alerjen ve diyet etiketinin ekranda gösterilen biçimi: ilk harf büyük. */
 /** Etiket, diyet ya da alerjen adı: seçili dilde, baş harfi büyük. */
