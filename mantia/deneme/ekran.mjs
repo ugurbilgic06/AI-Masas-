@@ -141,7 +141,7 @@ await b.close();
 const CANLI = {
   tarot: { bolum: 3, niyet: "Should I take the new job?", ek: { acilim: "uclu", cekilen: [{ kart: "tower", ters: false, pozisyon: "past" }, { kart: "star", ters: false, pozisyon: "present" }, { kart: "two-of-cups", ters: false, pozisyon: "future" }] } },
   kahve: { bolum: 2, kamera: "fincan", niyet: "Is it time to move to another city?", ek: { fincanHazir: true } },
-  el: { bolum: 2, kamera: "avuc", niyet: "What does my hand say about how I love?", ek: {} },
+  el: { bolum: 2, kamera: "avuc", niyet: "", ek: {} },
 };
 if (listede("canli") || Object.keys(CANLI).some((x) => listede(`canli-${x}`))) {
   const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";

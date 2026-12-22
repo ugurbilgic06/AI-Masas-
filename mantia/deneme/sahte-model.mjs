@@ -152,8 +152,9 @@ const BAKIS_FINCAN = [
 const BAKIS_FINCAN_GERCEK = [
   "CLEAR: yes", "VIEW: inside of the cup | right",
   "SHAPE: a small ring | at the bottom; by the handle | [626,525,700,590] | a tiny white circle cleanly ringed by dark grounds",
-  "SHAPE: a winding river | on the side; opposite the handle | [287,320,713,440] | a bright white squiggly line cutting through dark grounds",
   "SHAPE: a gliding bird | near the rim; between | [87,320,200,770] | a dark arched mass tapering off into a wing on the right",
+  "SHAPE: a winding path | on the side; opposite the handle | [287,320,713,440] | a bright white squiggly line cutting through dark grounds",
+  "SHAPE: a smooth stone | near the rim; opposite the handle | [113,335,227,495] | a clean rounded oval patch just under the dark arch",
   "GROUNDS: thick cracked grounds pool at the bottom and climb up the left wall, the side toward the handle stays clean",
   "ODD: a tiny, almost perfectly round white ring sitting alone near the bottom edge of the clean patch",
 ];
