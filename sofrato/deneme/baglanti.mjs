@@ -149,7 +149,9 @@ async function gecCikis(tarayici) {
   if (!(await u.gelince(0, "sofrato.hazir", 20))) return sonuc("geç gelen çıkış: oturum açıldı", false);
   await u.gelince(0, "response.output_audio.delta", 8);
   await u.s.evaluate(() => { for (let i = 0; i < 2; i++) document.dispatchEvent(new Event("visibilitychange")); });
-  const hazir = await u.gelince(1, "sofrato.hazir", 10);
+  await bekle(300);
+  // Aynı anda gelen ikinci haber, henüz açılmamış bağlantının yerine yenisini koyar: şef sonuncusunda gelir.
+  const hazir = await u.gelince(u.baglantilar.length > 2 ? 2 : 1, "sofrato.hazir", 10);
   sonuc("geç gelen çıkış: pişirme durup yeniden bağlandı", !!hazir && u.baglantilar[0].giden.some((g) => g.tip === "bitir"));
   await bekle(2000);
   sonuc("geç gelen çıkış: ekran canlı", (await u.s.evaluate(() => window.__sofrato.ders.etkin?.hal)) === "canli", `${u.baglantilar.length} bağlantı`);
@@ -306,8 +308,8 @@ const tarayici = await chromium.launch({
   args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`, "--autoplay-policy=no-user-gesture-required"],
 });
 const hepsi = (l) => Promise.all(l.map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
-const YALNIZ = process.env.YALNIZ; // "cikis", "mola" ya da "yarim": yalnız o parça
-if (!YALNIZ) await hepsi([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)]);
+const YALNIZ = process.env.YALNIZ; // "ilk", "yarim", "mola" ya da "cikis": yalnız o parça
+if (!YALNIZ || YALNIZ === "ilk") await hepsi([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)]);
 if (!YALNIZ || YALNIZ === "yarim") await hepsi([yarimSoz(tarayici, false), yarimSoz(tarayici, true)]);
 if (!YALNIZ || YALNIZ === "mola") await hepsi([agsizCikis(tarayici), uzunMola(tarayici)]);
 if (!YALNIZ || YALNIZ === "cikis") await hepsi([uzunCikis(tarayici, "zamaninda", 35), uzunCikis(tarayici, "zamaninda", 3 * 3600, true), uzunCikis(tarayici, "gec", 62), uzunCikis(tarayici, "sayac", 62)]);
