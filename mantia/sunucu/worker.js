@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.4";
+const SURUM = "0.6.5";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -2732,7 +2732,7 @@ export class Oturum extends DurableObject {
     const gecmisEkle = (kim, metin) => {
       const t = String(metin || "").replace(/\s+/g, " ").trim();
       if (!t) return;
-      s.gecmis.push({ kim, metin: t.slice(0, 260) });
+      s.gecmis.push({ kim, metin: t.length > 260 ? `${t.slice(0, 110)} … ${t.slice(-150)}` : t }); // sorduğu soru sözün sonundadır
       if (s.gecmis.length > 24) s.gecmis.splice(0, s.gecmis.length - 24);
     };
     /** En yeni en çok 12 satır, ~1400 karakter: rehberin sözleri tırnak içinde, uygulama olayları düz. Bağlanırken
@@ -2771,7 +2771,10 @@ export class Oturum extends DurableObject {
         .join(";");
 
     let hazir = false;
+    let tutulan = null; // bağlantı yenilenirken modele gidecekler (yenile)
+    let sonSesler = []; // modele giden son 0,8 saniyelik ses: [an, ileti]
     const yukariGonder = (x) => {
+      if (tutulan) return void tutulan.push(x);
       try {
         yukari.send(typeof x === "string" ? x : JSON.stringify(x));
       } catch {}
@@ -3492,56 +3495,63 @@ export class Oturum extends DurableObject {
     };
 
     // ---- Arka plan yenilemesi ----
-    // Gemini Live her yanıtta bütün konuşma geçmişini yeniden sayar; oturum uzadıkça dakika maliyeti büyür. Her
-    // yenile_sn saniyede bir, sessiz bir anda yeni bir bağlantı kısa özet ve aynı okumayla açılır, hazır olunca
-    // ses ve görüntü ona geçer, eski kapanır. Kullanıcı kopma duymaz; rehber selamlamadan devam eder.
+    // Gemini Live her yanıtta bütün konuşma geçmişini yeniden sayar; oturum uzadıkça dakika maliyeti büyür. yenile_sn
+    // saniyede bir, rehber sözünü bitirir bitirmez (ya da ortalık sessizken) yeni bir bağlantı kısa özet ve aynı okumayla
+    // açılır, ses ve görüntü ona geçer, eski kapanır. Kullanıcı kopma duymaz; rehber selamlamadan devam eder.
+    /** Süren ya da yanıt bekleyen söz yok. Model kişinin konuştuğunu ancak söz bitince bildirir; sürdüğünü kapı bilir. */
     const sakin = () => {
       const t = Date.now();
-      if (s.yanitta) return false;
+      if (s.yanitta || kapi.konusuyor(t)) return false;
       // Yorum anlatılırken bağlantı yenilenmez; çok uzarsa (4 dk) bölümler arasında yenilenir, notlar yeni bağlantıya gider.
-      if (!s.yenileniyor && (yon.yaziliyor || siradaki()) && !yon.duraklat && t - s.ustBasla < (ayar.yenile_sn + 240) * 1000) return false;
+      if ((yon.yaziliyor || siradaki()) && !yon.duraklat && t - s.ustBasla < (ayar.yenile_sn + 240) * 1000) return false;
       if (s.konusuyor && t - s.sonKonusma < 15000) return false;
-      return t - s.sonKonusma > 5000 && t - s.sonYanit > 3500 && t - s.sonArac > 4000 && !(s.istekT && t - s.istekT < 10000);
+      if (s.sonKonusma > s.yanitBasi && t - s.sonKonusma < 5000) return false;
+      return t - s.sonYanit > 250 && t - s.sonArac > 4000 && !(s.istekT && t - s.istekT < 10000);
     };
     const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
+    /** Geçiş ~1 sn sürer. Bu sırada modele gidecekler tutulur, sonra eksiksiz iletilir: kişi tam o anda konuşmaya başlarsa sözü
+     *  iki bağlantıya bölünüp yanıtsız kalmaz. Yumuşak başlayan sözü kapı geç tanır, bu yüzden geçişten önceki son ses de yeni
+     *  bağlantıya gider. Yeni bağlantı yetişmezse eskisiyle sürülür, biraz sonra yeniden denenir. */
     const yenile = async () => {
       const t0 = Date.now();
-      const r = await ustAc();
-      if (s.bitti) {
-        try { r.ws && r.ws.close(1000, "bitti"); } catch {}
-        return;
+      const sonraDene = (sn) => (s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - sn) * 1000);
+      const oncekiSes = sonSesler.filter(([an]) => t0 - an < 1000).map(([, ileti]) => ileti);
+      tutulan = [];
+      try {
+        const acilan = ustAc();
+        const r = (await Promise.race([acilan, uyu(4000)])) || { durum: 0, govde: "4 sn'de açılmadı" };
+        const yeni = r.ws;
+        if (!yeni || s.bitti) {
+          acilan.then((g) => g.ws?.close(1000, "vazgecildi")).catch(() => {});
+          sonraDene(60);
+          if (!s.bitti) kaydet(env, "yenileme_hata", { oturum: o.id, durum: r.durum, govde: String(r.govde || "").slice(0, 200) });
+          return;
+        }
+        const b = ustBilgi.get(yeni);
+        const ozet = ozetYaz();
+        yeni.send(JSON.stringify(oturumAyari(o, true, ayar, { zaman: zamanYazisi(), ozet, yenileme: true, notlar: notMetni() })));
+        await Promise.race([new Promise((c) => (b.hazir = c)), uyu(2500)]); // bazı modeller session.updated göndermeyebilir
+        b.hazir = null;
+        // Eski bağlantı bu arada yine söze başladıysa sözü kesilmez.
+        if (s.bitti || b.kapandi || s.yanitta) {
+          try { yeni.close(1000, "vazgecildi"); } catch {}
+          sonraDene(30);
+          return;
+        }
+        const eski = yukari;
+        yukari = yeni;
+        tutulan.unshift(...oncekiSes);
+        s.ustBasla = Date.now();
+        s.yenileme++;
+        s.kullanim.yenileme = s.yenileme;
+        // Eski bağlantı son maliyet olayını gönderebilsin diye biraz sonra kapanır.
+        zamanlayicilar.push(setTimeout(() => { try { eski.close(1000, "yenilendi"); } catch {} }, 4000));
+        kaydet(env, "yenileme", { oturum: o.id, n: s.yenileme, sn: Math.round((Date.now() - s.basla) / 1000), hazirlik_ms: Date.now() - t0, ozet_kr: ozet.length, maliyet: s.kullanim.maliyet_son ?? null });
+      } finally {
+        const bekleyen = tutulan;
+        tutulan = null;
+        bekleyen.forEach(yukariGonder);
       }
-      if (!r.ws) {
-        // Açılamadıysa etkin bağlantı sürer; bir dakika sonra yeniden denenir.
-        s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 60) * 1000;
-        kaydet(env, "yenileme_hata", { oturum: o.id, durum: r.durum, govde: String(r.govde || "").slice(0, 200) });
-        return;
-      }
-      const yeni = r.ws;
-      const b = ustBilgi.get(yeni);
-      const ozet = ozetYaz();
-      yeni.send(JSON.stringify(oturumAyari(o, true, ayar, { zaman: zamanYazisi(), ozet, yenileme: true, notlar: notMetni() })));
-      await new Promise((c) => {
-        b.hazir = c;
-        setTimeout(c, 2500); // bazı modeller session.updated göndermeyebilir
-      });
-      b.hazir = null;
-      // Hazırlık sırasında konuşma ya da yanıt başladıysa sakin anı en çok 20 sn bekle.
-      const sinir = Date.now() + 20000;
-      while (!s.bitti && !b.kapandi && !sakin() && Date.now() < sinir) await uyu(250);
-      if (s.bitti || b.kapandi || !sakin()) {
-        try { yeni.close(1000, "vazgecildi"); } catch {}
-        if (!s.bitti) s.ustBasla = Date.now() - Math.max(0, ayar.yenile_sn - 30) * 1000;
-        return;
-      }
-      const eski = yukari;
-      yukari = yeni;
-      s.ustBasla = Date.now();
-      s.yenileme++;
-      s.kullanim.yenileme = s.yenileme;
-      // Eski bağlantı son maliyet olayını gönderebilsin diye biraz sonra kapanır.
-      zamanlayicilar.push(setTimeout(() => { try { eski.close(1000, "yenilendi"); } catch {} }, 4000));
-      kaydet(env, "yenileme", { oturum: o.id, n: s.yenileme, sn: Math.round((Date.now() - s.basla) / 1000), hazirlik_ms: Date.now() - t0, ozet_kr: ozet.length, maliyet: s.kullanim.maliyet_son ?? null });
     };
 
     let ilkUst = await ustAc();
@@ -3596,7 +3606,7 @@ export class Oturum extends DurableObject {
           yenile()
             .catch((e) => kaydet(env, "yenileme_hata", { oturum: o.id, hata: String(e).slice(0, 200) }))
             .finally(() => { s.yenileniyor = false; });
-        }, 1000)
+        }, 250)
       );
 
     // İstemciden gelenler: yalnız tanınan olaylar yukarı gider.
@@ -3620,7 +3630,11 @@ export class Oturum extends DurableObject {
               if (g <= Math.max(0.018, yon.taban * 3)) yon.taban = yon.taban * 0.97 + g * 0.03;
               else if (!kapi.arkadan(t)) yon.kisiSes = t; // arkada sürekli ses varken yalnız kişinin belirgin sözü sayılır
             }
-            for (const ses of iletilen) yukariGonder({ type: "input_audio_buffer.append", audio: ses });
+            for (const ses of iletilen) {
+              const ileti = { type: "input_audio_buffer.append", audio: ses };
+              sonSesler = [...sonSesler, [t, ileti]].slice(-8);
+              yukariGonder(ileti);
+            }
           }
           break;
         case "kare":
@@ -3779,6 +3793,7 @@ function mikrofonKapisi(tutMs, kat) {
   let son = []; // son 0,8 saniyenin düzeyleri
   let aday = []; // eşiği aşan ama henüz söz sayılmayan parçalar: [an, düzey]
   let soz = null, sonSoz = 0; // kişinin süren (sessizlik giderken biten) sözü
+  let sozT = 0; // kişinin yanıtlanmamış sözü en son bu anda sürüyordu
   let bekleT = 0; // rehberden söz isteniyor
   let susT = 0; // kişinin sözü bitti, modele sessizlik gidiyor
   let rehberSon = 0; // rehberin iletilen sesi telefonda bu ana dek çalar
@@ -3810,7 +3825,7 @@ function mikrofonKapisi(tutMs, kat) {
       if (d <= esik || aday.length < 3 || enYuksek < tepe * kat) return false;
       soz = { bas: aday[0][0], son: t, esik, ust, arka: tepe, tanik: zemin.length, tepe: enYuksek, d: aday.map((a) => a[1]) };
       aday = [];
-      sonSoz = t;
+      sonSoz = sozT = t;
       return false;
     }
     soz.d.push(d);
@@ -3834,7 +3849,7 @@ function mikrofonKapisi(tutMs, kat) {
   const yeniden = () => {
     soz = null;
     aday = [];
-    bekleT = susT = 0;
+    bekleT = susT = sozT = 0;
   };
   return {
     /** Rehberden söz bekleniyor. */
@@ -3864,6 +3879,8 @@ function mikrofonKapisi(tutMs, kat) {
       rehberSon = 0;
       suruyor = false;
     },
+    /** Kişi konuşuyor ya da az önce sustu, yanıt bekliyor. */
+    konusuyor: (t) => t - sozT < 5000 || (aday.length > 1 && t - aday.at(-1)[0] < 1200),
     /** Duyulan ses arka plandan (konuşma ya da yüksek uğultu): kişi son 2,5 saniyede belirgin bir söz söylemedi. */
     arkadan: (t) => kat > 0 && zemin.length >= 8 && (sesli || ust >= 0.018) && t - sonSoz > 2500,
     /** Son parçanın düzeyi (0-1). */
@@ -3871,6 +3888,7 @@ function mikrofonKapisi(tutMs, kat) {
     /** Telefondan gelen 100 ms'lik parça; modele iletilecek parçaları verir. */
     parca(ses, t) {
       const d = (duzey = pcmDuzeyi(ses));
+      if (soz || susT) sozT = t;
       if (susT) {
         const y = d > sozSiniri();
         if (y) aday.push([t, d]);
@@ -4069,7 +4087,7 @@ async function ozTest(env, istek) {
 // Rehberin sesi çalarken (kulaklıksız uygulama gibi) ses gönderilmez. Amaç: sık konuşmalı uzun bir okumada dakika
 // maliyetini ve yenilemenin etkisini ölçmek; sorular boşsa kişi hiç konuşmaz ve rehberin anlattığı yorum baştan sona dinlenir
 // (dokum: sözleri ve bölümler, saniyesiyle). Cron çağrısı en çok 15 dk sürebildiği için deneme en çok 13 dk.
-// {is:"uzun_test", tur, dil, rehber, niyet, baglam, dk, kareler:[adres], sorular:[adres], yakin_url, not:0|1, model, yenile_sn}
+// {is:"uzun_test", tur, dil, rehber, niyet, baglam, dk, kareler:[adres], sorular:[adres], yakin_url, not:0|1, model, yenile_sn, soru_ms (rehber sustuktan kaç ms sonra sorulur)}
 async function uzunTest(env, istek) {
   const m = merkez(env);
   const ayar = await m.ayarlar();
@@ -4201,7 +4219,7 @@ async function uzunTest(env, istek) {
         return;
       }
       if (t < calmaBitis) return; // rehber konuşurken mikrofon gönderilmez
-      if (!soru && sorular.length && t >= sonrakiSoru && t - sonYanitBitti > 2000) {
+      if (!soru && sorular.length && t >= sonrakiSoru && t - sonYanitBitti > (Number(istek.soru_ms) || 2000)) {
         soru = { veri: sorular[soruNo++ % sorular.length], i: 0 };
         sonuc.soru++;
       }
@@ -4211,6 +4229,7 @@ async function uzunTest(env, istek) {
         if (soru.i >= soru.veri.length) {
           soru = null;
           soruT = Date.now();
+          dokumYaz(soruT, { soru: "bitti" });
           ilkSesBekle = true;
           sonrakiSoru = soruT + aralikMs;
         }

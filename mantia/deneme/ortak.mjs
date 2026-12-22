@@ -59,7 +59,8 @@ export const bugun = new Date().toISOString().slice(0, 10);
 export const HARITA = "Natal chart of Ava: Sun 28°10' Leo in house 12; Moon 3°02' Pisces in house 7; Ascendant 14°40' Virgo; Venus 12° Cancer; Mars 2° Gemini. Life Path 7. Chinese year: Wood Dog.";
 export const HARITA2 = "Natal chart of Sam: Sun 12°05' Pisces in house 5; Moon 20°44' Scorpio in house 1; Ascendant 9°12' Scorpio; Venus 2° Aries; Mars 18° Capricorn. Life Path 3. Chinese year: Water Monkey.";
 
-/** Canlı okuma istemcisi (uygulama gibi): kare her 1 sn, mikrofon 100 ms'de bir; "konus()" 1,5 sn yüksek ses gönderir.
+/** Canlı okuma istemcisi (uygulama gibi): kare her 1 sn, mikrofon 100 ms'de bir; "konus()" 1,5 sn yüksek ses ya da verilen
+ *  kaydı (16 kHz PCM16) gönderir.
  *  foto verilirse yakın çekim istekleri uygulamadaki gibi kendiliğinden yanıtlanır (işlevse kaçıncı çekim olduğunu alır). */
 export async function canli(parametre, { foto = "", fotoMs = 600 } = {}) {
   const q = new URLSearchParams({ platform: "deneme", surum: "1.0.0", dil: "en", ...parametre });
@@ -93,13 +94,10 @@ export async function canli(parametre, { foto = "", fotoMs = 600 } = {}) {
   };
   ws.onclose = () => (c.kapandi = true);
   await new Promise((coz) => { ws.onopen = coz; ws.onerror = coz; });
-  let konusuyor = 0;
-  c.zaman = setInterval(() => {
-    yolla({ type: "ses", d: konusuyor > 0 ? SES : SESSIZ });
-    if (konusuyor > 0) konusuyor--;
-  }, 100);
+  let soz = []; // söylenecek 100 ms'lik parçalar
+  c.zaman = setInterval(() => yolla({ type: "ses", d: soz.shift() || SESSIZ }), 100);
   c.kareZ = setInterval(() => yolla({ type: "kare", d: KARE }), 1000);
-  c.konus = (parca = 15) => (konusuyor = parca);
+  c.konus = (x = 15) => (soz = typeof x === "number" ? Array(x).fill(SES) : Array.from({ length: Math.ceil(x.length / 3200) }, (_, i) => x.toString("base64", i * 3200, (i + 1) * 3200)));
   /** Koşul sağlanınca değerini, süre dolunca ya da okuma durunca null döner. */
   c.bekleBir = async (bul, ms = 12000) => { const t = Date.now(); while (Date.now() - t < ms) { const a = bul(); if (a) return a; if (c.durdu) return null; await bekle(100); } return null; };
   c.bekleHazir = async (ms = 8000) => { const t = Date.now(); while (!c.hazir && !c.durdu && Date.now() - t < ms) await bekle(100); return c.hazir; };

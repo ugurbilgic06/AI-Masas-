@@ -25,7 +25,7 @@ let kalan = 19.58; // /butce?kalan=3: anahtarda kalan bütçe
 // konuşma 0,7 sn susunca yanıtlar (gurultu.mjs). /ayar?dinle_esik=100: bundan yüksek ses konuşma sayılır (rms, 0-32767);
 // kısık televizyon (0,005 rms = 164) için düşürülür.
 let dinle = false, dinleEsik = 250;
-let red = { kac: 0, durum: 429, govde: "" }; // /red?durum=429&kac=N&govde=...: sıradaki N canlı bağlantı geri çevrilir
+let red = { kac: 0, durum: 429, govde: "", ms: 0 }; // /red?durum=429&kac=N&govde=...: sıradaki N canlı bağlantı geri çevrilir; ms=5000 ile geç açılır
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -61,7 +61,7 @@ const srv = http.createServer((req, res) => {
   }
   if (req.url.startsWith("/red")) {
     const q = new URL(req.url, "http://x").searchParams;
-    red = { kac: Number(q.get("kac")) || 0, durum: Number(q.get("durum")) || 429, govde: q.get("govde") || "" };
+    red = { kac: Number(q.get("kac")) || 0, durum: Number(q.get("durum")) || 429, govde: q.get("govde") || "", ms: Number(q.get("ms")) || 0 };
     res.writeHead(200);
     return res.end("ok");
   }
@@ -226,6 +226,10 @@ srv.on("upgrade", (req, sock, head) => {
   if (!req.url.startsWith("/api/alpha/realtime")) return sock.destroy();
   if (red.kac > 0) {
     red.kac--;
+    if (red.ms) {
+      log("gec aciliyor", red.ms);
+      return setTimeout(() => wss.handleUpgrade(req, sock, head, (ws) => baglanti(ws)), red.ms);
+    }
     log("red", red.durum, red.govde);
     return sock.end(`HTTP/1.1 ${red.durum} Red\r\nContent-Type: application/json\r\nContent-Length: ${Buffer.byteLength(red.govde)}\r\nConnection: close\r\n\r\n${red.govde}`);
   }
@@ -234,7 +238,7 @@ srv.on("upgrade", (req, sock, head) => {
 let baglantiNo = 0;
 function baglanti(ws) {
   let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0, okuma = "?", niyet = "", notlu = false, deste = false, kesildi = false, bekleyen = null;
-  let sozBas = 0, sonSes = 0; // dinle kipi: süren konuşma
+  let sozBas = 0, sonSes = 0, sozParca = 0; // dinle kipi: süren konuşma, sesli parça sayısı
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = [], soz = "") {
@@ -356,18 +360,18 @@ function baglanti(ws) {
         if (dinle) {
           const t = Date.now();
           if (rms > dinleEsik) {
-            if (t - sonSes > 700) sozBas = t;
+            if (t - sonSes > 700) sozBas = t, (sozParca = 0);
             sonSes = t;
+            sozParca++;
             if (yanitta && !kesildi && t - sozBas > 100) {
               kesildi = true;
               gonder({ type: "input_audio_buffer.speech_started" });
               log("dinle kesildi");
             }
           } else if (sozBas && t - sonSes > 700) {
-            const uzunSoz = sonSes - sozBas > 400;
             sozBas = 0;
             gonder({ type: "input_audio_buffer.speech_stopped" });
-            if (uzunSoz) { log("dinle soz bitti"); yanit("konusma"); }
+            if (sozParca > 4) { log("dinle soz bitti", "parca=" + sozParca, "baglanti=" + no, JSON.stringify(niyet)); yanit("konusma"); }
           }
           break;
         }

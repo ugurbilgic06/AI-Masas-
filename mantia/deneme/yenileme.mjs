@@ -3,32 +3,15 @@
 // İstemci 12 sn'de bir 1,5 sn yüksek sesle "konuşur", 2 sn'de bir kare gönderir. Beklenen: oturum kopmadan
 // (mantia.durdu yok) model bağlantısı en az iki kez yenilenir; yeni bağlantı özetle ve selamlamadan açılır;
 // yenilemeden sonra da yanıtlar gelir; oturumun maliyeti bağlantıların birikimli maliyetlerinin toplamıdır.
-import { execFileSync } from "node:child_process";
+// Sonra karşılıklı konuşmada yenilemenin kişinin sözünü bölmediğine bakılır.
+import { readFileSync } from "node:fs";
+import { ayarla, bekle, canli, d1, kok, kontrol, MODEL, modelGunlugu, ozet } from "./ortak.mjs";
 
-const D = process.env.MANTIA_DENEME || "/tmp/mantia-deneme";
-const SUNUCU = "http://127.0.0.1:8787";
-const MODEL = "http://127.0.0.1:8790";
-const KOD = process.env.YONETIM_KODU || "yerel-test-kodu-1234";
 const SURE = Number(process.argv[2] || 75);
 const YENILE = Number(process.argv[3] || 20);
-const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
 
-let gecen = 0;
-const kalan = [];
-function kontrol(ad, kosul, ayrinti = "") {
-  if (kosul) gecen++;
-  else kalan.push(ad + (ayrinti ? ` (${ayrinti})` : ""));
-  console.log(kosul ? "  ✓" : "  ✗", ad, ayrinti);
-}
-async function ayarla(ayar) {
-  const r = await fetch(`${SUNUCU}/yonetim/ayar?kod=${encodeURIComponent(KOD)}`, { method: "POST", body: new URLSearchParams(ayar), redirect: "manual" });
-  if (r.status >= 400) throw new Error("ayar kaydedilemedi: " + r.status);
-}
-const d1 = (sql) =>
-  JSON.parse(execFileSync("npx", ["wrangler", "d1", "execute", "mantia-db", "--local", "--json", "--command", sql], { cwd: `${D}/sunucu`, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))[0].results;
-
-await ayarla({ yenile_sn: String(YENILE) });
-const gunlukOnce = (await (await fetch(MODEL + "/gunluk")).text()).split("\n").length;
+await ayarla({ yenile_sn: String(YENILE), ip_gunluk_sn: "90000", gunluk_tavan_sn: "900000" });
+const gunlukOnce = (await modelGunlugu()).length;
 
 // 100 ms'lik PCM16 16 kHz: yüksek ton (konuşma) ya da sessizlik.
 const ornek = 1600;
@@ -40,7 +23,7 @@ const tonPcm = (gurultu) => {
 const SES = tonPcm(true), SESSIZ = tonPcm(false);
 const KARE = Buffer.alloc(6000, 7).toString("base64");
 
-const cihaz = "yenileme-deneme-" + Date.now().toString(36);
+const cihaz = "yenileme-deneme-" + kok;
 const q = new URLSearchParams({ cihaz, tur: "harita", rehber: "orion", niyet: "work", devam: "0", platform: "deneme" });
 const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?${q}`);
 const olay = {};
@@ -75,7 +58,7 @@ const saat = (satir) => {
   g.setUTCHours(+h, +m, +sn, 0);
   return g.getTime();
 };
-const sonNot = (await (await fetch(MODEL + "/gunluk")).text()).split("\n").slice(gunlukOnce - 1).filter((l) => l.includes("yenileme-notu")).at(-1);
+const sonNot = (await modelGunlugu()).slice(gunlukOnce - 1).filter((l) => l.includes("yenileme-notu")).at(-1);
 const sonYenileme = sonNot ? saat(sonNot) : 0;
 const t1 = Date.now();
 while (!durdu && Date.now() - t1 < 15000 && !yanitZamanlari.some((t) => t > sonYenileme + 1000)) {
@@ -88,7 +71,7 @@ ws.send(JSON.stringify({ type: "bitir" }));
 for (let i = 0; i < 30 && !durdu; i++) await bekle(100);
 await bekle(1500);
 
-const gunluk = (await (await fetch(MODEL + "/gunluk")).text()).split("\n").slice(gunlukOnce - 1);
+const gunluk = (await modelGunlugu()).slice(gunlukOnce - 1);
 const ayarSay = gunluk.filter((l) => l.includes(" session.update ")).length;
 const notlar = gunluk.filter((l) => l.includes("yenileme-notu"));
 const yenilendi = gunluk.filter((l) => / kapandi baglanti=\d+ 1000 yenilendi/.test(l)).length;
@@ -111,7 +94,62 @@ kontrol("maliyet bağlantıların toplamı", Math.abs((k.maliyet_son || 0) - bek
 const kayit = d1(`SELECT COUNT(*) n FROM kayit WHERE tur = 'yenileme' AND instr(veri, (SELECT id FROM oturum WHERE cihaz = '${cihaz}' LIMIT 1)) > 0`)[0];
 kontrol("yenileme kayıtları", kayit && kayit.n === notlar.length, JSON.stringify(kayit));
 
-await ayarla({ yenile_sn: "300" });
-console.log(`\n${gecen}/${gecen + kalan.length} kontrol geçti`);
-if (kalan.length) console.log("Kalan:\n- " + kalan.join("\n- "));
-process.exit(kalan.length ? 1 : 0);
+// Karşılıklı konuşmada yenileme: kişi rehber sustuktan ne kadar sonra söze başlarsa başlasın sözü iki bağlantıya bölünmez,
+// yanıtsız kalmaz, yenileme de gecikmez. Yeni bağlantılardan üçü geri çevrilir, ikisi geç açılır: konuşma eskisiyle sürer.
+// Sahte model burada gerçeği gibi dinler: kişinin konuştuğunu ancak söz bitince bildirir.
+{
+  const SORULAR = ["aile", "is", "para", "kart"].map((ad) => readFileSync(new URL(`girdi/ses/soru-${ad}-en.pcm`, import.meta.url)));
+  /** Sesli 100 ms'lik parça sayısı (sahte modelin sayımıyla aynı ölçüt). */
+  const sesli = (b) => {
+    let n = 0;
+    for (let i = 0; i < b.length; i += 3200) {
+      let t = 0;
+      const p = b.subarray(i, i + 3200);
+      for (let j = 0; j + 1 < p.length; j += 2) t += p.readInt16LE(j) ** 2;
+      if (Math.sqrt(t / (p.length / 2)) > 250) n++;
+    }
+    return n;
+  };
+  await fetch(MODEL + "/ayar?dinle=1");
+  await ayarla({ yenile_sn: "3", not_acik: "0" });
+  const sohbet = async (ara) => {
+    const niyet = `after ${ara} ms`, cihaz = `yenileme-sohbet-${ara}-${kok}`;
+    const c = await canli({ cihaz, tur: "sayi", rehber: "selene", niyet });
+    await c.bekleYanit(1);
+    const beklenen = [];
+    let yanitsiz = 0;
+    for (const bas = Date.now(); Date.now() - bas < 40000 && !c.durdu; ) {
+      await bekle(ara);
+      const soru = SORULAR[beklenen.length % SORULAR.length], once = c.yanit;
+      beklenen.push(sesli(soru));
+      c.konus(soru);
+      await bekle(soru.length / 32);
+      if (!(await c.bekleYanit(once + 1, 6000))) yanitsiz++;
+    }
+    const durdu = c.durdu;
+    await c.kapat();
+    const duyulan = (await modelGunlugu()).filter((l) => l.includes("dinle soz bitti") && l.includes(`"${niyet}"`)).map((l) => +l.match(/parca=(\d+)/)[1]);
+    return { ara, cihaz, beklenen, duyulan, yanitsiz, durdu };
+  };
+  const aksat = async () => {
+    await bekle(12000);
+    await fetch(MODEL + "/red?durum=429&kac=3");
+    await bekle(10000);
+    await fetch(MODEL + "/red?ms=5000&kac=2");
+  };
+  const gunlukBas = (await modelGunlugu()).length;
+  const [hepsi] = await Promise.all([Promise.all([300, 800, 1500, 3000, 6000].map(sohbet)), aksat()]);
+  const aksayan = (await modelGunlugu()).slice(gunlukBas - 1).filter((l) => / red 429| gec aciliyor/.test(l)).length;
+  kontrol("deneme sırasında beş yeni bağlantı aksadı", aksayan === 5, `${aksayan}`);
+  const satirlar = d1(`SELECT cihaz, json_extract(kullanim, '$.yenileme') n FROM oturum WHERE cihaz LIKE 'yenileme-sohbet-%-${kok}'`);
+  for (const r of hepsi) {
+    const n = satirlar.find((x) => x.cihaz === r.cihaz)?.n || 0;
+    kontrol(`kişi ${r.ara / 1000} sn sonra konuşuyor: soruları bölünmedi, hepsi yanıtlandı`, !r.durdu && !r.yanitsiz && r.duyulan.length === r.beklenen.length && r.beklenen.every((x, i) => r.duyulan[i] >= x - 2), JSON.stringify(r));
+    kontrol(`kişi ${r.ara / 1000} sn sonra konuşuyor: bağlantı en az iki kez yenilendi`, n >= 2, `${r.beklenen.length} soru, ${n} yenileme`);
+    console.log(`    ${r.beklenen.length} soru, ${n} yenileme`);
+  }
+  await fetch(MODEL + "/ayar?dinle=0");
+}
+
+await ayarla({ yenile_sn: "300", not_acik: "1", ip_gunluk_sn: "900", gunluk_tavan_sn: "18000" });
+ozet();
