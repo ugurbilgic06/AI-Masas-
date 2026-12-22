@@ -65,6 +65,17 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
     if (e.closest(".alt-menu, .alt-alan, .alt-eylem, .kumanda") && k.bottom > boy - alt + 1) kotu.add(`altta ${Math.round(k.bottom - boy + alt)} pt: ${ad}`);
     if (e.closest(".kamera-ust, .dil-yeri") && k.top < ust - 1) kotu.add(`üstte ${Math.round(ust - k.top)} pt: ${ad}`);
   }
+  // Canlı şefin düğmeleri: sözcük ortasından bölünmez (tire ve yazının kendi satır kuralı sayılmaz).
+  const yazi = document.createRange();
+  for (const e of document.querySelectorAll(".kumanda-dugme")) {
+    const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode())
+      for (const m of n.data.matchAll(/[\p{L}\p{M}]+/gu)) {
+        yazi.setStart(n, m.index);
+        yazi.setEnd(n, m.index + m[0].length);
+        if (new Set([...yazi.getClientRects()].filter((k) => k.width).map((k) => Math.round(k.top))).size > 1) kotu.add(`bölünen sözcük: ${m[0]}`);
+      }
+  }
   const ekran = document.querySelector(".ekran");
   const tasma = Math.max(document.documentElement.scrollWidth - en, ekran ? ekran.scrollWidth - ekran.clientWidth : 0);
   if (tasma > 1) kotu.add(`sayfa yana ${tasma} pt kayıyor`);

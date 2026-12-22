@@ -2787,6 +2787,10 @@ export class Merkez extends DurableObject {
   }
 }
 
+// OpenRouter bağlantıyı geri çevirdi; birkaç saniye sonra yeniden denemek işe yarar mı? 429: hesapta aynı anda en çok 30
+// canlı oturum ve anahtar başına dakikada 20 bağlantı var. 402'nin yalnız "in_flight" olanı (henüz düşmemiş harcama) geçicidir.
+const geciciRed = (r) => !r.durum || r.durum === 429 || r.durum >= 500 || (r.durum === 402 && /in_flight/i.test(r.govde || ""));
+
 // ---------- Oturum: tek canlı ders, iki WebSocket arasında aktarım ----------
 export class Oturum extends DurableObject {
   async fetch(req) {
@@ -2883,9 +2887,10 @@ export class Oturum extends DurableObject {
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
       const simdi = Date.now();
-      const ek = Math.round((simdi - s.sonYazim) / 1000);
+      // Süre şef bağlanınca işlemeye başlar.
+      const ek = yukari ? Math.round((simdi - s.sonYazim) / 1000) : 0;
       s.sonYazim = simdi;
-      const sure = Math.round((simdi - s.basla) / 1000);
+      const sure = yukari ? Math.round((simdi - s.basla) / 1000) : 0;
       try {
         // kullanilan_sn yalnız plan/ücretsiz süreyi sayar; tabanı aşan kısım ek paketlerden düşer (önce süresi en yakın olan).
         let tabandan = s.taban == null ? ek : Math.min(ek, Math.max(0, s.taban));
@@ -2963,6 +2968,8 @@ export class Oturum extends DurableObject {
     // İstemci kapanırsa her şeyi kapat.
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
+    // Telefon, yukarıdaki beklemeler sırasında kapandıysa haberi kaçmıştır: oturum açık kalıp dakika harcamasın.
+    if (sunucu.readyState > 1) return bitir("istemci_kapatti");
 
     // ---- Konuşma izi: bağlantı arka planda yenilenince şefe giden kısa özet ----
     // Kullanıcının sesi yazıya dökülmez. Şefin söyledikleri ve uygulama olayları yalnız oturum boyunca bellekte durur.
@@ -3303,7 +3310,12 @@ export class Oturum extends DurableObject {
       kaydet(env, "yenileme", { oturum: o.id, n: s.yenileme, sn: Math.round((Date.now() - s.basla) / 1000), hazirlik_ms: Date.now() - t0, ozet_kr: ozet.length, maliyet: s.kullanim.maliyet_son ?? null });
     };
 
-    const ilkUst = await ustAc();
+    let ilkUst = await ustAc();
+    for (const sn of [2, 4]) {
+      if (ilkUst.ws || s.bitti || !geciciRed(ilkUst)) break;
+      await uyu(sn * 1000);
+      if (!s.bitti) ilkUst = await ustAc();
+    }
     if (s.bitti) {
       try { ilkUst.ws && ilkUst.ws.close(1000, "bitti"); } catch {}
       return;
@@ -3311,10 +3323,13 @@ export class Oturum extends DurableObject {
     if (!ilkUst.ws) {
       s.hata = `yukari ${ilkUst.durum} ${ilkUst.govde}`;
       await kaydet(env, "yukari_hata", { durum: ilkUst.durum, govde: ilkUst.govde, model: ayar.model });
-      return bitir("yukari_" + ilkUst.durum, "Şef şu an bağlanamıyor. Biraz sonra tekrar dene.");
+      // Pişirirken kopan bağlantıda telefon denemeyi sürdürür ("yukari_"). Öbür türlü sorun kullanıcının internetinde
+      // değildir: uygulama bu hazır yazıyı kullanıcının dilinde gösterir.
+      if (o.devam && (o.dondu == null || o.koptu) && geciciRed(ilkUst)) return bitir("yukari_" + ilkUst.durum, null);
+      return bitir("yogun", "Canlı şef şu an kapalı. Biraz sonra tekrar dene.");
     }
     yukari = ilkUst.ws;
-    s.ustBasla = Date.now();
+    s.basla = s.sonYazim = s.ustBasla = Date.now();
     const ek = { kisi: o.kisi, uyandi: o.uyandi, zaman: o.zaman, profil: o.profil, dil: o.dil, olcu: o.olcu, sef: o.sef, ozet: o.ozet, dondu: o.dondu, koptu: o.koptu, hafiza: o.hafiza, hatirla: o.hatirla, dolap: o.dolap, saat: o.saat };
     yukari.send(JSON.stringify(oturumAyari(tarif, o.adim, o.devam, ayar, ek)));
     // Bazı modeller session.updated göndermeyebilir; kısa süre sonra hazır say.
