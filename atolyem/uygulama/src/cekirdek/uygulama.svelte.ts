@@ -9,7 +9,7 @@ import { jpegHazirla } from "./gorsel";
 import { DONUS_MS, hafizaOku, hafizaSil, hafizaYaz } from "./hafiza";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
-import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres } from "./platform";
+import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres, uyanikken } from "./platform";
 import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, atolyesi, desenMi, yeniMi, type Piksel, type Proje } from "../icerik/tipler";
@@ -492,7 +492,7 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
   } catch {
     return { ok: false, kod: "gorsel", neden: t("Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?") };
   }
-  const r = await desenOkut(kayit.cihaz, gorseller);
+  const r = await uyanikken(desenOkut(kayit.cihaz, gorseller));
   if (r.hak) durum.desen = r.hak;
   if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Desen okunamadı. Bir daha dener misin?") };
   const p: Proje = { ...r.proje, desen: true };
@@ -525,7 +525,7 @@ export async function fotoOku(dosya: Blob, atolye: string | null): Promise<FotoO
   } catch {
     return { ok: false, kod: "gorsel", neden: t("Fotoğraf açılamadı. Başka bir fotoğraf seçer misin?"), benzer: [] };
   }
-  const r = await fotoOkut(kayit.cihaz, gorsel, atolye);
+  const r = await uyanikken(fotoOkut(kayit.cihaz, gorsel, atolye));
   if (r.hak) durum.desen = r.hak;
   if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Fotoğraf okunamadı. Bir daha dener misin?"), benzer: benzerler(r) };
   const p: Proje = { ...r.proje, desen: true };

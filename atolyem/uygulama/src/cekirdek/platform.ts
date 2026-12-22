@@ -116,6 +116,18 @@ export function okurkenAcik(): () => void {
   };
 }
 
+/** Uzun süren iş (fotoğraf okuma, bir iki dakika sürebilir) boyunca ekran açık kalır: ekran kapanırsa uygulama arkada kalır,
+ *  Android 15'ten beri sistem de ağını keser, yanıt gelmez. */
+export async function uyanikken<T>(is: Promise<T>): Promise<T> {
+  const u = new Uyanik();
+  void u.iste();
+  try {
+    return await is;
+  } finally {
+    u.birak();
+  }
+}
+
 export type PaylasimSonucu = "paylasildi" | "vazgecildi" | "indirildi" | "olmadi";
 
 function base64(b: Blob): Promise<string> {
