@@ -1,0 +1,32 @@
+name: Enstrüman · gösterimden sonra soru denemesi (dal)
+# Canlı sunucudaki gerçek hocayla kısa ders (ders başına yaklaşık 0,2 $). Sonuç iş bildirimlerinde ve özettedir;
+# deneme kalsa da iş yeşil biter, karar "SONUÇ:" satırındadır.
+on:
+  push:
+    branches: [claude/project-thread-ehulwo]
+    paths: ['.github/workflows/enstruman-gosterim-sonrasi.yml', 'enstruman/deneme/gosterim-sonrasi.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: enstruman-gosterim-sonrasi
+  cancel-in-progress: true
+jobs:
+  ders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: uygulama, erken: '', ugultu: '' }
+          - { ad: uygulama-ugultu, erken: '', ugultu: '1' }
+          - { ad: erken-sonuc, erken: '1', ugultu: '' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node enstruman/deneme/gosterim-sonrasi.mjs | tee "$RUNNER_TEMP/sonuc.txt"
+        env: { AD: '${{ matrix.ad }}', ERKEN: '${{ matrix.erken }}', UGULTU: '${{ matrix.ugultu }}', YANSIT: '1' }
+      - if: always()
+        run: grep -v '^::' "$RUNNER_TEMP/sonuc.txt" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
