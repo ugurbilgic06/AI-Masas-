@@ -214,6 +214,7 @@ if (basla) {
     await uyu(3000);
     kare("magaza-ikinci-acilis");
     saatOkunuyor("A, ikinci açılış");
+    sonuc("A: telefonun ekranı kendi süresinde kapanabilir", !ekranTutuluyor());
     const yer = (await agacta(FORM, 6))?.y1;
     for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
       if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
@@ -243,6 +244,9 @@ class Denetim {
   bekleyen = new Map();
   hatalar = [];
   constructor(ws) {
+    this.dinle(ws);
+  }
+  dinle(ws) {
     this.ws = ws;
     ws.addEventListener("message", (e) => {
       const x = JSON.parse(e.data);
@@ -268,6 +272,23 @@ class Denetim {
     const r = await this.gonder("Runtime.evaluate", { expression: ifade, awaitPromise: true, returnByValue: true, userGesture: true });
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
     return r.result.value;
+  }
+  async hazirla() {
+    await this.gonder("Runtime.enable");
+    await this.gonder("Page.enable");
+    await this.gonder("Network.enable");
+    await this.gonder("Network.setBlockedURLs", { urls: ["*/api/acilis*"] }).catch(() => this.gonder("Network.setBlockedURLs", { urlPatterns: [{ urlPattern: "*://*:*/api/acilis*", block: true }] }));
+    await this.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
+  }
+  /** Denetim bağlıyken WebView telefonun ekranını kendisi açık tutar (DevTools'un uyanıklık kilidi): uygulamanın kendi
+   *  isteği, denetim kısa süre bırakılınca görülür. Sayfa yeniden yüklenmez, okuma sürer. */
+  async ekranTutuluyor() {
+    this.ws.close();
+    await uyu(1500);
+    const tutuluyor = ekranTutuluyor();
+    this.dinle((await baglan()).ws);
+    await this.hazirla();
+    return tutuluyor;
   }
 }
 async function baglan() {
@@ -308,11 +329,7 @@ const KANCA = `(() => {
 
 try {
   const s = await baglan();
-  await s.gonder("Runtime.enable");
-  await s.gonder("Page.enable");
-  await s.gonder("Network.enable");
-  await s.gonder("Network.setBlockedURLs", { urls: ["*/api/acilis*"] }).catch(() => s.gonder("Network.setBlockedURLs", { urlPatterns: [{ urlPattern: "*://*:*/api/acilis*", block: true }] }));
-  await s.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
+  await s.hazirla();
   ucak(false);
   let sunucu = null;
   for (let i = 0; i < 40 && !sunucu; i++) {
@@ -462,7 +479,7 @@ try {
   kare("harita-acilis");
   await basYazi("/^Enter Mantia/", "Enter Mantia");
   sonuc("B: ana ekran açıldı", !!(await bekle(`document.querySelectorAll(".turler .tur").length >= 6 ? 1 : 0`)));
-  sonuc("B: ana ekranda telefonun ekranı kendi süresinde kapanabilir", !ekranTutuluyor());
+  sonuc("B: ana ekranda telefonun ekranı kendi süresinde kapanabilir", !(await s.ekranTutuluyor()));
   await uyu(1500);
   kare("oku");
   for (const ad of ["Today", "Chart", "Journal", "You", "Read"]) {
@@ -489,7 +506,7 @@ try {
   sonuc("B: rehberin sesi geldi ve hoparlöre verildi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8 && window.__calinan > 4`, 30)), `${await s.deger("window.__calinan")} parça`);
   await uyu(2500);
   kare("canli-tarot");
-  sonuc("B: okuma sürerken ekran açık tutuluyor", ekranTutuluyor());
+  sonuc("B: okuma sürerken ekran açık tutuluyor", await s.ekranTutuluyor());
   saatOkunuyor("B, canlı okuma");
   const kart = await bekle(`(() => { const i = [...document.querySelectorAll(".canli .kart:not(.kapali) img")].find((i) => i.complete && i.naturalWidth > 300); return i ? i.naturalWidth + "x" + i.naturalHeight : 0; })()`, 90); // ilk bakış kartlar kapalıyken anlatılır (45 sn sürebiliyor)
   await uyu(1500);
@@ -516,7 +533,7 @@ try {
   sonuc("B: okuma kapandı, son ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
   await uyu(1200);
   kare("son");
-  sonuc("B: okuma bitince ekran bırakıldı", !ekranTutuluyor());
+  sonuc("B: okuma bitince ekran bırakıldı", !(await s.ekranTutuluyor()));
   not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
   geriTusu();
   sonuc("B: geri tuşu ana ekrana döndü", !!(await bekle(`document.querySelector(".turler") ? 1 : 0`, 8)));
