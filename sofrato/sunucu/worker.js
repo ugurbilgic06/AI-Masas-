@@ -3171,6 +3171,7 @@ export class Oturum extends DurableObject {
         case "response.done": {
           s.yanitta = false;
           s.sonYanit = Date.now();
+          kapi.bitti();
           if (s.simdiki) gecmisEkle("sef", s.simdiki);
           s.simdiki = "";
           s.tur++;
@@ -3696,6 +3697,7 @@ function mikrofonKapisi(tutMs, kat) {
   let esik = Infinity;
   let bekleT = 0; // şeften söz isteniyor
   let sefSon = 0; // şefin iletilen sesi telefonda bu ana dek çalar
+  let suruyor = false; // şefin yanıtı bitmedi: sesi çalınıp bitse de model kendini hâlâ konuşuyor sayar
   let birikim = []; // iletilmeyen son parçalar
   let yuksek = [], sozBas = 0, sozSon = 0, sonSoz = 0, susT = 0;
   const sifirla = () => {
@@ -3716,10 +3718,16 @@ function mikrofonKapisi(tutMs, kat) {
         sefSon = t + 300; // telefon çalmaya biraz geç başlar
       }
       sefSon += ms;
+      suruyor = true;
+    },
+    /** Şefin yanıtı bitti (sesi telefonda sürüyor olabilir). */
+    bitti() {
+      suruyor = false;
     },
     /** Kullanıcı şefin sözünü kesti: kulaklıkta uygulama sesi durdurur. */
     kesildi() {
       sefSon = 0;
+      suruyor = false;
     },
     /** Arka plan sesli, kullanıcı konuşmuyor. */
     gurultulu: (t) => kat > 0 && zemin.length >= 10 && orta >= 0.012 && t - sonSoz > 2500,
@@ -3761,7 +3769,7 @@ function mikrofonKapisi(tutMs, kat) {
       } else if (sesli && bekleT && t - bekleT < tutMs) {
         birikim.push(ses);
         return [];
-      } else if (sesli && dalgali && tutMs > 0 && !sozBas && t < sefSon) {
+      } else if (sesli && dalgali && tutMs > 0 && !sozBas && t < sefSon + (suruyor ? 2500 : 0)) {
         birikim = [...birikim, ses].slice(-12);
         return [];
       }

@@ -4,6 +4,7 @@
 //   node sofrato/deneme/gurultu.mjs [senaryo,senaryo...]      hepsi: SENARYO
 //   SUNUCU=ws://127.0.0.1:8787 node sofrato/deneme/gurultu.mjs   yerel sunucu
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const SUNUCU = process.env.SUNUCU || "wss://sofrato.vardan.systems";
 const yol = (ad) => new URL(ad, import.meta.url);
@@ -12,7 +13,7 @@ const HZ = 16000, PARCA = 1600; // 100 ms
 /** Senaryolar. gurultu: sürekli sesin düzeyi (rms, 0-1). tv: arkada hiç susmayan konuşmanın düzeyi. soru: kullanıcının sorusunun,
  *  bak: "Tencereme bak" düğmesinin saniyeleri. kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için).
  *  kulaklik: şef konuşurken de mikrofon gider; kapikes'te kullanıcı 5. saniyede şefin sözünü keser. */
-const SENARYO = {
+export const SENARYO = {
   sessiz: { gurultu: 0, soru: [16], sure: 34 },
   davlumbaz3: { gurultu: 0.03, soru: [16], sure: 40 },
   davlumbaz6: { gurultu: 0.06, soru: [16], sure: 40 },
@@ -82,7 +83,7 @@ const TV = duzeyle(pcm("sesler/haber-tr.pcm"), 0.1);
 const KARE = readFileSync(yol("kareler/mutfak-menemen-640.jpg")).toString("base64");
 
 // ---------- bir ders ----------
-function ders(ad, s) {
+export function ders(ad, s) {
   return new Promise((coz) => {
     const q = new URLSearchParams({
       cihaz: "gurultu-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12),
@@ -160,7 +161,8 @@ function ders(ad, s) {
       else if (x.type === "response.done") {
         if (altyazi) yaz(`"${altyazi.trim()}"`);
         altyazi = "";
-        yaz(`bitti${x.status && x.status !== "completed" ? " " + x.status : ""}`);
+        yaz(`bitti${x.status && x.status !== "completed" ? " " + x.status : ""} (çalma ${((calmaBitis - Date.now()) / 1000).toFixed(1)})`);
+        kapi?.bitti();
       } else if (x.type === "sofrato.arac") {
         kapi?.iste(Date.now()); // sunucu aracın sonucunu verdi: sözün devamı bekleniyor
         yaz(`araç ${x.ad}`);
@@ -180,7 +182,8 @@ function ders(ad, s) {
 }
 
 const istenen = (process.argv[2] || "").split(",").filter(Boolean);
-const liste = Object.entries(SENARYO).filter(([ad]) => !istenen.length || istenen.includes(ad));
+const dogrudan = process.argv[1] === fileURLToPath(import.meta.url); // değilse başka bir deneme yalnız ders'i kullanıyor
+const liste = Object.entries(SENARYO).filter(([ad]) => dogrudan && (!istenen.length || istenen.includes(ad)));
 const sonuclar = [];
 for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map(([ad, s]) => ders(ad, s)))));
 for (const r of sonuclar) {

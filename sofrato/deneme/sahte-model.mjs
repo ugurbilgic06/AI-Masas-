@@ -12,6 +12,8 @@ let beklemeAcik = true;
 let sorSonu = "ac";
 let hatirlaNotu = null;
 let gosterIste = false;
+// Gemini gibi dinle: arkada biri konuştukça şef söze başlamaz, sözü kesilir; konuşma 0,7 sn susunca yanıtlar (arka-ses.mjs).
+let dinle = false;
 // OpenRouter'ın bağlantıyı geri çevirmesi: /red?durum=429&kac=1&govde=... (sonraki "kac" bağlantı)
 let red = { durum: 429, kac: 0, govde: "" };
 // Anahtarda kalan bütçe (USD): /butce?kalan=3; değersiz çağrı olağan tutara döndürür.
@@ -55,9 +57,11 @@ const srv = http.createServer((req, res) => {
     if (q.has("sor")) sorSonu = q.get("sor") === "yeni" ? "yeni" : "ac";
     // /ayar?goster=1: sıradaki konuşma yanıtında şef adımın gösterim fotoğrafını açtırır (bir kez).
     if (q.has("goster")) gosterIste = q.get("goster") === "1";
-    log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu), "sor=" + sorSonu, "goster=" + gosterIste);
+    // /ayar?dinle=1: arkadaki konuşma şefi susturur (0: geri).
+    if (q.has("dinle")) dinle = q.get("dinle") === "1";
+    log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu), "sor=" + sorSonu, "goster=" + gosterIste, "dinle=" + dinle);
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu, sor: sorSonu, goster: gosterIste }));
+    return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu, sor: sorSonu, goster: gosterIste, dinle }));
   }
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
   // Instacart Developer Platform taklidi: "Bearer gecersiz..." 401; başka anahtar sayfa adresi döndürür, satırlar günlüğe.
@@ -195,19 +199,29 @@ srv.on("upgrade", (req, sock, head) => {
 let baglantiNo = 0;
 function baglanti(ws) {
   let sor = false, sorSay = 0;
+  let sozBas = 0, sonSes = 0, kes = false; // dinle kipi: gelen konuşma
   let konusmaSay = 1, ayarli = false, yanitta = false, sesParca = 0, kare = 0, konusma = false, sessizSay = 0, sonCevap = 0, tur = 0, aracSira = 0, maliyet = 0;
   const no = ++baglantiNo;
   const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
   async function yanit(neden, araclar = []) {
     if (yanitta) return;
-    yanitta = true; tur++;
+    yanitta = true; kes = false; tur++;
     const rid = "resp_" + tur;
     log("yanit", neden, "araclar=" + araclar.map((a) => a.ad).join(","));
     gonder({ type: "response.created", response: { id: rid } });
+    if (dinle) await new Promise((c) => setTimeout(c, 800)); // gerçek model de söze 0,5-2 sn'de başlar
+    const kesildi = () => {
+      log("kesildi", neden);
+      gonder({ type: "input_audio_buffer.speech_started" });
+      gonder({ type: "response.done", response: { id: rid, status: "cancelled" } });
+      yanitta = false; sonCevap = Date.now();
+    };
+    if (dinle && kes) return kesildi();
     const ses = tonPcm(1600, 200 + 40 * (tur % 5));
     const kelimeler = CUMLELER[tur % CUMLELER.length].match(/\S+\s*/g);
     const parca = Math.ceil(ses.length / 4800);
     for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
+      if (dinle && kes) return kesildi();
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
       const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
       if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
@@ -257,6 +271,19 @@ function baglanti(ws) {
         let t = 0; for (let i = 0; i < b.length; i += 2) { const v = b.readInt16LE(i); t += v * v; }
         const rms = Math.sqrt(t / (b.length / 2));
         if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
+        if (dinle) {
+          const s = Date.now();
+          if (rms > 250) {
+            if (s - sonSes > 700) sozBas = s;
+            sonSes = s;
+            if (yanitta && s - sozBas > 200) kes = true;
+          } else if (sozBas && s - sonSes > 700) {
+            const uzun = sonSes - sozBas > 400;
+            sozBas = 0;
+            if (uzun) { log("soz bitti"); yanit("konusma"); }
+          }
+          break;
+        }
         if (rms > 250 && !konusma && Date.now() - sonCevap > 5000 && !yanitta) {
           konusma = true; gonder({ type: "input_audio_buffer.speech_started" }); log("konusma basladi");
           setTimeout(() => {

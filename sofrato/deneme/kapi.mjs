@@ -26,7 +26,7 @@ const b64 = (x) => {
   return b.toString("base64");
 };
 
-/** Bir ders: her 100 ms için kapının ne yaptığı. iste ve calar saniye; calar [başlangıç, uzunluk]. */
+/** Bir ders: her 100 ms için kapının ne yaptığı. iste ve calar saniye; calar [başlangıç, uzunluk, yanıtın bittiği an]. */
 function kos({ tv = 0, gurultu = 0.002, soru = 0.1, sorular = [], sure = 30, iste = [], calar = [], kulaklik = false, tut = 4000, kat = 2.2 }) {
   const y = new Float32Array(sure * 16000);
   for (let i = 0; i < y.length; i++) y[i] = TV[i % TV.length] * tv + (Math.random() * 2 - 1) * gurultu * Math.sqrt(3);
@@ -37,11 +37,13 @@ function kos({ tv = 0, gurultu = 0.002, soru = 0.1, sorular = [], sure = 30, ist
   for (let p = 0; p < sure * 10; p++) {
     const t = 1e6 + p * 100; // sunucuda Date.now(): hiç 0 olmaz
     if (iste.some((s) => Math.round(s * 10) === p)) k.iste(t);
-    for (const [s, uz] of calar)
+    for (const [s, uz, bit = s + uz] of calar) {
       if (p >= s * 10 && p < s * 10 + (uz * 10) / 4) {
         k.calar(400, t); // model sesi çalındığından dört kat hızlı yollar
         calan = Math.max(calan, t) + 400;
       }
+      if (Math.round(bit * 10) === p) k.bitti();
+    }
     if (k.gurultulu(t)) seyrek++;
     if (t < calan && !kulaklik) {
       adim.push("yok");
@@ -103,6 +105,13 @@ for (const tv of [0.02, 0.03, 0.05]) {
   const r = kos({ tv: 0.03, iste: [0], calar: [[2, 12]], sorular: [6], kulaklik: true, sure: 20 });
   const a = r.ilk("topluca", 6);
   bak("kulaklık: kullanıcı araya girince sözü başıyla iletilir", a !== null && a <= 7.2 && +r.adim[Math.round(a * 10)].slice(7) >= 10, `${a}. saniyede ${r.adim[Math.round((a ?? 0) * 10)]}`);
+}
+{
+  // Ses çalınıp bitti ama model yanıtını henüz kapatmadı: televizyon o anda sözünü kesmiş sayılmasın.
+  const r = kos({ tv: 0.05, iste: [0], calar: [[2, 8, 11]], kulaklik: true, sure: 18 });
+  bak("kulaklık: yanıt kapanana dek televizyon gitmez", r.say("bekler", 2, 11) === 90 && r.ilk("topluca", 9) === 11, r.ilk("topluca", 9));
+  const s = kos({ tv: 0.05, iste: [0], calar: [[2, 8, 99]], kulaklik: true, sure: 18 });
+  bak("kulaklık: yanıt hiç kapanmazsa 2,5 saniye sonra mikrofon açılır", s.ilk("topluca", 9) > 12 && s.ilk("topluca", 9) < 13.2, s.ilk("topluca", 9));
 }
 // Kapalı ayar
 {
