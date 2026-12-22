@@ -135,6 +135,32 @@ describe("dil", () => {
     expect(bozuk).toEqual([]);
   });
 
+  it("doğum haritasının her dilde tek adı var", () => {
+    // "Chart" için bir ekranda "kaart", ötekinde "horoscoop" yazılırsa kullanıcı iki ayrı şey sanır; tarot kartıyla da karışır.
+    // Çince haritanın yerleşik adı (命式, 命盤, 명식) ayrı kalabilir.
+    const HARITA: Record<string, RegExp> = {
+      az: /xərit/i, bg: /карт/i, bs: /kart|karat/i, ca: /cart[ae]/i, cs: /horoskop/i, da: /horoskop/i, de: /horoskop/i,
+      el: /χάρτ|χαρτ/i, es: /carta/i, et: /kaar[td]/i, fi: /kart/i, fil: /chart/i, fr: /thème/i, he: /מפ/, hi: /कुंडल/,
+      hr: /kart|karat/i, hu: /képlet/i, hy: /քարտե/i, id: /bagan/i, it: /\btem[ai]\b/i, ja: /ホロスコープ|相性|星の重なり/, ka: /რუკ/,
+      kk: /карта/i, ko: /차트|명식|천궁도/, lt: /horoskop/i, lv: /kar[tš]/i, mk: /карт/i, nb: /horoskop/i, nl: /horosco/i,
+      pl: /kosmogram/i, pt: /mapa/i, ro: /h[aă]r[tț]/i, ru: /карт/i, sk: /horoskop/i, sl: /kart/i, sq: /hart/i, sr: /kart|karat/i,
+      sv: /horoskop/i, th: /ดวงชะตา/, tr: /harita/i, uk: /карт/i, "zh-Hant": /星盤|合盤/,
+    };
+    const sozlukler = import.meta.glob<Record<string, string>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const bozuk: string[] = [];
+    let bakilan = 0;
+    for (const [dosya, s] of Object.entries(sozlukler)) {
+      const dil = dosya.replace(/^.*\/|\.json$/g, "");
+      for (const [k, v] of Object.entries(s)) {
+        if (!/\bcharts?\b/i.test(k)) continue;
+        bakilan++;
+        if (!HARITA[dil]?.test(v)) bozuk.push(`${dil}: ${k} → ${v}`);
+      }
+    }
+    expect(bakilan).toBeGreaterThan(1500);
+    expect(bozuk).toEqual([]);
+  });
+
   it("her sözlüğün dil listesinde yeri var (yoksa seçilemez, cihaz dili de eşleşmez)", () => {
     const kodlar = new Set<string>(DILLER.map((d) => d.kod));
     const sozlukler = Object.keys(import.meta.glob(["../src/diller/*.json", "!../src/diller/kaynak.json"])).map((y) => y.replace(/^.*\/|\.json$/g, ""));
