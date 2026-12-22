@@ -5,7 +5,8 @@
 // duraklamalı, dönünce kamera ve hoca kendiliğinden açılmamalı. Proje adımlarında ve derste ekran açık tutulur, başka
 // sayfada telefonun kendi süresi işler (Ekran eklentisinin yanıtına bakılır). Benzeticinin web görünümü mikrofon ve kamera yerine
 // kendi deneme aygıtlarını verir (sürekli uğultu, renk çubukları); gerçek arama ve hoparlör ancak telefonda denenir.
-// Açılış sayacı kirlenmesin diye /api/durum burada yanıtlanır. Yavaş makinede (window.__kat) bekleme süreleri uzar.
+// Açılış sayacı kirlenmesin, davet kodu açılmasın diye /api/durum ve /api/davet burada yanıtlanır. Yavaş makinede
+// (window.__kat) bekleme süreleri uzar. Kısa deneme (window.__kisa): yalnız Keşfet, hesap ve klavye; ders açılmaz.
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
   const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -56,6 +57,34 @@
     sonuc(`${ekran}: hiçbir düğme sistem şeridinin altında değil`, !a.length, a.slice(0, 5).join(", "));
   };
 
+  /** Alana dokunulmuş gibi klavyeyi açar: alan ve yanındaki düğme klavyenin üstünde, saatin altında görünmeli. */
+  const klavyede = async (ad, alan, dugmesi) => {
+    const [boy, ust, t0, v] = [innerHeight, pay("top"), Date.now(), visualViewport];
+    alan.focus();
+    const acildi = await bekle(() => v.height < boy - 150, 60); // yeni açılan benzetici ilk klavyeyi 40 saniyede getirebiliyor
+    const sn = ((Date.now() - t0) / 1000).toFixed(1);
+    await uyu(1500);
+    const yer = (e) => {
+      const k = e.getBoundingClientRect();
+      return [k.top - v.offsetTop, k.bottom - v.offsetTop].map(Math.round);
+    };
+    const gorunuyor = (e) => {
+      const k = e.getBoundingClientRect();
+      const [a, b] = yer(e);
+      return a >= ust - 1 && b <= v.height + 1 && [k.top + 3, k.bottom - 3].every((y) => e.contains(document.elementFromPoint(k.left + k.width / 2, y)));
+    };
+    const olcu = `klavye ${sn} sn'de, sayfa ${boy} → ${innerHeight} pt, görünen ${Math.round(v.height)}, kayma ${Math.round(v.offsetTop)}`;
+    sonuc(`${ad}: klavye açıkken yazı alanı görünüyor`, acildi && gorunuyor(alan), `${yer(alan).join("-")} pt; ${olcu}`);
+    sonuc(`${ad}: klavye açıkken düğmesi görünüyor`, acildi && gorunuyor(dugmesi), `${yer(dugmesi).join("-")} pt`);
+    await kare("klavye-" + ad);
+    alan.blur();
+    sonuc(`${ad}: klavye kapanınca sayfa eski yerine döndü`, await bekle(() => innerHeight === boy && v.height > boy - 2 && v.offsetTop < 1, 12), `sayfa ${innerHeight} pt, görünen ${Math.round(v.height)}, kayma ${Math.round(v.offsetTop)}`);
+  };
+  const paneliKapat = async () => {
+    bul(".yaprak header button")?.click();
+    await bekle(() => !bul(".yaprak"), 5);
+  };
+
   localStorage.setItem("atolyem.dil", "tr");
   localStorage.setItem("atolyem", JSON.stringify({ cihaz: "ci-ios-" + crypto.randomUUID(), ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 99 } }));
 
@@ -63,8 +92,12 @@
   addEventListener("error", (e) => hatalar.push(String(e.message || e.type)));
   addEventListener("unhandledrejection", (e) => hatalar.push("söz: " + String(e.reason?.message ?? e.reason)));
   const DURUM = { ok: true, surum: "deneme", plan: "ucretsiz", donem: "tek", hak_sn: 600, kalan_sn: 600, taban_kalan_sn: 600, paket_sn: 0, servis: true, satis: false, desen: { acik: false } };
+  const DAVET = { ok: true, acik: true, sn: 600, max: 5, esik_sn: 120, kod: "DENEME", kazanilan: 0, bekleyen: 0, girdigi: null, girebilir: true };
   const asil = window.fetch.bind(window);
-  window.fetch = (u, o) => (/\/api\/durum/.test(String(u?.url ?? u)) ? Promise.resolve(new Response(JSON.stringify(DURUM), { headers: { "content-type": "application/json" } })) : asil(u, o));
+  window.fetch = (u, o) => {
+    const yanit = { durum: DURUM, davet: DAVET }[String(u?.url ?? u).match(/\/api\/(durum|davet)\b/)?.[1]];
+    return yanit ? Promise.resolve(new Response(JSON.stringify(yanit), { headers: { "content-type": "application/json" } })) : asil(u, o);
+  };
 
   // Ses bağlamı, medya izinleri, hoparlöre giden sesler ve canlı dersin iletileri izlenir.
   let ses = null;
@@ -194,7 +227,22 @@
       await uyu(600);
       kenarlar("Hesap");
       await kare("hesap");
-      bul(".yaprak header button")?.click();
+      await bas(() => dugme(/^Davet kodum var/), "Davet kodum var");
+      await bekle(() => bul(".yaprak .girdi"));
+      await uyu(600);
+      await klavyede("davet", bul(".yaprak .girdi"), bul(".yaprak .kutu .dugme"));
+      await paneliKapat();
+      await bas(() => dugme(/^Hesap ve ayarlar$/), "Hesap ve ayarlar");
+      await bas(() => dugme(/^Uygunsuz yanıt ya da sorun bildir/), "Uygunsuz yanıt ya da sorun bildir");
+      await bekle(() => bul(".yaprak textarea"));
+      await uyu(600);
+      bul(".yaprak [role=radio]").click();
+      await klavyede("bildir", bul(".yaprak textarea"), bul(".yaprak textarea + .dugme"));
+      await paneliKapat();
+      if (window.__kisa) {
+        sonuc("sayfada hata yok", !hatalar.length, hatalar.slice(0, 5).join(" || "));
+        return yaz("bitti");
+      }
       await bas(() => dugme(/^Başla$/), "Başla");
       await bekle(() => bul(".ekran.proje"));
       sonuc("proje adımları okunurken ekran açık tutuluyor", await bekle(() => ekranAcik === true, 5), `eklentinin yanıtı ${ekranAcik}`);

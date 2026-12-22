@@ -13,6 +13,9 @@ on:
       makineler:
         description: Makineler ve iOS sürümleri (JSON)
         default: '[{"ad":"macos-15","ios":"18.6 26.1"},{"ad":"macos-26","ios":"26.5 26.5:ipad"},{"ad":"xcode-27","ios":"27:duo","kat":4},{"ad":"xcode-27","ios":"27:ipad","kat":4}]'
+      kisa:
+        description: Yalnız ekranlar ve klavye, ders açılmaz (1 açık, 0 kapalı)
+        default: '0'
 permissions:
   contents: read
 concurrency:
@@ -50,6 +53,7 @@ jobs:
         env:
           HAZIR: ${{ runner.temp }}/App.tar.gz
           KAT: ${{ matrix.makine.kat || 1 }}
+          KISA: ${{ inputs.kisa || '0' }}
       - if: always()
         run: bash atolyem/deneme/ozet.sh "iOS ${{ matrix.makine.ios }}" "${{ job.status }}" "$RUNNER_TEMP/cikti/sonuc.txt"
   bekci: # boş Mac bulunamayınca hata postası yerine iptal

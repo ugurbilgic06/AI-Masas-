@@ -3,10 +3,11 @@
 # Kullanım: kabuk.sh <çıktı klasörü> "<iOS sürümleri>"   ör. "18.6 26.1" ya da "27" (o ana sürümün en yenisi)
 # Sürümün yanına aygıt yazılabilir: "27:ipad" (mağaza incelemesi iPhone uygulamasını iPad'de açabilir; pencere düğmeleri
 # sayfanın üstüne çizilir, resme gözle bakılmalı), "27:duo" (katlanan iPhone, kapalı hâliyle: iOS 27.1 SDK'sıyla derlenen
-# uygulama kamera şeridinin altına da çizilir).
+# uygulama kamera şeridinin altına da çizilir), "27:se" (küçük ekran).
 # Yalnız derlemek: kabuk.sh <çıktı klasörü> derle → App.tar.gz. HAZIR=<App.tar.gz>: derlenmiş uygulama denenir (mağaza
 # paketi Xcode 27 ile derlenir, eski iOS'ta da o SDK'yla derlenen uygulamaya bakılmalı).
 # KAT: yavaş makinede süre katsayısı. Gerçek sunucuyla sürüm başına yaklaşık 2 dakikalık ders açılır (10 sent kadar).
+# KISA=1: yalnız Keşfet, hesap ve klavye; ders açılmaz.
 set -u
 BURASI=$(cd "$(dirname "$0")" && pwd)
 KOK=$(cd "$BURASI/../../.." && pwd)
@@ -28,18 +29,18 @@ fi
 echo "uygulama $(plutil -extract CFBundleShortVersionString raw "$UYG/Info.plist"), derleme $(plutil -extract DTSDKName raw "$UYG/Info.plist")"
 [ "$2" = derle ] && { tar -czf "$CIKTI/App.tar.gz" -C "${UYG%/*}" App.app; exit; }
 # Sayfa betiği uygulamanın kendi betiğinden önce çalışır (modül betikleri sayfa çözülünce başlar).
-python3 - "$UYG/public/index.html" "$BURASI/ders.js" "$KAT" <<'P'
+python3 - "$UYG/public/index.html" "$BURASI/ders.js" "$KAT" "${KISA:-0}" <<'P'
 import sys
-yol, betik, kat = sys.argv[1:]
+yol, betik, kat, kisa = sys.argv[1:]
 s = open(yol, encoding="utf8").read()
 assert "</body>" in s
-open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat};</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
+open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat}; window.__kisa = {kisa};</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
 P
 
 : > "$CIKTI/sonuc.txt"
 for IS in $2; do
   S=${IS/:/-}; AYGIT='^iPhone [0-9]+$'; EKRAN=()
-  case $IS in *:ipad) AYGIT='^iPad Air 11';; *:duo) AYGIT='^iPhone Duo'; EKRAN=(--display=primary);; esac
+  case $IS in *:ipad) AYGIT='^iPad Air 11';; *:duo) AYGIT='^iPhone Duo'; EKRAN=(--display=primary);; *:se) AYGIT='^iPhone SE';; esac
   read -r R CIHAZ <<< "$(xcrun simctl list runtimes -j | python3 -c '
 import json, re, sys
 r = [x for x in json.load(sys.stdin)["runtimes"] if x.get("isAvailable") and ".iOS-" in x["identifier"] and (x["version"] + ".").startswith(sys.argv[1] + ".")]

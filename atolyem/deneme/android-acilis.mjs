@@ -337,7 +337,7 @@ class Denetim {
   async hazirla() {
     await this.gonder("Runtime.enable");
     await this.gonder("Page.enable");
-    await this.gonder("Fetch.enable", { patterns: [{ urlPattern: "*/api/durum*" }] });
+    await this.gonder("Fetch.enable", { patterns: [{ urlPattern: "*/api/durum*" }, { urlPattern: "*/api/davet*" }] });
     await this.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
   }
   /** Uygulamanın kendi isteği görülsün diye denetim kısa süre bırakılır. Sayfa yeniden yüklenmez, ders sürer. */
@@ -395,15 +395,18 @@ const KANCA = `(() => {
 
 // Sunucunun yeni cihaza verdiği yanıtın benzeri: açılış sayacı işlemesin diye istek sunucuya gitmez.
 const DURUM = JSON.stringify({ ok: true, surum: "deneme", plan: "ucretsiz", donem: "tek", hak_sn: 600, kalan_sn: 600, taban_kalan_sn: 600, paket_sn: 0, servis: true, satis: false, desen: { acik: false } });
+// Davet kodu da burada yanıtlanır: hem kod girme alanı görünür hem sunucuda kod açılmaz.
+const DAVET = JSON.stringify({ ok: true, acik: true, sn: 600, max: 5, esik_sn: 120, kod: "DENEME", kazanilan: 0, bekleyen: 0, girdigi: null, girebilir: true });
 const CANLI = process.env.CANLI !== "0";
 
 try {
   const s = new Denetim(await soket());
   let durumIstegi = 0;
-  s.dinle("Fetch.requestPaused", ({ requestId }) => {
-    durumIstegi++;
+  s.dinle("Fetch.requestPaused", ({ requestId, request }) => {
+    const davet = request.url.includes("/api/davet");
+    if (!davet) durumIstegi++;
     const basliklar = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
-    void s.gonder("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: Object.entries(basliklar).map(([name, value]) => ({ name, value })), body: Buffer.from(DURUM).toString("base64") }).catch(() => {});
+    void s.gonder("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: Object.entries(basliklar).map(([name, value]) => ({ name, value })), body: Buffer.from(davet ? DAVET : DURUM).toString("base64") }).catch(() => {});
   });
   await s.hazirla();
   ucak(false);
@@ -504,6 +507,42 @@ try {
   sonuc("B: açılış sayacına istek gitmedi", durumIstegi > 0, `${durumIstegi} istek betikte yanıtlandı`);
   await uyu(1500);
   kare("kesfet");
+
+  // ---------- klavye: yazı alanı ve düğmesi klavyenin üstünde, saatin altında kalmalı ----------
+  const klavyede = async (ad, alan, dugmesi) => {
+    const boy = await s.deger("innerHeight");
+    await bas(alan, `${ad} alanı`);
+    const acildi = await bekle(`visualViewport.height < ${boy} - 150 ? 1 : 0`, 25);
+    await uyu(1500);
+    const [a, d, olcu] = JSON.parse(await s.deger(`(() => {
+      const v = visualViewport, e = document.createElement("div");
+      e.style.cssText = "position:fixed;top:0;height:env(safe-area-inset-top,0px)"; document.body.append(e);
+      const ust = e.getBoundingClientRect().height; e.remove();
+      const yer = (e) => {
+        const k = e.getBoundingClientRect(), a = Math.round(k.top - v.offsetTop), b = Math.round(k.bottom - v.offsetTop);
+        return [a >= ust - 1 && b <= v.height + 1 && [k.top + 3, k.bottom - 3].every((y) => e.contains(document.elementFromPoint(k.left + k.width / 2, y))), a + "-" + b + " px"];
+      };
+      return JSON.stringify([yer(${alan}), yer(${dugmesi}), "sayfa ${boy} → " + innerHeight + ", görünen " + Math.round(v.height) + ", kayma " + Math.round(v.offsetTop)]);
+    })()`));
+    sonuc(`B, ${ad}: klavye açıkken yazı alanı görünüyor`, !!acildi && a[0], `${a[1]}; ${olcu}`);
+    sonuc(`B, ${ad}: klavye açıkken düğmesi görünüyor`, !!acildi && d[0], d[1]);
+    kare(`klavye-${ad}`);
+    if (/mInputShown=true/.test(dene(() => kabuk("dumpsys", "input_method")))) geriTusu();
+    sonuc(`B, ${ad}: klavye kapanınca sayfa eski boyuna döndü`, !!(await bekle(`innerHeight === ${boy} ? 1 : 0`, 10)));
+    await uyu(600);
+  };
+  await basYazi("/^Account and settings$/", "Account and settings");
+  await basYazi("/^I have an invite code/", "I have an invite code");
+  await bekle(`document.querySelector(".yaprak .girdi") ? 1 : 0`);
+  await klavyede("davet", `document.querySelector(".yaprak .girdi")`, `document.querySelector(".yaprak .kutu .dugme")`);
+  await basYazi("/^Close$/", "Close");
+  await uyu(600);
+  await basYazi("/^Account and settings$/", "Account and settings");
+  await basYazi("/^Report an inappropriate answer/", "Report an inappropriate answer or a problem");
+  await bas(`document.querySelector(".yaprak [role=radio]")`, "bildirme nedeni");
+  await klavyede("bildir", `document.querySelector(".yaprak textarea")`, `document.querySelector(".yaprak textarea + .dugme")`);
+  await basYazi("/^Close$/", "Close");
+  await uyu(600);
 
   // ---------- Fotoğraftan yap: kamera, ütü boncuğu deseni, galeri (fotoğraf telefonda kalır) ----------
   await basYazi("/^From a photo$/", "From a photo");
