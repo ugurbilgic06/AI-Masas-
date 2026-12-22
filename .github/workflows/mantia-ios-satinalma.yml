@@ -1,0 +1,45 @@
+name: Mantia · iPhone satın alma denemesi (dal)
+# Yalnız claude/project-thread-xc7599 dalında çalışır. Uygulamanın kendisi iPhone benzeticisinde açılır; Plus aboneliği ve
+# 15 dakikalık paket Xcode'un sahte mağazasıyla alınır (para geçmez, anahtar gerekmez, gerçek RevenueCat projesine kayıt
+# düşmez). Sonuç ve satın alma penceresinin görüntüsü mantia-derleme dalında acilis/ios-satinalma-<sürüm>/.
+on:
+  push:
+    branches: [claude/project-thread-xc7599]
+    paths: ['.github/workflows/mantia-ios-satinalma.yml', 'mantia/deneme/ios-satinalma/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: mantia-ios-satinalma
+  cancel-in-progress: true
+jobs:
+  dene:
+    runs-on: ${{ matrix.makine }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { makine: macos-15, xcode: '26', ios: '26.1' }
+          - { makine: xcode-27, xcode: '27.2', ios: '27.2' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Xcode ${{ matrix.xcode }}
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_${{ matrix.xcode }}*.app | sort -V | tail -1)"
+      - name: Satın almayı dene
+        run: bash mantia/deneme/ios-satinalma/calistir.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
+      - name: Sonucu dala yaz
+        if: always()
+        env:
+          DAL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          H="acilis/ios-satinalma-${{ matrix.ios }}"
+          for i in 1 2 3 4 5; do
+            cd "$RUNNER_TEMP" && rm -rf dal && git clone -q --depth 1 --branch mantia-derleme "$DAL" dal && cd dal || continue
+            git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            rm -rf "$H" && mkdir -p acilis && cp -r "$RUNNER_TEMP/cikti" "$H" && git add -A acilis
+            git commit -qm "iPhone satın alma denemesi ${{ matrix.ios }} (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:mantia-derleme && break
+            sleep $((i * 3))
+          done

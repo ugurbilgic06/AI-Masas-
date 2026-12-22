@@ -38,4 +38,12 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
 - `uc.mjs`: kamera izni yok (açıklamalı bitiş, "Try again"), bağlantı kopması (tek kopmada kendiliğinden yeniden bağlanır; kalıcı kopmada 5 denemeden, yaklaşık 18 sn sonra bitiş), sessizce ölen bağlantı (`sessiz`: ağ değişti, kapanış haberi gelmedi; uygulama 8 sn'de bir yoklar, 20 sn yanıt gelmezse yeniden bağlanır; sunucu susan telefonun okumasını 30 sn'de kapatır), arka plan (kısa süre sorun değil, 45 sn'de okuma biter), ücretsiz süre bitişi (son 30 sn uyarısı, bitiş, Oku'da "Get minutes"), Android geri tuşu (okuma öncesi, panel, Sen, canlı okuma, Oku'da küçültme), iPhone'da satın alma (köprü taklidi veriyi iPhone'un web görünümü gibi yapısal kopyayla alır: ekranın sarılı nesnesi mağazaya gidemez). Deneme boyunca ağ sınırı kalkar, sonunda varsayılana döner.
 - `pencere.mjs`: sistemin kapladığı kenarlar (Duo kapalıyken sağda 84 pt'lik kamera şeridi, iPad'de üstte pencere düğmesi (iPadOS 26'da 28, 27'de 32 pt), iPadOS 27'de altta 76 pt büyütme ve döndürme düğmeleri) güvenli alan payı olarak verilir; düğme ve yazılar o kenarların dışında kalmalı, sayfa yana kaymamalı. Ekran görüntüleri `/tmp/mantia-deneme/pencere`.
 
+## GitHub makinelerinde (gerçek kabuk)
+
+Sonuçlar ve ekranlar `mantia-derleme` dalında `acilis/` altına yazılır; uygulama derlemesi o dalı baştan kurar, eski sonuçlar silinir.
+
+- `mantia-android-acilis.yml` (`android-acilis.mjs`): derlenen AAB öykünücüde açılır, gerçek sunucuyla kısa canlı okuma yapılır (birkaç sent).
+- `mantia-ios-kabuk.yml` (`ios-kabuk/`): iOS kabuğu iPhone, iPad ve katlanan iPhone benzeticilerinde açılır; satın alma çağrısı, canlı okuma, kesilen mikrofon, arka plan.
+- `mantia-ios-satinalma.yml` (`ios-satinalma/`): Plus aboneliği ve 15 dakikalık paket Xcode'un sahte mağazasıyla baştan sona alınır; para geçmez, anahtar gerekmez.
+
 Wrangler'ın telemetri bağlantıları (sparrow, workers.cloudflare.com) bu ortamda reddedilir; denemeyi etkilemez.
