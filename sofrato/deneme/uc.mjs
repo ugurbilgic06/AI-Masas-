@@ -355,6 +355,8 @@ if (calis("kapatma")) {
     await sefiCagir(page);
     await page.waitForFunction(() => Object.values(window.__sofrato.kayit.ilerleme).some((i) => i.iz?.length), null, { timeout: 30000 });
     await page.evaluate(() => window.__sofrato.ders.etkin.zamanlayiciKur(10, "Fırın", false));
+    const hemen = await page.evaluate(() => Object.values(JSON.parse(localStorage.getItem("sofrato")).ilerleme).flatMap((i) => i.zaman ?? []).map((z) => z.etiket));
+    not("kapatma: kurulan zamanlayıcı hemen yazılıyor", hemen.join() === "Fırın", hemen.join());
     // Pişirme sürerken kapanırsa (kayıt en çok 8 sn'de bir yazılır)
     const yazildi = await page.waitForFunction(() => Object.values(JSON.parse(localStorage.getItem("sofrato")).ilerleme).some((i) => i.son && i.iz?.length), null, { timeout: 30000 }).then(() => true, () => false);
     not("kapatma: pişirme sürerken kaldığı yer telefona yazılıyor", yazildi);
