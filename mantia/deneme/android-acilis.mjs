@@ -459,7 +459,7 @@ try {
   await uyu(2500);
   kare("canli-tarot");
   saatOkunuyor("B, canlı okuma");
-  const kart = await bekle(`(() => { const i = [...document.querySelectorAll(".canli .kart:not(.kapali) img")].find((i) => i.complete && i.naturalWidth > 300); return i ? i.naturalWidth + "x" + i.naturalHeight : 0; })()`, 40);
+  const kart = await bekle(`(() => { const i = [...document.querySelectorAll(".canli .kart:not(.kapali) img")].find((i) => i.complete && i.naturalWidth > 300); return i ? i.naturalWidth + "x" + i.naturalHeight : 0; })()`, 90); // ilk bakış kartlar kapalıyken anlatılır (45 sn sürebiliyor)
   await uyu(1500);
   kare("canli-kart");
   sonuc("B: rehber kartı çevirdi, resmi çizildi", !!kart, String(kart || ""));
