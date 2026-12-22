@@ -41,6 +41,8 @@
   /** Yazılan ya da yapıştırılan bağlantının platformu (ipucu için). */
   const bulunan = $derived(baglantiBul(baglanti));
   const hazir = $derived(kip === "baglanti" ? !!bulunan || metin.replace(/\s/g, "").length >= 20 : secili.length > 0);
+  /** Bağlantı yapıştırılana kadar altta düğme yoktur: boş şerit çizilmez. */
+  const dugmeli = $derived(!!hata || hakBitti || hazir || kip !== "baglanti");
 
   function kipSec(k: Kip) {
     if (hal === "okunuyor") return;
@@ -237,7 +239,7 @@
         {/if}
       </section>
     {:else if kip === "baglanti"}
-      <section class="bolum">
+      <section class={["bolum", { dipte: !dugmeli }]}>
         <label class="alan-etiket" for="gor-baglanti">{t("Gönderinin ya da tarifin bağlantısı")}</label>
         <div class="girdi-satiri">
           <input
@@ -323,25 +325,27 @@
       </section>
     {/if}
 
-    <div class="alt-alan">
-      {#if hata}<p class="hata" role="alert">{hata}</p>{/if}
-      {#if hakBitti}
-        {#if hak && !hak.sinirsiz && satisMumkun()}
-          <button class="dugme" onclick={() => git("abonelik")}>{t("Planlara bak")}<Simge ad="ileri" boyut={24} /></button>
+    {#if dugmeli}
+      <div class="alt-alan">
+        {#if hata}<p class="hata" role="alert">{hata}</p>{/if}
+        {#if hakBitti}
+          {#if hak && !hak.sinirsiz && satisMumkun()}
+            <button class="dugme" onclick={() => git("abonelik")}>{t("Planlara bak")}<Simge ad="ileri" boyut={24} /></button>
+          {/if}
+          <button class="dugme ince" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>
+        {:else if hazir}
+          {#if !onayli}
+            <OnayKutusu bind:checked={riza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.")} <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
+            </OnayKutusu>
+          {/if}
+          <button class="dugme" disabled={!onayli && !riza} onclick={oku}>{kip === "yemek" ? t("Tarifini çıkar") : t("Tarifi oku")}<Simge ad="ileri" boyut={24} /></button>
+          {#if kip !== "baglanti"}<button class="dugme ince" onclick={temizle}>{t("Fotoğrafları temizle")}</button>{/if}
+        {:else if kip !== "baglanti"}
+          <button class="dugme" onclick={() => kameraGirdi?.click()}>{t("Fotoğraf çek")}<Simge ad="foto" boyut={24} /></button>
+          <button class="dugme ince" onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
         {/if}
-        <button class="dugme ince" onclick={() => git("mutfak")}>{t("Mutfağa dön")}</button>
-      {:else if hazir}
-        {#if !onayli}
-          <OnayKutusu bind:checked={riza}> {@html tb("Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraflar saklanmaz.")} <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
-          </OnayKutusu>
-        {/if}
-        <button class="dugme" disabled={!onayli && !riza} onclick={oku}>{kip === "yemek" ? t("Tarifini çıkar") : t("Tarifi oku")}<Simge ad="ileri" boyut={24} /></button>
-        {#if kip !== "baglanti"}<button class="dugme ince" onclick={temizle}>{t("Fotoğrafları temizle")}</button>{/if}
-      {:else if kip !== "baglanti"}
-        <button class="dugme" onclick={() => kameraGirdi?.click()}>{t("Fotoğraf çek")}<Simge ad="foto" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
-      {/if}
-    </div>
+      </div>
+    {/if}
   {/if}
 
   <input bind:this={kameraGirdi} type="file" accept="image/*" capture="environment" hidden onchange={ekle} />
@@ -378,6 +382,9 @@
   }
   .bolum {
     padding: 22px var(--kenar) 0;
+  }
+  .bolum.dipte {
+    padding-bottom: calc(16px + var(--alt));
   }
   .bolum .h3 {
     padding-bottom: 6px;
@@ -549,7 +556,7 @@
     border-top: 1px solid var(--cizgi);
   }
   .hak {
-    margin-top: 14px;
+    margin: 14px 0;
     font-size: 15px;
     color: var(--ikincil);
   }
