@@ -19,7 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [35, 36]
+        # 35 ve 36, 1.0.0 (1) paketiyle 22 Ara'da geçti (50939782920). Yeni pakette üçü birden: [35, 36, 37].
+        api: [37]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -49,6 +50,22 @@ jobs:
           "$BT/apksigner" sign --ks gecici.jks --ks-pass pass:gecici1 --ks-key-alias gecici denetim.apk
           for a in magaza denetim; do unzip -p $a.apk 'classes*.dex' | sha256sum; done
           ls -la *.apk
+      - name: Sistem görüntüsünü seç
+        id: sec
+        run: |
+          SM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          "$SM" --list 2>/dev/null > "$RUNNER_TEMP/sdk.txt" || true
+          grep -oE 'system-images;android-(3[6-9]|4)[^ |]*x86_64' "$RUNNER_TEMP/sdk.txt" | sort -u
+          for h in google_apis google_apis_ps16k google_apis_playstore google_apis_playstore_ps16k; do
+            S=$(grep -oE "system-images;android-${{ matrix.api }}(\.[0-9]+)?;$h;x86_64" "$RUNNER_TEMP/sdk.txt" | sort -uV | tail -1)
+            [ -n "$S" ] && break
+          done
+          [ -n "$S" ] || { echo "API ${{ matrix.api }} için x86_64 görüntüsü yok"; exit 1; }
+          PL=$(grep -oE "platforms;android-${{ matrix.api }}(\.[0-9]+)?" "$RUNNER_TEMP/sdk.txt" | sort -uV | tail -1)
+          echo "seçilen: $S, $PL"
+          echo "goruntu=$(echo "$S" | cut -d';' -f2 | sed 's/^android-//')" >> "$GITHUB_OUTPUT"
+          echo "hedef=$(echo "$S" | cut -d';' -f3)" >> "$GITHUB_OUTPUT"
+          echo "platform=${PL#platforms;android-}" >> "$GITHUB_OUTPUT"
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -56,8 +73,9 @@ jobs:
       - name: Öykünücüde aç
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
-          target: google_apis
+          api-level: ${{ steps.sec.outputs.platform }}
+          system-image-api-level: ${{ steps.sec.outputs.goruntu }}
+          target: ${{ steps.sec.outputs.hedef }}
           arch: x86_64
           profile: pixel_7
           ram-size: 4096M
@@ -67,8 +85,8 @@ jobs:
       - name: Ekranları küçült
         if: always()
         run: |
-          command -v mogrify >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
-          cd "$RUNNER_TEMP/cikti" && mogrify -resize 480x -format jpg -quality 82 *.png && rm -f *.png; ls -la
+          pip install -q --disable-pip-version-check pillow
+          cd "$RUNNER_TEMP/cikti" && python3 -c "import glob,os; from PIL import Image; [(Image.open(f).convert('RGB').resize((480, round(480*Image.open(f).height/Image.open(f).width))).save(f[:-3]+'jpg', quality=82), os.remove(f)) for f in glob.glob('*.png')]"; ls -la
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -84,6 +102,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: '${{ runner.temp }}/acilis' }
       - run: |
-          rm -rf acilis && cp -r "$RUNNER_TEMP/acilis" acilis && tail -n 3 acilis/*/sonuc.txt
+          mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done; tail -n 3 acilis/*/sonuc.txt
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A acilis && git commit -qm "Açılış denemesi (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:enstruman-derleme
