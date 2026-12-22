@@ -462,6 +462,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("kamera kapalı: hoca görmediğini bilir, yakın çekim isteyemez", /kamerası kapalı/.test(kapali) && !/kamera onu ve enstrümanını görüyor|Sana hiç kare gelmediyse|yakin_cekim_iste/.test(kapali), kapali.slice(0, 200));
   const darbuka = await talimati({ enstruman: "darbuka", ders: "tanis-darbuka", adim: "0", rehber: "1" });
   const flut = await talimati({ enstruman: "flut", ders: "tanis-flut", adim: "0" });
+  not("yanlış nota kuralı yalnız perdeli çalgının hocasına gider", /yanlış perdeye basmıştır/.test(acik) && !/yanlış perdeye basmıştır/.test(darbuka + flut));
   not("tanışma dersi: en geç ikinci yanıtta bir şey gösterir (vurmalıda vuruş ya da ritim, ezgilide ezgi)", /bir vuruşu vurus_goster ile göster ya da/.test(darbuka) && /kısa bir ezgiyi ornek_cal ile dinlet/.test(flut), `${darbuka.slice(-160)} ‖ ${flut.slice(-160)}`);
 }
 

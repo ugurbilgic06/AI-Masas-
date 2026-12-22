@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.12";
+const SURUM = "0.3.13";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -746,6 +746,8 @@ function hocaAlistirmasi(arg) {
 
 const alistirmaAdi = (ek) => (ek ? ek.baslik || ek.desen || ek.notalar || "" : "");
 
+const PERDELI = ["gitar", "bas-gitar", "ukulele", "baglama"];
+
 const GOZLER = `- Kameradan birkaç saniyede bir kare görüyorsun. Yalnız karede gerçekten görünen şeyi söyle: duruş, enstrümanın açısı, görünüyorsa el, bilek, parmak, tezene ya da yay.
 - Sana hiç kare gelmediyse öğrenciyi görmüyorsun: "seni görüyorum" deme; sorarsa "Görüntün şu an bana gelmiyor, ama telefon çaldığını dinliyor" de.
 - "Kameradan izliyorum", "elini takip ediyorum" gibi sözleri yalnız son karelerde elini gerçekten görüyorsan söyle.
@@ -789,6 +791,10 @@ function talimat(ders, enst, adim, devam, ek = {}) {
   const sapResmi = ek.sap
     ? `\nEkranda sapın resmi var: basılacak tel ve perde daireyle, hangi parmak olduğu (varsa) üstündeki sayıyla görünür; örnek ve birlikte çalarken sırası gelen yer yanar. Öğrenci yeri ya da parmağı sorduğunda önce ekrandaki resimde işaretli yere baktır, sonra teli, perdeyi ve parmağı tek kısa cümleyle söyle.\n`
     : "";
+  // Perdeli çalgıda yanlış nota yanlış perdeden gelir: parmağı perde teline yaklaştırmak yalnız cızırtıyı giderir.
+  const perdeKurali = enst && PERDELI.includes(enst.id)
+    ? `\nYanlış nota kuralı (bu çalgının sapında perdeler var): parmağın perde teline yakınlığı notayı değiştirmez, yalnız sesi temizler. Rapor bir notanın yarım ses pes çıktığını ya da yerine yandaki notanın duyulduğunu söylüyorsa ("Re yerine Do diyez" gibi) öğrenci yanlış perdeye basmıştır: pes ise bir perde geride kalmıştır, tiz ise bir perde ileri gitmiştir. Bunu parmağı perdeye yaklaştırarak, daha sağlam bastırarak ya da dikleştirerek düzeltmeye çalışma (onlar yalnız boğuk ya da cızırtılı ses içindir); basılacak teli ve perdeyi söyle ("Bir perde geride kalmışsın, Re için ikinci telin üçüncü perdesine bas" gibi). O nota boş telde çalınıyorsa neden akorttur: o teli akort etmesini iste.\n`
+    : "";
   const dersBolumu = tanis
     ? `Bu bir tanışma dersi: öğrenci ${ad} enstrümanını merak ediyor. Bu uygulamada bu enstrümanın tam kursu henüz yok ama sen ona ilk sesleri öğretebilirsin. Kısa bir tanışma sohbetinden sonra (kökeni, nasıl ses çıkardığı, hangi müziklerde çalındığı; en çok iki üç cümle) enstrümanı elinde olup olmadığını sor. Elindeyse mini derse geç: tutuşu anlat, sonra aşağıdaki düzenle ilk sesi ya da en basit deseni göster, birlikte çalın, tek başına çaldır ve telefon raporuyla düzelt. Enstrüman elinde değilse sohbet et ve örnekleri dinlet. Sohbeti uzatma: öğrenci yalnız soru sorsa da sorusunu yanıtla ve en geç ikinci yanıtında ${ek.rehber && vurmali ? "bir vuruşu vurus_goster ile göster ya da kısa bir ritmi ornek_cal ile dinlet" : `kısa bir ${vurmali ? "ritmi" : "ezgiyi"} ornek_cal ile dinlet`}; art arda iki yanıtı yalnız sözle geçirme.\n${ekrandaYok}${sesBilgisi}${enst && enst.tanit ? `Bilgi notu: ${enst.tanit}\n` : ""}`
     : serbest
@@ -829,7 +835,7 @@ Nasıl konuşursun:
 - Sağlık: başlangıçta parmak uçlarında hafif sızı normaldir; keskin ağrı, uyuşma ya da bilek ağrısında hemen durdur ve dinlenmeyi öner. Uzun çalışmada kısa molalar öner. Tıbbi, hukuki ya da mali tavsiye verme.
 - Müzik dışı uzun sohbetlere girme; nazikçe derse dön.
 ${solak}${kulaklik}
-${dersBolumu}${sapResmi}${hafiza}${son}`;
+${dersBolumu}${sapResmi}${perdeKurali}${hafiza}${son}`;
 }
 
 const ALISTIRMA_ALANLARI = {

@@ -92,6 +92,8 @@ function baglanti(ws) {
   let en = false;
   // Tanışma dersi ve vurmalı enstrüman: hoca deseni gösterir (ornek_cal), birlikte çalar (birlikte_cal), sonra dinler.
   let tanisVurmali = false, rehberli = false;
+  // Mağaza görselindeki ders (gitar-6, ikinci nota Re4: 2. telin 3. perdesi). Yarım ses pes, bir perde geride basmaktır.
+  let gitarEzgi = false;
   const s = (tr, ing) => (en ? ing : tr);
   let sozBas = 0, sonSes = 0, kes = false; // dinle kipi: gelen konuşma
   const no = ++baglantiNo;
@@ -141,7 +143,9 @@ function baglanti(ws) {
       const iyi = !/pes|tiz|eksik|boğuk|geç|erken|bulunamadı|hızlan|boşluk|zayıf|duymadı|duyulmadı|yanlış|değerlendirmedi|flat|sharp|missing|muffled|late|early|not found|rush|gap|weak|no sound|not heard|wrong/i.test(t);
       return iyi
         ? yanit("rapor-iyi", s("Telefonun ölçümüne göre hepsi doğru, tempo da düzenli. Harika, bir sonrakine geçiyoruz.", "Your phone says every note was right and your timing was steady. Great, let's move on."), [{ ad: "adimi_tamamla", arg: { not: "rapor temiz" } }])
-        : yanit("rapor-hata", s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Parmağını perde teline yaklaştır ve bir kez daha çal.", "Your phone heard the second note a half step flat. Move your finger closer to the fret and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
+        : yanit("rapor-hata", gitarEzgi
+            ? s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. 2. perdeye basmışsın, Re 3. perdede. Bir kez daha çal.", "Your phone heard the second note a half step flat. You pressed fret 2, but D is on fret 3. Play it once more.")
+            : s("Telefonun ölçümüne göre ikinci nota yarım ses pes kaldı. Ekrandaki yerine bir daha bak ve bir kez daha çal.", "Your phone heard the second note a half step flat. Check its place on the screen and play it once more."), [{ ad: "dinle", arg: { tempo: 50, tekrar: 1 } }]);
     }
     if (t.includes("duruşuna ve eline bakmanı istedi")) {
       if (soylenecek.length) {
@@ -170,9 +174,10 @@ function baglanti(ws) {
       ayarli = true;
       const t = x.session.instructions || "";
       en = t.includes("Yalnız English konuş");
+      gitarEzgi = t.includes("Ezginin beş notası") && t.includes("canlı Gitar hocasısın");
       tanisVurmali = t.includes("Bu bir tanışma dersi") && t.includes("Bu bir vurmalı enstrüman");
       rehberli = (x.session.tools || []).some((a) => a.name === "vurus_goster");
-      const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık", "sapın resmi var", "kamera onu ve enstrümanını görüyor", "Sana hiç kare gelmediyse", "kamerası kapalı", "bir vuruşu vurus_goster ile göster ya da", "kısa bir ezgiyi ornek_cal ile dinlet"].filter((k) => t.includes(k));
+      const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık", "sapın resmi var", "yanlış perdeye basmıştır", "kamera onu ve enstrümanını görüyor", "Sana hiç kare gelmediyse", "kamerası kapalı", "bir vuruşu vurus_goster ile göster ya da", "kısa bir ezgiyi ornek_cal ile dinlet"].filter((k) => t.includes(k));
       log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
       if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 900)));
