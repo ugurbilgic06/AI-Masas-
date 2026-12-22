@@ -139,8 +139,9 @@ await b.close();
 // /ayar?gercek=1 ile gerçek modelin bu fotoğraflara ve kartlara yazdığı İngilizce okumayı verir (girdi/okumalar.en.json).
 // Her okumadan hazırlık sayfası, rehber bir bölümü anlatırken (bolum) ve okuma sonu çekilir. El falı yerel sunucunun varsayılan
 // konumunda (Teksas) kapalıdır: çekim boyunca açılır, sonunda geri kapatılır.
+// Tarotta beşinci bölüm bütün kartların birlikte anlatıldığı bölümdür: üç kart da açık ve parlaktır.
 const CANLI = {
-  tarot: { bolum: 3, niyet: "Should I take the new job?", ek: { acilim: "uclu", cekilen: [{ kart: "tower", ters: false, pozisyon: "past" }, { kart: "star", ters: false, pozisyon: "present" }, { kart: "two-of-cups", ters: false, pozisyon: "future" }] } },
+  tarot: { bolum: 5, niyet: "Should I take the new job?", ek: { acilim: "uclu", cekilen: [{ kart: "tower", ters: false, pozisyon: "past" }, { kart: "star", ters: false, pozisyon: "present" }, { kart: "two-of-cups", ters: false, pozisyon: "future" }] } },
   kahve: { bolum: 2, kamera: "fincan", niyet: "Is it time to move to another city?", ek: { fincanHazir: true } },
   el: { bolum: 3, kamera: "avuc", niyet: "", ek: {} }, // ilk bölüm başparmak, ikincisi akıl çizgisi: fotoğrafta yeri aydınlanır
 };
@@ -155,7 +156,7 @@ if (listede("canli") || Object.keys(CANLI).some((x) => listede(`canli-${x}`))) {
     if (!existsSync(y)) execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-loop", "1", "-i", join(BURASI, "girdi", `${ad}.jpg`), "-vf", "scale=1080:1440:force_original_aspect_ratio=increase,crop=1080:1440,format=yuv420p", "-frames:v", "5", "-r", "5", y]);
     return y;
   };
-  await sinir({ el_kapali: "-", ip_gunluk_sn: "3600" });
+  await sinir({ el_kapali: "-", ip_gunluk_sn: "90000" }); // aynı gün çok çekim yapılınca ağ sınırı dolmasın
   await fetch(`${MODEL}/ayar?bekle=0&gercek=1&bakis_ms=1500`);
   try {
     for (const [tur, o] of Object.entries(CANLI)) {
