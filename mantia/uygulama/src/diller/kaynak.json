@@ -1659,7 +1659,7 @@
   },
   {
    "k": "Live readings are very busy right now. Please try again in a few minutes.",
-   "n": "shown under that heading; not the person's internet connection, simply too many readings at once · ekran: okuma/motor.svelte.ts"
+   "n": "shown under that heading; not the person's internet connection, simply too many readings at once · sunucu iletisi · ekran: okuma/motor.svelte.ts, sunucu/worker.js"
   },
   {
    "k": "Live readings are very busy today. Please try again tomorrow.",
@@ -1668,6 +1668,10 @@
   {
    "k": "Live readings aren't available in your area.",
    "n": "ekran: cekirdek/uygulama.svelte.ts"
+  },
+  {
+   "k": "Live readings aren't available where you are.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Live readings aren't open yet. Please try again a little later.",
@@ -2188,6 +2192,14 @@
   {
    "k": "Palm reading isn't available in your state. Your other readings work as usual.",
    "n": "ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Palm reading isn't available where you are.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
+   "k": "Palm reading needs your consent in the app first.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "Palmistry from India, China and Europe",
@@ -3248,6 +3260,10 @@
   {
    "k": "The connection dropped.",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "The connection dropped. Reconnecting…",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
    "k": "The deep one: you let the others finish, wait a little, and then one sentence settles it.",
@@ -4494,6 +4510,10 @@
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise · ekran: icerik/sozler.ts"
   },
   {
+   "k": "You've used this month's live minutes.",
+   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+  },
+  {
    "k": "Your Big Three",
    "n": "ekran: ekranlar/Harita.svelte"
   },
@@ -5447,7 +5467,7 @@
   },
   {
    "k": "{0}: {1}",
-   "n": "{0} = o.turAd; {1} = soz | {0} = o.turAd; {1} = baslik | {0} = t(\"{0} today\", o.isaretAd); {1} = baslik | {0} = baslik; {1} = o.ton · ekran: paylasim/icerik.ts"
+   "n": "{0} = o.turAd; {1} = soz | {0} = o.turAd; {1} = baslik | {0} = bugun; {1} = baslik | {0} = baslik; {1} = o.ton · ekran: paylasim/icerik.ts"
   },
   {
    "k": "“I'm fine” is the whole report, delivered with perfect calm. The one person who hears the rest has earned it over years, and still only gets chapter one.",

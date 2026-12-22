@@ -230,16 +230,16 @@ function anahtarlar() {
     };
     gez(kaynak);
   }
-  // Sunucunun kullanıcıya gönderdiği iletiler (neden: "..."): uygulama ekranda t(neden) ile çevirir.
+  // Sunucunun kullanıcıya gönderdiği iletiler (neden: "...", canliReddet(kod, "..."), bitir(kod, "...")): uygulama ekranda
+  // t(neden) ile çevirir.
   const sunucu = ts.createSourceFile("worker.js", readFileSync(join(KOK, "..", "sunucu", "worker.js"), "utf8"), ts.ScriptTarget.ES2022, true);
   const sGez = (n) => {
-    if (ts.isPropertyAssignment(n) && ts.isIdentifier(n.name) && n.name.text === "neden") {
-      const topla = (x) => {
-        if (ts.isStringLiteral(x) && /^[A-ZÇĞİÖŞÜ]/.test(x.text) && !/OpenRouter|Yönetim|websocket/i.test(x.text)) ekle(x.text, "sunucu iletisi", "sunucu/worker.js");
-        ts.forEachChild(x, topla);
-      };
-      topla(n.initializer);
-    }
+    const topla = (x) => {
+      if (ts.isStringLiteral(x) && /^[A-ZÇĞİÖŞÜ]/.test(x.text) && !/OpenRouter|Yönetim|websocket/i.test(x.text)) ekle(x.text, "sunucu iletisi", "sunucu/worker.js");
+      ts.forEachChild(x, topla);
+    };
+    if (ts.isPropertyAssignment(n) && ts.isIdentifier(n.name) && n.name.text === "neden") topla(n.initializer);
+    if (ts.isCallExpression(n) && ts.isIdentifier(n.expression) && ["canliReddet", "bitir"].includes(n.expression.text) && n.arguments[1]) topla(n.arguments[1]);
     ts.forEachChild(n, sGez);
   };
   sGez(sunucu);

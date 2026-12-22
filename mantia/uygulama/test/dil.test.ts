@@ -87,6 +87,54 @@ describe("dil", () => {
     expect(bozuk).toEqual([]);
   });
 
+  it("yardım yazısında adı geçen düğme, ekrandaki düğmeyle aynı adı taşır", () => {
+    // "No deck? Choose “Draw for me”…", "Tap Continue to…": çeviri düğmeyi başka sözle anarsa kullanıcı aradığını bulamaz.
+    const kaynak = (Object.values(import.meta.glob<{ metinler: { k: string }[] }>("../src/diller/kaynak.json", { eager: true, import: "default" }))[0]?.metinler ?? []).map((m) => m.k);
+    const varolan = new Set(kaynak);
+    const anilan = kaynak.flatMap((k) =>
+      [...k.matchAll(/“([^”{}]+)”/g), ...k.matchAll(/\b[Tt]ap ([A-Z][\w' ]*?)(?= to |[.,]|$)/g)].map((m) => [k, m[1]!] as const).filter(([, ad]) => varolan.has(ad)),
+    );
+    expect(anilan.length).toBeGreaterThan(6);
+    const sozlukler = import.meta.glob<Record<string, string>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const bozuk: string[] = [];
+    for (const [dosya, s] of Object.entries(sozlukler)) {
+      for (const [k, ad] of anilan) {
+        if (s[k] && s[ad] && !s[k].toLowerCase().includes(s[ad].toLowerCase().replace(/[.…]+$/, ""))) bozuk.push(`${dosya}: "${s[ad]}" → ${s[k]}`);
+      }
+    }
+    expect(bozuk).toEqual([]);
+  });
+
+  it("sözlükler okumaya ve rehbere tek ad verir: bırakılan sözcükler geri gelmez", () => {
+    // Çeviri modeli aynı şeye her seferinde başka ad verebiliyor ("Reading", "Lesung", "Deutung"); falcılık çağrıştıran
+    // sözcükler de danışman çerçevesine uymaz. Kullanılan adlar sözlükteki "Your reading", "Your guide" ve "Palm reading".
+    const BIRAKILAN: Record<string, RegExp> = {
+      az: /seans|rəhbər|baxım/i, bg: /четене|сесия|сеанс|консултац|гид(?!\p{L})/iu, bs: /čitanj|sesij|seans|proric/i,
+      ca: /\bsessi|la teva guia/i, cs: /sezení|relac|seanc/i, da: /tydning|session|vejleder/i,
+      de: /lesung|deutung|legung|sitzung|begleiter/i, el: /ερμηνεί|σύμβουλ/i, es: /\bsesi[oó]n|\b(el|del) guía/i,
+      et: /sessioon|giid|ennustami(?!se)/i, fi: /luenta|istunto|kädestäennust/i, fil: /sesyon|interpretasyon/i,
+      fr: /séance|session|consultation|voyance|interprétation/i, he: /סשן|פענוח|פירוש/, hi: /सत्र|पठन|भविष्यफल|मार्गदर्शक/,
+      hr: /sesij|seans|proric/i, hu: /olvasás|kalauz|értelmezés/i, hy: /սեանս/i, it: /sessione|seduta|consulto|interpretazion/i,
+      ja: /鑑定|セッション/, ka: /მკითხაობ/, kk: /болжау|гид(?!\p{L})/iu, ko: /세션|풀이/, lt: /sesij|seans|interpretacij|\bgid(as|o)\b/i,
+      lv: /seans|sesij|interpretācij/i, mk: /толкувањ|сесиј|сеанс/i, nb: /tydning|direkteøkt|veileder|live-les/i,
+      nl: /lezing|sessie|duiding|begeleider|live-reading/i, pl: /interpretacj|sesj|seans|wróż/i, pt: /sess[aã]o|interpretaç/i,
+      ro: /interpretar|\bsesiun|ghicit/i, ru: /сесси|толковани|трактовк|гид(?!\p{L})/iu, sk: /sedeni|seans|relác/i,
+      sl: /tolmačenj|seans/i, sq: /seanc|interpretim/i, sr: /čitanj|sesij|seans|proric/i, sv: /läsning|session|tydning/i,
+      th: /การอ่าน|เซสชัน/, tr: /seans|falcı|kehanet/i, uk: /читанн|сесі|ворож|гаданн|трактуванн/i, "zh-Hant": /嚮導|占星師|導覽/,
+    };
+    const sozlukler = import.meta.glob<Record<string, unknown>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const bozuk: string[] = [];
+    for (const [dosya, sozluk] of Object.entries(sozlukler)) {
+      const dil = dosya.replace(/^.*\/|\.json$/g, "");
+      for (const [k, v] of Object.entries(sozluk)) {
+        for (const x of typeof v === "string" ? [v] : Object.values(v as Record<string, string>)) {
+          if (BIRAKILAN[dil]?.test(x)) bozuk.push(`${dil}: ${k} → ${x}`);
+        }
+      }
+    }
+    expect(bozuk).toEqual([]);
+  });
+
   it("her sözlüğün dil listesinde yeri var (yoksa seçilemez, cihaz dili de eşleşmez)", () => {
     const kodlar = new Set<string>(DILLER.map((d) => d.kod));
     const sozlukler = Object.keys(import.meta.glob(["../src/diller/*.json", "!../src/diller/kaynak.json"])).map((y) => y.replace(/^.*\/|\.json$/g, ""));
