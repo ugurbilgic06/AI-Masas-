@@ -30,6 +30,14 @@
         </provider>
     </application>
 
+    <!-- "Fotoğraf çek" düğmeleri (Gördüğünü pişir, Dolap, paylaşım) telefonun kamerasını açar. Android 11 ve sonrasında
+         kamera uygulaması burada bildirilmezse bulunamaz ve kamera yerine dosya seçici açılır. -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
