@@ -171,10 +171,15 @@ function temizMetin(x, n) {
 
 // ---------- hocanın sözü: sahne notu ve yazıyla yazılmış araç çağrısı ----------
 // Gemini bazen aracı işlev çağrısı yerine yazıyla "çağırıyor" (ör. "*(Sessizce aracı çağırır)*", <invoke_call> ornek_cal ...,
-// ya da yalnız parametresi: {vurus:D}, (vurus="D"), {metin:Düm vuruşu}).
+// dinle(desen="DTDT"), vurus_goster(vurus=D) ya da yalnız parametresi: {vurus:D}, (vurus="D"), {metin:Düm vuruşu}).
 // Bunlar öğrencinin ekranına ve konuşma geçmişine (yenilemede modelin kendini taklit etmesine) gitmesin.
 const ARAC_ADI = /\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste|metronom|hatirla)\b/;
-const ARAC_ALANI = /^\W*(vurus|tekrar|metin)\W{0,3}[:=]/i;
+const ALAN_ADI = "vurus|tekrar|metin|desen|notalar|baslik|tempo|acik|neden|not";
+const ARAC_ALANI = new RegExp(`(^|\\()\\W*(${ALAN_ADI})\\W{0,3}[:=]`, "i");
+/** Kapanmamış etiket, kod, JSON, parantez ya da yıldız: devamı gelmeden ekrana gitmez. */
+const ACIK_YAPI = new RegExp(`<[A-Za-z_/][^<>]*$|<$|\`\`\`[\\s\\S]*$|\`+[^\`]*$|\\{[^{}]*$|\\*?(?:\\b\\w+)?\\((?:[^()\\n]*|\\s*"?(?:${ALAN_ADI})"?\\s*[:=][\\s\\S]*)$|\\*$`, "i");
+/** İşlev çağrısı gibi yazılmış araç: 1 adı (olmayabilir), 2 parametreleri. */
+const YAZILI_CAGRI = new RegExp(`\\*?(?:\\b([a-z]\\w*))?\\(\\s*((?:"?(?:${ALAN_ADI})"?\\s*[:=]\\s*(?:"[^"\\n]*"|'[^'\\n]*'|[^()"',\\n]*)\\s*,?\\s*)+)\\)\\*?`, "gi");
 const SAHNE = /çağır|araç|arac[ıi]|\btool|function|invoke|sessizce|silently|\bcalls?\b|\bcalling\b/i;
 /** Hocanın konuşma metnini ekran ve geçmiş için temizler. Akışta (son=false) kapanmamış yapı tutulur; yanıt bitince atılır. */
 function konusmaTemizle(t, son = false) {
@@ -183,36 +188,46 @@ function konusmaTemizle(t, son = false) {
     .replace(/```[\s\S]*?```/g, " ")
     .replace(/\{[^{}]{0,400}\}/g, " ")
     .replace(/\{[^{}]{0,400}\}/g, " ") // iç içe JSON: içteki silinince dıştaki de kapanır
+    .replace(YAZILI_CAGRI, " ")
+    .replace(/\b\w*\(\s*\)/g, " ")
     .replace(/\*?\(([^()\n]{0,160})\)\*?/g, (m, ic) => (SAHNE.test(ic) || ARAC_ADI.test(ic) || ARAC_ALANI.test(ic) ? " " : m))
     .replace(/<\/?[A-Za-z_][^<>\n]{0,200}>/g, " ")
     .replace(/\b(ornek_cal|birlikte_cal|vurus_goster|adimi_tamamla|ekrana_yaz|yakin_cekim_iste)\b/g, " ");
-  const acik = x.search(/<[A-Za-z_/][^<>]*$|<$|`+[^`]*$|\{[^{}]*$|\*?\([^()\n]*$|\*$/);
+  // Söz akarken sondaki kelime araç adının başı olabilir ("dinle", ardından "("): devamı gelene kadar bekler.
+  if (!son) x = x.replace(/[\p{Script=Latin}_][\p{Script=Latin}\d_.]*$/u, "");
+  const acik = x.search(ACIK_YAPI);
   if (acik >= 0) {
     const kuyruk = x.slice(acik);
     // Yanıt bitti: kapanmamış parantez sahne notu değilse metne döner; etiket, kod, JSON ve tek yıldız atılır.
-    x = x.slice(0, acik) + (son && /^\*?\(/.test(kuyruk) && !SAHNE.test(kuyruk) && !ARAC_ADI.test(kuyruk) && !ARAC_ALANI.test(kuyruk) ? kuyruk.replace(/^\*/, "") : "");
+    x = x.slice(0, acik) + (son && /^\*?\w*\(/.test(kuyruk) && !SAHNE.test(kuyruk) && !ARAC_ADI.test(kuyruk) && !ARAC_ALANI.test(kuyruk) ? kuyruk.replace(/^\*/, "") : "");
   }
   return x.replace(/[ \t]{2,}/g, " ").replace(/ +\n/g, "\n").replace(/\n{3,}/g, "\n\n");
 }
 /** Model aracı işlev çağrısı yerine yazıyla "çağırdıysa" hangi araçlar olduğunu bulur (yoksa boş dizi). */
 function yaziliAraclar(t) {
   t = String(t || "");
+  // İşlev çağrısı gibi yazılmış. Adı düşmüşse ya da uydurmaysa araç alanından belli olur.
+  const cagrilar = [...t.matchAll(YAZILI_CAGRI)].map((m) => {
+    const arg = Object.fromEntries([...m[2].matchAll(/(\w+)"?\s*[:=]\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^,]*))/g)].map((a) => [a[1].toLowerCase(), (a[2] ?? a[3] ?? a[4]).trim()]));
+    const ad = String(m[1] || "").toLowerCase();
+    return { ad: ["ornek_cal", "birlikte_cal", "dinle"].includes(ad) ? ad : arg.vurus ? "vurus_goster" : arg.metin ? "ekrana_yaz" : "", arg };
+  }).filter((c) => c.ad && (c.ad !== "vurus_goster" || /^[DTKSH]/i.test(c.arg.vurus)));
+  if (cagrilar.length) return cagrilar.slice(0, 3);
   // Yalnız parametre yazılmış: araç alan adından belli. Vuruş gösterilecekse adı rehberde zaten yazar, metin gerekmez.
-  const govde = (ad, disi) => `\\s*"?${ad}"?\\s*[:=]\\s*"?([^${disi}",]{1,80})"?[^${disi}]*`;
-  const alan = (ad) => [...t.matchAll(new RegExp(`\\{${govde(ad, "{}")}\\}|\\(${govde(ad, "()")}\\)`, "gi"))].map((m) => [m[0], (m[1] || m[2]).trim()]);
-  const vuruslar = alan("vurus").map((m) => ({ harf: m[1].toUpperCase().slice(0, 1), tekrar: (m[0].match(/"?tekrar"?\s*[:=]\s*(\d)/i) || [])[1] })).filter((v) => /^[DTKSH]$/.test(v.harf));
+  const alan = (ad) => [...t.matchAll(new RegExp(`\\{\\s*"?${ad}"?\\s*:\\s*"?([^{}",]{1,80})"?[^{}]*\\}`, "gi"))];
+  const vuruslar = alan("vurus").map((m) => ({ harf: m[1].trim().toUpperCase().slice(0, 1), tekrar: (m[0].match(/"?tekrar"?\s*:\s*(\d)/i) || [])[1] })).filter((v) => /^[DTKSH]$/.test(v.harf));
   if (vuruslar.length) return vuruslar.slice(0, 3).map((v) => ({ ad: "vurus_goster", arg: { vurus: v.harf, ...(v.tekrar ? { tekrar: +v.tekrar } : {}) } }));
   const calma = yaziliCalma(t);
   if (calma) return [calma];
   const metin = alan("metin")[0];
-  return metin ? [{ ad: "ekrana_yaz", arg: { metin: metin[1] } }] : [];
+  return metin ? [{ ad: "ekrana_yaz", arg: { metin: metin[1].trim() } }] : [];
 }
 /** Yazıyla "çağrılmış" çalma aracı (örnek, birlikte, dinle) ya da null. */
 function yaziliCalma(t) {
   if (!t) return null;
   let ad = null;
-  const m = t.match(/\b(ornek_cal|birlikte_cal)\b/) || t.match(/<[^<>]*>\s*(dinle)\s*<|"(dinle)"|tool_name\W{0,4}(dinle)\b/i);
-  if (m) ad = m[1] || m[2] || m[3];
+  const m = t.match(/\b(ornek_cal|birlikte_cal)\b/) || t.match(/<[^<>]*>\s*(dinle)\s*<|"(dinle)"|tool_name\W{0,4}(dinle)\b|\b(dinle)\(\s*\)/i);
+  if (m) ad = m[1] || m[2] || m[3] || m[4];
   if (!ad) {
     // Sahne notu ("aracı çağırır"): hangi araç olduğu hemen önceki sözden çıkar.
     const notlar = t.match(/\(([^()\n]{0,160})\)/g) || [];
@@ -1932,7 +1947,7 @@ export class Oturum extends DurableObject {
       // Model aracı yazıyla "çağırdıysa" (gerçek çağrı yok) uygulama yine de çalar: öğrenci boş "duydun mu"yla kalmasın.
       if (s.yanitArac || !o.gosterim || s.bitti) return;
       const yazilar = yaziliAraclar(ham);
-      if (yazilar.length) kaydet(env, "yazili_arac", { ad: yazilar.map((y) => y.ad).join(","), metin: ham.slice(0, 400), oturum: o.id });
+      if (yazilar.length || /[{}<>`]|\(\s*\w+\s*[:=]/.test(ham)) kaydet(env, "yazili_arac", { ad: yazilar.map((y) => y.ad).join(",") || "tanınmadı", metin: ham.slice(-400), oturum: o.id });
       for (const y of yazilar) {
         s.yazili++;
         gonder({ type: "hoca.yazili", ad: y.ad });
