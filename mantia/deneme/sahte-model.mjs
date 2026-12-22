@@ -20,6 +20,7 @@ const gunluk = [];
 let beklemeAcik = true;
 let metinHata = false; // /ayar?metin_hata=1: yazılı yorum isteği 500 döner
 let portreEksik = 0; // /ayar?portre_eksik=N: sıradaki N portre bir bölümü eksik gelir
+let kalan = 19.58; // /butce?kalan=3: anahtarda kalan bütçe
 let red = { kac: 0, durum: 429, govde: "" }; // /red?durum=429&kac=N&govde=...: sıradaki N canlı bağlantı geri çevrilir
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
@@ -31,7 +32,7 @@ function tonPcm(ms, hz = 220) {
 const srv = http.createServer((req, res) => {
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: 19.58 } }));
+    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 20, limit_remaining: kalan } }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
   // Denemeler için: /ayar?bekle=0 zamanlayıcıyı beklemesiz kurar, /ayar?metin_hata=1 yazılı yorumu bozar.
@@ -46,6 +47,11 @@ const srv = http.createServer((req, res) => {
     log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik, "portre_eksik=" + portreEksik, "bakis_ms=" + bakisMs);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
+  }
+  if (req.url.startsWith("/butce")) {
+    kalan = Number(new URL(req.url, "http://x").searchParams.get("kalan"));
+    res.writeHead(200);
+    return res.end("ok");
   }
   if (req.url.startsWith("/red")) {
     const q = new URL(req.url, "http://x").searchParams;
@@ -300,7 +306,8 @@ function baglanti(ws) {
       notlu = /How this reading works:/.test(t);
       deste = /the person's own deck/.test(t) || /throw all three coins/.test(t);
       if (notlu) log("notlu", "baglanti=" + no, "okuma=" + okuma, "arac=" + (x.session.tools || []).some((a) => a.name === "look_deeper"), "anlatilan=" + /Already told, don't repeat:/.test(t), "sirada=" + /Still to come, handed to you in turn/.test(t), "hitap=" + ((t.match(/address the person as "([^"]+)"/) || [])[1] || "-"), "niyet=" + JSON.stringify(niyet));
-      log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /988/.test(t), "baglam=" + /Today's transits/.test(t), "avuc=" + /Don't read palms/.test(t));
+      log("okuma", okuma, "rehber=" + rehber, "eglence=" + /entertainment/i.test(t), "yz=" + /You are an AI/.test(t), "kriz=" + /get help now: \S/.test(t), "baglam=" + /Today's transits/.test(t), "avuc=" + /Don't read palms/.test(t));
+      log("kriz-hatti", (t.match(/get help now: (.*)\. Don't go back/) || [])[1] || "-");
       if (/connection was refreshed in the background/i.test(t)) log("yenileme-notu", "baglanti=" + no, "ozet=" + ((t.match(/- Guide: /g) || []).length) + "satir");
       if (/What you remember from this person's earlier readings/.test(t)) log("hafiza-notu", "baglanti=" + no, "satir=" + ((t.split("What you remember from this person's earlier readings")[1] || "").split("\nUse it the way")[0].match(/\n- /g) || []).length, "tarot=" + /Tarot reading/.test(t));
       if (/coming back to a reading from/i.test(t)) log("uzun-donus", "baglanti=" + no, "sure=" + ((t.match(/coming back to a reading from ([\w ]+?) ago/) || [])[1] || "?"), "ozet=" + /summary saved at the end of that reading/.test(t), "bitti=" + /You already saved this reading/.test(t));

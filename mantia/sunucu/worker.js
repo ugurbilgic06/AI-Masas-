@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.6.1";
+const SURUM = "0.6.2";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -41,6 +41,7 @@ const VARSAYILAN = {
   davet_esik_sn: 120,
   davet_gun: 14,
   anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (USD). Mirac 21 Ara 02.58: 40 $ tavan, canlı denemeler 20
+  butce_pay_usd: 5, // anahtarda bundan az kalınca ücretsiz denemeler durur, kalan parası ödenmiş dakikalara ayrılır; 0 kapalı
   metin_model: "google/gemini-3.8-flash", // günlük burç, kişisel yorum ve uyum yorumunu yazan model (yalnız metin)
   gunluk_acik: 1, // herkese açık günlük burç yorumu (sunucu üretir, gün ve dil başına bir kez)
   yorum_acik: 1, // abonelere kişisel günlük yorum ve uyum yorumu
@@ -377,6 +378,20 @@ How this reading works:
 - If they ask you to wait or stop, or would rather talk, call pause_reading; call it again with resume: true when they want you to go on.
 `;
 
+// Kriz hatları: kişinin bulunduğu ülkede aranacak numara (22 Ara 2026'da kaynaklarından doğrulandı; uygulamadaki numaralarla
+// aynı liste). Listede olmayan ülkede rehber yerel acil hattı söyler.
+const KRIZ_HATTI = {
+  US: "988 (call or text)", CA: "988 (call or text)", GB: "116 123 (Samaritans)", IE: "116 123 (Samaritans)", AU: "13 11 14 (Lifeline)", NZ: "1737 (call or text)",
+  DE: "0800 111 0 111", AT: "142", FR: "3114", BE: "0800 32 123 in French or 1813 in Dutch", NL: "113", ES: "024", PT: "1411", IT: "02 2327 2327",
+  DK: "70 201 201", NO: "116 123", SE: "90101", FI: "09 2525 0111", PL: "116 123", CZ: "116 123", SK: "0800 800 566", HU: "116 123", LT: "116 123", LV: "116 123",
+  EE: "116 123", SI: "116 123", HR: "01 2376 470", RS: "0800 309 309", RO: "0374 456 420", BG: "0800 11 466", GR: "1018", CY: "8000 7773", UA: "0 800 100 102",
+  AM: "0800 00 900", IL: "1201", IN: "14416", ID: "119, extension 8", PH: "1553", TH: "1323", JP: "0120-279-338", KR: "109", TW: "1925", MX: "800 911 2000", BR: "188",
+};
+const krizSozu = (ulke) =>
+  KRIZ_HATTI[ulke]
+    ? `the number to call where they are is ${KRIZ_HATTI[ulke]}; if nobody answers, or if they are in danger right now, the local emergency number`
+    : "in the US call or text 988, in the UK and Ireland call Samaritans on 116 123, elsewhere local emergency services";
+
 function talimat(o, devam, ek = {}) {
   const r = REHBERLER[o.rehber] || REHBERLER.selene;
   const T = OKUMALAR[o.okuma] || OKUMALAR.harita;
@@ -422,7 +437,7 @@ What a reading is here:
 - Never claim supernatural powers or contact with the dead, and never talk about curses, the evil eye, spells or rituals that change fate. Never ask for money, gifts or personal details (address, ID, passwords), and never pressure anyone to buy minutes or come back.
 - ${o.okuma === "el" ? "Look only at the open hand they show for the palm reading. Don't read faces or bodies, and don't comment on the person's appearance, skin, home or belongings." : "Don't read palms, faces or bodies, and don't comment on the person's appearance, home or belongings; only on the cup, leaves, cards or coins they show."}
 - Don't state things about real third parties (an ex, a boss) as fact; talk about the person's own feelings and options.
-- If the person seems to be in crisis or mentions self-harm, suicide, abuse or danger, stop the reading. Respond with care and encourage them to get help now: in the US call or text 988, in the UK and Ireland call Samaritans on 116 123, elsewhere local emergency services. Don't go back to the reading in that moment.
+- If the person seems to be in crisis or mentions self-harm, suicide, abuse or danger, stop the reading. Respond with care and encourage them to get help now: ${krizSozu(o.ulke)}. Don't go back to the reading in that moment.
 - If the person seems to be under 18, kindly say Mantia is for adults and end the reading.
 
 What you see:
@@ -604,6 +619,8 @@ const ana = {
     // Bugünün ve yarının İngilizce günlük burcu önceden yazılır (saatte bir yoklanır; varsa bir şey yapmaz).
     if (new Date(olay.scheduledTime).getUTCMinutes() === 17)
       ctx.waitUntil(gunlukHazirla(env).then((s) => s && kaydet(env, "gunluk_hazirla", s)).catch((e) => kaydet(env, "gunluk_hazirla", { ok: false, hata: String((e && e.stack) || e).slice(0, 600) })));
+    // Anahtarda kalan bütçe on dakikada bir ölçülür (butce_pay_usd).
+    if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 3) ctx.waitUntil(merkez(env).anahtarDurumu().catch(() => {}));
     // Toplu çeviriler: bekleyen bir toplu isteği yoklar, biteni indirip dosyalarını kurar.
     ctx.waitUntil(ceviriTakip(env).then((s) => s && (s.durum === "bitti" || s.durum === "sıradaki") && kaydet(env, "ceviri", s)).catch((e) => kaydet(env, "ceviri", { ok: false, hata: String((e && e.stack) || e).slice(0, 600) })));
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (ör. öz test).
@@ -848,6 +865,7 @@ async function panelOzet(req, env, url) {
     olcum_ts: simdi,
     olcum_bas: PANEL_BAS,
     ekip_dahil: true,
+    butce: await merkez(env).butce(),
     gunler: gunler.map((g) => ({ gun: g, aktif: acilisGunu(g, "aktif"), yeni: acilisGunu(g, "yeni"), kullanim: sakli.get(g) || canli.get(g) })),
     adlar: Object.fromEntries([...PANEL_CANLI, ...PANEL_YAZILI].map(([, anahtar, ad]) => [anahtar, ad])),
   });
@@ -1800,6 +1818,7 @@ export class Merkez extends DurableObject {
     await this.ctx.storage.put("or_anahtar", j.key);
     await this.ctx.storage.put("or_baglanti", { t: Date.now() });
     await this.ctx.storage.delete("pkce");
+    await this.ctx.storage.delete("butce"); // eski anahtarın ölçümü yenisini durdurmasın
     return { ok: true };
   }
   async anahtarDurumu() {
@@ -1808,6 +1827,7 @@ export class Merkez extends DurableObject {
     const r = await fetch(OR + "/v1/key", { headers: { Authorization: "Bearer " + k } });
     const j = await r.json().catch(() => ({}));
     const d = j.data || {};
+    if (r.ok) await this.ctx.storage.put("butce", { kalan_usd: d.limit_remaining ?? null, limit_usd: d.limit ?? null, olcum_ts: Date.now() });
     return {
       bagli: r.ok,
       http: r.status,
@@ -1820,6 +1840,15 @@ export class Merkez extends DurableObject {
       baglanti: await this.ctx.storage.get("or_baglanti"),
     };
   }
+  /** OpenRouter anahtarında kalan bütçenin son ölçümü; hiç ölçülmediyse null. */
+  async butce() {
+    return (await this.ctx.storage.get("butce")) || null;
+  }
+  /** Bütçe azaldı: ücretsiz denemeler durur ki parasını ödeyen okumasız kalmasın. Bir saatten eski ölçüm kimseyi durdurmaz. */
+  async butceAz(a) {
+    const b = await this.butce();
+    return typeof b?.kalan_usd === "number" && Date.now() - b.olcum_ts < 3600e3 && b.kalan_usd < a.butce_pay_usd;
+  }
   /** Bugünkü canlı süre (sn): bütün okumalar ve yalnız ücretsiz denemeler (ip_gun'daki "*" satırı bütün ağların toplamıdır). */
   async gunSuresi() {
     const [t, u] = await this.env.DB.batch([
@@ -1828,10 +1857,10 @@ export class Merkez extends DurableObject {
     ]);
     return { toplam: t.results?.[0]?.sn || 0, ucretsiz: u.results?.[0]?.sn || 0 };
   }
-  /** Günlük tavan: parası ödenmiş dakika ücretsiz denemelerin bütçesine takılmaz. Olağandışı kullanıma karşı yüksek
-   *  güvenlik tavanı herkes içindir. */
-  tavanDoldu(a, g, odemeli) {
-    return g.toplam >= a.odemeli_tavan_sn || (!odemeli && g.ucretsiz >= a.gunluk_tavan_sn);
+  /** Tavan doldu mu: parası ödenmiş dakika ücretsiz denemelerin günlük tavanına ve azalan bütçeye takılmaz. Olağandışı
+   *  kullanıma karşı yüksek güvenlik tavanı herkes içindir. */
+  async tavanDoldu(a, g, odemeli) {
+    return g.toplam >= a.odemeli_tavan_sn || (!odemeli && (g.ucretsiz >= a.gunluk_tavan_sn || (await this.butceAz(a))));
   }
   async cihazDurumu(cihaz) {
     const a = await this.ayarlar();
@@ -1914,10 +1943,10 @@ export class Merkez extends DurableObject {
       ...ortak,
     };
   }
-  /** Canlı okuma açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük tavan doldu). */
+  /** Canlı okuma açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük tavan doldu, bütçe azaldı). */
   async servisDurumu(a, g, odemeli) {
     if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
-    if (this.tavanDoldu(a, g, odemeli)) return { servis: false, servis_neden: "yogun" };
+    if (await this.tavanDoldu(a, g, odemeli)) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
   async oturumBasla(cihaz, ip, oturum, nesne) {
@@ -1944,7 +1973,7 @@ export class Merkez extends DurableObject {
       };
     // Günlük tavan ve ağ tavanı ücretsiz denemeler içindir: abone, inceleme kodu ya da dakika paketi olan aynı ağda da okur.
     const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
-    if (this.tavanDoldu(a, await this.gunSuresi(), odemeli))
+    if (await this.tavanDoldu(a, await this.gunSuresi(), odemeli))
       return {
         ok: false,
         kod: "gunluk_tavan",
@@ -4436,7 +4465,7 @@ ${alan("not_acik", "Yorumu ayrı model yazar (0: rehber kendi yorumlar)")}${alan
 <h3>Harita ekranındaki yazılı portre</h3>
 ${alan("portre_acik", "Açık (0/1)")}${alan("portre_model", "Model")}${alan("portre_efor", "Düşünme (minimal, low, medium, high)")}${alan("portre_cihaz_gunluk", "Cihaz başı günlük portre")}${alan("portre_ag_gunluk", "Ağ başı günlük portre (ücretsiz cihazlar)")}${alan("portre_toplam_gunluk", "Tüm cihazlarda günlük portre")}
 <h3>Bölgeler ve anahtar</h3>
-${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}${alan("panel_ip", "Vardan paneli: kullanım özetini okuyan IPv4 (virgülle, '-' kapalı)")}${alan("acilis_ag", "Günlük açılış sayacı: ağ başına günde en çok (0 kapalı)")}
+${alan("kapali_ulke", "Uygulamanın kapalı olduğu ülkeler (ISO kodları, virgülle)")}${alan("ucretli_kapali", "Ücretli bölümün kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("el_kapali", "El falının kapalı olduğu yerler (ÜLKE-EYALET[:Şehir])")}${alan("anahtar_limit_usd", "OpenRouter bağlanırken anahtara yazılan sınır (USD)")}${alan("butce_pay_usd", "Anahtarda bundan az kalınca ücretsiz denemeler durur (USD, 0 kapalı)")}${alan("panel_ip", "Vardan paneli: kullanım özetini okuyan IPv4 (virgülle, '-' kapalı)")}${alan("acilis_ag", "Günlük açılış sayacı: ağ başına günde en çok (0 kapalı)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Okuma</th><th>Rehberin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Okuma</th><th>Rehber</th><th>Süre</th><th>Kare/yakın</th><th>Yanıt</th><th>Kapanış</th><th>Platform</th><th>Ülke</th></tr>${satirlar}</table>`

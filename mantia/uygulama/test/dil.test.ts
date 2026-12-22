@@ -288,6 +288,13 @@ describe("dil", () => {
     cumleler.push(["en", "", cumleler[0]?.[1] ?? ""]);
     const ekranda = Object.fromEntries(cumleler.map(([dil, , cumle]) => [dil, numaralar(cumle).flatMap(([, n]) => n ?? []).join(" ")]));
     expect(ekranda).toEqual(HATLAR);
+    // Rehberin söylediği hatlar (sunucu, ülkeye göre) aynı doğrulanmış listeden.
+    const bilinen = new Set(["1737", ...Object.values(HATLAR).flatMap((x) => x.split(" "))]);
+    const sunucu = Object.values(import.meta.glob<string>("../../sunucu/worker.js", { eager: true, query: "?raw", import: "default" }))[0] ?? "";
+    const tablo = sunucu.match(/const KRIZ_HATTI = \{([\s\S]*?)\n\};/)![1];
+    const soylenen = [...tablo.matchAll(/"([^"]+)"/g)].flatMap(([, x]) => (x.match(/\d[\d -]*\d/g) ?? []).map((n) => n.replace(/\D/g, "")));
+    expect(soylenen.length).toBeGreaterThan(43);
+    expect(soylenen.filter((n) => !bilinen.has(n))).toEqual([]);
   });
 
   it("büyük arkana adları bir dilde ya hep çevrilir ya hiç", () => {

@@ -247,6 +247,16 @@ try {
   const kahveNot = (await modelGunlugu()).filter((x) => /\bokuma kahve\b/.test(x)).at(-1) || "";
   kontrol("kahve falında avuç ve yüz yasağı sürüyor (talimat)", /avuc=true/.test(kahveNot), kahveNot);
 
+  // Kriz kuralı: rehber kişinin bulunduğu ülkedeki hattı söyler; listede olmayan ülkede yerel acil hattı.
+  const krizHatti = async (ulke) => {
+    const c = await canli({ cihaz: `deneme-kriz-${ulke}-${kok}`, tur: "harita", _ulke: ulke });
+    await c.bekleHazir();
+    await c.kapat();
+    return (await modelGunlugu()).filter((x) => x.includes("kriz-hatti")).at(-1) || "";
+  };
+  const krizler = [await krizHatti("DE"), await krizHatti("CA"), await krizHatti("ZA")];
+  kontrol("kriz kuralı kişinin ülkesindeki hattı söyler", /0800 111 0 111/.test(krizler[0]) && !/988/.test(krizler[0]) && /988/.test(krizler[1]) && !/Samaritans/.test(krizler[1]) && /elsewhere local emergency/.test(krizler[2]), krizler.join(" | "));
+
   console.log("Bölge kapısı ve oturum kuralları");
   const bk = await canli({ cihaz: `deneme-bolge-${kok}`, tur: "kahve", _ulke: "TR" });
   await bk.bekleHazir(4000);
@@ -374,6 +384,20 @@ try {
     await gir(parasiz, 2600);
     const s2 = agSayaci();
     kontrol("ücretsiz dakika ağ ve toplam sayacına yazılır", s2.ag - s1.ag >= 2 && s2.hepsi - s1.hepsi === s2.ag - s1.ag, JSON.stringify([s1, s2]));
+
+    // Anahtarda bütçe azalınca ücretsiz denemeler durur, parası ödenmiş dakika sürer (yönetim sayfası açılınca da ölçülür).
+    const butce = async (usd) => {
+      await fetch(`${MODEL}/butce?kalan=${usd}`);
+      await (await fetch(`${SUNUCU}/yonetim?kod=${encodeURIComponent(KOD)}`)).text();
+    };
+    await butce(3);
+    const az = await Promise.all([dur(parasiz), dur(paketli), dur(uye)]);
+    const azGir = [await gir(parasiz), await gir(paketli), await gir(uye)];
+    const azPanel = (await al("/api/panel-ozet?_ip=178.105.28.169")).j?.butce;
+    await butce(19.58);
+    kontrol("bütçe azalınca yalnız ücretsiz denemeler durur", az[0].servis_neden === "yogun" && az[1].servis && az[2].servis && azGir[0].startsWith("gunluk_tavan") && azGir[1] === "hazir" && azGir[2] === "hazir", JSON.stringify([az.map((x) => x.servis), azGir]));
+    kontrol("bütçe gelince ücretsiz denemeler açılır", (await gir(parasiz)) === "hazir");
+    kontrol("panel özeti: anahtarda kalan bütçe", azPanel?.kalan_usd === 3 && azPanel.limit_usd === 20 && Date.now() - azPanel.olcum_ts < 60e3, JSON.stringify(azPanel));
   }
 
   console.log("Bildirim, silme, yönetim");
