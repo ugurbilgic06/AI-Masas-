@@ -20,6 +20,8 @@ export const SENARYO = {
   tv2: { oda: 0.002, tv: 0.02, soru: [25], sure: 90 },
   tv5: { oda: 0.002, tv: 0.05, soru: [25], sure: 90 },
   tv2b: { oda: 0.002, tv: 0.02, soru: [45], sure: 90, kulaklik: true },
+  tv05b: { oda: 0.002, tv: 0.005, soru: [45], sure: 90, kulaklik: true },
+  tv1b: { oda: 0.002, tv: 0.01, soru: [45], sure: 90, kulaklik: true },
   sessizb: { oda: 0.002, soru: [45], sure: 90, kulaklik: true },
 };
 

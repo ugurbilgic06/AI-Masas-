@@ -22,8 +22,9 @@ let metinHata = false; // /ayar?metin_hata=1: yazılı yorum isteği 500 döner
 let portreEksik = 0; // /ayar?portre_eksik=N: sıradaki N portre bir bölümü eksik gelir
 let kalan = 19.58; // /butce?kalan=3: anahtarda kalan bütçe
 // /ayar?dinle=1: Gemini Live gibi dinler (0: geri). Arkada biri konuştukça söze başlamaz, sürüyorsa iki sözcükte keser;
-// konuşma 0,7 sn susunca yanıtlar (gurultu.mjs).
-let dinle = false;
+// konuşma 0,7 sn susunca yanıtlar (gurultu.mjs). /ayar?dinle_esik=100: bundan yüksek ses konuşma sayılır (rms, 0-32767);
+// kısık televizyon (0,005 rms = 164) için düşürülür.
+let dinle = false, dinleEsik = 250;
 let red = { kac: 0, durum: 429, govde: "" }; // /red?durum=429&kac=N&govde=...: sıradaki N canlı bağlantı geri çevrilir
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
@@ -48,6 +49,7 @@ const srv = http.createServer((req, res) => {
     if (q.has("bakis_ms")) bakisMs = Number(q.get("bakis_ms")) || 0;
     if (q.has("gercek")) gercek = q.get("gercek") === "1";
     if (q.has("dinle")) dinle = q.get("dinle") === "1";
+    if (q.has("dinle_esik")) dinleEsik = Number(q.get("dinle_esik")) || 250;
     log("ayar", "bekle=" + beklemeAcik, "metin_hata=" + metinHata, "bulanik=" + bulanik, "portre_eksik=" + portreEksik, "bakis_ms=" + bakisMs, "dinle=" + dinle);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, metin_hata: metinHata }));
@@ -353,7 +355,7 @@ function baglanti(ws) {
         if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
         if (dinle) {
           const t = Date.now();
-          if (rms > 250) {
+          if (rms > dinleEsik) {
             if (t - sonSes > 700) sozBas = t;
             sonSes = t;
             if (yanitta && !kesildi && t - sozBas > 100) {
