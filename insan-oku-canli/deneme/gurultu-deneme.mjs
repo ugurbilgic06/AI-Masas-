@@ -72,7 +72,7 @@ function prova(ad, s) {
     });
     const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
     const cizelge = [], ozet = { selam: null, araya: 0, yanit: null, kontrol: null }, soz = SOZ[s.soz];
-    const kapi = s.kapi ? mikrofonKapisi(4000, 2.5) : null;
+    const kapi = s.kapi ? mikrofonKapisi(4000, 0.45) : null;
     let t0 = 0, z = 0, n = 0, sonKare = -1e9, calmaBitis = 0, yanitVar = false, sesVar = false, altyazi = "", bitti = false;
     let asama = "selam", asamaT = 0, sozBas = 0; // asama: selam, soz, yanit, kontrol
     const an = () => ((Date.now() - t0) / 1000).toFixed(1);

@@ -78,6 +78,18 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   (`devam=1`). Son veriden 150 sn'den uzun geçmişse prova `uzun_ara` ile kapanır: kamera ve koç kimse dokunmadan
   başlamaz, kullanıcı isterse kendisi sürdürür. Kullanıcının bitirdiği provadan sonra uygulanmaz.
 - Deneme: `yogun-deneme.cjs` (46 kontrol, yaklaşık 4 dk; `YALNIZ=ekran` yalnız tarayıcı bölümü).
+- Arkada televizyon ya da konuşma (0.3.11, `mikrofonKapisi`): Gemini Live, arkada konuşan biri susmadıkça kullanıcının
+  sözünün bittiğini anlamıyor. Ölçüm (22 Ara 2026, 0.3.10): 0,02 düzeyindeki televizyonda selam yarıda kaldı, cevaptan sonra
+  20 sn yanıt gelmedi; düz uğultuda (0,06) kusur yok. OpenRouter'da eşik ya da gürültü ayarı yok, çözüm sunucuda.
+  - Koçtan söz beklenirken mikrofon, koçun sesi başlayana dek bekletilir (`ses_tut_ms`, 4000; sonra biriken ses topluca gider).
+  - Kullanıcı susunca modele televizyon yerine sessizlik gider: son 1,2 sn'nin düzeyi, önceki 4 sn'deki sözün `ses_oran`
+    (0,45) katının altına inince. Koç söze başlayınca, kullanıcı sürdürünce ya da 5 sn sonra biter.
+  - Yalnız arka plan konuşma gibi inip çıkıyorsa çalışır; sessiz odada ve düz uğultuda her parça olduğu gibi gider. İki ayar
+    0 iken kapalı. Uygulamada değişiklik gerekmez.
+  - Sınır: televizyon kullanıcının sesine yakınsa söz sonu her zaman bulunmaz (0,07 düzeyde kısa sözlerin yarısı).
+  - Deneme: `mikrofon-deneme.mjs` (modelsiz, 26 kontrol, 3 sn) ve `gurultu-deneme.mjs` (gerçek model, canlı sunucu; GitHub iş
+    akışı `insan-oku-canli-gurultu.yml`, senaryo başına yaklaşık 0,03 $). `kapi…` senaryoları kapıyı sunucuya kurmadan,
+    `worker.js`'teki kodla telefon tarafında dener. Oturumlar D1'e `oztest-gurultu-…` cihazıyla yazılır.
 - Sayfa tarafı (web 0.4.1, İnsan Oku 1.2.1 yapı 24; sunucu sürümünden bağımsız çalışır):
   - Çıkış: iOS 27.3 benzeticisinde yapı 23 ile ölçüldü, haber zamanında geliyor ve prova kapanıyor. Haber ancak dönüşte
     gelirse (art arda ikinci "görünür" olayı), kabuğun `pause` olayında ve saniye sayacı 8 sn'den uzun durmuşsa da prova
