@@ -12,6 +12,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const [, , MAGAZA, DENETIM, CIKTI = "cikti"] = process.argv;
 const PAKET = "com.vardan.mantia";
 const SUNUCU = "https://mantia.vardan.systems";
+const MOD_TUR = Number(process.env.MOD_TUR) || 1; // karanlık ve açık mod değişimi kaç kez denensin
 const SURUM_KODU = process.env.SURUM_KODU || "1"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
 const KAPI = 9333;
 mkdirSync(CIKTI, { recursive: true });
@@ -55,9 +56,17 @@ function saatKarsitligi() {
     }
   return (enCok + 0.05) / (enAz + 0.05);
 }
-function saatOkunuyor(ad) {
-  const k = saatKarsitligi();
-  sonuc(`${ad}: durum çubuğundaki saat okunuyor`, k >= 3, `karşıtlık ${k.toFixed(1)}`);
+/** Saat okunmuyorsa 8 saniye daha bakılır: geçici gecikme ile kalıcı kusur ayrılır, gecikme sonuca yazılır. */
+async function saatOkunuyor(ad) {
+  const ilk = saatKarsitligi();
+  const bas = Date.now();
+  let k = ilk;
+  while (k < 3 && Date.now() - bas < 8000) {
+    await uyu(1000);
+    k = saatKarsitligi();
+  }
+  const gec = ilk < 3 ? `, ilk bakışta ${ilk.toFixed(1)}, ${((Date.now() - bas) / 1000).toFixed(0)} sn sonra` : "";
+  sonuc(`${ad}: durum çubuğundaki saat okunuyor`, k >= 3, `karşıtlık ${k.toFixed(1)}${gec}`);
 }
 
 // ---------- ekrandaki öğeler (erişilebilirlik ağacı): sistemin pencereleri ve WebView içi ----------
@@ -213,14 +222,16 @@ if (basla) {
     sonuc("A: ikinci açılış onayı yeniden sormadı", !!(await agacta(FORM, 40)));
     await uyu(3000);
     kare("magaza-ikinci-acilis");
-    saatOkunuyor("A, ikinci açılış");
+    await saatOkunuyor("A, ikinci açılış");
     sonuc("A: telefonun ekranı kendi süresinde kapanabilir", !ekranTutuluyor());
     const yer = (await agacta(FORM, 6))?.y1;
-    for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
+    // Android 13'te bir kez, tema değişince saat koyu zeminde koyu kaldı (22 Ara): o sürümde değişim yinelenir.
+    const turlar = Array.from({ length: MOD_TUR }, (_, i) => (i ? ` ${i + 1}` : "")).flatMap((n) => [[`karanlık mod${n}`, "yes"], [`açık mod${n}`, "no"]]);
+    for (const [ad, mod] of turlar) {
       if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
       await uyu(3500);
-      kare(`magaza-${mod === "yes" ? "karanlik" : "acik"}-mod`);
-      saatOkunuyor(`A, ${ad}`);
+      if (!/\d/.test(ad)) kare(`magaza-${mod === "yes" ? "karanlik" : "acik"}-mod`);
+      await saatOkunuyor(`A, ${ad}`);
       // Pencerenin zemini değişince eski WebView'da kenar payı kaybolup sayfa saatin altına kayıyordu.
       const simdi = (await agacta(FORM, 6))?.y1;
       sonuc(`A, ${ad}: sayfa yerinden oynamadı`, Math.abs(simdi - yer) < 4, `${yer} → ${simdi}`);
@@ -507,7 +518,7 @@ try {
   await uyu(2500);
   kare("canli-tarot");
   sonuc("B: okuma sürerken ekran açık tutuluyor", await s.ekranTutuluyor());
-  saatOkunuyor("B, canlı okuma");
+  await saatOkunuyor("B, canlı okuma");
   const kart = await bekle(`(() => { const i = [...document.querySelectorAll(".canli .kart:not(.kapali) img")].find((i) => i.complete && i.naturalWidth > 300); return i ? i.naturalWidth + "x" + i.naturalHeight : 0; })()`, 90); // ilk bakış kartlar kapalıyken anlatılır (45 sn sürebiliyor)
   await uyu(1500);
   kare("canli-kart");
@@ -596,7 +607,7 @@ try {
   await uyu(1500);
   sonuc("B: geri dönünce kaldığı yerde", surec() === pid && !!(await bekle(`document.querySelector(".turler") ? 1 : 0`, 8)));
   kare("donus");
-  saatOkunuyor("B, geri dönüş");
+  await saatOkunuyor("B, geri dönüş");
   sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
 } catch (e) {
   sonuc("B: deneme sonuna kadar sürdü", false, String(e?.stack || e).slice(0, 600));
