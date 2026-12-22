@@ -22,11 +22,11 @@ class UygulamaViewController: CAPBridgeViewController {
 
     /// iPhone uygulaması iPad'de bir pencerede açılır. Sistem o pencerenin sağ altına iki yuvarlak düğme (büyüt, döndür)
     /// çizer; güvenli alana katılmazlar, hiçbir API de yerlerini bildirmez (iPadOS 27.3'te ölçüldü: pencerenin altından
-    /// 68 pt yukarıya kadar). Sekmeler ve alttaki düğmeler üstlerinde kalsın diye alt pay 72 pt'ye tamamlanır.
+    /// 68 pt yukarıya kadar). Sekmeler ve alttaki düğmeler üstlerinde kalsın diye alt pay 76 pt'ye tamamlanır.
     /// Sol üstteki üç nokta: SceneDelegate.
     private func pencereDugmeleriPayi() {
         guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
-        let ek = max(0, 72 - pencere.safeAreaInsets.bottom)
+        let ek = max(0, 76 - pencere.safeAreaInsets.bottom)
         if additionalSafeAreaInsets.bottom != ek { additionalSafeAreaInsets.bottom = ek }
     }
 }

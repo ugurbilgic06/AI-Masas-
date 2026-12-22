@@ -97,6 +97,9 @@ type Olay = {
 const SESSIZ_BEKLE_MS = 180_000;
 const ARKA_PLAN_MS = 45_000;
 const IZ_YAZ_MS = 8000;
+/** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
+const YOKLA_MS = 8000;
+const KOPUK_MS = 20_000;
 const ALTYAZI_UZUNLUK = 170;
 
 /** Uzun metnin sonunu cümle ya da kelime başından keser. */
@@ -150,6 +153,12 @@ export class CanliHoca {
   private ws: WebSocket | null = null;
   private hazir = false;
   private deneme = 0;
+  /** Bu derste hoca en az bir kez hazır oldu. */
+  private basladi = false;
+  private sonGelen = 0;
+  private yoklamaT = 0;
+  /** Sunucu yoklamayı yanıtlıyor (0.3.7 ve sonrası). */
+  private yanitliyor = false;
   private kareMs = 4000;
   private kareEsik = 0;
   private kareMaxMs = 8000;
@@ -271,6 +280,8 @@ export class CanliHoca {
     if (this.b.sapVar) q.set("sap", "1");
     const ws = new WebSocket(`${WS}/api/canli?${q}`);
     this.ws = ws;
+    this.sonGelen = this.yoklamaT = Date.now();
+    this.yanitliyor = false;
     ws.onmessage = (e) => {
       if (this.ws === ws) this.mesaj(e.data);
     };
@@ -297,6 +308,7 @@ export class CanliHoca {
   }
 
   private mesaj(veri: unknown) {
+    this.sonGelen = Date.now();
     if (typeof veri !== "string") return;
     let x: Olay;
     try {
@@ -314,8 +326,11 @@ export class CanliHoca {
         }
         if (!this.susturuldu && x.delta) sesMotoru().cal(x.delta);
         break;
+      case "hoca.nabiz":
+        this.yanitliyor = true;
+        break;
       case "hoca.hazir":
-        this.hazir = true;
+        this.hazir = this.basladi = true;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 4000;
         this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
@@ -659,10 +674,21 @@ export class CanliHoca {
   }
 
   private saniye() {
+    const simdi = Date.now();
+    if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && simdi - this.sonGelen > KOPUK_MS) {
+      this.dondu ??= Math.round((simdi - this.sonGelen) / 60000);
+      this.kapatKanal(false);
+      this.kopukluk();
+      return;
+    }
     if (this.hal !== "canli") return;
+    if (simdi - this.yoklamaT >= YOKLA_MS) {
+      this.yoklamaT = simdi;
+      this.gonder({ type: "ping" });
+    }
     if (this.kameraAcik && !document.hidden) void this.kamera.denetle();
-    this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
-    const sessiz = Date.now() - this.sonKonusma;
+    this.kalan = Math.max(0, this.kalanBaz - (simdi - this.kalanT) / 1000);
+    const sessiz = simdi - this.sonKonusma;
     if (this.alt !== "konusuyor" && !this.b.caliyorMu() && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl("sessiz");
   }
 
@@ -698,8 +724,9 @@ export class CanliHoca {
       window.setTimeout(() => !this.bitirildi && this.baglan(true), 300);
       return;
     }
-    if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum") {
+    if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum" || kod === "kopuk") {
       this.ws = null;
+      if (kod === "kopuk") this.dondu ??= 0;
       this.kopukluk();
       return;
     }
@@ -717,7 +744,7 @@ export class CanliHoca {
     }
     this.deneme++;
     this.hal = "baglaniyor";
-    window.setTimeout(() => !this.bitirildi && this.baglan(true), 1200 * this.deneme);
+    window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1200 * this.deneme);
   }
 
   /** Öğrenci dersi duraklatır: bağlantı kapanır, süre işlemez; "Devam"la hoca kaldığı yerden sürer. */

@@ -133,12 +133,16 @@
   const TUR_ADI: Record<string, string> = { durus: t("Hazırlık"), akort: t("Akort"), nota: t("Notalar"), bul: t("Notayı bul"), akor: t("Akorlar"), ritim: t("Ritim"), serbest: t("Serbest çal"), vurmali: t("Ritim deseni") };
 
   onMount(() => {
+    let gizliydi = document.hidden;
     const gorunurluk = () => {
-      hoca?.gorunurluk(document.hidden);
-      if (document.hidden) {
+      // iOS çıkışı bazen ancak dönüşte, sayfa yeniden görünürken haber verir: yine de çıkılmıştır.
+      if (document.hidden || !gizliydi) {
+        hoca?.gorunurluk(true);
         alistirma.iptal();
         metronom.durdur();
       }
+      gizliydi = document.hidden;
+      if (!gizliydi) hoca?.gorunurluk(false);
     };
     document.addEventListener("visibilitychange", gorunurluk);
     // Açılan alıştırma kalınan yer olur (Çalış'taki "Devam et" ve hocanın kaldığı yerden devamı buna bakar).

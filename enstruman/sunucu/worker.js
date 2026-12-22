@@ -37,6 +37,7 @@ const VARSAYILAN = {
   inceleme_ip_sn: 14400, // inceleme sürerken aynı ağdan günlük ücretsiz süre (günlük toplam tavan yine geçerli)
   oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı
+  kopuk_sn: 30, // telefon bağlantıyı yoklarken (ping) bu kadar saniye susarsa ders kapanır, süresi işlemez; 0 kapalı
   ses: "", // boşsa modelin varsayılan sesi
   usd_tl: 51.3,
   satis_acik: 0, // 1: uygulama abonelik ekranını gösterir (satış Mirac'ın onayıyla açılır)
@@ -104,6 +105,7 @@ const CORS = {
 const json = (veri, durum = 200) =>
   new Response(JSON.stringify(veri), { status: durum, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...CORS } });
 const merkez = (env) => env.MERKEZ.get(env.MERKEZ.idFromName("merkez"));
+const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
 const cihazMi = (x) => typeof x === "string" && /^[a-zA-Z0-9-]{16,64}$/.test(x);
 const sayiMi = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -1289,7 +1291,7 @@ async function canliBaglan(req, env, url) {
 export class Merkez extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.aktif = new Map(); // cihaz -> {oturum, t, son}
+    this.aktif = new Map(); // cihaz -> açık oturumun kimliği
   }
   async ayarlar() {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
@@ -1425,8 +1427,13 @@ export class Merkez extends DurableObject {
     const a = await this.hakAyarlari();
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı hoca henüz açılmadı. Biraz sonra tekrar dene." };
+    // Telefon ağ değiştirince ya da iOS uygulamayı dondurunca eski bağlantının kapandığı haber verilmez: yeni bağlantı
+    // geri çevrilmez, eski ders kapatılır (süresi hak hesabından önce yazılır).
     const eski = this.aktif.get(cihaz);
-    if (eski && Date.now() - eski.t < (a.oturum_max_sn + 60) * 1000 && Date.now() - eski.son < 20e3) return { ok: false, kod: "acik_oturum", neden: "Bu cihazda açık bir canlı ders var." };
+    if (eski) {
+      this.aktif.delete(cihaz);
+      await Promise.race([this.env.OTURUM.get(this.env.OTURUM.idFromString(eski)).kapat().catch(() => {}), uyu(3000)]);
+    }
     const d = await this.cihazDurumu(cihaz, ulke);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı hoca süren doldu." : "Bu ayki canlı hoca süren doldu." };
     const odemeli = d.plan !== "ucretsiz" || d.paket_sn > 0;
@@ -1437,17 +1444,12 @@ export class Merkez extends DurableObject {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
       if (((ipg && ipg.sn) || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
     }
-    this.aktif.set(cihaz, { oturum, t: Date.now(), son: Date.now() });
+    this.aktif.set(cihaz, oturum);
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
     return { ok: true, anahtar, ayar: a, kalan_sn: d.kalan_sn, taban_kalan_sn: d.taban_kalan_sn, plan: d.plan };
   }
-  async canliSinyal(cihaz) {
-    const x = this.aktif.get(cihaz);
-    if (x) x.son = Date.now();
-  }
   async oturumBitti(cihaz, oturum) {
-    const x = this.aktif.get(cihaz);
-    if (x && x.oturum === oturum) this.aktif.delete(cihaz);
+    if (this.aktif.get(cihaz) === oturum) this.aktif.delete(cihaz);
   }
 }
 
@@ -1502,6 +1504,11 @@ export class Oturum extends DurableObject {
     return new Response(null, { status: 101, webSocket: istemci });
   }
 
+  /** Aynı telefon yeniden bağlandı: bu ders kapanır. */
+  async kapat() {
+    await this.bitir?.("yeni_baglanti", null);
+  }
+
   async baslat(sunucu, o) {
     const env = this.env;
     const m = merkez(env);
@@ -1513,13 +1520,13 @@ export class Oturum extends DurableObject {
     const s = (this.s = {
       basla: Date.now(), sonYazim: Date.now(), kare: 0, yakin: 0, sesBayt: 0, cikisBayt: 0, tur: 0, rapor: 0, olay: {}, kullanim: {}, bitti: false, hata: null, taban: null,
       ustBasla: 0, yanitta: false, konusuyor: false, sonKonusma: 0, sonYanit: 0, sonArac: 0, istekT: 0, yenileme: 0, yenileniyor: false, dinleniyor: 0, bekleyenArac: null, gosterim: 0,
-      kuyruk: [], tutulan: [], yaziliNo: 0, yazili: 0, yanitArac: false, giden: "", sonlandirZ: null,
+      kuyruk: [], tutulan: [], yaziliNo: 0, yazili: 0, yanitArac: false, giden: "", sonlandirZ: null, sonGelen: Date.now(), yokluyor: false,
     });
     let yukari = null;
     const ustBilgi = new Map();
     const zamanlayicilar = [];
 
-    const bitir = async (kod, neden) => {
+    const bitir = (this.bitir = async (kod, neden) => {
       if (s.bitti) return;
       s.bitti = true;
       zamanlayicilar.forEach((t) => clearTimeout(t) || clearInterval(t));
@@ -1528,7 +1535,7 @@ export class Oturum extends DurableObject {
       gonder({ type: "hoca.durdu", kod, neden: neden || null });
       try { sunucu.close(1000, String(kod || "bitti").slice(0, 60)); } catch {}
       await yaz(true, kod);
-    };
+    });
 
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
@@ -1975,7 +1982,6 @@ export class Oturum extends DurableObject {
       if (s.konusuyor && t - s.sonKonusma < 15000) return false;
       return t - s.sonKonusma > 5000 && t - s.sonYanit > 3500 && t - s.sonArac > 4000 && !(s.istekT && t - s.istekT < 10000);
     };
-    const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
     const yenile = async () => {
       const t0 = Date.now();
       const r = await ustAc();
@@ -2038,7 +2044,9 @@ export class Oturum extends DurableObject {
         else bitir("yenile", null);
       }, izinliSn * 1000)
     );
-    zamanlayicilar.push(setInterval(() => { yaz(false); m.canliSinyal(o.cihaz); }, 30000));
+    zamanlayicilar.push(setInterval(() => yaz(false), 30000));
+    // Yoklama 1.0.0 (2) ve sonrasında var; eski uygulamanın susması bir şey anlatmaz.
+    if (ayar.kopuk_sn > 0) zamanlayicilar.push(setInterval(() => { if (s.yokluyor && Date.now() - s.sonGelen > ayar.kopuk_sn * 1000) bitir("kopuk", null); }, 1000));
     if (ayar.yenile_sn > 0)
       zamanlayicilar.push(
         setInterval(() => {
@@ -2058,6 +2066,7 @@ export class Oturum extends DurableObject {
       if (typeof e.data !== "string" || e.data.length > 600000) return;
       let x;
       try { x = JSON.parse(e.data); } catch { return; }
+      s.sonGelen = Date.now();
       if (!hazir && x.type !== "ping") return;
       switch (x.type) {
         case "ses":
@@ -2140,6 +2149,8 @@ export class Oturum extends DurableObject {
           break;
         }
         case "ping":
+          s.yokluyor = true;
+          gonder({ type: "hoca.nabiz" });
           break;
         case "bitir":
           bitir("istemci_bitirdi");
@@ -2609,7 +2620,7 @@ async function yonetim(req, env, url, ctx) {
 <h2>Bugün</h2><p>${Math.round(((bugun && bugun.sn) || 0) / 60)} dk canlı ders, ${(bugun && bugun.oturum) || 0} oturum. Günlük tavan ${Math.round(ayar.gunluk_tavan_sn / 60)} dk.</p>
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_android", "Abonelik ekranı Android'de de (Play ürünleri etkinleşince 1)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}${alan("yayin_ios", "Tanıtım sayfasında App Store düğmesi (0 yakında, 1 yayında)")}${alan("yayin_android", "Tanıtım sayfasında Google Play düğmesi (0 yakında, 1 yayında)")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("kopuk_sn", "Bağlantısı kopan telefonun dersini kapat (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_android", "Abonelik ekranı Android'de de (Play ürünleri etkinleşince 1)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}${alan("yayin_ios", "Tanıtım sayfasında App Store düğmesi (0 yakında, 1 yayında)")}${alan("yayin_android", "Tanıtım sayfasında Google Play düğmesi (0 yakında, 1 yayında)")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Ders/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Enstrüman</th><th>Ders</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur/rapor</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
