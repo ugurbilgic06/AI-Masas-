@@ -568,6 +568,33 @@ h3 {
 .note {
   margin-top: 14px;
 }
+.craft + .craft {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--ink);
+}
+.craft > h3 {
+  font-size: 24px;
+  font-weight: 740;
+  font-stretch: 84%;
+}
+.craft > p {
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+.open {
+  margin-top: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  color: var(--muted);
+}
+.open b {
+  display: block;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 680;
+}
 
 /* Privacy band */
 .promise {
