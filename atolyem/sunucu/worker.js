@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.10";
+const SURUM = "0.13.11";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -1210,31 +1210,33 @@ async function baglanti(req, env, ctx, ham, say = true) {
   const yonlen = say && !bot && ((platform === "ios" && ios) || (platform === "android" && android));
   if (yonlen) return new Response(null, { status: 302, headers: { Location: yonlen, "Cache-Control": "no-store" } });
   if (en) return new Response(null, { status: 302, headers: { Location: WILLOW_SITE, "Cache-Control": "no-store" } });
-  return tanitimSayfasi({ ios, android, platform, atolyeler: await siteAtolyeleri(env, ayar), ucretsizDk: Math.round((+ayar.ucretsiz_sn || 0) / 60) });
+  return tanitimSayfasi({ ios, android, platform, atolyeler: await siteAtolyeleri(env, ayar), ucretsizDk: Math.round((+ayar.ucretsiz_sn || 0) / 60), ...(+ayar.satis_acik ? { hocaDk: +ayar.hoca_dk, ustaDk: +ayar.usta_dk } : {}) });
 }
 
 // ---------- site: tanıtım ve proje sayfaları (uygulamayla aynı "Desen defteri" dili) ----------
 const SITE_CSP = "default-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
-const SITE_ACIKLAMA = "Örgü, nakış, boncuk ve kili canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işine bakar, Türkçe konuşarak adım adım yönlendirir.";
+const SITE_ACIKLAMA = "Örgü, nakış, boncuk ve kil işlerini canlı yapay zekâ hocayla öğren. Hoca telefonunun kamerasından işini görür, Türkçe konuşarak adım adım yönlendirir.";
 // Fotoğrafı sitede (web/projeler/) olan projeler; yeni projede fotoğraf yerine ip renginde bir yüzey çıkar.
 // Fotoğrafı olan projeler: ilk yedisi bu listede, sonradan eklenenler projeler.json'da "foto": true taşır.
 const FOTOLU = new Set(["tig-ilk-adim", "amigurumi-top", "sis-ilk-orgu", "tig-bardak-alti", "tig-buyukanne-karesi", "amigurumi-cilek", "sis-lastik-orgu"]);
 const fotoluMu = (p) => p.foto === true || FOTOLU.has(p.id);
 
-// Projenin ip rengi: yazıda beyaz zeminde en az 4,6:1 karşıtlık sağlayana dek koyulaşır (uygulamadakiyle aynı).
+// Projenin ip rengi: yazıda sitenin kâğıt zemininde (#f6f6f3) en az 4,6:1 karşıtlık sağlayana dek koyulaşır.
 function siteRenk(hex) {
   const h = /^#?([0-9a-f]{6})$/i.exec(hex || "")?.[1] || "cf3a49";
   const rgb = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
   const isik = (r, g, b) => [r, g, b].map((v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0);
   const hexle = (r, g, b) => "#" + [r, g, b].map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
   let yazi = rgb;
-  for (let k = 1; k > 0.3 && 1.05 / (isik(...yazi) + 0.05) < 4.6; k -= 0.04) yazi = rgb.map((v) => v * k);
+  for (let k = 1; k > 0.3 && 0.969 / (isik(...yazi) + 0.05) < 4.6; k -= 0.04) yazi = rgb.map((v) => v * k);
   return { vurgu: hexle(...rgb), yazi: hexle(...yazi) };
 }
 
 const projeTuru = (p) => p.tur || (p.id.startsWith("sis-") ? "Şiş" : p.id.startsWith("amigurumi-") ? "Amigurumi" : p.id.startsWith("tig-") ? "Tığ" : "El işi");
+// Süre: iki saate kadar dakika, sonrası yarım saate yuvarlanmış saat ("~150 dk" yerine "~2,5 saat").
+const projeSuresi = (dk) => (dk < 120 ? `~${dk} dk` : `~${String(Math.round(dk / 30) / 2).replace(".", ",")} saat`);
 // Listede seviye yok (telefonda tek satıra sığsın); seviye proje sayfasında yazar.
-const projeMeta = (p) => [projeTuru(p), `${p.adimlar.length} adım`, p.sure_dk ? `~${p.sure_dk} dk` : ""].filter(Boolean).join(" · ");
+const projeMeta = (p) => [projeTuru(p), `${p.adimlar.length} adım`, p.sure_dk ? projeSuresi(p.sure_dk) : ""].filter(Boolean).join(" · ");
 const listeProjeleri = (liste) => (liste || []).filter((p) => p && p.id && p.id !== "serbest" && Array.isArray(p.adimlar));
 
 /** Sitedeki atölyeler ve projeleri: açık olanların hepsi (mağazadaki uygulama 2.0'dan beri hepsini açar). Örgüde tür
@@ -1247,13 +1249,27 @@ async function siteAtolyeleri(env, ayar) {
   return liste.filter((x) => x.projeler.length);
 }
 
+/** Listedeki küçük fotoğraf: web/projeler/kucuk/ (192×192, işe yakın kesilmiş). Yeni fotoğrafta araclar/kucuk-foto.py çalışır. */
 function projeResmi(p, boyut) {
   return fotoluMu(p)
-    ? `<img src="/projeler/${kacis(p.id)}.jpg" alt="" width="${boyut}" height="${boyut}" loading="lazy">`
+    ? `<img src="/projeler/kucuk/${kacis(p.id)}.jpg" alt="" width="${boyut}" height="${boyut}" loading="lazy">`
     : `<span class="yer" style="background:${siteRenk(p.renk).vurgu}"></span>`;
 }
 
-function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum = 200, renk = null, ios = false }) {
+// Ütü boncuğu gibi "piksel" deseni olan projede desenin kendisi: her boncuk çerçeveli bir daire (beyazlar da görünsün).
+// Uygulama deseni ders ekranında gösterir; tarif sayfasındaki adımlar da "ekrandaki desen" diye buna bakar.
+function pikselDeseni(px) {
+  if (!px || !Array.isArray(px.satirlar) || !px.palet) return "";
+  const satirlar = px.satirlar.slice(0, 60).map((r) => [...String(r)].slice(0, 60));
+  const en = Math.max(...satirlar.map((r) => r.length)), adet = {};
+  const daireler = satirlar
+    .map((r, y) => r.map((h, x) => (px.palet[h] ? ((adet[h] = (adet[h] || 0) + 1), `<circle cx="${x * 10 + 5}" cy="${y * 10 + 5}" r="4.4" fill="${kacis(px.palet[h].renk)}"/>`) : "")).join(""))
+    .join("");
+  const sayilar = Object.keys(px.palet).filter((h) => adet[h]).map((h) => `${adet[h]} ${px.palet[h].ad.toLocaleLowerCase("tr")}`).join(", ");
+  return `<section class="desen"><h2>Desen</h2><svg viewBox="0 0 ${en * 10} ${satirlar.length * 10}" role="img" aria-label="Boncuk deseni: ${satirlar.length} sıra, ${kacis(sayilar)}">${daireler}</svg><p class="etiket">${satirlar.length} sıra · ${kacis(sayilar)}</p></section>`;
+}
+
+function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum = 200, renk = null, ios = false, ust = "Canlı el işi dersi" }) {
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${kacis(baslik)}</title>
 <meta name="description" content="${kacis(aciklama)}">
@@ -1265,7 +1281,7 @@ function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum =
 <link rel="preload" href="/fontlar/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css?v=${SURUM}">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
 </head><body>
-<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Atölyem</a><span class="etiket">Canlı el işi dersi</span></div></header>
+<header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Atölyem</a><span class="etiket">${kacis(ust)}</span></div></header>
 ${govde}
 <footer class="alt-bilgi"><div class="kap"><nav><a href="/gizlilik">Gizlilik</a><a href="/kosullar">Kullanım koşulları</a><a href="/destek">Destek</a></nav><span>© ${new Date().getUTCFullYear()} Vardan</span><p>Vardan Endüstriyel Üretim Yapı ve Enerji Ticaret Limited Şirketi, Konya Teknokent firmasıdır. Selçuk Üniversitesi Teknoloji Geliştirme Bölgesi TGB1 Alanı, Akademi Mah. Gürbulut Sok. No: 67, Konya Teknokent Binası A1 Blok, Ofis No: A-B01/T, Selçuklu / Konya</p></div></footer>
 </body></html>`;
@@ -1281,7 +1297,7 @@ ${govde}
   });
 }
 
-function tanitimSayfasi({ ios, android, platform, atolyeler = [], ucretsizDk = 0 }) {
+function tanitimSayfasi({ ios, android, platform, atolyeler = [], ucretsizDk = 0, hocaDk = 0, ustaDk = 0 }) {
   // Telefonda yalnız kendi mağazasının düğmesi, bilgisayarda ikisi de görünür. Web'de ders yok: uygulama indirilir.
   const masaustu = platform === "masaustu";
   const iosGoster = ios && (masaustu || platform === "ios"), androidGoster = android && (masaustu || platform === "android");
@@ -1291,7 +1307,7 @@ function tanitimSayfasi({ ios, android, platform, atolyeler = [], ucretsizDk = 0
   ].join("");
   // Hangi mağazada olduğu her zaman yazar (ör. "App Store'da, yakında Google Play'de"); bilgisayarda bir de telefon notu.
   const not = `<p class="yakinda">${magazaYazisi(ios, android)}${masaustu && (ios || android) ? ". Atölyem telefonun kamerasıyla çalışır; telefonundan indir." : ""}</p>`;
-  const kosul = `<p class="kosul">${ucretsizDk > 0 ? `İlk ${ucretsizDk} dakika ücretsiz, hesap gerekmez. ` : ""}Canlı ders 18 yaş ve üzeri için.</p>`;
+  const kosul = `<p class="kosul">${ucretsizDk > 0 ? `İlk ${ucretsizDk} dakika ücretsiz, hesap gerekmez. ` : ""}18 yaş ve üzeri için.</p>`;
   const satirlar = (liste) =>
     `<ul class="projeler">${liste
       .map((p) => `<li><a href="/p/${kacis(p.id)}">${projeResmi(p, 64)}<span><b>${kacis(p.baslik)}</b><span class="etiket">${kacis(projeMeta(p))}</span></span><span class="ok" aria-hidden="true">→</span></a></li>`)
@@ -1305,28 +1321,42 @@ function tanitimSayfasi({ ios, android, platform, atolyeler = [], ucretsizDk = 0
     })
     .join("");
   const toplam = atolyeler.reduce((t, x) => t + x.projeler.length, 0);
+  // Yüklemeden önce sorulanlar. Ücret yalnız satış açıkken yazar; plan dakikaları sunucu ayarından gelir.
+  const sorular = [
+    ["Hoca gerçek biri mi?", "Hayır, yapay zekâ. Arada yanılabilir: bir adım gözüne ters gelirse kendi gözüne güven. Kesici aletlerde, ütüde ve fırında dikkatli ol."],
+    ["Bana ne gerekiyor?", "Telefonun ve projenin malzemeleri; malzeme listesi her tarifin başında. Telefonu yaslamak için bir bardak yeter."],
+    ["Yüzümü göstermem gerekiyor mu?", "Hayır. Kamerayı ellerine ve işine çevir."],
+    ["Görüntüm kaydediliyor mu?", 'Atölyem kaydetmez. Mikrofon yalnız derste, kamera derste ya da sen fotoğraf çekerken çalışır. Google, yapay zekâya gönderilenleri kötüye kullanımı tespit etmek için 55 güne kadar tutabilir. Ayrıntılar <a href="/gizlilik">gizlilik metninde</a>.'],
+    hocaDk && ustaDk && ucretsizDk
+      ? ["Ücretli mi?", `İlk ${ucretsizDk} dakika canlı ders ücretsiz, hesap gerekmez. Sonrasında plan seçersin (ayda Hoca ${hocaDk}, Usta ${ustaDk} dakika canlı ders) ya da süresi dolmayan ek dakika alırsın. Fiyatı satın almadan önce uygulamada görürsün. Fotoğraftan yap'ta ilk deneme ücretsiz, sonrası Usta planında.`]
+      : null,
+    ["Ders bütün proje boyunca açık mı kalmalı?", "Hayır. Adımı öğren, dersi kapat, kendi hızında yap; takılınca ya da adım bitince yeniden aç, kaldığın yerden sürer. Süren yalnız ders açıkken azalır. Tarifleri okumak ücretsiz."],
+    ["Yaş sınırı var mı?", "Evet. Atölyem 18 yaş ve üzeri için."],
+  ].filter(Boolean);
   const govde = `<main>
 <section class="kahraman"><div class="kap">
 <div><span class="etiket renk">Yapay zekâ hoca · Türkçe · Sesli</span>
 <h1>Kameranı aç, usta yanında.</h1>
 <p class="giris">${kacis(SITE_ACIKLAMA)}</p>
 <div class="al"><div>${dugmeler ? `<div class="dugmeler">${dugmeler}</div>` : ""}${not}${kosul}</div>${masaustu && (ios || android) ? KAREKOD : ""}</div></div>
-<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Atölyem'de canlı ders: hoca örgüye bakıp konuşuyor" width="600" height="1298"></div><figcaption class="etiket">Görüntü temsilîdir</figcaption></figure>
+<figure class="telefon"><div class="cerceve"><img src="/site/canli.jpg" alt="Atölyem'de canlı ders: hoca tığla örülen çileğe bakıp sıradaki hareketi anlatıyor" width="600" height="1298"></div><figcaption class="etiket">Örnek ekran · fotoğraf yapay zekâyla üretildi</figcaption></figure>
 </div></section>
 <div class="devam">
 <section class="bolum"><div class="kap"><div><span class="etiket">Nasıl çalışır</span><h2>Üç adımda derse başla</h2></div>
 <ol class="sira">
 <li><span class="no">01</span><h3>Telefonu yasla</h3><p>Telefonu bir bardağa daya; ellerin ve işin kamerada görünsün.</p></li>
-<li><span class="no">02</span><h3>Hocanı çağır</h3><p>Hocan seni görür ve duyar. Sesle sorarsın, sesle yanıt verir.</p></li>
-<li><span class="no">03</span><h3>Adım adım yap</h3><p>Yanlışı büyümeden söyler, seninle sayar, sıradaki adıma geçirir. Kaldığın yerden devam edersin.</p></li>
+<li><span class="no">02</span><h3>Hocanı çağır</h3><p>Hocan işini görür, seni duyar. Sesle sorarsın, sesle yanıt verir.</p></li>
+<li><span class="no">03</span><h3>Adım adım yap</h3><p>Bir adım bitince söyle: hocan işine bakar, gördüğü yanlışı söyler, sonra sıradakine geçersiniz. Ara verirsen kaldığın yerden devam edersin.</p></li>
 </ol></div></section>
-<section class="bolum"><div class="kap"><div><span class="etiket">Neyi yapsam</span><h2>Beğendiğin işten başla</h2></div>
+<section class="bolum"><div class="kap"><div><span class="etiket">Ne yapsam?</span><h2>Beğendiğin işten başla</h2></div>
 <ul class="sira duz">
-<li><h3>Dünyada öne çıkanlar</h3><p>Keşfet'te farklı ülkelerin öne çıkan el işlerini kaynağıyla gör, dokun ve hocanla yap.</p></li>
+<li><h3>Dünyada öne çıkanlar</h3><p>Keşfet'te farklı ülkelerin öne çıkan el işlerini gör, dokun ve hocanla yap.</p></li>
 <li><h3>Fotoğraftan yap</h3><p>Beğendiğin bir işin fotoğrafını çek ya da ekran görüntüsünü seç; hocan tekniği ve adımları çıkarır, sonra seninle yapar.</p></li>
 <li><h3>Resimden ütü boncuğu deseni</h3><p>Sevdiğin bir resmi telefonunda desene çevir; hocan sıra sıra dizdirsin.</p></li>
 </ul></div></section>
-${atolyelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Projeler</span><h2>${atolyeler.length > 1 ? `${atolyeler.length} atölye, ${toplam} proje` : "Bitirilebilir işler"}</h2></div><div class="atolyeler">${atolyelerHtml}</div></div></section>` : ""}
+${atolyelerHtml ? `<section class="bolum"><div class="kap"><div><span class="etiket">Projeler</span><h2>${atolyeler.length > 1 ? `${atolyeler.length} atölye, ${toplam} proje` : "Bitirilebilir işler"}</h2></div><div class="atolyeler">${atolyelerHtml}<p class="etiket foto-notu">Proje fotoğrafları yapay zekâyla üretildi, temsilîdir</p></div></div></section>` : ""}
+<section class="bolum"><div class="kap"><div><span class="etiket">Sorular</span><h2>Bilmen iyi olur</h2></div>
+<div class="sorular">${sorular.map(([s, c]) => `<details><summary>${s}</summary><p>${c}</p></details>`).join("")}</div></div></section>
 ${indirSeridi(platform === "ios" ? ios : platform === "android" ? android : null, "Atölyem")}
 </div>
 </main>`;
@@ -1351,8 +1381,15 @@ async function projeSayfasi(req, env, id) {
   const indirilir = platform === "ios" ? ios : platform === "android" ? android : ios || android;
   const renk = siteRenk(p.renk);
   const iki = (i) => String(i + 1).padStart(2, "0");
-  const cagri = `<div class="cagri"><h3>Bu projeyi canlı hocayla yap</h3><p>Kameranı aç; hocan işini görür, Türkçe konuşarak adım adım yönlendirir.</p>${
-    !indirilir ? "" : platform === "masaustu" ? KAREKOD : `<div class="dugmeler"><a class="dugme" href="/i/p-${kacis(p.id)}">Uygulamayı indir</a></div>`
+  const dugme = (adres, yazi, ikincil) => `<a class="dugme${ikincil ? " ikincil" : ""}" href="${kacis(adres)}">${yazi}</a>`;
+  const iosAdres = magazaIos(ayar, "p-" + p.id), androidAdres = magazaAndroid(ayar, "p-" + p.id);
+  const ucretsizDk = Math.round((+ayar.ucretsiz_sn || 0) / 60);
+  const cagri = `<div class="cagri"><h3>Bu projeyi yapay zekâ hocayla yap</h3><p>Kameranı aç; hocan işini görür, Türkçe konuşarak adım adım yönlendirir.${ucretsizDk > 0 ? ` İlk ${ucretsizDk} dakika ücretsiz, hesap gerekmez.` : ""} 18 yaş ve üzeri için.</p>${
+    !indirilir
+      ? ""
+      : platform === "masaustu"
+        ? `<div class="dugmeler">${iosAdres ? dugme(iosAdres, "App Store'dan indir") : ""}${androidAdres ? dugme(androidAdres, "Google Play'den indir", !!iosAdres) : ""}</div>${KAREKOD}`
+        : `<div class="dugmeler">${dugme(`/i/p-${p.id}`, "Uygulamayı indir")}</div>`
   }<p class="yakinda">${magazaYazisi(ios, android)}</p></div>`;
   const foto = fotoluMu(p) ? `${ALAN}/projeler/${p.id}.jpg` : null;
   const ld = {
@@ -1371,14 +1408,14 @@ async function projeSayfasi(req, env, id) {
 ${p.alt ? `<p class="alt">${kacis(p.alt)}</p>` : ""}
 <div class="duzen">
 <div>
-<div class="meta">${p.seviye ? `<div><span class="etiket">Seviye</span><b>${kacis(p.seviye)}</b></div>` : ""}<div><span class="etiket">Adım</span><b>${p.adimlar.length}</b></div>${p.sure_dk ? `<div><span class="etiket">Süre</span><b>~${kacis(p.sure_dk)} dk</b></div>` : ""}</div>
+<div class="meta">${p.seviye ? `<div><span class="etiket">Seviye</span><b>${kacis(p.seviye)}</b></div>` : ""}<div><span class="etiket">Adım</span><b>${p.adimlar.length}</b></div>${p.sure_dk ? `<div><span class="etiket">Süre</span><b>${kacis(projeSuresi(p.sure_dk))}</b></div>` : ""}</div>
 ${(p.malzemeler || []).length ? `<section><h2>Malzemeler</h2><ul class="malzeme">${p.malzemeler.map((m) => `<li>${kacis(m)}</li>`).join("")}</ul></section>` : ""}
-<section><h2>Adımlar</h2><ol class="adimlar">${p.adimlar
+${pikselDeseni(p.piksel)}<section><h2>Adımlar</h2><ol class="adimlar">${p.adimlar
     .map((a, i) => `<li><span class="no">${iki(i)}</span><h3>${kacis(a.baslik)}</h3><p>${kacis(a.anlatim)}</p>${a.hedef ? `<span class="etiket">Hedef: ${kacis(a.hedef)}</span>` : ""}</li>`)
     .join("")}</ol></section>
 ${indirSeridi(indirilir && platform !== "masaustu" ? `/i/p-${p.id}` : null, "Bu projeyi hocayla yap")}
 </div>
-<aside class="yan">${fotoluMu(p) ? `<figure><img src="/projeler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Görsel temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
+<aside class="yan">${fotoluMu(p) ? `<figure><img src="/projeler/${kacis(p.id)}.jpg" alt="${kacis(p.baslik)}" width="900" height="900"><figcaption class="etiket">Yapay zekâyla üretildi, temsilîdir</figcaption></figure>` : ""}${cagri}</aside>
 </div>
 </div></main>`;
   return sitedenSayfa({
@@ -1388,6 +1425,7 @@ ${indirSeridi(indirilir && platform !== "masaustu" ? `/i/p-${p.id}` : null, "Bu 
     gorsel: foto,
     renk,
     govde,
+    ust: "Yapay zekâ hoca",
     ios: !!ios,
     ek: `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`,
   });
