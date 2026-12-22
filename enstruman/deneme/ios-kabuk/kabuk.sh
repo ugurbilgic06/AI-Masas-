@@ -4,7 +4,9 @@
 #   yeni  bu daldaki içerik, aynı deneme
 #   ders  bu daldaki içerik: akort aleti, örnek çalma, dinleme, gerçek sunucuyla kısa canlı ders (ders.js)
 # Kullanım: kabuk.sh çıktı-klasörü iOS-sürümü (ör. 18.6 ya da 26) [eski commit]
-# Ortam: AYGIT (düzenli ifade; yoksa en yeni iPhone Pro), KAT (yavaş makinede süre katsayısı), BOLUM (açılacak içerikler).
+# Ortam: AYGIT (düzenli ifade; yoksa en yeni iPhone Pro), KAT (yavaş makinede süre katsayısı), BOLUM (açılacak içerikler),
+#        HAZIR (önceden derlenmiş App.tar.gz: mağaza paketinin SDK'sıyla derlenen uygulama eski iOS'ta böyle denenir).
+# Yalnız derlemek: kabuk.sh çıktı-klasörü derle → çıktı-klasörü/App.tar.gz
 set -u
 BURASI=$(cd "$(dirname "$0")" && pwd)
 KOK=$(cd "$BURASI/../../.." && pwd)
@@ -19,12 +21,22 @@ PAKET=com.vardan.enstruman
 T=$(mktemp -d)
 
 # Kabuk ve yeni web içeriği
-cd "$KOK/enstruman/store-kit" || exit 1
-npm ci --no-audit --no-fund --loglevel=error && npm run web | tail -1 && npx cap sync ios | tail -2 || exit 1
-xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
-  -destination 'generic/platform=iOS Simulator' -derivedDataPath "$T/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$T/derleme.txt" 2>&1 || { tail -40 "$T/derleme.txt"; exit 1; }
-UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"
+if [ -n "${HAZIR:-}" ]; then
+  mkdir "$T/hazir" && tar -xzf "$HAZIR" -C "$T/hazir" || exit 1
+  UYG="$T/hazir/App.app"
+else
+  cd "$KOK/enstruman/store-kit" || exit 1
+  npm ci --no-audit --no-fund --loglevel=error && npm run web | tail -1 && npx cap sync ios | tail -2 || exit 1
+  xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
+    -destination 'generic/platform=iOS Simulator' -derivedDataPath "$T/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$T/derleme.txt" 2>&1 || { tail -40 "$T/derleme.txt"; exit 1; }
+  UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"
+fi
 [ -d "$UYG/public" ] || { echo "web klasörü yok"; ls "$UYG"; exit 1; }
+SDK=$(plutil -extract DTSDKName raw "$UYG/Info.plist")
+if [ "$SURUM" = derle ]; then
+  echo "derlendi: $SDK"; otool -L "$UYG/App" "$UYG"/*.dylib 2>/dev/null | grep -i -E 'DeclaredAge|StoreKit'
+  tar -czf "$CIKTI/App.tar.gz" -C "$(dirname "$UYG")" App.app; exit
+fi
 
 # Eski yayın yapısının web içeriği
 if [[ $BOLUM == *eski* ]]; then
@@ -46,7 +58,7 @@ else:
     sys.exit("uygun benzetici yok: " + str([[x["version"], [d["name"] for d in x["supportedDeviceTypes"]]] for x in r]))' "$SURUM" "$AYGIT")"
 [ -n "$R" ] || exit 1
 U=$(xcrun simctl create kabuk "$CIHAZ" "$R") && xcrun simctl boot "$U" && xcrun simctl bootstatus "$U" > /dev/null
-echo "== $R ${CIHAZ##*.}" | tee "$CIKTI/sonuc.txt"
+echo "== $R ${CIHAZ##*.}, derleme $SDK" | tee "$CIKTI/sonuc.txt"
 # Katlanan iPhone'un iki ekranı var; kapalı açılır, dış ekranı "primary" adını taşır.
 EKRAN=(); [[ $CIHAZ == *Duo* ]] && EKRAN=(--display=primary)
 

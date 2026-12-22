@@ -1,6 +1,6 @@
 // Yerel deneme: kopan ve değişen bağlantı (önce deneme/baslat.sh). Telefon tünele girince ya da kablosuzdan hücresele
 // geçince bağlantı açık görünür ama hiçbir şey geçmez, kapanış da gelmez; iOS uygulamadan çıkışı bazen ancak dönüşte
-// haber verir. Beklenen: uygulama kendisi yeniden bağlanır ve ilk sözü hoca söyler, sunucu eski dersi kapatır ve süresi
+// haber verir; internet bir süre hiç olmayabilir. Beklenen: uygulama kendisi yeniden bağlanır ve ilk sözü hoca söyler, sunucu eski dersi kapatır ve süresi
 // işlemeye devam etmez. Parçalar aynı anda çalışır (yaklaşık 45 sn). Kullanım: node enstruman/deneme/baglanti.mjs
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -60,13 +60,15 @@ async function telefonSustu() {
   sonuc("kapandıktan sonra süre işlemiyor", once === sonra, `${once} sn → ${sonra} sn`);
 }
 
-/** Uygulamada canlı ders; dönen `ag.olu` true olunca bağlantı iki yönde de susar ama açık kalır. */
-async function uygulama(tarayici, ad) {
+/** Uygulamada canlı ders. `baglantilar[i].olu` true olunca bağlantı iki yönde de susar ama açık kalır; `ag.kesik` true
+ *  iken telefonun interneti yok gibidir: açık bağlantı düşer, yenisi kurulamaz, sunucu bunu duymaz. */
+async function uygulama(tarayici, ad, kesik = false) {
   const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, permissions: ["microphone", "camera"] });
   const s = await ctx.newPage();
-  const ag = { baglantilar: [] };
+  const ag = { baglantilar: [], kesik, kesilen: 0 };
   await s.routeWebSocket(/\/api\/canli/, (istemciUcu) => {
-    const b = { t: Date.now(), adres: istemciUcu.url(), olu: false, gelen: [], giden: [] };
+    if (ag.kesik) { ag.kesilen++; return void istemciUcu.close({ code: 1001 }); }
+    const b = { t: Date.now(), adres: istemciUcu.url(), olu: false, gelen: [], giden: [], dusur: () => { b.olu = true; istemciUcu.close({ code: 1001 }); } };
     ag.baglantilar.push(b);
     const sunucuUcu = istemciUcu.connectToServer();
     istemciUcu.onMessage((m) => { if (b.olu) return; b.giden.push({ t: Date.now(), tip: JSON.parse(m).type }); sunucuUcu.send(m); });
@@ -116,8 +118,28 @@ async function gecCikis(tarayici) {
   await u.ctx.close();
 }
 
+async function kesinti(tarayici) {
+  const [u, ilk] = await Promise.all([uygulama(tarayici, "kesinti"), uygulama(tarayici, "ilk", true)]);
+  const t1 = Date.now();
+  const yazi = await ilk.s.getByText("Bağlantı kurulamadı").first().waitFor({ timeout: 15000 }).then(() => true, () => false);
+  sonuc("internet yok: ilk bağlantı üç denemeden sonra haber veriyor", yazi && ilk.ag.kesilen === 4, `${((Date.now() - t1) / 1000).toFixed(1)} sn, ${ilk.ag.kesilen} deneme`);
+  await ilk.ctx.close();
+  if (!(await u.gelince(0, "hoca.hazir", 20))) return sonuc("kesinti: ders açıldı", false);
+  await u.gelince(0, "response.done", 10);
+  u.ag.kesik = true;
+  u.ag.baglantilar[0].dusur();
+  await bekle(10000);
+  sonuc("kesinti: 10 saniye internetsiz kalınca ders bitmedi", !(await u.s.getByText("Bağlantı kurulamadı").count()) && u.ag.kesilen >= 3, `${u.ag.kesilen} deneme`);
+  u.ag.kesik = false;
+  const t0 = Date.now();
+  const hazir = await u.gelince(1, "hoca.hazir", 25);
+  sonuc("kesinti: internet gelince kendiliğinden bağlandı", !!hazir, hazir ? `${((hazir.t - t0) / 1000).toFixed(1)} sn sonra` : "kurulmadı");
+  sonuc("kesinti: dönünce ilk sözü hoca söyledi", !!hazir && /[?&]dondu=/.test(u.ag.baglantilar[1].adres) && !!(await u.gelince(1, "response.output_audio.delta", 8)));
+  await u.ctx.close();
+}
+
 const tarayici = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
-await Promise.all([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici)].map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
+await Promise.all([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)].map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
 await tarayici.close();
 console.log(`\n${gecen} geçti, ${kalan} kaldı`);
 process.exit(kalan ? 1 : 0);

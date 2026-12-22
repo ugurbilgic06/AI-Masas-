@@ -14,27 +14,45 @@ concurrency:
   group: enstruman-ios-kabuk
   cancel-in-progress: true
 jobs:
-  kabuk:
+  # Mağaza paketi Xcode 27 ile derlenir. Eski iOS'ta da o SDK'yla derlenmiş uygulama denensin diye bir kez burada derlenir.
+  derle:
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: bash enstruman/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" derle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kabuk-uygulama
+          path: ${{ runner.temp }}/cikti/App.tar.gz
+          if-no-files-found: error
+  eski-ios:
+    name: kabuk (${{ matrix.ad }})
+    needs: derle
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { ad: '18.6', makine: macos-15, ios: '18.6', bolum: eski yeni ders }
-          - { ad: '26.5', makine: macos-26, ios: '26.5', bolum: eski yeni ders }
-          - { ad: '26.5-ipad', makine: macos-26, ios: '26.5', bolum: yeni ders, aygit: '^iPad Air 11' }
-          - { ad: '27', makine: xcode-27, ios: '27', bolum: yeni ders, kat: 4 }
-          - { ad: '27-duo', makine: xcode-27, ios: '27', bolum: yeni ders, kat: 4, aygit: '^iPhone Duo' }
-    steps:
+          - { ad: '18.6', makine: macos-15, ios: '18.6', bolum: eski yeni ders, hazir: true }
+          - { ad: '26.5', makine: macos-26, ios: '26.5', bolum: eski yeni ders, hazir: true }
+          - { ad: '26.5-ipad', makine: macos-26, ios: '26.5', bolum: yeni ders, aygit: '^iPad Air 11', hazir: true }
+    steps: &adimlar
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        if: matrix.hazir
+        with: { name: kabuk-uygulama, path: '${{ runner.temp }}' }
       - run: bash enstruman/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
         env:
           BOLUM: ${{ matrix.bolum }}
           AYGIT: ${{ matrix.aygit }}
           KAT: ${{ matrix.kat }}
+          HAZIR: ${{ matrix.hazir && format('{0}/App.tar.gz', runner.temp) || '' }}
       - name: Ekranları küçült
         if: always()
         run: cd "$RUNNER_TEMP/cikti" && for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 480 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; ls -la
@@ -43,15 +61,26 @@ jobs:
         with:
           name: ios-kabuk-${{ matrix.ad }}
           path: ${{ runner.temp }}/cikti
+  yeni-ios:
+    name: kabuk (${{ matrix.ad }})
+    runs-on: xcode-27
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: '27', ios: '27', bolum: yeni ders, kat: 4 }
+          - { ad: '27-duo', ios: '27', bolum: yeni ders, kat: 4, aygit: '^iPhone Duo' }
+    steps: *adimlar
   yaz:
-    needs: kabuk
+    needs: [eski-ios, yeni-ios]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with: { ref: enstruman-derleme }
       - uses: actions/download-artifact@v4
-        with: { path: '${{ runner.temp }}/acilis' }
+        with: { path: '${{ runner.temp }}/acilis', pattern: 'ios-kabuk-*' }
       - run: |
           mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done; cat acilis/ios-kabuk-*/sonuc.txt
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

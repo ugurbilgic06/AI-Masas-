@@ -20,14 +20,17 @@ class UygulamaViewController: CAPBridgeViewController {
         pencereDugmeleriPayi()
     }
 
-    /// iPhone uygulaması iPad'de bir pencerede açılır. Sistem o pencerenin sağ altına iki yuvarlak düğme (büyüt, döndür)
-    /// çizer; güvenli alana katılmazlar, hiçbir API de yerlerini bildirmez (iPadOS 27.3'te ölçüldü: pencerenin altından
-    /// 68 pt yukarıya kadar). Sekmeler ve alttaki düğmeler üstlerinde kalsın diye alt pay 76 pt'ye tamamlanır.
-    /// Sol üstteki üç nokta: SceneDelegate.
+    /// iPhone uygulaması iPad'de bir pencerede açılır ve sistem sayfanın üstüne kendi düğmelerini çizer; hiçbir API
+    /// yerlerini bildirmez. Benzeticide ölçüldü:
+    /// - iPadOS 26: güvenli alan 0, sol üstteki üç nokta ilk 28 pt'nin içinde. Üst pay 28 pt'ye tamamlanır.
+    /// - iPadOS 27: üst pay zaten 32 (üç nokta için SceneDelegate); sağ altta iki yuvarlak düğme (büyüt, döndür) pencerenin
+    ///   altından 68 pt yukarıya kadar çıkar. Sekmeler üstlerinde kalsın diye alt pay 76 pt'ye tamamlanır.
     private func pencereDugmeleriPayi() {
         guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
-        let ek = max(0, 76 - pencere.safeAreaInsets.bottom)
-        if additionalSafeAreaInsets.bottom != ek { additionalSafeAreaInsets.bottom = ek }
+        var ek = UIEdgeInsets.zero
+        ek.top = max(0, 28 - pencere.safeAreaInsets.top)
+        if #available(iOS 27.0, *) { ek.bottom = max(0, 76 - pencere.safeAreaInsets.bottom) }
+        if additionalSafeAreaInsets != ek { additionalSafeAreaInsets = ek }
     }
 }
 

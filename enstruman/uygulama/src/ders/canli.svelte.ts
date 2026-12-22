@@ -1,7 +1,7 @@
 // Canlı hoca: derse eşlik eden sesli yapay zekâ hoca.
 //
 //   hazirlik ──Başla──▶ baglaniyor ──hoca.hazir──▶ canli ──sessizlik / arka plan──▶ bekliyor
-//                            ▲  │ kopukluk (3 deneme)        │ konuşunca / Devam / dönüşte
+//                            ▲  │ kopukluk (3-6 deneme)      │ konuşunca / Devam / dönüşte
 //                            └──┴────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
 //
@@ -100,6 +100,8 @@ const IZ_YAZ_MS = 8000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
 const KOPUK_MS = 20_000;
+/** Kopan bağlantı bu aralıklarla (sn) yeniden denenir. Hiç başlamamış derste yalnız ilk üçü: hata çabuk görünsün. */
+const TEKRAR_SN = [1.2, 2.4, 3.6, 6, 10, 15];
 const ALTYAZI_UZUNLUK = 170;
 
 /** Uzun metnin sonunu cümle ya da kelime başından keser. */
@@ -738,13 +740,16 @@ export class CanliHoca {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
-    if (this.deneme >= 3) {
+    const sn = TEKRAR_SN[this.deneme];
+    if (!sn || (!this.basladi && this.deneme >= 3)) {
       this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
       return;
     }
     this.deneme++;
+    // Ara uzadıysa öğrenci ekrana bakıp bekliyordur: dönünce ilk sözü hoca söyler.
+    if (this.deneme > 3) this.dondu ??= 0;
     this.hal = "baglaniyor";
-    window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1200 * this.deneme);
+    window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1000 * sn);
   }
 
   /** Öğrenci dersi duraklatır: bağlantı kapanır, süre işlemez; "Devam"la hoca kaldığı yerden sürer. */
