@@ -14,6 +14,7 @@ let hatirlaNotu = null;
 let gosterIste = false;
 // Gemini gibi dinle: arkada biri konuştukça şef söze başlamaz, sözü kesilir; konuşma 0,7 sn susunca yanıtlar (arka-ses.mjs).
 let dinle = false;
+// Sıradaki yanıtta şefin söyleyeceği söz: /ayar?oku=Soğanı kavur.| Ekrana_yaz metin: ... (komut.mjs)
 let okunan = "";
 // OpenRouter'ın bağlantıyı geri çevirmesi: /red?durum=429&kac=1&govde=... (sonraki "kac" bağlantı)
 let red = { durum: 429, kac: 0, govde: "" };
@@ -26,6 +27,18 @@ function tonPcm(ms, hz = 220) {
   const n = Math.round(24000 * ms / 1000), b = Buffer.alloc(n * 2);
   for (let i = 0; i < n; i++) b.writeInt16LE(Math.round(6000 * Math.sin(2 * Math.PI * hz * i / 24000) * Math.min(1, i / 2400, (n - i) / 2400)), i * 2);
   return b;
+}
+/** Okunan söz: harf başına 70 ms ton, "|" yerinde 400 ms durak. Gerçek modeldeki gibi yazısı sesinden (0,8 sn) önde gider. */
+function okuma(t) {
+  const ses = [], kelimeler = [];
+  let ms = 0;
+  for (const bolum of t.split("|")) {
+    if (ms) ses.push(Buffer.alloc(400 * 48));
+    if (ms) ms += 400;
+    for (const k of bolum.match(/\s*\S+/g)) kelimeler.push([ms, k]) && (ms += k.length * 70);
+    ses.push(tonPcm(bolum.length * 70));
+  }
+  return { ses: Buffer.concat(ses), yazi: (an) => kelimeler.splice(0, kelimeler.filter((k) => k[0] <= an + 800).length).map((k) => k[1]).join("") };
 }
 let instacartSayac = 0;
 const srv = http.createServer((req, res) => {
@@ -60,7 +73,6 @@ const srv = http.createServer((req, res) => {
     if (q.has("goster")) gosterIste = q.get("goster") === "1";
     // /ayar?dinle=1: arkadaki konuşma şefi susturur (0: geri).
     if (q.has("dinle")) dinle = q.get("dinle") === "1";
-    // /ayar?oku=metin: şef sıradaki yanıtında bunu söyler (bir kez); yazısı sesinden 0,8 sn önde gelir (komut.mjs).
     if (q.has("oku")) okunan = q.get("oku");
     log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu), "sor=" + sorSonu, "goster=" + gosterIste, "dinle=" + dinle);
     res.writeHead(200, { "Content-Type": "application/json" });
@@ -220,15 +232,17 @@ function baglanti(ws) {
       yanitta = false; sonCevap = Date.now();
     };
     if (dinle && kes) return kesildi();
-    const ses = tonPcm(okunan ? 5000 : 1600, 200 + 40 * (tur % 5)), onde = okunan ? 8 : 0; // 100 ms'lik parça
-    const kelimeler = (okunan || CUMLELER[tur % CUMLELER.length]).match(/\S+\s*/g);
-    const parca = Math.ceil(ses.length / 4800) - onde;
+    const oku = okunan && okuma(okunan);
     okunan = "";
+    const ses = oku ? oku.ses : tonPcm(1600, 200 + 40 * (tur % 5));
+    const kelimeler = CUMLELER[tur % CUMLELER.length].match(/\S+\s*/g);
+    const parca = Math.ceil(ses.length / 4800);
     for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
       if (dinle && kes) return kesildi();
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
-      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.min(kelimeler.length, Math.floor(((j + 1) * kelimeler.length) / parca));
-      if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
+      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
+      const yazi = oku ? oku.yazi(j * 100) : kelimeler.slice(bas, son).join("");
+      if (yazi) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: yazi });
       await new Promise((c) => setTimeout(c, 60));
     }
     for (const a of araclar) {

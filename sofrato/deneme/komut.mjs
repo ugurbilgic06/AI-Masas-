@@ -1,13 +1,14 @@
-// Şef ekran notunu aracıyla yollamak yerine sesli okursa ne olur (sunucu/worker.js komutAyikla)?
-// 1. Modelsiz ve ağsız: gerçek şefin 22 Ara 2026'da söylediği cümleler ayıklanır; olağan sözde ve tarif metinlerinde iz aranmaz.
-// 2. Yerel düzende: sahte şef komutu okur; ses ve yazı izde kesilir, not ekrana gelir, bağlantı temiz özetle yenilenir.
-// Önce (yalnız 2 için): sofrato/deneme/baslat.sh. Çalıştırma: node sofrato/deneme/komut.mjs [yerel] (~40 sn; "yerel" yoksa yalnız 1)
+// Şef bir aracı çağırmak yerine adını ve yazısını sesli okursa ne olur (sunucu/worker.js komutAyikla, sozSuzgeci)?
+// Modelsiz ve ağsız: gerçek şefin 22 Ara 2026'daki sözleri, ses düzeyleri ve yazısının geldiği anlar; bütün tarif metinleri.
+//   node sofrato/deneme/komut.mjs
+// "yerel" ile ayrıca sunucudan geçer: sahte şef komutu okur (~30 sn; önce sofrato/deneme/baslat.sh).
+//   node sofrato/deneme/komut.mjs yerel
 import { readFileSync, readdirSync } from "node:fs";
 
 const yol = (ad) => new URL(ad, import.meta.url);
 const kod = readFileSync(yol("../sunucu/worker.js"), "utf8");
-const { KOMUT_IZI, komutAyikla } = new Function(
-  kod.slice(kod.indexOf("const KOMUT_IZI"), kod.indexOf("// ---------- Mikrofon kapısı")) + "return { KOMUT_IZI, komutAyikla };"
+const { KOMUT_IZI, komutAyikla, sozSuzgeci } = new Function(
+  kod.slice(kod.indexOf("const KOMUT_IZI"), kod.indexOf("// ---------- Uzun pişirme denemesi")) + "return { KOMUT_IZI, komutAyikla, sozSuzgeci };"
 )();
 const sonuc = [];
 const not = (ad, ok, ek = "") => {
@@ -15,7 +16,7 @@ const not = (ad, ok, ek = "") => {
   console.log(ok ? "GEÇTİ" : "KALDI", "·", ad, ek !== "" ? `· ${ek}` : "");
 };
 
-// ---------- 1. ayıklama ----------
+// ---------- 1. komutu sözden ayırma ----------
 /** [şefin sözü, komutsuz söz, ekran notu, komuttan sonraki söz, öbür araç] */
 const SOZLER = [
   // Gerçek şefin söyledikleri
@@ -69,6 +70,104 @@ const klasor = (ad) => {
 gez(JSON.parse(readFileSync(yol("../web/tarifler.json"), "utf8")));
 klasor("../web/diller/");
 not("tarif ve arayüz metinlerinde iz yok", metin > 100000 && !izli.length, `${metin} metin ${izli.slice(0, 3).join(" | ")}`);
+
+// ---------- 2. telefona giden ses ve yazı ----------
+/** Bir yanıt. duzey: 50 ms'lik ses düzeyleri (# + söz, - . durak); yazilar: [sesin kaçıncı saniyesinde geldiği, metin]. */
+function yanit(duzey, yazilar, { parca = 240, acik = 1 } = {}) {
+  const suzgec = sozSuzgeci(acik), pcm = Buffer.alloc(duzey.length * 2400), kalan = [...yazilar];
+  [...duzey].forEach((d, i) => {
+    const genlik = { "#": 6000, "+": 1100, "-": 300, ".": 0 }[d];
+    for (let j = 0; j < 1200; j++) pcm.writeInt16LE(Math.round(genlik * Math.sin(j / 5)), i * 2400 + j * 2);
+  });
+  let ses = 0, yazi = "";
+  suzgec.yeni();
+  for (let i = 0; i < pcm.length; i += parca * 48) {
+    while (kalan[0]?.[0] * 48000 <= i) yazi += suzgec.yazi(kalan.shift()[1]);
+    ses += (suzgec.ses(pcm.subarray(i, i + parca * 48).toString("base64")).length * 0.75) / 48000;
+  }
+  for (const [, m] of kalan) yazi += suzgec.yazi(m);
+  return { ses: +ses.toFixed(2), yazi, ...suzgec.bitti() };
+}
+const ADIM = [
+  ".#################.+.......#############-.############################..........####",
+  [[0, "Ellerine sağlık, "], [0.82, "domatesler"], [1.82, " tam kıvamında"], [2.82, " olmuş.\n\nadimi_tamamla(not=\"Domatesler"], [3.82, " suyunu çekti\")"]],
+];
+for (const parca of [40, 120, 240, 440]) {
+  const r = yanit(...ADIM, { parca });
+  not(`cümle tam duyuluyor, komut duyulmuyor (${parca} ms'lik parçalar)`, r.ses >= 3.5 && r.ses < 4 && r.yazi === "Ellerine sağlık, domatesler tam kıvamında olmuş." && r.komut.arac === "adimi_tamamla", `${r.ses} sn "${r.yazi}"`);
+}
+{
+  const r = yanit(".###+#############....#####.###########.....#-############+-.......", [[0, "Ekrana_yaz: Kısık ateş "], [0.82, "· 2-3"], [2.02, " dk."]]);
+  not("komutla başlayan yanıt hiç duyulmuyor", r.ses === 0 && r.yazi === "" && r.soz === "" && r.komut.not === "Kısık ateş · 2-3 dk", JSON.stringify(r));
+}
+{
+  // Virgüldeki kısa durak cümle sonu sayılmaz.
+  const r = yanit("####################...##############........##########", [[0, "Kapağı kapat, iki dakika"], [0.8, " bekle. Ekrana_yaz: 2 dk"]]);
+  not("kısa durakta kesilmiyor", r.ses >= 1.85 && r.ses < 2.3, `${r.ses} sn`);
+}
+{
+  const [d, y] = ADIM, r = yanit(d, y, { acik: 0 });
+  not("ayar kapalıyken her şey geçiyor", r.ses === d.length * 0.05 && r.yazi.includes("adimi_tamamla") && !r.komut, `${r.ses} sn`);
+  const o = yanit(d, y.slice(0, 3).concat([[2.82, " olmuş. Şimdi yumurtaları kır."]]));
+  not("olağan söz bütün geçiyor", o.ses === d.length * 0.05 && !o.komut && o.soz === o.yazi, `${o.ses} sn`);
+}
+
+// ---------- 3. sunucudan geçerek ----------
+if (process.argv[2] === "yerel") {
+  const S = "127.0.0.1:8787", MODEL = "http://127.0.0.1:8790", KOD = "yerel-test-kodu-1234";
+  const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
+  const kadar = async (olduMu, sn) => {
+    for (let i = 0; i < sn * 10 && !(await olduMu()); i++) await bekle(100);
+    return olduMu();
+  };
+  const ayar = (alanlar) => fetch(`http://${S}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
+  const oku = (t) => fetch(`${MODEL}/ayar?oku=${encodeURIComponent(t)}`);
+  const gunluk = async () => (await (await fetch(`${MODEL}/gunluk`)).text()).split("\n");
+  const bas = (await gunluk()).length;
+  const yeni = async (aranan) => (await gunluk()).slice(bas).filter((l) => l.includes(aranan));
+  const SOZ = 'Soğanı pembeleşene dek kavuralım.| Ekrana_yaz metin: "Orta ateş · 3-4 dk" Hazır olunca söyle.';
+  const SES = (SOZ.length - 1) * 0.07 + 0.4;
+  /** Şefin ilk sözü SOZ olan ders. */
+  async function ders() {
+    await oku(SOZ);
+    const d = { ses: 0, yazi: "", arac: [], iz: [], yanit: 0 };
+    const q = new URLSearchParams({ cihaz: "komut-deneme-" + Math.random().toString(36).slice(2, 12), tarif: "mercimek-corbasi", adim: "1", devam: "0", platform: "deneme" });
+    d.ws = new WebSocket(`ws://${S}/api/canli?${q}`);
+    d.ws.onmessage = (e) => {
+      const x = JSON.parse(e.data);
+      if (x.type === "response.output_audio.delta") d.ses += (x.delta.length * 0.75) / 48000;
+      else if (x.type === "sofrato.altyazi") d.yazi += x.d;
+      else if (x.type === "sofrato.arac") d.arac.push(x);
+      else if (x.type === "sofrato.iz") d.iz.push(x.satir);
+      else if (x.type === "response.done") d.yanit++;
+    };
+    await kadar(() => d.yanit, 15);
+    return d;
+  }
+  await ayar({ komut_kes: "1" });
+  const d = await ders();
+  not("yazıda komut yok, gerisi var", d.yazi === "Soğanı pembeleşene dek kavuralım. Hazır olunca söyle.", d.yazi);
+  not("ses cümlenin sonundaki durakta kesildi", d.ses > 33 * 0.07 && d.ses < 33 * 0.07 + 0.4, `${d.ses.toFixed(2)} sn (tamamı ${SES.toFixed(1)})`);
+  not("not ekrana yazıldı", d.arac.length === 1 && d.arac[0].ad === "yaz" && d.arac[0].metin === "Orta ateş · 3-4 dk", JSON.stringify(d.arac));
+  not("telefonun sakladığı izde komut yok", d.iz.length === 2 && !d.iz.some((x) => x.includes("_")), d.iz.join(" | "));
+  const yenilendi = await kadar(async () => (await yeni("yenileme-notu")).length, 20);
+  const notu = (await yeni("yenileme-notu"))[0] || "";
+  not("bağlantı sessiz anda temiz izle yenilendi", yenilendi && notu.includes("kavuralım") && !notu.includes("_yaz"), notu.slice(13, 240));
+  await bekle(500);
+  await oku("Süre tamam.| zamanlayici_kur dakika: 10, etiket: Pilav");
+  d.ws.send(JSON.stringify({ type: "kontrol" }));
+  not("okunan zamanlayıcı için şeften aracı çağırması istendi", await kadar(async () => (await yeni("Az önce bir aracı")).length === 1, 12));
+  not("şef ardından konuştu", await kadar(() => d.yanit >= 3, 8), `${d.yanit} yanıt`);
+  d.ws.close();
+  try {
+    await ayar({ komut_kes: "0" });
+    const k = await ders();
+    k.ws.close();
+    not("ayar kapalıyken komut duyuluyor (deneme kusuru görüyor)", k.yazi.includes("Ekrana_yaz") && k.ses > SES - 0.2 && !k.arac.length, `${k.ses.toFixed(1)} sn "${k.yazi}"`);
+  } finally {
+    await ayar({ komut_kes: "1" });
+  }
+}
 
 console.log(`\n${sonuc.filter(Boolean).length} geçti, ${sonuc.filter((x) => !x).length} kaldı`);
 process.exitCode = sonuc.every(Boolean) ? 0 : 1;
