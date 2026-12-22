@@ -427,11 +427,27 @@ try {
     const n2 = await s.deger(`window.__ws.map((k) => k.tip).lastIndexOf("hoca.hazir")`);
     sonuc("B: internet gelince hocanın sesi geldi", !!(await bekle(`${adet(`k.tip === "response.output_audio.delta"`, n2)} > 8`, 30)));
     kare("canli-ag");
+    // Uzun çıkış: yeni Android arka plandaki uygulamayı uyutur, sayaçları durur. Dönüşte ders kapanmış olmalı; kamera ve hoca
+    // kendiliğinden açılmaz, öğrenci dokununca kaldığı yerden sürer.
+    const acikIz = `window.__iz.filter((t) => t.readyState === "live").map((t) => t.kind).join(", ")`;
+    const hazir3 = await s.deger(adet(`k.tip === "hoca.hazir"`));
+    kabuk("input", "keyevent", "3");
+    await uyu(65000);
+    ac();
+    await uyu(4000);
+    const [izler, baglanan, sahne] = [await s.deger(acikIz), (await s.deger(adet(`k.tip === "hoca.hazir"`))) - hazir3, await s.deger(`document.querySelector(".sahne") ? 1 : 0`)];
+    sonuc("B: 65 saniyelik çıkıştan dönünce ders kapalı, kamera ve hoca kendiliğinden açılmadı", !izler && !baglanan && !sahne, `açık izler: ${izler || "yok"}, yeniden bağlanma ${baglanan}, ${await s.deger(`(document.querySelector(".bilgi-kart")?.innerText || "").replace(/\\s+/g, " ").slice(0, 120)`)}`);
+    kare("canli-uzun-cikis");
+    if (!sahne) {
+      await bas(`document.querySelector(".hocaya-sor")`, "Ask your live teacher");
+      if (await bekle(DUGME("/^Call the teacher$/") + " ? 1 : 0", 15)) await bas(DUGME("/^Call the teacher$/"), "Call the teacher");
+      sonuc("B: uzun çıkıştan sonra dokununca hoca yeniden bağlandı", !!(await bekle(`${adet(`k.tip === "hoca.hazir"`)} > ${hazir3}`, 40)));
+      await uyu(2000);
+    }
     const son = await s.deger("window.__ws.length");
     await bas(DUGME("/^End live teacher$/"), "End live teacher");
     sonuc("B: canlı ders kapandı", !!(await bekle(`${adet(`k.y === "kapandi"`, son)} > 0`, 12)));
     // Hoca o sırada bir çalış başlattıysa telefon onu sonuna kadar dinler, mikrofon sonra kapanır.
-    const acikIz = `window.__iz.filter((t) => t.readyState === "live").map((t) => t.kind).join(", ")`;
     sonuc("B: ders bitince mikrofon ve kamera kapandı", !!(await bekle(`window.__iz.length > 0 && ${acikIz} === ""`, 30)), (await s.deger(acikIz)) || `${await s.deger("window.__iz.length")} izin hepsi kapalı`);
     not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
   }
