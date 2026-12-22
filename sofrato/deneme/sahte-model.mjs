@@ -273,7 +273,7 @@ function baglanti(ws) {
         if (sesParca % 50 === 1) log("ses parca", sesParca, b.length + "B", "rms=" + Math.round(rms));
         if (dinle) {
           const s = Date.now();
-          if (rms > 250) {
+          if (rms > 100) { // 0,003: gerçek model kısık televizyonu da duyar
             if (s - sonSes > 700) sozBas = s;
             sonSes = s;
             if (yanitta && s - sozBas > 200) kes = true;

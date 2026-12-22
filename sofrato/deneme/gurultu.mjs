@@ -49,8 +49,8 @@ const rastgele = (t) => () => {
   r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
   return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
 };
-/** davlumbaz: pes, düz uğultu. kizartma: tiz cızırtı, üstünde rastgele çıtırtı. */
-function gurultu(tur, sn, hedef) {
+/** davlumbaz: pes, düz uğultu. kizartma: tiz cızırtı, üstünde rastgele çıtırtı. dograma: saniyede iki buçuk bıçak vuruşu. */
+export function gurultu(tur, sn, hedef) {
   const r = rastgele(7), n = sn * HZ, y = new Float32Array(n);
   let pes = 0, tiz = 0, citir = 0;
   for (let i = 0; i < n; i++) {
@@ -61,7 +61,8 @@ function gurultu(tur, sn, hedef) {
       if (r() < 0.0015) citir = 1;
       citir *= 0.985;
       y[i] = tiz * (0.6 + 1.6 * citir);
-    } else y[i] = pes * 1.5 + w * 0.12 + 0.08 * Math.sin((2 * Math.PI * 100 * i) / HZ) + 0.05 * Math.sin((2 * Math.PI * 200 * i) / HZ);
+    } else if (tur === "dograma") y[i] = w * (0.03 + Math.exp(-((i % 6400) / HZ) * 40));
+    else y[i] = pes * 1.5 + w * 0.12 + 0.08 * Math.sin((2 * Math.PI * 100 * i) / HZ) + 0.05 * Math.sin((2 * Math.PI * 200 * i) / HZ);
   }
   return duzeyle(y, hedef);
 }
