@@ -109,6 +109,45 @@ await bugunLi.getByRole("button", { name: /Bir yemek daha|Yemek ekle/ }).click()
 await page.locator(".yaprak").waitFor();
 await bekle(400);
 await cek("tarif-sec");
+// iPhone'da klavye sayfayı kısaltmaz, altını örter (visualViewport küçülür): arama kutusu yerinde kalmalı, son satır klavyenin
+// üstüne kadar kaymalı.
+{
+  const KLAVYE = 336;
+  const yer = () =>
+    s((klavye) => {
+      const y = document.querySelector(".yaprak");
+      const satirlar = [...y.querySelectorAll("li")];
+      return {
+        ust: Math.round(y.getBoundingClientRect().top),
+        kutu: Math.round(y.querySelector("input").getBoundingClientRect().bottom),
+        ilk: Math.round(satirlar[0]?.getBoundingClientRect().bottom ?? 0),
+        son: Math.round(satirlar.at(-1)?.getBoundingClientRect().bottom ?? 0),
+        gorunen: innerHeight - klavye,
+      };
+    }, KLAVYE);
+  await page.locator(".yaprak input[type=search]").tap();
+  await s((klavye) => {
+    Object.defineProperty(visualViewport, "height", { configurable: true, get: () => innerHeight - klavye });
+    visualViewport.dispatchEvent(new Event("resize"));
+  }, KLAVYE);
+  const once = await yer();
+  await s(() => document.querySelector(".yaprak .govde").scrollTo(0, 1e6));
+  const dipte = await yer();
+  kontrol("klavye açıkken listenin son satırına kaydırılabiliyor", dipte.son <= dipte.gorunen, JSON.stringify(dipte));
+  await s(() => document.querySelector(".yaprak .govde").scrollTo(0, 0));
+  await page.locator(".yaprak input[type=search]").fill("baget");
+  const aramada = await yer();
+  kontrol("aramada tek sonuç kalınca sayfa yerinde duruyor", aramada.ust === once.ust && aramada.kutu === once.kutu, JSON.stringify([once, aramada]));
+  kontrol("arama kutusu ve sonuç klavyenin üstünde", aramada.kutu < aramada.gorunen && aramada.ilk > 0 && aramada.ilk <= aramada.gorunen, JSON.stringify(aramada));
+  await cek("yemek-sec-klavyede");
+  await page.locator(".yaprak input[type=search]").press("Enter");
+  kontrol("Ara tuşu klavyeyi kapatıyor", await s(() => document.activeElement?.tagName !== "INPUT"));
+  await s(() => {
+    delete visualViewport.height;
+    visualViewport.dispatchEvent(new Event("resize"));
+  });
+  kontrol("klavye kapanınca alttaki boşluk kalkıyor", (await s(() => getComputedStyle(document.querySelector("dialog")).getPropertyValue("--klavye").trim())) === "0px");
+}
 await page.locator(".yaprak input[type=search]").fill("menemen");
 await bekle(300);
 await page.locator(".yaprak").getByRole("button", { name: /Menemen/ }).first().click();

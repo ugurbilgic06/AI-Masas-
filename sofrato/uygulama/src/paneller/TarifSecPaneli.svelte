@@ -66,7 +66,7 @@
   {#if bilgi}<p class="bilgi">{bilgi}</p>{/if}
 {/snippet}
 
-<Yaprak baslik={sofraModu ? t("Sofraya yemek ekle") : t("Yemek seç")} kapat={geri}>
+<Yaprak baslik={sofraModu ? t("Sofraya yemek ekle") : t("Yemek seç")} kapat={geri} sabit>
   {#if sofraModu}
     <p class="gun etiket">{t("{0}/{1} yemek seçildi", sofraSayisi, SOFRA_EN_COK)}</p>
   {:else}
@@ -74,7 +74,18 @@
   {/if}
   <label class="arama">
     <Simge ad="ara" boyut={19} />
-    <input bind:value={arama} type="search" placeholder={t("Tarif ara")} aria-label={t("Tarif ara")} autocomplete="off" enterkeyhint="search" />
+    <input
+      bind:value={arama}
+      type="search"
+      placeholder={t("Tarif ara")}
+      aria-label={t("Tarif ara")}
+      autocomplete="off"
+      enterkeyhint="search"
+      onkeydown={(e) => {
+        // "Ara" tuşu klavyeyi kapatır, sonuçlar bütün sayfaya yayılır.
+        if (e.key === "Enter" && !e.isComposing) e.currentTarget.blur();
+      }}
+    />
   </label>
 
   {#if sorgu}

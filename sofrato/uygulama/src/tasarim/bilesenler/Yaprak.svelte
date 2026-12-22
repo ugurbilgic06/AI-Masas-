@@ -6,7 +6,8 @@
   import { cubicOut } from "svelte/easing";
   import Simge from "./Simge.svelte";
 
-  let { baslik, kapat, children }: { baslik: string; kapat: () => void; children: Snippet } = $props();
+  // sabit: boy içerikle değişmez. Arama kutusu olan sayfa sonuçlar azaldıkça kısalıp klavyenin arkasına kaymasın.
+  let { baslik, kapat, children, sabit = false }: { baslik: string; kapat: () => void; children: Snippet; sabit?: boolean } = $props();
 
   const hareketAz = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -15,10 +16,30 @@
     node.showModal();
     return () => node.close();
   }
+
+  // iPhone'da klavye sayfayı kısaltmaz, altını örter. Örtülen pay gövdenin altına boşluk olur: son satır ve düğmeler
+  // klavyenin üstüne kadar kayar. Android'de pencere zaten kısalır, pay sıfır çıkar.
+  function klavyePayi(node: HTMLDialogElement) {
+    const gorunen = window.visualViewport;
+    if (!gorunen) return;
+    const olc = () => {
+      const yazilan = document.activeElement;
+      const yaziyor = !!yazilan && node.contains(yazilan) && yazilan.matches("input, textarea") && gorunen.scale < 1.05;
+      const ortulen = yaziyor ? node.getBoundingClientRect().bottom - gorunen.offsetTop - gorunen.height : 0;
+      node.style.setProperty("--klavye", `${Math.max(0, Math.round(ortulen))}px`);
+    };
+    gorunen.addEventListener("resize", olc);
+    gorunen.addEventListener("scroll", olc);
+    return () => {
+      gorunen.removeEventListener("resize", olc);
+      gorunen.removeEventListener("scroll", olc);
+    };
+  }
 </script>
 
 <dialog
   {@attach ac}
+  {@attach klavyePayi}
   aria-label={baslik}
   aria-modal="true"
   oncancel={(e) => {
@@ -33,7 +54,7 @@
     role="presentation"
   ></div>
   <div
-    class="yaprak"
+    class={["yaprak", { sabit }]}
     transition:fly={{ y: hareketAz ? 0 : 420, duration: hareketAz ? 0 : 260, easing: cubicOut, opacity: 1 }}
   >
     <header>
@@ -98,6 +119,10 @@
     box-sizing: border-box;
   }
 
+  .sabit {
+    height: min(calc(var(--ekran) * 0.88), calc(var(--ekran) - var(--ust) - 12px));
+  }
+
   header {
     position: sticky;
     top: 0;
@@ -143,8 +168,9 @@
     min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 20px var(--kenar) calc(24px + var(--alt));
-    scroll-padding-block: 16px calc(24px + var(--alt));
+    --govde-alt: calc(24px + max(var(--alt), var(--klavye, 0px)));
+    padding: 20px var(--kenar) var(--govde-alt);
+    scroll-padding-block: 16px var(--govde-alt);
     overflow-wrap: anywhere;
   }
 </style>
