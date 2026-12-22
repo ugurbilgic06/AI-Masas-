@@ -216,7 +216,7 @@ if (basla) {
     kare("magaza-atolyeler");
     if (atolye) {
       dokunDugum(atolye);
-      sonuc("A: atölye sayfası açıldı", !!(await agacta(/^(All projects|Categories)/)));
+      sonuc("A: atölye sayfası açıldı", !!(await agacta(/^(All projects|Categories)/i)));
       await uyu(1000);
       kare("magaza-atolye");
       geriTusu();
@@ -514,6 +514,9 @@ try {
   sonuc("B: kamera görüntüsü açık", !!(await bekle(`document.querySelector(".canli video")?.videoWidth > 0`, 20)));
   await uyu(1500);
   kare("masa-kontrolu");
+  // WebView 140'tan önce çubuğun arkasında uygulamanın boyadığı zemin vardır; sonra kamera görüntüsü (karşıtlık görüntüye bağlı).
+  if (parseInt(WEBVIEW, 10) < 140) saatOkunuyor("B, masa kontrolü");
+  else not(`masa kontrolünde saatin karşıtlığı ${saatKarsitligi().toFixed(1)} (arkası kamera görüntüsü)`);
   if (CANLI) {
     await basYazi("/^Call the teacher$/", "Call the teacher");
     sonuc("B: canlı hoca bağlandı", !!(await bekle(ws(`k.tip === "atolyem.hazir"`), 40)), await s.deger(`(document.querySelector(".canli")?.innerText || document.body.innerText).replace(/\\s+/g, " ").slice(0, 160)`));

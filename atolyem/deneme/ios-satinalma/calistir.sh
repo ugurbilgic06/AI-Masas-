@@ -4,6 +4,8 @@
 # eklenir. Kullanım (macOS): calistir.sh <depo kopyası> <çıktı klasörü> "<iOS sürümleri>"   ör. "18.6 26.1"
 # iOS 26.3-26.5 benzeticisinde komut satırından başlatılan test sahte mağazaya bağlanmıyor (Apple FB22237318): alım
 # gerçek App Store'a gider ve "Sign in to Apple Account" penceresi açılır. O sürümlerde yalnız bu pencereye bakılır.
+# iOS 18.6 benzeticisinin sahte mağazası çok yavaş: uygulamanın kodu olmadan yapılan alım bile (Dogrudan) 42 sn sürdü,
+# uygulamadaki 12-200 sn (22 Ara 2026). Orada ölçüt, çağrının iPhone tarafına ulaşması ve en az bir alımın düşmesidir.
 # DİKKAT: verilen depo kopyasının Xcode projesi değişir; geçici bir kopya ver.
 set -euo pipefail
 BURASI=$(cd "$(dirname "$0")" && pwd)
@@ -55,12 +57,8 @@ for r in json.load(sys.stdin)["runtimes"]:
   U=$(xcrun simctl create "atolyem-$S" "$T" "$R")
   xcrun simctl boot "$U"; sureli 240 xcrun simctl bootstatus "$U" > /dev/null 2>&1 || true
   SATIRLAR="/tmp/satinalma-$U.txt" # test buraya yazar (SatinAlma.swift, yaz)
-  for SINIF in ${SINIFLAR:-Pencere Alim}; do
+  for SINIF in Alim Dogrudan Pencere; do
     KAYIT="$D/$S-$SINIF.log"
-    # Mağazanın ve RevenueCat'in kendi kaydı: alım gelmezse nerede kaldığı buradan okunur.
-    xcrun simctl spawn "$U" log stream --level debug --style compact --predicate \
-      'process == "storekitd" OR process == "storekitagent" OR subsystem CONTAINS[c] "revenuecat" OR (process == "App" AND subsystem BEGINSWITH "com.apple.storekit")' > "$D/magaza-$S-$SINIF.log" 2>/dev/null &
-    KP=$!
     rm -f "$SATIRLAR"
     dene "$U" "$SINIF" "$KAYIT" &
     P=$!
@@ -77,12 +75,8 @@ for r in json.load(sys.stdin)["runtimes"]:
     done
     wait "$P" || true
     if [ -s "$SATIRLAR" ]; then sed "s/^SATINALMA/[$S]/" "$SATIRLAR"; else echo "[$S] $SINIF: test satır yazmadı"; tail -25 "$KAYIT"; fi | tee -a "$CIKTI/sonuc.txt"
-    kill "$KP" 2>/dev/null || true
-    if [ -n "${TANI:-}" ]; then
-      echo "-- $S $SINIF: köprü ve mağaza kaydı ($(wc -l < "$D/magaza-$S-$SINIF.log") satır)"
-      { grep -ahoE "(To Native|TO JS|Native ->).*Purchases.*" "$KAYIT" || true; } | cut -c1-200 | tail -12
-      { grep -aiE "purchas|error|fail|timed? ?out|connection|dialog|payment" "$D/magaza-$S-$SINIF.log" || true; } | grep -aivE "GetProductEntitlementMapping|diagnostic" | cut -c1-330 | tail -110
-    fi
+    CAGRI=$(grep -ac "To Native ->  Purchases purchasePackage" "$KAYIT" || true)
+    [ "$SINIF" = Alim ] && echo "[$S] iPhone tarafına ulaşan satın alma çağrısı: $CAGRI" | tee -a "$CIKTI/sonuc.txt"
     { grep -hE "Test Case .*(passed|failed)|error: -\[|Testing failed|crashed" "$KAYIT" || true; } | head -8 | sed "s/^/[$S] /" | tee -a "$CIKTI/sonuc.txt"
   done
   xcrun simctl shutdown "$U"; xcrun simctl delete "$U"; rm -f "$SATIRLAR"

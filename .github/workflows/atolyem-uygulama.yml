@@ -46,8 +46,8 @@ jobs:
           git add -A && git commit -qm "Atölyem Android $V (${{ github.run_number }}) — ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atolyem-derleme
   ios:
-    # macOS makineleri az: iPhone projesine dokunmayan commit iletisine [yalnız android] yazılırsa atlanır.
-    if: ${{ !contains(github.event.head_commit.message, '[yalnız android]') }}
+    # macOS makineleri az: iPhone projesine dokunmayan ya da başka işte derlenen commit'in iletisine [macos atla] yazılır.
+    if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
     runs-on: macos-latest
     timeout-minutes: 40
     defaults:

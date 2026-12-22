@@ -29,6 +29,9 @@
     if (altyazi && d.altyazi) altyazi.scrollTop = altyazi.scrollHeight;
   });
 
+  // Android WebView, görüntü gelene kadar videonun yerine dev bir oynat simgesi çizer; saydam kapak bunu önler.
+  const SAYDAM = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
   const p = $derived(d.proje);
   const n = $derived(p.adimlar.length);
   const iki = (x: number) => String(x).padStart(2, "0");
@@ -54,7 +57,7 @@
 
 <div class="canli">
   <div class="kadraj">
-    <video bind:this={video} class={{ ayna: d.ayna }} playsinline muted autoplay></video>
+    <video bind:this={video} class={{ ayna: d.ayna }} poster={SAYDAM} aria-hidden="true" playsinline muted autoplay></video>
     {#if d.flas}<div class="flas" out:fade={{ duration: 180 }}></div>{/if}
 
     <div class="ust">
@@ -124,7 +127,11 @@
         <span class="etiket">{t("Süre işlemiyor")}</span>
       </div>
       <h2 class="h2">{t("Mola")}</h2>
-      <p class="anlatim">{t("Bir süredir sessizdin, hocayı beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.")}</p>
+      <p class="anlatim">
+        {d.mola === "ses"
+          ? t("Ses kesildi (arama gelmiş olabilir), hocayı beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.")
+          : t("Bir süredir sessizdin, hocayı beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.")}
+      </p>
       <div class="iki-dugme">
         <button class="dugme" onclick={() => d.devamEt()}>{t("Devam et")}<Simge ad="devam" boyut={22} /></button>
         <button class="dugme ikincil orta" onclick={() => d.bitir(null, "kullanici")}>{t("Dersi bitir")}</button>

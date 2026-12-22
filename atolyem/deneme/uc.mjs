@@ -1,5 +1,5 @@
-// Atölyem uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu.
-// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,kota,geri]
+// Atölyem uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, ses kesintisi.
+// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,kota,geri,kesinti]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -279,6 +279,100 @@ if (calis("geri")) {
   } catch (e) {
     not("geri tuşu akışı", false, e.message.split("\n")[0]);
     await ekran(page, "9-hata");
+  }
+  await ctx.close();
+}
+
+// 6) Telefon sesi ve kamerayı keserse (arama, Siri, uygulama değişimi; iPhone'da görülen hâllerin taklidi)
+if (calis("kesinti")) {
+  const { ctx, page } = await sayfa(t, true, () => {
+    window.__izler = [];
+    window.__giden = {};
+    window.__kapanan = 0;
+    const md = navigator.mediaDevices;
+    const al = md.getUserMedia.bind(md);
+    md.getUserMedia = async (k) => {
+      if (window.__gorusme) throw new DOMException("görüşme sürüyor", "NotReadableError");
+      const a = await al(k);
+      window.__izler.push(...a.getTracks());
+      return a;
+    };
+    // Görüşme sürerken ses bağlamı askıdadır ve sürdürülemez.
+    const AC = window.AudioContext;
+    window.AudioContext = class extends AC {
+      constructor(o) {
+        super(o);
+        window.__ses = this;
+        if (window.__gorusme) void super.suspend();
+      }
+      async resume() {
+        if (!window.__gorusme) return super.resume();
+      }
+    };
+    const WS = window.WebSocket;
+    window.WebSocket = class extends WS {
+      constructor(u, p) {
+        super(u, p);
+        if (String(u).includes("/api/canli")) this.addEventListener("close", () => window.__kapanan++);
+      }
+      send(d) {
+        try {
+          const x = JSON.parse(d).type;
+          window.__giden[x] = (window.__giden[x] || 0) + 1;
+        } catch {}
+        return super.send(d);
+      }
+    };
+  });
+  const giden = () => page.evaluate(() => ({ ses: window.__giden.ses || 0, kare: window.__giden.kare || 0 }));
+  /** sn saniye içinde hocaya yeni ses ve kare gitti mi. */
+  const akiyor = async (sn) => {
+    const o = await giden();
+    let g = o;
+    for (const son = Date.now() + sn * 1000; Date.now() < son && (g.ses - o.ses < 10 || g.kare <= o.kare); g = await giden()) await bekle(300);
+    return { ok: g.ses - o.ses >= 10 && g.kare > o.kare, ek: `${g.ses - o.ses} ses, ${g.kare - o.kare} kare` };
+  };
+  try {
+    await gir(page);
+    await derseGir(page);
+    await hocayiCagir(page);
+    const once = await akiyor(25);
+    not("ders sürerken hocaya ses ve kare gidiyor", once.ok, once.ek);
+
+    // 6a: sistem mikrofonu ve kamerayı bitirdi
+    await page.evaluate(() => window.__izler.forEach((x) => x.stop()));
+    const acik = await page
+      .waitForFunction(() => window.__izler.filter((x) => x.readyState === "live").map((x) => x.kind).sort().join() === "audio,video", null, { timeout: 15000 }) // prettier-ignore
+      .then(() => true, () => false); // prettier-ignore
+    not("biten mikrofon ve kamera yeniden açılıyor", acik);
+    const a1 = await akiyor(25);
+    not("yeniden açılınca hocaya ses ve kare gidiyor", a1.ok, a1.ek);
+
+    // 6b: görüşme uzun sürüyor: ses saati durdu, hoca bekletilir
+    const kapanan = await page.evaluate(() => ((window.__gorusme = true), void window.__ses.suspend(), window.__kapanan));
+    const t0 = Date.now();
+    await page.getByText(/^Ses kesildi/).waitFor({ timeout: 40000 });
+    not("ses 20 saniye dönmezse hoca bekliyor, bağlantı kapanıyor", (await page.evaluate(() => window.__kapanan)) > kapanan, `${Math.round((Date.now() - t0) / 1000)} sn`);
+    await ekran(page, "10-ses-kesildi");
+    // 6c: görüşme bitti
+    await page.evaluate(() => (window.__gorusme = false));
+    await page.waitForFunction(() => window.__ses.state === "running", null, { timeout: 30000 });
+    await bekle(2500);
+    await page.getByRole("button", { name: "Devam et" }).click({ timeout: 2000 }).catch(() => {}); // sesle kendiliğinden dönmüş olabilir
+    await page.locator(".kontroller").waitFor({ timeout: 15000 });
+    const a2 = await akiyor(25);
+    not("görüşme bitince ders kaldığı yerden sürüyor", a2.ok, a2.ek);
+
+    // 6d: başka uygulamaya bakıp dönmek (kamera ve mikrofon arka planda bitti)
+    await gizle(page, true);
+    await page.evaluate(() => window.__izler.forEach((x) => x.stop()));
+    await bekle(6000);
+    await gizle(page, false);
+    const a3 = await akiyor(25);
+    not("uygulamaya dönünce hocaya ses ve kare gidiyor", a3.ok, a3.ek);
+  } catch (e) {
+    not("ses kesintisi akışı", false, e.message.split("\n")[0]);
+    await ekran(page, "10-hata");
   }
   await ctx.close();
 }

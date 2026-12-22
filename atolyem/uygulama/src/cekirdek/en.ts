@@ -224,6 +224,7 @@ export const EN: Record<string, Karsilik> = {
   "Süre işlemiyor": "Timer paused",
   "Mola": "Break",
   "Bir süredir sessizdin, hocayı beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.": "You were quiet for a while, so I paused the teacher. It comes back when you speak or tap Continue.",
+  "Ses kesildi (arama gelmiş olabilir), hocayı beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.": "The sound was interrupted (maybe by a call), so I paused the teacher. It comes back when you speak or tap Continue.",
   "Devam et": "Continue",
   "Hedef {hedef}": "Goal {hedef}",
   "Hocanın notu": "Teacher's note",

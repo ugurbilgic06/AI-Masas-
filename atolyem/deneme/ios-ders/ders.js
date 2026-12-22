@@ -1,0 +1,208 @@
+// Gerçek iOS kabuğunda canlı ders: index.html'in sonuna eklenir (kabuk.sh). İlk proje açılır, masa kontrolü yapılır, gerçek
+// sunucuyla kısa bir ders başlar. Ders sürerken sırayla: sistem mikrofonu ve kamerayı bitirir, ses saati askıya alınır,
+// uygulama 8 saniye arka plana gider ("KOPRU arka plan" yazınca kabuk.sh yapar), uzun bir görüşme gibi ses 25 saniye
+// açılmaz. Her birinden sonra hocaya yeniden ses ve kare gitmeli. Benzeticinin web görünümü mikrofon ve kamera yerine
+// kendi deneme aygıtlarını verir (sürekli uğultu, renk çubukları); gerçek arama ve hoparlör ancak telefonda denenir.
+// Açılış sayacı kirlenmesin diye /api/durum burada yanıtlanır. Yavaş makinede (window.__kat) bekleme süreleri uzar.
+(function () {
+  const yaz = (s) => console.log("KOPRU " + s);
+  const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
+  const sonuc = (ad, ok, ayrinti) => (yaz(`${ok ? "GEÇTİ" : "KALDI"}  ${ad}${ayrinti ? "  " + ayrinti : ""}`), !!ok);
+  const kare = async (ad) => (yaz("kare " + ad), uyu(2500));
+  const kat = window.__kat || 1;
+  const bekle = async (f, sn = 20) => {
+    const son = Date.now() + sn * kat * 1000;
+    for (;;) {
+      let v = null;
+      try {
+        v = f();
+      } catch {}
+      if (v || Date.now() > son) return v || null;
+      await uyu(200);
+    }
+  };
+  const duz = (s) => (s || "").replace(/\s+/g, " ").trim();
+  const bul = (sec) => document.querySelector(sec);
+  const dugme = (re) => [...document.querySelectorAll("button")].find((e) => re.test(duz(e.getAttribute("aria-label") || e.innerText)) && !e.disabled && e.getBoundingClientRect().width);
+  const bas = async (f, ad, sn = 20) => {
+    const d = await bekle(f, sn);
+    if (d) d.click();
+    else sonuc(`"${ad}" düğmesi bulundu`, false, duz(document.body.innerText).slice(0, 160));
+    return !!d;
+  };
+
+  localStorage.setItem("atolyem.dil", "tr");
+  localStorage.setItem("atolyem", JSON.stringify({ cihaz: "ci-ios-" + crypto.randomUUID(), ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, onay: { t: Date.now(), surum: 99 } }));
+
+  const hatalar = [];
+  addEventListener("error", (e) => hatalar.push(String(e.message || e.type)));
+  addEventListener("unhandledrejection", (e) => hatalar.push("söz: " + String(e.reason?.message ?? e.reason)));
+  const DURUM = { ok: true, surum: "deneme", plan: "ucretsiz", donem: "tek", hak_sn: 600, kalan_sn: 600, taban_kalan_sn: 600, paket_sn: 0, servis: true, satis: false, desen: { acik: false } };
+  const asil = window.fetch.bind(window);
+  window.fetch = (u, o) => (/\/api\/durum/.test(String(u?.url ?? u)) ? Promise.resolve(new Response(JSON.stringify(DURUM), { headers: { "content-type": "application/json" } })) : asil(u, o));
+
+  // Ses bağlamı, medya izinleri, hoparlöre giden sesler ve canlı dersin iletileri izlenir.
+  let ses = null;
+  let baglam = 0;
+  let calinan = 0;
+  let gorusme = false; // açıkken ses bağlamı sürdürülemez (telefon görüşmesi sürüyor gibi)
+  const istekler = [];
+  const medya = [];
+  const iletiler = [];
+  const giden = {};
+  const gorunum = [];
+  document.addEventListener("visibilitychange", () => gorunum.push(document.hidden ? "gizli" : "görünür"));
+  const AC = window.AudioContext;
+  window.AudioContext = class extends AC {
+    constructor(o) {
+      super(o);
+      ses = this;
+      baglam++;
+      if (gorusme) void super.suspend();
+    }
+    resume() {
+      return gorusme ? new Promise(() => {}) : super.resume();
+    }
+  };
+  // Mikrofondan uygulamaya gelen 100 ms'lik parçalar ve en yüksek düzeyleri.
+  let parca = 0;
+  let tepe = 0;
+  const AWN = window.AudioWorkletNode;
+  window.AudioWorkletNode = class extends AWN {
+    constructor(...a) {
+      super(...a);
+      this.port.addEventListener("message", (e) => {
+        if (!e.data?.pcm) return;
+        parca++;
+        tepe = Math.max(tepe, e.data.rms);
+      });
+    }
+  };
+  const baslat = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...a) {
+    calinan++;
+    return baslat.apply(this, a);
+  };
+  const md = navigator.mediaDevices;
+  if (md?.getUserMedia) {
+    const al = md.getUserMedia.bind(md);
+    md.getUserMedia = async (k) => {
+      try {
+        const a = await al(k);
+        medya.push(...a.getTracks());
+        istekler.push(Object.keys(k).join("+"));
+        return a;
+      } catch (e) {
+        istekler.push(`${Object.keys(k).join("+")} HATA ${e.name}: ${e.message}`);
+        throw e;
+      }
+    };
+  }
+  const WS = window.WebSocket;
+  window.WebSocket = class extends WS {
+    constructor(u, p) {
+      super(u, p);
+      this.addEventListener("message", (e) => {
+        try {
+          const x = JSON.parse(e.data);
+          iletiler.push(x.type + (x.kod ? ":" + x.kod : ""));
+        } catch {}
+      });
+      this.addEventListener("close", (e) => iletiler.push("kapandı:" + e.code));
+    }
+    send(d) {
+      try {
+        const x = JSON.parse(d);
+        giden[x.type] = (giden[x.type] || 0) + 1;
+      } catch {}
+      return super.send(d);
+    }
+  };
+  const say = (ad) => iletiler.filter((x) => x === ad).length;
+  const acikIzler = () => medya.filter((t) => t.readyState === "live").map((t) => t.kind + (t.muted ? " (susmuş)" : "")).sort().join();
+  const hal = () => (ses ? `ses ${ses.state}, ${ses.sampleRate} Hz` : "ses hattı yok") + `, açık: ${acikIzler() || "yok"}`;
+
+  /** Mikrofon parçası geliyor, hoca susunca ses, arada kamera karesi gidiyor, ses saati ilerliyor. */
+  const akiyor = async (ad, sn = 30) => {
+    const son = Date.now() + sn * kat * 1000;
+    let iyi = false;
+    let ek = "";
+    while (!iyi && Date.now() < son) {
+      parca = tepe = 0;
+      const [ses0, kare0, saat0] = [giden.ses || 0, giden.kare || 0, ses?.currentTime ?? 0];
+      const dilim = Date.now() + 6000 * kat;
+      do {
+        await uyu(500);
+        iyi = parca >= 10 && tepe > 0.002 && (giden.ses || 0) - ses0 >= 8 && (giden.kare || 0) > kare0 && ses.currentTime - saat0 > 0.8;
+      } while (!iyi && Date.now() < dilim);
+      ek = `${parca} mikrofon parçası (tepe ${tepe.toFixed(3)}), giden ${(giden.ses || 0) - ses0} ses ve ${(giden.kare || 0) - kare0} kare, saat +${((ses?.currentTime ?? 0) - saat0).toFixed(1)} sn, ${hal()}`;
+    }
+    return sonuc(`${ad}: hocaya ses ve kare gidiyor`, iyi, ek);
+  };
+
+  addEventListener("load", async () => {
+    try {
+      yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, getUserMedia ${!!md?.getUserMedia}`);
+      sonuc("Keşfet açıldı", await bekle(() => bul(".ekran.kesfet .kart"), 40));
+      await bas(() => dugme(/^Başla$/), "Başla");
+      await bas(() => dugme(/^Derse başla$/), "Derse başla");
+      sonuc("masa kontrolü: kamera görüntüsü geldi", await bekle(() => bul(".canli video")?.videoWidth > 0, 25), `${bul(".canli video")?.videoWidth || 0}×${bul(".canli video")?.videoHeight || 0}, ${istekler.join(" | ") || "izin istenmedi"}`);
+      sonuc("masa kontrolü: mikrofon duyuyor", await bekle(() => parca > 10 && tepe > 0.002, 15), `${parca} parça, tepe ${tepe.toFixed(3)}, ${hal()}`);
+      await kare("masa");
+
+      await bas(() => dugme(/^Hocayı çağır$/), "Hocayı çağır");
+      const t0 = Date.now();
+      if (!sonuc("canlı hoca bağlandı", await bekle(() => say("atolyem.hazir"), 40), `${((Date.now() - t0) / 1000).toFixed(1)} sn`)) throw new Error("ders başlamadı: " + duz(document.body.innerText).slice(0, 200));
+      sonuc("hocanın sesi geldi ve çalındı", await bekle(() => say("response.output_audio.delta") > 8 && calinan > 8, 25), `${calinan} parça`);
+      await kare("canli");
+      await akiyor("ders sürerken");
+
+      // Sorun yokken hiçbir şeye dokunulmaz.
+      await uyu(12000);
+      sonuc("sorunsuz derste kamera, mikrofon ve ses hattı yenilenmedi", istekler.length === 1 && baglam === 1, `${istekler.length} izin, ${baglam} ses hattı`);
+
+      medya.forEach((t) => t.stop());
+      sonuc("biten mikrofon ve kamera yeniden açıldı", await bekle(() => acikIzler() === "audio,video", 20), istekler.slice(1).join(" | "));
+      await akiyor("yeniden açılınca");
+
+      void ses.suspend();
+      await uyu(1500);
+      await akiyor("askıya alınan ses hattı dönünce");
+
+      const hazirOnce = say("atolyem.hazir");
+      const [istekOnce, baglamOnce] = [istekler.length, baglam];
+      gorunum.length = 0;
+      yaz("arka plan");
+      sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", 60), gorunum.join(", "));
+      await akiyor("arka plandan dönünce", 45);
+      yaz(`dönüşte: ${say("atolyem.hazir") - hazirOnce} yeniden bağlanma, yenilenen izin ${istekler.slice(istekOnce).join(" | ") || "yok"}, yeni ses hattı ${baglam - baglamOnce}`);
+      await kare("donus");
+
+      const [kapanan, baglam1] = [iletiler.filter((x) => /^kapandı/.test(x)).length, baglam];
+      gorusme = true;
+      void AC.prototype.suspend.call(ses);
+      const t1 = Date.now();
+      sonuc("uzun kesintide hoca bekliyor, süre işlemiyor", await bekle(() => /Ses kesildi/.test(bul(".yaprak")?.innerText) && iletiler.filter((x) => /^kapandı/.test(x)).length > kapanan, 45), `${((Date.now() - t1) / 1000).toFixed(0)} sn, ${baglam - baglam1} yeni ses hattı`);
+      await kare("ses-kesildi");
+      gorusme = false;
+      parca = tepe = 0;
+      sonuc("kesinti bitince mikrofon döndü", await bekle(() => parca > 10 && tepe > 0.002, 25), hal());
+      const devam = dugme(/^Devam et$/);
+      if (devam) devam.click();
+      sonuc("hoca geri geldi", await bekle(() => bul(".kontroller") && !dugme(/^Devam et$/), 40), devam ? "Devam et ile" : "sesle");
+      await akiyor("kesintiden sonra", 45);
+      await kare("son-ders");
+
+      await bas(() => dugme(/^Dersi bitir$/), "Dersi bitir");
+      sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => bul(".ekran.son") && !acikIzler(), 12));
+      yaz(`giden: ${JSON.stringify(giden)}`);
+      yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);
+      yaz(`izinler: ${istekler.join(" | ")}; ses hattı ${baglam}`);
+      sonuc("sayfada hata yok", !hatalar.length, hatalar.slice(0, 5).join(" || "));
+    } catch (e) {
+      sonuc("deneme sonuna kadar sürdü", false, String(e?.stack ?? e).slice(0, 400));
+      dugme(/^Dersi bitir$/)?.click();
+    }
+    yaz("bitti");
+  });
+})();

@@ -53,6 +53,7 @@ export type DersBaglami = {
 const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
+const SES_BEKLE_MS = 20_000;
 const ALTYAZI_UZUNLUK = 170;
 
 /** Uzun metnin sonunu cümle ya da kelime başından keser: "…aynı ilmeğe ikinci sık iğneyi yap." */
@@ -109,6 +110,8 @@ export class Ders {
   basladi = $state(false);
   /** Ön kamerada önizleme aynalı gösterilir (hocaya giden kare aynalı değildir) */
   ayna = $state(true);
+  /** Beklemeye neden alındı: kullanıcı sessizdi ya da telefon sesi kesti (arama gibi) */
+  mola = $state<"sessiz" | "ses">("sessiz");
   /** 2.0.1: açık teknik gösterimi (hoca goster aracıyla açar ya da kullanıcı Göster'e dokunur); kare 0'dan başlar. */
   gosterim = $state<{ teknik: string; kare: number } | null>(null);
 
@@ -195,6 +198,7 @@ export class Ders {
       this.sesiAc();
       this.ses!.onParca = (pcm, rms) => this.mikrofonParcasi(pcm, rms);
       this.ses!.onCalma = (c) => this.calma(c);
+      this.ses!.mikrofonAc = () => this.kamera.mikrofonYenile();
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
       this.bitir(t("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene."), "izin");
@@ -206,6 +210,7 @@ export class Ders {
         if (this.hal === "hazirlik" || this.hal === "bekliyor") this.isik = this.kamera.isik();
       }, 500),
       window.setInterval(() => this.saniye(), 1000),
+      window.setInterval(() => this.sesBekcisi(), 2000),
     );
   }
 
@@ -591,7 +596,15 @@ export class Ders {
     this.altyaziZ = window.setTimeout(() => (this.altyazi = ""), ms);
   }
 
+  /** Arama, Siri ya da uygulama değişimi sesi durdurabilir: 2 saniyede bir ve ekrana dönünce bakılır. Ses 20 saniyede
+   *  açılmadıysa (görüşme sürüyordur) hoca bekler, süre işlemez; ses hattı beklerken de toparlanır. */
+  private sesBekcisi() {
+    void this.ses?.toparla();
+    if (!document.hidden && this.hal === "canli" && (this.ses?.bozukMs ?? 0) > SES_BEKLE_MS) this.beklemeyeAl("ses");
+  }
+
   private saniye() {
+    if (!document.hidden) void this.kamera.denetle();
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
@@ -604,9 +617,10 @@ export class Ders {
     if (hocaSusuyor && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl();
   }
 
-  /** Sessizlikte hoca bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır. */
-  beklemeyeAl() {
+  /** Hoca bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır. */
+  beklemeyeAl(neden: "sessiz" | "ses" = "sessiz") {
     if (this.hal !== "canli") return;
+    this.mola = neden;
     clearTimeout(this.kareZ);
     this.sesiKes();
     this.hazir = false;
@@ -663,6 +677,7 @@ export class Ders {
     if (this.bitirildi) return;
     if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Hoca kaldığın yeri hatırlıyor, hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
     else void this.uyanik.iste();
+    this.sesBekcisi();
   }
 
   bitir(neden: string | null, kod: string) {

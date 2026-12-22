@@ -67,13 +67,16 @@ export function disAc(adres: string) {
   window.open(adres, "_blank", "noopener");
 }
 
+type Kilit = { released?: boolean; release(): Promise<void> };
+
 /** Derste ekran kararmasın. */
 export class Uyanik {
-  private kilit: { release(): Promise<void> } | null = null;
+  private kilit: Kilit | null = null;
   async iste() {
     try {
-      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<{ release(): Promise<void> }> } }).wakeLock;
-      if (wl) this.kilit = await wl.request("screen");
+      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<Kilit> } }).wakeLock;
+      // Uygulama arka plana geçince sistem kilidi kendisi bırakır (released): dönünce yeniden istenir.
+      if (wl && (!this.kilit || this.kilit.released)) this.kilit = await wl.request("screen");
     } catch {}
   }
   birak() {
