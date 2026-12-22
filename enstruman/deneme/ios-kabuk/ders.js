@@ -229,7 +229,8 @@
         const hazirOnce = say("hoca.hazir");
         izler.length = gorunum.length = 0;
         yaz("arka plan");
-        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", 60), gorunum.join(", "));
+        // Çıkış olayı bazen ancak dönüşte gelir: o zaman ikisi de "görünür" okunur (uygulama bunu da çıkış sayar).
+        sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 60), gorunum.join(", "));
         const calOnce = calinan;
         sonuc("dönünce hoca yeniden bağlandı", await bekle(() => say("hoca.hazir") > hazirOnce, 40), `durum: ${sesHali()}, açık izler: ${acikIzler() || "yok"}`);
         sonuc("dönünce hocanın sesi çalındı", await bekle(() => calinan - calOnce > 8, 30), `${calinan - calOnce} ses`);

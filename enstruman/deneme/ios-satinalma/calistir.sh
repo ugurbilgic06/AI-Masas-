@@ -41,11 +41,11 @@ echo "derlendi: $(basename "$TEST")"
 GECTI=1
 for S in $2; do
   read -r R T < <(xcrun simctl list runtimes -j | python3 -c '
-import json, sys
+import json, re, sys
 for r in json.load(sys.stdin)["runtimes"]:
     if r.get("isAvailable") and r["version"] == sys.argv[1] and ".iOS-" in r["identifier"]:
-        t = [d for d in r["supportedDeviceTypes"] if d["name"] in ("iPhone 17", "iPhone 16")]
-        print(r["identifier"], t[-1]["identifier"]); break
+        t = [d for d in r["supportedDeviceTypes"] if re.fullmatch(r"iPhone \d+( Pro)?", d["name"])]
+        print(r["identifier"], max(t, key=lambda d: int(d["name"].split()[1]))["identifier"]); break
 ' "$S") || { echo "[$S] bu iOS bu makinede yok" | tee -a "$CIKTI/sonuc.txt"; GECTI=0; continue; }
   U=$(xcrun simctl create "satinalma-$S" "$T" "$R")
   xcrun simctl boot "$U"; sureli 600 xcrun simctl bootstatus "$U" > /dev/null 2>&1 || true
