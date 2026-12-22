@@ -102,7 +102,13 @@ sonuc("A: karşılama ekranı çizildi", !!basla);
 kare("magaza-karsilama");
 if (basla) {
   dokunDugum(basla);
-  const gitar = await agacta(/^Guitar\b/);
+  let gitar = await agacta(/^Guitar\b/, 10);
+  // Soğuk açılışta sistemin açılış ekranı kapanırken gelen ilk dokunuş kaybolabilir; bir kez daha dokunulur ve yazılır.
+  if (!gitar) {
+    not("ilk dokunuş işlenmedi, ikinci kez dokunuldu");
+    dokunDugum((await agacta(/^Start$/, 5)) ?? basla);
+    gitar = await agacta(/^Guitar\b/);
+  }
   sonuc("A: enstrüman seçimi açıldı", !!gitar);
   kare("magaza-secim");
   if (gitar) {
