@@ -1217,7 +1217,7 @@ function sitedenSayfa({ baslik, aciklama, adres, gorsel, govde, ek = "", durum =
 <meta property="og:url" content="${kacis(adres)}"><meta property="og:image" content="${kacis(gorsel || ALAN + "/simge-512.png")}"><meta name="twitter:card" content="${gorsel ? "summary_large_image" : "summary"}">
 <meta name="theme-color" content="#f6f6f3"><link rel="icon" href="/simge.svg"><link rel="apple-touch-icon" href="/simge-180.png">${ios ? `<meta name="apple-itunes-app" content="app-id=${IOS_ID}">` : ""}
 <link rel="preload" href="/fontlar/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
+<link rel="stylesheet" href="/site.css?v=${SURUM}">${renk ? `<style>:root{--vurgu:${renk.vurgu};--vurgu-yazi:${renk.yazi}}</style>` : ""}${ek}
 </head><body>
 <header class="ust"><div class="kap"><a class="marka" href="/"><img src="/simge-192.png" alt="" width="32" height="32">Atölyem</a><span class="etiket">Canlı örgü ve tığ dersi</span></div></header>
 ${govde}
