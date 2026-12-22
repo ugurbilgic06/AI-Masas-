@@ -13,6 +13,8 @@
  *   TV=0.03     arkada hiç susmayan konuşma (televizyon), düzeyi rms olarak 0-1 (soru yaklaşık 0,13)
  *   MUZIK=0.03  arkada hiç susmayan gitar (başkası çalıyor ya da kayıt açık)
  *   CALGI=0.1   öğrenci her sorudan önce 5 sn çalar, hemen ardından sorar
+ *   CALIS=keman çalınan ses: gitar, keman, flut, piyano, darbuka (sorular/calis-*.wav); boşsa üretilen gitar
+ *   SES=fettah  soruların sesi: fettah ya da fahrettin (doğal ses); boşsa espeak
  *   Çare denemeleri: ARA=5 (çalma ile soru arasında saniye, varsayılan 0,3), DOLGU=4 (çalma bitince bir anda giden sessizlik, sn),
  *   SUSTUR=1 (çalınan ve arkadaki ses yerine sessizlik; soru sürerken arkadaki ses kalır), DURT=1 (2,5 sn yanıt gelmezse uygulama
  *   hocaya öğrencinin konuştuğunu yazar)
@@ -49,10 +51,10 @@ const SORULAR = [
   { no: 7, goster: true, metin: "Düm vuruşunu bir daha gösterir misin?" },
   { no: 8, metin: "Günde kaç dakika çalışmalıyım?" },
 ].slice(0, Number(process.env.SAYI) || 8);
-for (const s of SORULAR) s.pcm = sesOku(`gosterim-${s.no}.wav`);
+for (const s of SORULAR) s.pcm = sesOku(`${process.env.SES || "gosterim"}-${s.no}.wav`);
 
 const TV_SES = TV ? duzeyle(dalga(sesOku("haber-tr.pcm"))) : null;
-const GITAR = MUZIK || CALGI ? gitar(32) : null;
+const GITAR = process.env.CALIS ? duzeyle(dalga(sesOku(`calis-${process.env.CALIS}.wav`))) : MUZIK || CALGI ? gitar(32) : null;
 let parcaNo = 0; // gerçek zamanda akan 100 ms'lik parça: arkadaki ses mikrofon kapalıyken de sürer
 /** Mikrofonun 100 ms'liği: öğrencinin sözü (ya da çaldığı) ile arkadaki sesler. UGULTU ile yaklaşık -60 dBFS oda gürültüsü. */
 function mikrofon(soz, calan) {
