@@ -1,0 +1,50 @@
+name: Enstrüman · gerçek iOS kabuğunda deneme (dal)
+# Yalnız claude/project-thread-ehulwo dalında çalışır. Uygulamanın kendi iOS kabuğu benzeticide açılır: gerçek
+# RevenueCat eklentisiyle satın alma çağrısı (1.0.0 (1) içeriği ve bu dal), akort aleti, örnek çalma, dinleme ve gerçek
+# sunucuyla kısa canlı ders. Sonuç ve ekranlar enstruman-derleme dalında acilis/ios-kabuk-<sürüm>/.
+on:
+  push:
+    branches: [claude/project-thread-ehulwo]
+    paths: ['.github/workflows/enstruman-ios-kabuk.yml', 'enstruman/deneme/ios-kabuk/**']
+permissions:
+  contents: write
+concurrency:
+  group: enstruman-ios-kabuk
+  cancel-in-progress: true
+jobs:
+  kabuk:
+    runs-on: ${{ matrix.makine }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { makine: macos-15, ios: '18.6' }
+          - { makine: macos-26, ios: '26.5' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: bash enstruman/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
+      - name: Ekranları küçült
+        if: always()
+        run: cd "$RUNNER_TEMP/cikti" && for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 480 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; ls -la
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-kabuk-${{ matrix.ios }}
+          path: ${{ runner.temp }}/cikti
+  yaz:
+    needs: kabuk
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: enstruman-derleme }
+      - uses: actions/download-artifact@v4
+        with: { path: '${{ runner.temp }}/acilis' }
+      - run: |
+          mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done; cat acilis/ios-kabuk-*/sonuc.txt
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A acilis && git commit -qm "iOS kabuk denemesi (${{ github.run_number }}) — ${{ github.sha }}"
+          for i in 1 2 3 4; do git push -q origin HEAD:enstruman-derleme && break; git pull -q --rebase origin enstruman-derleme; done
