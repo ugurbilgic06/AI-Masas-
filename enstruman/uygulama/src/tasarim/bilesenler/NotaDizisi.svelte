@@ -56,20 +56,20 @@
   }
 
   .nota.dogru {
-    border-color: color-mix(in srgb, var(--basari) 40%, transparent);
+    border-color: var(--basari-cizgi);
     background: var(--basari-zemin);
     color: var(--basari);
   }
 
   .nota.oktav {
-    border-color: color-mix(in srgb, var(--basari) 40%, transparent);
+    border-color: var(--basari-cizgi);
     background: var(--basari-zemin);
     color: var(--basari);
     border-style: dashed;
   }
 
   .nota.yanlis {
-    border-color: color-mix(in srgb, var(--tehlike) 45%, transparent);
+    border-color: var(--tehlike-cizgi);
     background: var(--tehlike-zemin);
     color: var(--tehlike);
   }

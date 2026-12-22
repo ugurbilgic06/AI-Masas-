@@ -31,7 +31,7 @@
   }
 
   .sonuc.basarili {
-    border-color: color-mix(in srgb, var(--basari) 35%, transparent);
+    border-color: var(--basari-cizgi);
   }
 
   .ust {

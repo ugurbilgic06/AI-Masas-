@@ -33,10 +33,12 @@
   /* Anlam */
   --basari: #006344;
   --basari-zemin: #d1f8e5;
+  --basari-cizgi: rgba(0, 99, 68, 0.4);
   --uyari: #773c00;
   --uyari-zemin: #ffe9bd;
   --tehlike: #ac2048;
   --tehlike-zemin: #ffe4ec;
+  --tehlike-cizgi: rgba(172, 32, 72, 0.45);
   --odak: #075db5;
   --perde: rgb(16 46 40 / 40%);
   --ters: #ffffff;
@@ -106,10 +108,12 @@
 
   --basari: #76e9ae;
   --basari-zemin: #143f32;
+  --basari-cizgi: rgba(118, 233, 174, 0.4);
   --uyari: #ffcb70;
   --uyari-zemin: #4e3416;
   --tehlike: #ff9fb6;
   --tehlike-zemin: #512333;
+  --tehlike-cizgi: rgba(255, 159, 182, 0.45);
   --odak: #82d9ff;
   --perde: rgb(6 16 14 / 80%);
 

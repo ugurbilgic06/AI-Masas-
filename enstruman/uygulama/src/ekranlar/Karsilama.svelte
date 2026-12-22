@@ -107,7 +107,13 @@
     z-index: -1;
     inset: 0 calc(-1 * var(--sag)) auto calc(-1 * var(--sol));
     height: min(100%, calc(var(--ust) + min(118vw, 58vh, 600px)));
-    height: min(100%, calc(var(--ust) + min(118vw, 58svh, 600px)));
+  }
+
+  /* var() geçen satırı eski WebView (108 öncesi) tanımadığı birimle de geçerli sayıp yüksekliği siler; svh bu yüzden ayrı. */
+  @supports (height: 1svh) {
+    .afis {
+      height: min(100%, calc(var(--ust) + min(118vw, 58svh, 600px)));
+    }
   }
 
   .afis > svg {

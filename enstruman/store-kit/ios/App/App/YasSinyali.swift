@@ -8,7 +8,6 @@ import DeclaredAgeRange
 class UygulamaViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
-        pencereDugmeleriPayi()
     }
 
     override func viewSafeAreaInsetsDidChange() {
@@ -16,13 +15,19 @@ class UygulamaViewController: CAPBridgeViewController {
         pencereDugmeleriPayi()
     }
 
-    /// iPhone uygulaması iPad'de bir pencerede açılır. iPadOS 26'dan beri pencere düğmeleri (sol üstte üç nokta) sayfanın
-    /// üstüne çizilir ama güvenli alana katılmaz; geri düğmesi altlarında kalmasın diye üstte en az 28 pt boş bırakılır.
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        pencereDugmeleriPayi()
+    }
+
+    /// iPhone uygulaması iPad'de bir pencerede açılır. Sistem o pencerenin sağ altına iki yuvarlak düğme (büyüt, döndür)
+    /// çizer; güvenli alana katılmazlar, hiçbir API de yerlerini bildirmez (iPadOS 27.3'te ölçüldü: pencerenin altından
+    /// 68 pt yukarıya kadar). Sekmeler ve alttaki düğmeler üstlerinde kalsın diye alt pay 72 pt'ye tamamlanır.
+    /// Sol üstteki üç nokta: SceneDelegate.
     private func pencereDugmeleriPayi() {
-        guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad") else { return }
-        let sistem = view.safeAreaInsets.top - additionalSafeAreaInsets.top
-        let ek = max(0, 28 - sistem)
-        if additionalSafeAreaInsets.top != ek { additionalSafeAreaInsets.top = ek }
+        guard #available(iOS 26.0, *), UIDevice.current.model.hasPrefix("iPad"), let pencere = view.window else { return }
+        let ek = max(0, 72 - pencere.safeAreaInsets.bottom)
+        if additionalSafeAreaInsets.bottom != ek { additionalSafeAreaInsets.bottom = ek }
     }
 }
 
