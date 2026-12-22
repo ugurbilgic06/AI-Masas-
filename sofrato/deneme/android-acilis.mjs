@@ -477,7 +477,8 @@ try {
     ac();
     return !!(await onde(new RegExp(`^${PAKET}/`), 6));
   };
-  if (YALNIZ === "klavye") {
+  /** Ekran klavyesinin kendi "bitti" ve "ara" tuşları. Kaydı baştan yazar: tam denemede en sona kalır. */
+  const klavyeDene = async () => {
     await s.deger(`localStorage.setItem("sofrato", JSON.stringify({ cihaz: "c".repeat(24), onay: { t: Date.now(), surum: 2 }, profil: { diyet: "", kacin: [] }, ilerleme: {}, ayar: { dil: "en" } }))`);
     await s.gonder("Page.reload");
     await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 20);
@@ -511,6 +512,9 @@ try {
     for (let i = 0; i < 12 && klavye(); i++) await uyu(400);
     sonuc('B: Keşfet\'te klavyenin "ara" tuşu klavyeyi kapattı', acildi && !klavye(), `tuş: ${await tuslar()}`);
     kare("kesfet-sonra");
+  };
+  if (YALNIZ === "klavye") {
+    await klavyeDene();
     sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
     cokmeDenetle("B");
     bitir();
@@ -860,6 +864,7 @@ try {
     await uyu(700);
     kare("plan-arama-klavyesiz");
   } else sonuc("B: yemek seçme penceresi açıldı", false);
+  await klavyeDene();
   sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
 } catch (e) {
   sonuc("B: deneme sonuna kadar sürdü", false, String(e?.stack || e).slice(0, 600));
