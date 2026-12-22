@@ -23,14 +23,18 @@ function tonPcm(ms, hz = 220) {
 }
 // /sagir/1: kullanıcının sesi modele gelir ama söz sanılmaz (donus.mjs); /sagir/0: eski hâli.
 let sagir = false;
-// /ret/3/429: sıradaki 3 bağlantı bu durum koduyla geri çevrilir (OpenRouter'ın eşzamanlı ders sınırı 429, bakiye 402).
+// /ret/3/402/openrouter_credits: sıradaki 3 bağlantı bu durum kodu ve nedenle geri çevrilir (429: eşzamanlı ders sınırı; 402:
+// openrouter_in_flight_budget geçici, openrouter_credits bakiye bitti; 403: openrouter_key_limit).
 let ret = { kac: 0, durum: 429 };
+// /butce/3: anahtarda kalan tutar (USD).
+let kalan = 39.58;
 const srv = http.createServer((req, res) => {
-  if (req.url.startsWith("/ret/")) { const [, , kac, durum] = req.url.split("/"); ret = { kac: +kac, durum: +durum || 429 }; res.writeHead(200); return res.end(JSON.stringify(ret)); }
+  if (req.url.startsWith("/ret/")) { const [, , kac, durum, kaynak] = req.url.split("/"); ret = { kac: +kac, durum: +durum || 429, kaynak }; res.writeHead(200); return res.end(JSON.stringify(ret)); }
+  if (req.url.startsWith("/butce/")) { kalan = +req.url.split("/")[2]; res.writeHead(200); return res.end(String(kalan)); }
   if (req.url.startsWith("/sagir/")) { sagir = req.url.endsWith("1"); res.writeHead(200); return res.end(String(sagir)); }
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: 39.58 } }));
+    return res.end(JSON.stringify({ data: { label: "sahte", usage: 40 - kalan, usage_daily: 0.1, limit: 40, limit_remaining: kalan } }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
   if (req.url.startsWith("/api/v1/chat/completions") && req.method === "POST") return desenOku(req, res);
@@ -101,8 +105,8 @@ const wss = new WebSocketServer({ noServer: true });
 srv.on("upgrade", (req, sock, head) => {
   if (ret.kac > 0) {
     ret.kac--;
-    log("geri çevrildi", ret.durum);
-    const g = JSON.stringify({ error: { code: ret.durum, message: "sahte ret" } });
+    log("geri çevrildi", ret.durum, ret.kaynak || "");
+    const g = JSON.stringify({ error: { code: ret.durum, message: "sahte ret", metadata: { limit_source: ret.kaynak } } });
     return sock.end(`HTTP/1.1 ${ret.durum} Ret\r\nContent-Type: application/json\r\nContent-Length: ${g.length}\r\nConnection: close\r\n\r\n${g}`);
   }
   log("upgrade", req.url, "auth=" + (req.headers.authorization ? "var" : "yok"));

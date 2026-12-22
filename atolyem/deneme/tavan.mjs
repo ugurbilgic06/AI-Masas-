@@ -1,6 +1,7 @@
 // Günlük süre tavanları (sunucu 0.13.6, yerel düzen): ağ tavanı ve günlük tavan yalnız ücretsiz süreyi sayar ve yalnız
 // ücretsiz denemeleri durdurur. Abone ve ek dakikası olan, aynı ağda ücretsiz süre dolmuşken de derse girer; onun süresi
 // başkasının ücretsiz hakkından düşmez. Ödenmiş süre için ayrı, yüksek bir güvenlik tavanı vardır (odemeli_tavan_sn).
+// OpenRouter anahtarında az para kalınca da ücretsiz dersler durur, kalan ödemiş olanlara ayrılır (butce_pay_usd, 0.13.10).
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: node atolyem/deneme/tavan.mjs (yaklaşık 1,5 dakika sürer)
 // Ağlar cf-connecting-ip başlığıyla ayrılır; her çalıştırma kendi ağlarını kullanır. Sonda ayarlar varsayılana döner.
 import fs from "node:fs";
@@ -8,6 +9,7 @@ import { randomBytes, randomInt } from "node:crypto";
 
 const D = process.env.ATOLYEM_DENEME || "/tmp/atolyem-deneme";
 const S = "http://127.0.0.1:8787";
+const MODEL = "http://127.0.0.1:8790";
 const KOD = "yerel-test-kodu-1234";
 const RC = `${D}/kayit/rc-durum.json`;
 const CALISMA = randomBytes(4).toString("hex");
@@ -96,10 +98,26 @@ try {
   await ayar({ odemeli_tavan_sn: "0", gunluk_tavan_sn: "1000000" });
   const g11 = await ders(abone, bos), g12 = await ders(paketli, bos), g13 = await ders(ucretsiz4, bos);
   not("güvenlik tavanı ödenmiş süreyi durdurur, ücretsizi etkilemez", g11 === "gunluk_tavan" && g12 === "gunluk_tavan" && g13 === "hazir", `${g11}, ${g12}, ${g13}`);
+
+  // 5) Anahtarda 5 dolardan az kalınca: ücretsiz ders durur, ödemiş olanlar sürer; anahtara para eklenince ücretsiz yine açılır.
+  await ayar({ odemeli_tavan_sn: "1000000" });
+  const butce = async (usd) => {
+    await fetch(`${MODEL}/butce/${usd}`);
+    await fetch(`${S}/yonetim?kod=${KOD}`); // kalanı ölçer (canlıda on dakikada bir)
+  };
+  await butce(4.9);
+  const [e1, e2, e3] = [await durum(ucretsiz4), await durum(paketli), await durum(abone)];
+  not("bütçe azaldı, masada hoca: ücretsize kapalı, ödemiş olana açık", e1.servis === false && e2.servis === true && e3.servis === true, `${e1.servis}, ${e2.servis}, ${e3.servis}`);
+  const g14 = await ders(ucretsiz4, bos), g15 = await ders(paketli, bos), g16 = await ders(abone, bos);
+  not("bütçe azaldı, ders: yalnız ücretsiz durur", g14 === "gunluk_tavan" && g15 === "hazir" && g16 === "hazir", `${g14}, ${g15}, ${g16}`);
+  await butce(39.58);
+  const g17 = await ders(ucretsiz4, bos);
+  not("bütçe yenilenince ücretsiz ders açılır", g17 === "hazir", g17);
 } catch (e) {
   not("deneme hatasız bitti", false, String(e && e.stack || e));
 } finally {
   fs.writeFileSync(RC, JSON.stringify(eski));
+  await fetch(`${MODEL}/butce/39.58`).then(() => fetch(`${S}/yonetim?kod=${KOD}`)).catch(() => {});
   await ayar({ satis_acik: "0", ucretsiz_sn: "600", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
 }
 const kalan = sonuc.filter((x) => !x).length;

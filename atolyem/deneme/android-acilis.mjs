@@ -482,6 +482,13 @@ try {
   kare("izin-yarida");
   if (yarimda) geriTusu();
   await uyu(800);
+  // İzin verilmezse nedeni yazar; bir sonraki dokunuşta Android yeniden sorar.
+  await basYazi("/^Take photo$/", "Take photo");
+  const verme = await agacta(/permission_deny_button/, 12);
+  if (verme) dokunDugum(verme);
+  sonuc("B: kamera izni verilmeyince nedeni yazıyor", !!verme && !!(await bekle(`/needs camera access/.test(document.querySelector(".bildirim")?.innerText || "")`, 6)));
+  kare("izin-yok");
+  await uyu(800);
   await basYazi("/^Take photo$/", "Take photo");
   await izinVer("kamera");
   const kamera = await onde(/camera/i, 12);

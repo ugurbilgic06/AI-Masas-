@@ -290,7 +290,53 @@ async function uzunCikis(sira, sn) {
   }
   await ctx.close();
 }
-if (calis("cikis")) await Promise.all([uzunCikis("zamanında", 35), uzunCikis("zamanında", 3 * 3600), uzunCikis("geç", 62), uzunCikis("sayaç", 62)]);
+// 3c) Android 17 arka plandaki uygulamayı uyutmadan ağını kesiyor: orada kopan ders "internetini kontrol et" diye bitmemeli.
+// Kısa çıkışta dönünce hemen bağlanır, 45 saniyeden uzun çıkışta "Ders duraklatıldı" yazar. Süreler gerçektir.
+async function agsizCikis(sn) {
+  const ad = `arka planda ağ kesik, ${sn} sn`;
+  const { ctx, page } = await sayfa(t, true, () => {
+    window.__agYok = false;
+    window.__kanallar = [];
+    const WS = window.WebSocket;
+    window.WebSocket = class extends WS {
+      constructor(u, ...x) {
+        const canli = String(u).includes("/api/canli");
+        super(canli && window.__agYok ? "ws://127.0.0.1:9/" : u, ...x);
+        if (canli) window.__kanallar.push({ t: Date.now(), ws: this, agYok: window.__agYok });
+      }
+    };
+  });
+  try {
+    await gir(page);
+    await derseGir(page);
+    await hocayiCagir(page);
+    await bekle(4000);
+    await gizle(page, true);
+    await bekle(1000);
+    await page.evaluate(() => {
+      window.__agYok = true;
+      window.__kanallar.forEach((k) => k.ws.close());
+    });
+    await bekle(sn * 1000);
+    await page.evaluate(() => (window.__agYok = false));
+    const donus = await page.evaluate(() => Date.now());
+    await gizle(page, false);
+    await bekle(3000);
+    const k = await page.evaluate(() => window.__kanallar.map((k) => ({ t: k.t, agYok: k.agYok })));
+    const bosuna = k.filter((x) => x.agYok).length;
+    const yazi = await page.locator(".ekran.son").innerText().catch(() => "");
+    if (sn < 45) {
+      const ara = (k.find((x) => x.t >= donus)?.t ?? Infinity) - donus;
+      not(`${ad}: dönünce hemen bağlandı, ders sürüyor`, !yazi && ara < 300 && (await page.locator(".kontroller").isVisible()), `${ara} ms sonra, arka planda ${bosuna} deneme`);
+    } else not(`${ad}: ders duraklatıldı, internet suçlanmadı`, /Ders duraklatıldı\./.test(yazi) && !/[İi]nternet/.test(yazi) && !k.some((x) => x.t >= donus), `arka planda ${bosuna} deneme, ${yazi.replace(/\s+/g, " ").slice(0, 90)}`);
+    await ekran(page, `5c-agsiz-${sn}`);
+  } catch (e) {
+    not(ad, false, e.message.split("\n")[0]);
+    await ekran(page, `5c-hata-${sn}`).catch(() => {});
+  }
+  await ctx.close();
+}
+if (calis("cikis")) await Promise.all([uzunCikis("zamanında", 35), uzunCikis("zamanında", 3 * 3600), uzunCikis("geç", 62), uzunCikis("sayaç", 62), agsizCikis(9), agsizCikis(52)]);
 
 // 4) Ücretsiz süre biterse (yerel sunucuda süre 45 sn'ye iner, sonra geri alınır)
 if (calis("kota")) {

@@ -1,8 +1,9 @@
 // Hoca bağlanamayınca denemesi (sunucu 0.13.10, uygulama 2.0.3; yerel düzen).
-// OpenRouter aynı anda açık canlı ders sınırı dolunca bağlantıyı 429 ile, bakiye bitince 402 ile geri çevirir. Sunucu 429'da
-// birkaç saniye yeniden dener; olmazsa nedenini söyler, süre işlemez. Uygulama telefonun internetini suçlamaz.
+// OpenRouter aynı anda açık canlı ders sınırı dolunca bağlantıyı 429 ile, bakiye bitince 402 ile geri çevirir. Geçici retlerde
+// sunucu birkaç saniye yeniden dener; olmazsa nedenini söyler, süre işlemez. Uygulama telefonun internetini suçlamaz.
+// Kopan dersin yeniden bağlanmasında kod "yukari_" olur: 2.0.3 uygulaması 40 saniye kendisi dener.
 // Ayrıca: bağlanır bağlanmaz kapanan telefonun dersi açık kalmaz.
-// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/mesgul.mjs (yaklaşık 40 saniye).
+// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/mesgul.mjs (yaklaşık 50 saniye).
 // Sahte modelin bağlantı kabulünü değiştirir: öteki denemelerle aynı anda koşmaz.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -26,15 +27,15 @@ const olana = async (f, sn) => {
   for (const son = Date.now() + sn * 1000; Date.now() < son; await bekle(50)) if (await f()) return true;
   return false;
 };
-const ret = (kac, durum) => fetch(`${MODEL}/ret/${kac}/${durum}`);
+const ret = (kac, durum, kaynak = "") => fetch(`${MODEL}/ret/${kac}/${durum}/${kaynak}`);
 const gunluk = async () => (await (await fetch(`${MODEL}/gunluk`)).text()).split("\n");
 const cihaz = () => "deneme-mg-" + randomBytes(8).toString("hex");
 const kalan = async (c) => (await (await fetch(`${S}/api/durum?cihaz=${c}`)).json()).kalan_sn;
 
 /** Telefon gibi bağlanır; hoca hazır olana ya da ders durana kadar bekler. */
-async function baglan(dil = "") {
+async function baglan(ek = "") {
   const c = cihaz(), t0 = Date.now();
-  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?platform=deneme&proje=tig-ilk-adim&adim=1&devam=0&cihaz=${c}${dil}`);
+  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?platform=deneme&proje=tig-ilk-adim&adim=1&cihaz=${c}${ek}`);
   const b = { c, ws, olay: [], kapandi: false };
   ws.onmessage = (m) => b.olay.push(JSON.parse(m.data));
   ws.onclose = () => (b.kapandi = true);
@@ -73,7 +74,7 @@ try {
 
   await ret(2, 429);
   const a = await baglan();
-  not("model iki kez dolu derse sunucu yeniden deniyor, ders açılıyor", a.hazir && a.ms > 3500, `${(a.ms / 1000).toFixed(1)} sn`);
+  not("model iki kez dolu derse sunucu yeniden deniyor, ders açılıyor", a.hazir && a.ms > 4500, `${(a.ms / 1000).toFixed(1)} sn`);
   a.ws.send(JSON.stringify({ type: "bitir" }));
   await olana(() => a.kapandi, 4);
   await bekle(400);
@@ -95,9 +96,22 @@ try {
   await s1.locator(".kontroller").waitFor({ timeout: 15000 });
   not("uygulama: yer açılınca \"Tekrar dene\" ile ders başlıyor", true);
 
-  await ret(99, 402);
-  const p = await baglan();
-  not("bakiye bitince yeniden denenmiyor", p.durdu?.kod === "hoca_yok" && p.ms < 2500, `${p.ms} ms, ${p.durdu?.neden}`);
+  await ret(1, 402, "openrouter_in_flight_budget");
+  const u = await baglan();
+  not("ayrılmış harcama yüzünden gelen 402 geçici: ders açılıyor", u.hazir, `${(u.ms / 1000).toFixed(1)} sn`);
+  u.ws.close();
+  await ret(1, 503);
+  const v = await baglan();
+  not("model bir kez hata verirse ders yine açılıyor", v.hazir, `${(v.ms / 1000).toFixed(1)} sn`);
+  v.ws.close();
+  for (const [ad, durum, kaynak] of [["bakiye bitince", 402, "openrouter_credits"], ["anahtar sınırı dolunca", 403, "openrouter_key_limit"]]) {
+    await ret(99, durum, kaynak);
+    const p = await baglan();
+    not(`${ad} yeniden denenmiyor`, p.durdu?.kod === "hoca_yok" && p.ms < 2000, `${p.ms} ms, ${p.durdu?.neden}`);
+  }
+  await ret(99, 429);
+  const [yeni, eski] = await Promise.all([baglan("&devam=1&donus=ses"), baglan("&devam=1")]);
+  not("kopan ders: 2.0.3 denemeyi sürdürüyor, eski uygulama nedeni görüyor", yeni.durdu?.kod === "yukari_429" && eski.durdu?.kod === "yogun", `${yeni.durdu?.kod}, ${eski.durdu?.kod}`);
 
   await ret(99, 503);
   await cagir(s2);
@@ -111,7 +125,7 @@ try {
   const n = (await gunluk()).length;
   const hemen = Array.from({ length: 5 }, cihaz);
   for (const c of hemen) {
-    const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?platform=deneme&proje=tig-ilk-adim&adim=1&devam=0&cihaz=${c}`);
+    const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?platform=deneme&proje=tig-ilk-adim&adim=1&cihaz=${c}`);
     ws.onopen = () => ws.close();
   }
   await bekle(4000);
