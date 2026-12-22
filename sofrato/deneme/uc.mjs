@@ -439,7 +439,9 @@ if (calis("arama")) {
     await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "bekliyor", null, { timeout: 40000 });
     const sn = Math.round((Date.now() - t0) / 1000);
     const mola = await page.evaluate(() => window.__sofrato.ders.etkin.mola);
-    not("arama: ses 20 saniye dönmezse şef bekliyor, bağlantı kapanıyor", mola === "ses" && (await page.evaluate(() => window.__kapanan)) > kapanan && sn >= 19, `${sn} sn`);
+    // Kapanış haberi sunucudan yanıtla gelir, birkaç yüz milisaniye sürebilir.
+    const kapandi = await page.waitForFunction((n) => window.__kapanan > n, kapanan, { timeout: 5000 }).then(() => true, () => false);
+    not("arama: ses 20 saniye dönmezse şef bekliyor, bağlantı kapanıyor", mola === "ses" && kapandi && sn >= 19, `${sn} sn, mola ${mola}, bağlantı ${kapandi ? "kapandı" : "açık"}`);
     await ekran(page, "10-ses-kesildi");
     await page.evaluate(() => (window.__gorusme = false));
     await page.waitForFunction(() => window.__ses.state === "running", null, { timeout: 30000 });
