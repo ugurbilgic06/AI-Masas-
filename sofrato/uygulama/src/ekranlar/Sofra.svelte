@@ -3,7 +3,8 @@
   // "Şefle sofrayı yönet". Tasarım: GPT-6.3 Astra (tur 6), Claude denetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifSatiri from "../tasarim/bilesenler/TarifSatiri.svelte";
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
+  import { tarihBicimi } from "../dil/bicim";
   import { geri, git, kaydirmaYeri } from "../cekirdek/uygulama.svelte";
   import { saatDakika } from "../cekirdek/yardimci";
   import { REYON_SIRASI, reyonAdi } from "../icerik/alisveris";
@@ -52,13 +53,13 @@
 
   /** Bugünden başlayan 7 gün: Bugün, Yarın, sonra kısa gün adı. */
   const gunler = $derived.by(() => {
-    const bicim = new Intl.DateTimeFormat(yerel(), { weekday: "short" });
+    const bicim = tarihBicimi({ weekday: "short" });
     const bugun = new Date();
     bugun.setHours(12, 0, 0, 0);
     return Array.from({ length: 7 }, (_, i) => {
       const tarih = new Date(bugun);
       tarih.setDate(bugun.getDate() + i);
-      return { deger: i, ad: i === 0 ? t("Bugün") : i === 1 ? t("Yarın") : bicim.format(tarih) };
+      return { deger: i, ad: i === 0 ? t("Bugün") : i === 1 ? t("Yarın") : bicim(tarih) };
     });
   });
 

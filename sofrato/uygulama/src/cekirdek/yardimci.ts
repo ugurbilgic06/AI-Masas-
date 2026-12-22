@@ -1,5 +1,6 @@
 // Küçük, saf yardımcılar (testlerde de kullanılır).
 
+import { tarihBicimi } from "../dil/bicim";
 import { t, turkceMi, yerel } from "../dil/dil";
 
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
@@ -38,7 +39,7 @@ export const dk = (sn: number) => t("{0} dk", Math.max(0, Math.floor(sn / 60)));
 
 /** "21 Aralık", "December 21", "21 декабря": seçili dilin gün ve ay adı. */
 export function tarihYaz(ms: number): string {
-  return new Date(ms).toLocaleDateString(yerel(), { day: "numeric", month: "long" });
+  return tarihBicimi({ day: "numeric", month: "long" })(ms);
 }
 
 /** Son derse göre kısa zaman etiketi: "bugün 18.40", "dün 18.40", "3 gün önce", "12 Aralık". */
@@ -152,7 +153,7 @@ export function gunAdi(z: Date, simdi: Date): string {
   const fark = Math.round((gun(z) - gun(simdi)) / 86_400_000);
   if (fark === 0) return t("Bugün");
   if (fark === 1) return t("Yarın");
-  return z.toLocaleDateString(yerel(), { weekday: "long" });
+  return tarihBicimi({ weekday: "long" })(z);
 }
 
 const saatBicimi = new Map<string, Intl.DateTimeFormat>();

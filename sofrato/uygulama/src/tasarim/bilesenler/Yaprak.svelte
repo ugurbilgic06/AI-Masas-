@@ -55,7 +55,7 @@
     inset: 0;
     width: 100%;
     max-width: none;
-    height: 100dvh;
+    height: var(--ekran);
     max-height: none;
     margin: 0;
     padding: 0 var(--sag) 0 var(--sol);
@@ -88,7 +88,7 @@
     display: flex;
     flex-direction: column;
     width: min(100%, 560px);
-    max-height: min(88dvh, calc(100dvh - var(--ust) - 12px));
+    max-height: min(calc(var(--ekran) * 0.88), calc(var(--ekran) - var(--ust) - 12px));
     min-height: 0;
     overflow: hidden;
     border: 1px solid var(--cizgi);

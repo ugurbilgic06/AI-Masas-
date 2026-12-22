@@ -326,7 +326,7 @@
     flex-direction: column;
     width: 100%;
     max-width: 600px;
-    height: 100dvh;
+    height: var(--ekran);
     min-height: 0;
     margin-inline: auto;
     box-sizing: border-box;
@@ -386,7 +386,7 @@
   .foto {
     position: relative;
     width: 100%;
-    height: clamp(150px, 25dvh, 250px);
+    height: clamp(150px, calc(var(--ekran) * 0.25), 250px);
     overflow: hidden;
     isolation: isolate;
     border-radius: 22px;
@@ -437,7 +437,7 @@
   }
 
   .kutlama .foto {
-    height: clamp(190px, 29dvh, 330px);
+    height: clamp(190px, calc(var(--ekran) * 0.29), 330px);
     border-radius: 25px;
   }
 

@@ -6,7 +6,8 @@
 import { VARSAYILAN_VURGU, vurguRenkleri } from "../cekirdek/yardimci";
 import type { Tarif } from "../icerik/tipler";
 import simgeAdres from "../varliklar/simge-144.png";
-import { t, yerel } from "../dil/dil";
+import { tarihBicimi } from "../dil/bicim";
+import { t } from "../dil/dil";
 
 export const KART = { g: 1080, y: 1350 } as const;
 const KENAR = 64;
@@ -141,7 +142,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   g.textAlign = "right";
   g.fillStyle = ikincil;
   yazi(g, `600 28px ${GOVDE}`, false, "0px");
-  g.fillText((v.tarih ?? new Date()).toLocaleDateString(yerel()), KART.g - KENAR, 100);
+  g.fillText(tarihBicimi()(v.tarih ?? new Date()), KART.g - KENAR, 100);
   cizgi(g, 124, cizgiRenk);
 
   // Başlık: tarifin adı, en çok iki satır, sığana dek küçülür

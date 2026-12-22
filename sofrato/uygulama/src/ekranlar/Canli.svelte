@@ -20,6 +20,8 @@
   const sef = sefBul(kayit.ayar.sef);
 
   let video: HTMLVideoElement;
+  // Android WebView kapağı olmayan videoda, kamera açılana dek ekranı kaplayan bir oynat simgesi çizer.
+  const SAYDAM = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   let dersIcerik = $state<HTMLDivElement>();
 
   let adim = $derived(
@@ -99,6 +101,7 @@
   <div class="vizor">
     <video
       bind:this={video}
+      poster={SAYDAM}
       playsinline
       muted
       autoplay

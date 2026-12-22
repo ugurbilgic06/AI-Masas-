@@ -9,7 +9,8 @@ import { saatDakika } from "./yardimci";
 import { alisverisListesi, listeMetni, type Reyon } from "../icerik/alisveris";
 import { planYazisi, SOFRA, SOFRA_EN_AZ, SOFRA_EN_COK, sofraPlani as planKur, type SofraKaydi } from "../icerik/sofra";
 import { desenMi, raftaMi, SERBEST, type Adim, type Tarif } from "../icerik/tipler";
-import { t, yerel } from "../dil/dil";
+import { tarihBicimi } from "../dil/bicim";
+import { t } from "../dil/dil";
 
 export { SOFRA, SOFRA_EN_AZ, SOFRA_EN_COK };
 
@@ -130,7 +131,7 @@ export function sofraOzeti(): string {
   const saat = saatDakika(d);
   if (g === 0) return t("{0} yemek, servis bugün {1}", n, saat);
   if (g === 1) return t("{0} yemek, servis yarın {1}", n, saat);
-  const gunAdi = new Intl.DateTimeFormat(yerel(), { weekday: "long" }).format(d);
+  const gunAdi = tarihBicimi({ weekday: "long" })(d);
   return t("{0} yemek, servis {1} {2}", n, gunAdi, saat);
 }
 

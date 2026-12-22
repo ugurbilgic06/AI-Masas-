@@ -53,11 +53,19 @@
      ve yazı yönüyle yer değiştirmez. */
   --sol: env(safe-area-inset-left, 0px);
   --sag: env(safe-area-inset-right, 0px);
+  /* Ekranın boyu. Eski WebView (108'den önce) dvh birimini bilmez. */
+  --ekran: 100vh;
   --kenar: clamp(18px, 5.1vw, 32px);
   /* Alt menünün yüksekliği (güvenli alan dahil): sekme ekranları altta bu kadar boşluk bırakır. */
   --menu: calc(64px + var(--alt));
   --egri: cubic-bezier(0.22, 0.75, 0.28, 1);
   --hizli: 120ms;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --ekran: 100dvh;
+  }
 }
 
 /* Gece modu: sıcak, kömür tonlu koyu palet. Kamera ekranı zaten koyu; diğer yüzeyler ona uyar.

@@ -1,12 +1,13 @@
 <!-- Şef okulu karnesi: dokuz ders damgası (Şef okulu ekranında tam, ders sonunda küçük). Tasarım: GPT-6.3 Astra. -->
 <script lang="ts">
-  import { t, yerel } from "../../dil/dil";
+  import { t } from "../../dil/dil";
+  import { tarihBicimi } from "../../dil/bicim";
   import type { OkulOzeti } from "../../cekirdek/okul.svelte";
   import Simge from "./Simge.svelte";
 
   let { ozet, kucuk = false, yeni = null }: { ozet: OkulOzeti; kucuk?: boolean; yeni?: string | null } = $props();
 
-  let tarihBicimi = $derived(new Intl.DateTimeFormat(yerel(), { day: "numeric", month: "short" }));
+  const gunAy = tarihBicimi({ day: "numeric", month: "short" });
   let yuzde = $derived(ozet.toplam > 0 ? Math.min(100, Math.max(0, (ozet.biten / ozet.toplam) * 100)) : 0);
 
   const dersNo = (no: number) => String(no).padStart(2, "0");
@@ -38,7 +39,7 @@
         {#if !kucuk}
           <span class="ders-adi" aria-hidden="true">{d.tarif.baslik}</span>
           {#if bitti && d.bitti}
-            <time class="tarih" datetime={new Date(d.bitti).toISOString()} aria-hidden="true">{tarihBicimi.format(d.bitti)}</time>
+            <time class="tarih" datetime={new Date(d.bitti).toISOString()} aria-hidden="true">{gunAy(d.bitti)}</time>
           {/if}
         {/if}
       </li>

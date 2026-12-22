@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { dilEslestir, dilKur, t, tb, yerel } from "../src/dil/dil";
-import { listeYaz, uyumsuzlukMetni } from "../src/icerik/profil";
+import { listeYaz } from "../src/dil/bicim";
+import { uyumsuzlukMetni } from "../src/icerik/profil";
 import { sadelestir } from "../src/icerik/kesfet";
 import { etiketAdi } from "../src/icerik/tipler";
 import { saatDakika } from "../src/cekirdek/yardimci";

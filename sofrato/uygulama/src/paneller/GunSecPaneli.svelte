@@ -1,6 +1,7 @@
 <script lang="ts">
   // Tarif sayfasından "Menüye ekle": önümüzdeki yedi günden biri seçilir.
   import { t, yerel } from "../dil/dil";
+  import { tarihBicimi } from "../dil/bicim";
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import { bildir, geri, ui } from "../cekirdek/uygulama.svelte";
@@ -12,8 +13,8 @@
   const p = ui.tarif as Tarif;
   const simdi = new Date();
   const gunler = Array.from({ length: 7 }, (_, i) => new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + i, 12));
-  const gunBicim = new Intl.DateTimeFormat(yerel(), { weekday: "long" });
-  const tarihBicim = new Intl.DateTimeFormat(yerel(), { day: "numeric", month: "short" });
+  const gunBicim = tarihBicimi({ weekday: "long" });
+  const tarihBicim = tarihBicimi({ day: "numeric", month: "short" });
   const buyuk = (s: string) => s.charAt(0).toLocaleUpperCase(yerel()) + s.slice(1);
 
   function sec(g: Date) {
@@ -38,8 +39,8 @@
       <li>
         <button class={["gun", { secili }]} onclick={() => sec(g)} disabled={!secili && yemekler.length >= EN_COK_GUNLUK} aria-pressed={secili}>
           <span class="dolgu">
-            {i === 0 ? t("Bugün") : i === 1 ? t("Yarın") : buyuk(gunBicim.format(g))}
-            <small>{tarihBicim.format(g)}{yemekler.length ? " · " + yemekler.map((x) => x.baslik).join(", ") : ""}</small>
+            {i === 0 ? t("Bugün") : i === 1 ? t("Yarın") : buyuk(gunBicim(g))}
+            <small>{tarihBicim(g)}{yemekler.length ? " · " + yemekler.map((x) => x.baslik).join(", ") : ""}</small>
           </span>
           <span class="isaret" aria-hidden="true"><Simge ad={secili ? "tamam" : "arti"} boyut={18} kalinlik={2.2} /></span>
         </button>

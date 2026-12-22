@@ -1,6 +1,7 @@
 <script lang="ts">
   // Pişirme defteri: unvan, rozetler ve pişirilenler (aya göre). Hepsi telefonda durur.
   import { t, yerel } from "../dil/dil";
+  import { tarihBicimi } from "../dil/bicim";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import DefterFoto from "../tasarim/bilesenler/DefterFoto.svelte";
   import { defter, geri, kaydet, kayit, kesfeteGit } from "../cekirdek/uygulama.svelte";
@@ -12,8 +13,8 @@
   const rozetListesi = $derived(rozetler());
   const kazanilan = $derived(rozetListesi.filter((r) => r.kazanildi).length);
   const gruplar = $derived(aylaraBol(defter()));
-  const ayBicim = new Intl.DateTimeFormat(yerel(), { month: "long", year: "numeric" });
-  const gunBicim = new Intl.DateTimeFormat(yerel(), { day: "numeric", month: "short" });
+  const ayBicim = tarihBicimi({ month: "long", year: "numeric" });
+  const gunBicim = tarihBicimi({ day: "numeric", month: "short" });
 
   // Defter açılınca kazanılmış rozetler görülmüş sayılır (Hesap'taki "yeni" işareti söner).
   $effect(() => {
@@ -27,7 +28,7 @@
 
   const ayAdi = (ay: string) => {
     const [y, a] = ay.split("-").map(Number);
-    const s = ayBicim.format(new Date(y, a - 1, 15));
+    const s = ayBicim(new Date(y, a - 1, 15));
     return s.charAt(0).toLocaleUpperCase(yerel()) + s.slice(1);
   };
 </script>
@@ -96,7 +97,7 @@
                   <span class="metin">
                     <span class="ad uzun-ad">{k.baslik}</span>
                     <span class="meta">
-                      {gunBicim.format(new Date(k.zaman))}{#if k.dk} · {t("şefle {0} dk", k.dk)}{/if}
+                      {gunBicim(k.zaman)}{#if k.dk} · {t("şefle {0} dk", k.dk)}{/if}
                       {#if k.puan}
                         <span class="yildizlar" aria-label={t("{0} yıldız", k.puan)}>
                           {#each Array(k.puan) as _}<Simge ad="yildiz" boyut={12} kalinlik={2.4} />{/each}

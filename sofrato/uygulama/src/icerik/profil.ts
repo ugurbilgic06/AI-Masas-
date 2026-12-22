@@ -2,7 +2,8 @@
 // istenince o isteğin içinde sunucu üzerinden modele gider; sunucuda saklanmaz. Saf işlevler: ekran ve testler aynı
 // kodu kullanır.
 
-import { m, t, yerel } from "../dil/dil";
+import { listeYaz } from "../dil/bicim";
+import { m, t } from "../dil/dil";
 import { DIYETLER, SEVIYELER } from "./kesfet";
 import type { Tarif } from "./tipler";
 
@@ -60,15 +61,6 @@ export const uyuyorMu = (tarif: Pick<Tarif, "alerjen" | "diyet" | "desen" | "dol
   const u = uyumsuzluk(tarif, p);
   return !u.kacin.length && !u.diyet;
 };
-
-/** "süt", "süt ve yumurta", "süt, yumurta ve gluten" (seçili dilin bağlacıyla). */
-export function listeYaz(x: string[]): string {
-  try {
-    return new Intl.ListFormat(yerel(), { style: "long", type: "conjunction" }).format(x);
-  } catch {
-    return x.join(", ");
-  }
-}
 
 /** Tarif ekranındaki uyarının yazısı; uyumsuzluk yoksa boş. Malzeme ve diyet adları seçili dilde yazılır. */
 export function uyumsuzlukMetni(u: Uyumsuzluk): string {

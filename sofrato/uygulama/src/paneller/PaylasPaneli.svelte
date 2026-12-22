@@ -108,7 +108,7 @@
 
 <style>
   .kart {
-    width: min(100%, calc(50dvh * 0.8));
+    width: min(100%, calc(var(--ekran) * 0.4));
     aspect-ratio: 4 / 5;
     margin: 0 auto 14px;
     display: grid;

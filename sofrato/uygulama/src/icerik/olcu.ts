@@ -5,7 +5,8 @@
 // (g, ml, yemek kaşığı = tbsp, çay kaşığı = tsp) ya da "abd" (cup, oz, lb, °F). Türk ölçüleri: su bardağı 200 ml,
 // yemek kaşığı 15 ml, tatlı kaşığı 5 ml (İngilizce teaspoon; 500 g una 1-1,5 tatlı kaşığı tuz ancak böyle tutar). Bardakla
 // ölçülen kuru malzeme (un, şeker, pirinç...) metrikte gramla yazılır.
-import { m, sagdanMi, tn, yerel } from "../dil/dil";
+import { sayiYereli } from "../dil/bicim";
+import { m, sagdanMi, tn } from "../dil/dil";
 import type { Malzeme, Tarif } from "./tipler";
 
 export type OlcuSistemi = "tr" | "metrik" | "abd";
@@ -124,7 +125,7 @@ export function malzemeNotu(mz: Malzeme, r = 1): string {
   if (g == null || mz.miktar == null) return not;
   if (sistem === "metrik") return "";
   const k = mz.olcekleme === false ? 1 : r;
-  return k === 1 ? not : not.replace(AGIRLIK, (a) => (a[0] <= "9" ? String(beslik(g * k)) : new Intl.NumberFormat(yerel(), { useGrouping: false }).format(beslik(g * k))));
+  return k === 1 ? not : not.replace(AGIRLIK, (a) => (a[0] <= "9" ? String(beslik(g * k)) : new Intl.NumberFormat(sayiYereli(), { useGrouping: false }).format(beslik(g * k))));
 }
 
 // Diğer dillerde birim yazıları (çevirmen notuyla; sözlükte çoğul biçimleri durur).
@@ -163,11 +164,11 @@ function sayiDil(x: number): string {
   const tam = Math.floor(x + 1e-9);
   const kusur = Math.round((x - tam) * 100) / 100;
   const k = KESIR[String(kusur)];
-  const tamYazi = new Intl.NumberFormat(yerel()).format(tam);
+  const tamYazi = new Intl.NumberFormat(sayiYereli()).format(tam);
   if (!kusur) return tamYazi;
   // Sağdan sola yazıda kesir sayının öteki yanına geçer ("1½" yerine "½1"): sayı soldan sağa bir bütün olarak yalıtılır.
   if (k) return !tam ? k : sagdanMi() ? `\u2066${tamYazi}${k}\u2069` : `${tamYazi}${k}`;
-  return new Intl.NumberFormat(yerel(), { maximumFractionDigits: 2 }).format(x);
+  return new Intl.NumberFormat(sayiYereli(), { maximumFractionDigits: 2 }).format(x);
 }
 // Birden küçük miktar tekil okunur ("½ cup", "¾ cup").
 const yaz = (anahtar: string, x: number) => tn(anahtar, x > 0 && x < 1 ? 1 : x, sayiDil(x));

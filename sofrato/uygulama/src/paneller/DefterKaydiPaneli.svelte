@@ -1,7 +1,8 @@
 <script lang="ts">
   // Defter kaydı: fotoğraf, puan, not; yeniden pişir ya da sil. Yeni rozet varsa önce kutlanır.
   import { onDestroy } from "svelte";
-  import { t, yerel } from "../dil/dil";
+  import { t } from "../dil/dil";
+  import { tarihBicimi } from "../dil/bicim";
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import DefterFoto from "../tasarim/bilesenler/DefterFoto.svelte";
@@ -12,7 +13,7 @@
   const id = defterUi.acik;
   const k = $derived(kayitBul(id));
   const kutla = defterUi.kutla.map(rozetBul).filter((r) => !!r);
-  const tarihBicim = new Intl.DateTimeFormat(yerel(), { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+  const tarihBicim = tarihBicimi({ weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
 
   let not = $state(kayitBul(id)?.not ?? "");
   let surum = $state(0);
@@ -91,7 +92,7 @@
     </div>
 
     <h3 class="h3 ad">{k.baslik}</h3>
-    <p class="tarih etiket">{tarihBicim.format(new Date(k.zaman))}{#if k.dk} · {t("şefle {0} dk", k.dk)}{/if}</p>
+    <p class="tarih etiket">{tarihBicim(k.zaman)}{#if k.dk} · {t("şefle {0} dk", k.dk)}{/if}</p>
 
     <div class="puan" role="radiogroup" aria-label={t("Nasıl oldu?")}>
       <span class="etiket">{t("Nasıl oldu?")}</span>
@@ -161,7 +162,7 @@
   .foto {
     position: relative;
     overflow: hidden;
-    height: clamp(170px, 32dvh, 280px);
+    height: clamp(170px, calc(var(--ekran) * 0.32), 280px);
     border-radius: 18px;
     background: var(--keten);
   }

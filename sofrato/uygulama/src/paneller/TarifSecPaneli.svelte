@@ -3,6 +3,7 @@
   // aramada bütün tarifler. Bir tarif yalnız bir bölümde görünür. Sofra kur'dan açılınca sofraya ekler (en çok 4):
   // favoriler, Özel gün sofrası, ana yemekler ve tatlılar.
   import { t, yerel } from "../dil/dil";
+  import { tarihBicimi } from "../dil/bicim";
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifSatiri from "../tasarim/bilesenler/TarifSatiri.svelte";
@@ -17,7 +18,7 @@
   const sofraModu = sofraUi.secim;
   const gun = sofraModu ? "" : (planUi.secilenGun ?? "");
   const tarih = gun ? new Date(`${gun}T12:00:00`) : new Date();
-  const gunAdi = new Intl.DateTimeFormat(yerel(), { weekday: "long", day: "numeric", month: "long" }).format(tarih);
+  const gunAdi = tarihBicimi({ weekday: "long", day: "numeric", month: "long" })(tarih);
   const secili = $derived(new Set((sofraModu ? sofraTarifleri() : gunTarifleri(gun)).map((p) => p.id)));
   const sofraSayisi = $derived(sofraModu ? sofraTarifleri().length : 0);
 

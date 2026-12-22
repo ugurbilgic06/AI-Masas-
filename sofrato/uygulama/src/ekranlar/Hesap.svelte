@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t, dil, DILLER, turkceMi } from "../dil/dil";
+  import { gunOnce } from "../dil/bicim";
   // Hesap sekmesi: kalan süre, abonelik, pişirme ayarları, yardım ve veri yönetimi.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import { abonelikYonet, aboneMi, davet, davetDk, dilDegistir, durum, ekDkKalan, ekSatisMumkun, git, gorunumSec, hafizaAcik, hafizaAyarla, hareketAyari, hareketAyarla, hafizaNotlari, hafizaNotuSil, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, izVar, kaydet, kaydirmaYeri, kayit, panelAc, planAdi, olcuDegistir, profil, profilYaz, satisMumkun, tabanDkKalan, verileriSil } from "../cekirdek/uygulama.svelte";
@@ -77,10 +78,9 @@
   // Şefin hafızası: notlar telefonda; tek tek ya da hepsi (konuşma izleriyle birlikte) silinebilir.
   const notlar = $derived(hafizaNotlari());
   const silinecekVar = $derived(notlar.length > 0 || izVar());
-  const gorece = new Intl.RelativeTimeFormat(dil(), { numeric: "auto" });
   function ne(ms: number) {
     const gun = (x: number) => new Date(x).setHours(0, 0, 0, 0);
-    return gorece.format(-Math.max(0, Math.round((gun(Date.now()) - gun(ms)) / 86_400_000)), "day");
+    return gunOnce(Math.max(0, Math.round((gun(Date.now()) - gun(ms)) / 86_400_000)));
   }
   let hafizaSilOnay = $state(false);
   let hafizaSilZ = 0;

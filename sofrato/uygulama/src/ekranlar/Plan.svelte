@@ -1,6 +1,7 @@
 <script lang="ts">
   // Haftalık menü ve alışveriş listesi. Hepsi telefonda durur; "haftayı doldur" katalogdan, dolaba ve profile göre seçer.
   import { t, yerel } from "../dil/dil";
+  import { gunAraligi, tarihBicimi } from "../dil/bicim";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarifSatiri from "../tasarim/bilesenler/TarifSatiri.svelte";
   import { git, kaydirmaYeri } from "../cekirdek/uygulama.svelte";
@@ -35,21 +36,12 @@
   import { REYON_SIRASI, reyonAdi } from "../icerik/alisveris";
   import { marketAc, seciliMarket } from "../cekirdek/market.svelte";
 
-  const gunBicim = $derived(new Intl.DateTimeFormat(yerel(), { weekday: "long" }));
-  const tarihBicim = $derived(new Intl.DateTimeFormat(yerel(), { day: "numeric", month: "short" }));
+  const gunBicim = tarihBicimi({ weekday: "long" });
+  const tarihBicim = tarihBicimi({ day: "numeric", month: "short" });
 
   const haftaGunleri = $derived(gunler(planUi.hafta));
   const bugunAnahtari = $derived(bugun());
-  const aralik = $derived(
-    (() => {
-      const [a, b] = [haftaGunleri[0], haftaGunleri[6]];
-      try {
-        return new Intl.DateTimeFormat(yerel(), { day: "numeric", month: "short" }).formatRange(a, b);
-      } catch {
-        return `${tarihBicim.format(a)} – ${tarihBicim.format(b)}`;
-      }
-    })(),
-  );
+  const aralik = $derived(gunAraligi(haftaGunleri[0], haftaGunleri[6]));
   const doluGunVar = $derived(haftaGunleri.some((g) => gunAnahtari(g) >= bugunAnahtari && gunTarifleri(gunAnahtari(g)).length > 0));
   const satirlar = $derived(liste());
   const kalanSayisi = $derived(satirlar.filter((k) => !k.alindi).length);
@@ -129,8 +121,8 @@
           {const gecmis = $derived(a < bugunAnahtari)}
           <li class={["gun", { bugun: a === bugunAnahtari, gecmis }]}>
             <div class="gun-basi">
-              <span class="gun-adi">{ilkHarfBuyuk(gunBicim.format(g))}</span>
-              <span class="etiket">{tarihBicim.format(g)}</span>
+              <span class="gun-adi">{ilkHarfBuyuk(gunBicim(g))}</span>
+              <span class="etiket">{tarihBicim(g)}</span>
               {#if a === bugunAnahtari}<span class="bugun-etiketi">{t("Bugün")}</span>{/if}
             </div>
             {#each yemekler as p (p.id)}

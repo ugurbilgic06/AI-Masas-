@@ -388,6 +388,10 @@ export async function baslat() {
     if (p) git("tarif", p);
     else if (ek.ekran === "dolap" || ek.ekran === "plan") git(ek.ekran, null);
   });
+  // Android'de kamera izni verilmeyince "Fotoğraf çek" sessizce kapanır; MainActivity haber verir. Canlı ekranın kendi iletisi var.
+  window.addEventListener("kameraIzniYok", () => {
+    if (!ders.etkin) bildir(t("Kamera izni gerekli."));
+  });
   let gizliydi = document.hidden;
   document.addEventListener("visibilitychange", () => {
     // iOS çıkışı bazen ancak dönüşte, sayfa yeniden görünürken haber verir: yine de çıkılmıştır.
