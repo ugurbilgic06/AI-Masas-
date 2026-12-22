@@ -3,6 +3,7 @@
 #   eski  1.0.0 (1) yapısının içeriği: abonelik ekranında "Abone ol" (satin-alma.js)
 #   yeni  bu daldaki içerik, aynı deneme
 #   ders  bu daldaki içerik: akort aleti, örnek çalma, dinleme, gerçek sunucuyla kısa canlı ders (ders.js)
+#   klavye  yalnız istenince (BOLUM=klavye): klavye açıkken alttan açılan pencere ve arama kutusu (klavye.js)
 # Kullanım: kabuk.sh çıktı-klasörü iOS-sürümü (ör. 18.6 ya da 26) [eski commit]
 # Ortam: AYGIT (düzenli ifade; yoksa en yeni iPhone Pro), KAT (yavaş makinede süre katsayısı), BOLUM (açılacak içerikler),
 #        HAZIR (önceden derlenmiş App.tar.gz: mağaza paketinin SDK'sıyla derlenen uygulama eski iOS'ta böyle denenir).
@@ -109,10 +110,12 @@ P
 ac eski satin-alma.js 100
 ac yeni satin-alma.js 100
 ac ders ders.js 560
+ac klavye klavye.js 120
 # WebKit'in seçtiği ses oturumu (kategori ve kip): mikrofon kapalıyken ve açıkken.
 xcrun simctl spawn "$U" log show --last 9m --info --debug --style compact --predicate 'subsystem == "com.apple.WebKit" AND eventMessage CONTAINS[c] "category"' 2>/dev/null > "$CIKTI/oturum.txt"
 grep -aio 'AudioSession[A-Za-z]*::[^ ]*.*' "$CIKTI/oturum.txt" | sed 's/([0-9A-Fa-fx, ]*)//' | cut -c1-200 | uniq | tail -40
 xcrun simctl delete "$U"
 cd "$KOK" && if [[ $BOLUM == *eski* ]]; then git worktree remove --force "$T/eski"; fi
+[[ $BOLUM == *yeni* ]] || { ! grep -q '^KALDI' "$CIKTI/sonuc.txt"; exit; }
 sed -n '/^-- yeni/,$p' "$CIKTI/sonuc.txt" > "$T/yeni.txt"
 grep -q 'yanıt geldi' "$T/yeni.txt" && ! grep -q '^KALDI' "$T/yeni.txt"
