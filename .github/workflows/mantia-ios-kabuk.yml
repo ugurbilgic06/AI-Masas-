@@ -15,6 +15,9 @@ on:
       aygitlar:
         description: Denenecek aygıtlar (JSON dizisi; boşsa hepsi)
         default: ''
+      derleyici:
+        description: Paketi derleyen makine (xcode-27 bulunamazsa macos-26; iOS 27 aygıtları yine xcode-27 ister)
+        default: xcode-27
 permissions:
   contents: write
 concurrency:
@@ -23,7 +26,7 @@ concurrency:
 jobs:
   # Mağazaya giden paket Xcode 27 ile derlenir: burada da bir kez o SDK'yla derlenir, bütün aygıtlarda aynı paket açılır.
   derle:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.derleyici || 'xcode-27' }}
     timeout-minutes: 45
     continue-on-error: true # kararı derleme-sonuc verir
     outputs: { sonuc: '${{ steps.son.outputs.sonuc }}' }
