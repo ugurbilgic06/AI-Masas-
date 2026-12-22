@@ -146,7 +146,7 @@ TR:
 
 EN:
 
-> In this build: extra-minute packs, updated subscription texts, the store's age check and better recipe matches in Fridge. After a call, a lost connection or leaving the app, cooking picks up where you left off. Sales are still closed, so the purchase screen is hidden. What we most want to hear about is the live chef: prop your phone on the counter, pick a recipe, tap "Cook with the chef" and cook something for real. Does it see the pan correctly, is the voice clear, does it stay quiet while you wait?
+> In this build: extra-minute packs, updated subscription texts, the store's age check and better recipe matches in Fridge. After a call or a lost connection, cooking picks up where you left off. Sales are still closed, so the purchase screen is hidden. What we most want to hear about is the live chef: prop your phone on the counter, pick a recipe, tap "Cook with the chef" and cook something for real. Does it see the pan correctly, is the voice clear, does it stay quiet while you wait?
 
 ## Gönderimden önce (sırayla, her biri ayrı onayla)
 
