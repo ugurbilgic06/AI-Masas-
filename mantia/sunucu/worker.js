@@ -3,7 +3,7 @@
 // Telefon (mağaza uygulaması) -> bu Worker -> OpenRouter Realtime (Gemini Live). OpenRouter anahtarı yalnız burada durur.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.5.2";
+const SURUM = "0.6.0";
 const ALAN = "https://mantia.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-xc7599/mantia";
 const OR = "https://openrouter.ai/api";
@@ -255,6 +255,9 @@ const kartYazisi = (k) => `${kartAdi(k.kart)}${k.ters ? " (reversed)" : ""}${k.p
 
 const ARAC = { yaz: "show_on_screen", yakin: "ask_for_closeup", zaman: "set_timer", sembol: "save_symbol", kart: "save_card", cizgi: "save_line", bitti: "finish_reading", derin: "look_deeper", dur: "pause_reading" };
 
+/** Kahve ve çay: yorum net fotoğraftan yazılır, rehber fincanı tutturur (bkz. "okuma notları"). */
+const fincanNotlu = (ne) => `- When it's ready, ask them to turn the cup upright and hold it so that the camera looks right into it and the inside fills the picture, in even light. The small moving picture isn't sharp enough to read ${ne}: name figures only once a sharp photo has arrived. As soon as they show you the inside, call ask_for_closeup; the app takes the photo after a short countdown.
+- The side by the handle is the person and their home, the opposite side other people and the world outside; near the rim is now, the bottom the heart of the matter.`;
 // Okuma türleri: uygulamadaki okuma/turler.ts ile aynı kimlikler.
 const OKUMALAR = {
   kahve: {
@@ -262,30 +265,35 @@ const OKUMALAR = {
     ilk: "Then ask whether their cup is already turned over and resting, or whether you should start from the beginning together.",
     yakin: "This is a sharp close-up photo of the cup. Look carefully and continue the reading: describe only shapes you can really see, where they sit, and what they suggest. Save clear symbols with save_symbol.",
     yontem: (o) => `Coffee cup reading:
-- First find out where they are. If the cup isn't turned over yet: ask them to hold a wish or question, swirl the cup gently three times towards themselves, turn it upside down onto the saucer and let it cool. Then call set_timer (5 to 7 minutes, wait: true) and tell them you'll come back when it's ready.
-- When it's ready, ask them to lift the cup and show you the inside slowly, turning it so you see every side. If it's hard to see, ask for better light or call ask_for_closeup.
+- ${o.fincan ? "They say their cup has been turned over and has cooled. Only if that turns out not to be so:" : "First find out where they are. If the cup isn't turned over yet:"} ask them to hold a wish or question, swirl the cup gently three times towards themselves, turn it upside down onto the saucer and let it cool. Then call set_timer (5 to 7 minutes, wait: true) and tell them you'll come back when it's ready.
+${o.notlu ? fincanNotlu("a coffee cup") + `
+- When the reading is told, offer to look at the saucer too: the grounds there speak to wishes and what is settling. At the very end you may offer the traditional finishing touch: they press a thumb into the bottom of the cup, and you look at the print as the heart of their wish. Call ask_for_closeup for either.` : `- When it's ready, ask them to lift the cup and show you the inside slowly, turning it so you see every side. If it's hard to see, ask for better light or call ask_for_closeup.
 - How to read: the side by the handle is the person, their home and inner life; the opposite side is the outside world and other people. Near the rim is now and the near future; lower down is further ahead; the bottom is the deep heart of the matter. Thick dark areas are weight or worries that are lifting; light, clean areas are ease and openings. Lines and paths are journeys or choices.
 - Traditional symbols: bird (news), fish (luck, abundance), heart (love), ring (commitment), road or line (a journey), tree (growth), mountain (a challenge worth climbing), snake (be careful, a rival), key (an opening), eye (intuition, attention), horse (progress), house (family, home), letters or numbers (initials or dates to notice). Use the tradition but stay concrete about what you see.
 - For each clear shape: name it, say where it is and what it suggests, and call save_symbol with a short name (one to three words) and its meaning in a few words. Save at most 8.
 - Then ask to see the saucer: grounds on the saucer speak to wishes and what is settling.
-- At the very end you may offer the traditional finishing touch: they press a thumb into the bottom of the cup, and you read the print as the heart of their wish.${o.semboller ? `\n- Symbols already saved in this reading: ${o.semboller}.` : ""}`,
+- At the very end you may offer the traditional finishing touch: they press a thumb into the bottom of the cup, and you read the print as the heart of their wish.`}${o.semboller ? `\n- Symbols already saved in this reading: ${o.semboller}.` : ""}`,
   },
   cay: {
     giris: "The person is doing a tea leaf reading (tasseography from British, Irish and Russian tea tables) and shows you their cup through the phone camera.",
     ilk: "Then ask whether their tea is finished and the cup drained, or whether you should start together.",
     yakin: "This is a sharp close-up photo of the tea leaves. Look carefully and continue the reading: describe only shapes you can really see, where they sit, and what they suggest. Save clear symbols with save_symbol.",
     yontem: (o) => `Tea leaf reading:
-- If they're not ready: loose-leaf tea in a plain, light-colored cup with no strainer; drink until about a spoonful is left; swirl three times with the left hand; turn the cup over onto the saucer to drain for a minute; turn it upright. Guide them briefly; set_timer can help.
-- Ask them to show the cup with the handle towards the camera first, then rotate it slowly clockwise so you see the whole inside.
+- ${o.fincan ? "They say their tea is finished and the cup is drained. Only if that turns out not to be so:" : "First find out where they are. If they're not ready:"} loose-leaf tea in a plain, light-colored cup with no strainer; drink until about a spoonful is left; swirl three times with the left hand; turn the cup over onto the saucer to drain for a minute; turn it upright. Guide them briefly; set_timer can help.
+${o.notlu ? fincanNotlu("a tea cup") + `
+- When the reading is told, offer to look at the other side of the cup too and call ask_for_closeup for it.` : `- Ask them to show the cup with the handle towards the camera first, then rotate it slowly clockwise so you see the whole inside.
 - How to read: the handle is the person. Read clockwise from the handle: the rim is the present and the coming days, the sides are the weeks ahead, the bottom is further off. Leaves near the handle are close to home. Large clear shapes matter most; small dots can mean money or small news; straight lines are clear plans; wavy lines are winding paths.
-- For each clear shape: name it, where it sits and what it suggests, and call save_symbol (a short name and a few-word meaning). Save at most 8.${o.semboller ? `\n- Symbols already saved in this reading: ${o.semboller}.` : ""}`,
+- For each clear shape: name it, where it sits and what it suggests, and call save_symbol (a short name and a few-word meaning). Save at most 8.`}${o.semboller ? `\n- Symbols already saved in this reading: ${o.semboller}.` : ""}`,
   },
   tarot: {
     giris: "The person is doing a tarot reading.",
     ilk: "Then ask what question they're holding before you begin.",
     yakin: "This is a sharp close-up photo of a tarot card. Identify it carefully from its title, number and imagery. If it's clear, save it with save_card and read it. If you still can't tell, say so and ask them to tell you the card's name.",
     yontem: (o) =>
-      o.cekilen.length
+      o.cekilen.length && o.notlu
+        ? `Tarot reading (cards drawn by the app):
+- The app has drawn ${o.cekilen.length === 1 ? "this card and laid it" : "these cards and laid them"} face down on the screen: ${o.cekilen.map(kartYazisi).join("; ")}. ${o.cekilen.length === 1 ? "It turns over" : "Each one turns over"} when you tell it. Never invent or swap cards, don't call save_card, and don't name or hint at a card before its part has come to you.`
+        : o.cekilen.length
         ? `Tarot reading (cards drawn by the app):
 - The app has already drawn these cards: ${o.cekilen.map(kartYazisi).join("; ")}. Read only these; never invent or swap cards, and don't call save_card for them.
 - Reveal and read them one at a time, in order: name the card and its position, describe its traditional imagery in a sentence, say what it suggests in that position and for their question, and show it in one scene from an ordinary day. Leave a short pause before the next card; let the cards talk to each other.
@@ -293,9 +301,8 @@ const OKUMALAR = {
         : `Tarot reading (the person's own deck):
 - Spread: ${o.acilim === "tek" ? "one card for guidance" : "three cards for past, present and future"}. Ask them to shuffle while holding their question, lay the card${o.acilim === "tek" ? "" : "s"} face down, then turn ${o.acilim === "tek" ? "it" : "them"} over one at a time in front of the camera.
 - Identify each card from its title, number and imagery; decks differ in art. If you're not sure, ask them to hold it closer or call ask_for_closeup; never guess. If the card faces them upside down, it is reversed.
-- For each card, call save_card with its id, reversed, and position (past, present, future or guidance), then read it: position, imagery, what it suggests for their question, shown in one scene from an ordinary day.
-- Card ids: ${BUYUK_ARKANA.join(", ")}; minor arcana like ace-of-cups, two-of-wands, page-of-swords, knight-of-pentacles, queen-of-cups, king-of-wands.
-- After the last card, connect them into one short story with one thing to reflect on.${o.kartlar.length ? `\n- Cards already saved in this reading: ${o.kartlar.map(kartYazisi).join("; ")}.` : ""}`,
+- For each card, call save_card with its id, reversed, and position (past, present, future or guidance), then ${o.notlu ? `say its name and in a few words what goes on in its picture, and stop there: what the card says comes to you within seconds as the next part.${o.acilim === "tek" ? "" : " After that, ask for the next card."}` : "read it: position, imagery, what it suggests for their question, shown in one scene from an ordinary day."}
+- Card ids: ${BUYUK_ARKANA.join(", ")}; minor arcana like ace-of-cups, two-of-wands, page-of-swords, knight-of-pentacles, queen-of-cups, king-of-wands.${o.notlu ? "" : "\n- After the last card, connect them into one short story with one thing to reflect on."}${o.kartlar.length ? `\n- Cards already saved in this reading: ${o.kartlar.map(kartYazisi).join("; ")}.` : ""}`,
   },
   iching: {
     giris: "The person is consulting the I Ching, the Book of Changes, by throwing three coins.",
@@ -305,12 +312,12 @@ const OKUMALAR = {
       o.heksagram
         ? `I Ching reading:
 - The hexagram is complete: ${o.heksagram}. Never name a different hexagram and don't call save_line.
-- Read it: its name and the image of its two trigrams, the heart of its judgment in plain words, how it speaks to their question, then any changing lines and the second hexagram as the direction things are moving.`
+${o.notlu ? "- Its reading comes to you in parts; don't interpret it before that." : "- Read it: its name and the image of its two trigrams, the heart of its judgment in plain words, how it speaks to their question, then any changing lines and the second hexagram as the direction things are moving."}`
         : `I Ching reading:
 - Ask them to hold their question and throw all three coins on a flat surface six times, showing each throw to the camera. Heads count 3 and tails 2; if their coins have no clear heads and tails, agree first which side is which.
 - Add the three: 6 is old yin (changing), 7 young yang, 8 young yin, 9 old yang (changing). Count carefully what you actually see; if unsure, ask them to hold still or call ask_for_closeup. Say the total and call save_line with it. Lines build from the bottom up.
 - ${o.cizgiler ? `${o.cizgiler.length} line${o.cizgiler.length === 1 ? " is" : "s are"} already saved (bottom up: ${o.cizgiler.split("").join(", ")}). Continue with throw ${o.cizgiler.length + 1}.` : "No lines are saved yet."}
-- After the sixth line the app sends you the hexagram's number, name and changing lines. Only then read it; don't name the hexagram yourself before that.`,
+- After the sixth line the app sends you the hexagram's number, name and changing lines${o.notlu ? ", and its reading comes to you in parts" : ". Only then read it"}; don't name the hexagram yourself before that.`,
   },
   harita: {
     giris: "The person wants a voice conversation about their birth chart and today's sky. The camera is usually off.",
@@ -362,9 +369,9 @@ const araYazisi = (dk) =>
 // Yorumu not modelinin yazdığı okumalarda (o.notlu) rehberin işi: gelen bölümleri kendi sesiyle anlatmak, aralarda sohbet etmek.
 const notluBolum = (o) => `
 How this reading works:
-- While you talk, Mantia studies ${o.okuma === "el" ? "the sharp photo of their palm" : o.okuma === "sayi" ? "their numbers" : "their chart"} and writes the reading. The app hands it to you one part at a time with the words to say. Tell each part in your own voice and at its full length, as if it had just come to you: same observations, same scenes, same jokes, nothing added before or after. It's your reading; never mention notes, parts, the app or another model.
+- While you talk, Mantia studies ${NOTLU[o.okuma].inceleme} and writes the reading. The app hands it to you one part at a time with the words to say. Tell each part in your own voice and at its full length, as if it had just come to you: same observations, same scenes, same jokes, nothing added before or after. It's your reading; never mention notes, parts, the app or another model.
 - When the person says something in between, answer exactly that in one to three sentences, tie it to something you've already told them, and stop; the next part comes by itself. Don't begin an interpretation of your own while parts are still coming.
-- When they want to know something you haven't told them (${o.okuma === "el" ? "love, work, money, a decision, another line" : "love, work, money, family, a month ahead, a decision"}), say in one short sentence that you'll look at that and call look_deeper with the topic. The answer reaches you within seconds as the next part.
+- When they want to know something you haven't told them (${NOTLU[o.okuma].konular}), say in one short sentence that you'll look at that and call look_deeper with the topic. The answer reaches you within seconds as the next part.
 - If they ask you to wait or stop, or would rather talk, call pause_reading; call it again with resume: true when they want you to go on.
 `;
 
@@ -953,15 +960,16 @@ const karistir = (liste, n) => {
 };
 /** Dile özgü anlatım notu (modelin o dilde düştüğü çeviri kokusuna karşı). */
 const DIL_NOTU = {
-  Turkish: `\n- In Turkish: tell their habits in the -iyor present ("siliyorsun", "hatırlıyorsun"), not in the aorist ("silersin"). Only expressions a Turkish speaker really says over tea; never carry an English idiom over word by word. Don't lean on "o" before nouns ("o sessiz gülüş") or on "bir yandan … bir yandan".`,
+  Turkish: `\n- In Turkish: tell their habits in the -iyor present ("siliyorsun", "hatırlıyorsun"), not in the aorist ("silersin"). Only expressions a Turkish speaker really says over tea; never carry an English idiom over word by word. Don't lean on "o" before nouns ("o sessiz gülüş") or on "bir yandan … bir yandan", and leave out "aslında", "yani", "işin aslı" and "tam da bu yüzden".`,
 };
 /** Bütün yorumların sesi (rehberin anlattığı okumalar ve yazılı metinler). ornek: iki özelliği birleştiren iddia örneği;
- *  ton: başka kişiler için yazılmış iki örnek (hepsi İngilizce; metin kişinin dilinde yazılır). */
-const USLUP = (dil, ornek, ton, ek = "") => `How it sounds:
+ *  ton: başka kişiler için yazılmış örnekler; dizi (İngilizce) ya da dile göre { en, Turkish }. Metin kişinin dilinde yazılır.
+ *  sahne: girdide gündelik durum önerisi var (kart, fincan ve altıgramda yok: sahne resimden çıkar). */
+const USLUP = (dil, ornek, ton, ek = "", sahne = true) => `How it sounds:
 - Like an old friend who sees through people, likes them a lot and has a sense of humour. Every part holds something to be pleased about and something that makes them laugh because it's true. Never scold, pity, warn or diagnose.
-- Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ..."). "sahne" in the input lists one or two everyday situations to start from: use them only where they fit without pushing, and invent the rest. Never the same kind of scene twice.
+- Show what they do, not what they are. Every part has one small, exact scene from ordinary life today that this very combination would produce, with a detail nobody would expect, told as something they actually do ("you ..."), never as a comparison ("it's like when ...").${sahne ? ' "sahne" in the input lists one or two everyday situations to start from: use them only where they fit without pushing, and invent the rest.' : ""} Never the same kind of scene twice.
 - The tone, from texts for other people (never reuse or translate them):
-${ton.map((x) => `  «${x}»`).join("\n")}
+${(ton[dil] || ton.en || ton).map((x) => `  «${x}»`).join("\n")}
 - Join two features in every claim (${ornek}). Never write a sentence the person next door could also nod at.
 - They don't know the craft. When a word of it comes up that isn't everyday knowledge, put what it stands for right beside it in a few plain words, once ("the top of your chart, where work and your name live"); after that its name is enough. No lessons.
 - Beware of the reading everybody gets: guarded but warm, high standards, few but real friends, keeps a distance, quietly shuts the door on people, strong outside and soft inside, works hard without being seen, decides who gets in, calm on the surface while planning and checking everything underneath. If your draft says that, throw it away and start from what is odd about this one.
@@ -1934,9 +1942,10 @@ export class Merkez extends DurableObject {
 
 // ---------- okuma notları: rehberin anlattığı yorumu yazan model ----------
 // Canlı ses modeli tek başına kısa, genel ve çekingen konuşuyordu (Uğur, 21 Ara: "yorum çok zayıf ve sıkıcı"). Bu yüzden
-// yorumu ayrı bir model yazar: haritayı, sayıları ya da avuçta görülenleri baştan sona inceler; rehber metni kendi sesiyle
-// parça parça anlatır (Oturum'daki yönetmen). El falı iki adımdır: önce net fotoğrafa bakılır (yalnız ne görüldüğü, İngilizce),
-// sonra yorum bu bulgulardan yazılır; böylece çizgiler okuma boyunca değişmez, sorulan konular için fotoğraf yeniden gitmez.
+// yorumu ayrı bir model yazar: haritayı, sayıları, kartları, altıgramı, avuçta ya da fincanda görülenleri baştan sona inceler;
+// rehber metni kendi sesiyle parça parça anlatır (Oturum'daki yönetmen). El falı, kahve ve çay iki adımdır: önce net fotoğrafa
+// bakılır (yalnız ne görüldüğü, İngilizce), sonra yorum bu bulgulardan yazılır; böylece çizgiler ve şekiller okuma boyunca
+// değişmez, sorulan konular için fotoğraf yeniden gitmez. Kişi kendi destesini açıyorsa her kartın yorumu çevrildikçe yazılır.
 // Çıktı satır satırdır ve akışla okunur: ilk söz biter bitmez anlatım başlar. Kişinin sesi bu modellere gitmez; fotoğraf
 // yalnız oturum boyunca bellekte durur.
 // İlk sözün açılışı: her okuma aynı kalıpla ("bir yanın… öbür yanın…") başlamasın.
@@ -1950,18 +1959,22 @@ const ACILISLAR = [
   "with a tiny decision they make differently from everyone else",
 ];
 const NOT_ACILIS = ` "acilis" in the input says how FIRST opens.`;
-const NOT_GIRDI = `"soru": "<what they want to know; may be empty>", "soylenen": "<what the guide already said; may be empty>", "kisa": true or false, "acilis": "...", "sahne": ["..."]`;
-const NOT_SATIRLAR = (parca, ek) => `FIRST: 40 to 55 words, the first thing the guide says: ${parca}
-${ek}
-(four BEAT lines that build one story from FIRST; only two when "kisa" is true)
-ASK: a playful question the guide asks after the second beat: it picks up something just told and asks for the story behind it ("So who got the last coffee?"), never a yes or no question, at most 16 words
+const NOT_GIRDI_KISA = `"soru": "<what they want to know; may be empty>", "soylenen": "<what the guide already said; may be empty>", "kisa": true or false`;
+const NOT_GIRDI = `${NOT_GIRDI_KISA}, "acilis": "...", "sahne": ["..."]`;
+const NOT_KAPANIS = `ASK: a playful question the guide asks after the second beat: it picks up something just told and asks for the story behind it ("So who got the last coffee?"), never a yes or no question, at most 16 words
 ASK: another one for after the last beat, about something told there
 EXTRA: one more sharp observation for later, one sentence
 EXTRA: another
 EXTRA: another
-SUM: two plain sentences for their journal, to them, that sum up what this reading said
+SUM: two plain sentences for their journal, to them, that sum up what this reading said; no advice, no promise
 LAST: one dry sentence of at most 14 words, said to them ("you ..."), true of this person only, that they would send to a friend; no advice, no promise, no motto`;
-const NOT_SORU = `If "soru" isn't empty, FIRST already answers it and every beat stays with it. If they ask about something that hurts, begin with what is good about the way they do it: a habit that costs them something also gives them something, and both belong in the same beat. If "soylenen" isn't empty, don't repeat any of it, its scenes included; go on from there.`;
+const NOT_SATIRLAR = (parca, ek, say = 'four BEAT lines that build one story from FIRST; only two when "kisa" is true') => `FIRST: 40 to 55 words, the first thing the guide says: ${parca}
+${ek}
+(${say})
+${NOT_KAPANIS}`;
+/** Sorulan konu ve daha önce söylenenler. ilk: çıktının ilk satırı FIRST. */
+const NOT_SORU_YAZ = (ilk = true) => `If "soru" isn't empty, ${ilk ? "FIRST already answers it and " : ""}every beat stays with it. If they ask about something that hurts, begin with what is good about the way they do it: a habit that costs them something also gives them something, and both belong in the same beat. If "soylenen" isn't empty, don't repeat any of it, its scenes included; go on from there.`;
+const NOT_SORU = NOT_SORU_YAZ();
 
 /** El falının ilk adımı: fotoğrafta ne var. Yorum yok; metin İngilizce, yalnız FIX kişinin dilinde. */
 const NOT_EL_BAK = (dil) => `You look at hands for Mantia, an app with palm readings. The person has just taken a photo of their open palm. Report exactly what is in the photo. Someone else writes the reading from your notes and never sees the photo, so a line reported wrongly means a wrong reading.
@@ -2002,10 +2015,13 @@ What palmistry makes of it (use what fits this hand, in your own words; the scen
 - Earth hand: square palm, short fingers, practical. Air: square palm, long fingers, talks and thinks. Fire: long palm, short fingers, quick and restless. Water: long palm, long fingers, feels the room.
 - The hand they write with is what they are making of themselves, the other one what they started with. If "onceki_el" describes a different hand, this is their second one: FIRST and the beats are about what differs between the two. If it's the same hand again, don't compare; read what hasn't been told.
 
-${USLUP(dil, '"this heart line with that thumb"', [
+${USLUP(dil, '"this heart line with that thumb"', { en: [
   "Your thumb stands off as if it's hailing a taxi, and right under it the life line hugs the corner. So you're the one who books a trip for six people in a single evening, and then asks for the window seat, if nobody minds. Everybody minds. Nobody says so, because you also brought the sandwiches.",
   "Look at the line under your fingers, the one that climbs and then thinks better of it. Palm readers have always called that a slow yes. You've had the same three people in your phone under 'favourites' for eleven years, and the fourth has been on trial since spring.",
-], NOT_ACILIS)}
+], Turkish: [
+  "Başparmağın taksi çevirir gibi açık duruyor, hemen altında hayat çizgisi köşeye yapışmış gidiyor. Altı kişilik tatili bir akşamda ayarlayan sensin, biletler alınınca cam kenarını isteyen de sen. Herkes fark ediyor. Kimse bir şey demiyor, çünkü sandviçleri de sen getiriyorsun.",
+  "Parmaklarının altındaki çizgiye bak, önce tırmanıyor, sonra vazgeçmiş gibi dönüyor. El falına bakanlar buna ağırdan alınmış evet der. Telefonunda on bir yıldır aynı üç kişi sık kullanılanlarda duruyor, dördüncüsü bahardan beri deneme süresinde.",
+] }, NOT_ACILIS)}
 - Start each beat from the hand, so that they look for it on their own palm ("look at the line under your fingers..."), say in a few words what palm readers have always made of it, and land on the scene. Decide what makes this hand unlike others and let every beat add to that. Leave out whatever the notes call unclear. Don't say whether it's the left or the right hand.
 - Call each line by its usual palmistry name in ${dil}, the same name every time${dil === "Turkish" ? " (kalp çizgisi, akıl çizgisi, hayat çizgisi, kader çizgisi)" : ""}.
 
@@ -2028,10 +2044,13 @@ Before you write (keep it to yourself): find what carries this chart: a cluster,
 
 ${NOT_SORU}
 
-${USLUP(dil, '"that Moon with this Saturn"', [
+${USLUP(dil, '"that Moon with this Saturn"', { en: [
   "You say 'I don't mind, you pick', and ten minutes later the whole table is sitting in the place you had in mind from the start. That's Libra rising with Mars in Capricorn behind it, the politest steamroller anyone has ever met. People work it out on the way home, and they've had a lovely evening.",
   "March is when you stop answering the quick question. With Saturn leaning on your Sun, the colleague who only needs five minutes gets a short, friendly no at four in the afternoon, and you walk home oddly light, one stop further than you had to.",
-], NOT_ACILIS)}
+], Turkish: [
+  "'Bana fark etmez, sen seç' diyorsun, on dakika sonra bütün masa senin aklındaki yerde oturuyor. Terazi yükselenin ile arkasında bekleyen Oğlak Mars'ı, dünyanın en kibar buldozeri. İnsanlar bunu eve dönerken fark ediyor, akşam da çok güzel geçmiş oluyor.",
+  "Mart'ta çabuk sorulan sorulara cevap vermeyi bırakıyorsun. Satürn Güneş'ine yaslanınca 'beş dakikanı alacağım' diyen iş arkadaşın güler yüzlü, kısacık bir hayır duyuyor. Sen de eve bir durak fazla yürüyorsun, sırf hoşuna gittiği için.",
+] }, NOT_ACILIS)}
 - Say where a thing comes from in a few plain words when it adds colour ("with the Moon in Aquarius and Pluto pulling at it"), once per beat at most. Never read out degrees, orbs or a list of placements, and never name an aspect (opposition, square, trine, conjunction): say what the two do to each other ("Jupiter and Saturn pull at the two ends of the same table").
 - ${AY_ISIGI} Name the month.
 
@@ -2050,36 +2069,225 @@ Use only the numbers in the notes; never recalculate or invent one. Life Path is
 
 ${NOT_SORU} Without a question: the road they are on, what they want when nobody asks, how people meet them first, what this personal year is good for.
 
-${USLUP(dil, '"a 7 road with a 3 heart"', [
+${USLUP(dil, '"a 7 road with a 3 heart"', { en: [
   "Your life path, the road you're on, is a 4, and the number of your heart is a 5: you make the spreadsheet for the holiday, colours and all, and then you're the one who gets off the train a station early because the view was better there. Your friends have stopped asking for the plan. They ask where you are.",
   "The first thing people meet in you is a 1, so they hand you the microphone. Then they go home and get a message at midnight, because the 2 you were born on noticed who hadn't said a word all evening.",
-], NOT_ACILIS)}
+], Turkish: [
+  "Yaşam yolun, yürüdüğün yolun sayısı, 4; kimse sormadığında ne istediğini söyleyen sayın ise 5. Tatilin tablosunu renk renk hazırlayan sensin, sonra manzarası daha güzel diye trenden bir istasyon önce inen de sen. Arkadaşların artık programı sormuyor, neredesin diye soruyor.",
+  "İnsanların sende ilk gördüğü sayı 1, o yüzden mikrofonu eline tutuşturuyorlar. Gece yarısı da senden mesaj alıyorlar, çünkü ayın 2'sinde doğmuşsun: bütün akşam ağzını açmayan kişiyi bir tek sen fark ettin.",
+] }, NOT_ACILIS)}
 - A bare number means nothing to them ("you walk with a 1"). The first time one comes up, say which number it is and what it stands for ("your life path, the road you're on, is a 1"; "you were born on a 5"); after that "that 1" will do. At most two numbers per beat, and never do arithmetic out loud. ${AY_ISIGI}
 
 ${SINIR}`;
 
-/** Not modeliyle yorumu hazırlanan okumalar. zaman: "bas" okuma açılırken, "foto" net fotoğraf gelince. */
-const NOTLU = { harita: { zaman: "bas", istem: NOT_HARITA }, sayi: { zaman: "bas", istem: NOT_SAYI }, el: { zaman: "foto", istem: NOT_EL } };
+/** Kart, fincan şekli ve altıgram bölümlerinin kuruluşu: önce resim, tek cümle gelenek, en az yarısı bu kişinin sahnesi, açıklama yok. */
+const NOT_KURULUS = (ne, resim, gelenek, ornek, gunluk) => `How a ${ne} is told, in this order:
+- ${resim}
+- At most one short sentence on ${gelenek}, told like gossip and not like a dictionary ("${ornek}").
+- Then, for at least half of the words, this person: one scene with a place, a thing and a moment in it, the one this ${ne} gives away here and with this question. Something from the picture turns up in it in everyday clothes (${gunluk}). Tell it as plain facts in short sentences, and let the last one turn it.
+- And stop. Never explain a scene or say what it means, shows, proves or comes from ("that's why", "in fact", "what it's really about", "you keep putting off the one step"): they'll get it by themselves, and they'll laugh.`;
+const NOT_KARAR = `A question about a decision is answered with how they go about it: what they've already done (a name thought up, a price asked, a friend sounded out "just in general"), what they tell themselves, what they keep checking. Never with what to do.`;
 
-/** Yorum isteğinin iletileri. n: { notlar (harita, sayi), el (avuçta görülenler), onceki_el, soru, soylenen, kisa } */
+/** Tarot. Uygulamanın çektiği açılım bir kerede yazılır (kartlar kapalı durur, anlatıldıkça açılır). Kişi kendi destesini
+ *  açıyorsa her kart çevrildikçe yazılır (n.yeni); n.kapali: masada hâlâ kapalı duran kart. n.kisa: sorulan konu. */
+const NOT_TAROT_PARCA = 'BEAT: title in 1 to 4 words | the card it rests on, copied from "kartlar" (for example "Two of Cups"), or ALL | 60 to 85 words to say';
+const NOT_TAROT_SATIR = (n) =>
+  n.yeni
+    ? `${NOT_TAROT_PARCA}
+(one BEAT line for each card in "yeni", the cards they have just turned over${n.kapali ? "; nothing else: other cards are still face down, and you don't mention them" : n.tekli ? "; then a second one about the same card that takes it to their question" : ", and after them one for ALL"})${n.kapali ? "" : "\n" + NOT_KAPANIS}`
+    : NOT_SATIRLAR(
+        n.kisa
+          ? "the answer these cards give to what they ask now, so exact that they lean in"
+          : n.tekli
+            ? "the card still lies face down for them, so say in one breath what goes on in the picture without naming the card, and then what that gives away about them, so exact that they want to turn it over"
+            : 'the cards still lie face down for them, so say in one breath what goes on in the pictures without naming a card ("one carries too many sticks, the next holds a lion\'s mouth shut, and at the end everybody is dancing"), and then what exactly that order gives away about them, so exact that they want to turn them over',
+        NOT_TAROT_PARCA,
+        n.kisa
+          ? "two BEAT lines, about the cards that have most to say on it"
+          : n.tekli
+            ? "two BEAT lines about this card: the first turns it over and names it, the second takes it to their question"
+            : "one BEAT line for each card, in the order they lie, and after them one for ALL",
+      );
+const NOT_TAROT = (dil, n = {}) => `You prepare tarot readings for Mantia, an app where a live voice guide reads cards with people. The guide says your words out loud, so write for the ear, in ${dil}.
+
+Input: {"kartlar": "<the cards in the order they lie, each with its position; (reversed) means upside down>", ${n.yeni ? '"yeni": "<the cards they have just turned over>", ' : ""}"notlar": "<their birth chart, for you; may be empty>", ${NOT_GIRDI_KISA}}
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+${NOT_TAROT_SATIR(n)}
+
+${NOT_KURULUS(
+  "card",
+  "Two short sentences of picture: what goes on on the card, the way the classic Rider-Waite-Smith deck has it, with one or two things that really are in it (the small dog at the Fool's heels, the snail in the garden of the Nine of Pentacles). They may not have that picture in front of them, so let them see it. Never add a detail the card doesn't have.",
+  "what card readers have always made of it",
+  "readers call it moving on without slamming anything",
+  "the lamp is the torch on a phone, the second cup a coffee going cold",
+)}
+- ALL is no summary: it's one ordinary day of theirs, with the question in their pocket, in which the pictures of all the cards turn up one after the other in everyday clothes (something falls off a shelf at breakfast, somebody pours a second glass, a lamp is still on at midnight). No meanings, and nothing the other beats have told.
+
+- Past is what they bring along, a habit older than the question. Present is what they are doing right now, whether they've noticed or not. Future is where it leans if they go on the way they are: a habit getting louder or a choice that is theirs, never an event. Guidance is the one thing worth looking at.
+- Reversed is the same scene from the back: held in, late, turned inwards or overdone, and usually funnier. Never worse.
+- The cards talk to each other: from the second card on, a thing or a person from the picture before it looks in.
+- Death, the Devil, the Tower or the Ten of Swords are told lightly and exactly: what has long been over, what one keeps doing although it's silly, what was built too high. Never doom.
+- "notlar" may hold their birth chart: use it once at most, where it says the same as a card or quarrels with it. ${NOT_KARAR}
+
+${NOT_SORU_YAZ(!n.yeni)} Without a question: what they carry around at the moment and how they go about it.
+
+${USLUP(dil, '"this card right after that one"', { en: [
+  "Eight cups stand in a row at night, and somebody in a red cloak is walking away from them. The cups are stacked so neatly that you can tell it took a while to leave. Card readers call it moving on without slamming anything. You've been leaving that book club since spring. You still bring the cake.",
+  "The Knight of Swords is lying upside down, so his horse gallops along the ceiling. He's the one who's faster than the thought. You had the answer in eleven seconds, every word of it true. Then you washed the car, came back and sent 'fine by me'. The person in the card before this one would have paid to see the first version.",
+], Turkish: [
+  "Sekiz kupa gece vakti üst üste dizilmiş, kırmızı pelerinli biri de sırtını dönmüş gidiyor. Kupalar öyle düzgün duruyor ki gitmenin epey sürdüğü belli. Kartçılar buna gürültüsüz veda der. Sen o kitap kulübünden bahardan beri ayrılıyorsun. Keki hâlâ sen götürüyorsun.",
+  "Kılıç Şövalyesi ters düşmüş, atı tavanda koşuyor. Lafı aklından hızlı çıkan odur. Cevabı on bir saniyede buldun, her kelimesi doğruydu. Sonra gidip arabayı yıkadın, döndün, 'bana uyar' yazdın. Bir önceki karttaki ilk hâlini okumak için para verirdi.",
+] }, "", false)}
+- Call each card by its usual name in ${dil}. Don't read out positions like a form ("in the past position"): say it the way one does at a table ("that's the one behind you").
+
+${SINIR} The cards don't know what will happen and you never pretend they do.`;
+
+const FINCAN = {
+  kahve: { ne: "coffee cup", telve: "grounds", okuyan: "coffee cup readers in Istanbul, Athens, Yerevan and Beirut", isim: "coffee cup readings" },
+  cay: { ne: "tea cup", telve: "leaves", okuyan: "tea leaf readers in Edinburgh, Dublin and Saint Petersburg", isim: "tea leaf readings" },
+};
+/** Kahve ve çayın ilk adımı: fincanın fotoğrafında ne var. Yorum yok; metin İngilizce, yalnız FIX kişinin dilinde. */
+const NOT_FINCAN_BAK = (dil, tur) => {
+  const f = FINCAN[tur];
+  return `You look into cups for Mantia, an app with ${f.isim}. The person has just taken a photo of their ${f.ne} or saucer. Report exactly what is in the photo. Someone else writes the reading from your notes and never sees the photo.
+
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+CLEAR: yes; or no if the ${f.telve} can't be made out (too dark, blurred, too far away, no cup or saucer in the picture, still full or still turned upside down)
+FIX: only when CLEAR is no: one short friendly sentence in ${dil} saying what to change, then stop
+VIEW: inside of the cup or saucer | where the handle is in the picture (left, right, top, bottom or not visible)
+SHAPE: what it looks like, 1 to 4 words | where it sits: near the rim, on the side or at the bottom; by the handle, opposite the handle or between | [ymin,xmin,ymax,xmax] | what makes it look like that, in a few words
+(three to six SHAPE lines, the one that catches the eye first at the top)
+GROUNDS: where the ${f.telve} lie thick, where the cup is clean, and any long line or path and where it leads
+ODD: the one thing in this cup nobody would find in another one, in a few words
+
+How to look: people read cups the way they read clouds. Look at the dark ${f.telve} and just as much at the clean patches between them: both make figures. Find the ones a second person would nod at once you point them out: an animal, a bird, somebody walking, a face in profile, a tree, a boat, a letter, a hill with a path. Name the thing, not its meaning. Prefer a thing with something going on ("a dog looking back", "a woman with a big hat") over a plain word, as long as the ${f.telve} really show it. The box holds just that figure, normalized to 0-1000. Never two figures on the same spot, and nothing that the ${f.telve} don't show. Nothing about the table, hands, the pattern or the brand of the cup.`;
+};
+const NOT_FINCAN = (dil, tur) => {
+  const f = FINCAN[tur];
+  return `You prepare ${f.isim} for Mantia, an app where a live voice guide looks into people's cups with them. A sharp photo of the cup has just been examined; what it shows is in the input. Write what the guide will say, in ${dil}. The guide says your words out loud, so write for the ear.
+
+Input: {"fincan": "<what the photo shows, in English, the figures numbered>", "onceki_fincan": "<what their earlier photo showed; may be empty>", "notlar": "<their birth chart, for you; may be empty>", ${NOT_GIRDI_KISA}}
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+${NOT_SATIRLAR(
+  `the oddest thing in this cup and what it gives away, so exact that they bend over the cup again`,
+  "BEAT: the figure in 1 to 4 words | what it says in at most 6 words | the number of the figure it rests on | 50 to 75 words to say",
+)}
+
+${NOT_KURULUS(
+  "figure",
+  `One or two short sentences that show them where it is, so that they look for it in their own cup, with the detail that makes it this one and no other ("just under the rim, across from the handle, there's a dog looking back over its shoulder").`,
+  `what ${f.okuyan} have always made of it`,
+  "readers like a snail: it arrives, and it brings its own house",
+  "the ladder is the one borrowed from the neighbour, the bird a message with two blue ticks",
+)}
+
+- Where it sits: by the handle is home and what they keep to themselves, across from it other people and the world outside. Near the rim is now, further down is what takes longer, the bottom is what it's really about.${
+    tur === "cay" ? " Tea is read clockwise from the handle." : ""
+  }
+- What the tradition makes of the figures (use what fits, in your own words): a bird is word from someone, a fish luck that has to be caught, a dog a friend who stays, a cat charm with claws, a snake somebody sweet to be careful with, a horse a wish on its way, a road a decision, a fork in it two of them, a mountain a stretch that takes breath, a tree family and staying power, a ring a promise, a key an answer that was there all along, an eye attention, a boat or a bridge getting across, a ladder one step at a time, a house home, a letter somebody's name, ${tur === "cay" ? "dots small money or small news, " : ""}clean porcelain ease, thick ${f.telve} a head that's full. For anything else do what readers do: ask what the thing is good at and what it's bad at.
+- News, luck and wishes are never announced as something that will happen: show how this person waits for word, treats luck, or makes a wish. Never the evil eye, curses or spells.
+- The cup tells one story: from the second beat on, a figure meets one that came before. If "onceki_fincan" describes another photo (the saucer, the other side), this is the second look: tell what is new in it and how it answers the first. If it's the same view again, read what hasn't been told.
+- "notlar" may hold their birth chart: use it once at most, where it says the same as the cup or quarrels with it. ${NOT_KARAR}
+
+${NOT_SORU} Without a question: what's on their mind, how they are with the people close to them, what they keep putting off.
+
+${USLUP(dil, '"this dog so close to that road"', { en: [
+  "Right under the handle there's a snail, and it's going uphill. Readers like a snail: it arrives, and it brings its own house. You said you'd look at flats in autumn. You have a folder with nineteen of them, sorted by balcony, and you've told your sister you're just browsing.",
+  "Look at the bottom, that clean patch with one dark crumb in the middle. In Athens they call that an island, and they put their glasses on for it. You took Thursday off and told nobody what for. It was for nothing. It was the best Thursday of the year, and you've kept the receipt from the café.",
+], Turkish: [
+  "Kulpun hemen altında bir salyangoz var, yokuş yukarı gidiyor. Fincana bakanlar salyangozu sever: varır, üstelik evini de getirir. Sonbaharda ev bakacağım demiştin. Telefonunda balkonuna göre sıralanmış on dokuz ilan duruyor, ablana da öylesine bakıyorum dedin.",
+  "Dibe bak, şu temiz yerin ortasında tek bir koyu leke duruyor. Ada derler buna, bakan da gözlüğünü takar. Perşembe gününü izin aldın, niye aldığını kimseye söylemedin. Hiçbir şey için almıştın. Yılın en güzel perşembesiydi, kafenin fişi hâlâ cüzdanında.",
+] }, "", false)}
+- No measurements, no numbers of figures and nothing about photos in what is said.
+
+${SINIR} The cup doesn't know what will happen and you never pretend it does.`;
+};
+
+const NOT_ALTIGRAM = (dil) => `You prepare I Ching readings for Mantia, an app where a live voice guide reads the Book of Changes with people. They have thrown three coins six times; the app has worked out the hexagram. The guide says your words out loud, so write for the ear, in ${dil}.
+
+Input: {"altigram": "<number, name, upper trigram over lower trigram; changing lines counted from the bottom → the hexagram it changes into>", "notlar": "<their birth chart, for you; may be empty>", ${NOT_GIRDI_KISA}}
+Output: plain text, one line per item, each starting with its tag, in exactly this order. No markdown, no other text.
+${NOT_SATIRLAR(
+  "the picture this hexagram paints and what it gives away about the way they ask, so exact that they put the coins down and listen",
+  'BEAT: title in 1 to 4 words | what it rests on: HEXAGRAM, LINE and its number (for example "LINE 2"), or SECOND for the hexagram it changes into | 60 to 85 words to say',
+  'four BEAT lines that build one story, in this order: the landscape of the two trigrams; what the book has always said to people who get this hexagram; a changing line (without any, what stands still here); last of all SECOND, the way it is moving (without a second hexagram, what the book thinks of people who stay with this one). Only two when "kisa" is true: the two that have most to say on what they ask',
+)}
+
+${NOT_KURULUS(
+  "hexagram or a line",
+  "One or two short sentences of picture. The two trigrams are a landscape: heaven, earth, thunder, water, mountain, wind, fire, lake, one above the other. Let them see it (a lake on top of a mountain; thunder inside the earth); a line has its own small picture in the old text.",
+  "what the book has always said to people who get it, in your own plain words, true to the old text and never as a quotation",
+  "the book, very politely, suggests walking around",
+  "the mountain is the pile on the chair, the well the coffee machine at work",
+)}
+
+- Use only the hexagram and the lines in the input. Say its name once in ${dil}, never the numbers of a table.
+- The Book of Changes is dry, polite and three thousand years old, and it has seen this person's kind of question before; that's where the humour comes from.
+- The second hexagram is where it leans if they go on like this: a habit or a choice, never an event. ${NOT_KARAR}
+- "notlar" may hold their birth chart: use it once at most, where it says the same as the hexagram or quarrels with it.
+
+${NOT_SORU} Without a question: what they are in the middle of and how they go about it.
+
+${USLUP(dil, '"that mountain under this water"', { en: [
+  "Water on top of a mountain: nobody gets through there, and the book, very politely, suggests walking around. You've spent two weekends in front of that drawer with a screwdriver. The neighbour opened hers with a butter knife and has said so twice.",
+  "Wind over the lake. The book calls this one inner truth and says it even works on pigs and fishes, the two animals nobody has ever managed to persuade. You got the man at the parcel counter to look a second time. You didn't raise your voice. You asked him how his morning was, and you meant it.",
+], Turkish: [
+  "Dağın üstünde su var: oradan kimse geçemez, kitap da gayet kibar bir dille etrafından dolaş der. Sen o çekmecenin başında elinde tornavidayla iki hafta sonu geçirdin. Komşu kendininkini tereyağı bıçağıyla açtı, bunu iki kere de söyledi.",
+  "Gölün üstünde rüzgâr. Kitap buna içten gelen doğruluk der, domuzla balığa bile işler diye ekler; ikisini de bugüne kadar ikna eden çıkmamış. Kargo şubesindeki adama ikinci kez baktırdın. Sesini yükseltmedin. Sabahın nasıl geçti diye sordun, gerçekten de merak ediyordun.",
+] }, "", false)}
+
+${SINIR} The book doesn't know what will happen and you never pretend it does.`;
+
+/** Yorumunu not modelinin yazdığı okumalar. okunan: rehbere söylenen adı; foto: yorum net fotoğraf gelince yazılır;
+ *  konular: rehberin look_deeper ile bakabileceği konulara örnek; kapanis: okuma bitince önerilecek şey. */
+const NOTLU = {
+  harita: { okunan: "chart", inceleme: "their chart", konular: "love, work, money, family, a month ahead, a decision" },
+  sayi: { okunan: "numbers", inceleme: "their numbers", konular: "love, work, money, family, a month ahead, a decision" },
+  el: { okunan: "palm", inceleme: "the sharp photo of their palm", foto: true, konular: "love, work, money, a decision, another line", kapanis: ", or show you their other hand" },
+  tarot: { okunan: "cards", inceleme: "their cards", konular: "love, work, money, a decision, one of the cards" },
+  iching: { okunan: "hexagram", inceleme: "their hexagram", konular: "their question, a decision, one of the lines" },
+  kahve: { okunan: "cup", inceleme: "the sharp photo of their cup", foto: true, konular: "love, work, money, a decision, another figure in the cup", kapanis: ", or show you the saucer" },
+  cay: { okunan: "cup", inceleme: "the sharp photo of their cup", foto: true, konular: "love, work, money, a decision, another figure in the cup", kapanis: ", or show you the other side of the cup" },
+};
+const fincanMi = (okuma) => okuma === "kahve" || okuma === "cay";
+/** Yorum ne zaman yazılır: "bas" okuma açılırken, "foto" net fotoğraf gelince, "kart" kişi kendi destesinden kart açtıkça,
+ *  "altigram" altıncı çizgiden sonra. */
+const notZamani = (o) => (NOTLU[o.okuma].foto ? "foto" : o.okuma === "tarot" && !o.cekilen.length ? "kart" : o.okuma === "iching" && !o.heksagram ? "altigram" : "bas");
+/** Kart, fincan ve altıgram yorumuna haritanın yalnız doğum satırları gider (bugünün göğü ve yıl, resmin önüne geçmesin). */
+const dogumSatirlari = (baglam) => String(baglam || "").split("\n").filter((x) => /^(Name|Western): /.test(x)).join(" ").slice(0, 700);
+const kartListesi = (k) => k.map((x) => `${x.pozisyon ? x.pozisyon + ": " : ""}${kartAdi(x.kart)}${x.ters ? " (reversed)" : ""}`).join("; ");
+
+/** Yorum isteğinin iletileri. n: { notlar, bulgu ve onceki (fotoğrafta görülenler), kartlar, yeni, kapali, altigram, soru, soylenen, kisa } */
 function notIletileri(okuma, dil, n) {
-  const girdi = {
-    ...(okuma === "el" ? { el: n.el || "", onceki_el: n.onceki_el || "" } : { notlar: n.notlar || "" }),
-    soru: n.soru || "", soylenen: n.soylenen || "", kisa: !!n.kisa, acilis: karistir(ACILISLAR, 1)[0], sahne: karistir(SAHNELER, 2),
-  };
-  return [
-    { role: "system", content: NOTLU[okuma].istem(DILLER[dil] || "English") },
-    { role: "user", content: JSON.stringify(girdi) },
-  ];
+  const D = DILLER[dil] || "English";
+  const ortak = { soru: n.soru || "", soylenen: n.soylenen || "", kisa: !!n.kisa };
+  const sahneli = { ...ortak, acilis: karistir(ACILISLAR, 1)[0], sahne: karistir(SAHNELER, 2) };
+  const dogum = dogumSatirlari(n.notlar);
+  const kart = { yeni: n.yeni?.length || 0, kapali: n.kapali || 0, tekli: (n.kartlar || []).length === 1, kisa: ortak.kisa };
+  const [istem, girdi] =
+    okuma === "tarot"
+      ? [NOT_TAROT(D, kart), { kartlar: kartListesi(n.kartlar || []), ...(kart.yeni ? { yeni: kartListesi(n.yeni) } : {}), notlar: dogum, ...ortak }]
+      : okuma === "iching"
+        ? [NOT_ALTIGRAM(D), { altigram: n.altigram || "", notlar: dogum, ...ortak }]
+        : fincanMi(okuma)
+          ? [NOT_FINCAN(D, okuma), { fincan: n.bulgu || "", onceki_fincan: n.onceki || "", notlar: dogum, ...ortak }]
+          : okuma === "el"
+            ? [NOT_EL(D), { el: n.bulgu || "", onceki_el: n.onceki || "", ...sahneli }]
+            : [okuma === "sayi" ? NOT_SAYI(D) : NOT_HARITA(D), { notlar: n.notlar || "", ...sahneli }];
+  return [{ role: "system", content: istem }, { role: "user", content: JSON.stringify(girdi) }];
 }
-/** Avuç fotoğrafına bakış isteğinin iletileri (foto: base64 JPEG). */
-const bakisIletileri = (dil, foto) => [
-  { role: "system", content: NOT_EL_BAK(DILLER[dil] || "English") },
-  { role: "user", content: [{ type: "image_url", image_url: { url: "data:image/jpeg;base64," + foto } }, { type: "text", text: "Report this palm." }] },
-];
+/** Net fotoğrafa (avuç, fincan) bakış isteğinin iletileri (foto: base64 JPEG). */
+const bakisIletileri = (okuma, dil, foto) => {
+  const D = DILLER[dil] || "English";
+  return [
+    { role: "system", content: fincanMi(okuma) ? NOT_FINCAN_BAK(D, okuma) : NOT_EL_BAK(D) },
+    { role: "user", content: [{ type: "image_url", image_url: { url: "data:image/jpeg;base64," + foto } }, { type: "text", text: `Report this ${NOTLU[okuma].okunan}.` }] },
+  ];
+};
 
-const NOT_ETIKET = /^[\s*_#>•-]*(CLEAR|FIX|ROOTS|HEART|HEAD|LIFE|FATE|FINGERS|THUMB|PALM|MORE|ODD|FIRST|BEAT|ASK|EXTRA|SUM|LAST)\s*\d?[\s*_]*:[\s*_]*(.*)$/;
+const NOT_ETIKET = /^[\s*_#>•-]*(CLEAR|FIX|ROOTS|HEART|HEAD|LIFE|FATE|FINGERS|THUMB|PALM|MORE|VIEW|SHAPE|GROUNDS|ODD|FIRST|BEAT|ASK|EXTRA|SUM|LAST)\s*\d?[\s*_]*:[\s*_]*(.*)$/;
 const EL_BULGU = ["HEART", "HEAD", "LIFE", "FATE", "FINGERS", "THUMB", "PALM", "MORE", "ODD"];
+const FINCAN_BULGU = ["VIEW", "GROUNDS", "ODD"];
 const EL_ADI = { HEART: "heart line", HEAD: "head line", LIFE: "life line", FATE: "fate line" };
 const notMetin = (x, n = 1200) => tekSatir(String(x ?? "").replace(/\*\*|__|`/g, "").replace(/^\s*["“”„«»]+|["“”„«»]+\s*$/g, ""), n);
 /** "index [518,225], middle [..], …" → [[518,225], …] (y, x; 0-1000 arası). */
@@ -2108,11 +2316,26 @@ function elBolgeleri([isaret, orta, yuzuk, serce, ara, bilek]) {
   };
 }
 
-/** Boş not kaydı. parca: anlatılacak bölümler; i: sıradaki; el: avuçta görülenler (İngilizce). */
-const notYeni = (kisa = false) => ({ kisa, net: true, duzelt: "", ilk: "", ilkSoylendi: false, parca: [], i: 0, soru: [], ek: [], ozet: "", son: "", el: {}, tamam: false, bitti: false, sonAlan: null, bolge: {} });
-/** Avuçta görülenler tek satırda: "hand: left; heart line: ends between index and middle finger, …". */
-const elYazi = (N) =>
-  [N.el.YON && `hand: ${N.el.YON}`, ...EL_BULGU.map((k) => N.el[k] && `${EL_ADI[k] || k.toLowerCase()}: ${N.el[k]}`)].filter(Boolean).join("; ");
+/** Boş not kaydı. parca: anlatılacak bölümler; i: sıradaki; bulgu: fotoğrafta görülenler (İngilizce); sekil: fincandaki
+ *  şekiller { ad, yer, kutu }; ilksiz: ilk sözü olmayan not (kendi destesinde yeni açılan kart). */
+const notYeni = (kisa = false, ilksiz = false) => ({ kisa, net: true, duzelt: "", ilk: "", ilkSoylendi: ilksiz, parca: [], i: 0, soru: [], ek: [], ozet: "", son: "", bulgu: {}, sekil: [], tamam: false, bitti: false, sonAlan: null, bolge: {} });
+/** Fotoğrafta görülenler tek satırda: "hand: left; heart line: ends between index and middle finger, …" ya da
+ *  "view: inside of the cup, handle right; 1. a dog looking back (near the rim, …); grounds: …". Bir şey seçilemediyse "". */
+const bulguYazi = (N, okuma) =>
+  fincanMi(okuma)
+    ? N.sekil.length
+      ? [N.bulgu.VIEW && `view: ${N.bulgu.VIEW}`, ...N.sekil.map((x, i) => `${i + 1}. ${x.ad}${x.yer ? ` (${x.yer})` : ""}`), N.bulgu.GROUNDS && `grounds: ${N.bulgu.GROUNDS}`, N.bulgu.ODD && `odd: ${N.bulgu.ODD}`].filter(Boolean).join("; ")
+      : ""
+    : N.bulgu.HEART || N.bulgu.HEAD || N.bulgu.LIFE
+      ? [N.bulgu.YON && `hand: ${N.bulgu.YON}`, ...EL_BULGU.map((k) => N.bulgu[k] && `${EL_ADI[k] || k.toLowerCase()}: ${N.bulgu[k]}`)].filter(Boolean).join("; ")
+      : "";
+/** "[120,340,310,520]" (üst, sol, alt, sağ; binde bir) → [sol, üst, sağ, alt]; kutu değilse ya da bütün fotoğrafsa null. */
+function sekilKutusu(x) {
+  const m = /\[\s*(\d{1,4})\s*,\s*(\d{1,4})\s*,\s*(\d{1,4})\s*,\s*(\d{1,4})\s*\]/.exec(String(x || ""));
+  if (!m) return null;
+  const [y1, x1, y2, x2] = m.slice(1).map((v) => Math.min(1000, +v));
+  return y2 - y1 >= 15 && x2 - x1 >= 15 && !(y2 - y1 > 900 && x2 - x1 > 900) ? [x1, y1, x2, y2] : null;
+}
 
 /** Akıştan gelen tamamlanmış bir satırı nota işler; satırın etiketini döner (etiketsiz satır öncekinin devamıdır). */
 function notIsle(N, okuma, ham) {
@@ -2130,22 +2353,25 @@ function notIsle(N, okuma, ham) {
   else if (ad === "FIX") N.duzelt = notMetin(deger, 240);
   else if (ad === "ROOTS") {
     const n = notNoktalari(deger);
-    N.el.YON = elYonu(n);
-    if (N.el.YON) N.bolge = elBolgeleri(n);
-  }
-  else if (EL_BULGU.includes(ad)) {
+    N.bulgu.YON = elYonu(n);
+    if (N.bulgu.YON) N.bolge = elBolgeleri(n);
+  } else if (ad === "SHAPE") {
+    const yazi = p.filter((y) => !/\[\s*\d/.test(y)).map((y) => notMetin(y, 140)).filter(Boolean);
+    if (yazi.length && !/^\W*(none|unclear)\b/i.test(yazi[0]) && N.sekil.length < 6) N.sekil.push({ ad: yazi[0], yer: yazi.slice(1).join("; "), kutu: sekilKutusu(deger) });
+  } else if ((fincanMi(okuma) ? FINCAN_BULGU : EL_BULGU).includes(ad)) {
     // Noktalar atılır; "unclear" denen özellik yoruma girmez.
     const x = notMetin(deger.replace(/(?:[a-z]+(?: point)?\s*)?\[[^\]]*\]\s*,?/gi, "").split("|").map((y) => y.trim()).filter((y) => y && !/^unclear\W*$/i.test(y)).join(", "), 260);
-    if (x && !/^unclear\b/i.test(x)) N.el[ad] = ad === "FATE" && /^\W*none\b/i.test(x) ? "none" : x;
+    if (x && !/^unclear\b/i.test(x)) N.bulgu[ad] = ad === "FATE" && /^\W*none\b/i.test(x) ? "none" : x;
   } else if (ad === "FIRST") {
     N.ilk = notMetin(deger);
     N.sonAlan = (x) => !N.ilkSoylendi && (N.ilk = `${N.ilk} ${x}`.trim());
   } else if (ad === "BEAT") {
-    const alan = okuma === "el" ? 4 : 3;
+    const anlamli = okuma === "el" || fincanMi(okuma);
+    const alan = anlamli ? 4 : 3;
     // Eksik alanla gelen satırda son parça anlatılacak metindir.
     const metin = notMetin(p.slice(Math.min(alan - 1, p.length - 1)).join(" "));
     if (metin && N.parca.length < (N.kisa ? 2 : 4)) {
-      const b = { baslik: p.length > 1 ? notMetin(p[0], 48) : "", anlam: okuma === "el" && p.length > 2 ? notMetin(p[1], 80) : "", yer: p.length >= alan ? tekSatir(p[alan - 2], 80) : "", metin };
+      const b = { baslik: p.length > 1 ? notMetin(p[0], 48) : "", anlam: anlamli && p.length > 2 ? notMetin(p[1], 80) : "", yer: p.length >= alan ? tekSatir(p[alan - 2], 80) : "", metin };
       N.parca.push(b);
       N.sonAlan = (x) => N.i < N.parca.length && (b.metin = `${b.metin} ${x}`.trim());
     }
@@ -2245,6 +2471,8 @@ export class Oturum extends DurableObject {
       kartlar: kartlariOku(q.get("kartlar")),
       heksagram: /^Hexagram \d{1,2} /.test(heksagram) ? heksagram : "",
       cizgiler,
+      // Kahve ve çay: kişi hazırlıkta "fincanım hazır" dedi (net fotoğraf hemen kendiliğinden çekilir).
+      fincan: q.get("fincan") === "hazir",
       semboller: tekSatir(q.get("semboller"), 400),
       // Yeniden bağlanan ya da kaldığı yerden devam eden okumanın kısa izi (rehberin sözleri ve olaylar; telefondan gelir, saklanmaz).
       ozet: q.get("devam") === "1" ? kes(q.get("ozet"), 2000) : "",
@@ -2432,7 +2660,7 @@ export class Oturum extends DurableObject {
     // ---- Yönetmen: not modelinin yazdığı yorumu rehbere parça parça anlattırır ----
     // Sıra: ilk söz, iki bölüm ve bir soru, iki bölüm ve bir soru, kapanış. Bölümler arasında kişi konuşursa rehber yanıtlar,
     // ortalık sakinleşince sıradaki bölüm gelir. Başka bir konu sorulursa (look_deeper) o konunun kısa yorumu araya girer,
-    // sonra yarım kalan yorum sürer.
+    // sonra yarım kalan yorum sürer. Kendi destesini açan kişide her yeni kartın yorumu ayrı yazılır, son kartta hepsi birleşir.
     const yon = {
       n: 0, // bu oturumdaki yorum isteği sayısı
       not: null, // anlatılan not (notYeni)
@@ -2450,15 +2678,25 @@ export class Oturum extends DurableObject {
       kisiSes: 0, // kişinin sesinin son duyulduğu an
       taban: 0.01, // gürültü tabanı (uygulamadaki eşikle aynı hesap)
       sesT: 0,
-      foto: false, // net avuç fotoğrafı geldi
-      el: "", // avuçta görülenler (son net fotoğraf); sorulan konular da buradan yazılır
+      foto: false, // net fotoğraf (avuç, fincan) geldi
+      // Uygulama net fotoğrafı kendiliğinden isteyebilir mi: avuçta hep, fincanda ancak hazır olduğu biliniyorsa.
+      fotoAcik: o.okuma === "el" || o.fincan || (o.okuma === "kahve" && !!o.uyandi),
+      bulgu: "", // fotoğrafta görülenler (son net fotoğraf); sorulan konular da buradan yazılır
+      sekil: [], // fincandaki şekiller (bölüm hangisini anlatıyorsa uygulama fotoğrafta orayı aydınlatır)
       elYon: "", // fotoğraftaki el ("left" / "right"); uygulama çizimi ona göre çevirir
       elBolge: {}, // ana çizgilerin fotoğraftaki bölgesi (elBolgeleri)
       yakinN: 0, // kendiliğinden istenen yakın çekim sayısı
       yakinT: 0,
       kareT: 0,
+      kartZ: 0, // kendi destesi: yeni kartın yorumu, kart kaydedildikten az sonra istenir (kartlar birlikte açılmış olabilir)
+      okunanKart: new Set(), // kendi destesi: yorumu anlatılan kartlar
+      durtN: 0, // kişi sessizken yapılan hatırlatma (kart, para, fincan)
+      durtT: 0,
     };
-    const okunan = o.okuma === "el" ? "palm" : o.okuma === "sayi" ? "numbers" : "chart";
+    const okunan = NOTLU[o.okuma].okunan;
+    /** Kendi destesi: masada hâlâ kapalı duran kart sayısı. */
+    const kapaliKart = () => (o.okuma === "tarot" && !o.cekilen.length ? Math.max(0, (o.acilim === "tek" ? 1 : 3) - o.kartlar.length) : 0);
+    const masadaki = () => (o.cekilen.length ? o.cekilen : o.kartlar);
     /** Dakika hakkının bitmesine kalan süre (sn); hak bu bağlantıdan uzunsa sınırsız sayılır. */
     const kalanSn = () => (izin.kalan_sn <= ayar.oturum_max_sn ? izin.kalan_sn - (Date.now() - s.basla) / 1000 : Infinity);
     /** Bir bölüm (~30 sn) ve kapanış artık sığmıyor: okuma yarıda kesilmesin, son sözü ve defter özetiyle bitsin. */
@@ -2482,7 +2720,7 @@ export class Oturum extends DurableObject {
       return [
         s1.length ? `Already told, don't repeat:\n${s1.join("\n")}` : "",
         s2.length ? `Still to come, handed to you in turn: ${s2.join("; ")}.` : "",
-        yon.el ? `What the photo of the palm shows: ${yon.el}.` : "",
+        yon.bulgu ? `What the photo of the ${okunan} shows: ${yon.bulgu}.` : "",
         N && N.ek.length ? `For follow-up questions: ${N.ek.join(" ")}` : "",
       ].filter(Boolean).join("\n");
     };
@@ -2497,27 +2735,31 @@ export class Oturum extends DurableObject {
       yon.kalan = null;
       gonder({ type: "mantia.yorum", an: "yok" });
       if (N.konu) yon.yedek = `Answer this from the ${okunan} yourself, in five or six concrete sentences with one small scene from an ordinary day: "${N.konu}".`;
-      else if (o.okuma === "el") yon.yedek = T.yakin;
+      else if (NOTLU[o.okuma].foto) yon.yedek = T.yakin;
+      else if (N.yeni) yon.yedek = `Read what they've just turned over yourself: ${kartListesi(N.yeni)}. What goes on in the picture, what card readers have always made of it, and one small scene from an ordinary day that it gives away, in five or six flowing sentences. ${N.kapali ? "Then ask for the next card." : "Then tell the cards as one short story."}`;
+      else if (o.okuma === "tarot") yon.yedek = `Now turn their cards over and read them yourself${o.niyet ? ", with their question in mind" : ""}, one after the other and in order: name the card, say what goes on in its picture, and show in one small scene from an ordinary day what it gives away. Four or five flowing sentences a card.`;
       else yon.yedek = `Now begin reading their ${okunan} yourself${o.niyet ? ", starting with what they asked" : ""}: what is odd at its heart first, in five or six flowing sentences with one small scene from an ordinary day.`;
     };
-    /** Avuç fotoğrafı okunamadı: rehber neyin değişmesi gerektiğini söyler, biraz sonra yeniden çekilir. */
+    /** Fotoğraf okunamadı: rehber neyin değişmesi gerektiğini söyler, biraz sonra yeniden çekilir. */
     const bulanik = (N) => {
       N.bitti = true;
       if (yon.not !== N) return;
       yon.not = yon.kalan;
       yon.kalan = null;
-      yon.foto = !!yon.el; // önceki net fotoğraf (varsa) geçerli kalır
+      yon.foto = !!yon.bulgu; // önceki net fotoğraf (varsa) geçerli kalır
       gonder({ type: "mantia.yorum", an: "yok" });
       yon.yedek =
         yon.yakinN < 4
-          ? `The photo of the palm can't be read yet. Say exactly this to the person, in a friendly voice, and nothing else: «${N.duzelt || "The lines aren't clear yet: a little more light, and hold the open palm so that it fills the picture."}»`
-          : "The photos of the palm still can't be read. Say so kindly in one sentence, suggest moving to brighter, even light and tapping the close-up button when they're ready.";
+          ? `The photo of the ${okunan} can't be read yet. Say exactly this to the person, in a friendly voice, and nothing else: «${N.duzelt || (o.okuma === "el" ? "The lines aren't clear yet: a little more light, and hold the open palm so that it fills the picture." : "I can't make out the figures yet: a little more light, and hold the cup so that the camera looks right into it.")}»`
+          : `The photos of the ${okunan} still can't be read. Say so kindly in one sentence, suggest moving to brighter, even light and tapping the close-up button when they're ready.`;
     };
-    /** Yorumu yazdırır; satırlar geldikçe ilerle() anlatır. foto verilirse önce fotoğrafa bakılır. */
-    const notBaslat = async ({ konu = "", kisa = false, foto = "", onceki_el = "", soylenen = "" } = {}) => {
+    /** Yorumu yazdırır; satırlar geldikçe ilerle() anlatır. foto verilirse önce fotoğrafa bakılır; onceki: önceki fotoğrafta
+     *  görülenler. yeni: kendi destesinden yeni açılan kartlar, kapali: masada hâlâ kapalı duran kart sayısı. */
+    const notBaslat = async ({ konu = "", kisa = false, foto = "", onceki = "", soylenen = "", yeni = null, kapali = 0 } = {}) => {
       if (!o.notlu || s.bitti || yon.n >= +ayar.not_oturum) return;
       yon.n++;
-      const N = Object.assign(notYeni(kisa), { konu, kesici: new AbortController() });
+      const N = Object.assign(notYeni(kisa, !!yeni), { konu, yeni, kapali, kesici: new AbortController() });
+      const bos = () => !N.ilk && !N.parca.length;
       const eski = yon.not;
       // Bir konu araya girerse yarım kalan (ya da henüz yazılan) yorum sonra sürer; yeni fotoğraf ya da yeni yorum eskisinin yerine geçer.
       if (konu) yon.kalan = eski && !eski.konu && !eski.bitti ? eski : yon.kalan;
@@ -2536,7 +2778,7 @@ export class Oturum extends DurableObject {
       const t0 = Date.now();
       const olcum = { ilk_soz_ms: null, bakis_ms: undefined, maliyet: 0 };
       const sinir = setTimeout(() => {
-        if (!gecerli() || N.ilk || !N.net) return;
+        if (!gecerli() || !bos() || !N.net) return;
         N.kesici.abort();
         if (yon.not === N) yon.yaziliyor = false;
         notYok(N, "yavas");
@@ -2561,23 +2803,25 @@ export class Oturum extends DurableObject {
       if ((await sayacArtir(env, "not:toplam").catch(() => 0)) > +ayar.not_gunluk) hata = "gunluk_tavan";
       if (!hata && foto && gecerli()) {
         N.bakiyor = true;
-        const r = await iste(ayar.not_el_model, ayar.not_el_efor, bakisIletileri(o.dil, foto), (ham) => notIsle(N, "el", ham));
+        const r = await iste(ayar.not_el_model, ayar.not_el_efor, bakisIletileri(o.okuma, o.dil, foto), (ham) => notIsle(N, o.okuma, ham));
         N.bakiyor = false;
         olcum.bakis_ms = r.ms;
         if (gecerli() && N.net) {
-          if (N.el.HEART || N.el.HEAD || N.el.LIFE) [yon.el, yon.elYon, yon.elBolge] = [elYazi(N), N.el.YON, N.bolge];
+          const bulgu = bulguYazi(N, o.okuma);
+          if (bulgu) [yon.bulgu, yon.elYon, yon.elBolge, yon.sekil] = [bulgu, N.bulgu.YON || "", N.bolge, N.sekil];
           else hata = r.hata || "bakis_bos";
         }
       }
       let r = null;
       if (!hata && N.net && gecerli()) {
-        const girdi = { notlar: o.baglam, el: yon.el, onceki_el, soru: konu || o.niyet, soylenen, kisa };
+        const girdi = { notlar: o.baglam, bulgu: yon.bulgu, onceki, kartlar: masadaki(), yeni, kapali, altigram: o.heksagram, soru: konu || o.niyet, soylenen, kisa };
         r = await iste(ayar.not_model, ayar.not_efor, notIletileri(o.okuma, o.dil, girdi), (ham) => {
           if (!gecerli()) return;
-          if (notIsle(N, o.okuma, ham) === "FIRST" && N.ilk) olcum.ilk_soz_ms = Date.now() - t0;
+          notIsle(N, o.okuma, ham);
+          if (!bos()) olcum.ilk_soz_ms ??= Date.now() - t0;
           ilerle();
         });
-        if (!N.ilk) hata = r.hata || "bos";
+        if (bos()) hata = r.hata || "bos";
       }
       clearTimeout(sinir);
       N.tamam = true;
@@ -2587,7 +2831,7 @@ export class Oturum extends DurableObject {
       kaydet(env, "not", { oturum: o.id, tur: o.okuma, dil: o.dil, konu: !!konu, net: N.net, ...olcum, maliyet: +olcum.maliyet.toFixed(6), ms: Date.now() - t0, cikti: r?.cikti, parca: N.parca.length, hata: hata || r?.hata || undefined });
       if (!gecerli() || N.bitti) return;
       if (!N.net) return bulanik(N);
-      if (!N.ilk) return notYok(N, hata);
+      if (bos()) return notYok(N, hata);
       gonder({ type: "mantia.yorum", an: "hazir", n: N.parca.length });
       ilerle();
     };
@@ -2610,18 +2854,20 @@ export class Oturum extends DurableObject {
       yon.bekleyen = a;
       const N = a.N;
       // Rehber sorulara bunlardan yanıt versin: gözlemler notlar tamamlanınca bir kez, model boştayken gider.
-      if (N.tamam && !N.bilgi && (N.ek.length || yon.el)) {
+      if (N.tamam && !N.bilgi && (N.ek.length || yon.bulgu)) {
         N.bilgi = true;
-        bilgiVer(`For your eyes only, for follow-up questions: ${[yon.el && `the photo of the palm shows ${yon.el}.`, ...N.ek].filter(Boolean).join(" ")}`);
+        bilgiVer(`For your eyes only, for follow-up questions: ${[yon.bulgu && `the photo of the ${okunan} shows ${yon.bulgu}.`, ...N.ek].filter(Boolean).join(" ")}`);
       }
       if (a.tip === "son") {
         const kapanis = a.az
           ? `say in one short sentence that the reading ${defterde} and that the two of you can go on from there any time`
           : a.donus
             ? "say in a few words that you're going back to where you were in their reading"
-            : N.konu
-              ? "ask in one short sentence what else they'd like to look at"
-              : `say in one short sentence that the reading ${defterde} and that they can ask you about anything in it${o.okuma === "el" ? ", or show you their other hand" : ""}`;
+            : !o.bitti && (N.kapali || (N.konu && kapaliKart()))
+              ? "ask them in one short sentence to turn over the next card and show it to you"
+              : N.konu || N.kapali
+                ? "ask in one short sentence what else they'd like to look at"
+                : `say in one short sentence that the reading ${defterde} and that they can ask you about anything in it${NOTLU[o.okuma].kapanis || ""}`;
         yanitIste(`${a.metin ? `Close this part of the reading with exactly this line: «${a.metin}» Then ${kapanis}.` : `This part of the reading is told. Now ${kapanis}.`} Don't summarize and don't call a tool.`);
         return;
       }
@@ -2629,6 +2875,13 @@ export class Oturum extends DurableObject {
         ? "You were cut off in the middle of this thought. Pick it up again with two or three words of your own and finish it. Stay close to these words"
         : "This is the next part of your reading. Say it now as your own thought, lively and unhurried, the way you'd tell a friend something you've just noticed about them. Stay close to these words, keep every observation, scene and joke";
       yanitIste(`${nasil}, and add no greeting, summary or comment${a.soru ? "" : ", and no question at the end"}. Don't call a tool. «${a.metin}»${a.soru ? ` Then, after a short breath, ask exactly this and wait: «${a.soru}»` : ""}`);
+    };
+    /** Bölümün anlattığı kart: kimliği ya da "hepsi". Model adı başka yazdıysa sırasından bulunur. */
+    const anilanKart = (N, i, yer) => {
+      const y = String(yer).toLowerCase();
+      if (/^\W*all\b/.test(y)) return "hepsi";
+      const k = masadaki().find((x) => y.includes(kartAdi(x.kart).toLowerCase().replace(/^the /, "")));
+      return k ? k.kart : N.yeni ? N.yeni[i]?.kart || (N.kapali ? "" : "hepsi") : N.kisa ? "" : masadaki()[i]?.kart || "hepsi";
     };
     /** İstenen bölümü rehber söylemeye başladı: sıra ilerler, uygulama ekrana ve deftere işler. */
     const basladi = (a) => {
@@ -2645,12 +2898,15 @@ export class Oturum extends DurableObject {
         N.i = a.i + 1;
         yon.anlatilan.push({ baslik: p.baslik, metin: p.metin });
         const cizgi = o.okuma === "el" ? /\b(HEART|HEAD|LIFE|FATE)\b/.exec(p.yer)?.[1] : "";
+        const kart = o.okuma === "tarot" ? anilanKart(N, a.i, p.yer) : "";
+        const kutu = fincanMi(o.okuma) ? yon.sekil[(+/\d+/.exec(p.yer)?.[0] || 0) - 1]?.kutu : null;
+        if (N.yeni && kart) yon.okunanKart.add(kart);
         gonder({
           type: "mantia.yorum", an: "bolum", tip: "parca", i: a.i, n: N.tamam ? N.parca.length : undefined, baslik: p.baslik, anlam: p.anlam || undefined, yer: p.yer || undefined,
-          ...(yon.elYon === "left" ? { sol: true } : {}), ...(cizgi && yon.elBolge[cizgi] ? { iz: yon.elBolge[cizgi] } : {}), metin: p.metin,
+          ...(yon.elYon === "left" ? { sol: true } : {}), ...(cizgi && yon.elBolge[cizgi] ? { iz: yon.elBolge[cizgi] } : {}), ...(kart ? { kart } : {}), ...(kutu ? { kutu } : {}), metin: p.metin,
         });
-        // Eski uygulama sürümleri de görsün: avuçta bulunan özellik deftere, bölüm başlığı ekrana.
-        if (o.okuma === "el" && p.baslik && s.sembol < 12) {
+        // Eski uygulama sürümleri de görsün: avuçta ve fincanda bulunan deftere, bölüm başlığı ekrana.
+        if (NOTLU[o.okuma].foto && p.baslik && s.sembol < 12) {
           s.sembol++;
           gonder({ type: "mantia.arac", ad: "sembol", metin: p.baslik, ...(p.anlam ? { anlam: p.anlam } : {}) });
         } else if (p.baslik) gonder({ type: "mantia.arac", ad: "yaz", metin: p.baslik });
@@ -2658,7 +2914,7 @@ export class Oturum extends DurableObject {
         N.bitti = true;
         if (N.son) gonder({ type: "mantia.yorum", an: "bolum", tip: "son", metin: N.son });
         const ozet = N.ozet || [N.ilk, N.son].filter(Boolean).join(" ");
-        if (!N.konu && !o.bitti && ozet) {
+        if (!N.konu && !N.kapali && !o.bitti && ozet) {
           s.ozet = true;
           o.bitti = true;
           gecmisEkle("uyg", "The reading was saved to the journal.");
@@ -2677,7 +2933,7 @@ export class Oturum extends DurableObject {
       const a = yon.simdiki;
       yon.simdiki = null;
       if (a) yon.bosluk = a.soru ? (kalanSn() < 60 ? 5000 : 9000) : a.tip === "son" && !a.donus ? 6000 : 700;
-      else if (yon.yaziliyor || (yon.not && !yon.not.ilkSoylendi)) yon.bosluk = 500; // selam, "fotoğraf geldi", "bakıyorum": yorum hemen başlar
+      else if (yon.yaziliyor || (yon.not && !yon.not.bitti && (yon.not.yeni ? !yon.not.i : !yon.not.ilkSoylendi))) yon.bosluk = 500; // selam, "fotoğraf geldi", "bakıyorum": yorum hemen başlar
       else yon.bosluk = /[?？؟;]["”»'’\s]*$/.test(s.sonSoz) ? 8000 : 2600;
     };
     /** Söz kesildi: o sırada bir bölüm çalıyorsa ne kadarının duyulduğu saklanır; ortalık sakinleşince kalanı anlatılır. */
@@ -2689,19 +2945,37 @@ export class Oturum extends DurableObject {
       const toplam = Math.max((s.calBitis - p.bas) / 1000, p.a.metin.length / 15); // sesin tamamı henüz gelmediyse yazının uzunluğundan
       yon.kesilen = { a: p.a, oran: p.bas ? Math.max(0, Math.min(1, (t - p.bas) / 1000 / toplam)) : 0 };
     };
-    /** Avuç: rehber eli istedikten sonra net fotoğrafı uygulama kendiliğinden çeker (canlı model kendi başına istemiyor). */
-    const avucIste = (t) => {
-      if (o.okuma !== "el" || yon.foto || yon.yaziliyor || o.bitti || yon.yakinN > 4) return;
+    /** Avuç ve hazır fincan: rehber istedikten sonra net fotoğrafı uygulama kendiliğinden çeker (canlı model kendi başına istemiyor). */
+    const fotoIste = (t) => {
+      if (!NOTLU[o.okuma].foto || !yon.fotoAcik || yon.foto || yon.yaziliyor || o.bitti || yon.yakinN > 4) return;
       if (yon.yakinT && t - yon.yakinT < 14000) return; // istenen fotoğraf yolda
-      if (!s.yanit || t < s.calBitis + 2500) return; // önce rehberin isteği duyulsun, el kalksın
+      if (!s.yanit || t < s.calBitis + 2500) return; // önce rehberin isteği duyulsun, el ya da fincan kalksın
       if (yon.yakinN === 4) {
         yon.yakinN++;
-        if (yon.yakinT) yanitIste("No photo of their palm has reached you yet. Say so in one friendly sentence and ask them to switch the camera on, hold the open palm in front of it and tap the close-up button.");
+        if (yon.yakinT) yanitIste(`No photo of their ${okunan} has reached you yet. Say so in one friendly sentence and ask them to switch the camera on, hold the ${o.okuma === "el" ? "open palm" : "cup"} in front of it and tap the close-up button.`);
         return;
       }
       yon.yakinN++;
       yon.yakinT = t;
       gonder({ type: "mantia.arac", ad: "yakin", neden: "" });
+    };
+    /** Canlı model ancak konuşma duyunca yanıt verir: kişi sessizce kart açtıysa, parayı attıysa ya da fincanı kaldırdıysa
+     *  rehber bir süre sonra bakar. Her adımda en çok iki kez. */
+    const durt = (t) => {
+      const z = notZamani(o);
+      if (z === "bas" || o.bitti || yon.yaziliyor || yon.fotoAcik || yon.foto || yon.duraklat || yon.durtN > 1 || !s.yanit || !s.kare) return;
+      if ((z === "kart" && !kapaliKart()) || (yon.not && !yon.not.bitti) || [...s.zamanlar.values()].some((x) => x > t)) return;
+      const bekle = z === "foto" ? 25 : (z === "kart" ? o.kartlar.length : s.cizgi) ? 9 : 20;
+      if (t - Math.max(s.calBitis, yon.kisiSes, s.sonYanit, yon.durtT) < bekle * (yon.durtN ? 3 : 1) * 1000) return;
+      yon.durtN++;
+      yon.durtT = t;
+      yanitIste(
+        z === "kart"
+          ? "It has been quiet for a moment. Look at the newest picture: if a card lies face up that you haven't saved yet, say in a few words that you'd like to see it properly and call ask_for_closeup. If not, say at most four words, like \"take your time\"."
+          : z === "altigram"
+            ? "It has been quiet for a moment. Look at the newest picture: if all three coins lie still, count them and call save_line, or call ask_for_closeup when you can't be sure. If there's nothing to count yet, say at most four words, like \"take your time\"."
+            : "It has been quiet for a while. Look at the newest picture: if you can see into the cup, ask them to hold it so that the inside fills the picture and call ask_for_closeup. If not, ask in one short sentence how far they are.",
+      );
     };
     const ilerle = () => {
       if (!o.notlu || !hazir || s.bitti || s.yenileniyor) return;
@@ -2749,38 +3023,62 @@ export class Oturum extends DurableObject {
       // Fotoğrafa bakılırken sessizlik uzarsa rehber bir kez tek cümleyle bekletir.
       if (yon.not?.bakiyor && !yon.not.oyalandi && t > s.calBitis + 2500) {
         yon.not.oyalandi = true;
-        return yanitIste("You're still looking at the photo of their palm. Say one short, natural sentence while you look, the way someone does when they bend over a hand, for example that you're following the lines one by one. Don't describe or interpret anything and don't ask a question.");
+        return yanitIste(`You're still looking at the photo of their ${okunan}. Say one short, natural sentence while you look, the way someone does when they bend over a ${o.okuma === "el" ? "hand, for example that you're following the lines one by one" : "cup, for example that there's more going on in there than they'd think"}. Don't describe or interpret anything and don't ask a question.`);
       }
-      avucIste(t);
+      fotoIste(t);
+      durt(t);
     };
     if (o.notlu) zamanlayicilar.push(setInterval(ilerle, 300));
     notDurdur = () => [yon.not, yon.kalan].forEach((N) => N?.kesici.abort());
+    /** Kendi destesi: yeni kart kaydedildi. Yorumu henüz anlatılmamış bütün kartlar birlikte yazılır (kişi üçünü birden açmış olabilir). */
+    const kartGeldi = () => {
+      yon.durtN = 0;
+      clearTimeout(yon.kartZ);
+      yon.kartZ = setTimeout(() => {
+        const yeni = o.kartlar.filter((k) => !yon.okunanKart.has(k.kart));
+        // Okuma bittikten sonra açılan fazladan kart da kapanışsız, tek bölüm olarak yazılır (kapali: 1).
+        if (yeni.length) notBaslat({ yeni, kapali: o.bitti ? 1 : kapaliKart(), soylenen: soylenenYaz() }).catch(notHata);
+      }, 1200);
+      zamanlayicilar.push(yon.kartZ);
+    };
     const notHata = (e) => kaydet(env, "not_hata", { oturum: o.id, hata: String((e && e.stack) || e).slice(0, 300) });
 
+    const zamanDoldu = (etiket, bitti = "just ended") =>
+      o.notlu && o.okuma === "kahve" && !yon.bulgu
+        ? `The "${etiket}" timer ${bitti}. Say in one sentence that it's time, and ask them to turn the cup upright and hold it so that the camera looks right into it and the inside fills the picture; a sharp photo takes itself after a short countdown.`
+        : `The "${etiket}" timer ${bitti}. Tell the person in one sentence and carry on with the reading.`;
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
       gonder({ type: "mantia.hazir", kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn });
-      if (!o.devam && o.notlu) {
+      const z = o.notlu ? notZamani(o) : "";
+      if (!o.devam && (z === "bas" || (z === "foto" && yon.fotoAcik))) {
         const selam = o.hafiza
           ? `Greet the person warmly in one short sentence as ${R.ad}, their Mantia AI guide, like someone you've read for before (no long introduction).`
           : `Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide.`;
-        if (NOTLU[o.okuma].zaman === "foto")
-          yanitIste(`${selam} Then, in one or two short sentences, ask them to hold the open palm of the hand they write with towards the camera so that it fills the picture, in good light, and say that a sharp photo takes itself after a short countdown. Nothing else yet: don't describe the hand.`);
+        if (z === "foto")
+          yanitIste(`${selam} Then, in one or two short sentences, ask them to hold ${o.okuma === "el" ? "the open palm of the hand they write with towards the camera so that it fills the picture" : "the cup so that the camera looks right into it and the inside fills the picture"}, in good light, and say that a sharp photo takes itself after a short countdown. Nothing else yet: don't describe the ${o.okuma === "el" ? "hand" : "cup"}.`);
         else {
-          yanitIste(`${selam} Then say in one short sentence that you have their ${okunan} open in front of you${o.niyet ? " and their question in mind" : ""}, and that they can cut in whenever they like. Don't ask anything and don't say anything about the ${okunan} yet.`);
+          const acik =
+            o.okuma === "tarot"
+              ? `their ${o.cekilen.length === 1 ? "card is" : "cards are"} lying face down in front of you`
+              : o.okuma === "iching"
+                ? "you have the six lines they threw in front of you and the old book open next to them"
+                : `you have their ${okunan} open in front of you`;
+          yanitIste(`${selam} Then say in one short sentence that ${acik}${o.niyet ? ", their question in mind" : ""}, and that they can cut in whenever they like${!o.niyet && (o.okuma === "tarot" || o.okuma === "iching") ? ", with a question for example" : ""}. Don't ask anything and don't say anything about the ${okunan} yet.`);
           notBaslat().catch(notHata);
         }
       } else if (!o.devam) {
-        const ilk = o.okuma === "tarot" && o.cekilen.length ? "Then say their cards are drawn and ask what question they're holding before you turn the first one." : o.okuma === "iching" && o.heksagram ? "Then ask about their question in one sentence and begin reading their hexagram." : T.ilk;
+        const ilk = o.okuma === "tarot" && o.cekilen.length ? "Then say their cards are drawn and ask what question they're holding before you turn the first one." : o.okuma === "iching" && o.heksagram ? "Then ask about their question in one sentence and begin reading their hexagram." : o.niyet && o.okuma === "tarot" ? `Then ask them to shuffle with their question in mind, lay ${o.acilim === "tek" ? "one card" : "three cards"} face down and turn the first one over in front of the camera.` : o.niyet && o.okuma === "iching" ? "Then ask them to throw the three coins for the first time, with their question in mind, and to show you how they land." : T.ilk;
         if (o.hafiza) yanitIste(`Greet the person warmly in one short sentence as ${R.ad}, their Mantia AI guide, like someone you've read for before (no long introduction). If it fits, mention one small thing you remember from an earlier reading. ${ilk}`);
         else yanitIste(`Greet the person in one short sentence and introduce yourself as ${R.ad}, Mantia's AI guide. ${ilk}`);
-      } else if (o.uyandi) yanitIste(`The "${o.uyandi}" timer has ended. Tell the person in one sentence and carry on with the reading.`);
+      } else if (o.uyandi) yanitIste(zamanDoldu(o.uyandi, "has ended"));
       else if (o.dondu != null && o.dondu > 60)
         yanitIste(`The person has come back to continue a reading from ${araYazisi(o.dondu)} ago. Welcome them back warmly in one or two sentences as ${R.ad}, their Mantia AI guide, recall one concrete thing from that reading, and ask what has happened since or what they'd like to look at now.`);
       else if (o.dondu != null) yanitIste("The person has come back to continue this reading. Welcome them back in one short sentence without introducing yourself, recall in a few words where you left off, and carry on.");
-      // Yarım kalan harita ya da sayı yorumu (kopan bağlantı, kısa mola): söylenenleri yinelemeden kısa bir yorumla sürer.
-      if (o.devam && o.notlu && !o.bitti && !o.uyandi && NOTLU[o.okuma].zaman === "bas" && !(o.dondu > 60))
+      // Yarım kalan yorum (kopan bağlantı, kısa mola; harita, sayılar, çekilmiş kartlar, tamam altıgram): söylenenleri
+      // yinelemeden kısa bir yorumla sürer.
+      if (o.devam && z === "bas" && !o.bitti && !o.uyandi && !(o.dondu > 60))
         notBaslat({ kisa: true, soylenen: o.ozet }).catch(notHata);
     };
 
@@ -2892,11 +3190,11 @@ export class Oturum extends DurableObject {
             gecmisEkle("uyg", `Shown on screen: "${metin}"`);
             gonder({ type: "mantia.arac", ad: "yaz", metin });
             cikti = { durum: "shown" };
-          } else if (x.name === ARAC.yakin && o.notlu && o.okuma === "el" && (yon.yaziliyor || (yon.not && !yon.not.bitti))) {
+          } else if (x.name === ARAC.yakin && o.notlu && NOTLU[o.okuma].foto && (yon.yaziliyor || (yon.not && !yon.not.bitti))) {
             cikti = { durum: "not_needed", mesaj: "You already have a sharp photo and the reading is under way. Go on." };
           } else if (x.name === ARAC.derin) {
             const konu = tekSatir(arg.topic, 200);
-            const olmaz = !konu ? "Say what they want to know." : o.okuma === "el" && !yon.el ? "There's no sharp photo of the palm yet; ask them to show it first." : yon.n >= +ayar.not_oturum ? "Answer this one yourself from what you know, in four to six concrete sentences." : "";
+            const olmaz = !konu ? "Say what they want to know." : NOTLU[o.okuma].foto && !yon.bulgu ? `There's no sharp photo of the ${okunan} yet; ask them to show it first.` : notZamani(o) === "kart" && !o.kartlar.length ? "No card is on the table yet; ask them to turn one over first." : notZamani(o) === "altigram" ? "The hexagram isn't complete yet; go on with the coins first." : yon.n >= +ayar.not_oturum ? "Answer this one yourself from what you know, in four to six concrete sentences." : "";
             if (olmaz) cikti = { durum: "not_available", mesaj: olmaz };
             else {
               gecmisEkle("uyg", `The person asked about: ${konu}.`);
@@ -2943,6 +3241,10 @@ export class Oturum extends DurableObject {
               gecmisEkle("uyg", `Card saved: ${kartYazisi(k)}.`);
               gonder({ type: "mantia.arac", ad: "kart", kart, ters: k.ters, ...(k.pozisyon ? { pozisyon: k.pozisyon } : {}) });
               cikti = { durum: "saved", card: kartAdi(kart) };
+              if (o.notlu && !yon.okunanKart.has(kart) && yon.n < +ayar.not_oturum) {
+                cikti.mesaj = "Say the card's name and in a few words what goes on in its picture, as if you were leaning over it, and stop there. What it says comes to you in a few seconds; don't interpret it yourself.";
+                kartGeldi();
+              }
             }
           } else if (x.name === ARAC.cizgi) {
             const deger = Number(arg.value);
@@ -2951,6 +3253,7 @@ export class Oturum extends DurableObject {
             else if (s.cizgi >= 6) cikti = { durum: "full", mesaj: "All six lines are saved. Wait for the app to send the hexagram; don't name it yourself." };
             else {
               s.cizgi++;
+              yon.durtN = 0;
               o.cizgiler += String(deger);
               gecmisEkle("uyg", `Line ${s.cizgi} saved: ${deger}.`);
               gonder({ type: "mantia.arac", ad: "cizgi", deger });
@@ -3138,9 +3441,11 @@ export class Oturum extends DurableObject {
           break;
         case "kare":
           if (typeof x.d === "string" && x.d.length < 300000) {
-            // Net avuç fotoğrafı okunduktan sonra küçük kareler seyrek gider (yorum fotoğraftan yazılır; kareler boşuna maliyet).
+            // Net fotoğraf okunduktan sonra ve uygulamanın çektiği kartlarda, attığı paralarda küçük kareler seyrek gider
+            // (yorum onlardan yazılmaz; kareler boşuna maliyet).
             const t = Date.now();
-            if (yon.el && !yon.yakinT && t - yon.kareT < 6000) break;
+            const seyrek = yon.bulgu ? !yon.yakinT : o.notlu && (o.okuma === "tarot" || o.okuma === "iching") && notZamani(o) === "bas";
+            if (seyrek && t - yon.kareT < 6000) break;
             yon.kareT = t;
             s.kare++;
             yukariGonder({ type: "input_video_buffer.append", video: x.d });
@@ -3151,15 +3456,22 @@ export class Oturum extends DurableObject {
             s.yakin++;
             gecmisEkle("uyg", "The person sent a sharp close-up photo.");
             yukariGonder({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_image", image_url: "data:image/jpeg;base64," + x.d }] } });
-            if (o.notlu && o.okuma === "el" && yon.n < +ayar.not_oturum) {
-              const ikinci = yon.anlatilan.length > 0; // ikinci el ya da okuma sürerken yeni fotoğraf
-              yon.foto = true;
+            if (o.notlu && NOTLU[o.okuma].foto && yon.n < +ayar.not_oturum) {
+              const ikinci = yon.anlatilan.length > 0; // ikinci el, fincan tabağı ya da okuma sürerken yeni fotoğraf
+              yon.foto = yon.fotoAcik = true;
               yon.yakinT = 0;
               // x.devam: kopan bağlantıdan sonra uygulama aynı fotoğrafı yeniden gönderir (yorum kaldığı yerden sürer).
               if (!x.devam)
-                yanitIste("The sharp photo of their palm has just arrived. Say in one or two short natural sentences that you've got it, that they can lower their hand, and that you want to take a good look at it for a moment. Nothing else: don't describe or interpret anything yet.");
-              notBaslat({ foto: x.d, kisa: !!x.devam || ikinci, onceki_el: ikinci ? yon.el : "", soylenen: x.devam ? o.ozet : ikinci ? soylenenYaz() : "" }).catch(notHata);
-            } else yanitIste(T.yakin);
+                yanitIste(`The sharp photo of their ${okunan} has just arrived. Say in one or two short natural sentences that you've got it, that they can ${o.okuma === "el" ? "lower their hand" : "put the cup down"}, and that you want to take a good look at it for a moment. Nothing else: don't describe or interpret anything yet.`);
+              notBaslat({ foto: x.d, kisa: !!x.devam || ikinci, onceki: ikinci ? yon.bulgu : "", soylenen: x.devam ? o.ozet : ikinci ? soylenenYaz() : "" }).catch(notHata);
+            } else
+              yanitIste(
+                !o.notlu || o.okuma !== "tarot"
+                  ? T.yakin
+                  : o.cekilen.length
+                    ? OKUMALAR.harita.yakin
+                    : "This is a sharp close-up photo of a tarot card. Identify it carefully from its title, number and imagery. If it's clear and not saved yet, call save_card with it, say its name and in a few words what goes on in its picture, and stop there. If you still can't tell, say so and ask them to tell you the card's name.",
+              );
           }
           break;
         case "heksagram": {
@@ -3169,7 +3481,10 @@ export class Oturum extends DurableObject {
           o.heksagram = metin;
           s.cizgi = 6;
           gecmisEkle("uyg", `The app built the hexagram: ${metin}.`);
-          yanitIste(`All six lines are in. The app built the hexagram: ${metin}. Read it now: its name and the image of its two trigrams, the heart of its judgment in plain words, how it speaks to their question, then any changing lines and the second hexagram as the direction things are moving. Never name a different hexagram.`);
+          if (o.notlu && yon.n < +ayar.not_oturum) {
+            yanitIste(`All six lines are in. The app built the hexagram: ${metin}. Say its name in their language in one short sentence, with the look of someone who has just opened a very old book at the right page. Nothing else: don't explain or interpret anything yet.`);
+            notBaslat().catch(notHata);
+          } else yanitIste(`All six lines are in. The app built the hexagram: ${metin}. Read it now: its name and the image of its two trigrams, the heart of its judgment in plain words, how it speaks to their question, then any changing lines and the second hexagram as the direction things are moving. Never name a different hexagram.`);
           break;
         }
         case "cizgi_sil": {
@@ -3178,6 +3493,7 @@ export class Oturum extends DurableObject {
           s.cizgi = n;
           o.cizgiler = o.cizgiler.slice(0, n);
           o.heksagram = "";
+          yon.durtN = 0;
           gecmisEkle("uyg", `The person removed the last line; ${n} line${n === 1 ? "" : "s"} saved now.`);
           yanitIste(`The person removed the last saved line, so ${n} line${n === 1 ? " is" : "s are"} saved now. Say "no problem" briefly and ask them to throw again for line ${n + 1}.`);
           break;
@@ -3197,7 +3513,8 @@ export class Oturum extends DurableObject {
           const etiket = tekSatir(x.etiket, 40) || "Timer";
           s.zamanlar.delete(etiket);
           gecmisEkle("uyg", `The "${etiket}" timer ended.`);
-          yanitIste(`The "${etiket}" timer just ended. Tell the person in one sentence and carry on with the reading.`);
+          if (o.okuma === "kahve") yon.fotoAcik = true;
+          yanitIste(zamanDoldu(etiket));
           break;
         }
         case "zaman_sil": {
