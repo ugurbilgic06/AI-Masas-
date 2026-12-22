@@ -8,6 +8,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { HZ, KALABALIK, PARCA, SORU, TV, b64, gurultu, kapiKodu, rms, yol } from "./ses.mjs";
 
+/** Hocanın sesli okuduğu komutun altyazıdaki izi: alt çizgili araç adı, süslü ayraç, etiket, kod ya da "goster". */
+export const KOMUT_IZI = /[a-z]_[a-z]|[{}<>`]|\bgoster\b|\*/i;
+
 const SUNUCU = process.env.SUNUCU || "wss://atolyem.vardan.systems";
 
 /** Senaryolar. tv: arkada hiç susmayan konuşmanın düzeyi (rms, 0-1). kalabalik: aynı anda konuşan altı kişi. tur, gur: atölye
@@ -52,6 +55,9 @@ export function ders(ad, s) {
     const kapi = s.kapi ? mikrofonKapisi(4000, 1.5) : null;
     const sorular = [...s.soru];
     let bak = 0, bitis = EN_COK * 1000;
+    // Hocanın her yanıtı: altyazı parçaları [an, o ana dek gelen ses (sn), metin] ve toplam ses. Komut okursa ne kadarı duyuldu?
+    const yanitlar = [];
+    let suan = { alt: [], ses: 0 };
     const yaz = (tur, ek = "") => {
       const t = +((Date.now() - t0) / 1000).toFixed(1);
       olay.push({ t, tur });
@@ -65,7 +71,7 @@ export function ders(ad, s) {
     const bit = () => {
       clearInterval(z);
       soz();
-      coz({ ad, ...s, cizelge, olay, sayac, soruSonu, sesli: +sesli.toFixed(1), durdu });
+      coz({ ad, ...s, cizelge, olay, sayac, soruSonu, yanitlar, sesli: +sesli.toFixed(1), durdu });
     };
     ws.onmessage = (e) => {
       const x = JSON.parse(e.data);
@@ -116,14 +122,19 @@ export function ders(ad, s) {
       } else if (x.type === "response.created") {
         yaz("yanıt");
         ilkSes = yanitVar = true;
+        yanitlar.push((suan = { alt: [], ses: 0 }));
       } else if (x.type === "response.output_audio.delta" && x.delta) {
         const sn = (x.delta.length * 0.75) / 48000;
         sesli += sn;
+        suan.ses += sn;
         calmaBitis = Math.max(calmaBitis, Date.now()) + sn * 1000;
         kapi?.calar(sn * 1000, Date.now());
         if (ilkSes) yaz("ses");
         ilkSes = false;
-      } else if (x.type === "atolyem.altyazi") altyazi += x.d;
+      } else if (x.type === "atolyem.altyazi") {
+        altyazi += x.d;
+        suan.alt.push([+((Date.now() - t0) / 1000).toFixed(2), +suan.ses.toFixed(2), x.d]);
+      }
       else if (x.type === "response.done") {
         soz();
         yanitVar = false;
@@ -176,6 +187,9 @@ if (dogrudan) {
     console.log(`   hoca ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.giden || 0}/${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
     for (const c of r.cizelge) console.log("   " + c);
   }
+  if (process.env.OLCUM) for (const r of sonuclar) console.log(`OLCUM ${r.ad} ${JSON.stringify(r.yanitlar)}`);
+  const okunan = sonuclar.flatMap((r) => (r.yanitlar || []).map((y) => [r.ad, y.alt.map((a) => a[2]).join("").trim()])).filter(([, m]) => KOMUT_IZI.test(m));
+  console.log(`\nhocanın sesli okuduğu komut: ${new Set(okunan.map(([ad]) => ad)).size} ders${okunan.map(([ad, m]) => `\n   ${ad}: ${m.slice(-160)}`).join("")}`);
   console.log("\nözet (saniye; yok: hoca konuşmadı)");
   const v = (x) => (x === null ? "yok" : String(x)).padEnd(6);
   for (const r of sonuclar) {
