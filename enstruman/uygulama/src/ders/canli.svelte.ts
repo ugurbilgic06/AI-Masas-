@@ -159,6 +159,8 @@ export class CanliHoca {
   private basladi = false;
   private sonGelen = 0;
   private yoklamaT = 0;
+  /** Kesinti sırasında biten çalışın raporu: hoca yeniden hazır olunca gider. */
+  private bekleyenRapor = "";
   /** Sunucu yoklamayı yanıtlıyor (0.3.7 ve sonrası). */
   private yanitliyor = false;
   private kareMs = 4000;
@@ -346,6 +348,8 @@ export class CanliHoca {
         this.dondu = null;
         this.mola = null;
         this.kareDongusu();
+        if (this.bekleyenRapor) this.gonder({ type: "rapor", metin: this.bekleyenRapor });
+        this.bekleyenRapor = "";
         if (document.hidden) this.arkaPlanMolasi();
         break;
       case "response.created":
@@ -532,7 +536,8 @@ export class CanliHoca {
   /** Telefonun ölçümü hocaya. */
   raporGonder(metin: string) {
     if (this.hal === "canli") this.alt = "dinliyor";
-    this.gonder({ type: "rapor", metin });
+    if (this.hal === "baglaniyor" && this.basladi) this.bekleyenRapor = metin;
+    else this.gonder({ type: "rapor", metin });
   }
 
   /** Öğrenci alıştırmayı kendisi değiştirdi. */
@@ -728,7 +733,6 @@ export class CanliHoca {
     }
     if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum" || kod === "kopuk") {
       this.ws = null;
-      if (kod === "kopuk") this.dondu ??= 0;
       this.kopukluk();
       return;
     }
@@ -746,8 +750,8 @@ export class CanliHoca {
       return;
     }
     this.deneme++;
-    // Ara uzadıysa öğrenci ekrana bakıp bekliyordur: dönünce ilk sözü hoca söyler.
-    if (this.deneme > 3) this.dondu ??= 0;
+    // Dönünce ilk sözü hoca söyler: o sırada söylenen ya da hocanın beklediği şey (örneğin bitmesi) ona ulaşmamış olabilir.
+    if (this.basladi) this.dondu ??= 0;
     this.hal = "baglaniyor";
     window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1000 * sn);
   }

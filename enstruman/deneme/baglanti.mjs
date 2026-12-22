@@ -62,7 +62,7 @@ async function telefonSustu() {
 
 /** Uygulamada canlı ders. `baglantilar[i].olu` true olunca bağlantı iki yönde de susar ama açık kalır; `ag.kesik` true
  *  iken telefonun interneti yok gibidir: açık bağlantı düşer, yenisi kurulamaz, sunucu bunu duymaz. */
-async function uygulama(tarayici, ad, kesik = false) {
+async function uygulama(tarayici, ad, { kesik = false, adim = 0 } = {}) {
   const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, permissions: ["microphone", "camera"] });
   const s = await ctx.newPage();
   const ag = { baglantilar: [], kesik, kesilen: 0 };
@@ -71,7 +71,7 @@ async function uygulama(tarayici, ad, kesik = false) {
     const b = { t: Date.now(), adres: istemciUcu.url(), olu: false, gelen: [], giden: [], dusur: () => { b.olu = true; istemciUcu.close({ code: 1001 }); } };
     ag.baglantilar.push(b);
     const sunucuUcu = istemciUcu.connectToServer();
-    istemciUcu.onMessage((m) => { if (b.olu) return; b.giden.push({ t: Date.now(), tip: JSON.parse(m).type }); sunucuUcu.send(m); });
+    istemciUcu.onMessage((m) => { if (b.olu) return; const x = JSON.parse(m); b.giden.push({ t: Date.now(), tip: x.type, metin: x.metin }); sunucuUcu.send(m); });
     sunucuUcu.onMessage((m) => { if (b.olu) return; b.gelen.push({ t: Date.now(), tip: JSON.parse(m).type }); istemciUcu.send(m); });
     istemciUcu.onClose((kod, neden) => { if (!b.olu) sunucuUcu.close({ code: kod === 1005 ? 1000 : kod, reason: neden }); });
     sunucuUcu.onClose((kod, neden) => { if (!b.olu) istemciUcu.close({ code: kod === 1005 ? 1000 : kod, reason: neden }); });
@@ -80,7 +80,7 @@ async function uygulama(tarayici, ad, kesik = false) {
   await ctx.addInitScript((k) => localStorage.setItem("enstruman", k), JSON.stringify(kayit));
   await s.goto(ADRES);
   await s.waitForFunction(() => window.__enstruman?.ui.durum.kalan_sn != null, null, { timeout: 30000 });
-  await s.evaluate(() => window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim: 0 }));
+  await s.evaluate((adim) => window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim }), adim);
   await s.getByRole("button", { name: "Canlı hocaya sor" }).click();
   await s.getByRole("button", { name: "18 yaşından büyüğüm, kabul ediyorum" }).click();
   await s.click(".sahne .cagir");
@@ -119,22 +119,25 @@ async function gecCikis(tarayici) {
 }
 
 async function kesinti(tarayici) {
-  const [u, ilk] = await Promise.all([uygulama(tarayici, "kesinti"), uygulama(tarayici, "ilk", true)]);
+  const [u, ilk] = await Promise.all([uygulama(tarayici, "kesinti", { adim: 3 }), uygulama(tarayici, "ilk", { kesik: true })]);
   const t1 = Date.now();
   const yazi = await ilk.s.getByText("Bağlantı kurulamadı").first().waitFor({ timeout: 15000 }).then(() => true, () => false);
   sonuc("internet yok: ilk bağlantı üç denemeden sonra haber veriyor", yazi && ilk.ag.kesilen === 4, `${((Date.now() - t1) / 1000).toFixed(1)} sn, ${ilk.ag.kesilen} deneme`);
   await ilk.ctx.close();
   if (!(await u.gelince(0, "hoca.hazir", 20))) return sonuc("kesinti: ders açıldı", false);
-  await u.gelince(0, "response.done", 10);
+  // Hoca "dinle" dedi: çalış kesinti sürerken biter, raporu sonra gitmeli.
+  await u.gelince(0, "hoca.arac", 10);
   u.ag.kesik = true;
   u.ag.baglantilar[0].dusur();
-  await bekle(10000);
-  sonuc("kesinti: 10 saniye internetsiz kalınca ders bitmedi", !(await u.s.getByText("Bağlantı kurulamadı").count()) && u.ag.kesilen >= 3, `${u.ag.kesilen} deneme`);
+  await bekle(16000);
+  sonuc("kesinti: 16 saniye internetsiz kalınca ders bitmedi", !(await u.s.getByText("Bağlantı kurulamadı").count()) && u.ag.kesilen >= 3, `${u.ag.kesilen} deneme`);
   u.ag.kesik = false;
   const t0 = Date.now();
   const hazir = await u.gelince(1, "hoca.hazir", 25);
   sonuc("kesinti: internet gelince kendiliğinden bağlandı", !!hazir, hazir ? `${((hazir.t - t0) / 1000).toFixed(1)} sn sonra` : "kurulmadı");
   sonuc("kesinti: dönünce ilk sözü hoca söyledi", !!hazir && /[?&]dondu=/.test(u.ag.baglantilar[1].adres) && !!(await u.gelince(1, "response.output_audio.delta", 8)));
+  const rapor = u.ag.baglantilar[1]?.giden.find((g) => g.tip === "rapor");
+  sonuc("kesinti: o sırada biten çalışın raporu hocaya gitti", !!rapor && rapor.t - hazir.t < 1500 && /Alıştırma/.test(rapor.metin), rapor?.metin.slice(0, 90));
   await u.ctx.close();
 }
 

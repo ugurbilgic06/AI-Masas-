@@ -20,6 +20,8 @@ cp "$BURASI/package.json" "$BURASI/sahte-model.mjs" "$BURASI/sahte-rc.mjs" "$D/"
 
 (cd "$D/sunucu" && npx wrangler d1 execute enstruman-db --local --file "$KOK/sunucu/sema.sql" > "$D/kayit/sema.log" 2>&1) \
   || { echo "sema.sql uygulanamadı, kayıt: $D/kayit/sema.log" >&2; exit 1; }
+# Bütün denemeler aynı ağdan gelir: gün boyu süren çalışmada ağ başına günlük ücretsiz süre dolmasın.
+(cd "$D/sunucu" && npx wrangler d1 execute enstruman-db --local --command "DELETE FROM ip_gun" >> "$D/kayit/sema.log" 2>&1) || true
 
 acik() { curl -s --noproxy '*' -o /dev/null --max-time 2 "http://127.0.0.1:$1/" ; }
 baslat() { # ad port komut...

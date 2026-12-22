@@ -26,6 +26,7 @@ const PENCERELER = [
   ["ipad-pencere", "de", 375, 667, [28, 0, 0, 0]],
   ["ipad-mini", "en", 378, 1158, [32, 0, 76, 0]],
   ["ipad-air", "tr", 410, 1180, [32, 0, 76, 0]],
+  ["ipad-yatay", "de", 378, 744, [32, 0, 140, 0]],
   ["kucuk-telefon", "de", 320, 568, [20, 0, 0, 0]],
   ["tablet-yatay", "tr", 1280, 800, [0, 0, 0, 0]],
 ].filter((x) => !process.argv[2] || x[0] === process.argv[2]);
