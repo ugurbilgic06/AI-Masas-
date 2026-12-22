@@ -8,6 +8,7 @@ import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
 import { bildirimDokunusu, bildirimIzni, bildirimVar, disAc, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
 import { bekle, rastgeleId, trGunu } from "./yardimci";
+import { yasDenetle, yasUnut, type YasKarari } from "./yas";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
 import { turBul, type TurBilgisi } from "../okuma/turler";
 import { rehberBul } from "../okuma/rehberler";
@@ -44,6 +45,8 @@ export const ui = $state({
   kisiId: null as string | null,
   /** Üstü gök sahnesiyle başlayan ekran (karşılamanın ilk adımı, ilk harita) kendini yazar: o ekrandayken durum çubuğu iki temada da gece renginde. */
   koyuUst: null as Ekran | "onay" | null,
+  /** Mağazanın yaş sinyali (yalnız yasanın zorunlu kıldığı yerlerde): "serbest" değilse uygulama kapalı ekranda kalır. */
+  yas: "serbest" as YasKarari,
 });
 
 export const okuma = $state({
@@ -703,6 +706,13 @@ export function onayVer() {
   kayit.onay = { t: Date.now(), surum: ONAY_SURUM };
   kaydet();
   if (!profilVar()) git("kurulum");
+  void yasBak();
+}
+
+/** Mağazaya yaş aralığını sorar (yas.ts). Karşılama onaylanmadan, kapalı bölgede ve okuma sürerken sorulmaz. */
+export async function yasBak() {
+  if (!kayit.onay || bolgeKapali() || okuma.etkin) return;
+  ui.yas = await yasDenetle();
 }
 
 export async function baslat() {
@@ -720,6 +730,7 @@ export async function baslat() {
     void acilisSay();
     // Bölge kapısı bellekte kalmış uygulamada takılı kalmasın: açık bir ülkeye dönen yeniden sorar.
     if (bolgeKapali()) void durumYenile();
+    void yasBak();
   });
   void acilisSay();
   // Süresi geçen yarım okuma kaydı silinir.
@@ -727,6 +738,7 @@ export async function baslat() {
   if (kayit.onay && !profilVar()) ui.ekran = "kurulum";
   await durumYenile();
   ui.yuklendi = true;
+  void yasBak();
   if (kayit.bildirim?.acik) void gunlukBildirimKur();
   void abonelikTazele();
 }
@@ -811,6 +823,7 @@ export async function verileriSil() {
   const yeni = yereliSil(kayit.cihaz, kayit.acilisGun);
   for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
   void planBildirimleriIptal();
+  yasUnut();
   Object.assign(kayit, yeni);
   okuma.sonuc = null;
   onbellek = null;

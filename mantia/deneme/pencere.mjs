@@ -30,6 +30,7 @@ const PENCERELER = [
   ["ipad-pencere", "de", 375, 667, [28, 0, 0, 0]],
   ["ipad-mini", "fr", 378, 1158, [32, 0, 76, 0]],
   ["ipad-air", "tr", 410, 1180, [32, 0, 76, 0]],
+  ["ipad-yatay", "de", 410, 820, [32, 0, 140, 0]],
   ["kucuk-telefon", "de", 320, 568, [20, 0, 0, 0]],
   ["tablet-yatay", "tr", 1280, 800, [0, 0, 0, 0]],
 ].filter((x) => !process.argv[2] || x[0] === process.argv[2]);
@@ -159,6 +160,13 @@ async function pencere([ad, dil, en, boy, paylar]) {
   await s.waitForTimeout(300);
   await bak("20-bildirim");
   await s.evaluate(() => (window.__mantia.ui.bildirim = ""));
+  // Mağazanın yaş sinyali: 18 altı ve doğrulama ekranı.
+  for (const [yas, no] of [["kucuk", "29"], ["dogrulama", "30"]]) {
+    await s.evaluate((y) => (window.__mantia.ui.yas = y), yas);
+    await s.waitForSelector(".kapali h1");
+    await bak(`${no}-yas-${yas}`);
+  }
+  await s.evaluate(() => (window.__mantia.ui.yas = "serbest"));
 
   // Canlı okuma (sahte rehber): kartlı (kamerasız) ve kameralı ekran; kapatma düğmesi sağ üst köşededir.
   for (const [tur, no] of [["tarot", 21], ["kahve", 25]]) {

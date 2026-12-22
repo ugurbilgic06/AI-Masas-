@@ -1,7 +1,7 @@
 // Okuma motoru: canlı okumanın bütün hâlleri tek yerde.
 //
 //   hazırlık ──Rehberi çağır──▶ bağlanıyor ──hazır──▶ canlı ──sessizlik / bekleyen zamanlayıcı──▶ bekliyor
-//                                   ▲  │kopukluk (5 deneme)        │  konuşunca / Devam / süre dolunca
+//                                   ▲  │kopukluk (7 deneme)        │  konuşunca / Devam / süre dolunca
 //                                   └──┴─────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
 //
@@ -127,6 +127,9 @@ const IZ_ADRES_BOYU = 3600;
 /** Ağ değişince bağlantı haber vermeden ölebilir: sunucu bu aralıkla yoklanır, bu kadar susarsa yeniden bağlanılır. */
 const YOKLAMA_MS = 8000;
 const KOPUK_MS = 20_000;
+/** Kopan bağlantıda denemeler arası bekleme: sürmekte olan okuma 40 sn (asansör, tünel, kablosuz ağdan mobil ağa geçiş),
+ *  hiç başlamamış olan ilk 5 denemeyle 19 sn beklenir. */
+const TEKRAR_SN = [1.2, 2.4, 3.6, 5, 7, 9, 12];
 /** Okuma sürerken devam kaydı en sık bu aralıkla yazılır. */
 const DEVAM_YAZ_MS = 8000;
 
@@ -969,14 +972,14 @@ export class Okuma {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
-    // 1,2 + 2,4 + ... = 18 sn: telefon kablosuz ağdan mobil ağa geçerken okuma bitmesin.
-    if (this.deneme >= 5) {
+    const sira = this.basladi ? TEKRAR_SN : TEKRAR_SN.slice(0, 5);
+    if (this.deneme >= sira.length) {
       this.bitir(t("Couldn't connect. Check your internet and try again."), "baglanti");
       return;
     }
-    this.deneme++;
+    const sn = sira[this.deneme++];
     this.hal = "baglaniyor";
-    window.setTimeout(() => !this.bitirildi && this.baglan(true), 1200 * this.deneme);
+    window.setTimeout(() => !this.bitirildi && this.baglan(true), sn * 1000);
   }
 
   mikrofonDegistir() {

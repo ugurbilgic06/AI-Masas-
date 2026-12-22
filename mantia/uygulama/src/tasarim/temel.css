@@ -183,6 +183,9 @@
   --govde: 'Figtree Variable', -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: var(--govde);
 
+  /* Ekranın boyu. dvh'yi 108'den eski Android WebView tanımaz; var() içeren bir satırda bunu geç fark edip satırı bütünüyle
+     düşürür, üstündeki vh satırına da dönmez. Bu yüzden birim yalnız burada, desteği sorularak yazılır (aşağıda @supports). */
+  --ekran: 100vh;
   --ust: env(safe-area-inset-top, 0px);
   --alt: env(safe-area-inset-bottom, 0px);
   /* Katlanan iPhone kapalıyken kamera, saat ve pil sağdaki şerittedir (84 pt): iki yan eşit değildir. */
@@ -195,6 +198,12 @@
   --yaricap: 1.25rem;
   --kucuk-yaricap: 0.875rem;
   --okuma-genislik: 44rem;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --ekran: 100dvh;
+  }
 }
 
 :root[data-gorunum="koyu"] {

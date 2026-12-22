@@ -159,8 +159,7 @@
 .ekran {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--ekran);
   overflow: hidden;
 }
 
@@ -221,8 +220,7 @@
   position: relative;
   display: grid;
   place-items: center;
-  min-height: clamp(17rem, 39vh, 27rem);
-  min-height: clamp(17rem, 39dvh, 27rem);
+  min-height: clamp(17rem, calc(var(--ekran) * 0.39), 27rem);
   margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
   overflow: hidden;
   padding: calc(var(--ust) + 2rem) calc(0.875rem + var(--sag)) 2rem calc(0.875rem + var(--sol));

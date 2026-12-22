@@ -185,8 +185,7 @@
 .hazirlik {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  height: var(--ekran);
   overflow: hidden;
 }
 
@@ -382,8 +381,7 @@
 }
 
 .servis {
-  max-height: 20vh;
-  max-height: 20dvh;
+  max-height: calc(var(--ekran) * 0.2);
   overflow: auto;
   padding: 0.75rem 0.875rem;
   border-radius: var(--kucuk-yaricap);

@@ -381,7 +381,7 @@ try {
   const GEREK = {
     App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"], CubukZemini: ["boya"], HedefliPaylasim: ["paylas"],
     Filesystem: ["writeFile"], Share: ["share"], LocalNotifications: ["checkPermissions", "requestPermissions", "schedule", "cancel", "addListener"],
-    Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"],
+    Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"], YasSinyali: ["kontrol"],
   };
   const eksik = Object.entries(GEREK).flatMap(([p, y]) => y.filter((m) => !eklentiler?.[p]?.includes(m)).map((m) => `${p}.${m}`));
   sonuc("B: bütün eklentiler ve yöntemleri yerinde", !!eklentiler && !eksik.length, eksik.join(", ") || Object.keys(eklentiler ?? {}).join(", "));
@@ -389,6 +389,9 @@ try {
   const P = "window.Capacitor.Plugins";
   sonuc("B: App.getInfo", new RegExp(`"build":"${SURUM_KODU}"`).test(await cagri("App.getInfo", `${P}.App.getInfo()`)));
   sonuc("B: titreşim ve durum çubuğu", [await cagri("Haptics.impact", `${P}.Haptics.impact({ style: "LIGHT" })`), await cagri("StatusBar.setBackgroundColor", `${P}.StatusBar.setBackgroundColor({ color: "#F6F0E5" })`)].every((r) => r.startsWith("tamam")));
+
+  // Öykünücüde Play Store'un yaş hizmeti yok: eklenti takılmadan "zorunlu değil" demeli, uygulama açık kalmalı.
+  sonuc("B: mağazanın yaş sinyali yanıt verdi", /^tamam .*"uygulanir":false/.test(await cagri("YasSinyali.kontrol", `${P}.YasSinyali.kontrol()`)));
 
   // ---------- karşılama, onay (dış bağlantı) ----------
   // Çubukların rengi ekrana göre değişir; sayfanın boyu o sırada değişmemeli (sayfa zıplar, dokunuş yanlış yere gider).
@@ -484,6 +487,22 @@ try {
   kare("canli-kart");
   sonuc("B: rehber kartı çevirdi, resmi çizildi", !!kart, String(kart || ""));
   not(`canlı ekran: ${await s.deger(`(document.querySelector(".canli")?.innerText || "").replace(/\\s+/g, " ").slice(0, 300)`)}`);
+
+  // İnternet kesilir (uçak kipi): okuma bitmez, ağ gelince rehber kendiliğinden bağlanıp sözünü sürdürür.
+  const sayi = (tip, bas = 0) => `(window.__ws || []).slice(${bas}).filter((k) => k.tip === "${tip}").length`;
+  const hazirOnce = await s.deger(sayi("mantia.hazir"));
+  const kesik = Date.now();
+  ucak(true);
+  await uyu(8000);
+  kare("canli-internetsiz");
+  ucak(false);
+  const donus = await bekle(`${sayi("mantia.hazir")} > ${hazirOnce}`, 60);
+  sonuc("B: internet 8 saniye kesilince okuma bitmedi, rehber yeniden bağlandı", !!donus, `${Math.round((Date.now() - kesik) / 1000)} sn`);
+  if (donus) {
+    const yer2 = await s.deger(`window.__ws.map((k) => k.tip).lastIndexOf("mantia.hazir")`);
+    sonuc("B: internet gelince rehberin sesi geldi", !!(await bekle(`${sayi("response.output_audio.delta", yer2)} > 8`, 40)));
+    kare("canli-ag");
+  }
   await basYazi("/^End reading$/", "End reading");
   sonuc("B: okuma kapandı, son ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
   await uyu(1200);

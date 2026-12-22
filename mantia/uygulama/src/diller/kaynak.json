@@ -1098,10 +1098,6 @@
    "n": "ekran: ekranlar/Kisi.svelte, ekranlar/Uyum.svelte"
   },
   {
-   "k": "Feature",
-   "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
    "k": "Feelings run quick and direct. Good for starting, less so for waiting.",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
@@ -1926,6 +1922,10 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Mantia is for adults",
+   "n": "ekran: App.svelte"
+  },
+  {
    "k": "Mantia is for entertainment and self-reflection. Your guide is an AI.",
    "n": "ekran: ekranlar/Oku.svelte"
   },
@@ -2520,6 +2520,10 @@
   {
    "k": "Playful and curious",
    "n": "ekran: okuma/rehberler.ts"
+  },
+  {
+   "k": "Please confirm your age",
+   "n": "ekran: App.svelte"
   },
   {
    "k": "Plus",
@@ -3398,6 +3402,10 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "The age range shared by your app store is under 18, so Mantia can't open on this phone.",
+   "n": "ekran: App.svelte"
+  },
+  {
    "k": "The archway: determination and purpose.",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -3519,7 +3527,7 @@
   },
   {
    "k": "The opening is free. Mantia Plus and Pro open all five chapters.",
-   "n": "ekran: tasarim/bilesenler/Portre.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Portre.svelte"
   },
   {
    "k": "The path and service.",
@@ -3779,7 +3787,7 @@
   },
   {
    "k": "Try again",
-   "n": "ekran: ekranlar/OkumaSonu.svelte, tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: App.svelte, ekranlar/OkumaSonu.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Tuesday",
@@ -3982,6 +3990,10 @@
    "n": "ekran: ekranlar/Kurulum.svelte"
   },
   {
+   "k": "Where you live, the law asks your app store to confirm that you're 18 or older before Mantia can open. Agree to share your age range when your phone asks, or check the age settings of your app store account, then try again.",
+   "n": "ekran: App.svelte"
+  },
+  {
    "k": "Where your charts meet",
    "n": "ekran: ekranlar/Uyum.svelte"
   },
@@ -4175,7 +4187,7 @@
   },
   {
    "k": "Your chart in words",
-   "n": "section heading: a short written portrait of the person's birth chart · ekran: tasarim/bilesenler/Portre.svelte"
+   "n": "section heading: a short written portrait of the person's birth chart · ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Portre.svelte"
   },
   {
    "k": "Your chart starts with your birthday",
@@ -5055,7 +5067,7 @@
   },
   {
    "k": "{0}, {1}",
-   "n": "{0} = d.toLocaleDateString(yerel(), { weekday:; {1} = saatDakika(d) | {0} = selam; {1} = ad · ekran: ekranlar/Bugun.svelte, ekranlar/Oku.svelte"
+   "n": "{0} = tarih(d, { weekday: \"short\", day: \"numer; {1} = saatDakika(d) | {0} = selam; {1} = ad · ekran: ekranlar/Bugun.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "{0}, {1} left. Tap to cancel",

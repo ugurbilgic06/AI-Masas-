@@ -168,11 +168,13 @@
       sonuc("karşılama", await bekle(() => dugme(/^Begin$/), 30));
       yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}`);
       kenarlar("karşılama");
+      const yas = await Promise.race([window.Capacitor?.Plugins?.YasSinyali?.kontrol(), uyu(15000 * kat)]).catch((e) => ({ hata: String(e?.message ?? e) }));
+      sonuc("mağazanın yaş sinyali yanıt verdi, benzeticide zorunlu değil", yas?.uygulanir === false, JSON.stringify(yas));
       await kare("karsilama");
       await bas(() => dugme(/^Begin$/), "Begin");
       await bekle(() => hepsi(".riza input[type=checkbox]").length === 2);
       yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
-      if (window.__ipad >= 26) sonuc("iPad: pencere düğmelerine yer ayrıldı", pay("top") >= 28 && (window.__ipad < 27 || pay("bottom") >= 76), `üst ${pay("top")}, alt ${pay("bottom")} pt`);
+      if (window.__ipad >= 26) sonuc("iPad: pencere düğmelerine yer ayrıldı", pay("top") >= 28 && (window.__ipad < 27 || pay("bottom") >= (innerHeight < innerWidth * 2.5 ? 140 : 76)), `üst ${pay("top")}, alt ${pay("bottom")} pt`);
       kenarlar("onay");
       for (const k of hepsi(".riza .kare")) k.click();
       sonuc("iki onay kutusu işaretlendi", await bekle(() => hepsi(".riza input").every((k) => k.checked), 5));

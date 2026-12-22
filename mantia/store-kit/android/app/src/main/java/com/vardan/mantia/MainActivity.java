@@ -54,6 +54,8 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(HedefliPaylasim.class);
         // Durum ve gezinme çubuklarının zemini ile saat rengi.
         registerPlugin(CubukZeminiPlugin.class);
+        // Google Play'in yaş sinyali (ABD'nin yaş yasaları; 18+ uygulama).
+        registerPlugin(YasSinyaliPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         PluginHandle cubukEklentisi = getBridge() == null ? null : getBridge().getPlugin("CubukZemini");

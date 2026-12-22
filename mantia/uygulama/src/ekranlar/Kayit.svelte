@@ -188,8 +188,7 @@
 
 .foto {
   width: 100%;
-  max-height: 55vh;
-  max-height: 55dvh;
+  max-height: calc(var(--ekran) * 0.55);
   margin-top: 1rem;
   border: 1px solid var(--cizgi);
   border-radius: 1.375rem;

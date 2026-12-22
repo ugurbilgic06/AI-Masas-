@@ -1,6 +1,6 @@
 // Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, telefon görüşmesi, arka plana geçiş ve kaldığın yerden devam, ücretsiz süre
-// bitişi, Android geri tuşu, iPhone'da satın alma. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
-// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis]
+// bitişi, Android geri tuşu, iPhone'da satın alma, mağazanın yaş sinyali. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
+// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,sessiz,kesinti,arka,kota,geri,satis,yas]
 // Yerel sunucuda deneme boyunca ağ başına günlük sınır kaldırılır, ücretsiz süre 10 dk olur; sonunda varsayılana döner.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -170,9 +170,9 @@ try {
       const t1 = Date.now();
       await son2.ws.close();
       son2.server?.close();
-      await page.getByText("The connection dropped.").waitFor({ timeout: 35000 });
+      await page.getByText("The connection dropped.").waitFor({ timeout: 60000 });
       const redler = kanallar.filter((k) => k.red).length;
-      not("kalıcı kopma → 5 denemeden sonra bitiş ekranı", redler === 5, `${redler} deneme, ${Date.now() - t1} ms`);
+      not("kalıcı kopma → 40 sn'de 7 denemeden sonra bitiş ekranı", redler === 7, `${redler} deneme, ${Date.now() - t1} ms`);
       await ekran(page, "3-kopma-bitis");
       // 2c: okuma başlamıştı: "Continue where you left off" ile aynı okuma, internet gelince kaldığı yerden bağlanır
       reddet = false;
@@ -500,6 +500,46 @@ try {
       await ekran(page, "10-hata");
     } finally {
       await ayar({ satis_acik: "0" });
+    }
+    await ctx.close();
+  }
+
+  // 8) Mağazanın yaş sinyali (ABD'nin yaş yasaları): köprü taklidi. Uygulama yalnız mağaza "zorunlu" deyip 18 altını ya da
+  //    paylaşılmayan yaşı bildirince kapanır.
+  if (calis("yas")) {
+    const { ctx, page } = await sayfa(t, true, () => {
+      window.__sorulan = 0;
+      window.Capacitor = { getPlatform: () => "web", Plugins: { YasSinyali: { kontrol: async () => { window.__sorulan++; return window.__yas ?? { uygulanir: false, durum: "yok" }; } } } };
+    });
+    const sor = (cevap) => page.evaluate((c) => { window.__yas = c; localStorage.removeItem("mantia.yas"); document.dispatchEvent(new Event("visibilitychange")); }, cevap);
+    const acik = page.locator(".gok-seridi");
+    try {
+      await bekle(600);
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      await bekle(300);
+      not("yaş: mağaza zorunlu demezse uygulama açık, günde bir kez sorulur", (await acik.isVisible()) && (await page.evaluate(() => window.__sorulan)) === 1);
+      await sor({ uygulanir: true, durum: "paylasildi", alt: 16, ust: 17 });
+      await page.getByText("Mantia is for adults").waitFor({ timeout: 5000 });
+      not("yaş: 18 altında uygulama kapalı", !(await page.locator(".alt-menu").isVisible()) && !(await acik.isVisible()));
+      await ekran(page, "11-yas-kucuk");
+      await sor({ uygulanir: true, durum: "reddetti" });
+      await page.getByText("Please confirm your age").waitFor({ timeout: 5000 });
+      await ekran(page, "12-yas-dogrulama");
+      await page.evaluate(() => { window.__yas = { uygulanir: true, durum: "paylasildi", alt: 18 }; });
+      await page.getByRole("button", { name: "Try again" }).click();
+      await acik.waitFor({ timeout: 5000 });
+      not("yaş: paylaşılmayınca doğrulama istenir, paylaşılınca açılır", true);
+      await sor({ uygulanir: true, durum: "hata" });
+      await bekle(600);
+      not("yaş: mağaza yanıt veremezse uygulama kapanmaz", await acik.isVisible());
+      await page.evaluate(() => { const k = JSON.parse(localStorage.getItem("mantia")); delete k.onay; localStorage.setItem("mantia", JSON.stringify(k)); localStorage.removeItem("mantia.yas"); });
+      await page.reload();
+      await page.locator(".giris").waitFor({ timeout: 10000 });
+      await bekle(1200);
+      not("yaş: karşılama onaylanmadan mağazaya sorulmaz", (await page.evaluate(() => window.__sorulan)) === 0);
+    } catch (e) {
+      not("yaş sinyali", false, e.message.split("\n")[0]);
+      await ekran(page, "12-hata");
     }
     await ctx.close();
   }

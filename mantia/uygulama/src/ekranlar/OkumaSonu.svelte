@@ -221,8 +221,7 @@
 
 .kare {
   width: 100%;
-  max-height: min(46vh, 24rem);
-  max-height: min(46dvh, 24rem);
+  max-height: min(calc(var(--ekran) * 0.46), 24rem);
   margin-top: 1.375rem;
   border: 1px solid var(--cizgi);
   border-radius: 1.5rem;

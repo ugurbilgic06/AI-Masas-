@@ -25,7 +25,7 @@
   import DakikaPaneli from "./paneller/DakikaPaneli.svelte";
   import DilPaneli from "./paneller/DilPaneli.svelte";
   import IncelemePaneli from "./paneller/IncelemePaneli.svelte";
-  import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kapaliIncelemeGirisi, kayit, okuma, panelAc, sekmeMi, ui } from "./cekirdek/uygulama.svelte";
+  import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kapaliIncelemeGirisi, kayit, okuma, panelAc, sekmeMi, ui, yasBak } from "./cekirdek/uygulama.svelte";
   import { GECE_ZEMIN, GOK_CUBUK, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
   import { durumCubugu } from "./cekirdek/platform";
 
@@ -35,13 +35,14 @@
   const ekran = $derived.by(() => {
     if (!kayit.onay || kayit.onay.surum < ONAY_SURUM) return "onay";
     if (bolgeKapali()) return "kapali";
+    if (ui.yas !== "serbest") return "yas";
     if (ui.ekran === "okuma" && !okuma.etkin) return "oku";
     if (ui.ekran === "hazirlik" && !ui.tur) return "oku";
     if (ui.ekran === "son" && !okuma.sonuc) return "oku";
     return ui.ekran;
   });
   // Alt menü yalnız beş sekme ekranında görünür.
-  const sekme = $derived(ekran !== "onay" && ekran !== "kapali" && sekmeMi(ekran as never) ? (ekran as typeof ui.sekme) : null);
+  const sekme = $derived(sekmeMi(ekran as never) ? (ekran as typeof ui.sekme) : null);
 
   $effect(() => {
     document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
@@ -64,6 +65,20 @@
         <p>{t("We're sorry, Mantia isn't offered in every country. If you're travelling, it will work again once you're back in a country where it's available.")}</p>
         {#if kapaliIncelemeGirisi()}
           <button class="bag inceleme-bag" onclick={() => panelAc("inceleme")}>{t("Store review access")}</button>
+        {/if}
+      </div>
+    </div>
+  {:else if ekran === "yas"}
+    <div class="ekran kapali">
+      <div class="icerik">
+        <Marka boyut={38} />
+        {#if ui.yas === "kucuk"}
+          <h1 class="h2">{t("Mantia is for adults")}</h1>
+          <p>{t("The age range shared by your app store is under 18, so Mantia can't open on this phone.")}</p>
+        {:else}
+          <h1 class="h2">{t("Please confirm your age")}</h1>
+          <p>{t("Where you live, the law asks your app store to confirm that you're 18 or older before Mantia can open. Agree to share your age range when your phone asks, or check the age settings of your app store account, then try again.")}</p>
+          <button class="dugme" onclick={yasBak}>{t("Try again")}</button>
         {/if}
       </div>
     </div>

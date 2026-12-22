@@ -3,7 +3,7 @@
 //     işaretleri metin biçiminde, U+FE0E ile); yazı ailesi yalnız --baslik, --govde ve --mono.
 //   · Hata: renk, gradyan ve bulanık gölge yalnız temel.css değişkeni olarak tanımlanır (iki görünüm için);
 //     bileşen stili var(--...) kullanır. Betik blokları (tuval çizimi, veri) bu üç kurala girmez.
-//   · Hata: dvh birimini 108'den eski Android WebView tanımaz; her dvh satırının üstünde aynı satırın vh hâli durur.
+//   · Hata: dvh, svh, lvh birimleri yalnız temel.css'teki --ekran'da (108'den eski Android WebView tanımaz, satırı düşürür).
 // Çalıştırma: npm run denetle (CI'da derlemeden önce çalışır).
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -49,7 +49,7 @@ for (const f of dosyalar) {
       }
       yaz(i, k.ad);
     }
-    if (/\ddvh/.test(s) && satirlar[i - 1]?.replace(/(\d)vh/g, "$1dvh") !== s) yaz(i, "üstünde aynı satırın vh hâli olmalı");
+    if (/\d[dsl]vh/.test(s)) yaz(i, "ekran boyu var(--ekran) ile yazılmalı");
   });
 }
 for (const [ad, n] of uyarilar) console.log(`uyarı: ${n} satır, ${ad}`);
