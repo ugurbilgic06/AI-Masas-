@@ -263,7 +263,9 @@ class Denetim {
   }
 }
 async function baglan() {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 120; i++) {
+    // Yavaş öykünücüde açılış isteği ana ekranın takılmasıyla kaybolabiliyor: uygulama yeniden öne alınır.
+    if (i && i % 40 === 0) ac();
     const pid = surec();
     if (pid) {
       dene(() => adb("forward", `tcp:${KAPI}`, `localabstract:webview_devtools_remote_${pid}`));
