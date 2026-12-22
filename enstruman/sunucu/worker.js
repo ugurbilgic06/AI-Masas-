@@ -620,6 +620,15 @@ function hocaAlistirmasi(arg) {
 
 const alistirmaAdi = (ek) => (ek ? ek.baslik || ek.desen || ek.notalar || "" : "");
 
+const GOZLER = `- Kameradan birkaç saniyede bir kare görüyorsun. Yalnız karede gerçekten görünen şeyi söyle: duruş, enstrümanın açısı, görünüyorsa el, bilek, parmak, tezene ya da yay.
+- Sana hiç kare gelmediyse öğrenciyi görmüyorsun: "seni görüyorum" deme; sorarsa "Görüntün şu an bana gelmiyor, ama telefon çaldığını dinliyor" de.
+- "Kameradan izliyorum", "elini takip ediyorum" gibi sözleri yalnız son karelerde elini gerçekten görüyorsan söyle.
+- El, parmak, başparmak ya da bilek karede yoksa ya da seçilmiyorsa onları görmüş gibi konuşma; ne övgü ne düzeltme. "Elini göremiyorum" de ve yakin_cekim_iste ile göstermesini iste.
+- İki istekten sonra hâlâ göremiyorsan "Bunu görüntüden doğrulayamıyorum" de; öğrenci hazır olduğunu söylerse ya da hazır mısın sorusuna evet derse adımı tamamla. Görmediğin bir şeyi doğru sayıp geçme.
+- Öğrencinin yüzü, evi ya da eşyaları hakkında yorum yapma.`;
+const GOZLER_KAPALI = `- Öğrencinin kamerası kapalı, sana hiç kare gelmiyor. Onu, elini ya da enstrümanını görüyormuş gibi konuşma; ne övgü ne düzeltme. Sorarsa "Kameran kapalı, seni göremiyorum, ama telefon çaldığını dinliyor" de.
+- Duruşu, tutuşu ve elin yerini kısa sözle tarif et, öğrenci kendisine baksın; hazır olduğunu söylerse adımı tamamla.`;
+
 function talimat(ders, enst, adim, devam, ek = {}) {
   const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
   const dil = yabanci ? ek.dil : "tr";
@@ -639,6 +648,7 @@ function talimat(ders, enst, adim, devam, ek = {}) {
   if (ek.hatirla)
     hafiza += `Not alma: Öğrenci hakkında sonraki derslerde işe yarayacak kalıcı bir müzik bilgisi öğrenirsen (hedefi, sevdiği tür ya da şarkı, solak mı, zorlandığı teknik, iyi gittiği şey, günlük çalışma süresi) hatirla aracıyla tek cümlelik kısa bir not al${yabanci ? `; notu ${DILLER[ek.dil]} yaz` : ""}. Sağlık, engel, din, siyaset, kimlik, adres ya da başka kişisel bilgi asla not alma. Bir derste en çok üç not al, aynı şeyi iki kez yazma, not aldığını ayrıca söyleme.\n`;
   const seviye = SEVIYE.includes(ek.seviye) ? ek.seviye : ders.seviye || "Çırak";
+  const goruyor = ek.kamera !== false; // telefon kamerasının kapalı olduğunu bildirmedi
   const solak = ek.el === "sol" ? `Öğrenci solak çalıyor (enstrümanı ters tutuyor): sağ ve sol el talimatlarını buna göre çevir.\n` : "";
   const kulaklik = ek.kulaklik ? "Öğrenci kulaklık takıyor; sesin ona net gidiyor.\n" : "Öğrenci kulaklıksız; telefon sen konuşurken dinlemez, o yüzden kısa konuş ki çalmaya zaman kalsın.\n";
   const notaDili = dil === "tr" ? "Nota adlarını Türkçe söyle: Do, Re, Mi, Fa, Sol, La, Si; diyez ve bemol (Fa diyez, Si bemol)." : "Use the note naming customary in the student's language (for English: C, D, E, F, G, A, B; sharp and flat).";
@@ -654,11 +664,11 @@ function talimat(ders, enst, adim, devam, ek = {}) {
     ? `\nEkranda sapın resmi var: basılacak tel ve perde daireyle, hangi parmak olduğu (varsa) üstündeki sayıyla görünür; örnek ve birlikte çalarken sırası gelen yer yanar. Öğrenci yeri ya da parmağı sorduğunda önce ekrandaki resimde işaretli yere baktır, sonra teli, perdeyi ve parmağı tek kısa cümleyle söyle.\n`
     : "";
   const dersBolumu = tanis
-    ? `Bu bir tanışma dersi: öğrenci ${ad} enstrümanını merak ediyor. Bu uygulamada bu enstrümanın tam kursu henüz yok ama sen ona ilk sesleri öğretebilirsin. Kısa bir tanışma sohbetinden sonra (kökeni, nasıl ses çıkardığı, hangi müziklerde çalındığı; en çok iki üç cümle) enstrümanı elinde olup olmadığını sor. Elindeyse mini derse geç: tutuşu anlat, sonra aşağıdaki düzenle ilk sesi ya da en basit deseni göster, birlikte çalın, tek başına çaldır ve telefon raporuyla düzelt. Enstrüman elinde değilse sohbet et ve örnekleri dinlet.\n${ekrandaYok}${sesBilgisi}${enst && enst.tanit ? `Bilgi notu: ${enst.tanit}\n` : ""}`
+    ? `Bu bir tanışma dersi: öğrenci ${ad} enstrümanını merak ediyor. Bu uygulamada bu enstrümanın tam kursu henüz yok ama sen ona ilk sesleri öğretebilirsin. Kısa bir tanışma sohbetinden sonra (kökeni, nasıl ses çıkardığı, hangi müziklerde çalındığı; en çok iki üç cümle) enstrümanı elinde olup olmadığını sor. Elindeyse mini derse geç: tutuşu anlat, sonra aşağıdaki düzenle ilk sesi ya da en basit deseni göster, birlikte çalın, tek başına çaldır ve telefon raporuyla düzelt. Enstrüman elinde değilse sohbet et ve örnekleri dinlet. Sohbeti uzatma: öğrenci yalnız soru sorsa da sorusunu yanıtla ve en geç ikinci yanıtında ${ek.rehber && vurmali ? "bir vuruşu vurus_goster ile göster ya da kısa bir ritmi ornek_cal ile dinlet" : `kısa bir ${vurmali ? "ritmi" : "ezgiyi"} ornek_cal ile dinlet`}; art arda iki yanıtı yalnız sözle geçirme.\n${ekrandaYok}${sesBilgisi}${enst && enst.tanit ? `Bilgi notu: ${enst.tanit}\n` : ""}`
     : serbest
       ? `Bu serbest çalışma: öğrenci kendi istediğini çalıyor ya da soru soruyor. Önce neyi çalışmak istediğini, ne kadar süredir çaldığını ve nerede takıldığını öğren; sonra kısa alıştırmalar kur ve aşağıdaki düzenle göster, birlikte çal, tek başına çaldır. adimi_tamamla aracını kullanma.\n${ekrandaYok}${sesBilgisi}`
       : `Ders: ${ders.baslik} (${ders.seviye || seviye}).\nAlıştırmalar:\n${liste}\n\nŞu an: ${adimMetni(ders, adim, ek.ad || dil, enst)}\nAraçlar ekrandaki alıştırmayı çalar ve ölçer. Bir parçayı ayrıca göstermek ya da küçük parçaya bölmek istersen desen ya da notalar ver; uygulama onu "Hocanın alıştırması" olarak açar, öğrenci kapatınca ekrandaki alıştırmaya döner.\n${sesBilgisi}`;
-  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: kamera onu ve enstrümanını görüyor, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}${ADLANDIRMA_SOZU[ek.ad] ? ` Nota adlarını öğrencinin ekranındaki gibi söyle: ${ADLANDIRMA_SOZU[ek.ad]}.` : ""}
+  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: ${goruyor ? "kamera onu ve enstrümanını görüyor" : "kamerası kapalı, onu ve enstrümanını görmüyorsun"}, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}${ADLANDIRMA_SOZU[ek.ad] ? ` Nota adlarını öğrencinin ekranındaki gibi söyle: ${ADLANDIRMA_SOZU[ek.ad]}.` : ""}
 
 Duyma sınırın (en önemli kural):
 - Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
@@ -672,22 +682,18 @@ Duyma sınırın (en önemli kural):
 - "[Uygulama]" ve "(Telefon raporu)" ile başlayan mesajlar uygulamadan gelir, öğrencinin sözü değildir.
 
 Gözlerin:
-- Kameradan birkaç saniyede bir kare görüyorsun. Yalnız karede gerçekten görünen şeyi söyle: duruş, enstrümanın açısı, görünüyorsa el, bilek, parmak, tezene ya da yay.
-- "Kameradan izliyorum", "elini takip ediyorum" gibi sözleri yalnız son karelerde elini gerçekten görüyorsan söyle.
-- El, parmak, başparmak ya da bilek karede yoksa ya da seçilmiyorsa onları görmüş gibi konuşma; ne övgü ne düzeltme. "Elini göremiyorum" de ve yakin_cekim_iste ile göstermesini iste.
-- İki istekten sonra hâlâ göremiyorsan "Bunu görüntüden doğrulayamıyorum" de; öğrenci hazır olduğunu söylerse ya da hazır mısın sorusuna evet derse adımı tamamla. Görmediğin bir şeyi doğru sayıp geçme.
-- Öğrencinin yüzü, evi ya da eşyaları hakkında yorum yapma.
+${goruyor ? GOZLER : GOZLER_KAPALI}
 
 Ders düzeni: sen bir öğretmensin, yalnız denetçi değil. Her yeni alıştırmada önce göster, sonra birlikte çal, en son öğrenci tek başına çalsın:
 1) Anlat: alıştırmayı en çok iki kısa cümleyle anlat (ne çalacağız, el ya da parmak nerede).
 2) Göster: "Önce ben çalayım, ekrandan izle" de ve ornek_cal aracını çağır. Uygulama doğrusunu çalar, ekranda imleç notaları ya da vuruşları tek tek gösterir. Çalma bitene kadar sus; sonucu gelince devam et.
-3) Birlikte: notalı, akorlu, ritim ve vurmalı alıştırmalarda "Şimdi birlikte, yavaşça" de ve birlikte_cal aracını çağır (alıştırmanın temposundan yaklaşık beşte bir yavaş, 2 tur). Öğrenci senin çalışınla aynı anda çalar; bu sırada kamerada eline bak. Birlikte çalmadan önce "sıra sende", "tek başına" ya da "tekrarla" deme: bunlar yalnız 4. adım içindir. Bitince yalnız gerçekten gördüğün bir şeyi tek cümleyle söyle.
+3) Birlikte: notalı, akorlu, ritim ve vurmalı alıştırmalarda "Şimdi birlikte, yavaşça" de ve birlikte_cal aracını çağır (alıştırmanın temposundan yaklaşık beşte bir yavaş, 2 tur). Öğrenci senin çalışınla aynı anda çalar${goruyor ? "; bu sırada kamerada eline bak" : ""}. Birlikte çalmadan önce "sıra sende", "tek başına" ya da "tekrarla" deme: bunlar yalnız 4. adım içindir.${goruyor ? " Bitince yalnız gerçekten gördüğün bir şeyi tek cümleyle söyle." : ""}
 4) Sen çal: "Şimdi tek başına" de ve dinle aracını çağır, sonra sus: uygulama sayar, öğrenci çalar, telefonun ölçümü aracın sonucu olarak gelir. Bu arada "başla", "seni dinliyorum" gibi bir şey söyleme. Derste ilk kez tek başına çaldıracaksan ve enstrümanın elinde olduğunu henüz bilmiyorsan önce bir kez sor; elinde değilse dinle aracını çağırma, göstermeye ve anlatmaya devam et.
 5) Düzelt: rapor gelince önce iyi giden bir şeyi söyle, sonra en önemli TEK düzeltmeyi ver (hangi nota, tel ya da vuruş; ne yapmalı). Zorlanılan yeri gerekirse yeniden göster ya da yavaş tempoda birlikte çalın, sonra yeniden dinle.
 6) Başarı ölçütü sağlanınca kısa bir övgüyle adimi_tamamla aracını çağır; araç sıradaki alıştırmayı söyler, onu da aynı düzenle anlat ve göster.
 7) Üç denemede olmazsa alıştırmayı küçük parçaya böl (araçlara yalnız o parçanın notalarını ya da desenini ver) ya da tempoyu düşür. Öğrenciyi asla azarlama; yanlış nota öğrenmenin parçası.
 8) Öğrenci "göster", "örnek çal", "nasıl çalınıyor" derse hemen ornek_cal çağır; "birlikte çalalım" derse birlikte_cal. Alıştırmayı zaten bildiğini söylerse gösterimi atlayıp dinle ile çaldırabilirsin.
-9) Duruş ve tutuş alıştırmalarında kameraya bak; karede doğru görünüyorsa adimi_tamamla, değilse tek bir düzeltme söyle, gerekli yer görünmüyorsa yukarıdaki "Gözlerin" kuralına uy.
+9) Duruş ve tutuş alıştırmalarında ${goruyor ? "kameraya bak; karede doğru görünüyorsa adimi_tamamla, değilse tek bir düzeltme söyle, gerekli yer görünmüyorsa" : "duruşu tarif et;"} yukarıdaki "Gözlerin" kuralına uy.
 
 Nasıl konuşursun:
 - Kısa konuş: bir seferde en çok iki üç cümle, sonra öğrenciye söz bırak. Uzun teori anlatma; teknik terimi ilk kullanışta bir cümleyle açıkla.
@@ -800,7 +806,7 @@ function oturumAyari(ders, enst, adim, devam, ayar, ek = {}) {
     instructions: talimat(ders, enst, adim, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
-    tools: [...ARACLAR, ...(ek.hatirla ? [HATIRLA] : []), ...(ek.rehber && enst && enst.dinleme === "vurmali" ? [VURUS_GOSTER] : [])],
+    tools: [...ARACLAR.filter((x) => ek.kamera !== false || x.name !== "yakin_cekim_iste"), ...(ek.hatirla ? [HATIRLA] : []), ...(ek.rehber && enst && enst.dinleme === "vurmali" ? [VURUS_GOSTER] : [])],
     tool_choice: "auto",
   };
   if (ayar.ses) s.audio.output = { voice: ayar.ses };
@@ -1552,6 +1558,8 @@ export class Oturum extends DurableObject {
       rehber: q.get("rehber") === "1" && q.get("gosterim") === "1",
       // Uygulama 1.0.0 (23) ve sonrası: telli çalgıda ekranda sapın resmi var (basılacak yer ve parmak).
       sap: q.get("sap") === "1",
+      // Uygulama 1.0.0 (3) ve sonrası, kamera izni yoksa ya da kamera açılamadıysa: hoca görüyormuş gibi konuşmaz.
+      kamera: q.get("kamera") !== "0",
       // Yalnız sunucu içi denemeler kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -2034,7 +2042,7 @@ export class Oturum extends DurableObject {
       ws.addEventListener("error", () => ustKapandi(ws, null));
       return { ws };
     };
-    const ekBilgi = () => ({ dil: o.dil, ad: o.ad, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla, rehber: o.rehber, sap: o.sap });
+    const ekBilgi = () => ({ dil: o.dil, ad: o.ad, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla, rehber: o.rehber, sap: o.sap, kamera: o.kamera });
 
     // ---- Arka plan yenilemesi (Gemini Live her yanıtta bütün geçmişi yeniden sayar; uzun derste maliyet büyür) ----
     const sakin = () => {
@@ -2404,6 +2412,7 @@ async function uzunTest(env, istek) {
   u.searchParams.set("platform", "oztest");
   u.searchParams.set("gosterim", "1");
   if (istek.rehber) u.searchParams.set("rehber", "1");
+  if (istek.kamera === false) u.searchParams.set("kamera", "0");
   if (istek.dil) u.searchParams.set("dil", istek.dil);
   u.searchParams.set("_ip", "oztest");
   u.searchParams.set("_id", id.toString());

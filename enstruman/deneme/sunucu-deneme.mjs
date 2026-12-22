@@ -321,6 +321,28 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("sap resmi: eski uygulamada girmez", !(await sapli({})));
 }
 
+// 8d) Kamera kapalıysa (uygulama kamera=0 yollar) hoca görmediğini bilir ve yakın çekim isteyemez; tanışma dersinde hoca
+// yalnız soru soran öğrenciye de en geç ikinci yanıtında bir şey gösterir (0.3.8).
+{
+  const talimati = async (ek) => {
+    const once = (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n").length;
+    const d = ders({ cihaz: rastgeleCihaz(), platform: "ios", dil: "tr", gosterim: "1", ...ek });
+    await d.acildi;
+    await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır").catch(() => null);
+    d.gonder({ type: "bitir" });
+    await bekle(400);
+    d.ws.close();
+    return (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n").slice(once - 1).find((l) => / session\.update /.test(l)) || "";
+  };
+  const acik = await talimati({ enstruman: "gitar", ders: "gitar-1", adim: "0" });
+  not("kamera açık: hoca görür, hiç kare gelmediyse gördüğünü söylemez", /kamera onu ve enstrümanını görüyor/.test(acik) && /Sana hiç kare gelmediyse/.test(acik) && /yakin_cekim_iste/.test(acik), acik.slice(0, 200));
+  const kapali = await talimati({ enstruman: "gitar", ders: "gitar-1", adim: "0", kamera: "0" });
+  not("kamera kapalı: hoca görmediğini bilir, yakın çekim isteyemez", /kamerası kapalı/.test(kapali) && !/kamera onu ve enstrümanını görüyor|Sana hiç kare gelmediyse|yakin_cekim_iste/.test(kapali), kapali.slice(0, 200));
+  const darbuka = await talimati({ enstruman: "darbuka", ders: "tanis-darbuka", adim: "0", rehber: "1" });
+  const flut = await talimati({ enstruman: "flut", ders: "tanis-flut", adim: "0" });
+  not("tanışma dersi: en geç ikinci yanıtta bir şey gösterir (vurmalıda vuruş ya da ritim, ezgilide ezgi)", /bir vuruşu vurus_goster ile göster ya da/.test(darbuka) && /kısa bir ezgiyi ornek_cal ile dinlet/.test(flut), `${darbuka.slice(-160)} ‖ ${flut.slice(-160)}`);
+}
+
 // 9) Dile göre nota adları ve marka (0.3.2): solfej dillerinde Do-Re-Mi, Almancada H, öğrencinin ayarı (adl) önce gelir.
 {
   const gunluk = async () => (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n");

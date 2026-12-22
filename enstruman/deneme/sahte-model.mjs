@@ -147,7 +147,7 @@ function baglanti(ws) {
       en = t.includes("Yalnız English konuş");
       tanisVurmali = t.includes("Bu bir tanışma dersi") && t.includes("Bu bir vurmalı enstrüman");
       rehberli = (x.session.tools || []).some((a) => a.name === "vurus_goster");
-      const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık", "sapın resmi var"].filter((k) => t.includes(k));
+      const isaret = ["Önce ben çalayım", "Bu bir vurmalı enstrüman", "Bu bir tanışma dersi", "Duyma sınırın", "(Telefon raporu)", "Alıştırma", "tanışma sohbeti", "Bağlantı arka planda yenilendi", "derse ara verdi", "Öğrenciyi önceki derslerinden tanıyorsun", "solak", "kulaklık", "sapın resmi var", "kamera onu ve enstrümanını görüyor", "Sana hiç kare gelmediyse", "kamerası kapalı", "bir vuruşu vurus_goster ile göster ya da", "kısa bir ezgiyi ornek_cal ile dinlet"].filter((k) => t.includes(k));
       log("session.update", "baglanti=" + no, "dil=" + (en ? "en" : "tr"), "araclar=" + (x.session.tools || []).map((t) => t.name).join(","), "talimat=" + t.length + "kr", "isaret=" + isaret.join("|"));
       const ilk = (t.match(/Alıştırma \d+\/\d+: [^\n]*/) || [""])[0];
       if (ilk) log("alistirma", JSON.stringify(ilk.slice(0, 900)));
