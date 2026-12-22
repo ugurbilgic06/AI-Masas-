@@ -23,6 +23,8 @@ concurrency:
 jobs:
   ac:
     runs-on: ubuntu-latest
+    # Deneme: düşse de çalıştırma yeşil biter (hata postası gitmez); sonuç özette ve işin kendi durumunda görünür.
+    continue-on-error: true
     timeout-minutes: 40
     strategy:
       fail-fast: false
@@ -92,6 +94,9 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: false
           script: node atolyem/deneme/android-acilis.mjs "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/paket/denetim.apk" "$RUNNER_TEMP/cikti"
+      - name: Sonucu özete yaz
+        if: always()
+        run: bash atolyem/deneme/ozet.sh "Android API ${{ matrix.api }}" "${{ job.status }}" "$RUNNER_TEMP/cikti/sonuc.txt"
       - name: Ekranları küçült
         if: always()
         run: |
@@ -107,6 +112,7 @@ jobs:
     needs: ac
     if: always()
     runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
         with: { ref: atolyem-derleme }

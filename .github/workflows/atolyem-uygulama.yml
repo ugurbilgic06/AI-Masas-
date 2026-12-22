@@ -33,7 +33,8 @@ jobs:
       - name: Deneme APK'sı ve imzasız yayın paketi
         working-directory: atolyem/store-kit/android
         env: { VERSION_CODE: '${{ github.run_number }}' }
-        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease
+        # Kitaplık indirirken ağ kesilebilir (22 Ara 2026): bir kez daha denenir, gerçek derleme hatası ikinci kez de düşer.
+        run: chmod +x gradlew && { ./gradlew --no-daemon assembleDebug bundleRelease || { sleep 30; ./gradlew --no-daemon assembleDebug bundleRelease; }; }
       - name: Çıktıları atolyem-derleme dalına koy
         run: |
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
@@ -61,7 +62,21 @@ jobs:
       - run: npm run web && npx cap sync ios
       - name: İmzasız iOS derlemesi (derleniyor mu?)
         working-directory: atolyem/store-kit/ios/App
+        shell: bash # pipefail: derleme düşünce "| tail" hatayı yutmasın
         run: |
           xcodebuild -version
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tail -25
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal
+    if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash atolyem/deneme/mac-bekci.sh bekci "android|ios"
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120

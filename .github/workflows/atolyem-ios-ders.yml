@@ -31,6 +31,8 @@ jobs:
         with: { name: uygulama, path: '${{ runner.temp }}/cikti/App.tar.gz', if-no-files-found: error }
   ders:
     name: iOS ${{ matrix.makine.ios }}
+    # Deneme: düşse de çalıştırma yeşil biter (hata postası gitmez); sonuç özette ve işin kendi durumunda görünür.
+    continue-on-error: true
     needs: derle
     runs-on: ${{ matrix.makine.ad }}
     timeout-minutes: 90
@@ -48,3 +50,17 @@ jobs:
         env:
           HAZIR: ${{ runner.temp }}/App.tar.gz
           KAT: ${{ matrix.makine.kat || 1 }}
+      - if: always()
+        run: bash atolyem/deneme/ozet.sh "iOS ${{ matrix.makine.ios }}" "${{ job.status }}" "$RUNNER_TEMP/cikti/sonuc.txt"
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash atolyem/deneme/mac-bekci.sh bekci "derle"
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120

@@ -20,6 +20,8 @@ jobs:
     if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
     runs-on: ${{ matrix.makine.ad }}
     timeout-minutes: 60
+    # Deneme: düşse de çalıştırma yeşil biter (hata postası gitmez); sonuç özette ve işin kendi durumunda görünür.
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
@@ -44,5 +46,20 @@ jobs:
           O="$RUNNER_TEMP/cikti/sonuc.txt"; cat "$O"
           for s in ${{ matrix.makine.ios }}; do
             case $s in 18.*) N='[12]';; 27.*) N='[012]';; *) N=2;; esac # neden: calistir.sh'nin başı
-            grep -q "^\[$s\] iPhone tarafına ulaşan satın alma çağrısı: 2" "$O" && grep -qE "^\[$s\] SONUÇ $N işlem" "$O" || { echo "iOS $s: alım mağazaya ulaşmadı"; exit 1; }
+            grep -q "^\[$s\] iPhone tarafına ulaşan satın alma çağrısı: 2" "$O" && grep -qE "^\[$s\] SONUÇ $N işlem" "$O" || { echo "KALDI  iOS $s: alım mağazaya ulaşmadı" | tee -a "$O"; exit 1; }
           done
+      - if: always()
+        run: bash atolyem/deneme/ozet.sh "${{ matrix.kaynak }} paket, iOS ${{ matrix.makine.ios }}" "${{ job.status }}" "$RUNNER_TEMP/cikti/sonuc.txt"
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal
+    if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash atolyem/deneme/mac-bekci.sh bekci ""
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120
