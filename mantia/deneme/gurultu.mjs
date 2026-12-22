@@ -9,7 +9,7 @@ const SUNUCU = process.env.SUNUCU || "wss://mantia.vardan.systems";
 const HZ = 16000, PARCA = 1600; // 100 ms
 
 /** Senaryolar. oda: düz uğultunun düzeyi (rms, 0-1). tv: hiç susmayan konuşmanın düzeyi. soru: kişinin sorusu (saniye);
- *  hoparlörde o andan sonra rehberin sustuğu ilk aralıkta sorulur, kulaklıkta tam o anda (araya girer).
+ *  hoparlörde o andan sonra rehberin üç saniye sustuğu ilk aralıkta sorulur, kulaklıkta tam o anda (araya girer).
  *  kulaklik: rehber konuşurken de mikrofon gider (uygulamanın kulaklık ayarı); değilse telefon hoparlöründeki gibi susar. */
 export const SENARYO = {
   sessiz: { oda: 0.002, soru: [25], sure: 90 },
@@ -100,7 +100,7 @@ export function okuma(ad, s) {
               return bit();
             }
             const p = ses.subarray(n * PARCA, (n + 1) * PARCA);
-            if (soru < 0 && n / 10 >= sorulacak[0] && (s.kulaklik || Date.now() > calmaBitis + 1200)) {
+            if (soru < 0 && n / 10 >= sorulacak[0] && (s.kulaklik || Date.now() > calmaBitis + 3000)) {
               sorulacak.shift();
               soru = 0;
               yaz("SORU");
