@@ -21,7 +21,8 @@
 //        yanıtına yazmaması söylenir.
 // 0.3.10: koça bağlanılamayınca (429, geçici hata) sunucu kendisi yeniden dener, olmazsa nedeni söyler (önce uygulama
 //        "internetini kontrol et" diyordu); bekleme dakikadan düşmez. Bağlantı kurulurken kapanan telefon koçta açık
-//        oturum bırakmaz. Ağı sessizce kopan telefonun provası 20 sn'de biter, süresi son gelen veride durur.
+//        oturum bırakmaz. Ağı sessizce kopan telefonun provası 20 sn'de biter, süresi son gelen veride durur. Aynı telefon
+//        yeniden bağlanınca eski prova hemen kapanır; uzun süre kopuk kalan prova kendiliğinden yeniden başlamaz.
 import { DurableObject } from "cloudflare:workers";
 
 const SURUM = "0.3.10";
@@ -88,6 +89,8 @@ const MESAJ = {
     yogun: "Koç şu an çok yoğun. Dakikaların duruyor, birkaç dakika sonra tekrar dene.",
     koptu: "Bağlantı koptu, yeniden bağlanıyorum.",
     sustu: "Cihazından görüntü ve ses gelmiyor; süren boşa gitmesin diye provayı kapattık.",
+    uzun_ara: "Bağlantın uzun süre koptu; dakikaların boşa gitmesin diye provayı kapattık.",
+    yeni_baglanti: "Provan başka bir pencerede açıldı.",
     sunucu: "Beklenmeyen bir sorun oldu. Tekrar dene.",
     sure: "Bu provanın süresi doldu.",
     uygulama_kapali: "Beden Dili Koçu uygulamada çok yakında açılıyor.",
@@ -113,6 +116,8 @@ const MESAJ = {
     yogun: "The coach is very busy right now. Your minutes are safe. Please try again in a few minutes.",
     koptu: "The connection dropped, reconnecting.",
     sustu: "No picture or sound is coming from your device, so we closed the practice to save your time.",
+    uzun_ara: "Your connection was lost for a while, so we closed the practice to save your minutes.",
+    yeni_baglanti: "Your practice was opened in another window.",
     sunucu: "Something unexpected went wrong. Please try again.",
     sure: "This practice session's time is up.",
     uygulama_kapali: "The Body Language Coach is coming to the app very soon.",
@@ -1238,16 +1243,31 @@ export class Merkez extends DurableObject {
     return { ok: true, ad: b.ad, kalan_sn: b.kalan_sn, hak_sn: b.hak_sn, servis: s.ok, neden: s.kod || null };
   }
   async oturumBasla(kodHam, ip, oturum, cihaz) {
-    const b = await this.kodBul(kodHam, ip);
+    let b = await this.kodBul(kodHam, ip);
+    if (!b.ok) return b;
+    if (await this.eskiyiKapat(b.kod, cihaz)) b = await this.kodBul(kodHam, ip);
     if (!b.ok) return b;
     const s = await this.kodServisi(b.ayar);
     if (!s.ok) return s;
     if (b.kalan_sn < 20) return { ok: false, kod: "kota" };
     const eski = this.aktif.get(b.kod);
-    // Aynı cihaz yeniden bağlanıyorsa (ağ koptu) eski oturumun yerini alır.
     if (eski && eski.cihaz !== cihaz && Date.now() - eski.son < 45e3) return { ok: false, kod: "acik_oturum" };
     this.aktif.set(b.kod, { oturum, cihaz, t: Date.now(), son: Date.now() });
     return { ok: true, kod: b.kod, ad: b.ad, anahtar: await this.anahtar(), ayar: b.ayar, kalan_sn: b.kalan_sn };
+  }
+  // Aynı telefon yeniden bağlanıyor: ağ değişince eski bağlantının kapandığı haberi gelmeyebilir. Eski prova önce kapanır ve
+  // son yazımını yapar; kalan dakika ve yarım provanın izi bundan sonra okunur.
+  async eskiyiKapat(kod, cihaz) {
+    const eski = this.aktif.get(kod);
+    if (!eski || eski.cihaz !== cihaz) return false;
+    this.aktif.delete(kod);
+    try {
+      const ad = this.env.OTURUM;
+      await Promise.race([ad.get(ad.idFromString(eski.oturum)).kapat(), new Promise((c) => setTimeout(c, 1500))]);
+    } catch (e) {
+      console.log("eski oturum kapat", String(e));
+    }
+    return true;
   }
   async canliSinyal(kod) {
     const x = this.aktif.get(kod);
@@ -1417,6 +1437,8 @@ export class Merkez extends DurableObject {
     const s = await this.servisDurumu(a);
     if (!s.ok) return s;
     if (!uyeMi(uye)) uye = "";
+    const hesap = uye ? "u:" + uye : "c:" + cihaz;
+    await this.eskiyiKapat(hesap, cihaz);
     const h = await this.hakHesapla(cihaz, uye, platform, false, a);
     let havuzlar = h.havuzlar, neden = null;
     const u = havuzlar.find((x) => x.tur === "ucretsiz");
@@ -1428,7 +1450,6 @@ export class Merkez extends DurableObject {
     }
     const toplam = havuzlar.reduce((t, x) => t + x.kalan, 0);
     if (toplam < 20) return { ok: false, kod: neden || "hak_yok" };
-    const hesap = uye ? "u:" + uye : "c:" + cihaz;
     const eski = this.aktif.get(hesap);
     if (eski && eski.cihaz !== cihaz && Date.now() - eski.son < 45e3) return { ok: false, kod: "acik_oturum_uye" };
     this.aktif.set(hesap, { oturum, cihaz, t: Date.now(), son: Date.now() });
@@ -1442,11 +1463,19 @@ export class Merkez extends DurableObject {
 
 // ---------- Oturum: tek prova, iki WebSocket arasında aktarım ----------
 const YENIDEN_MS = [2000, 3500, 5000]; // koça bağlanılamazsa yeniden deneme aralıkları
+const BAGLAN_EN_COK_MS = 20e3; // kullanıcı bağlanmayı en çok bu kadar bekler
 // Ağı kopan telefondan kapanış gelmeyebilir. Canlı telefon kare_ms'de bir kare gönderir (mikrofon kapalıyken de): bu kadar
 // süre hiçbir şey gelmezse prova biter. Hiç kare gelmemişse uygulamanın kendi sessizlik sınırından (150 sn) uzun beklenir.
 const SUSTU_MS = 20e3;
 const SUSTU_KARESIZ_MS = 180e3;
+// Kopan prova bu süreden sonra kendiliğinden sürmez (uygulamanın kendi sessizlik sınırı).
+const UZUN_ARA_MS = 150e3;
+const KOPAN = new Set(["istemci_sustu", "istemci_kapatti", "istemci_hata", "yeni_baglanti"]);
 export class Oturum extends DurableObject {
+  // Aynı telefon yeniden bağlandı (Merkez.eskiyiKapat): bu prova yerini yenisine bırakır, son yazımı bitince döner.
+  async kapat() {
+    if (this.bitir) await this.bitir("yeni_baglanti");
+  }
   async fetch(req) {
     const q = new URL(req.url).searchParams;
     const [istemci, sunucu] = Object.values(new WebSocketPair());
@@ -1496,7 +1525,7 @@ export class Oturum extends DurableObject {
     // Kullanımı D1'e işler (her 30 sn ve sonda).
     const yaz = async (son, kod) => {
       // Süre telefondan veri geldiği sürece işler: bağlantısı sessizce kopan telefonun son verisinden sonrası düşülmez.
-      const simdi = Math.max(s.sonYazim, s.kare || kod === "istemci_sustu" ? Math.min(Date.now(), s.gelenT + Math.max(4000, 2 * s.kareMs)) : Date.now());
+      const simdi = Math.max(s.sonYazim, s.kare || KOPAN.has(kod) ? Math.min(Date.now(), s.gelenT + Math.max(4000, 2 * s.kareMs)) : Date.now());
       const ek = Math.max(0, Math.round((simdi - s.sonYazim) / 1000));
       s.sonYazim = simdi;
       const sure = Math.round((simdi - s.basla) / 1000);
@@ -1536,13 +1565,15 @@ export class Oturum extends DurableObject {
       try { yukari && yukari.close(1000, "bitti"); } catch {}
       // Önce merkezden düş: istemci hemen yeniden bağlanırsa "açık oturum" sanılmasın.
       await m.oturumBitti(o.kod, o.id).catch(() => {});
-      const neden = { tavan: s.uygulama ? T.ucretsiz_tavan : T.tavan, sure: T.sure, kota: s.uygulama ? T.hak_bitti : T.kota, yukari_kapandi: T.koptu, yukari_hata: T.koptu, sunucu: T.sunucu, yogun: T.yogun, kredi_bitti: T.kredi_bitti, koc_yok: T.yukari, istemci_sustu: T.sustu }[kod] || null;
-      // Uygulamaya "sustu" denmez: telefon aslında açıksa yalnız kapanışı görür ve kaldığı yerden yeniden bağlanır.
-      if (kod !== "istemci_sustu" || o.platform === "web") gonder({ type: "io.durdu", kod, neden });
+      const neden = { tavan: s.uygulama ? T.ucretsiz_tavan : T.tavan, sure: T.sure, kota: s.uygulama ? T.hak_bitti : T.kota, yukari_kapandi: T.koptu, yukari_hata: T.koptu, sunucu: T.sunucu, yogun: T.yogun, kredi_bitti: T.kredi_bitti, koc_yok: T.yukari, istemci_sustu: T.sustu, uzun_ara: T.uzun_ara, yeni_baglanti: T.yeni_baglanti }[kod] || null;
+      // Uygulamaya "sustu" ve "yeni bağlantı" denmez: telefon aslında açıksa yalnız kapanışı görür, kaldığı yerden yeniden
+      // bağlanır. Sitede (bilgisayarda gizli ya da ikinci sekme) neden yazılır.
+      if ((kod !== "istemci_sustu" && kod !== "yeni_baglanti") || o.platform === "web") gonder({ type: "io.durdu", kod, neden });
       try { sunucu.close(1000, String(kod || "bitti").slice(0, 60)); } catch {}
       // Koça hiç bağlanamayan prova kayda ve dakika hesabına girmez.
       if (s.acildi) await yaz(true, kod);
     };
+    this.bitir = bitir;
 
     if (!o.cihaz || o.cihaz.length < 8) {
       gonder({ type: "io.durdu", kod: "cihaz", neden: T.sunucu });
@@ -1580,10 +1611,19 @@ export class Oturum extends DurableObject {
     sunucu.addEventListener("close", () => bitir("istemci_kapatti"));
     sunucu.addEventListener("error", () => bitir("istemci_hata"));
     if (o.kapi.kapandi || sunucu.readyState > 1) return bitir("istemci_kapatti");
+    // Uzun süre kopuk kalan telefon (iPhone uygulamayı uyutmuş, çıkış haberi gelmemiş olabilir) dönünce koç kendiliğinden
+    // yeniden başlamaz: prova kapanır, kullanıcı isterse kendisi sürdürür.
+    if (o.devam) {
+      const y = await env.DB.prepare("SELECT bitis, kapanis FROM oturum WHERE cihaz = ? AND basla > ? ORDER BY basla DESC LIMIT 1").bind(o.cihaz.slice(0, 12), Date.now() - 2 * 3600e3).first().catch(() => null);
+      if (y && (!y.kapanis || KOPAN.has(y.kapanis)) && Date.now() - y.bitis > UZUN_ARA_MS) return bitir("uzun_ara");
+      if (s.bitti) return;
+    }
 
     // Yukarı bağlantı (OpenRouter Realtime). Hesapta aynı anda açık oturum ve dakikada açılan bağlantı sayısı sınırlı
-    // (bütün uygulamalar ortak): 429 ve geçici hatalarda birkaç saniye arayla yeniden denenir. Beklenen süre dakikadan
-    // düşmez. Son yanıt "yukari" ile başlamaz: uygulama yeniden bağlanmayı denemez, nedeni gösterir.
+    // (bütün uygulamalar ortak): 429 ve geçici hatalarda birkaç saniye arayla yeniden denenir. 402 iki anlama gelir:
+    // "in_flight_budget" geçicidir (açık ve yeni biten provalara ayrılan tutar), ötekiler anahtarın ya da hesabın bütçesi
+    // bitti demektir. Beklenen süre dakikadan düşmez. Son yanıt "yukari" ile başlamaz: uygulama yeniden bağlanmayı
+    // denemez, nedeni gösterir.
     let r;
     for (let i = 0; ; i++) {
       try {
@@ -1595,17 +1635,18 @@ export class Oturum extends DurableObject {
       }
       if (r.status === 101 && r.webSocket) break;
       if (s.bitti) return;
-      const gecici = r.status === 0 || r.status === 408 || r.status === 429 || r.status >= 500;
-      if (!gecici || i >= YENIDEN_MS.length) {
-        let govde = "";
-        try { govde = r.text ? (await r.text()).slice(0, 500) : r.err; } catch {}
-        await kaydet(env, "yukari_hata", { durum: r.status, deneme: i + 1, govde, model: ayar.model });
-        return bitir(r.status === 429 ? "yogun" : r.status === 402 || r.status === 403 ? "kredi_bitti" : "koc_yok");
+      let govde = "";
+      try { govde = r.text ? (await r.text()).slice(0, 1000) : r.err; } catch {}
+      const yogun = r.status === 429 || (r.status === 402 && govde.includes("in_flight"));
+      const gecici = yogun || r.status === 0 || r.status === 408 || r.status >= 500;
+      const ara = Math.max(YENIDEN_MS[i] || 0, +((r.headers && r.headers.get("Retry-After")) || 0) * 1000 || 0) + Math.random() * 400;
+      if (!gecici || i >= YENIDEN_MS.length || Date.now() - s.basla + ara > BAGLAN_EN_COK_MS) {
+        await kaydet(env, "yukari_hata", { durum: r.status, deneme: i + 1, govde: govde.slice(0, 500), model: ayar.model });
+        return bitir(yogun ? "yogun" : r.status === 402 || r.status === 403 ? "kredi_bitti" : "koc_yok");
       }
       s.olay.yeniden = i + 1;
       s.olay["yukari_" + r.status] = (s.olay["yukari_" + r.status] || 0) + 1;
-      try { r.body && (await r.body.cancel()); } catch {}
-      await new Promise((c) => setTimeout(c, YENIDEN_MS[i]));
+      await new Promise((c) => setTimeout(c, ara));
       if (s.bitti) return;
     }
     yukari = r.webSocket;

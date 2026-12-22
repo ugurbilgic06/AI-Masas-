@@ -22,11 +22,11 @@ const d1 = (sql) => {
   return (j[j.length - 1] || {}).results || [];
 };
 const ayar = async (alanlar) => (await fetch(`${TABAN}/yonetim/ayar?kod=yerel`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" })).status;
-const model = async (durum, n, gecikme = 0) => (await fetch(`${MODEL}/yogun?durum=${durum}&n=${n}&gecikme=${gecikme}`)).json();
+const model = async (durum, n, gecikme = 0, kaynak = "", sonra = 0) => (await fetch(`${MODEL}/yogun?durum=${durum}&n=${n}&gecikme=${gecikme}&kaynak=${kaynak}&sonra=${sonra}`)).json();
 const acik = async () => (await fetch(`${MODEL}/acik`)).json();
 const hak = async (cihaz, ip) => (await fetch(`${TABAN}/api/hak?cihaz=${cihaz}&platform=ios&dil=tr`, { headers: { "CF-Connecting-IP": ip } })).json();
-function baglan({ cihaz = rast(), dil = "tr", ip = yeniIp(), uye = "", platform = "ios" } = {}) {
-  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?uye=${uye}&dil=${dil}&senaryo=gorusme&cihaz=${cihaz}&platform=${platform}&surum=yogun-deneme&izin=3`, { headers: { "CF-Connecting-IP": ip } });
+function baglan({ cihaz = rast(), dil = "tr", ip = yeniIp(), uye = "", platform = "ios", devam = 0 } = {}) {
+  const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?uye=${uye}&dil=${dil}&senaryo=gorusme&cihaz=${cihaz}&platform=${platform}&surum=yogun-deneme&izin=3&devam=${devam}`, { headers: { "CF-Connecting-IP": ip } });
   const b = { ws, cihaz, ip, olaylar: [], kapandi: false, t: Date.now(), son: 0 };
   ws.on("message", (d) => {
     try { b.olaylar.push(JSON.parse(d.toString())); b.son = Date.now(); } catch {}
@@ -88,12 +88,32 @@ async function sunucuDenemesi() {
   yaz("yoğunluk geçince aynı telefon hemen girebiliyor", (await sonuclan(ikinci)) === "hazır");
   await bitir(ikinci);
 
+  // 402 "in_flight_budget" geçicidir (yeni biten provanın hesabı kapanmadan gelen bağlantı): yeniden denenir
+  await model(402, 2, 0, "openrouter_in_flight_budget");
+  b = baglan();
+  yaz("geçici 402'den sonra prova açılıyor", (await sonuclan(b)) === "hazır" && (await acik()).denenen === 3);
+  await bitir(b);
+  await model(402, 99, 0, "openrouter_in_flight_budget");
+  b = baglan();
+  r = await sonuclan(b);
+  yaz("hep geçici 402: \"yogun\"", r === "yogun" && (await acik()).denenen === 4, `${r}, ${Date.now() - b.t} ms`);
+  // Sunucu uzun beklememizi istiyorsa kullanıcı boşuna bekletilmez
+  await model(429, 99, 0, "", 60);
+  b = baglan();
+  r = await sonuclan(b);
+  yaz("Retry-After 60 sn: hemen \"yogun\"", r === "yogun" && Date.now() - b.t < 2500 && (await acik()).denenen === 1, `${r}, ${Date.now() - b.t} ms`);
+  await model(429, 1, 0, "", 4);
+  b = baglan();
+  r = await sonuclan(b);
+  yaz("Retry-After 4 sn: o kadar bekleyip açılıyor", r === "hazır" && Date.now() - b.t > 4000 && Date.now() - b.t < 7000, `${r}, ${Date.now() - b.t} ms`);
+  await bitir(b);
+
   // 3. Kredi ya da anahtar sınırı: beklemeden, dakikası durduğu söylenir
-  for (const durum of [402, 403]) {
-    await model(durum, 99);
+  for (const [durum, kaynak] of [[402, "openrouter_credits"], [402, "openrouter_key_limit"], [403, "openrouter_key_limit"]]) {
+    await model(durum, 99, 0, kaynak);
     b = baglan();
     r = await sonuclan(b);
-    yaz(`${durum}: hemen "kredi_bitti"`, r === "kredi_bitti" && /Dakikaların duruyor/.test(bul(b, "io.durdu").neden) && Date.now() - b.t < 2500 && (await acik()).denenen === 1, `${r}, ${Date.now() - b.t} ms`);
+    yaz(`${durum} ${kaynak}: hemen "kredi_bitti"`, r === "kredi_bitti" && /Dakikaların duruyor/.test(bul(b, "io.durdu").neden) && Date.now() - b.t < 2500 && (await acik()).denenen === 1, `${r}, ${Date.now() - b.t} ms`);
   }
 
   // 4. Geçici sunucu hatası: dener, olmazsa "biraz sonra" der
@@ -190,6 +210,50 @@ async function sunucuDenemesi() {
   const gecen = Math.round((Date.now() - canli.t) / 1000);
   await bitir(canli);
   await bitir(karesiz);
+  // Aynı telefon ağ değişince (kapanış gelmeden) yeniden bağlanıyor: eski prova hemen kapanır, son yazımı yapar
+  const eskiB = baglan();
+  await sonuclan(eskiB);
+  kareler(eskiB, 60000);
+  await bekle(7000);
+  const yeniB = baglan({ cihaz: eskiB.cihaz, ip: eskiB.ip, devam: 1 });
+  r = await sonuclan(yeniB);
+  const e9 = satir(eskiB).find((x) => x.kapanis === "yeni_baglanti") || {};
+  yaz("aynı telefon yeniden bağlanınca eski prova kapanıyor", r === "hazır" && eskiB.kapandi && !bul(eskiB, "io.durdu") && (await acik()).acik === 1, `${r}, eski ${e9.kapanis} ${e9.sure_sn} sn`);
+  yaz("yeni prova kalan dakikayı eskisinin süresi düşülmüş görüyor", e9.sure_sn >= 6 && bul(yeniB, "io.hazir")?.kalan_sn === 300 - e9.sure_sn, `kalan ${bul(yeniB, "io.hazir")?.kalan_sn}`);
+  await bitir(yeniB);
+  const s1 = baglan({ platform: "web" });
+  await sonuclan(s1);
+  const s2 = baglan({ platform: "web", cihaz: s1.cihaz, ip: s1.ip });
+  r = await sonuclan(s2);
+  await bekle(300);
+  yaz("sitede ikinci pencere: ilkinde neden yazıyor", r === "hazır" && bul(s1, "io.durdu")?.kod === "yeni_baglanti" && /başka bir pencerede/.test(bul(s1, "io.durdu").neden), bul(s1, "io.durdu")?.neden);
+  await bitir(s2);
+
+  // Uzun süre kopuk kalan telefon dönünce koç kendiliğinden başlamıyor (kayıtta bitiş geri alınarak denenir)
+  const uz = baglan();
+  await sonuclan(uz);
+  kareler(uz, 60000);
+  await bekle(3000);
+  uz.ws.terminate();
+  await bekle(1500);
+  yaz("birden kopan bağlantı kopmuş sayılıyor", satir(uz)[0]?.kapanis === "istemci_kapatti" || satir(uz)[0]?.kapanis === "istemci_hata", satir(uz)[0]?.kapanis);
+  const kisa = baglan({ cihaz: uz.cihaz, ip: uz.ip, devam: 1 });
+  yaz("kısa kopmadan sonra prova sürüyor", (await sonuclan(kisa)) === "hazır");
+  kisa.ws.terminate();
+  await bekle(1500);
+  const geriAl = () => execFileSync(WRANGLER, ["d1", "execute", "DB", "--local", "--json", "--command", `UPDATE oturum SET basla = basla - 200000, bitis = bitis - 200000 WHERE cihaz = '${uz.cihaz.slice(0, 12)}'`], { cwd: __dirname, stdio: "pipe" });
+  geriAl();
+  await model(0, 0);
+  const uzun = baglan({ cihaz: uz.cihaz, ip: uz.ip, devam: 1 });
+  r = await sonuclan(uzun);
+  yaz("uzun kopmadan sonra kendiliğinden başlamıyor", r === "uzun_ara" && /uzun süre koptu/.test(bul(uzun, "io.durdu").neden) && (await acik()).denenen === 0, `${r} | ${bul(uzun, "io.durdu")?.neden}`);
+  const elle = baglan({ cihaz: uz.cihaz, ip: uz.ip });
+  yaz("kullanıcı kendisi sürdürünce açılıyor", (await sonuclan(elle)) === "hazır");
+  await bitir(elle);
+  geriAl();
+  const temizB = baglan({ cihaz: uz.cihaz, ip: uz.ip, devam: 1 });
+  yaz("kullanıcının bitirdiği provadan sonra ilk bağlantısı kopan yeni prova engellenmiyor", (await sonuclan(temizB)) === "hazır");
+  await bitir(temizB);
   yaz("süren provaların süresi tam işliyor", [canli, karesiz].every((x) => Math.abs((satir(x)[0] || {}).sure_sn - gecen) <= 3), `${(satir(canli)[0] || {}).sure_sn} ve ${(satir(karesiz)[0] || {}).sure_sn} sn, geçen ${gecen}`);
 }
 

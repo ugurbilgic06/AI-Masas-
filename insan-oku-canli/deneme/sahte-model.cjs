@@ -12,7 +12,7 @@ const KAYIT = [];
 let harcama = 0;
 let sinir = 20; // anahtarın kendi sınırı (null: sınırsız)
 let suskun = false; // true: /v1/key yanıt vermez
-let ret = { durum: 0, n: 0, gecikme: 0 }; // sıradaki n bağlantı bu durumla geri çevrilir; gecikme: kabul etmeden önce beklenen ms
+let ret = { durum: 0, n: 0, gecikme: 0 }; // sıradaki n bağlantı bu durumla geri çevrilir (kaynak: limit_source, sonra: Retry-After); gecikme: kabul etmeden önce beklenen ms
 let denenen = 0; // açılmak istenen bağlantı sayısı
 const log = (...a) => {
   const s = a.map((x) => (typeof x === "string" ? x : JSON.stringify(x))).join(" ");
@@ -48,7 +48,7 @@ const sahte = http.createServer((req, res) => {
   // /yogun?durum=429&n=2&gecikme=0: sıradaki n bağlantıyı geri çevirir (yogun-deneme.cjs). /acik: açık ve denenen bağlantılar.
   if (req.url.startsWith("/yogun?")) {
     const q = new URL(req.url, "http://x").searchParams;
-    ret = { durum: +(q.get("durum") || 0), n: +(q.get("n") || 0), gecikme: +(q.get("gecikme") || 0) };
+    ret = { durum: +(q.get("durum") || 0), n: +(q.get("n") || 0), gecikme: +(q.get("gecikme") || 0), kaynak: q.get("kaynak") || "", sonra: +(q.get("sonra") || 0) };
     denenen = 0;
   }
   if (req.url.startsWith("/yogun?") || req.url === "/acik") {
@@ -85,7 +85,7 @@ sahte.on("upgrade", (req, sock, head) => {
   denenen++;
   if (ret.n > 0) {
     ret.n--;
-    return sock.end(`HTTP/1.1 ${ret.durum} Sahte\r\nContent-Type: application/json\r\nConnection: close\r\n\r\n` + JSON.stringify({ error: { code: ret.durum, message: "sahte ret" } }));
+    return sock.end(`HTTP/1.1 ${ret.durum} Sahte\r\nContent-Type: application/json\r\n${ret.sonra ? `Retry-After: ${ret.sonra}\r\n` : ""}Connection: close\r\n\r\n` + JSON.stringify({ error: { code: ret.durum, message: "sahte ret", metadata: { limit_source: ret.kaynak } } }));
   }
   if (ret.gecikme) setTimeout(() => wss.handleUpgrade(req, sock, head, (ws) => oturum(ws)), ret.gecikme);
   else wss.handleUpgrade(req, sock, head, (ws) => oturum(ws));

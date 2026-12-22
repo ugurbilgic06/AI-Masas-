@@ -54,10 +54,13 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   - 0.3.6'ya kadar günlük tavan ve bütçe herkesi durduruyordu. Deneme: `tavan-deneme.cjs` (31 kontrol).
 - Koça bağlanılamazsa (0.3.10): OpenRouter hesabında aynı anda açık canlı oturum ve anahtar başına dakikada açılan yeni
   bağlantı sayısı sınırlıdır (canlı oturum sınırı bütün uygulamalarda ortak); aşılınca bağlantı 429 ile geri çevrilir.
-  - Sunucu 429, 408, 5xx ve ağ hatasında 2, 3,5 ve 5 sn arayla üç kez daha dener. Bekleme dakikadan düşmez, süre koça
-    bağlanınca başlar.
-  - Yine olmazsa `io.durdu` kodu: `yogun` (429, "çok yoğun, dakikaların duruyor"), `kredi_bitti` (402 ve 403; yeniden
-    denenmez), `koc_yok` (ötekiler). Kayda ve dakikaya girmez; ayrıntı D1 `kayit` tablosunda `yukari_hata` satırı.
+  - 402 iki anlama gelir: `limit_source` "openrouter_in_flight_budget" geçicidir (her açık prova için bakiyeden 0,50 $
+    ayrılır, yeni biten provanın hesabı kapanana kadar da gelebilir); "openrouter_key_limit" ve "openrouter_credits"
+    bütçe bitti demektir.
+  - Sunucu 429, geçici 402, 408, 5xx ve ağ hatasında 2, 3,5 ve 5 sn arayla (`Retry-After` daha uzunsa o kadar) üç kez
+    daha dener; kullanıcı en çok 20 sn bekler. Bekleme dakikadan düşmez, süre koça bağlanınca başlar.
+  - Yine olmazsa `io.durdu` kodu: `yogun` (429 ve geçici 402, "çok yoğun, dakikaların duruyor"), `kredi_bitti` (öteki
+    402 ve 403; yeniden denenmez), `koc_yok` (ötekiler). Kayda ve dakikaya girmez; ayrıntı D1 `kayit` tablosunda `yukari_hata` satırı.
   - Bu kodlar bilerek `yukari` ile başlamaz: uygulama 1.2.0 ve 1.2.1 `yukari…` ve `sunucu` kodlarında üç kez yeniden
     bağlanıp sonunda "İnternetini kontrol edip tekrar dene" der. Öteki kodlarda sunucunun yazdığı nedeni gösterir.
   - Bağlantı kurulurken (hak, hafıza okunurken ya da yeniden deneme beklenirken) kapanan telefon koçta açık oturum,
@@ -69,7 +72,12 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   - Uygulamaya yalnız kapanış gider: telefon aslında açıksa kendisi yeniden bağlanıp sürdürür (1.2.0'da da). Sitede
     nedeni yazılır.
   - Kendi kendini deneme (`oz_test`) az kare gönderdiği için 5 sn'de bir `ping` atar.
-- Deneme: `yogun-deneme.cjs` (33 kontrol, `YALNIZ=ekran` yalnız tarayıcı bölümü).
+- Ağ değişimi (0.3.10): aynı telefon yeniden bağlanınca Merkez eski provayı hemen kapatır (`yeni_baglanti`); yenisi, eski
+  prova son yazımını yaptıktan sonra başlar (kalan dakika ve yarım provanın izi doğru okunur).
+- Uzun kopma (0.3.10): iPhone uygulamayı uyutursa çıkış haberi gelmeyebilir ve dönüşte sayfa kendiliğinden yeniden bağlanır
+  (`devam=1`). Son veriden 150 sn'den uzun geçmişse prova `uzun_ara` ile kapanır: kamera ve koç kimse dokunmadan
+  başlamaz, kullanıcı isterse kendisi sürdürür. Kullanıcının bitirdiği provadan sonra uygulanmaz.
+- Deneme: `yogun-deneme.cjs` (46 kontrol, yaklaşık 4 dk; `YALNIZ=ekran` yalnız tarayıcı bölümü).
 - Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet
