@@ -13,7 +13,7 @@ const SUNUCU = process.env.SUNUCU || "wss://atolyem.vardan.systems";
 /** Senaryolar. tv: arkada hiç susmayan konuşmanın düzeyi (rms, 0-1). kalabalik: aynı anda konuşan altı kişi. tur, gur: atölye
  *  sesi ve düzeyi. soru: öğrencinin sorusunun en erken saniyesi (hoca susunca sorar), bak: ondan sonra "İşime bak" düğmesi.
  *  kapi: sunucunun mikrofon kapısı burada çalışır (yayından önce denemek için). kulaklik: hoca konuşurken de mikrofon gider.
- *  kes: ilk soru hoca konuşurken, tam o saniyede sorulur. */
+ *  kes: ilk soru hoca konuşurken, tam o saniyede sorulur. erken: "İşime bak"a hoca soruyu yanıtlarken dokunulur. */
 const DERS = { soru: [12] };
 export const SENARYO = {
   sessiz: DERS,
@@ -27,6 +27,9 @@ export const SENARYO = {
   cekic: { ...DERS, tur: "cekic", gur: 0.06 },
   zimpara: { ...DERS, tur: "zimpara", gur: 0.06 },
   kes: { soru: [6, 18], kes: true, tv: 0.03, kulaklik: true },
+  erken: { ...DERS, erken: true },
+  erkentv: { ...DERS, erken: true, tv: 0.03 },
+  erkentvb: { ...DERS, erken: true, tv: 0.03, kulaklik: true },
 };
 for (const [ad, s] of Object.entries(SENARYO)) SENARYO["kapi" + ad] = { ...s, kapi: true };
 const KARE = readFileSync(yol("../test/uzun/k03.jpg")).toString("base64");
@@ -46,7 +49,7 @@ export function ders(ad, s) {
     const arka = s.kalabalik ? KALABALIK : TV, duzey = s.kalabalik || s.tv || 0;
     if (duzey) for (let i = 0; i < ses.length; i++) ses[i] += arka[i % arka.length] * (duzey / 0.1);
     let t0 = 0, z = 0, n = 0, calmaBitis = 0, yanitVar = false, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, kareMs = 4000, giden = 0, durdu = null, sesli = 0;
-    const kapi = s.kapi ? mikrofonKapisi(4000, 2.5) : null;
+    const kapi = s.kapi ? mikrofonKapisi(4000, 1.5) : null;
     const sorular = [...s.soru];
     let bak = 0, bitis = EN_COK * 1000;
     const yaz = (tur, ek = "") => {
@@ -85,7 +88,7 @@ export function ders(ad, s) {
               SORU.forEach((v, i) => (ses[n * PARCA + i] += v));
               soruSonu.push(t / 1000 + SORU.length / HZ);
               yaz("soru");
-            } else if (!sorular.length && !bak && t > sonSoru + 6000 && (sustu || t > sonSoru + 16000)) {
+            } else if (!sorular.length && !bak && (s.erken ? t > sonSoru + 3500 && Date.now() < calmaBitis - 500 : t > sonSoru + 6000 && sustu) || (!bak && t > sonSoru + 16000 && soruSonu.length === s.soru.length)) {
               bak = t;
               bitis = Math.min(bitis, t + 9000);
               yaz("bak");

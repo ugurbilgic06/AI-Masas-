@@ -1,6 +1,6 @@
 # Atölyem 2.0.3 (iOS yapı 11) mağaza metinleri
 
-2.0.2'den (yapı 10, satın alma düzeltmesi) sonraki sürüm. İçerik: canlı ders arama, Siri ya da uygulama değişiminden sonra kendini toparlar (`48728160`, `14f444e3`); ağ değişince ya da sessizce gidince uygulama 13 saniyede anlayıp derse yeniden bağlanır, beklemeden sesle dönenin söylediği hocaya gider (sunucu 0.13.9 ile); katlanan iPhone Duo ve iPad penceresinde düğmeler sistemin kapladığı kenarların altında kalmaz, enine geniş pencerede kamera ile anlatım yan yana durur; ilmek şeması küçük ekranda tek satıra sığar; üç teknik çiziminde numara ve ok yerleri düzeltildi; ABD'de ilk açılışta İngiliz yazımı görünmez; hiç abone olmamış telefon açılışta RevenueCat'e bağlanmaz (abonelik ekranı açılınca bağlanır), iOS gizlilik bildirimi (PrivacyInfo.xcprivacy) yedi veri türünün hepsini yazar; kaydırılan yazı saatin ve pilin altından geçmez, yatay iPad'de sistemin düğmeleri sekmeleri örtmez (`f31499f9`); uygulamadan 45 saniyeden uzun çıkıp dönünce kamera ve hoca kendiliğinden açılmaz, ders "duraklatıldı" ekranıyla bekler, hoca bağlanamazsa gerçek neden yazar (`d5d265a2`); uygulamadan çıkılmışken kopan bağlantı dönünce kurulur, "internetini kontrol et" diye ders bitmez, kamera izni verilmeyince "Fotoğraf çek" nedenini söyler (`1aea680f`); ekran yalnız derste ve proje adımları okunurken açık kalır, unutulan mola yarım saatte kapanır (`da870d96`); telefon uygulamayı ders sürerken kapatırsa kaldığı yer ilk adımda da ana ekranda durur (`c74941da`); fotoğraf okunurken de ekran açık kalır, okuma yarıda kalmaz (`6904ee1a`); "Bitirdim" kartı nakış, boncuk ve kil işinde tığ şeması yerine o atölyenin şeridini çizer, altında "Canlı el işi hocası" yazar. Ad, alt başlık, anahtar sözcükler, açıklamalar ve görseller 2.0.2 ile aynı.
+2.0.2'den (yapı 10, satın alma düzeltmesi) sonraki sürüm. İçerik: canlı ders arama, Siri ya da uygulama değişiminden sonra kendini toparlar (`48728160`, `14f444e3`); ağ değişince ya da sessizce gidince uygulama 13 saniyede anlayıp derse yeniden bağlanır, beklemeden sesle dönenin söylediği hocaya gider (sunucu 0.13.9 ile); katlanan iPhone Duo ve iPad penceresinde düğmeler sistemin kapladığı kenarların altında kalmaz, enine geniş pencerede kamera ile anlatım yan yana durur; ilmek şeması küçük ekranda tek satıra sığar; üç teknik çiziminde numara ve ok yerleri düzeltildi; ABD'de ilk açılışta İngiliz yazımı görünmez; hiç abone olmamış telefon açılışta RevenueCat'e bağlanmaz (abonelik ekranı açılınca bağlanır), iOS gizlilik bildirimi (PrivacyInfo.xcprivacy) yedi veri türünün hepsini yazar; kaydırılan yazı saatin ve pilin altından geçmez, yatay iPad'de sistemin düğmeleri sekmeleri örtmez (`f31499f9`); uygulamadan 45 saniyeden uzun çıkıp dönünce kamera ve hoca kendiliğinden açılmaz, ders "duraklatıldı" ekranıyla bekler, hoca bağlanamazsa gerçek neden yazar (`d5d265a2`); uygulamadan çıkılmışken kopan bağlantı dönünce kurulur, "internetini kontrol et" diye ders bitmez, kamera izni verilmeyince "Fotoğraf çek" nedenini söyler (`1aea680f`); ekran yalnız derste ve proje adımları okunurken açık kalır, unutulan mola yarım saatte kapanır (`da870d96`); telefon uygulamayı ders sürerken kapatırsa kaldığı yer ilk adımda da ana ekranda durur (`c74941da`); fotoğraf okunurken de ekran açık kalır, okuma yarıda kalmaz (`6904ee1a`); "Bitirdim" kartı nakış, boncuk ve kil işinde tığ şeması yerine o atölyenin şeridini çizer, altında "Canlı el işi hocası" yazar; klavye açılınca sayfa kısalır, sorun bildirirken yazı alanı ve "Gönder" klavyenin altında kalmaz (`b82b31e3`; önce iOS 27'de alan bütünüyle, Android'de düğme örtülüyordu). Ad, alt başlık, anahtar sözcükler, açıklamalar ve görseller 2.0.2 ile aynı.
 
 Yükleme ve gönderim Mirac'ın onayını bekliyor.
 
@@ -15,6 +15,7 @@ App Privacy (App Store Connect) bu sürümle güncellenmeli, yayını da karta y
 - Moladan "Hocam, bu doğru mu?" diye dönebilirsin: hoca sorunu duyar, bir daha sormana gerek kalmaz.
 - Katlanan iPhone'larda ve geniş ekranlarda daha rahat düzen.
 - Teknik çizimlerinde daha okunaklı numaralar, küçük ekrana sığan ilmek şeması.
+- Sorun bildirirken yazdığın yer klavyenin altında kalmaz.
 
 ## App Store, English (U.S.)
 
@@ -23,9 +24,10 @@ App Privacy (App Store Connect) bu sürümle güncellenmeli, yayını da karta y
 - Come back from a break by simply asking "Does this look right?" Your teacher hears the question, so you don't have to repeat it.
 - A better layout on foldable iPhones and wider screens.
 - Clearer numbers in the technique drawings, and stitch charts that fit smaller screens.
+- The keyboard no longer covers what you type when you report a problem.
 
 ## İnceleme notu (App Store)
 
 2.0.2 notunun sonuna eklenecek paragraf:
 
-New in 2.0.3: during a live lesson the app now reopens the microphone and camera after a phone call or an app switch, reconnects when the network changes, and pauses the lesson (no minutes are used) if the sound does not come back. Layout fixes for foldable iPhones and iPad windows. No new features, permissions or data collection.
+New in 2.0.3: during a live lesson the app now reopens the microphone and camera after a phone call or an app switch, reconnects when the network changes, and pauses the lesson (no minutes are used) if the sound does not come back. Layout fixes for foldable iPhones, iPad windows and the on-screen keyboard. No new features, permissions or data collection.
