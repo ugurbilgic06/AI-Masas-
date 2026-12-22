@@ -14,6 +14,7 @@ let hatirlaNotu = null;
 let gosterIste = false;
 // Gemini gibi dinle: arkada biri konuştukça şef söze başlamaz, sözü kesilir; konuşma 0,7 sn susunca yanıtlar (arka-ses.mjs).
 let dinle = false;
+let okunan = "";
 // OpenRouter'ın bağlantıyı geri çevirmesi: /red?durum=429&kac=1&govde=... (sonraki "kac" bağlantı)
 let red = { durum: 429, kac: 0, govde: "" };
 // Anahtarda kalan bütçe (USD): /butce?kalan=3; değersiz çağrı olağan tutara döndürür.
@@ -59,6 +60,8 @@ const srv = http.createServer((req, res) => {
     if (q.has("goster")) gosterIste = q.get("goster") === "1";
     // /ayar?dinle=1: arkadaki konuşma şefi susturur (0: geri).
     if (q.has("dinle")) dinle = q.get("dinle") === "1";
+    // /ayar?oku=metin: şef sıradaki yanıtında bunu söyler (bir kez); yazısı sesinden 0,8 sn önde gelir (komut.mjs).
+    if (q.has("oku")) okunan = q.get("oku");
     log("ayar", "bekle=" + beklemeAcik, "hatirla=" + JSON.stringify(hatirlaNotu), "sor=" + sorSonu, "goster=" + gosterIste, "dinle=" + dinle);
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify({ bekle: beklemeAcik, hatirla: hatirlaNotu, sor: sorSonu, goster: gosterIste, dinle }));
@@ -217,13 +220,14 @@ function baglanti(ws) {
       yanitta = false; sonCevap = Date.now();
     };
     if (dinle && kes) return kesildi();
-    const ses = tonPcm(1600, 200 + 40 * (tur % 5));
-    const kelimeler = CUMLELER[tur % CUMLELER.length].match(/\S+\s*/g);
-    const parca = Math.ceil(ses.length / 4800);
+    const ses = tonPcm(okunan ? 5000 : 1600, 200 + 40 * (tur % 5)), onde = okunan ? 8 : 0; // 100 ms'lik parça
+    const kelimeler = (okunan || CUMLELER[tur % CUMLELER.length]).match(/\S+\s*/g);
+    const parca = Math.ceil(ses.length / 4800) - onde;
+    okunan = "";
     for (let i = 0, j = 0; i < ses.length; i += 4800, j++) {
       if (dinle && kes) return kesildi();
       gonder({ type: "response.output_audio.delta", response_id: rid, delta: ses.subarray(i, i + 4800).toString("base64") });
-      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.floor(((j + 1) * kelimeler.length) / parca);
+      const bas = Math.floor((j * kelimeler.length) / parca), son = Math.min(kelimeler.length, Math.floor(((j + 1) * kelimeler.length) / parca));
       if (son > bas) gonder({ type: "response.output_audio_transcript.delta", response_id: rid, delta: kelimeler.slice(bas, son).join("") });
       await new Promise((c) => setTimeout(c, 60));
     }

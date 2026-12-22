@@ -115,6 +115,7 @@ export function ders(ad, s) {
     const tv = s.ara ? aralikli(TV, s.ara) : TV;
     if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += tv[i % tv.length] * (s.tv / 0.1);
     let t0 = 0, z = 0, n = 0, calmaBitis = 0, yanitVar = false, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, giden = 0, durdu = null, sesli = 0;
+    let duzey = "", yaziAn = [], parcaMs = new Set();
     let yanitSes = 0, iz = null; // bu yanıtta gelen ses (sn); okunmuş komutun yazıda göründüğü an
     const kapi = s.kapi ? mikrofonKapisi(4000, KAT) : null;
     const sorular = [...s.soru];
@@ -127,6 +128,10 @@ export function ders(ad, s) {
     const soz = () => {
       if (altyazi.trim()) cizelge.push(`     "${altyazi.replace(/\s+/g, " ").trim()}"`);
       if (iz) cizelge.push(`     komut okundu: iz görülmeden yazının yüzde ${Math.round((iz.yazi.length / altyazi.length) * 100)}'i ("…${iz.yazi.slice(-30)}") ve ${yanitSes.toFixed(1)} sn sesin ${iz.ses.toFixed(1)} sn'si geldi`);
+      if (s.ozet && duzey) cizelge.push(`     düzey ${duzey}`, `     yazı ${yaziAn.join(" ")} | parça ms ${[...parcaMs].join(",")}`);
+      duzey = "";
+      yaziAn = [];
+      parcaMs = new Set();
       altyazi = "";
       yanitSes = 0;
       iz = null;
@@ -191,12 +196,21 @@ export function ders(ad, s) {
         const sn = (x.delta.length * 0.75) / 48000;
         sesli += sn;
         yanitSes += sn;
+        const pb = Buffer.from(x.delta, "base64");
+        parcaMs.add(Math.round(pb.length / 48));
+        for (let i = 0; i + 1 < pb.length; i += 2400) {
+          let t = 0, n = 0;
+          for (let j = i; j + 1 < Math.min(pb.length, i + 2400); j += 2, n++) t += (pb.readInt16LE(j) / 32768) ** 2;
+          const r = Math.sqrt(t / n);
+          duzey += r < 0.003 ? "." : r < 0.012 ? "-" : r < 0.04 ? "+" : "#";
+        }
         calmaBitis = Math.max(calmaBitis, Date.now()) + sn * 1000;
         kapi?.calar(sn * 1000, Date.now());
         if (ilkSes) yaz("ses");
         ilkSes = false;
       } else if (x.type === "sofrato.altyazi") {
         if (!yanitVar) yaz("geç yazı", x.d);
+        yaziAn.push(`${yanitSes.toFixed(2)}:${JSON.stringify(x.d)}`);
         if (!iz && KOMUT_IZI.test(altyazi + x.d)) iz = { yazi: altyazi, ses: yanitSes };
         altyazi += x.d;
       } else if (x.type === "response.done") {
