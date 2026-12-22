@@ -1,0 +1,29 @@
+name: Sofrato canlı şef gürültü denemesi
+# Gerçek sunucu ve gerçek modelle, uygulamanın yolladığı gibi ses ve kare göndererek dener (sofrato/deneme/gurultu.mjs).
+# Tetik: elle; ilk kez de bu dosya değişince. Sonuç işin günlüğündedir, iş her zaman yeşil biter.
+on:
+  push:
+    branches: [claude/project-thread-mihzwy]
+    paths: ['.github/workflows/sofrato-canli-deneme.yml']
+  workflow_dispatch:
+    inputs:
+      senaryo:
+        description: 'Virgülle senaryo adları (boş: hepsi)'
+        default: ''
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: sofrato/deneme
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node sofrato/deneme/gurultu.mjs "$SENARYO"
+        env:
+          SENARYO: ${{ inputs.senaryo }}

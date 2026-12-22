@@ -1,0 +1,166 @@
+// Gürültülü mutfakta canlı şef: gerçek sunucu ve gerçek modelle, uygulamanın yolladığı gibi 100 ms'lik ses ve kareler gider.
+// Sorular: davlumbaz ya da kızartma sesi sürerken şef dönüşte konuşuyor mu, soruya ne kadar sürede yanıt veriyor?
+// GitHub'da koşar (.github/workflows/sofrato-canli-deneme.yml); her senaryo canlı şeften ~1 dakika harcar (~4 sent).
+//   node sofrato/deneme/gurultu.mjs [senaryo,senaryo...]      hepsi: SENARYO
+//   SUNUCU=ws://127.0.0.1:8787 node sofrato/deneme/gurultu.mjs   yerel sunucu
+import { readFileSync } from "node:fs";
+
+const SUNUCU = process.env.SUNUCU || "wss://sofrato.vardan.systems";
+const yol = (ad) => new URL(ad, import.meta.url);
+const HZ = 16000, PARCA = 1600; // 100 ms
+
+/** Senaryolar. gurultu: sürekli sesin düzeyi (rms, 0-1). soru: konuşmanın başladığı saniyeler. kapi: sunucudaki gürültü kapısının
+ *  yapacağı iş burada yapılır (yayından önce denemek için). kulaklik: şef konuşurken de mikrofon gider. */
+const SENARYO = {
+  sessiz: { gurultu: 0, soru: [16], sure: 34 },
+  davlumbaz3: { gurultu: 0.03, soru: [16], sure: 40 },
+  davlumbaz6: { gurultu: 0.06, soru: [16], sure: 40 },
+  davlumbaz6b: { gurultu: 0.06, soru: [16], sure: 40, kulaklik: true },
+  kizartma6: { gurultu: 0.06, tur: "kizartma", soru: [16], sure: 40 },
+  kizartma6b: { gurultu: 0.06, tur: "kizartma", soru: [16], sure: 40, kulaklik: true },
+};
+
+// ---------- ses ----------
+const pcm = (ad) => {
+  const b = readFileSync(yol(ad));
+  return Float32Array.from(new Int16Array(b.buffer, b.byteOffset, b.byteLength >> 1), (v) => v / 32768);
+};
+const rms = (x) => Math.sqrt(x.reduce((t, v) => t + v * v, 0) / (x.length || 1));
+const duzeyle = (x, hedef) => {
+  const k = hedef / (rms(x) || 1);
+  return x.map((v) => v * k);
+};
+/** Tekrarlanabilir rastgele sayı (mulberry32): iki denemede aynı gürültü. */
+const rastgele = (t) => () => {
+  t = (t + 0x6d2b79f5) | 0;
+  let r = Math.imul(t ^ (t >>> 15), 1 | t);
+  r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+  return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+};
+/** davlumbaz: pes, düz uğultu. kizartma: tiz cızırtı, üstünde rastgele çıtırtı. */
+function gurultu(tur, sn, hedef) {
+  const r = rastgele(7), n = sn * HZ, y = new Float32Array(n);
+  let pes = 0, tiz = 0, citir = 0;
+  for (let i = 0; i < n; i++) {
+    const w = r() * 2 - 1;
+    pes += (w - pes) * 0.12;
+    tiz = w - pes;
+    if (tur === "kizartma") {
+      if (r() < 0.0015) citir = 1;
+      citir *= 0.985;
+      y[i] = tiz * (0.6 + 1.6 * citir);
+    } else y[i] = pes * 1.5 + w * 0.12 + 0.08 * Math.sin((2 * Math.PI * 100 * i) / HZ) + 0.05 * Math.sin((2 * Math.PI * 200 * i) / HZ);
+  }
+  return duzeyle(y, hedef);
+}
+const pcmB64 = (x) => {
+  const b = Buffer.alloc(x.length * 2);
+  for (let i = 0; i < x.length; i++) b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, x[i])) * 32767), i * 2);
+  return b.toString("base64");
+};
+
+const SORU = duzeyle(pcm("sesler/soru-tr.pcm"), 0.1);
+const KARE = readFileSync(yol("kareler/mutfak-menemen-640.jpg")).toString("base64");
+
+// ---------- bir ders ----------
+function ders(ad, s) {
+  return new Promise((coz) => {
+    const q = new URLSearchParams({
+      cihaz: "gurultu-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12),
+      tarif: "menemen", adim: String(s.adim ?? 2), devam: "1", dondu: "0", platform: "oztest", surum: "1.0.0", dil: s.dil || "tr", olcu: "metrik", sef: "ada", gosterim: "1",
+    });
+    const ws = new WebSocket(`${SUNUCU}/api/canli?${q}`, { headers: { Origin: "https://localhost" } });
+    const cizelge = [], sayac = {}, soruSonu = [];
+    const ses = gurultu(s.tur || "davlumbaz", s.sure + 2, s.gurultu || 1e-6);
+    for (const sn of s.soru) {
+      SORU.forEach((v, i) => (ses[sn * HZ + i] += v));
+      soruSonu.push(sn * 1000 + (SORU.length / HZ) * 1000);
+    }
+    let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", ilkSes = true, taban = 0.01, sonKonusma = 0, sonKare = 0, durdu = null, sesli = 0;
+    const an = () => ((Date.now() - t0) / 1000).toFixed(1);
+    const yaz = (x) => cizelge.push(`${an()} ${x}`);
+    const gonder = (x) => ws.readyState === 1 && ws.send(JSON.stringify(x));
+    const bit = () => {
+      clearInterval(z);
+      if (altyazi) yaz(`"${altyazi.trim()}"`);
+      coz({ ad, ...s, cizelge, sayac, soruSonu, sesli: +sesli.toFixed(1), durdu });
+    };
+    const kapi = s.kapi ? gurultuKapisi() : null;
+    ws.onmessage = (e) => {
+      const x = JSON.parse(e.data);
+      sayac[x.type] = (sayac[x.type] || 0) + 1;
+      if (x.type === "sofrato.hazir") {
+        t0 = Date.now();
+        z = setInterval(() => {
+          // Zamanlayıcı kayarsa geride kalan parçalar da gider: ses gerçek zamanlı akar.
+          while (n * 100 <= Date.now() - t0) {
+            if (n * 100 >= s.sure * 1000) {
+              gonder({ type: "bitir" });
+              ws.close();
+              return bit();
+            }
+            const p = ses.subarray(n * PARCA, (n + 1) * PARCA), r = rms(p), t = n * 100;
+            n++;
+            // Uygulamadaki ölçüt (motor.svelte.ts, 1.0.0): eşiği aşan ses "konuşma" sayılır, taban yalnız sessizken öğrenilir.
+            if (r > Math.max(0.018, taban * 3)) sonKonusma = t;
+            else taban = taban * 0.97 + r * 0.03;
+            if (t - sonKare >= (t - sonKonusma < 2500 ? 1000 : 4000) || !sonKare) {
+              sonKare = t || 1;
+              gonder({ type: "kare", d: KARE });
+              sayac.kare = (sayac.kare || 0) + 1;
+            }
+            if (Date.now() < calmaBitis && !s.kulaklik) continue;
+            gonder({ type: "ses", d: pcmB64(kapi ? kapi(p) : p) });
+            sayac.ses = (sayac.ses || 0) + 1;
+          }
+        }, 50);
+      } else if (x.type === "response.created") {
+        yaz("yanıt");
+        ilkSes = true;
+      } else if (x.type === "response.output_audio.delta" && x.delta) {
+        const sn = (x.delta.length * 0.75) / 48000;
+        sesli += sn;
+        calmaBitis = Math.max(calmaBitis, Date.now()) + sn * 1000;
+        if (ilkSes) yaz("ses");
+        ilkSes = false;
+      } else if (x.type === "sofrato.altyazi") altyazi += x.d;
+      else if (x.type === "response.done") {
+        if (altyazi) yaz(`"${altyazi.trim()}"`);
+        altyazi = "";
+        yaz(`bitti${x.status && x.status !== "completed" ? " " + x.status : ""}`);
+      } else if (x.type === "sofrato.arac") yaz(`araç ${x.ad}`);
+      else if (x.type === "speech_started") yaz("söz başladı");
+      else if (x.type === "sofrato.durdu") (durdu = x.kod), yaz(`durdu ${x.kod}`);
+      else if (x.type === "sofrato.hata" || x.type === "error") yaz(`hata ${JSON.stringify(x).slice(0, 160)}`);
+    };
+    ws.onerror = () => yaz("bağlantı hatası");
+    ws.onclose = () => t0 && !durdu && bit();
+    setTimeout(() => !t0 && coz({ ad, ...s, cizelge: ["hazır gelmedi"], sayac, soruSonu, durdu }), 25000);
+  });
+}
+
+/** Sunucudaki gürültü kapısının buradaki eşi (worker.js gurultuKapisi). */
+function gurultuKapisi() {
+  const son = [];
+  let acik = 0;
+  const bos = new Float32Array(PARCA);
+  return (p) => {
+    const r = rms(p);
+    son.push(r);
+    if (son.length > 50) son.shift();
+    const taban = [...son].sort((a, b) => a - b)[Math.floor(son.length * 0.2)];
+    if (r > Math.max(0.012, taban * 1.6)) acik = 6;
+    return acik-- > 0 ? p : bos;
+  };
+}
+
+const istenen = (process.argv[2] || "").split(",").filter(Boolean);
+const liste = Object.entries(SENARYO).filter(([ad]) => !istenen.length || istenen.includes(ad));
+const sonuclar = [];
+for (let i = 0; i < liste.length; i += 3) sonuclar.push(...(await Promise.all(liste.slice(i, i + 3).map(([ad, s]) => ders(ad, s)))));
+for (const r of sonuclar) {
+  const soru = r.soruSonu.map((t) => (t / 1000).toFixed(1)).join(", ");
+  console.log(`\n== ${r.ad} (gürültü ${r.gurultu}${r.tur ? " " + r.tur : ""}${r.kapi ? ", kapı" : ""}${r.kulaklik ? ", kulaklık" : ""}; soru ${soru}. saniyede bitti)`);
+  console.log(`   şef ${r.sesli} sn konuştu, ses ${r.sayac.ses || 0} parça, kare ${r.sayac.kare || 0}, yanıt ${r.sayac["response.created"] || 0}`);
+  for (const c of r.cizelge) console.log("   " + c);
+}
