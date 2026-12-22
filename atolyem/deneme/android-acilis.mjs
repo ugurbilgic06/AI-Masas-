@@ -96,6 +96,14 @@ async function agacta(uyar, sn = 25) {
     agacSon = agac();
     const d = agacSon.find((k) => gorunen(k) && kosul(k));
     if (d) return d;
+    // hide_error_dialogs'a karşın Pixel Launcher'ın donma penceresi çıkabiliyor (Android 15, 22 Ara). Yalnız başka
+    // uygulamanınki kapatılır; bizim uygulama donarsa pencere durur ve denetim kalır.
+    const donan = agacSon.find((k) => gorunen(k) && /isn.t responding$/.test(k.yazi) && !/^(My Workshop|Atölyem) /.test(k.yazi));
+    const kapat = donan && agacSon.find((k) => gorunen(k) && k.yazi === "Close app");
+    if (kapat) {
+      not(`başka uygulamanın penceresi kapatıldı: ${donan.yazi}`);
+      dokunDugum(kapat);
+    }
     await uyu(600);
   } while (Date.now() < son);
   not(`ekranda bulunamadı: ${uyar}; görünenler: ${agacSon.filter((k) => k.yazi).slice(0, 14).map((k) => k.yazi.slice(0, 40)).join(" | ") || "hiç yazı yok"}`);

@@ -2,21 +2,19 @@
 
 Play uygulaması 4973926046971213007 (com.vardan.atolyem, Vardan.Studios, varsayılan dil en-US, 1.0.0'da tr-TR idi). Yükleme, incelemeye gönderim, satış ve yayın Mirac'ın kart onayıyla yapılır (MK-012). Uzunluklar `node atolyem/magaza/metin-denetle-2.0.mjs` ile denetlenir.
 
-## Durum (22 Ara 08.10 UTC)
+## Durum (22 Ara 09.00 UTC): GÖNDERİLDİ, Google incelemesinde
 
-- Mirac 07.18 UTC'de onayladı ("Evet, gönder ve yayınla"): 1.0.0'ın yerine 2.0.3 incelemeye gider, onaylanınca 169 ülkede satışa açılır.
-- Yapıldı, Google'a daha gönderilmedi (Publishing overview'da 11 değişiklik, Google'ın ön denetimi sorun bulmadı): iç testte 2.0.3 (67); beş ürün etkin; hedef yaş 18+; Data safety; uygulama erişimi; mağaza sayfası iki dilde, varsayılan dil en-US, 15 görselde yapay zekâ etiketi; 169 ülke; üretim ve kapalı test (Alpha) sürümü 67 (2.0.3), sürüm notları iki dilde.
-- Kaldı: içerik derecesi formu (IARC koşullarını kabul için Mirac'ın yanıtı bekleniyor, 07.45 UTC kartı), 1.0.0'ı incelemeden çekmek, tek seferde göndermek.
-- 1.0.0 (9) 19 Ara 16.04 UTC'den beri yalnız Türkiye için incelemede. YAYINLANMAZ: yaş hedefi 13+, eski tasarım. Gemini API 18 yaş altını yasakladığı için 2.0'dan beri uygulama 18+. Yönetilen yayın açık: onay gelse de "Publish" denmeden yayına girmez.
-- İnceleme sürerken yeni değişiklik gönderilirse süre son gönderimden yeniden sayılır (Play Console Help 9859654; en çok 7 gün, bazen uzun). Bu yüzden 1.0.0 "Remove changes" ile çekilir, bütün 2.0 değişiklikleri tek seferde gönderilir.
-- Paket: `atolyem-derleme` dalındaki `atolyem-2.0.3-67-imzasiz.aab` (kaynak `5ac4ed37`, derleme 50993077907), yükleme anahtarıyla imzalı hâli Play'de. Android 13, 15, 16 ve 17 öykünücüsünde gerçek dersle bütün denetimler geçti (22 Ara 07.04 UTC, çalıştırma 50994747663; yeni sunucuyla 16 ve 17 yeniden, 50999679463). Yerel kitaplık (.so) yok: 16 KB sayfa boyu şartı etkilemez. targetSdk 37.
+- Mirac'ın onayları: 07.18 UTC "Evet, gönder ve yayınla" (1.0.0'ın yerine 2.0.3, onaylanınca 169 ülkede satış), 08.48 UTC "Evet, kabul et" (IARC kullanım koşulları).
+- 08.54: 1.0.0 (9) "Remove changes" ile incelemeden çekildi. 08.59: 14 değişiklik tek seferde gönderildi: üretim 67 (2.0.3) tam dağıtım, 169 ülke, kapalı test (Alpha) 67, mağaza sayfası iki dilde (varsayılan en-US), içerik derecesi, hedef yaş 18+, gizlilik adresi, Data safety, Trader status. Google önce 14 dakikaya kadar hızlı denetim yapar, geçince incelemeye kendisi alır; inceleme genellikle 7 güne kadar.
+- Yönetilen yayın AÇIK: onay gelince "Publish" denmeden yayına girmez. Publish Mirac'ın 07.18 onayının içinde.
+- İnceleme sürerken yeni değişiklik gönderilirse süre son gönderimden yeniden sayılabilir (Play Console Help 9859654). Gerekirse önce "Remove changes", sonra tek seferde gönder.
+- 1.0.0 YAYINLANMAZ: yaş hedefi 13+, eski tasarım. Gemini API 18 yaş altını yasakladığı için 2.0'dan beri uygulama 18+.
+- Paket: `atolyem-derleme` dalındaki `atolyem-2.0.3-67-imzasiz.aab` (kaynak `5ac4ed37`, derleme 50993077907), yükleme anahtarıyla imzalı hâli Play'de. Android 13, 15, 16 ve 17 öykünücüsünde gerçek dersle bütün denetimler geçti (22 Ara 07.04 UTC, çalıştırma 50994747663; sunucu 0.13.9 ile 16 ve 17, 50999679463; 0.13.10 ile 16'da tamamı, 15'te öykünücünün Pixel Launcher donma penceresinin örttüğü karşılama denetimi dışında tamamı, 51014853558). Yerel kitaplık (.so) yok: 16 KB sayfa boyu şartı etkilemez. targetSdk 37.
 
 ## Kalan sıra
 
-1. İçerik derecesi (yalnız IARC koşulları onaylanınca): App content > Content ratings > yeni form, yanıtlar aşağıda.
-2. OpenRouter anahtarında 5 $'dan çok kaldığına bak: incelemeci ücretsiz kullanıcıdır.
-3. Publishing overview: 1.0.0'ı incelemeden çek, sonra bütün değişiklikleri birlikte gönder.
-4. Onaylanınca "Publish"; sunucuda `magaza_android` 1, sitede Google Play düğmesi (ayrıntı /mnt/project-files/site-uygulama-karti/atolyem/OKU.md).
+1. OpenRouter anahtarında 5 $'dan çok kaldığına arada bak: incelemeci ücretsiz kullanıcıdır (08.49'da 37,03 $).
+2. Onaylanınca Publishing overview'da "Publish"; sunucuda `magaza_android` 1, sitede Google Play düğmesi (ayrıntı /mnt/project-files/site-uygulama-karti/atolyem/OKU.md).
 
 ## Sonraki sürümler için notlar
 
@@ -88,7 +86,7 @@ Kimlikler RevenueCat'teki (proj239d25c8, Android app565a6918f1) `atolyem_hoca:ay
 ## Uygulama içeriği formları
 
 - Target audience: yalnız 18 and over (bugün 13+ yazılı). "Restrict Minor Access" açık. Çocuklara çekici mi: hayır.
-- Content rating (IARC), e-posta info@vardan.systems: "All other app types"; şiddet, cinsellik, küfür, kumar, korku, nefret, alkol ve tütün yok; kullanıcılar birbiriyle etkileşmez, konum paylaşılmaz, sınırsız web erişimi yok; DİJİTAL SATIN ALMA VAR (1.0.0'da yoktu). Üretken yapay zekâ sorulursa: evet, el işi konusuyla sınırlı sesli hoca; uygunsuz yanıt ders panelinden, özet ekranından ve Ayarlar'dan bildirilir.
+- Content rating (IARC), 22 Ara'da verilen yanıtlar, e-posta info@vardan.systems, "All Other App Types": Downloaded App HAYIR; User Content Sharing HAYIR; Online Content EVET (canlı hoca ve proje listesi sunucudan gelir), altındaki şiddet, cinsellik, küfür, uyuşturucu HAYIR; yaş kısıtlı ürün HAYIR; konum paylaşımı HAYIR; dijital satın alma EVET (1.0.0'da yoktu), rastgele içerik HAYIR; para ödülü ya da NFT HAYIR; tarayıcı ya da arama motoru HAYIR; eğitim ürünü EVET. Sonuç: Brezilya L, ESRB Everyone, PEGI 3, USK 0, genel 3+, hepsinde "In-App Purchases". Form üretken yapay zekâyı ayrıca sormadı. İlk adımdaki IARC koşulları kutusu Mirac'ın onayını ister.
 - Ads: yok. Advertising ID: kullanılmıyor (paketin manifestinde AD_ID izni yok). Health, Financial features, Government: yok (değişmez).
 - Privacy policy: https://myworkshop.si/privacy (varsayılan sayfa dili İngilizce olduğu için 22 Ara'da /gizlilik'ten çevrildi; iki uygulama adını da anar, Türkçe aydınlatma metnine bağlantısı var). Terms of Service: https://myworkshop.si/terms.
 
