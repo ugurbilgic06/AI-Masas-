@@ -9,6 +9,7 @@ class UygulamaViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(YasSinyaliPlugin())
         bridge?.registerPluginInstance(EkranPlugin())
+        bridge?.registerPluginInstance(KanalPlugin())
     }
 
     override func viewSafeAreaInsetsDidChange() {

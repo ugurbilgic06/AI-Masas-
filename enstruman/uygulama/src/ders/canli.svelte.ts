@@ -20,6 +20,7 @@ import type { Ilerleme } from "../cekirdek/depo";
 import { dil, t } from "../dil/dil";
 import { izEkle, izGecerli, izOzeti } from "../icerik/hafiza";
 import { hareketVar } from "./hareket";
+import { hatAc, type Hat } from "./hat";
 import { Kamera } from "./kamera";
 import { sesMotoru } from "./ses";
 
@@ -156,7 +157,7 @@ export class CanliHoca {
   /** Hoca "dinle" dedi, sayım hocanın susmasını bekliyor: bu arada mikrofon sesi gitmez. */
   private dinlemeBekliyor = false;
 
-  private ws: WebSocket | null = null;
+  private ws: Hat | null = null;
   private hazir = false;
   private deneme = 0;
   /** Bu derste hoca en az bir kez hazır oldu. */
@@ -290,7 +291,9 @@ export class CanliHoca {
     // Resimli vuruş rehberi var: hoca vuruşu resimle gösterebilir (vurus_goster aracı).
     if (this.b.vurusGoster) q.set("rehber", "1");
     if (this.b.sapVar) q.set("sap", "1");
-    const ws = new WebSocket(`${WS}/api/canli?${q}`);
+    // Kamera izni yok ya da açılamadı: hoca öğrenciyi görüyormuş gibi konuşmasın.
+    if (!this.kameraAcik) q.set("kamera", "0");
+    const ws = hatAc(`${WS}/api/canli?${q}`);
     this.ws = ws;
     this.sonGelen = this.yoklamaT = Date.now();
     this.yanitliyor = false;

@@ -2,7 +2,8 @@
 // geçince bağlantı açık görünür ama hiçbir şey geçmez, kapanış da gelmez; iOS uygulamadan çıkışı bazen ancak dönüşte
 // haber verir; internet bir süre hiç olmayabilir. Beklenen: uygulama kendisi yeniden bağlanır ve ilk sözü hoca söyler, sunucu eski dersi kapatır ve süresi
 // işlemeye devam etmez. Uygulamadan 45 saniyeden uzun çıkılınca ise ders kapanır, kamera ve hoca kendiliğinden açılmaz.
-// Telefon görüşmesi mikrofonu alınca hoca 20 saniye sonra bekler, görüşme bitince mikrofon yeniden açılır.
+// Telefon görüşmesi mikrofonu alınca hoca 20 saniye sonra bekler, görüşme bitince mikrofon yeniden açılır. iPhone'da (iOS 26)
+// uygulamaya dönünce yeni bağlantı hiç açılmayabilir: ders uygulamanın kendi hattından sürer (hat.ts, taklit Kanal eklentisi).
 // Parçalar aynı anda çalışır (yaklaşık 60 sn). Kullanım: node enstruman/deneme/baglanti.mjs (YALNIZ=uzunCikis: tek parça)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
@@ -64,11 +65,17 @@ async function telefonSustu() {
 
 /** Uygulamada canlı ders. `baglantilar[i].olu` true olunca bağlantı iki yönde de susar ama açık kalır; `ag.kesik` true
  *  iken telefonun interneti yok gibidir: açık bağlantı düşer, yenisi kurulamaz, sunucu bunu duymaz. */
-async function uygulama(tarayici, ad, { kesik = false, adim = 0 } = {}) {
+async function uygulama(tarayici, ad, { kesik = false, adim = 0, iphone = false } = {}) {
   const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, permissions: ["microphone", "camera"] });
   const s = await ctx.newPage();
-  const ag = { baglantilar: [], kesik, kesilen: 0 };
-  await s.routeWebSocket(/\/api\/canli/, (istemciUcu) => {
+  const ag = { baglantilar: [], kesik, kesilen: 0, aski: false, askida: [] };
+  await s.routeWebSocket(/\/api\/canli/, async (istemciUcu) => {
+    // iOS 26: tarayıcının bağlantıları ve uygulamanın ilk hattı "bağlanıyor"da kalır (işleyici bitmeden bağlantı açılmaz).
+    const uygulamadan = /[?&]hat=uygulama/.test(istemciUcu.url());
+    if (ag.aski && (!uygulamadan || !ag.askida.includes("uygulama"))) {
+      ag.askida.push(uygulamadan ? "uygulama" : "tarayıcı");
+      await new Promise(() => {});
+    }
     if (ag.kesik) { ag.kesilen++; return void istemciUcu.close({ code: 1001 }); }
     const b = { t: Date.now(), adres: istemciUcu.url(), olu: false, gelen: [], giden: [], dusur: () => { b.olu = true; istemciUcu.close({ code: 1001 }); } };
     ag.baglantilar.push(b);
@@ -103,6 +110,29 @@ async function uygulama(tarayici, ad, { kesik = false, adim = 0 } = {}) {
       return a;
     };
   });
+  // iPhone kabuğu yerine: Kanal eklentisi (store-kit/ios/App/App/Kanal.swift) aynı adresi kendi bağlantısından açar.
+  if (iphone)
+    await ctx.addInitScript(() => {
+      const hatlar = new Map(), dinleyen = [];
+      const olay = (o) => dinleyen.forEach((f) => f(o));
+      const Kanal = {
+        async ac({ no, adres }) {
+          const w = new WebSocket(`${adres}&hat=uygulama`);
+          hatlar.set(no, w);
+          w.onopen = () => olay({ no, an: "acildi" });
+          w.onmessage = (e) => olay({ no, an: "ileti", d: e.data });
+          w.onclose = () => hatlar.delete(no) && olay({ no, an: "kapandi" });
+        },
+        gonder: ({ no, d }) => hatlar.get(no)?.send(d),
+        kapat({ no }) {
+          const w = hatlar.get(no);
+          hatlar.delete(no);
+          w?.close();
+        },
+        addListener: (_, f) => void dinleyen.push(f),
+      };
+      window.Capacitor = { getPlatform: () => "ios", Plugins: { Kanal } };
+    });
   await s.goto(ADRES);
   await s.waitForFunction(() => window.__enstruman?.ui.durum.kalan_sn != null, null, { timeout: 30000 });
   await s.evaluate((adim) => window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim }), adim);
@@ -236,8 +266,30 @@ async function gorusme(tarayici) {
   await u.ctx.close();
 }
 
+/** iOS 26'da uygulamaya dönünce takılan bağlantı: tarayıcının bağlantısı ve uygulamanın ilk hattı hiç açılmaz. */
+async function aski(tarayici) {
+  const u = await uygulama(tarayici, "aski", { iphone: true });
+  if (!(await u.gelince(0, "hoca.hazir", 20))) return sonuc("takılan bağlantı: ders açıldı", false);
+  sonuc("takılan bağlantı: olağan ders tarayıcının bağlantısından açıldı", !/hat=uygulama/.test(u.ag.baglantilar[0].adres));
+  await u.gelince(0, "response.output_audio.delta", 8);
+  const cik = () => u.s.evaluate(() => { window.__gorunum(true); window.__uyu(8); window.__gorunum(false); });
+  u.ag.aski = true;
+  await cik();
+  const t0 = Date.now();
+  const hazir = await u.gelince(1, "hoca.hazir", 25);
+  const b = u.ag.baglantilar[1];
+  sonuc("takılan bağlantı: ders uygulamanın ikinci hattından sürdü", !!hazir && /hat=uygulama/.test(b.adres) && /[?&]devam=1/.test(b.adres) && u.ag.askida.join() === "tarayıcı,uygulama", `${hazir ? ((hazir.t - t0) / 1000).toFixed(1) + " sn sonra" : "kurulmadı"}, takılan: ${u.ag.askida.join(", ")}`);
+  await bekle(5000);
+  sonuc("takılan bağlantı: hoca konuştu, mikrofon ve kamera ona gidiyor", !!hazir && b.gelen.some((g) => g.tip === "response.output_audio.delta") && ["ses", "kare"].every((x) => b.giden.some((g) => g.tip === x)), JSON.stringify(b?.giden.reduce((o, g) => ({ ...o, [g.tip]: (o[g.tip] || 0) + 1 }), {})));
+  await cik();
+  const t1 = Date.now();
+  const yine = await u.gelince(2, "hoca.hazir", 10);
+  sonuc("takılan bağlantı: sonraki dönüş beklemeden uygulamanın hattından", !!yine && yine.t - t1 < 4000 && /hat=uygulama/.test(u.ag.baglantilar[2].adres) && b.giden.some((g) => g.tip === "bitir") && u.ag.askida.length === 2, yine ? `${((yine.t - t1) / 1000).toFixed(1)} sn sonra` : "kurulmadı");
+  await u.ctx.close();
+}
+
 const tarayici = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
-const parcalar = [agDegisti, telefonSustu, tunel, gecCikis, kesinti, uzunCikis, gorusme].filter((f) => !process.env.YALNIZ || f.name === process.env.YALNIZ);
+const parcalar = [agDegisti, telefonSustu, tunel, gecCikis, kesinti, uzunCikis, gorusme, aski].filter((f) => !process.env.YALNIZ || f.name === process.env.YALNIZ);
 await Promise.all(parcalar.map((f) => f(tarayici).catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
 await tarayici.close();
 console.log(`\n${gecen} geçti, ${kalan} kaldı`);

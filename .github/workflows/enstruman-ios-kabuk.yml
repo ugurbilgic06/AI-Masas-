@@ -1,23 +1,38 @@
 name: Enstrüman · gerçek iOS kabuğunda deneme (dal)
-# Yalnız claude/project-thread-ehulwo dalında çalışır. Uygulamanın kendi iOS kabuğu benzeticide açılır: gerçek
-# RevenueCat eklentisiyle satın alma çağrısı (1.0.0 (1) içeriği ve bu dal), akort aleti, örnek çalma, dinleme ve gerçek
-# sunucuyla kısa canlı ders. Mağaza incelemesi iPhone uygulamasını iPad'de de açabilir: aynı deneme bir iPad'de ve kapalı
-# hâliyle katlanan iPhone Duo'da da yapılır (iOS 27.1 SDK'sıyla derlenen uygulama orada kamera şeridinin altına da çizilir).
-# iOS 27 makinesi yavaştır (benzetici 6-8 dakikada açılır). Sonuç ve ekranlar enstruman-derleme dalında acilis/ios-kabuk-<ad>/.
+# Yalnız claude/project-thread-ehulwo dalında çalışır. Uygulamanın kendi iOS kabuğu benzeticide açılır: gerçek RevenueCat
+# eklentisiyle satın alma çağrısı, akort aleti, örnek çalma, dinleme ve gerçek sunucuyla kısa canlı ders (kesilen mikrofon,
+# takılan bağlantı, uygulamadan çıkış; aygıt başına birkaç sent). Mağaza incelemesi iPhone uygulamasını iPad'de de açabilir:
+# aynı deneme bir iPad'de ve kapalı hâliyle katlanan iPhone Duo'da da yapılır (iOS 27.1 SDK'sıyla derlenen uygulama orada
+# kamera şeridinin altına da çizilir). iOS 27 makinesi yavaştır (benzetici 6-8 dakikada açılır). Sonuç ve ekranlar
+# enstruman-derleme dalında acilis/ios-kabuk-<ad>/, her makine bitince kendininkini yazar (uygulama derlemesi o dalı baştan yazar).
+# Tek bir aygıt için: gh api ... /dispatches -f 'inputs[aygitlar]=[{"ad":"26.5","makine":"macos-26","ios":"26.5"}]'
 on:
   push:
     branches: [claude/project-thread-ehulwo]
     paths: ['.github/workflows/enstruman-ios-kabuk.yml', 'enstruman/deneme/ios-kabuk/**']
+  workflow_dispatch:
+    inputs:
+      aygitlar:
+        description: Denenecek aygıtlar (JSON dizisi; boşsa hepsi)
+        default: ''
+      derleyici:
+        description: Paketi derleyen makine (xcode-27 bulunamazsa macos-26; iOS 27 aygıtları yine xcode-27 ister)
+        default: xcode-27
+      bolum:
+        description: Açılacak denemeler (kabuk.sh; "yeni" canlı derssizdir)
+        default: yeni ders
 permissions:
   contents: write
 concurrency:
-  group: enstruman-ios-kabuk
+  group: enstruman-ios-kabuk-${{ inputs.aygitlar && github.run_id || 'hepsi' }}
   cancel-in-progress: true
 jobs:
-  # Mağaza paketi Xcode 27 ile derlenir. Eski iOS'ta da o SDK'yla derlenmiş uygulama denensin diye bir kez burada derlenir.
+  # Mağaza paketi Xcode 27 ile derlenir: burada da bir kez o SDK'yla derlenir, bütün aygıtlarda aynı paket açılır.
   derle:
-    runs-on: xcode-27
+    runs-on: ${{ inputs.derleyici || 'xcode-27' }}
     timeout-minutes: 45
+    continue-on-error: true # kararı derleme-sonuc verir
+    outputs: { sonuc: '${{ steps.son.outputs.sonuc }}' }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,61 +43,92 @@ jobs:
           name: kabuk-uygulama
           path: ${{ runner.temp }}/cikti/App.tar.gz
           if-no-files-found: error
-  eski-ios:
+      - id: son
+        if: always()
+        run: echo "sonuc=${{ job.status }}" >> "$GITHUB_OUTPUT"
+  # Derleme hatası kırmızı kalır; GitHub boş Mac bulamadığında yalnız uyarı düşer.
+  derleme-sonuc:
+    needs: derle
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          case "${{ needs.derle.outputs.sonuc }}" in
+            success) echo "derleme geçti" ;;
+            '') echo "::warning title=Deneme yapılmadı::GitHub boş Mac bulamadı" ;;
+            *) echo "derleme kaldı"; exit 1 ;;
+          esac
+  kabuk:
     name: kabuk (${{ matrix.ad }})
     needs: derle
+    if: needs.derle.outputs.sonuc == 'success'
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 90
+    continue-on-error: true # GitHub boş Mac bulamadığında da çalışma kırmızıya dönmesin
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { ad: '18.6', makine: macos-15, ios: '18.6', bolum: eski yeni ders, hazir: true }
-          - { ad: '26.5', makine: macos-26, ios: '26.5', bolum: eski yeni ders, hazir: true }
-          - { ad: '26.5-ipad', makine: macos-26, ios: '26.5', bolum: yeni ders, aygit: '^iPad Air 11', hazir: true }
-    steps: &adimlar
+        include: >-
+          ${{ fromJSON(inputs.aygitlar || '[
+            {"ad":"18.6","makine":"macos-15","ios":"18.6"},
+            {"ad":"26.5","makine":"macos-26","ios":"26.5"},
+            {"ad":"26.5-ipad","makine":"macos-26","ios":"26.5","aygit":"^iPad Air 11"},
+            {"ad":"27","makine":"xcode-27","ios":"27","kat":4},
+            {"ad":"27-duo","makine":"xcode-27","ios":"27","kat":4,"aygit":"^iPhone Duo"}
+          ]') }}
+    steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
       - uses: actions/download-artifact@v4
-        if: matrix.hazir
         with: { name: kabuk-uygulama, path: '${{ runner.temp }}' }
-      - run: bash enstruman/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
+      - name: Kabukta dene
+        id: dene
+        continue-on-error: true
+        run: bash enstruman/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
         env:
-          BOLUM: ${{ matrix.bolum }}
           AYGIT: ${{ matrix.aygit }}
           KAT: ${{ matrix.kat }}
-          HAZIR: ${{ matrix.hazir && format('{0}/App.tar.gz', runner.temp) || '' }}
+          BOLUM: ${{ inputs.bolum || 'yeni ders' }}
+          HAZIR: ${{ runner.temp }}/App.tar.gz
+      # Deneme kaldığında iş yeşil biter, posta gitmez: sonuç özetin başında, uyarıda ve sonuc.txt'in son satırındadır.
+      - name: Özet
+        if: always()
+        run: |
+          S="$RUNNER_TEMP/cikti/sonuc.txt"; mkdir -p "$RUNNER_TEMP/cikti"
+          if [ "${{ steps.dene.outcome }}" = success ]; then echo "SONUÇ: geçti" >> "$S"; else
+            echo "SONUÇ: KALDI" >> "$S"
+            echo "::warning title=Deneme kaldı (${{ matrix.ad }})::$(grep -a 'KALDI' "$S" | head -4 | tr '\n' ' ')"
+          fi
+          { echo "### ${{ matrix.ad }}: $(tail -1 "$S")"; echo '```'; cat "$S"; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Ekranları küçült
         if: always()
-        run: cd "$RUNNER_TEMP/cikti" && for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 480 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; ls -la
+        run: cd "$RUNNER_TEMP/cikti" && shopt -s nullglob && for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 480 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; ls -la
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ios-kabuk-${{ matrix.ad }}
           path: ${{ runner.temp }}/cikti
-  yeni-ios:
-    name: kabuk (${{ matrix.ad }})
-    runs-on: xcode-27
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { ad: '27', ios: '27', bolum: yeni ders, kat: 4 }
-          - { ad: '27-duo', ios: '27', bolum: yeni ders, kat: 4, aygit: '^iPhone Duo' }
-    steps: *adimlar
-  yaz:
-    needs: [eski-ios, yeni-ios]
-    if: always()
+      - name: Sonucu dala yaz
+        if: always()
+        env:
+          DAL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          H="acilis/ios-kabuk-${{ matrix.ad }}"
+          for i in 1 2 3 4 5; do
+            cd "$RUNNER_TEMP" && rm -rf dal && git clone -q --depth 1 --branch enstruman-derleme "$DAL" dal && cd dal || continue
+            git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            rm -rf "$H" && mkdir -p acilis && cp -r "$RUNNER_TEMP/cikti" "$H" && git add -A acilis
+            git commit -qm "iOS kabuk denemesi ${{ matrix.ad }} (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:enstruman-derleme && break
+            sleep $((i * 3))
+          done
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal (iş düzeyindeki continue-on-error bunu önlemiyor)
     runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-        with: { ref: enstruman-derleme }
-      - uses: actions/download-artifact@v4
-        with: { path: '${{ runner.temp }}/acilis', pattern: 'ios-kabuk-*' }
-      - run: |
-          mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done; cat acilis/ios-kabuk-*/sonuc.txt
-          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A acilis && git commit -qm "iOS kabuk denemesi (${{ github.run_number }}) — ${{ github.sha }}"
-          for i in 1 2 3 4; do git push -q origin HEAD:enstruman-derleme && break; git pull -q --rebase origin enstruman-derleme; done
+      - id: bak
+        run: bash enstruman/deneme/mac-bekci.sh bekci "derle"
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120

@@ -4,6 +4,7 @@
   // bütçe, sessiz, taşınır).
   import { t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
+  import { aramaTusu } from "../cekirdek/yardimci";
   import { secenekAdi } from "../icerik/katalog";
   import { HIZLI, butceAdi, hizliAdi, koleksiyonBasligi, koleksiyonSuzgeci, suz, suzgecSayisi, zorlukAdi, type Hizli, type Koleksiyon, type Siralama, type Suzgec } from "../icerik/kesif";
   import type { Katman, Secenek } from "../icerik/tipler";
@@ -126,7 +127,7 @@
         <Simge ad="ara" boyut={20} />
         <span class="gorunmez">{t("Enstrüman ara")}</span>
         <!-- svelte-ignore a11y_autofocus -->
-        <input type="search" bind:value={arama} placeholder={k.tur === "tumu" ? t("{0} enstrüman içinde ara", kat.enstrumanlar.length) : t("Bu listede ara")} autocomplete="off" enterkeyhint="search" autofocus={aramaAcik} />
+        <input type="search" bind:value={arama} placeholder={k.tur === "tumu" ? t("{0} enstrüman içinde ara", kat.enstrumanlar.length) : t("Bu listede ara")} autocomplete="off" enterkeyhint="search" onkeydown={aramaTusu} autofocus={aramaAcik} />
       </label>
     {/if}
 

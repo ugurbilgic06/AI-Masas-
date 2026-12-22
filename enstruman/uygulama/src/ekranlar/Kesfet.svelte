@@ -4,6 +4,7 @@
   // hızlı seçim bir koleksiyon ekranı açar (başlık, açıklama, süzgeç, sıralama).
   import { t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
+  import { aramaTusu } from "../cekirdek/yardimci";
   import { secenekAdi } from "../icerik/katalog";
   import { HIZLI, aileSayisi, bolgeSayisi, hizliAdi, secenekKisa, suz, tamOkul, yukselenler } from "../icerik/kesif";
   import { TEST_ROZETI } from "../tasarim/resimler";
@@ -29,7 +30,7 @@
     <label class="arama">
       <Simge ad="ara" boyut={20} />
       <span class="gorunmez">{t("Enstrüman ara")}</span>
-      <input type="search" bind:value={arama} placeholder={t("{0} enstrüman içinde ara", k.enstrumanlar.length)} autocomplete="off" enterkeyhint="search" />
+      <input type="search" bind:value={arama} placeholder={t("{0} enstrüman içinde ara", k.enstrumanlar.length)} autocomplete="off" enterkeyhint="search" onkeydown={aramaTusu} />
       {#if arama}<button type="button" class="ikon-dugme" aria-label={t("Aramayı temizle")} onclick={() => (arama = "")}><Simge ad="kapat" boyut={18} /></button>{/if}
     </label>
 

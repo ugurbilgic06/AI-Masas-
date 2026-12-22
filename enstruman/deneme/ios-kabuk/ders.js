@@ -1,10 +1,11 @@
 // Gerçek iOS kabuğunda ders: index.html'in sonuna eklenir (kabuk.sh). Karşılamadan başlar; akort aleti, örnek çalma,
 // sayım ve dinleme, sonra gerçek sunucuyla kısa bir canlı ders; ders sürerken mikrofon ve kamera kesilir, sonra
-// uygulama arka plana geçip döner ("KOPRU arka plan" yazınca kabuk.sh yapar): ses hattı toparlanmalı. Sonra 75 saniyelik
-// bir çıkış ("KOPRU uzun çıkış"): iOS uygulamayı uyutur, dönüşte ders kapanmış olmalı. Benzeticinin web
-// görünümü mikrofon ve kamera yerine kendi deneme aygıtlarını verir (sürekli 150 Hz uğultu, renk çubukları): ses hattının
-// (AudioWorklet, örnekleme hızı) doğru işlediği akort aletinin okuduğu frekanstan anlaşılır. Gerçek mikrofon ancak
-// telefonda denenir. Yavaş makinede (window.__kat) bekleme süreleri uzar.
+// uygulama arka plana geçip döner ("KOPRU arka plan" yazınca kabuk.sh yapar): ses hattı toparlanmalı. Ardından iOS 26'nın
+// takılan bağlantısı yapay kurulur (kapi.py): ders uygulamanın kendi hattından (Kanal.swift) sürmeli. Sonra 75 saniyelik
+// bir çıkış ("KOPRU uzun çıkış"): iOS uygulamayı uyutur, dönüşte ders kapanmış olmalı. Benzeticinin web görünümü mikrofon
+// ve kamera yerine kendi deneme aygıtlarını verir (sürekli 150 Hz uğultu, renk çubukları): ses hattının (AudioWorklet,
+// örnekleme hızı) doğru işlediği akort aletinin okuduğu frekanstan anlaşılır. Gerçek mikrofon ancak telefonda denenir.
+// Yavaş makinede (window.__kat) bekleme süreleri uzar.
 // Günlük açılış sayacı kirlenmesin diye /api/sayac engellenir.
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
@@ -126,16 +127,27 @@
   }
   /** Canlı hoca bağlantılarının ne zaman açılıp kapandığı. */
   const baglantilar = [];
+  const isle = (d) => {
+    try {
+      const x = JSON.parse(d);
+      iletiler.push(x.type + (x.kod ? ":" + x.kod : ""));
+    } catch {}
+  };
+  const gidiyor = (d) => {
+    try {
+      const x = JSON.parse(d);
+      giden[x.type] = (giden[x.type] || 0) + 1;
+    } catch {}
+  };
   const WS = window.WebSocket;
+  const SUSAN = "wss://127.0.0.1:9777/"; // bağlantıyı alıp hiç yanıt vermeyen kapı (kapi.py)
+  let aski = false; // açıkken yeni WebSocket'ler ve uygulamanın ilk hattı susan kapıya gider
+  let sonWs = null;
   window.WebSocket = class extends WS {
     constructor(u, p) {
-      super(u, p);
-      this.addEventListener("message", (e) => {
-        try {
-          const x = JSON.parse(e.data);
-          iletiler.push(x.type + (x.kod ? ":" + x.kod : ""));
-        } catch {}
-      });
+      super(aski ? SUSAN : u, p);
+      sonWs = this;
+      this.addEventListener("message", (e) => isle(e.data));
       this.addEventListener("close", (e) => iletiler.push("kapandı:" + e.code));
       const bas = Date.now();
       const an = (ne) => baglantilar.push(`${saat()} ${ne} ${((Date.now() - bas) / 1000).toFixed(1)} sn`);
@@ -143,12 +155,46 @@
       this.addEventListener("close", (e) => an(`kapandı ${e.code}`));
     }
     send(d) {
-      try {
-        const x = JSON.parse(d);
-        giden[x.type] = (giden[x.type] || 0) + 1;
-      } catch {}
+      gidiyor(d);
       return super.send(d);
     }
+  };
+  /** Uygulamanın hattı iletileri sırayla ve eksiksiz taşıyor mu: numaralı iletiler, son iletinin ardından hemen kapanış (kapi.py). */
+  const kanaliOlc = async (k) => {
+    const t = Date.now();
+    const gelen = [];
+    let kapandi = false;
+    const dinle = await k.addListener("hat", (e) => {
+      if (e.an === "acildi") for (let i = 0; i < 60; i++) k.gonder({ no: 9001, d: `${i} ${"x".repeat(4000)}` });
+      if (e.an === "ileti") gelen.push(e.d.split(" ", 2).map(Number));
+      if (e.an === "kapandi") kapandi = true;
+    });
+    await k.ac({ no: 9001, adres: "ws://127.0.0.1:9778/" });
+    await bekle(() => kapandi, 15);
+    dinle.remove?.();
+    sonuc("uygulamanın hattı sırayı koruyor, son ileti kapanıştan önce geliyor", kapandi && gelen.length === 300 && gelen.every(([n, giden], i) => n === i && giden === 60), `gelen ${gelen.filter(([n], i) => n === i).length}/300, giden ${gelen[0]?.[1] ?? "?"}/60, ${Date.now() - t} ms, ${kapandi ? "kapandı" : "kapanmadı"}`);
+  };
+  /** Uygulamanın kendi hattı (Kanal.swift): web görünümünün WebSocket'i takılınca kullanılır. İletileri aynı listeye girer. */
+  let kanalN = 0;
+  const kanaliIzle = async () => {
+    const k = window.Capacitor?.Plugins?.Kanal;
+    if (!k) return sonuc("Kanal eklentisi yerinde", false);
+    await kanaliOlc(k);
+    const { ac, gonder, kapat } = k;
+    const acilan = {};
+    k.ac = (o) => {
+      kanalN++;
+      acilan[o.no] = Date.now();
+      return ac(aski && kanalN === 1 ? { ...o, adres: SUSAN } : o);
+    };
+    k.gonder = (o) => (gidiyor(o.d), gonder(o));
+    k.kapat = (o) => (iletiler.push("kapandı:uygulama kapattı"), kapat(o));
+    k.addListener("hat", (e) => {
+      if (e.no > 9000) return;
+      if (e.an === "ileti") return isle(e.d);
+      if (e.an === "kapandi") iletiler.push("kapandı:uygulamanın hattı");
+      baglantilar.push(`${saat()} uygulamanın hattı ${e.no} ${e.an === "acildi" ? "açıldı" : "kapandı"} ${((Date.now() - acilan[e.no]) / 1000).toFixed(1)} sn`);
+    });
   };
   /** Hocaya yeni kamera karesi gidiyor mu. */
   const kareGidiyor = async (sn = 25) => {
@@ -182,6 +228,7 @@
     try {
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, güvenli bağlam ${isSecureContext}, getUserMedia ${!!md?.getUserMedia}`);
       ekraniIzle();
+      await kanaliIzle();
       sonuc("karşılama", await bekle(() => dugme(/^Start$/), 30));
       yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
       kenarlar("karşılama");
@@ -274,6 +321,24 @@
         sonuc("dönünce kamera karesi gidiyor", await kareGidiyor(), `açık izler: ${acikIzler() || "yok"}, yeniden açılan: ${izler.map((x) => x.split('"')[0].trim()).join(", ") || "yok"}`);
         await kare("donus");
 
+        // iOS 26'dan beri dönüşten sonra yeni bağlantı "bağlanıyor"da kalabiliyor (WebKit 308073; Mantia'nın iOS 26.5
+        // denemesinde uygulamanın ilk hattında da görüldü). Aynı durum yapay kurulur: hat kopar, yeni WebSocket ve
+        // uygulamanın ilk hattı susan kapıya gider; ders uygulamanın ikinci hattından sürmeli.
+        if (kanalN) yaz("web görünümünün hattı kendiliğinden takıldı, uygulamanın hattına geçilmişti");
+        else {
+          const hazirAski = say("hoca.hazir");
+          const calAski = calinan;
+          const t = Date.now();
+          aski = true;
+          sonWs.close();
+          sonuc("takılan iki bağlantıdan sonra ders uygulamanın hattından sürdü", await bekle(() => kanalN > 1 && say("hoca.hazir") > hazirAski, 40), `${((Date.now() - t) / 1000).toFixed(1)} sn`);
+          aski = false;
+          sonuc("o hattan hocanın sesi geldi", await bekle(() => calinan - calAski > 8, 45), `${calinan - calAski} ses`);
+        }
+        const sesGiden = giden.ses || 0;
+        sonuc("mikrofon hocaya gidiyor", await bekle(() => (giden.ses || 0) - sesGiden > 8, 60), `${(giden.ses || 0) - sesGiden} parça${kanalN ? ", uygulamanın hattından" : ""}`);
+        sonuc("kamera karesi gidiyor", await kareGidiyor());
+
         // Uzun çıkış: uyuyan uygulamanın sayaçları işlemez. Kamera ve hoca kendiliğinden açılmamalı; dokununca ders sürer.
         const hazirUzun = say("hoca.hazir");
         gorunum.length = 0;
@@ -297,6 +362,7 @@
         const bitisT = Date.now();
         sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => !acikIzler(), 70), `${((Date.now() - bitisT) / 1000).toFixed(1)} sn sonra, ses oturumu: ${navigator.audioSession?.type ?? "yok"}`);
       } else yaz(`ekranda: ${duz(bul(".sahne, .bilgi-kart")?.innerText).slice(0, 220)}`);
+      yaz(`bağlantılar: ${baglantilar.join(" | ")}`);
       yaz(`giden: ${JSON.stringify(giden)}`);
       yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);
       await kare("ders-sonu");

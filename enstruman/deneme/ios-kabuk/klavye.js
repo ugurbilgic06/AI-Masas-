@@ -1,7 +1,8 @@
 // Gerçek iOS kabuğunda klavye (kabuk.sh, BOLUM=klavye). WKWebView klavye için sayfayı küçültmez, üstünü örter ve kaydırır:
 // alttan açılan "Hocayı bildir" penceresinde yazı alanı ve "Gönder" klavyenin arkasında kalıyor mu, klavye kapanınca pencere
-// yerine dönüyor mu, ararken sonuçlar görünüyor mu. Ölçüler görünen alana (visualViewport) göredir; iOS sayfayı kaydırınca öğe
-// ölçüleri yanıltabildiği için son söz ekran karelerindedir. Bildirim gönderilmez (/api/bildir ve /api/sayac engellenir).
+// yerine dönüyor mu, ararken sonuçlar görünüyor mu, "ara" tuşu klavyeyi kapatıyor mu. iOS sayfayı klavye için kaydırınca öğe
+// ölçüleri ekrana göredir (kayma onlardan düşülmüştür): görünen alan 0'dan visualViewport.height'a kadardır. Son söz ekran
+// karelerindedir. Bildirim gönderilmez (/api/bildir ve /api/sayac engellenir).
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
   const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -35,7 +36,7 @@
   /** Öğenin klavyenin üstünde kalan payı (0-1). */
   const gorunen = (e) => {
     const k = e.getBoundingClientRect();
-    return k.height ? Math.max(0, Math.min(k.bottom, vv.offsetTop + vv.height) - Math.max(k.top, vv.offsetTop)) / k.height : 0;
+    return k.height ? Math.max(0, Math.min(k.bottom, vv.height) - Math.max(k.top, 0)) / k.height : 0;
   };
   const yer = (ad, e) => {
     if (!e) return `${ad} yok`;
@@ -91,10 +92,10 @@
       const ilk = bul(".liste li");
       sonuc("ararken kutu ve ilk sonuç klavyenin üstünde", gorunen(ara) > 0.95 && !!ilk && gorunen(ilk) > 0.95, `${alan()}; ${yer("kutu", ara)}, ${yer("ilk sonuç", ilk)}, ${document.querySelectorAll(".liste li").length} sonuç`);
       await kare("arama");
-      ara.blur();
+      ara.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); // klavyenin "ara" tuşu
       const kapandi2 = await klavyeKapali();
       await uyu(1200);
-      sonuc("aramada klavye kapanınca sayfa yerine döndü", kapandi2 && Math.abs(vv.offsetTop) < 1 && Math.abs(scrollY) < 1, alan());
+      sonuc("\"ara\" tuşu klavyeyi kapattı, sayfa yerine döndü", kapandi2 && Math.abs(vv.offsetTop) < 1 && Math.abs(scrollY) < 1, alan());
       await kare("arama-son");
     } catch (e) {
       sonuc("deneme sonuna kadar sürdü", false, String(e?.stack ?? e).slice(0, 400));

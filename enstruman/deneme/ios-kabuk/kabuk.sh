@@ -71,9 +71,14 @@ ac() { # ad, sayfa betiği, en çok saniye
     cp -R "$T/eski/enstruman/uygulama/dist/." "$T/$1.app/public/"
   fi
   # Sayfa betiği uygulamanın kendi betiğinden önce çalışır (modül betikleri sayfa çözülünce başlar).
-  python3 - "$T/$1.app/public/index.html" "$BURASI/$2" "$KAT" <<'P'
-import sys
-yol, betik, kat = sys.argv[1:]
+  python3 - "$T/$1.app" "$BURASI/$2" "$KAT" <<'P'
+import plistlib, sys
+uyg, betik, kat = sys.argv[1:]
+yol = uyg + "/public/index.html"
+# kapi.py şifresiz konuşur; mağaza paketinde bu izin yok.
+bilgi = plistlib.load(open(uyg + "/Info.plist", "rb"))
+bilgi["NSAppTransportSecurity"] = {"NSAllowsLocalNetworking": True}
+plistlib.dump(bilgi, open(uyg + "/Info.plist", "wb"))
 s = open(yol, encoding="utf8").read()
 assert "</body>" in s
 open(yol, "w", encoding="utf8").write(s.replace("</body>", f"<script>window.__kat = {kat};</script><script>" + open(betik, encoding="utf8").read() + "</script></body>"))
@@ -107,10 +112,13 @@ P
   { echo "-- $1${gitti:+ ($gitti)}"; grep -a 'KOPRU' "$CIKTI/$1-konsol.txt" | grep -av 'KOPRU kare' | tr -d '\r' | sed 's/.*KOPRU //' || true; grep -aq 'KOPRU bitti' "$CIKTI/$1-konsol.txt" || { echo "KALDI  deneme bitmedi"; tail -15 "$CIKTI/$1-konsol.txt"; ls -t ~/Library/Logs/DiagnosticReports 2>/dev/null | head -3; }; } | tee -a "$CIKTI/sonuc.txt"
   xcrun simctl uninstall "$U" $PAKET
 }
+python3 "$BURASI/kapi.py" &
+KAPI=$!
 ac eski satin-alma.js 100
 ac yeni satin-alma.js 100
-ac ders ders.js 560
+ac ders ders.js 660
 ac klavye klavye.js 120
+kill "$KAPI"
 # WebKit'in seçtiği ses oturumu (kategori ve kip): mikrofon kapalıyken ve açıkken.
 xcrun simctl spawn "$U" log show --last 9m --info --debug --style compact --predicate 'subsystem == "com.apple.WebKit" AND eventMessage CONTAINS[c] "category"' 2>/dev/null > "$CIKTI/oturum.txt"
 grep -aio 'AudioSession[A-Za-z]*::[^ ]*.*' "$CIKTI/oturum.txt" | sed 's/([0-9A-Fa-fx, ]*)//' | cut -c1-200 | uniq | tail -40

@@ -13,6 +13,11 @@ export function rastgeleId(): string {
     .replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, "$1-$2-$3-$4-$5");
 }
 
+/** Arama kutusunda klavyenin "ara" tuşu: sonuçlar yazarken geldiği için yalnız klavyeyi kapatır. 229 Çince, Japonca ve Korece yazımın onayıdır. */
+export function aramaTusu(e: KeyboardEvent & { currentTarget: HTMLElement }) {
+  if (e.key === "Enter" && e.keyCode !== 229) e.currentTarget.blur();
+}
+
 export function b64(buf: ArrayBuffer): string {
   const u = new Uint8Array(buf);
   let s = "";
