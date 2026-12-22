@@ -67,13 +67,14 @@ for (const [ad, ugultu, sozDuzey] of [["sessiz oda", 0.002, 0.1], ["sessiz oda, 
   const r = kos({ ugultu, sozDuzey, soz: [[9, CEVAP], [32, CEVAP]], calar: [[1, 6], [19.5, 8]], sure: 44 });
   bak(`${ad}: koçun ilk sözünden sonra her parça olduğu gibi gider`, r.say("geçer", 7.5) + r.say("yok", 7.5) === 365 && r.say("sessiz") === 0, `${r.say("sessiz")} sessiz, ${r.say("bekler", 7.5)} bekleyen`);
 }
-for (const tv of [0.02, 0.03, 0.05]) {
+for (const tv of [0.005, 0.01, 0.02, 0.03, 0.05]) {
   let bulunan = 0, yutulan = 0, n = 0, gec = 0;
   for (let tvBas = 0; tvBas < 22; tvBas += 1.7) {
-    const r = kos({ tv, tvBas, soz: [[9, CEVAP]], sure: 25 });
-    const son = 9 + uzun(CEVAP), s = r.ilk("sessiz", son - 0.2);
+    const bas = n % 2 ? 9 : 7.4; // koç susar susmaz ya da biraz sonra
+    const r = kos({ tv, tvBas, soz: [[bas, CEVAP]], sure: 25 });
+    const son = bas + uzun(CEVAP), s = r.ilk("sessiz", son - 0.2);
     n++;
-    yutulan += r.say("sessiz", 9, son - 0.2);
+    yutulan += r.say("sessiz", bas, son - 0.2);
     if (s !== null && s <= son + 5) { bulunan++; gec += s - son; }
   }
   bak(`televizyon ${tv}: cevap bitince koça sessizlik gider`, bulunan >= n * 0.85, `${n} denemede ${bulunan}, ortalama ${(gec / bulunan).toFixed(1)} sn sonra`);

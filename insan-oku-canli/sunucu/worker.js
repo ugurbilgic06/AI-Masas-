@@ -1503,16 +1503,16 @@ function mikrofonKapisi(tutMs, oran) {
     zemin.push(...d);
     zemin.splice(0, zemin.length - 30);
   };
-  const orta = () => yuzdelik(zemin, 0.45);
-  /** Arkada konuşma gibi inip çıkan, duyulur bir ses var mı? Uğultu düzdür (en çok 1,08 kat) ve modeli yanıltmaz. Bilinmiyorsa var sayılır. */
-  const konusmali = () => zemin.length < 5 || yuzdelik(zemin, 0.9) > Math.max(0.012, orta() * 1.12);
+  /** Arkada konuşma gibi inip çıkan bir ses var mı? Uğultu düzdür (yüksek yerleri alçak yerlerinin en çok 1,17 katı) ve modeli
+   *  yanıltmaz. Çok kısık televizyon (0,005) da modeli susturduğu için eşik düşüktür. Bilinmiyorsa var sayılır. */
+  const konusmali = () => zemin.length < 5 || yuzdelik(zemin, 0.9) > Math.max(0.003, yuzdelik(zemin, 0.2) * 1.2);
   /** Kullanıcı az önce mi sustu: son SUS_MS'nin tepesi, önceki SOZ_MS'deki sözün `oran` katının altında mı? */
   const sustu = (t) => {
     const son = [], once = [];
     for (const [a, d] of kare) (t - a < SUS_MS ? son : once).push(d);
     if (once.length < 8) return null;
     const tepe = yuzdelik(son, 0.95), soz = yuzdelik(once, 0.9);
-    if (soz < Math.max(0.02, zemin.length < 10 ? 0 : orta() * SOZ_KAT) || tepe > soz * oran) return null;
+    if (soz < Math.max(0.02, zemin.length < 10 ? 0 : yuzdelik(zemin, 0.3) * SOZ_KAT) || tepe > soz * oran) return null;
     return { t, sinir: Math.min(soz * oran, Math.sqrt(tepe * soz)) };
   };
   return {
