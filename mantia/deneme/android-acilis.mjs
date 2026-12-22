@@ -484,8 +484,8 @@ try {
   sonuc("B: şehir araması sonuç verdi", !!(await bekle(`document.querySelector(".sonuclar button") ? 1 : 0`, 12)));
   await uyu(600);
   kare("sehir");
-  const [gorunen, pencere] = JSON.parse(await s.deger(`JSON.stringify([[...document.querySelectorAll(".sonuclar button")].filter((e) => { const k = e.getBoundingClientRect(); return [k.top + 3, k.bottom - 3].every((y) => e.contains(document.elementFromPoint(k.left + k.width / 2, y))); }).length, innerHeight])`));
-  sonuc("B: klavye açıkken şehir sonuçları görünüyor", gorunen >= 2, `${gorunen} sonuç, pencere ${pencere}`);
+  const [sehirler, boy] = JSON.parse(await s.deger(`JSON.stringify([[...document.querySelectorAll(".sonuclar button")].filter((e) => { const k = e.getBoundingClientRect(); return [k.top + 3, k.bottom - 3].every((y) => e.contains(document.elementFromPoint(k.left + k.width / 2, y))); }).length, innerHeight])`));
+  sonuc("B: klavye açıkken şehir sonuçları görünüyor", sehirler >= 2, `${sehirler} sonuç, pencere ${boy}`);
   await klavyeKapat();
   await bas(`document.querySelector(".sonuclar button")`, "London");
   sonuc("B: şehir seçildi", /Europe\/London/.test(String(await bekle(`document.querySelector(".secili")?.innerText`, 6))));
