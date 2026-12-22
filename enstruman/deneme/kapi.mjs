@@ -95,7 +95,8 @@ for (const [ad, arka] of [["televizyon 0,02", { tv: 0.02 }], ["televizyon 0,03",
 {
   // Televizyon açıkken öğrenci çalar, ardından sorar: çalışın sesi gider, soru yanıt alır.
   const r = kos({ tv: 0.03, calis: [[10, 6, 0.12]], sorular: [22], soru: 0.13, iste: [0], calar: [[2, 5]], sure: 34 });
-  bak("televizyon ve çalan öğrenci: çalışın sesi hocaya gider", r.say("geçer", 10, 16) + r.say("topluca", 10, 16) >= 54, r.say("geçer", 10, 16) + r.say("topluca", 10, 16));
+  // Darbukada vuruşların arası boş: kapı arada çalışı bitmiş sayıp kısa süre susturabilir.
+  bak("televizyon ve çalan öğrenci: çalışın sesi hocaya gider", r.say("geçer", 10, 16) + r.say("topluca", 10, 16) >= (process.env.CALIS === "darbuka" ? 40 : 54), r.say("geçer", 10, 16) + r.say("topluca", 10, 16));
   bak("televizyon ve çalan öğrenci: sonraki sorunun ardından sessizlik gider", r.say("sessiz", 22 + SORU_SN, 24 + SORU_SN) >= 4, r.ilk("sessiz", 22));
 }
 {

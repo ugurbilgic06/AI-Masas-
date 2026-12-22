@@ -18,9 +18,9 @@ async function ayar(alanlar) {
 /** İki soruluk ders; selamın saniyesi ve yanıtsız kalan soru sayısı. */
 const ders = (ortam) =>
   new Promise((coz) =>
-    execFile("node", [ISTEMCI], { env: { ...process.env, ADRES: "ws://127.0.0.1:8787", SAYI: "2", UGULTU: "1", ...ortam }, maxBuffer: 1e7 }, (_, cikti) => {
-      const say = (cikti.match(/yanıtsız, öbür (\d+) sorunun (\d+) tanesi yanıtsız/) || []).slice(1).map(Number);
-      coz({ selam: Number((cikti.match(/^selam ([\d.]+)\. saniyede/m) || [])[1] ?? NaN), soru: say[0] ?? 0, yanitsiz: say[1] ?? 0, cikti });
+    execFile("node", [ISTEMCI], { env: { ...process.env, ADRES: "ws://127.0.0.1:8787", SAYI: "2", SES: "fettah", CALIS: "gitar", UGULTU: "1", RAPOR: "Hepsi doğru, tempo düzenli.", ...ortam }, maxBuffer: 1e7, timeout: 90_000 }, (_, cikti) => {
+      const [soru1 = 0, yok1 = 0, soru2 = 0, yok2 = 0] = (cikti.match(/SONUÇ:.*?(\d+) sorunun (\d+) tanesi yanıtsız, öbür (\d+) sorunun (\d+) tanesi/) || []).slice(1).map(Number);
+      coz({ selam: Number((cikti.match(/^selam ([\d.]+)\. saniyede/m) || [])[1] ?? NaN), soru: soru1 + soru2, yanitsiz: yok1 + yok2, cikti });
     })
   );
 await fetch(`${MODEL}/dinle?acik=1`);
