@@ -1,6 +1,6 @@
-// Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, arka plana geçiş ve kaldığın yerden devam, ücretsiz süre
+// Mantia canlı okuma uç durumları (yerel düzen): kamera izni yok, bağlantı kopması, telefon görüşmesi, arka plana geçiş ve kaldığın yerden devam, ücretsiz süre
 // bitişi, Android geri tuşu, iPhone'da satın alma. Kahve okumasıyla, sahte kamera ve mikrofonla, sahte modelle.
-// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,arka,kota,geri,satis]
+// Önce: mantia/deneme/baslat.sh. Çalıştırma: node mantia/deneme/uc.mjs [izin,kopma,kesinti,arka,kota,geri,satis]
 // Yerel sunucuda deneme boyunca ağ başına günlük sınır kaldırılır, ücretsiz süre 10 dk olur; sonunda varsayılana döner.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -193,7 +193,70 @@ try {
     await ctx.close();
   }
 
-  // 3) Arka plana geçiş (Uğur 21 Ara): rehber hemen bekler (dakikalar durur), kısa sürede dönülünce Continue ile sürer;
+  // 3) Telefon görüşmesi, Siri: sistem mikrofonu ve kamerayı bitirir, ses saatini durdurur. Uygulama ikisini yeniden açar;
+  // ses gelmezken rehber bekler (dakikalar işlemez), görüşme bitince Continue ile sürer.
+  if (calis("kesinti")) {
+    const { ctx, page } = await sayfa(t, true, () => {
+      window.__giden = {};
+      const asil = WebSocket.prototype.send;
+      WebSocket.prototype.send = function (d) {
+        try {
+          const { type } = JSON.parse(d);
+          window.__giden[type] = (window.__giden[type] || 0) + 1;
+        } catch {}
+        return asil.call(this, d);
+      };
+    });
+    const izler = () => page.evaluate(() => window.__mantia.okuma.etkin.kamera.akis.getTracks().filter((x) => x.readyState === "live").map((x) => x.kind).sort().join());
+    /** Rehbere yeni ses ve kare gidiyor mu (rehber konuşurken mikrofon gönderilmez: sözünün bitmesi beklenir). */
+    const gidiyor = async () => {
+      const once = await page.evaluate(() => ({ ...window.__giden }));
+      await page.waitForFunction((o) => (window.__giden.ses || 0) > (o.ses || 0) + 5 && (window.__giden.kare || 0) > (o.kare || 0), once, { timeout: 60000 }).catch(() => {});
+      const s = await page.evaluate(() => ({ ...window.__giden }));
+      return { ses: (s.ses || 0) - (once.ses || 0), kare: (s.kare || 0) - (once.kare || 0) };
+    };
+    try {
+      await okumayaGir(page);
+      await rehberiCagir(page);
+      await page.locator(".altyazi").first().waitFor({ timeout: 30000 });
+      const t0 = Date.now();
+      await page.evaluate(() => window.__mantia.okuma.etkin.kamera.akis.getTracks().forEach((x) => x.stop()));
+      not("mikrofon ve kamera bitti", (await izler()) === "");
+      for (let i = 0; i < 40 && (await izler()) !== "audio,video"; i++) await bekle(250);
+      not("biten mikrofon ve kamera kendiliğinden yeniden açıldı", (await izler()) === "audio,video", `${Date.now() - t0} ms, hâl: ${await hal(page)}`);
+      const g = await gidiyor();
+      not("yeniden açılan mikrofondan ses, kameradan kare gidiyor", g.ses > 5 && g.kare > 0, JSON.stringify(g));
+
+      // Görüşme sürüyor: ses bağlamı duruyor, sürdürme isteği dönmüyor.
+      await page.evaluate(() => {
+        const { ctx } = window.__mantia.okuma.etkin.ses;
+        window.__eskiCtx = ctx;
+        void ctx.suspend();
+        ctx.resume = () => new Promise(() => {});
+      });
+      const t1 = Date.now();
+      await page.waitForFunction(() => window.__mantia.okuma.etkin?.hal === "bekliyor", null, { timeout: 15000 });
+      not("ses kesilince rehber bekliyor (dakikalar durur)", await page.getByText("You left the app, so I paused your guide").isVisible(), `${Date.now() - t1} ms`);
+      await ekran(page, "3b-gorusme-mola");
+      await page.waitForFunction(() => { const c = window.__mantia.okuma.etkin.ses.ctx; return c !== window.__eskiCtx && c.state === "running"; }, null, { timeout: 20000 });
+      not("ses bağlamı yenilendi", true, `${Date.now() - t1} ms`);
+      const sesOnce = await page.evaluate(() => window.__giden.ses || 0);
+      await page.getByRole("button", { name: "Continue", exact: true }).click();
+      await canliBekle(page, 20000);
+      await page.waitForFunction(() => window.__mantia.okuma.etkin.ses.caliyor, null, { timeout: 20000 });
+      not("Continue ile rehber yeniden duyuluyor", true);
+      const g2 = await gidiyor();
+      not("görüşmeden sonra ses ve kare gidiyor", g2.ses > 5 && g2.kare > 0, `${JSON.stringify(g2)} (önce ${sesOnce})`);
+      await bekle(5000);
+      not("okuma sürüyor, yeniden beklemeye geçmedi", (await hal(page)) === "canli", `hâl: ${await hal(page)}`);
+    } catch (e) {
+      not("telefon görüşmesi akışı", false, e.message.split("\n")[0]);
+      await ekran(page, "3b-hata");
+    }
+    await ctx.close();
+  }
+
+  // 4) Arka plana geçiş (Uğur 21 Ara): rehber hemen bekler (dakikalar durur), kısa sürede dönülünce Continue ile sürer;
   // 45 sn'den uzun kalınca okuma kaydedilip biter ve 30 dk boyunca "Continue where you left off" ile kaldığı yerden sürer.
   if (calis("arka")) {
     const { ctx, page } = await sayfa(t, true);
@@ -257,7 +320,7 @@ try {
     await ctx.close();
   }
 
-  // 4) Ücretsiz süre biterse (yerel sunucuda süre 45 sn'ye iner)
+  // 5) Ücretsiz süre biterse (yerel sunucuda süre 45 sn'ye iner)
   if (calis("kota")) {
     console.log("  ayar:", await ayar({ ucretsiz_sn: "45" }));
     const { ctx, page } = await sayfa(t, true);
@@ -290,7 +353,7 @@ try {
     await ctx.close();
   }
 
-  // 5) Android geri tuşu (Capacitor App eklentisi taklidi)
+  // 6) Android geri tuşu (Capacitor App eklentisi taklidi)
   if (calis("geri")) {
     const { ctx, page } = await sayfa(t, true, () => {
       window.__geri = [];
@@ -343,7 +406,7 @@ try {
     await ctx.close();
   }
 
-  // 6) iPhone'da satın alma: köprü taklidi, iPhone'un web görünümü gibi veriyi yapısal kopyayla alır (sarılı nesne geçmez).
+  // 7) iPhone'da satın alma: köprü taklidi, iPhone'un web görünümü gibi veriyi yapısal kopyayla alır (sarılı nesne geçmez).
   if (calis("satis")) {
     const { ctx, page } = await sayfa(t, true, () => {
       const paket = (id, tur, fiyat, donem) => ({ identifier: id, packageType: tur, product: { identifier: id, priceString: fiyat, subscriptionPeriod: donem } });

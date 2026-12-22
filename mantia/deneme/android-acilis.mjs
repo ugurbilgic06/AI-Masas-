@@ -129,15 +129,17 @@ const ucak = (acik) => kabuk("cmd", "connectivity", "airplane-mode", acik ? "ena
 const ac = () => dene(() => kabuk("am", "start", "-W", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 
 
-/** Ekranda görünmeyen öğeye parmakla kaydırarak iner. */
-async function kaydirarak(uyar, kac = 6) {
+/** Öğeye parmakla kaydırarak iner; alttaki sabit düğme şeridinin arkasında kalan öğe bulunmuş sayılmaz. */
+async function kaydirarak(uyar, kac = 8) {
+  const boy = Number(kabuk("wm", "size").match(/x(\d+)\s*$/)?.[1] ?? 2400);
+  let d = null;
   for (let i = 0; i < kac; i++) {
-    const d = await agacta(uyar, 2);
-    if (d) return d;
-    kabuk("input", "swipe", "500", "1500", "500", "800", "350");
-    await uyu(700);
+    d = await agacta(uyar, 2);
+    if (d && d.y1 < boy * 0.75) return d;
+    kabuk("input", "swipe", "500", String(Math.round(boy * 0.6)), "500", String(Math.round(boy * (d ? 0.45 : 0.3))), "500");
+    await uyu(900);
   }
-  return null;
+  return d;
 }
 
 // ==================== A) Play'e giden paketin kendisi ====================
@@ -324,11 +326,20 @@ try {
   // WebView'in ekrandaki yeri: dokunuşlar gerçek parmak gibi sistemden gider.
   let yer = null;
   const DUGME = (re) => `[...document.querySelectorAll("button,a,[role=button]")].find((e) => ${re}.test((e.getAttribute("aria-label") || e.innerText).replace(/\\s+/g, " ").trim()) && e.getBoundingClientRect().width)`;
+  // Öğe ortaya kaydırılır; yeri iki bakışta aynıysa ve üstünü sabit düğme şeridi gibi başka bir öğe örtmüyorsa dokunulur
+  // (yazı tipi yüklenince sayfa uzayabiliyor).
   const bas = async (ifade, ad, kay = 0) => {
-    const k = await bekle(`(() => { const e = ${ifade}; if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: ${kay} ? r.left + ${kay} : r.left + r.width / 2, y: ${kay} ? r.top + ${kay} : r.top + r.height / 2, o: devicePixelRatio }; })()`, 15);
+    const olc = `(() => { const e = ${ifade}; if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); const x = ${kay} ? r.left + ${kay} : r.left + r.width / 2, y = ${kay} ? r.top + ${kay} : r.top + r.height / 2; const u = document.elementFromPoint(x, y); return { x, y, o: devicePixelRatio, acik: !!u && (e.contains(u) || u.contains(e)) }; })()`;
+    let k = await bekle(olc, 15);
     if (!k) { sonuc(`B: "${ad}" düğmesi bulundu`, false); return false; }
+    for (let i = 0; i < 12; i++) {
+      await uyu(250);
+      const y = await s.deger(olc).catch(() => null);
+      const durdu = y && y.acik && Math.abs(y.x - k.x) < 1 && Math.abs(y.y - k.y) < 1;
+      k = y ?? k;
+      if (durdu) break;
+    }
     yer ??= agac().find((d) => d.sinif === "android.webkit.WebView" && gorunen(d)) ?? { x1: 0, y1: 0 };
-    await uyu(250);
     dokun(yer.x1 + k.x * k.o, yer.y1 + k.y * k.o);
     return true;
   };

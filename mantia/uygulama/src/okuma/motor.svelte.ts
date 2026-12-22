@@ -360,6 +360,9 @@ export class Okuma {
       this.sesiAc();
       this.ses!.onParca = (pcm, rms) => this.mikrofonParcasi(pcm, rms);
       this.ses!.onCalma = (c) => this.calma(c);
+      this.ses!.mikrofonIste = () => this.kamera.sesYenile();
+      // Telefon görüşmesi sesi kesti: rehber bekler, dakikalar işlemez.
+      this.ses!.onSustu = () => this.beklemeyeAl(null, "arka_plan");
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
       this.bitir(
@@ -376,6 +379,7 @@ export class Okuma {
         if (this.hal === "hazirlik" || this.hal === "bekliyor") this.isik = this.kamera.isik();
       }, 500),
       window.setInterval(() => this.saniye(), 1000),
+      window.setInterval(() => void this.ses?.toparla(), 2000),
     );
   }
 
@@ -882,6 +886,7 @@ export class Okuma {
 
   private saniye() {
     this.zamanKontrol();
+    if (!document.hidden) void this.kamera.denetle();
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
@@ -968,6 +973,7 @@ export class Okuma {
       );
     } else {
       void this.uyanik.iste();
+      void this.ses?.toparla();
       // Arka plandayken biten zamanlayıcının rehberi şimdi gelir.
       if (this.hal === "bekliyor" && this.uyandiran) this.devamEt();
     }
