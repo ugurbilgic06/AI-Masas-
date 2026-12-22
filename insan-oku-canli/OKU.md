@@ -78,6 +78,16 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
   (`devam=1`). Son veriden 150 sn'den uzun geçmişse prova `uzun_ara` ile kapanır: kamera ve koç kimse dokunmadan
   başlamaz, kullanıcı isterse kendisi sürdürür. Kullanıcının bitirdiği provadan sonra uygulanmaz.
 - Deneme: `yogun-deneme.cjs` (46 kontrol, yaklaşık 4 dk; `YALNIZ=ekran` yalnız tarayıcı bölümü).
+- Sayfa tarafı (web 0.4.1, İnsan Oku 1.2.1 yapı 24; sunucu sürümünden bağımsız çalışır):
+  - Çıkış: iOS 27.3 benzeticisinde yapı 23 ile ölçüldü, haber zamanında geliyor ve prova kapanıyor. Haber ancak dönüşte
+    gelirse (art arda ikinci "görünür" olayı), kabuğun `pause` olayında ve saniye sayacı 8 sn'den uzun durmuşsa da prova
+    kapanır. Masaüstü tarayıcıda uygulanmaz.
+  - Kısa internet kopması: başlamış provada altı deneme (1,2 / 2,4 / 3,6 / 6 / 10 / 15 sn, toplam yaklaşık 40 sn). Hiç
+    açılmamış provada eskisi gibi üç deneme. 10 sn'de açılmayan bağlantı bırakılır.
+  - Arama, Siri, alarm: ses hattı durursa her saniye yeniden açılmaya çalışılır. 8 sn durursa ya da kamera veya mikrofon izi
+    biterse (2 sn) prova `ses_kesildi` metniyle kapanır, kullanıcı kaldığı yerden sürdürür. Eskiden koç "konuşuyor"da
+    takılı kalıp dakika işleyebiliyordu. Gerçek aramayla denenmedi.
+  - Deneme: `kesinti-deneme.cjs` (22 kontrol, yaklaşık 5 dk; `YALNIZ=cikis`, `ses` ya da `internet`).
 - Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet

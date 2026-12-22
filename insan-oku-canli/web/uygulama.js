@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.4.0";
+const SURUM = "0.4.1";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -20,6 +20,10 @@ const DONUS_GELEN = Q0.get("donus") || "";
 const DONUS = /^(?!\/\/)[\w./?=&#-]{1,120}$/.test(DONUS_GELEN) ? DONUS_GELEN : "../index.html";
 const donusAdresi = (hash) => DONUS.split("#")[0] + "#" + hash;
 const HAK_KODLARI = new Set(["hak_yok", "ucretsiz_tavan", "ag_tavan", "kota"]);
+const YENIDEN_MS = [1200, 2400, 3600, 6000, 10000, 15000]; // başlamış provada kopan bağlantı; hiç açılmayan provada ilk üçü
+const ACILMA_MS = 10000; // bu sürede açılmayan bağlantı bırakılır
+const UYKU_MS = 8000; // saniye sayacı bu kadar işlemediyse telefon sayfayı uyutmuştur
+const KESINTI_MS = 8000; // ses bu kadar kesik kalırsa prova kapanır
 const UYE_BICIM = /^[A-Za-z0-9._:-]{8,100}$/;
 const enc = encodeURIComponent;
 // 365 gün → "12 ay" / "12 months"; ay tutmayan süre gün olarak yazılır.
@@ -138,6 +142,7 @@ const M = {
     mesaj_yeniden: "Hazır olunca yeniden başlayabilirsin.",
     mesaj_surer: "Hazır olunca kaldığın yerden devam edebilirsin.",
     baglanti_yok: "Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.",
+    ses_kesildi: "Ses ya da kamera kesildi (arama, alarm ya da başka bir uygulama olabilir). Dakikaların boşa gitmesin diye provayı kapattık.",
     karne_yok: "Bu prova için karne çıkmadı. Biraz daha uzun bir prova dene.",
     sessiz_uyari: "Sessiz kaldın. Bir şey söylemezsen prova 30 saniye içinde duracak.",
     sessiz_bitti: "Uzun süre sessiz kaldığın için provayı durdurdum.",
@@ -262,6 +267,7 @@ const M = {
     mesaj_yeniden: "Start again whenever you're ready.",
     mesaj_surer: "When you're ready, continue where you left off.",
     baglanti_yok: "Couldn't connect. Check your internet and try again.",
+    ses_kesildi: "The sound or camera was cut off (maybe a call, an alarm or another app), so we closed the practice to save your minutes.",
     karne_yok: "No report for this practice. Try a slightly longer one.",
     sessiz_uyari: "You've been quiet. If you don't say something, practice stops in 30 seconds.",
     sessiz_bitti: "I stopped the practice because you were quiet for a long time.",
@@ -825,7 +831,11 @@ class Prova {
     this.kalanT = Date.now();
     this.bitti = false;
     this.hazir = false;
+    this.acildi = false;
     this.deneme = 0;
+    this.saniyeT = 0;
+    this.kesikT = 0;
+    this.sesSaati = -1;
     this.sonKonusma = Date.now();
     this.taban = 0.01;
     this.basla = Date.now();
@@ -904,8 +914,11 @@ class Prova {
     this.hazir = false;
     const ws = new WebSocket(u);
     this.ws = ws;
+    const acilmadi = setTimeout(() => ws.readyState === 0 && ws.close(), ACILMA_MS);
+    ws.onopen = () => clearTimeout(acilmadi);
     ws.onmessage = (e) => this.mesaj(e.data);
     ws.onclose = () => {
+      clearTimeout(acilmadi);
       if (this.ws !== ws || this.bitti) return;
       this.hazir = false;
       this.kopukluk();
@@ -922,7 +935,7 @@ class Prova {
         this.sesCal(x.delta);
         break;
       case "io.hazir":
-        this.hazir = true;
+        this.hazir = this.acildi = true;
         this.deneme = 0;
         this.kareMs = x.kare_ms || 2000;
         this.karePx = x.kare_px || 640;
@@ -1076,7 +1089,28 @@ class Prova {
   karneyiBitir() {
     if (this.karne && !this.yanitVar && !this.calan.size && !this.bitti) setTimeout(() => !this.calan.size && !this.yanitVar && this.bitir(null, "karne"), 600);
   }
+  // Arama, Siri ya da alarm iPhone'da ses hattını durdurabilir (durum "interrupted" olur ya da "running" iken saati ilerlemez),
+  // kamerayı ve mikrofonu kapatabilir. Kısa kesintide hat yeniden açılır; uzunsa koç duyulmadan dakika işlemesin diye prova
+  // kapanır, kullanıcı kaldığı yerden sürdürür.
+  sesKesik() {
+    if (this.ctx.state !== "running") this.ctx.resume().catch(() => {});
+    const an = this.ctx.currentTime;
+    const durdu = an === this.sesSaati;
+    const kapandi = this.akis.getTracks().some((x) => x.readyState === "ended");
+    this.sesSaati = an;
+    if (!durdu && !kapandi) this.kesikT = 0;
+    else if (!this.kesikT) this.kesikT = Date.now();
+    return !!this.kesikT && Date.now() - this.kesikT >= (kapandi ? 2000 : KESINTI_MS);
+  }
   saniye() {
+    const simdi = Date.now();
+    const uyudu = this.saniyeT && simdi - this.saniyeT > UYKU_MS;
+    this.saniyeT = simdi;
+    if (uyudu && ayrildi()) return;
+    if (this.sesKesik()) {
+      this.bitir(t("ses_kesildi"), "kesinti");
+      return;
+    }
     const kalan = this.kalanSn - (Date.now() - this.kalanT) / 1000;
     $("#kalan").textContent = saat(this.hazir || this.kalanSn ? kalan : KALAN_SN || 0);
     // Uygulama kapanırsa bile yarım kalan provaya dönülebilsin.
@@ -1119,13 +1153,12 @@ class Prova {
       this.bitir(null, "karne");
       return;
     }
-    if (this.deneme >= 3) {
+    if (this.deneme >= (this.acildi ? YENIDEN_MS.length : 3)) {
       this.bitir(t("baglanti_yok"), "baglanti");
       return;
     }
-    this.deneme++;
     this.durum("baglaniyor");
-    setTimeout(() => !this.bitti && this.baglan(true), 1200 * this.deneme);
+    setTimeout(() => !this.bitti && this.baglan(true), YENIDEN_MS[this.deneme++]);
   }
   async uyanikTut() {
     try { if (navigator.wakeLock) this.kilit = await navigator.wakeLock.request("screen"); } catch {}
@@ -1198,7 +1231,7 @@ function karneGoster(k, senaryo, dk) {
 function mesajGoster(metin, kod) {
   // Prova yarım kaldıysa ilk düğme kaldığı yerden sürdürür; söz ve işaret de onu söyler.
   const y = yarimAl();
-  const ek = y ? t("mesaj_surer") : kod === "arka_plan" ? t("mesaj_yeniden") : "";
+  const ek = y ? t("mesaj_surer") : kod === "arka_plan" || kod === "kesinti" ? t("mesaj_yeniden") : "";
   $("#mesaj-metin").textContent = ek ? `${metin} ${ek}` : metin;
   $("#ekran-mesaj").classList.toggle("duraklatildi", !!y);
   $("#mesaj-devam").hidden = !y;
@@ -1336,13 +1369,23 @@ $("#bildir-pencere").addEventListener("close", () => {
 // Telefonda uygulama ya da tarayıcı arka plana geçince kamera durur ama prova sunucuda sürer ve dakika harcanır:
 // kamera açılmış bir prova hemen kapatılır (izin penceresi sırasında değil). Masaüstünde sekme değiştirmek bitirmez.
 const ARKADA_BITIR = KABUK || (window.matchMedia && matchMedia("(pointer: coarse)").matches);
+function ayrildi() {
+  if (!ARKADA_BITIR || !PROVA || !PROVA.akis || PROVA.bitti) return false;
+  PROVA.bitir(t(KABUK ? "arka_plan_uyg" : "arka_plan"), "arka_plan");
+  return true;
+}
+// iPhone (iOS 27) çıkışı bazen ancak dönüşte haber verir: iki olay da sayfa görünürken gelir ya da hiç gelmez. Kamera ve koç
+// kimse dokunmadan yeniden başlamasın: art arda ikinci "görünür" olayı, kabuğun "pause" olayı ve uyuyan sayaç (saniye)
+// da ayrılma sayılır.
+let gorunurdu = !document.hidden;
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    if (ARKADA_BITIR && PROVA && PROVA.akis && !PROVA.bitti) PROVA.bitir(t(KABUK ? "arka_plan_uyg" : "arka_plan"), "arka_plan");
-    return;
-  }
-  if (PROVA && PROVA.ctx && PROVA.ctx.state === "suspended") PROVA.ctx.resume();
+  const gorunur = !document.hidden;
+  const cikti = !gorunur || gorunurdu;
+  gorunurdu = gorunur;
+  if (cikti && ayrildi()) return;
+  if (gorunur && PROVA && PROVA.ctx && PROVA.ctx.state !== "running") PROVA.ctx.resume().catch(() => {});
 });
+document.addEventListener("pause", ayrildi);
 
 metinleriYaz();
 if (UYGULAMA) {
