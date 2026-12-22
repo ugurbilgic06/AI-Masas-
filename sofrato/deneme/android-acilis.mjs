@@ -787,6 +787,28 @@ try {
   await uyu(600);
   kare("azerbaycanca-plan");
   sonuc("B: Azerbaycancada gün ve ay adları doğru", /bazar ertəsi/i.test(String(gunler)) && !/M\d\d/.test(String(gunler)), String(gunler).slice(0, 200));
+  // ---------- plana yemek ararken klavye: arama kutusu ve sonuç klavyenin üstünde kalır ----------
+  // (iPhone'da sonuç azaldıkça pencere kısalıp klavyenin arkasına kayıyordu; Android'de pencere klavye kadar kısalır.)
+  await bas(`document.querySelector("li.gun.bugun button.ekle")`, "bugüne yemek ekle");
+  if (await bekle(`document.querySelector(".yaprak input[type=search]") ? 1 : 0`, 8)) {
+    await uyu(700);
+    const tam = await s.deger("innerHeight");
+    await bas(`document.querySelector(".yaprak input[type=search]")`, "tarif arama kutusu");
+    const klavye = () => /mInputShown=true/.test(dene(() => kabuk("dumpsys", "input_method")));
+    for (let i = 0; i < 20 && !klavye(); i++) await uyu(400);
+    const acildi = klavye();
+    kabuk("input", "text", "pitsa");
+    const tek = await bekle(`document.querySelectorAll(".yaprak li").length === 1 ? 1 : 0`, 8);
+    await uyu(800);
+    const y = await s.deger(`(() => { const a = (e) => { const r = document.querySelector(e)?.getBoundingClientRect(); return r ? [Math.round(r.top), Math.round(r.bottom)] : null; }; return { kutu: a(".yaprak .arama"), sonuc: a(".yaprak li"), gorunen: Math.round(visualViewport.offsetTop + visualViewport.height), ust: Math.round(visualViewport.offsetTop) }; })()`);
+    kare("plan-arama-klavye");
+    sonuc("B: yemek ararken arama kutusu ve sonuç klavyenin üstünde", acildi && !!tek && !!y?.kutu && !!y.sonuc && y.kutu[0] >= y.ust && y.sonuc[1] <= y.gorunen, `${acildi ? "klavye açık" : "klavye açılmadı"}, sayfa ${tam}, ${JSON.stringify(y)}`);
+    kabuk("input", "keyevent", "KEYCODE_ENTER");
+    for (let i = 0; i < 12 && klavye(); i++) await uyu(400);
+    sonuc("B: Ara tuşu klavyeyi kapattı", !klavye());
+    await uyu(700);
+    kare("plan-arama-klavyesiz");
+  } else sonuc("B: yemek seçme penceresi açıldı", false);
   sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
 } catch (e) {
   sonuc("B: deneme sonuna kadar sürdü", false, String(e?.stack || e).slice(0, 600));
