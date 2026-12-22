@@ -34,10 +34,13 @@ const uid = kabuk("dumpsys", "package", PAKET).match(/(?:userId|appId)=(\d+)/)?.
 kabuk("setprop", `log.looper.${uid}.main.slow`, "200");
 kabuk("rm -rf /data/anr/*");
 
+let sonAgac = "";
 const karsilamada = () => {
   const r = spawnSync("adb", ["exec-out", "uiautomator", "dump", "/dev/tty"], { encoding: "utf8", timeout: 60e3, maxBuffer: 64e6 });
-  return /text="Start"|content-desc="Start"/.test(r.stdout || "");
+  sonAgac = (r.stdout || "") + (r.stderr || "");
+  return /(?:text|content-desc)="\s*Start\s*"/.test(sonAgac);
 };
+const gorunen = () => [...sonAgac.matchAll(/(?:text|content-desc)="([^"]+)"/g)].map((m) => JSON.stringify(m[1].slice(0, 40))).slice(0, 12).join(" ") || sonAgac.slice(0, 200);
 /** Yığın dosyasından yalnız ana iş parçacığı: durumu ve üstteki satırları. */
 const anaYigin = (d) => {
   const b = d.match(/"main" prio=[\s\S]*?\n\n/)?.[0] ?? "";
@@ -65,6 +68,10 @@ for (let tur = 1; tur <= TUR; tur++) {
   while (Date.now() - t0 < 45_000 && !karsilama) {
     if (karsilamada()) karsilama = Date.now() - t0;
     else await uyu(500);
+  }
+  if (!karsilama) {
+    yaz(`   karşılama bulunamadı; görünen: ${gorunen()}`);
+    writeFileSync(`${CIKTI}/tur-${tur}.png`, execFileSync("adb", ["exec-out", "screencap", "-p"], { maxBuffer: 64e6 }));
   }
   await uyu(1000);
   const g = dene(() => adb("logcat", "-d", "-v", "time"));

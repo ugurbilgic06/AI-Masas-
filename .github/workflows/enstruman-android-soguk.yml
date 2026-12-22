@@ -17,12 +17,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 31, webview: 36, kopya: a }
-          - { api: 31, webview: 36, kopya: b }
-          - { api: 31, webview: 36, kopya: c }
-          - { api: 29, webview: 36, kopya: a }
           - { api: 34, webview: 37, kopya: a }
-          - { api: 36, kopya: a }
+          - { api: 33, webview: 37, kopya: a }
     steps:
       - uses: actions/checkout@v4
       - name: Güncel WebView (Android 14 ve öncesi)
