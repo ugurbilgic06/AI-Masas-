@@ -273,7 +273,7 @@ kontrol("geri: sofraya dönüldü", d.ekran === "sofra", JSON.stringify(d));
 await page.evaluate(() => window.__sofrato.geri());
 d = await bekleDurum(page, (x) => x.ekran === "mutfak", 3000, "geri-mutfak");
 kontrol("geri: mutfağa dönüldü", d.ekran === "mutfak");
-kontrol("ana sayfa kartı sofrayı özetliyor", /3 yemek, servis Yarın \d{2}[.:]\d{2}/.test(await metin(kart)), await metin(kart));
+kontrol("ana sayfa kartı sofrayı özetliyor", /3 yemek, servis yarın \d{2}[.:]\d{2}/.test(await metin(kart)), await metin(kart));
 await kart.click();
 await bekleDurum(page, (x) => x.ekran === "sofra", 3000, "sofra-yine");
 

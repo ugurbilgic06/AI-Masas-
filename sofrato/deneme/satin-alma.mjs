@@ -73,7 +73,9 @@ async function yeniSayfa(cihaz, { son = false } = {}) {
             const planlar = { availablePackages: [paket("$rc_monthly", "MONTHLY", "sofrato_sef_aylik", 349.99, 6.99), paket("$rc_custom_bassef", "CUSTOM", "sofrato_bassef_aylik", 499.99, 9.99), paket("$rc_annual", "ANNUAL", "sofrato_sef_yillik", 2999.99, 59.99)] };
             return { current: planlar, all: { default: planlar, ek_dakika: { availablePackages: [paket("$rc_custom_ek_30", "CUSTOM", "sofrato_ek_30", 249.99, 4.99), paket("$rc_custom_ek_10", "CUSTOM", "sofrato_ek_10", 99.99, 1.99)] } } };
           },
-          purchasePackage: async ({ aPackage }) => {
+          purchasePackage: async (veri) => {
+            // iPhone'da köprü veriyi kopyalayarak geçirir: Svelte'in sardığı nesne (Proxy) kopyalanamaz, alım hiç başlamaz.
+            const { aPackage } = structuredClone(veri);
             if (window.__magaza.yanit === "vazgec") throw Object.assign(new Error("iptal"), { code: "1", userCancelled: true });
             if (window.__magaza.yanit === "hata") throw Object.assign(new Error("mağaza"), { code: "2" });
             await window.__rcAl(aPackage.product.identifier);

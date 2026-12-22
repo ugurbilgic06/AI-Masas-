@@ -53,18 +53,34 @@ describe("yaş denetimi", () => {
     expect(await yasDenetle()).toBe("kucuk");
     expect(JSON.parse(sakli.get(YAS_ANAHTARI) || "{}").k).toBe("kucuk");
   });
-  it("doğrulama ve hata saklanmaz, bir sonraki kullanımda yeniden sorulur", async () => {
+  it("doğrulama saklanmaz, bir sonraki kullanımda yeniden sorulur", async () => {
     const kontrol = eklentiKur({ uygulanir: true, durum: "dogrulama" });
     expect(await yasDenetle()).toBe("dogrulama");
     expect(await yasDenetle()).toBe("dogrulama");
     expect(kontrol).toHaveBeenCalledTimes(2);
-    const hata = eklentiKur({ uygulanir: true, durum: "hata" });
-    expect(await yasDenetle()).toBe("serbest");
-    expect(await yasDenetle()).toBe("serbest");
-    expect(hata).toHaveBeenCalledTimes(2);
+  });
+  it("mağaza yanıt veremezse şef engellenmez ve on dakika yeniden bekletilmez", async () => {
+    vi.useFakeTimers({ now: Date.now() + 3600e3 });
+    try {
+      const hata = eklentiKur({ uygulanir: true, durum: "hata" });
+      expect(await yasDenetle()).toBe("serbest");
+      expect(await yasDenetle()).toBe("serbest");
+      expect(hata).toHaveBeenCalledTimes(1);
+      expect(sakli.size).toBe(0);
+      vi.setSystemTime(Date.now() + 11 * 60e3);
+      expect(await yasDenetle()).toBe("serbest");
+      expect(hata).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
   it("eklenti hata fırlatırsa şef engellenmez", async () => {
-    (globalThis as { Capacitor?: unknown }).Capacitor = { Plugins: { YasSinyali: { kontrol: () => Promise.reject(new Error("yok")) } } };
-    expect(await yasDenetle()).toBe("serbest");
+    vi.useFakeTimers({ now: Date.now() + 2 * 3600e3 });
+    try {
+      (globalThis as { Capacitor?: unknown }).Capacitor = { Plugins: { YasSinyali: { kontrol: () => Promise.reject(new Error("yok")) } } };
+      expect(await yasDenetle()).toBe("serbest");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

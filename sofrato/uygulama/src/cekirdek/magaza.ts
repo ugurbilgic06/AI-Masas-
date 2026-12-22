@@ -94,7 +94,8 @@ export function dkBasiFiyat(p: Paket, dk: number): string | null {
 
 export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
   try {
-    await rc()!.purchasePackage({ aPackage: p });
+    // iPhone köprüsü yalnız düz nesne geçirir: Svelte'in $state ile sardığı nesne (Proxy) giderse alım hiç başlamaz.
+    await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string };

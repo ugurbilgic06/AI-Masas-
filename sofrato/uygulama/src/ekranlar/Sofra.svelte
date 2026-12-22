@@ -715,10 +715,10 @@
   .adimlayici {
     display: grid;
     flex: 1 1 11rem;
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-columns: 44px minmax(max-content, 1fr) 44px;
     align-items: center;
     gap: 6px;
-    min-inline-size: 0;
+    min-inline-size: min-content;
     max-inline-size: 16rem;
     margin-inline-start: auto;
   }
@@ -740,6 +740,7 @@
     font-weight: 650;
     line-height: 1.2;
     text-align: center;
+    white-space: nowrap;
   }
 
   .servis-saati {

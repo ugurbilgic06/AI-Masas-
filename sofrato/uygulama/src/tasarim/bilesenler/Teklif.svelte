@@ -23,7 +23,8 @@
     digeri?: { yazi: string; sec: () => void };
   } = $props();
 
-  let paketler = $state<magaza.Paket[]>([]);
+  // Sarılmadan (raw) durur: mağazaya giden nesne iPhone köprüsünden geçebilmeli.
+  let paketler = $state.raw<magaza.Paket[]>([]);
   let secili = $state<string | null>(null);
   let yukleniyor = $state(true);
   let mesgul = $state(false);

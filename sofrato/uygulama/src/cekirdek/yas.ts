@@ -23,12 +23,14 @@ const YAS_SINIRI = 18;
 const GECERLI_MS = 24 * 3600e3;
 // Mağazanın yaş penceresi açıkken kullanıcı okur; bu yalnız hiç dönmeyen çağrıya karşı bir güvence.
 const EN_COK_MS = 120e3;
+// Mağaza yanıt veremediyse (yanıt saniyeler sürebilir) şef her çağrıda yeniden bekletilmez.
+const HATA_ARASI_MS = 10 * 60e3;
 
 export function yasKarari(c: YasCevabi): YasKarari {
   if (!c.uygulanir) return "serbest";
   if (c.durum === "paylasildi") return c.ust != null && c.ust < YAS_SINIRI ? "kucuk" : "serbest";
   if (c.durum === "reddetti" || c.durum === "dogrulama") return "dogrulama";
-  // Mağaza yanıt veremedi: engellenmez, bir sonraki kullanımda yeniden sorulur.
+  // Mağaza yanıt veremedi: engellenmez, on dakika sonraki ilk kullanımda yeniden sorulur.
   return "serbest";
 }
 
@@ -38,6 +40,7 @@ export const yasMesaji = (k: Exclude<YasKarari, "serbest">): string =>
     : t("Yapay zekâ şefini kullanmak için uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp tekrar dene.");
 
 let bekleyen: Promise<YasKarari> | null = null;
+let sonHata = -Infinity;
 
 /** Şefe bağlanmadan ya da modele istek göndermeden hemen önce; gerekirse mağazanın yaş penceresi açılır. Karar bir gün saklanır. */
 export function yasDenetle(): Promise<YasKarari> {
@@ -47,19 +50,26 @@ export function yasDenetle(): Promise<YasKarari> {
     const k = JSON.parse(localStorage.getItem(YAS_ANAHTARI) || "null") as { k: YasKarari; t: number } | null;
     if (k && Date.now() - k.t < GECERLI_MS && (k.k === "serbest" || k.k === "kucuk")) return Promise.resolve(k.k);
   } catch {}
+  if (Date.now() - sonHata < HATA_ARASI_MS) return Promise.resolve("serbest");
   bekleyen ??= Promise.race([e.kontrol(), new Promise<null>((c) => setTimeout(() => c(null), EN_COK_MS))])
     .then((c) => {
-      if (!c) return "serbest" as const;
+      if (!c || c.durum === "hata") {
+        sonHata = Date.now();
+        return "serbest" as const;
+      }
       const k = yasKarari(c);
-      // Doğrulama bekleyen ya da hatalı yanıt saklanmaz: bir sonraki kullanımda yeniden sorulur.
-      if (c.durum !== "hata" && k !== "dogrulama") {
+      // Doğrulama bekleyen yanıt saklanmaz: bir sonraki kullanımda yeniden sorulur.
+      if (k !== "dogrulama") {
         try {
           localStorage.setItem(YAS_ANAHTARI, JSON.stringify({ k, t: Date.now() }));
         } catch {}
       }
       return k;
     })
-    .catch(() => "serbest" as const)
+    .catch(() => {
+      sonHata = Date.now();
+      return "serbest" as const;
+    })
     .finally(() => {
       bekleyen = null;
     });
