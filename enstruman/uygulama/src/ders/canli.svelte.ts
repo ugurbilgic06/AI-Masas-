@@ -95,7 +95,11 @@ type Olay = {
 };
 
 const SESSIZ_BEKLE_MS = 180_000;
+/** Telefonun sesi bu kadar kesik kalırsa (görüşme sürüyordur) sessizlik molası hemen başlar: süre boşa işlemesin. */
+const KESIK_BEKLE_MS = 20_000;
 const ARKA_PLAN_MS = 45_000;
+/** Bu kadar süren mola dersi kapatır: öğrenci kalkıp gittiyse ekran, kamera ve mikrofon saatlerce açık kalmasın. */
+const MOLA_SON_MS = 600_000;
 const IZ_YAZ_MS = 8000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
 const YOKLA_MS = 8000;
@@ -184,6 +188,9 @@ export class CanliHoca {
   private tamAltyazi = "";
   private dondu: number | null = null;
   private araT = 0;
+  /** Saniye sayacının son işlediği an. Telefon arka plandaki uygulamayı uyutunca sayaçlar durur: çıkışın gerçek anı budur. */
+  private saniyeT = 0;
+  private cikisT = 0;
   private devamSes = 0;
   private bitirildi = false;
   private araliklar: number[] = [];
@@ -240,6 +247,7 @@ export class CanliHoca {
       }
     }
     void this.uyanik.iste();
+    this.saniyeT = Date.now();
     this.araliklar.push(window.setInterval(() => this.saniye(), 1000));
     this.deneme = 0;
     this.baglan(this.kaldigiYer);
@@ -682,12 +690,16 @@ export class CanliHoca {
 
   private saniye() {
     const simdi = Date.now();
+    const son = this.saniyeT;
+    this.saniyeT = simdi;
+    if (simdi - son > ARKA_PLAN_MS) return this.cikti(son);
     if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && simdi - this.sonGelen > KOPUK_MS) {
       this.dondu ??= Math.round((simdi - this.sonGelen) / 60000);
       this.kapatKanal(false);
       this.kopukluk();
       return;
     }
+    if (this.hal === "bekliyor" && simdi - this.araT > MOLA_SON_MS) return this.bitir(t("Ders bitti."), "mola", this.araT);
     if (this.hal !== "canli") return;
     if (simdi - this.yoklamaT >= YOKLA_MS) {
       this.yoklamaT = simdi;
@@ -696,7 +708,8 @@ export class CanliHoca {
     if (this.kameraAcik && !document.hidden) void this.kamera.denetle();
     this.kalan = Math.max(0, this.kalanBaz - (simdi - this.kalanT) / 1000);
     const sessiz = simdi - this.sonKonusma;
-    if (this.alt !== "konusuyor" && !this.b.caliyorMu() && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl("sessiz");
+    const kesik = sesMotoru().kesikMs > KESIK_BEKLE_MS;
+    if (!this.b.caliyorMu() && (kesik ? sessiz > KESIK_BEKLE_MS : this.alt !== "konusuyor" && sessiz > SESSIZ_BEKLE_MS)) this.beklemeyeAl("sessiz");
   }
 
   /** Hoca bekler: bağlantı kapanır (süre ve maliyet işlemez), mikrofon açık kalır; konuşunca ya da Devam'la döner. */
@@ -785,15 +798,29 @@ export class CanliHoca {
     clearTimeout(this.gizliZ);
     if (this.bitirildi) return;
     if (gizli) {
+      this.cikisT ||= this.saniyeT || Date.now();
       this.arkaPlanMolasi();
-      this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür."), "arka_plan"), ARKA_PLAN_MS);
+      this.gizliZ = window.setTimeout(() => this.cikti(), ARKA_PLAN_MS);
       return;
     }
+    const cikis = this.cikisT;
+    this.cikisT = 0;
+    if (cikis && Date.now() - cikis > ARKA_PLAN_MS) return this.cikti(cikis);
+    if (this.saniyeT) this.saniyeT = Date.now(); // bu çıkış sayıldı, saniye sayacı bir daha saymasın
     void this.uyanik.iste();
     if (this.hal === "bekliyor" && this.mola === "arka_plan") this.devamEt();
   }
 
-  bitir(neden: string | null, kod: string) {
+  /**
+   * Uygulamadan 45 saniyeden uzun çıkıldı: ders kapanır, öğrenci isterse kendisi yeniden açar. Telefon uyurken `gizliZ` de
+   * durduğu için süreye dönüşte ve saniye sayacında da bakılır; yoksa saatler sonra kamera ve hoca kendiliğinden açılırdı.
+   */
+  private cikti(son = this.cikisT || Date.now()) {
+    this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür."), "arka_plan", son);
+  }
+
+  /** `son`: dersin gerçekten bittiği an (uzun çıkışta uygulamadan çıkılan an). */
+  bitir(neden: string | null, kod: string, son = Date.now()) {
     if (this.bitirildi) return;
     this.bitirildi = true;
     this.araliklar.forEach(clearInterval);
@@ -806,7 +833,7 @@ export class CanliHoca {
     this.kamera.kapat();
     this.kameraAcik = false;
     this.uyanik.birak();
-    this.b.ilerleme.izT = this.b.ilerleme.iz?.length ? Date.now() : this.b.ilerleme.izT;
+    this.b.ilerleme.izT = this.b.ilerleme.iz?.length ? son : this.b.ilerleme.izT;
     this.b.kaydet();
     this.hal = "bitti";
     this.b.bitti(neden, kod);

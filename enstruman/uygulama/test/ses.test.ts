@@ -65,7 +65,11 @@ let belge = yeniBelge();
 const oturum = { type: "auto" };
 let akislar: Akis[] = [];
 let izinVar = true;
+/** Görüşme sürerken iOS mikrofon isteğini yanıtsız bırakabiliyor. */
+let yanitsiz = false;
+const bekleyen: (() => void)[] = [];
 const gum = vi.fn(async () => {
+  if (yanitsiz) await new Promise<void>((c) => bekleyen.push(c));
   if (oturum.type !== "play-and-record") throw new Error("AudioSession category is not compatible with audio capture.");
   if (!izinVar) throw new Error("NotAllowedError");
   const a = new Akis();
@@ -92,6 +96,8 @@ beforeEach(() => {
   donuk = false;
   surdurmeAcar = true;
   izinVar = true;
+  yanitsiz = false;
+  bekleyen.length = 0;
   belge = yeniBelge();
   oturum.type = "auto";
   gum.mockClear();
@@ -204,6 +210,25 @@ describe("kesintiden sonra", () => {
     await git(6000);
     expect(motor.mikrofonAcik).toBe(true);
     expect(oturum.type).toBe("play-and-record");
+  });
+
+  it("görüşmede yanıtsız kalan istek toparlanmayı durdurmaz, geç gelen akış kapanır; kesinti süresi ölçülür", async () => {
+    const { motor } = await kur();
+    await motor.mikrofonAc();
+    await git(10000);
+    expect(motor.kesikMs).toBe(0);
+    yanitsiz = true;
+    akislar[0].iz.bit();
+    await git(60000);
+    expect(motor.kesikMs).toBeGreaterThan(55000);
+    yanitsiz = false;
+    await git(15000);
+    expect(motor.mikrofonAcik).toBe(true);
+    expect(motor.kesikMs).toBe(0);
+    const acik = akislar.at(-1)!;
+    bekleyen.forEach((c) => c());
+    await git(1000);
+    expect(akislar.filter((a) => a.iz.readyState === "live")).toEqual([acik]);
   });
 
   it("donan ses saati durdurup sürdürerek açılır, mikrofon açık olmasa da", async () => {

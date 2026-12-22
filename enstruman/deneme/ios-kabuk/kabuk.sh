@@ -80,17 +80,18 @@ P
   xcrun simctl install "$U" "$T/$1.app"
   xcrun simctl privacy "$U" grant microphone $PAKET
   xcrun simctl launch --console-pty "$U" $PAKET > "$CIKTI/$1-konsol.txt" 2>&1 &
-  local surec=$! son=$((SECONDS + $3 * KAT)) alinan=0 istenen gitti=
-  # Betik "KOPRU kare <ad>" yazınca ekran çekilir, "KOPRU arka plan" yazınca 8 saniyeliğine Ayarlar açılır.
-  # Arka plan önce gelir: yavaş makinede ekran çekmek uzun sürer, sırada bekleyen kareler onu geciktirmesin.
+  local surec=$! son=$((SECONDS + $3 * KAT)) alinan=0 istenen gitti= cikis basladi
+  # Betik "KOPRU kare <ad>" yazınca ekran çekilir; "KOPRU arka plan" yazınca 8, "KOPRU uzun çıkış" yazınca 75 saniyeliğine
+  # Ayarlar açılır. Çıkışlar önce gelir: yavaş makinede ekran çekmek uzun sürer, sırada bekleyen kareler onları geciktirmesin.
   while [ $SECONDS -lt $son ]; do
-    if [ -z "$gitti" ] && grep -aq 'KOPRU arka plan' "$CIKTI/$1-konsol.txt"; then
-      gitti=$SECONDS
-      xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep 8
+    for cikis in "arka plan:8" "uzun çıkış:75"; do
+      [[ $gitti == *"${cikis%:*}"* ]] && continue
+      grep -aq "KOPRU ${cikis%:*}" "$CIKTI/$1-konsol.txt" || continue
+      basladi=$SECONDS
+      xcrun simctl launch "$U" com.apple.Preferences > /dev/null; sleep "${cikis#*:}"
       xcrun simctl launch "$U" $PAKET > /dev/null
-      gitti="arka planda $((SECONDS - gitti)) sn kaldı"
-      continue
-    fi
+      gitti="${gitti:+$gitti, }${cikis%:*} $((SECONDS - basladi)) sn"
+    done
     istenen=$(grep -ac 'KOPRU kare ' "$CIKTI/$1-konsol.txt")
     if [ "$istenen" -gt "$alinan" ]; then
       alinan=$((alinan + 1))
@@ -107,7 +108,7 @@ P
 }
 ac eski satin-alma.js 100
 ac yeni satin-alma.js 100
-ac ders ders.js 420
+ac ders ders.js 560
 # WebKit'in seçtiği ses oturumu (kategori ve kip): mikrofon kapalıyken ve açıkken.
 xcrun simctl spawn "$U" log show --last 9m --info --debug --style compact --predicate 'subsystem == "com.apple.WebKit" AND eventMessage CONTAINS[c] "category"' 2>/dev/null > "$CIKTI/oturum.txt"
 grep -aio 'AudioSession[A-Za-z]*::[^ ]*.*' "$CIKTI/oturum.txt" | sed 's/([0-9A-Fa-fx, ]*)//' | cut -c1-200 | uniq | tail -40

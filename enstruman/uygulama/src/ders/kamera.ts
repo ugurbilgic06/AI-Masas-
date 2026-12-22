@@ -1,5 +1,7 @@
 // Kamera akışı (yalnız görüntü: ses SesMotoru'nda, enstrüman için yankı giderme kapalı), hocaya giden kareler.
 
+import { yenidenAc } from "./ses";
+
 export type Yon = "user" | "environment";
 
 const IZ_G = 32;
@@ -46,7 +48,7 @@ export class Kamera {
     const eski = this.akis;
     try {
       eski.getTracks().forEach((t) => t.stop());
-      const yeni = await navigator.mediaDevices.getUserMedia({ video: goruntu(this.yon) });
+      const yeni = await yenidenAc({ video: goruntu(this.yon) });
       // Beklerken ders kapandıysa ya da kamera çevrildiyse yeni akış kullanılmaz.
       if (this.akis !== eski) yeni.getTracks().forEach((t) => t.stop());
       else {

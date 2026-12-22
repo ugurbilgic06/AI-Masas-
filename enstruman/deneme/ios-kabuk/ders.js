@@ -1,6 +1,7 @@
 // Gerçek iOS kabuğunda ders: index.html'in sonuna eklenir (kabuk.sh). Karşılamadan başlar; akort aleti, örnek çalma,
 // sayım ve dinleme, sonra gerçek sunucuyla kısa bir canlı ders; ders sürerken mikrofon ve kamera kesilir, sonra
-// uygulama arka plana geçip döner ("KOPRU arka plan" yazınca kabuk.sh yapar): ses hattı toparlanmalı. Benzeticinin web
+// uygulama arka plana geçip döner ("KOPRU arka plan" yazınca kabuk.sh yapar): ses hattı toparlanmalı. Sonra 75 saniyelik
+// bir çıkış ("KOPRU uzun çıkış"): iOS uygulamayı uyutur, dönüşte ders kapanmış olmalı. Benzeticinin web
 // görünümü mikrofon ve kamera yerine kendi deneme aygıtlarını verir (sürekli 150 Hz uğultu, renk çubukları): ses hattının
 // (AudioWorklet, örnekleme hızı) doğru işlediği akort aletinin okuduğu frekanstan anlaşılır. Gerçek mikrofon ancak
 // telefonda denenir. Yavaş makinede (window.__kat) bekleme süreleri uzar.
@@ -242,6 +243,21 @@
         sonuc("dönünce mikrofon duyuyor", await duyuyor(), duyulan());
         sonuc("dönünce kamera karesi gidiyor", await kareGidiyor(), `açık izler: ${acikIzler() || "yok"}, yeniden açılan: ${izler.map((x) => x.split('"')[0].trim()).join(", ") || "yok"}`);
         await kare("donus");
+
+        // Uzun çıkış: uyuyan uygulamanın sayaçları işlemez. Kamera ve hoca kendiliğinden açılmamalı; dokununca ders sürer.
+        const hazirUzun = say("hoca.hazir");
+        gorunum.length = 0;
+        yaz(`uzun çıkış (${saat()})`);
+        await bekle(() => gorunum.length > 1 && gorunum.at(-1).startsWith("görünür"), 200);
+        await uyu(4000);
+        sonuc("uzun çıkıştan dönünce ders kapalı, kamera ve hoca kendiliğinden açılmadı", gorunum.length > 1 && !acikIzler() && say("hoca.hazir") === hazirUzun && !bul(".sahne"), `${gorunum.join(", ")}; açık izler: ${acikIzler() || "yok"}; ${duz(bul(".bilgi-kart")?.innerText).slice(0, 120)}`);
+        await kare("uzun-cikis");
+        if (!bul(".sahne")) {
+          await bas(() => bul(".hocaya-sor"), "Ask your live teacher");
+          await bas(() => dugme(/^Call the teacher$/), "Call the teacher", 25);
+          sonuc("uzun çıkıştan sonra dokununca hoca yeniden bağlandı", await bekle(() => say("hoca.hazir") > hazirUzun, 40));
+          await uyu(2000);
+        }
         const kapanan = iletiler.length;
         await bas(() => dugme(/^End live teacher$/), "End live teacher");
         sonuc("canlı ders kapandı", await bekle(() => iletiler.slice(kapanan).some((x) => /^kapandı/.test(x)), 12));

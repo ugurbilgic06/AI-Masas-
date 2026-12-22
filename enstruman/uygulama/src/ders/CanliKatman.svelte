@@ -34,6 +34,8 @@
                     ? t("Birlikte çalıyorsunuz")
                     : t("Hoca dinliyor"),
   );
+  // Kamera açılırken ve çevrilirken Android'in videonun ortasına koyduğu oynat simgesi görünmesin.
+  const SAYDAM = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
   const dakika = $derived(Math.max(0, Math.ceil(hoca.kalan / 60)));
   let bildir = $state<{ ders: string; adim: number; sozler: string[] } | null>(null);
 </script>
@@ -81,7 +83,7 @@
     </div>
     <div class={["kamera", { gizli: !hoca.kameraAcik }]}>
       <!-- svelte-ignore a11y_media_has_caption -->
-      <video bind:this={video} class={{ ayna: hoca.ayna }} muted playsinline></video>
+      <video bind:this={video} class={{ ayna: hoca.ayna }} poster={SAYDAM} muted playsinline></video>
       <svg class="cerceve" viewBox="0 0 84 112" preserveAspectRatio="none" aria-hidden="true"><path d="M8 22V12q0-4 4-4h10M62 8h10q4 0 4 4v10M76 90v10q0 4-4 4H62M22 104H12q-4 0-4-4V90" /></svg>
       {#if hoca.hal === "canli"}<button type="button" class="cevir" aria-label={t("Kamerayı çevir")} onclick={() => hoca.kameraCevir()}><span><Simge ad="kamera" boyut={17} /></span></button>{/if}
       {#if hoca.yakinSayim}<span class="sayim">{hoca.yakinSayim}</span>{/if}

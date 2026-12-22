@@ -1,7 +1,9 @@
 // Yerel deneme: kopan ve değişen bağlantı (önce deneme/baslat.sh). Telefon tünele girince ya da kablosuzdan hücresele
 // geçince bağlantı açık görünür ama hiçbir şey geçmez, kapanış da gelmez; iOS uygulamadan çıkışı bazen ancak dönüşte
 // haber verir; internet bir süre hiç olmayabilir. Beklenen: uygulama kendisi yeniden bağlanır ve ilk sözü hoca söyler, sunucu eski dersi kapatır ve süresi
-// işlemeye devam etmez. Parçalar aynı anda çalışır (yaklaşık 45 sn). Kullanım: node enstruman/deneme/baglanti.mjs
+// işlemeye devam etmez. Uygulamadan 45 saniyeden uzun çıkılınca ise ders kapanır, kamera ve hoca kendiliğinden açılmaz.
+// Telefon görüşmesi mikrofonu alınca hoca 20 saniye sonra bekler, görüşme bitince mikrofon yeniden açılır.
+// Parçalar aynı anda çalışır (yaklaşık 60 sn). Kullanım: node enstruman/deneme/baglanti.mjs (YALNIZ=uzunCikis: tek parça)
 import { createRequire } from "node:module";
 import { readFileSync } from "node:fs";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -78,6 +80,29 @@ async function uygulama(tarayici, ad, { kesik = false, adim = 0 } = {}) {
   });
   const kayit = { cihaz: yeniCihaz(ad), ayar: { dil: "tr", metronom: 0.8, gorunum: "acik" }, ilerleme: {}, gunler: [], sure: {}, enstrumanlar: ["gitar"], secili: "gitar", karsilandi: true, son_ders: "gitar-1" };
   await ctx.addInitScript((k) => localStorage.setItem("enstruman", k), JSON.stringify(kayit));
+  // Uyuyan telefon: saat ilerler ama sayaçlar işlemez. __uyu(sn) saati kaydırır, __gorunum(gizli) çıkış ve dönüş haberini verir.
+  await ctx.addInitScript(() => {
+    const asil = Date.now.bind(Date), kameralar = [];
+    let kayma = 0, gizli = false;
+    Date.now = () => asil() + kayma;
+    Object.defineProperty(document, "hidden", { configurable: true, get: () => gizli });
+    window.__uyu = (sn) => (kayma += sn * 1000);
+    window.__gorunum = (g) => { gizli = g; document.dispatchEvent(new Event("visibilitychange")); };
+    window.__kameraAcik = () => kameralar.some((a) => a.getVideoTracks().some((iz) => iz.readyState === "live"));
+    window.__acikMikrofon = () => kameralar.flatMap((a) => a.getAudioTracks()).filter((iz) => iz.readyState === "live").length;
+    // Telefon görüşmesi: açık mikrofonun izi susar, yeni mikrofon isteği görüşme bitene kadar yanıtsız kalır.
+    let gorusme = false;
+    const bekleyen = [];
+    window.__gorusme = (v) => { gorusme = v; if (!v) bekleyen.splice(0).forEach((c) => c()); };
+    const md = navigator.mediaDevices, ac = md.getUserMedia.bind(md);
+    md.getUserMedia = async (k) => {
+      if (gorusme) await new Promise((c) => bekleyen.push(c));
+      const a = await ac(k);
+      for (const iz of a.getAudioTracks()) Object.defineProperty(iz, "muted", { get: () => gorusme });
+      kameralar.push(a);
+      return a;
+    };
+  });
   await s.goto(ADRES);
   await s.waitForFunction(() => window.__enstruman?.ui.durum.kalan_sn != null, null, { timeout: 30000 });
   await s.evaluate((adim) => window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim }), adim);
@@ -141,8 +166,79 @@ async function kesinti(tarayici) {
   await u.ctx.close();
 }
 
+/** Uygulamadan uzun çıkış. iPhone (ve yeni Android) arka plandaki uygulamayı uyutur: 45 saniyelik sayaç işlemez, dönüşte önce
+ *  hangisi gelirse (görünürlük haberi ya da saniye sayacı) sonuç aynı olmalı: ders kapanmış, kamera kapalı, hoca bağlanmamış. */
+async function uzunCikis(tarayici) {
+  const haller = {
+    "çıkış haberi zamanında, sayaç uyudu": async (s) => s.evaluate(() => { window.__gorunum(true); window.__uyu(180); window.__gorunum(false); }),
+    "çıkış haberi ancak dönüşte": async (s) => s.evaluate(() => { window.__uyu(180); window.__gorunum(false); window.__gorunum(false); }),
+    "dönüşte önce sayaç işledi": async (s) => {
+      await s.evaluate(() => window.__uyu(180));
+      await bekle(1300);
+      await s.evaluate(() => { window.__gorunum(false); window.__gorunum(false); });
+    },
+  };
+  await Promise.all(Object.entries(haller).map(async ([ad, cik], i) => {
+    const u = await uygulama(tarayici, `uzun${i}`);
+    if (!(await u.gelince(0, "hoca.hazir", 20))) return sonuc(`uzun çıkış, ${ad}: ders açıldı`, false);
+    await u.gelince(0, "hoca.iz", 10);
+    const once = await u.s.evaluate(() => window.__kameraAcik());
+    await cik(u.s);
+    await bekle(3500);
+    const [kamera, yazi] = [await u.s.evaluate(() => window.__kameraAcik()), await u.s.getByText("Uygulamadan çıktığın için dersi duraklattım").count()];
+    sonuc(`uzun çıkış, ${ad}: ders kapandı, kamera ve hoca kendiliğinden açılmadı`, once && !kamera && yazi > 0 && u.ag.baglantilar.length === 1, `kamera ${once ? "açıktı" : "kapalıydı"}, şimdi ${kamera ? "açık" : "kapalı"}; ${u.ag.baglantilar.length} bağlantı; yazı ${yazi ? "var" : "yok"}`);
+    if (i || kamera || !yazi) return void (await u.ctx.close());
+    // Öğrenci isterse kendisi açar: hoca kaç dakika ara verildiğini bilir ve kaldığı yerden sürer.
+    await u.s.getByRole("button", { name: "Canlı hocaya sor" }).click();
+    await u.s.click(".sahne .cagir");
+    const hazir = await u.gelince(1, "hoca.hazir", 15);
+    const adres = u.ag.baglantilar[1]?.adres || "";
+    sonuc("uzun çıkış: öğrenci yeniden açınca kaldığı yerden sürüyor", !!hazir && /[?&]devam=1/.test(adres) && /[?&]dondu=3(&|$)/.test(adres), adres.replace(/.*\?/, "").replace(/cihaz=[^&]+/, "cihaz=…").slice(0, 200));
+    await u.ctx.close();
+  }));
+  // Kısa çıkışta ders kendiliğinden sürer.
+  const u = await uygulama(tarayici, "kisa");
+  if (!(await u.gelince(0, "hoca.hazir", 20))) return sonuc("kısa çıkış: ders açıldı", false);
+  await u.gelince(0, "response.output_audio.delta", 8);
+  await u.s.evaluate(() => { window.__gorunum(true); window.__uyu(30); window.__gorunum(false); });
+  sonuc("30 saniyelik çıkış: hoca kendiliğinden döndü", !!(await u.gelince(1, "hoca.hazir", 10)) && !!(await u.gelince(1, "response.output_audio.delta", 8)));
+  // Mola: öğrenci dersi duraklatıp kalkıp gitti, telefon açık kaldı. On dakika dolunca ders, kamera ve mikrofon kapanır.
+  await u.s.getByRole("button", { name: "Duraklat" }).click();
+  // Saat 20'şer saniye ileri alınır: 45 saniyelik boşluk uygulamadan çıkış sayılır.
+  const dakika = async (n) => { for (let i = 0; i < n * 3; i++) { await u.s.evaluate(() => window.__uyu(20)); await bekle(1050); } };
+  await dakika(9);
+  const surerken = await u.s.evaluate(() => window.__kameraAcik());
+  await dakika(1.4);
+  sonuc("uzun mola: on dakika sonra ders ve kamera kapandı", surerken && !(await u.s.evaluate(() => window.__kameraAcik())) && (await u.s.getByText("Ders bitti.").count()) > 0 && u.ag.baglantilar.length === 2, `9. dakikada kamera ${surerken ? "açık" : "kapalı"}`);
+  await u.ctx.close();
+}
+
+/** Ders sürerken telefon görüşmesi: uygulama ekranda ama mikrofon görüşmede. */
+async function gorusme(tarayici) {
+  const u = await uygulama(tarayici, "gorusme");
+  if (!(await u.gelince(0, "hoca.hazir", 20))) return sonuc("görüşme: ders açıldı", false);
+  await u.gelince(0, "response.output_audio.delta", 8);
+  await u.s.evaluate(() => window.__gorusme(true));
+  const t0 = Date.now();
+  await u.s.getByText("Hoca beklemede").waitFor({ timeout: 40000 }).catch(() => {});
+  const sn = (Date.now() - t0) / 1000;
+  sonuc("görüşme: hoca 20 saniye sonra bekledi, süre durdu", sn > 18 && sn < 30 && u.ag.baglantilar[0].giden.some((g) => g.tip === "bitir"), `${sn.toFixed(1)} sn sonra`);
+  await bekle(12000);
+  const surerken = u.ag.baglantilar.length;
+  await u.s.evaluate(() => window.__gorusme(false));
+  await bekle(12000);
+  const acik = await u.s.evaluate(() => window.__acikMikrofon());
+  if (u.ag.baglantilar.length < 2) await u.s.getByRole("button", { name: "Devam", exact: true }).click();
+  const hazir = await u.gelince(1, "hoca.hazir", 15);
+  sonuc("görüşme: bitince mikrofon yeniden açıldı, hoca sürdü", surerken === 1 && acik === 1 && !!hazir && !!(await u.gelince(1, "response.output_audio.delta", 8)), `${acik} açık mikrofon, ${u.ag.baglantilar.length} bağlantı`);
+  await bekle(6000);
+  sonuc("görüşme: ders bir daha beklemeye geçmedi", u.ag.baglantilar.length === 2 && !(await u.s.getByText("Hoca beklemede").count()));
+  await u.ctx.close();
+}
+
 const tarayici = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
-await Promise.all([agDegisti(), telefonSustu(), tunel(tarayici), gecCikis(tarayici), kesinti(tarayici)].map((p) => p.catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
+const parcalar = [agDegisti, telefonSustu, tunel, gecCikis, kesinti, uzunCikis, gorusme].filter((f) => !process.env.YALNIZ || f.name === process.env.YALNIZ);
+await Promise.all(parcalar.map((f) => f(tarayici).catch((e) => sonuc("beklenmeyen hata", false, String(e).slice(0, 300)))));
 await tarayici.close();
 console.log(`\n${gecen} geçti, ${kalan} kaldı`);
 process.exit(kalan ? 1 : 0);

@@ -15,6 +15,17 @@ const BEKCI_MS = 2000;
 const uyu = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 /** Sözün sonucunu en çok ms bekler (iOS'ta resume() hiç dönmeyebiliyor). */
 const enCok = (p: Promise<unknown>, ms: number) => Promise.race([p.catch(() => {}), uyu(ms)]);
+const durdur = (a: MediaStream) => a.getTracks().forEach((iz) => iz.stop());
+
+/** Ders sürerken mikrofonu ya da kamerayı yeniden açar. Görüşme sürerken iOS isteği yanıtsız bırakabiliyor: 8 saniyede
+ *  gelmezse vazgeçilir (sonra yeniden denenir), geç gelen akış kapatılır. */
+export async function yenidenAc(k: MediaStreamConstraints): Promise<MediaStream> {
+  const istek = navigator.mediaDevices.getUserMedia(k);
+  const akis = await Promise.race([istek, uyu(8000)]);
+  if (akis) return akis;
+  istek.then(durdur, () => {});
+  throw new Error("medya yanıt vermedi");
+}
 
 /** iOS ses oturumu: mikrofon kapalıyken "playback" (medya sesi, hoparlör), açıkken "play-and-record". */
 function oturumTuru(tur: "playback" | "play-and-record") {
@@ -36,6 +47,8 @@ export class SesMotoru {
   private bekciZ = 0;
   private toparlaniyor = false;
   private durukTur = 0;
+  /** Ses saatinin ya da mikrofonun kesildiği an (0: sorun yok). */
+  private kesikT = 0;
   private sonraki = 0;
   private calan = new Set<AudioBufferSourceNode>();
   private planli = new Set<AudioBufferSourceNode>();
@@ -81,6 +94,11 @@ export class SesMotoru {
     return !!this.akis;
   }
 
+  /** Açık mikrofonun sesi kaç ms'dir gelmiyor (görüşme sürüyordur). */
+  get kesikMs() {
+    return this.kesikT && Date.now() - this.kesikT;
+  }
+
   /** Mikrofonu açar; açıksa bir şey yapmaz, izi bittiyse yeniden açar. İzin verilmezse hata fırlatır. */
   async mikrofonAc(): Promise<void> {
     this.uyandir();
@@ -94,11 +112,11 @@ export class SesMotoru {
     this.birak();
     oturumTuru("play-and-record");
     this.modulHazir ??= this.ctx.audioWorklet.addModule("dinleyici.js");
-    const durdur = (a: MediaStream) => a.getTracks().forEach((iz) => iz.stop());
+    const k = { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } };
     let istek: Promise<MediaStream> | undefined;
     let akis: MediaStream;
     try {
-      istek = navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+      istek = this.bekciZ ? yenidenAc(k) : navigator.mediaDevices.getUserMedia(k);
       [akis] = await Promise.all([istek, this.modulHazir]);
     } catch (e) {
       this.modulHazir = null;
@@ -125,7 +143,7 @@ export class SesMotoru {
   mikrofonKapat() {
     this.istenen = false;
     clearInterval(this.bekciZ);
-    this.bekciZ = 0;
+    this.bekciZ = this.kesikT = 0;
     this.birak();
     oturumTuru("playback");
   }
@@ -161,7 +179,9 @@ export class SesMotoru {
     this.toparlaniyor = true;
     try {
       this.uyandir();
-      if (!(await this.saatDurdu())) this.durukTur = 0;
+      const durdu = await this.saatDurdu();
+      this.kesikT = this.istenen && (durdu || this.sagir) ? this.kesikT || Date.now() : 0;
+      if (!durdu) this.durukTur = 0;
       else if (!document.hidden) {
         // Durum "running" görünürken saat donmuş olabilir: durdurup sürdürmek çoğu kez açar.
         this.durukTur++;
