@@ -363,6 +363,7 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
 
 // ---------- açılış ----------
 export async function baslat() {
+  durumCubugu(false);
   const yedek = ICERIK_DILI === "en-GB" ? yedekGb : ICERIK_DILI === "en-US" ? yedekUs : yedekTr;
   icerik.projeler = projeOnbellek() ?? (yedek as { projeler: Proje[] }).projeler;
   const ov = vitrinOnbellek();

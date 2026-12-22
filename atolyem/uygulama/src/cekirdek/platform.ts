@@ -5,6 +5,8 @@ import { t } from "./dil";
 import { eklenti } from "./ortam";
 
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
+/** Uygulamanın Android eklentisi (CubukZeminiPlugin.java); iPhone'da ve tarayıcıda yoktur. */
+type CubukZemini = { boya(o: { ust: string; alt: string }): Promise<void> };
 type Uygulama = { addListener(ad: string, f: () => void): Promise<unknown> | unknown; minimizeApp(): Promise<void> };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
@@ -32,6 +34,9 @@ export function durumCubugu(koyu: boolean, zemin = "#FBFAF4") {
   sonKoyu = koyu;
   sessiz(sb.setStyle({ style: koyu ? "DARK" : "LIGHT" }));
   sessiz(sb.setBackgroundColor({ color: renk }));
+  // Android 15'ten beri yukarıdaki arka plan çağrısı etkisiz; açılış ekranı kapanırken de sistem simge rengini değiştiriyor.
+  // Derste altta beyaz yaprak durur, üstte kamera.
+  sessiz(eklenti<CubukZemini>("CubukZemini")?.boya({ ust: renk, alt: koyu ? "#FFFFFF" : zemin }));
 }
 
 /** Kısa dokunsal geri bildirim: adım tamamlanınca, fotoğraf çekilince. */
