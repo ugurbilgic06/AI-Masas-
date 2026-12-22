@@ -145,11 +145,12 @@
     } catch {}
   };
   const WS = window.WebSocket;
-  let aski = false; // açıkken yeni WebSocket'ler yanıt vermeyen kapıya gider (kabuk.sh)
+  const SUSAN = "wss://127.0.0.1:9777/"; // bağlantıyı alıp hiç yanıt vermeyen kapı (kapi.py)
+  let aski = false; // açıkken yeni WebSocket'ler ve uygulamanın ilk hattı susan kapıya gider
   let sonWs = null;
   window.WebSocket = class extends WS {
     constructor(u, p) {
-      super(aski ? "wss://127.0.0.1:9777/" : u, p);
+      super(aski ? SUSAN : u, p);
       sonWs = this;
       const no = ++baglantiNo;
       const t = Date.now();
@@ -181,6 +182,7 @@
   };
   /** Uygulamanın kendi hattı (Kanal.swift): web görünümünün WebSocket'i takılınca kullanılır. İletileri aynı listeye girer. */
   let kanalN = 0;
+  let hatOlc = null;
   const kanaliIzle = async () => {
     const k = window.Capacitor?.Plugins?.Kanal;
     if (!k) return sonuc("Kanal eklentisi yerinde", false);
@@ -190,15 +192,57 @@
     k.ac = (o) => {
       kanalN++;
       acilan[o.no] = Date.now();
-      return ac(o);
+      return ac(aski && kanalN === 1 ? { ...o, adres: SUSAN } : o);
     };
     k.gonder = (o) => (gidiyor(o.d), gonder(o));
     k.kapat = (o) => (iletiler.push("kapandı:uygulama kapattı"), kapat(o));
+    hatOlc = (tur) => olc(tur, k, ac, kapat);
     k.addListener("hat", (e) => {
+      if (e.no > 9000) return;
       if (e.an === "ileti") return isle(e.d);
       if (e.an === "kapandi") iletiler.push("kapandı:uygulamanın hattı");
       yaz(`uygulamanın hattı ${e.no}: ${an()}. sn'de ${e.an === "acildi" ? "açıldı" : "kapandı"}, istendikten ${Date.now() - acilan[e.no]} ms sonra`);
     });
+  };
+  /** Kısa çıkıştan dönünce yeni bağlantı kendiliğinden ne sıklıkta takılıyor: web görünümünden ve uygulamanın hattından,
+   *  sırayla. Sunucu bu adresi kabul edip hemen kapatır; okuma açılmaz, dakika işlemez. */
+  const olc = async (tur, k, ac, kapat) => {
+    const adres = "wss://mantia.vardan.systems/api/canli?cihaz=yok";
+    const sureli = (f) =>
+      new Promise((c) => {
+        const t = Date.now();
+        const birak = f((an) => c(`${an}${Date.now() - t} ms`));
+        setTimeout(() => (c("TAKILDI"), birak()), 4500);
+      });
+    const web = () =>
+      sureli((c) => {
+        const w = new WS(adres);
+        w.onopen = () => c("");
+        w.onerror = () => c("hata ");
+        return () => w.close();
+      });
+    let no = 9100;
+    let haber = null;
+    const dinle = await k.addListener("hat", (e) => e.no === no && haber?.(e.an === "kapandi" ? "hata " : ""));
+    const uygulama = async () => {
+      const ler = [];
+      do {
+        const bu = ++no;
+        ler.push(await sureli((c) => ((haber = c), ac({ no: bu, adres }), () => kapat({ no: bu }))));
+      } while (ler.at(-1) === "TAKILDI" && ler.length < 3);
+      return ler.join(" → ");
+    };
+    const satir = [];
+    for (let i = 0; i < tur; i++) {
+      gorunum.length = 0;
+      yaz("arka plan");
+      await bekle(() => gorunum.length > 1 && gorunum.at(-1) === "görünür", 240);
+      await uyu(500);
+      if (i % 2) satir.push(`uygulama ${await uygulama()}, web ${await web()}`);
+      else satir.push(`web ${await web()}, uygulama ${await uygulama()}`);
+    }
+    dinle.remove?.();
+    yaz(`dönüşte yeni bağlantı, ${tur} çıkış: ${satir.join(" | ")}`);
   };
   /** Rehber geri gelmediyse: düz istek geçiyor mu, yoksa takılan yalnız WebSocket mi? */
   const agYokla = async () => {
@@ -295,11 +339,11 @@
       // Bekleme uzun: kabuk biriken ekran çekimlerini bitirmeden görünümü değiştirmez.
       const t1 = Date.now();
       yaz("karanlik");
-      const koyu = await bekle(() => document.documentElement.dataset.gorunum === "koyu", 45);
+      const koyu = await bekle(() => document.documentElement.dataset.gorunum === "koyu", 150);
       sonuc("telefon koyu moda geçince uygulama da geçti", koyu, `${((Date.now() - t1) / 1000).toFixed(1)} sn; sistem ${matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "açık"}`);
       await kare("koyu-oku");
       yaz("aydinlik");
-      await bekle(() => document.documentElement.dataset.gorunum === "acik", 45);
+      await bekle(() => document.documentElement.dataset.gorunum === "acik", 150);
 
       // ---------- gerçek sunucuyla kısa canlı tarot ----------
       await tur("Tarot");
@@ -354,8 +398,9 @@
         sonuc("dönünce mikrofon duyuyor", await duyuyor(), `${duyulan()}, yeniden açılan: ${izler.map((x) => x.split('"')[0].trim()).join(", ") || "yok"}`);
         await kare("donus");
 
-        // iOS 26'dan beri web görünümünde dönüşten sonra yeni WebSocket "bağlanıyor"da kalabiliyor (WebKit 308073). Aynı durum
-        // yapay kurulur: hat kopar, yeni WebSocket'ler susan bir kapıya gider; uygulama kendi hattına geçmeli.
+        // iOS 26'dan beri dönüşten sonra yeni bağlantı "bağlanıyor"da kalabiliyor (WebKit 308073; 26.5'te uygulamanın ilk
+        // hattında da görüldü). Aynı durum yapay kurulur: hat kopar, yeni WebSocket ve uygulamanın ilk hattı susan kapıya
+        // gider; uygulamanın ikinci hattı bağlanmalı.
         if (kanalN) yaz("web görünümünün hattı kendiliğinden takıldı, uygulamanın hattına geçilmişti");
         else {
           const hazirAski = say("mantia.hazir");
@@ -363,7 +408,7 @@
           const t = Date.now();
           aski = true;
           sonWs.close();
-          sonuc("takılan bağlantı uygulamanın hattından kuruldu", await bekle(() => kanalN && say("mantia.hazir") > hazirAski, 40), `${((Date.now() - t) / 1000).toFixed(1)} sn`);
+          sonuc("takılan iki bağlantıdan sonra uygulamanın hattı kuruldu", await bekle(() => kanalN > 1 && say("mantia.hazir") > hazirAski, 40), `${((Date.now() - t) / 1000).toFixed(1)} sn`);
           sonuc("o hattan rehberin sesi geldi", await bekle(() => calinan - calAski > 8, 45), `${calinan - calAski} ses`);
         }
         const sesOnce = giden.ses || 0;
@@ -415,6 +460,7 @@
       sonuc("yeniden açılan görüntü akıyor", bul(".canli video")?.currentTime > v0 && bul(".canli video").videoWidth > 0);
       await bas(() => dugme(/^End reading$/), "End reading");
       sonuc("kameradan çıkınca kamera ve mikrofon kapandı", await bekle(() => !bul(".canli") && !acikIzler(), 8));
+      await hatOlc?.(6);
       yaz(`giden: ${JSON.stringify(giden)}`);
       yaz(`iletiler: ${JSON.stringify(iletiler.reduce((o, k) => ({ ...o, [k]: (o[k] || 0) + 1 }), {}))}`);
       sonuc("sayfada hata yok", !hatalar.length, hatalar.slice(0, 5).join(" || "));

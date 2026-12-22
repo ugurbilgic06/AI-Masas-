@@ -92,11 +92,27 @@ describe("canlı okumanın hattı", () => {
     expect([h.readyState, kapanis()]).toEqual([3, 1]);
   });
 
-  it("bir kez takılınca sonraki bağlantı beklemeden uygulamanın hattından gider", async () => {
+  it("uygulamanın hattı da takılırsa bırakılıp yenisi açılır, sonuncusu beklenir", async () => {
+    const { ac, ASKI_MS } = await yukle("ios");
+    const { h, gelen, kapanis } = ac();
+    vi.advanceTimersByTime(ASKI_MS * 2 - 1);
+    expect([kanal.acilan.length, kanal.kapanan]).toEqual([1, []]);
+    vi.advanceTimersByTime(1);
+    expect([kanal.acilan.map((x) => x.no), kanal.kapanan, h.readyState]).toEqual([[1, 2], [1], 0]);
+    vi.advanceTimersByTime(ASKI_MS * 5); // yavaş ağ: üçüncü bağlantı bırakılmaz
+    kanal.olay({ no: 1, an: "acildi" }); // bırakılan hat artık dinlenmez
+    expect([kanal.acilan.length, h.readyState, kapanis()]).toEqual([2, 0, 0]);
+    kanal.olay({ no: 2, an: "acildi" });
+    kanal.olay({ no: 2, an: "ileti", d: "hazır" });
+    expect([h.readyState, gelen, SahteWS.hepsi.length]).toEqual([1, ["hazır"], 1]);
+  });
+
+  it("uygulamanın hattı açıldıysa sonraki bağlantı beklemeden oradan gider", async () => {
     const { ac, ASKI_MS } = await yukle("ios");
     const ilk = ac();
     vi.advanceTimersByTime(ASKI_MS);
     kanal.olay({ no: 1, an: "acildi" });
+    vi.advanceTimersByTime(ASKI_MS * 5);
     ilk.h.close();
     const son = ac();
     kanal.olay({ no: 1, an: "ileti", d: "eski hattan geç gelen" });
@@ -105,11 +121,12 @@ describe("canlı okumanın hattı", () => {
     expect([SahteWS.hepsi.length, kanal.kapanan, ilk.kapanis(), ilk.gelen, son.gelen, kanal.addListener.mock.calls.length]).toEqual([1, [1], 0, [], ["yeni"], 1]);
   });
 
-  it("uygulamanın hattı da açılamazsa yine WebSocket denenir", async () => {
+  it("uygulamanın hattı açılamadan kapanırsa sonraki bağlantı yine WebSocket'ten başlar", async () => {
     const { ac, ASKI_MS } = await yukle("ios");
     const ilk = ac();
     vi.advanceTimersByTime(ASKI_MS);
     kanal.olay({ no: 1, an: "kapandi" });
+    vi.advanceTimersByTime(ASKI_MS * 5);
     ac();
     expect([ilk.kapanis(), SahteWS.hepsi.length, kanal.acilan.length]).toEqual([1, 2, 1]);
   });
@@ -123,11 +140,16 @@ describe("canlı okumanın hattı", () => {
     expect([h.readyState, kapanis()]).toEqual([3, 1]);
   });
 
-  it("beklerken okuma kapatılırsa uygulamanın hattı açılmaz", async () => {
+  it("beklerken okuma kapatılırsa yeni bağlantı açılmaz", async () => {
     const { ac, ASKI_MS } = await yukle("ios");
     ac().h.close();
     vi.advanceTimersByTime(ASKI_MS * 2);
     expect(kanal.acilan).toEqual([]);
+    const { h, kapanis } = ac();
+    vi.advanceTimersByTime(ASKI_MS);
+    h.close();
+    vi.advanceTimersByTime(ASKI_MS * 2);
+    expect([kanal.acilan.length, kanal.kapanan, h.readyState, kapanis()]).toEqual([1, [1], 3, 0]);
   });
 
   it("Android'de ve tarayıcıda yalnız WebSocket vardır", async () => {

@@ -1,9 +1,10 @@
 // Canlı okumanın sunucuyla hattı. Olağan yol tarayıcının WebSocket'idir.
 //
-// iOS 26'dan beri web görünümünde, uygulama arkadan dönünce yeni WebSocket "bağlanıyor"da kalabiliyor: istek telefondan
-// hiç çıkmaz, sonraki denemeler de takılır (WebKit 308073; 22 Ara 2026'da iPadOS 26.5'te görüldü). O zaman aynı adres
-// uygulamanın kendi ağ katmanından açılır (store-kit/ios/App/App/Kanal.swift). Hat bir kez takıldıysa uygulama kapanana
-// kadar hep oradan gidilir.
+// iOS 26'dan beri uygulama arkadan dönünce yeni bağlantı "bağlanıyor"da kalabiliyor: istek telefondan hiç çıkmaz (WebKit
+// 308073). Web görünümünde sonraki denemeler de takılır (22 Ara 2026, iPadOS 26.5); uygulamanın kendi ağ katmanında
+// (store-kit/ios/App/App/Kanal.swift) ikinci bağlantı hemen açılır (aynı gün, iOS 26.5). iPhone'da sürede açılmayan
+// bağlantı bırakılır, aynı adres uygulamanın hattından yeniden açılır. Uygulamanın hattı bir kez açıldıysa sonraki
+// bağlantılar da oradan gider.
 
 import { eklenti, PLATFORM } from "../cekirdek/ortam";
 
@@ -24,10 +25,12 @@ type Kanal = {
   addListener(ad: "hat", f: (e: Olay) => void): unknown;
 };
 
-/** Bu sürede açılmayan WebSocket takılmış sayılır (açılması olağan ağda 1 sn'yi bulmaz). */
+/** Bu sürede açılmayan bağlantı takılmış sayılır (açılması olağan ağda 1 sn'yi bulmaz). */
 export const ASKI_MS = 4500;
-/** Tarayıcının hattı takıldı: sonraki bağlantılar doğrudan uygulamanın hattından. O da açılamazsa yine tarayıcı denenir. */
-let takildi = false;
+/** Art arda en çok bu kadar bağlantı; sonuncusu bırakılmaz, yavaş ağda açılması uzun sürebilir (motor 20 sn bekler). */
+const EN_COK = 3;
+/** Uygulamanın hattı açılabildi: sonraki bağlantılar ondan başlar. O açılamazsa yine tarayıcıdan başlanır. */
+let uygulamadan = false;
 
 const tarayicidan = (adres: string) => new WebSocket(adres) as unknown as Hat;
 
@@ -51,13 +54,17 @@ class KanalHatti implements Hat {
 
   private olay(e: Olay) {
     if (e.an === "ileti") return this.onmessage?.({ data: e.d });
-    if (e.an === "acildi") return void (this.readyState = 1);
+    if (e.an === "acildi") {
+      this.readyState = 1;
+      uygulamadan = true;
+      return;
+    }
     this.birak();
     this.onclose?.();
   }
 
   private birak() {
-    if (this.readyState === 0) takildi = false;
+    if (this.readyState === 0) uygulamadan = false;
     this.readyState = 3;
     acik.delete(this.no);
   }
@@ -73,30 +80,35 @@ class KanalHatti implements Hat {
   }
 }
 
-/** Önce tarayıcının WebSocket'i; takılırsa aynı adres uygulamanın hattından. */
-class YedekliHat implements Hat {
+/** iPhone'un hattı: takılan bağlantıyı bırakır, yenisini uygulamanın kendi ağ katmanından açar. */
+class SabirsizHat implements Hat {
   onmessage: Hat["onmessage"] = null;
   onclose: Hat["onclose"] = null;
   private hat: Hat;
-  private sayac: number;
+  private sayac = 0;
+  private kacinci = 0;
 
-  constructor(kanal: Kanal, adres: string) {
-    this.hat = this.bagla(tarayicidan(adres));
-    this.sayac = window.setTimeout(() => {
-      if (this.hat.readyState !== 0) return;
-      takildi = true;
-      this.hat.onclose = this.hat.onmessage = null;
-      this.hat.close();
-      this.hat = this.bagla(new KanalHatti(kanal, adres));
-    }, ASKI_MS);
+  constructor(
+    private kanal: Kanal,
+    private adres: string,
+  ) {
+    this.hat = this.dene(!uygulamadan);
   }
 
-  private bagla(h: Hat): Hat {
+  private dene(tarayici: boolean): Hat {
+    const h = tarayici ? tarayicidan(this.adres) : new KanalHatti(this.kanal, this.adres);
     h.onmessage = (e) => this.onmessage?.(e);
     h.onclose = () => {
       clearTimeout(this.sayac);
       this.onclose?.();
     };
+    if (++this.kacinci < EN_COK)
+      this.sayac = window.setTimeout(() => {
+        if (h.readyState !== 0) return;
+        h.onclose = h.onmessage = null;
+        h.close();
+        this.hat = this.dene(false);
+      }, ASKI_MS);
     return h;
   }
 
@@ -117,6 +129,5 @@ class YedekliHat implements Hat {
 /** Canlı okumanın hattını açar. */
 export function hatAc(adres: string): Hat {
   const kanal = PLATFORM === "ios" ? eklenti<Kanal>("Kanal") : undefined;
-  if (!kanal) return tarayicidan(adres);
-  return takildi ? new KanalHatti(kanal, adres) : new YedekliHat(kanal, adres);
+  return kanal ? new SabirsizHat(kanal, adres) : tarayicidan(adres);
 }
