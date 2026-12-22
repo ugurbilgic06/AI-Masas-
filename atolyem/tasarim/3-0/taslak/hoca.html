@@ -2,7 +2,7 @@
 <style>
 body{flex-wrap:wrap;width:1100px}
 .tel{width:480px;height:480px;font-family:"Onest Variable",sans-serif}
-#ip{background:#fbe3e4}#usta{background:#dfe9f5}#yumak{background:#d9efdf}#eller{background:#fde9b8}
+#ip{background:#2348c8}#ip .soz{color:#fff}#usta{background:#dfe9f5}#yumak{background:#d9efdf}#eller{background:#fde9b8}
 .soz{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:650;font-size:33px;letter-spacing:-.025em;color:#201a1a}
 #ip svg{position:absolute;left:0;top:112px;width:480px;height:200px}
 #usta .yuz{position:absolute;left:50%;top:44px;width:304px;height:304px;margin-left:-152px;border-radius:50%;background:url(g/ada.jpg) 18% 10%/134%;box-shadow:0 0 0 7px #fff,0 0 0 15px #3b6fd1,0 0 0 25px rgba(59,111,209,.26)}
@@ -13,8 +13,8 @@ body{flex-wrap:wrap;width:1100px}
 #cizim{background:#eef0f4}#cizim .ic{position:absolute;left:26px;right:26px;top:74px;height:332px;border-radius:30px;background:#fff;overflow:hidden;display:grid;place-items:center}#cizim svg{width:428px;height:auto}
 #model{background:url(g/uc.webp) center/cover}#model svg{position:absolute;left:0;top:0;width:480px;height:480px}
 #isik{background:url(g/eller-serin.jpg) 50% 42%/112%}
-#isik:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(20,4,12,.86) 84%)}
-#isik:after{content:"";position:absolute;inset:0;border-radius:58px;box-shadow:inset 0 0 0 6px #ffa9c0,inset 0 0 46px 12px rgba(255,80,130,.88),0 0 0 90px #14040c}
+#isik:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(4,22,26,.88) 84%)}
+#isik:after{content:"";position:absolute;inset:0;border-radius:58px;box-shadow:inset 0 0 0 6px #b9f3d9,inset 0 0 50px 13px rgba(94,226,178,.88),0 0 0 90px #061417}
 #isik .soz{color:#fff;z-index:2;bottom:44px}
 </style>
 <div class="tel" id="ip"><svg viewBox="0 0 480 200"></svg><div class="soz">Güzel gidiyor.</div></div>
@@ -31,7 +31,7 @@ function iplik(P,g,re){ // P: noktalar, g: kalınlık
  for(let i=1;i<P.length;i++){const dx=P[i][0]-P[i-1][0],dy=P[i][1]-P[i-1][1],u=Math.hypot(dx,dy);t+=u;while(t>=adim){t-=adim;const nx=-dy/u,ny=dx/u,tx=dx/u,ty=dy/u,X=P[i][0],Y=P[i][1],k=g*.37,q=g*.26;b+=`M${(X+nx*k-tx*q).toFixed(1)} ${(Y+ny*k-ty*q).toFixed(1)}Q${X.toFixed(1)} ${Y.toFixed(1)} ${(X-nx*k+tx*q).toFixed(1)} ${(Y-ny*k+ty*q).toFixed(1)}`}}
  return `<path d="${d}" fill="none" stroke="rgba(90,30,30,.2)" stroke-width="${g}" transform="translate(${g*.2} ${g*.55})"/><path d="${d}" fill="none" stroke="${re[0]}" stroke-width="${g}"/><path d="${d}" fill="none" stroke="${re[1]}" stroke-width="${g*.72}"/><path d="${b}" fill="none" stroke="${re[0]}" stroke-width="${g*.13}" stroke-opacity=".75" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${re[2]}" stroke-opacity=".55" stroke-width="${g*.15}" transform="translate(${-g*.08} ${-g*.2})"/>`}
 {const P=[];for(let x=-10;x<=490;x+=2){const z=Math.exp(-Math.pow((x-240)/112,2));P.push([x,100+Math.sin(x/12.700)*74*z*(.72+.28*Math.sin(x/31))+Math.sin(x/46)*4])}
- document.querySelector("#ip svg").innerHTML=iplik(P,17,["#9c1d28","#cc3a44","#f6b3b3"])}
+ document.querySelector("#ip svg").innerHTML=iplik(P,17,["#c8bfa6","#fffaeb","#ffffff"])}
 // Yumak karakteri
 {const c=document.querySelector("canvas"),x=c.getContext("2d");x.scale(2,2);const X=240,Y=196,R=132;
  const tel=(path,g,k)=>{x.lineCap="round";[["#a3452a",1],["#ea7a4b",.74],["#f8a77f",.2]].forEach(([re,o],i)=>{x.strokeStyle=re;x.lineWidth=g*o;x.save();if(i===2)x.translate(-g*.12,-g*.16);x.stroke(path);x.restore()});

@@ -8,3 +8,6 @@
 - `codex/`: Mac 1'deki Codex'e verilen iş paketi (`ortak.md` ortak tarif, `is/` işler, `kos.sh` koşucu).
 
 Yanıtlar gelmeden uygulama koduna başlanmaz.
+
+## gorunus/ (22 Aralık, 20.05 UTC: soru sayfasındaki görünüşler)
+Altı görünüşün ana sayfa ve canlı ders ekranı: vitrin, dergi, sahne, aski, dokuma (El işi), igne. Codex çizdi; ders ekranlarında hareket öne alındı, yazı ve düğmeler büyütüldü. Dosyayı tarayıcıda 390 x 844 aç. taslak/ içindeki vitrin, sahne, dokuma, dergi eski çizimlerdir. taslak/gorsel.py bu ekranların 2x kareleri ../gorunus/cik/ altındayken çalışır.

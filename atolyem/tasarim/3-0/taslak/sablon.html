@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Atölyem tasarım soruları</title>
-<meta name="claude:search" content="Bir el işi uygulamasının yeni tasarımı için dokunarak yanıtlanan görsel anket. Dört yeni görünüş (Vitrin, Sahne, El işi, Dergi) ile bugünkü görünüş alt alta durur; ekranlar büyütülür, biri seçilir, istenmeyen işaretlenir. Hocanın görünüşü, zor hareketin nasıl gösterileceği, ders ekranının yerleşimi, telefonun duruşu ve kapsam da sorulur. Yanıtlar dokundukça kaydedilir.">
+<meta name="claude:search" content="Bir el işi uygulamasının yeni tasarımı için dokunarak yanıtlanan görsel anket. Altı yeni görünüş (Vitrin, Dergi, Sahne, Askı, El işi, İğne) ile bugünkü görünüş alt alta durur; ekranlar büyütülür, biri seçilir, istenmeyen işaretlenir. Hocanın görünüşü, zor hareketin nasıl gösterileceği, ders ekranının yerleşimi, telefonun duruşu ve kapsam da sorulur. Yanıtlar dokundukça kaydedilir.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80,700&family=Bodoni+Moda:opsz,wght@6..96,450&family=Geist:wght@650&family=Host+Grotesk:wght@800&family=Jost:wght@600&family=Onest:wght@400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@80,700&family=Bodoni+Moda:opsz,wght@6..96,500&family=Bricolage+Grotesque:wght@800&family=DM+Sans:wght@800&family=Manrope:wght@800&family=Nunito:wght@1000&family=Onest:wght@400..800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121214);--ink:light-dark(#17171a,#f4f4f6);--ink2:light-dark(#55555e,#b1b1bb);--cizgi:light-dark(#d9d9df,#3a3a42);--dolgu:light-dark(#f3f3f5,#1f1f23);--ters:light-dark(#fff,#17171a);--ip:light-dark(#c02a35,#ef5a63)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -55,15 +55,18 @@ label:has(input:focus-visible){outline:3px solid light-dark(#1f5fe0,#8db4ff);out
 .yok input:checked+span i::before,.yok input:checked+span i::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:3px;margin-top:-1.500px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
 .yok input:checked+span i::after{transform:rotate(-45deg)}
 .cift{transition:opacity .2s}.bant:has(.yok input:checked) .cift{opacity:.3}
-.vitrin{background:#0b6b47;color:#fff;--z:#ffb9cb;--y:#07392a}.vitrin h3{font-family:"Host Grotesk",Onest,sans-serif;font-weight:800;letter-spacing:-.03em;color:#ffb9cb;font-size:58px}
-.sahne{background:radial-gradient(90% 70% at 70% 30%,#8d2347,#4a0d27 52%,#22060f);color:#fff;--z:#fff;--y:#3b0a1e}.sahne h3{font-family:Geist,Onest,sans-serif;font-weight:650;letter-spacing:-.055em;font-size:52px}
-.dokuma{background:url(g/orgu-serit.webp) 0 0/390px 26px repeat-x,#f3f3f0 url(g/keten.webp) 0 0/300px;color:#2a1c1a;--z:#b1262f;--y:#fff;padding-top:58px}.dokuma h3{font-family:Jost,Onest,sans-serif;font-weight:600;letter-spacing:-.02em;font-size:52px;color:#a51f29}
-.dokuma .sec span{position:relative}.dokuma .sec span::after{content:"";position:absolute;inset:5px;border:2px dashed currentColor;border-radius:22px;opacity:.75}
-.dergi{background:#dfe2e8;color:#0c0c0c;--z:#0c0c0c;--y:#fff}.dergi h3{font-family:"Bodoni Moda",serif;font-weight:450;letter-spacing:-.045em;font-size:64px}
-.dergi .sec span{border-radius:0}.dergi .buyut{border-radius:0}
+.vitrin{background:#e8c547;color:#141932;--z:#141932;--y:#fffdf5}.vitrin h3{font-family:Nunito,Onest,sans-serif;font-weight:1000;letter-spacing:-.045em;font-size:62px}
+.dergi{background:#f3f3f1;color:#151515;--z:#151515;--y:#fff}.dergi h3{font-family:"Bodoni Moda",serif;font-weight:500;letter-spacing:-.045em;font-size:66px}
+.dergi .sec span{border-radius:3px}.dergi .buyut{border-radius:14px}
+.sahne{background:radial-gradient(64% 58% at 70% 46%,#2c7d70,#0f4748 56%,#061c20);color:#f4faf7;--z:#b9f3d9;--y:#081f24}.sahne h3{font-family:"Bricolage Grotesque",Onest,sans-serif;font-weight:800;letter-spacing:-.045em;font-size:54px}
+.aski{background:linear-gradient(#cfe2f6,#e9f3fd);color:#14243c;--z:#cb3520;--y:#fff}.aski h3{font-family:Nunito,Onest,sans-serif;font-weight:1000;letter-spacing:-.04em;font-size:58px;color:#cb3520}
+.aski .sec span{border-radius:20px}
+.dokuma{background:linear-gradient(rgba(33,68,192,.66),rgba(33,68,192,.66)),#2348c8 url(g/orgu.webp) 0 0/200px;color:#fff;--z:#fff;--y:#1d3fb6}.dokuma h3{font-family:"DM Sans",Onest,sans-serif;font-weight:800;letter-spacing:-.05em;font-size:56px}
+.dokuma .sec span{position:relative;border-radius:18px}.dokuma .sec span::after{content:"";position:absolute;inset:5px;border:2px dashed currentColor;border-radius:14px;opacity:.6}
+.igne{background:radial-gradient(70% 70% at 70% 40%,#fff,#e6ecf0);color:#14232e;--z:#104ac4;--y:#fff}.igne h3{font-family:Manrope,Onest,sans-serif;font-weight:800;letter-spacing:-.055em;font-size:54px}
 .defter{background:#efede4;color:#1c1c19;--z:#1c1c19;--y:#fbfaf4}.defter h3{font-family:Archivo,Onest,sans-serif;font-weight:700;font-stretch:80%;letter-spacing:-.03em}
 .defter .sec span{border-radius:12px}
-.dokuma .buyut,.dergi .buyut,.defter .buyut{box-shadow:0 0 0 1px rgba(0,0,0,.09),0 12px 28px rgba(40,30,20,.2)}
+.dergi .buyut,.aski .buyut,.igne .buyut,.defter .buyut{box-shadow:0 0 0 1px rgba(0,0,0,.09),0 12px 28px rgba(40,30,20,.2)}
 .oy{padding-top:24px}.oy>p{max-width:62ch;font-weight:560}
 .oy .ic{padding:0}
 
@@ -159,9 +162,9 @@ dialog::backdrop{background:#101012}
 @media(min-width:640px){
  header{padding-top:52px}
  .bant .ic{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center}
- .bant{padding:44px 0}.dokuma{padding-top:74px}
+ .bant{padding:44px 0}
  .cift{gap:16px;justify-self:end;width:100%}
- .bant h3{font-size:56px}.vitrin h3{font-size:72px}.sahne h3,.dokuma h3{font-size:64px}.dergi h3{font-size:80px}
+ .bant h3{font-size:56px}.vitrin h3,.aski h3{font-size:74px}.sahne h3,.dokuma h3,.igne h3{font-size:66px}.dergi h3{font-size:82px}
  .sec span{display:inline-flex}
  .dort{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
  .uc{gap:22px;max-width:760px}.yon{max-width:560px}
@@ -180,7 +183,7 @@ dialog::backdrop{background:#101012}
 </style>
 </head>
 <body>
-<header><div class="ic"><h1>Atölyem nasıl görünsün?</h1><p>Dört yeni görünüş çizdim; en çok vakti ilk soruya ayır. Hepsi dokunarak yanıtlanıyor ve dokundukça kaydediliyor. Bitince alttaki düğmeyle gönder.</p></div></header>
+<header><div class="ic"><h1>Atölyem nasıl görünsün?</h1><p>Altı yeni görünüş var; en çok vakti ilk soruya ayır. Hepsi dokunarak yanıtlanıyor ve dokundukça kaydediliyor. Bitince alttaki düğmeyle gönder.</p></div></header>
 <main>
 <!--SORULAR-->
 <section class="acik" id="son-soz" data-q="serbest"><div class="ic"><h2>Aklında başka ne var?</h2><p class="ac">Beğendiğin bir ekran, istediğin bir renk, canını sıkan bir şey. Görüntü göndermek istersen sohbete atabilirsin.</p><label class="gz" for="serbest-not">Aklında başka ne var?</label><textarea id="serbest-not" data-not rows="4" maxlength="1500"></textarea></div></section>
