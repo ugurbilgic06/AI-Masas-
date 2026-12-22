@@ -35,9 +35,6 @@ export function kartAdi(id: string): string {
   return m ? t("{0} of {1}", t(DERECE_AD[m[1]] ?? m[1]), t(TAKIM_AD[m[2]] ?? m[2])) : id;
 }
 
-/** Uygulamadan çıkan metinde (paylaşım) yumuşak tiresiz ad: bazı mesaj uygulamaları onu görünür yazar. */
-export const kartAdiDuz = (id: string) => kartAdi(id).replace(/\u00ad/g, "");
-
 export type Acilim = "tek" | "uclu";
 export const ACILIM_KONUMLARI: Record<Acilim, string[]> = {
   tek: ["guidance"],

@@ -3,6 +3,7 @@
   // Vedik (Ay burcu, nakşatra, lagna, daşalar), Çin (yıl burcu, BaZi dört sütun, gün ustası, element dengesi,
   // Nine Star Ki; Kore Saju'su aynı sütunları okur), Daha fazla (numeroloji, Maya, Tay rengi, Kelt ağacı).
   // Hepsi telefonda hesaplanır; rehberle konuşma "harita" okuması olarak açılır.
+  import { cinYilAdi, kutupluElement } from "../dil/cin-adi";
   import { kucuk, t } from "../dil/dil";
   import { ondalik } from "../dil/sayi";
   import { cumledeGun, saatDakika, tarih } from "../dil/tarih";
@@ -292,7 +293,7 @@
         <section class="cin-kahraman yuzey">
           <span class="hanzi-buyuk" aria-hidden="true">{yilSutunu.hanzi}</span>
           <span class="ust-yazi">{t("Chinese zodiac · {0}", k.cin.yil)}</span>
-          <h2 class="h2">{t("{0} {1}", t(bas(yilSutunu.element)), t(bas(yilSutunu.hayvan)))}</h2>
+          <h2 class="h2" {@attach sigdir()}>{cinYilAdi(yilSutunu.element, yilSutunu.hayvan)}</h2>
           <p>{hayvanAnlami(yilSutunu.hayvan)} {t("{0} adds {1}.", t(bas(yilSutunu.element)), cinElementAnlami(yilSutunu.element))}</p>
           <small>{t("Your animal follows the Lunar New Year, so early-year birthdays can belong to the year before.")}</small>
         </section>
@@ -305,7 +306,7 @@
                 <span class="sutun-ad">{s.ad}</span>
                 {#if s.s}
                   <span class="hanzi" style:color={EL_RENK[s.s.element]}>{s.s.hanzi[0]}</span>
-                  <small>{s.s.yang ? t("Yang") : t("Yin")} {t(bas(s.s.element))}</small>
+                  <small>{kutupluElement(s.s.yang, s.s.element)}</small>
                   <span class="hanzi" style:color={EL_RENK[dalEl(s.s)]}>{s.s.hanzi[1]}</span>
                   <small>{t(bas(s.s.hayvan))}</small>
                 {:else}
@@ -317,7 +318,7 @@
           </div>
           <div class="yuzey ozel-kart vurgulu">
             <span class="ust-yazi">{t("Your Day Master")}</span>
-            <h3 class="h3">{t("{0} {1}", k.bazi.gunUstasi.yang ? t("Yang") : t("Yin"), t(bas(k.bazi.gunUstasi.element)))} · {usta.imge}</h3>
+            <h3 class="h3">{kutupluElement(k.bazi.gunUstasi.yang, k.bazi.gunUstasi.element)} · {usta.imge}</h3>
             <p>{usta.anlam}</p>
             <small>{t("In BaZi, the Day Master is you. Korean Saju (사주) reads the same four pillars.")}</small>
           </div>

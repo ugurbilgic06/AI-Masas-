@@ -6,6 +6,7 @@
 
 import { PLATFORM, SUNUCU } from "../cekirdek/ortam";
 import { disAc, gorselPaylas, metinPaylas, uygulamayaPaylas, type PaylasimSonucu } from "../cekirdek/platform";
+import { duz } from "../cekirdek/yardimci";
 import type { HedefAdi } from "./markalar";
 
 export type Hedef = HedefAdi | "diger";
@@ -40,7 +41,8 @@ export type HedefSonucu = PaylasimSonucu | "kopyalandi" | "yok";
 /** menuyeGidiyor: paylaşım menüsü açılmadan hemen önce çağrılır (kişiye hangi uygulamayı seçeceği söylenir). */
 export async function hedefePaylas(h: Hedef, p: Paylasim, menuyeGidiyor?: () => void): Promise<HedefSonucu> {
   const adres = paylasimAdresi(h);
-  const metin = `${p.metin}\n\n${adres}`;
+  const oz = duz(p.metin);
+  const metin = `${oz}\n\n${adres}`;
   const menu = async () => (p.gorsel ? gorselPaylas(p.gorsel, p.ad, metin) : metinPaylas(metin));
   if (h === "diger") return menu();
   if (PLATFORM === "ios" || ((h === "instagram" || h === "tiktok") && PLATFORM === "web")) {
@@ -55,7 +57,7 @@ export async function hedefePaylas(h: Hedef, p: Paylasim, menuyeGidiyor?: () => 
     return "paylasildi";
   }
   if (h === "x") {
-    const kisa = p.metin.length > 200 ? `${p.metin.slice(0, 199).trimEnd()}…` : p.metin;
+    const kisa = oz.length > 200 ? `${oz.slice(0, 199).trimEnd()}…` : oz;
     disAc(`https://x.com/intent/post?text=${encodeURIComponent(kisa)}&url=${encodeURIComponent(adres)}`);
     return "paylasildi";
   }

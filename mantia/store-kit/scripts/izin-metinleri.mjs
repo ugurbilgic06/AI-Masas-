@@ -19,7 +19,8 @@ const plist = readFileSync(join(APP, "Info.plist"), "utf8");
 const izinler = [...plist.matchAll(/<key>(NS\w+UsageDescription)<\/key>\s*<string>([^<]*)<\/string>/g)].map((m) => [m[1], xmlCoz(m[2])]);
 if (!izinler.length) throw new Error("Info.plist'te izin açıklaması bulunamadı");
 
-const kacir = (s) => s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
+// Uygulama yazılarındaki görünmez satır işaretleri (U+00AD, U+2060) izin penceresine geçmez.
+const kacir = (s) => s.replace(/[\u00ad\u2060]/g, "").replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
 // Xcode'un yazdığı gibi: harf, rakam, _ . / dışında karakter içeren değer tırnaklı.
 const deger = (s) => (/^[A-Za-z0-9_./]+$/.test(s) ? s : `"${s}"`);
 // Kimlikler her çalıştırmada aynı çıksın (fark yalnız gerçek değişiklikte görünsün).

@@ -2,6 +2,7 @@
 // Renkler temel.css'teki --gok-* değişkenlerinden okunur, yazılar Fraunces ve Figtree. Telefonda çizilir, sunucuya gitmez.
 
 import { dil, t, yerel } from "../dil/dil";
+import { boySec, kirp, satirla, tekSatir } from "./satir";
 
 export type KartIcerigi = {
   /** Üst etiket (büyük harfle yazılır): okuma türü ve tarih. */
@@ -30,49 +31,6 @@ const KENAR = 90;
 const GENIS = G - KENAR * 2;
 
 type Cizer = CanvasRenderingContext2D;
-
-/** Metni genişliğe göre satırlara böler; boşluksuz yazılarda (Çince, Japonca, Tayca) harf harf. */
-function satirla(x: Cizer, metin: string, w: number): string[] {
-  const out: string[] = [];
-  for (const paragraf of metin.replace(/\r/g, "").split("\n")) {
-    let satir = "";
-    for (const parca of paragraf.match(/\S+\s*|\s+/g) ?? []) {
-      const deneme = satir + parca;
-      if (x.measureText(deneme.trimEnd()).width <= w) {
-        satir = deneme;
-        continue;
-      }
-      if (satir.trim()) out.push(satir.trimEnd());
-      satir = "";
-      if (x.measureText(parca.trimEnd()).width <= w) {
-        satir = parca.trimStart();
-        continue;
-      }
-      for (const h of Array.from(parca)) {
-        if (satir && x.measureText(satir + h).width > w) {
-          out.push(satir.trimEnd());
-          satir = "";
-        }
-        satir += h;
-      }
-    }
-    if (satir.trim()) out.push(satir.trimEnd());
-  }
-  return out;
-}
-
-/** En çok n satır; fazlası son satırın sonunda üç noktayla kesilir. */
-function kirp(x: Cizer, satirlar: string[], n: number, w: number): string[] {
-  if (satirlar.length <= n) return satirlar;
-  const s = satirlar.slice(0, Math.max(1, n));
-  let son = s[s.length - 1];
-  while (son && x.measureText(`${son}…`).width > w) son = Array.from(son).slice(0, -1).join("");
-  s[s.length - 1] = `${son.trimEnd()}…`;
-  return s;
-}
-
-/** Tek satıra sığdırır (sığmazsa üç noktayla keser). */
-const tekSatir = (x: Cizer, metin: string, w: number) => kirp(x, satirla(x, metin, w), 1, w)[0] ?? "";
 
 function yuvarlak(x: Cizer, sx: number, sy: number, w: number, h: number, r: number) {
   x.beginPath();
@@ -192,15 +150,10 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   // Söz başlıktan uzundur: daha küçük, italik ve en çok altı satır.
   const baslikYazi = k.soz?.trim() || k.baslik;
   const [boylar, enCok, bicim, sikilik] = k.soz?.trim() ? ([[84, 74, 64, 56], 6, "italic 450", 1.28] as const) : ([[100, 86, 72], 3, "600", 1.12] as const);
-  let baslikBoyu: number = boylar[0];
-  let baslikSatir: string[] = [];
-  for (const boy of boylar) {
-    baslikBoyu = boy;
-    x.font = `${bicim} ${boy}px ${baslikF}`;
-    baslikSatir = satirla(x, baslikYazi, GENIS);
-    if (baslikSatir.length <= enCok) break;
-  }
-  baslikSatir = kirp(x, baslikSatir, enCok, GENIS);
+  const baslikYaz = (boy: number) => (x.font = `${bicim} ${boy}px ${baslikF}`);
+  const baslikBoyu = boySec(x, baslikYazi, boylar, enCok, GENIS, baslikYaz);
+  baslikYaz(baslikBoyu);
+  const baslikSatir = kirp(x, satirla(x, baslikYazi, GENIS), enCok, GENIS);
   x.font = `italic 400 48px ${baslikF}`;
   const altSatir = k.alt ? kirp(x, satirla(x, k.alt, GENIS - 40), 3, GENIS - 40) : [];
 
@@ -314,7 +267,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
 
   // Başlık.
   x.fillStyle = yazi;
-  x.font = `${bicim} ${baslikBoyu}px ${baslikF}`;
+  baslikYaz(baslikBoyu);
   for (const s of baslikSatir) {
     y += baslikSatirAraligi;
     x.fillText(s, ORTA, y - Math.round(baslikBoyu * 0.22));

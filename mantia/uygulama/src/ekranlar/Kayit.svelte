@@ -11,6 +11,7 @@
   import { altigram, altigramSimgesi, type Cizgi } from "../okuma/iching";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
+  import { sigdir } from "../tasarim/sigdir";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
@@ -103,7 +104,7 @@
       {#if ag}
         <div class="altigram yuzey">
           <AltigramCizimi cizgiler={k.cizgiler as Cizgi[]} genislik={84} />
-          <div>
+          <div {@attach sigdir("b", "small")}>
             <span class="hanzi">{altigramSimgesi(ag.no)}</span>
             <b>{ag.no}. {t(ag.ad)}</b>
             {#if ag.donusen}<small>{t("Changing to {0}. {1}", ag.donusen.no, t(ag.donusen.ad))}</small>{/if}

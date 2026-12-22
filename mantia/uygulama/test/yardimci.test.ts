@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { ilkBuyuk, numaralar } from "../src/cekirdek/yardimci";
+import { duz, ilkBuyuk, jsonCoz, numaralar } from "../src/cekirdek/yardimci";
 import { dilKur } from "../src/dil/dil";
 
 afterEach(() => dilKur("en", {}));
@@ -35,5 +35,14 @@ describe("cümledeki telefon numaraları", () => {
   });
   it("numarasız cümleye dokunmaz", () => {
     expect(numaralar("Call for help.")).toEqual([["Call for help.", null]]);
+  });
+});
+
+describe("görünmez satır işaretleri", () => {
+  it("sunucudan gelen Tayca metinde fal sözcüğü bağlanır, uygulamadan çıkarken işaret atılır", () => {
+    const m = jsonCoz('{"ok":true,"metin":"การดูดวงวันนี้","n":3}') as { metin: string; n: number };
+    expect(m).toEqual({ ok: true, metin: "การดูด\u2060วงวันนี้", n: 3 });
+    expect(duz(m.metin)).toBe("การดูดวงวันนี้");
+    expect(duz("Hohe\u00adpriesterin")).toBe("Hohepriesterin");
   });
 });

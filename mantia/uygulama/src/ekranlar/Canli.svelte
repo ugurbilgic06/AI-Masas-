@@ -17,6 +17,7 @@
   import Zamanlayicilar from "../tasarim/bilesenler/Zamanlayicilar.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
   import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
+  import { sigdir } from "../tasarim/sigdir";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import Yildizlar from "../tasarim/bilesenler/Yildizlar.svelte";
   import NetFotograf from "../tasarim/bilesenler/NetFotograf.svelte";
@@ -206,7 +207,7 @@
         <div class="altigram" aria-live="polite">
           <AltigramCizimi cizgiler={d.cizgiler} genislik={92} vurgu={typeof cizgiYeri === "number" ? cizgiYeri : null} />
           {#if d.altigram}
-            <div class="altigram-ad">
+            <div class="altigram-ad" {@attach sigdir("b")}>
               <span class="hanzi">{altigramSimgesi(d.altigram.no)}</span>
               <b>{d.altigram.no}. {t(d.altigram.ad)}</b>
             </div>

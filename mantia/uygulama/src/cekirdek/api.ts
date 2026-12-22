@@ -1,5 +1,6 @@
 // Sunucuyla konuşan tek yer (canlı okuma kanalı hariç: o okuma/motor.svelte.ts'de).
 import { API, PLATFORM, SURUM } from "./ortam";
+import { jsonCoz } from "./yardimci";
 import { dil, t } from "../dil/dil";
 import type { PortreGirdisi } from "../gok/kisi";
 
@@ -32,7 +33,7 @@ export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 180, servis: tru
 async function al<T>(yol: string): Promise<T | null> {
   try {
     const r = await fetch(`${API}${yol}`, { cache: "no-store" });
-    const j = (await r.json()) as T & { ok?: boolean };
+    const j = jsonCoz(await r.text()) as T & { ok?: boolean };
     return j && j.ok ? j : null;
   } catch {
     return null;
@@ -44,7 +45,7 @@ async function gonder<T>(yol: string, govde: unknown, ms = 30_000): Promise<(T &
   const z = setTimeout(() => iptal.abort(), ms);
   try {
     const r = await fetch(`${API}${yol}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(govde), signal: iptal.signal });
-    return (await r.json()) as T & { ok: boolean; kod?: string; neden?: string };
+    return jsonCoz(await r.text()) as T & { ok: boolean; kod?: string; neden?: string };
   } catch {
     return null;
   } finally {

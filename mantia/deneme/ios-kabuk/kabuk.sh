@@ -23,7 +23,7 @@ if [ -n "${HAZIR:-}" ]; then
   UYG="$T/hazir/App.app"
 else
   cd "$KOK/store-kit" || exit 1
-  npm ci --no-audit --no-fund --loglevel=error && npm run web | tail -1 && npx cap sync ios | tail -2 || exit 1
+  { npm ci --no-audit --no-fund --loglevel=error && npm run web && npx cap sync ios; } > "$T/hazirlik.txt" 2>&1 || { tail -40 "$T/hazirlik.txt"; exit 1; }
   xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath "$T/dd" ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO build > "$T/derleme.txt" 2>&1 || { tail -40 "$T/derleme.txt"; exit 1; }
   UYG="$T/dd/Build/Products/Debug-iphonesimulator/App.app"

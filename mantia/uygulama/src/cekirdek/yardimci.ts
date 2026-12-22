@@ -3,6 +3,12 @@
 import { dil, t } from "../dil/dil";
 import { saatDakika, tarih } from "../dil/tarih";
 
+/** Uygulamadan çıkan yazı (paylaşım, pano, bildirim): sözlükteki görünmez satır işaretleri (U+00AD, U+2060) atılır. */
+export const duz = (s: string) => s.replace(/[\u00ad\u2060]/g, "");
+
+/** Sunucudan gelen JSON. Taycada "ดูดวง" (fal) tarayıcının sözlüğünde yok, satır sonunda "ดูด|วง" diye bölünüyor: araya sözcük bağı konur. */
+export const jsonCoz = (ham: string) => JSON.parse(ham.replaceAll("ดูดวง", "ดูด\u2060วง"));
+
 export const bekle = (ms: number) => new Promise<void>((c) => setTimeout(c, ms));
 
 /** Türkiye günü (UTC+3, yaz saati yok): sunucunun günlük sayaçlarının ve Vardan panelinin günü. */

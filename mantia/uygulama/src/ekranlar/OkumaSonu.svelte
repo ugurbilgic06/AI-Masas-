@@ -13,6 +13,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
+  import { sigdir } from "../tasarim/sigdir";
   import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
@@ -110,7 +111,7 @@
     {#if ag}
       <div class="altigram yuzey">
         <AltigramCizimi cizgiler={s.cizgiler} genislik={96} />
-        <div>
+        <div {@attach sigdir("b", "small")}>
           <span class="hanzi">{altigramSimgesi(ag.no)}</span>
           <b>{ag.no}. {t(ag.ad)}</b>
           {#if ag.donusen}

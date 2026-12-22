@@ -30,6 +30,10 @@ const IPUCU = {
   "Show less": "button that folds the text again",
   "Your chart in words": "section heading: a short written portrait of the person's birth chart",
   "Open all five chapters": "button; the chapters of the written portrait",
+  "Expression": "numerology: name of the number worked out from all the letters of the full birth name (the 'Expression number')",
+  "Soul Urge": "numerology: name of the number worked out from the vowels of the full birth name (the 'Soul Urge number')",
+  "Personality": "numerology: name of the number worked out from the consonants of the full birth name (the 'Personality number'), not a person's character",
+  "timer": "default name of a countdown the guide has started, used inside a sentence",
   "Personal month": "numerology: number of the current month in the person's cycle",
   "Personal day": "numerology: number of the current day in the person's cycle",
   "{0} is studying your palm": "status line while the guide ({0} is a name) looks closely at the palm photo",
@@ -184,7 +188,7 @@ function anahtarlar() {
     gez(kaynak);
   };
   for (const f of dosyalar(SRC, [".ts", ".svelte"])) {
-    if (f.includes(`${"/"}dil${"/"}`)) continue;
+    if (f.endsWith("/dil/dil.ts")) continue;
     const kod = readFileSync(f, "utf8");
     const yer = relative(SRC, f);
     if (f.endsWith(".ts")) tara(kod, yer);

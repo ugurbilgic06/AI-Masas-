@@ -3,7 +3,7 @@
 //
 //   Okunuşa bakan ekler, her ad ve sayı için kendiliğinden iner:
 //     Türkçe "{0}'(n)in", Azerbaycanca "{0}(n)in" · Korece "{0}이(가)", "{0}을(를)", "{0}(으)로" · Macarca "a(z) {0}"
-//     Fransızca ve Katalanca "d(e) {0}" · Bulgarca "в(ъв) {0}" · Ermenice "{0}-ը", "{0}-ի" · Gürcüce "{0}-ის", "{0}-თან"
+//     Fransızca ve Katalanca "d(e) {0}", İtalyanca "d(i) {0}" · Bulgarca "в(ъв) {0}" · Ermenice "{0}-ը", "{0}-ի" · Gürcüce "{0}-ის", "{0}-თან"
 //     İtalyanca ve Katalanca "il {0}", "el {0}": günden önce kısalır ("l'8 aprile", "l'11 d'abril")
 //   Gök adının harfitarifi; HARFITARIF tablosunda olmayan ad (çoğu dilde gezegenler) harfitarifsiz kalır:
 //     Fransızca "de (le) {1}" → "du Soleil", "de l'Ascendant", "de Vénus" · Romence "(-ul) {0}" → "Soarele", "Venus"
@@ -132,9 +132,9 @@ const GUN_TARIFI = {
 const gunTarifi = (s: string, { yer, kisa }: { yer: RegExp; kisa: Record<string, string> }) =>
   s.replace(yer, (_, a: string) => (a === a.toLowerCase() ? kisa[a] : buyut(kisa[a.toLowerCase()])));
 
-/** Fransızca ve Katalanca "d(e)": ünlüyle başlayan addan önce "d'". */
+/** Fransızca ve Katalanca "d(e)", İtalyanca "d(i)": ünlüyle başlayan addan önce "d'". */
 const deEdati = (s: string) =>
-  s.replace(/\bd\(e\) (?=[^\p{L}\p{N}]*(\p{L}?))/giu, (tum, sonraki: string) => (UNLU.test(sonraki) ? `${tum[0]}'` : `${tum[0]}e `));
+  s.replace(/\bd\(([ei])\) (?=[^\p{L}\p{N}]*(\p{L}?))/giu, (tum, unlu: string, sonraki: string) => tum[0] + (UNLU.test(sonraki) ? "'" : `${unlu} `));
 
 /** Yazısı bu dilin yazısı olan ada ek tiresiz bitişir ("Աննայի", "ანას"); Latin yazılı adda tire kalır ("Nova-ს"). */
 const ermenice = (s: string) =>
@@ -176,7 +176,7 @@ export function okunusaUydur(s: string, dil: string): string {
     case "ca":
       return deEdati(gunTarifi(s, GUN_TARIFI.ca));
     case "it":
-      return gunTarifi(s, GUN_TARIFI.it);
+      return deEdati(gunTarifi(s, GUN_TARIFI.it));
     case "hy":
       return ermenice(s);
     case "ka":

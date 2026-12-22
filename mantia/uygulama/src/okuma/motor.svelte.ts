@@ -14,7 +14,7 @@
 
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import type { Ayar } from "../cekirdek/depo";
-import { b64, bekle, ilkBuyuk } from "../cekirdek/yardimci";
+import { b64, bekle, ilkBuyuk, jsonCoz } from "../cekirdek/yardimci";
 import { titres, Uyanik, zamanBildirimiIptal, zamanBildirimiKur } from "../cekirdek/platform";
 import { Kamera } from "./kamera";
 import { hareketVar } from "./hareket";
@@ -518,7 +518,7 @@ export class Okuma {
     if (typeof veri !== "string") return;
     let x: Olay;
     try {
-      x = JSON.parse(veri);
+      x = jsonCoz(veri);
     } catch {
       return;
     }

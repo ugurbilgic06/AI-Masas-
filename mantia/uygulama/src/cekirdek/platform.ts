@@ -2,8 +2,9 @@
 // görsel ve metin paylaşımı. Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
 
 import { eklenti, PLATFORM } from "./ortam";
-
+import { duz } from "./yardimci";
 import { t } from "../dil/dil";
+
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
 /** Uygulamanın Android eklentisi (CubukZeminiPlugin.java); iPhone'da ve tarayıcıda yoktur. */
 type CubukZemini = { boya(o: { ust: string; alt: string }): Promise<void> };
@@ -120,7 +121,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   if (fs && sh) {
     try {
       const { uri } = await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" });
-      await sh.share({ text: metin, files: [uri], dialogTitle: t("Share") });
+      await sh.share({ text: duz(metin), files: [uri], dialogTitle: t("Share") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
@@ -129,7 +130,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   const dosya = new File([gorsel], ad, { type: gorsel.type });
   if (navigator.share && navigator.canShare?.({ files: [dosya] })) {
     try {
-      await navigator.share({ files: [dosya], text: metin });
+      await navigator.share({ files: [dosya], text: duz(metin) });
       return "paylasildi";
     } catch (e) {
       return (e as Error)?.name === "AbortError" ? "vazgecildi" : "olmadi";
@@ -164,7 +165,7 @@ export async function uygulamayaPaylas(paketler: string[], metin: string, gorsel
   }
   for (const paket of paketler) {
     try {
-      await he.paylas({ paket, metin, ...(dosya ? { dosya, tur: gorsel?.type || "image/jpeg" } : {}) });
+      await he.paylas({ paket, metin: duz(metin), ...(dosya ? { dosya, tur: gorsel?.type || "image/jpeg" } : {}) });
       return "paylasildi";
     } catch (e) {
       if (!/yok/i.test(String((e as { message?: string })?.message ?? e))) return "olmadi";
@@ -178,7 +179,7 @@ export async function metinPaylas(metin: string): Promise<PaylasimSonucu | "kopy
   const sh = eklenti<Paylasim>("Share");
   if (sh) {
     try {
-      await sh.share({ text: metin, dialogTitle: t("Share") });
+      await sh.share({ text: duz(metin), dialogTitle: t("Share") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
@@ -186,7 +187,7 @@ export async function metinPaylas(metin: string): Promise<PaylasimSonucu | "kopy
   }
   if (navigator.share) {
     try {
-      await navigator.share({ text: metin });
+      await navigator.share({ text: duz(metin) });
       return "paylasildi";
     } catch (e) {
       if ((e as Error)?.name === "AbortError") return "vazgecildi";
@@ -197,7 +198,7 @@ export async function metinPaylas(metin: string): Promise<PaylasimSonucu | "kopy
 
 export async function panoyaKopyala(metin: string): Promise<boolean> {
   try {
-    await navigator.clipboard.writeText(metin);
+    await navigator.clipboard.writeText(duz(metin));
     return true;
   } catch {
     return false;
@@ -230,7 +231,7 @@ export async function hatirlatmaKur(zaman: Date, baslik: string, metin: string):
   try {
     await b.cancel({ notifications: [{ id: HATIRLATMA }] }).catch(() => {});
     // Kesin saat gerekmez: "Alarmlar ve hatırlatıcılar" izni istenmez, telefon uygun anda gösterir.
-    await b.schedule({ notifications: [{ id: HATIRLATMA, title: baslik, body: metin, schedule: { at: zaman, allowWhileIdle: true }, isExactNotification: false }] });
+    await b.schedule({ notifications: [{ id: HATIRLATMA, title: duz(baslik), body: duz(metin), schedule: { at: zaman, allowWhileIdle: true }, isExactNotification: false }] });
     return true;
   } catch {
     return false;
@@ -251,7 +252,7 @@ export async function zamanBildirimiKur(no: number, zaman: Date, baslik: string,
   if (!b) return;
   try {
     if ((await b.checkPermissions()).display !== "granted") return;
-    await b.schedule({ notifications: [{ id: ZAMAN_ID + (no % 100), title: baslik, body: metin, schedule: { at: zaman, allowWhileIdle: true }, isExactNotification: false }] });
+    await b.schedule({ notifications: [{ id: ZAMAN_ID + (no % 100), title: duz(baslik), body: duz(metin), schedule: { at: zaman, allowWhileIdle: true }, isExactNotification: false }] });
   } catch {}
 }
 
@@ -276,7 +277,7 @@ export async function planBildirimleriKur(liste: PlanBildirimi[]): Promise<boole
     const kurulacak = liste.filter((x) => x.zaman.getTime() > simdi + 60_000).slice(0, PLAN_GUN);
     if (kurulacak.length)
       await b.schedule({
-        notifications: kurulacak.map((x, i) => ({ id: PLAN_ID + i, title: x.baslik, body: x.metin, extra: x.ek, schedule: { at: x.zaman, allowWhileIdle: true }, isExactNotification: false })),
+        notifications: kurulacak.map((x, i) => ({ id: PLAN_ID + i, title: duz(x.baslik), body: duz(x.metin), extra: x.ek, schedule: { at: x.zaman, allowWhileIdle: true }, isExactNotification: false })),
       });
     return true;
   } catch {

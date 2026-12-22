@@ -971,7 +971,7 @@
   },
   {
    "k": "Expression",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "numerology: name of the number worked out from all the letters of the full birth name (the 'Expression number') · sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Face-down card",
@@ -2291,7 +2291,7 @@
   },
   {
    "k": "Personality",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "numerology: name of the number worked out from the consonants of the full birth name (the 'Personality number'), not a person's character · sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Photo from your reading",
@@ -2807,7 +2807,7 @@
   },
   {
    "k": "Soul Urge",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "numerology: name of the number worked out from the vowels of the full birth name (the 'Soul Urge number') · sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Sources and credits",
@@ -3947,7 +3947,7 @@
   },
   {
    "k": "Yang",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+   "n": "ekran: dil/cin-adi.ts"
   },
   {
    "k": "Year",
@@ -3963,7 +3963,7 @@
   },
   {
    "k": "Yin",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+   "n": "ekran: dil/cin-adi.ts"
   },
   {
    "k": "You",
@@ -5111,7 +5111,7 @@
   },
   {
    "k": "timer",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "default name of a countdown the guide has started, used inside a sentence · ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "today {0}",
@@ -5375,7 +5375,7 @@
   },
   {
    "k": "{0} {1}",
-   "n": "{0} = t(bas(yilSutunu.element)); {1} = t(bas(yilSutunu.hayvan)) | {0} = k.bazi.gunUstasi.yang ? t(\"Yang\") : t(\"Y; {1} = t(bas(k.bazi.gunUstasi.element)) | {0} = t(bas(k.cin.sutun.element)); {1} = t(bas(k.cin.sutun.hayvan)) · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte"
+   "n": "{0} = yang ? t(\"Yang\") : t(\"Yin\"); {1} = t(\"{0} {1}\").includes(\"-{1}\") ? kucuk(ad · ekran: dil/cin-adi.ts"
   },
   {
    "k": "{0} {1} {2}",

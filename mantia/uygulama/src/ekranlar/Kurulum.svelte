@@ -1,5 +1,6 @@
 <script lang="ts">
   // Doğum bilgileri (ilk açılışta ve "Sen" sekmesinden düzenlerken). Kaydedince büyük üçlü ve birkaç işaret gösterilir.
+  import { cinYilAdi, kutupluElement } from "../dil/cin-adi";
   import { t } from "../dil/dil";
   import type { Yer } from "../cekirdek/depo";
   import { benimHaritam, geri, git, isaretAdi, kayit, profilKaydet, profilVar, ui } from "../cekirdek/uygulama.svelte";
@@ -48,7 +49,6 @@
   $effect(() => {
     ui.koyuUst = goster && k && uclu ? "kurulum" : null;
   });
-  const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 </script>
 
 {#if goster && k && uclu}
@@ -89,7 +89,7 @@
       <dl class="diger" {@attach sigdir("dt", "dd")}>
         <div>
           <dt>{t("Chinese zodiac")}</dt>
-          <dd>{t("{0} {1}", t(bas(k.cin.sutun.element)), t(bas(k.cin.sutun.hayvan)))}</dd>
+          <dd>{cinYilAdi(k.cin.sutun.element, k.cin.sutun.hayvan)}</dd>
         </div>
         <div>
           <dt>{t("Vedic Moon")}</dt>
@@ -101,7 +101,7 @@
         </div>
         <div>
           <dt>{t("Day Master")}</dt>
-          <dd>{t("{0} {1}", k.bazi.gunUstasi.yang ? t("Yang") : t("Yin"), t(bas(k.bazi.gunUstasi.element)))}</dd>
+          <dd>{kutupluElement(k.bazi.gunUstasi.yang, k.bazi.gunUstasi.element)}</dd>
         </div>
       </dl>
       {#if k.saatBilinmiyor}

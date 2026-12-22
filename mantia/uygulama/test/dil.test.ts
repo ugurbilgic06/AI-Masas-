@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { numaralar } from "../src/cekirdek/yardimci";
+import { duz, numaralar } from "../src/cekirdek/yardimci";
 import { DILLER, dilEslestir, dilKur, t, tb, yerel } from "../src/dil/dil";
 import { DOKUZ_YILDIZ, GUN_USTASI, SAYI_TIPI } from "../src/icerik/sozler";
 import { ALTIGRAM_ADLARI } from "../src/okuma/iching";
+import { BUYUK, kartAdiEn } from "../src/okuma/tarot";
 
 afterEach(() => dilKur("en", {}));
 
@@ -132,7 +133,7 @@ describe("dil", () => {
       const dil = dosya.replace(/^.*\/|\.json$/g, "");
       for (const [k, v] of Object.entries(sozluk)) {
         for (const x of typeof v === "string" ? [v] : Object.values(v as Record<string, string>)) {
-          if (BIRAKILAN[dil]?.test(x)) bozuk.push(`${dil}: ${k} → ${x}`);
+          if (BIRAKILAN[dil]?.test(duz(x))) bozuk.push(`${dil}: ${k} → ${x}`);
         }
       }
     }
@@ -225,7 +226,7 @@ describe("dil", () => {
       for (const [k, v] of Object.entries(s)) {
         if (!/\bcharts?\b/i.test(k)) continue;
         bakilan++;
-        if (!HARITA[dil]?.test(v)) bozuk.push(`${dil}: ${k} → ${v}`);
+        if (!HARITA[dil]?.test(duz(v))) bozuk.push(`${dil}: ${k} → ${v}`);
       }
     }
     expect(bakilan).toBeGreaterThan(1500);
@@ -287,6 +288,32 @@ describe("dil", () => {
     cumleler.push(["en", "", cumleler[0]?.[1] ?? ""]);
     const ekranda = Object.fromEntries(cumleler.map(([dil, , cumle]) => [dil, numaralar(cumle).flatMap(([, n]) => n ?? []).join(" ")]));
     expect(ekranda).toEqual(HATLAR);
+  });
+
+  it("büyük arkana adları bir dilde ya hep çevrilir ya hiç", () => {
+    // Taylandlı, Endonezyalı ve Filipinli okurlar kartları İngilizce adıyla anıyor; "The Fool"un yanında "ความตาย" durmasın.
+    const adlar = BUYUK.map(kartAdiEn);
+    expect(adlar.length).toBe(22);
+    const sozlukler = import.meta.glob<Record<string, string>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const ingilizce = Object.entries(sozlukler).flatMap(([dosya, s]) => {
+      const n = adlar.filter((ad) => s[ad] === ad).length;
+      return n ? [`${dosya.replace(/^.*\/|\.json$/g, "")} ${n}`] : [];
+    });
+    expect(ingilizce).toEqual(["fil 22", "id 22", "th 22"]);
+  });
+
+  it("Taycada satır sözcüğün ortasından bölünmez", () => {
+    // Tarayıcının sözlüğü "ดูดวง" (fal) sözcüğünü tanımıyor, "ดูด|วง" diye bölüyor; araya görünmez sözcük bağı (U+2060) konur.
+    const sozlukler = import.meta.glob<Record<string, unknown>>(["../src/diller/*.json", "!../src/diller/kaynak.json"], { eager: true, import: "default" });
+    const bozuk: string[] = [];
+    for (const [dosya, s] of Object.entries(sozlukler)) {
+      const th = dosya.endsWith("/th.json");
+      for (const [k, v] of Object.entries(s)) {
+        const m = JSON.stringify(v);
+        if (th ? /ดูดวง|"\u2060|\u2060"|\u2060\u2060|\u2060\p{M}/u.test(m) : m.includes("\u2060")) bozuk.push(`${dosya}: ${k}`);
+      }
+    }
+    expect(bozuk).toEqual([]);
   });
 
   it("her sözlüğün dil listesinde yeri var (yoksa seçilemez, cihaz dili de eşleşmez)", () => {

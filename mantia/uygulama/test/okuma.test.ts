@@ -4,7 +4,8 @@ import { bolumEtiketleri } from "../src/icerik/dayanaklar";
 import type { YorumBolumu } from "../src/okuma/dayanak";
 import { altigram, altigramNo, altigramOzeti, altigramSimgesi, donusenCizgiler, paraAt } from "../src/okuma/iching";
 import { kartNo, kartResmi } from "../src/okuma/deste";
-import { DESTE, kartAdi, kartAdiDuz, kartAdiEn, kartCek } from "../src/okuma/tarot";
+import { duz } from "../src/cekirdek/yardimci";
+import { DESTE, kartAdi, kartAdiEn, kartCek } from "../src/okuma/tarot";
 
 describe("I Ching", () => {
   it("bilinen altıgramlar", () => {
@@ -59,7 +60,7 @@ describe("tarot", () => {
   it("uzun adın bölünme yeri ekranda kalır, paylaşılan metne geçmez", () => {
     dilKur("de", { "The High Priestess": "Die Hohe\u00adpriesterin" });
     expect(kartAdi("high-priestess")).toBe("Die Hohe\u00adpriesterin");
-    expect(kartAdiDuz("high-priestess")).toBe("Die Hohepriesterin");
+    expect(duz(kartAdi("high-priestess"))).toBe("Die Hohepriesterin");
   });
 
   it("kartın üstündeki sayı", () => {
