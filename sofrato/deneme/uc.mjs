@@ -442,6 +442,8 @@ if (calis("arama")) {
     // Kapanış haberi sunucudan yanıtla gelir, birkaç yüz milisaniye sürebilir.
     const kapandi = await page.waitForFunction((n) => window.__kapanan > n, kapanan, { timeout: 5000 }).then(() => true, () => false);
     not("arama: ses 20 saniye dönmezse şef bekliyor, bağlantı kapanıyor", mola === "ses" && kapandi && sn >= 19, `${sn} sn, mola ${mola}, bağlantı ${kapandi ? "kapandı" : "açık"}`);
+    const yazi = (await page.locator(".mola").innerText()).replace(/\s+/g, " ");
+    not("arama: bekleme yazısı kullanıcıya sessizdin demiyor", yazi.includes("seni bekliyor") && !yazi.includes("sessizdin"), yazi);
     await ekran(page, "10-ses-kesildi");
     await page.evaluate(() => (window.__gorusme = false));
     await page.waitForFunction(() => window.__ses.state === "running", null, { timeout: 30000 });

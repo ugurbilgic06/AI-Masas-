@@ -60,6 +60,8 @@ function kontrol(ad, kosul, ayrinti = "") {
   console.log(kosul ? "  ✓" : "  ✗", ad, kosul ? "" : ayrinti);
 }
 const yazi = (sec) => page.locator(sec).first().innerText().catch(() => "");
+/** Ana sayfadaki "Tariflerim" bölümünde duran tarif sayısı. */
+const tariflerim = () => page.locator('section[aria-labelledby="raf-tariflerim"] button').count();
 /** Ana sayfaya dön: yeniden yükle, gerekirse alt menüden Mutfak. */
 async function anaSayfa() {
   await page.goto(ADRES);
@@ -114,6 +116,7 @@ kontrol("Rıza kaydedildi", !!kayitli.gor_onay);
 
 // 3) Yemek fotoğrafı: tahmin notu
 await anaSayfa();
+kontrol("Okunan tarif ana sayfada Tariflerim'de", (await tariflerim()) === 1, String(await tariflerim()));
 await page.locator(".gor-kart").click();
 await page.waitForSelector(".desen .kipler");
 await page.locator(".kipler button", { hasText: "Yemek" }).click();
@@ -133,6 +136,7 @@ await cek("yemek-sonuc");
 
 // 4) Tarif olmayan yazı: anlaşılır yanıt
 await anaSayfa();
+kontrol("İkinci okunan tarif de Tariflerim'de", (await tariflerim()) === 2, String(await tariflerim()));
 await page.locator(".gor-kart").click();
 await page.waitForSelector(".desen .kipler");
 await page.locator(".ekle-yazi").click();
