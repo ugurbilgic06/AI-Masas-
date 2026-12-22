@@ -345,12 +345,16 @@ const KANCA = `(() => {
 })()`;
 
 try {
-  const s = await baglan();
-  await s.gonder("Runtime.enable");
-  await s.gonder("Page.enable");
-  await s.gonder("Network.enable");
-  await s.gonder("Network.setBlockedURLs", { urls: ["*/api/acilis*"] }).catch(() => s.gonder("Network.setBlockedURLs", { urlPatterns: [{ urlPattern: "*://*:*/api/acilis*", block: true }] }));
-  await s.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
+  let s;
+  const denetimeBagla = async () => {
+    s = await baglan();
+    await s.gonder("Runtime.enable");
+    await s.gonder("Page.enable");
+    await s.gonder("Network.enable");
+    await s.gonder("Network.setBlockedURLs", { urls: ["*/api/acilis*"] }).catch(() => s.gonder("Network.setBlockedURLs", { urlPatterns: [{ urlPattern: "*://*:*/api/acilis*", block: true }] }));
+    await s.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
+  };
+  await denetimeBagla();
   ucak(false);
   let sunucu = null;
   for (let i = 0; i < 40 && !sunucu; i++) {
@@ -612,17 +616,38 @@ try {
   await s.deger(`(() => { window.__video = document.querySelector(".canli video")?.srcObject; })()`);
   anaEkran();
   await uyu(1500);
-  // Android 14 ve sonrasında arka plandaki uygulama birkaç saniyede uyutulur; öykünücüde kesinleşsin diye elle de uyutulur.
-  if (API >= 34) not(`uyutma: ${dene(() => kabuk("am", "freeze", "--sticky", PAKET).trim(), "komut yok") || "tamam"}`);
+  // Android 14 ve sonrası arka plandaki uygulamayı uyutur; uyurken kamera çağrıları birikirse kapatır da. İkisi de denensin
+  // diye Android 16'da uygulama elle uyutulur, öbürlerinde sistem kendi hâline bırakılır.
+  const uyuyan = surec();
+  if (API === 36) not(`uyutma: ${dene(() => kabuk("am", "freeze", "--sticky", PAKET).trim(), "komut yok") || "tamam"}`);
   await uyu(52000);
-  if (API >= 34) dene(() => kabuk("am", "unfreeze", "--sticky", PAKET));
+  if (API === 36) dene(() => kabuk("am", "unfreeze", "--sticky", PAKET));
   simge();
-  const duraklatildi = await bekle(`/Cooking paused/.test(document.body.innerText) && !document.querySelector(".canli") ? 1 : 0`, 12);
-  await uyu(3000);
-  sonuc("B: 55 saniye çıkıp dönünce pişirme duraklatılmış, şef kendiliğinden bağlanmadı", !!duraklatildi && (await hazirlar()) === onceki, await s.deger(`document.body.innerText.replace(/\\s+/g, " ").slice(0, 160)`));
-  sonuc("B: duraklatılınca kamera ve mikrofon kapandı", (await s.deger(`(window.__video?.getTracks() ?? [{ readyState: "live" }]).filter((k) => k.readyState === "live").length`)) === 0);
-  kare("uzun-cikis-donus");
-  await basYazi("/^Resume where you left off$/", "Resume where you left off");
+  await uyu(1500);
+  if (surec() === uyuyan) {
+    const duraklatildi = await bekle(`/Cooking paused/.test(document.body.innerText) && !document.querySelector(".canli") ? 1 : 0`, 12);
+    await uyu(3000);
+    sonuc("B: 55 saniye çıkıp dönünce pişirme duraklatılmış, şef kendiliğinden bağlanmadı", !!duraklatildi && (await hazirlar()) === onceki, await s.deger(`document.body.innerText.replace(/\\s+/g, " ").slice(0, 160)`));
+    sonuc("B: duraklatılınca kamera ve mikrofon kapandı", (await s.deger(`(window.__video?.getTracks() ?? [{ readyState: "live" }]).filter((k) => k.readyState === "live").length`)) === 0);
+    kare("uzun-cikis-donus");
+    await basYazi("/^Resume where you left off$/", "Resume where you left off");
+  } else {
+    const neden = dene(() => kabuk("dumpsys", "activity", "exit-info", PAKET)).match(/ApplicationExitInfo #0:[\s\S]*?reason=([^\n]*?) status=[\s\S]*?description=([^\n]*?) (?:state|trace)=/);
+    not(`uyuyan uygulamayı sistem kapattı: ${neden ? neden.slice(1).join(", ") : "neden okunamadı"}`);
+    await denetimeBagla();
+    // Baştan açılan uygulama ana ekranda durur, kamera kapalıdır; yarım kalan pişirme karttan sürer.
+    const kart = await bekle(`${DUGME("/^Continue cooking$/")} && !document.querySelector(".canli, video") ? document.querySelector(".mutfak").innerText.replace(/\\s+/g, " ").slice(0, 160) : 0`, 20);
+    sonuc("B: sistem uygulamayı kapatınca pişirme ana ekrandan sürdürülebiliyor, kamera kendiliğinden açılmadı", !!kart, String(kart || (await s.deger("document.body.innerText.slice(0, 160)"))));
+    kare("uzun-cikis-donus");
+    await s.gonder("Page.reload"); // bağlantı sayacı sayfa yüklenmeden kurulur
+    await uyu(2500);
+    onceki = 0;
+    await basYazi("/^Continue cooking$/", "Continue cooking");
+    await bekle(`document.querySelector(".canli .ana-dugme:not([disabled])") ? 1 : 0`);
+    await uyu(1000);
+    kare("uzun-cikis-hazirlik");
+    await basYazi("/^Resume where you left off$/", "Resume where you left off");
+  }
   sonuc("B: tek dokunuşla şef kaldığı yerden sürdü", !!(await bekle(`${hazirSayisi} > ${onceki} ? 1 : 0`, 25)) && !!(await bekle(`${canliKanal} >= 2 ? 1 : 0`, 5)));
   await uyu(4000);
   kare("uzun-cikis-devam");
