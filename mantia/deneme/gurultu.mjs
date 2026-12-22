@@ -9,11 +9,14 @@ const SUNUCU = process.env.SUNUCU || "wss://mantia.vardan.systems";
 const HZ = 16000, PARCA = 1600; // 100 ms
 
 /** Senaryolar. oda: düz uğultunun düzeyi (rms, 0-1). tv: hiç susmayan konuşmanın düzeyi. soru: kişinin sorusu (saniye);
- *  hoparlörde o andan sonra rehberin üç saniye sustuğu ilk aralıkta sorulur, kulaklıkta tam o anda (araya girer).
+ *  hoparlörde o andan sonra rehber bir soru sorup susunca 0,6 sn sonra (hemen yanıt veren kişi) ya da üç saniye sustuğu ilk
+ *  aralıkta sorulur, kulaklıkta tam o anda (araya girer).
  *  kulaklik: rehber konuşurken de mikrofon gider (uygulamanın kulaklık ayarı); değilse telefon hoparlöründeki gibi susar. */
 export const SENARYO = {
   sessiz: { oda: 0.002, soru: [25], sure: 90 },
   ugultu3: { oda: 0.03, soru: [25], sure: 90 },
+  tv05: { oda: 0.002, tv: 0.005, soru: [25], sure: 90 },
+  tv1: { oda: 0.002, tv: 0.01, soru: [25], sure: 90 },
   tv2: { oda: 0.002, tv: 0.02, soru: [25], sure: 90 },
   tv5: { oda: 0.002, tv: 0.05, soru: [25], sure: 90 },
   tv2b: { oda: 0.002, tv: 0.02, soru: [45], sure: 90, kulaklik: true },
@@ -74,7 +77,7 @@ export function okuma(ad, s) {
     if (s.tv) for (let i = 0; i < ses.length; i++) ses[i] += TV[i % TV.length] * s.tv;
     const sorulacak = [...s.soru];
     let soru = -1, yanitBekle = 0; // süren sorunun yeri; son sorunun bittiği an
-    let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", ilkSes = true, durdu = null, sesli = 0, bitti = false;
+    let t0 = 0, z = 0, n = 0, calmaBitis = 0, altyazi = "", sonSoz = "", ilkSes = true, durdu = null, sesli = 0, bitti = false;
     const bolum = []; // ekrana gelen bölümler: sesli söylendi mi
     const an = (t = Date.now()) => ((t - t0) / 1000).toFixed(1);
     const yaz = (x) => cizelge.push(`${an()} ${x}`);
@@ -100,7 +103,7 @@ export function okuma(ad, s) {
               return bit();
             }
             const p = ses.subarray(n * PARCA, (n + 1) * PARCA);
-            if (soru < 0 && n / 10 >= sorulacak[0] && (s.kulaklik || Date.now() > calmaBitis + 3000)) {
+            if (soru < 0 && n / 10 >= sorulacak[0] && (s.kulaklik || Date.now() > calmaBitis + (/[?？]["”»'’\s]*$/.test(sonSoz) ? 600 : 3000))) {
               sorulacak.shift();
               soru = 0;
               yaz("SORU");
@@ -138,6 +141,7 @@ export function okuma(ad, s) {
         yaz(`yorum ${x.an}${x.tip ? " " + x.tip : ""}${x.baslik ? ` "${x.baslik}"` : ""}`);
       } else if (x.type === "response.done") {
         if (altyazi) yaz(`"${altyazi.trim()}"`);
+        sonSoz = altyazi || sonSoz;
         altyazi = "";
         yaz(`bitti${x.status && x.status !== "completed" ? " " + x.status : ""} (çalma ${((calmaBitis - Date.now()) / 1000).toFixed(1)})`);
       } else if (x.type === "mantia.arac") yaz(`araç ${x.ad}`);
