@@ -295,8 +295,12 @@ class Denetim {
    *  isteği, denetim kısa süre bırakılınca görülür. Sayfa yeniden yüklenmez, okuma sürer. */
   async ekranTutuluyor() {
     this.ws.close();
-    await uyu(1500);
-    const tutuluyor = ekranTutuluyor();
+    // Yavaş öykünücüde Chromium kendi kilidini birkaç saniye sonra bırakıyor (Android 12): bir kez boş görülmesi yeter.
+    let tutuluyor = true;
+    for (let i = 0; i < 7 && tutuluyor; i++) {
+      await uyu(1000);
+      tutuluyor = ekranTutuluyor();
+    }
     this.dinle((await baglan()).ws);
     await this.hazirla();
     return tutuluyor;
