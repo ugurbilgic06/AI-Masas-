@@ -139,6 +139,10 @@ App Privacy'nin tek kaynağı `app-gizlilik.json`: App Store Connect'teki yanıt
 - Aktarımda şifreleme: evet. Silme: uygulamada Account > Delete my data ve https://sofrato.vardan.systems/support sayfasındaki e-posta yolu.
 - "Saklanmıyor" denmez: Sofrato saklamaz, Google kötüye kullanım denetimi için 55 güne kadar tutabilir.
 
+## Sürüm notu (Play üretim, 1.0.0)
+
+`surum-notu-play.txt`: mağaza sayfasıyla aynı 12 dilde, Play Console'un "Release notes" kutusuna olduğu gibi yapıştırılır. App Store ilk sürümde not istemez.
+
 ## Test notu (TestFlight ve Play dahili test, 1.0.0 (6) ve (7))
 
 Google Play sınırı 500 karakter; ikisi de altında.
