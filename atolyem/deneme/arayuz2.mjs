@@ -49,7 +49,7 @@ async function yeniSayfa(locale) {
 const sekme = (page, i) => page.locator("nav.sekmeler button").nth(i).click();
 const metin = (page) => page.evaluate(() => document.body.innerText);
 
-await ayar({ desen_acik: "1", desen_deneme: "20", desen_cihaz_gunluk: "50", desen_ag_gunluk: "50", atolye_durum: "-", satis_surum: "-" });
+await ayar({ desen_acik: "1", desen_deneme: "20", desen_cihaz_gunluk: "50", desen_ag_gunluk: "1000", atolye_durum: "-", satis_surum: "-" });
 try {
   // ---------- Türkçe ----------
   const { ctx, page, ws } = await yeniSayfa("tr-TR");

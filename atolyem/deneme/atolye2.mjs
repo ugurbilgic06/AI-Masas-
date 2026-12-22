@@ -53,7 +53,7 @@ const BUYUK = "data:image/jpeg;base64," + "A".repeat(40000);
 const KUCUK = "data:image/jpeg;base64,/9j/4AAQ";
 
 try {
-  await ayar({ atolye_durum: "-", atolye_deneme: "-", desen_acik: "1", desen_deneme: "20", desen_cihaz_gunluk: "50", desen_ag_gunluk: "50", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000", satis_surum: "-" });
+  await ayar({ atolye_durum: "-", atolye_deneme: "-", desen_acik: "1", desen_deneme: "20", desen_cihaz_gunluk: "50", desen_ag_gunluk: "1000", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000", satis_surum: "-" });
 
   // 1) Vitrin: dört atölye, açıklama ve fotoğraf düğmesi, ne ve yakında
   let v = (await al("/api/vitrin?atolye=boncuk")).j;
