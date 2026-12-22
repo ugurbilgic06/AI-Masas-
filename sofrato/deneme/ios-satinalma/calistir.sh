@@ -82,7 +82,7 @@ for r in json.load(sys.stdin)["runtimes"]:
   U=$(xcrun simctl create "satinalma-$S" "$T" "$R")
   xcrun simctl boot "$U"; sureli 600 xcrun simctl bootstatus "$U" > /dev/null 2>&1 || true
   SATIRLAR="/tmp/satinalma-$U.txt" # test buraya yazar (SatinAlma.swift, yaz)
-  for SINIF in Alim GeriYukle Pencere; do
+  for SINIF in Isinma Alim GeriYukle Pencere; do
     KAYIT="$D/$S-$SINIF.log"
     rm -f "$SATIRLAR"; touch "$SATIRLAR"
     node "$BURASI/sahte-rc.mjs" "$CIKTI/rc-$S-$SINIF.txt" & RC=$!

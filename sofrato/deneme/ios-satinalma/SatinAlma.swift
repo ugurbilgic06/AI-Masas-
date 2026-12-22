@@ -133,6 +133,19 @@ class SatinAlmaTemel: XCTestCase {
     }
 }
 
+/// Yeni açılmış iOS 27 benzeticisinde sahte mağazaya ilk bağlanan koşu alım yapamıyor ("Sign in to Apple Account"), ikincisi
+/// yapıyor. Bu koşu yalnız ilk bağlantıyı kurar; sonucu sayılmaz, alımı sonraki koşunun başında silinir.
+final class Isinma: SatinAlmaTemel {
+    @MainActor func testIsinma() async throws {
+        let (magaza, _) = try await abonelikEkrani()
+        if let urun = try await Product.products(for: ["sofrato_ek_10"]).first {
+            Task { _ = try? await urun.purchase() }
+        }
+        try await bekle(10)
+        yaz("ısınma: \(islemler(magaza))")
+    }
+}
+
 /// Mağaza penceresi onaylanmış sayılır. Ücretsiz kullanıcı ek dakika alır, sonra abone olur, abone olarak yine ek dakika alır.
 final class Alim: SatinAlmaTemel {
     @MainActor func testAlim() async throws {
