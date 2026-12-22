@@ -109,7 +109,8 @@ P
 }
 python3 "$BURASI/kapi.py" &
 KAPI=$!
-ac satin satin-alma.js 100
+# İlk açılış GitHub'ın yavaş makinesinde 100 saniyeyi geçebiliyor.
+ac satin satin-alma.js 240
 ac okuma okuma.js 1100
 ac kisa okuma.js 420 'window.__kisa = 1;'
 kill "$KAPI"
