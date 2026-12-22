@@ -1,4 +1,4 @@
-// Süre tavanları denemesi (sunucu 0.15.1, yerel düzen): ağ tavanı ve ücretsiz günlük tavan yalnız ücretsiz denemeleri
+// Süre tavanları denemesi (sunucu 0.15.1 ve sonrası, yerel düzen): ağ tavanı ve ücretsiz günlük tavan yalnız ücretsiz denemeleri
 // durdurur; abone ve ek dakikası olan aynı ağda da pişirir, ücretli süre ücretsiz sayaçlara yazılmaz.
 // Önce: sofrato/deneme/baslat.sh. Çalıştırma: node sofrato/deneme/tavan.mjs (yaklaşık 1 dakika sürer)
 // Değiştirdiği ayarları sonda eski hâline döndürür.

@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.15.1";
+const SURUM = "0.16.0";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -19,6 +19,13 @@ const VARSAYILAN = {
   gunluk_tavan_sn: 18000, // bütün ücretsiz denemeler için günlük canlı süre tavanı (300 dk)
   odemeli_tavan_sn: 180000, // abone ve ek dakikası olanlar için güvenlik tavanı: günün toplam canlı süresi (3000 dk)
   ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı; abone ve ek dakikası olan buna takılmaz
+  // Mağaza incelemesi: bu ana kadar (ISO tarih; boş ya da geçmişse kapalı) ücretsiz haklar yükselir ki incelemeci şefi
+  // satın almadan sonuna kadar deneyebilsin; ekip aynı ağdan birkaç cihazla dener. İnceleme notu 60 dakika sözü verir.
+  inceleme_bitis: "",
+  inceleme_sn: 3600, // inceleme sürerken cihaz başına ücretsiz süre
+  inceleme_ip_sn: 14400, // inceleme sürerken aynı ağdan günlük ücretsiz süre (günlük toplam tavan yine geçerli)
+  inceleme_desen: 10, // inceleme sürerken cihazın okutabileceği tarif (toplam)
+  inceleme_desen_ag: 40, // inceleme sürerken aynı ağdan günlük okuma denemesi
   oturum_max_sn: 1800, // tek oturum en çok; uygulama sessizce yeniden bağlanır (model bağlantısını yenile_sn tazeler)
   yenile_sn: 300, // model bağlantısı bu kadar saniyede bir, sessiz bir anda kısa özetle arka planda yenilenir; 0 kapalı.
   // Gemini Live her yanıtta bütün geçmişi yeniden sayıyor; uzun oturumda dakika maliyeti büyüyor (20 Ara ölçümü).
@@ -1140,7 +1147,7 @@ async function durum(req, env, url, ctx) {
   const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
-  const ayar = await merkez(env).ayarlar();
+  const ayar = await merkez(env).hakAyarlari();
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   const sepet = (await merkez(env).instacart().catch(() => null)) ? ["instacart"] : [];
   return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik }, sepet });
@@ -1375,7 +1382,7 @@ async function desenIstek(req, env, ctx, url) {
   if (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000))
     return json({ ok: false, kod: "gorsel", neden: "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?" }, 400);
   const m = merkez(env);
-  const ayar = await m.ayarlar();
+  const ayar = await m.hakAyarlari();
   const d = await m.cihazDurumu(cihaz);
   const hak = await desenHakki(env, ayar, cihaz, d.plan);
   if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
@@ -2209,7 +2216,7 @@ async function gorIstek(req, env, ctx, url) {
     if (ayir.url && (!c || c.hata)) return json({ ok: false, kod: "baglanti", neden: "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?" }, 400);
   }
   const m = merkez(env);
-  const ayar = await m.ayarlar();
+  const ayar = await m.hakAyarlari();
   const d = await m.cihazDurumu(cihaz);
   const hak = await desenHakki(env, ayar, cihaz, d.plan);
   if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
@@ -2567,6 +2574,18 @@ export class Merkez extends DurableObject {
   async ayarlar() {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
   }
+  /** Hak hesabında geçerli ayarlar: mağaza incelemesi sürerken ücretsiz haklar yüksektir. Saklanmaz, düşürmez. */
+  async hakAyarlari() {
+    const a = await this.ayarlar();
+    if (Date.parse(a.inceleme_bitis) > Date.now()) {
+      a.ucretsiz_sn = Math.max(a.ucretsiz_sn, a.inceleme_sn);
+      a.ip_gunluk_sn = Math.max(a.ip_gunluk_sn, a.inceleme_ip_sn);
+      a.desen_deneme = Math.max(a.desen_deneme, a.inceleme_desen);
+      a.desen_cihaz_gunluk = Math.max(a.desen_cihaz_gunluk, a.inceleme_desen * 2);
+      a.desen_ag_gunluk = Math.max(a.desen_ag_gunluk, a.inceleme_desen_ag);
+    }
+    return a;
+  }
   // Satırı olmayan cihaz için RevenueCat sorgusu: dakikada en çok 30 (uydurma kimliklerle RevenueCat'e yük bindirilmesin).
   rcIzin() {
     const dk = Math.floor(Date.now() / 60000);
@@ -2656,7 +2675,7 @@ export class Merkez extends DurableObject {
     return { toplam: t.results?.[0]?.sn || 0, ucretsiz: u.results?.[0]?.sn || 0 };
   }
   async cihazDurumu(cihaz) {
-    const a = await this.ayarlar();
+    const a = await this.hakAyarlari();
     const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
     const simdi = Date.now();
     // Ek dakika paketleri: plan ya da ücretsiz süre bitince harcanır. kalan_sn ikisinin toplamıdır, taban_kalan_sn yalnız plan/ücretsiz süre.
@@ -2721,7 +2740,7 @@ export class Merkez extends DurableObject {
     return dolu ? { servis: false, servis_neden: "yogun" } : { servis: true, servis_neden: null };
   }
   async oturumBasla(cihaz, ip, oturum) {
-    const a = await this.ayarlar();
+    const a = await this.hakAyarlari();
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı şef henüz açılmadı. Biraz sonra tekrar dene." };
     const eski = this.aktif.get(cihaz);
@@ -4371,7 +4390,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn, toplam)")}${alan("ip_gunluk_sn", "Ücretsiz denemeler: ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("gor_model", "Gördüğünü pişir modeli")}${alan("gor_video_model", "YouTube videosu modeli")}${alan("gor_video_max_sn", "En uzun YouTube videosu (sn)")}${alan("gor_video_bilinmeyen", "Süresi okunamayan YouTube videosu modele gitsin (0/1)")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn, toplam)")}${alan("ip_gunluk_sn", "Ücretsiz denemeler: ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("inceleme_desen", "İnceleme sürerken okutulabilecek tarif")}${alan("inceleme_desen_ag", "İnceleme sürerken ağ başına günlük okuma")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("gor_model", "Gördüğünü pişir modeli")}${alan("gor_video_model", "YouTube videosu modeli")}${alan("gor_video_max_sn", "En uzun YouTube videosu (sn)")}${alan("gor_video_bilinmeyen", "Süresi okunamayan YouTube videosu modele gitsin (0/1)")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
