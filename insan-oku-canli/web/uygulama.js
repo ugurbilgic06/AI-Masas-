@@ -1,7 +1,7 @@
 // İnsan Oku canlı beden dili hocası: deneme sayfası.
 // Aynı kod sonra İnsan Oku uygulamasının web katmanına girer (uygulamada sunucu adresi tam yazılır).
 "use strict";
-const SURUM = "0.4.2";
+const SURUM = "0.4.3";
 const SUNUCU = "canli.insanoku.com";
 // İnsan Oku uygulamasında (Capacitor) sayfa uygulamanın yerel kökeninden açılır: sunucu adresi tam yazılır.
 const KABUK = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -944,7 +944,7 @@ class Prova {
         this.deneme = 0;
         this.kareMs = x.kare_ms || 2000;
         this.karePx = x.kare_px || 640;
-        this.durtSn = x.sessiz_durt_sn ?? 30;
+        this.durtSn = x.sessiz_durt_sn == null ? 30 : x.sessiz_durt_sn; // `??` Chrome 80 ister, Android'de eski WebView var
         this.kalanSn = x.kalan_sn;
         this.kalanT = Date.now();
         this.durum("dinliyor");

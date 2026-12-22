@@ -89,13 +89,16 @@ Dakikalar Mirac'ın 20 Ara 2026 16.12 kararıyla: Pro 15 dk/ay, Ultra 40 dk/ay (
     takılı kalıp dakika işleyebiliyordu. Gerçek aramayla denenmedi.
   - Deneme: `kesinti-deneme.cjs` (27 kontrol; `YALNIZ=ekran`, `cikis`, `ses` ya da `internet`, dördü ayrı klasörlerde yan
     yana yaklaşık 1,5 dk).
-- Sayfa 0.4.2 (Android 1.2.1 ve iPhone 1.2.2 için; mağazadaki yapı 24'te yok):
+- Sayfa 0.4.2 (iPhone 1.2.1 yapı 25 ve Android 1.2.1 yapı 26):
   - Ekran kilidi (`navigator.wakeLock`) provayı başlatan dokunuşla birlikte istenir. Eskiden kamera izninden sonra
     isteniyordu; WebKit ilk izni ancak dokunuşun hemen ardından verir. Reddedilirse kamera açılınca bir kez daha denenir,
-    prova bitince bırakılır. WebKit kamera çeken sayfada ekranı zaten açık tutar (245726).
+    prova bitince bırakılır. WebKit'in "kamera çeken sayfa ekranı açık tutar" kuralı (245726) uygulama kabuğunda
+    işlemedi (iOS 27.2 ve 27.3 benzeticisi); iPhone kabuğu yapı 25'ten beri kamera açıkken ekranı kendisi de açık tutar.
   - Dilini değiştiren kullanıcı: "Sıradaki alıştırman" yalnız ekranın dilindeki en yeni karneden gelir. O dilde karne yoksa
     girişte "Karnelerin burada duruyor." yazar, alıştırma kendi kartında kalır.
   - Kamera öğesinde saydam `poster`: Android WebView kamera açılana kadar ortada dev oynat simgesi gösterir.
+- Sayfa 0.4.3 (1.2.1'den sonraki uygulama sürümüne): `??` kalktı, sayfa artık öteki sayfalarla aynı eski WebView'da da
+  (Chrome 66) ayrıştırılır. Davranış 0.4.2 ile aynı.
 - Ayarlar: `uygulama_acik` (0: kodsuz giriş kapalı), `satis_acik` (0: ürünler gösterilmez; Mirac'ın onayıyla
   açılır), `ucretsiz_sn`, `pro_dk`, `ultra_dk`, `ek_urunler` (`com.insanoku.app.canli10=10,...`), `ek_gun`.
 - Yönetim sayfası "Uygulama (son 30 gün)": plan başına kişi, süre, maliyet, kişi başı ve dakika başı maliyet
