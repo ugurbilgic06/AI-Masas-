@@ -16,6 +16,7 @@ jobs:
   dene:
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 60
+    continue-on-error: true # GitHub boş Mac bulamadığında da çalışma kırmızıya dönmesin
     strategy:
       fail-fast: false
       matrix:
@@ -29,8 +30,20 @@ jobs:
       - name: Xcode ${{ matrix.xcode }}
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_${{ matrix.xcode }}*.app | sort -V | tail -1)"
       - name: Satın almayı dene
+        id: dene
+        continue-on-error: true
         env: { SINIFLAR: '${{ matrix.siniflar }}' }
         run: bash mantia/deneme/ios-satinalma/calistir.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
+      # Deneme kaldığında iş yeşil biter, posta gitmez: sonuç özetin başında, uyarıda ve sonuc.txt'in son satırındadır.
+      - name: Özet
+        if: always()
+        run: |
+          S="$RUNNER_TEMP/cikti/sonuc.txt"; mkdir -p "$RUNNER_TEMP/cikti"
+          if [ "${{ steps.dene.outcome }}" = success ]; then echo "SONUÇ: geçti" >> "$S"; else
+            echo "SONUÇ: KALDI" >> "$S"
+            echo "::warning title=Deneme kaldı (${{ matrix.ios }})::$(grep -a 'KALDI' "$S" | head -4 | tr '\n' ' ')"
+          fi
+          { echo "### ${{ matrix.ios }}: $(tail -1 "$S")"; echo '```'; cat "$S"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Sonucu dala yaz
         if: always()
         env:

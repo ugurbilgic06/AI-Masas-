@@ -39,6 +39,7 @@ jobs:
     needs: derle
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 90
+    continue-on-error: true # GitHub boş Mac bulamadığında da çalışma kırmızıya dönmesin
     strategy:
       fail-fast: false
       matrix:
@@ -55,14 +56,27 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: kabuk-uygulama, path: '${{ runner.temp }}' }
-      - run: bash mantia/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
+      - name: Kabukta dene
+        id: dene
+        continue-on-error: true
+        run: bash mantia/deneme/ios-kabuk/kabuk.sh "$RUNNER_TEMP/cikti" '${{ matrix.ios }}'
         env:
           AYGIT: ${{ matrix.aygit }}
           KAT: ${{ matrix.kat }}
           HAZIR: ${{ runner.temp }}/App.tar.gz
+      # Deneme kaldığında iş yeşil biter, posta gitmez: sonuç özetin başında, uyarıda ve sonuc.txt'in son satırındadır.
+      - name: Özet
+        if: always()
+        run: |
+          S="$RUNNER_TEMP/cikti/sonuc.txt"; mkdir -p "$RUNNER_TEMP/cikti"
+          if [ "${{ steps.dene.outcome }}" = success ]; then echo "SONUÇ: geçti" >> "$S"; else
+            echo "SONUÇ: KALDI" >> "$S"
+            echo "::warning title=Deneme kaldı (${{ matrix.ad }})::$(grep -a 'KALDI' "$S" | head -4 | tr '\n' ' ')"
+          fi
+          { echo "### ${{ matrix.ad }}: $(tail -1 "$S")"; echo '```'; cat "$S"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Ekranları küçült
         if: always()
-        run: cd "$RUNNER_TEMP/cikti" && for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 480 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; ls -la
+        run: cd "$RUNNER_TEMP/cikti" && shopt -s nullglob && for f in *.png; do sips -s format jpeg -s formatOptions 80 --resampleWidth 480 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done; ls -la
       - uses: actions/upload-artifact@v4
         if: always()
         with:

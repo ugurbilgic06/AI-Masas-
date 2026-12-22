@@ -38,7 +38,17 @@ jobs:
       - name: Deneme APK'sı ve imzasız yayın paketi
         working-directory: mantia/store-kit/android
         env: { VERSION_CODE: '${{ github.run_number }}' }
-        run: chmod +x gradlew && ./gradlew --no-daemon assembleDebug bundleRelease
+        # Maven Central ortak GitHub makinelerini ara sıra "429 Too Many Requests" ile geri çeviriyor. İnenler makinede kalır,
+        # kalanı için biraz beklenip yeniden denenir; derleme hatasında yeniden denenmez.
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          for i in 1 2 3 4; do
+            ./gradlew --no-daemon assembleDebug bundleRelease 2>&1 | tee "$RUNNER_TEMP/gradle.log" && exit 0
+            grep -q "Too Many Requests\|Could not GET" "$RUNNER_TEMP/gradle.log" || exit 1
+            sleep $((i * 60))
+          done
+          exit 1
       - name: Çıktıları mantia-derleme dalına koy
         run: |
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
