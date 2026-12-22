@@ -20,6 +20,8 @@
   const ENGEL = ["kota", "gunluk_tavan", "ip_tavan", "anahtar_yok", "yas_kucuk", "yas_dogrulama"];
   const engel = ENGEL.includes(s.kod);
   const kota = s.kod === "kota";
+  // Telefonun interneti var ama hoca bağlanamadı (model yoğun ya da kapalı).
+  const hocaYok = s.kod === "yogun" || s.kod === "hoca_yok";
   // Süre bitince ek dakika alınırsa derse dönülebilir.
   let ekAlindi = $state(false);
   const engelVar = $derived(engel && !(kota && ekAlindi));
@@ -36,6 +38,7 @@
     if (kota) return aboneMi() ? t("Bu ayki süren doldu.") : t("Deneme süren bitti.");
     if (s.kod === "izin") return t("Kamera izni gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
+    if (hocaYok) return t("Hocaya ulaşılamadı.");
     if (s.kod === "arka_plan") return t("Ders duraklatıldı.");
     if (s.kod === "yas_kucuk") return t("Canlı ders 18 yaş ve üzeri için.");
     if (s.kod === "yas_dogrulama") return t("Yaş aralığın gerekli.");
@@ -73,7 +76,7 @@
   const paylasilir = !!(p && s.kare && !engel && !s.projeBitti);
 
   // 2.0: hoca hafızası; yarım kalan derse dönüşte hoca kaldığı yerden başlar.
-  const donusYazi = $derived(s.kod === "izin" ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : t("Derse dön"));
+  const donusYazi = $derived(s.kod === "izin" || hocaYok ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : t("Derse dön"));
 
   // Yarım kalan proje: hatırlatma bir kez sorulur (yalnız mağaza uygulamasında, bildirim telefonda kurulur).
   const hatirlatSor = !engel && !s.projeBitti && s.sureDk > 0 && hatirlatmaSor(p);

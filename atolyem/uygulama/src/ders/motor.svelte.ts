@@ -156,7 +156,8 @@ export class Ders {
   private uyariZ = 0;
   private altyaziZ = 0;
   private kuyrukZ = 0;
-  private gizliZ = 0;
+  /** Uygulamadan çıkılan an; dönünce sıfırlanır. */
+  private cikisT = 0;
   private sessizUyarildi = false;
   private devamSes = 0;
   /** Yeniden bağlanınca ilk söz kimin (sunucu 0.13.9; hoca konuşunca "yok" olur): "mola" dokunarak dönüldü, "yarim" hocanın
@@ -164,6 +165,8 @@ export class Ders {
   private donus: "yok" | "mola" | "ses" | "yarim" = "yok";
   private readonly birikim = new SesBirikimi();
   private hazirT = 0;
+  /** Son denemede sunucuya ulaşıldı ama hoca bağlanamadı (model yoğun ya da kapalı): sorun telefonun internetinde değil. */
+  private hocaYok = false;
   /** Sunucu yoklamaya yanıt veriyor mu (0.13.9), son iletisi, yanıt beklenen yoklama, bağlanmanın başı, son saniye(). */
   private nabiz = false;
   private iletiT = 0;
@@ -237,6 +240,7 @@ export class Ders {
       window.setInterval(() => this.saniye(), 1000),
       window.setInterval(() => this.sesBekcisi(), 2000),
     );
+    this.saniyeT = Date.now();
   }
 
   async hocayiCagir() {
@@ -309,7 +313,7 @@ export class Ders {
     ws.onclose = () => {
       if (this.ws !== ws || this.bitirildi) return;
       this.ws = null;
-      this.hazir = false;
+      this.hazir = this.hocaYok = false;
       this.kopukluk();
     };
   }
@@ -325,9 +329,9 @@ export class Ders {
   }
 
   /** Notu telefona yazar (yalnız hoca en az bir kez bağlandıysa). */
-  private hafizaKaydet(kod?: string) {
+  private hafizaKaydet(kod?: string, son = Date.now()) {
     if (!this.basladi || !this.b.hafizaKaydet) return;
-    const h: Hafiza = { t: Date.now(), satirlar: this.satirlar.slice(-SATIR_SAYISI), ders: this.dersNo };
+    const h: Hafiza = { t: son, satirlar: this.satirlar.slice(-SATIR_SAYISI), ders: this.dersNo };
     const not = this.sonNot ?? this.hafizaNot;
     if (not) h.not = not;
     const sira = this.sayac.sira, ilmek = this.sayac.ilmek;
@@ -382,6 +386,7 @@ export class Ders {
         this.hazir = true;
         this.nabiz = !!x.nabiz;
         this.deneme = 0;
+        this.hocaYok = false;
         this.kareMs = x.kare_ms || 2000;
         this.kareEsik = typeof x.kare_esik === "number" && x.kare_esik > 0 ? x.kare_esik : 0;
         this.kareMaxMs = Math.max(this.kareMs, x.kare_max_ms || 6000);
@@ -644,6 +649,7 @@ export class Ders {
   /** Arama, Siri ya da uygulama değişimi sesi durdurabilir: 2 saniyede bir ve ekrana dönünce bakılır. Ses 20 saniyede
    *  açılmadıysa (görüşme sürüyordur) hoca bekler, süre işlemez; ses hattı beklerken de toparlanır. */
   private sesBekcisi() {
+    if (this.uzunCikis()) return;
     void this.ses?.toparla();
     if (!document.hidden && this.hal === "canli" && (this.ses?.bozukMs ?? 0) > SES_BEKLE_MS) this.beklemeyeAl("ses");
   }
@@ -653,7 +659,6 @@ export class Ders {
   private baglantiBak() {
     const simdi = Date.now();
     const uyudu = simdi - this.saniyeT > 3000; // uygulama arka plandaydı: geçen süre bekleme sayılmaz
-    this.saniyeT = simdi;
     if (!this.ws) return;
     let koptu = false;
     if (!this.hazir) {
@@ -665,13 +670,16 @@ export class Ders {
     } else koptu = !!this.pingT && simdi - this.pingT > PONG_BEKLE_MS;
     if (koptu) {
       this.kapatKanal(false);
+      this.hocaYok = false;
       this.kopukluk();
     }
   }
 
   private saniye() {
+    if (this.uzunCikis()) return;
     if (!document.hidden) void this.kamera.denetle();
     this.baglantiBak();
+    this.saniyeT = Date.now();
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
@@ -714,6 +722,7 @@ export class Ders {
     }
     if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum") {
       this.ws = null;
+      this.hocaYok = true;
       this.kopukluk();
       return;
     }
@@ -727,7 +736,8 @@ export class Ders {
     clearTimeout(this.kareZ);
     if (!this.deneme) this.kopukT = Date.now();
     if (this.hocaKonustu ? Date.now() - this.kopukT > TEKRAR_MS : this.deneme >= 3) {
-      this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
+      if (this.hocaYok) this.bitir(t("Hoca şu an bağlanamıyor. Biraz sonra tekrar dene."), "hoca_yok");
+      else this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
       return;
     }
     this.deneme++;
@@ -749,36 +759,46 @@ export class Ders {
 
   /** Uygulama arka plana geçti / öne geldi. */
   gorunurluk(gizli: boolean) {
-    clearTimeout(this.gizliZ);
-    if (this.bitirildi) return;
-    if (gizli) this.gizliZ = window.setTimeout(() => this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Hoca kaldığın yeri hatırlıyor, hazır olunca devam et."), "arka_plan"), ARKA_PLAN_MS);
-    else void this.uyanik.iste();
+    if (this.bitirildi || this.uzunCikis()) return;
+    this.cikisT = gizli ? this.saniyeT || Date.now() : 0;
+    if (!gizli) void this.uyanik.iste();
     this.sesBekcisi();
   }
 
-  bitir(neden: string | null, kod: string) {
+  /** Uygulamadan 45 saniyeden uzun çıkıldıysa ders duraklar; dönüşte dokununca sürer. Telefon arka plandaki uygulamayı
+   *  uyutur, sayaçlar durur, iOS çıkışı ancak dönüşte haber verebilir: çıkış anı o zaman son işleyen saniyedir ve süreye
+   *  dönüşte de bakılır, yoksa kamera ve hoca kendiliğinden açılıp süre harcanır. */
+  private uzunCikis(): boolean {
+    const cikis = this.cikisT || this.saniyeT;
+    if (!cikis || Date.now() - cikis < ARKA_PLAN_MS) return false;
+    this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Hoca kaldığın yeri hatırlıyor, hazır olunca devam et."), "arka_plan", cikis);
+    return true;
+  }
+
+  /** son: dersin durduğu an (uygulamadan çıkıldıysa çıkış anı); arada geçen süre derse yazılmaz. */
+  bitir(neden: string | null, kod: string, son = Date.now()) {
     if (this.bitirildi) return;
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
-    [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ].forEach(clearTimeout);
+    [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ].forEach(clearTimeout);
     this.kapatKanal(true);
     this.ses?.kapat();
     this.kamera.kapat();
     this.uyanik.birak();
     const il = this.ilerleme;
-    if (this.baslaT) il.son = Date.now();
+    if (this.baslaT) il.son = son;
     this.b.kaydet();
     if (this.baslaT) {
       this.sozEkle();
-      this.hafizaKaydet(kod);
+      this.hafizaKaydet(kod, son);
     }
     const tamam = il.tamam.length;
     this.hal = "bitti";
     this.b.bitti({
       kod,
       neden,
-      sureDk: this.baslaT ? Math.max(1, Math.round((Date.now() - this.baslaT) / 60000)) : 0,
+      sureDk: this.baslaT ? Math.max(1, Math.round((son - this.baslaT) / 60000)) : 0,
       ilerlenen: Math.max(0, tamam - this.baslangicTamam),
       projeBitti: !this.serbest && tamam >= this.proje.adimlar.length,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,

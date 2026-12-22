@@ -1,5 +1,6 @@
 package com.vardan.atolyem;
 
+import android.Manifest;
 import android.content.Context;
 import android.media.AudioDeviceCallback;
 import android.media.AudioDeviceInfo;
@@ -11,6 +12,7 @@ import android.os.Looper;
 import android.os.SystemClock;
 import android.view.WindowManager;
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.PluginHandle;
 
@@ -89,6 +91,18 @@ public class MainActivity extends BridgeActivity {
             ana.removeCallbacks(yokla);
         }
         super.onPause();
+    }
+
+    // Yarıda kalan izin isteğinde (izin penceresi açıkken ana ekrana çıkıp uygulamayı simgesinden yeniden açmak gibi)
+    // Android boş sonuç bildirir. Capacitor boş sonucu "izin verildi" sayıyor; "Fotoğraf çek"te kamera izinsiz açılmaya
+    // kalkınca uygulama çöküyor. Boş sonuç yerine izinlerin gerçek durumu iletilir.
+    @Override
+    public void onRequestPermissionsResult(int istek, @NonNull String[] izinler, @NonNull int[] sonuclar) {
+        if (izinler.length == 0) {
+            izinler = new String[] { Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO };
+            sonuclar = new int[] { checkSelfPermission(izinler[0]), checkSelfPermission(izinler[1]) };
+        }
+        super.onRequestPermissionsResult(istek, izinler, sonuclar);
     }
 
     private void hoparloreYonlendir() {
