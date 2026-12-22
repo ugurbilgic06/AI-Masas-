@@ -70,6 +70,7 @@ export const EN: Record<string, Karsilik> = {
   "Bağlantı koptu, yeniden kuruyorum. Ders kaldığı yerden sürecek.": "The connection dropped. Reconnecting now; your lesson will pick up where it left off.",
   "Kamera değiştirilemedi.": "Couldn't switch the camera.",
   "Uygulamadan çıktığın için dersi duraklattım. Hoca kaldığın yeri hatırlıyor, hazır olunca devam et.": "You left the app, so I paused the lesson. Your teacher remembers where you left off; carry on whenever you're ready.",
+  "Yarım saat bekledim, sonra kamerayı ve mikrofonu kapattım. Hazır olunca kaldığın yerden devam et.": "I waited half an hour, then turned the camera and microphone off. Pick up where you left off whenever you're ready.",
   // ana ekran (Masa)
   "BİTTİ": "DONE",
   "{tamam}/{n} ADIM · YARIM": "{tamam}/{n} STEPS · IN PROGRESS",

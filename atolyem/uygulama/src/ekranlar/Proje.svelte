@@ -1,11 +1,13 @@
 <script lang="ts">
   import { INGILIZCE, seviyeAdi, t, tn } from "../cekirdek/dil";
   // Proje: tarif bir şema gibi okunur. Adım, hedef ilmek sayısı, nerede kaldığın.
+  import { onMount } from "svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import PikselIzgara from "../tasarim/bilesenler/PikselIzgara.svelte";
   import { atolyeAdi, bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, kaydedildiMi, kaydetDegistir, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
+  import { okurkenAcik } from "../cekirdek/platform";
   import { hafizaOku, sozAl } from "../cekirdek/hafiza";
   import { sonDers } from "../cekirdek/yardimci";
   import { hedefSayisi } from "../icerik/sema";
@@ -40,6 +42,8 @@
     const son = hafiza.satirlar.at(-1);
     return { zaman: sonDers(hafiza.t), yer: yer.join(" · "), soz: hafiza.not ?? (son ? sozAl(son) : null) };
   });
+
+  onMount(okurkenAcik);
 
   let acik = $state<number | null>(null);
   let sifirOnay = $state(false);

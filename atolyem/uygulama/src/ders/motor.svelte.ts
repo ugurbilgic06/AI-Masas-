@@ -54,6 +54,9 @@ export type DersBaglami = {
 const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
+/** Masa kontrolü ya da mola bu kadar sürerse ders kapanır: kalkıp gidildiyse ekran, kamera ve mikrofon saatlerce açık
+ *  kalmasın. Elindeki işe sessizce devam edip sesle dönen de olur, onun için uzundur. */
+const MOLA_SON_MS = 30 * 60_000;
 const SES_BEKLE_MS = 20_000;
 const YANIT_BEKLE_MS = 4_000;
 /** Bağlantı yoklaması: sunucu bu kadar susunca sorulur, bu kadar yanıtsız kalırsa kopmuş sayılır. */
@@ -176,6 +179,8 @@ export class Ders {
   private pingT = 0;
   private baglanT = 0;
   private saniyeT = 0;
+  /** Masa kontrolünün ya da molanın başladığı an. */
+  private araT = 0;
   /** Hoca bu dersteki ilk sözünü bitirdi mi; ondan önce kopan bağlantı dersi baştan açar, hoca yine selamlar. */
   private hocaKonustu = false;
   private bitirildi = false;
@@ -243,7 +248,7 @@ export class Ders {
       window.setInterval(() => this.saniye(), 1000),
       window.setInterval(() => this.sesBekcisi(), 2000),
     );
-    this.saniyeT = Date.now();
+    this.saniyeT = this.araT = Date.now();
   }
 
   async hocayiCagir() {
@@ -685,6 +690,9 @@ export class Ders {
     if (!document.hidden) void this.kamera.denetle();
     this.baglantiBak();
     this.saniyeT = Date.now();
+    if ((this.hal === "hazirlik" || this.hal === "bekliyor") && Date.now() - this.araT > MOLA_SON_MS) {
+      return this.bitir(t("Yarım saat bekledim, sonra kamerayı ve mikrofonu kapattım. Hazır olunca kaldığın yerden devam et."), "mola", this.araT);
+    }
     if (this.hal !== "canli") return;
     this.kalan = Math.max(0, this.kalanBaz - (Date.now() - this.kalanT) / 1000);
     const sessiz = Date.now() - this.sonKonusma;
@@ -706,6 +714,7 @@ export class Ders {
   beklemeyeAl(neden: "sessiz" | "ses" = "sessiz") {
     if (this.hal !== "canli") return;
     this.mola = neden;
+    this.araT = Date.now();
     clearTimeout(this.kareZ);
     this.sesiKes();
     this.hazir = false;

@@ -2,7 +2,8 @@
 // sunucuyla kısa bir ders başlar. Ders sürerken sırayla: sistem mikrofonu ve kamerayı bitirir, ses saati askıya alınır,
 // uygulama 8 saniye arka plana gider ("KOPRU arka plan" yazınca kabuk.sh yapar), uzun bir görüşme gibi ses 25 saniye
 // açılmaz. Her birinden sonra hocaya yeniden ses ve kare gitmeli. En sonda 58 saniye çıkılır ("KOPRU uzun çıkış"): ders
-// duraklamalı, dönünce kamera ve hoca kendiliğinden açılmamalı. Benzeticinin web görünümü mikrofon ve kamera yerine
+// duraklamalı, dönünce kamera ve hoca kendiliğinden açılmamalı. Proje adımlarında ve derste ekran açık tutulur, başka
+// sayfada telefonun kendi süresi işler (Ekran eklentisinin yanıtına bakılır). Benzeticinin web görünümü mikrofon ve kamera yerine
 // kendi deneme aygıtlarını verir (sürekli uğultu, renk çubukları); gerçek arama ve hoparlör ancak telefonda denenir.
 // Açılış sayacı kirlenmesin diye /api/durum burada yanıtlanır. Yavaş makinede (window.__kat) bekleme süreleri uzar.
 (function () {
@@ -142,6 +143,18 @@
       return super.send(d);
     }
   };
+  // Uygulamanın Ekran eklentisi: proje adımlarında ve derste iPhone'un otomatik kilidi kapalı, başka sayfada açık olmalı.
+  let ekranAcik = null;
+  const ekraniIzle = () => {
+    const e = window.Capacitor?.Plugins?.Ekran;
+    if (!e) return sonuc("Ekran eklentisi yerinde", false);
+    const asilTut = e.acikTut.bind(e);
+    e.acikTut = async (o) => {
+      const y = await asilTut(o);
+      ekranAcik = y?.acik;
+      return y;
+    };
+  };
   const say = (ad) => iletiler.filter((x) => x === ad).length;
   const acikIzler = () => medya.filter((t) => t.readyState === "live").map((t) => t.kind + (t.muted ? " (susmuş)" : "")).sort().join();
   const hal = () => (ses ? `ses ${ses.state}, ${ses.sampleRate} Hz` : "ses hattı yok") + `, açık: ${acikIzler() || "yok"}`;
@@ -167,6 +180,7 @@
   addEventListener("load", async () => {
     try {
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, getUserMedia ${!!md?.getUserMedia}`);
+      ekraniIzle();
       sonuc("Keşfet açıldı", await bekle(() => bul(".ekran.kesfet .kart"), 40));
       yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
       // iPadOS 27 (penceresinin üst payı 32 pt) sağ alta iki yuvarlak düğme çizer, alttan 68 pt'ye kadar çıkarlar.
@@ -183,12 +197,14 @@
       bul(".yaprak header button")?.click();
       await bas(() => dugme(/^Başla$/), "Başla");
       await bekle(() => bul(".ekran.proje"));
+      sonuc("proje adımları okunurken ekran açık tutuluyor", await bekle(() => ekranAcik === true, 5), `eklentinin yanıtı ${ekranAcik}`);
       yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt`);
       kenarlar("proje");
       await kare("proje");
       await bas(() => dugme(/^Derse başla$/), "Derse başla");
       sonuc("masa kontrolü: kamera görüntüsü geldi", await bekle(() => bul(".canli video")?.videoWidth > 0, 25), `${bul(".canli video")?.videoWidth || 0}×${bul(".canli video")?.videoHeight || 0}, ${istekler.join(" | ") || "izin istenmedi"}`);
       sonuc("masa kontrolü: mikrofon duyuyor", await bekle(() => parca > 10 && tepe > 0.002, 15), `${parca} parça, tepe ${tepe.toFixed(3)}, ${hal()}`);
+      sonuc("masa kontrolü: ekran açık tutuluyor", await bekle(() => ekranAcik === true, 5), `eklentinin yanıtı ${ekranAcik}`);
       kenarlar("masa kontrolü");
       await kare("masa");
 
@@ -216,7 +232,12 @@
       const [istekOnce, baglamOnce] = [istekler.length, baglam];
       gorunum.length = 0;
       yaz("arka plan");
-      sonuc("uygulama arka plana geçip döndü", await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", 120), gorunum.join(", "));
+      // iPadOS 26'da (üst payı 28 pt) uygulamanın penceresi Ayarlar'ın üstünde açık kalabilir: o zaman ders sürmeli.
+      const pencerede = pay("top") === 28;
+      const gitti = await bekle(() => gorunum.includes("gizli") && gorunum.at(-1) === "görünür", pencerede ? 25 : 120);
+      const kaldi = pencerede && !gorunum.length;
+      if (kaldi) yaz("iPad: pencere Ayarlar'ın üstünde açık kaldı, uygulama arka plana geçmedi");
+      else sonuc("uygulama arka plana geçip döndü", gitti, gorunum.join(", "));
       await akiyor("arka plandan dönünce", 45);
       yaz(`dönüşte: ${say("atolyem.hazir") - hazirOnce} yeniden bağlanma, yenilenen izin ${istekler.slice(istekOnce).join(" | ") || "yok"}, yeni ses hattı ${baglam - baglamOnce}`);
       await kare("donus");
@@ -238,16 +259,20 @@
 
       const hazirSon = say("atolyem.hazir");
       gorunum.length = 0;
-      yaz("uzun çıkış");
-      sonuc("58 saniye çıkınca ders duraklatıldı", await bekle(() => gorunum.at(-1) !== "gizli" && /Ders duraklatıldı/.test(bul(".ekran.son")?.innerText), 150), gorunum.join(", "));
-      await uyu(4000);
-      sonuc("dönünce kamera, mikrofon ve hoca kendiliğinden açılmadı", !acikIzler() && say("atolyem.hazir") === hazirSon, `açık: ${acikIzler() || "yok"}, ${say("atolyem.hazir") - hazirSon} yeni bağlantı`);
-      await kare("duraklatildi");
-      await bas(() => dugme(/^Kaldığın yerden devam et$/), "Kaldığın yerden devam et");
-      sonuc("devam edince masa kontrolüne dönüldü", await bekle(() => bul(".canli video")?.videoWidth > 0, 25));
+      if (!kaldi) {
+        yaz("uzun çıkış");
+        sonuc("58 saniye çıkınca ders duraklatıldı", await bekle(() => gorunum.at(-1) !== "gizli" && /Ders duraklatıldı/.test(bul(".ekran.son")?.innerText), 150), gorunum.join(", "));
+        await uyu(4000);
+        sonuc("dönünce kamera, mikrofon ve hoca kendiliğinden açılmadı", !acikIzler() && say("atolyem.hazir") === hazirSon, `açık: ${acikIzler() || "yok"}, ${say("atolyem.hazir") - hazirSon} yeni bağlantı`);
+        sonuc("duraklatılan derste otomatik kilit geri geldi", ekranAcik === false, `eklentinin yanıtı ${ekranAcik}`);
+        await kare("duraklatildi");
+        await bas(() => dugme(/^Kaldığın yerden devam et$/), "Kaldığın yerden devam et");
+        sonuc("devam edince masa kontrolüne dönüldü", await bekle(() => bul(".canli video")?.videoWidth > 0, 25));
+      }
 
       await bas(() => dugme(/^Dersi bitir$/), "Dersi bitir");
       sonuc("ders bitince mikrofon ve kamera kapandı", await bekle(() => bul(".ekran.son") && !acikIzler(), 12));
+      sonuc("ders bitince otomatik kilit geri geldi", ekranAcik === false, `eklentinin yanıtı ${ekranAcik}`);
       kenarlar("ders sonu");
       await kare("ders-sonu");
       yaz(`giden: ${JSON.stringify(giden)}`);

@@ -1,8 +1,9 @@
 // Derse dönüş denemesi (sunucu 0.13.9, uygulama 2.0.3; yerel düzen).
 // Sunucu: telefonun ağı değişip eski bağlantı sunucuda açık kalınca yeni bağlantı dersi devralır; aradan ya da yarıda kesilen
 // sözden sonra ilk sözü hoca söyler. Uygulama 2.0.3 dönüşün türünü kendisi bildirir (donus), eskilerde önceki oturumdan anlaşılır.
-// Uygulama: sesle dönünce söylediği hocaya gider; ağ değişince, söz yarıda kesilince ve ilk söz gelmeden kopunca ders sürer.
-// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/donus.mjs (yaklaşık 75 saniye)
+// Uygulama: sesle dönünce söylediği hocaya gider; ağ değişince, söz yarıda kesilince ve ilk söz gelmeden kopunca ders sürer;
+// unutulan mola ve açık bırakılan masa kontrolü yarım saatte kapanır.
+// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/donus.mjs (yaklaşık 2 dakika)
 // Denemede ağın ve günün süre tavanları yükseltilir, susan telefon sınırı 15 saniyeye iner; sonda varsayılana dönerler.
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
@@ -156,14 +157,18 @@ await ctx.addInitScript(() => {
   window.setInterval = (f, ms, ...a) => aralik(f, ms === 1000 ? 200 : ms, ...a);
   const md = navigator.mediaDevices;
   const al = md.getUserMedia.bind(md);
+  window.__izler = [];
   md.getUserMedia = async (k) => {
     const a = await al(k);
+    window.__izler.push(...a.getTracks());
     if (!k.audio) return a;
     const c = new AudioContext(), o = c.createOscillator(), g = c.createGain(), h = c.createMediaStreamDestination();
     g.gain.value = 0;
     o.connect(g).connect(h);
     o.start();
     window.__konus = (ms) => { g.gain.value = 0.4; setTimeout(() => (g.gain.value = 0), ms); };
+    a.getAudioTracks().forEach((i) => i.stop());
+    window.__izler.push(...h.stream.getTracks());
     return new MediaStream([...a.getVideoTracks(), ...h.stream.getAudioTracks()]);
   };
 });
@@ -294,6 +299,33 @@ try {
   await yeniKanal(n);
   not("hocanın sözü yarıda kopunca hoca yeniden söylüyor", (await olana(() => istendi(g, YARIM), 5)) && son().q.get("donus") === "yarim", `donus=${son().q.get("donus")}`);
   await ekran("3-yarim");
+
+  // Unutulan mola ve açık bırakılan masa kontrolü yarım saatte kapanır: kamera ve mikrofon saatlerce açık kalmasın.
+  const kapandiMi = () => page.getByText("Ders duraklatıldı.").isVisible();
+  const acikIz = () => page.evaluate(() => window.__izler.filter((i) => i.readyState === "live").length);
+  /** Saati adım adım ilerletir, ders kapanınca durur; geçen dakikayı döndürür. */
+  const otur = async (dk) => {
+    let gecen = 0;
+    for (; gecen < dk && !(await kapandiMi()); gecen += 0.6) {
+      await page.evaluate(() => window.__ileri(36_000));
+      await bekle(300);
+    }
+    return Math.round(gecen);
+  };
+  await beklemeyeAl();
+  n = kanallar.length;
+  let dk = await otur(27);
+  not("yarım saatten kısa molada ders açık", !(await kapandiMi()) && (await acikIz()) >= 2, `${dk} dk, ${await acikIz()} iz açık`);
+  dk += await otur(6);
+  not("yarım saatlik molada ders duraklatılıyor, kamera ve mikrofon kapanıyor", (await kapandiMi()) && !(await acikIz()) && kanallar.length === n, `${dk} dk, ${await acikIz()} iz açık`);
+  const yazi = (await page.locator(".ekran.son").innerText()).replace(/\s+/g, " ");
+  not("mola derse yazılmıyor, nedeni söyleniyor", /Yarım saat bekledim/.test(yazi) && +(yazi.match(/(\d+) DK/)?.[1] ?? 99) < 30, yazi.slice(0, 160));
+  await ekran("4-uzun-mola");
+  await page.getByRole("button", { name: "Kaldığın yerden devam et" }).first().click();
+  await page.getByRole("button", { name: /Hocayı çağır|Derse devam/ }).first().waitFor({ timeout: 8000 });
+  await bekle(1200);
+  dk = await otur(33);
+  not("açık bırakılan masa kontrolü de kapanıyor", (await kapandiMi()) && !(await acikIz()) && kanallar.length === n && dk >= 28, `${dk} dk, ${await acikIz()} iz açık`);
 } catch (e) {
   not("uygulama denemesinde beklenmeyen hata", false, String((e && e.stack) || e));
   await ekran("hata");
