@@ -1,7 +1,16 @@
 // Yerel deneme: RevenueCat GET /v1/subscribers/{id} taklidi. Yanıtlar rc-durum.json'dan, her istekte yeniden okunur.
+// Google Play sayfası taklidi de burada: /play?id=<paket>, /play-yayin?id=<paket> çağrılana kadar 404 (kimliksiz çağrı yayından kaldırır).
 import http from "node:http";
 import fs from "node:fs";
+let playde = "";
 http.createServer((req, res) => {
+  const u = new URL(req.url, "http://yerel");
+  if (u.pathname === "/play-yayin") { playde = u.searchParams.get("id") || ""; return res.end("tamam"); }
+  if (u.pathname === "/play") {
+    const id = u.searchParams.get("id") || "";
+    res.writeHead(id && id === playde ? 200 : 404, { "content-type": "text/html" });
+    return res.end(id === playde ? `<title>Deneme</title><a href="/store/apps/details?id=${id}">${id}</a>` : "Not Found");
+  }
   const m = req.url.match(/^\/v1\/subscribers\/([^/?]+)/);
   fs.appendFileSync("sahte-rc.log", JSON.stringify({ t: Date.now(), url: req.url, auth: req.headers.authorization || null }) + "\n");
   if (!m) { res.writeHead(404); return res.end("{}"); }

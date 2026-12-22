@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.16.4";
+const SURUM = "0.16.5";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -21,6 +21,7 @@ const VARSAYILAN = {
   ip_gunluk_sn: 2400, // aynı ağdan günlük ücretsiz süre tavanı; abone ve ek dakikası olan buna takılmaz
   // Mağaza incelemesi: bu ana kadar (ISO tarih; boş ya da geçmişse kapalı) ücretsiz haklar yükselir ki incelemeci şefi
   // satın almadan sonuna kadar deneyebilsin; ekip aynı ağdan birkaç cihazla dener. İnceleme notu 60 dakika sözü verir.
+  // Uygulama bir mağazada yayına girince (magaza_ios, magaza_android) oradan gelenler için kendiliğinden biter.
   inceleme_bitis: "",
   inceleme_sn: 3600, // inceleme sürerken cihaz başına ücretsiz süre
   inceleme_ip_sn: 14400, // inceleme sürerken aynı ağdan günlük ücretsiz süre (günlük toplam tavan yine geçerli)
@@ -41,8 +42,8 @@ const VARSAYILAN = {
   urun_plan: "sofrato_sef_aylik=sef,sofrato_bassef_aylik=bassef,sofrato_sef_yillik=sef", // mağaza ürünü = plan (Play'de "abonelik:temel plan" da olur)
   rc_ios: "", // RevenueCat iOS genel SDK anahtarı (appl_...); uygulamaya giden genel anahtar, gizli değil
   rc_android: "", // RevenueCat Android genel SDK anahtarı (goog_...); gizli değil
-  magaza_ios: 0, // 1: tanıtım bağlantısı (/i/kod) iPhone'u App Store'a gönderir (uygulama yayına girince)
-  magaza_android: 0, // 1: tanıtım bağlantısı Android'i Google Play'e gönderir
+  magaza_ios: 0, // 1: App Store'da yayında; tanıtım bağlantısı (/i/kod) iPhone'u oraya gönderir (uygulama yayına girince elle)
+  magaza_android: 0, // 1: Google Play'de yayında; satış açıkken sunucu Play sayfasını izler ve kendisi yazar (playYayini)
   apple_pt: "", // App Store kampanya bağlantısının sağlayıcı kodu (pt); App Analytics > Kampanyalar'da yazar
   davet_sn: 0, // arkadaş daveti: davet edene ve davetliye eklenen süre (sn); 0 kapalı (Mirac'ın onayıyla açılır)
   davet_max: 5, // bir cihazın en çok kaç daveti ödüllenir
@@ -865,6 +866,8 @@ const ana = {
         ])
       );
     }
+    // Google onaylayınca uygulama kendiliğinden yayına girer (playYayini).
+    if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 6) ctx.waitUntil(playYayini(env).catch((e) => console.log("play", String(e))));
     // Şefin kalan bütçesi (butceAz).
     if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 3) ctx.waitUntil(merkez(env).anahtarDurumu().catch(() => {}));
     // Toplu çeviriler: bekleyen bir toplu isteği yoklar, biteni indirip dosyalarını kurar.
@@ -885,6 +888,7 @@ const ana = {
       if (istek.is === "ayar") ctx.waitUntil(merkez(env).ayarKaydet(istek.ayar || {}).then((a) => kaydet(env, "ayar", a)));
       if (istek.is === "anahtar_durumu") ctx.waitUntil(merkez(env).anahtarDurumu().then((a) => kaydet(env, "anahtar_durumu", a)));
       if (istek.is === "rc_test" && cihazMi(istek.cihaz)) ctx.waitUntil(rcTest(env, istek.cihaz).then((s) => kaydet(env, "rc_test", s)));
+      if (istek.is === "play_test" && /^[\w.]{3,80}$/.test(istek.paket || "")) ctx.waitUntil(playSayfasi(istek.paket).catch((e) => ({ hata: String(e).slice(0, 200) })).then((s) => kaydet(env, "play_test", { paket: istek.paket, ...s })));
       if (istek.is === "durum" && cihazMi(istek.cihaz)) ctx.waitUntil(merkez(env).cihazDurumu(istek.cihaz).then((d) => kaydet(env, "durum", { cihaz: istek.cihaz.slice(0, 8), ...d })));
       // Test ve mağaza görselleri için OpenRouter'ın imzalı medya adresinden, yayın için de depodaki belirli bir sürümden dosya alır, D1'e parça parça yazar.
       const izinli = /^https:\/\/openrouter\.ai\/api\/v1\/(images|audio\/speech)\/media\/[\w-]+$/.test(istek.url || "") || /^https:\/\/raw\.githubusercontent\.com\/ugurbilgic06\/AI-Masas-\/[0-9a-f]{40}\/sofrato\/[\w\/.-]+$/.test(istek.url || "");
@@ -912,10 +916,25 @@ async function yolTest(env, ctx, istek) {
 const BOT_UA = /bot|crawl|spider|slurp|facebookexternalhit|meta-externalagent|whatsapp|telegram|twitter|slack|discord|linkedin|pinterest|embedly|preview|headless|lighthouse|curl|wget|python|go-http|okhttp|java\//i;
 const IOS_ID = "6850225734"; // App Store Connect kaydının Apple kimliği
 const PAKET = "com.vardan.sofrato";
+const PLAY = "https://play.google.com/store/apps/details?id=";
 const magazaIos = (ayar, kod) =>
   !+ayar.magaza_ios ? null : ayar.apple_pt ? `https://apps.apple.com/app/apple-store/id${IOS_ID}?pt=${encodeURIComponent(ayar.apple_pt)}&ct=${encodeURIComponent(kod)}&mt=8` : `https://apps.apple.com/app/id${IOS_ID}`;
 const magazaAndroid = (ayar, kod) =>
-  !+ayar.magaza_android ? null : `https://play.google.com/store/apps/details?id=${PAKET}&referrer=${encodeURIComponent(`utm_source=${kod}&utm_medium=baglanti&utm_campaign=${kod}`)}`;
+  !+ayar.magaza_android ? null : `${PLAY}${PAKET}&referrer=${encodeURIComponent(`utm_source=${kod}&utm_medium=baglanti&utm_campaign=${kod}`)}`;
+
+/** Google Play sayfası açık mı: yayındaki uygulamada 200, yayında olmayanda 404 döner. */
+async function playSayfasi(paket) {
+  const r = await fetch(PLAY + encodeURIComponent(paket), { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+  return { durum: r.status, acik: r.status === 200 && (await r.text()).includes(paket) };
+}
+
+/** Satış açıldı ama Play'de henüz yayında görünmüyorsa sayfasına bakar; açıldıysa site Play'e bağlanır, Android'de inceleme düzeni biter (hakAyarlari). */
+async function playYayini(env) {
+  const ayar = await merkez(env).ayarlar();
+  if (!+ayar.satis_acik || +ayar.magaza_android || !(await playSayfasi(PAKET)).acik) return;
+  await merkez(env).ayarKaydet({ magaza_android: 1 });
+  await kaydet(env, "magaza", { android: "yayında" });
+}
 
 async function baglanti(req, env, ctx, ham, say = true) {
   let kod = ham || "";
@@ -1160,16 +1179,20 @@ async function ipKimligi(req, env) {
   return hex16((env.YONETIM_KODU || "sofrato") + "|" + ip + "|" + gun());
 }
 
+/** Uygulamanın hangi mağazadan geldiği, kökeninden (UYGULAMA_KOKEN): "ios", "android" ya da bilinmiyorsa "". */
+const magazaPlatformu = (req) => ({ "capacitor://localhost": "ios", "https://localhost": "android" })[req.headers.get("Origin")] || "";
+
 async function durum(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
   if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   // Satın alma ya da geri yüklemeden hemen sonra uygulama "yokla" ile sorar: plan RevenueCat'ten hemen okunur.
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
-  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz);
+  const platform = magazaPlatformu(req);
+  const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz, platform);
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
-  const ayar = await merkez(env).hakAyarlari();
+  const ayar = await merkez(env).hakAyarlari(platform);
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   const sepet = (await merkez(env).instacart().catch(() => null)) ? ["instacart"] : [];
   return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik }, sepet });
@@ -1396,7 +1419,7 @@ async function desenHakki(env, ayar, cihaz, plan) {
 }
 
 /** Şefin bütçesi azaldıysa ücretsiz kullanıcının modele giden istekleri de durur (Merkez.butceAz); abone ve ek dakikası olan sürer. */
-const butceDurdurur = async (m, d) => d.plan === "ucretsiz" && !(d.paket_sn > 0) && (await m.butceAz());
+const butceDurdurur = async (m, d, platform) => d.plan === "ucretsiz" && !(d.paket_sn > 0) && (await m.butceAz(platform));
 
 async function desenIstek(req, env, ctx, url) {
   if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
@@ -1407,14 +1430,15 @@ async function desenIstek(req, env, ctx, url) {
   if (!gorseller.length || gorseller.length > 3 || gorseller.some((x) => !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(x) || x.length > 2_800_000))
     return json({ ok: false, kod: "gorsel", neden: "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?" }, 400);
   const m = merkez(env);
-  const ayar = await m.hakAyarlari();
-  const d = await m.cihazDurumu(cihaz);
+  const platform = magazaPlatformu(req);
+  const ayar = await m.hakAyarlari(platform);
+  const d = await m.cihazDurumu(cihaz, platform);
   const hak = await desenHakki(env, ayar, cihaz, d.plan);
   if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
   if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
-  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
+  if (await butceDurdurur(m, d, platform)) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
   // Her deneme (başarısız okumalar dahil) modele maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır.
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
@@ -1634,8 +1658,9 @@ async function dolapIstek(req, env, ctx, url, tur) {
   if (!ayar.dolap_acik) return json({ ok: false, kod: "kapali", neden: "Şefin önerileri şu an kapalı. Dolabındakilerle eşleşen tarifler yine aşağıda." }, 403);
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda." }, 503);
-  const d = await m.cihazDurumu(cihaz);
-  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
+  const platform = magazaPlatformu(req);
+  const d = await m.cihazDurumu(cihaz, platform);
+  if (await butceDurdurur(m, d, platform)) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
   const sayaclar = [artir("dolap:toplam"), artir("dolap:c:" + cihaz)];
@@ -2243,14 +2268,15 @@ async function gorIstek(req, env, ctx, url) {
     if (ayir.url && (!c || c.hata)) return json({ ok: false, kod: "baglanti", neden: "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?" }, 400);
   }
   const m = merkez(env);
-  const ayar = await m.hakAyarlari();
-  const d = await m.cihazDurumu(cihaz);
+  const platform = magazaPlatformu(req);
+  const ayar = await m.hakAyarlari(platform);
+  const d = await m.cihazDurumu(cihaz, platform);
   const hak = await desenHakki(env, ayar, cihaz, d.plan);
   if (!hak.acik) return json({ ok: false, kod: "kapali", neden: "Tarif okuma şu an kapalı.", hak }, 403);
   if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
-  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
+  if (await butceDurdurur(m, d, platform)) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
   // Her deneme modele (ya da kaynağa) maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır (tarif okumayla ortak).
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
@@ -2305,8 +2331,9 @@ async function dolapFotoIstek(req, env, ctx, url) {
   if (!ayar.dolap_acik) return json({ ok: false, kod: "kapali", neden: "Dolabı fotoğrafla şu an kapalı. Malzemeleri yazarak ekleyebilirsin." }, 403);
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin." }, 503);
-  const d = await m.cihazDurumu(cihaz);
-  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
+  const platform = magazaPlatformu(req);
+  const d = await m.cihazDurumu(cihaz, platform);
+  if (await butceDurdurur(m, d, platform)) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
   const sayaclar = [artir("dolap:toplam"), artir("dolap:c:" + cihaz)];
@@ -2603,10 +2630,15 @@ export class Merkez extends DurableObject {
   async ayarlar() {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
   }
-  /** Hak hesabında geçerli ayarlar: mağaza incelemesi sürerken ücretsiz haklar yüksektir. Saklanmaz, düşürmez. */
-  async hakAyarlari() {
+  /**
+   * Hak hesabında geçerli ayarlar: mağaza incelemesi sürerken ücretsiz haklar yüksektir. Saklanmaz, düşürmez. Uygulama bir
+   * mağazada yayına girince (magaza_ios, magaza_android) oradan gelenler için inceleme biter, ötekinin incelemecisi hakkını korur;
+   * nereden geldiği bilinmeyen için ilk yayınla biter.
+   */
+  async hakAyarlari(platform = "") {
     const a = await this.ayarlar();
-    if (Date.parse(a.inceleme_bitis) > Date.now()) {
+    const yayinda = platform === "ios" ? +a.magaza_ios : platform === "android" ? +a.magaza_android : +a.magaza_ios || +a.magaza_android;
+    if (!yayinda && Date.parse(a.inceleme_bitis) > Date.now()) {
       a.ucretsiz_sn = Math.max(a.ucretsiz_sn, a.inceleme_sn);
       a.ip_gunluk_sn = Math.max(a.ip_gunluk_sn, a.inceleme_ip_sn);
       a.desen_deneme = Math.max(a.desen_deneme, a.inceleme_desen);
@@ -2706,8 +2738,8 @@ export class Merkez extends DurableObject {
    * Bütçe azaldı mı: ücretsiz kullanım durur ki parasını ödeyen şefsiz kalmasın. Satış kapalıyken pay ayrılmaz (ödeyen yok),
    * mağaza incelemesi sürerken de (incelemeci ücretsiz kullanıcıdır, hakAyarlari). Bir saatten eski ölçüm kimseyi durdurmaz.
    */
-  async butceAz() {
-    const [a, b] = await Promise.all([this.hakAyarlari(), this.butce()]);
+  async butceAz(platform = "") {
+    const [a, b] = await Promise.all([this.hakAyarlari(platform), this.butce()]);
     return !!a.satis_acik && typeof b?.kalan_usd === "number" && Date.now() - b.olcum_ts < 3600e3 && b.kalan_usd < a.butce_pay_usd;
   }
   /** Bugünkü canlı süre (sn): toplam ve yalnız ücretsiz denemeler (ip_gun'daki "*" satırı bütün ağların toplamıdır). */
@@ -2718,8 +2750,8 @@ export class Merkez extends DurableObject {
     ]);
     return { toplam: t.results?.[0]?.sn || 0, ucretsiz: u.results?.[0]?.sn || 0 };
   }
-  async cihazDurumu(cihaz) {
-    const a = await this.hakAyarlari();
+  async cihazDurumu(cihaz, platform = "") {
+    const a = await this.hakAyarlari(platform);
     const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
     const simdi = Date.now();
     // Ek dakika paketleri: plan ya da ücretsiz süre bitince harcanır. kalan_sn ikisinin toplamıdır, taban_kalan_sn yalnız plan/ücretsiz süre.
@@ -2748,7 +2780,7 @@ export class Merkez extends DurableObject {
         plan: c.plan,
         plan_bitis: c.plan_bitis,
         yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1),
-        ...(await this.servisDurumu(a, true)),
+        ...(await this.servisDurumu(a, true, platform)),
         ...ortak,
       };
     }
@@ -2768,7 +2800,7 @@ export class Merkez extends DurableObject {
       hak_sn: hak,
       donem: a.ucretsiz_donem,
       plan: "ucretsiz",
-      ...(await this.servisDurumu(a, pk.sn > 0)),
+      ...(await this.servisDurumu(a, pk.sn > 0, platform)),
       plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3),
       ...ortak,
     };
@@ -2777,14 +2809,14 @@ export class Merkez extends DurableObject {
    * Canlı şef açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük tavan doldu, bütçe azaldı).
    * Parası ödenmiş dakika (abonelik, ek paket) ücretsiz denemelerin günlük süresine ve bütçe payına takılmaz; yalnız güvenlik tavanı vardır.
    */
-  async servisDurumu(a, odemeli) {
+  async servisDurumu(a, odemeli, platform) {
     if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
     const g = await this.gunSuresi();
-    const dolu = odemeli ? g.toplam >= a.odemeli_tavan_sn : g.ucretsiz >= a.gunluk_tavan_sn || (await this.butceAz());
+    const dolu = odemeli ? g.toplam >= a.odemeli_tavan_sn : g.ucretsiz >= a.gunluk_tavan_sn || (await this.butceAz(platform));
     return dolu ? { servis: false, servis_neden: "yogun" } : { servis: true, servis_neden: null };
   }
-  async oturumBasla(cihaz, ip, oturum) {
-    const a = await this.hakAyarlari();
+  async oturumBasla(cihaz, ip, oturum, platform) {
+    const a = await this.hakAyarlari(platform);
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı şef henüz açılmadı. Biraz sonra tekrar dene." };
     // Telefon ağ değiştirince ya da iOS uygulamayı dondurunca eski bağlantının kapandığı haber verilmez: yeni bağlantı
@@ -2794,7 +2826,7 @@ export class Merkez extends DurableObject {
       this.aktif.delete(cihaz);
       await Promise.race([this.env.OTURUM.get(this.env.OTURUM.idFromString(eski)).kapat().catch(() => {}), bekle(3000)]);
     }
-    const d = await this.cihazDurumu(cihaz);
+    const d = await this.cihazDurumu(cihaz, platform);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı şef süren doldu." : "Bu ayki canlı şef süren doldu." };
     if (d.servis_neden === "yogun") return { ok: false, kod: "gunluk_tavan", neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da pişirir.
@@ -2947,7 +2979,7 @@ export class Oturum extends DurableObject {
       }
     };
 
-    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id);
+    const izin = await m.oturumBasla(o.cihaz, o.ip, o.id, o.platform);
     if (!izin.ok) {
       gonder({ type: "sofrato.durdu", kod: izin.kod, neden: izin.neden });
       try { sunucu.close(4001, izin.kod); } catch {}

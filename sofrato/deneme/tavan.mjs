@@ -34,9 +34,9 @@ function sayaclar() {
 }
 
 // Şefle pişirmeye girmeyi dener: "hazir" ya da ret kodu. sureMs verilirse o kadar açık kalır.
-function gir(cihaz, sureMs = 0) {
+function gir(cihaz, sureMs = 0, platform = "deneme") {
   return new Promise((coz) => {
-    const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?cihaz=${cihaz}&tarif=serbest&adim=0&platform=deneme`);
+    const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?cihaz=${cihaz}&tarif=serbest&adim=0&platform=${platform}`);
     let cevap = null;
     const sinir = setTimeout(() => ws.close(), 15_000 + sureMs);
     ws.onmessage = (m) => {
@@ -51,7 +51,7 @@ function gir(cihaz, sureMs = 0) {
 }
 
 const sayfa = await (await fetch(`${S}/yonetim?kod=${KOD}`)).text();
-const once = Object.fromEntries(["satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn", "butce_pay_usd", "inceleme_bitis"]
+const once = Object.fromEntries(["satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn", "butce_pay_usd", "inceleme_bitis", "magaza_ios", "magaza_android"]
   .map((k) => [k, (sayfa.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v !== undefined));
 const eskiRc = JSON.parse(fs.existsSync(RC) ? fs.readFileSync(RC, "utf8") || "{}" : "{}");
 try {
@@ -106,7 +106,7 @@ try {
 
   // 5) Şefin bütçesi azaldı (anahtarda 5 dolardan az kaldı): ücretsiz kullanım durur, parası ödenmiş dakika sürer
   const GECMIS = "2020-01-01T00:00:00Z";
-  await ayar({ ...GENIS, butce_pay_usd: "5", inceleme_bitis: GECMIS });
+  await ayar({ ...GENIS, butce_pay_usd: "5", inceleme_bitis: GECMIS, magaza_ios: "0", magaza_android: "0" });
   const olc = async (kalan) => { // zamanlanmış ölçüm: her onluğun 3. dakikası
     await fetch(`${MODEL}/butce${kalan == null ? "" : `?kalan=${kalan}`}`);
     await fetch(`${S}/cdn-cgi/handler/scheduled?cron=*+*+*+*+*&time=${Math.floor(Date.now() / 600e3) * 600e3 + 180e3}`);
@@ -114,10 +114,10 @@ try {
     return (await (await fetch(`${S}/api/panel-ozet`)).json()).butce;
   };
   const RESIM = "data:image/jpeg;base64,/9j/4AAQ";
-  const istekler = (cihaz) => Promise.all(Object.entries({
+  const istekler = (cihaz, koken) => Promise.all(Object.entries({
     "/api/desen": { gorseller: [RESIM] }, "/api/gor": { tur: "yemek", gorseller: [RESIM] }, "/api/dolap/oneri": { malzemeler: ["yumurta", "domates"] }, "/api/dolap/foto": { gorseller: [RESIM] },
   }).map(async ([yol, govde]) => {
-    const r = await fetch(S + yol, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, dil: "tr", ...govde }) });
+    const r = await fetch(S + yol, { method: "POST", headers: { "Content-Type": "application/json", ...(koken ? { Origin: koken } : {}) }, body: JSON.stringify({ cihaz, dil: "tr", ...govde }) });
     return `${r.status} ${(await r.json()).kod || "ok"}`;
   }));
   const o1 = await olc(3.2);
@@ -133,7 +133,13 @@ try {
   await ayar({ inceleme_bitis: new Date(Date.now() + 3600e3).toISOString() });
   const inceleme = await gir(yeni("yeni"));
   not("bütçe az ama mağaza incelemesi sürüyor: incelemeci girer", inceleme === "hazir", inceleme);
-  await ayar({ inceleme_bitis: GECMIS, satis_acik: "0" });
+  await ayar({ magaza_android: "1" });
+  const b1 = yeni("yeni");
+  const ayri = { android: await gir(b1, 0, "android"), ios: await gir(yeni("yeni"), 0, "ios") };
+  const ayriIstek = await istekler(b1, "https://localhost"), iosIstek = await istekler(yeni("yeni"), "capacitor://localhost");
+  not("bütçe az, Play'de yayında: Android'de ücretsiz durur, iPhone incelemecisi girer",
+    ayri.android === "gunluk_tavan" && ayri.ios === "hazir" && ayriIstek.every((x) => x === "429 yogun") && iosIstek.every((x) => !x.startsWith("429")), JSON.stringify({ ...ayri, ayriIstek, iosIstek }));
+  await ayar({ magaza_android: "0", inceleme_bitis: GECMIS, satis_acik: "0" });
   const satisKapali = await gir(yeni("yeni"));
   not("satış kapalıyken pay ayrılmaz: deneyenler girer", satisKapali === "hazir", satisKapali);
   await ayar({ satis_acik: "1", butce_pay_usd: "0" });
