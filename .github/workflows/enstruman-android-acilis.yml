@@ -116,6 +116,8 @@ jobs:
           WEBVIEW: ${{ matrix.webview && 'webview' || '' }}
           CANLI: ${{ matrix.canli }}
           UYARI: ${{ matrix.uyari }}
+          # Commit iletisinde [kisa] varsa yalnız mağaza paketinin kendisi denenir (canlı ders yok); [tam 34] o satırı bütünüyle koşar.
+          KISA: ${{ contains(github.event.head_commit.message, '[kisa]') && !contains(github.event.head_commit.message, format('[tam {0}{1}]', matrix.api, matrix.ek)) && '1' || '' }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ steps.sec.outputs.platform }}

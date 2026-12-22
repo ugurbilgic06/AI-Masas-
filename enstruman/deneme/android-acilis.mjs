@@ -1,13 +1,13 @@
 // Mağaza paketinin Android'de açılış denemesi (GitHub Actions öykünücüsü: .github/workflows/enstruman-android-acilis.yml).
 // Play'e giden yapı küçültülür (R8); hata ayıklama APK'sı küçültülmediği için yalnız burada denenir. İki aşama:
 //   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, karşılama, ilk ders, ikinci açılış, telefonun
-//      gece modu, durum çubuğundaki saatin okunması, rastgele dokunuşlar.
+//      gece modu, durum çubuğundaki saatin okunması, ekranın yalnız derste açık tutulması, rastgele dokunuşlar.
 //   B) denetim.apk: aynı kod, yalnız WebView denetimi açık. Eklentiler, mikrofon ve kamera izni, örnek çalma, dinleme,
 //      gerçek sunucuyla kısa canlı ders (arada arka plana gidip dönme), geri tuşu, uygulamanın koyu görünümü.
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/sayac engellenir.
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü. WEBVIEW: varsa içindeki güncel WebView kurulur
 // (eski Android görüntüleri; webview-al.sh). UYARI=1: WebView'u hiç güncellenmemiş, uygulamayı açamayan telefon; yalnız
-// ekranda ne yapılacağının yazdığına bakılır.
+// ekranda ne yapılacağının yazdığına bakılır. KISA=1: A'dan sonra biter.
 import { execFileSync, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 
@@ -74,6 +74,14 @@ function agac() {
   return [];
 }
 const gorunen = (d) => d.x2 > d.x1 && d.y2 > d.y1;
+/** Yavaş öykünücüde sistemin ana ekranı takılıp uyarısını uygulamanın üstüne açabiliyor: "Bekle" denir ve yazılır. */
+function uyariKapat(a) {
+  const takilan = a.find((k) => /^(?!Music Teacher|Müzik Hocam).+ isn't responding$/.test(k.yazi));
+  if (!takilan) return;
+  not(`sistem uyarısı kapatıldı: ${takilan.yazi}`);
+  const bekle = a.find((k) => k.yazi === "Wait");
+  if (bekle) dokunDugum(bekle);
+}
 async function agacta(re, sn = 25) {
   const son = Date.now() + sn * 1000;
   let agacSon = [];
@@ -81,13 +89,7 @@ async function agacta(re, sn = 25) {
     agacSon = agac();
     const d = agacSon.find((k) => gorunen(k) && (re.test(k.yazi) || re.test(k.kimlik)));
     if (d) return d;
-    // Yavaş öykünücüde sistemin ana ekranı takılıp uyarısını uygulamanın üstüne açabiliyor: "Bekle" denir ve yazılır.
-    const takilan = agacSon.find((k) => /^(?!Music Teacher|Müzik Hocam).+ isn't responding$/.test(k.yazi));
-    if (takilan) {
-      not(`sistem uyarısı kapatıldı: ${takilan.yazi}`);
-      const bekle = agacSon.find((k) => k.yazi === "Wait");
-      if (bekle) dokunDugum(bekle);
-    }
+    uyariKapat(agacSon);
     await uyu(600);
   } while (Date.now() < son);
   not(`ekranda bulunamadı: ${re}; görünenler: ${agacSon.filter((k) => k.yazi).slice(0, 14).map((k) => k.yazi.slice(0, 40)).join(" | ") || "hiç yazı yok"}`);
@@ -99,6 +101,12 @@ const dokunDugum = (d) => dokun((d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2);
 // ---------- çökme ve küçültme hataları ----------
 /** Günlük ve sonuç dosyaları yazılır, uygulama kaldırılır. */
 function bitir() {
+  // Öykünücüde Android'in kendisi çökerse (system_server) uygulama da kapanır: denetimler uygulamanın kusurunu göstermez.
+  if (SISTEM !== sistemSureci()) {
+    const neden = dene(() => kabuk("dumpsys dropbox --print 2>/dev/null | grep -A40 -m1 -E 'system_server_(crash|watchdog|native_crash)'"));
+    writeFileSync(`${CIKTI}/sistem.txt`, neden);
+    not(`ANDROID DENEME SIRASINDA YENİDEN BAŞLADI: ${neden.split("\n").filter((l) => /Exception|Subject|Error|Watchdog|signal/.test(l)).slice(0, 3).map((l) => l.trim().slice(0, 200)).join(" | ") || "neden yazmıyor"}`);
+  }
   writeFileSync(`${CIKTI}/logcat.txt`, dene(() => adb("logcat", "-d", "-v", "time", "*:W")).split("\n").slice(-900).join("\n"));
   satirlar.push("", kalan ? `${kalan} denetim kaldı` : "bütün denetimler geçti");
   console.log(satirlar.at(-1));
@@ -108,14 +116,15 @@ function bitir() {
 }
 
 const surec = () => dene(() => kabuk("pidof", PAKET).trim().split(/\s+/)[0]);
-/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok 5 saniye beklenir. */
-async function ekranAcik(istenen) {
+/** Öndeki pencere ekranı açık tutuyor mu (WindowManager'ın ekran kilidi)? İstenen durum için en çok 5 saniye beklenir. Yalnız
+ *  mağaza paketinde bakılır: WebView denetimine bağlanılınca Chromium ekranı kendisi açık tutar (RenderFrameDevToolsAgentHost). */
+async function ekranDenetle(ad, istenen) {
   for (let i = 0; i < 10; i++) {
     const g = dene(() => kabuk("dumpsys", "power"));
-    if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return true;
+    if (/Wake Locks/.test(g) && /SCREEN_BRIGHT_WAKE_LOCK\s+'WindowManager/.test(g) === istenen) return sonuc(ad, true);
     await uyu(500);
   }
-  return false;
+  sonuc(ad, false, dene(() => kabuk("dumpsys window | grep -iE 'holdscreen|mCurrentFocus'")).trim().replace(/\s+/g, " ").slice(0, 300));
 }
 function cokmeler() {
   const c = dene(() => adb("logcat", "-d", "-b", "crash"));
@@ -137,6 +146,9 @@ function anrYaz() {
   const yigin = dene(() => kabuk("cat $(ls -t /data/anr/* | head -1)"), "yığın okunamadı");
   writeFileSync(`${CIKTI}/anr.txt`, `${yuk.slice(-60_000)}\n\n==== yığın ====\n${yigin.slice(0, 200_000)}`);
   not(`yük: ${(yuk.match(/Load: [^\n]*/)?.[0] ?? "yazmıyor").trim()}`);
+  not(`neden: ${(yigin.match(/^Subject: [^\n]*/m)?.[0] ?? "yazmıyor").slice(0, 300)}`);
+  const ana = yigin.match(/^"main" [\s\S]*?\n\n/m)?.[0] ?? "";
+  not(`ana iş parçacığı: ${ana.split("\n").filter((l) => /^\s+(at|native:)/.test(l)).slice(0, 14).map((l) => l.trim().slice(0, 110)).join(" < ") || "yok"}`);
 }
 function cokmeDenetle(ad) {
   const c = cokmeler();
@@ -151,6 +163,8 @@ function ucak(acik) {
 const ac = () => dene(() => kabuk("am", "start", "-W", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 
 const API = +kabuk("getprop", "ro.build.version.sdk").trim();
+const sistemSureci = () => dene(() => kabuk("pidof", "system_server").trim());
+const SISTEM = sistemSureci();
 const webview = () => dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0]);
 if (process.env.WEBVIEW) {
   const once = webview();
@@ -198,6 +212,7 @@ const basla = await agacta(/^Start$/, 45);
 sonuc("A: karşılama ekranı çizildi", !!basla);
 kare("magaza-karsilama");
 if (basla) {
+  await ekranDenetle("A: karşılamada ekranın kapanması telefona bırakıldı", false);
   // Android 17'de soğuk açılışın ilk anındaki dokunuş iki denemede de kayboldu; insan gibi 3 saniye sonra dokunulur.
   // Yine kaybolursa ikinci kez dokunulur ve yazılır.
   await uyu(3000);
@@ -220,6 +235,10 @@ if (basla) {
       sonuc("A: ilk ders açıldı", !!(await agacta(/Sitting and holding/)));
       await uyu(800);
       kare("magaza-ders");
+      await ekranDenetle("A: derste ekran açık tutuluyor", true);
+      kabuk("input", "keyevent", "4");
+      sonuc("A: geri tuşu dersten çalışma ekranına döndü", !!(await agacta(/^(Start lesson|Continue)$/)));
+      await ekranDenetle("A: dersten çıkınca ekranın kapanması telefona bırakıldı", false);
     }
     // Soğuk açılışta sayfa açılış ekranından önce hazır olabilir; o ekran kapanırken sistem saatin rengini değiştirir.
     dene(() => kabuk("am", "force-stop", PAKET));
@@ -242,6 +261,7 @@ dene(() => kabuk("monkey", "-p", PAKET, "--pct-syskeys", "0", "--pct-majornav", 
 await uyu(1500);
 cokmeDenetle("A, 450 rastgele dokunuş");
 dene(() => kabuk("am", "force-stop", PAKET));
+if (process.env.KISA === "1") bitir();
 
 // ==================== B) Aynı kod, WebView denetimi açık ====================
 adb("install", "-r", DENETIM);
@@ -346,14 +366,25 @@ try {
     }
     return v;
   };
-  // WebView'in ekrandaki yeri: dokunuşlar gerçek parmak gibi sistemden gider.
+  // WebView'in ekrandaki yeri: dokunuşlar gerçek parmak gibi sistemden gider. Üstünde sistem uyarısı varsa önce o kapatılır.
   let yer = null;
+  const yerBul = async () => {
+    for (let i = 0; i < 6; i++) {
+      const a = agac();
+      const d = a.find((k) => k.sinif === "android.webkit.WebView" && gorunen(k));
+      if (d) return d;
+      uyariKapat(a);
+      await uyu(700);
+    }
+    not("sayfanın ekrandaki yeri bulunamadı");
+    return { x1: 0, y1: 0 };
+  };
   const DUGME = (re) => `[...document.querySelectorAll("button,a,[role=button]")].find((e) => ${re}.test((e.getAttribute("aria-label") || e.innerText).replace(/\\s+/g, " ").trim()) && e.getBoundingClientRect().width)`;
   const bas = async (ifade, ad) => {
     const olc = `(() => { const e = ${ifade}; if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, o: devicePixelRatio }; })()`;
     let k = await bekle(olc, 15);
     if (!k) { sonuc(`B: "${ad}" düğmesi bulundu`, false); return false; }
-    yer ??= agac().find((d) => d.sinif === "android.webkit.WebView" && gorunen(d)) ?? { x1: 0, y1: 0 };
+    yer ??= await yerBul();
     // Ekran geçişi ya da sonradan gelen veri düğmeyi kaydırırken dokunulmasın: yeri iki ölçümde aynı olmalı.
     for (let i = 0; i < 20; i++) {
       await uyu(250);
@@ -386,12 +417,16 @@ try {
 
   // ---------- karşılama, ilk ders, mikrofon ----------
   sonuc("B: karşılama ekranı", !!(await bekle(DUGME("/^Start$/") + " ? 1 : 0")));
-  sonuc("B: karşılamada ekranın kapanması telefona bırakıldı", await ekranAcik(false));
   await bas(DUGME("/^Start$/"), "Start");
+  if (!(await bekle(DUGME("/^Guitar/") + " ? 1 : 0", 10))) {
+    not(`ilk dokunuş işlenmedi (sayfanın yeri ${yer?.x1},${yer?.y1}), ikinci kez dokunuldu`);
+    kare("ilk-dokunus");
+    yer = null;
+    await bas(DUGME("/^Start$/"), "Start");
+  }
   await bas(DUGME("/^Guitar/"), "Guitar");
   await bas(`document.querySelector(".devam-dugme")`, "ilk ders");
   sonuc("B: ders açıldı, oturuş resmi çizildi", !!(await bekle(`document.querySelector("svg.durus")?.getBoundingClientRect().height > 100`)));
-  sonuc("B: derste ekran açık tutuluyor", await ekranAcik(true));
   await bas(`document.querySelectorAll(".adim-nokta")[3]`, "4. alıştırma");
   await bekle(`document.querySelectorAll(".yol-adim").length === 3`);
   await bas(`document.querySelectorAll(".yol-adim")[0]`, "Listen");
@@ -490,7 +525,6 @@ try {
   const pid = surec();
   kabuk("input", "keyevent", "4");
   sonuc("B: geri tuşu dersten çalışma ekranına döndü", !!(await bekle(`document.querySelector(".devam-dugme") ? 1 : 0`, 8)));
-  sonuc("B: dersten çıkınca ekranın kapanması telefona bırakıldı", await ekranAcik(false));
   kare("geri-calis");
   kabuk("input", "keyevent", "4");
   await uyu(1500);
