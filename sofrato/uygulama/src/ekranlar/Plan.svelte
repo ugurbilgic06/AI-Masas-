@@ -312,6 +312,8 @@
 
   .bolumler button {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
     gap: 7px;
   }
 

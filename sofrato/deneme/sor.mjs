@@ -105,7 +105,8 @@ for (const id of ["menemen", "mercimek-corbasi", "sutlac"]) kontrol(`öneri kart
 await cek("sor-oneriler");
 let g = (await yeniGunluk()).join("\n");
 const sorNotu = g.split("\n").find((l) => l.includes("sor-notu")) || "";
-kontrol("şefe katalog gitti (50 tarif)", /katalog=50\b/.test(sorNotu), sorNotu);
+const tarifSayisi = katalog.tarifler.filter((p) => p.id !== "serbest").length;
+kontrol(`şefe katalog gitti (${tarifSayisi} tarif)`, sorNotu.includes(`katalog=${tarifSayisi} `), sorNotu);
 kontrol("şefe dolap gitti", /dolap="yumurta, domates, sivri biber"/.test(sorNotu), sorNotu);
 kontrol("şefe saat ve profil gitti", /saat=\d+/.test(sorNotu) && /profil=true/.test(sorNotu), sorNotu);
 kontrol("Şefe sor araçları", /araclar=tarifleri_goster,tarifi_ac,yeni_tarif,hatirla/.test(g), (g.match(/araclar=[^ ]*/) || [""])[0]);

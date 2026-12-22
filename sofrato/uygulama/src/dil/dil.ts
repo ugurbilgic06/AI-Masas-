@@ -78,6 +78,9 @@ export const sagdanMi = (): boolean => SAGDAN.has(kod);
 /** Türkçe mi (Türkçeye özgü kurallar: Dolap ekleri, ölçüler). */
 export const turkceMi = (): boolean => kod === "tr";
 
+/** "2–4" satır sonunda bölünmez: çizgiden sonra görünmez birleştirici (U+2060) girer. */
+const aralik = (s: string): string => s.replace(/(\d)–(?=\d)/g, "$1–\u2060");
+
 /** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Sayı alan metinlerde ilk argüman sayıdır. */
 export function t(kaynak: string, ...args: (string | number | null | undefined)[]): string {
   const v = sozluk[kaynak];
@@ -85,6 +88,7 @@ export function t(kaynak: string, ...args: (string | number | null | undefined)[
   if (v == null) s = kaynak;
   else if (typeof v === "string") s = v;
   else s = v[cogul.select(Number(args[0]))] ?? v.other ?? kaynak;
+  s = aralik(s);
   return args.length ? s.replace(/\{(\d+)\}/g, (m, i) => (args[+i] != null ? String(args[+i]) : m)) : s;
 }
 

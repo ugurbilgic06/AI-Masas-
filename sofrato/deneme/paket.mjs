@@ -21,7 +21,9 @@ async function ayar(alanlar) {
 }
 const durum = async (cihaz, yokla = false) => (await fetch(`${S}/api/durum?cihaz=${cihaz}${yokla ? "&yokla=1" : ""}`)).json();
 const rcYaz = (veri) => fs.writeFileSync(RC, JSON.stringify(veri));
-const satinAlma = (id, gunOnce = 0) => ({ id, purchase_date: new Date(Date.now() - gunOnce * 86400e3).toISOString(), is_sandbox: true, store: "app_store" });
+// Yerel veritabanı çalıştırmalar arasında kalır: satın alma kimliği her çalıştırmada yeni olmalı, yoksa eski harcama görünür.
+const KOSU = randomBytes(4).toString("hex");
+const satinAlma = (id, gunOnce = 0) => ({ id: `${id}_${KOSU}`, purchase_date: new Date(Date.now() - gunOnce * 86400e3).toISOString(), is_sandbox: true, store: "app_store" });
 
 // Canlı ders: sunucu her 30 sn'de ve sonda kullanımı yazar. Kapanınca kodu döner.
 function ders(cihaz, sureMs) {

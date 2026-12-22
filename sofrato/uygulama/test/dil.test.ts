@@ -32,6 +32,12 @@ describe("dil", () => {
     expect(t("Bilinmeyen")).toBe("Bilinmeyen");
   });
 
+  it("sayı aralığı satır sonunda bölünmez", () => {
+    dilKur("en", { "2-4 yemek seç": "pick 2–4 dishes", "Bu hafta": "Mon – Sun" });
+    expect(t("2-4 yemek seç")).toBe("pick 2–\u20604 dishes");
+    expect(t("Bu hafta")).toBe("Mon – Sun");
+  });
+
   it("saat: Türkçede noktalı, 12 saatlik yerelde başta sıfır yok", () => {
     const d = new Date(2026, 11, 22, 20, 0);
     expect(saatDakika(d)).toBe("20.00");
