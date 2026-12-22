@@ -638,7 +638,7 @@ try {
     not(`uyuyan uygulamayı sistem kapattı: ${neden ? neden.slice(1).join(", ") : "neden okunamadı"}`);
     await denetimeBagla();
     // Baştan açılan uygulama ana ekranda durur, kamera kapalıdır; yarım kalan pişirme karttan sürer.
-    const kart = await bekle(`${DUGME("/^Continue cooking$/")} && !document.querySelector(".canli, video") ? document.querySelector(".mutfak").innerText.replace(/\\s+/g, " ").slice(0, 160) : 0`, 20);
+    const kart = await bekle(`${DUGME("/^Continue cooking$/")} && !document.querySelector(".canli") && ![...document.querySelectorAll("video")].some((v) => v.srcObject) ? document.querySelector(".mutfak").innerText.replace(/\\s+/g, " ").slice(0, 160) : 0`, 20);
     sonuc("B: sistem uygulamayı kapatınca pişirme ana ekrandan sürdürülebiliyor, kamera kendiliğinden açılmadı", !!kart, String(kart || (await s.deger("document.body.innerText.slice(0, 160)"))));
     kare("uzun-cikis-donus");
     await s.gonder("Page.reload"); // bağlantı sayacı sayfa yüklenmeden kurulur

@@ -1,5 +1,5 @@
-// Sofrato uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, telefon görüşmesi.
-// Önce: sofrato/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri,arama]
+// Sofrato uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, telefon görüşmesi, uygulamanın kapatılması.
+// Önce: sofrato/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri,arama,kapatma]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -313,6 +313,57 @@ if (calis("geri")) {
   } catch (e) {
     not("geri tuşu akışı", false, e.message.split("\n")[0]);
     await ekran(page, "9-hata");
+  }
+  await ctx.close();
+}
+
+// 7) Telefon arkadaki uygulamayı haber vermeden kapatırsa: kayıt o ankine göre yeni bir sayfada açılır (uygulamanın baştan
+//    açılması). Pişirme daha ilk adımdayken de ana ekrandaki karttan, zamanlayıcısıyla sürmelidir.
+if (calis("kapatma")) {
+  const { ctx, page } = await sayfa(t, true);
+  const kayit = () => page.evaluate(() => localStorage.getItem("sofrato"));
+  /** Kayıttaki uygulamayı baştan açar, ana ekrandaki karta bakar; surdur: karttan pişirmeye döner. */
+  const bastanAc = async (ad, metin, surdur) => {
+    const y = await sayfa(t, true, `if (!sessionStorage.getItem("k")) { sessionStorage.setItem("k", "1"); localStorage.setItem("sofrato", ${JSON.stringify(metin)}); }`);
+    try {
+      await y.page.goto(ADRES);
+      const kart = y.page.locator("section.devam");
+      await kart.waitFor({ timeout: 15000 });
+      const yazi = (await kart.innerText()).replace(/\s+/g, " ");
+      const kapali = await y.page.evaluate(() => !window.__sofrato.ders.etkin && ![...document.querySelectorAll("video")].some((v) => v.srcObject));
+      not(`kapatma, ${ad}: ana ekranda kaldığı yer kartı var, kamera kapalı`, /Adım 1\//.test(yazi) && kapali, yazi.slice(0, 90));
+      await ekran(y.page, `7-kapatma-${surdur ? "cikinca" : "pisirirken"}`);
+      if (!surdur) return;
+      await y.page.getByRole("button", { name: "Pişirmeye devam et" }).click();
+      await y.page.getByRole("button", { name: "Kaldığın yerden devam et" }).waitFor({ timeout: 15000 });
+      await bekle(1200);
+      const kalan = await y.page.evaluate(() => window.__sofrato.ders.etkin.zamanlayicilar.map((z) => `${z.etiket} ${Math.round((z.bitis - Date.now()) / 1000)}`));
+      not("kapatma: çalışan zamanlayıcı kalan süresiyle geri geldi", kalan.length === 1 && /^Fırın 5[0-9][0-9]$/.test(kalan[0]), kalan.join(", "));
+      await y.page.getByRole("button", { name: "Kaldığın yerden devam et" }).click();
+      await canliBekle(y.page, 15000);
+      not("kapatma: şef kaldığı yerden bağlandı", true);
+    } catch (e) {
+      not(`kapatma, ${ad}`, false, e.message.split("\n")[0]);
+      await ekran(y.page, "7-kapatma-hata");
+    } finally {
+      await y.ctx.close();
+    }
+  };
+  try {
+    await gir(page);
+    await derseGir(page);
+    await sefiCagir(page);
+    await page.waitForFunction(() => Object.values(window.__sofrato.kayit.ilerleme).some((i) => i.iz?.length), null, { timeout: 30000 });
+    await page.evaluate(() => window.__sofrato.ders.etkin.zamanlayiciKur(10, "Fırın", false));
+    // Pişirme sürerken kapanırsa (kayıt en çok 8 sn'de bir yazılır)
+    const yazildi = await page.waitForFunction(() => Object.values(JSON.parse(localStorage.getItem("sofrato")).ilerleme).some((i) => i.son && i.iz?.length), null, { timeout: 30000 }).then(() => true, () => false);
+    not("kapatma: pişirme sürerken kaldığı yer telefona yazılıyor", yazildi);
+    await bastanAc("pişirirken", await kayit(), false);
+    // Uygulamadan çıkınca hemen
+    await gizle(page, true);
+    await bastanAc("çıkınca", await kayit(), true);
+  } catch (e) {
+    not("kapatma: deneme yürüdü", false, e.message.split("\n")[0]);
   }
   await ctx.close();
 }
