@@ -81,6 +81,16 @@ function agac() {
   return [];
 }
 const gorunen = (d) => d.x2 > d.x1 && d.y2 > d.y1;
+/** Yavaş öykünücüde Android'in kendi süreci takılıp "yanıt vermiyor" penceresiyle ekranı örtebiliyor. Bizim uygulama
+ *  değilse "Wait" denir (bizimki takılırsa çökme denetimi yakalar). */
+function sistemiBekle() {
+  const surec = dene(() => kabuk("dumpsys", "window")).match(/mCurrentFocus=[^\n]*Application Not Responding: ([\w.:]+)/)?.[1];
+  if (!surec || surec.startsWith(PAKET)) return;
+  const d = agac().find((k) => k.yazi === "Wait" && gorunen(k));
+  if (!d) return;
+  not(`Android'in kendi süreci takıldı (${surec}), penceresi kapatıldı`);
+  dokunDugum(d);
+}
 async function agacta(uyar, sn = 25) {
   const kosul = typeof uyar === "function" ? uyar : (k) => uyar.test(k.yazi) || uyar.test(k.kimlik);
   const son = Date.now() + sn * 1000;
@@ -89,6 +99,7 @@ async function agacta(uyar, sn = 25) {
     agacSon = agac();
     const d = agacSon.find((k) => gorunen(k) && kosul(k));
     if (d) return d;
+    sistemiBekle();
     await uyu(600);
   } while (Date.now() < son);
   not(`ekranda bulunamadı: ${uyar}; görünenler: ${agacSon.filter((k) => k.yazi).slice(0, 14).map((k) => k.yazi.slice(0, 40)).join(" | ") || "hiç yazı yok"}`);
@@ -386,6 +397,7 @@ try {
     if (!k) { sonuc(`B: "${ad}" düğmesi bulundu`, false); return false; }
     yer ??= agac().find((d) => d.sinif === "android.webkit.WebView" && gorunen(d)) ?? { x1: 0, y1: 0 };
     await uyu(250);
+    sistemiBekle();
     dokun(yer.x1 + k.x * k.o, yer.y1 + k.y * k.o);
     return true;
   };
