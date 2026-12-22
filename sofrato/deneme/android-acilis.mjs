@@ -129,7 +129,9 @@ const ucak = (acik) => kabuk("cmd", "connectivity", "airplane-mode", acik ? "ena
 const ac = () => dene(() => kabuk("am", "start", "-W", "-n", `${PAKET}/.MainActivity`), "açılamadı");
 
 // ==================== A) Play'e giden paketin kendisi ====================
-console.log(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${kabuk("getprop", "ro.build.version.sdk").trim()}), WebView ${dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0])}`);
+const API = Number(kabuk("getprop", "ro.build.version.sdk").trim());
+const WEBVIEW = dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*?, ([\d.]+)\)/)?.[1]) || "";
+not(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${WEBVIEW || "okunamadı"}`);
 const yogunluk = Number(kabuk("wm", "density").match(/(\d+)\s*$/)?.[1] ?? 420) / 160;
 dene(() => adb("uninstall", PAKET));
 ucak(true);
@@ -138,6 +140,23 @@ const bilgi = kabuk("dumpsys", "package", PAKET);
 sonuc(`A: paket 1.0.0 (${SURUM_KODU}), hata ayıklama kapalı`, new RegExp(`versionCode=${SURUM_KODU}\\b`).test(bilgi) && /versionName=1\.0\.0/.test(bilgi) && !/pkgFlags=\[[^\]]*DEBUGGABLE/.test(bilgi), bilgi.match(/versionCode=[^\n]*/)?.[0]);
 sonuc("A: reklam kimliği izni yok", !/com\.google\.android\.gms\.permission\.AD_ID/.test(bilgi));
 adb("logcat", "-c");
+function bitir() {
+  writeFileSync(`${CIKTI}/logcat.txt`, dene(() => adb("logcat", "-d", "-v", "time", "*:W")).split("\n").slice(-900).join("\n"));
+  satirlar.push("", kalan ? `${kalan} denetim kaldı` : "bütün denetimler geçti");
+  console.log(satirlar.at(-1));
+  writeFileSync(`${CIKTI}/sonuc.txt`, satirlar.join("\n") + "\n");
+  dene(() => adb("uninstall", PAKET));
+  process.exit(kalan ? 1 : 0);
+}
+// Öykünücünün WebView'ı Play'den güncellenmez: Android 11 görüntüsündeki 2020 sürümü uygulamanın kodunu (ES2022) açamaz.
+// Böyle bir telefonda boş ekran değil, ne yapılacağını söyleyen yazı görünmeli.
+if (parseInt(WEBVIEW) < 94) {
+  ac();
+  sonuc("eski WebView'da güncelleme yazısı görünüyor", !!(await agacta(/Update Android System WebView/, 45)));
+  kare("eski-webview");
+  cokmeDenetle("eski WebView");
+  bitir();
+}
 const acilis = ac();
 sonuc("A: internetsiz ilk açılış", /Status: ok/.test(acilis), `ilk ekran ${acilis.match(/TotalTime: (\d+)/)?.[1] ?? "?"} ms`);
 const BASLA = /^Let.s start$/;
@@ -427,7 +446,7 @@ try {
   await s.deger(`navigator.clipboard.writeText("https://www.youtube.com/watch?v=deneme").catch(() => {})`);
   sonuc("B: panodaki bağlantı okunuyor", /youtube/.test(await cagri("Clipboard.read", `${P}.Clipboard.read()`)));
   await s.deger(`(() => { window.__bildirim = ""; void ${P}.LocalNotifications.requestPermissions().then((r) => (window.__bildirim = JSON.stringify(r)), (e) => (window.__bildirim = "hata " + (e?.message ?? e))); })()`);
-  await izinVer("bildirim");
+  if (API >= 33) await izinVer("bildirim");
   not(`bildirim izni: ${await bekle("window.__bildirim", 8)}`);
   await cagri("LocalNotifications.schedule", `${P}.LocalNotifications.schedule({ notifications: [{ id: 4999, title: "Sofrato deneme", body: "Zamanlayıcı doldu", schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, isExactNotification: false }] })`);
   let bildirim = "";
@@ -495,9 +514,4 @@ try {
 }
 cokmeDenetle("B");
 
-writeFileSync(`${CIKTI}/logcat.txt`, dene(() => adb("logcat", "-d", "-v", "time", "*:W")).split("\n").slice(-900).join("\n"));
-satirlar.push("", kalan ? `${kalan} denetim kaldı` : "bütün denetimler geçti");
-console.log(satirlar.at(-1));
-writeFileSync(`${CIKTI}/sonuc.txt`, satirlar.join("\n") + "\n");
-dene(() => adb("uninstall", PAKET));
-process.exit(kalan ? 1 : 0);
+bitir();
