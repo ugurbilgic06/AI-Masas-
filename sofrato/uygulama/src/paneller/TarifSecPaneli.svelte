@@ -10,6 +10,7 @@
   import { favoriTarifler, geri, icerik, profileUyar, ui } from "../cekirdek/uygulama.svelte";
   import { eslesenler, malzemeler } from "../cekirdek/dolap.svelte";
   import { gunTarifleri, planUi, planaEkle } from "../cekirdek/plan.svelte";
+  import { eylemTusuMu } from "../cekirdek/yardimci";
   import { SOFRA_EN_COK, sofraTarifleri, sofraUi, sofrayaEkle } from "../cekirdek/sofra.svelte";
   import { anaYemekMi } from "../icerik/plan";
   import { sadelestir } from "../icerik/kesfet";
@@ -83,7 +84,7 @@
       enterkeyhint="search"
       onkeydown={(e) => {
         // "Ara" tuşu klavyeyi kapatır, sonuçlar bütün sayfaya yayılır.
-        if (e.key === "Enter" && !e.isComposing) e.currentTarget.blur();
+        if (eylemTusuMu(e)) e.currentTarget.blur();
       }}
     />
   </label>

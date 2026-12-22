@@ -11,7 +11,7 @@ permissions:
   contents: write
 env:
   # Yayın paketinin sürüm kodu: iPhone yapı numarasıyla aynı gider, mağazaya her yeni yüklemede ikisi birden bir artar.
-  YAYIN_KODU: '6'
+  YAYIN_KODU: '7'
 concurrency:
   group: sofrato-uygulama
   cancel-in-progress: true

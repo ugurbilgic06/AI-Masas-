@@ -123,6 +123,11 @@ export function vurguRenkleri(hex: string, koyu = false): { vurgu: string; yazi:
   return { vurgu, yazi: koyulas(["#FFFFFF", GUNDUZ_ZEMIN, GUNDUZ_KART, zemin]), zemin };
 }
 
+/** Klavyenin "bitti" ya da "ara" tuşuna mı basıldı? Android klavyesi yazıyı düzeltme kipinde (altı çizili) tutarken de bu
+ *  tuşu gönderir; `isComposing` o anda doğrudur, tuş yine de sayılmalı. Japonca, Korece ve Çince yazımı onaylayan Enter
+ *  ise 229 koduyla gelir (iPhone'da `isComposing` yanlışken bile) ve sayılmaz. */
+export const eylemTusuMu = (e: KeyboardEvent): boolean => e.key === "Enter" && e.keyCode !== 229;
+
 /** Davet kodu: büyük harf, yalnız harf ve rakam (sunucudakiyle aynı kural). Türkçe klavyedeki i/ı da I olur. */
 export function davetKoduTemizle(ham: string): string {
   return String(ham || "")

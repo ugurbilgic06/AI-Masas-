@@ -484,8 +484,8 @@ try {
     await uyu(1500);
     await s.deger(`(() => { window.__tus = []; for (const t of ["keydown", "beforeinput", "compositionend"]) addEventListener(t, (e) => window.__tus.push([t, e.key ?? e.inputType ?? "", e.isComposing ? "yazım sürüyor" : ""].filter(Boolean).join(" ")), true); })()`);
     const tuslar = async () => (await s.deger("window.__tus.splice(0).join(' | ')")).split(" | ").slice(-4).join(" | ");
-    await bas(`[...document.querySelectorAll("nav.alt-menu button")][3]`, "alt menü: dolap");
     const DOLAP = `document.querySelector(".ekleme-satiri input")`;
+    await gecYer(`[...document.querySelectorAll("nav.alt-menu button")][3]`, "alt menü: dolap", `${DOLAP} ? 1 : 0`);
     for (const [metin, ad] of [["tomato", "ilk malzeme"], ["onion", "ikinci malzeme"]]) {
       const acildi = await yaz(DOLAP, metin, "malzeme alanı");
       await uyu(900);
@@ -501,8 +501,9 @@ try {
     }
     await s.deger(`document.activeElement?.blur()`);
     await uyu(800);
-    await bas(`[...document.querySelectorAll("nav.alt-menu button")][1]`, "alt menü: keşfet");
-    const acildi = await yaz(`document.querySelector(".kesfet input[type=search], input[type=search]")`, "pizza", "Keşfet araması");
+    const ARAMA = `document.querySelector("input[type=search]")`;
+    await gecYer(`[...document.querySelectorAll("nav.alt-menu button")][1]`, "alt menü: keşfet", `${ARAMA} ? 1 : 0`);
+    const acildi = await yaz(ARAMA, "pizza", "Keşfet araması");
     await uyu(900);
     kare("kesfet-klavye");
     await tuslar();

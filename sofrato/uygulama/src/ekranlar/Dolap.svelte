@@ -8,6 +8,7 @@
   } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
+  import { eylemTusuMu } from "../cekirdek/yardimci";
   import {
     dolap,
     dolapBosalt,
@@ -291,7 +292,7 @@
               ipucu = "";
             }}
             onkeydown={(event) => {
-              if (event.key === "Enter" && !event.isComposing) {
+              if (eylemTusuMu(event)) {
                 event.preventDefault();
                 ekle(yazi, true);
               }

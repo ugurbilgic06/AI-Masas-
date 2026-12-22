@@ -12,6 +12,7 @@
     profileUyar
   } from "../cekirdek/uygulama.svelte";
   import { profilSuzer } from "../icerik/profil";
+  import { eylemTusuMu } from "../cekirdek/yardimci";
   import {
     bosSecim,
     DIYETLER,
@@ -176,7 +177,7 @@
             autocomplete="off"
             oninput={() => basaKaydir("kesfet")}
             onkeydown={(event) => {
-              if (event.key === "Enter" && !event.isComposing) {
+              if (eylemTusuMu(event)) {
                 event.currentTarget.blur();
               }
             }}
