@@ -116,7 +116,7 @@ const satinAlinan = (e) => e.gelen.filter((x) => x.metot === "purchasePackage").
 
 const ilk = await fetch(`${SUNUCU}/yonetim?kod=${KOD}`).then((r) => r.text());
 const eskiAcik = ilk.match(/name="satis_acik" value="([^"]*)"/)?.[1] || "0";
-await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", rc_android: "goog_yerel_deneme" });
+await ayar({ satis_acik: "1", satis_android: "1", rc_ios: "appl_yerel_deneme", rc_android: "goog_yerel_deneme" });
 try {
   // 1) Plan satın alma: mağazaya düz paket gider, sunucu RevenueCat'ten doğrular, ekran aboneliğe döner.
   for (const [platform, fiyat, plan, urun] of [["ios", "₺349.99", "hoca", "enstruman_hoca_aylik"], ["ios", "₺2999.99", "hoca", "enstruman_hoca_yillik"], ["android", "₺499.99", "usta", "enstruman_usta:aylik"]]) {
@@ -173,7 +173,7 @@ try {
     await e.kapat();
   }
 } finally {
-  await ayar({ satis_acik: eskiAcik });
+  await ayar({ satis_acik: eskiAcik, satis_android: "0" });
   await tarayici.close();
 }
 console.log(kalan ? `\n${kalan} deneme kaldı` : "\nBütün satın alma denemeleri geçti");

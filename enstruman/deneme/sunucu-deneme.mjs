@@ -155,7 +155,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   const RC = D + "/kayit/rc-durum.json";
   const ayar = (alanlar) =>
     fetch(`${YEREL}/yonetim/ayar?kod=${KOD}`, { method: "POST", body: new URLSearchParams(alanlar), redirect: "manual" });
-  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme" });
+  await ayar({ satis_acik: "1", satis_android: "0", rc_ios: "appl_yerel_deneme", rc_android: "goog_yerel_deneme" });
   const simdi = Date.now();
   const iso = (ms) => new Date(ms).toISOString();
   const abone = (plan, urun) => ({
@@ -185,7 +185,11 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("Türkiye dışı Usta 150 dk", b2 === 200 && d2.plan === "usta" && d2.bolge === "dis" && d2.hak_sn === 150 * 60, `bildirim ${b2}, ${d2.plan}, ${d2.bolge}, ${d2.hak_sn} sn`);
   const pl = d2.planlar || {};
   not("planlar iki bölgeyi taşır", pl.hoca_dk === 45 && pl.usta_dk === 65 && pl.hoca_dk_dis === 60 && pl.usta_dk_dis === 150, JSON.stringify(pl));
-  await ayar({ satis_acik: "0" });
+  not("satış önce yalnız iPhone'da açılabilir", d2.rc?.ios === "appl_yerel_deneme" && d2.rc.android === "", JSON.stringify(d2.rc));
+  await ayar({ satis_android: "1" });
+  const rcAcik = (await durumAl(abd)).rc;
+  not("satis_android 1: Android anahtarı da gider", rcAcik?.android === "goog_yerel_deneme", JSON.stringify(rcAcik));
+  await ayar({ satis_acik: "0", satis_android: "0" });
 }
 
 // 8) Yeni uygulama (gosterim=1): dinle aracının sonucu telefon raporuyla gider; yazıyla "çağrılan" örnek yine çalar ve
