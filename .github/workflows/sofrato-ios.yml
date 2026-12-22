@@ -1,7 +1,8 @@
 name: Sofrato · iPhone derleme denetimi (dal)
 # Yalnız claude/project-thread-mihzwy dalında ve yalnız iPhone kabuğunun dosyaları değişince çalışır: imzasız derlemeyle
 # Xcode projesinin derlendiğini doğrular. Mağaza yapısı Mac'te alınır. Her gönderimde çalışmaz, çünkü GitHub'ın Mac
-# makinesi 15 dakikada boşalmazsa iş hiç başlamadan düşüyor ve hata postası gidiyordu.
+# makinesi 15 dakikada boşalmazsa iş hiç başlamadan düşüyor ve hata postası gidiyordu. Boş Mac 12 dakikada bulunamazsa
+# bekci işi çalıştırmayı iptal eder (posta gitmez); gerçek derleme hatası kırmızı kalır.
 on:
   push:
     branches: [claude/project-thread-mihzwy]
@@ -32,3 +33,15 @@ jobs:
           xcodebuild -version
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.0.0 build | tail -25
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash sofrato/deneme/mac-bekci.sh bekci "ios"
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120
