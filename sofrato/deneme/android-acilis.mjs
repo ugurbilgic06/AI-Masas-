@@ -3,7 +3,8 @@
 //   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, onay, şef seçimi, tarif, ikinci açılış, karanlık
 //      mod, durum çubuğundaki saatin okunması, rastgele dokunuşlar.
 //   B) denetim.apk: aynı kod, yalnız WebView denetimi açık. Eklentiler, dış bağlantı, fotoğraf çekme ve galeri, paylaşım,
-//      bildirim, kamera ve mikrofon izni, gerçek sunucuyla kısa canlı pişirme, geri tuşu, arka plana gidip dönme.
+//      bildirim, kamera ve mikrofon izni, gerçek sunucuyla kısa canlı pişirme, kesilip dönen internet, geri tuşu, arka
+//      plana gidip dönme.
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/acilis engellenir. Fotoğraf okutulmaz (modele gitmez).
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
 import { execFileSync, spawnSync } from "node:child_process";
@@ -497,6 +498,33 @@ try {
   not(`canlı ekran: ${await s.deger(`(document.querySelector(".canli")?.innerText || "").replace(/\\s+/g, " ").slice(0, 260)`)}`);
   await uyu(5000);
   kare("canli-pisirme-2");
+
+  // İnternet 8 saniye kesilir: pişirme bitmez, internet dönünce şef kendiliğinden bağlanır ve konuşur.
+  const hazirSayisi = `(window.__ws || []).filter((k) => k.tip === "sofrato.hazir").length`;
+  const sesSayisi = `(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length`;
+  ucak(true);
+  await bekle(ws(`k.y === "kapandi"`), 25);
+  await uyu(8000);
+  sonuc("B: internet yokken pişirme ekranı açık kaldı", !!(await bekle(`document.querySelector(".canli .durum") ? 1 : 0`, 2)), await s.deger(`document.querySelector(".canli .durum")?.innerText || document.body.innerText.slice(0, 120)`));
+  kare("kesinti");
+  const oncekiSes = await s.deger(sesSayisi);
+  ucak(false);
+  const donus = Date.now();
+  let agGeldi = 0;
+  let sefGeldi = 0;
+  while (!sefGeldi && Date.now() - donus < 45e3) {
+    if (!agGeldi && (await s.deger(`fetch("${SUNUCU}/api/saglik", { mode: "no-cors", signal: AbortSignal.timeout(1500) }).then(() => 1, () => 0)`).catch(() => 0))) agGeldi = Date.now();
+    if ((await s.deger(hazirSayisi).catch(() => 0)) >= 2) sefGeldi = Date.now();
+    await uyu(250);
+  }
+  const sn = (t) => (t ? `${((t - donus) / 1000).toFixed(1)} sn` : "gelmedi");
+  // Öykünücünün ağı kendisi geç dönerse (30 sn'yi aşarsa) bu uygulamanın kusuru sayılmaz.
+  if (!sefGeldi && (!agGeldi || agGeldi - donus > 30e3)) not(`öykünücünün ağı geç döndü (${sn(agGeldi)}), yeniden bağlanma ölçülemedi`);
+  else {
+    sonuc("B: internet dönünce şef kendiliğinden bağlandı", !!sefGeldi, `ağ ${sn(agGeldi)}, şef ${sn(sefGeldi)}`);
+    sonuc("B: dönen şef ilk sözü söyledi", !!(await bekle(`${sesSayisi} > ${oncekiSes} + 4 ? 1 : 0`, 15)));
+  }
+  kare("kesinti-donus");
   await basYazi("/^Finish cooking$/", "Finish cooking");
   sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
   await uyu(1000);
