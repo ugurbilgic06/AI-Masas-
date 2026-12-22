@@ -224,8 +224,9 @@
               aria-label={silOnayi === p.id ? t("{0} silmeyi onayla", p.baslik) : t("{0} sil", p.baslik)}
               onclick={sil}
             >
-              <Simge ad="sil" boyut={17} kalinlik={2} />
-              {#if silOnayi === p.id}{t("Sil?")}{/if}
+              <!-- İki yüz üst üste durur: genişlik baştan onay yazısına göre ayrılır, ikinci dokunuşta düğme yerinden oynamaz. -->
+              <span class={["yuz", { gizli: silOnayi === p.id }]}><Simge ad="sil" boyut={17} kalinlik={2} />{t("Sil")}</span>
+              <span class={["yuz", { gizli: silOnayi !== p.id }]}><Simge ad="sil" boyut={17} kalinlik={2} />{t("Sil?")}</span>
             </button>
           {/if}
         </div>
@@ -790,8 +791,24 @@
     fill: currentColor;
   }
 
+  .hap.sil {
+    display: inline-grid;
+    justify-items: center;
+  }
+
   .hap.sil.onay {
     color: var(--tehlike);
+  }
+
+  .hap.sil .yuz {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .hap.sil .gizli {
+    visibility: hidden;
   }
 
   .profil-uyari {

@@ -187,8 +187,7 @@
         {#each p.adimlar as a, i}
           <li>
             <span class="no mono">{iki(i + 1)}</span>
-            <span class="yazi"><b>{a.baslik}</b>{a.anlatim}</span>
-            <span class="hedef mono">{a.hedef ?? ""}</span>
+            <span class="yazi"><b>{a.baslik}</b>{a.anlatim}{#if a.hedef}<small class="hedef">{t("Hedef:")} {a.hedef}</small>{/if}</span>
           </li>
         {/each}
       </ol>
@@ -640,7 +639,7 @@
   }
   .adimlar li {
     display: grid;
-    grid-template-columns: 34px 1fr auto;
+    grid-template-columns: 34px 1fr;
     gap: 10px;
     padding: 12px 0;
     border-top: 1px solid var(--cizgi);
@@ -663,8 +662,9 @@
     color: var(--murekkep);
   }
   .adimlar .hedef {
-    font-size: 12px;
-    color: var(--ikincil);
-    padding-top: 3px;
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    color: var(--vurgu-yazi);
   }
 </style>
