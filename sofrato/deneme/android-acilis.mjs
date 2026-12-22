@@ -1,0 +1,459 @@
+// Mağaza paketinin Android'de açılış denemesi (GitHub Actions öykünücüsü: .github/workflows/sofrato-android-acilis.yml).
+// Play'e giden yapı küçültülür (R8); hata ayıklama APK'sı küçültülmediği için yalnız burada denenir. İki aşama:
+//   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, onay, şef seçimi, tarif, rastgele dokunuşlar.
+//   B) denetim.apk: aynı kod, yalnız WebView denetimi açık. Eklentiler, dış bağlantı, fotoğraf çekme ve galeri, paylaşım,
+//      bildirim, kamera ve mikrofon izni, gerçek sunucuyla kısa canlı pişirme, geri tuşu, arka plana gidip dönme.
+// Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/acilis engellenir. Fotoğraf okutulmaz (modele gitmez).
+// Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
+import { execFileSync, spawnSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const [, , MAGAZA, DENETIM, CIKTI = "cikti"] = process.argv;
+const PAKET = "com.vardan.sofrato";
+const SUNUCU = "https://sofrato.vardan.systems";
+const SURUM_KODU = process.env.SURUM_KODU || "5"; // denenen paketin sürüm kodu (iş akışı dosya adından verir)
+const KAPI = 9333;
+mkdirSync(CIKTI, { recursive: true });
+
+const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
+const adb = (...a) => execFileSync("adb", a, { encoding: "utf8", maxBuffer: 64e6, timeout: 180e3 });
+const kabuk = (...a) => adb("shell", ...a);
+const dene = (f, yedek = "") => { try { return f(); } catch { return yedek; } };
+
+const satirlar = [];
+let kalan = 0;
+function sonuc(ad, ok, ayrinti = "") {
+  if (!ok) kalan++;
+  const s = `${ok ? "GEÇTİ" : "KALDI"}  ${ad}${ayrinti ? "  " + ayrinti : ""}`;
+  satirlar.push(s);
+  console.log(s);
+}
+const not = (s) => { satirlar.push(`       ${s}`); console.log(`       ${s}`); };
+
+let kareNo = 0;
+function kare(ad) {
+  const png = dene(() => execFileSync("adb", ["exec-out", "screencap", "-p"], { maxBuffer: 64e6, timeout: 60e3 }), null);
+  if (png) writeFileSync(`${CIKTI}/${String(++kareNo).padStart(2, "0")}-${ad}.png`, png);
+}
+
+// ---------- ekrandaki öğeler (erişilebilirlik ağacı): sistemin pencereleri ve WebView içi ----------
+const coz = (s = "") => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+function agac() {
+  for (let i = 0; i < 4; i++) {
+    const r = spawnSync("adb", ["exec-out", "uiautomator", "dump", "/dev/tty"], { encoding: "utf8", timeout: 60e3, maxBuffer: 64e6 });
+    const x = (r.stdout || "").match(/<\?xml[\s\S]*<\/hierarchy>/)?.[0];
+    if (!x) continue;
+    return [...x.matchAll(/<node ([^>]*?)\/?>/g)].map(([, o]) => {
+      const al = (ad) => coz(o.match(new RegExp(`(?:^|\\s)${ad}="([^"]*)"`))?.[1]);
+      const [x1, y1, x2, y2] = (al("bounds").match(/-?\d+/g) || [0, 0, 0, 0]).map(Number);
+      return { yazi: `${al("text")} ${al("content-desc")}`.trim(), sinif: al("class"), kimlik: al("resource-id"), x1, y1, x2, y2 };
+    });
+  }
+  return [];
+}
+const gorunen = (d) => d.x2 > d.x1 && d.y2 > d.y1;
+async function agacta(uyar, sn = 25) {
+  const kosul = typeof uyar === "function" ? uyar : (k) => uyar.test(k.yazi) || uyar.test(k.kimlik);
+  const son = Date.now() + sn * 1000;
+  let agacSon = [];
+  do {
+    agacSon = agac();
+    const d = agacSon.find((k) => gorunen(k) && kosul(k));
+    if (d) return d;
+    await uyu(600);
+  } while (Date.now() < son);
+  not(`ekranda bulunamadı: ${uyar}; görünenler: ${agacSon.filter((k) => k.yazi).slice(0, 14).map((k) => k.yazi.slice(0, 40)).join(" | ") || "hiç yazı yok"}`);
+  return null;
+}
+const dokun = (x, y) => kabuk("input", "tap", String(Math.round(x)), String(Math.round(y)));
+const dokunDugum = (d) => dokun((d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2);
+const geriTusu = () => kabuk("input", "keyevent", "4");
+/** Öndeki etkinlik: "paket/etkinlik". */
+const ondeki = () => dene(() => kabuk("dumpsys", "activity", "activities")).match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*? ([\w.]+\/[\w.$]+)/)?.[1] ?? "";
+async function onde(re, sn = 12) {
+  const son = Date.now() + sn * 1000;
+  let o = "";
+  do {
+    o = ondeki();
+    if (re.test(o)) return o;
+    await uyu(500);
+  } while (Date.now() < son);
+  not(`öndeki ekran: ${o || "okunamadı"} (beklenen ${re})`);
+  return "";
+}
+
+// ---------- çökme ve küçültme hataları ----------
+const surec = () => dene(() => kabuk("pidof", PAKET).trim().split(/\s+/)[0]);
+function cokmeler() {
+  const c = dene(() => adb("logcat", "-d", "-b", "crash"));
+  const g = dene(() => adb("logcat", "-d", "-v", "brief"));
+  const pid = surec();
+  const kendi = g.split("\n").filter((l) => (pid && l.includes(`(${pid.padStart(5)})`)) || l.includes(PAKET));
+  return {
+    cokme: c.includes(PAKET) ? c.slice(0, 3000) : "",
+    anr: g.split("\n").filter((l) => l.includes(`ANR in ${PAKET}`)).join("\n"),
+    // R8'in sildiği ya da adını değiştirdiği sınıf ve yöntemler bu hatalarla görünür.
+    eksik: kendi.filter((l) => /ClassNotFoundException|NoClassDefFoundError|NoSuchMethod|NoSuchField|VerifyError|AbstractMethodError|PluginLoadException|PluginInvocationException|InvalidPluginMethod/.test(l)).slice(0, 8).join("\n"),
+  };
+}
+function cokmeDenetle(ad) {
+  const c = cokmeler();
+  sonuc(`${ad}: çökme yok`, !c.cokme && !c.anr, (c.cokme || c.anr).slice(0, 1500));
+  sonuc(`${ad}: eksik sınıf ya da yöntem yok`, !c.eksik, c.eksik);
+}
+const ucak = (acik) => kabuk("cmd", "connectivity", "airplane-mode", acik ? "enable" : "disable");
+const ac = () => dene(() => kabuk("am", "start", "-W", "-n", `${PAKET}/.MainActivity`), "açılamadı");
+
+// ==================== A) Play'e giden paketin kendisi ====================
+console.log(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${kabuk("getprop", "ro.build.version.sdk").trim()}), WebView ${dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0])}`);
+const yogunluk = Number(kabuk("wm", "density").match(/(\d+)\s*$/)?.[1] ?? 420) / 160;
+dene(() => adb("uninstall", PAKET));
+ucak(true);
+adb("install", MAGAZA);
+const bilgi = kabuk("dumpsys", "package", PAKET);
+sonuc(`A: paket 1.0.0 (${SURUM_KODU}), hata ayıklama kapalı`, new RegExp(`versionCode=${SURUM_KODU}\\b`).test(bilgi) && /versionName=1\.0\.0/.test(bilgi) && !/pkgFlags=\[[^\]]*DEBUGGABLE/.test(bilgi), bilgi.match(/versionCode=[^\n]*/)?.[0]);
+sonuc("A: reklam kimliği izni yok", !/com\.google\.android\.gms\.permission\.AD_ID/.test(bilgi));
+adb("logcat", "-c");
+const acilis = ac();
+sonuc("A: internetsiz ilk açılış", /Status: ok/.test(acilis), `ilk ekran ${acilis.match(/TotalTime: (\d+)/)?.[1] ?? "?"} ms`);
+const BASLA = /^Let.s start$/;
+const basla = await agacta(BASLA, 45);
+sonuc("A: karşılama ekranı çizildi", !!basla);
+kare("magaza-karsilama");
+if (basla) {
+  // Android 17'de soğuk açılışın ilk anındaki dokunuş kaybolabiliyor (Müzik Hocam denemesi): insan gibi 3 sn sonra dokunulur.
+  await uyu(3000);
+  dokunDugum(basla);
+  const KUTU = (k) => k.sinif === "android.widget.CheckBox";
+  if (!(await agacta(KUTU, 10))) {
+    not("ilk dokunuş işlenmedi, ikinci kez dokunuldu");
+    dokunDugum((await agacta(BASLA, 5)) ?? basla);
+    await agacta(KUTU);
+  }
+  const kutular = agac().filter((k) => KUTU(k) && gorunen(k));
+  sonuc("A: onay ekranı açıldı, iki kutu var", kutular.length === 2, `${kutular.length} kutu`);
+  // Kutunun kendisi 1 piksellik gizli öğedir; dokunuş çizilen karenin içine gider.
+  for (const k of kutular) { dokun(k.x1 + 11 * yogunluk, k.y1 + 11 * yogunluk); await uyu(500); }
+  kare("magaza-onay");
+  const adimlar = [["şef seçimi", /^I agree$/, /^Continue$/], ["mutfak profili", /^Continue$/, /^Go to the kitchen$/], ["ana ekran", /^Go to the kitchen$/, /^Explore$/]];
+  let tamam = kutular.length === 2;
+  for (const [ad, dugme, sonra] of adimlar) {
+    if (!tamam) break;
+    const d = await agacta(dugme, 10);
+    if (d) dokunDugum(d);
+    tamam = !!d && !!(await agacta(sonra));
+    sonuc(`A: ${ad} açıldı`, tamam);
+    await uyu(900);
+    kare(`magaza-${ad.replace(/\s/g, "-").replace(/ş/g, "s").replace(/ç/g, "c")}`);
+  }
+  if (tamam) {
+    dokunDugum(await agacta(/^Explore$/));
+    await uyu(1500);
+    const kart = await agacta((k) => k.sinif === "android.widget.Button" && /\d+ min\b/.test(k.yazi) && k.y2 - k.y1 > 40);
+    sonuc("A: internetsiz Keşfet'te tarifler var", !!kart, kart?.yazi.slice(0, 80));
+    kare("magaza-kesfet");
+    if (kart) {
+      dokunDugum(kart);
+      sonuc("A: tarif açıldı", !!(await agacta(/^(Cook with the chef|Start lesson)$/)));
+      await uyu(800);
+      kare("magaza-tarif");
+    }
+  }
+}
+cokmeDenetle("A, açılış");
+dene(() => kabuk("monkey", "-p", PAKET, "--pct-syskeys", "0", "--pct-majornav", "0", "--throttle", "110", "-s", "7", "-v", "450"));
+await uyu(1500);
+cokmeDenetle("A, 450 rastgele dokunuş");
+dene(() => kabuk("am", "force-stop", PAKET));
+
+// ==================== B) Aynı kod, WebView denetimi açık ====================
+adb("install", "-r", DENETIM);
+kabuk("pm", "clear", PAKET);
+adb("logcat", "-c");
+ac();
+
+class Denetim {
+  no = 0;
+  bekleyen = new Map();
+  hatalar = [];
+  constructor(ws) {
+    this.ws = ws;
+    ws.addEventListener("message", (e) => {
+      const x = JSON.parse(e.data);
+      if (x.id) {
+        const b = this.bekleyen.get(x.id);
+        this.bekleyen.delete(x.id);
+        x.error ? b?.kotu(new Error(x.error.message)) : b?.iyi(x.result);
+      } else if (x.method === "Runtime.exceptionThrown") {
+        const d = x.params.exceptionDetails;
+        this.hatalar.push((d.exception?.description || d.text || "").slice(0, 300));
+      }
+    });
+  }
+  gonder(method, params = {}) {
+    return new Promise((iyi, kotu) => {
+      const id = ++this.no;
+      this.bekleyen.set(id, { iyi, kotu });
+      setTimeout(() => this.bekleyen.delete(id) && kotu(new Error(`${method}: zaman aşımı`)), 60e3);
+      this.ws.send(JSON.stringify({ id, method, params }));
+    });
+  }
+  async deger(ifade) {
+    const r = await this.gonder("Runtime.evaluate", { expression: ifade, awaitPromise: true, returnByValue: true, userGesture: true });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    return r.result.value;
+  }
+}
+async function baglan() {
+  for (let i = 0; i < 60; i++) {
+    const pid = surec();
+    if (pid) {
+      dene(() => adb("forward", `tcp:${KAPI}`, `localabstract:webview_devtools_remote_${pid}`));
+      const sayfalar = await fetch(`http://127.0.0.1:${KAPI}/json`).then((r) => r.json()).catch(() => []);
+      const s = sayfalar.find((p) => p.type === "page" && /localhost/.test(p.url));
+      if (s) {
+        const ws = new WebSocket(s.webSocketDebuggerUrl);
+        await new Promise((c, h) => { ws.addEventListener("open", c, { once: true }); ws.addEventListener("error", () => h(new Error("denetim bağlantısı açılmadı")), { once: true }); });
+        return new Denetim(ws);
+      }
+    }
+    await uyu(500);
+  }
+  throw new Error("WebView denetimine bağlanılamadı");
+}
+
+// Sayfa yüklenmeden: canlı pişirmenin iletileri ve hoparlöre giden sesler sayılır.
+const KANCA = `(() => {
+  const w = window; w.__ws = []; w.__calinan = 0;
+  const A = w.WebSocket;
+  w.WebSocket = class extends A {
+    constructor(u, p) {
+      super(u, p); w.__ws.push({ y: "ac", t: performance.now() });
+      this.addEventListener("message", (e) => { try { const x = JSON.parse(e.data); w.__ws.push({ y: "al", t: performance.now(), tip: x.type, kod: x.kod }); } catch {} });
+      this.addEventListener("close", (e) => w.__ws.push({ y: "kapandi", t: performance.now(), kod: e.code }));
+    }
+    send(d) { try { const x = JSON.parse(d); w.__ws.push({ y: "gon", t: performance.now(), tip: x.type }); } catch {} return super.send(d); }
+  };
+  const b = AudioBufferSourceNode.prototype.start;
+  AudioBufferSourceNode.prototype.start = function (...a) { w.__calinan++; return b.apply(this, a); };
+})()`;
+
+try {
+  const s = await baglan();
+  await s.gonder("Runtime.enable");
+  await s.gonder("Page.enable");
+  await s.gonder("Network.enable");
+  await s.gonder("Network.setBlockedURLs", { urls: ["*/api/acilis*"] }).catch(() => s.gonder("Network.setBlockedURLs", { urlPatterns: [{ urlPattern: "*://*:*/api/acilis*", block: true }] }));
+  await s.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
+  ucak(false);
+  let sunucu = null;
+  for (let i = 0; i < 40 && !sunucu; i++) {
+    sunucu = await s.deger(`fetch("${SUNUCU}/api/saglik", { mode: "no-cors", signal: AbortSignal.timeout(4000) }).then(() => 1).catch(() => null)`).catch(() => null);
+    if (!sunucu) await uyu(1000);
+  }
+  sonuc("B: sunucuya ulaşıldı", !!sunucu);
+  sonuc("B: açılış sayacı engelli", (await s.deger(`fetch("${SUNUCU}/api/acilis", { mode: "no-cors" }).then(() => "gitti", () => "engellendi")`)) === "engellendi");
+  await s.gonder("Page.reload");
+  await uyu(2500);
+
+  const bekle = async (ifade, sn = 20) => {
+    const son = Date.now() + sn * 1000;
+    let v = null;
+    while (Date.now() < son) {
+      v = await s.deger(ifade).catch(() => null);
+      if (v) return v;
+      await uyu(250);
+    }
+    return v;
+  };
+  // WebView'in ekrandaki yeri: dokunuşlar gerçek parmak gibi sistemden gider.
+  let yer = null;
+  const DUGME = (re) => `[...document.querySelectorAll("button,a,[role=button]")].find((e) => ${re}.test((e.getAttribute("aria-label") || e.innerText).replace(/\\s+/g, " ").trim()) && e.getBoundingClientRect().width)`;
+  const bas = async (ifade, ad, kay = 0) => {
+    const k = await bekle(`(() => { const e = ${ifade}; if (!e) return null; e.scrollIntoView({ block: "center", behavior: "instant" }); const r = e.getBoundingClientRect(); return { x: ${kay} ? r.left + ${kay} : r.left + r.width / 2, y: ${kay} ? r.top + ${kay} : r.top + r.height / 2, o: devicePixelRatio }; })()`, 15);
+    if (!k) { sonuc(`B: "${ad}" düğmesi bulundu`, false); return false; }
+    yer ??= agac().find((d) => d.sinif === "android.webkit.WebView" && gorunen(d)) ?? { x1: 0, y1: 0 };
+    await uyu(250);
+    dokun(yer.x1 + k.x * k.o, yer.y1 + k.y * k.o);
+    return true;
+  };
+  const basYazi = (re, ad) => bas(DUGME(re), ad);
+  const uygulamayaDon = async () => {
+    if (ondeki().startsWith(PAKET)) return true;
+    geriTusu();
+    if (await onde(new RegExp(`^${PAKET}/`), 4)) return true;
+    ac();
+    return !!(await onde(new RegExp(`^${PAKET}/`), 6));
+  };
+  // Sistemin izin pencereleri: "Uygulamayı kullanırken" ile verilir. Art arda birden çok pencere gelebilir.
+  const izinVer = async (ad, enCok = 1) => {
+    const sorulan = [];
+    for (let i = 0; i < enCok; i++) {
+      const d = await agacta(/permission_allow_foreground_only_button|permission_allow_button/, i ? 5 : 12);
+      if (!d) break;
+      sorulan.push(agac().find((k) => /permission_message/.test(k.kimlik))?.yazi ?? "?");
+      kare(`izin-${ad}${i ? i + 1 : ""}`);
+      dokunDugum(d);
+      await uyu(900);
+    }
+    sonuc(`B: ${ad} izni sistem penceresiyle soruldu`, !!sorulan.length, sorulan.join(" / "));
+  };
+  const ws = (kosul) => `(window.__ws || []).some((k) => ${kosul})`;
+
+  // ---------- eklentiler: yayın yapısında adları ve yöntemleri duruyor mu ----------
+  const eklentiler = await bekle(`(() => { const h = window.Capacitor?.PluginHeaders; return h ? Object.fromEntries(h.map((p) => [p.name, p.methods.map((m) => m.name)])) : null; })()`);
+  const GEREK = {
+    App: ["addListener", "getInfo", "minimizeApp"], Haptics: ["impact", "notification"], SplashScreen: ["hide"], StatusBar: ["setStyle", "setBackgroundColor"],
+    YasSinyali: ["kontrol"], Clipboard: ["read"], Filesystem: ["writeFile"], Share: ["share"], LocalNotifications: ["checkPermissions", "requestPermissions", "schedule", "cancel", "addListener"],
+    Purchases: ["configure", "getOfferings", "purchasePackage", "restorePurchases", "getCustomerInfo"],
+  };
+  const eksik = Object.entries(GEREK).flatMap(([p, y]) => y.filter((m) => !eklentiler?.[p]?.includes(m)).map((m) => `${p}.${m}`));
+  sonuc("B: bütün eklentiler ve yöntemleri yerinde", !!eklentiler && !eksik.length, eksik.join(", ") || Object.keys(eklentiler ?? {}).join(", "));
+  const cagri = (ad, ifade) => s.deger(`(async () => { const t = performance.now(); const ek = () => " (" + Math.round(performance.now() - t) + " ms)"; return Promise.race([${ifade}, new Promise((_, h) => setTimeout(() => h(new Error("zaman aşımı")), 25000))]).then((r) => "tamam " + JSON.stringify(r ?? null).slice(0, 220) + ek(), (e) => "hata " + (e?.code ?? "") + " " + String(e?.message ?? e).slice(0, 220) + ek()); })()`).catch((e) => `köprü hatası ${e.message.slice(0, 200)}`).then((r) => (not(`${ad}: ${r}`), r));
+  const P = "window.Capacitor.Plugins";
+  sonuc("B: App.getInfo", new RegExp(`"build":"${SURUM_KODU}"`).test(await cagri("App.getInfo", `${P}.App.getInfo()`)));
+  sonuc("B: titreşim ve durum çubuğu", [await cagri("Haptics.impact", `${P}.Haptics.impact({ style: "LIGHT" })`), await cagri("StatusBar.setBackgroundColor", `${P}.StatusBar.setBackgroundColor({ color: "#FBF7F0" })`)].every((r) => r.startsWith("tamam")));
+  sonuc("B: yaş sinyali yanıt veriyor", (await cagri("YasSinyali.kontrol", `${P}.YasSinyali.kontrol()`)).startsWith("tamam {"));
+
+  // ---------- karşılama, onay (dış bağlantı), şef, mutfak profili ----------
+  sonuc("B: karşılama ekranı", !!(await bekle(DUGME("/^Let.s start$/") + " ? 1 : 0")));
+  await basYazi("/^Let.s start$/", "Let's start");
+  await bekle(`document.querySelectorAll(".riza input[type=checkbox]").length === 2`);
+  await basYazi("/^the privacy notice$/", "privacy notice");
+  const dis = await onde(new RegExp(`^(?!${PAKET.replace(/\./g, "\\.")}/)[\\w.]+/`), 12);
+  await uyu(2500);
+  kare("dis-baglanti");
+  sonuc("B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı", !!dis && !!surec(), dis);
+  sonuc("B: tarayıcıdan uygulamaya dönüldü", await uygulamayaDon());
+  await uyu(1200);
+  await bas(`document.querySelectorAll(".riza input[type=checkbox]")[0]`, "1. onay kutusu", 11);
+  await bas(`document.querySelectorAll(".riza input[type=checkbox]")[1]`, "2. onay kutusu", 11);
+  sonuc("B: iki kutu işaretlendi", !!(await bekle(`[...document.querySelectorAll(".riza input")].every((k) => k.checked)`, 5)));
+  await basYazi("/^I agree$/", "I agree");
+  await basYazi("/^Continue$/", "Continue");
+  await basYazi("/^Go to the kitchen$/", "Go to the kitchen");
+  sonuc("B: ana ekran açıldı", !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`)));
+  await uyu(1500);
+  kare("mutfak");
+
+  // ---------- Gördüğünü pişir: kamera ve galeri (fotoğraf okutulmaz) ----------
+  await bas(`document.querySelector(".gor-kart")`, "Cook what you see");
+  await basYazi("/^Dish$/", "Dish");
+  await basYazi("/^Take photo$/", "Take photo");
+  await izinVer("kamera");
+  const kamera = await onde(/camera/i, 12);
+  await uyu(2500);
+  kare("foto-cek");
+  sonuc("B: Take photo telefonun kamerasını açtı", !!kamera, kamera || ondeki());
+  if (kamera) {
+    // Kameranın ilk açılış soruları (konum) geçilir, deklanşöre ve onaya basılır.
+    for (let i = 0; i < 3 && !agac().some((k) => /shutter_button/.test(k.kimlik) && gorunen(k)); i++) {
+      const d = agac().find((k) => /^(NEXT|Next|Deny|DENY|No thanks|NO THANKS|Don.t allow|While using the app|Skip|Got it|OK)$/.test(k.yazi) && gorunen(k));
+      if (d) dokunDugum(d);
+      await uyu(1500);
+    }
+    const dek = await agacta(/shutter_button/, 8);
+    if (dek) dokunDugum(dek);
+    const onay = await agacta(/done_button|retake_button/, 12);
+    kare("foto-cekildi");
+    const tamamDugme = onay && agac().find((k) => /done_button/.test(k.kimlik));
+    if (tamamDugme) dokunDugum(tamamDugme);
+  }
+  await uygulamayaDon();
+  const cekilen = await bekle(`(() => { const i = document.querySelector(".foto img"); return i && i.complete && i.naturalWidth > 0 ? i.naturalWidth + "x" + i.naturalHeight : 0; })()`, 10);
+  sonuc("B: çekilen fotoğraf uygulamaya geldi", !!cekilen, String(cekilen || ""));
+  kare("foto-geldi");
+  if (await s.deger(`!!(${DUGME("/^Clear photos$/")})`)) await basYazi("/^Clear photos$/", "Clear photos");
+  await basYazi("/^Choose from gallery$/", "Choose from gallery");
+  const galeri = await onde(/documentsui|photopicker|photos|gallery|providers\.media|PickActivity|PhotoPicker/i, 12);
+  await uyu(1500);
+  kare("galeri");
+  sonuc("B: galeri seçicisi açıldı", !!galeri, galeri);
+  sonuc("B: seçmeden dönülünce uygulama yerinde", (await uygulamayaDon()) && !!(await bekle(`document.querySelector(".desen") ? 1 : 0`, 6)));
+  await uyu(600);
+
+  // ---------- paylaşım, pano, bildirim ----------
+  const yaz = await cagri("Filesystem.writeFile", `${P}.Filesystem.writeFile({ path: "sofrato-deneme.jpg", data: (() => { const c = document.createElement("canvas"); c.width = 300; c.height = 300; const g = c.getContext("2d"); g.fillStyle = "#B93E29"; g.fillRect(0, 0, 300, 300); return c.toDataURL("image/jpeg").split(",")[1]; })(), directory: "CACHE" })`);
+  await s.deger(`(async () => { window.__paylas = ""; const { uri } = await ${P}.Filesystem.writeFile({ path: "sofrato-deneme.jpg", data: btoa("deneme"), directory: "CACHE" }); void ${P}.Share.share({ text: "Sofrato", files: [uri], dialogTitle: "Share" }).then((r) => (window.__paylas = "tamam " + JSON.stringify(r ?? null)), (e) => (window.__paylas = "hata " + (e?.message ?? e))); })()`).catch((e) => not(`paylaşım: ${e.message.slice(0, 200)}`));
+  const paylas = await onde(/chooser|resolver|intentresolver/i, 12);
+  await uyu(1500);
+  kare("paylas");
+  await uygulamayaDon();
+  const paylasYanit = await bekle("window.__paylas", 8);
+  sonuc("B: görsel paylaşım menüsü açıldı ve vazgeçilebildi", yaz.startsWith("tamam {") && !!paylas && /cancel/i.test(String(paylasYanit)), `${paylas} ${paylasYanit}`);
+  await s.deger(`navigator.clipboard.writeText("https://www.youtube.com/watch?v=deneme").catch(() => {})`);
+  sonuc("B: panodaki bağlantı okunuyor", /youtube/.test(await cagri("Clipboard.read", `${P}.Clipboard.read()`)));
+  await s.deger(`(() => { window.__bildirim = ""; void ${P}.LocalNotifications.requestPermissions().then((r) => (window.__bildirim = JSON.stringify(r)), (e) => (window.__bildirim = "hata " + (e?.message ?? e))); })()`);
+  await izinVer("bildirim");
+  not(`bildirim izni: ${await bekle("window.__bildirim", 8)}`);
+  await cagri("LocalNotifications.schedule", `${P}.LocalNotifications.schedule({ notifications: [{ id: 4999, title: "Sofrato deneme", body: "Zamanlayıcı doldu", schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }, isExactNotification: false }] })`);
+  let bildirim = "";
+  for (let i = 0; i < 30 && !bildirim; i++) {
+    await uyu(1000);
+    bildirim = dene(() => kabuk("dumpsys", "notification", "--noredact")).match(/android\.title=String \(Sofrato deneme\)/)?.[0] ?? "";
+  }
+  dene(() => kabuk("cmd", "statusbar", "expand-notifications"));
+  await uyu(1500);
+  kare("bildirim");
+  dene(() => kabuk("cmd", "statusbar", "collapse"));
+  sonuc("B: zamanlayıcı bildirimi telefona düştü", !!bildirim);
+  await uyu(800);
+
+  // ---------- tarif, hazırlık, gerçek sunucuyla kısa canlı pişirme ----------
+  geriTusu();
+  sonuc("B: geri tuşu ana ekrana döndü", !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 8)));
+  await bas(`document.querySelector(".mutfak .kart")`, "ilk tarif kartı");
+  sonuc("B: tarif açıldı, fotoğrafı geldi", !!(await bekle(`document.querySelector(".pisir") && [...document.images].some((i) => i.complete && i.naturalWidth > 300) ? 1 : 0`)));
+  await uyu(1000);
+  kare("tarif");
+  await bas(`document.querySelector(".pisir")`, "Cook with the chef");
+  await bas(`document.querySelector(".dugme.basla")`, "Start cooking");
+  await izinVer("mikrofon", 2);
+  sonuc("B: kamera görüntüsü açık", !!(await bekle(`document.querySelector(".canli video")?.videoWidth > 0`, 20)));
+  await bekle(`document.querySelector(".canli .ana-dugme:not([disabled])") ? 1 : 0`);
+  await uyu(1500);
+  kare("canli-hazirlik");
+  await bas(`document.querySelector(".canli .ana-dugme")`, "Call the chef");
+  sonuc("B: canlı şef bağlandı", !!(await bekle(ws(`k.tip === "sofrato.hazir"`), 40)), await s.deger(`(document.querySelector(".canli")?.innerText || document.body.innerText).replace(/\\s+/g, " ").slice(0, 160)`));
+  sonuc("B: şefin sesi geldi ve hoparlöre verildi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8 && window.__calinan > 4`, 25)), `${await s.deger("window.__calinan")} parça`);
+  await uyu(3000);
+  kare("canli-pisirme");
+  not(`canlı ekran: ${await s.deger(`(document.querySelector(".canli")?.innerText || "").replace(/\\s+/g, " ").slice(0, 260)`)}`);
+  await uyu(5000);
+  kare("canli-pisirme-2");
+  await basYazi("/^Finish cooking$/", "Finish cooking");
+  sonuc("B: canlı pişirme kapandı, özet ekranı geldi", !!(await bekle(`${ws(`k.y === "kapandi"`)} && !document.querySelector(".canli") ? 1 : 0`, 12)));
+  await uyu(1000);
+  kare("ozet");
+  not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
+
+  // ---------- satın alma eklentisi (sahte anahtar): hata döner, uygulama kapanmaz ----------
+  const rc = [await cagri("Purchases.configure", `${P}.Purchases.configure({ apiKey: "goog_DenemeAnahtariGecersiz", appUserID: "deneme-ci" })`), await cagri("Purchases.getOfferings", `${P}.Purchases.getOfferings()`), await cagri("Purchases.getCustomerInfo", `${P}.Purchases.getCustomerInfo()`)];
+  sonuc("B: satın alma eklentisi kuruluyor, geçersiz anahtarda hata dönüyor", rc[0].startsWith("tamam") && rc[1].startsWith("hata") && !rc.some((r) => /zaman aşımı|köprü/.test(r)));
+
+  // ---------- geri tuşu, arka plan ----------
+  const pid = surec();
+  geriTusu();
+  sonuc("B: geri tuşu özetten ana ekrana döndü", !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 8)));
+  await uyu(800);
+  kare("geri-mutfak");
+  geriTusu();
+  await uyu(1500);
+  sonuc("B: geri tuşu ana ekranda uygulamayı küçülttü, kapatmadı", !ondeki().startsWith(PAKET) && surec() === pid);
+  ac();
+  await uyu(1500);
+  sonuc("B: geri dönünce kaldığı yerde", surec() === pid && !!(await bekle(`document.querySelector(".mutfak .kart") ? 1 : 0`, 8)));
+  kare("donus");
+  sonuc("B: sayfada hata yok", !s.hatalar.length, s.hatalar.slice(0, 4).join(" || "));
+} catch (e) {
+  sonuc("B: deneme sonuna kadar sürdü", false, String(e?.stack || e).slice(0, 600));
+  kare("hata-ani");
+}
+cokmeDenetle("B");
+
+writeFileSync(`${CIKTI}/logcat.txt`, dene(() => adb("logcat", "-d", "-v", "time", "*:W")).split("\n").slice(-900).join("\n"));
+satirlar.push("", kalan ? `${kalan} denetim kaldı` : "bütün denetimler geçti");
+console.log(satirlar.at(-1));
+writeFileSync(`${CIKTI}/sonuc.txt`, satirlar.join("\n") + "\n");
+dene(() => adb("uninstall", PAKET));
+process.exit(kalan ? 1 : 0);
