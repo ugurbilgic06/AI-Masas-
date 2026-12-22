@@ -62,6 +62,7 @@ P
     istek=$(grep -aoE 'KOPRU (kare [a-z0-9-]+|karanlik|aydinlik|arka plan)' "$kayit" | sed -n "$((yapilan + 1))p" | cut -d' ' -f2-)
     if [ -n "$istek" ]; then
       yapilan=$((yapilan + 1))
+      echo "$(date +%T) $istek" >> "$CIKTI/$1-istekler.txt"
       case $istek in
         kare*) xcrun simctl io "$U" screenshot "$CIKTI/$1-$(printf %02d $yapilan)-${istek#kare }.png" > /dev/null 2>&1 ;;
         karanlik) xcrun simctl ui "$U" appearance dark ;;

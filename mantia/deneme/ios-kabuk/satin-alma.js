@@ -32,7 +32,16 @@
     profil: { ad: "Ava", dogum: { tarih: "1994-08-21", saat: "07:45", yer: { ad: "London", ulke: "GB", enlem: 51.5074, boylam: -0.1278, tz: "Europe/London" } } },
   }));
   const P = window.Capacitor?.Plugins?.Purchases;
-  if (P) P.getOfferings = async () => ({ current: teklif, all: { default: teklif } });
+  let yanit = "";
+  if (P) {
+    P.getOfferings = async () => ({ current: teklif, all: { default: teklif } });
+    // iOS 26'da paketsiz (boş) çağrı da ekrana aynı yazıyı düşürür: eklentinin yanıtı ayrıca okunur.
+    const al = P.purchasePackage.bind(P);
+    P.purchasePackage = (o) => al(o).catch((e) => {
+      yanit = `${e?.code ?? ""} ${e?.message ?? e}`;
+      throw e;
+    });
+  }
   const bekle = async (f, sn = 15) => {
     for (let i = 0; i < sn * 5 * (window.__kat || 1); i++) {
       const v = f();
@@ -54,6 +63,7 @@
         const ileti = await bekle(() => [...document.querySelectorAll(".teklif [role=status]")].map((e) => e.innerText.trim()).find(Boolean), 20);
         const dugme = document.querySelector(".satin-al");
         sonuc("satın alma çağrısı mağaza eklentisine ulaştı, yanıtı ekranda", /didn't go through/.test(ileti ?? "") && dugme?.getAttribute("aria-busy") === "false", ileti ?? "20 saniyede yanıt yok");
+        sonuc("seçilen plan çağrıyla birlikte gitti", yanit && !/aPackage|parameter|missing/i.test(yanit), yanit.slice(0, 200));
       }
     } catch (e) {
       sonuc("deneme sonuna kadar sürdü", false, String(e?.stack ?? e).slice(0, 400));

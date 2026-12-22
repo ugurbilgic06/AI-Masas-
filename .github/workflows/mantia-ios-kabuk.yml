@@ -3,16 +3,21 @@ name: Mantia · gerçek iOS kabuğunda deneme (dal)
 # eklentisiyle satın alma çağrısı, ilk açılış, harita, sekmeler, gerçek sunucuyla kısa canlı tarot (birkaç sent), kesilen
 # mikrofon, arka plandan dönüş, kamera. Mağaza incelemesi iPhone uygulamasını iPad'de de açabilir: aynı deneme bir iPad'de
 # de yapılır. iOS 27 makinesi yavaştır (benzetici 6-8 dakikada açılır). Sonuç ve ekranlar mantia-derleme dalında
-# acilis/ios-kabuk-<ad>/; uygulama derlemesi o dalı baştan yazar.
+# acilis/ios-kabuk-<ad>/, her makine bitince kendininkini yazar; uygulama derlemesi o dalı baştan yazar.
+# Tek bir aygıt için: gh api ... /dispatches -f 'inputs[aygitlar]=[{"ad":"26.5","makine":"macos-26","ios":"26.5"}]'
 on:
   push:
     branches: [claude/project-thread-xc7599]
     paths: ['.github/workflows/mantia-ios-kabuk.yml', 'mantia/deneme/ios-kabuk/**']
   workflow_dispatch:
+    inputs:
+      aygitlar:
+        description: Denenecek aygıtlar (JSON dizisi; boşsa hepsi)
+        default: ''
 permissions:
   contents: write
 concurrency:
-  group: mantia-ios-kabuk
+  group: mantia-ios-kabuk-${{ inputs.aygitlar && github.run_id || 'hepsi' }}
   cancel-in-progress: true
 jobs:
   kabuk:
@@ -21,11 +26,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { ad: '18.6', makine: macos-15, ios: '18.6' }
-          - { ad: '26.5', makine: macos-26, ios: '26.5' }
-          - { ad: '26.5-ipad', makine: macos-26, ios: '26.5', aygit: '^iPad Air 11' }
-          - { ad: '27', makine: xcode-27, ios: '27', kat: 4 }
+        include: >-
+          ${{ fromJSON(inputs.aygitlar || '[
+            {"ad":"18.6","makine":"macos-15","ios":"18.6"},
+            {"ad":"26.5","makine":"macos-26","ios":"26.5"},
+            {"ad":"26.5-ipad","makine":"macos-26","ios":"26.5","aygit":"^iPad Air 11"},
+            {"ad":"27","makine":"xcode-27","ios":"27","kat":4}
+          ]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,17 +49,16 @@ jobs:
         with:
           name: ios-kabuk-${{ matrix.ad }}
           path: ${{ runner.temp }}/cikti
-  yaz:
-    needs: kabuk
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with: { ref: mantia-derleme }
-      - uses: actions/download-artifact@v4
-        with: { path: '${{ runner.temp }}/acilis' }
-      - run: |
-          mkdir -p acilis; for v in "$RUNNER_TEMP"/acilis/*; do rm -rf "acilis/$(basename "$v")"; cp -r "$v" acilis/; done; cat acilis/ios-kabuk-*/sonuc.txt
-          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A acilis && git commit -qm "iOS kabuk denemesi (${{ github.run_number }}) — ${{ github.sha }}"
-          for i in 1 2 3 4; do git push -q origin HEAD:mantia-derleme && break; git pull -q --rebase origin mantia-derleme; done
+      - name: Sonucu dala yaz
+        if: always()
+        env:
+          DAL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}
+        run: |
+          H="acilis/ios-kabuk-${{ matrix.ad }}"
+          for i in 1 2 3 4 5; do
+            cd "$RUNNER_TEMP" && rm -rf dal && git clone -q --depth 1 --branch mantia-derleme "$DAL" dal && cd dal || continue
+            git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            rm -rf "$H" && mkdir -p acilis && cp -r "$RUNNER_TEMP/cikti" "$H" && git add -A acilis
+            git commit -qm "iOS kabuk denemesi ${{ matrix.ad }} (${{ github.run_number }}) — ${{ github.sha }}" && git push -q origin HEAD:mantia-derleme && break
+            sleep $((i * 3))
+          done

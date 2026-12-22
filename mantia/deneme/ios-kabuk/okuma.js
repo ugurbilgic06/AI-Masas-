@@ -173,11 +173,14 @@
       }
       const tasan = document.documentElement.scrollWidth - innerWidth;
       sonuc("yana taşma yok", tasan <= 0, `${tasan} px`);
+      // Bekleme uzun: kabuk biriken ekran çekimlerini bitirmeden görünümü değiştirmez.
+      const t1 = Date.now();
       yaz("karanlik");
-      sonuc("telefon koyu moda geçince uygulama da geçti", await bekle(() => document.documentElement.dataset.gorunum === "koyu", 15));
+      const koyu = await bekle(() => document.documentElement.dataset.gorunum === "koyu", 45);
+      sonuc("telefon koyu moda geçince uygulama da geçti", koyu, `${((Date.now() - t1) / 1000).toFixed(1)} sn; sistem ${matchMedia("(prefers-color-scheme: dark)").matches ? "koyu" : "açık"}`);
       await kare("koyu-oku");
       yaz("aydinlik");
-      await bekle(() => document.documentElement.dataset.gorunum === "acik", 15);
+      await bekle(() => document.documentElement.dataset.gorunum === "acik", 45);
 
       // ---------- gerçek sunucuyla kısa canlı tarot ----------
       await tur("Tarot");
@@ -195,7 +198,7 @@
       if (hazir) {
         sonuc("rehberin sesi geldi ve çalındı", await bekle(() => say("response.output_audio.delta") > 8 && calinan > 8, 30), `${say("response.output_audio.delta")} parça, ${calinan} ses`);
         await saatIlerliyor("ses saati ilerliyor");
-        const resim = await bekle(() => hepsi(".canli .kart:not(.kapali) img").find((i) => i.complete && i.naturalWidth > 300), 40);
+        const resim = await bekle(() => hepsi(".canli .kart:not(.kapali) img").find((i) => i.complete && i.naturalWidth > 300), 90); // ilk bakış kartlar kapalıyken anlatılır (45 sn sürebiliyor)
         sonuc("rehber kartı çevirdi, resmi çizildi", resim, resim ? `${resim.naturalWidth}×${resim.naturalHeight}` : "");
         await uyu(1200);
         await kare("canli-kart");
