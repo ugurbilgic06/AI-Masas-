@@ -6,6 +6,8 @@ name: Mantia · gerçek iOS kabuğunda deneme (dal)
 # ekranlar mantia-derleme dalında acilis/ios-kabuk-<ad>/, her makine bitince kendininkini yazar; uygulama derlemesi o dalı
 # baştan yazar.
 # Tek bir aygıt için: gh api ... /dispatches -f 'inputs[aygitlar]=[{"ad":"26.5","makine":"macos-26","ios":"26.5"}]'
+# Uygulama değişmediyse derlemeyi atlamak için -f 'inputs[paket]=<derlemesi geçmiş çalıştırma>': tek Mac beklenir.
+# macos-26 bulunamıyorsa macos-15'te iOS 26.0, 26.1 ve 26.2 de var.
 on:
   push:
     branches: [claude/project-thread-xc7599]
@@ -21,14 +23,19 @@ on:
       bolum:
         description: Açılacak denemeler (kabuk.sh; "kisa" okumasız, ~3 dk)
         default: satin okuma
+      paket:
+        description: Derlemesi geçmiş çalıştırmanın numarası (o paket açılır, yeniden derlenmez)
+        default: ''
 permissions:
   contents: write
+  actions: read # başka çalıştırmanın paketi
 concurrency:
   group: mantia-ios-kabuk-${{ inputs.aygitlar && github.run_id || 'hepsi' }}
   cancel-in-progress: true
 jobs:
   # Mağazaya giden paket Xcode 27 ile derlenir: burada da bir kez o SDK'yla derlenir, bütün aygıtlarda aynı paket açılır.
   derle:
+    if: ${{ !inputs.paket }}
     runs-on: ${{ inputs.derleyici || 'xcode-27' }}
     timeout-minutes: 45
     continue-on-error: true # kararı derleme-sonuc verir
@@ -49,7 +56,7 @@ jobs:
   # Derleme hatası kırmızı kalır; GitHub boş Mac bulamadığında yalnız uyarı düşer.
   derleme-sonuc:
     needs: derle
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !inputs.paket }}
     runs-on: ubuntu-latest
     steps:
       - run: |
@@ -60,7 +67,7 @@ jobs:
           esac
   kabuk:
     needs: derle
-    if: needs.derle.outputs.sonuc == 'success'
+    if: ${{ !cancelled() && (inputs.paket || needs.derle.outputs.sonuc == 'success') }}
     runs-on: ${{ matrix.makine }}
     timeout-minutes: 90
     continue-on-error: true # GitHub boş Mac bulamadığında da çalışma kırmızıya dönmesin
@@ -79,7 +86,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with: { name: kabuk-uygulama, path: '${{ runner.temp }}' }
+        with:
+          name: kabuk-uygulama
+          path: ${{ runner.temp }}
+          run-id: ${{ inputs.paket || github.run_id }}
+          github-token: ${{ github.token }}
       - name: Kabukta dene
         id: dene
         continue-on-error: true

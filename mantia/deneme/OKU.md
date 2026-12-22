@@ -43,7 +43,7 @@ Yerel yönetim sayfası: `http://127.0.0.1:8787/yonetim?kod=yerel-test-kodu-1234
 Sonuçlar ve ekranlar `mantia-derleme` dalında `acilis/` altına yazılır; uygulama derlemesi o dalı baştan kurar, eski sonuçlar silinir.
 
 - `mantia-android-acilis.yml` (`android-acilis.mjs`): derlenen AAB öykünücüde açılır, gerçek sunucuyla kısa canlı okuma yapılır (birkaç sent).
-- `mantia-ios-kabuk.yml` (`ios-kabuk/`): iOS kabuğu iPhone, iPad ve katlanan iPhone benzeticilerinde açılır; satın alma çağrısı, canlı okuma, kesilen mikrofon, arka plan, takılan bağlantıda uygulamanın kendi hattı (`kapi.py`), klavye açıkken görünen alan. Okumasız kısa bölüm ~3 dk: `inputs[bolum]=kisa` ya da Mac'te `BOLUM=kisa kabuk.sh …`.
+- `mantia-ios-kabuk.yml` (`ios-kabuk/`): iOS kabuğu iPhone, iPad ve katlanan iPhone benzeticilerinde açılır; satın alma çağrısı, canlı okuma, kesilen mikrofon, arka plan, takılan bağlantıda uygulamanın kendi hattı (`kapi.py`), klavye açıkken görünen alan. Okumasız kısa bölüm ~3 dk: `inputs[bolum]=kisa` ya da Mac'te `BOLUM=kisa kabuk.sh …`. Uygulama değişmediyse `inputs[paket]=<derlemesi geçmiş çalıştırma>` yeniden derlemeden aynı paketi açar.
 - `mantia-ios-satinalma.yml` (`ios-satinalma/`): Plus aboneliği ve 15 dakikalık paket Xcode'un sahte mağazasıyla baştan sona alınır; para geçmez, anahtar gerekmez. GitHub'ın iOS 27.2 makinesi alımda Apple hesabı istediği için orada yalnız satın alma penceresine bakılır.
 
 Wrangler'ın telemetri bağlantıları (sparrow, workers.cloudflare.com) bu ortamda reddedilir; denemeyi etkilemez.
