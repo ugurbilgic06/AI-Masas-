@@ -384,6 +384,10 @@ h3 {
   flex-wrap: wrap;
   gap: 6px 18px;
 }
+.alt-bilgi p {
+  flex-basis: 100%;
+  font-size: 13px;
+}
 
 /* Proje sayfası düzeni: telefonda fotoğraf en üstte, çağrı adımlardan sonra */
 .proje .duzen {
