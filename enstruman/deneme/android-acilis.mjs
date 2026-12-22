@@ -6,7 +6,8 @@
 //      gerçek sunucuyla kısa canlı ders (arada arka plana gidip dönme), geri tuşu, uygulamanın koyu görünümü.
 // Günlük açılış sayacı kirlenmesin: A internetsizdir, B'de /api/sayac engellenir.
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü. WEBVIEW: varsa içindeki güncel WebView kurulur
-// (eski Android görüntüleri; webview-al.sh).
+// (eski Android görüntüleri; webview-al.sh). UYARI=1: WebView'u hiç güncellenmemiş, uygulamayı açamayan telefon; yalnız
+// ekranda ne yapılacağının yazdığına bakılır.
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 
@@ -96,6 +97,16 @@ const dokun = (x, y) => kabuk("input", "tap", String(Math.round(x)), String(Math
 const dokunDugum = (d) => dokun((d.x1 + d.x2) / 2, (d.y1 + d.y2) / 2);
 
 // ---------- çökme ve küçültme hataları ----------
+/** Günlük ve sonuç dosyaları yazılır, uygulama kaldırılır. */
+function bitir() {
+  writeFileSync(`${CIKTI}/logcat.txt`, dene(() => adb("logcat", "-d", "-v", "time", "*:W")).split("\n").slice(-900).join("\n"));
+  satirlar.push("", kalan ? `${kalan} denetim kaldı` : "bütün denetimler geçti");
+  console.log(satirlar.at(-1));
+  writeFileSync(`${CIKTI}/sonuc.txt`, satirlar.join("\n") + "\n");
+  dene(() => adb("uninstall", PAKET));
+  process.exit(kalan ? 1 : 0);
+}
+
 const surec = () => dene(() => kabuk("pidof", PAKET).trim().split(/\s+/)[0]);
 function cokmeler() {
   const c = dene(() => adb("logcat", "-d", "-b", "crash"));
@@ -129,6 +140,28 @@ if (process.env.WEBVIEW) {
 // ==================== A) Play'e giden paketin kendisi ====================
 console.log(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0])}`);
 dene(() => adb("uninstall", PAKET));
+
+if (process.env.UYARI === "1") {
+  adb("install", MAGAZA);
+  adb("logcat", "-c");
+  ac();
+  const yazi = await agacta(/Update Android System WebView/, 45);
+  const dugme = await agacta(/^Update in Google Play$/, 5);
+  const [en, boy] = kabuk("wm", "size").match(/(\d+)x(\d+)/).slice(1).map(Number);
+  const ekranda = (d) => !!d && d.x1 >= 0 && d.y1 >= 0 && d.x2 <= en && d.y2 <= boy && d.y2 - d.y1 > 40;
+  sonuc("eski WebView: güncelleme yazısı ve düğmesi ekranda", ekranda(yazi) && ekranda(dugme), [yazi, dugme].map((d) => (d ? `${d.x1},${d.y1}-${d.x2},${d.y2}` : "yok")).join(" | ") + ` (ekran ${en}x${boy})`);
+  kare("guncelle");
+  if (dugme) {
+    dokunDugum(dugme);
+    await uyu(4000);
+    const ustte = dene(() => kabuk("dumpsys", "activity", "activities").match(/(?:topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*/)?.[0]) ?? "";
+    sonuc("eski WebView: düğme uygulamanın dışına, mağazaya götürüyor", !!ustte && !ustte.includes(PAKET), ustte.trim().slice(0, 140));
+    kare("guncelle-dugme");
+  }
+  cokmeDenetle("eski WebView");
+  bitir();
+}
+
 ucak(true);
 adb("install", MAGAZA);
 const bilgi = kabuk("dumpsys", "package", PAKET);
@@ -241,9 +274,11 @@ async function baglan() {
   throw new Error("WebView denetimine bağlanılamadı");
 }
 
-// Sayfa yüklenmeden: canlı dersin iletileri ve hoparlöre giden sesler sayılır.
+// Sayfa yüklenmeden: canlı dersin iletileri, hoparlöre giden sesler, açılan mikrofon ve kamera izleri tutulur.
 const KANCA = `(() => {
-  const w = window; w.__ws = []; w.__calinan = 0;
+  const w = window; w.__ws = []; w.__calinan = 0; w.__iz = [];
+  const m = navigator.mediaDevices, g = m?.getUserMedia.bind(m);
+  if (g) m.getUserMedia = async (k) => { const a = await g(k); w.__iz.push(...a.getTracks()); return a; };
   const A = w.WebSocket;
   w.WebSocket = class extends A {
     constructor(u, p) {
@@ -357,13 +392,20 @@ try {
     await uyu(7000);
     ac();
     sonuc("B: derste arka plana gidip dönünce hoca yeniden bağlandı", !!(await bekle(`${adet(`k.tip === "hoca.hazir"`)} > ${hazirOnce}`, 40)));
-    const n = await s.deger("window.__ws.length");
+    const n = await s.deger(`window.__ws.map((k) => k.tip).lastIndexOf("hoca.hazir")`);
+    const calan = await s.deger("window.__calinan");
     const giden = (tip) => adet(`k.y === "gon" && k.tip === "${tip}"`, n);
     sonuc("B: dönünce ses ve kare hocaya gidiyor", !!(await bekle(`${giden("ses")} >= 5 && ${giden("kare")} > 0`, 45)), `${await s.deger(giden("ses"))} ses, ${await s.deger(giden("kare"))} kare`);
+    // Kısa aradan sonra ilk sözü hoca söyler: öğrenci sessiz ekrana bakıp kalmasın.
+    const gelen = adet(`k.tip === "response.output_audio.delta"`, n);
+    sonuc("B: dönünce hocanın sesi geldi ve çalındı", !!(await bekle(`${gelen} > 8 && window.__calinan - ${calan} > 5`, 30)), `${await s.deger(gelen)} parça geldi, ${await s.deger(`window.__calinan - ${calan}`)} ses çalındı`);
     kare("canli-donus");
     const son = await s.deger("window.__ws.length");
     await bas(DUGME("/^End live teacher$/"), "End live teacher");
     sonuc("B: canlı ders kapandı", !!(await bekle(`${adet(`k.y === "kapandi"`, son)} > 0`, 12)));
+    // Hoca o sırada bir çalış başlattıysa telefon onu sonuna kadar dinler, mikrofon sonra kapanır.
+    const acikIz = `window.__iz.filter((t) => t.readyState === "live").map((t) => t.kind).join(", ")`;
+    sonuc("B: ders bitince mikrofon ve kamera kapandı", !!(await bekle(`window.__iz.length > 0 && ${acikIz} === ""`, 30)), (await s.deger(acikIz)) || `${await s.deger("window.__iz.length")} izin hepsi kapalı`);
     not(`iletiler: ${JSON.stringify(await s.deger(`(window.__ws || []).reduce((o, k) => { const a = k.y + ":" + (k.tip ?? k.kod ?? ""); o[a] = (o[a] || 0) + 1; return o; }, {})`))}`);
   }
 
@@ -396,10 +438,4 @@ try {
   kare("hata-ani");
 }
 cokmeDenetle("B");
-
-writeFileSync(`${CIKTI}/logcat.txt`, dene(() => adb("logcat", "-d", "-v", "time", "*:W")).split("\n").slice(-900).join("\n"));
-satirlar.push("", kalan ? `${kalan} denetim kaldı` : "bütün denetimler geçti");
-console.log(satirlar.at(-1));
-writeFileSync(`${CIKTI}/sonuc.txt`, satirlar.join("\n") + "\n");
-dene(() => adb("uninstall", PAKET));
-process.exit(kalan ? 1 : 0);
+bitir();

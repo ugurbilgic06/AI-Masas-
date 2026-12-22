@@ -1,5 +1,5 @@
 #!/bin/bash
-# Android 17 öykünücüsündeki güncel WebView'u (ve kullandığı ortak kitaplığı) klasöre alır. Eski Android görüntülerinin
+# Yeni bir Android öykünücüsündeki WebView'u (ve kullandığı ortak kitaplığı) klasöre alır. Eski Android görüntülerinin
 # WebView'u yıllar öncesinden kalmadır; gerçek telefonlarda Play günceller. Alınan paketler eski öykünücülere kurulur
 # (android-acilis.mjs, WEBVIEW ortam değişkeni). Kullanım: webview-al.sh klasör
 set -eu
