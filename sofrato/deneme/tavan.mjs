@@ -1,5 +1,6 @@
 // Süre tavanları denemesi (sunucu 0.15.1 ve sonrası, yerel düzen): ağ tavanı ve ücretsiz günlük tavan yalnız ücretsiz denemeleri
-// durdurur; abone ve ek dakikası olan aynı ağda da pişirir, ücretli süre ücretsiz sayaçlara yazılmaz.
+// durdurur; abone ve ek dakikası olan aynı ağda da pişirir, ücretli süre ücretsiz sayaçlara yazılmaz. Şefin OpenRouter bütçesi
+// azalınca da (0.16.2) yalnız ücretsiz kullanım durur.
 // Önce: sofrato/deneme/baslat.sh. Çalıştırma: node sofrato/deneme/tavan.mjs (yaklaşık 1 dakika sürer)
 // Değiştirdiği ayarları sonda eski hâline döndürür.
 import fs from "node:fs";
@@ -8,6 +9,7 @@ import { randomBytes } from "node:crypto";
 
 const D = process.env.SOFRATO_DENEME || "/tmp/sofrato-deneme";
 const S = "http://127.0.0.1:8787";
+const MODEL = "http://127.0.0.1:8790";
 const KOD = "yerel-test-kodu-1234";
 const RC = `${D}/kayit/rc-durum.json`;
 const bekle = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -49,7 +51,7 @@ function gir(cihaz, sureMs = 0) {
 }
 
 const sayfa = await (await fetch(`${S}/yonetim?kod=${KOD}`)).text();
-const once = Object.fromEntries(["satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn"]
+const once = Object.fromEntries(["satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn", "butce_pay_usd", "inceleme_bitis"]
   .map((k) => [k, (sayfa.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v !== undefined));
 const eskiRc = JSON.parse(fs.existsSync(RC) ? fs.readFileSync(RC, "utf8") || "{}" : "{}");
 try {
@@ -101,10 +103,51 @@ try {
   await ayar({ odemeli_tavan_sn: "0" });
   const guvenlik = { paketli: await gir(paketli), abone: await gir(abone), ucretsiz: await gir(yeni("yeni")) };
   not("güvenlik tavanı ücretliyi durdurur, ücretsizi etkilemez", guvenlik.paketli === "gunluk_tavan" && guvenlik.abone === "gunluk_tavan" && guvenlik.ucretsiz === "hazir", JSON.stringify(guvenlik));
+
+  // 5) Şefin bütçesi azaldı (anahtarda 5 dolardan az kaldı): ücretsiz kullanım durur, parası ödenmiş dakika sürer
+  const GECMIS = "2020-01-01T00:00:00Z";
+  await ayar({ ...GENIS, butce_pay_usd: "5", inceleme_bitis: GECMIS });
+  const olc = async (kalan) => { // zamanlanmış ölçüm: her onluğun 3. dakikası
+    await fetch(`${MODEL}/butce${kalan == null ? "" : `?kalan=${kalan}`}`);
+    await fetch(`${S}/cdn-cgi/handler/scheduled?cron=*+*+*+*+*&time=${Math.floor(Date.now() / 600e3) * 600e3 + 180e3}`);
+    await bekle(800);
+    return (await (await fetch(`${S}/api/panel-ozet`)).json()).butce;
+  };
+  const RESIM = "data:image/jpeg;base64,/9j/4AAQ";
+  const istekler = (cihaz) => Promise.all(Object.entries({
+    "/api/desen": { gorseller: [RESIM] }, "/api/gor": { tur: "yemek", gorseller: [RESIM] }, "/api/dolap/oneri": { malzemeler: ["yumurta", "domates"] }, "/api/dolap/foto": { gorseller: [RESIM] },
+  }).map(async ([yol, govde]) => {
+    const r = await fetch(S + yol, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cihaz, dil: "tr", ...govde }) });
+    return `${r.status} ${(await r.json()).kod || "ok"}`;
+  }));
+  const o1 = await olc(3.2);
+  not("bütçe on dakikada bir ölçülür, panel özetinde görünür", o1?.kalan_usd === 3.2 && o1.limit_usd === 40 && Date.now() - o1.olcum_ts < 60e3, JSON.stringify(o1));
+  const b0 = yeni("yeni");
+  const bd = [await durum(b0), await durum(paketli), await durum(abone)];
+  not("bütçe az: şef yalnız ücretsize kapalı görünür", bd[0].servis === false && bd[0].servis_neden === "yogun" && bd[1].servis === true && bd[2].servis === true, bd.map((x) => x.servis).join(", "));
+  const az = { ucretsiz: await gir(b0), paketli: await gir(paketli), abone: await gir(abone) };
+  not("bütçe az: ücretsiz deneme durur, ek dakikası olan ve abone girer", az.ucretsiz === "gunluk_tavan" && az.paketli === "hazir" && az.abone === "hazir", JSON.stringify(az));
+  const i0 = await istekler(b0), i1 = await istekler(abone);
+  not("bütçe az: ücretsizin tarif okuma ve dolap istekleri modele gitmez", i0.every((x) => x === "429 yogun"), i0.join(", "));
+  not("bütçe az: abonenin istekleri sürer", i1.every((x) => !x.startsWith("429")), i1.join(", "));
+  await ayar({ inceleme_bitis: new Date(Date.now() + 3600e3).toISOString() });
+  const inceleme = await gir(yeni("yeni"));
+  not("bütçe az ama mağaza incelemesi sürüyor: incelemeci girer", inceleme === "hazir", inceleme);
+  await ayar({ inceleme_bitis: GECMIS, satis_acik: "0" });
+  const satisKapali = await gir(yeni("yeni"));
+  not("satış kapalıyken pay ayrılmaz: deneyenler girer", satisKapali === "hazir", satisKapali);
+  await ayar({ satis_acik: "1", butce_pay_usd: "0" });
+  const kapaliPay = await gir(yeni("yeni"));
+  not("pay 0 iken bütçe kimseyi durdurmaz", kapaliPay === "hazir", kapaliPay);
+  await ayar({ butce_pay_usd: "5" });
+  const o2 = await olc();
+  const donus = await gir(yeni("yeni"));
+  not("sınır yükselince ücretsiz deneme yeniden açılır", o2?.kalan_usd > 5 && donus === "hazir", `${o2?.kalan_usd} $, ${donus}`);
 } catch (e) {
   not("deneme hatasız bitti", false, String((e && e.stack) || e));
 } finally {
   fs.writeFileSync(RC, JSON.stringify(eskiRc));
+  await fetch(`${MODEL}/butce`).catch(() => {});
   await ayar(once).catch(() => {});
   await bekle(200);
 }

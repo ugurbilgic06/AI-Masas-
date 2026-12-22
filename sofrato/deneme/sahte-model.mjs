@@ -14,6 +14,9 @@ let hatirlaNotu = null;
 let gosterIste = false;
 // OpenRouter'ın bağlantıyı geri çevirmesi: /red?durum=429&kac=1&govde=... (sonraki "kac" bağlantı)
 let red = { durum: 429, kac: 0, govde: "" };
+// Anahtarda kalan bütçe (USD): /butce?kalan=3; değersiz çağrı olağan tutara döndürür.
+const BUTCE = 39.58;
+let kalanButce = BUTCE;
 const log = (...a) => { const s = new Date().toISOString().slice(11, 23) + " " + a.join(" "); gunluk.push(s); console.log(s); };
 
 function tonPcm(ms, hz = 220) {
@@ -25,7 +28,7 @@ let instacartSayac = 0;
 const srv = http.createServer((req, res) => {
   if (req.url.startsWith("/api/v1/key")) {
     res.writeHead(200, { "Content-Type": "application/json" });
-    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: 39.58 } }));
+    return res.end(JSON.stringify({ data: { label: "sahte", usage: 0.42, usage_daily: 0.1, limit: 40, limit_remaining: kalanButce } }));
   }
   if (req.url.startsWith("/red?")) {
     const q = new URL(req.url, "http://x").searchParams;
@@ -33,6 +36,13 @@ const srv = http.createServer((req, res) => {
     log("red", JSON.stringify(red));
     res.writeHead(200, { "Content-Type": "application/json" });
     return res.end(JSON.stringify(red));
+  }
+  if (req.url.startsWith("/butce")) {
+    const q = new URL(req.url, "http://x").searchParams;
+    kalanButce = q.has("kalan") ? Number(q.get("kalan")) : BUTCE;
+    log("butce", kalanButce);
+    res.writeHead(200, { "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ kalan: kalanButce }));
   }
   if (req.url === "/gunluk") { res.writeHead(200); return res.end(gunluk.join("\n")); }
   // Denemeler için: /ayar?bekle=0 zamanlayıcıyı beklemesiz kurar (bekleme modu açılmaz), /ayar?bekle=1 geri alır.

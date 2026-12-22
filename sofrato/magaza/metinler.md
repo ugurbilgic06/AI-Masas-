@@ -152,7 +152,7 @@ EN:
 
 1. Mirac RevenueCat'e App Store .p8 anahtarını ve Play hizmet hesabı JSON'unu yükler; denetim validate-app-credentials ile.
 2. Yasal sayfaların satış metni (yenileme, iptal, ek dakika, RevenueCat) Mirac'ın onayıyla yayınlanır.
-3. Sunucu 0.16.1 yayınlanır: inceleme süresi (cihaz başına 60 dk) ve RevenueCat genel anahtarları. İnceleme notundaki "60 while the app is in review" ancak bundan sonra doğrudur; o güne kadar gönderilmez.
+3. Sunucu 0.16.2 yayınlanır: inceleme süresi (cihaz başına 60 dk) ve RevenueCat genel anahtarları. İnceleme notundaki "60 while the app is in review" ancak bundan sonra doğrudur; o güne kadar gönderilmez.
 4. Test ayarları geri alınır: ucretsiz_sn 600, ip_gunluk_sn 2400, desen_deneme 3, desen_cihaz_gunluk 10, desen_ag_gunluk 6.
 5. Canlı şefin OpenRouter anahtarının 50 $ toplam sınırı yükseltilir.
 6. App Privacy yayını, beş ürünün sürüm sayfasında seçilmesi, incelemeye gönderim. Google Play'de yönetilen yayın ilk yayından önce açılamaz: doğrudan üretim gönderimi, Google onaylayınca kendiliğinden yayına girer; seçenek önce kapalı test.

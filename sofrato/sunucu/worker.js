@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.16.1";
+const SURUM = "0.16.2";
 const ALAN = "https://sofrato.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-mihzwy/sofrato";
 const OR = "https://openrouter.ai/api";
@@ -57,6 +57,7 @@ const VARSAYILAN = {
   desen_toplam_gunluk: 300, // tüm cihazlarda günlük okuma denemesi (maliyet sigortası)
   desen_model: "google/gemini-4-neon", // desen fotoğrafını okuyan model (görsel girdi, JSON çıktı)
   anahtar_limit_usd: 20, // OpenRouter bağlanırken anahtara yazılan harcama sınırı (USD); yenilemede yeniden onaylanır
+  butce_pay_usd: 5, // anahtarda bu kadardan az kalınca ücretsiz kullanım durur, kalan parası ödenmiş dakikalara ayrılır; 0 kapalı
   dolap_acik: 1, // Dolap: elindeki malzemelerle şefin önerileri ve öneriden tarif (Mirac 20 Ara isteği); 0 kapalı
   dolap_model: "google/gemini-3.8-flash", // dolap önerisi ve tarifi yazan model (yalnız metin, JSON çıktı)
   dolap_cihaz_gunluk: 20, // bir cihazın günlük dolap isteği (öneri + tarif)
@@ -334,7 +335,8 @@ async function panelOzeti(env) {
     for (const b of PANEL_ISTEK) kullanim[b] = tam ? { kisi: ib.get(`${g}|${b}`)?.kisi ?? 0, adet: ib.get(`${g}|${b}`)?.adet ?? 0 } : null;
     gunler.push({ gun: g, aktif: acilisSayi(g, "aktif"), yeni: acilisSayi(g, "yeni"), kullanim });
   }
-  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, gunler, adlar: PANEL_ADLAR };
+  // butce: şefin OpenRouter anahtarı; sınır dolunca şef herkese kapanır. Ölçüm yoksa null.
+  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, butce: await merkez(env).butce(), gunler, adlar: PANEL_ADLAR };
 }
 
 // ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
@@ -862,6 +864,8 @@ const ana = {
         ])
       );
     }
+    // Şefin kalan bütçesi (butceAz).
+    if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 3) ctx.waitUntil(merkez(env).anahtarDurumu().catch(() => {}));
     // Toplu çeviriler: bekleyen bir toplu isteği yoklar, biteni indirip dosyalarını kurar.
     ctx.waitUntil(ceviriTakip(env).then((s) => s && (s.durum === "bitti" || s.durum === "sıradaki") && kaydet(env, "ceviri", s)).catch((e) => kaydet(env, "ceviri", { ok: false, hata: String((e && e.stack) || e).slice(0, 600) })));
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (ör. öz test).
@@ -1390,6 +1394,9 @@ async function desenHakki(env, ayar, cihaz, plan) {
   return { acik: true, kalan: Math.max(0, hak - (r?.n || 0)), sinirsiz, plan: ["abone", "hepsi"].includes(ayar.desen_plan) ? ayar.desen_plan : "bassef" };
 }
 
+/** Şefin bütçesi azaldıysa ücretsiz kullanıcının modele giden istekleri de durur (Merkez.butceAz); abone ve ek dakikası olan sürer. */
+const butceDurdurur = async (m, d) => d.plan === "ucretsiz" && !(d.paket_sn > 0) && (await m.butceAz());
+
 async function desenIstek(req, env, ctx, url) {
   if (!uygulamadanMi(req, url)) return json({ ok: false, kod: "koken", neden: "Sofrato yalnız telefon uygulamasında çalışır." }, 403);
   const g = await req.json().catch(() => ({}));
@@ -1406,6 +1413,7 @@ async function desenIstek(req, env, ctx, url) {
   if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
+  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
   // Her deneme (başarısız okumalar dahil) modele maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır.
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
@@ -1626,6 +1634,7 @@ async function dolapIstek(req, env, ctx, url, tur) {
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda." }, 503);
   const d = await m.cihazDurumu(cihaz);
+  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
   const sayaclar = [artir("dolap:toplam"), artir("dolap:c:" + cihaz)];
@@ -2240,6 +2249,7 @@ async function gorIstek(req, env, ctx, url) {
   if (hak.kalan <= 0) return json({ ok: false, kod: "hak", neden: hak.sinirsiz ? "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin." : "Deneme tarif okuma hakkını kullandın.", hak }, 402);
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.", hak }, 503);
+  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Tarif okuma bugün çok yoğun. Yarın tekrar dene.", hak }, 429);
   // Her deneme modele (ya da kaynağa) maliyet çıkarır: cihaz, ağ (ücretsiz planda) ve toplam günlük sayılır (tarif okumayla ortak).
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
@@ -2295,6 +2305,7 @@ async function dolapFotoIstek(req, env, ctx, url) {
   const anahtar = await m.anahtar();
   if (!anahtar) return json({ ok: false, kod: "anahtar_yok", neden: "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin." }, 503);
   const d = await m.cihazDurumu(cihaz);
+  if (await butceDurdurur(m, d)) return json({ ok: false, kod: "yogun", neden: "Şef bugün çok yoğun. Yarın yine buradayız." }, 429);
   const gn = gun();
   const artir = (k) => env.DB.prepare("INSERT INTO desen_sayac (anahtar, gun, n) VALUES (?, ?, 1) ON CONFLICT(anahtar, gun) DO UPDATE SET n = n + 1 RETURNING n").bind(k, gn);
   const sayaclar = [artir("dolap:toplam"), artir("dolap:c:" + cihaz)];
@@ -2600,6 +2611,7 @@ export class Merkez extends DurableObject {
       a.desen_deneme = Math.max(a.desen_deneme, a.inceleme_desen);
       a.desen_cihaz_gunluk = Math.max(a.desen_cihaz_gunluk, a.inceleme_desen * 2);
       a.desen_ag_gunluk = Math.max(a.desen_ag_gunluk, a.inceleme_desen_ag);
+      a.butce_pay_usd = 0;
     }
     return a;
   }
@@ -2663,6 +2675,7 @@ export class Merkez extends DurableObject {
     await this.ctx.storage.put("or_anahtar", j.key);
     await this.ctx.storage.put("or_baglanti", { t: Date.now() });
     await this.ctx.storage.delete("pkce");
+    await this.ctx.storage.delete("butce"); // eski anahtarın ölçümü yenisini durdurmasın
     return { ok: true };
   }
   async anahtarDurumu() {
@@ -2671,6 +2684,7 @@ export class Merkez extends DurableObject {
     const r = await fetch(OR + "/v1/key", { headers: { Authorization: "Bearer " + k } });
     const j = await r.json().catch(() => ({}));
     const d = j.data || {};
+    if (r.ok) await this.ctx.storage.put("butce", { kalan_usd: d.limit_remaining ?? null, limit_usd: d.limit ?? null, olcum_ts: Date.now() });
     return {
       bagli: r.ok,
       http: r.status,
@@ -2682,6 +2696,18 @@ export class Merkez extends DurableObject {
       gunluk: d.usage_daily,
       baglanti: await this.ctx.storage.get("or_baglanti"),
     };
+  }
+  /** OpenRouter anahtarında kalan bütçenin son ölçümü (on dakikada bir tazelenir); ölçüm yoksa null, sınırsız anahtarda kalan_usd null. */
+  async butce() {
+    return (await this.ctx.storage.get("butce")) || null;
+  }
+  /**
+   * Bütçe azaldı mı: ücretsiz kullanım durur ki parasını ödeyen şefsiz kalmasın. Satış kapalıyken pay ayrılmaz (ödeyen yok),
+   * mağaza incelemesi sürerken de (incelemeci ücretsiz kullanıcıdır, hakAyarlari). Bir saatten eski ölçüm kimseyi durdurmaz.
+   */
+  async butceAz() {
+    const [a, b] = await Promise.all([this.hakAyarlari(), this.butce()]);
+    return !!a.satis_acik && typeof b?.kalan_usd === "number" && Date.now() - b.olcum_ts < 3600e3 && b.kalan_usd < a.butce_pay_usd;
   }
   /** Bugünkü canlı süre (sn): toplam ve yalnız ücretsiz denemeler (ip_gun'daki "*" satırı bütün ağların toplamıdır). */
   async gunSuresi() {
@@ -2747,13 +2773,13 @@ export class Merkez extends DurableObject {
     };
   }
   /**
-   * Canlı şef açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük tavan doldu).
-   * Parası ödenmiş dakika (abonelik, ek paket) ücretsiz denemelerin günlük bütçesine takılmaz; yalnız güvenlik tavanı vardır.
+   * Canlı şef açık mı; kapalıysa neden: "kurulum" (OpenRouter anahtarı yok) ya da "yogun" (günlük tavan doldu, bütçe azaldı).
+   * Parası ödenmiş dakika (abonelik, ek paket) ücretsiz denemelerin günlük süresine ve bütçe payına takılmaz; yalnız güvenlik tavanı vardır.
    */
   async servisDurumu(a, odemeli) {
     if (!(await this.anahtar())) return { servis: false, servis_neden: "kurulum" };
     const g = await this.gunSuresi();
-    const dolu = odemeli ? g.toplam >= a.odemeli_tavan_sn : g.ucretsiz >= a.gunluk_tavan_sn;
+    const dolu = odemeli ? g.toplam >= a.odemeli_tavan_sn : g.ucretsiz >= a.gunluk_tavan_sn || (await this.butceAz());
     return dolu ? { servis: false, servis_neden: "yogun" } : { servis: true, servis_neden: null };
   }
   async oturumBasla(cihaz, ip, oturum) {
@@ -4465,7 +4491,7 @@ async function yonetim(req, env, url, ctx) {
 ${monitorHtml(mon, kod)}
 <h2>Ayarlar</h2>
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">
-${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn, toplam)")}${alan("ip_gunluk_sn", "Ücretsiz denemeler: ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("inceleme_desen", "İnceleme sürerken okutulabilecek tarif")}${alan("inceleme_desen_ag", "İnceleme sürerken ağ başına günlük okuma")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("kopuk_sn", "Bağlantısı kopan telefonun pişirmesini kapat (sn, 0 kapalı)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("gor_model", "Gördüğünü pişir modeli")}${alan("gor_video_model", "YouTube videosu modeli")}${alan("gor_video_max_sn", "En uzun YouTube videosu (sn)")}${alan("gor_video_bilinmeyen", "Süresi okunamayan YouTube videosu modele gitsin (0/1)")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
+${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı, 1.1)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms, 1.1)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn, toplam)")}${alan("ip_gunluk_sn", "Ücretsiz denemeler: ağ başına günlük (sn)")}${alan("butce_pay_usd", "Bütçe payı (USD; anahtarda bundan az kalınca ücretsiz kullanım durur, 0 kapalı)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("inceleme_desen", "İnceleme sürerken okutulabilecek tarif")}${alan("inceleme_desen_ag", "İnceleme sürerken ağ başına günlük okuma")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("kopuk_sn", "Bağlantısı kopan telefonun pişirmesini kapat (sn, 0 kapalı)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("abone_katki_tl", "Abonenin net katkısı (TL, başa baş ölçütü)")}${alan("usd_tl", "Dolar kuru (TL)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("sef_dk", "Şef: aylık dakika")}${alan("bassef_dk", "Baş Şef: aylık dakika")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz; Apple 3.1.1)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("magaza_ios", "Tanıtım bağlantısı App Store'a gitsin (0/1)")}${alan("magaza_android", "Tanıtım bağlantısı Google Play'e gitsin (0/1)")}${alan("apple_pt", "App Store kampanya sağlayıcı kodu (pt)")}${alan("davet_sn", "Davet ödülü (sn, ikisine; 0 kapalı)")}${alan("davet_max", "Kişi başı en çok ödüllü davet")}${alan("davet_esik_sn", "Davetlinin ödülden önce şefle pişireceği süre (sn)")}${alan("davet_gun", "Davet kodu ilk pişirmeden sonra kaç gün girilebilir")}${alan("desen_acik", "Kendi desenin (0 kapalı, 1 açık, 1.1)")}${alan("desen_deneme", "Desen: ücretsiz cihazın toplam hakkı")}${alan("desen_plan", "Kendi tarifin: günlük tavanla okuyan planlar (bassef / abone / hepsi)")}${alan("desen_gunluk", "Desen: günlük tavan")}${alan("desen_cihaz_gunluk", "Desen: cihaz başı günlük deneme (başarısız dahil)")}${alan("desen_ag_gunluk", "Desen: ücretsiz planda ağ başı günlük deneme")}${alan("desen_toplam_gunluk", "Desen: tüm cihazlarda günlük deneme")}${alan("desen_model", "Desen okuma modeli")}${alan("dolap_acik", "Dolap: şefin önerileri (0 kapalı, 1 açık)")}${alan("dolap_model", "Dolap modeli")}${alan("gor_model", "Gördüğünü pişir modeli")}${alan("gor_video_model", "YouTube videosu modeli")}${alan("gor_video_max_sn", "En uzun YouTube videosu (sn)")}${alan("gor_video_bilinmeyen", "Süresi okunamayan YouTube videosu modele gitsin (0/1)")}${alan("dolap_cihaz_gunluk", "Dolap: cihaz başı günlük istek")}${alan("dolap_ag_gunluk", "Dolap: ücretsiz planda ağ başı günlük istek")}${alan("dolap_toplam_gunluk", "Dolap: tüm cihazlarda günlük istek")}
 <button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Tarif/adım</th><th>Şefin son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}
 <h2>Son oturumlar</h2><table><tr><th>Zaman</th><th>Cihaz</th><th>Tarif</th><th>Adım</th><th>Süre</th><th>Kare/yakın</th><th>Tur</th><th>Kapanış</th><th>Platform</th></tr>${satirlar}</table>`
