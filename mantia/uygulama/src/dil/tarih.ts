@@ -10,6 +10,9 @@ interface TarihVerisi {
 }
 const VERI = HAM as Record<string, TarihVerisi | undefined>;
 
+/** Ayın ilk gününü sıra sayısıyla yazan diller ("1er avril", "1º aprile"); sistem oralarda da düz "1" yazar. */
+const ILK_GUN: Record<string, string | undefined> = { fr: "1er", it: "1º", pt: "1º" };
+
 export interface TarihBicimi {
   weekday?: "short" | "long";
   day?: "numeric";
@@ -21,13 +24,23 @@ export interface TarihBicimi {
 export function tarih(d: Date, b: TarihBicimi): string {
   const v = VERI[dil()];
   const kalip = v?.kalip[[b.weekday, b.day && "d", b.month, b.year && "y"].map((x) => x ?? "").join("-")];
-  if (!v || !kalip) return d.toLocaleDateString(yerel(), b);
+  if (!v || !kalip) {
+    const metin = d.toLocaleDateString(yerel(), b);
+    const ilk = b.day && d.getDate() === 1 && ILK_GUN[dil()];
+    return ilk ? metin.replace(/\b1\b/, ilk) : metin;
+  }
   return kalip.replace(/\{([gaty])(\d*)\}/g, (_, ne: string, i: string) => {
     if (ne === "g") return v.adlar[+i][d.getDay()];
     if (ne === "a") return v.adlar[+i][d.getMonth()];
     return String(ne === "t" ? d.getDate() : d.getFullYear());
   });
 }
+
+// Gün adını cümle içinde de büyük harfle yazan diller.
+const BUYUK_GUN = new Set(["de", "el", "en", "fil", "id"]);
+
+/** Listede büyük harfle duran gün adı ("Vendredi", "Çarşamba (gece, Rahu)") cümlenin içinde nasıl yazılıyorsa öyle. */
+export const cumledeGun = (ad: string): string => (BUYUK_GUN.has(dil()) ? ad : ad[0].toLocaleLowerCase(yerel()) + ad.slice(1));
 
 // Saatin iki haneyle yazıldığı diller ("00:58"). WebKit "numeric" istenince baştaki sıfırı atar, Chromium atmaz.
 const IKI_HANE = new Set("da de et fr hr id it lt lv nb nl pl pt ro ru sl sr sv th tr uk".split(" "));

@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it } from "vitest";
 import { dilKur, type DilKodu } from "../src/dil/dil";
-import { saatDakika, tarih, type TarihBicimi } from "../src/dil/tarih";
+import { cumledeGun, saatDakika, tarih, type TarihBicimi } from "../src/dil/tarih";
 import VERI from "../src/dil/tarih-verisi.json";
 
 const BICIMLER: TarihBicimi[] = [
@@ -31,5 +31,25 @@ describe("Android WebView'ın takvim adlarını taşımadığı diller", () => {
   it("öteki dillerde sistemin biçimi kullanılır", () => {
     dilKur("de", {});
     expect(tarih(new Date(1994, 7, 21), { day: "numeric", month: "long", year: "numeric" })).toBe("21. August 1994");
+  });
+});
+
+describe("cümle içinde gün", () => {
+  it("ayın ilki Fransızca, İtalyanca ve Portekizcede sıra sayısıyla yazılır", () => {
+    const ilk = new Date(2001, 3, 1);
+    for (const [kod, beklenen] of [["fr", "dimanche 1er avril"], ["it", "domenica 1º aprile"], ["pt", "domingo, 1º de abril"], ["es", "domingo, 1 de abril"], ["ca", "diumenge, 1 d’abril"]] as const) {
+      dilKur(kod, {});
+      expect(tarih(ilk, { weekday: "long", day: "numeric", month: "long" }).replace("'", "’")).toBe(beklenen);
+    }
+    dilKur("fr", {});
+    expect(tarih(new Date(2001, 3, 11), { day: "numeric", month: "long", year: "numeric" })).toBe("11 avril 2001");
+    expect(tarih(ilk, { month: "long", year: "numeric" })).toBe("avril 2001");
+  });
+
+  it("gün adı dilin yazdığı gibi: yalnız ilk harfi küçülür, Almanca ve İngilizcede büyük kalır", () => {
+    for (const [kod, ad, beklenen] of [["fr", "Mercredi (nuit, Rahu)", "mercredi (nuit, Rahu)"], ["tr", "Çarşamba (gece, Rahu)", "çarşamba (gece, Rahu)"], ["de", "Freitag", "Freitag"], ["en", "Friday", "Friday"], ["ja", "金曜日", "金曜日"]] as const) {
+      dilKur(kod, {});
+      expect(cumledeGun(ad)).toBe(beklenen);
+    }
   });
 });

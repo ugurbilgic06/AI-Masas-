@@ -125,7 +125,7 @@
                 e.preventDefault();
                 disAc(yasalAdres("gizlilik"));
               }}>{t("Privacy Policy")}</button
-            >.
+            >
           </OnayKutusu>
         </div>
       </section>

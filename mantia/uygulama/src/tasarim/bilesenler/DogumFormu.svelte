@@ -72,7 +72,7 @@
       <Simge ad="konum" boyut={20} />
       <span class="dolgu">
         {yerEtiketi(yer)}
-        <small>{yer.tz}</small>
+        <small>{yer.tz.replace(/_/g, " ")}</small>
       </span>
       <button type="button" class="bag" onclick={() => (yer = null)}>{t("Change")}</button>
     </div>

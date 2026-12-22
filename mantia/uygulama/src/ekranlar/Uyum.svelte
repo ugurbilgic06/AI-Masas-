@@ -4,6 +4,7 @@
   import { kucuk, t } from "../dil/dil";
   import type { Kisi } from "../cekirdek/depo";
   import { aboneMi, benimHaritam, geri, git, isaretAdi, kayit, kisiHaritasi, kisiler, ui, uyumYorumu } from "../cekirdek/uygulama.svelte";
+  import { ilkBuyuk } from "../cekirdek/yardimci";
   import { buyukUclu, type KisiHaritasi } from "../gok/kisi";
   import { ISARET_SEMBOL, ELEMENT, type Cisim, type Isaret } from "../gok/temel";
   import { caprazAcilar, cinIliskisi, elementIliskisi, uyumTonu, type CaprazAci } from "../gok/uyum";
@@ -63,7 +64,7 @@
     const r = elementIliskisi(a, b);
     const ea = kucuk(t(bas(ELEMENT[a])));
     const eb = kucuk(t(bas(ELEMENT[b])));
-    return r === "same" ? t("Both {0}: you get each other quickly.", ea) : r === "complementary" ? t("{0} and {1} feed each other.", bas(ea), eb) : t("{0} and {1} work differently, which can teach you both.", bas(ea), eb);
+    return r === "same" ? t("Both {0}: you get each other quickly.", ea) : r === "complementary" ? t("{0} and {1} feed each other.", ilkBuyuk(ea), eb) : t("{0} and {1} work differently, which can teach you both.", ilkBuyuk(ea), eb);
   }
 
   const cinCumlesi = $derived.by(() => {
@@ -205,7 +206,7 @@
               {const uyumlu = $derived(x.tur === "trine" || x.tur === "sextile")}
               <li>
                 <span class={["glif", "isaret", { uyumlu, gergin: !uyumlu && x.tur !== "conjunction" }]} aria-hidden="true">{x.tur === "conjunction" ? "☌" : x.tur === "trine" ? "△" : x.tur === "sextile" ? "⚹" : x.tur === "square" ? "□" : "☍"}</span>
-                <span class="dolgu"><b>{aciSatiri(x)}</b><small>{bas(ciftTemasi(x.ben, x.o))}</small></span>
+                <span class="dolgu"><b>{aciSatiri(x)}</b><small>{ilkBuyuk(ciftTemasi(x.ben, x.o))}</small></span>
               </li>
             {/each}
           </ul>

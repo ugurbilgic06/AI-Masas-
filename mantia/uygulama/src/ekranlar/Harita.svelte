@@ -5,7 +5,8 @@
   // Hepsi telefonda hesaplanır; rehberle konuşma "harita" okuması olarak açılır.
   import { kucuk, t } from "../dil/dil";
   import { ondalik } from "../dil/sayi";
-  import { saatDakika, tarih } from "../dil/tarih";
+  import { cumledeGun, saatDakika, tarih } from "../dil/tarih";
+  import { ilkBuyuk } from "../cekirdek/yardimci";
   import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { buyukUclu, yerelDogum } from "../gok/kisi";
   import { CISIM_SEMBOL, CISIMLER, ELEMENT, GEZEGENLER, ISARET_SEMBOL, NITELIK, dereceDakika, isaretBul, type Cisim, type Element, type Isaret, type Nitelik } from "../gok/temel";
@@ -384,7 +385,7 @@
             </li>
             <li>
               <span class="glif renk" style:background={TAY_RENK[k.tay]} aria-hidden="true"></span>
-              <span class="dolgu"><b>{t("Thai birthday color: {0}", tay.renk)}</b><small>{t("Born on a {0}. In Thailand, people wear their birthday color for luck.", tay.gun)}</small></span>
+              <span class="dolgu"><b>{t("Thai birthday color: {0}", tay.renk)}</b><small>{ilkBuyuk(t("Born on a {0}. In Thailand, people wear their birthday color for luck.", cumledeGun(tay.gun)))}</small></span>
             </li>
             <li>
               <span class="glif"><Simge ad="yaprak" boyut={17} /></span>

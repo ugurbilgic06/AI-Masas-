@@ -5,6 +5,8 @@
 // Türkçe arayüz yurt dışındaki Türkçe konuşanlar için var (Mirac 21 Ara 12.25). Türkiye'de falcılık suç (677 sayılı
 // kanun): uygulama orada yayınlanmaz, sunucu Türkiye'den gelen bağlantıyı kapalı ülke sayar.
 
+import { okunusaUydur, rehbereUydur } from "./ekler";
+
 export type DilKodu = (typeof DILLER)[number]["kod"];
 
 /** Desteklenebilecek diller, kendi adlarıyla. Seçim listesinde yalnız sözlüğü olanlar görünür (dilSecenekleri).
@@ -87,28 +89,21 @@ export const yerel = (): string => kod;
 export const kucuk = (s: string): string => (kod === "de" ? s : s.toLocaleLowerCase(kod));
 export const sagdanMi = (): boolean => SAGDAN.has(kod);
 
-/** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer. Sayı alan metinlerde ilk argüman sayıdır. */
+/** Kaynak metni seçili dile çevirir; {0}, {1} yerine argümanlar girer, ek ve fiil araya giren ada uyar (ekler.ts).
+ *  Sayı alan metinlerde ilk argüman sayıdır. */
 export function t(kaynak: string, ...args: (string | number | null | undefined)[]): string {
   const v = sozluk[kaynak];
   let s: string;
   if (v == null) s = kaynak;
   else if (typeof v === "string") s = v;
   else s = v[cogul.select(Number(args[0]))] ?? v.other ?? kaynak;
-  return args.length ? s.replace(/\{(\d+)\}/g, (m, i) => (args[+i] != null ? String(args[+i]) : m)) : s;
+  if (!args.length) return s;
+  const dolu = rehbereUydur(s, args).replace(/\{(\d+)\}/g, (m, i) => (args[+i] != null ? String(args[+i]) : m));
+  return okunusaUydur(dolu, kod);
 }
 
 /** Çeviri listesine girer ama burada çevrilmez: veri değeri İngilizce kalır, ekranda t(deger) ile yazılır. */
 export const m = <T extends string>(s: T): T => s;
-
-/** Sayılı metin: çoğul biçimi `sayi`ya göre seçilir, {0} yerine `gorunen` yazılır ("1 minute", "5 minutes"). */
-export function tn(kaynak: string, sayi: number, gorunen: string): string {
-  const v = sozluk[kaynak];
-  let s: string;
-  if (v == null) s = kaynak;
-  else if (typeof v === "string") s = v;
-  else s = v[cogul.select(sayi)] ?? v.other ?? kaynak;
-  return s.replace(/\{0\}/g, gorunen);
-}
 
 /** {@html} için: çeviriyi kaçışlar, yalnız <b> ve </b> etiketlerini bırakır (çeviri modelden gelir, güvenilmez). */
 export function tb(kaynak: string, ...args: (string | number | null | undefined)[]): string {

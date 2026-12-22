@@ -94,12 +94,15 @@
 </div>
 
 <style>
+/* Zemin ince kenar payının altına uzar, iPhone Duo'nun 84 pt'lik saat ve pil şeridine girmez: oradaki yazı koyudur. */
 .sahne {
+  --tasma-sag: min(var(--sag), max(0px, (70px - var(--sag)) * 100));
+  --tasma-sol: min(var(--sol), max(0px, (70px - var(--sol)) * 100));
   position: relative;
   isolation: isolate;
-  margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
+  margin: 0 calc(-1 * var(--tasma-sag)) 0 calc(-1 * var(--tasma-sol));
   overflow: hidden;
-  padding: 1.25rem var(--sag) 1.375rem var(--sol);
+  padding: 1.25rem var(--tasma-sag) 1.375rem var(--tasma-sol);
   background: var(--gok-sahne);
   color: var(--gok-yazi);
 }
