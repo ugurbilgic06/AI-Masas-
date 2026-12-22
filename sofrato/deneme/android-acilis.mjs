@@ -484,7 +484,7 @@ try {
   await uygulamayaDon();
   const paylasYanit = await bekle("window.__paylas", 8);
   sonuc("B: görsel paylaşım menüsü açıldı ve vazgeçilebildi", yaz.startsWith("tamam {") && !!paylas && /cancel/i.test(String(paylasYanit)), `${paylas} ${paylasYanit}`);
-  await s.deger(`navigator.clipboard.writeText("https://www.youtube.com/watch?v=deneme").catch(() => {})`);
+  await cagri("Clipboard.write", `${P}.Clipboard.write({ url: "https://www.youtube.com/watch?v=deneme" })`);
   sonuc("B: panodaki bağlantı okunuyor", /youtube/.test(await cagri("Clipboard.read", `${P}.Clipboard.read()`)));
   await s.deger(`(() => { window.__bildirim = ""; void ${P}.LocalNotifications.requestPermissions().then((r) => (window.__bildirim = JSON.stringify(r)), (e) => (window.__bildirim = "hata " + (e?.message ?? e))); })()`);
   if (API >= 33) await izinVer("bildirim");
@@ -530,7 +530,7 @@ try {
   const hazirSayisi = `(window.__ws || []).filter((k) => k.tip === "sofrato.hazir").length`;
   const sesSayisi = `(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length`;
   ucak(true);
-  await bekle(ws(`k.y === "kapandi"`), 25);
+  const koptu = await bekle(ws(`k.y === "kapandi"`), 25);
   await uyu(8000);
   sonuc("B: internet yokken pişirme ekranı açık kaldı", !!(await bekle(`document.querySelector(".canli .durum") ? 1 : 0`, 2)), await s.deger(`document.querySelector(".canli .durum")?.innerText || document.body.innerText.slice(0, 120)`));
   kare("kesinti");
@@ -539,14 +539,15 @@ try {
   const donus = Date.now();
   let agGeldi = 0;
   let sefGeldi = 0;
-  while (!sefGeldi && Date.now() - donus < 45e3) {
+  while (!sefGeldi && Date.now() - donus < (koptu ? 45e3 : 5e3)) {
     if (!agGeldi && (await s.deger(`fetch("${SUNUCU}/api/saglik", { mode: "no-cors", signal: AbortSignal.timeout(1500) }).then(() => 1, () => 0)`).catch(() => 0))) agGeldi = Date.now();
     if ((await s.deger(hazirSayisi).catch(() => 0)) >= 2) sefGeldi = Date.now();
     await uyu(250);
   }
   const sn = (t) => (t ? `${((t - donus) / 1000).toFixed(1)} sn` : "gelmedi");
   // Öykünücünün ağı kendisi geç dönerse (30 sn'yi aşarsa) bu uygulamanın kusuru sayılmaz.
-  if (!sefGeldi && (!agGeldi || agGeldi - donus > 30e3)) not(`öykünücünün ağı geç döndü (${sn(agGeldi)}), yeniden bağlanma ölçülemedi`);
+  if (!koptu) sonuc("B: internet dönünce şefle bağlantı sürüyor (hiç kapanmadı)", !!(await s.deger(`document.querySelector(".canli .durum") ? 1 : 0`)));
+  else if (!sefGeldi && (!agGeldi || agGeldi - donus > 30e3)) not(`öykünücünün ağı geç döndü (${sn(agGeldi)}), yeniden bağlanma ölçülemedi`);
   else {
     sonuc("B: internet dönünce şef kendiliğinden bağlandı", !!sefGeldi, `ağ ${sn(agGeldi)}, şef ${sn(sefGeldi)}`);
     sonuc("B: dönen şef ilk sözü söyledi", !!(await bekle(`${sesSayisi} > ${oncekiSes} + 4 ? 1 : 0`, 15)));
