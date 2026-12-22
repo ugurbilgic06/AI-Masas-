@@ -7,6 +7,8 @@ import { t } from "../dil/dil";
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
 /** Uygulamanın Android eklentisi (CubukZeminiPlugin.java); iPhone'da ve tarayıcıda yoktur. */
 type CubukZemini = { boya(o: { ust: string; alt: string }): Promise<void> };
+/** Uygulamanın eklentisi (EkranPlugin.java, EkranPlugin.swift): ekranı açık tutar; tarayıcıda yoktur. */
+type Ekran = { acikTut(o: { acik: boolean }): Promise<unknown> };
 type Uygulama = { addListener(ad: string, f: () => void): Promise<unknown> | unknown; minimizeApp(): Promise<void> };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
@@ -84,19 +86,51 @@ export function disAc(adres: string) {
   window.open(adres, "_blank", "noopener");
 }
 
-/** Derste ekran kararmasın. */
+type Kilit = { released?: boolean; release(): Promise<void> };
+
+/** Ekranı açık tutmak isteyenler; sonuncusu bırakınca telefonun kendi süresi işler. */
+const uyaniklar = new Set<Uyanik>();
+
+/** Eller iş başındayken ekran kararmasın. Telefonda uygulamanın eklentisiyle: WebKit sayfanın isteğini ilk kez ancak bir
+ *  dokunuştan sonraki birkaç saniyede kabul ediyor, ilk pişirmede araya izin pencereleri giriyor. */
 export class Uyanik {
-  private kilit: { release(): Promise<void> } | null = null;
+  private kilit: Kilit | null = null;
   async iste() {
+    uyaniklar.add(this);
+    const ekran = eklenti<Ekran>("Ekran");
+    if (ekran) return void sessiz(ekran.acikTut({ acik: true }));
     try {
-      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<{ release(): Promise<void> }> } }).wakeLock;
-      if (wl) this.kilit = await wl.request("screen");
+      const wl = (navigator as Navigator & { wakeLock?: { request(t: "screen"): Promise<Kilit> } }).wakeLock;
+      // Uygulama arka plana geçince sistem kilidi kendisi bırakır (released): dönünce yeniden istenir.
+      if (wl && (!this.kilit || this.kilit.released)) this.kilit = await wl.request("screen");
+      if (!uyaniklar.has(this)) this.birak(); // beklerken vazgeçildi
     } catch {}
   }
   birak() {
+    uyaniklar.delete(this);
+    sessiz(eklenti<Ekran>("Ekran")?.acikTut({ acik: uyaniklar.size > 0 }));
     if (this.kilit) sessiz(this.kilit.release());
     this.kilit = null;
   }
+}
+
+/** Tarifin adımları eller iş başındayken de okunur: sayfa açıkken ekran kararmaz, yarım saat dokunulmazsa telefonun kendi
+ *  süresi işler. Sayfa kapanırken çağrılacak işlevi döndürür. */
+export function okurkenAcik(): () => void {
+  const u = new Uyanik();
+  let z = 0;
+  const dokundu = () => {
+    clearTimeout(z);
+    z = window.setTimeout(() => u.birak(), 30 * 60_000);
+    void u.iste();
+  };
+  dokundu();
+  addEventListener("pointerdown", dokundu);
+  return () => {
+    removeEventListener("pointerdown", dokundu);
+    clearTimeout(z);
+    u.birak();
+  };
 }
 
 export type PaylasimSonucu = "paylasildi" | "vazgecildi" | "indirildi" | "olmadi";

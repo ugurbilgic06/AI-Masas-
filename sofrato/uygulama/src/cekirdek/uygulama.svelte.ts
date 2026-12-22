@@ -583,7 +583,7 @@ function dersBitti(s: Sonuc) {
   ders.defter =
     p?.sofra && s.tarifBitti
       ? sofraDefteri(p, s.sureDk, s.kare)
-      : p && (s.tarifBitti || (p.id === SERBEST && s.sureDk >= 3 && s.kod !== "arka_plan"))
+      : p && (s.tarifBitti || (p.id === SERBEST && s.sureDk >= 3 && s.kod !== "arka_plan" && s.kod !== "mola"))
         ? defterEkle(p, s.sureDk, s.kare)
         : null;
   ders.sonuc = s;

@@ -19,6 +19,7 @@
 		9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E846302683BC004C1ED7 /* CapacitorView.swift */; };
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		A7E1C0DE2B9A400100000015 /* YasSinyali.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E1C0DE2B9A400100000014 /* YasSinyali.swift */; };
+		A7E1C0DE2B9A400100000022 /* EkranPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E1C0DE2B9A400100000021 /* EkranPlugin.swift */; };
 		15CF145DE2167FB8BE35DB82 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D5C196AB9A766C0E9E8BD176 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
@@ -36,6 +37,7 @@
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		A7E1C0DE2B9A400100000014 /* YasSinyali.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YasSinyali.swift; sourceTree = "<group>"; };
+		A7E1C0DE2B9A400100000021 /* EkranPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EkranPlugin.swift; sourceTree = "<group>"; };
 		A7E1C0DE2B9A400100000016 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
 		7B7A4F8471C2AEBC4D31999B /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		6B3EAFD9DD7681F4047741E7 /* ar */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ar; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -117,6 +119,7 @@
 				504EC3071FED79650016851F /* AppDelegate.swift */,
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
 				A7E1C0DE2B9A400100000014 /* YasSinyali.swift */,
+				A7E1C0DE2B9A400100000021 /* EkranPlugin.swift */,
 				A7E1C0DE2B9A400100000016 /* App.entitlements */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -256,6 +259,7 @@
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 				A7E1C0DE2B9A400100000015 /* YasSinyali.swift in Sources */,
+				A7E1C0DE2B9A400100000022 /* EkranPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -436,7 +440,7 @@
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 2X67VWA52X;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -460,7 +464,7 @@
 				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = 2X67VWA52X;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				INFOPLIST_FILE = App/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (

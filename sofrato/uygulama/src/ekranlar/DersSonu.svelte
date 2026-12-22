@@ -34,6 +34,8 @@
   const ekTeklif = $derived(aboneMi() || (ekSecildi && ekSatisMumkun()));
   const davetEt = $derived(kota && !aboneMi() && davetHakkiVar());
 
+  const duraklatildi = s.kod === "arka_plan" || s.kod === "mola";
+
   // Şef okulu dersi bitince: başlık, küçük karne (ilk kez bitirilen dersin damgası basılır) ve sıradaki ders.
   const okulDersi = !!p && s.tarifBitti && okulDersiMi(p.id);
 
@@ -44,7 +46,7 @@
     if (s.kod === "yas_kucuk") return t("Şef 18 yaş ve üstü için.");
     if (s.kod === "yas_dogrulama") return t("Yaş aralığın gerekli.");
     if (s.kod === "baglanti") return t("Bağlantı koptu.");
-    if (s.kod === "arka_plan") return t("Pişirme duraklatıldı.");
+    if (duraklatildi) return t("Pişirme duraklatıldı.");
     if (engel || s.kod === "yogun") return t("Pişirme durdu.");
     if (s.tarifBitti) return okulDersi ? t("Dersi bitirdin!") : t("Afiyet olsun!");
     if (acil) return t("Umarım yemeğin kurtuldu.");
@@ -93,9 +95,9 @@
   const ilkKez = !!okul && !!defterKaydi && okul.dersler.find((d) => d.tarif.id === p?.id)?.bitti === kayitBul(defterKaydi.id)?.zaman;
 
   // Acil şef bitince (kopma, izin ve duraklatma dışında) aynı 3 dakikayı yinelemek yerine şefle serbest pişirmeye geçilir.
-  const acilDevam = acil && !["izin", "baglanti", "yogun", "arka_plan", "yas_dogrulama"].includes(s.kod);
+  const acilDevam = acil && !duraklatildi && !["izin", "baglanti", "yogun", "yas_dogrulama"].includes(s.kod);
   const donusYazi = $derived(
-    ["izin", "yas_dogrulama", "yogun"].includes(s.kod) ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : s.kod === "arka_plan" ? t("Kaldığın yerden devam et") : acilDevam ? t("Şefle pişirmeye devam et") : t("Pişirmeye dön"),
+    ["izin", "yas_dogrulama", "yogun"].includes(s.kod) ? t("Tekrar dene") : s.kod === "baglanti" ? t("Tekrar bağlan") : duraklatildi ? t("Kaldığın yerden devam et") : acilDevam ? t("Şefle pişirmeye devam et") : t("Pişirmeye dön"),
   );
   // Duraklatılan ya da kopan pişirmeye dönüşte şef masa kontrolü beklemeden kaldığı yerden sürdürür.
   function donus() {
@@ -104,7 +106,8 @@
       if (serbestTarif) dersBaslat(serbestTarif, { hemen: true });
       return;
     }
-    if (p) dersBaslat(p, { devam: true, hemen: s.kod === "arka_plan" || s.kod === "baglanti" });
+    // Şef hiç çağrılmadan uzayan hazırlıktan dönülüyorsa yine masa kontrolü açılır.
+    if (p) dersBaslat(p, { devam: true, hemen: s.kod === "arka_plan" || s.kod === "baglanti" || (s.kod === "mola" && s.sureDk > 0) });
   }
   const kutlama = $derived(s.tarifBitti && baslik === t("Afiyet olsun!"));
 
@@ -140,7 +143,7 @@
       <Simge ad="kapat" />
     </button>
     <span class="sag">
-      <span class="etiket">{s.kod === "arka_plan" ? t("Duraklatıldı · {0}", saatYazi) : t("Pişirme bitti · {0}", saatYazi)}</span>
+      <span class="etiket">{duraklatildi ? t("Duraklatıldı · {0}", saatYazi) : t("Pişirme bitti · {0}", saatYazi)}</span>
       {#if paylasilir && p}
         <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label={t("İlerlemeni paylaş")}>
           <Simge ad="paylas" />

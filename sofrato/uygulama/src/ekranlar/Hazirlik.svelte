@@ -1,6 +1,7 @@
 <script lang="ts">
   // Pişirme öncesi hazırlık (mise en place): malzemeler ve ekipman tezgâha, işaretlenir; şef burada seçilir.
   // İşaretlemek zorunlu değil. "Pişirmeye başla" dokunuşun içinde dersi açar (iOS sesi ancak böyle açılır).
+  import { onMount } from "svelte";
   import { t } from "../dil/dil";
   import {
     dersBaslat,
@@ -16,7 +17,7 @@
     servisMesaji,
     ui
   } from "../cekirdek/uygulama.svelte";
-  import { titres } from "../cekirdek/platform";
+  import { okurkenAcik, titres } from "../cekirdek/platform";
   import { malzemeNotu, miktarYaz, oran } from "../icerik/olcu";
   import { sefBul } from "../icerik/sefler";
   import type { Tarif } from "../icerik/tipler";
@@ -51,6 +52,8 @@
     }
     dersBaslat(p);
   }
+
+  onMount(okurkenAcik);
 </script>
 
 <div class="ekran hazirlik">

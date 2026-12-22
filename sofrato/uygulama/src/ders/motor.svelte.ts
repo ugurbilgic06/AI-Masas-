@@ -73,6 +73,11 @@ export type DersBaglami = {
 const SESSIZ_UYARI_MS = 180_000;
 const SESSIZ_BEKLE_MS = 210_000;
 const ARKA_PLAN_MS = 45_000;
+/** Mola ya da hazırlık bu kadar sürerse kalkıp gidilmiştir: ekran, kamera ve mikrofon saatlerce açık kalmasın, pişirme
+ *  duraklar. Sessizce pişirip sesle dönen de olur, onun için uzundur. Şefin dönüp bakacağı zamanlayıcı en çok MOLA_ZAMAN_MS
+ *  içinde doluyorsa beklenir; daha uzunda telefonun bildirimi haber verir. */
+const MOLA_SON_MS = 30 * 60_000;
+const MOLA_ZAMAN_MS = 120 * 60_000;
 /** Telefon sesi bu kadar kesik kalırsa (görüşme sürüyordur) şef beklemeye alınır, süre işlemez. */
 const SES_BEKLE_MS = 20_000;
 /** Bağlantı bu aralıkla yoklanır; karşıdan KOPUK_MS boyunca hiçbir şey gelmezse ölmüş sayılır (tünel, ağ değişimi). */
@@ -214,8 +219,13 @@ export class Ders {
   private koptu = false;
   /** Uygulamanın arka plana geçtiği an (arka plan molası). */
   private araT = 0;
+  /** Molanın ya da hazırlığın başladığı an (MOLA_SON_MS). */
+  private molaT = 0;
   /** Uygulamadan çıkılan an; dönünce sıfırlanır. */
   private cikisT = 0;
+  /** Bağlantı uygulamadan çıkılmışken koptu: dönünce kurulur. */
+  private disarida = false;
+  private tekrarZ = 0;
   /** Saniye sayacının son işlediği an. Telefon uygulamayı uyutunca sayaç durur: iOS çıkışı ancak dönüşte haber
    *  verse de ne zaman çıkıldığı buradan bilinir. */
   private saniyeT = 0;
@@ -293,7 +303,7 @@ export class Ders {
       return;
     }
     void this.uyanik.iste();
-    this.saniyeT = Date.now();
+    this.saniyeT = this.molaT = Date.now();
     this.araliklar.push(
       window.setInterval(() => {
         if (this.hal === "hazirlik" || this.hal === "bekliyor") this.isik = this.kamera.isik();
@@ -338,6 +348,8 @@ export class Ders {
 
   private baglan(devam: boolean) {
     if (this.bitirildi) return;
+    clearTimeout(this.tekrarZ);
+    this.disarida = false;
     this.hal = "baglaniyor";
     this.hazir = false;
     this.kapatKanal(false);
@@ -795,6 +807,7 @@ export class Ders {
     if (an - onceki > ARKA_PLAN_MS) return this.duraklat(onceki);
     if (!document.hidden) void this.kamera.denetle();
     this.zamanKontrol();
+    if (this.molaUzadi(an)) return this.bitir(t("Pişirmeye kaldığın yerden devam edebilirsin."), "mola", this.molaT);
     if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && an - this.sonGelen > (this.ws.readyState === 0 ? ACILMA_MS : KOPUK_MS)) {
       this.sustu(Math.round((an - this.sonGelen) / 60000));
       this.kapatKanal(false);
@@ -817,6 +830,12 @@ export class Ders {
     if (sefSusuyor && sessiz > SESSIZ_BEKLE_MS) this.beklemeyeAl();
   }
 
+  private molaUzadi(an: number) {
+    if ((this.hal !== "bekliyor" && this.hal !== "hazirlik") || an - this.molaT <= MOLA_SON_MS) return false;
+    const ilk = this.zamanlayicilar[0];
+    return !ilk || ilk.bitis - this.molaT > MOLA_ZAMAN_MS;
+  }
+
   /**
    * Şef bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır.
    * bekleme verilirse bir zamanlayıcı bekleniyor demektir; yoksa sessizlik, uygulamadan çıkış ya da ses kesintisi molasıdır.
@@ -825,6 +844,7 @@ export class Ders {
     if (this.hal !== "canli") return;
     this.bekleme = bekleme;
     this.mola = bekleme ? null : mola;
+    this.molaT = Date.now();
     clearTimeout(this.kareZ);
     this.sesiKes();
     this.hazir = false;
@@ -839,7 +859,7 @@ export class Ders {
     const kod = x.kod || "";
     if (kod === "yenile") {
       this.ws = null; // eski kanalın kapanışı ikinci bir yeniden bağlanma başlatmasın
-      window.setTimeout(() => !this.bitirildi && this.baglan(true), 300);
+      this.tekrarZ = window.setTimeout(() => this.baglan(true), 300);
       return;
     }
     if (kod.startsWith("yukari") || kod === "sunucu" || kod === "acik_oturum" || kod === "kopuk") {
@@ -863,6 +883,14 @@ export class Ders {
     if (this.bitirildi || this.hal === "bekliyor") return;
     this.hazir = false;
     clearTimeout(this.kareZ);
+    if (this.cikisT) {
+      // Android 15 ve sonrası arka plandaki uygulamanın ağını keser: orada denemek boşuna, kopukluk da telefonun
+      // internetinden değil.
+      this.disarida = true;
+      this.deneme = 0;
+      this.hal = "baglaniyor";
+      return;
+    }
     const sn = TEKRAR_SN[this.deneme];
     if (!sn || (!this.basladi && this.deneme >= 3)) {
       this.bitir(t("Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene."), "baglanti");
@@ -873,7 +901,7 @@ export class Ders {
     if (this.deneme > 3) this.sustu(0);
     this.hal = "baglaniyor";
     // İlk bağlantı hiç hazır olmadıysa şef yine baştan karşılar.
-    window.setTimeout(() => !this.bitirildi && this.baglan(this.basladi || this.kaldigiYer), 1000 * sn);
+    this.tekrarZ = window.setTimeout(() => this.baglan(this.basladi || this.kaldigiYer), 1000 * sn);
   }
 
   mikrofonDegistir() {
@@ -920,6 +948,7 @@ export class Ders {
     // Uygulamaya dönülünce şef kendiliğinden kaldığı yerden sürer (elleri meşgul kullanıcı bir şeye dokunmasın);
     // arka plandayken süresi dolan zamanlayıcı varsa onu kontrol eder.
     if (this.hal === "bekliyor" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
+    else if (this.disarida) this.baglan(this.basladi || this.kaldigiYer);
     this.sesBekcisi();
   }
 
@@ -929,7 +958,7 @@ export class Ders {
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
-    [this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ, this.izYazZ, this.hatirlaZ].forEach(clearTimeout);
+    [this.tekrarZ, this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ, this.gizliZ, this.izYazZ, this.hatirlaZ].forEach(clearTimeout);
     // Zamanlayıcı bildirimleri silinmez: ders bitse de tencere ocakta, süre dolunca telefon haber verir.
     this.bekleme = null;
     this.kapatKanal(true);

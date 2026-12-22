@@ -11,7 +11,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
-import android.view.WindowManager;
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import com.getcapacitor.BridgeActivity;
@@ -56,12 +55,11 @@ public class MainActivity extends BridgeActivity {
         // Uygulamaya özel eklentiler köprü kurulmadan önce kaydedilir.
         registerPlugin(YasSinyaliPlugin.class);
         registerPlugin(CubukZeminiPlugin.class);
+        registerPlugin(EkranPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         PluginHandle cubukEklentisi = getBridge() == null ? null : getBridge().getPlugin("CubukZemini");
         if (cubukEklentisi != null) cubuk = (CubukZeminiPlugin) cubukEklentisi.getInstance();
-        // Canlı derste eller iş başındayken ekran kararmasın.
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         ses = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
     }
 

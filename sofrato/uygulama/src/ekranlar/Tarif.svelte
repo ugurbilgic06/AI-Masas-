@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from "../dil/dil";
-  import { onDestroy } from "svelte";
+  import { onDestroy, onMount } from "svelte";
   import {
     favoriDegistir,
     favoriMi,
@@ -23,6 +23,7 @@
   import { planGunleri, bugun } from "../cekirdek/plan.svelte";
   import { gunAdi } from "../cekirdek/yardimci";
   import { kareAl } from "../cekirdek/depo";
+  import { okurkenAcik } from "../cekirdek/platform";
   import { desenMi, etiketAdi } from "../icerik/tipler";
   import { dersSirasi } from "../icerik/okul";
   import { eksikSayisi, marketAc } from "../cekirdek/market.svelte";
@@ -137,6 +138,7 @@
   onDestroy(() => {
     if (onaySaati !== undefined) clearTimeout(onaySaati);
   });
+  onMount(okurkenAcik);
 </script>
 
 <div
