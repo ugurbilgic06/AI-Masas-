@@ -120,7 +120,8 @@
   .klip::after {
     content: "";
     position: absolute;
-    inset: 0;
+    /* iPhone'da video bir piksel taşıp altta ince çizgi bırakıyordu: örtü videonun altına 1 px iner. */
+    inset: 0 0 -1px;
     background: linear-gradient(var(--kagit), var(--klip-ust) 9%, var(--klip-saydam) 26% 72%, var(--kagit));
   }
 
