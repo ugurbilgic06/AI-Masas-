@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Atölyem tasarım soruları</title>
+<meta name="claude:search" content="Bir el işi uygulamasının Sahne adlı yeni tasarımı için son soru grubu. Seçilenlerin birleşmiş ekranları, hareket, ses, titreşim, dersin bitişi, gündüz görünümü, uygulama simgesi ve abonelik ekranı dokunarak yanıtlanır, yanıtlar dokundukça kaydedilir.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Onest:wght@400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#061c20;--ink:#f4faf7;--ink2:#abc6c1;--cizgi:#1f4549;--dolgu:#0e3135;--ters:#081f24;--ip:#b9f3d9}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:104px;-webkit-text-size-adjust:100%}
+.ic{max-width:1180px;margin:0 auto;padding:0 18px}
+h1,h2,h3,p,fieldset,legend{margin:0;padding:0;border:0}
+h1{font-size:clamp(34px,8.400vw,52px);line-height:1.04;font-weight:760;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(25px,5.600vw,34px);line-height:1.12;font-weight:740;letter-spacing:-.03em;text-wrap:balance}
+header{padding:34px 0 8px}
+header p{max-width:60ch;margin-top:14px;font-size:17px;color:var(--ink2)}
+section{padding-top:58px}
+section:first-of-type{padding-top:30px}
+.ac{max-width:62ch;margin:9px 0 20px;color:var(--ink2)}
+.sn{font-weight:640;font-size:15px;color:var(--ip);margin-bottom:5px}
+[hidden]{display:none!important}
+.gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+img{display:block;max-width:100%;height:auto}
+input[type=radio],input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+label{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid light-dark(#1f5fe0,#8db4ff);outline-offset:3px}
+label:has(input:focus-visible){outline:3px solid light-dark(#1f5fe0,#8db4ff);outline-offset:3px}
+
+/* seçenek sırası: telefonda yana kayar, bilgisayarda yan yana */
+h1,h2{font-family:Fredoka,Onest,sans-serif;font-weight:700;letter-spacing:-.015em}h1{font-size:clamp(40px,10.500vw,64px)}h2{font-size:clamp(28px,7vw,40px)}
+body{background:radial-gradient(120% 620px at 72% 0,#1f6a60,#0d3b3e 46%,#061c20) no-repeat #061c20}
+.sira{display:grid;grid-auto-flow:column;grid-auto-columns:min(59vw,236px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 6px;scroll-padding:18px;scrollbar-width:none}
+.sira::-webkit-scrollbar{display:none}.t-kare{grid-auto-columns:min(40vw,180px)}
+.sk{scroll-snap-align:start;display:grid;grid-template-rows:auto auto 1fr auto}
+.sk b{margin-top:14px;font-weight:700;font-size:18px;line-height:1.2;letter-spacing:-.015em}.sk small{font-size:15px;line-height:1.4;color:var(--ink2);margin-top:4px}
+.buyut{padding:0;border:0;background:none;border-radius:24px;overflow:hidden;cursor:zoom-in;display:block;width:100%;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 34px rgba(0,0,0,.34);transition:box-shadow .2s}.t-kare .buyut{border-radius:23%}
+.buyut img{width:100%;height:auto}
+.tek{justify-content:center}
+.sec{display:block;margin-top:12px;position:relative;border-radius:25px}
+.sec span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 18px;border-radius:25px;font-weight:700;font-size:16.500px;box-shadow:inset 0 0 0 1.500px #3f6f6e}
+.t-kare .sec span{padding:0 8px;gap:6px;font-size:15px}
+.sec em{font-style:normal}.sec .s{display:none}
+.sec i,.im{width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;flex:none}
+.sec i::after,.im::after{content:"";width:12px;height:6px;border:solid transparent;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.sec input:checked+span{background:var(--ip);color:var(--ters);box-shadow:none}.sec input:checked+span i{background:var(--ters);border-color:var(--ters)}.sec input:checked+span i::after{border-color:var(--ip)}
+.sec input:checked+span .h{display:none}.sec input:checked+span .s{display:inline}
+.sk:has(input:checked) .buyut{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--ip)}
+.sira+.ic{margin-top:14px}.soz2 span .im{border-radius:50%}
+.ses{align-items:start}.ssk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}.ssk.tekli{grid-template-columns:minmax(0,1fr)}.ssk label{display:block;position:relative}
+.dinle{min-width:84px;min-height:48px;border-radius:18px;border:1.500px solid #3f6f6e;background:none;color:inherit;font:700 15px Onest,sans-serif;cursor:pointer}.dinle.cal{background:var(--ip);color:var(--ters);border-color:var(--ip)}
+.kay .yatay{height:auto;width:calc(100vw - 40px);max-width:560px;max-height:100%;align-self:center;border-radius:20%}
+
+.kucuk{position:absolute;right:7px;bottom:7px;width:44px;height:44px;border-radius:50%;background:rgba(16,16,18,.8);color:#fff;display:grid;place-items:center;box-shadow:none}
+/* seçenek kartları */
+.iz{display:grid;gap:18px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.uc{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kart{display:block;position:relative;border-radius:18px}
+.kart b,.sat b{display:block;font-weight:680;font-size:16px;line-height:1.25;letter-spacing:-.012em}
+.kart b{margin-top:10px}
+.kart small,.sat small{display:block;font-size:14.500px;line-height:1.4;color:var(--ink2);margin-top:3px}
+.res{display:block;position:relative;border-radius:18px;overflow:hidden;background:var(--dolgu);box-shadow:0 0 0 1px var(--cizgi)}
+.res img{width:100%}
+.res .im{position:absolute;right:8px;top:8px;background:#fff;color:#17171a;border-color:rgba(0,0,0,.42)}
+input[type=checkbox]~.res .im{border-radius:8px}
+.kart input:checked~.res{box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--ink)}
+.kart input:checked~.res .im,.sat input:checked~.im{background:#17171a;border-color:#fff}
+.kart input:checked~.res .im::after,.sat input:checked~.im::after{border-color:#fff}
+.dip{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-start;margin-top:20px}
+.sen span,.cip span,.not summary{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:23px;font-weight:600;font-size:16px;background:var(--dolgu)}
+.sen,.cip label{position:relative;display:block;border-radius:23px}
+.sen input:checked+span,.cip input:checked+span{background:var(--ink);color:var(--ters)}
+.not summary{list-style:none;cursor:pointer;background:none;box-shadow:inset 0 0 0 1.500px var(--cizgi);width:max-content}
+.not summary::-webkit-details-marker{display:none}
+.not[open]{flex:1 1 100%}.not[open] summary{display:none}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.500px solid light-dark(#8b8b95,#74747f);border-radius:14px;padding:12px 14px;min-height:48px;resize:vertical;display:block}
+.cip{display:flex;flex-wrap:wrap;gap:10px}
+.yaz{display:block;margin-top:18px;font-weight:600;max-width:520px;cursor:auto}.yaz input{margin-top:7px;font-weight:400}
+
+/* yazıyla seçenekler */
+.soz2{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));max-width:980px}
+.soz2 label{position:relative;border-radius:18px;display:block}
+.soz2 span{display:grid;grid-template-columns:minmax(0,1fr) 26px;gap:2px 14px;align-items:center;align-content:center;min-height:78px;height:100%;padding:13px 16px 14px 18px;border-radius:18px;background:var(--dolgu)}
+.soz2 b{font-weight:680;font-size:17px;line-height:1.25;letter-spacing:-.012em}.soz2 small{font-size:14.500px;line-height:1.4;color:var(--ink2);grid-column:1}
+.soz2 .im{grid-column:2;grid-row:1/3;border-radius:8px}
+.soz2 input:checked+span{box-shadow:0 0 0 3px var(--ink)}.soz2 input:checked+span .im{background:var(--ink);border-color:var(--ink)}.soz2 input:checked+span .im::after{border-color:var(--ters)}
+
+/* telefon yönü */
+.yon .res{aspect-ratio:1;display:flex;align-items:center;justify-content:center;gap:5%;background:light-dark(#e7eaf4,#262a36)}
+.yon u{display:block;background:url(g/f-el.webp) center/cover;border:solid #17171a;border-width:3px;border-radius:14%/7%;box-shadow:0 5px 12px rgba(0,0,0,.24)}
+.yon .d{height:72%;aspect-ratio:.5}.yon .y{width:74%;aspect-ratio:2;border-radius:7%/14%}
+.yon .d+.y{width:48%}.yon .d:not(:nth-last-child(2)){height:56%}
+
+/* ayrıntılar */
+.ayr{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.ayr fieldset{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;align-content:center;align-items:center}
+.ayr legend{float:left;grid-column:2;font-weight:680;line-height:1.25;letter-spacing:-.012em;align-self:end}
+.ayr img{grid-column:1;grid-row:1/3;border-radius:12px;box-shadow:0 0 0 1px var(--cizgi)}
+.iki{grid-column:2;display:flex;gap:6px;align-self:start}
+.iki label{position:relative;border-radius:22px;flex:0 1 96px}
+.iki span{display:grid;place-items:center;min-height:44px;border-radius:22px;font-weight:620;font-size:15px;background:var(--dolgu)}
+.iki input:checked+span{background:var(--ink);color:var(--ters)}
+
+/* kapsam */
+.kap{display:grid;gap:12px;max-width:760px}
+.sat{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) 26px;gap:16px;align-items:center;padding:16px;border-radius:20px;background:var(--dolgu)}
+.sat input:checked~.im{background:var(--ink);border-color:var(--ink)}.sat input:checked~.im::after{border-color:var(--ters)}
+.sat:has(input:checked){box-shadow:0 0 0 3px var(--ink)}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.mini u{aspect-ratio:.52;border-radius:4px;border:1.500px solid var(--ip);background:repeating-linear-gradient(135deg,var(--ip) 0 1.500px,transparent 1.500px 5px)}
+.mini .t{background:var(--ip)}
+
+.acik textarea{min-height:110px;margin-top:4px;max-width:760px}
+.son{padding-top:58px}.son p{max-width:66ch;color:var(--ink2)}.son p+p{margin-top:12px}
+.son h2{margin-bottom:12px;font-size:24px}
+#kopya{margin-top:18px;max-width:760px}#kopya textarea{min-height:180px}
+#kopya button{margin-top:10px}
+.dug{border:0;cursor:pointer;min-height:52px;padding:0 22px;border-radius:26px;background:var(--ink);color:var(--ters);font-weight:700;font-size:16px;white-space:nowrap}
+.dug:disabled{opacity:.4;cursor:default}
+
+/* alt çubuk: her yanıt bir ilmek */
+.cubuk{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--cizgi);padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+.cubuk .ic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.cubuk p{font-size:14px;line-height:1.35;color:var(--ink2)}
+.ilmek{display:flex;max-width:300px}
+.ilmek a{flex:1;display:block;padding:4px 0}
+.ilmek svg{width:100%;height:20px;display:block;overflow:visible}
+.ilmek path{fill:light-dark(#dcdce2,#3d3d46);stroke:var(--bg);stroke-width:1;transition:fill .25s}
+.ilmek .d path{fill:var(--ip)}
+
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#101012;color:#fff}
+dialog::backdrop{background:#101012}
+.bb{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.bb header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px;font-weight:700;font-size:20px}
+.bb header button{width:46px;height:46px;border-radius:50%;border:0;background:#2b2b31;display:grid;place-items:center;cursor:pointer}
+.kay{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 max(20px,calc(50vw - 23dvh));scrollbar-width:none}
+.kay::-webkit-scrollbar{display:none}
+.kay img{height:100%;width:auto;max-width:none;object-fit:contain;scroll-snap-align:center;border-radius:26px;flex:none}
+.bb footer{padding:12px 16px max(14px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+.bb footer button{border:0;cursor:pointer;min-height:52px;border-radius:26px;padding:0 24px;font-weight:700;background:#fff;color:#101012}
+.bb footer .ote{background:#2b2b31;color:#fff}
+
+@media(min-width:640px){
+ header{padding-top:52px}
+ .sira{grid-auto-columns:minmax(0,272px);max-width:1180px;margin:0 auto;gap:26px}.t-kare{grid-auto-columns:200px}
+
+ .dort{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+ .uc{gap:22px;max-width:760px}.yon{max-width:560px}
+ .sekiz{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;max-width:860px}
+ section{padding-top:78px}
+}
+@media(max-width:639px){
+ .uckare{grid-template-columns:minmax(0,1fr);gap:14px}.uckare .kart{display:grid;grid-template-columns:128px minmax(0,1fr);gap:0 16px}.uckare .res{grid-row:1/3}.uckare .kart b{margin:0;align-self:end;font-size:17px}.uckare .kart small{align-self:start;font-size:14.500px}
+ .sekiz{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}
+ .uc{gap:10px}.uc small{font-size:13.500px}.uc b{font-size:15px}
+ .sekiz b{font-size:14.500px;margin-top:7px}
+}
+@media(min-width:1000px){.sekiz{grid-template-columns:repeat(8,minmax(0,1fr));max-width:none;gap:14px}.sekiz b{font-size:14.500px}}
+@media(max-width:359px){.sat{grid-template-columns:minmax(0,1fr) 26px}.sat .mini{grid-column:1/3;max-width:92px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="ic"><h1>Sahne’nin son soruları</h1><p>Dokuz soru var. En üstte seçtiklerinin bir araya gelmiş hâli duruyor. Her sırada ilk seçenek benim oyum; öteki seçenekler için yana kaydır. Resme dokununca büyür. Bir şeyi başka türlü istersen notuna yaz. Dokundukça kaydediliyor, bitince alttaki düğmeyle gönder.</p></div></header>
+<main>
+<section id="birlesik" data-q="birlesik" aria-labelledby="birlesik-b"><div class="ic"><p class="sn"></p><h2 id="birlesik-b">Seçtiklerin bir arada: böyle mi olsun?</h2><p class="ac">Proje rafları, renkli ışık, yün gibi yazı, yüzen menü, tek sahne, ipin izi ve derste Sözün Başında. Yedi ekranı yana kaydırarak gez.</p></div><div class="sira t-dik"><div class="sk"><button type="button" class="buyut" data-g="birlesik" data-i="0" data-b="birlesik-ana" data-ad="Ana ekran" data-w="780" data-h="1688" aria-label="Ana ekran: büyüt"><img src="g/birlesik-ana-k.webp" alt="" width="780" height="1688"></button><b>Ana ekran</b></div><div class="sk"><button type="button" class="buyut" data-g="birlesik" data-i="1" data-b="birlesik-atolye" data-ad="Atölyeler" data-w="780" data-h="1688" aria-label="Atölyeler: büyüt"><img src="g/birlesik-atolye-k.webp" alt="" width="780" height="1688"></button><b>Atölyeler</b></div><div class="sk"><button type="button" class="buyut" data-g="birlesik" data-i="2" data-b="birlesik-proje" data-ad="Proje sayfası" data-w="780" data-h="1688" aria-label="Proje sayfası: büyüt"><img src="g/birlesik-proje-k.webp" alt="" width="780" height="1688"></button><b>Proje sayfası</b></div><div class="sk"><button type="button" class="buyut" data-g="birlesik" data-i="3" data-b="birlesik-ders" data-ad="Ders" data-w="780" data-h="1688" aria-label="Ders: büyüt"><img src="g/birlesik-ders-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Ders</b></div><div class="sk"><button type="button" class="buyut" data-g="birlesik" data-i="4" data-b="birlesik-goster" data-ad="Göster" data-w="780" data-h="1688" aria-label="Göster: büyüt"><img src="g/birlesik-goster-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Göster</b></div><div class="sk"><button type="button" class="buyut" data-g="birlesik" data-i="5" data-b="birlesik-giris" data-ad="İlk açılış" data-w="780" data-h="1688" aria-label="İlk açılış: büyüt"><img src="g/birlesik-giris-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>İlk açılış</b></div><div class="sk"><button type="button" class="buyut" data-g="birlesik" data-i="6" data-b="birlesik-foto" data-ad="Fotoğraftan yap" data-w="780" data-h="1688" aria-label="Fotoğraftan yap: büyüt"><img src="g/birlesik-foto-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Fotoğraftan yap</b></div></div><div class="ic"><div class="soz2"><label><input type="radio" name="birlesik" id="birlesik-evet" value="evet" data-ad="Evet, bu yönde devam"><span><b>Evet, bu yönde devam</b><small>Benim oyum. Küçük düzeltmeleri notuna yazabilirsin.</small><i class="im"></i></span></label><label><input type="radio" name="birlesik" id="birlesik-degissin" value="degissin" data-ad="Bir şeyler değişsin"><span><b>Bir şeyler değişsin</b><small>Nesi olduğunu notuna yaz.</small><i class="im"></i></span></label></div></div><div class="ic"><div class="dip"><details class="not"><summary>Not ekle</summary><label class="gz" for="birlesik-not">Not</label><textarea id="birlesik-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="hareket" data-q="hareket" aria-labelledby="hareket-b"><div class="ic"><p class="sn"></p><h2 id="hareket-b">Uygulama nasıl hareket etsin?</h2><p class="ac">Akıcı ve canlı olsun demiştin. Aynı geçiş dört ayrı biçimde, altı saniyede bir dönüyor. Benim oyum ilk sıradaki.</p></div><div class="sira t-dik"><div class="sk"><button type="button" class="buyut" data-g="hareket" data-i="0" data-b="hareket-perde" data-ad="Sahne ışığı" data-w="390" data-h="844" aria-label="Sahne ışığı: büyüt"><img src="g/hareket-perde.webp" alt="" width="390" height="844" loading=lazy></button><b>Sahne ışığı</b><small>Işık yavaşça söner, yeniden yandığında sahnede diğer proje vardır.</small><label class="sec"><input type="radio" name="hareket" id="hareket-perde" value="perde" data-ad="Sahne ışığı" data-b="hareket-perde" data-w="390" data-h="844"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="hareket" data-i="1" data-b="hareket-ip" data-ad="İpin ucunda" data-w="390" data-h="844" aria-label="İpin ucunda: büyüt"><img src="g/hareket-ip.webp" alt="" width="390" height="844" loading=lazy></button><b>İpin ucunda</b><small>İp sahnede bir ilmek çizer ve sıradaki projeyi peşinden çeker.</small><label class="sec"><input type="radio" name="hareket" id="hareket-ip" value="ip" data-ad="İpin ucunda" data-b="hareket-ip" data-w="390" data-h="844"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="hareket" data-i="2" data-b="hareket-yay" data-ad="Minik sıçrayış" data-w="390" data-h="844" aria-label="Minik sıçrayış: büyüt"><img src="g/hareket-yay.webp" alt="" width="390" height="844" loading=lazy></button><b>Minik sıçrayış</b><small>Biri zıplayıp çıkar, diğeri yukarıdan inerken düğme de hafifçe esner.</small><label class="sec"><input type="radio" name="hareket" id="hareket-yay" value="yay" data-ad="Minik sıçrayış" data-b="hareket-yay" data-w="390" data-h="844"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="hareket" data-i="3" data-b="hareket-sakin" data-ad="Usulca" data-w="390" data-h="844" aria-label="Usulca: büyüt"><img src="g/hareket-sakin.webp" alt="" width="390" height="844" loading=lazy></button><b>Usulca</b><small>Örgüler hafifçe yükselip alçalır, ışık ve renk usulca birbirine karışır.</small><label class="sec"><input type="radio" name="hareket" id="hareket-sakin" value="sakin" data-ad="Usulca" data-b="hareket-sakin" data-w="390" data-h="844"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="hareket" id="hareket-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="hareket-not">Not</label><textarea id="hareket-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="klip" data-q="klip" aria-labelledby="klip-b"><div class="ic"><p class="sn"></p><h2 id="klip-b">Ana sayfada ürün yapılırken görünsün mü?</h2><p class="ac">Her atölye için kısa bir video: eller çalışırken ürün birkaç saniyede ortaya çıkıyor. Aşağıdaki çizimde el yok, yalnız fikri anlatıyor. Video üretmek ücretli; başlamadan önce tutarını yazar, onayını isterim.</p></div><div class="sira t-dik tek"><div class="sk"><button type="button" class="buyut" data-g="klip" data-i="0" data-b="hareket-klip" data-ad="Örülürken" data-w="390" data-h="844" aria-label="Örülürken: büyüt"><img src="g/hareket-klip.webp" alt="" width="390" height="844" loading=lazy></button></div></div><div class="ic"><div class="soz2"><label><input type="radio" name="klip" id="klip-klip" value="klip" data-ad="Her atölyeden bir klip"><span><b>Her atölyeden bir klip</b><small>Benim oyum. Ana sayfa ilk bakışta canlanır, reklamda da kullanılır.</small><i class="im"></i></span></label><label><input type="radio" name="klip" id="klip-foto" value="foto" data-ad="Fotoğraf yeter"><span><b>Fotoğraf yeter</b><small>Ürün fotoğrafı ışık altında durur.</small><i class="im"></i></span></label></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="klip" id="klip-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="klip-not">Not</label><textarea id="klip-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="ses" data-q="ses" aria-labelledby="ses-b"><div class="ic"><p class="sn"></p><h2 id="ses-b">Derste sayarken hangi ses çıksın?</h2><p class="ac">Dinle’ye dokununca üç sayım sesi, ardından adımın bittiğini bildiren ses çalar. Telefonun sesi açık olsun. Benim oyum Tahta tık: kısa olduğu için ustanın sözünün önüne geçmez.</p></div><div class="ic"><div class="soz2 ses"><div class="ssk"><label><input type="radio" name="ses" id="ses-tahta" value="tahta" data-ad="Tahta tık"><span><b>Tahta tık</b><small>İki şişin değmesi gibi kuru ve kısa.</small><i class="im"></i></span></label><button type="button" class="dinle" data-ses="tahta" aria-label="Tahta tık: dinle">Dinle</button></div><div class="ssk"><label><input type="radio" name="ses" id="ses-kalimba" value="kalimba" data-ad="Yumuşak tını"><span><b>Yumuşak tını</b><small>Tahta tuşlu küçük bir çalgı gibi.</small><i class="im"></i></span></label><button type="button" class="dinle" data-ses="kalimba" aria-label="Yumuşak tını: dinle">Dinle</button></div><div class="ssk"><label><input type="radio" name="ses" id="ses-can" value="can" data-ad="Küçük çan"><span><b>Küçük çan</b><small>İnce, uzayan bir çınlama.</small><i class="im"></i></span></label><button type="button" class="dinle" data-ses="can" aria-label="Küçük çan: dinle">Dinle</button></div><div class="ssk tekli"><label><input type="radio" name="ses" id="ses-yok" value="yok" data-ad="Sessiz olsun"><span><b>Sessiz olsun</b><small>Yalnız ustanın sesi duyulur.</small><i class="im"></i></span></label></div><div class="ssk tekli"><label><input type="radio" name="ses" id="ses-kutu" value="kutu" data-ad="Ses kütüphanemden seçilsin"><span><b>Ses kütüphanemden seçilsin</b><small>Nerede durduğunu notuna yaz.</small><i class="im"></i></span></label></div></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="ses" id="ses-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="ses-not">Not</label><textarea id="ses-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="titresim" data-q="titresim" aria-labelledby="titresim-b"><div class="ic"><p class="sn"></p><h2 id="titresim-b">Telefon ne zaman titresin?</h2><p class="ac">Derste telefon bir yere yaslı durur; sık titreşim kamerayı oynatabilir. Bu yüzden benim oyum yalnız adım bitince.</p></div><div class="ic"><div class="soz2"><label><input type="radio" name="titresim" id="titresim-adim" value="adim" data-ad="Yalnız adım bitince"><span><b>Yalnız adım bitince</b><small>Benim oyum.</small><i class="im"></i></span></label><label><input type="radio" name="titresim" id="titresim-sayi" value="sayi" data-ad="Her sayımda ve adım sonunda"><span><b>Her sayımda ve adım sonunda</b><small>Ekrana bakmadan da sayıyı hissedersin.</small><i class="im"></i></span></label><label><input type="radio" name="titresim" id="titresim-yok" value="yok" data-ad="Titreşim olmasın"><span><b>Titreşim olmasın</b><small>Yalnız ses ve ekran.</small><i class="im"></i></span></label></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="titresim" id="titresim-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="titresim-not">Not</label><textarea id="titresim-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="sonu" data-q="sonu" aria-labelledby="sonu-b"><div class="ic"><p class="sn"></p><h2 id="sonu-b">Proje bitince nasıl kutlansın?</h2><p class="ac">Dersin en güzel anı. Benim oyum ilk kart.</p></div><div class="sira t-dik"><div class="sk"><button type="button" class="buyut" data-g="sonu" data-i="0" data-b="sonu-sahne" data-ad="Son alkış" data-w="780" data-h="1688" aria-label="Son alkış: büyüt"><img src="g/sonu-sahne-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Son alkış</b><small>Çilek son kez sahneye çıkıyor, Suna alkışlıyor ve son ipucunu veriyor.</small><label class="sec"><input type="radio" name="sonu" id="sonu-sahne" value="sahne" data-ad="Son alkış" data-b="sonu-sahne" data-w="780" data-h="1688"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="sonu" data-i="1" data-b="sonu-yanyana" data-ad="Yan yana" data-w="780" data-h="1688" aria-label="Yan yana: büyüt"><img src="g/sonu-yanyana-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Yan yana</b><small>Kendi çileğinle örneği, tek dokunuşla paylaşabileceğin bir karede görüyorsun.</small><label class="sec"><input type="radio" name="sonu" id="sonu-yanyana" value="yanyana" data-ad="Yan yana" data-b="sonu-yanyana" data-w="780" data-h="1688"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="sonu" data-i="2" data-b="sonu-raf" data-ad="Benim rafım" data-w="780" data-h="1688" aria-label="Benim rafım: büyüt"><img src="g/sonu-raf-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Benim rafım</b><small>Bitirdiğin çilek, atölye yamalarının arasına yerleşerek kendi rafındaki yerini alıyor.</small><label class="sec"><input type="radio" name="sonu" id="sonu-raf" value="raf" data-ad="Benim rafım" data-b="sonu-raf" data-w="780" data-h="1688"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="sonu" id="sonu-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="sonu-not">Not</label><textarea id="sonu-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="aydinlik" data-q="aydinlik" aria-labelledby="aydinlik-b"><div class="ic"><p class="sn"></p><h2 id="aydinlik-b">Aydınlık görünüm de olsun mu?</h2><p class="ac">Sahne koyu bir tasarım. Gündüz kullananlar için açık hâlini de çizdirdim.</p></div><div class="sira t-dik"><div class="sk"><button type="button" class="buyut" data-g="aydinlik" data-i="0" data-b="aydinlik-ana" data-ad="Açık hâli: ana ekran" data-w="780" data-h="1688" aria-label="Açık hâli: ana ekran: büyüt"><img src="g/aydinlik-ana-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Açık hâli: ana ekran</b></div><div class="sk"><button type="button" class="buyut" data-g="aydinlik" data-i="1" data-b="aydinlik-proje" data-ad="Açık hâli: proje sayfası" data-w="780" data-h="1688" aria-label="Açık hâli: proje sayfası: büyüt"><img src="g/aydinlik-proje-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Açık hâli: proje sayfası</b></div></div><div class="ic"><div class="soz2"><label><input type="radio" name="aydinlik" id="aydinlik-telefon" value="telefon" data-ad="Yalnız telefonun ayarını izlesin"><span><b>Yalnız telefonun ayarını izlesin</b><small>Benim oyum. Uygulamada ek bir ayar olmaz.</small><i class="im"></i></span></label><label><input type="radio" name="aydinlik" id="aydinlik-hesap" value="hesap" data-ad="Uygulamada ayrıca seçilsin"><span><b>Uygulamada ayrıca seçilsin</b><small>Hesap bölümünden koyu, açık ya da telefona göre.</small><i class="im"></i></span></label><label><input type="radio" name="aydinlik" id="aydinlik-koyu" value="koyu" data-ad="Aydınlık olmasın, yalnız koyu"><span><b>Aydınlık olmasın, yalnız koyu</b><small>Tek görünüm, daha az iş.</small><i class="im"></i></span></label></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="aydinlik" id="aydinlik-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="aydinlik-not">Not</label><textarea id="aydinlik-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="simge" data-q="simge" aria-labelledby="simge-b"><div class="ic"><p class="sn"></p><h2 id="simge-b">Uygulamanın simgesi hangisi olsun?</h2><p class="ac">Mağazada ve telefonda görünen kare. Benim oyum ilk sıradaki. Simge ancak yeni bir sürümle değişir.</p></div><div class="sira t-kare"><div class="sk"><button type="button" class="buyut" data-g="simge" data-i="0" data-b="simge-yumak" data-ad="İmza yumak" data-w="780" data-h="780" aria-label="İmza yumak: büyüt"><img src="g/simge-yumak-k.webp" alt="" width="780" height="780" loading=lazy></button><b>İmza yumak</b><small>Yumaktan çıkan ip, Atölyem’in çift ilmekli imzasını çiziyor.</small><label class="sec"><input type="radio" name="simge" id="simge-yumak" value="yumak" data-ad="İmza yumak" data-b="simge-yumak" data-w="780" data-h="780"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="simge" data-i="1" data-b="simge-tig" data-ad="İlmek çekişi" data-w="780" data-h="780" aria-label="İlmek çekişi: büyüt"><img src="g/simge-tig-k.webp" alt="" width="780" height="780" loading=lazy></button><b>İlmek çekişi</b><small>Mercan renkli ip ve açık renkli tığ, dersin hareketini yakından gösteriyor.</small><label class="sec"><input type="radio" name="simge" id="simge-tig" value="tig" data-ad="İlmek çekişi" data-b="simge-tig" data-w="780" data-h="780"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="simge" data-i="2" data-b="simge-sahne" data-ad="Sahnedeki çilek" data-w="780" data-h="780" aria-label="Sahnedeki çilek: büyüt"><img src="g/simge-sahne-k.webp" alt="" width="780" height="780" loading=lazy></button><b>Sahnedeki çilek</b><small>Işığın altındaki örgü çilek, uygulamanın sahne görünümünü ana ekrana taşıyor.</small><label class="sec"><input type="radio" name="simge" id="simge-sahne" value="sahne" data-ad="Sahnedeki çilek" data-b="simge-sahne" data-w="780" data-h="780"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="simge" data-i="3" data-b="simge-yama" data-ad="Dört dikiş" data-w="780" data-h="780" aria-label="Dört dikiş: büyüt"><img src="g/simge-yama-k.webp" alt="" width="780" height="780" loading=lazy></button><b>Dört dikiş</b><small>Dört atölyenin yamaları, kenarları birlikte dikilmiş tek bir kumaş parçası oluşturuyor.</small><label class="sec"><input type="radio" name="simge" id="simge-yama" value="yama" data-ad="Dört dikiş" data-b="simge-yama" data-w="780" data-h="780"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="simge" id="simge-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="simge-not">Not</label><textarea id="simge-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section id="abonelik" data-q="abonelik" aria-labelledby="abonelik-b"><div class="ic"><p class="sn"></p><h2 id="abonelik-b">Abonelik ekranı hangisi gibi olsun?</h2><p class="ac">Planlar, fiyatlar ve yazılar bugün uygulamadaki gibi; görseller ve planların gösterilişi değişiyor. Çizimlerde yıllık plan seçili duruyor, istemezsen notuna yaz. Benim oyum ilk kart.</p></div><div class="sira t-dik"><div class="sk"><button type="button" class="buyut" data-g="abonelik" data-i="0" data-b="abonelik-kart" data-ad="Sakin seçim" data-w="780" data-h="1688" aria-label="Sakin seçim: büyüt"><img src="g/abonelik-kart-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Sakin seçim</b><small>Üç planın ders süresi ve ücreti aynı hizada, tek bakışta karşılaştırılır.</small><label class="sec"><input type="radio" name="abonelik" id="abonelik-kart" value="kart" data-ad="Sakin seçim" data-b="abonelik-kart" data-w="780" data-h="1688"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="abonelik" data-i="1" data-b="abonelik-usta" data-ad="Dört hocan" data-w="780" data-h="1688" aria-label="Dört hocan: büyüt"><img src="g/abonelik-usta-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Dört hocan</b><small>Dört hocayla göz göze gelirsin, hemen altındaki listeden planını seçersin.</small><label class="sec"><input type="radio" name="abonelik" id="abonelik-usta" value="usta" data-ad="Dört hocan" data-b="abonelik-usta" data-w="780" data-h="1688"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div><div class="sk"><button type="button" class="buyut" data-g="abonelik" data-i="2" data-b="abonelik-dakika" data-ad="Ders süresi" data-w="780" data-h="1688" aria-label="Ders süresi: büyüt"><img src="g/abonelik-dakika-k.webp" alt="" width="780" height="1688" loading=lazy></button><b>Ders süresi</b><small>45 ve 65 dakikanın farkını büyük rakamlar ve aynı ölçekteki yaylarla görürsün.</small><label class="sec"><input type="radio" name="abonelik" id="abonelik-dakika" value="dakika" data-ad="Ders süresi" data-b="abonelik-dakika" data-w="780" data-h="1688"><span><i></i><em class="h">Bunu seç</em><em class="s">Seçtin</em></span></label></div></div><div class="ic"><div class="dip"><label class="sen"><input type="radio" name="abonelik" id="abonelik-sen" value="sen" data-ad="Sana bırakıyorum" data-tek><span>Sana bırakıyorum</span></label><details class="not"><summary>Not ekle</summary><label class="gz" for="abonelik-not">Not</label><textarea id="abonelik-not" data-not rows="2" maxlength="600"></textarea></details></div></div></section>
+<section class="acik" id="son-soz" data-q="serbest"><div class="ic"><h2>Aklında başka ne var?</h2><p class="ac">Beğendiğin bir ekran, istediğin bir renk, canını sıkan bir şey. Görüntü göndermek istersen sohbete atabilirsin.</p><label class="gz" for="serbest-not">Aklında başka ne var?</label><textarea id="serbest-not" data-not rows="4" maxlength="1500"></textarea></div></section>
+<div class="son"><div class="ic"><h2>Sonra ne olacak?</h2>
+<p>Bunlar çizim: gerçek telefonda henüz denenmedi.</p><p>Yanıtların gelince bitmiş ekranları ve dersin akışını sana gösteririm.</p><p>Sen onaylamadan uygulamada hiçbir şey değişmez; incelemedeki sürümlere dokunulmaz.</p>
+<div id="kopya" hidden><label for="kopya-metin">Yanıtların, sohbete yapıştırmak için</label><textarea id="kopya-metin" readonly rows="8"></textarea><button type="button" class="dug" id="kopyala">Yanıtları kopyala</button></div></div></div>
+</main>
+<div class="cubuk"><div class="ic"><div><nav class="ilmek" aria-label="Sorular"></nav><p id="durum" role="status">Henüz yanıt yok</p></div><button type="button" class="dug" id="gonder" disabled>Gönder</button></div></div>
+<dialog id="pencere" aria-labelledby="p-ad"><div class="bb"><header><span id="p-ad"></span><button type="button" id="p-kapat" aria-label="Kapat"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="kay" tabindex="0"></div><footer><button type="button" class="ote" id="p-ote">Canlı ders</button><button type="button" id="p-sec">Bunu seç</button></footer></div></dialog>
+<script>
+{
+const $=(s,k=document)=>k.querySelector(s),$$=(s,k=document)=>[...k.querySelectorAll(s)];
+const YER="atolyem-tasarim-grup3",kutular=$$("section[data-q]"),sorular=kutular.map(k=>k.dataset.q);
+const kutu=q=>$(`section[data-q="${q}"]`),sayilan=()=>sorular.filter(q=>q!=="serbest"&&!kutu(q).hidden);
+let db=null,yorum=null,okundu=false,yazan=false,hal="hazir",gitmisti=false; // hal: hazir, onay (boş soru uyarısı verildi), gidiyor, gitti
+const kayitli={},dokunulan=new Set(),sira=new Set(),zaman={},sonSecim=new Map();
+
+// Formdan yanıtı oku, forma yanıt yaz. Gizli soru boş sayılır.
+function oku(q){const k=kutu(q),y={secim:{},ek:"",not:""};if(k.hidden)return y;
+  $$("input:checked",k).forEach(i=>{if(i.type==="checkbox")(y.secim[i.name]||=[]).push(i.value);else y.secim[i.name]=i.value});
+  y.ek=$("[data-ek]",k)?.value.trim()||"";y.not=$("[data-not]",k)?.value.trim()||"";return y}
+function yaz(q,y){const k=kutu(q);$$("input[type=radio],input[type=checkbox]",k).forEach(i=>{const s=y.secim?.[i.name];i.checked=Array.isArray(s)?s.includes(i.value):s===i.value});
+  const e=$("[data-ek]",k),n=$("[data-not]",k);if(e)e.value=y.ek||"";if(n){n.value=y.not||"";const d=n.closest("details");if(d&&n.value)d.open=true}}
+const bosMu=y=>!Object.keys(y.secim).length&&!y.ek&&!y.not;
+function okunur(q){const k=kutu(q),y=oku(q),p=[];
+  Object.entries(y.secim).forEach(([ad,v])=>{const l=[].concat(v).map(x=>$$(`input[name="${ad}"]`,k).find(i=>i.value===x)?.dataset.ad||x).join(", ");
+    const et=ad===q?"":ad.endsWith("-olmasin")?"Olmasın":$(`input[name="${ad}"]`,k)?.closest("fieldset")?.querySelector("legend")?.textContent||ad;p.push(et?et+": "+l:l)});
+  if(y.ek)p.push(y.ek);if(y.not)p.push("Not: "+y.not);return $("h2",k).textContent+" "+(p.join("; ")||"boş")}
+const dolu=()=>sorular.filter(q=>!bosMu(oku(q))),hepsi=()=>dolu().map(okunur).join("\n");
+
+function bagla(){numara();return[]}
+const V="M12 23C7 20 3 13 3 5c0-3 2-4 4-2 3 3 5 9 5 16zM12 23c5-3 9-10 9-18 0-3-2-4-4-2-3 3-5 9-5 16z";
+function numara(){const s=sayilan();s.forEach((q,i)=>{$(".sn",kutu(q)).textContent=`Soru ${i+1} / ${s.length}`});
+  if($$(".ilmek a").length!==s.length)$(".ilmek").innerHTML=s.map((q,i)=>`<a href="#${q}" data-i="${q}" aria-label="${i+1}. soru"><svg viewBox="0 0 24 24" preserveAspectRatio="none" aria-hidden="true"><path d="${V}"/></svg></a>`).join("")}
+
+// Alt çubuk
+$(".ilmek").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();kutu(a.dataset.i).scrollIntoView({behavior:"smooth"})});
+const durum=t=>{$("#durum").textContent=t};
+function sayac(ek){const s=sayilan();let n=0;s.forEach(q=>{const d=!bosMu(oku(q));n+=d;$(`.ilmek [data-i="${q}"]`).classList.toggle("d",d)});
+  const bir=dolu().length>0,g=$("#gonder");g.disabled=!bir||hal==="gidiyor"||hal==="gitti";
+  g.textContent={gidiyor:"Gönderiliyor",gitti:"Gönderildi",onay:"Yine de gönder"}[hal]||(gitmisti?"Yeniden gönder":"Gönder");
+  if(hal==="hazir")durum((bir?`${n} / ${s.length} yanıt`:"Henüz yanıt yok")+(ek?", "+ek:""));return n}
+
+// Kayıt: soru başına bir belge, aynı anda tek yazma
+function sakla(){try{localStorage.setItem(YER,JSON.stringify(Object.fromEntries(sorular.map(q=>[q,oku(q)]))))}catch{}}
+function degisti(q,gec){dokunulan.add(q);if(hal!=="gidiyor")hal="hazir";sakla();clearTimeout(zaman[q]);zaman[q]=setTimeout(()=>{sira.add(q);bosalt()},gec);sayac(db?"kaydediliyor":"")}
+async function bosalt(){if(yazan||!db||!okundu)return;yazan=true;let hata=0;
+  while(sira.size){const q=sira.values().next().value;sira.delete(q);const y=oku(q),m=JSON.stringify(y);if(kayitli[q]===m||(!kayitli[q]&&bosMu(y)))continue;
+    try{await db.doc("grup3/"+q).set({...y,okunur:okunur(q),an:new Date().toISOString()});kayitli[q]=m}
+    catch(e){if(e?.code==="unavailable"&&hata++<2){sira.add(q);await new Promise(r=>setTimeout(r,900+Math.random()*900));continue}yazan=false;sayac("kaydedilemedi");kopyaAc();return}}
+  yazan=false;sayac("kaydedildi")}
+function kopyaAc(){$("#kopya").hidden=false;$("#kopya-metin").value=hepsi()}
+
+// Seçili tek seçeneğe ikinci dokunuş onu kaldırır
+document.addEventListener("click",e=>{const i=e.target;if(!i.matches?.("input[type=radio]"))return;if(sonSecim.get(i.name)===i.value){i.checked=false;sonSecim.delete(i.name);i.dispatchEvent(new Event("change",{bubbles:true}))}});
+const secimTut=()=>{sonSecim.clear();$$("input[type=radio]:checked").forEach(i=>sonSecim.set(i.name,i.value))};
+document.addEventListener("change",e=>{const i=e.target,k=i.closest("section[data-q]");if(!k||!i.matches("input[type=radio],input[type=checkbox]"))return;
+  if(i.type==="radio"&&i.checked)sonSecim.set(i.name,i.value);
+  if(i.type==="checkbox"&&i.checked)$$(`input[name="${i.name}"]`,k).forEach(o=>{if(o!==i&&(i.hasAttribute("data-tek")||o.hasAttribute("data-tek")))o.checked=false});
+  const enc=i.closest("[data-enc]");if(enc&&i.checked){const o=(enc.sirali||[]).filter(x=>x.checked&&x!==i);$$("input:checked",enc).forEach(x=>{if(x!==i&&!o.includes(x))o.unshift(x)});o.push(i);while(o.length>+enc.dataset.enc)o.shift().checked=false;enc.sirali=o}
+  if(k.dataset.q==="gorunus"){ // seçmek ile istememek aynı görünüşte birlikte duramaz
+    if(i.name==="gorunus"&&i.checked){const o=$("#gorunus-olmasin-"+i.value);if(o)o.checked=false}
+    if(i.name==="gorunus-olmasin"&&i.checked){const s=$("#gorunus-"+i.value);if(s.checked){s.checked=false;sonSecim.delete("gorunus")}}
+    bagla().forEach(q=>degisti(q,0))}
+  degisti(k.dataset.q,0)});
+document.addEventListener("input",e=>{const k=e.target.closest("section[data-q]");if(k&&e.target.matches("[data-not],[data-ek]"))degisti(k.dataset.q,700)});
+document.addEventListener("toggle",e=>{if(e.target.matches?.("details.not")&&e.target.open&&!$("textarea",e.target).value)$("textarea",e.target).focus({preventScroll:true})},true);
+addEventListener("pagehide",()=>{Object.values(zaman).forEach(clearTimeout);dokunulan.forEach(q=>sira.add(q));bosalt()});
+
+// Büyütme penceresi: görünüşlerde iki ekran, ders düzeninde üç yerleşim
+const pn=$("#pencere"),kay=$(".kay");let acik=[],sayfa=0;
+const liste=g=>{const r=$$(`input[name="${g}"]`).filter(i=>i.dataset.b).map(i=>({g:i.dataset.b,ad:i.dataset.ad,w:i.dataset.w,h:i.dataset.h,i}));return r.length?r:$$(`.buyut[data-g="${g}"]`).map(b=>({g:b.dataset.b,ad:b.dataset.ad,w:b.dataset.w,h:b.dataset.h,i:null}))};
+function pGuncel(){const a=acik[sayfa];$("#p-ad").textContent=a.ad;$("#p-sec").hidden=!a.i;$("#p-sec").textContent=a.i?.checked?"Seçtin":"Bunu seç";$("#p-ote").textContent=a.ote||"Sonraki"}
+const git=(n,yumusak)=>kay.children[n].scrollIntoView({behavior:yumusak?"smooth":"auto",inline:"center",block:"nearest"});
+document.addEventListener("click",e=>{const b=e.target.closest(".buyut");if(!b)return;e.preventDefault();acik=liste(b.dataset.g);sayfa=+b.dataset.i;
+  kay.innerHTML=acik.map(a=>`<img src="g/${a.g}.webp" width="${a.w}" height="${a.h}" class="${a.w/a.h>.7?"yatay":""}" alt="${a.ad}">`).join("");pn.showModal();pGuncel();git(sayfa)});
+kay.addEventListener("scroll",()=>{const o=Math.round(kay.scrollLeft/Math.max(1,kay.scrollWidth-kay.clientWidth)*(acik.length-1));if(o!==sayfa&&acik[o]){sayfa=o;pGuncel()}},{passive:true});
+$("#p-ote").addEventListener("click",()=>git((sayfa+1)%acik.length,true));
+kay.addEventListener("keydown",e=>{const y={ArrowLeft:-1,ArrowRight:1}[e.key];if(!y)return;e.preventDefault();git(Math.min(acik.length-1,Math.max(0,sayfa+y)),true)});
+$("#p-sec").addEventListener("click",()=>{const i=acik[sayfa].i;if(i&&!i.checked){i.checked=true;i.dispatchEvent(new Event("change",{bubbles:true}))}pGuncel();setTimeout(()=>pn.close(),260)});
+$("#p-kapat").addEventListener("click",()=>pn.close());
+
+// Gönder: sohbeti uyandırır; olmazsa yanıtlar kayıtta kalır
+$("#gonder").addEventListener("click",async()=>{const bos=sayilan().filter(q=>bosMu(oku(q)));
+  if(hal==="hazir"&&bos.length){hal="onay";sayac();durum(`${bos.length} soru boş, onlara ben karar veririm.`);return}
+  hal="gidiyor";const n=sayac(),top=sayilan().length;durum("Gönderiliyor");let ulasti=false;
+  let metin=`Atölyem tasarım soruları, son grup: ${n}/${top} yanıt.\n`+hepsi();
+  while(new TextEncoder().encode(metin).length>3900)metin=metin.slice(0,-60);
+  Object.values(zaman).forEach(clearTimeout);sorular.forEach(q=>{if(!bosMu(oku(q))||kayitli[q])sira.add(q)});await bosalt();
+  try{if(yorum&&await yorum.canSendToClaude()==="available"){await yorum.sendToClaude({anchor:await yorum.anchorFor($("h1")),text:metin});ulasti=true}}catch(e){console.warn("gonderim",e?.code||e)}
+  let kayit=false;try{if(db){await db.doc("gonderim/grup3").set({an:new Date().toISOString(),yanit:n,bos,sohbet:ulasti});kayit=true}}catch(e){console.warn("kayit",e?.code||e)}
+  gitmisti=true;hal=ulasti?"gitti":"hazir";sayac();
+  if(ulasti)durum("Bana ulaştı. Bitmiş ekranları hazırlayıp sohbete yazacağım.");
+  else if(kayit)durum("Yanıtların kayıtlı. Sohbete dönüp “tamam” yazman yeter.");
+  else{kopyaAc();durum("Buradan gönderilemedi. Aşağıdaki metni sohbete yapıştır.");$("#kopya").scrollIntoView({behavior:"smooth",block:"center"})}});
+$("#kopyala").addEventListener("click",async()=>{const m=$("#kopya-metin");m.value=hepsi();try{await navigator.clipboard.writeText(m.value);$("#kopyala").textContent="Kopyalandı"}catch{m.focus();m.select()}});
+
+// Açılış: önce bu cihazdaki taslak, sonra kayıttaki yanıtlar
+try{const t=JSON.parse(localStorage.getItem(YER)||"{}");sorular.forEach(q=>t[q]&&yaz(q,t[q]))}catch{}
+secimTut();bagla();sayac();
+(async()=>{const c=window.claude;if(!c?.use){okundu=true;return}
+  c.use("comments").then(x=>{yorum=x}).catch(()=>{});
+  try{db=await c.use("db")}catch{db=null}
+  if(!db){okundu=true;return}
+  try{const s=await Promise.race([db.collection("grup3").get(),new Promise((_,r)=>setTimeout(()=>r(new Error("sure")),10000))]);
+    s.docs.forEach(b=>{const q=b.id,y=b.data();if(!sorular.includes(q))return;const m={secim:y.secim||{},ek:y.ek||"",not:y.not||""};if(!s.metadata?.fromCache)kayitli[q]=JSON.stringify(m);if(!dokunulan.has(q))yaz(q,m)});
+  }catch(e){console.warn("okuma",e?.code||e?.message)}
+  okundu=true;secimTut();bagla();sayac();if(dokunulan.size){dokunulan.forEach(q=>sira.add(q));bosalt()}})();
+}
+</script>
+<script>
+// Ses örnekleri: üç sayma sesi, ardından "adım bitti". Tarayıcıda üretilir, dosya yok.
+{let c=null;
+const ac=()=>(c||=new (window.AudioContext||window.webkitAudioContext)());
+function ton(t,f,sure,guc){const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(guc,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+sure);o.connect(g).connect(c.destination);o.start(t);o.stop(t+sure+0.05)}
+function tik(t,f,guc){const n=Math.floor(c.sampleRate*0.07),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*0.12));const s=c.createBufferSource(),q=c.createBiquadFilter(),g=c.createGain();s.buffer=b;q.type="bandpass";q.frequency.value=f;q.Q.value=9;g.gain.value=guc;s.connect(q).connect(g).connect(c.destination);s.start(t);ton(t,f*0.5,0.05,guc*0.05)}
+const SES={
+ tahta:{say:t=>tik(t,1500,2.4),bitti:t=>{tik(t,900,2.6);tik(t+0.13,1350,2.6);ton(t+0.13,330,0.18,0.12)}},
+ kalimba:{say:t=>{ton(t,659,0.35,0.22);ton(t,1318,0.18,0.05)},bitti:t=>[523,659,784,1047].forEach((f,i)=>{ton(t+i*0.11,f,0.6,0.2);ton(t+i*0.11,f*3,0.12,0.03)})},
+ can:{say:t=>ton(t,1568,0.25,0.12),bitti:t=>[[1,0.22,1.4],[2.76,0.08,0.9],[5.4,0.03,0.5]].forEach(([k,g,s])=>ton(t,880*k,s,g))}};
+document.addEventListener("click",async e=>{const b=e.target.closest(".dinle");if(!b)return;try{const x=ac();await x.resume();const t=x.currentTime+0.06,s=SES[b.dataset.ses];[0,0.42,0.84].forEach(d=>s.say(t+d));s.bitti(t+1.4);b.classList.add("cal");b.textContent="Çalıyor";clearTimeout(b._z);b._z=setTimeout(()=>{b.classList.remove("cal");b.textContent="Dinle"},2400)}catch(err){b.textContent="Çalmadı"}});}
+</script>
+</body>
+</html>

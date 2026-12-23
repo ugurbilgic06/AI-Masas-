@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["secenekler","zayif"],"properties":{"secenekler":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["kod","section","css"],"properties":{"kod":{"type":"string"},"section":{"type":"string"},"css":{"type":"string"}}}},"zayif":{"type":"string"}}}
