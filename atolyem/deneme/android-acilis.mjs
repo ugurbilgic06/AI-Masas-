@@ -1,7 +1,7 @@
 // Mağaza paketinin Android'de açılış denemesi (GitHub Actions öykünücüsü: .github/workflows/atolyem-android-acilis.yml).
 // Play'e giden yapı küçültülür (R8); deneme APK'sı küçültülmediği için yalnız burada denenir. Sofrato'nun denemesinden
 // uyarlandı. İki aşama:
-//   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, onay, Keşfet, atölyeler, proje, ikinci açılış,
+//   A) magaza.apk: Play'e giden paketin kendisi. İnternetsiz ilk açılış, ilk derste onay, Keşfet, atölyeler, proje, ikinci açılış,
 //      karanlık mod, durum çubuğundaki saatin okunması, rastgele dokunuşlar.
 //   B) denetim.apk: aynı kod, yalnız WebView denetimi açık. Eklentiler, dış bağlantı, fotoğraf çekip ütü boncuğu deseni
 //      (yapay zekâ kullanılmaz, fotoğraf telefonda kalır), galeri, paylaşım, bildirim, kamera ve mikrofon izni, gerçek
@@ -217,11 +217,12 @@ if (parseInt(WEBVIEW) < 94) {
 }
 const acilis = ac();
 sonuc("A: internetsiz ilk açılış", /Status: ok/.test(acilis), `ilk ekran ${acilis.match(/TotalTime: (\d+)/)?.[1] ?? "?"} ms`);
-const BASLA = /^Let.s begin$/;
+// Uygulama ana sayfayla açılır; onay, klibin altındaki ders düğmesine dokununca sorulur.
+const BASLA = /^Start live lesson$/;
 const KUTU = (k) => k.sinif === "android.widget.CheckBox";
 const basla = await agacta(BASLA, 45);
-sonuc("A: karşılama ekranı çizildi", !!basla);
-kare("magaza-karsilama");
+sonuc("A: internetsiz ana sayfa çizildi", !!basla);
+kare("magaza-ana");
 if (basla) {
   // Android 17'de soğuk açılışın ilk anındaki dokunuş kaybolabiliyor (Müzik Hocam denemesi): insan gibi 3 sn sonra dokunulur.
   await uyu(3000);
@@ -267,7 +268,7 @@ if (basla) {
   }
   sonuc("A: onaydan sonra ilk dersin hazırlığı açıldı", !!sec);
   if (sec) dokunDugum(sec);
-  let kesfet = await agacta(/^Trending now$/, 12);
+  let kesfet = await agacta(/^Ready in an hour$/, 12);
   if (!kesfet && sekmelerCizildi()) {
     // Android 16 öykünücüsündeki WebView 133, hazırlıktan dönünce erişilebilirlik ağacının yalnız kökünü veriyor (23 Ara,
     // iki koşuda da; ekran doğruydu). Chromium 158'de aynı yoldan sonra ağaç dolu. Çizildiği görüntüden okunur, kalan
@@ -277,7 +278,7 @@ if (basla) {
     dene(() => kabuk("am", "force-stop", PAKET));
     await uyu(800);
     ac();
-    kesfet = await agacta(/^Trending now$/, 40);
+    kesfet = await agacta(/^Ready in an hour$/, 40);
   }
   sonuc("A: internetsiz Keşfet açıldı", !!kesfet);
   await uyu(1500);
@@ -302,9 +303,9 @@ if (basla) {
       await uyu(900);
     }
     await sekmeyeBas("Discover");
-    const kart = await agacta(/^(Make it with your teacher|Start)$/);
+    const kart = await agacta((k) => k.sinif === "android.widget.Button" && /Your first crochet square/.test(k.yazi));
     if (kart) dokunDugum(kart);
-    sonuc("A: internetsiz proje açıldı", !!(await agacta(/^Start lesson$/)));
+    sonuc("A: internetsiz proje açıldı", !!(await agacta(/^Materials$/)));
     sonuc("A: proje adımları okunurken ekran açık tutuluyor", await ekranAcik(true));
     await uyu(800);
     kare("magaza-proje");
@@ -312,13 +313,13 @@ if (basla) {
     dene(() => kabuk("am", "force-stop", PAKET));
     await uyu(800);
     ac();
-    sonuc("A: ikinci açılış doğrudan Keşfet'e geldi", !!(await agacta(/^Trending now$/, 40)));
+    sonuc("A: ikinci açılış doğrudan Keşfet'e geldi", !!(await agacta(/^Ready in an hour$/, 40)));
     await uyu(3000);
     kare("magaza-ikinci-acilis");
     sonuc("A: Keşfet'te ekran telefonun süresine bırakıldı", await ekranAcik(false));
     await saatOkunuyor("A, ikinci açılış");
     // WebView 140'tan eskiyse sayfayı çubukların altından pencerenin payı çıkarır; zemin boyanınca o pay kaybolmamalı.
-    const yer = () => agac().find((k) => gorunen(k) && k.yazi === "Trending now")?.y1 ?? -1;
+    const yer = () => agac().find((k) => gorunen(k) && k.yazi === "Ready in an hour")?.y1 ?? -1;
     const ilkYer = yer();
     for (const [ad, mod] of [["karanlık mod", "yes"], ["açık mod", "no"]]) {
       if (!/Night mode/.test(dene(() => kabuk("cmd", "uimode", "night", mod)))) continue;
@@ -540,8 +541,8 @@ try {
   sonuc("B: titreşim ve durum çubuğu", [await cagri("Haptics.impact", `${P}.Haptics.impact({ style: "LIGHT" })`), await cagri("StatusBar.setBackgroundColor", `${P}.StatusBar.setBackgroundColor({ color: "#FBFAF4" })`)].every((r) => r.startsWith("tamam")));
   sonuc("B: yaş sinyali yanıt veriyor", (await cagri("YasSinyali.kontrol", `${P}.YasSinyali.kontrol()`)).startsWith("tamam {"));
 
-  // ---------- karşılama, onay (dış bağlantı) ----------
-  await basYazi("/^Let.s begin$/", "Let's begin");
+  // ---------- ana sayfa, ilk derste onay (dış bağlantı) ----------
+  await basYazi("/^Start live lesson$/", "Start live lesson");
   await bekle(`document.querySelectorAll(".kutu input[type=checkbox]").length === 2`);
   await basYazi("/^privacy notice$/", "privacy notice");
   const dis = await onde(new RegExp(`^(?!${PAKET.replace(/\./g, "\\.")}/)[\\w.]+/`), 12);
@@ -694,7 +695,7 @@ try {
   sonuc("B: proje açıldı, fotoğrafı geldi", !!(await bekle(`document.querySelector(".ekran.proje") && [...document.images].some((i) => i.complete && i.naturalWidth > 300) ? 1 : 0`)));
   await uyu(1000);
   kare("proje");
-  await basYazi("/^Start lesson$/", "Start lesson");
+  await bas(`document.querySelector(".ekran.proje .alt-alan .dugme")`, "Start live lesson");
   await izinVer("mikrofon", 2);
   sonuc("B: kamera görüntüsü açık", !!(await bekle(`document.querySelector(".canli video")?.videoWidth > 0`, 20)));
   await uyu(1500);

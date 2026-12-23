@@ -1,4 +1,4 @@
-// Gerçek iOS kabuğunda canlı ders: index.html'in sonuna eklenir (kabuk.sh). İlk proje açılır, masa kontrolü yapılır, gerçek
+// Gerçek iOS kabuğunda canlı ders: index.html'in sonuna eklenir (kabuk.sh). İlk ders için onay verilir, masa kontrolü yapılır, gerçek
 // sunucuyla kısa bir ders başlar. Ders sürerken sırayla: sistem mikrofonu ve kamerayı bitirir, ses saati askıya alınır,
 // uygulama 8 saniye arka plana gider ("KOPRU arka plan" yazınca kabuk.sh yapar), uzun bir görüşme gibi ses 25 saniye
 // açılmaz. Her birinden sonra hocaya yeniden ses ve kare gitmeli. En sonda 58 saniye çıkılır ("KOPRU uzun çıkış"): ders
@@ -6,7 +6,8 @@
 // sayfada telefonun kendi süresi işler (Ekran eklentisinin yanıtına bakılır). Benzeticinin web görünümü mikrofon ve kamera yerine
 // kendi deneme aygıtlarını verir (sürekli uğultu, renk çubukları); gerçek arama ve hoparlör ancak telefonda denenir.
 // Açılış sayacı kirlenmesin, davet kodu açılmasın diye /api/durum, /api/adim ve /api/davet burada yanıtlanır. Yavaş makinede
-// (window.__kat) bekleme süreleri uzar. Kısa deneme (window.__kisa): yalnız ilk açılış, Keşfet, hesap ve klavye; ders açılmaz.
+// (window.__kat) bekleme süreleri uzar. Kısa deneme (window.__kisa): yalnız ilk dersin onayı ve hazırlığı, Keşfet, hesap ve
+// klavye; ders açılmaz.
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
   const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -216,9 +217,19 @@
     try {
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, getUserMedia ${!!md?.getUserMedia}`);
       ekraniIzle();
-      // İlk açılış: onaydan sonra doğrudan ilk projenin hazırlığı açılır, "Başka bir proje seç" kamerayı kapatıp Keşfet'e döner.
-      await bas(() => dugme(/^Başlayalım$/), "Başlayalım", 40);
+      // Uygulama ana sayfayla açılır; onay ilk dersten önce sorulur. Onaydan sonra hazırlık açılır, "Başka bir proje seç"
+      // kamerayı kapatıp Keşfet'e döner.
+      sonuc("ilk açılış doğrudan ana sayfa", await bekle(() => bul(".ekran.kesfet .kart") && !bul(".kutu input"), 40));
+      const ilkProje = async () => {
+        await bas(() => dugme(/Tığ işine ilk adım/), "Tığ işine ilk adım", 40);
+        await bekle(() => bul(".ekran.proje .alt-alan .dugme"));
+      };
+      const dersDugmesi = () => bas(() => bul(".ekran.proje .alt-alan .dugme"), "projede ders düğmesi");
+      await ilkProje();
+      await dersDugmesi();
       await bekle(() => document.querySelectorAll(".kutu input").length === 2);
+      kenarlar("onay");
+      await kare("onay");
       document.querySelectorAll(".kutu input").forEach((k) => k.click());
       await bas(() => dugme(/^Kabul ediyorum$/), "Kabul ediyorum");
       sonuc("ilk onaydan sonra hazırlık açıldı, kamera görüntüsü geldi", await bekle(() => /Elinde olsun/.test(bul(".yaprak").innerText) && bul(".canli video").videoWidth > 0, 25), istekler.join(" | ") || "izin istenmedi");
@@ -259,13 +270,12 @@
         sonuc("sayfada hata yok", !hatalar.length, hatalar.slice(0, 5).join(" || "));
         return yaz("bitti");
       }
-      await bas(() => dugme(/^Başla$/), "Başla");
-      await bekle(() => bul(".ekran.proje"));
+      await ilkProje();
       sonuc("proje adımları okunurken ekran açık tutuluyor", await bekle(() => ekranAcik === true, 5), `eklentinin yanıtı ${ekranAcik}`);
       yaz(`geri düğmesi üstten ${Math.round(bul(".ust-cubuk button")?.getBoundingClientRect().top)} pt`);
       kenarlar("proje");
       await kare("proje");
-      await bas(() => dugme(/^Derse başla$/), "Derse başla");
+      await dersDugmesi();
       sonuc("masa kontrolü: kamera görüntüsü geldi", await bekle(() => bul(".canli video")?.videoWidth > 0, 25), `${bul(".canli video")?.videoWidth || 0}×${bul(".canli video")?.videoHeight || 0}, ${istekler.join(" | ") || "izin istenmedi"}`);
       sonuc("masa kontrolü: mikrofon duyuyor", await bekle(() => parca > 10 && tepe > 0.002, 15), `${parca} parça, tepe ${tepe.toFixed(3)}, ${hal()}`);
       sonuc("masa kontrolü: ekran açık tutuluyor", await bekle(() => ekranAcik === true, 5), `eklentinin yanıtı ${ekranAcik}`);
