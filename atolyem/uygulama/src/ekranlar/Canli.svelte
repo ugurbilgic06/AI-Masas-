@@ -193,7 +193,7 @@
       </p>
       <div class="iki-dugme">
         <button class="dugme" onclick={() => d.devamEt()}>{t("Devam et")}<Simge ad="devam" boyut={22} /></button>
-        <button class="dugme ikincil orta" onclick={() => d.bitir(null, "kullanici")}>{t("Dersi bitir")}</button>
+        <button class="dugme ikincil" onclick={() => d.bitir(null, "kullanici")}>{t("Dersi bitir")}</button>
       </div>
     </section>
   {:else if acikTeknik && d.gosterim}

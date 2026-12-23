@@ -76,7 +76,6 @@
   }
 
   .sahne {
-    --vurgu: var(--goster-ip);
     position: relative;
     background: var(--goster-isik);
     width: 100%;

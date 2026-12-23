@@ -43,7 +43,7 @@
   }
 
   .isik::after {
-    inset: 80% -6% 0;
+    inset: 80% 0 0;
     background: radial-gradient(ellipse closest-side, var(--parlak), var(--yansima) 55%, var(--saydam));
     opacity: .7;
   }
@@ -57,7 +57,8 @@
 
   img {
     position: relative;
-    width: 100%;
+    width: 88%;
+    margin-inline: auto;
     height: 95%;
     object-fit: contain;
     filter: drop-shadow(5px 8px 5px var(--urun-golge));

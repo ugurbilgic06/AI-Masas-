@@ -114,8 +114,8 @@
   </div>
   {#if DIL === "en"}
     <div class="satir">
-      <span class="dolgu">Crochet terms<small>{SISTEM === "us" ? "US: single crochet (sc), double crochet (dc)" : "UK: double crochet (dc), treble (tr)"}</small></span>
-      <span class="segment" role="radiogroup" aria-label="Crochet terms">
+      <span class="dolgu">{t("Tığ işi terimleri")}<small>{SISTEM === "us" ? t("ABD: sık iğne (sc), ikili trabzan (dc)") : t("BK: sık iğne (dc), ikili trabzan (tr)")}</small></span>
+      <span class="segment" role="radiogroup" aria-label={t("Tığ işi terimleri")}>
         <button role="radio" aria-checked={SISTEM === "us"} class={{ sec: SISTEM === "us" }} onclick={() => sistemSec("us")}>{t("US")}</button>
         <button role="radio" aria-checked={SISTEM === "uk"} class={{ sec: SISTEM === "uk" }} onclick={() => sistemSec("uk")}>{t("UK")}</button>
       </span>
@@ -151,143 +151,59 @@
   <button class="satir tehlike" onclick={sil}>
     <span class="dolgu">{silOnay ? t("Emin misin? Tekrar dokun, her şey silinir") : t("Verilerimi sil")}</span>
   </button>
-  <p class="surum mono">{MARKA.toLocaleUpperCase(YEREL)} {SURUM} · VARDAN</p>
+  <p class="surum mono">{t("{marka} {surum} · VARDAN", { marka: MARKA.toLocaleUpperCase(YEREL), surum: SURUM })}</p>
 </Yaprak>
 
 <style>
   .sure {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    display: grid;
     gap: 5px;
-    padding: 2px 0 20px;
+    margin-bottom: 12px;
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--plan-secili);
+    text-align: center;
   }
 
-  .sure .etiket {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-  }
-
-  .sure .etiket::before {
-    content: "";
-    width: 23px;
-    flex: none;
-    border-top: 3px dashed var(--vurgu);
-  }
-
+  .sure .etiket { color: var(--plan-alt); font-size: 15px; }
   .sure .h2 {
-    font-size: clamp(39px, 11.2vw, 49px);
-    font-stretch: 75%;
-    font-weight: 780;
+    color: var(--uyari);
+    font-size: clamp(40px, 11.2vw, 49px);
     font-variant-numeric: tabular-nums;
-    line-height: 1.05;
-    letter-spacing: -0.025em;
   }
+  .sure small { color: var(--ikincil); font-size: 15px; }
+  .sure small :global(b) { color: var(--murekkep); }
 
-  .sure small {
-    color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.4;
-  }
-
-  .sure small :global(b) {
-    color: var(--murekkep);
-    font-size: 13.5px;
-    font-weight: 650;
-    word-spacing: -0.22em;
-  }
-
-  .dolgu {
-    flex: 1;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .satir {
-    gap: 12px;
-    min-height: 56px;
-    padding: 13px 0;
-    font-size: 16.5px;
-  }
-
-  .satir :global(svg) {
-    flex: none;
-    color: var(--ikincil);
-  }
-
-  .baslik {
-    margin: 22px 0 0;
-    padding-bottom: 9px;
-    border-bottom: 1px solid var(--murekkep);
-    color: var(--murekkep);
-    font-size: 18px;
-    font-weight: 710;
-    font-stretch: 88%;
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-  }
-
-  .baslik + .satir {
-    border-top: 0;
-  }
-
-  .segment {
-    flex: none;
-  }
+  .dolgu { flex: 1 1 auto; overflow-wrap: anywhere; }
+  .satir { font-size: 16px; font-weight: 700; }
+  .satir :global(svg) { color: var(--marka); }
+  .baslik { margin: 24px 0 12px; font-size: 24px; }
+  div.satir { flex-wrap: wrap; gap: 8px; }
+  .segment { flex: none; background: var(--kagit); margin-left: auto; }
 
   .anahtar {
-    display: block;
     flex: none;
     width: 48px;
-    height: 29px;
     padding: 3px;
     border-radius: 15px;
     background: var(--cizgi-guclu);
   }
-
   .anahtar i {
     display: block;
     width: 23px;
     height: 23px;
     border-radius: 50%;
-    background: var(--beyaz);
-    transition: transform 160ms var(--egri);
+    background: var(--kagit);
+    transition: transform var(--hizli) var(--egri);
   }
-
-  .anahtar.acik {
-    background: var(--murekkep);
-  }
-
-  .anahtar.acik i {
-    transform: translateX(19px);
-  }
-
-  .tehlike {
-    color: var(--tehlike);
-    font-weight: 630;
-  }
-
+  .anahtar.acik { background: var(--marka); }
+  .anahtar.acik i { transform: translateX(19px); }
+  .tehlike { color: var(--tehlike); }
   .surum {
-    margin-top: 20px;
-    padding-top: 14px;
-    border-top: 1px solid var(--cizgi);
+    margin-top: 22px;
     color: var(--ikincil);
-    font-size: 11.5px;
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    font-size: 12px;
+    letter-spacing: .04em;
     text-align: center;
-  }
-
-  @media (max-width: 359px) {
-    .satir {
-      gap: 9px;
-      font-size: 16px;
-    }
-
-    .segment button {
-      min-width: 48px;
-      padding: 8px;
-    }
   }
 </style>

@@ -183,7 +183,7 @@
     gap: 12px;
     align-items: center;
     min-height: 76px;
-    padding: 10px 0;
+    padding: 10px;
     color: var(--murekkep);
   }
 
@@ -204,11 +204,8 @@
   .simge-kutu {
     display: grid;
     place-items: center;
-    border: 1px solid var(--cizgi);
-    background-color: var(--beyaz);
-    background-image: var(--kareli-kagit);
-    background-position: center;
-    color: var(--murekkep);
+    background: var(--marka-zemin);
+    color: var(--marka);
   }
 
   .yazi {

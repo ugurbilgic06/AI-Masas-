@@ -120,10 +120,9 @@
     align-items: center;
     justify-content: center;
     gap: 7px;
-    background-color: var(--vurgu-zemin);
-    background-image: var(--kareli-kagit);
+    background: radial-gradient(ellipse, var(--vurgu-zemin), var(--alan));
     color: var(--vurgu-yazi);
   }
 
-  .desen :global(svg) { flex: none; }
+  .desen :global(svg) { min-width: 0; }
 </style>

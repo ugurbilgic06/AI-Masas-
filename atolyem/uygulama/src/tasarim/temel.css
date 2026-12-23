@@ -48,7 +48,6 @@
   --vurgu-zemin: #422f36;
   --vurgu-koyu: #40101e;
   --ilmek: #c68e98;
-  --kareli-kagit: repeating-linear-gradient(var(--dokunus) 0 1px, transparent 1px 16px), repeating-linear-gradient(90deg, var(--dokunus) 0 1px, transparent 1px 16px);
 
   --klip-ust: #081f24b3;
   --klip-saydam: #081f2400;
@@ -80,7 +79,7 @@
   --menu-alt: max(16px, calc(var(--alt) + 6px));
   --menu-pay: calc(var(--menu-alt) + 92px);
   --dugme-kose: 999px;
-  --sayfa-kose: 30px;
+  --sayfa-kose: 32px;
   --foto-kose: 20px;
   --egri: cubic-bezier(.2, 1.6, .35, 1);
   --hizli: 220ms;
@@ -385,10 +384,6 @@ h1, h2, h3, .h1, .h2, .h3 {
 .h2 { font-size: clamp(28px, 8.2vw, 35px); }
 .h3 { font-size: 21px; }
 
-.soluk-yazi {
-  color: var(--ikincil);
-}
-
 /* Sayfa düzeni */
 
 .ekran {
@@ -402,9 +397,8 @@ h1, h2, h3, .h1, .h2, .h3 {
   min-width: 0;
 }
 
-/* Kaydırılan yazı saatin ve pilin altından geçmesin: üst pay kâğıt rengi şeritle örtülür. Karşılama ekranında fotoğraf
-   oraya kadar uzanır, orada şerit yoktur (canlı ders .ekran değildir). */
-.ekran:not(.giris)::before {
+/* Kaydırılan yazı saatin ve pilin altından geçmesin. */
+.ekran::before {
   content: "";
   position: fixed;
   top: 0;
@@ -465,7 +459,7 @@ h1, h2, h3, .h1, .h2, .h3 {
   transition: transform var(--hizli) var(--egri);
 }
 
-.proje .dugme, .devam .dugme, .kart .dugme {
+.proje .dugme, .kart .dugme {
   background: var(--vurgu);
   color: var(--vurgu-koyu);
 }
@@ -584,6 +578,19 @@ h1, h2, h3, .h1, .h2, .h3 {
 }
 
 /* Satırlar */
+ul.malzeme {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+}
+
+.malzeme li {
+  padding: 12px 15px;
+  border-radius: var(--foto-kose);
+  background: var(--alan);
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
 
 .satir {
   display: flex;
@@ -592,14 +599,17 @@ h1, h2, h3, .h1, .h2, .h3 {
   width: 100%;
   min-width: 0;
   min-height: 56px;
-  padding: 12px 0;
-  border-top: 1px solid var(--cizgi);
+  padding: 12px 14px;
+  border-radius: var(--foto-kose);
+  background: var(--alan);
   text-align: left;
   font-size: 16.5px;
   font-weight: 600;
   line-height: 1.32;
   transition: transform var(--hizli) var(--egri);
 }
+
+.satir + .satir { margin-top: 8px; }
 
 .satir > span {
   min-width: 0;
@@ -700,13 +710,13 @@ button.satir:active {
   display: none;
 }
 
-/* Atölye rengi kutucuğu (çip ve satırlarda) */
+/* Çip ve satırlarda atölye rengi */
 .renk-kare {
   display: inline-block;
   flex: none;
   width: 10px;
   height: 10px;
-  border-radius: 2px;
+  border-radius: 50%;
   background: var(--kare, var(--cizgi-guclu));
 }
 
@@ -913,6 +923,8 @@ button.satir:active {
   --hazirlik-isaret: #204b48;
   --hazirlik-kulp: #73918e;
   --goster-isik: radial-gradient(ellipse closest-side, #245955, #133e40 46%, #0b2a2f 75%, transparent);
+  --goster-alet: #10393c;
+  --goster-iz: #65938c;
   --goster-ip: #ff7664;
   --goster-kamera: #a4d9c5;
   --son-paylas: #ffc0c8;
@@ -934,6 +946,8 @@ button.satir:active {
     --hazirlik: linear-gradient(#e6f3ee, #fafaf5 70%);
     --hazirlik-isaret: var(--marka-zemin);
     --goster-isik: radial-gradient(ellipse closest-side, #bce5d8, transparent);
+    --goster-alet: var(--beyaz);
+    --goster-iz: var(--soluk);
     --goster-ip: #c73d31;
     --goster-kamera: var(--usta-kenar);
     --son-not: linear-gradient(#e6f3ee, #fafaf5);
@@ -977,5 +991,37 @@ button.satir:active {
     --son-disk: radial-gradient(circle at 34% 25%, #fff3e2, #f3b2b0 58%, #e0888d);
     --son-golge: #89314452;
     --alkis-ses: var(--vurgu-yazi);
+  }
+}
+
+/* Abonelik */
+:root {
+  --civciv-isik: radial-gradient(ellipse closest-side, #cb9c4360, #a47e3027 60%, transparent);
+  --civciv-disk: radial-gradient(circle at 35% 28%, #fff0bb, #e6be68 49%, #a07836 78%, #79542055);
+  --civciv-hale: 0 0 35px #d9a83c35;
+  --civciv-maske: linear-gradient(#000 50%, transparent 99%);
+  --civciv-yansima: radial-gradient(ellipse closest-side, #f9d889c9, #bc913a66 62%, transparent);
+  --civciv-golge: #362b16d9;
+  --plan-giris: #d3e4e1;
+  --plan: #102d32;
+  --plan-kenar: #335055;
+  --plan-halka: #90acac;
+  --plan-isaret: #ffe097;
+  --plan-alt: #e0e9dc;
+  --plan-eylem: #e1efec;
+  --plan-yasal: #b5cbc9;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --civciv-disk: radial-gradient(circle at 35% 28%, #fff6d8, #e5c478 55%, #f2e8d2);
+    --civciv-golge: #835c285c;
+    --plan-giris: var(--ikincil);
+    --plan: var(--beyaz);
+    --plan-kenar: var(--cizgi);
+    --plan-halka: var(--soluk);
+    --plan-isaret: var(--bal);
+    --plan-alt: var(--uyari);
+    --plan-eylem: var(--murekkep);
+    --plan-yasal: var(--ikincil);
   }
 }

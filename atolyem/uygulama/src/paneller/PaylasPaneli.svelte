@@ -82,6 +82,7 @@
       <img src={onizleme} alt={t("Paylaşım kartı: {proje}", { proje: p.baslik })} />
     {:else}
       <p>
+        <Simge ad="foto" boyut={44} />
         {hazirlaniyor
           ? t("Kart hazırlanıyor…")
           : t("Kartta kendi işinin fotoğrafı olur. İşini masaya koy, ışığı önden al ve bir fotoğraf çek.")}
@@ -94,13 +95,13 @@
   <input bind:this={galeriGirdi} type="file" accept="image/*" hidden onchange={sec} />
 
   {#if onizleme}
-    <button class="dugme orta" disabled={gonderiliyor || hazirlaniyor} onclick={gonder}><Simge ad="paylas" />{t("Paylaş")}</button>
+    <button class="dugme" disabled={gonderiliyor || hazirlaniyor} onclick={gonder}><Simge ad="paylas" />{t("Paylaş")}</button>
     <div class="ikili">
       <button class="dugme ince" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}>{t("Yeni fotoğraf çek")}</button>
       <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
     </div>
   {:else}
-    <button class="dugme orta" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}><Simge ad="foto" />{t("Fotoğraf çek")}</button>
+    <button class="dugme" disabled={hazirlaniyor} onclick={() => kameraGirdi?.click()}><Simge ad="foto" />{t("Fotoğraf çek")}</button>
     <button class="dugme ince" disabled={hazirlaniyor} onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
   {/if}
   <small>{t("Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.")}</small>
@@ -110,95 +111,46 @@
   .kart {
     display: grid;
     place-items: center;
-    width: min(100%, 40dvh);
+    width: min(100%, 42dvh, 400px);
     aspect-ratio: 4 / 5;
-    margin: 0 auto 17px;
-    overflow: hidden;
-    border: 1px solid var(--cizgi);
-    border-radius: var(--foto-kose);
+    margin: 0 auto 18px;
+    border-radius: 24px;
     background: var(--kagit);
+    box-shadow: var(--golge);
   }
-
   .kart:has(p) {
-    background-color: var(--kagit);
-    background-image: var(--kareli-kagit);
-    background-position: center;
+    background: radial-gradient(ellipse at 50% 24%, var(--vurgu-zemin), var(--alan) 75%);
   }
-
-  .kart img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
+  .kart img { width: 100%; border-radius: inherit; }
   .kart p {
-    margin: 20px;
-    padding: 14px 12px;
-    background: var(--kagit);
-    color: var(--ikincil);
+    padding: 20px;
+    color: var(--murekkep);
     font-size: 16px;
     line-height: 1.48;
     text-align: center;
+    text-wrap: balance;
   }
-
-  .hata {
-    margin: -3px 0 13px;
-    color: var(--tehlike);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-
+  .kart p :global(svg) { margin: 0 auto 14px; color: var(--vurgu-yazi); }
+  .hata { margin-bottom: 12px; color: var(--tehlike); font-size: 15px; }
   .ikili {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0;
-    margin-top: 4px;
+    gap: 6px;
+    margin-top: 8px;
   }
-
   .ikili .dugme {
-    position: relative;
-    min-height: 48px;
-    padding: 10px 6px;
+    padding-inline: 6px;
     color: var(--murekkep);
-    font-size: 15px;
-    font-weight: 550;
+    background: var(--alan);
+    font-size: 14px;
   }
-
-  .ikili .dugme + .dugme::before {
-    content: "";
-    position: absolute;
-    top: 12px;
-    bottom: 12px;
-    left: 0;
-    width: 1px;
-    background: var(--cizgi);
-  }
-
-  .ikili .dugme:disabled {
-    color: var(--ikincil);
-  }
-
+  .ikili .dugme:disabled { color: var(--ikincil); }
   small {
     display: block;
-    margin-top: 6px;
-    padding-top: 12px;
-    border-top: 1px solid var(--cizgi);
+    margin-top: 12px;
     color: var(--ikincil);
     font-size: 13.5px;
     line-height: 1.42;
     text-align: center;
-  }
-
-  @media (max-width: 359px) {
-    .ikili .dugme {
-      font-size: 14px;
-    }
-
-    .kart p {
-      margin: 12px;
-      padding: 12px 8px;
-      font-size: 15px;
-    }
   }
 </style>

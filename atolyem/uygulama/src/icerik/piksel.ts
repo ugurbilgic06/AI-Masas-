@@ -153,20 +153,22 @@ export async function fotodanDesen(dosya: Blob, g: number, enCokRenk = 8, yakin 
   }
 }
 
-/** Desenin küçük resmi (Projelerim'deki kapak): boncuklar daire olarak, kâğıt zeminde. */
+/** Desenin küçük resmi (Projelerim'deki kapak): boncuklar daire olarak, temanın pano renginde. */
 export function desenResmi(px: Piksel, boyut = 480): string | null {
   const t = document.createElement("canvas");
   t.width = t.height = boyut;
   const c = t.getContext("2d");
   if (!c) return null;
-  c.fillStyle = "#FBFAF4";
+  const stil = getComputedStyle(document.documentElement);
+  const yedek = stil.getPropertyValue("--soluk").trim();
+  c.fillStyle = stil.getPropertyValue("--beyaz").trim();
   c.fillRect(0, 0, boyut, boyut);
   const h = boyut / Math.max(px.g, px.y);
   px.satirlar.forEach((s, y) =>
     [...s].forEach((ch, x) => {
       const i = HARF.indexOf(ch);
       if (i < 0) return;
-      c.fillStyle = paletRengi(px.renkler[i])?.hex ?? "#888980";
+      c.fillStyle = paletRengi(px.renkler[i])?.hex ?? yedek;
       c.beginPath();
       c.arc(x * h + h / 2, y * h + h / 2, h * 0.46, 0, Math.PI * 2);
       c.fill();
@@ -189,7 +191,7 @@ export function pikselGorunum(px: Piksel | KatalogPiksel | undefined, en = false
   } else if ("renkler" in px && Array.isArray(px.renkler)) {
     renkler = px.renkler.map((id, i) => {
       const r = paletRengi(id);
-      return { harf: HARF[i], hex: r?.hex ?? "#888980", ad: r ? (en ? r.en : r.ad) : id, adet: say(HARF[i]) };
+      return { harf: HARF[i], hex: r?.hex ?? "var(--soluk)", ad: r ? (en ? r.en : r.ad) : id, adet: say(HARF[i]) };
     });
   } else return null;
   return { g, y: satirlar.length, satirlar, renkler: renkler.filter((r) => r.adet > 0).sort((a, b) => b.adet - a.adet) };

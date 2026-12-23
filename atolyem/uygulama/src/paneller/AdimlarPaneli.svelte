@@ -25,8 +25,8 @@
     {#if adim.hedef}<span class="etiket hedef">{t("Hedef: {hedef}", { hedef: adim.hedef })}</span>{/if}
     <p>{adim.anlatim}</p>
     <div class="gezinti">
-      <button class="dugme ikincil orta" disabled={il.adim === 0} onclick={() => git(il.adim - 1)}><Simge ad="geri" />{t("Önceki")}</button>
-      <button class="dugme orta" onclick={() => git(il.adim + 1)}>{il.adim >= n - 1 ? t("Adımı bitir") : t("Sonraki")}<Simge ad="ileri" /></button>
+      <button class="dugme ikincil" disabled={il.adim === 0} onclick={() => git(il.adim - 1)}><Simge ad="geri" />{t("Önceki")}</button>
+      <button class="dugme" onclick={() => git(il.adim + 1)}>{il.adim >= n - 1 ? t("Adımı bitir") : t("Sonraki")}<Simge ad="ileri" /></button>
     </div>
   </section>
   <div class="liste">
@@ -42,141 +42,35 @@
 </Yaprak>
 
 <style>
-  .simdiki {
-    padding-bottom: 19px;
-  }
-
-  .simdiki > .etiket:first-child {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: var(--ikincil);
-    font-weight: 600;
-  }
-
-  .simdiki > .etiket:first-child::before {
-    content: "";
-    flex: none;
-    width: 22px;
-    border-top: 3px solid var(--vurgu);
-  }
-
-  h3 {
-    margin-top: 9px;
-    font-size: clamp(26px, 7.5vw, 32px);
-    font-weight: 760;
-    font-stretch: 77%;
-    line-height: 1.1;
-    letter-spacing: -0.016em;
-  }
-
-  .hedef {
-    display: block;
-    margin-top: 8px;
-    color: var(--ikincil);
-    font-size: 13px;
-    text-transform: none;
-    letter-spacing: 0;
-  }
-
-  .simdiki p {
-    margin-top: 9px;
-    font-size: 18px;
-    line-height: 1.42;
-  }
+  .simdiki { padding: 2px 0 20px; }
+  .simdiki > .etiket { color: var(--marka); font-size: 15px; }
+  h3 { margin-top: 7px; font-size: clamp(26px, 7.5vw, 32px); }
+  .simdiki .hedef { display: block; margin-top: 8px; color: var(--vurgu-yazi); }
+  .simdiki p { margin-top: 10px; color: var(--ikincil); }
 
   .gezinti {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-    gap: 10px;
+    gap: 8px;
     margin-top: 17px;
   }
+  .gezinti .dugme { min-height: 54px; gap: 5px; padding: 9px 6px; font-size: 16px; }
 
-  .gezinti .dugme {
-    min-width: 56px;
-    min-height: 58px;
-    gap: 6px;
-    padding: 10px;
-    font-size: 17px;
-  }
-
-  .liste {
-    border-top: 1px solid var(--murekkep);
-  }
-
-  .adim {
-    min-height: 56px;
-    gap: 10px;
-    padding: 13px 0;
-    font-size: 16.5px;
-    line-height: 1.35;
-  }
-
-  .adim:first-child {
-    border-top: 0;
-  }
-
+  .adim { padding-block: 10px; font-weight: 700; }
   .no {
-    position: relative;
-    width: 30px;
+    display: grid;
+    place-items: center;
     flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--kagit);
     color: var(--ikincil);
-    font-size: 13px;
-    font-weight: 500;
+    font: 600 17px var(--baslik);
   }
-
-  .no :global(svg) {
-    color: var(--murekkep);
-  }
-
-  .adim.tamam {
-    color: var(--ikincil);
-  }
-
-  .adim.simdi {
-    color: var(--murekkep);
-    font-weight: 700;
-  }
-
-  .adim.simdi .no {
-    color: var(--murekkep);
-    font-weight: 750;
-  }
-
-  .adim.simdi .no::after {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 17px;
-    border-bottom: 3px solid var(--vurgu);
-  }
-
-  .bildir {
-    min-height: 56px;
-    gap: 10px;
-    color: var(--ikincil);
-    font-size: 15px;
-  }
-
-  @media (max-width: 359px) {
-    .gezinti {
-      gap: 8px;
-    }
-
-    .gezinti .dugme {
-      gap: 4px;
-      padding: 9px 6px;
-      font-size: 16px;
-      font-stretch: 95%;
-    }
-
-    .adim {
-      gap: 8px;
-    }
-
-    .no {
-      width: 26px;
-    }
-  }
+  .tamam { color: var(--ikincil); }
+  .tamam .no { color: var(--marka); background: var(--marka-zemin); }
+  .simdi { background: var(--secili); color: var(--secili-yazi); }
+  .simdi .no { background: var(--marka); color: var(--marka-yazi); }
+  .bildir { margin-top: 10px; background: none; color: var(--ikincil); font-size: 15px; }
 </style>

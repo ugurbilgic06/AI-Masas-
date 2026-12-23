@@ -68,7 +68,7 @@
     gap: 12px;
     align-items: center;
     min-height: 84px;
-    padding: 12px 0;
+    padding: 12px;
     color: var(--murekkep);
   }
 

@@ -196,6 +196,8 @@
   }
 
   h1 { text-align: center; }
+  .proje:has(.piksel) h1 { font-size: clamp(24px, 7.5vw, 34px); }
+  .proje:has(.piksel) .alt-alan { position: static; }
   .kaydet[aria-pressed="true"] { color: var(--vurgu-yazi); background: var(--vurgu-zemin); }
   .meta {
     display: flex;
@@ -231,7 +233,7 @@
     font: 600 14px/1.4 var(--govde);
     color: var(--ikincil);
   }
-  .soz { padding-left: 10px; border-left: 2px solid var(--vurgu-yazi); }
+  .soz { color: var(--vurgu-yazi); }
   .piksel { width: min(420px, 90%); align-self: center; }
   .piksel h2 { margin-bottom: 10px; }
 
@@ -263,12 +265,6 @@
     min-height: 47px;
     padding: 8px;
     font-size: 15px;
-  }
-  .malzeme { list-style: none; }
-  .malzeme li {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--cizgi);
-    overflow-wrap: anywhere;
   }
 
   .durak { padding-left: 10px; }
@@ -341,7 +337,7 @@
   }
   .alt-alan small { display: block; margin-top: 9px; text-align: center; }
   .ekler { padding: 0 var(--kenar) calc(14px + var(--alt)); text-align: center; }
-  .ekler p { padding: 14px 0 4px; border-top: 1px solid var(--cizgi); }
+  .ekler p { padding: 14px 0 4px; }
   .dugme.uyari { color: var(--tehlike); }
 
   @media (prefers-color-scheme: light) {

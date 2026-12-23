@@ -1,8 +1,16 @@
 # Atölyem uygulaması (1.1)
 
 Mağaza uygulamasının arayüzü: Svelte 5 + TypeScript + Vite. Derlenmiş çıktı
-`store-kit/www`'ye girer (`store-kit/scripts/web-kopyala.sh`). 3.0 sahne tasarımında başlıklar Fredoka, gövde Manrope.
-Varsayılan tema koyu, aydınlık tema cihaz ayarını izler. Referanslar `../tasarim/3-0/referans/` altında.
+`store-kit/www`'ye girer (`store-kit/scripts/web-kopyala.sh`).
+
+## 3.0 sahne tasarımı
+
+Varsayılan sahne koyudur. Aydınlık görünüm cihazın `prefers-color-scheme: light` ayarını izler.
+Başlıklarda Fredoka, gövdede Manrope kullanılır. Renkler, sahne ışıkları ve yazı aileleri
+`src/tasarim/temel.css` içinde tanımlanır. Paylaşım kartı da bunları okur.
+Ürünler `src/varliklar/kesim/<projeId>.webp` ile renkli ışıkta gösterilir. Kesimi olmayan işler ve
+kullanıcının fotoğrafları yuvarlak köşeli kartta yer alır. Hareketi azaltma açıkken minik sıçrayış
+kapanır, kliplerin yalnız kapakları görünür. Ekran ölçüleri ve örnekler `../tasarim/3-0/referans/` altındadır.
 
 ## Katlar
 

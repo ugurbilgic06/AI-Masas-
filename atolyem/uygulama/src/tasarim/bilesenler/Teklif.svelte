@@ -15,7 +15,7 @@
     vazgec,
     tur = "abonelik",
     tamam,
-  }: { baslik: string; aciklama?: string; vazgec?: () => void; tur?: "abonelik" | "ek"; tamam?: () => void } = $props();
+  }: { baslik?: string; aciklama?: string; vazgec?: () => void; tur?: "abonelik" | "ek"; tamam?: () => void } = $props();
 
   // raw: paket mağaza eklentisine olduğu gibi gider. Svelte'in sardığı nesneyi (Proxy) iPhone'un köprüsü taşıyamaz.
   let paketler = $state.raw<magaza.Paket[]>([]);
@@ -29,7 +29,6 @@
   const ekDk = (p: magaza.Paket) => magaza.ekDk(p, durum.paketler);
   const secilen = $derived(paketler.find((p) => p.identifier === secili) ?? null);
 
-  // Tablonun satırları: iki tür de aynı eksenleri (ad, açıklama, ücret, dönem) kullanır.
   const satirlar = $derived(
     paketler.map((p) => {
       if (ek) {
@@ -40,22 +39,26 @@
       const b = bilgi(p);
       return {
         p,
-        ad: b.yillik ? t("Hoca, yıllık") : b.ad,
+        ad: b.ad,
         alt: `${t("Ayda {n} dk canlı ders", { n: b.dkAy })}${b.yillik && p.product.pricePerMonthString ? ` · ${t("aylık {fiyat}", { fiyat: p.product.pricePerMonthString })}` : ""}`,
         donem: b.yillik ? t("yıl") : t("ay"),
       };
     }),
   );
-  const dugmeYazi = $derived(
-    !secilen ? (ek ? t("Paket seç") : t("Plan seç")) : ek ? tn(ekDk(secilen), "{n} dakika al") : t("{plan} ile devam et", { plan: bilgi(secilen).ad }),
-  );
+  const dugmeYazi = $derived.by(() => {
+    if (!secilen) return ek ? t("Paket seç") : t("Plan seç");
+    if (ek) return tn(ekDk(secilen), "{n} dakika al");
+    const plan = bilgi(secilen);
+    return plan.yillik ? t("Yıllık planla devam et") : t("{plan} ile devam et", { plan: plan.ad });
+  });
 
   async function yukle() {
     yukleniyor = true;
     mesaj = "";
     const hazir = await magaza.hazirla(durum.rc?.[PLATFORM as "ios" | "android"], kayit.cihaz);
     paketler = !hazir ? [] : ek ? await magaza.ekPaketler(durum.paketler) : await magaza.paketler(durum.planlar);
-    secili = paketler[0]?.identifier ?? null;
+    const yillik = ek ? undefined : paketler.find((p) => bilgi(p).yillik);
+    secili = (yillik ?? paketler[0])?.identifier ?? null;
     yukleniyor = false;
   }
   onMount(() => void yukle());
@@ -92,300 +95,189 @@
   }
 </script>
 
-<section class={["teklif", { ek }]}>
-  <h3>{baslik}</h3>
+<section class="teklif">
+  {#if baslik}<h3>{baslik}</h3>{/if}
   {#if aciklama}<p class="aciklama">{aciklama}</p>{/if}
 
   {#if yukleniyor}
     <p class="durum">{ek ? t("Paketler yükleniyor…") : t("Planlar yükleniyor…")}</p>
   {:else if !paketler.length}
     <p class="durum">{ek ? t("Ek dakika paketleri yüklenemedi. İnternetini kontrol edip tekrar dene.") : t("Abonelik seçenekleri yüklenemedi. İnternetini kontrol edip tekrar dene.")}</p>
-    <button class="dugme ikincil orta" onclick={yukle}>{t("Tekrar dene")}</button>
+    <button class="dugme ikincil" onclick={yukle}>{t("Tekrar dene")}</button>
   {:else}
     <div class="planlar" role="radiogroup" aria-label={ek ? t("Ek dakika paketleri") : t("Abonelik planları")}>
       {#each satirlar as r (r.p.identifier)}
         <button class={["plan", { sec: secili === r.p.identifier }]} role="radio" aria-checked={secili === r.p.identifier} onclick={() => (secili = r.p.identifier)}>
-          <span class="yuv">{#if secili === r.p.identifier}<Simge ad="tamam" boyut={16} kalinlik={3} />{/if}</span>
+          <span class="yuv" aria-hidden="true">{#if secili === r.p.identifier}<Simge ad="tamam" boyut={18} kalinlik={3} />{/if}</span>
           <span class="ad">
             <b>{r.ad}</b>
             <small>{r.alt}</small>
           </span>
-          <span class="fiyat">{r.p.product.priceString}{#if r.donem}<small>/{r.donem}</small>{/if}</span>
+          <span class="fiyat">{r.p.product.priceString}{#if r.donem}<small>/ {r.donem}</small>{/if}</span>
         </button>
       {/each}
     </div>
-    <button class="dugme orta" disabled={!secilen || mesgul} onclick={al}>{dugmeYazi}</button>
+    <button class="dugme" disabled={!secilen || mesgul} onclick={al}>{dugmeYazi}</button>
   {/if}
 
   {#if mesaj}<p class="durum" role="status" aria-live="polite">{mesaj}</p>{/if}
 
   {#if vazgec || !ek}
     <div class="ince-satir">
-      {#if vazgec}<button class="bag" onclick={vazgec}>{t("Şimdilik değil")}</button>{#if !ek}<span aria-hidden="true">·</span>{/if}{/if}
+      {#if vazgec}<button class="bag" onclick={vazgec}>{t("Şimdilik değil")}</button>{/if}
       {#if !ek}<button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Satın alımları geri yükle")}</button>{/if}
     </div>
   {/if}
   <p class="yasal">{ek ? magaza.ekYasalMetin() : magaza.yasalMetin()}</p>
-  <p class="yasal">
+  <div class="baglar">
     <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>{t("Kullanım koşulları")}</button>
-    ·
     <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>{t("Gizlilik")}</button>
-    <Simge ad="disari" boyut={12} />
-  </p>
+  </div>
 </section>
 
 <style>
   .teklif {
     display: flex;
     flex-direction: column;
-    gap: 11px;
     min-width: 0;
+    container-type: inline-size;
   }
 
-  h3 {
-    color: var(--murekkep);
-    font-size: clamp(24px, 6.8vw, 29px);
-    font-weight: 750;
-    font-stretch: 79%;
-    line-height: 1.1;
-    letter-spacing: -0.016em;
-    text-wrap: balance;
-  }
-
-  .aciklama {
-    margin-top: -3px;
-    color: var(--ikincil);
-    font-size: 15.5px;
-    line-height: 1.43;
-  }
+  h3 { font-size: clamp(24px, 6.8vw, 29px); margin-bottom: 10px; }
+  .aciklama, .durum { color: var(--ikincil); font-size: 16px; margin-bottom: 12px; }
+  .durum { text-align: center; padding-top: 10px; }
 
   .planlar {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    margin: 3px 0 5px;
+    display: grid;
     gap: 9px;
+    margin-bottom: 16px;
   }
 
   .plan {
     display: grid;
-    grid-template-columns: 22px minmax(0, 1fr) fit-content(53%);
-    grid-template-rows: auto auto;
+    grid-template-columns: 24px minmax(0, 1fr) fit-content(41%);
     align-items: center;
-    column-gap: 11px;
-    row-gap: 4px;
-    width: 100%;
-    min-width: 0;
+    gap: 3px 12px;
     min-height: 80px;
-    padding: 13px 15px;
+    padding: 10px 15px;
     border-radius: 21px;
-    box-shadow: inset 0 0 0 1px var(--cizgi);
-    background: var(--beyaz);
-    color: var(--murekkep);
+    box-shadow: inset 0 0 0 1px var(--plan-kenar);
+    background: var(--plan);
     text-align: left;
     transition: transform var(--hizli) var(--egri);
   }
 
-  .plan:active {
-    transform: scale(0.993);
-  }
-
+  .plan:active { transform: scale(.98); }
   .plan.sec {
     background: var(--plan-secili);
-    box-shadow: inset 0 0 0 2px var(--bal);
+    box-shadow: inset 0 0 0 2px var(--plan-isaret);
   }
 
   .yuv {
-    grid-column: 1;
-    grid-row: 1 / 3;
-    align-self: center;
-    justify-self: center;
-    width: 20px;
-    height: 20px;
-    border: 1.5px solid var(--cizgi-guclu);
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border: 1.8px solid var(--plan-halka);
     border-radius: 50%;
-    background: var(--beyaz);
   }
 
   .sec .yuv {
-    background: var(--bal);
-    border-color: var(--bal);
-    display: grid;
-    place-items: center;
+    background: var(--plan-isaret);
+    border-color: var(--plan-isaret);
     color: var(--bal-yazi);
   }
 
-  .ad {
-    display: contents;
-  }
-
-  .ad b {
-    grid-column: 2;
-    grid-row: 1;
-    display: block;
-    min-width: 0;
-    color: var(--murekkep);
-    font-family: var(--baslik);
-    font-size: 21px;
-    font-weight: 600;
-    line-height: 1.24;
-    letter-spacing: -0.012em;
-    overflow-wrap: anywhere;
-  }
-
-  .sec .ad b, .sec .fiyat {
-    color: var(--uyari);
-  }
-
-  .ad small {
-    grid-column: 2 / 4;
-    grid-row: 2;
-    display: block;
-    min-width: 0;
-    padding-right: 4px;
+  .ad { display: grid; gap: 3px; text-wrap: balance; }
+  .ad b { font: 600 22px/26px var(--baslik); letter-spacing: -.3px; }
+  .sec .ad b, .sec .fiyat { color: var(--uyari); }
+  .plan small {
     color: var(--ikincil);
     font-size: 14px;
     font-weight: 600;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
+    line-height: 20px;
+    letter-spacing: -.28px;
   }
-
+  .sec small { color: var(--plan-alt); }
   .fiyat {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-    min-width: 0;
-    color: var(--murekkep);
-    font-family: var(--govde);
-    font-size: clamp(15px, 4.2vw, 18px);
+    text-align: right;
+    font-size: 17px;
     font-weight: 800;
     font-variant-numeric: tabular-nums;
-    line-height: 1.3;
-    letter-spacing: -0.045em;
-    text-align: right;
-    overflow-wrap: anywhere;
+    line-height: 24px;
+    letter-spacing: -.52px;
   }
+  .fiyat small { margin-left: 3px; white-space: nowrap; }
 
-  .fiyat small {
-    display: inline;
-    margin-left: 2px;
-    color: var(--ikincil);
-    font-family: var(--govde);
-    font-size: 14px;
-    font-weight: 540;
-    line-height: 1.3;
-    letter-spacing: 0;
-    white-space: nowrap;
-  }
-
-  .durum {
-    padding: 5px 0;
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.45;
-    text-align: center;
-  }
-
-  .teklif > .dugme {
-    min-height: 58px;
-  }
-
-  .ince-satir {
+  .ince-satir, .baglar {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 9px;
-    min-width: 0;
-    margin-top: -3px;
-    color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.35;
+    margin-top: 3px;
   }
-
   .ince-satir .bag {
-    flex: 0 1 auto;
-    min-width: 44px;
-    min-height: 46px;
-    padding: 9px 2px;
-    color: var(--murekkep);
+    flex: 1 1 40%;
+    min-height: 48px;
+    padding: 6px 4px;
     font-size: 14.5px;
-    font-weight: 530;
-    text-align: center;
+    font-weight: 800;
+    line-height: 21px;
+    letter-spacing: -.3px;
+    text-decoration: none;
+    color: var(--plan-eylem);
   }
-
-  .ince-satir .bag:disabled {
-    color: var(--ikincil);
+  .ince-satir .bag + .bag { position: relative; flex-basis: 60%; }
+  .ince-satir .bag + .bag::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: calc(50% - 9px);
+    height: 18px;
+    width: 1px;
+    background: var(--cizgi-guclu);
   }
-
-  .ince-satir span {
-    flex: none;
-    color: var(--ikincil);
-  }
-
+  .ince-satir .bag:disabled { color: var(--ikincil); }
   .yasal {
-    color: var(--ikincil);
-    font-size: 13.5px;
-    font-weight: 430;
-    line-height: 1.5;
-    text-align: left;
-  }
-
-  .ince-satir + .yasal {
-    padding-top: 13px;
-    border-top: 1px solid var(--cizgi);
-  }
-
-  .yasal + .yasal {
-    margin-top: -6px;
+    margin: 7px auto 2px;
+    max-width: 316px;
+    color: var(--plan-yasal);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: -.12px;
     text-align: center;
+    text-wrap: balance;
+  }
+  .baglar { gap: 14px; flex-wrap: wrap; }
+  .baglar .bag {
+    padding: 8px 9px;
+    color: var(--plan-eylem);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: -.2px;
+    text-decoration-color: var(--soluk);
+    text-underline-offset: 4px;
   }
 
-  .yasal .bag {
-    min-width: 44px;
-    min-height: 44px;
-    padding: 10px 3px;
-    color: var(--murekkep);
-    font-size: 14px;
-    font-weight: 520;
+  @container (min-width: 337px) and (max-width: 405px) {
+    :global(html:lang(en)) .plan { column-gap: 9px; padding-inline: 12px; }
+    :global(html:lang(en)) .ad b { font-size: 20px; }
+    :global(html:lang(en)) .plan small { font-size: 13px; }
   }
 
-  .yasal :global(svg) {
-    display: inline-block;
-    vertical-align: -1px;
-    color: var(--ikincil);
+  /* Dar kartta açıklama fiyatın altına da uzanabilir. */
+  @container (max-width: 336px) {
+    .plan { column-gap: 8px; padding-inline: 11px; grid-template-columns: 24px minmax(0, 1fr) fit-content(52%); }
+    .yuv { grid-row: 1 / 3; }
+    .ad { display: contents; }
+    .ad b { font-size: 19px; }
+    .ad small { grid-column: 2 / 4; }
+    .fiyat { grid-row: 1; grid-column: 3; font-size: 15px; }
+    .ince-satir .bag { font-size: 13.5px; }
   }
 
-  @media (max-width: 359px) {
-    .plan {
-      grid-template-columns: 20px minmax(0, 1fr) fit-content(52%);
-      column-gap: 8px;
-      padding: 12px 10px;
-    }
-
-    .ad b {
-      font-size: 17px;
-    }
-
-    .ad small {
-      font-size: 13.5px;
-    }
-
-    .fiyat {
-      font-size: 14.5px;
-    }
-
-    .fiyat small {
-      font-size: 13px;
-    }
-
-    .ince-satir {
-      gap: 5px;
-    }
-
-    .ince-satir .bag {
-      padding-left: 0;
-      padding-right: 0;
-      font-size: 14px;
-    }
+  @media (prefers-reduced-motion: no-preference) {
+    .sec .yuv { animation: minik-sicrayis .42s ease-in-out; }
   }
 </style>

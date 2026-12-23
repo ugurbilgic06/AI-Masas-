@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from "../../cekirdek/dil";
-  // Örgü şeması şeridi: yapılan ilmekler siyah, sıradaki ilmek projenin renginde, kalanlar soluk.
+  // Örgü şeması şeridi: yapılan ilmekler nane, sıradaki ilmek vurgu renginde, kalanlar soluk.
   import Simge from "./Simge.svelte";
   import { ISARET_ADI } from "../simgeler";
   import { semaPencere, type Sema } from "../../icerik/sema";
@@ -21,110 +21,53 @@
     {/each}
   </div>
   {#if sema.tekrar && ilmek == null}
-    <span class="sayi mono">{t("{n} KEZ", { n: sema.tekrar })}</span>
+    <span class="tekrar">{t("{n} KEZ", { n: sema.tekrar })}</span>
   {/if}
 </div>
 
 <style>
   .sema {
     display: flex;
+    gap: 6px;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
     min-width: 0;
-    min-height: 51px;
-    padding: 7px 0;
-    border-top: 1px solid var(--cizgi);
-    container-type: inline-size;
+    margin-top: 6px;
+    padding: 6px 9px;
+    border-radius: 22px;
+    background: var(--alan);
   }
-
   .isaretler {
     display: flex;
-    flex: 1 1 auto;
+    flex: 1;
     flex-wrap: wrap;
-    align-items: center;
-    align-content: center;
     min-width: 0;
-    row-gap: 3px;
+    gap: 3px 0;
+    justify-content: space-evenly;
   }
-
   .isaretler > span {
     display: grid;
     place-items: center;
-    flex: none;
-    width: clamp(22px, 6.8vw, 29px);
-    width: clamp(19px, calc((100cqi - 118px) / 10), 29px); /* on ilmek sayacın yanında tek satıra sığsın */
-    height: 32px;
-    color: var(--cizgi-guclu);
+    flex: 0 1 10%;
+    min-width: 16px;
+    max-width: 32px;
+    height: 30px;
+    color: var(--pasif);
   }
-
-  .isaretler > span :global(svg) {
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  .isaretler > span.yapildi {
-    color: var(--murekkep);
-  }
-
-  .isaretler > span.simdi {
-    position: relative;
-    border-radius: 3px;
-    background: var(--vurgu-zemin);
-    color: var(--murekkep);
-    box-shadow: inset 0 0 0 1.5px var(--vurgu-yazi);
-  }
-
-  .simdi::after {
-    content: "";
-    position: absolute;
-    right: 4px;
-    bottom: 2px;
-    left: 4px;
-    height: 2px;
+  .isaretler :global(svg) { max-width: 100%; }
+  .isaretler .yapildi { color: var(--marka); }
+  .isaretler .simdi {
+    border-radius: 16px;
     background: var(--vurgu);
+    color: var(--vurgu-koyu);
   }
-
-  .sayi {
-    flex: none;
-    margin-left: auto;
-    padding-left: 9px;
-    border-left: 1px solid var(--cizgi);
-    color: var(--murekkep);
-    font-size: clamp(14px, 4vw, 17px);
-    font-weight: 700;
+  .tekrar {
+    color: var(--ikincil);
+    font-size: 14px;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
-    line-height: 1.25;
-    letter-spacing: -0.035em;
     white-space: nowrap;
-    text-align: right;
   }
-
-  @media (max-width: 359px) {
-    .sema {
-      gap: 5px;
-    }
-
-    .isaretler > span {
-      height: 29px;
-    }
-
-    .isaretler > span :global(svg) {
-      width: 21px;
-      height: 21px;
-    }
-
-    .sayi {
-      padding-left: 6px;
-      font-size: 14px;
-    }
-
-  }
-
-  @media (max-height: 700px) {
-    .sema {
-      min-height: 46px;
-      padding: 6px 0;
-    }
+  @media (prefers-reduced-motion: no-preference) {
+    .simdi { animation: minik-sicrayis .42s ease-in-out; }
   }
 </style>

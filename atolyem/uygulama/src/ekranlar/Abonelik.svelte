@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from "../cekirdek/dil";
   // Abonelik: planı olanlara kalan süre ve yönetim, olmayanlara teklif. Satış açıksa ek dakika paketleri de burada.
+  import civciv from "../varliklar/kesim/amigurumi-civciv.webp";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import { abonelikYonet, aboneMi, durum, ekDkKalan, ekSatisMumkun, geri, planAdi, satisMumkun } from "../cekirdek/uygulama.svelte";
@@ -11,131 +12,172 @@
 </script>
 
 <div class="ekran abonelik">
-  <header class="ust-cubuk">
-    <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
-    <span class="etiket">{t("Abonelik")}</span>
+  <header>
+    <h1>{t("Hocanla her ay çalış.")}</h1>
+    <div class="sahne" aria-hidden="true">
+      <i></i>
+      <img src={civciv} alt="" />
+    </div>
+    <button class="ikon-dugme" onclick={geri} aria-label={t("Kapat")}><Simge ad="kapat" boyut={23} kalinlik={2} /></button>
   </header>
-
-  <section class="bas">
-    <h1 class="h1">{t("Hocanla her ay çalış.")}</h1>
-    <p>{t("Canlı derste hoca işine bakar, sesle adım adım anlatır. Dakikaların her abonelik ayının başında yenilenir.")}</p>
-  </section>
+  <p class="giris">{t("Canlı derste hoca işine bakar, sesle adım adım anlatır. Dakikaların her abonelik ayının başında yenilenir.")}</p>
 
   {#if aboneMi()}
-    <section class="plan">
+    <section class="bakiye">
       <span class="etiket">{t("{plan} aboneliği", { plan: planAdi(durum.plan) })}</span>
       <b class="h2">{t("{n} dk", { n: dk })}</b>
       <small>{t("Bu ay kalan canlı ders süren.")}{durum.yenilenme ? ` ${t("{tarih} günü yenilenir.", { tarih: tarihYaz(durum.yenilenme) })}` : ""}</small>
       {#if ekDkKalan() > 0}<small class="ek-bakiye"><b class="mono">+{t("{n} dk", { n: ekDkKalan() })}</b> {t("ek dakika, süresi dolmaz.")}</small>{/if}
-      <button class="dugme ikincil orta" onclick={abonelikYonet}>{t("Aboneliği yönet ya da iptal et")}</button>
+      <button class="dugme ikincil" onclick={abonelikYonet}>{t("Aboneliği yönet ya da iptal et")}</button>
     </section>
     {#if ekSatisMumkun()}
-      <div class="teklif-yer">
-        <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin.")} />
-      </div>
+      <Teklif tur="ek" baslik={t("Ek dakika")} aciklama={t("Aylık süren bitince ek dakikayla devam edersin.")} />
     {/if}
   {:else if satisMumkun()}
-    <div class="teklif-yer">
-      <Teklif baslik={t("Plan seç")} />
-      {#if ekSatisMumkun()}
-        <div class="ek-yer">
-          {#if ekDkKalan() > 0}<p class="ek-bakiye"><b class="mono">{t("{n} dk", { n: ekDkKalan() })}</b> {t("ek dakikan var, süresi dolmaz.")}</p>{/if}
-          <Teklif tur="ek" baslik={t("Ya da tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al.")} />
-        </div>
-      {/if}
-    </div>
+    <Teklif vazgec={geri} />
+    {#if ekSatisMumkun()}
+      <div class="ek-yer">
+        {#if ekDkKalan() > 0}<p class="ek-bakiye"><b class="mono">{t("{n} dk", { n: ekDkKalan() })}</b> {t("ek dakikan var, süresi dolmaz.")}</p>{/if}
+        <Teklif tur="ek" baslik={t("Ya da tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al.")} />
+      </div>
+    {/if}
   {:else}
     <p class="bilgi">{t("Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.")}</p>
   {/if}
 </div>
 
 <style>
-  .geri {
-    margin-left: -11px;
+  .abonelik {
+    --pay: max(14px, min(4.62vw, 18px), (100vw - var(--sol) - var(--sag) - 510px) / 2);
+    padding-inline: calc(var(--sol) + var(--pay)) calc(var(--sag) + var(--pay));
+    padding-bottom: max(16px, var(--alt));
   }
 
-  .bas {
-    padding: 13px var(--kenar) 0;
+  header {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(117px, 36vw, 155px);
+    align-items: center;
+    min-height: clamp(108px, 33.08vw, 138px);
+    isolation: isolate;
   }
 
-  .bas .h1 {
-    font-size: clamp(38px, 11.3vw, 48px);
-    font-stretch: 73%;
+  h1 {
+    padding: 10px 0 23px 2px;
+    font-size: clamp(32px, 10.25vw, 40px);
+    line-height: 1.075;
+    letter-spacing: -.025em;
+    max-width: 5.33em;
   }
 
-  .bas p {
-    margin-top: 12px;
-    color: var(--ikincil);
-    font-size: 16.5px;
-    line-height: 1.47;
+  :global(html:lang(en)) h1 { max-width: none; font-size: clamp(24px, 7.35vw, 34px); }
+
+  .sahne {
+    position: relative;
+    z-index: -1;
+    width: 84.5%;
+    right: 3.5%;
+    aspect-ratio: 1;
   }
 
-  .plan {
-    display: flex;
-    flex-direction: column;
+  .sahne::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    filter: blur(1px);
+    background: var(--civciv-disk);
+    border-radius: 50%;
+    box-shadow: var(--civciv-hale);
+    mask-image: var(--civciv-maske);
+    -webkit-mask-image: var(--civciv-maske);
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    right: 0;
+    width: 49%;
+    height: 100%;
+    background: var(--civciv-isik);
+  }
+
+  .sahne img {
+    position: absolute;
+    inset: 0 0 0 4%;
+    width: 94%;
+    rotate: -5deg;
+    filter: drop-shadow(4px 7px 5px var(--urun-golge));
+  }
+
+  .sahne i {
+    position: absolute;
+    inset: 80% -15% -5% -12%;
+    background: var(--civciv-yansima);
+    filter: blur(1.5px);
+  }
+
+  .sahne i::after {
+    content: "";
+    position: absolute;
+    inset: 37% 24% 33%;
+    border-radius: 50%;
+    background: var(--civciv-golge);
+    filter: blur(3px);
+  }
+
+  .ikon-dugme {
+    position: absolute;
+    top: 0;
+    right: -8px;
+    width: 48px;
+    height: 48px;
+    background: none;
+    box-shadow: none;
+    isolation: isolate;
+  }
+
+  .ikon-dugme::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 5px;
+    border-radius: 50%;
+    background: var(--alan);
+    border: 1px solid var(--cizgi);
+  }
+
+  .giris {
+    margin: 0 3px 16px;
+    font-size: clamp(15px, 4.36vw, 17px);
+    line-height: 1.353;
+    letter-spacing: -.32px;
+    color: var(--plan-giris);
+    text-wrap: balance;
+  }
+
+  .bakiye {
+    display: grid;
     gap: 7px;
-    margin: 25px var(--kenar) 0;
-    padding: 18px 0 calc(24px + var(--alt));
-    border-top: 1px solid var(--murekkep);
+    margin-bottom: 24px;
+    padding: 18px;
+    border-radius: 24px;
+    background: var(--plan-secili);
   }
 
-  .plan .h2 {
-    margin: 1px 0;
-    font-size: clamp(42px, 12vw, 54px);
-    font-weight: 760;
-    font-stretch: 76%;
+  .bakiye .h2 {
+    color: var(--uyari);
+    font-size: clamp(40px, 12vw, 54px);
     font-variant-numeric: tabular-nums;
-    line-height: 1;
-    letter-spacing: -0.025em;
   }
 
-  .plan small {
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.45;
-  }
+  .bakiye .dugme { margin-top: 10px; font-size: 16px; }
+  .bakiye small, .ek-bakiye, .bilgi { color: var(--ikincil); font-size: 15px; }
+  .ek-bakiye b { color: var(--murekkep); }
+  .ek-yer { margin-top: 24px; }
+  p.ek-bakiye { margin-bottom: 12px; }
 
-  .plan .dugme {
-    margin-top: 17px;
-  }
-
-  .teklif-yer {
-    flex: 1;
-    margin-top: 24px;
-    padding: 21px var(--kenar) calc(24px + var(--alt));
-    border-top: 1px solid var(--cizgi);
-    background: var(--beyaz);
-  }
-
-  .ek-bakiye {
-    color: var(--ikincil);
-    font-size: 15px;
-    line-height: 1.45;
-  }
-
-  .ek-bakiye b {
-    color: var(--murekkep);
-    font-size: 14px;
-    font-weight: 650;
-    word-spacing: -0.22em;
-  }
-
-  .ek-yer {
-    margin-top: 26px;
-    padding-top: 22px;
-    border-top: 1px solid var(--murekkep);
-  }
-
-  p.ek-bakiye {
-    margin-bottom: 12px;
-  }
-
-  .bilgi {
-    margin: 24px var(--kenar) calc(24px + var(--alt));
-    padding-top: 16px;
-    border-top: 1px solid var(--cizgi);
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.5;
+  @media (prefers-reduced-motion: no-preference) {
+    .sahne img { transform-origin: 50% 94%; animation: minik-sicrayis .42s ease-in-out; }
   }
 </style>

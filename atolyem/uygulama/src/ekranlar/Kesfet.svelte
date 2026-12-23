@@ -246,7 +246,7 @@
   }
 
   .oynat :global(svg:first-child) { position: relative; fill: currentColor; }
-  footer { margin: 26px var(--kenar) 0; }
+  footer { display: grid; gap: 8px; margin: 26px var(--kenar) 0; }
   footer span { flex: 1; }
 
   .akis {
@@ -272,8 +272,7 @@
 
   .kart {
     margin-top: 22px;
-    padding-bottom: 22px;
-    border-bottom: 1px solid var(--cizgi);
+    padding-bottom: 12px;
   }
 
   .kart-foto {

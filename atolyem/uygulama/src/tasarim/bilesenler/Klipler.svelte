@@ -3,6 +3,7 @@
   import { prefersReducedMotion } from "svelte/motion";
   import { DIL, dilSec, seviyeAdi, t } from "../../cekirdek/dil";
   import { atolyeler, atolyeProjeleri, dersBaslat, projeSuresi, ui } from "../../cekirdek/uygulama.svelte";
+  import { MARKA_IPI } from "../simgeler";
   import { kaydir } from "../kaydir";
 
   // Yalnız klipteki proje görünür katalogdaysa o atölyeyi göster.
@@ -62,8 +63,7 @@
   <div class="kimlik">
     <span class="marka">
       <svg width="38" height="32" viewBox="0 0 42 35" fill="none" stroke="var(--marka)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M2 24C9 29 18 25 22 17C27 7 22 3 17 6C10 10 9 25 18 28C26 31 34 20 34 13C34 7 29 6 25 10C19 16 21 26 29 27C34 28 38 25 40 22" />
-        <path d="M3 17C5 12 10 11 14 15" />
+        <path d={MARKA_IPI} />
       </svg>
       {t("Atölyem")}
     </span>

@@ -67,7 +67,7 @@
             aria-label={t("Davet kodu")}
             onkeydown={(e) => e.key === "Enter" && kullan()}
           />
-          <button class="dugme orta" disabled={temiz.length !== 6 || mesgul} onclick={kullan}>{mesgul ? "…" : t("Kullan")}</button>
+          <button class="dugme" disabled={temiz.length !== 6 || mesgul} onclick={kullan}>{mesgul ? "…" : t("Kullan")}</button>
         </div>
         {#if sonuc}<p class="mesaj hata" role="alert">{sonuc.mesaj}</p>{/if}
       {/if}
@@ -104,170 +104,75 @@
 </Yaprak>
 
 <style>
-  .gir {
-    margin-bottom: 20px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--murekkep);
-  }
-
-  h3 {
-    font-size: 20px;
-    font-weight: 720;
-    font-stretch: 85%;
-    line-height: 1.25;
-    letter-spacing: -0.012em;
-  }
-
-  .aciklama {
-    margin: 7px 0 14px;
+  .gir, .bekliyor { margin-bottom: 24px; }
+  h3 { font-size: 23px; }
+  .aciklama, .not {
+    margin: 8px 0 15px;
     color: var(--ikincil);
     font-size: 15px;
-    line-height: 1.46;
+    line-height: 1.45;
   }
-
   .kutu {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 104px;
+    grid-template-columns: minmax(0, 1fr) min(36%, 118px);
     gap: 10px;
   }
-
-  .kutu .dugme {
-    padding: 10px;
-  }
-
+  .kutu .dugme { padding-inline: 8px; font-size: 17px; }
   .girdi {
-    width: 100%;
     min-width: 0;
-    height: 58px;
-    padding: 0 14px;
+    padding: 0 10px;
     appearance: none;
-    -webkit-appearance: none;
     border: 1px solid var(--cizgi-guclu);
-    border-radius: 8px;
-    background: var(--kagit);
-    color: var(--murekkep);
-    font-size: 22px;
-    font-weight: 620;
-    line-height: 1;
-    letter-spacing: 0.13em;
+    border-radius: var(--foto-kose);
+    background: var(--alan);
+    font-size: clamp(19px, 5.45vw, 24px);
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: .1em;
     text-transform: uppercase;
   }
-
-  .girdi:focus {
-    border-color: var(--murekkep);
-    outline: 1px solid var(--murekkep);
-    outline-offset: 0;
-  }
-
-  .mesaj {
+  .girdi:focus { outline-color: var(--marka); }
+  .mesaj, .bekliyor {
     margin-top: 11px;
-    padding-left: 12px;
-    border-left: 3px solid var(--vurgu);
-    color: var(--murekkep);
-    font-size: 15.5px;
-    line-height: 1.45;
-  }
-
-  .mesaj.hata {
-    border-left-color: var(--tehlike);
-    color: var(--tehlike);
-  }
-
-  .bekliyor {
-    margin-bottom: 20px;
-    padding: 13px 14px;
-    border-left: 3px solid var(--vurgu);
-    background: var(--kagit);
-    color: var(--murekkep);
+    padding: 14px 16px;
+    border-radius: var(--foto-kose);
+    background: var(--marka-zemin);
+    color: var(--marka);
     font-size: 15px;
-    line-height: 1.45;
   }
-
-  .ben > .etiket {
-    display: block;
-    color: var(--ikincil);
-    font-weight: 600;
-  }
-
+  .mesaj.hata { background: var(--alan); color: var(--tehlike); }
+  .ben > .etiket { color: var(--murekkep); font: 600 23px var(--baslik); }
   .kod {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    margin: 9px 0 11px;
-    overflow: hidden;
-    border-top: 1px solid var(--murekkep);
-    border-bottom: 1px solid var(--murekkep);
+    gap: 6px;
+    margin: 11px 0 14px;
   }
-
   .kod span {
     display: grid;
     place-items: center;
-    min-width: 0;
-    height: 65px;
-    border-left: 1px solid var(--cizgi);
-    color: var(--murekkep);
-    font-size: clamp(27px, 8.3vw, 36px);
-    font-weight: 650;
-    line-height: 1;
-    letter-spacing: -0.035em;
+    height: clamp(54px, 16vw, 68px);
+    border-radius: 15px;
+    background: var(--plan-secili);
+    color: var(--uyari);
+    font: 600 clamp(26px, 8.3vw, 36px) var(--baslik);
   }
-
-  .kod span:first-child {
-    border-left: 0;
-  }
-
   .sayac {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 5px;
-    margin: 3px 0 16px;
+    gap: 4px;
+    margin-bottom: 16px;
+    color: var(--ikincil);
+    font-size: 13px;
   }
-
   .sayac i {
-    width: 15px;
-    height: 12px;
-    border: 1px solid var(--cizgi-guclu);
-    border-radius: 1px;
+    width: 14px;
+    height: 9px;
+    border-radius: 80% 10%;
+    border: 1.5px solid var(--marka);
   }
-
-  .sayac i.dolu {
-    border-color: var(--murekkep);
-    background: var(--murekkep);
-  }
-
-  .sayac span {
-    margin-left: 7px;
-    color: var(--ikincil);
-    font-size: 12px;
-    font-weight: 550;
-  }
-
-  .not {
-    margin: -2px 0 15px;
-    color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.45;
-  }
-
-  .ben .dugme.ince {
-    margin-top: 3px;
-    color: var(--murekkep);
-  }
-
-  @media (max-width: 359px) {
-    .kutu {
-      grid-template-columns: minmax(0, 1fr) 88px;
-      gap: 8px;
-    }
-
-    .girdi {
-      padding: 0 10px;
-      font-size: 20px;
-      letter-spacing: 0.1em;
-    }
-
-    .kod span {
-      height: 57px;
-    }
-  }
+  .sayac i.dolu { background: var(--marka); }
+  .sayac span { margin-left: 6px; }
+  .ben .dugme.ince { margin-top: 4px; color: var(--murekkep); }
 </style>

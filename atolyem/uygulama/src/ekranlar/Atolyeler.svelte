@@ -161,7 +161,7 @@
     border-radius: 13px 12px 14px 11px;
     transform: rotate(-5deg);
     box-shadow: var(--yama-golge);
-    background: var(--kare) var(--kareli-kagit);
+    background: var(--kare);
   }
 
   .yama img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }

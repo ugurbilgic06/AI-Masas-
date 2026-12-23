@@ -204,7 +204,7 @@
         <button class="dugme" onclick={() => panelAc("davet")}>{t("Arkadaşını davet et")}<Simge ad="paylas" boyut={24} /></button>
         <button class="dugme ince" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {:else}
-        <button class="dugme orta" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
+        <button class="dugme" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {/if}
       {#if kutlama}
         <p class="etiket zaman">{t("Ders bitti · {saat}", { saat: saatYazi })}{#if s.sureDk} · {t("{n} dk", { n: s.sureDk })}{/if}</p>
@@ -287,10 +287,8 @@
   .teklif-yer {
     flex: 1 0 auto;
     padding: 20px var(--kenar) calc(20px + var(--alt));
-    border-top: 1px solid var(--cizgi);
-    background: var(--beyaz);
   }
-  .ek-yer { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--cizgi); }
+  .ek-yer { margin-top: 28px; }
   .davet { margin-top: 12px; }
   .son:has(.teklif-yer, .hatirlat) .bas:has(.foto) {
     display: grid;

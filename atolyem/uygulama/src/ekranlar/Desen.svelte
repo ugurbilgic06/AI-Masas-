@@ -309,12 +309,8 @@
     gap: 8px;
     min-height: 44px;
     padding: 6px;
-    border-style: dashed;
-    border-color: var(--cizgi-guclu);
-    background-color: var(--beyaz);
-    background-image: var(--kareli-kagit);
-    background-position: center;
-    color: var(--murekkep);
+    background: var(--marka-zemin);
+    color: var(--marka);
     font-size: 13px;
     font-weight: 700;
     text-align: center;

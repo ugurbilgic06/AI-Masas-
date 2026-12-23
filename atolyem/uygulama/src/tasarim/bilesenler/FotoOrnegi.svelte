@@ -61,8 +61,7 @@
   .sema {
     display: grid;
     padding: 3%;
-    background-color: var(--beyaz);
-    background-image: var(--kareli-kagit);
+    background: var(--alan);
     color: var(--marka);
   }
   .sema span { display: flex; align-items: center; justify-content: center; }

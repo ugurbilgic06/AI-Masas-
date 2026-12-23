@@ -21,7 +21,6 @@
     gap: 10px;
     min-height: 52px;
     padding: 12px 0;
-    border-top: 1px solid var(--cizgi);
     color: var(--murekkep);
     font-size: 15px;
     font-weight: 600;

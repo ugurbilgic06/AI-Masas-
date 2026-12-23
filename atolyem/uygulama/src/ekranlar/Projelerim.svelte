@@ -109,8 +109,8 @@
 
   .ekler {
     margin: 26px var(--kenar) 0;
-    padding-top: 18px;
-    border-top: 1px solid var(--cizgi);
+    display: grid;
+    gap: 12px;
   }
 
   .ek-yazi {
@@ -124,7 +124,6 @@
     grid-template-columns: 56px minmax(0, 1fr) 18px;
     gap: 12px;
     align-items: center;
-    margin-top: 12px;
     min-height: 76px;
     color: var(--murekkep);
   }

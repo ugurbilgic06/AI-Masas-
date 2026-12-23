@@ -3,16 +3,13 @@
 // Kart telefonda çizilir; fotoğraf sunucuya gitmez, yalnız kullanıcının seçtiği yere paylaşılır.
 // Renkler temel.css değişkenlerinden ve projenin ip renginden okunur.
 
-import { INGILIZCE, MARKA, t as cevir, YEREL } from "../cekirdek/dil";
-import { ISARETLER, type Parca } from "./simgeler";
+import { MARKA, t as cevir, YEREL } from "../cekirdek/dil";
+import { ISARETLER, MARKA_IPI, type Parca } from "./simgeler";
 import { semaCikar, serit, type Isaret } from "../icerik/sema";
 import { atolyesi, type Proje } from "../icerik/tipler";
-import simgeAdres from "../varliklar/simge-144.png";
 
 export const KART = { g: 1080, y: 1350 } as const;
 const KENAR = 64;
-const GOVDE = '"Manrope Variable"';
-const BASLIK = '"Fredoka Variable"';
 
 export type KartFoto = { kaynak: CanvasImageSource; g: number; y: number };
 
@@ -101,20 +98,18 @@ export function kartSeridi(p: Proje): Parca[][] {
 
 const css = (ad: string) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
 
-type Tuval = CanvasRenderingContext2D & { fontStretch?: string; letterSpacing?: string };
+type Tuval = CanvasRenderingContext2D;
 
-function yazi(g: Tuval, font: string, dar = false, aralik = "0px") {
+function yazi(g: Tuval, font: string, aralik = "0px") {
   g.font = font;
-  if ("fontStretch" in g) g.fontStretch = dar ? "condensed" : "normal";
   if ("letterSpacing" in g) g.letterSpacing = aralik;
 }
 
-async function yaziHazir() {
+async function yaziHazir(baslik: string, govde: string, ad: string) {
   try {
     await Promise.all([
-      document.fonts.load(`600 100px ${BASLIK}`),
-      document.fonts.load(`600 40px ${GOVDE}`),
-      document.fonts.load(`600 28px ${GOVDE}`),
+      document.fonts.load(`600 100px ${baslik}`, ad + MARKA),
+      document.fonts.load(`700 28px ${govde}`, cevir("UYGULAMAYI İNDİR")),
     ]);
   } catch {
     // Yazı tipi yüklenemezse sistem yazısıyla çizilir.
@@ -172,15 +167,11 @@ function isaretCiz(g: Tuval, parcalar: Parca[], x: number, y: number, boyut: num
   g.restore();
 }
 
-function cizgi(g: Tuval, y: number, renk: string) {
-  g.fillStyle = renk;
-  g.fillRect(KENAR, y, KART.g - 2 * KENAR, 2);
-}
-
 /** Kartı çizer ve JPEG olarak döndürür. */
 export async function kartCiz(v: KartVerisi): Promise<Blob> {
-  await yaziHazir();
-  const simge = await resim(simgeAdres).catch(() => null);
+  const baslik = css("--baslik");
+  const govde = css("--govde");
+  await yaziHazir(baslik, govde, v.baslik);
   const t = document.createElement("canvas");
   t.width = KART.g;
   t.height = KART.y;
@@ -190,57 +181,56 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   const kagit = css("--kagit");
   const murekkep = css("--murekkep");
   const ikincil = css("--ikincil");
-  const cizgiRenk = css("--cizgi");
-  const soluk = css("--soluk");
+  const marka = css("--marka");
+  const soluk = css("--cizgi-guclu");
   const vurgu = getComputedStyle(document.querySelector(".kok") ?? document.documentElement).getPropertyValue("--vurgu-yazi").trim();
 
-  // Kâğıt ve nokta ızgarası (desen defteri sayfası)
-  g.fillStyle = kagit;
+  const isik = g.createRadialGradient(KART.g * .78, 160, 0, KART.g * .78, 160, 820);
+  isik.addColorStop(0, css("--marka-zemin"));
+  isik.addColorStop(1, kagit);
+  g.fillStyle = isik;
   g.fillRect(0, 0, KART.g, KART.y);
-  g.fillStyle = cizgiRenk;
-  for (let y = 22; y < KART.y; y += 36)
-    for (let x = 22; x < KART.g; x += 36) {
-      g.beginPath();
-      g.arc(x, y, 2.2, 0, Math.PI * 2);
-      g.fill();
-    }
 
-  // Üst satır: etiket ve tarih, altında mürekkep çizgisi
+  // Etiket ve tarih
   g.textBaseline = "alphabetic";
-  yazi(g, `600 28px ${GOVDE}`, false, "2px");
-  g.textAlign = "left";
-  g.fillStyle = vurgu;
-  g.fillText(kartEtiketi(v.bitti, v.tamam, v.toplam), KENAR, 100);
+  yazi(g, `800 30px ${govde}`, ".5px");
+  const etiket = kartEtiketi(v.bitti, v.tamam, v.toplam);
+  g.fillStyle = css("--secili");
+  g.beginPath();
+  g.roundRect(KENAR, 46, g.measureText(etiket).width + 52, 66, 33);
+  g.fill();
+  g.fillStyle = css("--secili-yazi");
+  g.fillText(etiket, KENAR + 26, 90);
   g.textAlign = "right";
   g.fillStyle = ikincil;
-  g.fillText((v.tarih ?? new Date()).toLocaleDateString(YEREL), KART.g - KENAR, 100);
-  cizgi(g, 124, murekkep);
+  yazi(g, `700 30px ${govde}`);
+  g.fillText((v.tarih ?? new Date()).toLocaleDateString(YEREL), KART.g - KENAR, 90);
 
   // Başlık: projenin adı, en çok iki satır, sığana dek küçülür
   const genislik = KART.g - 2 * KENAR;
   let boyut = 112;
   let satirlar: string[] | null = null;
   for (boyut of [112, 100, 90, 80, 70, 62]) {
-    yazi(g, `600 ${boyut}px ${BASLIK}`, true, `${-boyut * 0.015}px`);
+    yazi(g, `600 ${boyut}px ${baslik}`, `${-boyut * 0.024}px`);
     satirlar = satirlaraBol(v.baslik, (s) => g.measureText(s).width, genislik, 2);
     if (satirlar) break;
   }
   g.textAlign = "left";
   g.fillStyle = murekkep;
-  let taban = 124 + 26 + boyut * 0.8;
+  let taban = 144 + boyut * 0.8;
   const liste = satirlar ?? [v.baslik];
   liste.forEach((s, i) => {
-    if (i) taban += boyut * 0.96;
+    if (i) taban += boyut * 1.1;
     g.fillText(s, KENAR, taban, genislik);
   });
 
   // Fotoğraf
-  const fotoUst = Math.round(taban + boyut * 0.24 + 28);
+  const fotoUst = Math.round(taban + boyut * 0.3 + 30);
   const fotoAlt = 1122;
   const k = kapak(v.foto.g, v.foto.y, genislik, fotoAlt - fotoUst);
   g.save();
   g.beginPath();
-  g.roundRect(KENAR, fotoUst, genislik, fotoAlt - fotoUst, 8);
+  g.roundRect(KENAR, fotoUst, genislik, fotoAlt - fotoUst, 64);
   g.clip();
   g.drawImage(v.foto.kaynak, k.x, k.y, k.gen, k.yuk, KENAR, fotoUst, genislik, fotoAlt - fotoUst);
   g.restore();
@@ -253,29 +243,28 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
     isaretCiz(g, v.serit[i % v.serit.length], KENAR + i * adim, 1146, 40, 2.1, i < dolu ? vurgu : soluk);
   }
 
-  // Alt: uygulama simgesi, adı ve adresi
-  cizgi(g, 1212, murekkep);
-  const ust = 1236;
-  if (simge) {
-    g.save();
-    g.beginPath();
-    g.roundRect(KENAR, ust, 72, 72, 16);
-    g.clip();
-    g.drawImage(simge, KENAR, ust, 72, 72);
-    g.restore();
-  }
+  // Ana ekrandaki ip ve marka
+  const ust = 1230;
+  g.save();
+  g.translate(KENAR, ust + 4);
+  g.scale(1.8, 1.8);
+  g.lineCap = g.lineJoin = "round";
+  g.lineWidth = 3.1;
+  g.strokeStyle = marka;
+  g.stroke(new Path2D(MARKA_IPI));
+  g.restore();
   g.textAlign = "left";
   g.fillStyle = murekkep;
-  yazi(g, `600 40px ${BASLIK}`, true, "0px");
+  yazi(g, `600 46px ${baslik}`, "-1px");
   g.fillText(MARKA, KENAR + 92, ust + 34);
-  yazi(g, `500 25px ${GOVDE}`, false, "0px");
+  yazi(g, `500 25px ${govde}`);
   g.fillStyle = ikincil;
   g.fillText(cevir("Canlı el işi hocası"), KENAR + 92, ust + 68);
   g.textAlign = "right";
-  yazi(g, `600 25px ${GOVDE}`, false, "0px");
+  yazi(g, `600 25px ${govde}`);
   g.fillStyle = murekkep;
-  g.fillText(INGILIZCE ? "myworkshop.si" : "atolyem.vardan.systems", KART.g - KENAR, ust + 34);
-  yazi(g, `500 22px ${GOVDE}`, false, "1px");
+  g.fillText(cevir("atolyem.vardan.systems"), KART.g - KENAR, ust + 34);
+  yazi(g, `500 22px ${govde}`, ".5px");
   g.fillStyle = ikincil;
   g.fillText(cevir("UYGULAMAYI İNDİR"), KART.g - KENAR, ust + 68);
 

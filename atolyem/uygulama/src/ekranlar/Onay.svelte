@@ -47,7 +47,7 @@
     </p>
   </section>
   <div class="alt-alan">
-    <button class="dugme orta" disabled={!(aktarim && yas)} onclick={onayVer}>{t("Kabul ediyorum")}</button>
+    <button class="dugme" disabled={!(aktarim && yas)} onclick={onayVer}>{t("Kabul ediyorum")}</button>
     {#if !(aktarim && yas)}<small>{t("Devam etmek için iki kutuyu da işaretle.")}</small>{/if}
   </div>
 </div>
@@ -116,7 +116,6 @@
   }
 
   .bas :global(.kutu) {
-    border: 0;
     padding: 0;
   }
 

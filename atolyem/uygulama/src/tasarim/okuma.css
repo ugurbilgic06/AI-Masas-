@@ -56,7 +56,7 @@
 .okuma .uyari { background: var(--uyari-zemin); color: var(--uyari); }
 .okuma .hata { margin-bottom: 12px; color: var(--tehlike); }
 
-.okuma .ilmekler, .okuma .malzeme { list-style: none; }
+.okuma .ilmekler { list-style: none; }
 .okuma .ilmekler li {
   position: relative;
   display: flex;
@@ -90,12 +90,6 @@
   background: var(--marka);
   color: var(--marka-yazi);
   box-shadow: none;
-}
-
-.okuma .malzeme li {
-  padding: 10px 0;
-  border-bottom: 1px solid var(--cizgi);
-  font-size: 16px;
 }
 
 .okuma .alt-alan {

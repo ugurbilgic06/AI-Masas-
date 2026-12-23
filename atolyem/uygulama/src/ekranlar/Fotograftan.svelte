@@ -536,22 +536,22 @@
 
   .renkler {
     width: 100%;
-    border-collapse: collapse;
+    border-spacing: 0 5px;
     font-size: 15.5px;
   }
 
   .renkler td {
-    padding: 9px 0;
-    border-bottom: 1px solid var(--cizgi);
+    padding: 10px 14px;
+    background: var(--alan);
   }
 
   .renkler td:first-child {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    border-radius: 18px 0 0 18px;
   }
 
   .renkler .renk-kare {
+    margin-right: 10px;
+    vertical-align: middle;
     width: 14px;
     height: 14px;
     border-radius: 50%;
@@ -559,13 +559,14 @@
   }
 
   .renkler td.mono {
+    border-radius: 0 18px 18px 0;
     color: var(--ikincil);
     font-size: 13px;
     text-align: right;
   }
 
   .renkler tfoot td {
-    border-bottom: 0;
+    background: var(--marka-zemin);
     font-weight: 700;
   }
 

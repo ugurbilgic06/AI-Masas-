@@ -53,14 +53,15 @@
     z-index: 41;
     display: flex;
     flex-direction: column;
-    min-width: 0;
+    --kenar: clamp(16px, 5.13vw, 24px);
+    width: min(100%, 560px);
+    margin-inline: auto;
     max-height: calc(100dvh - var(--ust) - 16px);
     padding: 0 var(--sag) 0 var(--sol);
     overflow: hidden;
     border-radius: var(--sayfa-kose) var(--sayfa-kose) 0 0;
-    background: var(--kagit);
-    box-shadow: var(--menu-golge);
-    border-top: 1px solid var(--menu-kenar);
+    background: var(--hazirlik);
+    box-shadow: var(--hazirlik-kenar);
     color: var(--murekkep);
   }
 
@@ -72,32 +73,25 @@
     justify-content: space-between;
     gap: 10px;
     min-height: 64px;
-    padding: 12px var(--kenar) 8px;
+    padding: 21px var(--kenar) 4px;
   }
 
-  header::after {
+  header::before {
     content: "";
     position: absolute;
-    right: var(--kenar);
-    bottom: 0;
-    left: var(--kenar);
-    height: 1px;
-    background: var(--cizgi);
+    top: 11px;
+    left: calc(50% - 22px);
+    width: 44px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--hazirlik-kulp);
   }
 
-  h2 {
-    min-width: 0;
-    padding: 8px 0;
-    color: var(--murekkep);
-    font-size: clamp(25px, 7vw, 30px);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.016em;
-  }
+  h2 { font-size: clamp(26px, 8vw, 34px); }
 
   .govde {
     min-height: 0;
-    padding: 18px var(--kenar) calc(18px + var(--alt));
+    padding: 14px var(--kenar) calc(18px + var(--alt));
     overflow-y: auto;
     overscroll-behavior: contain;
     scroll-padding-bottom: calc(18px + var(--alt));
@@ -110,7 +104,7 @@
 
     header {
       min-height: 58px;
-      padding-top: 1px;
+      padding-top: 16px;
       padding-bottom: 1px;
     }
 
