@@ -886,13 +886,82 @@ async function hakSor(req, env, url, ctx) {
   const ham = q.get("platform") || "";
   const pf = ham === "android" ? "android" : ham === "ios" || ham === "" ? "ios" : "";
   if (ctx && pf && q.get("yokla") !== "1" && !/^oztest/i.test(cihaz) && !/^test-/i.test(uye))
-    ctx.waitUntil(merkez(env).panelSay(cihaz, pf, q.get("ilk") === "1", q.has("ilk")).catch((e) => console.log("panel sayim", String(e))));
+    ctx.waitUntil(ayrimSinifi(req, env).then((sinif) => merkez(env).panelSay(cihaz, pf, q.get("ilk") === "1", q.has("ilk"), sinif)).catch((e) => console.log("panel sayim", String(e))));
   const d = await merkez(env).hakDurumu(cihaz, uyeMi(uye) ? uye : "", q.get("platform") === "android" ? "android" : "ios", q.get("yokla") === "1", await ipKimligi(req, env), ulkeAl(req));
   return json({ ok: true, surum: SURUM, ...d, acik: !d.kod, neden: d.kod ? MESAJ[dil][d.kod] || null : null });
 }
 
 // Vardan paneli (0.3.4): salt okunur günlük özet. Yalnız esystems sunucusunun IPv4'ünden gelen isteğe yanıt verir, öteki
 // isteklere bilinmeyen yol gibi 404 döner. Yanıtta kişi, cihaz, üyelik kimliği ve IP yoktur.
+// ---------- Vardan paneli: açılışı kim yaptı (dışarıdan / biz / robot) ----------
+// Sayılan her açılış üç sınıftan birine de yazılır: "biz" (panel_ekip tablosundaki ekip ağları), "robot" (mağaza incelemesi,
+// deneme çiftlikleri, CI ve kendi sunucularımız: Google, Apple, Microsoft, Hetzner ağları) ya da "dis". IP saklanmaz; yalnız
+// gün, platform ve sınıf başına toplam tutulur. Eski aktif/yeni toplamları değişmez.
+const AYRIM_BAS = "2026-12-24";
+const ROBOT_ASN = [15169, 396982, 19527, 714, 6185, 8075, 24940];
+function ipSayisi(s) {
+  const v6 = s.includes(":");
+  let p;
+  if (v6) {
+    const [bas, son] = s.split("::");
+    const b = bas ? bas.split(":") : [], e = son ? son.split(":") : [];
+    p = son === undefined ? b : [...b, ...Array(Math.max(0, 8 - b.length - e.length)).fill("0"), ...e];
+  } else p = s.split(".");
+  if (p.length !== (v6 ? 8 : 4)) return null;
+  let n = 0n;
+  for (const x of p) n = (n << (v6 ? 16n : 8n)) | BigInt(parseInt(x, v6 ? 16 : 10) || 0);
+  return { bit: v6 ? 128 : 32, n };
+}
+// ag: "1.2.3.4", "1.2.3.0/24" ya da "2a02:abcd:12:3400::/56".
+function ekipAginda(ip, ag) {
+  const [adres, uzunluk] = String(ag).split("/");
+  const x = ipSayisi(ip), y = ipSayisi(adres);
+  if (!x || !y || x.bit !== y.bit) return false;
+  const kay = BigInt(x.bit - (uzunluk === undefined ? x.bit : +uzunluk));
+  return x.n >> kay === y.n >> kay;
+}
+// Hata sayımı bozmaz: sınıf bulunamazsa ayrıma yazılmaz.
+async function ayrimSinifi(req, env) {
+  try {
+    const ip = req.headers.get("CF-Connecting-IP") || "";
+    const ekip = (await env.DB.prepare("SELECT ag FROM panel_ekip").all()).results || [];
+    if (ekip.some((r) => ekipAginda(ip, r.ag))) return "biz";
+    return ROBOT_ASN.includes(Number(req.cf?.asn)) ? "robot" : "dis";
+  } catch (e) {
+    console.log("ayrim", String(e));
+    return null;
+  }
+}
+async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
+  if (!sinif || (!aktif && !yeni)) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO panel_ayrim (gun, platform, sinif, aktif, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, sinif) DO UPDATE SET aktif = aktif + excluded.aktif, yeni = yeni + excluded.yeni"
+    ).bind(g, platform, sinif, aktif, yeni).run();
+  } catch (e) {
+    console.log("ayrim", String(e));
+  }
+}
+// Panel özeti: gün → { dis, biz, robot: { aktif: {ios, android}, yeni: {ios, android} } }; ölçümden önceki gün null.
+async function ayrimOku(env, ilk) {
+  let satirlar;
+  try {
+    satirlar = (await env.DB.prepare("SELECT gun, platform, sinif, aktif, yeni FROM panel_ayrim WHERE gun >= ?").bind(ilk).all()).results || [];
+  } catch {
+    return () => null;
+  }
+  return (g) => {
+    if (g < AYRIM_BAS) return null;
+    const o = Object.fromEntries(["dis", "biz", "robot"].map((s) => [s, { aktif: { ios: 0, android: 0 }, yeni: { ios: 0, android: 0 } }]));
+    for (const r of satirlar) {
+      if (r.gun !== g || !o[r.sinif]) continue;
+      o[r.sinif].aktif[r.platform] = r.aktif;
+      o[r.sinif].yeni[r.platform] = r.yeni;
+    }
+    return o;
+  };
+}
+
 const PANEL_IP = "178.105.28.169";
 async function panelOzet(req, env, url) {
   if ((req.headers.get("CF-Connecting-IP") || "") !== (env.PANEL_IP || PANEL_IP)) return statik(env, "/api/panel-ozet");
@@ -965,7 +1034,8 @@ async function panelVeri2(env) {
       kullanim: { koc: olculdu ? { kisi: k?.kisi || 0, adet: k?.adet || 0, dakika: Math.round((k?.sn || 0) / 6) / 10 } : null },
     });
   }
-  return { v: 2, olcum_ts: Math.floor(simdi / 1000), olcum_bas: olcumBas, ekip_dahil: true, gunler, adlar: PANEL_ADLAR };
+  const ayrim = await ayrimOku(env, ilkGun);
+  return { v: 2, olcum_ts: Math.floor(simdi / 1000), olcum_bas: olcumBas, ekip_dahil: true, ayrim_bas: AYRIM_BAS, gunler: gunler.map((x) => ({ ...x, ayrim: ayrim(x.gun) })), adlar: PANEL_ADLAR };
 }
 
 // "Hocayı bildir": yapay zekâ içerik bildirimi (Google Play kuralı). Hocanın son sözleri kullanıcının isteğiyle gelir; 30 gün saklanır.
@@ -1401,7 +1471,7 @@ export class Merkez extends DurableObject {
     if (t && t.gun !== g) await this.ctx.storage.delete("pg_tuz");
     return eski.length;
   }
-  async panelSay(cihaz, platform, ilk, ilkVar) {
+  async panelSay(cihaz, platform, ilk, ilkVar, sinif = null) {
     const g = gun();
     const tuz = await this.panelTuz(g);
     const k = "pg:" + g + ":" + (await hex16(tuz + "|" + cihaz));
@@ -1415,6 +1485,7 @@ export class Merkez extends DurableObject {
     await this.env.DB.prepare(
       "INSERT INTO panel_gun (gun, bas, ios, android, ilk_ios, ilk_android, ilk_olcum) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(gun) DO UPDATE SET ios = ios + excluded.ios, android = android + excluded.android, ilk_ios = ilk_ios + excluded.ilk_ios, ilk_android = ilk_android + excluded.ilk_android, ilk_olcum = MAX(ilk_olcum, excluded.ilk_olcum)"
     ).bind(g, Date.now(), ios, android, iIos, iAndroid, ilkVar ? 1 : 0).run();
+    await ayrimYaz(this.env, g, platform, sinif, yeni ? 1 : 0, yeni && ilk ? 1 : 0);
   }
   async ucretsizIzin(a, ip, kalan) {
     const d = await this.denemeDurumu(a, ERKEN_USD);

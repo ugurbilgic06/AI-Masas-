@@ -780,6 +780,75 @@ async function durum(req, env, url, ctx) {
 // kullanımı panel_gun'a sayı olarak yazılır. aktif/yeni: uygulama günde bir kez kimliksiz "açıldı" (ilk açılışsa "yeni") der; bir
 // platform ilk bildirdiği günden önce yoktur, hiçbiri bildirmemişse null. Hesap yok, kayit alanı yok. Ekip denemeleri ayrılamıyor:
 // ekip_dahil true.
+// ---------- Vardan paneli: açılışı kim yaptı (dışarıdan / biz / robot) ----------
+// Sayılan her açılış üç sınıftan birine de yazılır: "biz" (panel_ekip tablosundaki ekip ağları), "robot" (mağaza incelemesi,
+// deneme çiftlikleri, CI ve kendi sunucularımız: Google, Apple, Microsoft, Hetzner ağları) ya da "dis". IP saklanmaz; yalnız
+// gün, platform ve sınıf başına toplam tutulur. Eski aktif/yeni toplamları değişmez.
+const AYRIM_BAS = "2026-12-24";
+const ROBOT_ASN = [15169, 396982, 19527, 714, 6185, 8075, 24940];
+function ipSayisi(s) {
+  const v6 = s.includes(":");
+  let p;
+  if (v6) {
+    const [bas, son] = s.split("::");
+    const b = bas ? bas.split(":") : [], e = son ? son.split(":") : [];
+    p = son === undefined ? b : [...b, ...Array(Math.max(0, 8 - b.length - e.length)).fill("0"), ...e];
+  } else p = s.split(".");
+  if (p.length !== (v6 ? 8 : 4)) return null;
+  let n = 0n;
+  for (const x of p) n = (n << (v6 ? 16n : 8n)) | BigInt(parseInt(x, v6 ? 16 : 10) || 0);
+  return { bit: v6 ? 128 : 32, n };
+}
+// ag: "1.2.3.4", "1.2.3.0/24" ya da "2a02:abcd:12:3400::/56".
+function ekipAginda(ip, ag) {
+  const [adres, uzunluk] = String(ag).split("/");
+  const x = ipSayisi(ip), y = ipSayisi(adres);
+  if (!x || !y || x.bit !== y.bit) return false;
+  const kay = BigInt(x.bit - (uzunluk === undefined ? x.bit : +uzunluk));
+  return x.n >> kay === y.n >> kay;
+}
+// Hata sayımı bozmaz: sınıf bulunamazsa ayrıma yazılmaz.
+async function ayrimSinifi(req, env) {
+  try {
+    const ip = req.headers.get("CF-Connecting-IP") || "";
+    const ekip = (await env.DB.prepare("SELECT ag FROM panel_ekip").all()).results || [];
+    if (ekip.some((r) => ekipAginda(ip, r.ag))) return "biz";
+    return ROBOT_ASN.includes(Number(req.cf?.asn)) ? "robot" : "dis";
+  } catch (e) {
+    console.log("ayrim", String(e));
+    return null;
+  }
+}
+async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
+  if (!sinif || (!aktif && !yeni)) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO panel_ayrim (gun, platform, sinif, aktif, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, sinif) DO UPDATE SET aktif = aktif + excluded.aktif, yeni = yeni + excluded.yeni"
+    ).bind(g, platform, sinif, aktif, yeni).run();
+  } catch (e) {
+    console.log("ayrim", String(e));
+  }
+}
+// Panel özeti: gün → { dis, biz, robot: { aktif: {ios, android}, yeni: {ios, android} } }; ölçümden önceki gün null.
+async function ayrimOku(env, ilk) {
+  let satirlar;
+  try {
+    satirlar = (await env.DB.prepare("SELECT gun, platform, sinif, aktif, yeni FROM panel_ayrim WHERE gun >= ?").bind(ilk).all()).results || [];
+  } catch {
+    return () => null;
+  }
+  return (g) => {
+    if (g < AYRIM_BAS) return null;
+    const o = Object.fromEntries(["dis", "biz", "robot"].map((s) => [s, { aktif: { ios: 0, android: 0 }, yeni: { ios: 0, android: 0 } }]));
+    for (const r of satirlar) {
+      if (r.gun !== g || !o[r.sinif]) continue;
+      o[r.sinif].aktif[r.platform] = r.aktif;
+      o[r.sinif].yeni[r.platform] = r.yeni;
+    }
+    return o;
+  };
+}
+
 const PANEL_BAS = "2026-12-21"; // sunucunun ilk günü (Türkiye günü)
 const PANEL_CANLI = [["kahve", "kahve", "Kahve falı"], ["cay", "cay", "Çay yaprağı falı"], ["tarot", "tarot", "Tarot"], ["iching", "iching", "I Ching"], ["el", "el_fali", "El falı"], ["harita", "dogum_haritasi", "Doğum haritası"], ["sayi", "numeroloji", "Numeroloji"]];
 const PANEL_YAZILI = [["gun", "kisisel_gunluk", "Kişisel günlük yorum"], ["uyum", "uyum", "Uyum yorumu"]];
@@ -862,13 +931,15 @@ async function panelOzet(req, env, url) {
     }
     return Object.keys(o).length ? o : null;
   };
+  const ayrim = await ayrimOku(env, ilk);
   return json({
     v: 2,
+    ayrim_bas: AYRIM_BAS,
     olcum_ts: simdi,
     olcum_bas: PANEL_BAS,
     ekip_dahil: true,
     butce: await merkez(env).butce(),
-    gunler: gunler.map((g) => ({ gun: g, aktif: acilisGunu(g, "aktif"), yeni: acilisGunu(g, "yeni"), kullanim: sakli.get(g) || canli.get(g) })),
+    gunler: gunler.map((g) => ({ gun: g, aktif: acilisGunu(g, "aktif"), yeni: acilisGunu(g, "yeni"), kullanim: sakli.get(g) || canli.get(g), ayrim: ayrim(g) })),
     adlar: Object.fromEntries([...PANEL_CANLI, ...PANEL_YAZILI].map(([, anahtar, ad]) => [anahtar, ad])),
   });
 }
@@ -887,6 +958,7 @@ async function acilisAl(req, env, url) {
     await env.DB.prepare(
       "INSERT INTO acilis_sayac (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni"
     ).bind(trGun(), platform, yeni).run();
+    await ayrimYaz(env, trGun(), platform, await ayrimSinifi(req, env), 1, yeni);
   }
   return json({ ok: true });
 }

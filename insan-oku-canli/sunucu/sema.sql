@@ -53,3 +53,8 @@ CREATE TABLE IF NOT EXISTS hafiza_izin (kim TEXT PRIMARY KEY, zaman INTEGER NOT 
 -- 0.3.4: Vardan paneli için günlük sayılar (Türkiye günü). Kimlik yok: tekil cihaz sayımı Merkez DO'da günün tuzuyla
 -- yapılır, özetler gün bitince silinir. bas: satırın (ölçümün) başladığı an. ilk_olcum: uygulama ilk=0|1 gönderdi mi.
 CREATE TABLE IF NOT EXISTS panel_gun (gun TEXT PRIMARY KEY, bas INTEGER, ios INTEGER DEFAULT 0, android INTEGER DEFAULT 0, ilk_ios INTEGER DEFAULT 0, ilk_android INTEGER DEFAULT 0, ilk_olcum INTEGER DEFAULT 0);
+
+-- Vardan paneli ayrımı: açılışlar dışarıdan / biz / robot diye de sayılır (worker.js, ayrimSinifi). IP saklanmaz.
+CREATE TABLE IF NOT EXISTS panel_ayrim (gun TEXT NOT NULL, platform TEXT NOT NULL, sinif TEXT NOT NULL, aktif INTEGER NOT NULL DEFAULT 0, yeni INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform, sinif));
+-- Ekibin ağ adresleri (tek IP ya da CIDR); satırlar canlı veritabanına elle eklenir, depoya yazılmaz.
+CREATE TABLE IF NOT EXISTS panel_ekip (ag TEXT PRIMARY KEY, ad TEXT);
