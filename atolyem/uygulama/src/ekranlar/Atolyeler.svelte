@@ -5,17 +5,7 @@
   import { kaydir } from "../tasarim/kaydir";
   import HesapYollari from "../tasarim/bilesenler/HesapYollari.svelte";
   import ServisUyarisi from "../tasarim/bilesenler/ServisUyarisi.svelte";
-  import suna from "../varliklar/hoca/suna.webp";
-  import mina from "../varliklar/hoca/mina.webp";
-  import ela from "../varliklar/hoca/ela.webp";
-  import kaan from "../varliklar/hoca/kaan.webp";
-
-  const ustalar: Record<string, { ad: string; resim: string }> = {
-    orgu: { ad: t("Suna"), resim: suna },
-    nakis: { ad: t("Mina"), resim: mina },
-    boncuk: { ad: t("Ela"), resim: ela },
-    kil: { ad: t("Kaan"), resim: kaan },
-  };
+  import { ustalar } from "../icerik/ustalar";
   const yamalar = import.meta.glob<string>("../varliklar/atolye/*.webp", { eager: true, import: "default" });
   const liste = $derived(
     atolyeler().map((a) => {

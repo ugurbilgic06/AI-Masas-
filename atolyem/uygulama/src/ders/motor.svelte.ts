@@ -131,6 +131,11 @@ export class Ders {
   /** 2.0.1: açık teknik gösterimi (hoca goster aracıyla açar ya da kullanıcı Göster'e dokunur); kare 0'dan başlar. */
   gosterim = $state<{ teknik: string; kare: number } | null>(null);
 
+  // Yalnız ekranda: adım değişirken sıfırlanan sayacın kısa süreli görüntüsü.
+  tamamlanan = $state<{ adim: number; ilmek?: number; sira?: number } | null>(null);
+  private tamamZ = 0;
+  private otomatikNot = $state("");
+
   private ses: Ses | null = null;
   private ws: WebSocket | null = null;
   private hazir = false;
@@ -156,6 +161,8 @@ export class Ders {
   private notT = 0;
   private bekleyenNot: string | null = null;
   private sonNot: string | null = null;
+  // Kutlama ekranında otomatik bitiş notundan önce hocanın verdiği son ipucunu göster.
+  private sonHocaNotu: string | null = null;
   private baslaT = 0;
   private readonly baslangicTamam: number;
   private araliklar: number[] = [];
@@ -581,10 +588,24 @@ export class Ders {
       this.gosterim = { teknik: tk.id, kare: Math.max(0, Math.min(tk.kareler.length - 1, kare)) };
     } else if (x.ad === "proje_bitti") {
       const il = this.ilerleme;
+      if (!il.tamam.includes(il.adim)) this.adimBitti(il.adim);
       this.proje.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
       this.b.kaydet();
-      this.notGoster(t("Proje tamamlandı!"));
+      this.notGoster(t("Proje tamamlandı!"), true);
     }
+  }
+
+  get hareketNotu() {
+    return this.not === this.otomatikNot ? null : this.not;
+  }
+
+  private adimBitti(adim: number) {
+    if (this.serbest || !this.proje.adimlar[adim]) return;
+    this.tamamlanan = { adim, ...this.sayac };
+    clearTimeout(this.tamamZ);
+    this.tamamZ = window.setTimeout(() => (this.tamamlanan = null), 3200);
+    this.ses?.adimBitti();
+    titres("orta");
   }
 
   /** Adım değişir. Hoca onaylayınca ya da kullanıcı ileri geçince eski adım tamam sayılır. */
@@ -595,7 +616,10 @@ export class Ders {
     const istenen = n;
     const yeni = Math.max(0, Math.min(son, n));
     const tamamlandi = (hocadan || istenen > eski) && !il.tamam.includes(eski);
-    if (tamamlandi) il.tamam.push(eski);
+    if (tamamlandi) {
+      il.tamam.push(eski);
+      this.adimBitti(eski);
+    } else if (yeni !== eski) this.tamamlanan = null;
     il.adim = yeni;
     if (yeni !== eski) {
       this.sayac = {};
@@ -604,13 +628,12 @@ export class Ders {
     this.b.kaydet();
     this.hafizaKaydet();
     if (!hocadan && istenen > son) {
-      this.notGoster(t("Son adım tamam."));
+      this.notGoster(t("Son adım tamam."), true);
       return;
     }
     if (hocadan) {
       const ek = t("{n}. adım tamam.", { n: eski + 1 });
-      this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
-      if (tamamlandi) titres("orta");
+      this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek, true);
     } else this.gonder({ type: "adim", n: yeni });
   }
 
@@ -626,9 +649,12 @@ export class Ders {
     this.gosterim = null;
   }
 
-  private notGoster(metin: string) {
+  private notGoster(metin: string, otomatik = false) {
     const m = String(metin).slice(0, 300);
     if (!m) return;
+    // Tamamlanma notu hafızada ve bildirimde kalır, sonraki hareketin üstüne yazılmaz.
+    this.otomatikNot = otomatik ? m : "";
+    if (!otomatik) this.sonHocaNotu = m;
     this.sonNot = m;
     this.b.notEkle(m, this.serbest ? null : this.ilerleme.adim);
     this.hafizaKaydet();
@@ -818,7 +844,7 @@ export class Ders {
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
     this.araliklar.forEach(clearInterval);
-    [this.tekrarZ, this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ].forEach(clearTimeout);
+    [this.tekrarZ, this.tamamZ, this.kareZ, this.notZ, this.uyariZ, this.altyaziZ, this.kuyrukZ].forEach(clearTimeout);
     this.kapatKanal(true);
     this.ses?.kapat();
     this.kamera.kapat();
@@ -831,15 +857,16 @@ export class Ders {
       this.hafizaKaydet(kod, son);
     }
     const tamam = il.tamam.length;
+    const projeBitti = !this.serbest && tamam >= this.proje.adimlar.length;
     this.hal = "bitti";
     this.b.bitti({
       kod,
       neden,
       sureDk: this.baslaT ? Math.max(1, Math.round((son - this.baslaT) / 60000)) : 0,
       ilerlenen: Math.max(0, tamam - this.baslangicTamam),
-      projeBitti: !this.serbest && tamam >= this.proje.adimlar.length,
+      projeBitti,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
-      sonNot: this.sonNot,
+      sonNot: projeBitti ? this.sonHocaNotu ?? this.sonNot : this.sonNot,
     });
   }
 }

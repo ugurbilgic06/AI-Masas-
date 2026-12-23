@@ -5,10 +5,9 @@
   import { ISARET_ADI } from "../simgeler";
   import { semaPencere, type Sema } from "../../icerik/sema";
 
-  let { sema, ilmek, hedef = null, sira }: { sema: Sema; ilmek?: number; hedef?: number | null; sira?: number } = $props();
+  let { sema, ilmek }: { sema: Sema; ilmek?: number } = $props();
 
   const p = $derived(semaPencere(sema, ilmek));
-  const sayac = $derived(ilmek != null ? t("{sayi} İLMEK", { sayi: `${ilmek}${hedef ? "/" + hedef : ""}` }) : sema.tekrar ? t("{n} KEZ", { n: sema.tekrar }) : "");
 </script>
 
 <div class="sema" aria-label={t("Şema: {okunus}", { okunus: sema.okunus }) + (sema.tekrar ? t(", {n} kez", { n: sema.tekrar }) : "")}>
@@ -21,10 +20,9 @@
       {/if}
     {/each}
   </div>
-  <span class="sayi mono">
-    {sayac}
-    {#if sira != null}<small>{t("SIRA {sira}", { sira })}</small>{/if}
-  </span>
+  {#if sema.tekrar && ilmek == null}
+    <span class="sayi mono">{t("{n} KEZ", { n: sema.tekrar })}</span>
+  {/if}
 </div>
 
 <style>
@@ -102,16 +100,6 @@
     text-align: right;
   }
 
-  .sayi small {
-    display: block;
-    margin-top: 2px;
-    color: var(--ikincil);
-    font-size: 12px;
-    font-weight: 550;
-    line-height: 1.25;
-    letter-spacing: 0;
-  }
-
   @media (max-width: 359px) {
     .sema {
       gap: 5px;
@@ -131,9 +119,6 @@
       font-size: 14px;
     }
 
-    .sayi small {
-      font-size: 11.5px;
-    }
   }
 
   @media (max-height: 700px) {

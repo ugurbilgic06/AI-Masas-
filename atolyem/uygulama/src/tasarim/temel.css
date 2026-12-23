@@ -890,3 +890,92 @@ button.satir:active {
     --ornek-sayi: var(--marka);
   }
 }
+
+/* Canlı ders. Kamera camındaki yazılar her iki temada da koyu bir perde üzerinde. */
+:root {
+  --onay-yazi: #dbe9e5;
+  --onay-simge: #a8e7d0;
+  --ders-soluk: #c8dcd7;
+  --ders-ust: linear-gradient(#04181cf5, #04181cd6 41%, #04181c66 70%, transparent);
+  --ders-alt: linear-gradient(transparent, #04181c66 12%, #061e23ed 22%, #081f24f5 48%, #081f24 84%);
+  --ders-cam: #0c282daa;
+  --ders-cam-kenar: #d4e9e350;
+  --ders-cerceve: #dbffed;
+  --ders-kose-golge: #071a1f80;
+  --ders-sure: #ffa8ad;
+  --ders-kenar: #64817f;
+  --ders-nokta: #b9f3d928;
+  --ders-yuz: #8dbaa7;
+  --ders-isik: radial-gradient(ellipse, #a9f4d542 4%, #7bd9b724 35%, transparent 70%);
+  --ders-golge: 0 2px 9px #02151890;
+  --hazirlik: linear-gradient(#103036, #0a252a 22%, #081f24 70%);
+  --hazirlik-kenar: 0 -12px 32px #04181c35, inset 0 1px #a6d9c944;
+  --hazirlik-isaret: #204b48;
+  --hazirlik-kulp: #73918e;
+  --goster-isik: radial-gradient(ellipse closest-side, #245955, #133e40 46%, #0b2a2f 75%, transparent);
+  --goster-ip: #ff7664;
+  --goster-kamera: #a4d9c5;
+  --son-paylas: #ffc0c8;
+  --son-paylas-yazi: #411822;
+  --son-not: linear-gradient(#123438, #0d2b2f 58%, #081f24);
+  --son-baslik: #fff9f5;
+  --son-vurgu: #ffd0d0;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --onay-yazi: var(--murekkep);
+    --onay-simge: var(--marka);
+    --ders-soluk: var(--ikincil);
+    --ders-alt: linear-gradient(transparent, #fafaf5db 18%, #fafaf5 60%);
+    --ders-kenar: var(--cizgi-guclu);
+    --ders-nokta: #16766b28;
+    --ders-isik: radial-gradient(ellipse, #7bd9b74d, transparent 70%);
+    --ders-golge: none;
+    --hazirlik: linear-gradient(#e6f3ee, #fafaf5 70%);
+    --hazirlik-isaret: var(--marka-zemin);
+    --goster-isik: radial-gradient(ellipse closest-side, #bce5d8, transparent);
+    --goster-ip: #c73d31;
+    --goster-kamera: var(--usta-kenar);
+    --son-not: linear-gradient(#e6f3ee, #fafaf5);
+    --son-baslik: var(--murekkep);
+    --son-vurgu: var(--vurgu-yazi);
+  }
+}
+
+/* Proje bitişinde referanstaki alkış ve ip çizimi. */
+:root {
+  --son-hale: radial-gradient(ellipse closest-side, #a9434b85, #ce505d30 59%, transparent);
+  --son-disk: radial-gradient(circle at 34% 25%, #ffd0ba, #ef8a86 40%, #c5525c 72%, #7a3f47);
+  --son-yansima: radial-gradient(ellipse closest-side, #ffb8aab8, #df6e7799 46%, #ae4f6044 76%, transparent);
+  --son-golge: #301d24;
+  --alkis-ip-kenar: #792734;
+  --alkis-ip: #d94d5d;
+  --alkis-ip-isik: #ff9c98;
+  --alkis-ten-parlak: #ffe0b9;
+  --alkis-ten: #efb78b;
+  --alkis-ten-golge: #c7815d;
+  --alkis-yun: #95915b;
+  --alkis-yun-koyu: #505332;
+  --alkis-ses: #ffd2c7;
+  --alkis-arka: #dda17b;
+  --alkis-cizgi: #794b37;
+  --alkis-arka-iz: #ae6d4d;
+  --alkis-kol-kenar: #45452d;
+  --alkis-kol-lastik: #b0a875;
+  --alkis-kol-isik: #d1bd82;
+  --alkis-el-iz: #b77856;
+  --alkis-el-isik: #ffe5bf;
+  --alkis-on-kenar: #414429;
+  --alkis-lastik: #85834f;
+  --alkis-lastik-kenar: #4b4b2d;
+  --alkis-lastik-isik: #c3b67a;
+  --alkis-orgu: #a8a36b;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --son-hale: radial-gradient(ellipse closest-side, #ffc0c8aa, transparent);
+    --son-disk: radial-gradient(circle at 34% 25%, #fff3e2, #f3b2b0 58%, #e0888d);
+    --son-golge: #89314452;
+    --alkis-ses: var(--vurgu-yazi);
+  }
+}

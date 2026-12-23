@@ -175,6 +175,49 @@ export class Ses {
     };
   }
 
+  /** tahta.bitti: aynı çıkışa ayrı bir kol. Hoca kuyruğuna ve onCalma'ya girmez. */
+  adimBitti() {
+    const c = this.ctx;
+    if (this.kapandi || c.state !== "running") return;
+    function ton(t: number, frekans: number, sure: number, guc: number) {
+      const o = c.createOscillator();
+      const g = c.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(frekans, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(guc, t + 0.008);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
+      o.connect(g).connect(c.destination);
+      o.start(t);
+      o.stop(t + sure + 0.05);
+    }
+    function tik(t: number, frekans: number) {
+      const n = Math.floor(c.sampleRate * 0.07);
+      const b = c.createBuffer(1, n, c.sampleRate);
+      const d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * 0.12));
+      const s = c.createBufferSource();
+      const q = c.createBiquadFilter();
+      const g = c.createGain();
+      s.buffer = b;
+      q.type = "bandpass";
+      q.frequency.value = frekans;
+      q.Q.value = 9;
+      g.gain.value = 2.6;
+      s.connect(q).connect(g).connect(c.destination);
+      s.start(t);
+      ton(t, frekans * 0.5, 0.05, 2.6 * 0.05);
+    }
+    try {
+      const t = c.currentTime;
+      tik(t, 900);
+      tik(t + 0.13, 1350);
+      ton(t + 0.13, 330, 0.18, 0.12);
+    } catch {
+      // Ses hattı kapanırken efekt çalınamasa da ders ilerler.
+    }
+  }
+
   /** Hocanın sözünü keser (kulaklıkla konuşunca ya da "sustur"). */
   kes() {
     for (const k of this.calan) {

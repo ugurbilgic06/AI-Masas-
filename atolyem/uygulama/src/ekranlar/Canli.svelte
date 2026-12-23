@@ -1,8 +1,9 @@
 <script lang="ts">
   import { t } from "../cekirdek/dil";
-  // Canlı ders: kol boyu uzaktan okunur. Üstte kamera, altta beyaz yaprak: adım, hocanın notu,
-  // şemada sıradaki ilmek ve üç büyük düğme. Hoca bağlanmadan önce masa kontrolü yapılır.
-  // 2.0.1: adımın tekniği varsa Göster düğmesi; gösterim açıkken yaprakta adım yazısının yerine çizimli kareler durur.
+  import Hareket from "../tasarim/bilesenler/Hareket.svelte";
+  import DersSayaci from "../tasarim/bilesenler/DersSayaci.svelte";
+  import { ustalar } from "../icerik/ustalar";
+  import { atolyesi } from "../icerik/tipler";
   import { onMount } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
@@ -11,8 +12,7 @@
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
   import Gosterim from "../tasarim/bilesenler/Gosterim.svelte";
   import { panelAc } from "../cekirdek/uygulama.svelte";
-  import { saat } from "../cekirdek/yardimci";
-  import { hedefSayisi, semaCikar } from "../icerik/sema";
+  import { semaCikar } from "../icerik/sema";
   import { adimTeknigi, teknikBul, teknikYazi } from "../icerik/teknikler";
   import type { Ders } from "../ders/motor.svelte";
 
@@ -25,8 +25,9 @@
 
   // Altyazı kutusuna sığmazsa (gösterim açıkken kutu kısalır) hocanın son sözleri görünür kalır.
   let altyazi: HTMLElement | undefined = $state();
+  let altyaziYukseklik = $state(0);
   $effect(() => {
-    void d.gosterim;
+    void altyaziYukseklik;
     if (altyazi && d.altyazi) altyazi.scrollTop = altyazi.scrollHeight;
   });
 
@@ -42,12 +43,19 @@
 
   const p = $derived(d.proje);
   const n = $derived(p.adimlar.length);
-  const iki = (x: number) => String(x).padStart(2, "0");
-  const adim = $derived(p.adimlar[d.ilerleme.adim] ?? p.adimlar[0]);
+  let oynatici = $state<Gosterim>();
+  const usta = $derived(ustalar[atolyesi(p)] ?? ustalar.orgu);
+  const bitti = $derived(d.tamamlanan);
+  const sira = $derived(bitti?.adim ?? d.ilerleme.adim);
+  const adim = $derived(p.adimlar[sira] ?? p.adimlar[0]);
+  const hareket = $derived(d.hareketNotu || (d.serbest
+    ? t("Ne yaptığını hocaya anlat ve işini göster; hoca bakıp yol göstersin.")
+    : adim?.anlatim || adim?.baslik || p.baslik));
   const sema = $derived(d.serbest || !adim ? null : semaCikar(adim, p.id));
-  const hedef = $derived(hedefSayisi(adim?.hedef));
+
   const teknik = $derived(d.serbest ? null : adimTeknigi(p.id, d.ilerleme.adim));
   const acikTeknik = $derived(d.gosterim ? teknikBul(d.gosterim.teknik) : null);
+  const gosteriliyor = $derived(d.basladi && d.hal !== "bekliyor" && !!acikTeknik);
   const isikIyi = $derived(d.isik != null && d.isik >= 50);
   const kalanDk = $derived(Math.max(0, Math.floor(d.kalan / 60)));
   const durumMetni = $derived(
@@ -63,87 +71,116 @@
   );
 </script>
 
-<div class="canli">
-  <div class="kadraj">
-    <video bind:this={video} class={{ ayna: d.ayna }} poster={SAYDAM} aria-hidden="true" playsinline muted autoplay></video>
-    {#if d.flas}<div class="flas" out:fade={{ duration: prefersReducedMotion.current ? 0 : 180 }}></div>{/if}
+{#snippet mikrofon()}
+  {#if d.alt === "konusuyor"}
+    <button class="ikon-dugme kes" onclick={() => d.sesiKes()} aria-label={t("Sözünü kes")}><Simge ad="dur" boyut={30} /></button>
+  {:else}
+    <button class="ikon-dugme" aria-label={d.mikrofonAcik ? t("Dinliyor") : t("Mikrofon kapalı")} aria-pressed={d.mikrofonAcik} onclick={() => d.mikrofonDegistir()}>
+      <Simge ad={d.mikrofonAcik ? "mik" : "mik-kapali"} boyut={29} kalinlik={2.2} />
+    </button>
+  {/if}
+{/snippet}
 
-    <div class="ust">
-      <span class="plaka mono">
-        <span>{#if d.serbest}{t("SERBEST DERS")}{:else}{t("ADIM")} <b>{iki(d.ilerleme.adim + 1)}</b>/{iki(n)}{/if}</span>
+{#snippet durum()}
+  <span class="durum" role="status"><i></i>{durumMetni}</span>
+{/snippet}
+
+<div class={["canli", { gosteriliyor, hazir: !d.basladi }]} bind:this={yaprak}>
+  <!-- Aynı video öğesi gösterim sırasında küçük önizleme olur. -->
+  <video bind:this={video} class={{ ayna: d.ayna }} poster={SAYDAM} aria-hidden="true" playsinline muted autoplay></video>
+  {#if d.flas}<div class="flas" out:fade={{ duration: prefersReducedMotion.current ? 0 : 180 }}></div>{/if}
+  <div class="ust">
+    <button class="ikon-dugme kapat" onclick={() => d.bitir(null, "kullanici")} aria-label={t("Dersi bitir")}><Simge ad="kapat" boyut={34} /></button>
+    {#if d.basladi}
+      {#if d.serbest}
+        <strong>{t("Serbest ders")}</strong>
+      {:else}
+        <button class="adimlar" onclick={() => panelAc("adimlar")} aria-label={t("Adımlar")} title={adim?.baslik}>
+          {#if !gosteriliyor}<span>{p.baslik}</span>{/if}
+          <strong>{t("Adım {adim} / {n}", { adim: sira + 1, n })}<Simge ad="liste" boyut={17} /></strong>
+        </button>
+      {/if}
+      {#if gosteriliyor}<div class="dalga"><Dalga hal={d.alt} /></div>{/if}
+      <span class={["sure", { az: d.kalan < 60 }]}>
+        <Simge ad="saat" boyut={24} />
+        {d.kalan < 60 ? t("{n} sn", { n: Math.ceil(d.kalan) }) : t("{n} dk", { n: kalanDk })}
       </span>
-      <span class="bosluk"></span>
-      {#if d.basladi}<span class={["plaka mono", { az: d.kalan < 60 }]}>{saat(d.kalan)}</span>{/if}
-      <button class="plaka ikon" onclick={() => d.kameraCevir()} aria-label={t("Kamerayı çevir")}><Simge ad="cevir" boyut={20} /></button>
-      <button class="plaka ikon" onclick={() => d.bitir(null, "kullanici")} aria-label={t("Dersi bitir")}><Simge ad="kapat" boyut={20} /></button>
-    </div>
-
-    {#if d.uyari}
-      <p class="uyari" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 150 }}>{d.uyari}</p>
     {/if}
-
+    <button class="ikon-dugme cevir" onclick={() => d.kameraCevir()} aria-label={t("Kamerayı çevir")}><Simge ad="cevir" boyut={24} /></button>
+  </div>
+  <div class="iletiler">
+    {#if d.uyari}<p class="uyari" role="alert">{d.uyari}</p>{/if}
     {#if d.yakinSayim}
-      <div class="sayim" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 120 }}>
-        <span class="mono">{d.yakinSayim}</span>
+      <div class="sayim">
+        <b>{d.yakinSayim}</b>
         <small>{t("İşini kameraya yaklaştır")}</small>
       </div>
+    {:else if d.altyazi && d.hal === "canli"}
+      <div class="altyazi">
+        <p bind:this={altyazi} bind:clientHeight={altyaziYukseklik}><b>{t("HOCA")}</b> {d.altyazi}</p>
+      </div>
     {/if}
-
-    {#if d.altyazi && d.hal === "canli" && !d.yakinSayim}
-      <p class="altyazi" bind:this={altyazi} transition:fade={{ duration: prefersReducedMotion.current ? 0 : 120 }}><span class="mono">{t("HOCA")}</span>{d.altyazi}</p>
+    {#if !d.basladi}
+      <div class="odak" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     {/if}
   </div>
-
-  <section class={["yaprak", { hazir: !d.basladi }]} bind:this={yaprak}>
-    {#if !d.basladi}
-      <div class="hoca">
-        <span class="etiket">{t("Hazırlık")}</span>
-        <span class="etiket kirp">{p.baslik}</span>
-      </div>
-      <h2 class="h2">{t("Masanı hazırla")}</h2>
-      <ul class="kontrol-listesi">
-        {#if d.kisaYol && p.malzemeler?.length}
-          <li>
-            <span class="isaret"><Simge ad="liste" boyut={20} /></span>
+  {#if !d.basladi}
+    <section class="yaprak">
+      <div class="liste">
+        <div class="hoca">
+          <span class="etiket">{t("Hazırlık")}</span>
+          <span class="etiket proje-adi">{p.baslik}</span>
+        </div>
+        <h2 class="h2">{t("Masanı hazırla")}</h2>
+        <ul class="kontrol-listesi">
+          {#if d.kisaYol && p.malzemeler?.length}
+            <li>
+              <span class="isaret"><Simge ad="liste" boyut={25} /></span>
+              <span class="yazi">
+                <b>{t("Elinde olsun")}</b>
+                {#each p.malzemeler.slice(0, 3) as m}<small class="malzeme">{m}</small>{/each}
+              </span>
+            </li>
+          {/if}
+          <li class={{ tamam: isikIyi }}>
+            <span class="isaret"><Simge ad={isikIyi ? "tamam" : "isik"} boyut={25} /></span>
             <span class="yazi">
-              <b>{t("Elinde olsun")}</b>
-              {#each p.malzemeler.slice(0, 3) as m}<small class="malzeme">{m}</small>{/each}
+              <b>{d.isik == null ? t("Işığa bakılıyor") : isikIyi ? t("Işık iyi") : t("Biraz karanlık")}</b>
+              <small>{isikIyi ? t("İşin net görünüyor.") : t("Lambayı önden, işine doğru çevir.")}</small>
             </span>
           </li>
-        {/if}
-        <li class={{ tamam: isikIyi }}>
-          <span class="isaret"><Simge ad={isikIyi ? "tamam" : "isik"} boyut={20} /></span>
-          <span class="yazi">
-            <b>{d.isik == null ? t("Işığa bakılıyor") : isikIyi ? t("Işık iyi") : t("Biraz karanlık")}</b>
-            <small>{isikIyi ? t("İşin net görünüyor.") : t("Lambayı önden, işine doğru çevir.")}</small>
-          </span>
-        </li>
-        <li class={{ tamam: d.sesDuyuldu }}>
-          <span class="isaret"><Simge ad={d.sesDuyuldu ? "tamam" : "ses"} boyut={20} /></span>
-          <span class="yazi">
-            <b>{d.sesDuyuldu ? t("Sesin geliyor") : t("Bir şey söyle")}</b>
-            <small>{d.sesDuyuldu ? t("Hoca seni duyacak.") : t("Mikrofonu deneyelim.")}</small>
-          </span>
-          <span class="duzey" aria-hidden="true"><i style:transform="scaleX({d.sesDuzeyi})"></i></span>
-        </li>
-        <li>
-          <span class="isaret"><Simge ad="kamera" boyut={20} /></span>
-          <span class="yazi">
-            <b>{t("Ellerin görünsün")}</b>
-            <small>{t("Telefonu bir bardağa yasla, işini ortala.")}</small>
-          </span>
-        </li>
-      </ul>
+          <li class={{ tamam: d.sesDuyuldu }}>
+            <span class="isaret"><Simge ad={d.sesDuyuldu ? "tamam" : "ses"} boyut={25} /></span>
+            <span class="yazi">
+              <b>{d.sesDuyuldu ? t("Sesin geliyor") : t("Bir şey söyle")}</b>
+              <small>{d.sesDuyuldu ? t("Hoca seni duyacak.") : t("Mikrofonu deneyelim.")}</small>
+            </span>
+            <span class="duzey" aria-hidden="true"><i style:transform="scaleX({d.sesDuzeyi})"></i></span>
+          </li>
+          <li>
+            <span class="isaret"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 10V6Q3 3 6 3H10M22 3H26Q29 3 29 6V10M29 22V26Q29 29 26 29H22M10 29H6Q3 29 3 26V22"/>
+              <path d="M13 16V9a1.6 1.6 0 0 1 3 0v5-6a1.6 1.6 0 0 1 3 0v6-4a1.6 1.6 0 0 1 3 0v8q0 7-5 6t-9-9q0-3 5 1Z"/>
+            </svg></span>
+            <span class="yazi">
+              <b>{t("Ellerin görünsün")}</b>
+              <small>{t("Telefonu bir bardağa yasla, işini ortala.")}</small>
+            </span>
+          </li>
+        </ul>
+      </div>
       <div class="eylem">
         <button class="dugme" onclick={() => void d.hocayiCagir()} disabled={d.hal !== "hazirlik"}>
-          {d.hal === "baglaniyor" ? t("Hoca bağlanıyor…") : t("Hocayı çağır")}<Simge ad="ileri" boyut={24} />
+          {d.hal === "baglaniyor" ? t("Hoca bağlanıyor…") : t("Hocayı çağır")}
         </button>
         {#if d.kisaYol}
           <button class="dugme ince" onclick={() => d.bitir(null, "kullanici")}>{t("Başka bir proje seç")}</button>
         {/if}
         <p class="kucuk">{t("Süren hoca bağlanınca işlemeye başlar. Kalan: {n} dk", { n: kalanDk })}</p>
       </div>
-    {:else if d.hal === "bekliyor"}
+    </section>
+  {:else if d.hal === "bekliyor"}
+    <section class="yaprak mola">
       <div class="hoca">
         <span class="durum"><Dalga hal="bekliyor" /><span>{t("Hoca bekliyor")}</span></span>
         <span class="etiket">{t("Süre işlemiyor")}</span>
@@ -158,803 +195,482 @@
         <button class="dugme" onclick={() => d.devamEt()}>{t("Devam et")}<Simge ad="devam" boyut={22} /></button>
         <button class="dugme ikincil orta" onclick={() => d.bitir(null, "kullanici")}>{t("Dersi bitir")}</button>
       </div>
-    {:else}
-      <div class="hoca">
-        <span class="durum"><Dalga hal={d.hal === "baglaniyor" ? "baglaniyor" : d.alt} /><span>{durumMetni}</span></span>
-        {#if adim?.hedef && !d.serbest}<span class="etiket kirp">{t("Hedef {hedef}", { hedef: adim.hedef })}</span>{/if}
+    </section>
+  {:else if acikTeknik && d.gosterim}
+    <Gosterim bind:this={oynatici} teknik={acikTeknik} bind:kare={d.gosterim.kare} />
+    <div class="sende">
+      <h3>{t("Şimdi sen de yap")}</h3>
+      {@render durum()}
+      <div class="araclar">
+        {@render mikrofon()}
+        <button class="ikon-dugme" onclick={() => d.yakindanBak()} disabled={d.hal !== "canli" || d.yakinSayim > 0} aria-label={t("Yakından bak")}><Simge ad="yakin" /></button>
       </div>
-      {#if acikTeknik && d.gosterim}
-        <Gosterim teknik={acikTeknik} bind:kare={d.gosterim.kare} onkapat={() => d.gosterimKapat()} />
-      {:else}
-        <h2 class="h2">{d.serbest ? t("Serbest ders") : adim.baslik}</h2>
-        {#if d.not}
-          <div class="not" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 140 }}>
-            <span class="etiket">{t("Hocanın notu")}</span>
-            <p>{d.not}</p>
-          </div>
+    </div>
+    <div class="kontroller">
+      <button class="dugme ikincil" onclick={() => oynatici?.bastan()}>{t("Baştan göster")}</button>
+      <button class="dugme" aria-label={t("Tamam, anladım") + " · " + t("Gösterimi kapat")} onclick={() => d.gosterimKapat()}>{t("Tamam, anladım")}</button>
+    </div>
+  {:else}
+    <section class="ders">
+      <div class="soz">
+        <div class="usta">
+          <img src={usta.resim} alt="" />
+          <span class={{ konusuyor: d.alt === "konusuyor" }} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <b>{usta.ad}</b>
+        </div>
+        <div class="hareket">
+          {#if bitti}
+            <Hareket metin={t("Adım {n} tamam", { n: bitti.adim + 1 })} boyut={45} satir={1} />
+            <DersSayaci hedef={adim?.hedef} ilmek={bitti.ilmek} sira={bitti.sira} bitti />
+          {:else}
+            <Hareket metin={hareket} />
+          {/if}
+        </div>
+      </div>
+      <div class="izleme">
+        {@render durum()}
+        {#if bitti}
+          {#if bitti.adim !== d.ilerleme.adim}
+            <span class="sonraki">{t("Sıradaki: {adim}", { adim: t("Adım {adim} / {n}", { adim: d.ilerleme.adim + 1, n }) })}</span>
+          {/if}
         {:else}
-          <p class="anlatim kisa">
-            {d.serbest ? t("Ne yaptığını hocaya anlat ve işini göster; hoca bakıp yol göstersin.") : adim.anlatim}
-          </p>
+          <DersSayaci hedef={d.serbest ? undefined : adim?.hedef} ilmek={d.sayac.ilmek} sira={d.sayac.sira} />
         {/if}
-        {#if teknik}
-          <button class="goster" onclick={() => d.goster(teknik.id)}>
-            <Simge ad="devam" boyut={18} />{t("Göster")}<span>{teknikYazi(teknik.ad)}</span>
-          </button>
-        {/if}
-        {#if sema}
-          <div class="sema-yer"><SemaSerit {sema} ilmek={d.sayac.ilmek} {hedef} sira={d.sayac.sira} /></div>
-        {/if}
+      </div>
+      {#if !bitti && sema && sema.birim[0] !== "zincir"}
+        <SemaSerit {sema} ilmek={d.sayac.ilmek} />
       {/if}
-      <div class={["kontroller", { iki: d.serbest }]}>
-        {#if d.alt === "konusuyor"}
-          <button class="dolu" onclick={() => d.sesiKes()}><Simge ad="dur" />{t("Sözünü kes")}</button>
-        {:else}
-          <button class={{ dolu: d.mikrofonAcik }} aria-pressed={d.mikrofonAcik} onclick={() => d.mikrofonDegistir()}>
-            <Simge ad={d.mikrofonAcik ? "mik" : "mik-kapali"} />{d.mikrofonAcik ? t("Dinliyor") : t("Mikrofon kapalı")}
+      <div class="kontroller">
+        {@render mikrofon()}
+        {#if teknik}
+          <button class="dugme goster" title={teknikYazi(teknik.ad)} onclick={() => d.goster(teknik.id)}>
+            <Simge ad="devam" boyut={23} />{t("Göster")}
           </button>
         {/if}
-        <button onclick={() => d.yakindanBak()} disabled={d.hal !== "canli" || d.yakinSayim > 0}><Simge ad="yakin" />{t("Yakından bak")}</button>
-        {#if !d.serbest}
-          <button onclick={() => panelAc("adimlar")}><Simge ad="liste" />{t("Adımlar")}</button>
-        {/if}
+        <button class="dugme ikincil" onclick={() => d.yakindanBak()} disabled={d.hal !== "canli" || d.yakinSayim > 0}>{t("Yakından bak")}</button>
       </div>
-    {/if}
-  </section>
+    </section>
+  {/if}
 </div>
 
 <style>
   .canli {
+    --pay: max(14px, (100vw - var(--sol) - var(--sag) - 590px) / 2);
+    --ayak: calc(6px + max(10px, var(--alt)));
     position: fixed;
     inset: 0;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    background: var(--kamera);
-    color: var(--murekkep);
-  }
-
-  .canli::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    height: var(--ust);
-    background: var(--kagit);
-    z-index: 2;
-  }
-
-  .kadraj {
-    position: relative;
     isolation: isolate;
     display: flex;
-    flex: 1 1 auto;
     flex-direction: column;
-    min-height: 0;
-    padding: calc(var(--ust) + 4px) calc(14px + var(--sag)) 26px calc(14px + var(--sol));
-    overflow: hidden;
+    padding: max(8px, var(--ust)) var(--sag) 0 var(--sol);
+    background: var(--kamera);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
   }
 
-  video {
-    position: absolute;
+  .canli > * { min-width: 0; flex: none; }
+  video, .flas, .canli:not(.gosteriliyor)::before {
+    position: fixed;
     inset: 0;
-    z-index: -2;
     width: 100%;
     height: 100%;
+    z-index: -3;
     object-fit: cover;
   }
 
-  video.ayna {
-    transform: scaleX(-1);
-  }
-
-  .flas {
-    position: absolute;
-    inset: 0;
+  video.ayna { transform: scaleX(-1); }
+  .flas { background: var(--altyazi-yazi); z-index: -2; }
+  .canli:not(.gosteriliyor)::before {
+    content: "";
+    background: var(--ders-ust);
+    height: calc(var(--ust) + 204px);
     z-index: -1;
-    background: var(--altyazi-yazi);
   }
 
   .ust {
-    position: relative;
-    z-index: 2;
     display: flex;
     align-items: center;
-    gap: 4px;
-    flex: none;
-    min-width: 0;
-    min-height: 56px;
-  }
-
-  .bosluk {
-    flex: 1 1 0;
-    min-width: 0;
-  }
-
-  .plaka {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    flex: none;
-    min-height: 40px;
-    padding: 6px 10px;
-    border-radius: 7px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    font-size: 14px;
-    font-weight: 550;
-    line-height: 1.25;
-    white-space: nowrap;
-  }
-
-  .plaka b {
-    position: relative;
-    color: var(--murekkep);
-    font-weight: 800;
-  }
-
-  .plaka b::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -3px;
-    height: 2px;
-    background: var(--vurgu);
-  }
-
-  .plaka.az {
-    color: var(--tehlike);
-    font-weight: 750;
-  }
-
-  .plaka.ikon {
-    position: relative;
-    isolation: isolate;
-    width: 56px;
-    min-width: 56px;
-    height: 56px;
-    min-height: 56px;
-    padding: 0;
-    border-radius: 0;
-    background: var(--saydam);
-    transition: transform var(--hizli) var(--egri);
-  }
-
-  .plaka.ikon::before {
-    content: "";
-    position: absolute;
-    inset: 6px;
-    z-index: -1;
-    border-radius: 8px;
-    background: var(--beyaz);
-  }
-
-  .plaka.ikon :global(svg) {
-    width: 22px;
-    height: 22px;
-  }
-
-  .plaka.ikon:active {
-    transform: scale(0.93);
-  }
-
-  .uyari {
-    position: relative;
-    z-index: 1;
-    flex: none;
-    margin-top: 5px;
-    padding: 10px 13px;
-    border-left: 3px solid var(--uyari);
-    border-radius: 4px;
-    background: var(--uyari-zemin);
-    color: var(--murekkep);
-    font-size: 16px;
-    font-weight: 530;
+    gap: 10px;
+    padding-inline: calc(var(--pay) - 3px);
+    font-size: 20px;
+    color: var(--altyazi-yazi);
     line-height: 1.35;
+    letter-spacing: -.5px;
   }
 
-  .sayim {
-    position: relative;
-    display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 0;
-    gap: 12px;
-    pointer-events: none;
+  .ust .ikon-dugme {
+    background: var(--ders-cam);
+    box-shadow: inset 0 0 0 1px var(--ders-cam-kenar);
   }
 
-  .sayim .mono {
-    display: grid;
-    place-items: center;
-    width: clamp(88px, 14dvh, 116px);
-    height: clamp(88px, 14dvh, 116px);
-    flex: none;
-    border: 5px solid var(--beyaz);
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 2px var(--vurgu);
-    background: var(--beyaz);
-    color: var(--murekkep);
-    font-size: clamp(48px, 7.5dvh, 64px);
-    font-weight: 670;
-    line-height: 1;
-    letter-spacing: -0.06em;
-  }
-
-  .sayim small {
-    max-width: 100%;
-    padding: 8px 13px;
-    border-radius: 6px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    font-size: 17px;
-    font-weight: 620;
-    line-height: 1.3;
-    text-align: center;
-  }
-
-  .altyazi {
-    position: relative;
-    z-index: 1;
-    flex: 0 1 auto;
-    min-height: 0;
-    max-height: 58%;
-    margin-top: auto;
-    padding: 12px 15px 13px;
+  .kapat { width: 64px; height: 64px; }
+  .cevir { width: 44px; height: 44px; }
+  .hazir .cevir { margin-left: auto; }
+  .adimlar { text-align: left; min-width: 44px; }
+  .adimlar span {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -.25px;
+    max-height: 2.7em;
     overflow-y: auto;
-    overscroll-behavior: contain;
-    border-radius: 9px;
+  }
+  .adimlar strong { display: flex; align-items: center; gap: 5px; }
+  .sure {
+    margin-left: auto;
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    white-space: nowrap;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .sure.az { color: var(--ders-sure); }
+
+  .canli .iletiler {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 6px;
+    padding: 0 var(--pay);
+  }
+
+  .uyari, .altyazi, .sayim small {
+    border-radius: 18px;
+    padding: 9px 14px;
+    line-height: 1.35;
+    font-size: 16px;
     background: var(--altyazi);
     color: var(--altyazi-yazi);
-    font-size: clamp(18px, 4.8vw, 20px);
-    font-weight: 490;
-    font-stretch: 97%;
-    line-height: 1.36;
-    letter-spacing: -0.006em;
-    overflow-wrap: anywhere;
   }
 
-  .altyazi .mono {
-    display: inline-block;
-    margin-right: 9px;
-    color: var(--altyazi-etiket);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: 0.04em;
-    vertical-align: 2px;
+  .uyari { color: var(--uyari); background: var(--uyari-zemin); }
+  .altyazi {
+    line-height: 1.25;
+    padding-block: .625em;
+    margin-top: auto;
+    font-size: 18px;
   }
+  .altyazi p { overflow-y: auto; max-height: 7.5em; }
+  .altyazi b { color: var(--altyazi-etiket); font-size: 13px; line-height: 1; }
+  .sayim {
+    margin: auto;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    text-align: center;
+  }
+  .sayim b {
+    background: var(--marka);
+    color: var(--marka-yazi);
+    border-radius: 50%;
+    width: 86px;
+    font: 600 56px/86px var(--baslik);
+  }
+
+  .odak {
+    flex: 1 0 80px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: space-between;
+    margin: clamp(12px, 7.5dvh, 64px) 5% 26px;
+    color: var(--ders-cerceve);
+    filter: drop-shadow(0 1px 3px var(--ders-kose-golge));
+  }
+  .odak i {
+    height: 34px;
+    width: 34px;
+    border: 2.5px solid;
+    border-width: 2.5px 0 0 2.5px;
+    border-radius: 16px 0 0 0;
+  }
+  .odak i:nth-child(2) { rotate: 90deg; }
+  .odak i:nth-child(3) { rotate: -90deg; }
+  .odak i:last-child { rotate: 180deg; }
 
   .yaprak {
     position: relative;
-    z-index: 3;
-    flex: 0 0 auto;
-    min-width: 0;
-    max-height: calc(100dvh - var(--ust) - 196px);
-    margin-top: -14px;
-    padding: 16px calc(var(--kenar) + var(--sag)) 0 calc(var(--kenar) + var(--sol));
+    border-radius: 32px 32px 0 0;
+    background: var(--hazirlik);
+    box-shadow: var(--hazirlik-kenar);
+    padding: 24px calc(var(--pay) + 4px) var(--ayak);
+    max-height: calc(100dvh - var(--ust) - 186px);
     overflow-y: auto;
-    overscroll-behavior: contain;
-    border-radius: var(--sayfa-kose) var(--sayfa-kose) 0 0;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    scroll-padding-bottom: calc(86px + var(--alt));
   }
-
-  .hoca {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    min-height: 22px;
-    color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 540;
-    line-height: 1.3;
-  }
-
-  .hoca .etiket {
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.015em;
-  }
-
-  .durum {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-    color: var(--murekkep);
-    white-space: nowrap;
-  }
-
-  .durum :global(svg) {
-    width: 44px;
-  }
-
-  .kirp {
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .durum + .kirp {
-    flex: 0 1 auto;
-    color: var(--murekkep);
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  .h2 {
-    margin-top: 9px;
-    font-size: clamp(29px, 8.5vw, 36px);
-    font-weight: 780;
-    font-stretch: 75%;
-    line-height: 1.075;
-    letter-spacing: -0.018em;
-    text-wrap: initial;
-  }
-
-  .anlatim {
-    margin-top: 8px;
-    font-size: clamp(19px, 5vw, 21px);
-    font-weight: 470;
-    font-stretch: 98%;
-    line-height: 1.37;
-    letter-spacing: -0.006em;
-  }
-
-  .anlatim.kisa {
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .not {
-    margin-top: 12px;
-    padding: 3px 0 3px 13px;
-    border-left: 3px solid var(--vurgu);
-  }
-
-  .not .etiket {
-    display: block;
-    color: var(--ikincil);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.035em;
-  }
-
-  .not p {
-    margin-top: 4px;
-    color: var(--murekkep);
-    font-size: clamp(19px, 5vw, 21px);
-    font-weight: 510;
-    line-height: 1.35;
-    white-space: pre-line;
-  }
-
-  .sema-yer {
-    margin-top: 13px;
-  }
-
-  .goster {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    max-width: 100%;
-    min-height: 44px;
-    margin-top: 11px;
-    padding: 0 14px 0 11px;
-    border: 1.5px solid var(--murekkep);
-    border-radius: 8px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    font-size: 16px;
-    font-weight: 680;
-    line-height: 1.2;
-    transition: transform var(--hizli) var(--egri);
-  }
-
-  .goster span {
-    overflow: hidden;
-    color: var(--ikincil);
-    font-weight: 540;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .goster :global(svg) {
-    width: 18px;
-    height: 18px;
-    flex: none;
-  }
-
-  .goster:active {
-    transform: scale(0.97);
-  }
-
-  .kontroller {
-    position: sticky;
-    bottom: 0;
-    z-index: 2;
-    display: grid;
-    grid-template-columns:
-      minmax(0, 1.04fr)
-      minmax(0, 1.13fr)
-      minmax(0, 0.83fr);
-    align-items: stretch;
-    gap: 0;
-    margin-top: 12px;
-    padding: 0 0 calc(12px + var(--alt));
-    border-top: 1px solid var(--cizgi);
-    background: var(--beyaz);
-  }
-
-  .kontroller.iki {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .kontroller button {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    min-width: 56px;
-    min-height: 68px;
-    padding: 9px 3px;
-    background: var(--beyaz);
-    color: var(--murekkep);
-    font-size: 14px;
-    font-stretch: 94%;
-    font-weight: 610;
-    line-height: 1.2;
-    letter-spacing: -0.006em;
-    text-align: center;
-    transition: transform var(--hizli) var(--egri);
-  }
-
-  .kontroller button + button::before {
+  .yaprak::before {
     content: "";
     position: absolute;
-    top: 13px;
-    bottom: 13px;
-    left: 0;
-    width: 1px;
-    background: var(--cizgi);
+    inset: 11px 0 auto;
+    margin: auto;
+    width: 44px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--hazirlik-kulp);
   }
-
-  .kontroller button :global(svg) {
-    width: 23px;
-    height: 23px;
-    flex: none;
-  }
-
-  .kontroller button.dolu {
-    color: var(--murekkep);
-    font-weight: 670;
-    box-shadow: inset 0 3px 0 0 var(--vurgu);
-  }
-
-  .kontroller button.dolu:not([aria-pressed]) {
-    align-self: center;
-    min-height: 60px;
-    margin-top: 8px;
-    padding: 7px 3px;
-    border-radius: 8px;
-    background: var(--murekkep);
-    color: var(--beyaz);
-    box-shadow: none;
-  }
-
-  .kontroller button.dolu:not([aria-pressed]) + button::before {
-    background: var(--saydam);
-  }
-
-  .kontroller button[aria-pressed="false"] {
-    color: var(--murekkep);
-    font-weight: 550;
-  }
-
-  .kontroller button:active:not(:disabled) {
-    transform: scale(0.96);
-  }
-
-  .kontroller button:disabled {
-    background: var(--alan);
-    color: var(--ikincil);
-    opacity: 1;
-  }
-
-  .kontrol-listesi {
-    list-style: none;
-    margin: 15px 0 16px;
-    border-top: 1px solid var(--murekkep);
-  }
-
-  .kontrol-listesi li {
-    display: grid;
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-    gap: 11px;
+  .hazir .yaprak { display: flex; flex-direction: column; }
+  .hazir .yaprak .liste { min-height: 0; overflow-y: auto; }
+  .hoca, .durum {
+    display: flex;
     align-items: center;
-    padding: 11px 0;
+    gap: 10px;
   }
-
-  .kontrol-listesi li + li {
-    border-top: 1px solid var(--cizgi);
+  .hoca { padding-inline: 5px; }
+  .hoca .etiket { color: var(--marka); font: 800 15px/22px var(--govde); }
+  .hoca .proje-adi { font-weight: 600; color: var(--ders-soluk); }
+  .proje-adi::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin: 0 10px 3px 0;
+    border-radius: 50%;
+    background: var(--soluk);
   }
-
+  .h2 { padding-left: 4px; font-size: 37px; line-height: 45px; }
+  .kontrol-listesi {
+    display: grid;
+    gap: 7px;
+    margin: 5px 0 8px 5px;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 46px;
+  }
   .isaret {
+    flex: none;
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--cizgi-guclu);
-    border-radius: 6px;
-    color: var(--ikincil);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    color: var(--marka);
   }
-
   .tamam .isaret {
-    border-color: var(--murekkep);
-    background: var(--murekkep);
-    color: var(--beyaz);
+    background: var(--hazirlik-isaret);
+    box-shadow: inset 0 0 0 1px var(--secili-cizgi);
   }
-
-  .yazi {
-    min-width: 0;
-  }
-
-  .yazi b {
-    display: block;
-    font-size: 17px;
-    font-weight: 660;
-    line-height: 1.3;
-  }
-
+  .yazi { min-width: 0; }
+  .yazi b { display: block; font-size: 17px; line-height: 23px; }
   .yazi small {
     display: block;
-    margin-top: 2px;
-    color: var(--ikincil);
+    color: var(--ders-soluk);
     font-size: 14px;
-    line-height: 1.36;
+    line-height: 20px;
+    letter-spacing: -.2px;
   }
-
-  .yazi .malzeme {
-    color: var(--murekkep);
-  }
-
-  /* Kısa ekranda ve büyük yazıda liste alttan kayar, düğmeler hep görünür. */
-  .eylem {
-    position: sticky;
-    bottom: 0;
-    margin-top: -10px;
-    padding-top: 10px;
-    background: var(--beyaz);
-  }
-
   .duzey {
-    width: 46px;
-    height: 5px;
-    overflow: hidden;
-    border-radius: 1px;
+    width: 32px;
+    height: 4px;
+    border-radius: 4px;
+    margin-left: auto;
     background: var(--cizgi);
   }
-
   .duzey i {
     display: block;
     height: 100%;
-    background: var(--vurgu);
+    background: var(--marka);
     transform-origin: left;
-    transition: transform 90ms linear;
   }
-
   .kucuk {
-    margin-top: 9px;
-    padding-bottom: calc(14px + var(--alt));
-    color: var(--ikincil);
+    margin: 10px 0 0;
+    color: var(--ders-soluk);
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 20px;
+    letter-spacing: -.2px;
     text-align: center;
   }
+  .eylem { flex: none; }
+  .eylem .dugme:first-child, .iki-dugme .dugme { min-height: 64px; font-size: 20px; }
+  .mola .hoca { flex-wrap: wrap; justify-content: space-between; }
+  .anlatim { margin: 8px 4px 18px; }
+  .iki-dugme { display: grid; gap: 10px; }
 
-  .iki-dugme {
+  .ders {
+    padding: 45px var(--pay) var(--ayak);
+    position: relative;
+    isolation: isolate;
+  }
+  .ders::before {
+    content: "";
+    position: absolute;
+    inset: -32px 0 0;
+    background: var(--ders-alt);
+    z-index: -1;
+  }
+  .soz {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: 62px minmax(0, 1fr);
+    gap: 11px;
+    align-items: center;
+    min-height: 106px;
+  }
+  .usta {
+    position: relative;
+    text-align: center;
+    color: var(--marka);
+    font-size: 17px;
+  }
+  .soz::before {
+    content: "";
+    position: absolute;
+    inset: -20px auto auto -12px;
+    width: 120px;
+    height: 134px;
+    background: var(--ders-isik);
+    z-index: -1;
+  }
+  .usta img {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1.5px var(--ders-yuz), var(--golge);
+    margin-bottom: 7px;
+  }
+  .usta span {
+    position: absolute;
+    inset: 51px 0 auto;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    filter: drop-shadow(0 1px 3px var(--ders-kose-golge));
+  }
+  .usta i { width: 3px; height: 14px; border-radius: 3px; background: var(--altyazi-etiket); }
+  .usta i:first-child, .usta i:last-child { height: 5px; }
+  .usta i:nth-child(3) { height: 9px; }
+  .konusuyor i { animation: konus .65s ease-in-out infinite alternate; }
+  .konusuyor i:nth-child(even) { animation-delay: -.4s; }
+  @keyframes konus { from { transform: scaleY(.55); } to { transform: scaleY(1.25); } }
+  .izleme {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 6px 0 9px;
+    min-height: 46px;
+    margin-top: 4px;
+  }
+  .izleme > :global(.sayac) { max-width: 55%; }
+  .durum {
+    min-width: 0;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.45px;
+  }
+  .durum i {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--marka);
+    box-shadow: 0 0 0 5px var(--ders-nokta);
+  }
+  .sonraki { color: var(--ders-soluk); text-align: right; }
+  .kontroller {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .kontroller button {
+    min-height: 64px;
+    box-shadow: inset 0 0 0 1px var(--ders-kenar);
+  }
+  .kontroller .ikon-dugme { width: 64px; }
+  .kes, button[aria-pressed="false"] { color: var(--tehlike); }
+  .kontroller .dugme {
+    flex: 1.3 1 0;
+    width: auto;
+    padding: 6px;
+    gap: 4px;
+    line-height: 1.15;
+    font-size: 20px;
+    letter-spacing: -.65px;
+    overflow-wrap: normal;
+  }
+  .kontroller .dugme:not(.ikincil) { box-shadow: var(--golge); }
+  .kontroller .goster { flex-grow: 1; }
+  .goster :global(svg) { fill: currentColor; }
+
+  /* Gösterimde video aynı akışta kalır ve alt satırın ilk sütununa yerleşir. */
+  .gosteriliyor {
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    grid-template-rows: auto auto minmax(min-content, 1fr) auto auto;
+    column-gap: 18px;
+    padding-inline: calc(var(--sol) + var(--pay)) calc(var(--sag) + var(--pay));
+    padding-bottom: var(--ayak);
+    background: var(--kagit);
+    box-shadow: inset 0 0 0 2px var(--ders-yuz);
+  }
+  .gosteriliyor > :global(*) { grid-column: 1 / -1; }
+  .gosteriliyor .ust { padding: 0; color: var(--murekkep); }
+  .gosteriliyor .ust .ikon-dugme { background: var(--beyaz); box-shadow: inset 0 0 0 1px var(--cizgi-guclu); }
+  .gosteriliyor .sure.az { color: var(--tehlike); }
+  .gosteriliyor .adimlar { flex-shrink: 0; max-width: 40%; }
+  .dalga { min-width: 0; flex: 1 1 0; }
+  .dalga :global(svg) { width: 100%; color: var(--marka); max-width: 64px; }
+  .gosteriliyor .iletiler { padding-inline: 0; }
+  .gosteriliyor .altyazi { font-size: 15px; line-height: 1.2; padding-block: .6em; }
+  .gosteriliyor .altyazi p { max-height: 3.6em; }
+  .gosteriliyor video, .gosteriliyor .flas {
+    grid-area: 4 / 1;
+    position: relative;
+    z-index: auto;
+    height: 100%;
+    min-height: 126px;
+    max-height: 22dvh;
+    align-self: center;
+    border-radius: 27px;
+    border: 2px solid var(--goster-kamera);
+  }
+  .gosteriliyor .sende {
+    grid-area: 4 / 2;
+    display: grid;
+    align-content: center;
     gap: 10px;
-    margin-top: 18px;
-    padding-bottom: calc(14px + var(--alt));
+    min-height: clamp(126px, 20.6dvh, 192px);
   }
+  .sende h3 { font-size: clamp(26px, 9vw, 35px); }
+  .sende .durum { margin-left: 5px; font-size: 17px; }
+  .araclar { display: flex; gap: 10px; }
+  .gosteriliyor .dugme.ikincil { flex-grow: 1.1; }
 
-  .iki-dugme .dugme {
-    min-height: 58px;
+  @media (max-width: 379px) {
+    .canli { --pay: 10px; }
+    .ust { gap: 5px; font-size: 17px; }
+    .sure { gap: 2px; }
+    .dalga { display: none; }
+    .kontroller { gap: 5px; }
+    .kontroller .dugme { font-size: clamp(16px, 5.1vw, 19px); padding-inline: 3px; }
+    .goster :global(svg) { width: 17px; }
+    .durum, .sende .durum, .sonraki { font-size: 15px; }
+    .izleme { padding-right: 0; }
+    .gosteriliyor { column-gap: 12px; }
+    .odak { margin-block: 12px; }
   }
-
-  @media (max-width: 359px) {
-    .kadraj {
-      padding-left: calc(10px + var(--sol));
-      padding-right: calc(10px + var(--sag));
-    }
-
-    .ust {
-      gap: 2px;
-    }
-
-    .plaka {
-      padding: 6px 7px;
-      font-size: 12.5px;
-    }
-
-    .hoca {
-      gap: 6px;
-      font-size: 13px;
-    }
-
-    .hoca .etiket {
-      font-size: 11.5px;
-    }
-
-    .durum {
-      gap: 6px;
-    }
-
-    .durum :global(svg) {
-      width: 32px;
-    }
-
-    .kontroller button {
-      font-size: 13px;
-      font-stretch: 90%;
-    }
-
-    .kontroller {
-      grid-template-columns:
-        minmax(0, 1.07fr)
-        minmax(0, 1.12fr)
-        minmax(0, 0.81fr);
-    }
-
-    .kontroller.iki {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .duzey {
-      width: 32px;
-    }
-
-    .kontrol-listesi li {
-      gap: 8px;
-    }
-
-    .altyazi {
-      padding: 10px 12px;
-    }
-  }
-
   @media (max-height: 700px) {
-    .yaprak {
-      padding-top: 12px;
-    }
-
-    .yaprak.hazir {
-      max-height: calc(100dvh - var(--ust) - 150px);
-    }
-
-    .h2 {
-      margin-top: 7px;
-      font-size: 28px;
-    }
-
-    .anlatim,
-    .not p {
-      font-size: 18px;
-      line-height: 1.32;
-    }
-
-    .not {
-      margin-top: 9px;
-    }
-
-    .sema-yer {
-      margin-top: 10px;
-    }
-
-    .kontroller {
-      margin-top: 9px;
-      padding-bottom: calc(8px + var(--alt));
-    }
-
-    .kontroller button {
-      min-height: 62px;
-    }
-
-    .kontroller button.dolu:not([aria-pressed]) {
-      min-height: 56px;
-      margin-top: 6px;
-    }
-
-    .kontrol-listesi {
-      margin-top: 11px;
-      margin-bottom: 12px;
-    }
-
-    .kontrol-listesi li {
-      padding: 9px 0;
-    }
-
-    .sayim {
-      gap: 7px;
-    }
-
-    .sayim .mono {
-      width: 78px;
-      height: 78px;
-      font-size: 44px;
-    }
-
-    .sayim small {
-      padding: 6px 10px;
-      font-size: 16px;
-    }
-  }
-
-  /* Enine geniş pencere (açılmış iPhone Duo, tablet): kamera solda, hocanın sayfası sağda; altta ince şerit kalmaz. */
-  @media (min-width: 720px) and (orientation: landscape) {
-    .canli {
-      --kenar: 20px;
-      flex-direction: row;
-    }
-
-    .kadraj {
-      flex: 1 1 0;
-      min-width: 0;
-      padding-right: 28px;
-      padding-bottom: calc(14px + var(--alt));
-    }
-
-    .yaprak {
-      display: flex;
-      flex: 0 0 calc(390px + var(--sag));
-      flex-direction: column;
-      max-height: none;
-      margin: 0 0 0 -14px;
-      padding-top: calc(16px + var(--ust));
-      border-radius: var(--sayfa-kose) 0 0 var(--sayfa-kose);
-    }
-
-    .yaprak > :global(*) {
-      flex: none;
-    }
-
-    .kontroller,
-    .iki-dugme,
-    .eylem {
-      margin-top: auto;
-    }
-
-    .goster {
-      align-self: flex-start;
-    }
-
-    .h2 {
-      font-size: 33px;
-    }
-
-    .anlatim,
-    .not p {
-      font-size: 21px;
-      line-height: 1.38;
-    }
-
-    .anlatim.kisa {
-      -webkit-line-clamp: 8;
-      line-clamp: 8;
-    }
+    .kontroller { margin-top: 8px; }
+    .yaprak { max-height: calc(100dvh - var(--ust) - 166px); }
+    .kontrol-listesi { gap: 2px; margin-block: 3px 6px; }
+    .h2 { font-size: 32px; line-height: 38px; }
+    .gosteriliyor .sende { gap: 5px; }
+    .sende h3 { font-size: 24px; }
+    .odak { margin-block: 10px; }
+    .sayim b { width: 60px; font-size: 40px; line-height: 60px; }
+    .altyazi { font-size: 16px; }
+    .altyazi p { max-height: 6.25em; }
+    .gosteriliyor .altyazi p { max-height: 2.4em; }
+    .kucuk { font-size: 12px; margin-top: 6px; text-wrap: balance; }
+    .yaprak { padding-top: 18px; }
+    .yaprak::before { top: 8px; }
   }
 </style>

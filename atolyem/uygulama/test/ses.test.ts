@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Kamera } from "../src/ders/kamera";
 import { Ses } from "../src/ders/ses";
+import { Ders } from "../src/ders/motor.svelte";
 
 // iPhone'da arama, Siri ve uygulama değişimi sesi, mikrofonu ve kamerayı durdurabiliyor. Sahte tarayıcıyla: mikrofon parçası
 // kesilince ses hattı toparlanır, sorun yokken hiçbir şeye dokunulmaz.
@@ -20,7 +21,7 @@ class Akis {
   getVideoTracks = () => this.izler.filter((t) => t.kind === "video");
 }
 class Dugum {
-  gain = { value: 1 };
+  gain = { value: 1, setValueAtTime: vi.fn(), exponentialRampToValueAtTime: vi.fn() };
   connect = (d: unknown) => d;
   disconnect() {}
 }
@@ -34,6 +35,9 @@ let takilan = 0;
 class Baglam {
   state = "running";
   destination = {};
+  sampleRate = 48000;
+  createBiquadFilter = vi.fn(() => Object.assign(new Dugum(), { type: "", frequency: { value: 0 }, Q: { value: 0 } }));
+  createOscillator = vi.fn(() => Object.assign(new Dugum(), { frequency: { setValueAtTime: vi.fn() }, start: vi.fn(), stop: vi.fn() }));
   private bas = Date.now();
   private donan: number | null = null;
   kaynaklar: { onended: (() => void) | null; start(t: number): void; stop(): void; connect(d: unknown): unknown; buffer: unknown }[] = [];
@@ -50,7 +54,7 @@ class Baglam {
   createMediaStreamSource = (a: Akis) => Object.assign(new Dugum(), { iz: a.getAudioTracks()[0] });
   createBuffer = (_: number, n: number, hiz: number) => ({ duration: n / hiz, getChannelData: () => new Float32Array(n) });
   createBufferSource = () => {
-    const k = { onended: null, start() {}, stop() {}, connect: (d: unknown) => d, buffer: null };
+    const k = { onended: null, start: vi.fn(), stop: vi.fn(), connect: (d: unknown) => d, buffer: null };
     this.kaynaklar.push(k);
     return k;
   };
@@ -124,6 +128,60 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+});
+
+it("adımın iki tahta tıkı ve üç tonu aynı bağlamda çalar, hoca kuyruğunu ve mikrofonu etkilemez", async () => {
+  const { ses, mik } = await ders();
+  const mikrofon = mik();
+  const c = baglamlar[0];
+  ses.onCalma = vi.fn();
+  ses.onParca = vi.fn();
+  ses.cal(btoa("\0".repeat(48_000)));
+  ses.adimBitti();
+  ses.cal(btoa("\0".repeat(480)));
+  expect(baglamlar).toHaveLength(1);
+  expect(c.createBiquadFilter.mock.results.map(({ value }) => [value.type, value.frequency.value, value.Q.value]))
+    .toEqual([["bandpass", 900, 9], ["bandpass", 1350, 9]]);
+  expect(c.createOscillator.mock.results.map(({ value }) => value.frequency.setValueAtTime.mock.calls[0]))
+    .toEqual([[450, 0], [675, 0.13], [330, 0.13]]);
+  expect(c.kaynaklar).toHaveLength(4);
+  [0.08, 0, 0.13, 1.08].forEach((t, i) => expect(c.kaynaklar[i].start).toHaveBeenCalledWith(t));
+  await git(400);
+  expect(mik()).toBe(mikrofon);
+  expect(ses.onParca).toHaveBeenCalledTimes(4);
+  expect(ses.caliyor).toBe(true);
+  expect(ses.onCalma).toHaveBeenCalledExactlyOnceWith(true);
+  ses.kes();
+  expect(c.kaynaklar[1].stop).not.toHaveBeenCalled();
+  expect(ses.caliyor).toBe(false);
+  ses.kapat();
+  ses.adimBitti();
+  expect(c.kaynaklar).toHaveLength(4);
+});
+
+it("yeni adım onayı sayacı kısa süre gösterir, aynı adımda tıkı tekrarlamaz", async () => {
+  const adim = { baslik: "Zincir", anlatim: "Zincir çek.", hedef: "32 zincir" };
+  const ders = new Ders({
+    id: "ornek", baslik: "Örnek", alt: "", malzemeler: [], adimlar: [adim, adim],
+  }, {
+    kisaYol: false, cihaz: "test", ayar: { kamera: "user", kulaklik: false },
+    ilerleme: { adim: 0, tamam: [] }, kalanSn: 600,
+    kaydet: vi.fn(), bitti: vi.fn(), notEkle: vi.fn(),
+  });
+  ders.sesiAc();
+  ders.sayac = { ilmek: 32, sira: 3 };
+  ders.adimaGec(1, true);
+  expect(ders.tamamlanan).toEqual({ adim: 0, ilmek: 32, sira: 3 });
+  expect(ders.sayac).toEqual({});
+  expect(ders.ilerleme).toEqual({ adim: 1, tamam: [0] });
+  expect(ders.hareketNotu).toBeNull();
+  expect(baglamlar[0].createBiquadFilter).toHaveBeenCalledTimes(2);
+  await git(3500);
+  expect(ders.tamamlanan).toBeNull();
+  ders.adimaGec(0, false);
+  ders.adimaGec(1, true);
+  expect(ders.tamamlanan).toBeNull();
+  expect(baglamlar[0].createBiquadFilter).toHaveBeenCalledTimes(2);
 });
 
 describe("kesintiden sonra ses", () => {

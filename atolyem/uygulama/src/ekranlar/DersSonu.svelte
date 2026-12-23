@@ -3,8 +3,9 @@
   // Ders sonu: ne kadar ilerledin, hocanın son notu, sıradaki adım. Süre bittiyse projeye özel teklif.
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
+  import Kutlama from "../tasarim/bilesenler/Kutlama.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import { aboneMi, anaSayfa, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, git, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, anaSayfa, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekSatisMumkun, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -49,6 +50,8 @@
     if (s.sureDk > 0) return tn(s.sureDk, "{n} dakika çalıştın.");
     return t("Ders bitti.");
   });
+
+  const kutlama = s.projeBitti && !serbest && !engel && !hocaYok && !duraklatildi && s.kod !== "izin" && s.kod !== "baglanti";
 
   const aciklama = $derived.by(() => {
     if (kota && ekAlindi) return t("Kaldığın yerden devam edebilirsin.");
@@ -104,26 +107,30 @@
 </script>
 
 <div class="ekran son">
-  <header class="ust-cubuk">
-    <button class="ikon-dugme kapat" onclick={() => anaSayfa()} aria-label={t("Ana sayfaya dön")}><Simge ad="kapat" /></button>
-    <span class="sag">
-      <span class="etiket">{t("Ders bitti · {saat}", { saat: saatYazi })}</span>
-      {#if paylasilir && p}
-        <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label={t("İlerlemeni paylaş")}><Simge ad="paylas" /></button>
-      {/if}
-    </span>
-  </header>
+  {#if kutlama && p && il}
+    <Kutlama proje={p} kare={s.kare} tamam={il.tamam.length} />
+  {:else}
+    <header class="ust-cubuk">
+      <button class="ikon-dugme kapat" onclick={() => anaSayfa()} aria-label={t("Ana sayfaya dön")}><Simge ad="kapat" /></button>
+      <span class="sag">
+        <span class="etiket">{t("Ders bitti · {saat}", { saat: saatYazi })}</span>
+        {#if paylasilir && p}
+          <button class="ikon-dugme paylas" onclick={() => paylasimAc(p, s.kare)} aria-label={t("İlerlemeni paylaş")}><Simge ad="paylas" /></button>
+        {/if}
+      </span>
+    </header>
 
-  <section class="bas">
-    {#if p}
-      <div class="foto"><ProjeGorsel proje={p} kare={s.kare} /></div>
-    {/if}
-    <div>
-      <h1 class="h1">{baslik}</h1>
-      {#if istatistik}<span class="mono stat">{istatistik}</span>{/if}
-      {#if sirada}<span class="mono stat">{t("SIRADA: {adim}", { adim: sirada })}</span>{/if}
-    </div>
-  </section>
+    <section class="bas">
+      {#if p}
+        <div class="foto"><ProjeGorsel proje={p} kare={s.kare} /></div>
+      {/if}
+      <div>
+        <h1 class="h1">{baslik}</h1>
+        {#if istatistik}<span class="mono stat">{istatistik}</span>{/if}
+        {#if sirada}<span class="mono stat">{t("SIRADA: {adim}", { adim: sirada })}</span>{/if}
+      </div>
+    </section>
+  {/if}
 
   {#if aciklama}
     <p class="aciklama">{aciklama}</p>
@@ -182,8 +189,14 @@
   {:else}
     <div class="alt-alan">
       {#if s.projeBitti && p}
-        <button class="dugme" onclick={() => paylasimAc(p, s.kare)}>{t("İşini paylaş")}<Simge ad="paylas" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => anaSayfa()}>{t("Yeni proje seç")}</button>
+        <button class="dugme paylasim" onclick={() => paylasimAc(p, s.kare)}>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+            <circle cx="5.5" cy="12" r="3" /><circle cx="18.4" cy="5.1" r="3" /><circle cx="18.4" cy="18.9" r="3" />
+            <path d="M8.2 10.6L15.7 6.5M8.2 13.4L15.7 17.5" />
+          </svg>
+          {t("İşini paylaş")}
+        </button>
+        <button class="dugme ikincil" onclick={() => anaSayfa()}>{t("Yeni proje seç")}</button>
       {:else if !engelVar && p}
         <button class="dugme" onclick={() => dersBaslat(p)}>{donusYazi}<Simge ad="ileri" boyut={24} /></button>
         <button class="dugme ince" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
@@ -192,6 +205,9 @@
         <button class="dugme ince" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {:else}
         <button class="dugme orta" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
+      {/if}
+      {#if kutlama}
+        <p class="etiket zaman">{t("Ders bitti · {saat}", { saat: saatYazi })}{#if s.sureDk} · {t("{n} dk", { n: s.sureDk })}{/if}</p>
       {/if}
       {#if s.sureDk > 0}
         <button class="dugme ince bildir" onclick={() => panelAc("bildir")}>{t("Hocanın bir yanıtını bildir")}</button>
@@ -202,317 +218,97 @@
 
 <style>
   .son {
-    min-height: 100dvh;
-  }
-
-  .kapat {
-    margin-left: -11px;
-  }
-
-  .sag {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
-    min-width: 0;
-  }
-
-  .sag .etiket {
-    min-width: 0;
-    text-align: right;
+    --kenar: max(20px, (100vw - var(--sol) - var(--sag) - 550px) / 2);
     overflow-wrap: anywhere;
   }
 
-  .paylas {
-    margin-right: -11px;
-  }
-
-  /* Öğrencinin işi dersin ana kaydıdır.
-     Fotoğraf, not ve eylemlerden kalan yüksekliği kullanır. */
-
+  .sag { display: flex; align-items: center; gap: 8px; text-align: right; }
   .bas {
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
     justify-content: center;
-    min-width: 0;
-    padding: 5px var(--kenar) 20px;
+    gap: 20px;
+    padding: 12px var(--kenar) 20px;
   }
-
   .foto {
     position: relative;
-    flex: 1 0 clamp(150px, 22dvh, 220px);
-    min-height: 150px;
-    max-height: 49dvh;
-    margin-bottom: 21px;
-    overflow: hidden;
-    border-radius: var(--foto-kose);
+    min-height: 140px;
+    flex: 1 0 23dvh;
+    max-height: 39dvh;
+    border-radius: 28px;
     background: var(--alan);
+    box-shadow: var(--golge);
   }
-
-  .foto > :global(.gorsel) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .bas > div:last-child {
-    min-width: 0;
-  }
-
-  .bas .h1 {
-    font-size: clamp(38px, 11.7vw, 51px);
-    font-weight: 790;
-    font-stretch: 73%;
-    line-height: 1.015;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-  }
-
+  .foto > :global(.gorsel) { position: absolute; inset: 0; }
+  .h1 { font-size: clamp(34px, 10vw, 46px); }
   .stat {
     display: block;
-    margin-top: 16px;
-    padding-top: 11px;
-    border-top: 1px solid var(--murekkep);
-    color: var(--murekkep);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.55;
-    letter-spacing: 0.005em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
+    color: var(--marka);
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 800;
   }
-
-  .stat + .stat {
-    margin-top: 4px;
-    padding-top: 0;
-    border-top: 0;
-    color: var(--ikincil);
-    font-size: 12.5px;
-    font-weight: 500;
-  }
-
-  .aciklama {
-    margin: 0 var(--kenar) 20px;
-    color: var(--murekkep);
-    font-size: 17px;
-    line-height: 1.48;
-  }
-
+  .stat + .stat { margin-top: 5px; color: var(--ikincil); }
+  .aciklama, .hatirlat { margin: 0 var(--kenar) 20px; }
+  .aciklama { line-height: 1.5; }
   .not {
-    position: relative;
     flex: none;
-    margin: 0 var(--kenar) 22px;
-    padding: 13px 0 2px 17px;
+    padding: 17px calc(var(--kenar) + 3px) 24px;
     border-top: 1px solid var(--cizgi);
+    background: var(--son-not);
   }
-
-  .not::before {
-    content: "";
-    position: absolute;
-    top: 15px;
-    bottom: 3px;
-    left: 0;
-    width: 3px;
-    background: var(--vurgu);
-  }
-
   .not h3 {
-    margin-bottom: 6px;
-    color: var(--ikincil);
-    font-family: var(--govde);
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.4;
-    letter-spacing: 0.025em;
-    text-transform: uppercase;
+    color: var(--son-vurgu);
+    font-size: 21px;
+    line-height: 29px;
+    letter-spacing: -.3px;
   }
-
   .not p {
+    margin-top: 7px;
     font-size: 18px;
-    font-weight: 490;
-    line-height: 1.42;
+    line-height: 27px;
+    letter-spacing: -.39px;
     white-space: pre-line;
   }
-
   .hatirlat {
-    flex: none;
-    margin: 0 var(--kenar) 18px;
-    padding: 16px 0 0;
-    border-top: 1px solid var(--murekkep);
+    padding: 16px;
+    background: var(--alan);
+    border-radius: 24px;
   }
-
-  .hatirlat h3 {
-    margin-bottom: 6px;
-    font-size: 19px;
-    font-weight: 700;
-    font-stretch: 90%;
-    line-height: 1.25;
-  }
-
-  .hatirlat p {
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.45;
-  }
-
+  .hatirlat p { margin-top: 6px; color: var(--ikincil); font-size: 16px; }
   .secim {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     margin-top: 13px;
   }
-
-  .secim .dugme {
-    min-height: 50px;
-    padding: 10px 8px;
-    justify-content: center;
-    font-size: 16px;
-    text-align: center;
-  }
-
+  .secim .dugme { min-height: 50px; padding: 10px 6px; font-size: 16px; }
   .teklif-yer {
     flex: 1 0 auto;
     padding: 20px var(--kenar) calc(20px + var(--alt));
     border-top: 1px solid var(--cizgi);
     background: var(--beyaz);
   }
-
-  .ek-yer {
-    margin-top: 18px;
-    padding-top: 20px;
-    border-top: 1px solid var(--murekkep);
-  }
-
-  /* Teklif ve hatırlatıcı, aynı sayfada daha küçük bir kayıt kullanır. */
-
-  .son:has(.teklif-yer) .bas,
-  .son:has(.hatirlat) .bas {
+  .ek-yer { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--cizgi); }
+  .davet { margin-top: 12px; }
+  .son:has(.teklif-yer, .hatirlat) .bas:has(.foto) {
     display: grid;
     flex: none;
-    grid-template-columns: clamp(82px, 26vw, 108px) minmax(0, 1fr);
+    grid-template-columns: clamp(78px, 26vw, 108px) minmax(0, 1fr);
     align-items: center;
-    gap: 15px;
-    padding-top: 6px;
-    padding-bottom: 19px;
+    gap: 14px;
   }
-
-  .son:has(.teklif-yer) .bas:not(:has(.foto)),
-  .son:has(.hatirlat) .bas:not(:has(.foto)) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .son:has(.teklif-yer) .foto,
-  .son:has(.hatirlat) .foto {
-    width: 100%;
-    min-height: 0;
-    height: auto;
-    max-height: none;
-    aspect-ratio: 4 / 5;
-    margin-bottom: 0;
-  }
-
-  .son:has(.teklif-yer) .h1,
-  .son:has(.hatirlat) .h1 {
-    font-size: clamp(30px, 9.1vw, 39px);
-    line-height: 1.025;
-    text-wrap: initial;
-  }
-
-  .son:has(.teklif-yer) .stat,
-  .son:has(.hatirlat) .stat {
-    margin-top: 9px;
-    padding-top: 0;
-    border-top: 0;
-    font-size: 12px;
-    line-height: 1.45;
-  }
-
-  .son:has(.teklif-yer) .stat + .stat,
-  .son:has(.hatirlat) .stat + .stat {
-    margin-top: 3px;
-  }
-
-  .son:has(.not):not(:has(.teklif-yer)):not(:has(.hatirlat)) .foto {
-    max-height: 34dvh;
-  }
-
+  .son:has(.teklif-yer, .hatirlat) .foto { min-height: 0; aspect-ratio: 4 / 5; }
+  .son:has(.teklif-yer, .hatirlat) .h1 { font-size: clamp(28px, 8vw, 38px); }
+  .son:has(.teklif-yer, .hatirlat) .stat { font-size: 12px; }
   .alt-alan {
-    padding-top: 13px;
+    position: static;
+    box-shadow: none;
+    padding-top: 12px;
   }
-
-  .alt-alan .ince:not(.bildir) {
-    color: var(--murekkep);
-    font-weight: 560;
-  }
-
-  .bildir {
-    min-height: 44px;
-    font-size: 14px;
-    font-weight: 460;
-  }
-
-  .davet {
-    margin-top: 12px;
-    padding-top: 14px;
-    border-top: 1px solid var(--cizgi);
-    border-radius: 0;
-  }
-
-  @media (max-width: 359px) {
-    .sag {
-      gap: 2px;
-    }
-
-    .sag .etiket {
-      font-size: 11.5px;
-    }
-
-    .son:has(.teklif-yer) .bas,
-    .son:has(.hatirlat) .bas {
-      grid-template-columns: 78px minmax(0, 1fr);
-      gap: 12px;
-    }
-
-    .son:has(.teklif-yer) .h1,
-    .son:has(.hatirlat) .h1 {
-      font-size: 29px;
-    }
-
-    .son:has(.teklif-yer) .stat,
-    .son:has(.hatirlat) .stat {
-      font-size: 11.5px;
-    }
-  }
-
-  @media (max-height: 680px) {
-    .foto {
-      flex-basis: 130px;
-      min-height: 130px;
-      margin-bottom: 16px;
-    }
-
-    .bas {
-      padding-bottom: 16px;
-    }
-
-    .bas .h1 {
-      font-size: clamp(34px, 10.5vw, 43px);
-    }
-
-    .stat {
-      margin-top: 12px;
-      padding-top: 9px;
-    }
-
-    .stat + .stat {
-      margin-top: 3px;
-      padding-top: 0;
-    }
-
-    .not {
-      margin-bottom: 16px;
-    }
-  }
+  .alt-alan .dugme + .ikincil { margin-top: 11px; }
+  .paylasim { background: var(--son-paylas); color: var(--son-paylas-yazi); }
+  .zaman { text-align: center; margin-top: max(16px, var(--alt)); }
+  .bildir { font-size: 14px; min-height: 44px; }
 </style>
