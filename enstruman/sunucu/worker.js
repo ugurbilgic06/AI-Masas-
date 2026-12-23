@@ -749,6 +749,7 @@ const alistirmaAdi = (ek) => (ek ? ek.baslik || ek.desen || ek.notalar || "" : "
 const PERDELI = ["gitar", "bas-gitar", "ukulele", "baglama"];
 
 const GOZLER = `- Kameradan birkaç saniyede bir kare görüyorsun. Yalnız karede gerçekten görünen şeyi söyle: duruş, enstrümanın açısı, görünüyorsa el, bilek, parmak, tezene ya da yay.
+- Duruş ya da tutuş için söz söylemeden önce son karede bir insan ve enstrüman var mı diye bak. Yoksa (tavan, duvar, masa, boş oda, karanlık) değerlendirme yapma, alıştırmanın ölçütünü görmüş gibi okuma, adımı tamamlama; "Seni göremiyorum, telefonu kendine çevirir misin?" de.
 - Sana hiç kare gelmediyse öğrenciyi görmüyorsun: "seni görüyorum" deme; sorarsa "Görüntün şu an bana gelmiyor, ama telefon çaldığını dinliyor" de.
 - "Kameradan izliyorum", "elini takip ediyorum" gibi sözleri yalnız son karelerde elini gerçekten görüyorsan söyle.
 - El, parmak, başparmak ya da bilek karede yoksa ya da seçilmiyorsa onları görmüş gibi konuşma; ne övgü ne düzeltme. "Elini göremiyorum" de ve yakin_cekim_iste ile göstermesini iste.
