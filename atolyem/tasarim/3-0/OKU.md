@@ -14,3 +14,7 @@ Altı görünüşün ana sayfa ve canlı ders ekranı: vitrin, dergi, sahne, ask
 
 ## codex2/ (23 Aralık: ikinci soru grubu)
 Seçilen görünüş Sahne. On çizim işi (is/s-*.md, her biri 3 ya da 4 seçenek) ve dört usta portresi (portre.md). paket.tgz Mac'te açılır, `zsh kos.sh 6` koşar, yanıtlar cikti/s-*.json. g/ yeni görseller: atölye yamaları, koyu zemin için çizim, masa fotoğrafları. uret_is.py iş metinlerini kurar.
+
+Sonuç (23 Aralık 12.00 UTC): `codex2/cikti/` Codex yanıtları (31 seçenek), `codex2/portre/` dört usta (Suna, Mina, Ela, Kaan; Codex'in görsel aracı), `codex2/sayfa/` soru sayfası üreticisi: `ac.py` (yanıt → HTML, `duzelt.py` düzeltmeleriyle), `cek.mjs` (çizdirme), `usta.py` (portre kesimi), `kur.py` + `metin.py` (sayfa), `dene.mjs` (31 deneme), `kritik.md` (eleştiri görevi).
+
+Codex eleştirisinden sonra düzeltilenler: Göster ekranlarında ders cümlesi zincir çekmeye uydu ("İpi tığa dola, ilmekten çek."), Fotoğraftan yap'ta rıza metni uygulamadaki tam hâliyle ve rızasız düğmeler kapalı, ilk kart her sırada öneri, renk seçenekleri alt alta. Uygulanmayanlar: ders öğretmeni seçeneklerinde yazının yeri de değişiyor (yerleşimin kendisi), "İlk 10 dakika canlı ders ücretsiz" uygulamanın metni. Öneri: katalogda "arttırma" yazımı yaygın (projeler.json), doğrusu "artırma"; sonraki sürümde düzeltilebilir.
