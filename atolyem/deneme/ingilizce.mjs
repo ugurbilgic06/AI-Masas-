@@ -60,11 +60,12 @@ async function modelGunlugu() {
 {
   const { ctx, page, ws } = await yeniSayfa("en-US", "America/New_York");
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Let's begin" }).waitFor();
+  await page.getByRole("button", { name: "Start live lesson" }).waitFor();
   sonuc("başlık İngilizce", (await page.title()).includes("My Workshop"), await page.title());
   await turkceYok(page, "giriş");
   await cek(page, "giris");
-  await page.getByRole("button", { name: "Let's begin" }).click();
+  await page.getByRole("button", { name: /Your first crochet/i }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await turkceYok(page, "izin");
@@ -94,7 +95,8 @@ async function modelGunlugu() {
   await page.reload();
   await page.getByRole("button", { name: /Continue lesson/ }).waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
-  const tarih = await page.evaluate(() => document.body.innerText);
+  // 3.0: ders günü "Kaldığın yer" kartının ipucu yazısındadır.
+  const tarih = (await page.locator("section.devam .devam-foto").first().getAttribute("title")) ?? "";
   sonuc("dünkü ders İngilizce yazılıyor", /yesterday/i.test(tarih), (tarih.match(/[^\n]*yesterday[^\n]*/i) || [""])[0]);
   await turkceYok(page, "masa (devam)");
   await cek(page, "masa-devam");
@@ -126,9 +128,10 @@ async function modelGunlugu() {
   await turkceYok(page, "canlı ders");
   await cek(page, "canli-altyazi");
   try {
-    await page.getByText(/7\/15 STITCHES/).waitFor({ timeout: 40000 });
+    await page.locator(".sayac b").first().waitFor({ timeout: 40000 });
     await bekle(600);
-    sonuc("sayaç İngilizce", true);
+    const sayac = await page.locator(".sayac").first().innerText();
+    sonuc("sayaç İngilizce", /st(itche)?s/i.test(sayac), sayac.replace(/\n/g, " "));
     await cek(page, "canli-sayac");
   } catch {
     sonuc("sayaç İngilizce", false, "sayaç gelmedi");
@@ -154,12 +157,12 @@ async function modelGunlugu() {
   await cek(page, "hesap");
 
   // Dil değişimi: Türkçe → uygulama yeniden yüklenir, Türkçe görünür; sonra yine İngilizce.
-  await page.getByRole("radio", { name: "Türkçe" }).click();
+  await page.getByRole("dialog").getByRole("radio", { name: "Türkçe" }).click();
   await page.getByRole("button", { name: "Hesap ve ayarlar" }).waitFor({ timeout: 15000 });
   sonuc("Hesap'tan Türkçeye geçiş", true);
   await page.getByRole("button", { name: "Hesap ve ayarlar" }).click();
   await page.getByRole("dialog").waitFor();
-  await page.getByRole("radio", { name: "English" }).click();
+  await page.getByRole("dialog").getByRole("radio", { name: "English" }).click();
   await page.getByRole("button", { name: "Account and settings" }).waitFor({ timeout: 15000 });
   sonuc("Hesap'tan İngilizceye dönüş", true);
 
@@ -180,7 +183,8 @@ async function modelGunlugu() {
 {
   const { ctx, page, ws } = await yeniSayfa("en-GB", "Europe/London");
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Let's begin" }).click();
+  await page.getByRole("button", { name: /Your first crochet/i }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "I agree" }).click();
@@ -192,9 +196,9 @@ async function modelGunlugu() {
   sonuc("İngiltere cihazında İngiltere terimleri varsayılan", uk === "true");
   await page.getByRole("dialog").getByRole("button", { name: "Close", exact: true }).click();
   await bekle(300);
-  await page.getByRole("button", { name: "Start", exact: true }).click();
+  await page.getByRole("button", { name: /Your first crochet/i }).first().click();
   await page.getByText("Materials").waitFor();
-  const btn = page.getByRole("button", { name: /Start the lesson|Start lesson|Continue from step/ }).first();
+  const btn = page.getByRole("button", { name: /Start live lesson|Continue from step/ }).first();
   await btn.click();
   await page.getByRole("button", { name: /Call the teacher/ }).waitFor();
   const gunlukBas = (await modelGunlugu()).length;

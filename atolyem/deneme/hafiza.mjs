@@ -139,11 +139,12 @@ async function dersiBitir() {
 async function projeyeGit() {
   await page.goto(ADRES);
   await page.locator(".devam-foto").click();
-  await page.getByRole("button", { name: /Derse (başla|devam et)/ }).first().waitFor();
+  await page.getByRole("button", { name: /adımdan devam et|Canlı derse başla|Derse devam et/ }).first().waitFor();
 }
 try {
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
@@ -162,7 +163,7 @@ try {
   await ekran("1-proje-kaldigin");
 
   const once = (await gunluk()).length;
-  await page.getByRole("button", { name: /Derse (başla|devam et)/ }).first().click();
+  await page.getByRole("button", { name: /adımdan devam et|Canlı derse başla|Derse devam et/ }).first().click();
   await hocayiCagir();
   await bekle(2500);
   const g = (await gunluk()).slice(once);

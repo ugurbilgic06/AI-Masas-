@@ -144,7 +144,7 @@ async function pencere([ad, dil, en, boy, paylar]) {
 
   const ilk = await ac(null);
   await ilk.bak("01-karsilama");
-  await ilk.s.locator(".giris .alt-alan .dugme").click();
+  await ilk.s.locator(".kesfet header .dugme").click();
   await ilk.bak("02-onay");
   await ilk.ctx.close();
 
@@ -199,7 +199,7 @@ async function pencere([ad, dil, en, boy, paylar]) {
   await bak("18-ders-gosterim");
   await cagir("panelAc", "adimlar", "19-adimlar");
   await cagir("panelAc", null);
-  await s.locator(".canli .kadraj .ust .ikon").last().click();
+  await s.locator(".canli .ust .kapat").click();
   await s.locator(".ekran.son").waitFor({ timeout: 8000 });
   await bak("20-ders-sonu");
   await ctx.close();

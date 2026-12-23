@@ -166,7 +166,8 @@ try {
   page.on("websocket", (w) => wsAdres.push(w.url()));
   page.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
@@ -176,18 +177,18 @@ try {
   await page.locator("button.at", { hasText: "Örgü ve tığ" }).click();
   await page.getByRole("button", { name: /Bütün projeler/ }).first().click();
   await page.locator(".kart", { hasText: "Minik çilek" }).first().click();
-  await page.getByRole("button", { name: /Derse başla/ }).click();
+  await page.getByRole("button", { name: /adımdan devam et|Canlı derse başla/ }).click();
   await page.getByRole("button", { name: /Hocayı çağır/ }).click();
   await page.locator(".kontroller").waitFor({ timeout: 15000 });
   await bekle(2500);
   const canli = new URL(wsAdres.find((u) => u.includes("/api/canli")) || "ws://x/");
   not("uygulama yetenek=goster gönderir", canli.searchParams.get("yetenek") === "goster");
   const dugme = page.locator("button.goster");
-  not("adımın tekniği için Göster düğmesi", (await dugme.count()) === 1 && /Göster\s*Sihirli halka/.test(await dugme.innerText()), (await dugme.innerText().catch(() => "")).replace(/\n/g, " "));
+  not("adımın tekniği için Göster düğmesi", (await dugme.count()) === 1 && (await dugme.getAttribute("title")) === "Sihirli halka", (await dugme.getAttribute("title").catch(() => "")) ?? "");
   await cek(page, "ders-goster-dugmesi");
   await dugme.click();
   const kare = () => page.locator(".gosterim .alt .mono").innerText().catch(() => "");
-  not("gösterim 1. karede açılır", (await page.locator(".gosterim").count()) === 1 && (await kare()) === "1/4" && (await page.locator(".gosterim h2, .yaprak > h2").count()) === 0, await kare());
+  not("gösterim 1. karede açılır", (await page.locator(".gosterim").count()) === 1 && (await kare()) === "1/4" && (await page.locator(".yaprak > h2").count()) === 0, await kare());
   await cek(page, "gosterim-1-kare");
   let hocaKaresi = "";
   for (let i = 0; i < 60 && hocaKaresi !== "2/4"; i++) {
@@ -209,7 +210,7 @@ try {
   await page.locator(".teknik-sahne").click();
   not("sahneye dokununca sonraki kare", (await kare()) === "3/4", await kare());
   await page.getByRole("button", { name: "Gösterimi kapat" }).click();
-  not("kapatınca adım yazısı ve düğme geri gelir", (await page.locator(".gosterim").count()) === 0 && (await dugme.count()) === 1 && (await page.locator(".yaprak .h2").innerText()).includes("Sihirli halka"));
+  not("kapatınca adım yazısı ve düğme geri gelir", (await page.locator(".gosterim").count()) === 0 && (await dugme.count()) === 1 && /sihirli halka/i.test(await page.locator(".ders .hareket h2").innerText()));
   await page.getByRole("button", { name: "Dersi bitir" }).first().click();
   await ctx.close();
 
@@ -218,7 +219,8 @@ try {
   const pe = await ctxEn.newPage();
   pe.on("pageerror", (e) => console.log("SAYFA HATASI:", e.message));
   await pe.goto(ADRES);
-  await pe.getByRole("button", { name: "Let's begin" }).click();
+  await pe.getByRole("button", { name: /Your first crochet/i }).first().click();
+  await pe.locator(".ekran.proje .alt-alan .dugme").first().click();
   await pe.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await pe.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await pe.getByRole("button", { name: "I agree" }).click();
@@ -227,16 +229,16 @@ try {
   await pe.locator("button.at").first().click();
   await pe.getByRole("button", { name: /All projects/ }).first().click();
   await pe.locator(".kart", { hasText: /strawberry/i }).first().click();
-  await pe.getByRole("button", { name: /Start the lesson|Start lesson/ }).click();
+  await pe.getByRole("button", { name: /Start live lesson|Continue from step/ }).click();
   await pe.getByRole("button", { name: /Call the teacher/ }).click();
   await pe.locator(".kontroller").waitFor({ timeout: 15000 });
   await bekle(2500);
   const dugmeEn = pe.locator("button.goster");
-  not("İngilizce: Show me düğmesi", /Show me\s*Magic ring/.test(await dugmeEn.innerText().catch(() => "")), (await dugmeEn.innerText().catch(() => "")).replace(/\n/g, " "));
+  not("İngilizce: Show me düğmesi", (await dugmeEn.getAttribute("title").catch(() => "")) === "Magic ring" && /Show me/.test(await dugmeEn.innerText().catch(() => "")), (await dugmeEn.getAttribute("title").catch(() => "")) ?? "");
   await dugmeEn.click();
   await bekle(400);
   const yaziEn = await pe.locator(".gosterim").innerText().catch(() => "");
-  not("İngilizce: gösterim yazıları", /DEMO/.test(yaziEn) && /1\/4/.test(yaziEn) && /ring/i.test(yaziEn), yaziEn.replace(/\n/g, " ").slice(0, 120));
+  not("İngilizce: gösterim yazıları", /^Demo/.test((await pe.locator(".gosterim").getAttribute("aria-label").catch(() => "")) ?? "") && /1\/4/.test(yaziEn) && /ring/i.test(yaziEn), yaziEn.replace(/\n/g, " ").slice(0, 120));
   await cek(pe, "gosterim-ingilizce");
   await ctxEn.close();
 } catch (e) {

@@ -49,7 +49,8 @@ async function yeniSayfa(locale, cevap) {
 
 async function ilkDers(page, ing) {
   await page.goto(ADRES);
-  await page.getByRole("button", { name: ing ? "Let's begin" : "Başlayalım" }).click();
+  await page.getByRole("button", { name: ing ? /Your first crochet/i : /Tığ işine ilk adım/ }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: ing ? "I agree" : "Kabul ediyorum" }).click();

@@ -53,7 +53,8 @@ async function uygulama() {
   const page = await ctx.newPage();
   page.on("pageerror", (e) => not("sayfada hata yok", false, e.message));
   await page.goto("http://127.0.0.1:5173/");
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   for (const i of [0, 1]) await page.locator("label.kutu").nth(i).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
   await page.getByRole("button", { name: /Hocayı çağır/ }).waitFor();

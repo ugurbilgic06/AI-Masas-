@@ -81,7 +81,8 @@ async function cek(ad) {
 
 // Açılış ve kayıt: "Tığ işine ilk adım" bitmiş, çilekte 4. adım; ikisinde de dersin son karesi
 await page.goto(ADRES);
-await page.getByRole("button", { name: "Başlayalım" }).click();
+await page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+await page.locator(".ekran.proje .alt-alan .dugme").first().click();
 await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
 await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
 await page.getByRole("button", { name: "Kabul ediyorum" }).click();

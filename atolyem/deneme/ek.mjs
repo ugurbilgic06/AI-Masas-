@@ -127,8 +127,8 @@ const cek = async (page, ad) => {
   await page.screenshot({ path: `${CIKTI}/${ad}.png` });
 };
 async function sureyiBitir(page) {
-  await page.getByRole("button", { name: "Başla", exact: true }).click();
-  await page.getByRole("button", { name: /Derse başla/ }).click();
+  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
 }
 
 const eskiRc = rcOku();
@@ -143,7 +143,7 @@ try {
     const { ctx, page } = await sayfaAc(A, false);
     try {
       await page.goto(ADRES);
-      await page.getByText("İLK DERS İÇİN").waitFor();
+      await page.locator(".ekran.kesfet").waitFor();
       await bekle(2500);
       const acilis = await page.evaluate(() => window.__magazaAcilis || 0);
       await sureyiBitir(page);
@@ -204,7 +204,7 @@ try {
     const { ctx, page } = await sayfaAc(B, true);
     try {
       await page.goto(ADRES);
-      await page.getByText("İLK DERS İÇİN").waitFor();
+      await page.locator(".ekran.kesfet").waitFor();
       await sureyiBitir(page);
       await page.getByText("Bu ayki süren doldu.").waitFor();
       const grup = page.getByRole("radiogroup", { name: "Ek dakika paketleri" });
@@ -249,8 +249,8 @@ try {
     const { ctx, page } = await sayfaAc(D, true, { abone_oldu: true });
     try {
       await page.goto(ADRES);
-      await page.getByText("İLK DERS İÇİN").waitFor();
-      await page.getByRole("button", { name: /45 dk/ }).waitFor({ timeout: 15000 });
+      await page.locator(".ekran.kesfet").waitFor();
+      await page.getByRole("button", { name: /45 dk bu ay/ }).first().waitFor({ timeout: 15000 });
       const d1 = await durum(D);
       not("eski abonenin yenilenmesi açılışta tanınıyor", d0.plan !== "hoca" && d1.plan === "hoca", JSON.stringify({ once: d0.plan, sonra: d1.plan }));
     } catch (e) {
@@ -267,9 +267,11 @@ try {
     const { ctx, page } = await sayfaAc(C, false);
     try {
       await page.goto(ADRES);
-      await page.getByText("İLK DERS İÇİN").waitFor();
+      await page.locator(".ekran.kesfet").waitFor();
       await sureyiBitir(page);
       await page.getByRole("radiogroup", { name: "Abonelik planları" }).waitFor();
+      // Onaylı tasarımda yıllık plan seçili gelir; aylık Hoca'yı seç.
+      await page.getByRole("radiogroup", { name: "Abonelik planları" }).getByRole("radio").first().click();
       await page.getByRole("button", { name: "Hoca ile devam et" }).click();
       await page.getByText(/Hoca aboneliğin etkin/).waitFor({ timeout: 45000 });
       const d1 = await durum(C);

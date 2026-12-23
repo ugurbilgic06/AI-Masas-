@@ -44,13 +44,13 @@ async function cek(page, ad) {
   console.log("çekildi", yol);
 }
 
-// 1-3: ilk açılış
+// 1-3: ilk açılış (Keşfet), ilk ders isteyince onay, ardından hazırlık
 {
   const { ctx, page } = await yeniSayfa();
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Başlayalım" }).waitFor();
+  await page.getByRole("button", { name: "Canlı derse başla" }).waitFor();
   await cek(page, "giris");
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await page.getByRole("button", { name: "Canlı derse başla" }).click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await cek(page, "izin");
@@ -75,12 +75,12 @@ async function cek(page, ad) {
     localStorage.setItem("atolyem-kare:amigurumi-cilek", kare);
   }, kareVeri);
   await page.reload();
-  await page.getByRole("button", { name: /Derse devam et/ }).waitFor();
+  await page.getByRole("button", { name: /Derse devam et/ }).first().waitFor();
   await page.evaluate(() => window.scrollTo(0, 0));
   await cek(page, "masa-devam");
 
   // 5: proje
-  await page.locator("section.devam .devam-foto").click();
+  await page.locator("section.devam .devam-foto").first().click();
   await page.getByText("Malzemeler").waitFor();
   await cek(page, "proje");
   await page.getByRole("button", { name: /4\. tur: 3 sık, 1 arttırma/ }).click();
@@ -108,7 +108,7 @@ async function cek(page, ad) {
   }
   // sayaç (şemada sıradaki ilmek)
   try {
-    await page.getByText(/7\/15 İLMEK/).waitFor({ timeout: 40000 });
+    await page.locator(".sayac b").first().waitFor({ timeout: 40000 });
     await bekle(600);
     await cek(page, "canli-sayac");
   } catch {
@@ -191,10 +191,10 @@ async function cek(page, ad) {
     localStorage.setItem("atolyem-kare:amigurumi-cilek", kare);
   }, kareVeri);
   await page.reload();
-  await page.getByRole("button", { name: /Derse devam et/ }).waitFor();
-  await page.getByRole("button", { name: /Derse devam et/ }).click();
+  await page.getByRole("button", { name: /Derse devam et/ }).first().waitFor();
+  await page.getByRole("button", { name: /Derse devam et/ }).first().click();
   await page.getByText("Deneme süren bitti.").waitFor();
-  await page.getByRole("button", { name: /Hoca ile devam et/ }).waitFor();
+  await page.getByRole("button", { name: /planla devam et/ }).waitFor();
   await cek(page, "teklif");
   await ctx.close();
 }

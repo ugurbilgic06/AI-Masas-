@@ -54,7 +54,8 @@ try {
   // ---------- Türkçe ----------
   const { ctx, page, ws } = await yeniSayfa("tr-TR");
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
@@ -91,8 +92,8 @@ try {
   await page.locator("button.at", { hasText: "Kil" }).click();
   await page.locator("h1", { hasText: "Kil" }).waitFor();
   await cek(page, "atolye-kil", true);
-  await page.locator(".serit .kart").first().click();
-  await page.getByRole("button", { name: /Derse başla/ }).click();
+  await page.locator(".izgara .kart").first().click();
+  await page.getByRole("button", { name: /adımdan devam et|Canlı derse başla/ }).click();
   await page.getByRole("button", { name: /Hocayı çağır/ }).click();
   await page.locator(".kontroller").waitFor({ timeout: 15000 });
   await bekle(1500);
@@ -143,7 +144,7 @@ try {
   await page.getByRole("button", { name: "Sıra sıra göster" }).click();
   await cek(page, "piksel-sonuc", true);
   await page.getByRole("button", { name: "Hocayla panoya diz" }).click();
-  await page.getByRole("button", { name: /Derse başla/ }).waitFor({ timeout: 15000 });
+  await page.getByRole("button", { name: /adımdan devam et|Canlı derse başla/ }).waitFor({ timeout: 15000 });
   const pmetin = await metin(page);
   sonuc("ütü boncuğu projesi: desen ve sıra adımları", /Desen/.test(pmetin) && /1-4\. sıralar|1-3\. sıralar/.test(pmetin));
   await cek(page, "piksel-proje", true);
@@ -163,7 +164,8 @@ try {
   {
     const { ctx, page } = await yeniSayfa("en-US");
     await page.goto(ADRES);
-    await page.getByRole("button", { name: "Let's begin" }).click();
+    await page.getByRole("button", { name: /Your first crochet/i }).first().click();
+    await page.locator(".ekran.proje .alt-alan .dugme").first().click();
     await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
     await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
     await page.getByRole("button", { name: "I agree" }).click();
@@ -190,7 +192,6 @@ try {
     m = await metin(page);
     sonuc("EN Fotoğraftan yap: Türkçe yok", !turkce(m), turkce(m));
     await cek(page, "en-foto");
-    await page.getByRole("button", { name: "Close" }).click();
     await sekme(page, 3);
     m = await metin(page);
     sonuc("EN Projelerim: Türkçe yok", !turkce(m), turkce(m));

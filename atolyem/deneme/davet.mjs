@@ -46,11 +46,13 @@ async function sayfa() {
 }
 async function gir(page, sureVar = true) {
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
-  if (sureVar) await page.getByRole("button", { name: "Başka bir proje seç" }).click();
+  // Süre yetmiyorsa onaydan sonra ders sonu (teklif) açılır.
+  await page.getByRole("button", { name: sureVar ? "Başka bir proje seç" : "Ana sayfaya dön" }).first().click();
   await page.getByText("İLK DERS İÇİN").waitFor();
 }
 const cihazi = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("atolyem") || "{}").cihaz);
@@ -125,8 +127,8 @@ try {
   const hakA0 = (await api(`/api/durum?cihaz=${cA}`)).hak_sn;
   await B.page.keyboard.press("Escape").catch(() => {});
   await B.page.getByRole("button", { name: "Kapat" }).first().click();
-  await B.page.getByRole("button", { name: "Başla", exact: true }).click();
-  await B.page.getByRole("button", { name: /Derse başla/ }).click();
+  await B.page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await B.page.getByRole("button", { name: /adımdan devam et|Canlı derse başla/ }).click();
   await B.page.getByRole("button", { name: /Hocayı çağır/ }).waitFor();
   await bekle(1200);
   await B.page.getByRole("button", { name: /Hocayı çağır/ }).click();
@@ -161,8 +163,8 @@ try {
   await ayar({ ucretsiz_sn: "10" });
   const C = await sayfa();
   await gir(C.page, false);
-  await C.page.getByRole("button", { name: "Başla", exact: true }).click();
-  await C.page.getByRole("button", { name: /Derse başla/ }).click();
+  await C.page.getByRole("button", { name: /Tığ işine ilk adım/ }).first().click();
+  await C.page.getByRole("button", { name: /adımdan devam et|Canlı derse başla/ }).click();
   await C.page.getByText("Deneme süren bitti.").waitFor({ timeout: 8000 });
   const davetDugme = await C.page.getByRole("button", { name: "Arkadaşını davet et" }).isVisible();
   not("süre bitince ders sonunda \"Arkadaşını davet et\"", davetDugme);
