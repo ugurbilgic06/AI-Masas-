@@ -1019,6 +1019,75 @@ const WILLOW_SITE = "https://myworkshop.si/";
 // o platformdan ilk bilgisi (0 ya da 1) gönderen cihaz yoksa (eski sürümler) o platformun yenisi null. Ölçüm cihazları (olcum-) sayılmaz;
 // ekibin kendi telefonları ayrılamaz (ekip_dahil). "Verilerimi sil" diyenlerin dersleri cihaz = 'silindi' ile
 // sayılmaya devam eder (o gün tek kişi sayılır, proje bilinmez).
+// ---------- Vardan paneli: açılışı kim yaptı (dışarıdan / biz / robot) ----------
+// Sayılan her açılış üç sınıftan birine de yazılır: "biz" (panel_ekip tablosundaki ekip ağları), "robot" (mağaza incelemesi,
+// deneme çiftlikleri, CI ve kendi sunucularımız: Google, Apple, Microsoft, Hetzner ağları) ya da "dis". IP saklanmaz; yalnız
+// gün, platform ve sınıf başına toplam tutulur. Eski aktif/yeni toplamları değişmez.
+const AYRIM_BAS = "2026-12-24";
+const ROBOT_ASN = [15169, 396982, 19527, 714, 6185, 8075, 24940];
+function ipSayisi(s) {
+  const v6 = s.includes(":");
+  let p;
+  if (v6) {
+    const [bas, son] = s.split("::");
+    const b = bas ? bas.split(":") : [], e = son ? son.split(":") : [];
+    p = son === undefined ? b : [...b, ...Array(Math.max(0, 8 - b.length - e.length)).fill("0"), ...e];
+  } else p = s.split(".");
+  if (p.length !== (v6 ? 8 : 4)) return null;
+  let n = 0n;
+  for (const x of p) n = (n << (v6 ? 16n : 8n)) | BigInt(parseInt(x, v6 ? 16 : 10) || 0);
+  return { bit: v6 ? 128 : 32, n };
+}
+// ag: "1.2.3.4", "1.2.3.0/24" ya da "2a02:abcd:12:3400::/56".
+function ekipAginda(ip, ag) {
+  const [adres, uzunluk] = String(ag).split("/");
+  const x = ipSayisi(ip), y = ipSayisi(adres);
+  if (!x || !y || x.bit !== y.bit) return false;
+  const kay = BigInt(x.bit - (uzunluk === undefined ? x.bit : +uzunluk));
+  return x.n >> kay === y.n >> kay;
+}
+// Hata sayımı bozmaz: sınıf bulunamazsa ayrıma yazılmaz.
+async function ayrimSinifi(req, env) {
+  try {
+    const ip = req.headers.get("CF-Connecting-IP") || "";
+    const ekip = (await env.DB.prepare("SELECT ag FROM panel_ekip").all()).results || [];
+    if (ekip.some((r) => ekipAginda(ip, r.ag))) return "biz";
+    return ROBOT_ASN.includes(Number(req.cf?.asn)) ? "robot" : "dis";
+  } catch (e) {
+    console.log("ayrim", String(e));
+    return null;
+  }
+}
+async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
+  if (!sinif || (!aktif && !yeni)) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO panel_ayrim (gun, platform, sinif, aktif, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, sinif) DO UPDATE SET aktif = aktif + excluded.aktif, yeni = yeni + excluded.yeni"
+    ).bind(g, platform, sinif, aktif, yeni).run();
+  } catch (e) {
+    console.log("ayrim", String(e));
+  }
+}
+// Panel özeti: gün → { dis, biz, robot: { aktif: {ios, android}, yeni: {ios, android} } }; ölçümden önceki gün null.
+async function ayrimOku(env, ilk) {
+  let satirlar;
+  try {
+    satirlar = (await env.DB.prepare("SELECT gun, platform, sinif, aktif, yeni FROM panel_ayrim WHERE gun >= ?").bind(ilk).all()).results || [];
+  } catch {
+    return () => null;
+  }
+  return (g) => {
+    if (g < AYRIM_BAS) return null;
+    const o = Object.fromEntries(["dis", "biz", "robot"].map((s) => [s, { aktif: { ios: 0, android: 0 }, yeni: { ios: 0, android: 0 } }]));
+    for (const r of satirlar) {
+      if (r.gun !== g || !o[r.sinif]) continue;
+      o[r.sinif].aktif[r.platform] = r.aktif;
+      o[r.sinif].yeni[r.platform] = r.yeni;
+    }
+    return o;
+  };
+}
+
 const PANEL_IP = "178.105.28.169";
 const PANEL_GUN = 35;
 
@@ -1083,8 +1152,10 @@ async function panelOzetVerisi(env, simdi = Date.now()) {
   const satir = (g, pf) => acilis.find((r) => r.gun === g && r.platform === pf);
   const aktifSay = (g, pf) => satir(g, pf)?.aktif || 0;
   const yeniSay = (g, pf) => (satir(g, pf)?.ilk_bilinen > 0 ? satir(g, pf).yeni || 0 : null);
+  const ayrim = await ayrimOku(env, gunler[0]);
   return {
     v: 2,
+    ayrim_bas: AYRIM_BAS,
     olcum_ts: Math.floor(simdi / 1000),
     olcum_bas: olcumBas,
     ekip_dahil: true,
@@ -1098,7 +1169,7 @@ async function panelOzetVerisi(env, simdi = Date.now()) {
       const aktif = aktifBas && g >= aktifBas ? { ios: aktifSay(g, "ios"), android: aktifSay(g, "android") } : null;
       const yy = aktif ? { ios: yeniSay(g, "ios"), android: yeniSay(g, "android") } : null;
       const yeni = yy && (yy.ios !== null || yy.android !== null) ? yy : null;
-      return { gun: g, aktif, yeni, kullanim };
+      return { gun: g, aktif, yeni, kullanim, ayrim: ayrim(g) };
     }),
     adlar: Object.fromEntries(bolumler.map((b) => [b, adlar[b]])),
     butce: await merkez(env).butce(), // OpenRouter anahtarında kalan (on dakikada bir ölçülür)
@@ -1524,7 +1595,7 @@ async function durum(req, env, url, ctx) {
   const pf = KOKEN_PLATFORM[req.headers.get("Origin") || ""];
   const ilkP = url.searchParams.get("ilk");
   const ilk = ilkP === "1" ? 1 : ilkP === "0" ? 0 : null;
-  if (pf) ctx.waitUntil(merkez(env).acilisSay(cihaz, pf, ilk).catch((e) => console.log("acilis", String(e))));
+  if (pf) ctx.waitUntil(ayrimSinifi(req, env).then((sinif) => merkez(env).acilisSay(cihaz, pf, ilk, sinif)).catch((e) => console.log("acilis", String(e))));
   // Satın alma ya da geri yüklemeden hemen sonra uygulama "yokla" ile sorar: plan RevenueCat'ten hemen okunur.
   const yokla = url.searchParams.get("yokla") === "1";
   if (yokla && (await merkez(env).ayarlar()).satis_acik) await rcEsitle(env, cihaz, true).catch((e) => console.log("rc", String(e)));
@@ -2603,7 +2674,7 @@ export class Merkez extends DurableObject {
     await this.ctx.storage.put(k, yeni);
     return { gun: a.gun, eski, yeni };
   }
-  async acilisSay(cihaz, platform, ilk = null) {
+  async acilisSay(cihaz, platform, ilk = null, sinif = null) {
     const a = await this.gunlukIsaretle(cihaz, 1 | (ilk === null ? 0 : 2) | (ilk === 1 ? 4 : 0));
     if (!a) return;
     const { eski, yeni } = a;
@@ -2614,6 +2685,7 @@ export class Merkez extends DurableObject {
     )
       .bind(a.gun, platform, art(1), art(2), art(4))
       .run();
+    await ayrimYaz(this.env, a.gun, platform, sinif, art(1), art(4));
     // İlk açılış bildirimi adımlardan sonra ulaşırsa yalnız yeni sayısını tamamla.
     if (art(4)) {
       for (const [ad, bit] of Object.entries(ADIM_BIT)) if (eski & bit) await this.adimEkle(a.gun, platform, ad, 0, 1);
