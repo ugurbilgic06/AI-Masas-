@@ -7,6 +7,7 @@ on:
   push:
     branches: [claude/project-thread-bl9i9y]
     paths: ['.github/workflows/atolyem-uygulama.yml', 'atolyem/store-kit/**', 'atolyem/uygulama/**', 'atolyem/web/projeler.json']
+  workflow_dispatch: # push [skip ci] ile gittiyse elle başlatılır
 permissions:
   contents: write
 concurrency:
