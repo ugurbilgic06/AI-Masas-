@@ -24,4 +24,4 @@ Seçilenler birleşmiş yedi ekran, hareket, ses, titreşim, ders sonu, aydınl�
 
 ## akis/ — dokunarak gezilen akış (23 Ara)
 
-Sahibin üç gruptaki seçimleri tek sayfada: `akis/index.html` (14 ekran, ana sayfada dört atölyenin klibi, adım bitince tahta tık). Ekranlar `codex3/son/` ile `akis/t-akis.json`'dan; `proto.py` + `kabuk.html` birleştirir, `gez.mjs` dokunarak dener (22 geçiş). Klipler fal'da üretildi (nano-banana-pro kare + Kling 2.5 turbo, toplam 3,60 $). Örnek ders Tığla fiyonk (katalogda 8 adım). `k-akis.md` eleştiri göreviydi.
+Sahibin üç gruptaki seçimleri tek sayfada: `akis/index.html` (13 ekran; uygulama doğrudan ana sayfayla açılır, onay yalnız ilk derste ya da fotoğraftan tarifte çıkar; ana sayfada dört atölyenin klibi, adım bitince tahta tık). Proje seçimli ilk açılış ekranı 23 Ara'da sahibin isteğiyle kalktı. Ekranlar `codex3/son/` ile `akis/t-akis.json`'dan; `proto.py` + `kabuk.html` birleştirir, `gez.mjs` dokunarak dener (30 denetim). Klipler fal'da üretildi (nano-banana-pro kare + Kling 2.5 turbo, toplam 3,60 $). Örnek ders Tığla fiyonk (katalogda 8 adım). `k-akis.md` eleştiri göreviydi.

@@ -8,14 +8,13 @@ os.makedirs(os.path.join(C, 'klip'), exist_ok=True)
 
 # ad, dosya, başlık, grup, ürün rengi
 EKRAN = [
-    ('giris', 'birlesik-giris', 'İlk proje seçimi', 'İlk açılış'),
-    ('onay', 'akis-onay', 'Onay', 'İlk açılış'),
-    ('hazirlik', 'akis-hazirlik', 'Hazırlık', 'İlk açılış'),
-    ('ders', 'birlesik-ders', 'Canlı ders', 'Ders'),
-    ('goster', 'birlesik-goster', 'Göster', 'Ders'),
-    ('kontrol', 'akis-kontrol', 'Adım tamam', 'Ders'),
-    ('sonu', 'sonu-sahne', 'Ders sonu', 'Ders'),
-    ('ana', 'hareket-yay', 'Ana sayfa', 'Uygulama'),
+    ('ana', 'hareket-yay', 'Ana sayfa', 'Açılış'),
+    ('onay', 'akis-onay', 'Onay', 'İlk ders'),
+    ('hazirlik', 'akis-hazirlik', 'Hazırlık', 'İlk ders'),
+    ('ders', 'birlesik-ders', 'Canlı ders', 'İlk ders'),
+    ('goster', 'birlesik-goster', 'Göster', 'İlk ders'),
+    ('kontrol', 'akis-kontrol', 'Adım tamam', 'İlk ders'),
+    ('sonu', 'sonu-sahne', 'Ders sonu', 'İlk ders'),
     ('atolye', 'birlesik-atolye', 'Atölyeler', 'Uygulama'),
     ('liste', 'akis-liste', 'Atölye listesi', 'Uygulama'),
     ('proje', 'birlesik-proje', 'Proje sayfası', 'Uygulama'),
@@ -28,7 +27,6 @@ EKRAN = [
 # Akışta tek örnek proje: Tığla fiyonk (katalogda 8 adım, ilk adım 32 zincir). Yalnız bu sayfada, tasarım dosyaları aynı kalır.
 PROJE = ('Tığ işine ilk adım', 'Tığla fiyonk')
 DEGIS = {
-    'giris': [('Mantar figür', 'Mantar figürü')],
     'hazirlik': [PROJE],
     'ders': [PROJE, ('Adım 3 / 8', 'Adım 1 / 8'), ('>14<', '>30<'), ('/ 15 zincir', '/ 32 zincir')],
     'goster': [('Adım 3 / 8', 'Adım 1 / 8')],

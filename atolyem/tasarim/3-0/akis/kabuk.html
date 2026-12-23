@@ -31,7 +31,7 @@ body{margin:0;background:#04161A;color:#F1FAF6;font-family:Manrope,system-ui,san
   <div class="not" id="not" role="status"></div>
   <aside class="yan">
     <h1>Dokunarak gez</h1>
-    <p>Seçtiklerin tek akışta. Ekrandaki düğmelere dokun. Adım bitince kısa bir tahta tık duyarsın. Örnek ders Tığla fiyonk. Kamera, paylaşım ve satın alma burada açılmaz.</p>
+    <p>Uygulama doğrudan ana sayfayla açılır. Onay yalnız ilk derse ya da fotoğraftan tarife basınca çıkar. Ekrandaki düğmelere dokun. Adım bitince kısa bir tahta tık duyarsın. Örnek ders Tığla fiyonk. Kamera, paylaşım ve satın alma burada açılmaz.</p>
     <div id="menu"></div>
   </aside>
 </div>
@@ -53,23 +53,24 @@ function soyle(m){notu.textContent=m;notu.classList.add('acik');clearTimeout(not
 
 /* her ekranda neye dokununca nereye */
 const YOL={
-  giris:[['button.project',/fiyonk/i,'onay'],['button.project',0,'onay+']],
-  onay:[['button.accept',0,'hazirlik'],['button.back',0,'<'],['a,[role=link]',0,'!Bu metin uygulamada ayrı açılır.']],
+  onay:[['button.accept',0,'kabul'],['button.back',0,'<'],['a,[role=link]',0,'!Bu metin uygulamada ayrı açılır.']],
   hazirlik:[['button.call',0,'ders'],['button.close',0,'<']],
   ders:[['button.show',0,'goster'],['button.zoom',0,'kontrol'],['button.mute',0,'!Mikrofon burada açılıp kapanır.'],['button.close',0,'ana']],
   goster:[['button.done',0,'ders'],['button.close',0,'ders'],['button.replay',0,'!Hareket baştan gösterilir.']],
   kontrol:[['button.close',0,'ana'],['button.show',0,'goster'],['button.zoom',0,'!Hoca işine yakından bakar.'],['button.mute',0,'!Mikrofon burada açılıp kapanır.'],['*',0,'sonu']],
   sonu:[['button.next',0,'ana'],['button.share',0,'!Telefonun paylaşma penceresi açılır.']],
   abonelik:[['button.close',0,'<'],['button',/şimdilik/i,'<'],['button.cta',0,'!!'],['button,a',/geri yükle|koşul|gizlilik/i,'!Bu bağlantı uygulamadaki gibi açılır.']],
-  ana:[['button.start',0,'abonelik'],['button.item',0,'proje'],['.klip',0,'~']],
+  ana:[['.dil button',0,'dil'],['button.start',0,'derse'],['button.item',0,'proje'],['.klip',0,'~']],
   atolye:[['label.craft',0,'liste'],['button',/giyim/i,'liste']],
   liste:[['button.back',0,'<'],['button.item',0,'proje']],
-  proje:[['button.start',0,'hazirlik'],['button.top',/geri/i,'<'],['button.top',/kaydet/i,'!Proje kaydedildi.'],['button.step',0,'!Adımın anlatımı derste açılır.'],['button',/malzeme/i,'!Malzeme listesi açılır.']],
-  foto:[['button.action',0,'!Kamera açılır, fotoğraftan tarif çıkar.'],['button.privacy',0,'!Aydınlatma metni açılır.']],
-  projelerim:[['button.resume',0,'hazirlik'],['button.project',0,'proje'],['button[role=tab]',0,'!Sekme uygulamada listeyi süzer.']]
+  proje:[['button.start',0,'derse'],['button.top',/geri/i,'<'],['button.top',/kaydet/i,'!Proje kaydedildi.'],['button.step',0,'!Adımın anlatımı derste açılır.'],['button',/malzeme/i,'!Malzeme listesi açılır.']],
+  foto:[['button.action',0,'kamera'],['button.privacy',0,'!Aydınlatma metni açılır.']],
+  projelerim:[['button.resume',0,'derse'],['button.project',0,'proje'],['button[role=tab]',0,'!Sekme uygulamada listeyi süzer.']]
 };
 const MENU=[[/keşfet/i,'ana'],[/atölyeler/i,'atolye'],[/fotoğraftan/i,'foto'],[/projelerim/i,'projelerim']];
 const gecmis=[];
+let onayli=false, dersBitti=false, sonraki='hazirlik', dersAcildi=false;
+function ornek(){setTimeout(()=>soyle('Örnek ders Tığla fiyonk ile gösteriliyor.'),400)}
 
 function metin(el){return ((el.textContent||'')+' '+(el.getAttribute('aria-label')||'')).trim()}
 
@@ -87,7 +88,10 @@ function tiklandi(e,ad){
     if(!el)continue;
     if(hedef==='!!'){soyle('Ödeme penceresi mağazada açılır. Örnekte derse geçiyoruz.');setTimeout(()=>git('hazirlik'),1500)}
     else if(hedef==='~'){simdiki._ileri&&simdiki._ileri()}
-    else if(hedef==='onay+'){git('onay');setTimeout(()=>soyle('Örnekte ders Tığla fiyonk ile gösteriliyor.'),300)}
+    else if(hedef==='derse'){if(dersBitti){git('abonelik');setTimeout(()=>soyle('İlk 10 dakika ücretsiz. Süre dolunca bu ekran gelir.'),500)}else if(onayli){git('hazirlik');ornek()}else{sonraki='hazirlik';git('onay')}}
+    else if(hedef==='kamera'){if(onayli)soyle('Kamera açılır, fotoğraftan tarif çıkar.');else{sonraki='foto';git('onay')}}
+    else if(hedef==='kabul'){onayli=true;if(sonraki==='foto'){git(gecmis.pop(),true);setTimeout(()=>soyle('Onay tamam. Kamera açılır, fotoğraftan tarif çıkar.'),300)}else{git('hazirlik',false,true);ornek()}}
+    else if(hedef==='dil'){el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));if(/english/i.test(metin(el)))soyle('İngilizce ekranlar uygulamada açılır; bu örnek Türkçe.')}
     else if(hedef[0]==='!')soyle(hedef.slice(1));else if(hedef==='<')geri();else git(hedef);
     return;
   }
@@ -102,6 +106,7 @@ function kur(ad){
   g.appendChild(s);
   g.addEventListener('click',e=>tiklandi(e,ad));
   if(ad==='ana'&&KLIPLER.length)klipliAna(g);
+  if(ad==='foto'){const c=g.querySelector('label.consent input');if(c)c.onchange=()=>g.querySelectorAll('button.action').forEach(b=>b.disabled=!c.checked)}
   return k;
 }
 
@@ -113,6 +118,7 @@ function klipliAna(g){
   .klip{position:absolute;top:0;left:0;width:390px;height:300px}.klip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.klip video.on{opacity:1}
   .klip:after{content:'';position:absolute;inset:0;background:linear-gradient(#081F24 0,#081F24b3 9%,#081F2400 26%,#081F2400 72%,#081F24 100%)}
   .feature .brand{z-index:2}
+  .dil{position:absolute;right:14px;top:50px;z-index:3;display:flex;gap:2px;padding:3px;border-radius:999px;background:#06181Dcc;border:1px solid #ffffff26}.dil button{font:700 12px/16px Manrope,sans-serif;color:#E7F5F0;padding:0 11px;height:36px;min-width:52px;border-radius:999px}.dil button[aria-pressed=true]{background:#2C5A54;color:#F4FAF7}
   .kyazi{position:absolute;left:20px;right:20px;top:292px;z-index:2}.kyazi .a{font:700 12px/16px Manrope,sans-serif;letter-spacing:.3px;opacity:.85}
   .kyazi h1{position:static;margin:2px 0 2px;font:600 29px/34px Fredoka,sans-serif;letter-spacing:-.5px;white-space:nowrap;color:#F4FAF7}.kyazi .b{font:600 13px/18px Manrope,sans-serif;color:#B6CCC8}
   .kyazi button.start{position:static;display:block;margin-top:12px;width:200px;height:52px;border-radius:26px;font:800 16px/20px Manrope,sans-serif}
@@ -125,7 +131,8 @@ function klipliAna(g){
   const yazi=document.createElement('div');yazi.className='kyazi';
   yazi.innerHTML='<div class="a"></div><h1></h1><div class="b"></div><button class="start">Canlı derse başla</button>';
   const nk=document.createElement('div');nk.className='noktalar';nk.innerHTML=KLIPLER.map(()=>'<i></i>').join('');
-  f.prepend(kutu);f.append(yazi,nk);
+  const dil=document.createElement('div');dil.className='dil';dil.innerHTML='<button type="button" aria-pressed="true">Türkçe</button><button type="button" aria-pressed="false">English</button>';
+  f.prepend(kutu);f.append(yazi,nk,dil);
   let i=-1;
   const sonraki=()=>{
     i=(i+1)%KLIPLER.length;const k=KLIPLER[i];
@@ -142,11 +149,15 @@ function klipliAna(g){
   g.addEventListener('pointerdown',()=>clearTimeout(klipZ));
 }
 
-function git(ad,geriye){
+function git(ad,geriye,gecmissiz){
   if(!var_.has(ad)){soyle('Bu ekran henüz çizilmedi.');return}
   if(simdiki&&simdiki.dataset.ad===ad)return;
   const eski=simdiki, yeni=kur(ad);
-  if(eski&&!geriye)gecmis.push(eski.dataset.ad);
+  if(eski&&!geriye&&!gecmissiz)gecmis.push(eski.dataset.ad);
+  if(ad==='sonu')dersBitti=true;
+  if(ad==='ders')dersAcildi=true;
+  // ilk açılışta yarım ders yoktur
+  if(ad==='ana'){const k=yeni.shadowRoot.querySelector('section.ongoing');if(k)k.style.display=dersAcildi?'':'none'}
   notu.classList.remove('acik');
   if(eski&&eski._dur)eski._dur();
   tel.appendChild(yeni);
@@ -159,7 +170,6 @@ function git(ad,geriye){
   }
   if(yeni._basla)yeni._basla();
   if(ad==='kontrol'){adimBitti();setTimeout(()=>{if(simdiki===yeni)soyle('Devam etmek için boş bir yere dokun. Örnekte ders sonuna geçilir.')},1600)}
-  if(ad==='abonelik'&&eski&&eski.dataset.ad==='ana')setTimeout(()=>{if(simdiki===yeni)soyle('İlk 10 dakika ücretsiz. Süre dolunca bu ekran gelir.')},600);
   document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-current',b.dataset.ad===ad));
 }
 function geri(){const a=gecmis.pop();git(a||'ana',true)}
