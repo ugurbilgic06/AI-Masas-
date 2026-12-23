@@ -87,7 +87,7 @@
   }
 </script>
 
-<div class="ekran proje">
+<div class="ekran proje sekmeli">
   <header class="ust-cubuk">
     <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
     <h1 class="h1">{p.baslik}</h1>
@@ -161,10 +161,10 @@
     {#if bitti}
       <button class="dugme ince" onclick={() => paylasimAc(p)}>{t("İşini paylaş")}</button>
     {/if}
-    <small>{t("Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.")}</small>
   </div>
 
   <div class="ekler">
+    <p>{t("Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.")}</p>
     {#if p.alt}<p>{p.alt}</p>{/if}
     {#if basladi}
       <button class={["dugme ince sifirla", { uyari: sifirOnay }]} onclick={sifirla}>
@@ -276,7 +276,7 @@
     align-items: center;
     gap: 12px;
     width: 100%;
-    min-height: 44px;
+    min-height: 42px;
     padding-block: 5px;
     text-align: left;
     font-size: 15px;
@@ -328,15 +328,15 @@
     border-radius: var(--foto-kose);
     pointer-events: none;
   }
+  /* Düğme yüzen menünün hemen üstünde durur. */
   .alt-alan {
+    bottom: calc(var(--menu-pay) - 18px);
     margin-top: 0;
-    padding-top: 6px;
-    padding-bottom: max(12px, var(--alt));
+    padding-block: 6px 18px;
     box-shadow: none;
   }
-  .alt-alan small { display: block; margin-top: 9px; text-align: center; }
-  .ekler { padding: 0 var(--kenar) calc(14px + var(--alt)); text-align: center; }
-  .ekler p { padding: 14px 0 4px; }
+  .ekler { padding: 0 var(--kenar); text-align: center; }
+  .ekler p { padding: 14px 0 4px; font-size: 13px; color: var(--ikincil); }
   .dugme.uyari { color: var(--tehlike); }
 
   @media (prefers-color-scheme: light) {

@@ -32,7 +32,7 @@
     ui.ekran === "ders" && !ders.etkin ? "kesfet" : (ui.ekran === "proje" && !ui.proje) || (ui.ekran === "son" && !ders.sonuc) ? "kesfet" : ui.ekran,
   );
   /** Sekme çubuğu sekmelerde ve sekmenin içindeki göz atma ekranlarında görünür. */
-  const sekmeli = $derived(["kesfet", "atolyeler", "projelerim", "masa", "katalog"].includes(ekran));
+  const sekmeli = $derived(["kesfet", "atolyeler", "projelerim", "masa", "katalog", "proje"].includes(ekran));
 </script>
 
 <div class="kok" data-proje={vurguProje?.id ?? ""} style:--ip={vurguProje?.renk}>

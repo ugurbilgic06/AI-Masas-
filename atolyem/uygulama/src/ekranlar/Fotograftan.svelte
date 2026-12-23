@@ -189,7 +189,8 @@
 
 <div class={["ekran fotograf okuma", { sekmeli }]}>
   <header class="ust-cubuk">
-    {#if hal === "giris"}
+    <!-- Sekmeden açılınca kapatılacak bir pencere yoktur. -->
+    {#if sekmeli}{:else if hal === "giris"}
       <button class="ikon-dugme kapat" onclick={geri} aria-label={t("Kapat")}><Simge ad="kapat" /></button>
     {:else}
       <button class="ikon-dugme kapat" onclick={() => (hal = "giris")} aria-label={t("Geri")}><Simge ad="geri" /></button>
@@ -409,6 +410,7 @@
 
 <style>
   .fotograf .alt-alan { margin-top: 0; }
+  :global(.okuma).sekmeli .ust-cubuk { grid-template-columns: minmax(0, 1fr); }
   .fotograf.sekmeli .alt-alan small { margin-top: 24px; }
   .tamam-yazi {
     display: inline-flex;

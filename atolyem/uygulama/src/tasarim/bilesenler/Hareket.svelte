@@ -1,5 +1,6 @@
 <script lang="ts">
-  // İki satıra sığan en büyük punto. Çok uzun anlatımda okunur boyda kaydırılır.
+  // İki satıra sığan en büyük punto. Uzun anlatımda punto küçülmek yerine satır sayısı artar;
+  // yine sığmazsa okunur boyda kaydırılır.
   let { metin, boyut = 46, satir = 2 }: { metin: string; boyut?: number; satir?: number } = $props();
   let alan: HTMLHeadingElement;
   let genislik = $state(0);
@@ -14,8 +15,9 @@
     if (!genislik) return;
     void metin;
     const ust = boyut;
-    const adet = satir;
-    function sigdir() {
+    const az = satir;
+    function enBuyuk(adet: number) {
+      alan.style.setProperty("--satir", String(adet));
       let alt = 18, yuksek = ust;
       while (alt < yuksek) {
         const dene = Math.ceil((alt + yuksek) / 2);
@@ -24,6 +26,13 @@
         else yuksek = dene - 1;
       }
       alan.style.fontSize = alt + "px";
+      return alt;
+    }
+    function sigdir() {
+      // En uzun anlatım için kısa ekranda dört, ötekinde altı satıra kadar.
+      const cok = az === 1 ? 1 : window.innerHeight < 700 ? az + 2 : az + 4;
+      let adet = az;
+      while (enBuyuk(adet) < 24 && adet < cok) adet++;
       alan.scrollTop = 0;
       kayar = alan.scrollHeight > alan.clientHeight + 1;
       konum();
@@ -35,7 +44,7 @@
 </script>
 
 <div class="metin">
-  <h2 bind:this={alan} bind:clientWidth={genislik} style:--satir={satir} onscroll={konum} aria-live="polite">{metin}</h2>
+  <h2 bind:this={alan} bind:clientWidth={genislik} onscroll={konum} aria-live="polite">{metin}</h2>
   {#if kayar}<i aria-hidden="true" style:--konum={oran}></i>{/if}
 </div>
 

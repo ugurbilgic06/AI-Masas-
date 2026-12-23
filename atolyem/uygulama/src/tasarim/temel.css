@@ -669,7 +669,7 @@ button.satir:active {
 }
 
 /* Yüzen menünün iki yanında alttaki rafın başlığı görünmesin. */
-.sekmeli:is(.kesfet, .atolyeler, .masa, .katalog, .projelerim, .fotograf)::after {
+.sekmeli:is(.kesfet, .atolyeler, .masa, .katalog, .projelerim, .fotograf, .proje)::after {
   background: linear-gradient(var(--saydam) 10px, var(--kagit) 24px);
 }
 
