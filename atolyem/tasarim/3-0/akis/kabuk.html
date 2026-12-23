@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atölyem 3.0: dokunarak gez</title>
+<!--YAZI-->
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark}
+body{margin:0;background:#04161A;color:#F1FAF6;font-family:Manrope,system-ui,sans-serif;min-height:100vh}
+.sayfa{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:20px}
+.yuva{position:relative;flex:none}
+.telefon{position:absolute;top:0;left:0;width:390px;height:844px;transform-origin:0 0;border-radius:46px;overflow:hidden;background:#081F24;box-shadow:0 0 0 2px #2C4A50,0 0 0 10px #0B1215,0 30px 70px #0009;transform:translateZ(0)}
+.katman{position:absolute;inset:0;background:#081F24}
+.yan{width:300px;padding-top:6px}
+.yan h1{font:600 30px/36px Fredoka,sans-serif;margin:0 0 8px}
+.yan p{margin:0 0 14px;color:#AFC6C2;font-size:14px;line-height:21px}
+.yan h2{font:700 12px/16px Manrope,sans-serif;letter-spacing:.8px;color:#8DAAA6;margin:14px 0 6px;text-transform:uppercase}
+.yan .dizi{display:flex;flex-wrap:wrap;gap:6px}
+.yan button{font:600 13px/18px Manrope,sans-serif;color:#E7F5F0;background:#0E2A30;border:1px solid #24474E;border-radius:999px;padding:7px 12px;cursor:pointer;min-height:34px}
+.yan button[aria-current=true]{background:#B9F3D9;border-color:#B9F3D9;color:#0C2F27}
+.not{position:fixed;left:50%;top:10px;width:min(358px,calc(100vw - 24px));z-index:50;box-shadow:0 8px 30px #0008;background:#F1FAF6;color:#0B2025;border-radius:16px;padding:12px 16px;font:600 14px/20px Manrope,sans-serif;text-align:center;opacity:0;transform:translate(-50%,-12px);transition:opacity .2s,transform .3s cubic-bezier(.2,1.5,.4,1);pointer-events:none}
+.not.acik{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){.sayfa{flex-direction:column;align-items:center;gap:18px;padding:12px}.yan{width:100%;max-width:390px}}
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <div class="yuva" id="yuva"><div class="telefon" id="tel"></div></div>
+  <div class="not" id="not" role="status"></div>
+  <aside class="yan">
+    <h1>Dokunarak gez</h1>
+    <p>Seçtiklerin tek akışta. Ekrandaki düğmelere dokun. Adım bitince kısa bir tahta tık duyarsın. Örnek ders Tığla fiyonk. Kamera, paylaşım ve satın alma burada açılmaz.</p>
+    <div id="menu"></div>
+  </aside>
+</div>
+<!--SABLON-->
+<script>
+const EKRANLAR=/*EKRANLAR*/[], KLIPLER=/*KLIPLER*/[];
+const tel=document.getElementById('tel'), notu=document.getElementById('not'), var_=new Set(EKRANLAR.map(e=>e[0]));
+let simdiki=null, ac=null, klipZ=0;
+
+/* ölçek */
+function olcek(){const dar=innerWidth<=760;const s=Math.min(1,(innerWidth-(dar?44:380))/390,dar?1:(innerHeight-60)/844);const k=Math.max(.45,s);tel.style.transform=`scale(${k})`;const y=document.getElementById('yuva');y.style.width=390*k+'px';y.style.height=844*k+'px';y.style.marginTop='10px'}
+addEventListener('resize',olcek);olcek();
+
+/* ses: tahta tık */
+function tik(t,f,guc){const n=Math.floor(ac.sampleRate*.07),b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(n*.12));const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;q.Q.value=9;g.gain.value=guc;s.connect(q).connect(g).connect(ac.destination);s.start(t)}
+async function adimBitti(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();const t=ac.currentTime+.05;tik(t,900,2.6);tik(t+.13,1350,2.6)}catch(e){}try{navigator.vibrate&&navigator.vibrate(35)}catch(e){}}
+
+function soyle(m){notu.textContent=m;notu.classList.add('acik');clearTimeout(notu._z);notu._z=setTimeout(()=>notu.classList.remove('acik'),2200)}
+
+/* her ekranda neye dokununca nereye */
+const YOL={
+  giris:[['button.project',/fiyonk/i,'onay'],['button.project',0,'onay+']],
+  onay:[['button.accept',0,'hazirlik'],['button.back',0,'<'],['a,[role=link]',0,'!Bu metin uygulamada ayrı açılır.']],
+  hazirlik:[['button.call',0,'ders'],['button.close',0,'<']],
+  ders:[['button.show',0,'goster'],['button.zoom',0,'kontrol'],['button.mute',0,'!Mikrofon burada açılıp kapanır.'],['button.close',0,'ana']],
+  goster:[['button.done',0,'ders'],['button.close',0,'ders'],['button.replay',0,'!Hareket baştan gösterilir.']],
+  kontrol:[['button.close',0,'ana'],['button.show',0,'goster'],['button.zoom',0,'!Hoca işine yakından bakar.'],['button.mute',0,'!Mikrofon burada açılıp kapanır.'],['*',0,'sonu']],
+  sonu:[['button.next',0,'ana'],['button.share',0,'!Telefonun paylaşma penceresi açılır.']],
+  abonelik:[['button.close',0,'<'],['button',/şimdilik/i,'<'],['button.cta',0,'!!'],['button,a',/geri yükle|koşul|gizlilik/i,'!Bu bağlantı uygulamadaki gibi açılır.']],
+  ana:[['button.start',0,'abonelik'],['button.item',0,'proje'],['.klip',0,'~']],
+  atolye:[['label.craft',0,'liste'],['button',/giyim/i,'liste']],
+  liste:[['button.back',0,'<'],['button.item',0,'proje']],
+  proje:[['button.start',0,'hazirlik'],['button.top',/geri/i,'<'],['button.top',/kaydet/i,'!Proje kaydedildi.'],['button.step',0,'!Adımın anlatımı derste açılır.'],['button',/malzeme/i,'!Malzeme listesi açılır.']],
+  foto:[['button.action',0,'!Kamera açılır, fotoğraftan tarif çıkar.'],['button.privacy',0,'!Aydınlatma metni açılır.']],
+  projelerim:[['button.resume',0,'hazirlik'],['button.project',0,'proje'],['button[role=tab]',0,'!Sekme uygulamada listeyi süzer.']]
+};
+const MENU=[[/keşfet/i,'ana'],[/atölyeler/i,'atolye'],[/fotoğraftan/i,'foto'],[/projelerim/i,'projelerim']];
+const gecmis=[];
+
+function metin(el){return ((el.textContent||'')+' '+(el.getAttribute('aria-label')||'')).trim()}
+
+function tiklandi(e,ad){
+  const yolcu=e.composedPath().filter(n=>n instanceof Element);
+  const kok=yolcu.find(n=>n.classList.contains('katman'));
+  const ic=yolcu.slice(0,yolcu.indexOf(kok)<0?yolcu.length:yolcu.indexOf(kok));
+  if(!ic.some(n=>n.tagName==='LABEL'||n.tagName==='INPUT'))e.preventDefault();
+  /* alttaki yüzen menü */
+  const dugme=ic.find(n=>n.tagName==='BUTTON'||n.tagName==='A'||n.getAttribute('role')==='button'||n.getAttribute('role')==='tab');
+  if(dugme){const nav=ic.find(n=>n.tagName==='NAV'||/\b(nav|menu|dock|tabbar)\b/.test(n.className));
+    if(nav){const m=MENU.find(([r])=>r.test(metin(dugme)));if(m){git(m[1]);return}}}
+  for(const [sec,re,hedef] of YOL[ad]||[]){
+    const el=ic.find(n=>n.matches(sec)&&(!re||re.test(metin(n))));
+    if(!el)continue;
+    if(hedef==='!!'){soyle('Ödeme penceresi mağazada açılır. Örnekte derse geçiyoruz.');setTimeout(()=>git('hazirlik'),1500)}
+    else if(hedef==='~'){simdiki._ileri&&simdiki._ileri()}
+    else if(hedef==='onay+'){git('onay');setTimeout(()=>soyle('Örnekte ders Tığla fiyonk ile gösteriliyor.'),300)}
+    else if(hedef[0]==='!')soyle(hedef.slice(1));else if(hedef==='<')geri();else git(hedef);
+    return;
+  }
+}
+
+function kur(ad){
+  const k=document.createElement('div');k.className='katman';k.dataset.ad=ad;
+  const g=k.attachShadow({mode:'open'});
+  g.appendChild(document.getElementById('e-'+ad).content.cloneNode(true));
+  const s=document.createElement('style');
+  s.textContent='.kok{width:390px;height:844px;overflow:hidden;position:relative}button,label,a,[role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}button:active,label:active{scale:.97}';
+  g.appendChild(s);
+  g.addEventListener('click',e=>tiklandi(e,ad));
+  if(ad==='ana'&&KLIPLER.length)klipliAna(g);
+  return k;
+}
+
+/* ana sayfa: dört atölyenin klibi */
+function klipliAna(g){
+  const f=g.querySelector('.feature');if(!f)return;
+  const s=document.createElement('style');
+  s.textContent=`.feature{height:452px}.feature .scene,.feature .light,.feature .m-yport,.feature .m-ycopy,.feature>.start{display:none}
+  .klip{position:absolute;top:0;left:0;width:390px;height:300px}.klip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.klip video.on{opacity:1}
+  .klip:after{content:'';position:absolute;inset:0;background:linear-gradient(#081F24 0,#081F24b3 9%,#081F2400 26%,#081F2400 72%,#081F24 100%)}
+  .feature .brand{z-index:2}
+  .kyazi{position:absolute;left:20px;right:20px;top:292px;z-index:2}.kyazi .a{font:700 12px/16px Manrope,sans-serif;letter-spacing:.3px;opacity:.85}
+  .kyazi h1{position:static;margin:2px 0 2px;font:600 29px/34px Fredoka,sans-serif;letter-spacing:-.5px;white-space:nowrap;color:#F4FAF7}.kyazi .b{font:600 13px/18px Manrope,sans-serif;color:#B6CCC8}
+  .kyazi button.start{position:static;display:block;margin-top:12px;width:200px;height:52px;border-radius:26px;font:800 16px/20px Manrope,sans-serif}
+  .kyazi.sek>*{animation:sek .6s cubic-bezier(.2,1.6,.35,1) both}.kyazi.sek>:nth-child(2){animation-delay:.04s}.kyazi.sek>:nth-child(3){animation-delay:.08s}.kyazi.sek>:nth-child(4){animation-delay:.12s}
+  .noktalar{position:absolute;right:20px;top:424px;display:flex;gap:6px;z-index:2}.noktalar i{width:8px;height:8px;border-radius:4px;background:#ffffff33;transition:width .35s cubic-bezier(.2,1.6,.35,1),background .35s}.noktalar i.on{width:22px}
+  @keyframes sek{0%{opacity:0;transform:translateY(16px) scale(.94)}100%{opacity:1;transform:none}}`;
+  g.appendChild(s);
+  const kutu=document.createElement('div');kutu.className='klip';
+  const vids=KLIPLER.map(k=>{const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.poster='klip/'+k.ad+'.jpg';v.src='klip/'+k.ad+'.mp4';v.setAttribute('aria-label',k.urun+' yapılırken');kutu.appendChild(v);return v});
+  const yazi=document.createElement('div');yazi.className='kyazi';
+  yazi.innerHTML='<div class="a"></div><h1></h1><div class="b"></div><button class="start">Canlı derse başla</button>';
+  const nk=document.createElement('div');nk.className='noktalar';nk.innerHTML=KLIPLER.map(()=>'<i></i>').join('');
+  f.prepend(kutu);f.append(yazi,nk);
+  let i=-1;
+  const sonraki=()=>{
+    i=(i+1)%KLIPLER.length;const k=KLIPLER[i];
+    vids.forEach((v,j)=>{v.classList.toggle('on',j===i);if(j!==i)v.pause()});
+    const v=vids[i];v.currentTime=0;v.play().catch(()=>{});
+    yazi.children[0].textContent=k.atolye;yazi.children[0].style.color=k.renk;yazi.children[1].textContent=k.urun;yazi.children[2].textContent=k.bilgi;
+    yazi.children[3].style.background=k.renk;yazi.children[3].style.color=k.koyu;
+    [...nk.children].forEach((n,j)=>{n.classList.toggle('on',j===i);n.style.background=j===i?k.renk:''});
+    yazi.classList.remove('sek');void yazi.offsetWidth;yazi.classList.add('sek');
+    clearTimeout(klipZ);klipZ=setTimeout(sonraki,6200);
+  };
+  g.host._basla=()=>{i=-1;sonraki()};g.host._dur=()=>{clearTimeout(klipZ);vids.forEach(v=>v.pause())};g.host._ileri=sonraki;
+  /* parmak ekrandayken ürün kendiliğinden değişmesin */
+  g.addEventListener('pointerdown',()=>clearTimeout(klipZ));
+}
+
+function git(ad,geriye){
+  if(!var_.has(ad)){soyle('Bu ekran henüz çizilmedi.');return}
+  if(simdiki&&simdiki.dataset.ad===ad)return;
+  const eski=simdiki, yeni=kur(ad);
+  if(eski&&!geriye)gecmis.push(eski.dataset.ad);
+  notu.classList.remove('acik');
+  if(eski&&eski._dur)eski._dur();
+  tel.appendChild(yeni);
+  simdiki=yeni;
+  if(eski){
+    const ders=['ders','goster','kontrol','sonu'].includes(ad);
+    const kare=ders?[{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'scale(1)'}]:[{transform:`translateX(${geriye?-28:100}%)`,opacity:geriye?.3:1},{transform:'translateX(0)',opacity:1}];
+    const a=yeni.animate(kare,{duration:460,easing:'cubic-bezier(.22,1.22,.36,1)'});
+    const sil=()=>eski.remove();a.onfinish=sil;setTimeout(sil,600);
+  }
+  if(yeni._basla)yeni._basla();
+  if(ad==='kontrol'){adimBitti();setTimeout(()=>{if(simdiki===yeni)soyle('Devam etmek için boş bir yere dokun. Örnekte ders sonuna geçilir.')},1600)}
+  if(ad==='abonelik'&&eski&&eski.dataset.ad==='ana')setTimeout(()=>{if(simdiki===yeni)soyle('İlk 10 dakika ücretsiz. Süre dolunca bu ekran gelir.')},600);
+  document.querySelectorAll('#menu button').forEach(b=>b.setAttribute('aria-current',b.dataset.ad===ad));
+}
+function geri(){const a=gecmis.pop();git(a||'ana',true)}
+
+/* yan liste */
+const menu=document.getElementById('menu');let grup='';let dizi;
+for(const [ad,baslik,g] of EKRANLAR){
+  if(g!==grup){grup=g;const h=document.createElement('h2');h.textContent=g;dizi=document.createElement('div');dizi.className='dizi';menu.append(h,dizi)}
+  const b=document.createElement('button');b.type='button';b.textContent=baslik;b.dataset.ad=ad;b.onclick=()=>git(ad);dizi.appendChild(b);
+}
+git(EKRANLAR[0][0]);
+</script>
+</body>
+</html>

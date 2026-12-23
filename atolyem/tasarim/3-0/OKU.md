@@ -21,3 +21,7 @@ Codex eleştirisinden sonra düzeltilenler: Göster ekranlarında ders cümlesi 
 
 ## Üçüncü grup (codex3/)
 Seçilenler birleşmiş yedi ekran, hareket, ses, titreşim, ders sonu, aydınlık, simge, abonelik. Sıra: `python3 ac.py && python3 compose.py && node cek.mjs <süzgeç> && node film.mjs && python3 anim.py && python3 kur3.py && node dene.mjs`. Resimler (g/, sayfa/g/) depoda değil; sayfa ile birlikte durur.
+
+## akis/ — dokunarak gezilen akış (23 Ara)
+
+Sahibin üç gruptaki seçimleri tek sayfada: `akis/index.html` (14 ekran, ana sayfada dört atölyenin klibi, adım bitince tahta tık). Ekranlar `codex3/son/` ile `akis/t-akis.json`'dan; `proto.py` + `kabuk.html` birleştirir, `gez.mjs` dokunarak dener (22 geçiş). Klipler fal'da üretildi (nano-banana-pro kare + Kling 2.5 turbo, toplam 3,60 $). Örnek ders Tığla fiyonk (katalogda 8 adım). `k-akis.md` eleştiri göreviydi.
