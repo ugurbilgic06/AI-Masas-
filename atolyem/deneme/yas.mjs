@@ -53,8 +53,6 @@ async function ilkDers(page, ing) {
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: ing ? "I agree" : "Kabul ediyorum" }).click();
-  await page.getByRole("button", { name: ing ? "Start" : "Başla", exact: true }).click();
-  await page.getByRole("button", { name: ing ? /Start the lesson|Start lesson|Continue from step/ : /Derse başla|Dersi başlat|adımdan devam/ }).first().click();
   const cagir = page.getByRole("button", { name: ing ? /Call the teacher/ : /Hocayı çağır/ });
   await cagir.waitFor();
   await cagir.click();

@@ -93,7 +93,7 @@
     {/if}
   </div>
 
-  <section class="yaprak" bind:this={yaprak}>
+  <section class={["yaprak", { hazir: !d.basladi }]} bind:this={yaprak}>
     {#if !d.basladi}
       <div class="hoca">
         <span class="etiket">{t("Hazırlık")}</span>
@@ -101,6 +101,15 @@
       </div>
       <h2 class="h2">{t("Masanı hazırla")}</h2>
       <ul class="kontrol-listesi">
+        {#if d.kisaYol && p.malzemeler?.length}
+          <li>
+            <span class="isaret"><Simge ad="liste" boyut={20} /></span>
+            <span class="yazi">
+              <b>{t("Elinde olsun")}</b>
+              {#each p.malzemeler.slice(0, 3) as m}<small class="malzeme">{m}</small>{/each}
+            </span>
+          </li>
+        {/if}
         <li class={{ tamam: isikIyi }}>
           <span class="isaret"><Simge ad={isikIyi ? "tamam" : "isik"} boyut={20} /></span>
           <span class="yazi">
@@ -124,10 +133,15 @@
           </span>
         </li>
       </ul>
-      <button class="dugme" onclick={() => void d.hocayiCagir()} disabled={d.hal !== "hazirlik"}>
-        {d.hal === "baglaniyor" ? t("Hoca bağlanıyor…") : t("Hocayı çağır")}<Simge ad="ileri" boyut={24} />
-      </button>
-      <p class="kucuk">{t("Süren hoca bağlanınca işlemeye başlar. Kalan: {n} dk", { n: kalanDk })}</p>
+      <div class="eylem">
+        <button class="dugme" onclick={() => void d.hocayiCagir()} disabled={d.hal !== "hazirlik"}>
+          {d.hal === "baglaniyor" ? t("Hoca bağlanıyor…") : t("Hocayı çağır")}<Simge ad="ileri" boyut={24} />
+        </button>
+        {#if d.kisaYol}
+          <button class="dugme ince" onclick={() => d.bitir(null, "kullanici")}>{t("Başka bir proje seç")}</button>
+        {/if}
+        <p class="kucuk">{t("Süren hoca bağlanınca işlemeye başlar. Kalan: {n} dk", { n: kalanDk })}</p>
+      </div>
     {:else if d.hal === "bekliyor"}
       <div class="hoca">
         <span class="durum"><Dalga hal="bekliyor" /><span>{t("Hoca bekliyor")}</span></span>
@@ -702,6 +716,28 @@
     line-height: 1.36;
   }
 
+  .yazi .malzeme {
+    color: var(--murekkep);
+  }
+
+  /* Kısa ekranda ve büyük yazıda liste alttan kayar, düğmeler hep görünür. */
+  .eylem {
+    position: sticky;
+    bottom: 0;
+    background: var(--beyaz);
+  }
+
+  .eylem::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 12px;
+    background: linear-gradient(to top, var(--beyaz), transparent);
+    pointer-events: none;
+  }
+
   .duzey {
     width: 46px;
     height: 5px;
@@ -735,8 +771,7 @@
     padding-bottom: calc(14px + var(--alt));
   }
 
-  .iki-dugme .dugme,
-  .yaprak > .dugme {
+  .iki-dugme .dugme {
     min-height: 58px;
   }
 
@@ -804,6 +839,10 @@
   @media (max-height: 700px) {
     .yaprak {
       padding-top: 12px;
+    }
+
+    .yaprak.hazir {
+      max-height: calc(100dvh - var(--ust) - 150px);
     }
 
     .h2 {
@@ -894,7 +933,7 @@
 
     .kontroller,
     .iki-dugme,
-    .yaprak > .dugme {
+    .eylem {
       margin-top: auto;
     }
 

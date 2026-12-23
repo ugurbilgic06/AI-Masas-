@@ -3,6 +3,7 @@
   // İlk açılış: önce ne olduğu (tek ekran), sonra veri ve rıza (1.0 ile aynı metinler).
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
+  import { adimSay } from "../cekirdek/api";
   import { durum, onayVer } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
@@ -15,6 +16,7 @@
 
   // Adım değişince yeni sayfa en üstten başlar (kısa ekranda kaydırma taşınmasın).
   function adimaGec(n: 1 | 2) {
+    if (n === 2) adimSay("basla");
     adim = n;
     window.scrollTo(0, 0);
   }

@@ -99,6 +99,10 @@ export class Kamera {
     const yeni: Yon = this.yon === "user" ? "environment" : "user";
     try {
       const vid = await navigator.mediaDevices.getUserMedia({ video: goruntu(yeni) });
+      if (!this.akis) {
+        durdur(vid.getTracks());
+        return false;
+      }
       durdur(this.akis.getVideoTracks());
       this.akis = new MediaStream([...vid.getVideoTracks(), ...this.akis.getAudioTracks()]);
       this.yon = yeni;

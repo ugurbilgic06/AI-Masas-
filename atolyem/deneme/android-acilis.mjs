@@ -6,7 +6,7 @@
 //   B) denetim.apk: aynı kod, yalnız WebView denetimi açık. Eklentiler, dış bağlantı, fotoğraf çekip ütü boncuğu deseni
 //      (yapay zekâ kullanılmaz, fotoğraf telefonda kalır), galeri, paylaşım, bildirim, kamera ve mikrofon izni, gerçek
 //      sunucuyla ~15 saniyelik canlı ders (CANLI=0 ise yapılmaz), uygulamadan çıkıp dönme, geri tuşu.
-// Günlük kullanıcı sayacı kirlenmesin: A internetsizdir, B'de /api/durum sunucuya gitmez (yanıtı betik verir).
+// Günlük kullanıcı sayacı kirlenmesin: A internetsizdir, B'de /api/durum ve /api/adim sunucuya gitmez (yanıtı betik verir).
 // Canlı dersin cihaz kimliği "ci-android-" ile başlar: sunucudaki deneme kayıtları bununla bulunup silinir.
 // Kullanım: node android-acilis.mjs magaza.apk denetim.apk çıktı-klasörü
 import { execFileSync, spawnSync } from "node:child_process";
@@ -232,6 +232,21 @@ if (basla) {
   kare("magaza-onay");
   const kabul = await agacta(/^I agree$/, 10);
   if (kabul) dokunDugum(kabul);
+  // İlk hazırlıkta kamera ve mikrofon sorulur. Küçük ekranda ikinci düğme aşağıda kalabilir.
+  for (let i = 0; i < 2; i++) {
+    const izin = await agacta(/permission_allow_foreground_only_button|permission_allow_button/, 12);
+    if (!izin) break;
+    dokunDugum(izin);
+    await uyu(900);
+  }
+  let sec = await agacta(/^Choose another project$/, 5);
+  if (!sec) {
+    const boy = Number(kabuk("wm", "size").match(/x(\d+)\s*$/)?.[1] ?? 2400);
+    kabuk("input", "swipe", "500", String(Math.round(boy * 0.8)), "500", String(Math.round(boy * 0.4)), "400");
+    sec = await agacta(/^Choose another project$/, 5);
+  }
+  sonuc("A: onaydan sonra ilk dersin hazırlığı açıldı", !!sec);
+  if (sec) dokunDugum(sec);
   const kesfet = await agacta(/^Trending now$/, 20);
   sonuc("A: internetsiz Keşfet açıldı", !!kesfet);
   await uyu(1500);
@@ -337,7 +352,7 @@ class Denetim {
   async hazirla() {
     await this.gonder("Runtime.enable");
     await this.gonder("Page.enable");
-    await this.gonder("Fetch.enable", { patterns: [{ urlPattern: "*/api/durum*" }, { urlPattern: "*/api/davet*" }] });
+    await this.gonder("Fetch.enable", { patterns: [{ urlPattern: "*/api/durum*" }, { urlPattern: "*/api/adim*" }, { urlPattern: "*/api/davet*" }] });
     await this.gonder("Page.addScriptToEvaluateOnNewDocument", { source: KANCA });
   }
   /** Uygulamanın kendi isteği görülsün diye denetim kısa süre bırakılır. Sayfa yeniden yüklenmez, ders sürer. */
@@ -404,6 +419,10 @@ try {
   let durumIstegi = 0;
   s.dinle("Fetch.requestPaused", ({ requestId, request }) => {
     const davet = request.url.includes("/api/davet");
+    if (request.url.includes("/api/adim")) {
+      void s.gonder("Fetch.fulfillRequest", { requestId, responseCode: 204, responseHeaders: [{ name: "Access-Control-Allow-Origin", value: "*" }] }).catch(() => {});
+      return;
+    }
     if (!davet) durumIstegi++;
     const basliklar = { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
     void s.gonder("Fetch.fulfillRequest", { requestId, responseCode: 200, responseHeaders: Object.entries(basliklar).map(([name, value]) => ({ name, value })), body: Buffer.from(davet ? DAVET : DURUM).toString("base64") }).catch(() => {});
@@ -502,7 +521,13 @@ try {
   await uyu(1200);
   for (const i of [0, 1]) await bas(`document.querySelectorAll(".kutu")[${i}]`, `${i + 1}. onay kutusu`, [13, 25]);
   sonuc("B: iki kutu işaretlendi", !!(await bekle(`[...document.querySelectorAll(".kutu input")].every((k) => k.checked)`, 5)));
+  // Fotoğraftan yap ve canlı ders izinleri aşağıda ayrı ayrı denenir. Yalnız ilk hazırlıkta izin yanıtını beklet.
+  await s.deger(`(() => {
+    const m = navigator.mediaDevices, al = m.getUserMedia;
+    m.getUserMedia = () => { m.getUserMedia = al; return new Promise(() => {}); };
+  })()`);
   await basYazi("/^I agree$/", "I agree");
+  await basYazi("/^Choose another project$/", "Choose another project");
   sonuc("B: Keşfet açıldı", !!(await bekle(`document.querySelector(".ekran.kesfet .kart") ? 1 : 0`)));
   sonuc("B: açılış sayacına istek gitmedi", durumIstegi > 0, `${durumIstegi} istek betikte yanıtlandı`);
   await uyu(1500);

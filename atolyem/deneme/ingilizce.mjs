@@ -70,6 +70,7 @@ async function modelGunlugu() {
   await turkceYok(page, "izin");
   await cek(page, "izin");
   await page.getByRole("button", { name: "I agree" }).click();
+  await page.getByRole("button", { name: "Choose another project" }).click();
   await page.getByText("FOR YOUR FIRST LESSON").waitFor();
   await page.getByText("Your first crochet square").first().waitFor({ timeout: 15000 });
   sonuc("katalog İngilizce", true);
@@ -183,6 +184,7 @@ async function modelGunlugu() {
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "I agree" }).click();
+  await page.getByRole("button", { name: "Choose another project" }).click();
   await page.getByText("FOR YOUR FIRST LESSON").waitFor();
   await page.getByRole("button", { name: "Account and settings" }).click();
   await page.getByRole("dialog").waitFor();

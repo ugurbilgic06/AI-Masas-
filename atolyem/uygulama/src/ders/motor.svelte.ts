@@ -8,6 +8,7 @@
 // Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır; sunucuya, kameraya ve sese
 // yalnız motor dokunur. Sunucuyla konuşma biçimi 1.0 ile aynıdır (altyazı olayı eklendi).
 
+import { adimSay } from "../cekirdek/api";
 import { ICERIK_DILI, INGILIZCE, t } from "../cekirdek/dil";
 import { ETIKET_EN, ETIKET_TR, kisalt, ozetMetni, SATIR_SAYISI, SATIR_UZUNLUK, type Hafiza } from "../cekirdek/hafiza";
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
@@ -37,6 +38,7 @@ export type Sonuc = {
 };
 
 export type DersBaglami = {
+  kisaYol: boolean;
   cihaz: string;
   ayar: Ayar;
   /** Projenin kayıttaki (reaktif) ilerlemesi */
@@ -209,6 +211,9 @@ export class Ders {
     }
   }
 
+  get kisaYol() {
+    return this.b.kisaYol;
+  }
   get ilerleme() {
     return this.b.ilerleme;
   }
@@ -226,10 +231,13 @@ export class Ders {
 
   /** Kamera ve mikrofon açılır, masa kontrolü başlar. Hoca henüz bağlı değildir. */
   async hazirla(video: HTMLVideoElement) {
+    adimSay("hazirlik");
     try {
       await this.kamera.ac(this.b.ayar.kamera);
       if (this.bitirildi) return this.kamera.kapat();
+      adimSay("izin");
       await this.kamera.bagla(video);
+      if (this.bitirildi) return;
       this.ayna = this.kamera.yon === "user";
       this.sesiAc();
       this.ses!.onParca = (pcm, rms) => this.mikrofonParcasi(pcm, rms);
@@ -237,9 +245,12 @@ export class Ders {
       this.ses!.mikrofonAc = () => this.kamera.mikrofonYenile();
       await this.ses!.mikrofonBagla(this.kamera.akis!);
     } catch {
+      if (this.bitirildi) return;
+      if (!this.kamera.akis) adimSay("izin_yok");
       this.bitir(t("Kamera ve mikrofon izni olmadan canlı ders başlamaz. Telefonun ayarlarından Atölyem'e kamera ve mikrofon izni verip tekrar dene."), "izin");
       return;
     }
+    if (this.bitirildi) return;
     void this.uyanik.iste();
     this.araliklar.push(
       window.setInterval(() => {
@@ -253,6 +264,7 @@ export class Ders {
 
   async hocayiCagir() {
     if (this.hal !== "hazirlik") return;
+    adimSay("cagir");
     this.ses?.uyandir();
     titres("hafif");
     this.hal = "baglaniyor";

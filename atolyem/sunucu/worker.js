@@ -3,7 +3,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.13.13";
+const SURUM = "0.13.14";
 const ALAN = "https://atolyem.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-bl9i9y/atolyem";
 const OR = "https://openrouter.ai/api";
@@ -1101,6 +1101,7 @@ const ana = {
     try {
       if (yol === "/api/canli") return await canliBaglan(req, env, url);
       if (yol === "/api/durum") return await durum(req, env, url, ctx);
+      if (yol === "/api/adim" && req.method === "GET") return adimIstek(req, env, url, ctx);
       if (yol === "/api/panel-ozet") return await panelOzeti(req, env);
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/davet") return await davetIstek(req, env, url);
@@ -1143,6 +1144,7 @@ const ana = {
         ])
       );
       ctx.waitUntil(env.DB.prepare("DELETE FROM panel_gun WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
+      ctx.waitUntil(env.DB.prepare("DELETE FROM panel_adim WHERE gun < ?").bind(gun(simdi - 400 * 86400e3)).run().catch(() => {}));
     }
     if (new Date(olay.scheduledTime).getUTCMinutes() % 10 === 3) ctx.waitUntil(merkez(env).anahtarDurumu().catch(() => {})); // kalan bütçe
     // Yönetim kanalı: D1'deki 'iste' kayıtlarını işler (ör. öz test).
@@ -1485,9 +1487,22 @@ async function ipKimligi(req, env) {
   return hex16((env.YONETIM_KODU || "atolyem") + "|" + ip + "|" + gun());
 }
 
+const ADIM_BIT = { basla: 8, onay: 16, proje: 32, hazirlik: 64, izin: 128, izin_yok: 256, cagir: 512, ders: 1024 };
+
+function adimIstek(req, env, url, ctx) {
+  const cihaz = url.searchParams.get("cihaz") || "";
+  if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  const ad = url.searchParams.get("ad");
+  // Dersi yalnız hoca hazır olunca sunucu sayar.
+  if (ad === "ders" || !Object.hasOwn(ADIM_BIT, ad)) return json({ ok: false, hata: "ad" }, 400);
+  const pf = KOKEN_PLATFORM[req.headers.get("Origin") || ""];
+  if (pf) ctx.waitUntil(merkez(env).adimSay(cihaz, pf, ad).catch((e) => console.log("adim", String(e))));
+  return new Response(null, { status: 204, headers: CORS });
+}
+
 async function durum(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
-  if (!/^[a-zA-Z0-9-]{16,64}$/.test(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
   // Vardan paneli: uygulamanın açılışı o gün için tekil sayılır (yalnız sayı kalır, bkz. Merkez.acilisSay).
   // ilk=1: bu kurulumun ilk açılışı (2.0.2+); ilk=0: değil; yoksa bilinmiyor (eski sürüm).
   const pf = KOKEN_PLATFORM[req.headers.get("Origin") || ""];
@@ -2339,7 +2354,7 @@ async function revenuecatAl(req, env, ctx) {
 // Origin gönderir; başka bir kökenden gelen canlı ders isteği reddedilir (web'de ders yok). Origin'siz istek uygulama
 // katmanından ya da betikten gelir; kota ve ağ sınırları onları da sınırlar.
 const UYGULAMA_KOKEN = new Set(["capacitor://localhost", "https://localhost", "http://localhost", "ionic://localhost"]);
-const KOKEN_PLATFORM = { "capacitor://localhost": "ios", "ionic://localhost": "ios", "https://localhost": "android", "http://localhost": "android" };
+const KOKEN_PLATFORM = { __proto__: null, "capacitor://localhost": "ios", "ionic://localhost": "ios", "https://localhost": "android", "http://localhost": "android" };
 function uygulamadanMi(req, url) {
   const o = req.headers.get("Origin");
   return !o || UYGULAMA_KOKEN.has(o) || yerelMi(url);
@@ -2366,10 +2381,11 @@ export class Merkez extends DurableObject {
     return { ...VARSAYILAN, ...((await this.ctx.storage.get("ayarlar")) || {}) };
   }
   // Vardan paneli: o gün uygulamayı açan tekil cihaz, platform başına. Cihaz kimliği o güne özel rastgele bir tuzla
-  // geri çevrilemez biçimde özetlenir; gün değişince o günün özetleri ve tuzu silinir. D1 panel_gun yalnız sayıyı tutar.
+  // geri çevrilemez biçimde özetlenir; gün değişince o günün özetleri ve tuzu silinir. D1 yalnız sayıları tutar.
   // Özetin değeri bit bayrağıdır: 1 açtı (aktif), 2 ilk bilgisini gönderdi (ilk_bilinen), 4 ilk açılışı (yeni). Her bayrak
-  // o gün cihaz başına bir kez sayılır.
-  async acilisSay(cihaz, platform, ilk = null) {
+  // o gün cihaz başına bir kez sayılır. İlk derse giden adımlar da aynı özette (ADIM_BIT).
+  async gunlukIsaretle(cihaz, bitler) {
+    if (/^(ci|gurultu|olcum)-/.test(cihaz)) return;
     const a = await this.acilisGunu();
     if (!a.anahtar) a.anahtar = await crypto.subtle.importKey("raw", new TextEncoder().encode(a.tuz), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     const imza = new Uint8Array(await crypto.subtle.sign("HMAC", a.anahtar, new TextEncoder().encode(cihaz)));
@@ -2381,10 +2397,16 @@ export class Merkez extends DurableObject {
       if (!a.gorulen.has(ozet)) a.gorulen.set(ozet, kayitli);
     }
     const eski = a.gorulen.get(ozet);
-    const yeni = eski | 1 | (ilk === null ? 0 : 2) | (ilk === 1 ? 4 : 0);
+    const yeni = eski | bitler;
     if (yeni === eski) return;
     a.gorulen.set(ozet, yeni);
     await this.ctx.storage.put(k, yeni);
+    return { gun: a.gun, eski, yeni };
+  }
+  async acilisSay(cihaz, platform, ilk = null) {
+    const a = await this.gunlukIsaretle(cihaz, 1 | (ilk === null ? 0 : 2) | (ilk === 1 ? 4 : 0));
+    if (!a) return;
+    const { eski, yeni } = a;
     const art = (b) => (yeni & b && !(eski & b) ? 1 : 0);
     await this.env.DB.prepare(
       `INSERT INTO panel_gun (gun, platform, aktif, ilk_bilinen, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform) DO UPDATE SET
@@ -2392,10 +2414,32 @@ export class Merkez extends DurableObject {
     )
       .bind(a.gun, platform, art(1), art(2), art(4))
       .run();
+    // İlk açılış bildirimi adımlardan sonra ulaşırsa yalnız yeni sayısını tamamla.
+    if (art(4)) {
+      for (const [ad, bit] of Object.entries(ADIM_BIT)) if (eski & bit) await this.adimEkle(a.gun, platform, ad, 0, 1);
+    }
+  }
+  async adimSay(cihaz, platform, ad) {
+    if (!Object.hasOwn(ADIM_BIT, ad)) return;
+    const a = await this.gunlukIsaretle(cihaz, ADIM_BIT[ad]);
+    if (a) await this.adimEkle(a.gun, platform, ad, 1, a.yeni & 4 ? 1 : 0);
+  }
+  async adimEkle(g, platform, ad, n, yeni) {
+    await this.env.DB.prepare(
+      `INSERT INTO panel_adim (gun, platform, adim, n, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, adim) DO UPDATE SET
+        n = n + excluded.n, yeni = yeni + excluded.yeni`
+    )
+      .bind(g, platform, ad, n, yeni)
+      .run();
   }
   async acilisGunu() {
     const g = gun();
     if (this.acilis && this.acilis.gun === g) return this.acilis;
+    // Günün ilk istekleri birlikte gelirse hepsi aynı tuzu ve bayrakları kullanır.
+    this.acilisYukleniyor ??= this.acilisYukle(g).finally(() => { this.acilisYukleniyor = null; });
+    return this.acilisYukleniyor;
+  }
+  async acilisYukle(g) {
     let t = await this.ctx.storage.get("acilis_tuz");
     if (!t || t.gun !== g) {
       const eski = [...(await this.ctx.storage.list({ prefix: "acilis:" })).keys()].filter((k) => !k.startsWith(`acilis:${g}:`));
@@ -2747,6 +2791,7 @@ export class Oturum extends DurableObject {
     }
     const ayar = izin.ayar;
     s.model = ayar.model;
+    const ilkBaglanti = !o.devam;
     const donus = o.devam ? await donusBul(env, o) : "";
     if (donus === "yeni") o.devam = false;
     // Hoca hafızası (2.0): ayar 0 ise telefonun notu yok sayılır. Sayaç sunucu özetine de girer (tazeleme).
@@ -2887,6 +2932,7 @@ export class Oturum extends DurableObject {
     const hazirOl = () => {
       if (hazir) return;
       hazir = true;
+      if (ilkBaglanti && (o.platform === "ios" || o.platform === "android")) this.ctx.waitUntil(m.adimSay(o.cihaz, o.platform, "ders").catch((e) => console.log("adim", String(e))));
       gonder({ type: "atolyem.hazir", nabiz: 1, kalan_sn: izin.kalan_sn, model: ayar.model, kare_ms: ayar.kare_ms, kare_esik: ayar.kare_esik, kare_max_ms: ayar.kare_max_ms, oturum_max_sn: ayar.oturum_max_sn, adim: o.adim });
       if (!o.devam) yanitIste(selamMetni(o.hafiza, en));
       else if (donus === "mola" || donus === "yarim") ilkSoz();

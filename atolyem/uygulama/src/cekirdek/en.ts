@@ -223,6 +223,8 @@ export const EN: Record<string, Karsilik> = {
   "Ellerin görünsün": "Keep your hands in view",
   "Telefonu bir bardağa yasla, işini ortala.": "Lean your phone against a mug and center your work.",
   "Hoca bağlanıyor…": "Teacher connecting…",
+  "Elinde olsun": "Have ready",
+  "Başka bir proje seç": "Choose another project",
   "Hocayı çağır": "Call the teacher",
   "Süren hoca bağlanınca işlemeye başlar. Kalan: {n} dk": "Your time starts once the teacher connects. Left: {n} min",
   "Hoca bekliyor": "Teacher waiting",

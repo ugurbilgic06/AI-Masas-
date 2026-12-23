@@ -170,6 +170,7 @@ try {
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
+  await page.getByRole("button", { name: "Başka bir proje seç" }).click();
   await page.getByText("Şu an öne çıkanlar").waitFor();
   await page.locator("nav.sekmeler button").nth(1).click();
   await page.locator("button.at", { hasText: "Örgü ve tığ" }).click();
@@ -221,6 +222,7 @@ try {
   await pe.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await pe.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await pe.getByRole("button", { name: "I agree" }).click();
+  await pe.getByRole("button", { name: "Choose another project" }).click();
   await pe.locator("nav.sekmeler button").nth(1).click();
   await pe.locator("button.at").first().click();
   await pe.getByRole("button", { name: /All projects/ }).first().click();

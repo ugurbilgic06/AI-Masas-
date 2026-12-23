@@ -85,6 +85,7 @@ await page.getByRole("button", { name: "Başlayalım" }).click();
 await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
 await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
 await page.getByRole("button", { name: "Kabul ediyorum" }).click();
+await page.getByRole("button", { name: "Başka bir proje seç" }).click();
 await page.getByText("İLK DERS İÇİN").waitFor();
 await page.evaluate((kare) => {
   const k = JSON.parse(localStorage.getItem("atolyem"));

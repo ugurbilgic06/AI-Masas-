@@ -5,7 +5,7 @@
 // duraklamalı, dönünce kamera ve hoca kendiliğinden açılmamalı. Proje adımlarında ve derste ekran açık tutulur, başka
 // sayfada telefonun kendi süresi işler (Ekran eklentisinin yanıtına bakılır). Benzeticinin web görünümü mikrofon ve kamera yerine
 // kendi deneme aygıtlarını verir (sürekli uğultu, renk çubukları); gerçek arama ve hoparlör ancak telefonda denenir.
-// Açılış sayacı kirlenmesin, davet kodu açılmasın diye /api/durum ve /api/davet burada yanıtlanır. Yavaş makinede
+// Açılış sayacı kirlenmesin, davet kodu açılmasın diye /api/durum, /api/adim ve /api/davet burada yanıtlanır. Yavaş makinede
 // (window.__kat) bekleme süreleri uzar. Kısa deneme (window.__kisa): yalnız Keşfet, hesap ve klavye; ders açılmaz.
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
@@ -96,6 +96,7 @@
   const DAVET = { ok: true, acik: true, sn: 600, max: 5, esik_sn: 120, kod: "DENEME", kazanilan: 0, bekleyen: 0, girdigi: null, girebilir: true };
   const asil = window.fetch.bind(window);
   window.fetch = (u, o) => {
+    if (String(u?.url ?? u).includes("/api/adim?")) return Promise.resolve(new Response(null, { status: 204 }));
     const yanit = { durum: DURUM, davet: DAVET }[String(u?.url ?? u).match(/\/api\/(durum|davet)\b/)?.[1]];
     return yanit ? Promise.resolve(new Response(JSON.stringify(yanit), { headers: { "content-type": "application/json" } })) : asil(u, o);
   };

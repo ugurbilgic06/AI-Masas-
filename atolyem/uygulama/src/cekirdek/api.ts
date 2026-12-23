@@ -52,7 +52,18 @@ export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: tru
 export const durumAdresi = (cihaz: string, yokla: boolean, ilk: boolean) =>
   `${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}&surum=${encodeURIComponent(SURUM)}&ilk=${ilk ? 1 : 0}${yokla ? "&yokla=1" : ""}`;
 
+// Açılıştaki durum isteği, kullanıcı ilk düğmeye dokunmadan önce başlar.
+let adimCihazi = "";
+const gidenAdimlar = new Set<string>();
+
+export function adimSay(ad: "basla" | "onay" | "proje" | "hazirlik" | "izin" | "izin_yok" | "cagir") {
+  if (!adimCihazi || gidenAdimlar.has(ad)) return;
+  gidenAdimlar.add(ad);
+  void fetch(`${API}/api/adim?cihaz=${encodeURIComponent(adimCihazi)}&ad=${ad}`, { keepalive: true, cache: "no-store" }).catch(() => {});
+}
+
 export async function durumGetir(cihaz: string, yokla = false, ilk = false): Promise<Durum | null> {
+  adimCihazi = cihaz;
   try {
     const r = await fetch(durumAdresi(cihaz, yokla, ilk), { cache: "no-store" });
     const j = (await r.json()) as Durum;

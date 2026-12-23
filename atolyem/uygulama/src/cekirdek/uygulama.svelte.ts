@@ -4,7 +4,7 @@
 import { tick } from "svelte";
 import { ICERIK_DILI, INGILIZCE, MARKA, seviyeAdi, t, tn } from "./dil";
 import { akisOnbellek, akisOnbellekYaz, kareAl, kareSil, kareYaz, kayitYaz, kayitYukle, projeOnbellek, projeOnbellekYaz, vitrinOnbellek, vitrinOnbellekYaz, yereliSil, type Ilerleme, type Kayit } from "./depo";
-import { akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
+import { adimSay, akisGetir, davetGetir, davetGonder, desenOkut, desenSunucudaSil, durumGetir, fotoOkut, ilkDurum, pikselKaydet, projelerGetir, sunucudaSil, vitrinGetir, type AkisKarti, type Davet, type DesenSonucu, type Durum } from "./api";
 import { jpegHazirla } from "./gorsel";
 import { DONUS_MS, hafizaOku, hafizaSil, hafizaYaz } from "./hafiza";
 import { PLATFORM, SUNUCU } from "./ortam";
@@ -182,6 +182,10 @@ export function projeBasladi(p: Proje) {
   return il.tamam.length > 0 || il.adim > 0 || !!il.son;
 }
 
+export const ilkKez = () => !Object.values(kayit.ilerleme).some((x) => x.son);
+/** İlk açılışta tek, açık bir başlangıç: örgü atölyesinin en kolay ilk projesi. */
+export const ilkProje = () => ilkKez() ? (atolyeProjeleri("orgu").find((p) => !projeBasladi(p)) ?? null) : null;
+
 /** Proje satırının ve kartının kısa bilgisi: bitti, yarım ya da süre ve seviye. */
 export function projeMeta(p: Proje, adimSayisi = true): string {
   const n = p.adimlar.length;
@@ -220,6 +224,7 @@ export function git(ekran: Ekran, proje: Proje | null = ui.proje) {
   ui.panel = null;
   ui.proje = proje;
   ui.ekran = ekran;
+  if (ekran === "proje") adimSay("proje");
   durumCubugu(ekran === "ders");
   window.scrollTo(0, 0);
 }
@@ -424,6 +429,7 @@ export async function durumYenile(yokla = false) {
   const d = await durumGetir(kayit.cihaz, yokla, kayit.ilk_acilis === true);
   if (!d) return;
   Object.assign(durum, d);
+  if (ders.etkin?.kisaYol && !ders.etkin.basladi && sureBitti()) ders.etkin.bitir(null, "kullanici");
   // İlk açılış sunucuya ulaştı: sonraki isteklerde ilk=0.
   if (kayit.ilk_acilis) {
     delete kayit.ilk_acilis;
@@ -448,9 +454,14 @@ async function abonelikTazele() {
 export const ONAY_SURUMU = 4;
 export const onayGecerli = () => (kayit.onay?.surum ?? 0) >= ONAY_SURUMU;
 
+const sureBitti = () => durum.kalan_sn != null && durum.kalan_sn < 15;
+
 export function onayVer() {
+  adimSay("onay");
+  const p = !kayit.onay && !sureBitti() ? ilkProje() : null;
   kayit.onay = { t: Date.now(), surum: ONAY_SURUMU };
   kaydet();
+  if (p) return dersBaslat(p, true);
   window.scrollTo(0, 0);
 }
 
@@ -557,10 +568,10 @@ export function desenKaldir(p: Proje) {
 }
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
-export function dersBaslat(p: Proje) {
+export function dersBaslat(p: Proje, kisaYol = false) {
   if (ders.etkin) return;
   ders.proje = p;
-  if (durum.kalan_sn != null && durum.kalan_sn < 15) {
+  if (sureBitti()) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, projeBitti: false, kare: null, sonNot: null };
     return git("son", p);
   }
@@ -569,17 +580,19 @@ export function dersBaslat(p: Proje) {
   // 2.0: hoca hafızası. Serbest derste yalnız yarım saat içindeki dönüşte kullanılır (her serbest ders baştan).
   const h = hafizaOku(p.id);
   const hafiza = h && (p.id !== SERBEST || Date.now() - h.t < DONUS_MS) ? h : null;
+  const oncekiSonProje = kayit.son_proje;
   kayit.son_proje = p.id;
   kaydet();
   // Ders sürerken hatırlatma gelmesin; ders bitince yenisi kurulur.
   if (kayit.hatirlatma) void hatirlatmaIptal();
   const d = new Ders(p, {
+    kisaYol,
     cihaz: kayit.cihaz,
     ayar: kayit.ayar,
     ilerleme: il,
     kalanSn: durum.kalan_sn ?? durum.hak_sn ?? 600,
     kaydet,
-    bitti: dersBitti,
+    bitti: (s) => dersBitti(s, oncekiSonProje),
     notEkle: (metin, adim) => {
       sonNotlar.push({ t: Date.now(), adim, metin });
       if (sonNotlar.length > 10) sonNotlar.shift();
@@ -593,9 +606,17 @@ export function dersBaslat(p: Proje) {
   git("ders", p);
 }
 
-function dersBitti(s: Sonuc) {
+function dersBitti(s: Sonuc, oncekiSonProje: string | undefined) {
   const p = ders.proje;
   const d = ders.etkin;
+  if (d?.kisaYol && !d.basladi && s.kod === "kullanici") {
+    if (oncekiSonProje === undefined) delete kayit.son_proje;
+    else kayit.son_proje = oncekiSonProje;
+    kaydet();
+    ders.etkin = null;
+    ders.proje = null;
+    return anaSayfa();
+  }
   if (s.kare && p) kareYaz(p.id, s.kare);
   // Sunucunun kesin sayısı birazdan gelir; o zamana dek masada eski süre görünmesin.
   if (s.kod === "kota") durum.kalan_sn = 0;

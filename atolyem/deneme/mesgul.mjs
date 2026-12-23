@@ -56,8 +56,6 @@ async function uygulama() {
   await page.getByRole("button", { name: "Başlayalım" }).click();
   for (const i of [0, 1]) await page.locator("label.kutu").nth(i).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
-  await page.getByRole("button", { name: "Başla", exact: true }).click();
-  await page.getByRole("button", { name: /Derse başla/ }).click();
   await page.getByRole("button", { name: /Hocayı çağır/ }).waitFor();
   await bekle(1200);
   return page;

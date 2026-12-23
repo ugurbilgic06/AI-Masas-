@@ -44,12 +44,13 @@ async function sayfa() {
   page.on("console", (m) => m.type() === "error" && !/WebSocket|ERR_|404/.test(m.text()) && console.log("  KONSOL:", m.text()));
   return { ctx, page };
 }
-async function gir(page) {
+async function gir(page, sureVar = true) {
   await page.goto(ADRES);
   await page.getByRole("button", { name: "Başlayalım" }).click();
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
+  if (sureVar) await page.getByRole("button", { name: "Başka bir proje seç" }).click();
   await page.getByText("İLK DERS İÇİN").waitFor();
 }
 const cihazi = (page) => page.evaluate(() => JSON.parse(localStorage.getItem("atolyem") || "{}").cihaz);
@@ -159,7 +160,7 @@ try {
   // Süre biten yeni cihaz: ders sonunda davet düğmesi
   await ayar({ ucretsiz_sn: "10" });
   const C = await sayfa();
-  await gir(C.page);
+  await gir(C.page, false);
   await C.page.getByRole("button", { name: "Başla", exact: true }).click();
   await C.page.getByRole("button", { name: /Derse başla/ }).click();
   await C.page.getByText("Deneme süren bitti.").waitFor({ timeout: 8000 });

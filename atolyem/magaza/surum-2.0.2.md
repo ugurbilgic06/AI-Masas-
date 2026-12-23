@@ -2,7 +2,7 @@
 
 İçerik: satın alma düzeltmesi (`032206f`: iPhone'da satın alma çağrısı yerel tarafa ulaşmıyordu, düğme yanıtsız kalıyordu; 2.0.0 ve 2.0.1'de var) ve kurulumun ilk açılış işareti (`5abe9b5`, gizlilik metni ve etiketi 21 Ara 2026'da güncellendi). Ad, alt başlık, anahtar sözcükler, açıklamalar ve görseller 2.0.1 ile aynı.
 
-Yükleme ve gönderim Mirac'ın onayını bekliyor (22 Ara 2026).
+Yayında: 22 Ara 2026, 20.13 UTC (yükleme ve gönderim onayı aynı gün 07.18 UTC).
 
 ## App Store, Türkçe
 

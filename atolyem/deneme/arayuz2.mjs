@@ -58,6 +58,7 @@ try {
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
+  await page.getByRole("button", { name: "Başka bir proje seç" }).click();
   await page.getByText("Şu an öne çıkanlar").waitFor();
   await bekle(1500);
   const kartSayisi = await page.locator("article.kart").count();
@@ -166,6 +167,7 @@ try {
     await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
     await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
     await page.getByRole("button", { name: "I agree" }).click();
+    await page.getByRole("button", { name: "Choose another project" }).click();
     await page.getByText("Trending now").waitFor();
     await bekle(1500);
     const turkce = (t) => (t.replace(/Türkçe|Türkiye/g, "").match(/[^\n]{0,30}[çğışöüÇĞİŞÖÜ][^\n]{0,30}/g) || []).slice(0, 3).join(" | ");

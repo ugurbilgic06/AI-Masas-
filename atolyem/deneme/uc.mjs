@@ -1,5 +1,5 @@
-// Atölyem uç durum denemeleri (yerel düzen): izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, ses kesintisi.
-// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [izin,kopma,arka,cikis,kapatma,kota,geri,kesinti]
+// Atölyem uç durum denemeleri (yerel düzen): ilk ders, izin reddi, bağlantı kopması, arka plan, süre bitişi, geri tuşu, ses kesintisi.
+// Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/uc.mjs [ilk,izin,kopma,arka,cikis,kapatma,kota,geri,kesinti]
 import { createRequire } from "node:module";
 import { mkdirSync } from "node:fs";
 const require = createRequire(import.meta.url);
@@ -49,7 +49,6 @@ async function gir(page) {
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
-  await page.getByText("İLK DERS İÇİN").waitFor();
 }
 async function derseGir(page) {
   await page.getByRole("button", { name: "Başla", exact: true }).click();
@@ -80,8 +79,8 @@ if (calis("izin")) {
   const { ctx, page } = await sayfa(t, false);
   try {
     await gir(page);
-    await derseGir(page);
     await page.getByText("Kamera izni gerekli.").waitFor({ timeout: 15000 });
+    await page.getByText(/Kamera ve mikrofon izni olmadan canlı ders başlamaz/).waitFor();
     const dugme = await page.getByRole("button", { name: "Tekrar dene" }).isVisible();
     not("izin reddi → açıklamalı bitiş ekranı", dugme);
   } catch (e) {
@@ -93,6 +92,50 @@ if (calis("izin")) {
 }
 
 const t = await tarayiciAc(true);
+
+// İlk onay doğrudan hazırlığı açar. Derse girme ve hazırlıktan vazgeçme ayrı kurulumlarda denenir.
+if (calis("ilk")) {
+  const { ctx, page } = await sayfa(t, true);
+  const adimlar = [];
+  page.on("request", (r) => {
+    const u = new URL(r.url());
+    if (u.pathname === "/api/adim") adimlar.push(u.searchParams.get("ad"));
+  });
+  try {
+    await gir(page);
+    const satir = page.locator(".kontrol-listesi li").first();
+    await satir.getByText("Elinde olsun").waitFor({ timeout: 8000 });
+    const p = (await (await fetch(`${YEREL}/api/projeler?k=2`)).json()).projeler.find((p) => p.id !== "serbest");
+    not("onay → ilk projenin hazırlığı, ilk satırda malzemeler", (await page.locator(".hoca .kirp").textContent()) === p.baslik && (await satir.locator("small").allInnerTexts()).join() === p.malzemeler.slice(0, 3).join());
+    await hocayiCagir(page);
+    not("Hocayı çağır → canlı ders", await page.locator(".kontroller").isVisible());
+    not("kısa yolun adımları birer kez gitti", adimlar.sort().join() === "basla,cagir,hazirlik,izin,onay", adimlar.join());
+  } catch (e) {
+    not("ilk ders", false, e.message.split("\n")[0]);
+  }
+  await ctx.close();
+}
+if (calis("ilk")) {
+  const { ctx, page } = await sayfa(t, true);
+  try {
+    await gir(page);
+    await page.waitForFunction(() => document.querySelector(".canli video")?.videoWidth > 0);
+    const izler = await page.locator(".canli video").evaluateHandle((v) => v.srcObject.getTracks());
+    await page.getByRole("button", { name: "Başka bir proje seç" }).click();
+    await page.getByText("İLK DERS İÇİN").waitFor({ timeout: 8000 });
+    not("başka proje → ders sonu olmadan Keşfet", !(await page.locator(".ekran.son").count()));
+    not("kamera ve mikrofon kapandı", await izler.evaluate((l) => l.map((i) => i.kind).sort().join() === "audio,video" && l.every((i) => i.readyState === "ended")));
+    await page.reload();
+    await page.getByText("İLK DERS İÇİN").waitFor({ timeout: 8000 });
+    not("ikinci açılışta ders kendiliğinden açılmadı", !(await page.locator(".canli").count()));
+    await derseGir(page);
+    await page.getByRole("button", { name: "Hocayı çağır" }).waitFor();
+    not("olağan hazırlıkta kısa yola özgü satır ve düğme yok", !(await page.getByText(/Elinde olsun|Başka bir proje seç/).count()));
+  } catch (e) {
+    not("ilk dersten vazgeçme", false, e.message.split("\n")[0]);
+  }
+  await ctx.close();
+}
 
 // 2) Bağlantı kopması
 if (calis("kopma")) {
@@ -122,7 +165,6 @@ if (calis("kopma")) {
   };
   try {
     await gir(page);
-    await derseGir(page);
     await hocayiCagir(page);
     await page.locator(".altyazi").waitFor({ timeout: 30000 });
     // 2a: tek kopma
@@ -189,7 +231,6 @@ if (calis("arka")) {
   const { ctx, page } = await sayfa(t, true);
   try {
     await gir(page);
-    await derseGir(page);
     await hocayiCagir(page);
     await bekle(2000);
     await gizle(page, true);
@@ -241,7 +282,6 @@ async function uzunCikis(sira, sn) {
   const ileri = () => page.evaluate((ms) => void (window.__ileri += ms), sn * 1000);
   try {
     await gir(page);
-    await derseGir(page);
     await hocayiCagir(page);
     await bekle(4000);
     if (sira === "zamanında") {
@@ -308,7 +348,6 @@ async function agsizCikis(sn) {
   });
   try {
     await gir(page);
-    await derseGir(page);
     await hocayiCagir(page);
     await bekle(4000);
     await gizle(page, true);
@@ -343,7 +382,6 @@ async function kapatma() {
   let kayit = "";
   try {
     await gir(page);
-    await derseGir(page);
     await hocayiCagir(page);
     await page.locator(".altyazi").waitFor({ timeout: 30000 });
     await page.waitForFunction(() => !document.body.innerText.includes("Hoca konuşuyor"), null, { timeout: 20000 });
@@ -385,7 +423,6 @@ if (calis("kota")) {
   const { ctx, page } = await sayfa(t, true);
   try {
     await gir(page);
-    await derseGir(page);
     await hocayiCagir(page);
     const t0 = Date.now();
     let uyari = null;
@@ -439,6 +476,10 @@ if (calis("geri")) {
   const bas = () => page.evaluate(() => window.__geri.forEach((f) => f()));
   try {
     await gir(page);
+    await page.getByText("Elinde olsun").waitFor();
+    await bas();
+    await page.getByText("İLK DERS İÇİN").waitFor();
+    not("geri tuşu: ilk hazırlık → Keşfet", !(await page.locator(".ekran.son").count()));
     await page.getByRole("button", { name: "Başla", exact: true }).click();
     await page.getByRole("button", { name: /Derse başla/ }).waitFor();
     await bas();
@@ -524,7 +565,6 @@ if (calis("kesinti")) {
   };
   try {
     await gir(page);
-    await derseGir(page);
     await hocayiCagir(page);
     const once = await akiyor(25);
     not("ders sürerken hocaya ses ve kare gidiyor", once.ok, once.ek);

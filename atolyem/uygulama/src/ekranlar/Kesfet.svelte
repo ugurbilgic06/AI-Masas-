@@ -15,7 +15,8 @@
     atolyeler,
     bildir,
     davet,
-    atolyeProjeleri,
+    ilkKez,
+    ilkProje,
     dersBaslat,
     git,
     ilerlemeOku,
@@ -48,9 +49,6 @@
     );
   });
   const il = $derived(devam ? ilerlemeOku(devam.id) : null);
-  const ilkKez = $derived(!Object.values(kayit.ilerleme).some((x) => x.son));
-  /** İlk açılışta tek, açık bir başlangıç: örgü atölyesinin en kolay ilk projesi. */
-  const ilkProje = $derived(ilkKez ? (atolyeProjeleri("orgu").find((p) => !projeBasladi(p)) ?? null) : null);
 
   let secili = $state<string | null>(null);
   const kartlar = $derived(akisKartlari());
@@ -91,20 +89,21 @@
       </div>
       <button class="dugme ikincil devam-dugme" onclick={() => dersBaslat(devam)}>{t("Derse devam et")}<Simge ad="ileri" boyut={18} /></button>
     </section>
-  {:else if ilkKez}
+  {:else if ilkKez()}
+    {const ilk = $derived(ilkProje())}
     <section class="ilk">
       <h1 class="h2">{t("Ne yapmak istersin?")}</h1>
       <p>{t("Beğendiğin işe dokun, canlı hocan kameradan işine bakıp adım adım anlatsın.")}</p>
-      {#if ilkProje}
-        {const renk = $derived(vurguRenkleri(ilkProje.renk ?? VARSAYILAN_VURGU))}
+      {#if ilk}
+        {const renk = $derived(vurguRenkleri(ilk.renk ?? VARSAYILAN_VURGU))}
         <article class="devam ilk-kart" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
-          <button class="devam-foto" onclick={() => git("proje", ilkProje)} aria-label={ilkProje.baslik}><ProjeGorsel proje={ilkProje} /></button>
+          <button class="devam-foto" onclick={() => git("proje", ilk)} aria-label={ilk.baslik}><ProjeGorsel proje={ilk} /></button>
           <div class="devam-yazi">
             <span class="etiket">{t("İLK DERS İÇİN")}</span>
-            <b>{ilkProje.baslik}</b>
-            <span class="mono ilk-meta">{meta(ilkProje)}</span>
+            <b>{ilk.baslik}</b>
+            <span class="mono ilk-meta">{meta(ilk)}</span>
           </div>
-          <button class="dugme devam-dugme" onclick={() => git("proje", ilkProje)}>{t("Başla")}<Simge ad="ileri" boyut={18} /></button>
+          <button class="dugme devam-dugme" onclick={() => git("proje", ilk)}>{t("Başla")}<Simge ad="ileri" boyut={18} /></button>
         </article>
       {/if}
       {#if davet.acik && davet.girebilir}
