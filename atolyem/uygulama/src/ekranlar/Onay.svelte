@@ -151,8 +151,6 @@
   }
 
   .alt-alan {
-    position: static;
-    box-shadow: none;
     padding-bottom: calc(6px + var(--alt));
   }
 

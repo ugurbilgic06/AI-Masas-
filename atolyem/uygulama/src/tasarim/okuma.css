@@ -92,13 +92,18 @@
   box-shadow: none;
 }
 
+/* Eylem düğmeleri kısa ekranda da görünür; rıza kutusu varken metinle birlikte kayar. */
 .okuma .alt-alan {
-  position: static;
+  position: sticky;
+  bottom: 0;
   margin-top: auto;
-  padding: 10px var(--kenar) 0;
-  background: none;
-  box-shadow: none;
+  padding: 10px var(--kenar) calc(8px + var(--alt));
+  background: var(--kagit);
+  box-shadow: 0 -10px 18px var(--kagit);
 }
+.okuma.sekmeli .alt-alan { bottom: calc(var(--menu-pay) - 18px); padding-bottom: 8px; }
+.okuma:not(.sekmeli):has(> .alt-alan) { padding-bottom: 0; }
+.okuma .alt-alan:has(.kutu) { position: static; background: none; box-shadow: none; }
 
 .okuma .alt-alan .kutu {
   padding: 10px 0 5px;

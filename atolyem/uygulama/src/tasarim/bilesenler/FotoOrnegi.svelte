@@ -86,4 +86,8 @@
     letter-spacing: -.52px;
     font-weight: 700;
   }
+  /* Orta boy telefonda iki düğme de menünün üstünde kalsın. */
+  @media (max-height: 880px) {
+    .ornek { width: min(100%, 340px); }
+  }
 </style>

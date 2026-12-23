@@ -360,6 +360,26 @@
       </section>
     {/if}
 
+    <div class="alt-alan">
+      {#if hata}<p class="hata" role="alert">{hata}</p>{/if}
+      {#if hakBitti && hak && !hak.sinirsiz && satisMumkun()}
+        <button class="dugme" onclick={() => git("abonelik")}>{t("Planlara bak")}<Simge ad="ileri" boyut={24} /></button>
+      {:else if mod === "piksel" || (tarifAcik && !hakBitti)}
+        {#if mod === "tarif" && !onayli}
+          <OnayKutusu bind:checked={riza}>
+            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
+            <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
+          </OnayKutusu>
+        {/if}
+        <button class="dugme" disabled={mod === "tarif" && !onayli && !riza} onclick={() => cek(true)}><Simge ad="foto" boyut={28} />{t("Fotoğraf çek")}</button>
+        <button class="dugme ikincil" disabled={mod === "tarif" && !onayli && !riza} onclick={() => cek(false)}><Simge ad="galeri" boyut={26} />{t("Galeriden seç")}</button>
+        <small>
+          <Simge ad="kilit" boyut={13} kalinlik={2} />{t("Fotoğrafını Atölyem saklamaz.")}
+          {#if mod === "tarif" && hak}{" "}{hak.sinirsiz ? tn(hak.kalan ?? 0, "Bugün {n} hakkın var.") : tn(hak.kalan ?? 0, "{n} ücretsiz deneme.")}{/if}
+        </small>
+      {/if}
+    </div>
+
     <section class="secim">
       <span class="etiket">{t("Hangi atölyede?")}</span>
       <div class="segment atolye-sec">
@@ -380,26 +400,6 @@
       {/if}
       <p class="ipucu">{mod === "piksel" ? t("Konu ortada, arka plan sade olsun") : t("Bütün işi kareye al, ışık önden gelsin")}</p>
     </section>
-
-    <div class="alt-alan">
-      {#if hata}<p class="hata" role="alert">{hata}</p>{/if}
-      {#if hakBitti && hak && !hak.sinirsiz && satisMumkun()}
-        <button class="dugme" onclick={() => git("abonelik")}>{t("Planlara bak")}<Simge ad="ileri" boyut={24} /></button>
-      {:else if mod === "piksel" || (tarifAcik && !hakBitti)}
-        {#if mod === "tarif" && !onayli}
-          <OnayKutusu bind:checked={riza}>
-            {@html t("Fotoğrafımın tarifi çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Fotoğraf Atölyem'de saklanmaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.")}
-            <button type="button" class="bag" onclick={(e) => { e.preventDefault(); disAc(yasalAdres("gizlilik")); }}>{t("Aydınlatma metni")}</button>
-          </OnayKutusu>
-        {/if}
-        <button class="dugme" disabled={mod === "tarif" && !onayli && !riza} onclick={() => cek(true)}><Simge ad="foto" boyut={28} />{t("Fotoğraf çek")}</button>
-        <button class="dugme ikincil" disabled={mod === "tarif" && !onayli && !riza} onclick={() => cek(false)}><Simge ad="galeri" boyut={26} />{t("Galeriden seç")}</button>
-        <small>
-          <Simge ad="kilit" boyut={13} kalinlik={2} />{t("Fotoğrafını Atölyem saklamaz.")}
-          {#if mod === "tarif" && hak}{" "}{hak.sinirsiz ? tn(hak.kalan ?? 0, "Bugün {n} hakkın var.") : tn(hak.kalan ?? 0, "{n} ücretsiz deneme.")}{/if}
-        </small>
-      {/if}
-    </div>
   {/if}
 
   <input bind:this={kameraGirdi} type="file" accept="image/*" capture="environment" hidden onchange={dosyaGeldi} />
@@ -411,7 +411,6 @@
 <style>
   .fotograf .alt-alan { margin-top: 0; }
   :global(.okuma).sekmeli .ust-cubuk { grid-template-columns: minmax(0, 1fr); }
-  .fotograf.sekmeli .alt-alan small { margin-top: 24px; }
   .tamam-yazi {
     display: inline-flex;
     align-items: center;
@@ -422,7 +421,7 @@
     font-weight: 700;
   }
 
-  .secim { margin: 20px var(--kenar) 0; }
+  .secim { margin: 16px var(--kenar) 12px; }
   .secim .etiket { display: block; margin-bottom: 8px; font-size: 15px; }
   .segment { flex-wrap: wrap; overflow: visible; }
   .segment button {
