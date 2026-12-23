@@ -6,7 +6,7 @@
 // sayfada telefonun kendi süresi işler (Ekran eklentisinin yanıtına bakılır). Benzeticinin web görünümü mikrofon ve kamera yerine
 // kendi deneme aygıtlarını verir (sürekli uğultu, renk çubukları); gerçek arama ve hoparlör ancak telefonda denenir.
 // Açılış sayacı kirlenmesin, davet kodu açılmasın diye /api/durum, /api/adim ve /api/davet burada yanıtlanır. Yavaş makinede
-// (window.__kat) bekleme süreleri uzar. Kısa deneme (window.__kisa): yalnız Keşfet, hesap ve klavye; ders açılmaz.
+// (window.__kat) bekleme süreleri uzar. Kısa deneme (window.__kisa): yalnız ilk açılış, Keşfet, hesap ve klavye; ders açılmaz.
 (function () {
   const yaz = (s) => console.log("KOPRU " + s);
   const uyu = (ms) => new Promise((c) => setTimeout(c, ms));
@@ -87,7 +87,7 @@
   };
 
   localStorage.setItem("atolyem.dil", "tr");
-  localStorage.setItem("atolyem", JSON.stringify({ cihaz: "ci-ios-" + crypto.randomUUID(), ilerleme: {}, ayar: { kamera: "user", kulaklik: false }, ...(window.__kisa && { onay: { t: Date.now(), surum: 99 } }) }));
+  localStorage.setItem("atolyem", JSON.stringify({ cihaz: "ci-ios-" + crypto.randomUUID(), ilerleme: {}, ayar: { kamera: "user", kulaklik: false } }));
 
   const hatalar = [];
   addEventListener("error", (e) => hatalar.push(String(e.message || e.type)));
@@ -216,22 +216,20 @@
     try {
       yaz(`${window.Capacitor?.getPlatform?.()} ${navigator.userAgent.match(/OS [\d_]+/)?.[0] ?? ""}, dil ${navigator.language}, getUserMedia ${!!md?.getUserMedia}`);
       ekraniIzle();
-      if (!window.__kisa) {
-        // İlk açılış: onaydan sonra doğrudan ilk projenin hazırlığı açılır, "Başka bir proje seç" kamerayı kapatıp Keşfet'e döner.
-        await bas(() => dugme(/^Başlayalım$/), "Başlayalım", 40);
-        await bekle(() => document.querySelectorAll(".kutu input").length === 2);
-        document.querySelectorAll(".kutu input").forEach((k) => k.click());
-        await bas(() => dugme(/^Kabul ediyorum$/), "Kabul ediyorum");
-        sonuc("ilk onaydan sonra hazırlık açıldı, kamera görüntüsü geldi", await bekle(() => /Elinde olsun/.test(bul(".yaprak").innerText) && bul(".canli video").videoWidth > 0, 25), istekler.join(" | ") || "izin istenmedi");
-        sonuc("ilk hazırlık: mikrofon duyuyor", await bekle(() => parca > 10 && tepe > 0.002, 15), `${parca} parça, tepe ${tepe.toFixed(3)}, ${hal()}`);
-        const cagir = dugme(/^Hocayı çağır$/)?.getBoundingClientRect();
-        sonuc("ilk hazırlık: Hocayı çağır düğmesi ekranda", cagir?.bottom <= innerHeight - pay("bottom"), `${Math.round(cagir?.top)}-${Math.round(cagir?.bottom)} pt, sayfa ${innerHeight}`);
-        kenarlar("ilk hazırlık");
-        await kare("ilk-hazirlik");
-        await bas(() => dugme(/^Başka bir proje seç$/), "Başka bir proje seç");
-        sonuc("başka proje: Keşfet açıldı, kamera ve mikrofon kapandı", await bekle(() => bul(".ekran.kesfet") && !acikIzler(), 10), hal());
-        istekler.length = medya.length = baglam = parca = tepe = 0;
-      }
+      // İlk açılış: onaydan sonra doğrudan ilk projenin hazırlığı açılır, "Başka bir proje seç" kamerayı kapatıp Keşfet'e döner.
+      await bas(() => dugme(/^Başlayalım$/), "Başlayalım", 40);
+      await bekle(() => document.querySelectorAll(".kutu input").length === 2);
+      document.querySelectorAll(".kutu input").forEach((k) => k.click());
+      await bas(() => dugme(/^Kabul ediyorum$/), "Kabul ediyorum");
+      sonuc("ilk onaydan sonra hazırlık açıldı, kamera görüntüsü geldi", await bekle(() => /Elinde olsun/.test(bul(".yaprak").innerText) && bul(".canli video").videoWidth > 0, 25), istekler.join(" | ") || "izin istenmedi");
+      sonuc("ilk hazırlık: mikrofon duyuyor", await bekle(() => parca > 10 && tepe > 0.002, 15), `${parca} parça, tepe ${tepe.toFixed(3)}, ${hal()}`);
+      const cagir = dugme(/^Hocayı çağır$/)?.getBoundingClientRect();
+      sonuc("ilk hazırlık: Hocayı çağır düğmesi ekranda", cagir?.bottom <= innerHeight - pay("bottom"), `${Math.round(cagir?.top)}-${Math.round(cagir?.bottom)} pt, sayfa ${innerHeight}`);
+      kenarlar("ilk hazırlık");
+      await kare("ilk-hazirlik");
+      await bas(() => dugme(/^Başka bir proje seç$/), "Başka bir proje seç");
+      sonuc("başka proje: Keşfet açıldı, kamera ve mikrofon kapandı", await bekle(() => bul(".ekran.kesfet") && !acikIzler(), 10), hal());
+      istekler.length = medya.length = baglam = parca = tepe = 0;
       sonuc("Keşfet açıldı", await bekle(() => bul(".ekran.kesfet .kart"), 40));
       yaz(`pencere ${innerWidth}×${innerHeight}, ekran ${screen.width}×${screen.height}, oran ${devicePixelRatio}; güvenli pay üst ${pay("top")}, sağ ${pay("right")}, alt ${pay("bottom")}, sol ${pay("left")}`);
       // iPadOS 27 (penceresinin üst payı 32 pt) sağ alta iki yuvarlak düğme çizer, alttan 68 pt'ye kadar çıkarlar.

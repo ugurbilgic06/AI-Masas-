@@ -7,7 +7,7 @@
 # Yalnız derlemek: kabuk.sh <çıktı klasörü> derle → App.tar.gz. HAZIR=<App.tar.gz>: derlenmiş uygulama denenir (mağaza
 # paketi Xcode 27 ile derlenir, eski iOS'ta da o SDK'yla derlenen uygulamaya bakılmalı).
 # KAT: yavaş makinede süre katsayısı. Gerçek sunucuyla sürüm başına yaklaşık 2 dakikalık ders açılır (10 sent kadar).
-# KISA=1: yalnız Keşfet, hesap ve klavye; ders açılmaz.
+# KISA=1: yalnız ilk açılış (onaydan hazırlığa), Keşfet, hesap ve klavye; ders açılmaz.
 set -u
 BURASI=$(cd "$(dirname "$0")" && pwd)
 KOK=$(cd "$BURASI/../../.." && pwd)
