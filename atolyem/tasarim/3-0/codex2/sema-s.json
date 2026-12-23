@@ -1,0 +1,40 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "secenekler",
+  "zayif"
+ ],
+ "properties": {
+  "secenekler": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "kod",
+     "ad",
+     "cumle",
+     "html"
+    ],
+    "properties": {
+     "kod": {
+      "type": "string"
+     },
+     "ad": {
+      "type": "string"
+     },
+     "cumle": {
+      "type": "string"
+     },
+     "html": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "zayif": {
+   "type": "string"
+  }
+ }
+}

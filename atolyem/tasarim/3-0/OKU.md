@@ -11,3 +11,6 @@ Yanıtlar gelmeden uygulama koduna başlanmaz.
 
 ## gorunus/ (22 Aralık, 20.05 UTC: soru sayfasındaki görünüşler)
 Altı görünüşün ana sayfa ve canlı ders ekranı: vitrin, dergi, sahne, aski, dokuma (El işi), igne. Codex çizdi; ders ekranlarında hareket öne alındı, yazı ve düğmeler büyütüldü. Dosyayı tarayıcıda 390 x 844 aç. taslak/ içindeki vitrin, sahne, dokuma, dergi eski çizimlerdir. taslak/gorsel.py bu ekranların 2x kareleri ../gorunus/cik/ altındayken çalışır.
+
+## codex2/ (23 Aralık: ikinci soru grubu)
+Seçilen görünüş Sahne. On çizim işi (is/s-*.md, her biri 3 ya da 4 seçenek) ve dört usta portresi (portre.md). paket.tgz Mac'te açılır, `zsh kos.sh 6` koşar, yanıtlar cikti/s-*.json. g/ yeni görseller: atölye yamaları, koyu zemin için çizim, masa fotoğrafları. uret_is.py iş metinlerini kurar.
