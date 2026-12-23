@@ -1,6 +1,6 @@
 name: Enstrüman · yeni kullanıcı canlı hocaya ulaşıyor mu (dal)
 # Yalnız claude/project-thread-ehulwo dalında çalışır. Play'e giden paketi (.aab, enstruman-derleme dalı) Türkçe Android
-# öykünücüsünde ilk kez açar, izin vermeden "Hocayı çağır"a kadar gider; mikrofon ve kamera pencereleri art arda sorulur.
+# öykünücüsünde ilk kez açar: Başla, çalgı, 18+ onayı ve mikrofon izniyle hocaya ulaşılır; kamera derste açılır.
 # Deneme kalsa da iş yeşil biter (hata postası gitmesin): sonuç özette ve sonuc.txt'in son satırındadır.
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Mikrofonu ve kamerayı reddetme bölümleri yalnız Android 13'te koşar (yalniz: 1 olanlar izin verilen yolu dener).
+        # İzinleri reddetme bölümü yalnız Android 13'te koşar (yalniz: 1 olanlar izin verilen yolu dener).
         include:
           - { api: 30, webview: 36, profil: pixel, yalniz: 1 }
           - { api: 33, webview: 37, profil: pixel }

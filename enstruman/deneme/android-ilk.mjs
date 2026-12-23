@@ -1,11 +1,11 @@
 // Yeni kullanıcının canlı hocaya ilk kez ulaşması, Play'e giden paketin kendisiyle ve Türkçe (GitHub Actions öykünücüsü:
-// .github/workflows/enstruman-android-ilk.yml). İzinler önceden verilmez: mikrofon ve kamera pencereleri "Hocayı çağır"a
-// basınca art arda sorulur. android-acilis.mjs'te mikrofon izni alıştırmada alınır, bu sıra orada denenmez.
-// Ekran erişilebilirlik ağacından okunur (WebView denetimi yok). Üç kurulum: izin verilir; mikrofon reddedilir; kamera reddedilir.
-// Gerçek sunucu ve gerçek modelle kısa ders yapar; günlük açılış sayacına kurulum başına 1 ekler.
+// .github/workflows/enstruman-android-ilk.yml). 1.0.0 (4)'ten beri yol: Başla, çalgı, 18+ onayı, mikrofon izni; hoca onaydan sonra
+// kendiliğinden bağlanır, kamera izni ancak derste "Kamerayı aç"a basınca sorulur. Ekran erişilebilirlik ağacından okunur (WebView
+// denetimi yok). İki kurulum: izinler verilir; mikrofon iki kez reddedilir, telefonun ayarından açılır, sonra kamera reddedilir.
+// Gerçek sunucu ve gerçek modelle kısa ders yapar; günlük açılış ve adım sayaçlarına kurulum başına 1 ekler.
 // Kullanım: node android-ilk.mjs magaza.apk çıktı-klasörü
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 
 const [, , APK, CIKTI = "cikti"] = process.argv;
 const PAKET = "com.vardan.enstruman";
@@ -66,6 +66,11 @@ async function bas(re, ad, sn = 25) {
   not(`dokunuldu: ${ad}`);
   return true;
 }
+// Ekrandaki yazı Türkçe, Android 12 ve öncesinde uygulama dili telefondan geldiği için İngilizce.
+const EN = JSON.parse(readFileSync(new URL("../uygulama/src/diller/en.json", import.meta.url), "utf8"));
+const iki = (t) => [t, EN[t]].filter(Boolean).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+const tam = (t) => new RegExp(`^(${iki(t)})$`);
+const icinde = (...t) => new RegExp(t.map(iki).join("|"));
 const IZIN = /permission_allow_foreground_only_button|permission_allow_button/;
 const RED = /permission_deny_button|permission_deny_and_dont_ask_again_button/;
 
@@ -80,8 +85,8 @@ if (process.env.WEBVIEW) {
 dene(() => kabuk("settings", "put", "global", "hide_error_dialogs", "1"));
 yaz(`Android ${kabuk("getprop", "ro.build.version.release").trim()} (API ${API}), WebView ${dene(() => kabuk("dumpsys", "webviewupdate").match(/Current WebView package[^\n]*/)?.[0])}`);
 
-/** Karşılamadan "Hocayı çağır"a kadar gider. */
-async function cagirmayaKadar(ad) {
+/** İlk açılıştan 18+ onayına kadar gider: Başla, Gitar, onay. */
+async function onayaKadar(ad) {
   dene(() => adb("uninstall", PAKET));
   adb("install", APK);
   if (API >= 33) dene(() => kabuk("cmd", "locale", "set-app-locales", PAKET, "--user", "0", "--locales", "tr-TR"));
@@ -89,20 +94,26 @@ async function cagirmayaKadar(ad) {
   t0 = Date.now();
   yaz(`\n==== ${ad}`);
   dene(() => kabuk("am", "start", "-W", "-n", `${PAKET}/.MainActivity`));
-  if (!(await bul(/^(Başla|Start)$/, 45))) return false;
+  if (!(await bul(tam("Başla"), 45))) return false;
+  kare("ilk-ekran");
   await uyu(3000);
-  if (!(await bas(/^(Başla|Start)$/, "Başla"))) return false;
-  if (!(await bul(/^(Gitar|Guitar)\b/, 8))) { not("ilk dokunuş işlenmedi"); await bas(/^(Başla|Start)$/, "Başla (ikinci)"); }
-  return (await bas(/^(Gitar|Guitar)\b/, "Gitar")) && (await bas(/Canlı hocayla çal|Play with the live teacher|live teacher/i, "Canlı hocayla çal")) &&
-    (await bas(/^18 yaşından büyüğüm|^I'm 18 or older/, "18+ onayı")) && (await bas(/^(Hocayı çağır|Call the teacher)$/, "Hocayı çağır"));
+  if (!(await bas(tam("Başla"), "Başla"))) return false;
+  if (!(await bul(/^(Gitar|Guitar)\b/, 8))) { not("ilk dokunuş işlenmedi"); await bas(tam("Başla"), "Başla (ikinci)"); }
+  if (!(await bas(/^(Gitar|Guitar)\b/, "Gitar"))) return false;
+  const onay = await bul(tam("18 yaşından büyüğüm, kabul ediyorum"));
+  await uyu(600);
+  kare("onay");
+  sonuc("çalgı seçilince onay kendiliğinden açıldı", !!onay);
+  return !!onay && bas(tam("18 yaşından büyüğüm, kabul ediyorum"), "18+ onayı");
 }
+const SERIT = new RegExp(`^(${iki("Hoca konuşuyor")}|${iki("Hoca dinliyor")}|${iki("Hoca düşünüyor")}|${iki("Hoca bağlanıyor…")}|${iki("Hocayı çağır")}|Bağlantı|Mikrofon izni|Kamera açılamadı|Telefon dinliyor)`);
 /** Her yarım saniyede bir şeridin yazısı; değiştikçe yazılır. */
 async function izle(sn, dur) {
   let onceki = "";
   const son = Date.now() + sn * 1000;
   while (Date.now() < son) {
     const y = yazilar(agac());
-    const hap = y.filter((s) => /^(Hoca |Canlı hoca hazır|Hocayı çağır|Bağlantı|Mikrofon izni|Kamera açılamadı|Teacher |Live teacher ready|Telefon dinliyor)/.test(s)).join(" | ");
+    const hap = y.filter((s) => SERIT.test(s)).join(" | ");
     if (hap !== onceki) { not(`ekran: ${hap || y.slice(0, 6).join(" | ")}`); onceki = hap; }
     if (dur.test(y.join("\n"))) return true;
     await uyu(300);
@@ -115,53 +126,74 @@ const gunluk = (ad) => {
   const c = g.filter((l) => /Capacitor\/Console|chromium.*(CONSOLE|ERROR)|cr_media|getUserMedia|AudioRecord|CameraService.*(denied|error)|FATAL|ANR in/.test(l));
   for (const l of c.slice(-14)) not(l.slice(0, 220));
 };
-const HOCADA = /Hoca (konuşuyor|dinliyor|düşünüyor)|Teacher is (speaking|listening|thinking)/;
+const HOCADA = icinde("Hoca konuşuyor", "Hoca dinliyor", "Hoca düşünüyor");
+const KAMERA = tam("Kamerayı aç");
+const KAMERASIZ = "Kamera açılamadı. Hoca seni göremeyecek ama dinleyip yönlendirebilir.";
+const IZINSIZ = "Mikrofon izni olmadan canlı hoca başlamaz. Telefonun ayarlarından izin verip tekrar dene.";
+/** Dersi kapatır; hocanın ekrandaki son sözü de yazılır. */
+async function bitir() {
+  not(`ekran: ${yazilar(agac()).slice(0, 14).join(" | ")}`);
+  if (await bul(tam("Canlı hocayı bitir"), 5)) await bas(tam("Canlı hocayı bitir"), "bitir");
+  await uyu(1500);
+}
 
-// ---------- 1) izinler verilir ----------
-if (await cagirmayaKadar("izinler verilir")) {
+// ---------- 1) izinler verilir: üç dokunuş, tek izin; kamera derste ----------
+if (await onayaKadar("izinler verilir")) {
   const m = await bul(IZIN, 15);
   sonuc("mikrofon izni sistem penceresiyle soruldu", !!m);
   kare("izin-mikrofon");
   if (m) { dokun(m); not("mikrofon izni verildi"); }
-  const k = await bul(IZIN, 20);
-  sonuc("kamera izni sistem penceresiyle soruldu", !!k);
-  kare("izin-kamera");
-  if (k) { dokun(k); not("kamera izni verildi"); }
-  const oldu = await izle(45, HOCADA);
-  sonuc("yeni kullanıcı canlı hocaya ulaştı", oldu);
+  sonuc("yeni kullanıcı üç dokunuş ve tek izinle canlı hocaya ulaştı", await izle(45, HOCADA));
   kare("hoca");
-  await uyu(6000);
-  kare("hoca-2");
-  if (await bul(/^(Canlı hocayı bitir|End live teacher)$/, 5)) await bas(/^(Canlı hocayı bitir|End live teacher)$/, "bitir");
-  await uyu(1500);
+  await uyu(4000);
+  const a = agac();
+  sonuc("kamera izni kendiliğinden sorulmadı, ders sürüyor", !a.some((d) => IZIN.test(d.kimlik)) && a.some((d) => HOCADA.test(d.yazi)));
+  if (await bas(KAMERA, "Kamerayı aç", 10)) {
+    const k = await bul(IZIN, 15);
+    sonuc("kamera izni düğmeye basınca soruldu", !!k);
+    kare("izin-kamera");
+    if (k) { dokun(k); not("kamera izni verildi"); }
+    sonuc("kamera açıldı", !!(await bul(tam("Duruşuma bak"), 20)));
+    sonuc("ders kopmadan sürdü", await izle(15, HOCADA));
+    await uyu(9000); // hoca kameraya ne diyor
+    kare("kamera-acik");
+  }
+  await bitir();
   gunluk("izinli");
 }
-// ---------- 2) mikrofon reddedilir ----------
-if (process.env.YALNIZ_IZIN !== "1" && (await cagirmayaKadar("mikrofon reddedilir"))) {
+// ---------- 2) mikrofon iki kez reddedilir, ayardan açılır; sonra kamera reddedilir ----------
+if (process.env.YALNIZ_IZIN !== "1" && (await onayaKadar("mikrofon reddedilir, ayardan açılır; kamera reddedilir"))) {
   const m = await bul(RED, 15);
   if (m) { dokun(m); not("mikrofon izni reddedildi"); }
-  await uyu(1500);
-  not(`ekran: ${yazilar(agac()).slice(0, 12).join(" | ")}`);
+  const kart = !!(await bul(tam(IZINSIZ), 10)), ayar = !!(await bul(tam("Ayarları aç"), 3));
+  sonuc("ret: neden, 'Tekrar dene' ve 'Ayarları aç' göründü", kart && ayar && !!(await bul(tam("Tekrar dene"), 3)));
   kare("mikrofon-red");
-  await bas(/^(Canlı hocaya sor|Ask your live teacher)$/, "Canlı hocaya sor (yeniden)", 10);
-  await bas(/^(Hocayı çağır|Call the teacher)$/, "Hocayı çağır (yeniden)", 10);
-  const m2 = await bul(RED, 6);
+  await bas(tam("Tekrar dene"), "Tekrar dene", 10);
+  const m2 = await bul(RED, 8);
   not(`ikinci kez izin penceresi: ${m2 ? "açıldı" : "açılmadı"}`);
-  kare("mikrofon-red-2");
-  if (m2) { dokun(m2); await uyu(1500); not(`ekran: ${yazilar(agac()).slice(0, 12).join(" | ")}`); }
-  gunluk("mikrofonsuz");
-  // ---------- 3) kamera reddedilir ----------
-  if (await cagirmayaKadar("kamera reddedilir")) {
-    const a = await bul(IZIN, 15);
-    if (a) { dokun(a); not("mikrofon izni verildi"); }
-    await uyu(700);
+  if (m2) { dokun(m2); await uyu(1500); }
+  // İki retten sonra Android bir daha sormaz; kalan yol telefonun ayarı.
+  if (await bas(tam("Ayarları aç"), "Ayarları aç", 10)) {
+    await uyu(3000);
+    const on = dene(() => kabuk("dumpsys", "activity", "activities").match(/(?:topResumedActivity|mResumedActivity)[^\n]*/)?.[0]);
+    sonuc("telefonun ayarı açıldı", /com\.android\.settings/.test(on || ""), on || "");
+    kare("ayarlar");
+    kabuk("pm", "grant", PAKET, "android.permission.RECORD_AUDIO");
+    not("mikrofon izni ayardan verildi");
+    kabuk("input", "keyevent", "4");
+    await uyu(1500);
+  }
+  await bas(tam("Tekrar dene"), "Tekrar dene (izin var)", 10);
+  sonuc("izin ayardan gelince hocaya ulaştı", await izle(45, HOCADA));
+  if (await bas(KAMERA, "Kamerayı aç", 10)) {
     const r = await bul(RED, 15);
     if (r) { dokun(r); not("kamera izni reddedildi"); }
-    sonuc("kamerasız da hocaya ulaşılıyor", await izle(40, HOCADA));
-    kare("kamerasiz");
-    if (await bul(/^(Canlı hocayı bitir|End live teacher)$/, 5)) await bas(/^(Canlı hocayı bitir|End live teacher)$/, "bitir");
-    gunluk("kamerasiz");
+    sonuc("kamera reddedilince neden yazıyor", !!(await bul(tam(KAMERASIZ), 10)));
+    kare("kamera-red");
+    sonuc("kamerasız ders sürüyor", (await izle(15, HOCADA)) && !!(await bul(KAMERA, 5)));
   }
+  await bitir();
+  gunluk("mikrofonsuz");
 }
 yaz(kalan ? `\n${kalan} denetim kaldı` : "\nbütün denetimler geçti");
 writeFileSync(`${CIKTI}/sonuc.txt`, satirlar.join("\n") + "\n");
