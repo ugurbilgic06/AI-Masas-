@@ -247,7 +247,12 @@ if (basla) {
   }
   sonuc("A: onaydan sonra ilk dersin hazırlığı açıldı", !!sec);
   if (sec) dokunDugum(sec);
-  const kesfet = await agacta(/^Trending now$/, 20);
+  let kesfet = await agacta(/^Trending now$/, 12);
+  if (!kesfet) {
+    // Kameralı ekrandan dönünce WebView'ın erişilebilirlik ağacı yalnız kökü verebiliyor (23 Ara, Android 16; ekran doğruydu).
+    kabuk("input", "swipe", "500", "1500", "500", "1350", "300");
+    kesfet = await agacta(/^Trending now$/, 12);
+  }
   sonuc("A: internetsiz Keşfet açıldı", !!kesfet);
   await uyu(1500);
   kare("magaza-kesfet");
