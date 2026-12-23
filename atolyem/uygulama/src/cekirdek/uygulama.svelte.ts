@@ -185,7 +185,7 @@ export const ilkKez = () => !Object.values(kayit.ilerleme).some((x) => x.son);
 /** İlk açılışta tek, açık bir başlangıç: örgü atölyesinin en kolay ilk projesi. */
 export const ilkProje = () => ilkKez() ? (atolyeProjeleri("orgu").find((p) => !projeBasladi(p)) ?? null) : null;
 
-function projeSuresi(dk?: number) {
+export function projeSuresi(dk?: number) {
   if (!dk) return "";
   if (dk < 60) return t("{n} dk", { n: dk });
   const saat = Math.floor(dk / 60);

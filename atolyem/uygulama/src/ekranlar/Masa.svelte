@@ -6,7 +6,8 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import ProjeKart from "../tasarim/bilesenler/ProjeKart.svelte";
-  import ProjeSatir from "../tasarim/bilesenler/ProjeSatir.svelte";
+  import ListeBasligi from "../tasarim/bilesenler/ListeBasligi.svelte";
+  import ProjeIzgarasi from "../tasarim/bilesenler/ProjeIzgarasi.svelte";
   import {
     atolyeBilgi,
     atolyeProjeleri,
@@ -15,9 +16,7 @@
     desenAcik,
     desenler,
     fotografAc,
-    geri,
     git,
-    icerik,
     ilerlemeOku,
     katalogAc,
     projeBasladi,
@@ -34,67 +33,36 @@
   const projeler = $derived(atolyeProjeleri(id));
   const vitrin = $derived(atolyeVitrini(id));
   const serbest = $derived(id === "orgu" ? projeBul(SERBEST) : null);
-  const sira = $derived(Math.max(1, (icerik.vitrin?.atolyeler ?? []).findIndex((a) => a.id === id) + 1));
 
   /** Bu atölyede yarım kalanlar, en son çalışılan başta. */
   const yarimlar = $derived(
     projeler.filter((p) => !projeBitti(p) && projeBasladi(p)).sort((a, b) => (ilerlemeOku(b.id).son ?? 0) - (ilerlemeOku(a.id).son ?? 0)),
   );
+  const kendi = $derived(desenler().filter((p) => !p.kaynak));
   const biten = $derived(projeler.filter(projeBitti).length);
   const raflar = $derived(vitrin?.raflar ?? []);
   const kategoriler = $derived(vitrin ? kategoriSay(vitrin, projeler) : []);
   const kartlar = (r: Raf) => rafProjeleri(r, projeBul);
-  const ornekler = $derived(projeler.filter((p) => p.foto || p.id.startsWith("tig-") || p.id.startsWith("sis-") || p.id.startsWith("amigurumi-")).slice(0, 3));
 </script>
 
-{#snippet serit(baslik: string, sag: string | null, liste: Proje[], tumu: (() => void) | null, alt: string | null = null)}
-  <section class="raf">
-    <div class="bolum-bas">
-      <h2 class="h3">{baslik}</h2>
-      {#if tumu}
-        <button class="tumu" onclick={tumu}>{t("Tümü")}<span class="mono">{sag}</span><Simge ad="sag" boyut={15} kalinlik={2} /></button>
-      {:else if sag}
-        <span>{sag}</span>
-      {/if}
-    </div>
-    {#if alt}<p class="raf-alt">{alt}</p>{/if}
-    <div class="serit">
-      {#each liste as p (p.id)}<ProjeKart proje={p} />{/each}
-    </div>
-  </section>
-{/snippet}
-
-<div class="ekran masa sekmeli" style:--kare={at?.renk ?? "var(--alan)"}>
-  <header class="ust-cubuk">
-    <button class="ikon-dugme geri" onclick={geri} aria-label={t("Geri")}><Simge ad="geri" /></button>
-    <span class="etiket ust-etiket"><i class="renk-kare"></i>{t("Atölye {n}", { n: String(sira).padStart(2, "0") })}</span>
-    <span class="etiket">{tn(projeler.length, "{n} proje")}</span>
-  </header>
-
-  {#if ornekler.length}
-    <div class="vitrin-foto" aria-hidden="true">
-      <span class="renk-alan"></span>
-      {#each ornekler as p (p.id)}<span class="kucuk"><ProjeGorsel proje={p} /></span>{/each}
-    </div>
-  {/if}
-
+<div class="ekran masa sekmeli">
+  <ListeBasligi baslik={at?.ad ?? ""} sayi={projeler.length} />
   <section class="bas">
-    <h1 class="h1">{at?.ad ?? ""}</h1>
-    {#if at?.aciklama}<p>{at.aciklama}</p>{/if}
     <button class="foto-dugme" onclick={() => fotografAc(id)}>
       <Simge ad="foto" boyut={22} />
       <span>{at?.foto_dugme ?? t("Fotoğrafını çek, hocayla yap")}</span>
       <Simge ad="disari" boyut={18} />
     </button>
+    {#if at?.aciklama}<p>{at.aciklama}</p>{/if}
   </section>
 
   {#if yarimlar.length}
-    <section class="bolum">
+    <section class="raf">
       <div class="bolum-bas">
         <h2 class="h3">{t("Yarım kalanlar")}</h2>
         <span>{yarimlar.length}</span>
       </div>
-      {#each yarimlar as p (p.id)}<ProjeSatir proje={p} etiket={false} />{/each}
+      <ProjeIzgarasi liste={yarimlar} kare />
     </section>
   {/if}
 
@@ -126,12 +94,25 @@
     {:else if r.tur === "liste"}
       {const liste = $derived(kartlar(r))}
       {#if liste.length}
-        {@render serit(r.baslik ?? t("Projeler"), String(liste.length), liste, liste.length >= 4 ? () => katalogAc({ tur: "raf", id: r.id }, id) : null, r.alt)}
+        <section class="raf">
+          <div class="bolum-bas">
+            <h2 class="h3">{r.baslik ?? t("Projeler")}</h2>
+            {#if liste.length >= 4}
+              <button class="tumu" onclick={() => katalogAc({ tur: "raf", id: r.id }, id)}>
+                {t("Tümü")}<span>{liste.length}</span><Simge ad="sag" boyut={15} kalinlik={2} />
+              </button>
+            {:else}
+              <span>{liste.length}</span>
+            {/if}
+          </div>
+          {#if r.alt}<p class="raf-alt">{r.alt}</p>{/if}
+          <ProjeIzgarasi {liste} />
+        </section>
       {/if}
     {:else if r.tur === "kendi" && id === "orgu" && (serbest || desenAcik())}
-      <section class="bolum son">
+      <section class="raf son">
         <div class="bolum-bas"><h2 class="h3">{t("Kendi işin")}</h2></div>
-        {#each desenler().filter((p) => !p.kaynak) as p (p.id)}<ProjeSatir proje={p} etiket={false} />{/each}
+        {#if kendi.length}<ProjeIzgarasi liste={kendi} kare />{/if}
         {#if desenAcik()}
           <button class="satir proje" onclick={() => git("desen", null)}>
             <span class="kucuk-foto simge-kutu"><Simge ad="foto" boyut={26} /></span>
@@ -158,155 +139,43 @@
 </div>
 
 <style>
-  .geri {
-    margin-left: -11px;
-  }
-
-  .ust-cubuk {
-    display: grid;
-    grid-template-columns: 44px minmax(0, 1fr) auto;
-  }
-
-  .ust-etiket {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--murekkep);
-    font-weight: 650;
-  }
-
-  .vitrin-foto {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr 1fr 1fr;
-    gap: 4px;
-    height: clamp(92px, 25vw, 132px);
-    margin: 4px var(--kenar) 0;
-  }
-
-  .renk-alan {
-    border-radius: var(--foto-kose);
-    background-color: var(--kare);
-    background-image: var(--kareli-kagit);
-    background-position: center;
-  }
-
-  .kucuk {
-    display: block;
-    overflow: hidden;
-    border-radius: var(--foto-kose);
-    background: var(--alan);
-  }
-
-  .bas {
-    padding: 16px var(--kenar) 0;
-  }
-
-  .bas p {
-    margin-top: 8px;
-    color: var(--ikincil);
-    font-size: 16.5px;
-    line-height: 1.42;
-  }
-
+  .bas { margin-inline: var(--kenar); text-align: center; }
+  .bas p { margin-top: 8px; color: var(--ikincil); font-size: 14px; }
   .foto-dugme {
-    display: grid;
-    grid-template-columns: 22px minmax(0, 1fr) 18px;
+    display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
-    min-height: 56px;
-    margin-top: 16px;
-    padding: 10px 16px;
+    min-height: 50px;
+    padding: 10px 15px;
     border-radius: var(--dugme-kose);
-    background: var(--marka-zemin);
-    box-shadow: inset 0 0 0 1.25px var(--marka);
-    color: var(--murekkep);
-    font-size: 16.5px;
-    font-weight: 650;
-    font-stretch: 94%;
+    background: var(--secili);
+    box-shadow: inset 0 0 0 1px var(--secili-cizgi);
+    color: var(--secili-yazi);
+    font-size: 15px;
+    font-weight: 800;
     text-align: left;
+    transition: transform var(--hizli) var(--egri);
   }
 
-  .foto-dugme :global(svg:first-child) {
-    color: var(--marka);
-  }
-
-  .foto-dugme:active {
-    transform: scale(0.985);
-  }
-
-  .bolum {
-    padding: 26px var(--kenar) 0;
-  }
-
-  .bolum.son {
-    padding-top: 34px;
-    padding-bottom: 4px;
-  }
-
-  .raf {
-    padding-top: 32px;
-  }
-
-  .raf > .bolum-bas,
-  .raf-alt {
-    margin: 0 var(--kenar);
-  }
-
-  .raf-alt {
-    margin-top: 8px;
-    color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.38;
-  }
-
+  .foto-dugme span { flex: 1; }
+  .foto-dugme:active { transform: scale(.985); }
+  .raf, .kategoriler { padding-top: 22px; }
+  .bolum-bas { margin: 0 var(--kenar) 12px; align-items: center; gap: 0 8px; }
+  .raf-alt { margin: 0 var(--kenar) 12px; font-size: 15px; color: var(--ikincil); }
   .tumu {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    flex: none;
-    align-self: center;
-    margin: -12px -5px -12px 0;
-    padding: 0 2px 0 12px;
-    color: var(--murekkep);
-    font-size: 14.5px;
-    font-weight: 600;
+    color: var(--marka);
+    font-size: 15px;
+    font-weight: 800;
   }
+  .kategoriler .etiket { margin: 0 var(--kenar) 8px; }
+  .tek, .tum-raf { margin-inline: var(--kenar); }
+  .tum small { display: block; font-size: 14px; color: var(--ikincil); }
 
-  .tumu:active {
-    background: var(--dokunus);
-  }
-
-  .kategoriler {
-    padding-top: 26px;
-  }
-
-  .kategoriler .etiket {
-    margin: 0 var(--kenar);
-    font-weight: 600;
-  }
-
-  .kategoriler .cipler {
-    margin-top: 10px;
-  }
-
-  .tek {
-    margin: 14px var(--kenar) 0;
-  }
-
-  .tum-raf {
-    padding: 34px var(--kenar) 0;
-  }
-
-  .tum small {
-    display: block;
-    margin-top: 3px;
-    color: var(--ikincil);
-    font-size: 12px;
-    font-weight: 500;
-    text-transform: uppercase;
-  }
+  .son .proje { margin: 12px var(--kenar) 0; width: calc(100% - 2 * var(--kenar)); }
 
   .proje {
     display: grid;
@@ -351,7 +220,7 @@
     margin-bottom: 4px;
     font-size: 18px;
     font-weight: 680;
-    font-stretch: 91%;
+    font-family: var(--baslik);
     line-height: 1.22;
     letter-spacing: -0.012em;
     overflow-wrap: anywhere;
@@ -361,7 +230,7 @@
     display: block;
     color: var(--ikincil);
     font-size: 14px;
-    font-weight: 430;
+    font-weight: 600;
     line-height: 1.38;
   }
 </style>

@@ -6,7 +6,13 @@
   import { git, ilerlemeOku, projeBasladi, projeBitti, projeMeta } from "../../cekirdek/uygulama.svelte";
   import { yeniMi, type Proje } from "../../icerik/tipler";
 
-  let { proje: p, genis = false, alt = null }: { proje: Proje; genis?: boolean; alt?: string | null } = $props();
+  let { proje: p, genis = false, alt = null, kare = null, ilk = false }: {
+    proje: Proje;
+    genis?: boolean;
+    alt?: string | null;
+    kare?: string | null;
+    ilk?: boolean;
+  } = $props();
   const il = $derived(ilerlemeOku(p.id));
   const bitti = $derived(projeBitti(p));
   const yarim = $derived(!bitti && projeBasladi(p));
@@ -14,9 +20,11 @@
 
 <button class={["kart", { genis }]} onclick={() => git("proje", p)} data-proje={p.id} style:--ip={p.renk}>
   <span class="foto">
-    <ProjeGorsel proje={p} />
+    <ProjeGorsel proje={p} {kare} />
     {#if bitti}
       <span class="rozet mono"><Simge ad="tamam" boyut={11} kalinlik={2.8} />{t("BİTTİ")}</span>
+    {:else if ilk}
+      <span class="rozet">{t("İLK DERS İÇİN")}</span>
     {:else if !yarim && yeniMi(p)}
       <span class="rozet mono">{t("YENİ")}</span>
     {/if}
@@ -53,6 +61,7 @@
   .rozet {
     position: absolute;
     left: 7px;
+    max-width: calc(100% - 14px);
     bottom: 7px;
     display: flex;
     align-items: center;

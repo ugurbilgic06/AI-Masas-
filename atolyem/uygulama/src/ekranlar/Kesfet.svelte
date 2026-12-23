@@ -1,25 +1,24 @@
 <script lang="ts">
-  // Keşfet (2.0 ana sayfa): kaldığın yer, sonra dünyada ve sosyal medyada öne çıkan işler. Her kartın fotoğrafı
-  // ve tarifi Atölyem'in kendi örnek çalışmasıdır; platform, etiket ve kaynak olduğu gibi yazılır (izlenme
-  // sayısı uydurulmaz). "Hocayla yap" projeyi açar, oradan canlı derse geçilir.
-  import { INGILIZCE, MARKA, seviyeAdi, t } from "../cekirdek/dil";
+  import { INGILIZCE, MARKA, seviyeAdi, t, tn } from "../cekirdek/dil";
   import { SUNUCU } from "../cekirdek/ortam";
   import { metinPaylas } from "../cekirdek/platform";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import Ilerleme from "../tasarim/bilesenler/Ilerleme.svelte";
+  import Klipler from "../tasarim/bilesenler/Klipler.svelte";
+  import HesapYollari from "../tasarim/bilesenler/HesapYollari.svelte";
+  import ServisUyarisi from "../tasarim/bilesenler/ServisUyarisi.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
-  import UstMarka from "../tasarim/bilesenler/UstMarka.svelte";
+  import ProjeKart from "../tasarim/bilesenler/ProjeKart.svelte";
   import {
     akisKartlari,
     atolyeBilgi,
     atolyeler,
     bildir,
     davet,
-    ilkKez,
-    ilkProje,
+    desenler,
     dersBaslat,
     git,
     ilerlemeOku,
+    ilkProje,
     kaydedildiMi,
     kaydetDegistir,
     kayit,
@@ -30,31 +29,27 @@
     sekmeAc,
     tumProjeler,
   } from "../cekirdek/uygulama.svelte";
-  import { kareAl } from "../cekirdek/depo";
   import { sonDers } from "../cekirdek/yardimci";
-  import { SERBEST, atolyesi, type Proje } from "../icerik/tipler";
+  import { kareAl } from "../cekirdek/depo";
+  import { atolyesi, type Proje } from "../icerik/tipler";
   import type { AkisKarti } from "../cekirdek/api";
 
-  /** Kaldığın yer: son çalışılan yarım proje; yoksa başka bir yarım proje. */
-  const devam = $derived.by(() => {
-    const yarim = (p: Proje | null) => !!p && p.id !== SERBEST && !projeBitti(p) && projeBasladi(p);
-    const son = projeBul(kayit.son_proje);
-    if (son && yarim(son)) return son;
-    return (
-      Object.entries(kayit.ilerleme)
-        .filter(([, il]) => il.son)
-        .sort((a, b) => (b[1].son ?? 0) - (a[1].son ?? 0))
-        .map(([id]) => projeBul(id))
-        .find((p) => yarim(p)) ?? null
-    );
-  });
-  const il = $derived(devam ? ilerlemeOku(devam.id) : null);
+  const projeler = $derived(tumProjeler());
+  const devam = $derived([...desenler(), ...projeler]
+    .filter((p) => projeBasladi(p) && !projeBitti(p))
+    .sort((a, b) => {
+      if (a.id === kayit.son_proje) return -1;
+      if (b.id === kayit.son_proje) return 1;
+      return (ilerlemeOku(b.id).son ?? 0) - (ilerlemeOku(a.id).son ?? 0);
+    }));
+  const ilk = $derived(devam.length ? null : ilkProje());
+  const kisa = $derived(projeler.filter(({ sure_dk }) => sure_dk != null && sure_dk > 0 && sure_dk <= 60));
+  const hediye = $derived(projeler.filter((p) => p.kategori?.includes("ozel-gun")));
 
   let secili = $state<string | null>(null);
   const kartlar = $derived(akisKartlari());
   const filtreler = $derived(atolyeler().filter((a) => kartlar.some((k) => k.atolye === a.id)));
   const gorunen = $derived(secili ? kartlar.filter((k) => k.atolye === secili) : kartlar);
-  const projeSayisi = $derived(tumProjeler().length);
 
   function etiketi(k: AkisKarti): string {
     if (k.tur === "kultur") return [t("DÜNYADAN"), k.bolge].filter(Boolean).join(" · ");
@@ -72,184 +67,190 @@
   }
 </script>
 
-<div class="ekran kesfet sekmeli">
-  <UstMarka />
-
-  {#if devam && il}
-    <section class="devam" data-proje={devam.id} style:--ip={devam.renk}>
-      <button class="devam-foto" onclick={() => git("proje", devam)} aria-label={devam.baslik}><ProjeGorsel proje={devam} kare={kareAl(devam.id)} /></button>
-      <div class="devam-yazi">
-        <span class="etiket">{t("Kaldığın yer")}{#if il.son}{" · "}{sonDers(il.son)}{/if}</span>
-        <b>{devam.baslik}</b>
-        <span class="devam-cubuk">
-          <Ilerleme toplam={devam.adimlar.length} tamam={il.tamam} simdi={il.adim} />
-          <span class="mono">{t("{tamam}/{n} adım", { tamam: il.tamam.length, n: devam.adimlar.length })}</span>
-        </span>
+{#snippet raf(baslik: string, liste: Proje[])}
+  {#if liste.length}
+    <section class="raf">
+      <h2>{baslik}</h2>
+      <div class="serit">
+        {#each liste as p (p.id)}<ProjeKart proje={p} ilk={p.id === ilk?.id} />{/each}
       </div>
-      <button class="dugme ikincil devam-dugme" onclick={() => dersBaslat(devam)}>{t("Derse devam et")}<Simge ad="ileri" boyut={18} /></button>
     </section>
-  {:else if ilkKez()}
-    {const ilk = $derived(ilkProje())}
-    <section class="ilk">
-      <h1 class="h2">{t("Ne yapmak istersin?")}</h1>
-      <p>{t("Beğendiğin işe dokun, canlı hocan kameradan işine bakıp adım adım anlatsın.")}</p>
-      {#if ilk}
-        <article class="devam ilk-kart" data-proje={ilk.id} style:--ip={ilk.renk}>
-          <button class="devam-foto" onclick={() => git("proje", ilk)} aria-label={ilk.baslik}><ProjeGorsel proje={ilk} /></button>
-          <div class="devam-yazi">
-            <span class="etiket">{t("İLK DERS İÇİN")}</span>
-            <b>{ilk.baslik}</b>
-            <span class="mono ilk-meta">{meta(ilk)}</span>
-          </div>
-          <button class="dugme devam-dugme" onclick={() => git("proje", ilk)}>{t("Başla")}<Simge ad="ileri" boyut={18} /></button>
-        </article>
-      {/if}
-      {#if davet.acik && davet.girebilir}
-        <button class="dugme ince" onclick={() => panelAc("davet")}>{t("Davet kodun var mı?")}</button>
-      {/if}
+  {/if}
+{/snippet}
+
+<div class="ekran kesfet sekmeli">
+  <Klipler />
+  <ServisUyarisi />
+
+  {#if devam.length}
+    <section class="raf devam">
+      <h2>{t("Kaldığın yer")}</h2>
+      <div class="serit">
+        {#each devam as p (p.id)}
+          {const il = $derived(ilerlemeOku(p.id))}
+          {const adim = $derived(p.adimlar[il.adim]?.baslik)}
+          {const ilerleme = $derived(t("{tamam}/{n} adım", { tamam: il.tamam.length, n: p.adimlar.length }))}
+          <article data-proje={p.id} style:--ip={p.renk}>
+            <button class="devam-foto" onclick={() => git("proje", p)} title={[ilerleme, il.son && sonDers(il.son)].filter(Boolean).join(" · ")}>
+              <span class="kapak"><ProjeGorsel proje={p} kare={kareAl(p.id)} /></span>
+              <b>{p.baslik}</b>
+              <span>{adim || ilerleme}</span>
+            </button>
+            <button class="oynat" aria-label={t("Derse devam et") + " · " + p.baslik} onclick={() => dersBaslat(p)}>
+              <Simge ad="devam" boyut={22} />
+              <svg viewBox="0 0 36 36" aria-hidden="true">
+                <circle cx="18" cy="18" r="17" pathLength="100" stroke-dasharray={100 * il.tamam.length / p.adimlar.length + " 100"} />
+              </svg>
+            </button>
+          </article>
+        {/each}
+      </div>
     </section>
   {/if}
 
+  {@render raf(t("Bir saatte biter"), kisa)}
+  {@render raf(t("Hediye ve özel gün"), hediye)}
+
   <section class="akis">
-    <div class="bolum-bas">
-      <h2 class="h3">{t("Şu an öne çıkanlar")}</h2>
-      <span>{t("HAFTALIK")}</span>
-    </div>
-    {#if filtreler.length > 1}
-      <div class="cipler">
-        <button class={["cip", { secili: !secili }]} aria-pressed={!secili} onclick={() => (secili = null)}>{t("Hepsi")}</button>
-        {#each filtreler as a (a.id)}
-          <button class={["cip", { secili: secili === a.id }]} aria-pressed={secili === a.id} onclick={() => (secili = a.id)} style:--kare={a.renk ?? "var(--cizgi-guclu)"}>
-            <i class="renk-kare"></i>{a.kisa}
-          </button>
+    {#if kartlar.length}
+      <div class="bolum-bas">
+        <h2 class="h3">{t("Şu an öne çıkanlar")}</h2>
+        <span>{t("HAFTALIK")}</span>
+      </div>
+      {#if filtreler.length > 1}
+        <div class="cipler">
+          <button class={["cip", { secili: !secili }]} aria-pressed={!secili} onclick={() => (secili = null)}>{t("Hepsi")}</button>
+          {#each filtreler as a (a.id)}
+            <button class={["cip", { secili: secili === a.id }]} aria-pressed={secili === a.id} onclick={() => (secili = a.id)} style:--kare={a.renk ?? "var(--cizgi-guclu)"}>
+              <i class="renk-kare"></i>{a.kisa}
+            </button>
+          {/each}
+        </div>
+      {/if}
+
+      <div class="kartlar">
+        {#each gorunen as k (k.id)}
+          {const p = $derived(projeBul(k.proje))}
+          {#if p}
+            <article class="kart" data-proje={p.id} style:--ip={p.renk}>
+              <button class="kart-foto" onclick={() => git("proje", p)} aria-label={p.baslik}>
+                <ProjeGorsel proje={p} />
+                <span class="kaynak-etiket mono" lang={k.tur === "kultur" ? undefined : "en"}>{etiketi(k)}</span>
+                <span class="ornek mono">{t("Örnek çalışma")}</span>
+              </button>
+              <h3 class="kart-baslik">{k.baslik}</h3>
+              <p class="kart-metin">{k.metin}</p>
+              {#if k.kaynak}<p class="kaynak mono">{t("Kaynak: {kaynak}", { kaynak: k.kaynak })}</p>{/if}
+              <p class="proje-meta mono" style:--kare={atolyeBilgi(atolyesi(p))?.renk ?? "var(--cizgi-guclu)"}><i class="renk-kare"></i>{meta(p)}</p>
+              <div class="eylem">
+                <button class="dugme" onclick={() => git("proje", p)}>{t("Hocayla yap")}<Simge ad="ileri" boyut={22} /></button>
+                <button class={["ikon-dugme kutu", { dolu: kaydedildiMi(p.id) }]} onclick={() => kaydetDegistir(p)} aria-pressed={kaydedildiMi(p.id)} aria-label={kaydedildiMi(p.id) ? t("Kaydedildi") : t("Kaydet")}>
+                  <Simge ad={kaydedildiMi(p.id) ? "kaydedildi" : "kaydet"} />
+                </button>
+                <button class="ikon-dugme kutu" onclick={() => paylas(k, p)} aria-label={t("Paylaş")}><Simge ad="paylas" /></button>
+              </div>
+            </article>
+          {/if}
         {/each}
       </div>
     {/if}
-
-    <div class="kartlar">
-      {#each gorunen as k (k.id)}
-        {const p = $derived(projeBul(k.proje))}
-        {#if p}
-          <article class="kart" data-proje={p.id} style:--ip={p.renk}>
-            <button class="kart-foto" onclick={() => git("proje", p)} aria-label={p.baslik}>
-              <ProjeGorsel proje={p} />
-              <span class="kaynak-etiket mono" lang={k.tur === "kultur" ? undefined : "en"}>{etiketi(k)}</span>
-              <span class="ornek mono">{t("Örnek çalışma")}</span>
-            </button>
-            <h3 class="kart-baslik">{k.baslik}</h3>
-            <p class="kart-metin">{k.metin}</p>
-            {#if k.kaynak}<p class="kaynak mono">{t("Kaynak: {kaynak}", { kaynak: k.kaynak })}</p>{/if}
-            <p class="proje-meta mono" style:--kare={atolyeBilgi(atolyesi(p))?.renk ?? "var(--cizgi-guclu)"}><i class="renk-kare"></i>{meta(p)}</p>
-            <div class="eylem">
-              <button class="dugme" onclick={() => git("proje", p)}>{t("Hocayla yap")}<Simge ad="ileri" boyut={22} /></button>
-              <button class={["ikon-dugme kutu", { dolu: kaydedildiMi(p.id) }]} onclick={() => kaydetDegistir(p)} aria-pressed={kaydedildiMi(p.id)} aria-label={kaydedildiMi(p.id) ? t("Kaydedildi") : t("Kaydet")}>
-                <Simge ad={kaydedildiMi(p.id) ? "kaydedildi" : "kaydet"} />
-              </button>
-              <button class="ikon-dugme kutu" onclick={() => paylas(k, p)} aria-label={t("Paylaş")}><Simge ad="paylas" /></button>
-            </div>
-          </article>
-        {/if}
-      {/each}
-    </div>
-
     <button class="dugme ikincil hepsi" onclick={() => sekmeAc("atolyeler")}>
-      <span>{t("Bütün atölyeler")}<small class="mono">{t("{n} proje", { n: projeSayisi })}</small></span>
+      <span>{t("Bütün atölyeler")}<small class="mono">{tn(projeler.length, "{n} proje")}</small></span>
       <Simge ad="ileri" boyut={22} />
     </button>
   </section>
+
+  <footer>
+    <HesapYollari satir />
+    {#if davet.acik}
+      <button class="satir" onclick={() => panelAc("davet")}>
+        <Simge ad="paylas" />
+        <span>{davet.girebilir ? t("Davet kodun var mı?") : t("Davet kodu")}</span>
+        <Simge ad="sag" boyut={18} />
+      </button>
+    {/if}
+  </footer>
 </div>
 
 <style>
-  .devam {
-    display: grid;
-    grid-template-columns: 64px minmax(0, 1fr);
-    grid-template-areas: "foto yazi" "dugme dugme";
-    gap: 12px 14px;
-    margin: 4px var(--kenar) 0;
-    padding: 14px;
-    border-radius: 12px;
-    background: var(--beyaz);
-    box-shadow: inset 0 0 0 1px var(--cizgi);
+  .ekran.kesfet::before { background: var(--klip-durum); }
+
+  .raf { margin-bottom: 8px; }
+  .devam { margin-bottom: 17px; }
+  .raf h2 {
+    margin-inline: var(--kenar);
+    font-size: clamp(23px, 6.67vw, 28px);
+    line-height: 34px;
+    letter-spacing: -.5px;
+  }
+
+  .devam .serit { grid-auto-columns: 164px; grid-template-columns: 174px; }
+  @media (prefers-color-scheme: light) {
+    .raf h2 { font-size: clamp(23px, 6.93vw, 28px); line-height: 35px; letter-spacing: -.65px; }
+  }
+  .devam article {
+    position: relative;
+    scroll-snap-align: start;
   }
 
   .devam-foto {
-    grid-area: foto;
-    width: 64px;
-    height: 64px;
-    min-height: 64px;
-    overflow: hidden;
-    border-radius: var(--foto-kose);
-    background: var(--alan);
-  }
-
-  .devam-yazi {
-    grid-area: yazi;
+    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 3px;
-    min-width: 0;
-  }
-
-  .devam-yazi .etiket {
-    font-size: 11px;
-  }
-
-  .devam-yazi b {
-    font-size: 19px;
-    font-weight: 720;
-    font-stretch: 88%;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-
-  .devam-cubuk {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-top: 2px;
-  }
-
-  .devam-cubuk .mono {
-    flex: none;
+    text-align: left;
+    font-size: 13px;
+    line-height: 20px;
     color: var(--ikincil);
-    font-size: 11.5px;
   }
 
-  .devam-dugme {
-    grid-area: dugme;
-    min-height: 48px;
-    font-size: 16.5px;
+  .kapak {
+    width: 100%;
+    height: 109px;
+    border-radius: var(--foto-kose);
   }
 
-  .ilk {
-    padding: 6px var(--kenar) 0;
-  }
-
-  .ilk-kart {
-    margin: 16px 0 4px;
-  }
-
-  .ilk-meta {
-    color: var(--ikincil);
-    font-size: 11.5px;
-  }
-
-  .ilk p {
-    margin-top: 8px;
-    color: var(--ikincil);
-    font-size: 16.5px;
-    line-height: 1.42;
-  }
-
-  .ilk > .dugme {
-    margin-top: 6px;
-    justify-content: flex-start;
-    padding-left: 0;
+  .devam-foto b {
+    margin-top: 7px;
+    font-size: 15px;
+    letter-spacing: -.4px;
+    line-height: 23px;
     color: var(--murekkep);
   }
 
+  .oynat {
+    position: absolute;
+    right: 5px;
+    top: 60px;
+    display: grid;
+    place-items: center;
+    color: var(--oynat-yazi);
+  }
+
+  .oynat::before, .oynat > svg {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--oynat);
+    box-shadow: var(--oynat-golge);
+  }
+
+  .oynat > svg {
+    transform: rotate(-90deg);
+    box-shadow: none;
+    background: none;
+    fill: none;
+    stroke: var(--oynat-halka);
+    stroke-width: 2;
+  }
+
+  .oynat :global(svg:first-child) { position: relative; fill: currentColor; }
+  footer { margin: 26px var(--kenar) 0; }
+  footer span { flex: 1; }
+
   .akis {
-    padding-top: 28px;
+    padding-top: 6px;
   }
 
   .akis > .bolum-bas {
@@ -294,6 +295,7 @@
     position: absolute;
     max-width: calc(100% - 20px);
     padding: 6px 9px 5px;
+    border-radius: 15px;
     background: var(--kagit);
     color: var(--murekkep);
     font-size: 11px;
@@ -301,14 +303,13 @@
     line-height: 1.3;
     letter-spacing: 0.04em;
     text-align: left;
-    text-transform: uppercase;
     overflow-wrap: anywhere;
   }
 
   .kaynak-etiket {
     top: 10px;
     left: 10px;
-    box-shadow: inset 0 0 0 1px var(--murekkep);
+    box-shadow: var(--golge);
   }
 
   .ornek {
@@ -324,8 +325,7 @@
   .kart-baslik {
     margin-top: 14px;
     font-size: 25px;
-    font-weight: 780;
-    font-stretch: 76%;
+    font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -340,7 +340,7 @@
   .kaynak {
     margin-top: 7px;
     color: var(--ikincil);
-    font-size: 11.5px;
+    font-size: 13px;
     line-height: 1.4;
   }
 
@@ -350,39 +350,40 @@
     gap: 7px;
     margin-top: 10px;
     color: var(--ikincil);
-    font-size: 11.5px;
+    font-size: 13px;
     font-weight: 550;
-    text-transform: uppercase;
   }
 
   .eylem {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 48px 48px;
     gap: 8px;
+    align-items: center;
     margin-top: 14px;
   }
 
   .eylem .dugme {
     min-height: 52px;
-    font-size: 17px;
+    font-size: 16px;
+    padding-inline: 10px;
   }
 
   .kutu {
     width: 48px;
-    height: 52px;
-    min-height: 52px;
+    height: 48px;
+    min-height: 48px;
     border-radius: var(--dugme-kose);
     box-shadow: inset 0 0 0 1.25px var(--cizgi-guclu);
   }
 
   .kutu.dolu {
-    background: var(--murekkep);
+    background: var(--secili);
     box-shadow: none;
-    color: var(--beyaz);
+    color: var(--secili-yazi);
   }
 
   .hepsi {
-    width: auto;
+    width: calc(100% - 2 * var(--kenar));
     margin: 26px var(--kenar) 0;
   }
 
@@ -392,7 +393,6 @@
     color: var(--ikincil);
     font-size: 12px;
     font-weight: 500;
-    text-transform: uppercase;
   }
 
   /* Açılmış iPhone Duo ve tablet: kartlar iki sütun, düğmeler aynı hizada. */
