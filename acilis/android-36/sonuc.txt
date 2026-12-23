@@ -1,0 +1,87 @@
+       Android 16 (API 36), WebView 133.0.6943.137
+GEÇTİ  A: paket 2.0.3 (71), hata ayıklama kapalı  versionCode=71 minSdk=26 targetSdk=37
+GEÇTİ  A: reklam kimliği ve kesin alarm izni yok  POST_NOTIFICATIONS, MODIFY_AUDIO_SETTINGS, RECEIVE_BOOT_COMPLETED, INTERNET, ACCESS_NETWORK_STATE, CAMERA, VIBRATE, RECORD_AUDIO, WAKE_LOCK
+GEÇTİ  A: internetsiz ilk açılış  ilk ekran 6274 ms
+GEÇTİ  A: karşılama ekranı çizildi
+GEÇTİ  A, onay ekranı: durum çubuğundaki saat okunuyor  karşıtlık 5.7
+GEÇTİ  A: onay ekranı açıldı, iki kutu var  2 kutu
+GEÇTİ  A: onaydan sonra ilk dersin hazırlığı açıldı
+       ekranda bulunamadı: /^Trending now$/; görünenler: My Workshop
+KALDI  A: internetsiz Keşfet açıldı
+GEÇTİ  A, açılış: çökme yok
+GEÇTİ  A, açılış: eksik sınıf ya da yöntem yok
+GEÇTİ  A, 450 rastgele dokunuş: çökme yok
+GEÇTİ  A, 450 rastgele dokunuş: eksik sınıf ya da yöntem yok
+GEÇTİ  B: sunucuya ulaşıldı
+GEÇTİ  B: bütün eklentiler ve yöntemleri yerinde  App, YasSinyali, Ekran, StatusBar, CubukZemini, SystemBars, LocalNotifications, SplashScreen, Haptics, Purchases, CapacitorCookies, WebView, Filesystem, Share, CapacitorHttp
+       App.getInfo: tamam {"name":"My Workshop","id":"com.vardan.atolyem","build":"71","version":"2.0.3"} (2 ms)
+GEÇTİ  B: App.getInfo
+       Haptics.impact: tamam null (7 ms)
+       StatusBar.setBackgroundColor: tamam null (2 ms)
+GEÇTİ  B: titreşim ve durum çubuğu
+       YasSinyali.kontrol: tamam {"uygulanir":false,"durum":"hata"} (8 ms)
+GEÇTİ  B: yaş sinyali yanıt veriyor
+GEÇTİ  B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı  com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
+GEÇTİ  B: tarayıcıdan uygulamaya dönüldü
+GEÇTİ  B: iki kutu işaretlendi
+GEÇTİ  B: Keşfet açıldı
+GEÇTİ  B: açılış sayacına istek gitmedi  1 istek betikte yanıtlandı
+GEÇTİ  B, davet: klavye açıkken yazı alanı görünüyor  170-228 px; sayfa 839 → 527, görünen 527, kayma 0
+GEÇTİ  B, davet: klavye açıkken düğmesi görünüyor  170-228 px
+GEÇTİ  B, davet: klavye kapanınca sayfa eski boyuna döndü
+GEÇTİ  B, bildir: klavye açıkken yazı alanı görünüyor  328-440 px; sayfa 839 → 527, görünen 527, kayma 0
+GEÇTİ  B, bildir: klavye açıkken düğmesi görünüyor  456-514 px
+GEÇTİ  B, bildir: klavye kapanınca sayfa eski boyuna döndü
+GEÇTİ  B: yarıda kalan izin isteği uygulamayı kapatmadı  com.vardan.atolyem/.MainActivity
+GEÇTİ  B: kamera izni verilmeyince nedeni yazıyor
+GEÇTİ  B: kamera izni sistem penceresiyle soruldu  Allow My Workshop to take pictures and record video?
+GEÇTİ  B: Take photo telefonun kamerasını açtı  com.android.camera2/com.android.camera.CaptureActivity
+GEÇTİ  B: çekilen fotoğraf uygulamaya geldi  29×29 square pegboard · 841 beads
+GEÇTİ  B: galeri seçicisi açıldı  com.google.android.photopicker/com.android.photopicker.PhotopickerGetContentActivity
+GEÇTİ  B: seçmeden dönülünce uygulama yerinde
+       Filesystem.writeFile: tamam {"uri":"file:///data/user/0/com.vardan.atolyem/cache/atolyem-deneme.jpg"} (179 ms)
+GEÇTİ  B: görsel paylaşım menüsü açıldı ve vazgeçilebildi  com.android.intentresolver/.ChooserActivityLauncher hata Share canceled
+GEÇTİ  B: bildirim izni sistem penceresiyle soruldu  Allow My Workshop to send you notifications?
+       bildirim izni: {"display":"granted"}
+       LocalNotifications.schedule: tamam {"notifications":[{"id":4999}]} (5 ms)
+GEÇTİ  B: hatırlatma bildirimi telefona düştü
+GEÇTİ  B: geri tuşu Keşfet'e döndü
+GEÇTİ  B: proje açıldı, fotoğrafı geldi
+       ekranda bulunamadı: /permission_allow_foreground_only_button|permission_allow_button/; görünenler: My Workshop | STEP | 01 | /06 | Flip camera | End lesson | SETUP | BEADED BAG CHARM | Set up your table | Good light | Your work is clearly visible. | Say something | Let's test the microphone. | Keep your hands in view
+GEÇTİ  B: mikrofon izni sistem penceresiyle soruldu  Allow My Workshop to record audio?
+GEÇTİ  B: kamera görüntüsü açık
+GEÇTİ  B, masa kontrolü: sayfa saatin altında kalmıyor  üst pay 0, sayfa 839 / ekran 915
+GEÇTİ  B, masa kontrolü: ekran açık tutuluyor
+GEÇTİ  B, masa kontrolü: durum çubuğundaki saat okunuyor  karşıtlık 21.0
+GEÇTİ  B: canlı hoca bağlandı  STEP 01/06 10:00 Teacher listening GOAL 15-18 CM LAYOUT Plan the design on the table Before stringing, lay the beads out in order on a towel. A 15-18 cm (6-7 in
+GEÇTİ  B: hocanın sesi geldi ve hoparlöre verildi  10 parça
+       canlı derste saatin karşıtlığı 21.0 (arkası kamera görüntüsü)
+       canlı ekran: STEP 01/06 9:53 TEACHERWelcome! I'm My Workshop's AI teacher, here to help you make jewelry. Please set up your phone so I can see your hands and your work clearly. Teacher speaking GOAL 15-18 CM LAYOUT Plan the design on the table Before stringing, lay the be
+GEÇTİ  B: canlı derste mikrofon ve kamera hocaya gidiyor, ses saati ilerliyor  10 ses, 3 kare, saat +10.6 sn, açık: audio, video
+GEÇTİ  B: canlı derste ekran açık tutuluyor
+GEÇTİ  B: uygulamadan çıkıp dönünce mikrofon ve kamera hocaya gidiyor, ses saati ilerliyor  8 ses, 1 kare, saat +3.9 sn, açık: audio, video
+GEÇTİ  B, derse dönünce: sayfa saatin altında kalmıyor  üst pay 0, sayfa 839 / ekran 915
+GEÇTİ  B: dönünce hoca yanıt veriyor  8 parça
+GEÇTİ  B: 55 saniye çıkınca ders duraklatıldı
+GEÇTİ  B: dönünce kamera, mikrofon ve hoca kendiliğinden açılmadı  0 açık iz, 0 yeni bağlantı
+GEÇTİ  B: duraklatılan derste ekran telefonun süresine bırakıldı
+GEÇTİ  B: devam edince masa kontrolüne dönüldü
+GEÇTİ  B: ders kapandı, özet ekranı geldi
+GEÇTİ  B: ders bitince ekran telefonun süresine bırakıldı
+GEÇTİ  B: ders bitince kamera ve mikrofon kapandı
+GEÇTİ  B, ders sonu: durum çubuğundaki saat okunuyor  karşıtlık 5.7
+GEÇTİ  B, ders sonu: sayfa saatin altında kalmıyor  üst pay 0, sayfa 839 / ekran 915
+       giden: {"kare":8,"ses":100,"ping":2,"yakin":2}, iletiler: {"ac:":2,"al:atolyem.hazir":2,"al:response.created":4,"al:atolyem.altyazi":25,"al:response.output_audio.delta":95,"al:response.done":3,"al:pong":2,"kapandi:1006":2,"al:atolyem.arac":1,"al:speech_started":1}
+       Purchases.configure: tamam null (25 ms)
+       Purchases.getOfferings: hata 11 There was a credentials issue. Check the underlying error for more details. (121 ms)
+       Purchases.getCustomerInfo: hata 11 There was a credentials issue. Check the underlying error for more details. (145 ms)
+GEÇTİ  B: satın alma eklentisi kuruluyor, geçersiz anahtarda hata dönüyor
+GEÇTİ  B: geri tuşu özetten projeye döndü
+GEÇTİ  B: geri tuşu projeden Keşfet'e döndü
+GEÇTİ  B: geri tuşu Keşfet'te uygulamayı küçülttü, kapatmadı
+GEÇTİ  B: geri dönünce kaldığı yerde
+GEÇTİ  B: sayfada hata yok
+GEÇTİ  B: çökme yok
+GEÇTİ  B: eksik sınıf ya da yöntem yok
+
+1 denetim kaldı
