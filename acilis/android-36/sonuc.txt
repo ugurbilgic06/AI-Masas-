@@ -1,26 +1,37 @@
        Android 16 (API 36), WebView 133.0.6943.137
 GEÇTİ  A: paket 2.0.3 (71), hata ayıklama kapalı  versionCode=71 minSdk=26 targetSdk=37
 GEÇTİ  A: reklam kimliği ve kesin alarm izni yok  POST_NOTIFICATIONS, MODIFY_AUDIO_SETTINGS, RECEIVE_BOOT_COMPLETED, INTERNET, ACCESS_NETWORK_STATE, CAMERA, VIBRATE, RECORD_AUDIO, WAKE_LOCK
-GEÇTİ  A: internetsiz ilk açılış  ilk ekran 5402 ms
+GEÇTİ  A: internetsiz ilk açılış  ilk ekran 3091 ms
 GEÇTİ  A: karşılama ekranı çizildi
 GEÇTİ  A, onay ekranı: durum çubuğundaki saat okunuyor  karşıtlık 5.7
 GEÇTİ  A: onay ekranı açıldı, iki kutu var  2 kutu
 GEÇTİ  A: onaydan sonra ilk dersin hazırlığı açıldı
        ekranda bulunamadı: /^Trending now$/; görünenler: My Workshop
-       ekranda bulunamadı: /^Trending now$/; görünenler: My Workshop
-KALDI  A: internetsiz Keşfet açıldı
+       Keşfet çizildi, ağaç yalnız kökü verdi: uygulama yeniden açıldı
+GEÇTİ  A: internetsiz Keşfet açıldı
+GEÇTİ  A: internetsiz atölyeler listelendi  Knitting and crochet 30 projects NEW Crochet, knitting, amigurumi
+GEÇTİ  A: atölye sayfası açıldı
+GEÇTİ  A: internetsiz proje açıldı
+GEÇTİ  A: proje adımları okunurken ekran açık tutuluyor
+GEÇTİ  A: ikinci açılış doğrudan Keşfet'e geldi
+GEÇTİ  A: Keşfet'te ekran telefonun süresine bırakıldı
+GEÇTİ  A, ikinci açılış: durum çubuğundaki saat okunuyor  karşıtlık 5.7
+GEÇTİ  A, karanlık mod: durum çubuğundaki saat okunuyor  karşıtlık 5.7
+GEÇTİ  A, karanlık mod: sayfa yerinden oynamadı  1256 → 1256
+GEÇTİ  A, açık mod: durum çubuğundaki saat okunuyor  karşıtlık 5.7
+GEÇTİ  A, açık mod: sayfa yerinden oynamadı  1256 → 1256
 GEÇTİ  A, açılış: çökme yok
 GEÇTİ  A, açılış: eksik sınıf ya da yöntem yok
 GEÇTİ  A, 450 rastgele dokunuş: çökme yok
 GEÇTİ  A, 450 rastgele dokunuş: eksik sınıf ya da yöntem yok
 GEÇTİ  B: sunucuya ulaşıldı
 GEÇTİ  B: bütün eklentiler ve yöntemleri yerinde  App, YasSinyali, Ekran, StatusBar, CubukZemini, SystemBars, LocalNotifications, SplashScreen, Haptics, Purchases, CapacitorCookies, WebView, Filesystem, Share, CapacitorHttp
-       App.getInfo: tamam {"name":"My Workshop","id":"com.vardan.atolyem","build":"71","version":"2.0.3"} (8 ms)
+       App.getInfo: tamam {"name":"My Workshop","id":"com.vardan.atolyem","build":"71","version":"2.0.3"} (4 ms)
 GEÇTİ  B: App.getInfo
-       Haptics.impact: tamam null (10 ms)
-       StatusBar.setBackgroundColor: tamam null (1 ms)
+       Haptics.impact: tamam null (8 ms)
+       StatusBar.setBackgroundColor: tamam null (0 ms)
 GEÇTİ  B: titreşim ve durum çubuğu
-       YasSinyali.kontrol: tamam {"uygulanir":false,"durum":"hata"} (8 ms)
+       YasSinyali.kontrol: tamam {"uygulanir":false,"durum":"hata"} (14 ms)
 GEÇTİ  B: yaş sinyali yanıt veriyor
 GEÇTİ  B: gizlilik metni tarayıcıda açıldı, uygulama açık kaldı  com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity
 GEÇTİ  B: tarayıcıdan uygulamaya dönüldü
@@ -40,11 +51,11 @@ GEÇTİ  B: Take photo telefonun kamerasını açtı  com.android.camera2/com.an
 GEÇTİ  B: çekilen fotoğraf uygulamaya geldi  29×29 square pegboard · 841 beads
 GEÇTİ  B: galeri seçicisi açıldı  com.google.android.photopicker/com.android.photopicker.PhotopickerGetContentActivity
 GEÇTİ  B: seçmeden dönülünce uygulama yerinde
-       Filesystem.writeFile: tamam {"uri":"file:///data/user/0/com.vardan.atolyem/cache/atolyem-deneme.jpg"} (140 ms)
+       Filesystem.writeFile: tamam {"uri":"file:///data/user/0/com.vardan.atolyem/cache/atolyem-deneme.jpg"} (103 ms)
 GEÇTİ  B: görsel paylaşım menüsü açıldı ve vazgeçilebildi  com.android.intentresolver/.ChooserActivityLauncher hata Share canceled
 GEÇTİ  B: bildirim izni sistem penceresiyle soruldu  Allow My Workshop to send you notifications?
        bildirim izni: {"display":"granted"}
-       LocalNotifications.schedule: tamam {"notifications":[{"id":4999}]} (5 ms)
+       LocalNotifications.schedule: tamam {"notifications":[{"id":4999}]} (4 ms)
 GEÇTİ  B: hatırlatma bildirimi telefona düştü
 GEÇTİ  B: geri tuşu Keşfet'e döndü
 GEÇTİ  B: proje açıldı, fotoğrafı geldi
@@ -60,9 +71,9 @@ GEÇTİ  B: ders bitince kamera ve mikrofon kapandı
 GEÇTİ  B, ders sonu: durum çubuğundaki saat okunuyor  karşıtlık 5.7
 GEÇTİ  B, ders sonu: sayfa saatin altında kalmıyor  üst pay 0, sayfa 839 / ekran 915
        giden: {}, iletiler: {}
-       Purchases.configure: tamam null (24 ms)
-       Purchases.getOfferings: hata 11 There was a credentials issue. Check the underlying error for more details. (607 ms)
-       Purchases.getCustomerInfo: hata 11 There was a credentials issue. Check the underlying error for more details. (163 ms)
+       Purchases.configure: tamam null (15 ms)
+       Purchases.getOfferings: hata 11 There was a credentials issue. Check the underlying error for more details. (79 ms)
+       Purchases.getCustomerInfo: hata 11 There was a credentials issue. Check the underlying error for more details. (95 ms)
 GEÇTİ  B: satın alma eklentisi kuruluyor, geçersiz anahtarda hata dönüyor
 GEÇTİ  B: geri tuşu özetten projeye döndü
 GEÇTİ  B: geri tuşu projeden Keşfet'e döndü
@@ -72,4 +83,4 @@ GEÇTİ  B: sayfada hata yok
 GEÇTİ  B: çökme yok
 GEÇTİ  B: eksik sınıf ya da yöntem yok
 
-1 denetim kaldı
+bütün denetimler geçti
