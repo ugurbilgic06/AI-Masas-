@@ -2461,7 +2461,7 @@ export class Oturum extends DurableObject {
           o.kamera = true;
           gecmisEkle("uyg", "Öğrenci kamerasını açtı.");
           const calma = s.bekleyenArac || s.gosterim || s.dinleniyor;
-          komutSonucu(calma ? KAMERA_ACILDI : `${KAMERA_ACILDI} Son kareye bak, sonra tek kısa cümle söyle. Karede öğrenci ya da enstrümanı yoksa "Seni göremiyorum" de ve telefonu kendisine çevirmesini iste. Öğrenci var ama çalan eller yoksa ya da seçilmiyorsa telefonu ellerini de gösterecek şekilde çevirmesini iste. Yalnız hepsi açıkça görünüyorsa gördüğün bir şeyi söyle. Karede görmediğin duruşu, tutuşu ya da eli övme, onun yüzünden adımı tamamlama. Ardından kaldığın yerden devam et.`, !calma);
+          komutSonucu(calma ? KAMERA_ACILDI : `${KAMERA_ACILDI} Görüntü daha yeni geliyor ve telefon henüz yerinde değil: şimdi ne gördüğünü ya da göremediğini söyleme, duruşunu ve tutuşunu değerlendirme, övme, adımı tamamlama. Yalnız tek kısa cümleyle telefonu kendisini, enstrümanını ve çalan ellerini gösterecek şekilde yerleştirmesini, hazır olunca söylemesini iste ve orada dur.`, !calma);
           break;
         }
         case "adim": {
