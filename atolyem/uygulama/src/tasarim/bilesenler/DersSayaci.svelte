@@ -6,7 +6,8 @@
   } = $props();
 
   const toplam = $derived(hedefSayisi(hedef) ?? Number(hedef?.match(/^(\d+) (?:yarım|uzun) çubuk/)?.[1] ?? 0));
-  const sayi = $derived(ilmek ?? (bitti && toplam ? toplam : undefined));
+  // Adım tamamlandıysa eksik kalmış sayım gösterilmez ("tamam" ile çelişir).
+  const sayi = $derived(bitti && ilmek != null && ilmek < toplam ? undefined : (ilmek ?? (bitti && toplam ? toplam : undefined)));
   const birim = $derived(toplam && hedef?.startsWith(String(toplam)) ? hedef.slice(String(toplam).length).trim() : t("ilmek"));
   const ayrinti = $derived(hedef && (!toplam || !hedef.startsWith(String(toplam))) ? hedef : "");
   const kisa = $derived(birim.length <= 10 && String(sayi ?? 0).length <= 2 && toplam < 100);
@@ -29,7 +30,7 @@
         {/each}
       </div>
     {/if}
-  {:else if toplam}
+  {:else if toplam && !bitti}
     <span>{t("Hedef {hedef}", { hedef: hedef ?? "" })}</span>
   {/if}
   {#if ayrinti && (sayi != null || !toplam)}<small>{ayrinti}</small>{/if}
@@ -69,7 +70,7 @@
   .bitti.kisa { font-size: clamp(18px, 6vw, 24px); }
   .bitti.kisa b { font-size: 3.08em; }
   small { display: block; margin-top: 4px; font-size: .87em; }
-  .zincir { display: flex; gap: 1.5%; padding: 4px 2% 2px; width: 100%; }
+  .zincir { display: flex; gap: 1.5%; padding: 4px 2% 2px; width: 100%; min-width: 150px; }
   .zincir i {
     flex: 1;
     aspect-ratio: 1.36;

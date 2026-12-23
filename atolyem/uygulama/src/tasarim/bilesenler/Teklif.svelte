@@ -34,13 +34,14 @@
       if (ek) {
         const dk = ekDk(p);
         const birim = magaza.dkBasiFiyat(p, dk);
-        return { p, ad: tn(dk, "{n} dakika"), alt: `${t("Tek seferlik, süresi dolmaz")}${birim ? ` · ${t("dakikası {fiyat}", { fiyat: birim })}` : ""}`, donem: "" };
+        return { p, ad: tn(dk, "{n} dakika"), alt: `${t("Tek seferlik, süresi dolmaz")}${birim ? ` · ${t("dakikası {fiyat}", { fiyat: birim })}` : ""}`, aylik: "", donem: "" };
       }
       const b = bilgi(p);
       return {
         p,
         ad: b.ad,
-        alt: `${t("Ayda {n} dk canlı ders", { n: b.dkAy })}${b.yillik && p.product.pricePerMonthString ? ` · ${t("aylık {fiyat}", { fiyat: p.product.pricePerMonthString })}` : ""}`,
+        alt: t("Ayda {n} dk canlı ders", { n: b.dkAy }),
+        aylik: b.yillik && p.product.pricePerMonthString ? t("aylık {fiyat}", { fiyat: p.product.pricePerMonthString }) : "",
         donem: b.yillik ? t("yıl") : t("ay"),
       };
     }),
@@ -111,7 +112,7 @@
           <span class="yuv" aria-hidden="true">{#if secili === r.p.identifier}<Simge ad="tamam" boyut={18} kalinlik={3} />{/if}</span>
           <span class="ad">
             <b>{r.ad}</b>
-            <small>{r.alt}</small>
+            <small>{r.alt}{#if r.aylik}<br />{r.aylik}{/if}</small>
           </span>
           <span class="fiyat">{r.p.product.priceString}{#if r.donem}<small>/ {r.donem}</small>{/if}</span>
         </button>

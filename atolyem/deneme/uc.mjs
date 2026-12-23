@@ -43,16 +43,18 @@ async function sayfa(tarayici, izinli, onceki) {
   page.on("console", (m) => m.type() === "error" && !/WebSocket|ERR_|404/.test(m.text()) && console.log("  KONSOL:", m.text()));
   return { ctx, page };
 }
+// 3.0: uygulama Keşfet'le açılır; onay ilk ders istenince gelir ve kabulden sonra hazırlık açılır.
+const ilkKart = (page) => page.getByRole("button", { name: /Tığ işine ilk adım/ }).first();
 async function gir(page) {
   await page.goto(ADRES);
-  await page.getByRole("button", { name: "Başlayalım" }).click();
+  await derseGir(page);
   await page.locator("label.kutu").nth(0).click({ position: { x: 12, y: 18 } });
   await page.locator("label.kutu").nth(1).click({ position: { x: 12, y: 18 } });
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
 }
 async function derseGir(page) {
-  await page.getByRole("button", { name: "Başla", exact: true }).click();
-  await page.getByRole("button", { name: /Derse başla/ }).click();
+  await ilkKart(page).click();
+  await page.locator(".ekran.proje .alt-alan .dugme").first().click();
 }
 async function hocayiCagir(page) {
   await page.getByRole("button", { name: /Hocayı çağır/ }).waitFor();
@@ -106,10 +108,10 @@ if (calis("ilk")) {
     const satir = page.locator(".kontrol-listesi li").first();
     await satir.getByText("Elinde olsun").waitFor({ timeout: 8000 });
     const p = (await (await fetch(`${YEREL}/api/projeler?k=2`)).json()).projeler.find((p) => p.id !== "serbest");
-    not("onay → ilk projenin hazırlığı, ilk satırda malzemeler", (await page.locator(".hoca .kirp").textContent()) === p.baslik && (await satir.locator("small").allInnerTexts()).join() === p.malzemeler.slice(0, 3).join());
+    not("onay → ilk projenin hazırlığı, ilk satırda malzemeler", (await page.locator(".hoca .proje-adi").textContent()) === p.baslik && (await satir.locator("small").allInnerTexts()).join() === p.malzemeler.slice(0, 3).join());
     await hocayiCagir(page);
     not("Hocayı çağır → canlı ders", await page.locator(".kontroller").isVisible());
-    not("kısa yolun adımları birer kez gitti", adimlar.sort().join() === "basla,cagir,hazirlik,izin,onay", adimlar.join());
+    not("kısa yolun adımları birer kez gitti", adimlar.sort().join() === "basla,cagir,hazirlik,izin,onay,proje", adimlar.join());
   } catch (e) {
     not("ilk ders", false, e.message.split("\n")[0]);
   }
@@ -130,7 +132,7 @@ if (calis("ilk")) {
     not("ikinci açılışta ders kendiliğinden açılmadı", !(await page.locator(".canli").count()));
     await derseGir(page);
     await page.getByRole("button", { name: "Hocayı çağır" }).waitFor();
-    not("olağan hazırlıkta kısa yola özgü satır ve düğme yok", !(await page.getByText(/Elinde olsun|Başka bir proje seç/).count()));
+    not("hiç ders yapmadan yeniden girince hazırlık yine malzemeleri gösterir", (await page.getByText("Elinde olsun").count()) === 1);
   } catch (e) {
     not("ilk dersten vazgeçme", false, e.message.split("\n")[0]);
   }
@@ -400,7 +402,8 @@ async function kapatma() {
     const kart = y.page.locator("section.devam");
     await kart.waitFor({ timeout: 15000 });
     const yazi = (await kart.innerText()).replace(/\s+/g, " ");
-    not("kapatma: ilk adımda kapanan ders ana ekranda duruyor", /KALDIĞIN YER/i.test(yazi) && /0\/\d+ adım/i.test(yazi), yazi.slice(0, 100));
+    const sayim = (await kart.locator(".devam-foto").first().getAttribute("title")) ?? "";
+    not("kapatma: ilk adımda kapanan ders ana ekranda duruyor", /Kaldığın yer/i.test(yazi) && /0\/\d+ adım/i.test(sayim), `${yazi.slice(0, 80)} (${sayim})`);
     await ekran(y.page, "5d-kapatma");
     await y.page.getByRole("button", { name: "Derse devam et" }).first().click();
     await y.page.getByRole("button", { name: /Hocayı çağır|Derse devam/ }).first().waitFor({ timeout: 8000 });
@@ -478,10 +481,9 @@ if (calis("geri")) {
     await gir(page);
     await page.getByText("Elinde olsun").waitFor();
     await bas();
-    await page.getByText("İLK DERS İÇİN").waitFor();
-    not("geri tuşu: ilk hazırlık → Keşfet", !(await page.locator(".ekran.son").count()));
-    await page.getByRole("button", { name: "Başla", exact: true }).click();
-    await page.getByRole("button", { name: /Derse başla/ }).waitFor();
+    await bekle(800);
+    await page.locator(".ekran.proje").waitFor();
+    not("geri tuşu: ilk hazırlık → proje sayfası", !(await page.locator(".ekran.son").count()));
     await bas();
     await bekle(500);
     not("geri tuşu: proje → Keşfet (ilk ders kartı)", await page.getByText("İLK DERS İÇİN").isVisible());

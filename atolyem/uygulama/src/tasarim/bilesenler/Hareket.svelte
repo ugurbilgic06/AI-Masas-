@@ -29,8 +29,8 @@
       return alt;
     }
     function sigdir() {
-      // En uzun anlatım için kısa ekranda dört, ötekinde altı satıra kadar.
-      const cok = az === 1 ? 1 : window.innerHeight < 700 ? az + 2 : az + 4;
+      // En uzun anlatım da kesilmesin: satır sınırı ekran boyuna göre artar.
+      const cok = az === 1 ? 1 : Math.max(az + 2, Math.min(9, Math.floor((window.innerHeight * 0.22) / 21)));
       let adet = az;
       while (enBuyuk(adet) < 24 && adet < cok) adet++;
       alan.scrollTop = 0;

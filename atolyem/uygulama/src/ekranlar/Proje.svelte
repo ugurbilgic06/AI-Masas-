@@ -13,7 +13,6 @@
   import { okurkenAcik } from "../cekirdek/platform";
   import { hafizaOku, sozAl } from "../cekirdek/hafiza";
   import { sonDers } from "../cekirdek/yardimci";
-  import { hedefSayisi } from "../icerik/sema";
   import { pikselGorunum } from "../icerik/piksel";
   import { turAdi, type Proje } from "../icerik/tipler";
 
@@ -130,7 +129,6 @@
     </div>
     {#each p.adimlar as a, i}
       {const tamam = $derived(il.tamam.includes(i))}
-      {const hedef = $derived(hedefSayisi(a.hedef))}
       <div class={["durak", { cift: i % 2, donus: i === donus, ters: i >= donus, son: !urunAltta && i >= n - 3 }]}>
         <button
           class={["adim", { tamam, simdi: i === il.adim && !bitti && basladi }]}
@@ -140,7 +138,6 @@
           <span class="no">{i + 1}</span>
           <span class="ad">{a.baslik}</span>
           {#if tamam}<Simge ad="tamam" boyut={19} kalinlik={2.5} />{/if}
-          {#if hedef !== null}<span class="hedef">{hedef}</span>{/if}
         </button>
         {#if acik === i}
           <div class="anlatim">
@@ -228,7 +225,7 @@
   }
   .kaldigin h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
   .kaldigin p, .kaldigin small { display: block; margin-top: 7px; }
-  .kaldigin span, .kaldigin small, .ekler, .alt-alan small {
+  .kaldigin span, .kaldigin small, .ekler {
     font: 600 14px/1.4 var(--govde);
     color: var(--ikincil);
   }
@@ -241,7 +238,8 @@
     --urun: clamp(90px, 29vw, 142px);
     position: relative;
     isolation: isolate;
-    margin: 3px var(--kenar) 0;
+    width: min(100% - 2 * var(--kenar), 520px);
+    margin: 3px auto 0;
     padding-bottom: 20px;
   }
   .ilerleme {
@@ -268,7 +266,8 @@
 
   .durak { padding-left: 10px; }
   .durak.cift { padding-left: 32px; }
-  .durak.son { padding-right: var(--urun); }
+  /* Ürün görselinin ışık payı yazının üstüne binebilir; adlar tek satırda kalır. */
+  .durak.son { padding-right: calc(var(--urun) - 24px); }
   .durak.son .adim { gap: 8px; }
   .yol.urunAltta { padding-bottom: calc(var(--urun) + 12px); }
   .adim {
@@ -304,13 +303,6 @@
   }
   .adim :global(svg), .simdi, .adim[aria-expanded="true"] { color: var(--dugum-secili); }
   .simdi .no { box-shadow: 0 0 0 3px var(--kagit), 0 0 0 5px var(--dugum-secili); }
-  .hedef {
-    flex: none;
-    margin-inline-start: auto;
-    color: var(--ikincil);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-  }
   .anlatim {
     margin: 4px 0 12px calc(var(--cap) + 12px);
     color: var(--ikincil);
@@ -335,6 +327,7 @@
     padding-block: 6px 18px;
     box-shadow: none;
   }
+  .alt-alan .dugme { max-width: 520px; margin-inline: auto; }
   .ekler { padding: 0 var(--kenar); text-align: center; }
   .ekler p { padding: 14px 0 4px; font-size: 13px; color: var(--ikincil); }
   .dugme.uyari { color: var(--tehlike); }
@@ -349,7 +342,6 @@
     .durak.ters.son { padding-left: var(--urun); }
     .durak.son:not(.ters) { padding-right: 0; }
     .ters .adim { flex-direction: row-reverse; text-align: right; }
-    .ters .hedef { margin: 0 auto 0 0; }
     .ters .anlatim { margin-inline: 0 calc(var(--cap) + 12px); }
     .urun { right: auto; left: -8px; }
   }

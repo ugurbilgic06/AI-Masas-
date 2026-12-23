@@ -586,7 +586,7 @@ export function desenKaldir(p: Proje) {
 export function dersBaslat(p: Proje) {
   if (ders.etkin) return;
   if (!onayGecerli()) return onayIste(() => dersBaslat(p));
-  // Hiç ders yapmamış kişi: hazırlıkta malzemeler de görünür, vazgeçerse ana sayfaya döner.
+  // Hiç ders yapmamış kişi: hazırlıkta malzemeler ve "Başka bir proje seç" de görünür.
   const kisaYol = ilkKez();
   ders.proje = p;
   if (sureBitti()) {
@@ -633,7 +633,8 @@ function dersBitti(s: Sonuc, oncekiSonProje: string | undefined) {
     kaydet();
     ders.etkin = null;
     ders.proje = null;
-    return anaSayfa();
+    // Dersin açıldığı ekrana dönülür (ana sayfa ya da proje sayfası).
+    return geri();
   }
   if (s.kare && p) kareYaz(p.id, s.kare);
   // Sunucunun kesin sayısı birazdan gelir; o zamana dek masada eski süre görünmesin.

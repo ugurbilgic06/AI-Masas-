@@ -234,7 +234,7 @@
     margin: 0 0 -22px auto;
   }
 
-  .noktalar button { display: grid; place-items: center; }
+  .noktalar button { display: grid; place-items: center; min-width: 0; padding: 0 3px; }
   i {
     width: 8px;
     height: 8px;
@@ -248,10 +248,17 @@
     font-size: clamp(21px, 6.55vw, 29px);
   }
 
+  /* Aydınlık temada koyu klip zemine eritilince pus gibi durur: köşeli kart olarak gösterilir. */
   @media (prefers-color-scheme: light) {
-    .klip::after {
-      background: linear-gradient(var(--kagit), var(--klip-ust) calc(var(--ust-pay) + 28px), var(--klip-saydam) calc(var(--ust-pay) + 78px) 69%, var(--kagit));
+    .klip {
+      top: 54px;
+      inset-inline: var(--kenar);
+      height: calc(var(--klip-boy) - 70px);
+      border-radius: 28px;
+      overflow: hidden;
     }
+    .klip::after { display: none; }
+    .bilgi { margin-top: calc(var(--klip-boy) - 70px + 54px - 49px + 12px); }
   }
 
   @media (min-width: 370px) {

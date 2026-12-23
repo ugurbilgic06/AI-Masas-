@@ -75,10 +75,12 @@
     padding-top: 10px;
   }
 
+  /* Çizimdeki ip ve tığ ekran kenarına kadar uzanır. */
   .sahne {
     position: relative;
     background: var(--goster-isik);
-    width: 100%;
+    width: calc(100% + 2 * var(--pay, 0px));
+    margin-inline-start: calc(-1 * var(--pay, 0px));
   }
 
   .sahne :global(.teknik-svg) {

@@ -207,7 +207,7 @@
         <button class="dugme" onclick={() => anaSayfa()}>{t("Ana sayfaya dön")}</button>
       {/if}
       {#if kutlama}
-        <p class="etiket zaman">{t("Ders bitti · {saat}", { saat: saatYazi })}{#if s.sureDk} · {t("{n} dk", { n: s.sureDk })}{/if}</p>
+        <p class="etiket zaman">{t("Ders bitti · {saat}", { saat: saatYazi })}{#if s.sureDk}{" · " + t("{n} dk", { n: s.sureDk })}{/if}</p>
       {/if}
       {#if s.sureDk > 0}
         <button class="dugme ince bildir" onclick={() => panelAc("bildir")}>{t("Hocanın bir yanıtını bildir")}</button>

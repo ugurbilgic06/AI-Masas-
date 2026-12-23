@@ -11,7 +11,7 @@
   import SemaSerit from "../tasarim/bilesenler/SemaSerit.svelte";
   import Dalga from "../tasarim/bilesenler/Dalga.svelte";
   import Gosterim from "../tasarim/bilesenler/Gosterim.svelte";
-  import { panelAc } from "../cekirdek/uygulama.svelte";
+  import { anaSayfa, panelAc } from "../cekirdek/uygulama.svelte";
   import { semaCikar } from "../icerik/sema";
   import { adimTeknigi, teknikBul, teknikYazi } from "../icerik/teknikler";
   import type { Ders } from "../ders/motor.svelte";
@@ -183,7 +183,7 @@
           {d.hal === "baglaniyor" ? t("Hoca bağlanıyor…") : t("Hocayı çağır")}
         </button>
         {#if d.kisaYol}
-          <button class="dugme ince" onclick={() => d.bitir(null, "kullanici")}>{t("Başka bir proje seç")}</button>
+          <button class="dugme ince" onclick={() => { d.bitir(null, "kullanici"); anaSayfa(); }}>{t("Başka bir proje seç")}</button>
         {/if}
         <p class="kucuk">{t("Süren hoca bağlanınca işlemeye başlar. Kalan: {n} dk", { n: kalanDk })}</p>
       </div>

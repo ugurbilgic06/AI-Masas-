@@ -59,9 +59,9 @@ describe("ilk derse kısa yol", () => {
     expect(ses).toHaveBeenCalledOnce();
     expect(ui.ekran).toBe("ders");
     expect(ders.etkin?.kisaYol).toBe(true);
-    // Hocayı çağırmadan vazgeçen ilk kullanıcı ana sayfaya döner, ders sonu görmez.
+    // Hocayı çağırmadan vazgeçen ilk kullanıcı dersi açtığı ekrana döner, ders sonu görmez.
     geri();
-    expect(ui.ekran).toBe("kesfet");
+    expect(ui.ekran).toBe("proje");
     expect(ders.etkin).toBeNull();
     expect(ders.sonuc).toBeNull();
     expect(ilkProje()?.id).toBe("bir");
