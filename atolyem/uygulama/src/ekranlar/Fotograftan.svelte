@@ -16,6 +16,8 @@
     dersBaslat,
     desenAcik,
     desenOnayli,
+    onayGecerli,
+    onayIste,
     desenOnayVer,
     durum,
     fotoOku,
@@ -91,6 +93,8 @@
       if (!riza) return void (hata = t("Devam etmek için açık rıza kutusunu işaretle."));
       desenOnayVer();
     }
+    // Yapay zekâ yalnız tarifte: ütü boncuğu deseni telefonda çıkarılır. Onaydan dönen yeniden dokunur.
+    if (mod === "tarif" && !onayGecerli()) return onayIste();
     (kamera ? kameraGirdi : galeriGirdi)?.click();
   }
 

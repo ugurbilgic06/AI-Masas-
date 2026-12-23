@@ -2,7 +2,7 @@
   // Keşfet (2.0 ana sayfa): kaldığın yer, sonra dünyada ve sosyal medyada öne çıkan işler. Her kartın fotoğrafı
   // ve tarifi Atölyem'in kendi örnek çalışmasıdır; platform, etiket ve kaynak olduğu gibi yazılır (izlenme
   // sayısı uydurulmaz). "Hocayla yap" projeyi açar, oradan canlı derse geçilir.
-  import { INGILIZCE, MARKA, seviyeAdi, t } from "../cekirdek/dil";
+  import { DIL, dilSec, INGILIZCE, MARKA, seviyeAdi, t } from "../cekirdek/dil";
   import { SUNUCU } from "../cekirdek/ortam";
   import { metinPaylas } from "../cekirdek/platform";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -74,6 +74,12 @@
 
 <div class="ekran kesfet sekmeli">
   <UstMarka />
+
+  <!-- Dil ana sayfada seçilir (Mirac 21 Ara 2026: ülkede başka dil konuşanlar da var). Seçim saklanır, uygulama yeniden yüklenir. -->
+  <div class="dil segment" role="radiogroup" aria-label="Dil · Language">
+    <button role="radio" lang="tr" aria-checked={DIL === "tr"} class={{ secili: DIL === "tr" }} onclick={() => dilSec("tr")}>Türkçe</button>
+    <button role="radio" lang="en" aria-checked={DIL === "en"} class={{ secili: DIL === "en" }} onclick={() => dilSec("en")}>English</button>
+  </div>
 
   {#if devam && il}
     {const renk = $derived(vurguRenkleri(devam.renk ?? VARSAYILAN_VURGU))}
@@ -163,6 +169,11 @@
 </div>
 
 <style>
+  .dil {
+    align-self: flex-end;
+    margin: 0 var(--kenar) 10px 0;
+  }
+
   .devam {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);

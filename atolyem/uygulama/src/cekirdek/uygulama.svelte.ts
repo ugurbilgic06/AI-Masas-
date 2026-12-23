@@ -28,7 +28,7 @@ import kilEn from "../../../web/atolyeler/kil.en.json";
 import akisDosyasi from "../../../web/akis.json";
 
 /** 2.0: dört sekme (kesfet, atolyeler, fotograf, projelerim); masa = bir atölyenin sayfası. */
-export type Ekran = "kesfet" | "atolyeler" | "projelerim" | "fotograf" | "masa" | "katalog" | "proje" | "ders" | "son" | "abonelik" | "desen";
+export type Ekran = "kesfet" | "atolyeler" | "projelerim" | "fotograf" | "masa" | "katalog" | "proje" | "ders" | "son" | "abonelik" | "desen" | "onay";
 export type Sekme = "kesfet" | "atolyeler" | "fotograf" | "projelerim";
 /** Katalog ekranında ne listelenir: atölyenin bütün projeleri, bir kategorisi, bir rafı ya da atölyeler arası bir "ne". */
 export type KatalogSecimi = { tur: "tum" } | { tur: "kategori"; id: string } | { tur: "raf"; id: string } | { tur: "ne"; id: string };
@@ -202,11 +202,11 @@ export function bildir(metin: string, ms = 3500) {
 }
 
 // ---------- gezinti ----------
-// 2.0: sekmeler kök ekranlardır; sekmenin içinde açılan ekranlar yığına girer, geri yığından döner. Ders, ders sonu ve
-// abonelik akış ekranlarıdır: yığına girmez, bitince yığının tepesine (ya da sekmeye) dönülür.
+// 2.0: sekmeler kök ekranlardır; sekmenin içinde açılan ekranlar yığına girer, geri yığından döner. Ders, ders sonu,
+// abonelik ve onay akış ekranlarıdır: yığına girmez, bitince yığının tepesine (ya da sekmeye) dönülür.
 type Konum = { ekran: Ekran; proje: Proje | null; atolye: string; katalog: KatalogSecimi; y: number };
 const yigin: Konum[] = [];
-const AKIS_EKRANI = new Set<Ekran>(["ders", "son", "abonelik"]);
+const AKIS_EKRANI = new Set<Ekran>(["ders", "son", "abonelik", "onay"]);
 export const SEKMELER: readonly Ekran[] = ["kesfet", "atolyeler", "fotograf", "projelerim"];
 /** Sekmelerde kalınan yer: sekmeye dönünce aynı yere kaydırılır. */
 const sekmeKaydirma: Partial<Record<Ekran, number>> = {};
@@ -450,19 +450,34 @@ async function abonelikTazele() {
 }
 
 /** Rıza metninin sürümü. 2: yalnız 18 yaş üstü (Google Gemini şartı); 3: hoca hafızasının notu da rızada (2.0);
- *  4: Google'ın kötüye kullanım denetimi için 55 güne kadar saklaması rızada (2.0.1). Daha eski rıza ilk açılışta yeniden sorulur. */
+ *  4: Google'ın kötüye kullanım denetimi için 55 güne kadar saklaması rızada (2.0.1). Daha eski rıza yeniden sorulur.
+ *  3.0: açılışta sorulmaz; ilk ders, desen okuma ve fotoğraftan tariften önce sorulur (Mirac 23 Ara 2026). */
 export const ONAY_SURUMU = 4;
 export const onayGecerli = () => (kayit.onay?.surum ?? 0) >= ONAY_SURUMU;
 
 const sureBitti = () => durum.kalan_sn != null && durum.kalan_sn < 15;
 
+/** Onaydan sonra sürdürülecek iş (ders başlatmak gibi). */
+let onaySonrasi: (() => void) | null = null;
+
+/** Yapay zekâya veri gönderen her işten önce: onay varsa iş hemen yapılır, yoksa onay ekranı açılır. */
+export function onayIste(sonra?: () => void) {
+  if (onayGecerli()) return void sonra?.();
+  onaySonrasi = sonra ?? null;
+  if (ui.ekran === "onay") return;
+  adimSay("basla");
+  git("onay");
+}
+
+/** "Kabul ediyorum": onayı saklar, gelinen ekrana döner ve bekleyen işi aynı dokunuşta sürdürür (iOS sesi ancak böyle açar). */
 export function onayVer() {
   adimSay("onay");
-  const p = !kayit.onay && !sureBitti() ? ilkProje() : null;
   kayit.onay = { t: Date.now(), surum: ONAY_SURUMU };
   kaydet();
-  if (p) return dersBaslat(p, true);
-  window.scrollTo(0, 0);
+  const sonra = onaySonrasi;
+  onaySonrasi = null;
+  geri();
+  sonra?.();
 }
 
 // ---------- ders ----------
@@ -495,6 +510,7 @@ export type DesenOkuma = { ok: true; proje: Proje; belirsiz: string[] } | { ok: 
 
 /** Seçilen fotoğrafları telefonda küçültür, okutur; başarılıysa deseni "Kendi işin"e kaydeder. */
 export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
+  if (!onayGecerli()) return { ok: false, kod: "onay", neden: t("Devam etmek için açık rıza kutusunu işaretle.") };
   let gorseller: string[];
   let kapak: string | null = null;
   try {
@@ -528,6 +544,7 @@ const benzerler = (r: DesenSonucu): Proje[] => (r.benzer ?? []).map((id) => proj
 
 /** Fotoğraftan yap: fotoğrafı telefonda küçültür, okutur; başarılıysa projeyi "Kendi desenlerim"e kaydeder. */
 export async function fotoOku(dosya: Blob, atolye: string | null): Promise<FotoOkuma> {
+  if (!onayGecerli()) return { ok: false, kod: "onay", neden: t("Devam etmek için açık rıza kutusunu işaretle."), benzer: [] };
   let gorsel: string;
   let kapak: string | null = null;
   try {
@@ -568,8 +585,11 @@ export function desenKaldir(p: Proje) {
 }
 
 /** Dokunuşun içinde çağrılır (iOS sesi ancak böyle açar). */
-export function dersBaslat(p: Proje, kisaYol = false) {
+export function dersBaslat(p: Proje) {
   if (ders.etkin) return;
+  if (!onayGecerli()) return onayIste(() => dersBaslat(p));
+  // Hiç ders yapmamış kişi: hazırlıkta malzemeler de görünür, vazgeçerse ana sayfaya döner.
+  const kisaYol = ilkKez();
   ders.proje = p;
   if (sureBitti()) {
     ders.sonuc = { kod: "kota", neden: null, sureDk: 0, ilerlenen: 0, projeBitti: false, kare: null, sonNot: null };

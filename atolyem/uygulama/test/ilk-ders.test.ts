@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { adimSay, durumGetir } from "../src/cekirdek/api";
-import { ders, durum, geri, icerik, ilkKez, ilkProje, kayit, onayGecerli, onayVer, ONAY_SURUMU, ui } from "../src/cekirdek/uygulama.svelte";
+import { dersBaslat, desenOku, ders, durum, fotoOku, geri, git, icerik, ilkKez, ilkProje, kayit, onayGecerli, onayIste, onayVer, ONAY_SURUMU, ui } from "../src/cekirdek/uygulama.svelte";
 import { Ders } from "../src/ders/motor.svelte";
 import { SERBEST } from "../src/icerik/tipler";
 
@@ -27,37 +27,71 @@ describe("ilk derse kısa yol", () => {
     expect(ilkProje()).toBeNull();
   });
 
-  it("eski onayı yenileyen Keşfet'te kalır", () => {
-    kayit.onay = { t: 1, surum: ONAY_SURUMU - 1 };
-    onayVer();
-    expect(onayGecerli()).toBe(true);
+  const bir = () => icerik.projeler.find((p) => p.id === "bir")!;
+
+  it("uygulama onaysız açılır: göz atarken onay istenmez", () => {
+    expect(onayGecerli()).toBe(false);
     expect(ui.ekran).toBe("kesfet");
-    expect(ders.etkin).toBeNull();
+    git("atolyeler");
+    expect(ui.ekran).toBe("atolyeler");
+    geri();
   });
 
-  it("süre yetmiyorsa Keşfet'te kalır", () => {
-    durum.kalan_sn = 14;
-    onayVer();
-    expect(ui.ekran).toBe("kesfet");
-  });
-
-  it("proje yoksa Keşfet'te kalır", () => {
-    icerik.projeler = [];
-    onayVer();
-    expect(ui.ekran).toBe("kesfet");
-  });
-
-  it("ilk onayla sesi hemen açar, hazırlıktan geri dönünce kart kalır", () => {
+  it("onaysız ders başlamaz; kabul edince gelinen ekrandan aynı dokunuşta başlar", () => {
     const ses = vi.spyOn(Ders.prototype, "sesiAc").mockImplementation(() => {});
+    git("proje", bir());
+    dersBaslat(bir());
+    expect(ui.ekran).toBe("onay");
+    expect(ders.etkin).toBeNull();
+    expect(ses).not.toHaveBeenCalled();
     onayVer();
     expect(ses).toHaveBeenCalledOnce();
-    expect(ders.etkin?.proje.id).toBe("bir");
+    expect(ui.ekran).toBe("ders");
     expect(ders.etkin?.kisaYol).toBe(true);
+    // Hocayı çağırmadan vazgeçen ilk kullanıcı ana sayfaya döner, ders sonu görmez.
     geri();
     expect(ui.ekran).toBe("kesfet");
     expect(ders.etkin).toBeNull();
     expect(ders.sonuc).toBeNull();
     expect(ilkProje()?.id).toBe("bir");
+  });
+
+  it("onaydan geri dönmek dersi başlatmaz", () => {
+    git("proje", bir());
+    dersBaslat(bir());
+    geri();
+    expect(ui.ekran).toBe("proje");
+    expect(ders.etkin).toBeNull();
+    expect(onayGecerli()).toBe(false);
+    geri();
+  });
+
+  it("eski onay yeniden sorulur; kabul edince gelinen ekrana dönülür", () => {
+    kayit.onay = { t: 1, surum: ONAY_SURUMU - 1 };
+    git("fotograf", null);
+    onayIste();
+    expect(ui.ekran).toBe("onay");
+    onayVer();
+    expect(onayGecerli()).toBe(true);
+    expect(ui.ekran).toBe("fotograf");
+    expect(ders.etkin).toBeNull();
+    geri();
+  });
+
+  it("onay varsa iş hemen yapılır", () => {
+    kayit.onay = { t: 1, surum: ONAY_SURUMU };
+    const is = vi.fn();
+    onayIste(is);
+    expect(is).toHaveBeenCalledOnce();
+    expect(ui.ekran).toBe("kesfet");
+  });
+
+  it("onaysız desen ve fotoğraf okuma sunucuya hiçbir şey göndermez", async () => {
+    const istek = vi.fn();
+    vi.stubGlobal("fetch", istek);
+    expect(await desenOku([new Blob()])).toMatchObject({ ok: false, kod: "onay" });
+    expect(await fotoOku(new Blob(), null)).toMatchObject({ ok: false, kod: "onay" });
+    expect(istek).not.toHaveBeenCalled();
   });
 
   it("ağ hatasında da aynı adımı bir kez gönderir", async () => {

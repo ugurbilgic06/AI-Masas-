@@ -5,7 +5,7 @@
   import { onDestroy } from "svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
-  import { anaSayfa, dersBaslat, desenOku, desenOnayli, desenOnayVer, durum, geri, git, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { anaSayfa, dersBaslat, desenOku, desenOnayli, desenOnayVer, durum, geri, git, onayGecerli, onayIste, satisMumkun } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
   import { yasDenetle } from "../cekirdek/yas";
@@ -42,6 +42,9 @@
       secili.push({ dosya: f, adres: URL.createObjectURL(f) });
     }
   }
+
+  /** Fotoğraf seçilmeden önce onay: sonra sorulsaydı seçilen fotoğraflar kaybolurdu. */
+  const fotografSec = (g?: HTMLInputElement) => (onayGecerli() ? g?.click() : onayIste());
 
   function cikar(i: number) {
     URL.revokeObjectURL(secili[i].adres);
@@ -204,8 +207,8 @@
         <button class="dugme" disabled={!onayli && !riza} onclick={oku}>{t("Desenimi oku")}<Simge ad="ileri" boyut={24} /></button>
         <button class="dugme ince" onclick={temizle}>{t("Fotoğrafları temizle")}</button>
       {:else}
-        <button class="dugme" onclick={() => kameraGirdi?.click()}>{t("Fotoğraf çek")}<Simge ad="foto" boyut={24} /></button>
-        <button class="dugme ince" onclick={() => galeriGirdi?.click()}>{t("Galeriden seç")}</button>
+        <button class="dugme" onclick={() => fotografSec(kameraGirdi)}>{t("Fotoğraf çek")}<Simge ad="foto" boyut={24} /></button>
+        <button class="dugme ince" onclick={() => fotografSec(galeriGirdi)}>{t("Galeriden seç")}</button>
       {/if}
     </div>
   {/if}

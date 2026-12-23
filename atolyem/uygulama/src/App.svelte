@@ -21,7 +21,7 @@
   import AdimlarPaneli from "./paneller/AdimlarPaneli.svelte";
   import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
   import DavetPaneli from "./paneller/DavetPaneli.svelte";
-  import { baslat, davet, ders, kayit, onayGecerli, paylasim, projeBul, ui } from "./cekirdek/uygulama.svelte";
+  import { baslat, davet, ders, kayit, paylasim, projeBul, ui } from "./cekirdek/uygulama.svelte";
   import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
 
   onMount(() => void baslat());
@@ -29,7 +29,7 @@
   const vurguProje = $derived(ui.proje ?? ders.proje ?? projeBul(kayit.son_proje));
   const renk = $derived(vurguRenkleri(vurguProje?.renk ?? VARSAYILAN_VURGU));
   const ekran = $derived(
-    !onayGecerli() ? "onay" : ui.ekran === "ders" && !ders.etkin ? "kesfet" : (ui.ekran === "proje" && !ui.proje) || (ui.ekran === "son" && !ders.sonuc) ? "kesfet" : ui.ekran,
+    ui.ekran === "ders" && !ders.etkin ? "kesfet" : (ui.ekran === "proje" && !ui.proje) || (ui.ekran === "son" && !ders.sonuc) ? "kesfet" : ui.ekran,
   );
   /** Sekme çubuğu sekmelerde ve sekmenin içindeki göz atma ekranlarında görünür. */
   const sekmeli = $derived(["kesfet", "atolyeler", "projelerim", "masa", "katalog"].includes(ekran));
