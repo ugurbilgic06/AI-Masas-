@@ -41,23 +41,43 @@ function kare(ad) {
   if (png) writeFileSync(`${CIKTI}/${String(++kareNo).padStart(2, "0")}-${ad}.png`, png);
 }
 
-/** Durum çubuğundaki saatin zeminiyle karşıtlığı (WCAG oranı): ham ekran görüntüsünde saatin durduğu sol üst köşe okunur. */
-function saatKarsitligi() {
+/** Ham ekran görüntüsü: genişlik, boy ve (i, j) noktasının kırmızı, yeşil, mavi değerleri. */
+function hamKare() {
   const ham = dene(() => execFileSync("adb", ["exec-out", "screencap"], { maxBuffer: 64e6, timeout: 60e3 }), null);
-  if (!ham || ham.length < 16) return 0;
+  if (!ham || ham.length < 16) return null;
   const [g, y] = [ham.readUInt32LE(0), ham.readUInt32LE(4)];
   const bas = ham.length - g * y * 4;
-  if (bas < 12 || bas > 64) return 0;
+  if (bas < 12 || bas > 64) return null;
+  return { g, y, renk: (i, j) => ham.subarray(bas + (j * g + i) * 4, bas + (j * g + i) * 4 + 3) };
+}
+/** Durum çubuğundaki saatin zeminiyle karşıtlığı (WCAG oranı): ham ekran görüntüsünde saatin durduğu sol üst köşe okunur. */
+function saatKarsitligi() {
+  const kare = hamKare();
+  if (!kare) return 0;
+  const { g, y, renk } = kare;
   const kanal = (v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
   let [enAz, enCok] = [1, 0];
   for (let j = Math.round(y * 0.017); j < y * 0.041; j++)
     for (let i = Math.round(g * 0.05); i < g * 0.17; i++) {
-      const n = bas + (j * g + i) * 4;
-      const p = 0.2126 * kanal(ham[n]) + 0.7152 * kanal(ham[n + 1]) + 0.0722 * kanal(ham[n + 2]);
+      const [k, ye, m] = renk(i, j);
+      const p = 0.2126 * kanal(k) + 0.7152 * kanal(ye) + 0.0722 * kanal(m);
       enAz = Math.min(enAz, p);
       enCok = Math.max(enCok, p);
     }
   return (enCok + 0.05) / (enAz + 0.05);
+}
+/** Alttaki sekme çubuğu çizildi mi: ortasındaki kırmızı "From a photo" düğmesi ham ekran görüntüsünde aranır. */
+function sekmelerCizildi() {
+  const kare = hamKare();
+  if (!kare) return false;
+  let [n, kirmizi] = [0, 0];
+  for (let j = Math.round(kare.y * 0.9); j < kare.y * 0.96; j += 3)
+    for (let i = Math.round(kare.g * 0.54); i < kare.g * 0.69; i += 3) {
+      const [k, ye, m] = kare.renk(i, j);
+      n++;
+      if (k > 150 && ye < 90 && m < 90) kirmizi++;
+    }
+  return kirmizi / n > 0.15;
 }
 /** Yeni açılmış öykünücüde sistemin çubuğu uygulamanın rengini birkaç saniye geç alabilir (Android 17, ilk açılış):
  *  en çok 10 sn beklenir ve kaç saniye sürdüğü yazılır. */
@@ -248,10 +268,16 @@ if (basla) {
   sonuc("A: onaydan sonra ilk dersin hazırlığı açıldı", !!sec);
   if (sec) dokunDugum(sec);
   let kesfet = await agacta(/^Trending now$/, 12);
-  if (!kesfet) {
-    // Kameralı ekrandan dönünce WebView'ın erişilebilirlik ağacı yalnız kökü verebiliyor (23 Ara, Android 16; ekran doğruydu).
-    kabuk("input", "swipe", "500", "1500", "500", "1350", "300");
-    kesfet = await agacta(/^Trending now$/, 12);
+  if (!kesfet && sekmelerCizildi()) {
+    // Android 16 öykünücüsündeki WebView 133, hazırlıktan dönünce erişilebilirlik ağacının yalnız kökünü veriyor (23 Ara,
+    // iki koşuda da; ekran doğruydu). Chromium 158'de aynı yoldan sonra ağaç dolu. Çizildiği görüntüden okunur, kalan
+    // denetimler için uygulama yeniden açılır.
+    not("Keşfet çizildi, ağaç yalnız kökü verdi: uygulama yeniden açıldı");
+    kare("magaza-kesfet-agacsiz");
+    dene(() => kabuk("am", "force-stop", PAKET));
+    await uyu(800);
+    ac();
+    kesfet = await agacta(/^Trending now$/, 40);
   }
   sonuc("A: internetsiz Keşfet açıldı", !!kesfet);
   await uyu(1500);
