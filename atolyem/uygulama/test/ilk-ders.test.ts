@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { adimSay, durumGetir } from "../src/cekirdek/api";
-import { dersBaslat, desenOku, ders, durum, fotoOku, geri, git, icerik, ilkKez, ilkProje, kayit, onayGecerli, onayIste, onayVer, ONAY_SURUMU, ui } from "../src/cekirdek/uygulama.svelte";
+import { dersBaslat, desenOku, ders, durum, fotoOku, geri, git, icerik, ilkKez, ilkProje, kayit, onayGecerli, onayIste, onayVer, ONAY_SURUMU, panelAc, ui } from "../src/cekirdek/uygulama.svelte";
 import { Ders } from "../src/ders/motor.svelte";
 import { SERBEST } from "../src/icerik/tipler";
 
@@ -28,6 +28,17 @@ describe("ilk derse kısa yol", () => {
   });
 
   const bir = () => icerik.projeler.find((p) => p.id === "bir")!;
+
+  it("geri tuşu önce Malzemeler yaprağını, ikinci basışta projeyi kapatır", () => {
+    git("proje", bir());
+    panelAc("malzemeler");
+    geri();
+    expect(ui.panel).toBeNull();
+    expect(ui.ekran).toBe("proje");
+    expect(ui.proje?.id).toBe("bir");
+    geri();
+    expect(ui.ekran).toBe("kesfet");
+  });
 
   it("uygulama onaysız açılır: göz atarken onay istenmez", () => {
     expect(onayGecerli()).toBe(false);

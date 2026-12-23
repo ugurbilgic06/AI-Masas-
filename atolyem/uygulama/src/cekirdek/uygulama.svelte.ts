@@ -32,7 +32,7 @@ export type Ekran = "kesfet" | "atolyeler" | "projelerim" | "fotograf" | "masa" 
 export type Sekme = "kesfet" | "atolyeler" | "fotograf" | "projelerim";
 /** Katalog ekranında ne listelenir: atölyenin bütün projeleri, bir kategorisi, bir rafı ya da atölyeler arası bir "ne". */
 export type KatalogSecimi = { tur: "tum" } | { tur: "kategori"; id: string } | { tur: "raf"; id: string } | { tur: "ne"; id: string };
-export type Panel = "hesap" | "bildir" | "adimlar" | "paylas" | "davet" | null;
+export type Panel = "hesap" | "bildir" | "adimlar" | "malzemeler" | "paylas" | "davet" | null;
 
 export const kayit: Kayit = $state(kayitYukle());
 export const durum: Durum = $state(ilkDurum());

@@ -8,7 +8,7 @@
   import Yumak from "../tasarim/bilesenler/Yumak.svelte";
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import PikselIzgara from "../tasarim/bilesenler/PikselIzgara.svelte";
-  import { atolyeAdi, bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, kaydedildiMi, kaydetDegistir, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
+  import { atolyeAdi, bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, kaydedildiMi, kaydetDegistir, panelAc, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
   import { okurkenAcik } from "../cekirdek/platform";
   import { hafizaOku, sozAl } from "../cekirdek/hafiza";
@@ -33,7 +33,6 @@
   const kayitli = $derived(kaydedildiMi(p.id));
   const kapak = $derived(p.desen ? kareAl(p.id) : null);
   const bilgiler = $derived([tur, seviyeAdi(p.seviye), p.sure_dk && t("{n} dk", { n: p.sure_dk }), tn(n, "{n} adım")].filter(Boolean));
-  let malzemeAcik = $state(false);
 
   // 2.0: hoca hafızası. Son dersten kalan yer, sayaç (örgüde) ve hocanın son notu ya da sözü.
   const hafiza = $derived(hafizaOku(p.id));
@@ -126,7 +125,7 @@
         <Ilerleme toplam={n} tamam={il.tamam} />
       </div>
       {#if p.malzemeler?.length}
-        <button class="dugme ikincil malzemeler" aria-haspopup="dialog" onclick={() => malzemeAcik = true}>{t("Malzemeler")}</button>
+        <button class="dugme ikincil malzemeler" aria-haspopup="dialog" onclick={() => panelAc("malzemeler")}>{t("Malzemeler")}</button>
       {/if}
     </div>
     {#each p.adimlar as a, i}
@@ -180,8 +179,8 @@
   </div>
 </div>
 
-{#if malzemeAcik}
-  <Yaprak baslik={t("Malzemeler")} kapat={() => malzemeAcik = false}>
+{#if ui.panel === "malzemeler"}
+  <Yaprak baslik={t("Malzemeler")} kapat={() => panelAc(null)}>
     <ul class="malzeme">
       {#each p.malzemeler as m}<li>{m}</li>{/each}
     </ul>

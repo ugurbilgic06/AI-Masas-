@@ -134,7 +134,7 @@ export class Ders {
   // Yalnız ekranda: adım değişirken sıfırlanan sayacın kısa süreli görüntüsü.
   tamamlanan = $state<{ adim: number; ilmek?: number; sira?: number } | null>(null);
   private tamamZ = 0;
-  private otomatikNot = $state("");
+  private hocaMetni = $state<string | null>(null);
 
   private ses: Ses | null = null;
   private ws: WebSocket | null = null;
@@ -591,12 +591,12 @@ export class Ders {
       if (!il.tamam.includes(il.adim)) this.adimBitti(il.adim);
       this.proje.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
       this.b.kaydet();
-      this.notGoster(t("Proje tamamlandı!"), true);
+      this.notGoster(t("Proje tamamlandı!"), "bitis");
     }
   }
 
   get hareketNotu() {
-    return this.not === this.otomatikNot ? null : this.not;
+    return this.not ? this.hocaMetni : null;
   }
 
   private adimBitti(adim: number) {
@@ -628,12 +628,11 @@ export class Ders {
     this.b.kaydet();
     this.hafizaKaydet();
     if (!hocadan && istenen > son) {
-      this.notGoster(t("Son adım tamam."), true);
+      this.notGoster(t("Son adım tamam."), "bitis");
       return;
     }
     if (hocadan) {
-      const ek = t("{n}. adım tamam.", { n: eski + 1 });
-      this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek, true);
+      this.notGoster(t("{n}. adım tamam.", { n: eski + 1 }), "adim");
     } else this.gonder({ type: "adim", n: yeni });
   }
 
@@ -649,12 +648,13 @@ export class Ders {
     this.gosterim = null;
   }
 
-  private notGoster(metin: string, otomatik = false) {
-    const m = String(metin).slice(0, 300);
+  private notGoster(metin: string, tur: "hoca" | "adim" | "bitis" = "hoca") {
+    // Kayda onayı da ekle, hareket satırında yalnız hocanın kendi sözleri kalsın.
+    const birlestir = tur === "adim" && this.not && Date.now() - this.notT < 4000;
+    const m = (birlestir ? `${this.not}\n${metin}` : String(metin)).slice(0, 300);
     if (!m) return;
-    // Tamamlanma notu hafızada ve bildirimde kalır, sonraki hareketin üstüne yazılmaz.
-    this.otomatikNot = otomatik ? m : "";
-    if (!otomatik) this.sonHocaNotu = m;
+    if (tur === "hoca") this.sonHocaNotu = this.hocaMetni = m;
+    else if (!birlestir) this.hocaMetni = null;
     this.sonNot = m;
     this.b.notEkle(m, this.serbest ? null : this.ilerleme.adim);
     this.hafizaKaydet();

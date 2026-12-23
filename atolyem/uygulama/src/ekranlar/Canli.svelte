@@ -54,6 +54,10 @@
   const sema = $derived(d.serbest || !adim ? null : semaCikar(adim, p.id));
 
   const teknik = $derived(d.serbest ? null : adimTeknigi(p.id, d.ilerleme.adim));
+  const adimTeknigiAdi = $derived.by(() => {
+    const tk = bitti ? adimTeknigi(p.id, sira) : teknik;
+    return tk ? teknikYazi(tk.ad) : null;
+  });
   const acikTeknik = $derived(d.gosterim ? teknikBul(d.gosterim.teknik) : null);
   const gosteriliyor = $derived(d.basladi && d.hal !== "bekliyor" && !!acikTeknik);
   const isikIyi = $derived(d.isik != null && d.isik >= 50);
@@ -109,6 +113,11 @@
     <button class="ikon-dugme cevir" onclick={() => d.kameraCevir()} aria-label={t("Kamerayı çevir")}><Simge ad="cevir" boyut={24} /></button>
   </div>
   <div class="iletiler">
+    {#if d.basladi && !d.serbest && adim}
+      <p class="adim-bilgisi">
+        {adim.baslik}{#if !gosteriliyor && adimTeknigiAdi && adimTeknigiAdi !== adim.baslik}{" · "}{adimTeknigiAdi}{/if}
+      </p>
+    {/if}
     {#if d.uyari}<p class="uyari" role="alert">{d.uyari}</p>{/if}
     {#if d.yakinSayim}
       <div class="sayim">
@@ -222,6 +231,7 @@
           {#if bitti}
             <Hareket metin={t("Adım {n} tamam", { n: bitti.adim + 1 })} boyut={45} satir={1} />
             <DersSayaci hedef={adim?.hedef} ilmek={bitti.ilmek} sira={bitti.sira} bitti />
+            {#if d.hareketNotu}<p class="hoca-notu">{d.hareketNotu}</p>{/if}
           {:else}
             <Hareket metin={hareket} />
           {/if}
@@ -327,6 +337,26 @@
     font-variant-numeric: tabular-nums;
   }
   .sure.az { color: var(--ders-sure); }
+
+  .adim-bilgisi, .hoca-notu {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ders-soluk);
+  }
+  .adim-bilgisi {
+    align-self: center;
+    text-align: center;
+    color: var(--altyazi-yazi);
+    background: var(--ders-cam);
+    padding: 4px 12px;
+    border-radius: 14px;
+  }
+  .gosteriliyor .adim-bilgisi {
+    color: var(--ikincil);
+    background: none;
+  }
+  .hoca-notu { max-height: 4.2em; overflow-y: auto; }
 
   .canli .iletiler {
     display: flex;
@@ -672,5 +702,65 @@
     .kucuk { font-size: 12px; margin-top: 6px; text-wrap: balance; }
     .yaprak { padding-top: 18px; }
     .yaprak::before { top: 8px; }
+  }
+
+  @media (max-height: 600px) {
+    .gosteriliyor .kapat { width: 46px; height: 46px; }
+    .gosteriliyor .adim-bilgisi { margin: 0; padding-block: 0; }
+    .gosteriliyor .kontroller button { min-height: 50px; }
+    .gosteriliyor .altyazi { padding-block: 5px; }
+  }
+
+  @media (min-width: 720px) and (orientation: landscape) {
+    .canli {
+      --pay: clamp(10px, 1.8vw, 24px);
+      --yan: min(48vw, 500px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) var(--yan);
+      grid-template-rows: auto minmax(0, 1fr);
+      background: var(--kagit);
+    }
+    .canli:not(.gosteriliyor) video,
+    .canli:not(.gosteriliyor) .flas,
+    .canli:not(.gosteriliyor)::before {
+      width: calc(100% - var(--yan) - var(--sag));
+    }
+    .canli:not(.gosteriliyor) .iletiler {
+      grid-area: 2 / 1;
+      overflow-y: auto;
+      padding-bottom: var(--ayak);
+    }
+    .ders, .yaprak {
+      grid-area: 1 / 2 / -1;
+      align-self: center;
+      max-height: 100%;
+      overflow-y: auto;
+      padding-top: 16px;
+    }
+    .ders::before, .yaprak::before { display: none; }
+    .yaprak { border-radius: 28px; }
+    .hazir .yaprak .liste { margin-bottom: 10px; }
+    .kontroller .dugme { font-size: clamp(17px, 2vw, 20px); }
+    .gosteriliyor {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 44%);
+      grid-template-rows: auto auto minmax(100px, 1fr) max-content max-content;
+    }
+    .gosteriliyor .iletiler { grid-area: 2 / 1; }
+    .gosteriliyor > :global(.gosterim) { grid-area: 3 / 1 / -1; }
+    .gosteriliyor video, .gosteriliyor .flas {
+      grid-area: 2 / 2 / 4;
+      contain: size;
+      min-height: 100px;
+      max-height: none;
+    }
+    .gosteriliyor .sende {
+      grid-area: 4 / 2;
+      min-height: auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      margin-top: 10px;
+    }
+    .sende h3 { font-size: clamp(20px, 2.6vw, 30px); }
+    .araclar { grid-area: 1 / 2 / 3; align-self: center; }
+    .gosteriliyor .kontroller { grid-area: 5 / 2; }
   }
 </style>

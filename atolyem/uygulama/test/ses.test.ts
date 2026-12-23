@@ -184,6 +184,30 @@ it("yeni adım onayı sayacı kısa süre gösterir, aynı adımda tıkı tekrar
   expect(baglamlar[0].createBiquadFilter).toHaveBeenCalledTimes(2);
 });
 
+it("onayla birleşen hoca notu kutlamadan sonra tek başına görünür ve 30 saniyede silinir", async () => {
+  const adim = { baslik: "Zincir", anlatim: "Zincir çek." };
+  const notEkle = vi.fn();
+  const ders = new Ders({
+    id: "ornek", baslik: "Örnek", alt: "", malzemeler: [], adimlar: [adim, adim],
+  }, {
+    kisaYol: false, cihaz: "test", ayar: { kamera: "user", kulaklik: false },
+    ilerleme: { adim: 0, tamam: [] }, kalanSn: 600,
+    kaydet: vi.fn(), bitti: vi.fn(), notEkle,
+  });
+  const metin = "İpi gevşek tut.";
+  ders["arac"]({ type: "atolyem.arac", ad: "yaz", metin });
+  await git(3999);
+  ders.adimaGec(1, true);
+  expect(notEkle).toHaveBeenLastCalledWith(`${metin}\n1. adım tamam.`, 1);
+  await git(3200);
+  expect(ders.tamamlanan).toBeNull();
+  expect(ders.hareketNotu).toBe(metin);
+  await git(26799);
+  expect(ders.hareketNotu).toBe(metin);
+  await git(1);
+  expect(ders.hareketNotu).toBeNull();
+});
+
 describe("kesintiden sonra ses", () => {
   it("sorun yokken mikrofona, kameraya ve bağlama dokunmaz", async () => {
     const { ses } = await ders();

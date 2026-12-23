@@ -153,15 +153,15 @@ export async function fotodanDesen(dosya: Blob, g: number, enCokRenk = 8, yakin 
   }
 }
 
-/** Desenin küçük resmi (Projelerim'deki kapak): boncuklar daire olarak, temanın pano renginde. */
+/** Projelerim'e kaydedilen kapak her iki temada da aynı açık zemini kullanır. */
 export function desenResmi(px: Piksel, boyut = 480): string | null {
   const t = document.createElement("canvas");
   t.width = t.height = boyut;
   const c = t.getContext("2d");
   if (!c) return null;
   const stil = getComputedStyle(document.documentElement);
-  const yedek = stil.getPropertyValue("--soluk").trim();
-  c.fillStyle = stil.getPropertyValue("--beyaz").trim();
+  const yedek = stil.getPropertyValue("--boncuk-kapak-yedek").trim();
+  c.fillStyle = stil.getPropertyValue("--boncuk-kapak-zemin").trim();
   c.fillRect(0, 0, boyut, boyut);
   const h = boyut / Math.max(px.g, px.y);
   px.satirlar.forEach((s, y) =>

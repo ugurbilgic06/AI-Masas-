@@ -7,7 +7,7 @@ export const EN: Record<string, Karsilik> = {
   "Adım {adim} / {n}": "Step {adim} / {n}",
   "{g}×{y}": "{g}×{y}",
   "{n}. sayfa": "Page {n}",
-  "Beğendiğin bitmiş bir işin fotoğrafını çek ya da seç. Hocan adımları çıkarır, sonra seninle yapar.": "Take or choose a photo of a finished piece you like. Your teacher works out the steps, then makes it with you.",
+  "Beğendiğin bitmiş bir işin fotoğrafını çek ya da seç. Sosyal medyada gördüğün bir işin ekran görüntüsünü de seçebilirsin. Hocan adımları çıkarır, sonra seninle yapar.": "Take or choose a photo of a finished piece you like. You can also choose a screenshot of a piece you saw on social media. Your teacher works out the steps, then makes it with you.",
   "{bag} okudum. Canlı derste görüntümün, sesimin ve hocanın kaldığım yere dair kısa notunun bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.": "I have read the {bag}. I give my <b>explicit consent</b> for my camera images, my voice and my teacher's short note on where I left off to be sent, during live lessons, to the AI service abroad for this purpose.",
   "Aydınlatma metnini": "privacy notice",
   "Adım {n} tamam": "Step {n} done",
