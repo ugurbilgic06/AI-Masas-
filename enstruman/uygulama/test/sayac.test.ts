@@ -53,10 +53,29 @@ describe("kimliksiz günlük açılış sayacı", () => {
     expect(ui.kayit.sayac_gun).toBe(trGun());
   });
 
-  it("'Verilerimi sil' sayacın gününü korur (aynı gün yeniden sayılmaz)", async () => {
+  it("hocaya giden adım bir kez ve kimliksiz sayılır; bağlantı yoksa bekler, sonra gider", async () => {
+    const { ui } = await import("../src/cekirdek/uygulama.svelte");
+    giden.length = 0;
+    await ui.hocaAdimi("onay");
+    await ui.hocaAdimi("onay");
+    expect(giden.map((x) => x.govde)).toEqual([{ p: "android", a: "onay" }]);
+    expect(JSON.stringify(giden)).not.toContain(ui.kayit.cihaz);
+    baglanti = false;
+    await ui.hocaAdimi("mikrofon_yok");
+    expect(ui.kayit.hoca_adim).toEqual({ onay: 1, mikrofon_yok: 0 });
+    baglanti = true;
+    giden.length = 0;
+    await ui.hocaAdimi(); // uygulamanın sonraki açılışı
+    await ui.hocaAdimi();
+    expect(giden.map((x) => x.govde)).toEqual([{ p: "android", a: "mikrofon_yok" }]);
+    expect(ui.kayit.hoca_adim).toEqual({ onay: 1, mikrofon_yok: 1 });
+  });
+
+  it("'Verilerimi sil' sayaçların işaretini korur (aynı telefon yeniden sayılmaz)", async () => {
     const { yereliSil } = await import("../src/cekirdek/depo");
-    const k = yereliSil("eski-cihaz-123", trGun());
+    const k = yereliSil("eski-cihaz-123", trGun(), { onay: 1 });
     expect(k.sayac_gun).toBe(trGun());
     expect(k.sayac_yeni).toBeUndefined();
+    expect(k.hoca_adim).toEqual({ onay: 1 });
   });
 });

@@ -1,6 +1,6 @@
 // Canlı hoca: derse eşlik eden sesli yapay zekâ hoca.
 //
-//   hazirlik ──Başla──▶ baglaniyor ──hoca.hazir──▶ canli ──sessizlik / arka plan──▶ bekliyor
+//   hazirlik ──baslat──▶ baglaniyor ──hoca.hazir──▶ canli ──sessizlik / arka plan──▶ bekliyor
 //                            ▲  │ kopukluk (3-6 deneme)      │ konuşunca / Devam / dönüşte
 //                            └──┴────────────────────────────┘
 //   her hâlden ──bitir──▶ bitti
@@ -12,6 +12,9 @@
 // ornek ve birlikte bitince (ya da çalınamazsa) uygulama "arac_bitti" yollar; hoca o zamana kadar susar.
 // Hoca desen ya da notalar verirse ekranda yeni (dersin listesinde olmayan) bir alıştırma açılır. Kaldığı yerden devam: sunucunun yolladığı iz satırları dersin ilerlemesinde saklanır,
 // yeniden bağlanırken özet olarak gider. Hocanın notları (hafıza) yalnız telefonda durur.
+//
+// Başlarken yalnız mikrofon izni istenir: hoca bir an önce konuşsun. Kamerayı öğrenci derste "Kamerayı aç" ile açar (hoca da
+// önerir); bir kez açtıysa sonraki dersler kamerayla başlar.
 
 import { PLATFORM, SURUM, WS } from "../cekirdek/ortam";
 import { b64, bekle } from "../cekirdek/yardimci";
@@ -42,6 +45,12 @@ export type CanliBaglam = {
   /** Ekrandaki nota adları (solfej ya da harf): hoca da aynı adları söyler. */
   adlandirma?: "solfej" | "harf";
   kamera: "user" | "environment";
+  /** Kamera ders başlarken açılsın: öğrenci onu daha önceki bir derste açmıştı. */
+  kameraAcik: boolean;
+  /** Öğrenci kamerayı açtı (ya da artık açılamıyor): sonraki derste nasıl başlanacağı buna göre. */
+  kameraSecildi(acik: boolean): void;
+  /** Mikrofon izni verildi ya da reddedildi. */
+  mikrofonIzni(verildi: boolean): void;
   ilerleme: Ilerleme;
   /** Şu anki alıştırma. */
   adim(): number;
@@ -137,6 +146,8 @@ export class CanliHoca {
   }
 
   hal = $state<CanliHal>("hazirlik");
+  /** Hoca çağrıldı, telefon mikrofon izni için öğrencinin yanıtını bekliyor olabilir. */
+  cagriliyor = $state(false);
   alt = $state<CanliAlt>("dinliyor");
   altyazi = $state("");
   not = $state<string | null>(null);
@@ -144,6 +155,7 @@ export class CanliHoca {
   kalan = $state(0);
   mikrofonAcik = $state(true);
   kameraAcik = $state(false);
+  kameraAciliyor = $state(false);
   ayna = $state(true);
   yakinSayim = $state(0);
   flas = $state(false);
@@ -171,6 +183,8 @@ export class CanliHoca {
   private kareMs = 4000;
   private kareEsik = 0;
   private kareMaxMs = 8000;
+  /** Bu bağlantıda sunucu kameranın açık olduğunu biliyor. */
+  private kameraBildi = false;
   private sonIz: Uint8Array | null = null;
   private sonKareT = 0;
   private kalanBaz = 0;
@@ -224,34 +238,62 @@ export class CanliHoca {
     return this.b.kulaklik;
   }
 
-  /** Bir dokunuşun içinde çağrılır (iOS ses ve kamera izni). Kamera açılır, hoca bağlanır. */
+  /** Bir dokunuşun ardından çağrılır (iOS'ta ses ancak böyle açılır). Mikrofon açılır, hoca bağlanır. */
   async baslat(video: HTMLVideoElement | null) {
+    if (this.cagriliyor || this.hal !== "hazirlik") return;
+    this.cagriliyor = true;
     const motor = sesMotoru();
     try {
       await motor.mikrofonAc();
-    } catch {
+    } catch (h) {
+      if (!this.bitirildi && h instanceof DOMException && h.name === "NotAllowedError") this.b.mikrofonIzni(false);
       this.bitir(t("Mikrofon izni olmadan canlı hoca başlamaz. Telefonun ayarlarından izin verip tekrar dene."), "izin");
       return;
     }
+    // İzin beklenirken dersten çıkıldı.
+    if (this.bitirildi) return;
+    this.b.mikrofonIzni(true);
     motor.onParca = (pcm, rms) => this.mikrofonParcasi(pcm, rms);
     motor.onCalma = (c) => this.calma(c);
-    if (video) {
-      try {
-        await this.kamera.ac(this.b.kamera);
-        await this.kamera.bagla(video);
-        this.kameraAcik = true;
-        this.ayna = this.kamera.yon === "user";
-      } catch {
-        // Kamerasız da ders olur: hoca yalnız konuşur ve telefon raporlarını değerlendirir.
-        this.kameraAcik = false;
-        this.uyar(t("Kamera açılamadı. Hoca seni göremeyecek ama dinleyip yönlendirebilir."));
-      }
-    }
+    if (this.b.kameraAcik) await this.kamerayiAc(video);
+    if (this.bitirildi) return;
     void this.uyanik.iste();
     this.saniyeT = Date.now();
     this.araliklar.push(window.setInterval(() => this.saniye(), 1000));
     this.deneme = 0;
     this.baglan(this.kaldigiYer);
+  }
+
+  /** Kamerayı açar; ders sürüyorsa hoca haber alır ve kareler hemen gitmeye başlar. Açılamazsa da ders sürer: hoca yalnız konuşur
+   *  ve telefon raporlarını değerlendirir. */
+  async kamerayiAc(video: HTMLVideoElement | null) {
+    if (!video || this.kameraAcik || this.kameraAciliyor || this.bitirildi) return;
+    this.kameraAciliyor = true;
+    try {
+      await this.kamera.ac(this.b.kamera);
+      // İzin beklenirken ders bitti.
+      if (this.bitirildi) return this.kamera.kapat();
+      this.kameraAcik = true;
+      this.ayna = this.kamera.yon === "user";
+      await this.kamera.bagla(video);
+      if (this.bitirildi) return this.kamera.kapat();
+      this.b.kameraSecildi(true);
+      this.sonIz = null;
+      if (this.hazir) this.kameraHaberi();
+    } catch {
+      this.kameraAcik = false;
+      this.b.kameraSecildi(false);
+      this.uyar(t("Kamera açılamadı. Hoca seni göremeyecek ama dinleyip yönlendirebilir."));
+    } finally {
+      this.kameraAciliyor = false;
+    }
+  }
+
+  /** Kamera ders sürerken açıldı: önce kare, sonra haber gider ki hoca haberi alınca öğrenciyi görüyor olsun. */
+  private kameraHaberi() {
+    this.kareDongusu();
+    this.gonder({ type: "kamera", acik: true });
+    this.kameraBildi = true;
   }
 
   private baglan(devam: boolean) {
@@ -291,8 +333,12 @@ export class CanliHoca {
     // Resimli vuruş rehberi var: hoca vuruşu resimle gösterebilir (vurus_goster aracı).
     if (this.b.vurusGoster) q.set("rehber", "1");
     if (this.b.sapVar) q.set("sap", "1");
-    // Kamera izni yok ya da açılamadı: hoca öğrenciyi görüyormuş gibi konuşmasın.
-    if (!this.kameraAcik) q.set("kamera", "0");
+    // Kamera kapalı: hoca öğrenciyi görüyormuş gibi konuşmasın. kamera_ac: öğrenci derste açabilir, hoca önerebilir.
+    this.kameraBildi = this.kameraAcik;
+    if (!this.kameraAcik) {
+      q.set("kamera", "0");
+      q.set("kamera_ac", "1");
+    }
     const ws = hatAc(`${WS}/api/canli?${q}`);
     this.ws = ws;
     this.sonGelen = this.yoklamaT = Date.now();
@@ -358,7 +404,9 @@ export class CanliHoca {
         this.alt = this.bosAlt();
         this.dondu = null;
         this.mola = null;
-        this.kareDongusu();
+        // Kamera bağlantı kurulurken açıldıysa sunucu onu kapalı biliyor.
+        if (this.kameraAcik && !this.kameraBildi) this.kameraHaberi();
+        else this.kareDongusu();
         if (this.bekleyenRapor) this.gonder({ type: "rapor", metin: this.bekleyenRapor });
         this.bekleyenRapor = "";
         if (document.hidden) this.arkaPlanMolasi();

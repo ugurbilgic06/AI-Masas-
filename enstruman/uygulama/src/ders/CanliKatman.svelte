@@ -2,8 +2,8 @@
   // Canlı hoca şeridi (yön A): dersin üstünde pembe hoca kartı, yazı her görünümde çam yeşili. Durum hapı, kalan
   // dakika, mikrofonu kapat, duraklat (süre işlemez), bitir; altyazı ve kamera önizlemesi (çerçeve köşeleriyle, üstünde
   // kamera çevirme); duruş ve yakın çekim. Şerit alçak kalır ki alıştırmanın resmi altında bütün görünsün: düğmeler tek
-  // sırada (sığmazsa yana kayar), uzun altyazı küçülür. Hazırlıkta "Hocayı çağır" (iOS'ta ses ve kamera bir dokunuşla
-  // açılır).
+  // sırada (sığmazsa yana kayar), uzun altyazı küçülür. Hoca derse girerken kendiliğinden çağrılır; "Hocayı çağır" yalnız
+  // başka ekrandan geri dönünce görünür. Kamera kapalıyken "Kamerayı aç": izin ancak o zaman istenir.
   import { t } from "../dil/dil";
   import type { CanliHoca } from "./canli.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -12,9 +12,9 @@
   let { hoca, cagir, kapat, video = $bindable() }: { hoca: CanliHoca; cagir: () => void; kapat: () => void; video?: HTMLVideoElement } = $props();
 
   const durum = $derived(
-    hoca.hal === "hazirlik"
+    hoca.hal === "hazirlik" && !hoca.cagriliyor
       ? t("Canlı hoca hazır")
-      : hoca.hal === "baglaniyor"
+      : hoca.hal === "baglaniyor" || hoca.hal === "hazirlik"
         ? t("Hoca bağlanıyor…")
         : hoca.hal === "bekliyor"
           ? hoca.mola === "arka_plan"
@@ -42,7 +42,7 @@
 
 <section class="sahne" aria-label={t("Canlı hoca")}>
   <div class="ust">
-    <span class={["durum-hap", hoca.hal, hoca.alt]}>
+    <span class={["durum-hap", hoca.cagriliyor && hoca.hal === "hazirlik" ? "baglaniyor" : hoca.hal, hoca.alt]}>
       <span class="nokta" aria-hidden="true"></span>
       <span class="durum" aria-live="polite">{durum}</span>
     </span>
@@ -54,7 +54,9 @@
 
   <div class="govde">
     <div class="soz">
-      {#if hoca.hal === "hazirlik"}
+      {#if hoca.hal === "hazirlik" && hoca.cagriliyor}
+        <p class="izin">{t("Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.")}</p>
+      {:else if hoca.hal === "hazirlik"}
         <p>{t("Telefonu, hoca ellerini ve enstrümanını görecek şekilde karşına koy. Kulaklık takarsan hoca seni daha iyi duyar.")}</p>
         <button type="button" class="dugme koyu orta cagir" onclick={cagir}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
       {:else if hoca.hal === "bekliyor"}
@@ -95,9 +97,10 @@
     <div class="eylemler">
       <button type="button" class="ikon" aria-label={hoca.mikrofonAcik ? t("Mikrofonu kapat") : t("Mikrofonu aç")} aria-pressed={!hoca.mikrofonAcik} onclick={() => hoca.mikrofonDegistir()}><Simge ad={hoca.mikrofonAcik ? "mik" : "mik-kapali"} boyut={20} /></button>
       <button type="button" class="ikon" aria-label={t("Duraklat")} onclick={() => hoca.duraklat()}><Simge ad="duraklat" boyut={20} kalinlik={2.6} /></button>
+      {#if !hoca.kameraAcik}<button type="button" class="kucuk-dugme kamera-ac" disabled={hoca.kameraAciliyor} onclick={() => hoca.kamerayiAc(video ?? null)}><Simge ad="kamera" boyut={18} />{t("Kamerayı aç")}</button>{/if}
       {#if hoca.alt === "konusuyor"}
         <button type="button" class="kucuk-dugme" onclick={() => hoca.sesiKes()}>{t("Sözünü kes")}</button>
-      {:else}
+      {:else if hoca.kameraAcik}
         <button type="button" class="kucuk-dugme" onclick={() => hoca.kontrolIste()}><Simge ad="el" boyut={17} />{t("Duruşuma bak")}</button>
       {/if}
       {#if hoca.kameraAcik}<button type="button" class="kucuk-dugme" onclick={() => hoca.yakindanBak()}><Simge ad="ara" boyut={17} />{t("Yakından göster")}</button>{/if}
@@ -316,6 +319,17 @@
     font-weight: 600;
   }
 
+  /* İzin daha önce verildiyse yazı görünmeden hoca bağlanır. */
+  .izin {
+    animation: belir 0.2s 0.6s both;
+  }
+
+  @keyframes belir {
+    from {
+      opacity: 0;
+    }
+  }
+
   .cagir {
     justify-self: start;
     background: #102e28;
@@ -431,6 +445,10 @@
     transform: scale(0.97);
   }
 
+  .kamera-ac {
+    background: #bef544;
+  }
+
   /* Telefonda iki yazılı düğme de (çoğu dilde) kaydırmadan görünsün. */
   @container (max-width: 412px) {
     .kucuk-dugme {
@@ -438,7 +456,7 @@
       font-size: 13.5px;
     }
 
-    .kucuk-dugme :global(svg) {
+    .kucuk-dugme:not(.kamera-ac) :global(svg) {
       display: none;
     }
   }

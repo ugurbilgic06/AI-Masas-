@@ -1,6 +1,6 @@
 <script lang="ts">
   // İlk açılış, iki adım: (1) limon afiş, marka, "Sen çal. Ben dinlerim.", dil düğmesi ve "Başla";
-  // (2) "Ne çalmak istiyorsun?": dersli altı enstrümanın renk alanlı kutuları (dokununca başlar), "Bana uygun olanı bul"
+  // (2) "Ne çalmak istiyorsun?": dersli altı enstrümanın renk alanlı kutuları (dokununca ilk ders canlı hocayla açılır), "Bana uygun olanı bul"
   // testi ya da dünyanın bütün enstrümanları. Dil düğmesi ilk ekranda (herkes kendi dilini seçebilsin).
   import { t } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
@@ -98,7 +98,7 @@
   .sahne {
     position: relative;
     flex: 1 1 0;
-    min-height: calc(var(--ust) + 230px);
+    min-height: calc(var(--ust) + 180px);
     padding-top: var(--ust);
   }
 
@@ -170,7 +170,11 @@
     margin: 16px auto 22px;
   }
 
+  /* Telefonun yazısı büyütülmüşse metin ekrana sığmaz: düğme yine de altta durur, metin arkasından kayar. */
   .basla {
+    position: sticky;
+    z-index: 1;
+    bottom: calc(14px + var(--alt));
     width: 100%;
     min-height: 60px;
     font-size: 18px;

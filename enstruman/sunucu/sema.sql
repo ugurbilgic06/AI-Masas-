@@ -18,3 +18,5 @@ CREATE INDEX IF NOT EXISTS paket_cihaz ON paket (cihaz, bitis);
 CREATE TABLE IF NOT EXISTS ceviri (dil TEXT NOT NULL, parca TEXT NOT NULL, zaman INTEGER, model TEXT, sonuc TEXT, maliyet REAL, kullanim TEXT, hata TEXT, PRIMARY KEY (dil, parca));
 -- Vardan paneli: kimliksiz günlük açılış sayacı (gün ve platform başına toplam; cihaz kimliği, IP ya da başka bilgi yok).
 CREATE TABLE IF NOT EXISTS panel_sayac (gun TEXT NOT NULL, platform TEXT NOT NULL, aktif INTEGER NOT NULL DEFAULT 0, yeni INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform));
+-- Canlı hocaya giden yolun kimliksiz sayacı (onay, mikrofon, mikrofon_yok): gün, platform ve adım başına toplam.
+CREATE TABLE IF NOT EXISTS panel_adim (gun TEXT NOT NULL, platform TEXT NOT NULL, adim TEXT NOT NULL, sayi INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (gun, platform, adim));

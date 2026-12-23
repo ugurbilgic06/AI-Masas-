@@ -4,12 +4,12 @@
   // üstte sahne şeridi: hoca göster (örnek), birlikte çal, sen çal (dinle) düzeniyle yürütür, telefonun raporuyla
   // düzeltir. "tanis-<enstrüman>" dersinde listede alıştırma yok: hoca desen ya da notalar verdikçe ekranda
   // "Hocanın alıştırması" açılır (derste de bir parçayı ayrıca göstermek için).
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { dil, t, turkceMi } from "../dil/dil";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { yasDenetle } from "../cekirdek/yas";
   import { yasalAdres } from "../cekirdek/ortam";
-  import { calisirkenAcik, disAc } from "../cekirdek/platform";
+  import { ayarlarAcilir, ayarlariAc, calisirkenAcik, disAc } from "../cekirdek/platform";
   import { adimMetni, adimYeri, dersBasligi, enstrumanAdi, tanitMetin } from "../icerik/katalog";
   import { hafizaMetni, notEkle } from "../icerik/hafiza";
   import { planKur, type Sonuc } from "../muzik/degerlendir";
@@ -41,7 +41,7 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import SonucKarti from "../tasarim/bilesenler/SonucKarti.svelte";
 
-  let { id, adim: ilkAdim, canli: canliIste = false }: { id: string; adim?: number; canli?: boolean } = $props();
+  let { id, adim: ilkAdim, canli: canliIste = false, donus = false }: { id: string; adim?: number; canli?: boolean; donus?: boolean } = $props();
 
   // Ekran ders kimliğiyle anahtarlıdır (App.svelte): kimlik değişince bileşen baştan kurulur.
   // svelte-ignore state_referenced_locally
@@ -66,7 +66,10 @@
   let hocaNeden = $state<string | null>(null);
   /** Canlı ders süre bittiği için mi durdu (kendi süresi ya da ağın ücretsiz süresi): satış açıksa dakika seçeneği görünür. */
   let sureBitti = $state(false);
+  /** Canlı ders mikrofon izni verilmediği için başlamadı. */
+  let izinYok = $state(false);
   let onayPaneli = $state(false);
+  const ucretsizDk = $derived(ui.durum.kalan_sn != null && !ui.aboneMi ? Math.floor(ui.durum.kalan_sn / 60) : 0);
   let takilirsan = $state(false);
   let video = $state<HTMLVideoElement>();
   let kaydirici = $state<HTMLElement>();
@@ -148,7 +151,7 @@
     const ekraniBirak = calisirkenAcik();
     // Açılan alıştırma kalınan yer olur (Çalış'taki "Devam et" ve hocanın kaldığı yerden devamı buna bakar).
     if (!tanis && no !== il.adim) ui.adimYaz(dersId, no);
-    if (canliIste || tanis) void hocaHazirla();
+    if ((canliIste || tanis) && (!donus || ui.onayli)) void hocaHazirla(!donus);
     return () => {
       ekranda = false;
       document.removeEventListener("visibilitychange", gorunurluk);
@@ -426,14 +429,16 @@
 
   let yasBekliyor = false;
 
-  async function hocaHazirla() {
+  /** Hocayı çağırır (önce gerekirse onay ve yaş). Başka ekrandan geri dönünce çağırmaz, yalnız şeridi açar. */
+  async function hocaHazirla(cagir = true) {
     if (!e || hoca || yasBekliyor) return;
     if (!ui.onayli) {
       onayPaneli = true;
       return;
     }
+    if (cagir) sesMotoru(); // iOS'ta ses ancak dokunuşun içinde açılır; aşağıda mağazanın yaş penceresi beklenebilir
     hocaNeden = null;
-    sureBitti = false;
+    sureBitti = izinYok = false;
     // ABD gibi mağazanın yaş güvencesi istediği yerlerde: 18 yaş altına canlı hoca kapalı (Google Gemini şartı).
     yasBekliyor = true;
     const yasK = await yasDenetle().finally(() => (yasBekliyor = false));
@@ -456,6 +461,12 @@
         kulaklik: ui.kayit.ayar.kulaklik,
         adlandirma: ui.adlandirma,
         kamera: ui.kayit.ayar.kamera ?? "user",
+        kameraAcik: !!ui.kayit.ayar.kamera_acik,
+        kameraSecildi: (acik) => {
+          ui.kayit.ayar.kamera_acik = acik;
+          ui.kaydet();
+        },
+        mikrofonIzni: (verildi) => void ui.hocaAdimi(verildi ? "mikrofon" : "mikrofon_yok"),
         ilerleme: il,
         adim: () => no,
         kaydet: () => ui.kaydet(),
@@ -540,11 +551,15 @@
           mikrofonSal();
           if (neden && kod !== "istemci_kapatti" && kod !== "istemci_bitirdi") hocaNeden = neden;
           sureBitti = kod === "kota" || kod === "ip_tavan";
+          izinYok = kod === "izin";
           void ui.durumYenile();
         },
       },
       ui.durum.kalan_sn ?? 0,
     );
+    if (!cagir) return;
+    await tick(); // şeritteki video öğesi yerini alsın
+    hocayiCagir();
   }
 
   function hocayiCagir() {
@@ -558,6 +573,7 @@
   }
 
   function yasOnayla() {
+    sesMotoru();
     ui.onayVer();
     onayPaneli = false;
     void hocaHazirla();
@@ -588,7 +604,7 @@
     <button type="button" class="ikon-dugme cerceveli" aria-label={t("Dersten çık")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
     <span class="orta-baslik">{ders && e ? `${enstrumanAdi(e)} · ${t("Ders {0}", ders.sira)}` : e ? t("{0} ile tanış", enstrumanAdi(e)) : ""}</span>
     {#if !hoca && e}
-      <button type="button" class="ikon-dugme hoca-simge" aria-label={t("Canlı hocayla çal")} onclick={hocaHazirla}><Simge ad="hoca" /></button>
+      <button type="button" class="ikon-dugme hoca-simge" aria-label={t("Canlı hocayla çal")} onclick={() => hocaHazirla()}><Simge ad="hoca" /></button>
     {:else}
       <span class="bosluk"></span>
     {/if}
@@ -603,6 +619,9 @@
         <p>{hocaNeden}</p>
         {#if sureBitti && ui.satisMumkun}
           <button type="button" class="dugme hoca-dugme" onclick={() => ui.git({ ad: "abonelik", ek: ui.aboneMi })}><Simge ad="hoca" boyut={20} /> {ui.aboneMi ? t("Ek dakika al") : t("Plan seç")}</button>
+        {:else if izinYok}
+          <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="mik" boyut={20} /> {t("Tekrar dene")}</button>
+          {#if ayarlarAcilir}<button type="button" class="dugme ikincil" onclick={ayarlariAc}>{t("Ayarları aç")}</button>{/if}
         {/if}
       </div>
     {/if}
@@ -633,7 +652,7 @@
             <li>{t("Başlamak için ne gerekir?")}</li>
           </ul>
         </div>
-        {#if !hoca}<button type="button" class="dugme hoca-dugme" onclick={hocaHazirla}><Simge ad="hoca" boyut={20} /> {t("Canlı hocayla tanış")}</button>{/if}
+        {#if !hoca}<button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Canlı hocayla tanış")}</button>{/if}
       </section>
     {:else if bitti && ders && !gecici}
       <section class="bitti">
@@ -836,7 +855,7 @@
           <button type="button" class="dugme ince" onclick={() => (no + 1 < adimlar.length ? adimaGit(no + 1) : (bitti = true))}>{t("Bu alıştırmayı geç")}</button>
         {/if}
         {#if !hoca && !calisiyor}
-          <button type="button" class="hocaya-sor" onclick={hocaHazirla}><Simge ad="hoca" boyut={18} />{t("Canlı hocaya sor")}</button>
+          <button type="button" class="hocaya-sor" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={18} />{t("Canlı hocaya sor")}</button>
         {/if}
       </div>
     </div>
@@ -846,6 +865,11 @@
 {#if onayPaneli}
   <Panel baslik={t("Canlı hoca")} kapat={() => (onayPaneli = false)}>
     <div class="onay">
+      <p class="onay-davet">
+        <b>{t("Hocan seni bekliyor.")}</b>
+        {#if ucretsizDk > 0}{t("Canlı hocayla ilk {0} dakika ücretsiz.", ucretsizDk)}{/if}
+        {t("Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.")}
+      </p>
       <p>{t("Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
       <button type="button" class="bag" onclick={() => disAc(yasalAdres("gizlilik", turkceMi()))}>{t("Gizlilik politikası")}</button>
       <p class="yas-satir"><span class="rozet yas">18+</span><b>{t("Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.")}</b></p>
@@ -891,6 +915,10 @@
   .bilgi-kart .dugme {
     width: 100%;
     margin-top: 12px;
+  }
+
+  .bilgi-kart .dugme + .dugme {
+    margin-top: 8px;
   }
 
   .onay .bag {
@@ -1375,6 +1403,13 @@
     padding-bottom: 8px;
     font-size: 16px;
     line-height: 1.5;
+  }
+
+  .onay-davet {
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: var(--hoca);
+    color: #102e28;
   }
 
   .rozet.yas {

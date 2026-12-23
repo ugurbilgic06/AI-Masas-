@@ -61,10 +61,11 @@ const modelGunluk = async () => (await (await fetch(`${MODEL}/gunluk`)).text()).
 const ilkGunluk = (await modelGunluk()).length;
 
 await s.goto(ADRES);
-// Karşılama (iki adım): "Başla", sonra altı enstrümandan Gitar; Çalış ekranı açılır.
+// Karşılama (iki adım): "Başla", sonra altı enstrümandan Gitar; ilk ders canlı hoca onayıyla açılır (yolun kendisi: ilk-yol.mjs).
 await s.getByRole("button", { name: "Başla" }).click();
 await s.getByRole("button", { name: /^Gitar/ }).click();
-await s.waitForFunction(() => window.__enstruman?.ui.ekran.ad === "calis", null, { timeout: 15000 });
+await s.waitForFunction(() => window.__enstruman?.ui.ekran.ad === "ders", null, { timeout: 15000 });
+await s.evaluate(() => window.__enstruman.ui.sekme("calis"));
 const cihaz = await s.evaluate(() => window.__enstruman.ui.kayit.cihaz);
 const durum = async () => (await (await fetch(`${ADRES}api/durum?cihaz=${cihaz}`)).json());
 const once = await durum();
@@ -73,7 +74,6 @@ const once = await durum();
 await s.evaluate(() => window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim: 3 }));
 await s.getByRole("button", { name: "Canlı hocaya sor" }).click();
 await s.getByRole("button", { name: "18 yaşından büyüğüm, kabul ediyorum" }).click();
-await s.getByRole("button", { name: "Hocayı çağır" }).click();
 
 sonuc("bağlantı açıldı ve hoca hazır", !!(await bekle("hoca.hazir", (k) => k.y === "al" && k.tip === "hoca.hazir")));
 const ac = (await ws()).find((k) => k.y === "ac" && /\/api\/canli/.test(k.u));

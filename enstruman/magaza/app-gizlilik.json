@@ -8,6 +8,6 @@
     { "apple": "Coarse Location", "anahtar": "CoarseLocation", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality"], "not": "IP'den çıkan ülke, abonelik dakikasını seçmek için o anda; mağaza ülkesi satın alma kaydında" },
     { "apple": "Purchase History", "anahtar": "PurchaseHistory", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Abonelik ve ek dakika olayları (RevenueCat iki amacın da seçilmesini istiyor: panosundaki sayılar)" },
     { "apple": "Device ID", "anahtar": "DeviceID", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Uygulamanın ürettiği rastgele cihaz kimliği" },
-    { "apple": "Product Interaction", "anahtar": "ProductInteraction", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Ders kayıtları (süre, enstrüman, ders); günlük açılış sayacı (kimliksiz: platform ve ilk açılış, gün başına toplam)" }
+    { "apple": "Product Interaction", "anahtar": "ProductInteraction", "bagli": true, "izleme": false, "amaclar": ["AppFunctionality", "Analytics"], "not": "Ders kayıtları (süre, enstrüman, ders); günlük açılış ve hocaya giden adım sayacı (kimliksiz: platform, ilk açılış, 18+ onayı ve mikrofon izni; gün başına toplam)" }
   ]
 }

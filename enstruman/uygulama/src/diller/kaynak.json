@@ -214,6 +214,10 @@
    "n": "ekran: ekranlar/Hesap.svelte, tasarim/bilesenler/AltMenu.svelte"
   },
   {
+   "k": "Ayarları aç",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
    "k": "Aylık süren bitince ek dakikayla devam edersin. Ek dakikaların süresi dolmaz.",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
@@ -406,10 +410,6 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
-   "k": "Bu cihazda açık bir canlı ders var.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
-  },
-  {
    "k": "Bu enstrümanla tanış",
    "n": "ekran: ekranlar/Calis.svelte"
   },
@@ -539,7 +539,7 @@
   },
   {
    "k": "Canlı hocayla ilk {0} dakika ücretsiz.",
-   "n": "{0} = ucretsizDk · ekran: ekranlar/Karsilama.svelte"
+   "n": "{0} = ucretsizDk · ekran: ekranlar/Ders.svelte, ekranlar/Karsilama.svelte"
   },
   {
    "k": "Canlı hocayla tanış",
@@ -1042,6 +1042,10 @@
    "n": "ekran: ekranlar/Enstruman.svelte"
   },
   {
+   "k": "Hocan seni bekliyor.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
    "k": "Hocanın alıştırması",
    "n": "ekran: ekranlar/Ders.svelte"
   },
@@ -1120,6 +1124,10 @@
   {
    "k": "Kamera değiştirilemedi.",
    "n": "ekran: ders/canli.svelte.ts"
+  },
+  {
+   "k": "Kamerayı aç",
+   "n": "ekran: ders/CanliKatman.svelte"
   },
   {
    "k": "Kamerayı çevir",
@@ -1683,7 +1691,7 @@
   },
   {
    "k": "Tekrar dene",
-   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: ekranlar/Ders.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Tekrar çal",
@@ -1708,6 +1716,10 @@
   {
    "k": "Telefon neredeyse hiç ses duymadı. Telefonu enstrümana yaklaştır ve tekrar dene.",
    "n": "ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.",
+   "n": "ekran: ders/CanliKatman.svelte, ekranlar/Ders.svelte"
   },
   {
    "k": "Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene.",

@@ -1,6 +1,7 @@
 // Telefonda saklanan her şey (localStorage "enstruman"). Sunucuya yalnız cihaz kimliği ve canlı dersteki
 // bağlam (iz ve hafıza notları) gider; kayıtlar ve sesler telefondan çıkmaz.
 
+import type { HocaAdimi } from "./api";
 import { rastgeleId } from "./yardimci";
 import type { Adlandirma } from "../muzik/nota";
 import type { Katalog } from "../icerik/tipler";
@@ -30,6 +31,8 @@ export type Ayar = {
   el?: "sag" | "sol";
   kulaklik: boolean;
   kamera: "user" | "environment";
+  /** Öğrenci kamerayı bir derste kendisi açtı: sonraki derslerde baştan açılır. */
+  kamera_acik?: boolean;
   /** Hocanın hafızası (varsayılan açık). */
   hafiza?: boolean;
   /** Ölçülen cihaz gecikmesi (sn): hoparlörden tık → mikrofon. */
@@ -64,6 +67,8 @@ export type Kayit = {
   /** Kimliksiz günlük açılış sayacının en son gittiği Türkiye günü ve bu kurulumun ilk açılışı henüz sayılmadı mı. */
   sayac_gun?: string;
   sayac_yeni?: boolean;
+  /** Canlı hocaya giden yolda ulaşılan adımlar: 0 henüz sayılmadı, 1 sayıldı (kimliksiz, kurulum başına bir kez). */
+  hoca_adim?: Partial<Record<HocaAdimi, 0 | 1>>;
 };
 
 const ANAHTAR = "enstruman";
@@ -118,9 +123,9 @@ export function katalogOnbellekYaz(k: Katalog) {
 }
 
 /** "Verilerimi sil": ilerleme, hafıza ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle). */
-export function yereliSil(cihaz: string, sayac_gun?: string): Kayit {
-  // Sayacın günü kalır: aynı gün yeniden sayılmasın (kimliksiz bir tarih, kişisel veri değil).
-  const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {}, ...(sayac_gun ? { sayac_gun } : {}) };
+export function yereliSil(cihaz: string, sayac_gun?: string, hoca_adim?: Kayit["hoca_adim"]): Kayit {
+  // Sayacın günü ve sayılan adımlar kalır: yeniden sayılmasın (kimliksiz işaretler, kişisel veri değil).
+  const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {}, ...(sayac_gun ? { sayac_gun } : {}), ...(hoca_adim ? { hoca_adim } : {}) };
   kayitYaz(k);
   try {
     localStorage.removeItem("enstruman.yas");

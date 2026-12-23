@@ -75,6 +75,24 @@ export async function acilisSay(yeni: boolean): Promise<boolean> {
   }
 }
 
+/** Canlı hocaya giden yolun sayılan adımları. Hocanın bağlandığı, ders kaydından bellidir. */
+export type HocaAdimi = "onay" | "mikrofon" | "mikrofon_yok";
+
+/** Adım sayacı: açılış sayacıyla aynı yol ve kural (yalnız platform ve adım; cihaz kimliği gitmez). */
+export async function adimSay(a: HocaAdimi): Promise<boolean> {
+  if (PLATFORM !== "ios" && PLATFORM !== "android") return false;
+  try {
+    const r = await fetch(`${API}/api/sayac`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ p: PLATFORM, a }),
+    });
+    return r.ok;
+  } catch {
+    return false;
+  }
+}
+
 export type BildirimNedeni = "uygunsuz" | "yanlis" | "teknik" | "diger";
 
 /** "Hocayı bildir": yapay zekâ içerik bildirimi (Google Play kuralı). Son hoca sözleri de gider. */

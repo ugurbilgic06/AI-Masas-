@@ -135,10 +135,10 @@ async function uygulama(tarayici, ad, { kesik = false, adim = 0, iphone = false 
     });
   await s.goto(ADRES);
   await s.waitForFunction(() => window.__enstruman?.ui.durum.kalan_sn != null, null, { timeout: 30000 });
-  await s.evaluate((adim) => window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim }), adim);
+  // Öğrenci kamerayı daha önce açmış: ders kamerayla başlar.
+  await s.evaluate((adim) => { window.__enstruman.ui.kayit.ayar.kamera_acik = true; window.__enstruman.ui.git({ ad: "ders", id: "gitar-1", adim }); }, adim);
   await s.getByRole("button", { name: "Canlı hocaya sor" }).click();
   await s.getByRole("button", { name: "18 yaşından büyüğüm, kabul ediyorum" }).click();
-  await s.click(".sahne .cagir");
   const gelince = async (sira, tip, sn) => {
     for (const son = Date.now() + sn * 1000; Date.now() < son; await bekle(50)) { const o = ag.baglantilar[sira]?.gelen.find((x) => x.tip === tip); if (o) return o; }
     return null;
@@ -220,7 +220,6 @@ async function uzunCikis(tarayici) {
     if (i || kamera || !yazi) return void (await u.ctx.close());
     // Öğrenci isterse kendisi açar: hoca kaç dakika ara verildiğini bilir ve kaldığı yerden sürer.
     await u.s.getByRole("button", { name: "Canlı hocaya sor" }).click();
-    await u.s.click(".sahne .cagir");
     const hazir = await u.gelince(1, "hoca.hazir", 15);
     const adres = u.ag.baglantilar[1]?.adres || "";
     sonuc("uzun çıkış: öğrenci yeniden açınca kaldığı yerden sürüyor", !!hazir && /[?&]devam=1/.test(adres) && /[?&]dondu=3(&|$)/.test(adres), adres.replace(/.*\?/, "").replace(/cihaz=[^&]+/, "cihaz=…").slice(0, 200));

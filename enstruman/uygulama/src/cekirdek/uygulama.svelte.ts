@@ -1,7 +1,7 @@
 // Uygulamanın durumu: kayıt (telefonda), katalog, sunucu durumu ve hangi ekranın açık olduğu.
 // Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
 
-import { katalogGetir, durumGetir, ilkDurum, acilisSay, type Durum } from "./api";
+import { katalogGetir, durumGetir, ilkDurum, acilisSay, adimSay, type Durum, type HocaAdimi } from "./api";
 import { kayitYukle, kayitYaz, katalogOnbellek, katalogOnbellekYaz, type Kayit, type Ilerleme } from "./depo";
 import { gunAnahtari, seri } from "./yardimci";
 import { dil } from "../dil/dil";
@@ -29,7 +29,8 @@ export type Ekran =
   | { ad: "koleksiyon"; k: Koleksiyon }
   | { ad: "test"; ilk?: boolean }
   | { ad: "enstruman"; id: string }
-  | { ad: "ders"; id: string; adim?: number; canli?: boolean }
+  /** canli: hoca çağrılır. donus: başka ekrandan geri gelindi, hoca kendiliğinden çağrılmaz. */
+  | { ad: "ders"; id: string; adim?: number; canli?: boolean; donus?: boolean }
   | { ad: "araclar"; sekme?: "akort" | "metronom"; enst?: string }
   | { ad: "hesap" }
   | { ad: "abonelik"; ek?: boolean };
@@ -46,6 +47,7 @@ class Uygulama {
   private gecmis: Ekran[] = [];
   private bildirimZ = 0;
   private sayiliyor = false;
+  private adimGidiyor = false;
 
   constructor() {
     if (!this.kayit.karsilandi) this.ekran = { ad: "karsilama" };
@@ -54,6 +56,7 @@ class Uygulama {
   /** Açılışta: katalog ve sunucu durumu (bağlantı yoksa paketteki katalog kalır). */
   async yukle() {
     void this.gunlukSay();
+    void this.hocaAdimi();
     const [k, d] = await Promise.all([katalogGetir(), durumGetir(this.kayit.cihaz)]);
     if (k) {
       this.katalog = yerellestir(k);
@@ -80,6 +83,30 @@ class Uygulama {
     }
   }
 
+  /**
+   * Canlı hocaya giden yolun adımları (gizlilik metninde "Canlı hocaya giden adımlar"): 18 yaş onayı verildi, mikrofon izni
+   * verildi ya da reddedildi. Her adım bu kurulumda bir kez, kimliksiz sayılır; gitmezse sonraki açılışta yeniden denenir.
+   */
+  async hocaAdimi(a?: HocaAdimi) {
+    const k = this.kayit;
+    if (a && k.hoca_adim?.[a] == null) {
+      k.hoca_adim = { ...k.hoca_adim, [a]: 0 };
+      this.kaydet();
+    }
+    if (this.adimGidiyor) return;
+    this.adimGidiyor = true;
+    try {
+      let bekleyen: HocaAdimi | undefined;
+      while ((bekleyen = (Object.keys(this.kayit.hoca_adim ?? {}) as HocaAdimi[]).find((x) => !this.kayit.hoca_adim![x]))) {
+        if (!(await adimSay(bekleyen))) return;
+        this.kayit.hoca_adim = { ...this.kayit.hoca_adim, [bekleyen]: 1 };
+        this.kaydet();
+      }
+    } finally {
+      this.adimGidiyor = false;
+    }
+  }
+
   async durumYenile() {
     const d = await durumGetir(this.kayit.cihaz);
     if (d) this.durum = d;
@@ -90,7 +117,7 @@ class Uygulama {
   }
 
   git(e: Ekran) {
-    if (this.ekran.ad !== e.ad || JSON.stringify(this.ekran) !== JSON.stringify(e)) this.gecmis.push(this.ekran);
+    if (this.ekran.ad !== e.ad || JSON.stringify(this.ekran) !== JSON.stringify(e)) this.gecmis.push(this.ekran.ad === "ders" ? { ...this.ekran, donus: true } : this.ekran);
     if (this.gecmis.length > 20) this.gecmis.shift();
     this.ekran = e;
     window.scrollTo?.(0, 0);
@@ -274,6 +301,7 @@ class Uygulama {
     this.kayit.yas = Date.now();
     this.kayit.onay_surum = ONAY_SURUMU;
     this.kaydet();
+    void this.hocaAdimi("onay");
   }
 
   // ---------- görünüm ----------
@@ -287,13 +315,13 @@ class Uygulama {
     this.kaydet();
   }
 
-  /** İlk açılış bitti: enstrüman seçilir, Çalış ekranı açılır. */
+  /** İlk açılış bitti: seçilen enstrümanın ilk dersi (dersi yoksa tanışma) canlı hocayla açılır; geri tuşu Çalış'a götürür. */
   karsila(enstId: string | null) {
     if (enstId) this.enstrumanSec(enstId);
     this.kayit.karsilandi = true;
     this.kaydet();
     this.gecmis = [];
-    this.ekran = enstId ? { ad: "calis" } : { ad: "kesfet" };
+    this.ekran = enstId ? { ad: "ders", id: this.siradakiDers(enstId)?.id ?? `tanis-${enstId}`, canli: true } : { ad: "kesfet" };
   }
 }
 

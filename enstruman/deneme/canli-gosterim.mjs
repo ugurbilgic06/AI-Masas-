@@ -68,13 +68,11 @@ const ilkGunluk = (await modelGunluk()).length;
 await s.goto(ADRES);
 await s.getByRole("button", { name: "Başla" }).click();
 await s.getByRole("button", { name: /^Gitar/ }).click();
-await s.waitForFunction(() => window.__enstruman?.ui.ekran.ad === "calis", null, { timeout: 15000 });
+await s.waitForFunction(() => window.__enstruman?.ui.ekran.ad === "ders", null, { timeout: 15000 });
 
 // Darbukayla tanış (Enstrüman ekranındaki gibi canlı hocayla açılır).
 await s.evaluate(() => window.__enstruman.ui.git({ ad: "ders", id: "tanis-darbuka", canli: true }));
 await s.getByRole("button", { name: "18 yaşından büyüğüm, kabul ediyorum" }).click();
-const cagir = s.getByRole("button", { name: "Hocayı çağır" });
-if (await cagir.count()) await cagir.click();
 sonuc("hoca hazır", !!(await bekle("hoca hazır", (k) => k.y === "al" && k.tip === "hoca.hazir")));
 
 // 0) Vuruşu resimle göster (vurus_goster): rehberde Düm bölgesi yanar, ses çalar, bitince araç sonucu döner.

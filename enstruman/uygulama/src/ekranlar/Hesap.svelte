@@ -66,7 +66,7 @@
     siliniyor = true;
     const cihaz = ui.kayit.cihaz;
     const ok = await sunucudaSil(cihaz);
-    ui.kayit = yereliSil(cihaz, ui.kayit.sayac_gun);
+    ui.kayit = yereliSil(cihaz, ui.kayit.sayac_gun, ui.kayit.hoca_adim);
     siliniyor = false;
     silPaneli = false;
     ui.bildir(ok ? t("Verilerin silindi.") : t("Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene."));

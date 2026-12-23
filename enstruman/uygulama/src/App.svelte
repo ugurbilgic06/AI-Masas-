@@ -47,7 +47,7 @@
 {:else if ui.ekran.ad === "enstruman"}
   {#key ui.ekran.id}<Enstruman id={ui.ekran.id} />{/key}
 {:else if ui.ekran.ad === "ders"}
-  {#key ui.ekran.id}<Ders id={ui.ekran.id} adim={ui.ekran.adim} canli={ui.ekran.canli} />{/key}
+  {#key ui.ekran.id}<Ders id={ui.ekran.id} adim={ui.ekran.adim} canli={ui.ekran.canli} donus={ui.ekran.donus} />{/key}
 {:else if ui.ekran.ad === "araclar"}
   {#key `${ui.ekran.sekme}-${ui.ekran.enst}`}<Araclar sekme={ui.ekran.sekme} enst={ui.ekran.enst} />{/key}
 {:else if ui.ekran.ad === "hesap"}

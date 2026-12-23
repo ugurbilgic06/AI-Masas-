@@ -1,5 +1,6 @@
 // Kamera akışı (yalnız görüntü: ses SesMotoru'nda, enstrüman için yankı giderme kapalı), hocaya giden kareler.
 
+import { bekle } from "../cekirdek/yardimci";
 import { yenidenAc } from "./ses";
 
 export type Yon = "user" | "environment";
@@ -30,7 +31,8 @@ export class Kamera {
     v.srcObject = this.akis;
     v.muted = true;
     v.playsInline = true;
-    await v.play().catch(() => {});
+    // Oynatma sözü hiç dönmezse ders beklemesin; kare() görüntü gelene kadar zaten boş döner.
+    await Promise.race([v.play().catch(() => {}), bekle(1500)]);
   }
 
   /** Saniyede bir bakılır: iOS arka plandan ya da görüşmeden dönünce görüntü durmuş olabilir (video duraklar, iz susar ya da

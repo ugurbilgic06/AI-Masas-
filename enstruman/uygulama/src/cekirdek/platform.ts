@@ -1,13 +1,13 @@
 // Telefonun özellikleri: durum çubuğu, titreşim, geri tuşu, ekranın uyanık kalması.
 // Mağaza uygulamasında Capacitor eklentileri, tarayıcıda (yerel deneme) yakın karşılıkları.
 
-import { eklenti } from "./ortam";
+import { eklenti, PLATFORM } from "./ortam";
 
 type DurumCubugu = { setStyle(o: { style: "DARK" | "LIGHT" }): Promise<void>; setBackgroundColor(o: { color: string }): Promise<void> };
 /** Uygulamanın Android eklentisi (CubukZeminiPlugin.java); iPhone'da ve tarayıcıda yoktur. */
 type CubukZemini = { boya(o: { zemin: string }): Promise<void> };
 /** Uygulamanın eklentisi (EkranPlugin.java, YasSinyali.swift): ekranı açık tutar; tarayıcıda yoktur. */
-type Ekran = { acikTut(o: { acik: boolean }): Promise<unknown> };
+type Ekran = { acikTut(o: { acik: boolean }): Promise<unknown>; ayarlar(): Promise<unknown> };
 type Uygulama = { addListener(ad: string, f: (...a: unknown[]) => void): Promise<unknown> | unknown };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
@@ -51,6 +51,12 @@ export function durumDegisti(f: (aktif: boolean) => void) {
   const a = eklenti<Uygulama>("App");
   if (a?.addListener) sessiz(a.addListener("appStateChange", (e: unknown) => f(!!(e as { isActive?: boolean })?.isActive)));
   else document.addEventListener("visibilitychange", () => f(!document.hidden));
+}
+
+/** İzin iki kez reddedilince Android bir daha sormaz; izin yalnız uygulamanın ayarlar sayfasından verilir. */
+export const ayarlarAcilir = PLATFORM === "android";
+export function ayarlariAc() {
+  sessiz(eklenti<Ekran>("Ekran")?.ayarlar());
 }
 
 export function disAc(adres: string) {

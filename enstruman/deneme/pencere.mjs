@@ -119,7 +119,6 @@ async function pencere([ad, dil, en, boy, paylar]) {
   // Canlı ders (sahte hoca): önce 18+ onayı; şeritte "bitir" ve "bildir" düğmeleri sağ üst köşededir.
   await git({ ad: "ders", id: "tanis-darbuka", canli: true }, "14-onay");
   await s.click(".panel .ayak .dugme");
-  await s.click(".sahne .cagir");
   await s.waitForSelector(".sahne .kucuk-dugme", { timeout: 20000 });
   await s.waitForTimeout(800);
   await bak("15-canli");

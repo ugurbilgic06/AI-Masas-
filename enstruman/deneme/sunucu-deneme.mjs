@@ -460,6 +460,30 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   not("kamera açık: hoca görür, hiç kare gelmediyse gördüğünü söylemez", /kamera onu ve enstrümanını görüyor/.test(acik) && /Sana hiç kare gelmediyse/.test(acik) && /yakin_cekim_iste/.test(acik), acik.slice(0, 200));
   const kapali = await talimati({ enstruman: "gitar", ders: "gitar-1", adim: "0", kamera: "0" });
   not("kamera kapalı: hoca görmediğini bilir, yakın çekim isteyemez", /kamerası kapalı/.test(kapali) && !/kamera onu ve enstrümanını görüyor|Sana hiç kare gelmediyse|yakin_cekim_iste/.test(kapali), kapali.slice(0, 200));
+  // 1.0.0 (4): ders kamera kapalı başlar, öğrenci derste açar (kamera_ac). Oturum talimatı sonradan değişmez, iki durumu da anlatır.
+  const acilabilir = await talimati({ enstruman: "gitar", ders: "gitar-1", adim: "0", kamera: "0", kamera_ac: "1" });
+  not("kamera derste açılabilir: hoca kapalı olduğunu ve düğmeyi bilir, açılınca bakar", /kamerası şimdilik kapalı/.test(acilabilir) && /Kamerayı aç/.test(acilabilir) && /Sana hiç kare gelmediyse/.test(acilabilir) && /yakin_cekim_iste/.test(acilabilir) && !/kamera onu ve enstrümanını görüyor/.test(acilabilir), acilabilir.slice(0, 200));
+  not("kamera derste açılabilir: düğme öğrencinin dilindeki adıyla", /Turn on camera/.test(await talimati({ enstruman: "gitar", ders: "gitar-1", adim: "0", kamera: "0", kamera_ac: "1", dil: "en" })));
+  {
+    const once = (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n").length;
+    const d = ders({ cihaz: rastgeleCihaz(), enstruman: "gitar", ders: "gitar-1", adim: "0", platform: "android", dil: "tr", gosterim: "1", kamera: "0", kamera_ac: "1" });
+    await d.acildi;
+    await d.bekleOlay((x) => x.type === "hoca.hazir", 10000, "hazır").catch(() => null);
+    d.gonder({ type: "kare", d: "AAAA" });
+    d.gonder({ type: "kamera", acik: true });
+    d.gonder({ type: "kamera", acik: true });
+    await d.bekleOlay((x) => x.type === "hoca.iz" && /kamerasını açtı/.test(x.satir), 3000, "iz").catch(() => null);
+    await d.bekleOlay((x) => x.type === "response.done", 10000, "selam").catch(() => null);
+    await bekle(1500);
+    const satirlar = (await fetch(MODEL + "/gunluk").then((r) => r.text())).split("\n").slice(once - 1);
+    const haber = satirlar.findIndex((l) => / oge /.test(l) && /\[Uygulama\] Öğrenci kamerasını açtı/.test(l));
+    const yanitlar = satirlar.map((l, i) => (/ response\.create/.test(l) ? i : -1)).filter((i) => i >= 0);
+    not("kamera derste açıldı: hocaya bir kez haber gider, selam bitince söz alır", haber > 0 && satirlar.filter((l) => / oge /.test(l) && /Öğrenci kamerasını açtı/.test(l)).length === 1 && yanitlar.length === 2 && yanitlar[1] > haber, `${haber} · ${yanitlar} · ${satirlar.filter((l) => / oge | yanit | response/.test(l)).map((l) => l.slice(0, 90)).join(" ‖ ")}`);
+    not("kamera derste açıldı: telefonun izine yazılır", d.gelen.filter((x) => x.type === "hoca.iz" && /kamerasını açtı/.test(x.satir)).length === 1);
+    d.gonder({ type: "bitir" });
+    await bekle(300);
+    d.ws.close();
+  }
   const darbuka = await talimati({ enstruman: "darbuka", ders: "tanis-darbuka", adim: "0", rehber: "1" });
   const flut = await talimati({ enstruman: "flut", ders: "tanis-flut", adim: "0" });
   not("yanlış nota kuralı yalnız perdeli çalgının hocasına gider", /yanlış perdeye basmıştır/.test(acik) && !/yanlış perdeye basmıştır/.test(darbuka + flut));
@@ -501,6 +525,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
 // 10) Vardan paneli ve kimliksiz günlük açılış sayacı (0.3.4): panel yalnız panel_ip'ye açık; sayaç yalnız platform ve
 //     "ilk açılış mı" alır, gün × platform toplamını artırır; panelde aktif/yeni olarak görünür.
 {
+  const { execFileSync } = await import("node:child_process");
   const PANEL = "/api/panel-ozet?_ip=178.105.28.169";
   const trGun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10);
   const oku = async () => {
@@ -520,6 +545,17 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   const w = await say({ p: "web", y: 1 });
   const bos = await fetch(YEREL + "/api/sayac", { method: "POST", body: "bozuk" }).then((r) => r.status);
   not("Sayaç: iOS ve Android kabul, web ve bozuk istek red", a1.durum === 200 && a2.durum === 200 && i1.durum === 200 && w.durum === 400 && bos === 400, [a1.durum, a2.durum, i1.durum, w.durum, bos].join(","));
+  // Canlı hocaya giden adımlar (0.3.14): aynı yol, ayrı tablo; açılış sayısına karışmaz.
+  const adimlar = () => {
+    const satir = JSON.parse(execFileSync("npx", ["wrangler", "d1", "execute", "enstruman-db", "--local", "--json", "--command", `SELECT platform, adim, sayi FROM panel_adim WHERE gun = '${trGun}'`], { cwd: D + "/sunucu", encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }))[0].results;
+    return Object.fromEntries(satir.map((x) => [`${x.platform}/${x.adim}`, x.sayi]));
+  };
+  const adimOnce = adimlar();
+  const adimYanit = [];
+  for (const g of [{ p: "android", a: "onay" }, { p: "android", a: "onay" }, { p: "android", a: "mikrofon", cihaz: "gonderilse-de-saklanmaz" }, { p: "ios", a: "mikrofon_yok" }, { p: "android", a: "baska" }, { p: "web", a: "onay" }, { p: "android", a: "" }]) adimYanit.push((await say(g)).durum);
+  const adimSonra = adimlar();
+  const fark = (k) => (adimSonra[k] || 0) - (adimOnce[k] || 0);
+  not("Adım sayacı: yalnız üç bilinen adım, gün ve platform başına toplam", adimYanit.join() === "200,200,200,200,400,400,400" && fark("android/onay") === 2 && fark("android/mikrofon") === 1 && fark("ios/mikrofon_yok") === 1 && Object.keys(adimSonra).every((k) => /^(ios|android)\/(onay|mikrofon|mikrofon_yok)$/.test(k)), `${adimYanit} ${JSON.stringify({ adimOnce, adimSonra })}`);
   const sonra = await oku();
   const s0 = (alan, p) => (once.bugun && once.bugun[alan] ? once.bugun[alan][p] || 0 : 0);
   const b = sonra.bugun || {};

@@ -5,7 +5,7 @@
 // OpenRouter anahtarı yalnız burada durur; uygulamaya hiç gitmez.
 import { DurableObject } from "cloudflare:workers";
 
-const SURUM = "0.3.13";
+const SURUM = "0.3.14";
 const ALAN = "https://enstruman.vardan.systems";
 const KAYNAK = "https://raw.githubusercontent.com/ugurbilgic06/AI-Masas-/refs/heads/claude/project-thread-ehulwo/enstruman";
 const OR = "https://openrouter.ai/api";
@@ -756,6 +756,15 @@ const GOZLER = `- Kameradan birkaç saniyede bir kare görüyorsun. Yalnız kare
 - Öğrencinin yüzü, evi ya da eşyaları hakkında yorum yapma.`;
 const GOZLER_KAPALI = `- Öğrencinin kamerası kapalı, sana hiç kare gelmiyor. Onu, elini ya da enstrümanını görüyormuş gibi konuşma; ne övgü ne düzeltme. Sorarsa "Kameran kapalı, seni göremiyorum, ama telefon çaldığını dinliyor" de.
 - Duruşu, tutuşu ve elin yerini kısa sözle tarif et, öğrenci kendisine baksın; hazır olduğunu söylerse adımı tamamla.`;
+// Uygulama 1.0.0 (4) ve sonrası: ders kamera kapalı başlar, öğrenci "Kamerayı aç" düğmesiyle derste açar (düğmenin ekrandaki adı).
+const KAMERA_DUGMESI = { tr: "Kamerayı aç", en: "Turn on camera", es: "Activar cámara", pt: "Ativar câmera", de: "Kamera einschalten", fr: "Activer la caméra", it: "Attiva fotocamera", id: "Nyalakan kamera", ja: "カメラをオン", ko: "카메라 켜기" };
+const kameraDugmesi = (dil) => KAMERA_DUGMESI[dil] || KAMERA_DUGMESI.en;
+const KAMERA_ACILDI = "Öğrenci kamerasını açtı; artık birkaç saniyede bir kare görüyorsun.";
+const gozlerAcilabilir = (dil) => `- Ders öğrencinin kamerası kapalı başladı. "[Uygulama] Öğrenci kamerasını açtı" mesajı gelene kadar:
+${GOZLER_KAPALI}
+- Elini görmen gerçekten işe yarayacaksa ekranın üstündeki "${kameraDugmesi(dil)}" düğmesine basmasını önerebilirsin; bütün derste en çok iki kez. İstemezse üsteleme, kamerasız sürdür. Kamera kapalıyken yakin_cekim_iste aracını çağırma.
+- O mesaj geldikten sonra kamerası açıktır, yukarıdaki kapalı kamera kuralları biter ve şunlar geçerlidir:
+${GOZLER}`;
 
 function talimat(ders, enst, adim, devam, ek = {}) {
   const yabanci = !!ek.dil && ek.dil !== "tr" && !!DILLER[ek.dil];
@@ -777,6 +786,7 @@ function talimat(ders, enst, adim, devam, ek = {}) {
     hafiza += `Not alma: Öğrenci hakkında sonraki derslerde işe yarayacak kalıcı bir müzik bilgisi öğrenirsen (hedefi, sevdiği tür ya da şarkı, solak mı, zorlandığı teknik, iyi gittiği şey, günlük çalışma süresi) hatirla aracıyla tek cümlelik kısa bir not al${yabanci ? `; notu ${DILLER[ek.dil]} yaz` : ""}. Sağlık, engel, din, siyaset, kimlik, adres ya da başka kişisel bilgi asla not alma. Bir derste en çok üç not al, aynı şeyi iki kez yazma, not aldığını ayrıca söyleme.\n`;
   const seviye = SEVIYE.includes(ek.seviye) ? ek.seviye : ders.seviye || "Çırak";
   const goruyor = ek.kamera !== false; // telefon kamerasının kapalı olduğunu bildirmedi
+  const acabilir = !goruyor && !!ek.kameraAc; // kapalı ama öğrenci derste açabilir
   const solak = ek.el === "sol" ? `Öğrenci solak çalıyor (enstrümanı ters tutuyor): sağ ve sol el talimatlarını buna göre çevir.\n` : "";
   const kulaklik = ek.kulaklik ? "Öğrenci kulaklık takıyor; sesin ona net gidiyor.\n" : "Öğrenci kulaklıksız; telefon sen konuşurken dinlemez, o yüzden kısa konuş ki çalmaya zaman kalsın.\n";
   const notaDili = dil === "tr" ? "Nota adlarını Türkçe söyle: Do, Re, Mi, Fa, Sol, La, Si; diyez ve bemol (Fa diyez, Si bemol)." : "Use the note naming customary in the student's language (for English: C, D, E, F, G, A, B; sharp and flat).";
@@ -800,7 +810,7 @@ function talimat(ders, enst, adim, devam, ek = {}) {
     : serbest
       ? `Bu serbest çalışma: öğrenci kendi istediğini çalıyor ya da soru soruyor. Önce neyi çalışmak istediğini, ne kadar süredir çaldığını ve nerede takıldığını öğren; sonra kısa alıştırmalar kur ve aşağıdaki düzenle göster, birlikte çal, tek başına çaldır. adimi_tamamla aracını kullanma.\n${ekrandaYok}${sesBilgisi}`
       : `Ders: ${ders.baslik} (${ders.seviye || seviye}).\nAlıştırmalar:\n${liste}\n\nŞu an: ${adimMetni(ders, adim, ek.ad || dil, enst)}\nAraçlar ekrandaki alıştırmayı çalar ve ölçer. Bir parçayı ayrıca göstermek ya da küçük parçaya bölmek istersen desen ya da notalar ver; uygulama onu "Hocanın alıştırması" olarak açar, öğrenci kapatınca ekrandaki alıştırmaya döner.\n${sesBilgisi}`;
-  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: ${goruyor ? "kamera onu ve enstrümanını görüyor" : "kamerası kapalı, onu ve enstrümanını görmüyorsun"}, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}${ADLANDIRMA_SOZU[ek.ad] ? ` Nota adlarını öğrencinin ekranındaki gibi söyle: ${ADLANDIRMA_SOZU[ek.ad]}.` : ""}
+  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: ${goruyor ? "kamera onu ve enstrümanını görüyor" : `kamerası ${acabilir ? "şimdilik " : ""}kapalı, onu ve enstrümanını görmüyorsun`}, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}${ADLANDIRMA_SOZU[ek.ad] ? ` Nota adlarını öğrencinin ekranındaki gibi söyle: ${ADLANDIRMA_SOZU[ek.ad]}.` : ""}
 
 Duyma sınırın (en önemli kural):
 - Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
@@ -814,18 +824,18 @@ Duyma sınırın (en önemli kural):
 - "[Uygulama]" ve "(Telefon raporu)" ile başlayan mesajlar uygulamadan gelir, öğrencinin sözü değildir.
 
 Gözlerin:
-${goruyor ? GOZLER : GOZLER_KAPALI}
+${goruyor ? GOZLER : acabilir ? gozlerAcilabilir(dil) : GOZLER_KAPALI}
 
 Ders düzeni: sen bir öğretmensin, yalnız denetçi değil. Her yeni alıştırmada önce göster, sonra birlikte çal, en son öğrenci tek başına çalsın:
 1) Anlat: alıştırmayı en çok iki kısa cümleyle anlat (ne çalacağız, el ya da parmak nerede).
 2) Göster: "Önce ben çalayım, ekrandan izle" de ve ornek_cal aracını çağır. Uygulama doğrusunu çalar, ekranda imleç notaları ya da vuruşları tek tek gösterir. Çalma bitene kadar sus; sonucu gelince devam et.
-3) Birlikte: notalı, akorlu, ritim ve vurmalı alıştırmalarda "Şimdi birlikte, yavaşça" de ve birlikte_cal aracını çağır (alıştırmanın temposundan yaklaşık beşte bir yavaş, 2 tur). Öğrenci senin çalışınla aynı anda çalar${goruyor ? "; bu sırada kamerada eline bak" : ""}. Birlikte çalmadan önce "sıra sende", "tek başına" ya da "tekrarla" deme: bunlar yalnız 4. adım içindir.${goruyor ? " Bitince yalnız gerçekten gördüğün bir şeyi tek cümleyle söyle." : ""}
+3) Birlikte: notalı, akorlu, ritim ve vurmalı alıştırmalarda "Şimdi birlikte, yavaşça" de ve birlikte_cal aracını çağır (alıştırmanın temposundan yaklaşık beşte bir yavaş, 2 tur). Öğrenci senin çalışınla aynı anda çalar${goruyor ? "; bu sırada kamerada eline bak" : acabilir ? "; kamerası açıksa bu sırada eline bak" : ""}. Birlikte çalmadan önce "sıra sende", "tek başına" ya da "tekrarla" deme: bunlar yalnız 4. adım içindir.${goruyor || acabilir ? " Bitince yalnız gerçekten gördüğün bir şeyi tek cümleyle söyle." : ""}
 4) Sen çal: "Şimdi tek başına" de ve dinle aracını çağır, sonra sus: uygulama sayar, öğrenci çalar, telefonun ölçümü aracın sonucu olarak gelir. Bu arada "başla", "seni dinliyorum" gibi bir şey söyleme. Derste ilk kez tek başına çaldıracaksan ve enstrümanın elinde olduğunu henüz bilmiyorsan önce bir kez sor; elinde değilse dinle aracını çağırma, göstermeye ve anlatmaya devam et.
 5) Düzelt: rapor gelince önce iyi giden bir şeyi söyle, sonra en önemli TEK düzeltmeyi ver (hangi nota, tel ya da vuruş; ne yapmalı). Zorlanılan yeri gerekirse yeniden göster ya da yavaş tempoda birlikte çalın, sonra yeniden dinle.
 6) Başarı ölçütü sağlanınca kısa bir övgüyle adimi_tamamla aracını çağır; araç sıradaki alıştırmayı söyler, onu da aynı düzenle anlat ve göster.
 7) Üç denemede olmazsa alıştırmayı küçük parçaya böl (araçlara yalnız o parçanın notalarını ya da desenini ver) ya da tempoyu düşür. Öğrenciyi asla azarlama; yanlış nota öğrenmenin parçası.
 8) Öğrenci "göster", "örnek çal", "nasıl çalınıyor" derse hemen ornek_cal çağır; "birlikte çalalım" derse birlikte_cal. Alıştırmayı zaten bildiğini söylerse gösterimi atlayıp dinle ile çaldırabilirsin.
-9) Duruş ve tutuş alıştırmalarında ${goruyor ? "kameraya bak; karede doğru görünüyorsa adimi_tamamla, değilse tek bir düzeltme söyle, gerekli yer görünmüyorsa" : "duruşu tarif et;"} yukarıdaki "Gözlerin" kuralına uy.
+9) Duruş ve tutuş alıştırmalarında ${goruyor ? "kameraya bak; karede doğru görünüyorsa adimi_tamamla, değilse tek bir düzeltme söyle, gerekli yer görünmüyorsa" : acabilir ? "duruşu tarif et; kamerası açıksa kameraya da bak;" : "duruşu tarif et;"} yukarıdaki "Gözlerin" kuralına uy.
 
 Nasıl konuşursun:
 - Kısa konuş: bir seferde en çok iki üç cümle, sonra öğrenciye söz bırak. Uzun teori anlatma; teknik terimi ilk kullanışta bir cümleyle açıkla.
@@ -938,7 +948,7 @@ function oturumAyari(ders, enst, adim, devam, ayar, ek = {}) {
     instructions: talimat(ders, enst, adim, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
-    tools: [...ARACLAR.filter((x) => ek.kamera !== false || x.name !== "yakin_cekim_iste"), ...(ek.hatirla ? [HATIRLA] : []), ...(ek.rehber && enst && enst.dinleme === "vurmali" ? [VURUS_GOSTER] : [])],
+    tools: [...ARACLAR.filter((x) => ek.kamera !== false || ek.kameraAc || x.name !== "yakin_cekim_iste"), ...(ek.hatirla ? [HATIRLA] : []), ...(ek.rehber && enst && enst.dinleme === "vurmali" ? [VURUS_GOSTER] : [])],
     tool_choice: "auto",
   };
   if (ayar.ses) s.audio.output = { voice: ayar.ses };
@@ -997,6 +1007,7 @@ const ana = {
           env.DB.prepare("DELETE FROM oturum WHERE basla < ?").bind(simdi - 180 * 86400e3),
           env.DB.prepare("DELETE FROM ip_gun WHERE gun < ?").bind(gun(simdi - 2 * 86400e3)),
           env.DB.prepare("DELETE FROM panel_sayac WHERE gun < ?").bind(gun(simdi - 730 * 86400e3)),
+          env.DB.prepare("DELETE FROM panel_adim WHERE gun < ?").bind(gun(simdi - 730 * 86400e3)),
           env.DB.prepare("DELETE FROM kayit WHERE zaman < ? AND tur NOT IN ('uzun_test', 'oz_test')").bind(simdi - 30 * 86400e3),
           env.DB.prepare("DELETE FROM cihaz WHERE son < ? AND plan = 'ucretsiz'").bind(simdi - 365 * 86400e3),
           env.DB.prepare("DELETE FROM paket WHERE bitis IS NOT NULL AND bitis < ?").bind(simdi - 30 * 86400e3),
@@ -1159,11 +1170,19 @@ const SAYAC_PLATFORM = ["ios", "android"];
 
 // Kimliksiz günlük açılış sayacı: uygulama Türkiye gününde bir kez {p: platform, y: bu cihazda ilk açılış mı} gönderir.
 // İstekte cihaz kimliği yoktur; yalnız gün × platform toplamı artar, IP ya da başka bir şey saklanmaz.
+// Uygulama 1.0.0 (4) ve sonrası aynı yolla {p, a: adım} gönderir: canlı hocaya giden yolda ulaşılan adım (Mirac 23 Ara 09.06 UTC
+// kararı, gizlilik metninde "Canlı hocaya giden adımlar"). Kurulum başına bir kez; hocanın bağlandığı oturum tablosundan bellidir.
+const HOCA_ADIMI = ["onay", "mikrofon", "mikrofon_yok"];
 async function acilisSay(req, env, url) {
   if (!uygulamadanMi(req, url)) return json({ ok: false }, 403);
   const g = await req.json().catch(() => null);
   const p = g && SAYAC_PLATFORM.includes(g.p) ? g.p : null;
   if (!p) return json({ ok: false }, 400);
+  if (g.a != null) {
+    if (!HOCA_ADIMI.includes(g.a)) return json({ ok: false }, 400);
+    await env.DB.prepare("INSERT INTO panel_adim (gun, platform, adim, sayi) VALUES (?, ?, ?, 1) ON CONFLICT (gun, platform, adim) DO UPDATE SET sayi = sayi + 1").bind(gun(), p, g.a).run();
+    return json({ ok: true });
+  }
   const yeni = g.y === 1 || g.y === true ? 1 : 0;
   await env.DB.prepare("INSERT INTO panel_sayac (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT (gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni")
     .bind(gun(), p, yeni)
@@ -1692,6 +1711,8 @@ export class Oturum extends DurableObject {
       sap: q.get("sap") === "1",
       // Uygulama 1.0.0 (3) ve sonrası, kamera izni yoksa ya da kamera açılamadıysa: hoca görüyormuş gibi konuşmaz.
       kamera: q.get("kamera") !== "0",
+      // Uygulama 1.0.0 (4) ve sonrası: kamera kapalı ama öğrenci derste açabilir ("kamera" iletisi gelir).
+      kameraAc: q.get("kamera_ac") === "1",
       // Yalnız sunucu içi denemeler kullanır (_ip dışarıdan gelemez: canliBaglan her istekte kendisi yazar).
       yenile: q.has("_yenile") ? Number(q.get("_yenile")) : null,
       model: /^[\w.\/:-]{3,80}$/.test(q.get("_model") || "") ? q.get("_model") : null,
@@ -1864,7 +1885,7 @@ export class Oturum extends DurableObject {
           ? `[Uygulama] Tanışma dersi başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle, ${enst.ad} hakkında tek ilginç cümle söyle ve enstrüman elinde mi, yoksa önce sohbet mi etmek istediğini sor.`
           : !adimVar
             ? "[Uygulama] Serbest çalışma başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle ve bugün ne çalışmak istediğini sor."
-            : `[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve yapay zekâ hoca olduğunu söyle. Telefonu, seni ve enstrümanını görecek şekilde yerleştirmesini iste. Sonra şu anki alıştırmayı kısaca anlat.`;
+            : `[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve yapay zekâ hoca olduğunu söyle. ${o.kamera ? "Telefonu, seni ve enstrümanını görecek şekilde yerleştirmesini iste." : o.kameraAc ? `Elini ve enstrümanını da görmeni isterse ekranın üstündeki "${kameraDugmesi(o.dil)}" düğmesine basabileceğini tek kısa cümleyle söyle; yanıtını bekleme.` : "Telefonu enstrümanının yakınına koymasını iste."} Sonra şu anki alıştırmayı kısaca anlat.`;
         uygulamaMesaji(ilk);
       } else if (o.dondu != null)
         uygulamaMesaji(`[Uygulama] Öğrenci ${araYazisi(o.dondu)} ara verip geri döndü. Kendini tanıtmadan tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve sıradaki işi söyle.`);
@@ -1952,6 +1973,8 @@ export class Oturum extends DurableObject {
         gecmisEkle("uyg", `Ekrana yazıldı: "${metin}"`);
         gonder({ type: "hoca.arac", ad: "yaz", metin });
         cikti = { durum: "gösterildi" };
+      } else if (x.name === "yakin_cekim_iste" && !o.kamera) {
+        cikti = { durum: "kamera_kapali", mesaj: `Öğrencinin kamerası kapalı, fotoğraf gelmeyecek. Elini görmek istiyorsan ekranın üstündeki "${kameraDugmesi(o.dil)}" düğmesine basmasını iste; istemezse sözle sürdür.` };
       } else if (x.name === "yakin_cekim_iste") {
         gecmisEkle("uyg", "Hoca yakından bakmak istedi.");
         gonder({ type: "hoca.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });
@@ -2245,7 +2268,7 @@ export class Oturum extends DurableObject {
       ws.addEventListener("error", () => ustKapandi(ws, null));
       return { ws };
     };
-    const ekBilgi = () => ({ dil: o.dil, ad: o.ad, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla, rehber: o.rehber, sap: o.sap, kamera: o.kamera });
+    const ekBilgi = () => ({ dil: o.dil, ad: o.ad, seviye: o.seviye, el: o.el, kulaklik: o.kulaklik, hafiza: o.hafiza, hatirla: o.hatirla, rehber: o.rehber, sap: o.sap, kamera: o.kamera, kameraAc: o.kameraAc });
 
     // ---- Arka plan yenilemesi (Gemini Live her yanıtta bütün geçmişi yeniden sayar; uzun derste maliyet büyür) ----
     const sakin = () => {
@@ -2276,7 +2299,7 @@ export class Oturum extends DurableObject {
       }
       const yeni = r.ws;
       const b = ustBilgi.get(yeni);
-      const ozet = ozetYaz();
+      const ozet = ozetYaz(), kameraVardi = o.kamera;
       yeni.send(JSON.stringify(oturumAyari(ders, enst, o.adim, true, ayar, { ...ekBilgi(), ozet, yenileme: true })));
       await new Promise((c) => {
         b.hazir = c;
@@ -2296,6 +2319,7 @@ export class Oturum extends DurableObject {
       s.ustBasla = Date.now();
       s.ustYazili = 0;
       s.uyar = false; // yeni bağlantı o sözleri görmedi
+      if (o.kamera !== kameraVardi) komutSonucu(KAMERA_ACILDI, false); // kamera yeni bağlantı hazırlanırken açıldı
       s.yenileme++;
       s.kullanim.yenileme = s.yenileme;
       zamanlayicilar.push(setTimeout(() => { try { eski.close(1000, "yenilendi"); } catch {} }, 4000));
@@ -2431,6 +2455,15 @@ export class Oturum extends DurableObject {
           gecmisEkle("uyg", "Öğrenci duruşuna bakmanı istedi.");
           uygulamaMesaji(`[Uygulama] Öğrenci duruşuna ve eline bakmanı istedi. Kameradaki son kareye göre kısaca değerlendir. ${adimVar ? adimMetni(ders, o.adim, o.ad, enst) : ""}`);
           break;
+        case "kamera": {
+          // Öğrenci kamerasını derste açtı. Hoca konuşuyorsa haber sözü bitince gider; bir çalma sürüyorsa hoca konuşmadan öğrenir.
+          if (x.acik !== true || o.kamera) break;
+          o.kamera = true;
+          gecmisEkle("uyg", "Öğrenci kamerasını açtı.");
+          const calma = s.bekleyenArac || s.gosterim || s.dinleniyor;
+          komutSonucu(calma ? KAMERA_ACILDI : `${KAMERA_ACILDI} Son kareye bak: enstrümanı ve elleri görünüyorsa gerçekten gördüğün tek bir şeyi kısaca söyle, görünmüyorsa telefonu nasıl çevirmesi gerektiğini söyle. Sonra kaldığın yerden devam et.`, !calma);
+          break;
+        }
         case "adim": {
           if (!adimVar) break;
           const n = Math.max(0, Math.min(ders.adimlar.length - 1, parseInt(x.n, 10) || 0));
@@ -2811,7 +2844,10 @@ async function uzunTest(env, istek) {
   u.searchParams.set("platform", "oztest");
   u.searchParams.set("gosterim", "1");
   if (istek.rehber) u.searchParams.set("rehber", "1");
-  if (istek.kamera === false) u.searchParams.set("kamera", "0");
+  // kamera_sn: ders kamera kapalı başlar, öğrenci kamerasını bu saniyede açar.
+  const kameraMs = Math.max(0, Number(istek.kamera_sn) || 0) * 1000;
+  if (istek.kamera === false || kameraMs) u.searchParams.set("kamera", "0");
+  if (kameraMs) u.searchParams.set("kamera_ac", "1");
   if (istek.dil) u.searchParams.set("dil", istek.dil);
   u.searchParams.set("_ip", "oztest");
   u.searchParams.set("_id", id.toString());
@@ -2943,11 +2979,18 @@ async function uzunTest(env, istek) {
   let sonrakiSoru = sonuc.basla + aralikMs;
   sonDinle = sonuc.basla;
   await new Promise((coz) => {
-    const kareZ = setInterval(() => {
-      if (sonuc.durdu || !kareler.length) return;
+    const kareGonder = () => {
+      if (sonuc.durdu || !kareler.length || Date.now() < sonuc.basla + kameraMs) return;
       sonuc.kare++;
       gonder({ type: "kare", d: kareler[kareNo++ % kareler.length] });
-    }, kareMs);
+    };
+    const kareZ = setInterval(kareGonder, kareMs);
+    if (kameraMs)
+      setTimeout(() => {
+        izle("öğrenci kamerasını açtı");
+        kareGonder();
+        gonder({ type: "kamera", acik: true });
+      }, kameraMs + 50);
     const sesZ = setInterval(() => {
       const t = Date.now();
       if (sonuc.durdu || t >= bitis) {
