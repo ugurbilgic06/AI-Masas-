@@ -724,18 +724,9 @@
   .eylem {
     position: sticky;
     bottom: 0;
+    margin-top: -10px;
+    padding-top: 10px;
     background: var(--beyaz);
-  }
-
-  .eylem::before {
-    content: "";
-    position: absolute;
-    right: 0;
-    bottom: 100%;
-    left: 0;
-    height: 12px;
-    background: linear-gradient(to top, var(--beyaz), transparent);
-    pointer-events: none;
   }
 
   .duzey {
