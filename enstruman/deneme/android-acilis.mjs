@@ -227,17 +227,20 @@ if (basla) {
   kare("magaza-secim");
   if (gitar) {
     dokunDugum(gitar);
-    const ders = await agacta(/^(Start lesson|Continue)$/);
-    sonuc("A: çalışma ekranı ve ilk ders göründü", !!ders);
-    kare("magaza-calis");
-    if (ders) {
-      dokunDugum(ders);
+    // 1.0.0 (4)'ten beri ilk ders canlı hocanın onayıyla açılır; burada onay verilmeden hocasız sürdürülür.
+    const vazgec = await agacta(/^Cancel$/);
+    sonuc("A: çalgı seçilince canlı hoca onayı açıldı", !!vazgec);
+    await uyu(800);
+    kare("magaza-onay");
+    if (vazgec) {
+      dokunDugum(vazgec);
       sonuc("A: ilk ders açıldı", !!(await agacta(/Sitting and holding/)));
       await uyu(800);
       kare("magaza-ders");
       await ekranDenetle("A: derste ekran açık tutuluyor", true);
       kabuk("input", "keyevent", "4");
       sonuc("A: geri tuşu dersten çalışma ekranına döndü", !!(await agacta(/^(Start lesson|Continue)$/)));
+      kare("magaza-calis");
       await ekranDenetle("A: dersten çıkınca ekranın kapanması telefona bırakıldı", false);
     }
     // Soğuk açılışta sayfa açılış ekranından önce hazır olabilir; o ekran kapanırken sistem saatin rengini değiştirir.
@@ -425,7 +428,7 @@ try {
     await bas(DUGME("/^Start$/"), "Start");
   }
   await bas(DUGME("/^Guitar/"), "Guitar");
-  await bas(`document.querySelector(".devam-dugme")`, "ilk ders");
+  await bas(DUGME("/^Cancel$/"), "Cancel (canlı hoca onayı; ders hocasız sürer)");
   sonuc("B: ders açıldı, oturuş resmi çizildi", !!(await bekle(`document.querySelector("svg.durus")?.getBoundingClientRect().height > 100`)));
   await bas(`document.querySelectorAll(".adim-nokta")[3]`, "4. alıştırma");
   await bekle(`document.querySelectorAll(".yol-adim").length === 3`);
@@ -447,12 +450,14 @@ try {
     await bekle(DUGME("/^I'm 18 or older/") + " ? 1 : 0", 15);
     kare("canli-onay");
     await bas(DUGME("/^I'm 18 or older/"), "18+ onayı");
-    if (await bekle(DUGME("/^Call the teacher$/") + " ? 1 : 0", 15)) await bas(DUGME("/^Call the teacher$/"), "Call the teacher");
-    await izinVer("kamera");
     sonuc("B: canlı hoca bağlandı", !!(await bekle(ws(`k.tip === "hoca.hazir"`), 30)), await s.deger(`(document.querySelector(".sahne")?.innerText || document.querySelector(".bilgi-kart")?.innerText || "").replace(/\\s+/g, " ").slice(0, 160)`));
     sonuc("B: hocanın sesi geldi", !!(await bekle(`(window.__ws || []).filter((k) => k.tip === "response.output_audio.delta").length > 8`, 25)));
     await uyu(3000);
     kare("canli-ders");
+    await bas(DUGME("/^Turn on camera$/"), "Turn on camera");
+    await izinVer("kamera");
+    await uyu(3000);
+    kare("canli-kamera");
     sonuc("B: kamera görüntüsü açık", !!(await s.deger(`document.querySelector(".sahne video")?.videoWidth > 0`)));
     // Sunucu 0.3.7'den beri uygulamanın yoklamasına yanıt verir: ölen bağlantı böyle 20 saniyede anlaşılır.
     sonuc("B: sunucu bağlantı yoklamasına yanıt veriyor", !!(await bekle(ws(`k.y === "al" && k.tip === "hoca.nabiz"`), 30)));
@@ -507,7 +512,6 @@ try {
     kare("canli-uzun-cikis");
     if (!sahne) {
       await bas(`document.querySelector(".hocaya-sor")`, "Ask your live teacher");
-      if (await bekle(DUGME("/^Call the teacher$/") + " ? 1 : 0", 15)) await bas(DUGME("/^Call the teacher$/"), "Call the teacher");
       sonuc("B: uzun çıkıştan sonra dokununca hoca yeniden bağlandı", !!(await bekle(`${adet(`k.tip === "hoca.hazir"`)} > ${hazir3}`, 40)));
       await uyu(2000);
     }
