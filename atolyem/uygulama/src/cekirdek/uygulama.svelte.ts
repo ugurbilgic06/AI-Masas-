@@ -9,7 +9,7 @@ import { jpegHazirla } from "./gorsel";
 import { DONUS_MS, hafizaOku, hafizaSil, hafizaYaz } from "./hafiza";
 import { PLATFORM, SUNUCU } from "./ortam";
 import * as magaza from "./magaza";
-import { bildirimIzni, bildirimVar, disAc, durumCubugu, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, titres, uyanikken } from "./platform";
+import { bildirimIzni, bildirimVar, disAc, geriTusu, gorselPaylas, hatirlatmaIptal, hatirlatmaKur, kucult, metinPaylas, uyanikken } from "./platform";
 import { bekle, hatirlatmaZamani } from "./yardimci";
 import { Ders, type Sonuc } from "../ders/motor.svelte";
 import { SERBEST, atolyesi, desenMi, yeniMi, type Piksel, type Proje } from "../icerik/tipler";
@@ -153,7 +153,6 @@ export function kaydetDegistir(p: Proje) {
   const var_ = l.includes(p.id);
   kayit.kaydedilen = var_ ? l.filter((x) => x !== p.id) : [p.id, ...l].slice(0, 200);
   kaydet();
-  titres("hafif");
   bildir(var_ ? t("Kaydedilenlerden çıkarıldı.") : t("Kaydedildi. Projelerim'de bulursun."));
 }
 export const kaydedilenler = (): Proje[] => (kayit.kaydedilen ?? []).map((id) => projeBul(id)).filter((p): p is Proje => !!p);
@@ -186,12 +185,19 @@ export const ilkKez = () => !Object.values(kayit.ilerleme).some((x) => x.son);
 /** İlk açılışta tek, açık bir başlangıç: örgü atölyesinin en kolay ilk projesi. */
 export const ilkProje = () => ilkKez() ? (atolyeProjeleri("orgu").find((p) => !projeBasladi(p)) ?? null) : null;
 
+function projeSuresi(dk?: number) {
+  if (!dk) return "";
+  if (dk < 60) return t("{n} dk", { n: dk });
+  const saat = Math.floor(dk / 60);
+  return dk % 60 ? t("{saat} sa {dk} dk", { saat, dk: dk % 60 }) : tn(saat, "{n} saat");
+}
+
 /** Proje satırının ve kartının kısa bilgisi: bitti, yarım ya da süre ve seviye. */
 export function projeMeta(p: Proje, adimSayisi = true): string {
   const n = p.adimlar.length;
   if (projeBitti(p)) return t("BİTTİ");
   if (projeBasladi(p)) return adimSayisi ? t("{tamam}/{n} ADIM · YARIM", { tamam: ilerlemeOku(p.id).tamam.length, n }) : t("{tamam}/{n} ADIM", { tamam: ilerlemeOku(p.id).tamam.length, n });
-  return [adimSayisi && yeniMi(p) ? t("YENİ") : "", adimSayisi ? tn(n, "{n} ADIM") : "", p.sure_dk ? t("{n} DK", { n: p.sure_dk }) : "", seviyeAdi(p.seviye)].filter(Boolean).join(" · ");
+  return [adimSayisi && yeniMi(p) ? t("YENİ") : "", adimSayisi ? tn(n, "{n} ADIM") : "", seviyeAdi(p.seviye), projeSuresi(p.sure_dk)].filter(Boolean).join(" · ");
 }
 
 let bildirimZ = 0;
@@ -225,20 +231,18 @@ export function git(ekran: Ekran, proje: Proje | null = ui.proje) {
   ui.proje = proje;
   ui.ekran = ekran;
   if (ekran === "proje") adimSay("proje");
-  durumCubugu(ekran === "ders");
   window.scrollTo(0, 0);
 }
 
 /** Sekme çubuğu: yığını boşaltır ve sekmenin köküne gider (aynı sekmeye dokununca başa kayar). */
 export function sekmeAc(s: Sekme) {
-  if (ui.ekran === s && !yigin.length) return window.scrollTo({ top: 0, behavior: "smooth" });
+  if (ui.ekran === s && !yigin.length) return window.scrollTo({ top: 0, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   if ((SEKMELER as Ekran[]).includes(ui.ekran)) sekmeKaydirma[ui.ekran] = window.scrollY;
   yigin.length = 0;
   sekme.aktif = s;
   ui.panel = null;
   ui.proje = null;
   ui.ekran = s;
-  durumCubugu(false);
   yerlesTepe(s === "fotograf" ? 0 : (sekmeKaydirma[s] ?? 0));
 }
 
@@ -279,7 +283,6 @@ export function geri() {
     ui.atolye = k.atolye;
     ui.katalog = k.katalog;
     ui.ekran = k.ekran;
-    durumCubugu(false);
     return yerlesTepe(k.y);
   }
   if (ui.ekran !== "kesfet") return sekmeAc("kesfet");
@@ -305,7 +308,6 @@ export function paylasimMetni(p: Proje, bitti: boolean): string {
 export async function kartPaylas(gorsel: Blob, p: Proje, bitti: boolean) {
   const sonuc = await gorselPaylas(gorsel, `${INGILIZCE ? "my-workshop" : "atolyem"}-${p.id}.jpg`, paylasimMetni(p, bitti));
   if (sonuc === "paylasildi") {
-    titres("basari");
     ui.panel = null;
   } else if (sonuc === "indirildi") bildir(t("Kart indirildi."));
   else if (sonuc === "olmadi") bildir(t("Paylaşılamadı. Bir daha dener misin?"), 4500);
@@ -358,7 +360,6 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
   const { ok, neden, verildi, ...d } = r;
   if (d.acik !== undefined) Object.assign(davet, d);
   if (!ok) return { ok: false, mesaj: neden || t("Kod kullanılamadı.") };
-  titres("basari");
   if (verildi) {
     kayit.davet_odul = odulSayisi(davet);
     kaydet();
@@ -371,7 +372,6 @@ export async function davetKullan(kod: string): Promise<{ ok: boolean; mesaj: st
 
 // ---------- açılış ----------
 export async function baslat() {
-  durumCubugu(false);
   const yedek = ICERIK_DILI === "en-GB" ? yedekGb : ICERIK_DILI === "en-US" ? yedekUs : yedekTr;
   icerik.projeler = projeOnbellek() ?? (yedek as { projeler: Proje[] }).projeler;
   const ov = vitrinOnbellek();
@@ -525,7 +525,6 @@ export async function desenOku(dosyalar: Blob[]): Promise<DesenOkuma> {
   const p: Proje = { ...r.proje, desen: true };
   // Listede deseni tanıtan kapak: ilk dersten sonra yerini işinin son karesi alır.
   desenEkle(p, kapak);
-  titres("basari");
   return { ok: true, proje: p, belirsiz: r.belirsiz ?? [] };
 }
 
@@ -558,7 +557,6 @@ export async function fotoOku(dosya: Blob, atolye: string | null): Promise<FotoO
   if (!r.ok || !r.proje) return { ok: false, kod: r.kod ?? "sunucu", neden: r.neden ?? t("Fotoğraf okunamadı. Bir daha dener misin?"), benzer: benzerler(r) };
   const p: Proje = { ...r.proje, desen: true };
   desenEkle(p, kapak);
-  titres("basari");
   return { ok: true, proje: p, emin: r.emin !== false, benzer: benzerler(r), belirsiz: r.belirsiz ?? [] };
 }
 

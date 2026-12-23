@@ -1,7 +1,7 @@
 <script lang="ts">
   // Kök: hangi ekranın açık olduğuna göre tek ekran ve üstündeki paneli çizer.
-  // Projenin ip rengi bütün arayüzün tek vurgusu olur.
   import { onMount } from "svelte";
+  import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
   import Onay from "./ekranlar/Onay.svelte";
   import Kesfet from "./ekranlar/Kesfet.svelte";
@@ -22,12 +22,12 @@
   import PaylasPaneli from "./paneller/PaylasPaneli.svelte";
   import DavetPaneli from "./paneller/DavetPaneli.svelte";
   import { baslat, davet, ders, kayit, paylasim, projeBul, ui } from "./cekirdek/uygulama.svelte";
-  import { VARSAYILAN_VURGU, vurguRenkleri } from "./cekirdek/yardimci";
+  import { durumCubugu } from "./cekirdek/platform";
 
+  onMount(durumCubugu);
   onMount(() => void baslat());
 
-  const vurguProje = $derived(ui.proje ?? ders.proje ?? projeBul(kayit.son_proje));
-  const renk = $derived(vurguRenkleri(vurguProje?.renk ?? VARSAYILAN_VURGU));
+  const vurguProje = $derived(ui.panel === "paylas" ? paylasim.proje : ui.proje ?? ders.proje ?? projeBul(kayit.son_proje));
   const ekran = $derived(
     ui.ekran === "ders" && !ders.etkin ? "kesfet" : (ui.ekran === "proje" && !ui.proje) || (ui.ekran === "son" && !ders.sonuc) ? "kesfet" : ui.ekran,
   );
@@ -35,7 +35,7 @@
   const sekmeli = $derived(["kesfet", "atolyeler", "projelerim", "masa", "katalog"].includes(ekran));
 </script>
 
-<div class="kok" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+<div class="kok" data-proje={vurguProje?.id ?? ""} style:--ip={vurguProje?.renk}>
   {#if ekran === "onay"}
     <Onay />
   {:else if ekran === "kesfet"}
@@ -79,29 +79,12 @@
   {/if}
 
   {#if ui.bildirim}
-    <p class="bildirim" role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</p>
+    <p class="bildirim" role="status" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 160 }}>{ui.bildirim}</p>
   {/if}
 </div>
 
 <style>
   .kok {
     min-height: 100dvh;
-  }
-
-  .bildirim {
-    position: fixed;
-    left: calc(var(--kenar) + var(--sol));
-    right: calc(var(--kenar) + var(--sag));
-    bottom: calc(84px + var(--alt));
-    z-index: 60;
-    padding: 14px 16px;
-    border-radius: 8px;
-    background: var(--murekkep);
-    color: var(--beyaz);
-    font-size: 15.5px;
-    font-weight: 520;
-    line-height: 1.4;
-    text-align: center;
-    overflow-wrap: anywhere;
   }
 </style>

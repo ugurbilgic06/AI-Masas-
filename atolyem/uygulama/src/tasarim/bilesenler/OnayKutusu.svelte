@@ -16,15 +16,15 @@
   .kutu {
     position: relative;
     display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-columns: 25px minmax(0, 1fr);
     align-items: start;
-    gap: 12px;
+    gap: 10px;
     min-height: 52px;
     padding: 12px 0;
     border-top: 1px solid var(--cizgi);
     color: var(--murekkep);
-    font-size: 15.5px;
-    font-weight: 440;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.47;
     cursor: pointer;
     touch-action: manipulation;
@@ -32,10 +32,10 @@
 
   .kutu input {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 1px;
+    top: 4px;
+    left: -9px;
+    width: 44px;
+    height: 44px;
     opacity: 0;
   }
 
@@ -44,43 +44,39 @@
     overflow-wrap: anywhere;
   }
 
-  /* Cümle içindeki bağlantı satır akışını bozmaz (WCAG 2.5.8 satır içi istisnası).
-     Düğme satır içinde de blok gibi davranır; dolguyu eksi pay dengeler,
-     böylece dokunma alanı büyür ama satır yüksekliği değişmez. */
   .kutu :global(.bag) {
-    display: inline-block;
-    min-width: 0;
-    min-height: 0;
-    margin: -6px 0;
-    padding: 6px 0;
-    font-weight: 630;
+    color: var(--marka);
+    font-weight: 800;
     line-height: inherit;
     text-align: inherit;
     vertical-align: baseline;
+    margin-block: -10px;
   }
 
   .kare {
+    pointer-events: none;
     display: grid;
     place-items: center;
     width: 25px;
     height: 25px;
     margin-top: 1px;
-    border-radius: 5px;
-    box-shadow: inset 0 0 0 1.5px var(--murekkep);
-    background: var(--beyaz);
+    border-radius: 7px;
+    border: 2px solid var(--soluk);
+    background: var(--alan);
     color: var(--saydam);
   }
 
   .kare :global(svg) {
-    width: 17px;
-    height: 17px;
+    width: 19px;
+    height: 19px;
     transform: scale(0.8);
     transition: transform var(--hizli) var(--egri);
   }
 
   .kutu input:checked + .kare {
-    background: var(--murekkep);
-    color: var(--beyaz);
+    background: var(--marka);
+    border-color: var(--marka);
+    color: var(--marka-yazi);
   }
 
   .kutu input:checked + .kare :global(svg) {
@@ -90,12 +86,5 @@
   .kutu input:focus-visible + .kare {
     outline: 2px solid var(--murekkep);
     outline-offset: 3px;
-  }
-
-  @media (max-width: 359px) {
-    .kutu {
-      gap: 10px;
-      font-size: 15px;
-    }
   }
 </style>

@@ -105,7 +105,7 @@
     <div class="planlar" role="radiogroup" aria-label={ek ? t("Ek dakika paketleri") : t("Abonelik planları")}>
       {#each satirlar as r (r.p.identifier)}
         <button class={["plan", { sec: secili === r.p.identifier }]} role="radio" aria-checked={secili === r.p.identifier} onclick={() => (secili = r.p.identifier)}>
-          <span class="yuv"></span>
+          <span class="yuv">{#if secili === r.p.identifier}<Simge ad="tamam" boyut={16} kalinlik={3} />{/if}</span>
           <span class="ad">
             <b>{r.ad}</b>
             <small>{r.alt}</small>
@@ -159,16 +159,12 @@
     line-height: 1.43;
   }
 
-  /* Tek bir karşılaştırma tablosu.
-     Tüm planlarda ad, ücret ve dönem aynı eksenleri kullanır. */
-
   .planlar {
     display: flex;
     flex-direction: column;
     min-width: 0;
     margin: 3px 0 5px;
-    border-top: 1px solid var(--murekkep);
-    border-bottom: 1px solid var(--murekkep);
+    gap: 9px;
   }
 
   .plan {
@@ -180,16 +176,14 @@
     row-gap: 4px;
     width: 100%;
     min-width: 0;
-    min-height: 76px;
-    padding: 13px 0;
+    min-height: 80px;
+    padding: 13px 15px;
+    border-radius: 21px;
+    box-shadow: inset 0 0 0 1px var(--cizgi);
     background: var(--beyaz);
     color: var(--murekkep);
     text-align: left;
     transition: transform var(--hizli) var(--egri);
-  }
-
-  .plan + .plan {
-    border-top: 1px solid var(--cizgi);
   }
 
   .plan:active {
@@ -197,7 +191,8 @@
   }
 
   .plan.sec {
-    background: var(--kagit);
+    background: var(--plan-secili);
+    box-shadow: inset 0 0 0 2px var(--bal);
   }
 
   .yuv {
@@ -213,7 +208,11 @@
   }
 
   .sec .yuv {
-    border: 6px solid var(--murekkep);
+    background: var(--bal);
+    border-color: var(--bal);
+    display: grid;
+    place-items: center;
+    color: var(--bal-yazi);
   }
 
   .ad {
@@ -226,16 +225,16 @@
     display: block;
     min-width: 0;
     color: var(--murekkep);
-    font-size: 19px;
-    font-weight: 670;
-    font-stretch: 88%;
+    font-family: var(--baslik);
+    font-size: 21px;
+    font-weight: 600;
     line-height: 1.24;
     letter-spacing: -0.012em;
     overflow-wrap: anywhere;
   }
 
-  .sec .ad b {
-    font-weight: 750;
+  .sec .ad b, .sec .fiyat {
+    color: var(--uyari);
   }
 
   .ad small {
@@ -246,7 +245,7 @@
     padding-right: 4px;
     color: var(--ikincil);
     font-size: 14px;
-    font-weight: 450;
+    font-weight: 600;
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
@@ -257,9 +256,9 @@
     justify-self: end;
     min-width: 0;
     color: var(--murekkep);
-    font-family: var(--mono);
+    font-family: var(--govde);
     font-size: clamp(15px, 4.2vw, 18px);
-    font-weight: 650;
+    font-weight: 800;
     font-variant-numeric: tabular-nums;
     line-height: 1.3;
     letter-spacing: -0.045em;
@@ -360,7 +359,7 @@
     .plan {
       grid-template-columns: 20px minmax(0, 1fr) fit-content(52%);
       column-gap: 8px;
-      padding: 12px 0;
+      padding: 12px 10px;
     }
 
     .ad b {

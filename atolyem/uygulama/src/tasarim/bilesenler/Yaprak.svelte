@@ -2,6 +2,7 @@
   import { t } from "../../cekirdek/dil";
   // Alttan açılan sayfa (ayarlar, adımlar, bildirim). Arka plana dokununca kapanır.
   import type { Snippet } from "svelte";
+  import { prefersReducedMotion } from "svelte/motion";
   import { fade, fly } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
   import Simge from "./Simge.svelte";
@@ -24,8 +25,8 @@
   }
 </script>
 
-<div class="perde" transition:fade={{ duration: 160 }} onclick={kapat} role="presentation"></div>
-<div class="yaprak" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 420, duration: 200, easing: cubicOut, opacity: 1 }}>
+<div class="perde" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 160 }} onclick={kapat} role="presentation"></div>
+<div class="yaprak" role="dialog" aria-modal="true" aria-label={baslik} transition:fly={{ y: 80, duration: prefersReducedMotion.current ? 0 : 240, easing: cubicOut, opacity: 1 }}>
   <header>
     <h2>{baslik}</h2>
     <button class="ikon-dugme" onclick={kapat} aria-label={t("Kapat")}><Simge ad="kapat" /></button>
@@ -41,6 +42,7 @@
     inset: 0;
     z-index: 40;
     background: var(--perde);
+    backdrop-filter: blur(5px);
   }
 
   .yaprak {
@@ -56,7 +58,9 @@
     padding: 0 var(--sag) 0 var(--sol);
     overflow: hidden;
     border-radius: var(--sayfa-kose) var(--sayfa-kose) 0 0;
-    background: var(--beyaz);
+    background: var(--kagit);
+    box-shadow: var(--menu-golge);
+    border-top: 1px solid var(--menu-kenar);
     color: var(--murekkep);
   }
 
@@ -68,7 +72,7 @@
     justify-content: space-between;
     gap: 10px;
     min-height: 64px;
-    padding: 5px calc(var(--kenar) - 12px) 3px var(--kenar);
+    padding: 12px var(--kenar) 8px;
   }
 
   header::after {
@@ -86,17 +90,9 @@
     padding: 8px 0;
     color: var(--murekkep);
     font-size: clamp(25px, 7vw, 30px);
-    font-weight: 760;
-    font-stretch: 77%;
+    font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.016em;
-  }
-
-  header .ikon-dugme {
-    width: 56px;
-    min-width: 56px;
-    height: 56px;
-    min-height: 56px;
   }
 
   .govde {

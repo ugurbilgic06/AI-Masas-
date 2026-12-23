@@ -1,23 +1,18 @@
 <script lang="ts">
-  // Raf ve katalog kartı: kare fotoğraf, ad, kısa bilgi. Kart kendi projesinin ip rengini taşır
-  // (fotoğrafsız projenin deseni ve yarım projenin adım çubuğu o renkte). Geniş kart (haftanın projesi)
-  // fotoğrafı solda, yanında açıklamasıyla çizilir.
   import { t } from "../../cekirdek/dil";
   import Simge from "./Simge.svelte";
   import Ilerleme from "./Ilerleme.svelte";
   import ProjeGorsel from "./ProjeGorsel.svelte";
   import { git, ilerlemeOku, projeBasladi, projeBitti, projeMeta } from "../../cekirdek/uygulama.svelte";
-  import { VARSAYILAN_VURGU, vurguRenkleri } from "../../cekirdek/yardimci";
   import { yeniMi, type Proje } from "../../icerik/tipler";
 
   let { proje: p, genis = false, alt = null }: { proje: Proje; genis?: boolean; alt?: string | null } = $props();
-  const renk = $derived(vurguRenkleri(p.renk ?? VARSAYILAN_VURGU));
   const il = $derived(ilerlemeOku(p.id));
   const bitti = $derived(projeBitti(p));
   const yarim = $derived(!bitti && projeBasladi(p));
 </script>
 
-<button class={["kart", { genis }]} onclick={() => git("proje", p)} style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+<button class={["kart", { genis }]} onclick={() => git("proje", p)} data-proje={p.id} style:--ip={p.renk}>
   <span class="foto">
     <ProjeGorsel proje={p} />
     {#if bitti}
@@ -32,7 +27,7 @@
     {#if yarim}
       <span class="cubuk"><Ilerleme toplam={p.adimlar.length} tamam={il.tamam} simdi={il.adim} /></span>
     {/if}
-    <span class="meta mono">{projeMeta(p, false)}</span>
+    <span class="meta">{projeMeta(p, false)}</span>
   </span>
 </button>
 
@@ -43,8 +38,6 @@
     align-items: stretch;
     width: 100%;
     min-width: 0;
-    min-height: 0;
-    color: var(--murekkep);
     text-align: left;
     scroll-snap-align: start;
   }
@@ -52,36 +45,24 @@
   .foto {
     position: relative;
     display: block;
-    aspect-ratio: 1;
-    overflow: hidden;
-    border-radius: var(--foto-kose);
+    aspect-ratio: 168 / 131;
+    border-radius: 21px;
     background: var(--alan);
-    transition: transform var(--hizli) var(--egri);
-  }
-
-  .kart:active .foto {
-    transform: scale(0.975);
   }
 
   .rozet {
     position: absolute;
-    left: 0;
-    bottom: 0;
+    left: 7px;
+    bottom: 7px;
     display: flex;
     align-items: center;
     gap: 4px;
-    padding: 5px 8px 4px 7px;
-    border-left: 3px solid var(--vurgu);
+    padding: 4px 8px;
+    border-radius: 14px;
     background: var(--kagit);
-    color: var(--murekkep);
-    font-size: 10.5px;
-    font-weight: 650;
-    line-height: 1.3;
-    letter-spacing: 0.04em;
-  }
-
-  .rozet :global(svg) {
     color: var(--vurgu-yazi);
+    font-size: 11px;
+    font-weight: 800;
   }
 
   .yazi {
@@ -91,67 +72,41 @@
   }
 
   b {
-    display: -webkit-box;
-    margin-top: 9px;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    font-size: 16px;
-    font-weight: 680;
-    font-stretch: 90%;
-    line-height: 1.22;
-    letter-spacing: -0.01em;
-    overflow-wrap: break-word;
-  }
-
-  .cubuk {
-    display: block;
-    margin-top: 7px;
-  }
-
-  .alt {
-    display: -webkit-box;
     margin-top: 6px;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    color: var(--ikincil);
-    font-size: 14.5px;
-    line-height: 1.38;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 23px;
+    letter-spacing: -.45px;
   }
+
+  .cubuk { margin-top: 3px; }
+
+  .alt, .meta {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: -.23px;
+    color: var(--ikincil);
+  }
+
+  .alt { margin: 6px 0; }
+
+  :global(.serit) .foto { aspect-ratio: 148 / 119; border-radius: 19px; }
+  :global(.serit) b { font-size: 15px; letter-spacing: -.4px; }
+  :global(.serit) .meta { font-size: 13px; letter-spacing: -.18px; }
 
   .genis {
     display: grid;
-    grid-template-columns: clamp(112px, 33vw, 148px) minmax(0, 1fr);
+    grid-template-columns: clamp(100px, 33vw, 160px) minmax(0, 1fr);
     gap: 15px;
     align-items: center;
   }
 
   .genis b {
+    font-family: var(--baslik);
     margin-top: 0;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-    font-size: 22px;
-    font-weight: 750;
-    font-stretch: 80%;
-    line-height: 1.1;
-    letter-spacing: -0.018em;
-  }
-
-  .genis .meta {
-    margin-top: 8px;
-  }
-
-  .meta {
-    margin-top: 4px;
-    color: var(--ikincil);
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
-    overflow-wrap: anywhere;
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.15;
   }
 </style>

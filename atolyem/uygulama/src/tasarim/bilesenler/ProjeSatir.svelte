@@ -6,7 +6,6 @@
   import ProjeGorsel from "./ProjeGorsel.svelte";
   import { atolyeAdi, atolyeRengi, git, ilerlemeOku, projeBasladi, projeBitti, projeMeta } from "../../cekirdek/uygulama.svelte";
   import { kareAl } from "../../cekirdek/depo";
-  import { VARSAYILAN_VURGU, vurguRenkleri } from "../../cekirdek/yardimci";
   import { atolyesi, type Proje } from "../../icerik/tipler";
 
   let {
@@ -16,7 +15,6 @@
     tikla = null,
   }: { proje: Proje; etiket?: boolean; buyuk?: boolean; tikla?: (() => void) | null } = $props();
 
-  const renk = $derived(vurguRenkleri(p.renk ?? atolyeRengi(atolyesi(p)) ?? VARSAYILAN_VURGU));
   const atRenk = $derived(atolyeRengi(atolyesi(p)) ?? "var(--cizgi-guclu)");
   const il = $derived(ilerlemeOku(p.id));
   const bitti = $derived(projeBitti(p));
@@ -25,16 +23,16 @@
   const tarih = $derived(il.son ? new Date(il.son).toLocaleDateString(YEREL, { day: "numeric", month: "short" }).toLocaleUpperCase(YEREL) : "");
 </script>
 
-<button class={["satir psatir", { buyuk }]} onclick={tikla ?? (() => git("proje", p))} style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+<button class={["satir psatir", { buyuk }]} onclick={tikla ?? (() => git("proje", p))} data-proje={p.id} style:--ip={p.renk}>
   <span class="foto"><ProjeGorsel proje={p} {kare} /></span>
   <span class="yazi">
-    {#if etiket}<span class="at mono" style:--kare={atRenk}><i class="renk-kare"></i>{atolyeAdi(p)}</span>{/if}
+    {#if etiket}<span class="at" style:--kare={atRenk}><i class="renk-kare"></i>{atolyeAdi(p)}</span>{/if}
     <b>{p.baslik}</b>
     {#if yarim}
       <span class="cubuk"><Ilerleme toplam={p.adimlar.length} tamam={il.tamam} simdi={il.adim} /></span>
-      <span class="meta mono"><span>{t("{tamam}/{n} ADIM", { tamam: il.tamam.length, n: p.adimlar.length })}</span><span>{tarih}</span></span>
+      <span class="meta"><span>{t("{tamam}/{n} ADIM", { tamam: il.tamam.length, n: p.adimlar.length })}</span><span>{tarih}</span></span>
     {:else}
-      <span class={["meta mono", { bitti }]}>
+      <span class={["meta", { bitti }]}>
         <span>{#if bitti}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{projeMeta(p)}</span>
         {#if bitti && tarih}<span>{tarih}</span>{/if}
       </span>
@@ -46,8 +44,8 @@
 <style>
   .psatir {
     display: grid;
-    grid-template-columns: 64px minmax(0, 1fr) 18px;
-    gap: 14px;
+    grid-template-columns: clamp(72px, 23vw, 104px) minmax(0, 1fr) 18px;
+    gap: 12px;
     align-items: center;
     min-height: 84px;
     padding: 12px 0;
@@ -55,7 +53,7 @@
   }
 
   .psatir.buyuk {
-    grid-template-columns: 84px minmax(0, 1fr) 18px;
+    grid-template-columns: clamp(84px, 27vw, 128px) minmax(0, 1fr) 18px;
     min-height: 108px;
   }
 
@@ -66,7 +64,7 @@
 
   .foto {
     display: block;
-    aspect-ratio: 1;
+    aspect-ratio: 1.12;
     overflow: hidden;
     border-radius: var(--foto-kose);
     background: var(--alan);
@@ -84,16 +82,13 @@
     align-items: center;
     gap: 6px;
     color: var(--ikincil);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 650;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
   }
 
   b {
-    font-size: 18px;
-    font-weight: 700;
-    font-stretch: 90%;
+    font-size: 17px;
+    font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.012em;
     overflow-wrap: anywhere;
@@ -107,12 +102,12 @@
   .meta {
     display: flex;
     justify-content: space-between;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 3px 10px;
     color: var(--ikincil);
-    font-size: 11px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
     line-height: 1.4;
-    text-transform: uppercase;
   }
 
   .meta > span:first-child {

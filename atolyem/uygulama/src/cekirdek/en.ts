@@ -6,6 +6,13 @@ export const EN: Record<string, Karsilik> = {
   // ortak
   "Atölyem": "My Workshop",
   "{n} dk": "{n} min",
+  "{n} saat": { one: "{n} hour", other: "{n} hours" },
+  "{saat} sa {dk} dk": "{saat} hr {dk} min",
+  "Türkçe": "Türkçe",
+  "English": "English",
+  "Dil · Language": "Dil · Language",
+  "US": "US",
+  "UK": "UK",
   "bugün {saat}": "today {saat}",
   "dün {saat}": "yesterday {saat}",
   "{n} gün önce": { one: "{n} day ago", other: "{n} days ago" },

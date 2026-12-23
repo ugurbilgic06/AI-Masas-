@@ -250,8 +250,7 @@
     background: var(--alan);
   }
 
-  .foto :global(img),
-  .foto :global(.desen) {
+  .foto > :global(.gorsel) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -322,7 +321,7 @@
   .not h3 {
     margin-bottom: 6px;
     color: var(--ikincil);
-    font-family: var(--mono);
+    font-family: var(--govde);
     font-size: 12px;
     font-weight: 600;
     line-height: 1.4;

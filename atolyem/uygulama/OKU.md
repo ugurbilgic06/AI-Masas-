@@ -1,9 +1,8 @@
 # Atölyem uygulaması (1.1)
 
 Mağaza uygulamasının arayüzü: Svelte 5 + TypeScript + Vite. Derlenmiş çıktı
-`store-kit/www`'ye girer (`store-kit/scripts/web-kopyala.sh`). Tasarım yönü "Desen defteri":
-kâğıt beyazı, mürekkep siyahı, her projenin kendi ip rengi tek vurgu, Archivo + JetBrains Mono,
-örgü şeması işaretleri. Taslaklar ve gerekçe: `atolyem/tasarim/yonler/OKU.md`.
+`store-kit/www`'ye girer (`store-kit/scripts/web-kopyala.sh`). 3.0 sahne tasarımında başlıklar Fredoka, gövde Manrope.
+Varsayılan tema koyu, aydınlık tema cihaz ayarını izler. Referanslar `../tasarim/3-0/referans/` altında.
 
 ## Katlar
 
@@ -19,8 +18,8 @@ Kurallar:
 
 - Ekran sunucuya, kameraya, mikrofona ya da Capacitor'a doğrudan dokunmaz; `cekirdek/` ya da
   `ders/` üzerinden gider. Yeni özellik önce bu katlarda bir işlev olur, sonra ekrana bağlanır.
-- Renk yalnız `src/tasarim/temel.css`'te tanımlanır. Emoji, gradyan, bulanık gölge yok;
-  ayrım çizgiyle yapılır. `npm run denetle` bunları denetler.
+- Renk yalnız `src/tasarim/temel.css`'te tanımlanır. Emoji kullanılmaz. `npm run denetle` bu kuralları denetler.
+  Ürün ışığı için gradyan ve yumuşak gölge kullanılabilir.
 - Sunucuyla konuşma biçimi 1.0 ile geriye uyumludur. Yeni olay eklenebilir (1.0 bilmediğini yok
   sayar), var olan alanın anlamı değişmez. Telefondaki kayıt anahtarı (`atolyem`) ve biçimi aynı kalır.
 - Var olan projenin kimliği ve adım sırası değişmez (kullanıcıların kayıtlı adım numaraları bozulur).

@@ -1,46 +1,24 @@
 <script lang="ts">
   import { t } from "../../cekirdek/dil";
-  // Adım çubuğu: biten adımlar siyah, sıradaki adım projenin renginde.
   let { toplam, tamam, simdi = -1 }: { toplam: number; tamam: number[]; simdi?: number } = $props();
 </script>
 
-<div class="cubuk" style:grid-template-columns="repeat({Math.max(1, toplam)}, 1fr)" role="img" aria-label={t("{toplam} adımın {tamam} tanesi bitti", { toplam, tamam: tamam.length })}>
+<svg viewBox="0 0 {Math.max(1, toplam) * 10.7 + 2} 16" width={Math.max(1, toplam) * 10.7 + 2} height="16"
+  role="img" aria-label={t("{toplam} adımın {tamam} tanesi bitti", { toplam, tamam: tamam.length })}>
   {#each { length: toplam } as _, i}
-    <i class={{ bitti: tamam.includes(i), simdi: i === simdi && !tamam.includes(i) }}></i>
+    <path class={{ bitti: tamam.includes(i), simdi: i === simdi }} transform="translate({i * 10.7} 0)" d="M1 10Q4 3 11 6Q8 13 1 10Z" />
   {/each}
-</div>
+</svg>
 
 <style>
-  .cubuk {
-    display: grid;
-    align-items: center;
-    gap: 3px;
-    width: 100%;
+  svg {
+    max-width: 100%;
     min-width: 0;
-    min-height: 12px;
-    overflow: hidden;
+    fill: none;
+    stroke: var(--ilmek);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
   }
-
-  i {
-    display: block;
-    min-width: 0;
-    height: 7px;
-    border-radius: 1px;
-    background: var(--cizgi);
-  }
-
-  i.bitti {
-    background: var(--murekkep);
-  }
-
-  i.simdi {
-    height: 12px;
-    background: var(--vurgu);
-  }
-
-  @media (max-width: 359px) {
-    .cubuk {
-      gap: 2px;
-    }
-  }
+  .simdi, .bitti { stroke: var(--vurgu-yazi); }
+  .bitti { fill: var(--vurgu-yazi); }
 </style>

@@ -5,22 +5,19 @@
 
 import { INGILIZCE, MARKA, t as cevir, YEREL } from "../cekirdek/dil";
 import { ISARETLER, type Parca } from "./simgeler";
-import { VARSAYILAN_VURGU, vurguRenkleri } from "../cekirdek/yardimci";
 import { semaCikar, serit, type Isaret } from "../icerik/sema";
 import { atolyesi, type Proje } from "../icerik/tipler";
 import simgeAdres from "../varliklar/simge-144.png";
 
 export const KART = { g: 1080, y: 1350 } as const;
 const KENAR = 64;
-const GOVDE = '"Archivo Variable"';
-const MONO = '"JetBrains Mono Variable"';
+const GOVDE = '"Manrope Variable"';
+const BASLIK = '"Fredoka Variable"';
 
 export type KartFoto = { kaynak: CanvasImageSource; g: number; y: number };
 
 export type KartVerisi = {
   baslik: string;
-  /** Projenin ip rengi */
-  renk?: string;
   /** Bitti: "BİTİRDİM"; sürüyor: "ATÖLYEMDE · 4/10 ADIM" */
   bitti: boolean;
   tamam: number;
@@ -115,9 +112,9 @@ function yazi(g: Tuval, font: string, dar = false, aralik = "0px") {
 async function yaziHazir() {
   try {
     await Promise.all([
-      document.fonts.load(`780 100px ${GOVDE}`),
+      document.fonts.load(`600 100px ${BASLIK}`),
       document.fonts.load(`600 40px ${GOVDE}`),
-      document.fonts.load(`600 28px ${MONO}`),
+      document.fonts.load(`600 28px ${GOVDE}`),
     ]);
   } catch {
     // Yazı tipi yüklenemezse sistem yazısıyla çizilir.
@@ -195,7 +192,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   const ikincil = css("--ikincil");
   const cizgiRenk = css("--cizgi");
   const soluk = css("--soluk");
-  const renk = vurguRenkleri(v.renk ?? VARSAYILAN_VURGU);
+  const vurgu = getComputedStyle(document.querySelector(".kok") ?? document.documentElement).getPropertyValue("--vurgu-yazi").trim();
 
   // Kâğıt ve nokta ızgarası (desen defteri sayfası)
   g.fillStyle = kagit;
@@ -210,9 +207,9 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
 
   // Üst satır: etiket ve tarih, altında mürekkep çizgisi
   g.textBaseline = "alphabetic";
-  yazi(g, `600 28px ${MONO}`, false, "2px");
+  yazi(g, `600 28px ${GOVDE}`, false, "2px");
   g.textAlign = "left";
-  g.fillStyle = renk.yazi;
+  g.fillStyle = vurgu;
   g.fillText(kartEtiketi(v.bitti, v.tamam, v.toplam), KENAR, 100);
   g.textAlign = "right";
   g.fillStyle = ikincil;
@@ -224,7 +221,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   let boyut = 112;
   let satirlar: string[] | null = null;
   for (boyut of [112, 100, 90, 80, 70, 62]) {
-    yazi(g, `780 ${boyut}px ${GOVDE}`, true, `${-boyut * 0.015}px`);
+    yazi(g, `600 ${boyut}px ${BASLIK}`, true, `${-boyut * 0.015}px`);
     satirlar = satirlaraBol(v.baslik, (s) => g.measureText(s).width, genislik, 2);
     if (satirlar) break;
   }
@@ -253,7 +250,7 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   const n = Math.floor((genislik + 14) / adim);
   const dolu = v.bitti || v.toplam === 0 ? n : Math.round((n * v.tamam) / v.toplam);
   for (let i = 0; i < n; i++) {
-    isaretCiz(g, v.serit[i % v.serit.length], KENAR + i * adim, 1146, 40, 2.1, i < dolu ? renk.yazi : soluk);
+    isaretCiz(g, v.serit[i % v.serit.length], KENAR + i * adim, 1146, 40, 2.1, i < dolu ? vurgu : soluk);
   }
 
   // Alt: uygulama simgesi, adı ve adresi
@@ -269,16 +266,16 @@ export async function kartCiz(v: KartVerisi): Promise<Blob> {
   }
   g.textAlign = "left";
   g.fillStyle = murekkep;
-  yazi(g, `700 40px ${GOVDE}`, true, "0px");
+  yazi(g, `600 40px ${BASLIK}`, true, "0px");
   g.fillText(MARKA, KENAR + 92, ust + 34);
   yazi(g, `500 25px ${GOVDE}`, false, "0px");
   g.fillStyle = ikincil;
   g.fillText(cevir("Canlı el işi hocası"), KENAR + 92, ust + 68);
   g.textAlign = "right";
-  yazi(g, `600 25px ${MONO}`, false, "0px");
+  yazi(g, `600 25px ${GOVDE}`, false, "0px");
   g.fillStyle = murekkep;
   g.fillText(INGILIZCE ? "myworkshop.si" : "atolyem.vardan.systems", KART.g - KENAR, ust + 34);
-  yazi(g, `500 22px ${MONO}`, false, "1px");
+  yazi(g, `500 22px ${GOVDE}`, false, "1px");
   g.fillStyle = ikincil;
   g.fillText(cevir("UYGULAMAYI İNDİR"), KART.g - KENAR, ust + 68);
 

@@ -2,6 +2,7 @@
 // eşlenir. Fotoğraf hiçbir yere gitmez; sunucuya yalnız desen (renk kimlikleri ve satırlar) gider, adımları
 // sunucu yazar. Palet sunucudaki PIKSEL_PALET ile birebir aynıdır (kimlik ve renk).
 
+import { gorselAc } from "../cekirdek/gorsel";
 import type { KatalogPiksel, Piksel } from "./tipler";
 
 export type PaletRengi = { id: string; hex: string; ad: string; en: string };
@@ -114,7 +115,6 @@ export function desenCikar(veri: Uint8ClampedArray, g: number, enCokRenk = 8, ar
 /** Fotoğrafı ortadan kare kırpar ve g × g boncuğa indirir (her boncuk kendi alanının ortalaması).
  *  yakin: kırpılan karenin kısa kenara oranı (1 tam, 0.6 ortaya yakınlaşır; konu küçükse arka plan azalır). */
 export async function fotodanDesen(dosya: Blob, g: number, enCokRenk = 8, yakin = 1): Promise<Piksel & { sayilar: number[]; toplam: number }> {
-  const { gorselAc } = await import("../cekirdek/gorsel");
   const r = await gorselAc(dosya);
   try {
     const kenar = Math.min(r.g, r.y) * Math.min(1, Math.max(0.3, yakin));

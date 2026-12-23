@@ -29,3 +29,13 @@ const FOTO: Record<string, string> = {
 
 export const projeFoto = (p: Pick<Proje, "id" | "foto">): string | null =>
   FOTO[p.id] ?? (p.foto ? `${API}/projeler/${encodeURIComponent(p.id)}.jpg` : null);
+
+const kesimler = import.meta.glob<string>("../varliklar/kesim/*.webp", { eager: true, import: "default" });
+
+/** Kendi işi varsa onu göster. Saydam kesimler sahnede, fotoğraflar kartı doldurarak çizilir. */
+export function projeGorseli(p: Pick<Proje, "id" | "foto" | "desen">, kare?: string | null) {
+  const kesim = !p.desen && kesimler[`../varliklar/kesim/${p.id}.webp`];
+  if (kare) return { kaynak: kare, kesim: false };
+  if (kesim) return { kaynak: kesim, kesim: true };
+  return { kaynak: projeFoto(p), kesim: false };
+}

@@ -29,7 +29,7 @@
     hazirlaniyor = true;
     hata = "";
     try {
-      const b = await kartCiz({ baslik: p.baslik, renk: p.renk, bitti, tamam, toplam, serit: kartSeridi(p), foto });
+      const b = await kartCiz({ baslik: p.baslik, bitti, tamam, toplam, serit: kartSeridi(p), foto });
       gorsel = b;
       if (onizleme) URL.revokeObjectURL(onizleme);
       onizleme = URL.createObjectURL(b);

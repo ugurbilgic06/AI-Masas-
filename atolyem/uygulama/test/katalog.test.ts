@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { semaCikar } from "../src/icerik/sema";
-import { projeFoto } from "../src/icerik/gorseller";
+import { projeFoto, projeGorseli } from "../src/icerik/gorseller";
 import { yeniMi, type Proje } from "../src/icerik/tipler";
 
 import veri from "../../web/projeler.json";
@@ -46,6 +46,16 @@ describe("yeni etiketi", () => {
 });
 
 describe("proje fotoğrafı", () => {
+  it("paketli kesim sahneye, kişisel kare doğrudan karta gelir", () => {
+    const p = { id: "amigurumi-cilek", foto: true };
+    expect(projeGorseli(p)).toEqual({ kesim: true, kaynak: expect.stringMatching(/amigurumi-cilek\.webp/) });
+    expect(projeGorseli(p, "kare")).toEqual({ kesim: false, kaynak: "kare" });
+  });
+  it("kesimsiz katalog ve kişisel desen fotoğrafları sahneye girmez", () => {
+    expect(projeGorseli({ id: "sashiko-onarim", foto: true })).toEqual({ kesim: false, kaynak: "/projeler/sashiko-onarim.jpg" });
+    expect(projeGorseli({ id: "yeni" })).toEqual({ kesim: false, kaynak: null });
+    expect(projeGorseli({ id: "desen", desen: true }, "kapak")).toEqual({ kesim: false, kaynak: "kapak" });
+  });
   it("paketteki fotoğraf önce gelir", () => {
     expect(projeFoto({ id: "tig-ilk-adim" })).toMatch(/tig-ilk-adim/);
   });

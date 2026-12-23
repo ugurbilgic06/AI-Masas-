@@ -108,16 +108,16 @@
   <div class="satir">
     <span class="dolgu">{t("Dil")}</span>
     <span class="segment" role="radiogroup" aria-label={t("Dil")}>
-      <button role="radio" lang="tr" aria-checked={DIL === "tr"} class={{ sec: DIL === "tr" }} onclick={() => dilSec("tr")}>Türkçe</button>
-      <button role="radio" lang="en" aria-checked={DIL === "en"} class={{ sec: DIL === "en" }} onclick={() => dilSec("en")}>English</button>
+      <button role="radio" lang="tr" aria-checked={DIL === "tr"} class={{ sec: DIL === "tr" }} onclick={() => dilSec("tr")}>{t("Türkçe")}</button>
+      <button role="radio" lang="en" aria-checked={DIL === "en"} class={{ sec: DIL === "en" }} onclick={() => dilSec("en")}>{t("English")}</button>
     </span>
   </div>
   {#if DIL === "en"}
     <div class="satir">
       <span class="dolgu">Crochet terms<small>{SISTEM === "us" ? "US: single crochet (sc), double crochet (dc)" : "UK: double crochet (dc), treble (tr)"}</small></span>
       <span class="segment" role="radiogroup" aria-label="Crochet terms">
-        <button role="radio" aria-checked={SISTEM === "us"} class={{ sec: SISTEM === "us" }} onclick={() => sistemSec("us")}>US</button>
-        <button role="radio" aria-checked={SISTEM === "uk"} class={{ sec: SISTEM === "uk" }} onclick={() => sistemSec("uk")}>UK</button>
+        <button role="radio" aria-checked={SISTEM === "us"} class={{ sec: SISTEM === "us" }} onclick={() => sistemSec("us")}>{t("US")}</button>
+        <button role="radio" aria-checked={SISTEM === "uk"} class={{ sec: SISTEM === "uk" }} onclick={() => sistemSec("uk")}>{t("UK")}</button>
       </span>
     </div>
   {/if}
@@ -233,34 +233,7 @@
   }
 
   .segment {
-    display: flex;
     flex: none;
-    padding: 2px;
-    border-radius: 9px;
-    background: var(--kagit);
-    box-shadow: inset 0 0 0 1px var(--cizgi);
-  }
-
-  .segment button {
-    min-width: 55px;
-    min-height: 44px;
-    padding: 8px 10px;
-    border-radius: 7px;
-    color: var(--ikincil);
-    font-size: 15px;
-    font-weight: 530;
-    line-height: 1.2;
-    transition: transform var(--hizli) var(--egri);
-  }
-
-  .segment button:active {
-    transform: scale(0.96);
-  }
-
-  .segment button.sec {
-    background: var(--murekkep);
-    color: var(--beyaz);
-    font-weight: 650;
   }
 
   .anahtar {

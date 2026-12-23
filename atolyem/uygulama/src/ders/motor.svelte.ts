@@ -266,7 +266,6 @@ export class Ders {
     if (this.hal !== "hazirlik") return;
     adimSay("cagir");
     this.ses?.uyandir();
-    titres("hafif");
     this.hal = "baglaniyor";
     // ABD eyalet yaş yasaları: mağaza yaş aralığını paylaştıysa 13 yaş altına canlı ders açılmaz.
     const yas = await yasDenetle();
@@ -553,7 +552,6 @@ export class Ders {
     const foto = this.kamera.kare(1280, 0.85);
     this.yakinSayim = 0;
     this.flas = true;
-    titres("hafif");
     window.setTimeout(() => (this.flas = false), 350);
     const goster = this.bekleyenNot ?? not;
     this.bekleyenNot = null;
@@ -585,7 +583,6 @@ export class Ders {
       const il = this.ilerleme;
       this.proje.adimlar.forEach((_, i) => il.tamam.includes(i) || il.tamam.push(i));
       this.b.kaydet();
-      titres("basari");
       this.notGoster(t("Proje tamamlandı!"));
     }
   }
@@ -597,7 +594,8 @@ export class Ders {
     const son = this.proje.adimlar.length - 1;
     const istenen = n;
     const yeni = Math.max(0, Math.min(son, n));
-    if ((hocadan || istenen > eski) && !il.tamam.includes(eski)) il.tamam.push(eski);
+    const tamamlandi = (hocadan || istenen > eski) && !il.tamam.includes(eski);
+    if (tamamlandi) il.tamam.push(eski);
     il.adim = yeni;
     if (yeni !== eski) {
       this.sayac = {};
@@ -612,7 +610,7 @@ export class Ders {
     if (hocadan) {
       const ek = t("{n}. adım tamam.", { n: eski + 1 });
       this.notGoster(this.not && Date.now() - this.notT < 4000 ? `${this.not}\n${ek}` : ek);
-      titres("orta");
+      if (tamamlandi) titres("orta");
     } else this.gonder({ type: "adim", n: yeni });
   }
 
@@ -621,7 +619,6 @@ export class Ders {
     const tk = teknikBul(id);
     if (!tk) return;
     this.gosterim = { teknik: tk.id, kare: 0 };
-    titres("hafif");
     if (this.hazir && this.hal === "canli") this.gonder({ type: "goster", teknik: tk.id });
   }
 
@@ -786,7 +783,6 @@ export class Ders {
 
   mikrofonDegistir() {
     this.mikrofonAcik = !this.mikrofonAcik;
-    titres("hafif");
   }
 
   async kameraCevir() {

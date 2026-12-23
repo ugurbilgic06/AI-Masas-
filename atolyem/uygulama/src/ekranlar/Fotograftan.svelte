@@ -5,6 +5,7 @@
   // fotoğraf telefonda kareye indirilir, sunucuya yalnız desen gider.
   import { onDestroy } from "svelte";
   import { INGILIZCE, seviyeAdi, t, tn } from "../cekirdek/dil";
+  import Sekmeler from "../tasarim/bilesenler/Sekmeler.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import PikselIzgara from "../tasarim/bilesenler/PikselIzgara.svelte";
@@ -25,17 +26,19 @@
     git,
     pikselProjesi,
     satisMumkun,
+    sekme,
     ui,
     type FotoOkuma,
   } from "../cekirdek/uygulama.svelte";
   import { yasalAdres } from "../cekirdek/ortam";
-  import { disAc, titres } from "../cekirdek/platform";
+  import { disAc } from "../cekirdek/platform";
   import { yasDenetle } from "../cekirdek/yas";
   import { desenResmi, fotodanDesen, pikselGorunum } from "../icerik/piksel";
   import type { Piksel, Proje } from "../icerik/tipler";
 
   type Hal = "giris" | "okunuyor" | "sonuc" | "olmadi" | "piksel";
   let hal = $state<Hal>("giris");
+  const sekmeli = $derived(hal === "giris" && sekme.aktif === "fotograf");
   let secilen = $state<string | null>(ui.fotoAtolye);
   let mod = $state<"tarif" | "piksel">("tarif");
   let foto = $state<{ dosya: File; adres: string } | null>(null);
@@ -162,7 +165,6 @@
     const r = await pikselProjesi({ g: px.g, y: px.y, renkler: px.renkler, satirlar: px.satirlar }, "", desenResmi(px));
     kaydediliyor = false;
     if (!r.ok) return void (hata = r.neden);
-    titres("basari");
     git("proje", r.proje);
   }
 
@@ -184,7 +186,7 @@
   });
 </script>
 
-<div class="ekran fotograf">
+<div class={["ekran fotograf", { sekmeli }]}>
   <header class="ust-cubuk">
     {#if hal === "giris"}
       <button class="ikon-dugme kapat" onclick={geri} aria-label={t("Kapat")}><Simge ad="kapat" /></button>
@@ -407,7 +409,14 @@
   <input bind:this={galeriGirdi} type="file" accept="image/*" hidden onchange={dosyaGeldi} />
 </div>
 
+{#if sekmeli}<Sekmeler />{/if}
+
 <style>
+  .sekmeli .alt-alan {
+    position: static;
+    padding-bottom: 0;
+  }
+
   .ust-cubuk {
     display: grid;
     grid-template-columns: 44px minmax(0, 1fr) 44px;
@@ -580,10 +589,15 @@
     gap: 8px;
   }
 
+  .iki .dugme {
+    padding-inline: 10px;
+    gap: 5px;
+    font-size: clamp(14px, 4.1vw, 17px);
+  }
+
   .iki .ikincil {
     justify-content: center;
-    gap: 8px;
-    font-size: 16px;
+    gap: 6px;
   }
 
   .alt-alan small {

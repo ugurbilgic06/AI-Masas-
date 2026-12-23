@@ -1,6 +1,6 @@
 <script lang="ts">
   // Sekme köklerinin üst çubuğu: marka (ya da ekran başlığı), kalan ders süresi ve hesap.
-  import { MARKA, t } from "../../cekirdek/dil";
+  import { DIL, dilSec, t } from "../../cekirdek/dil";
   import Simge from "./Simge.svelte";
   import { aboneMi, durum, git, panelAc, satisMumkun, ui } from "../../cekirdek/uygulama.svelte";
 
@@ -27,7 +27,19 @@
   {#if baslik}
     <h1 class="baslik">{baslik}</h1>
   {:else}
-    <span class="marka"><i aria-hidden="true"></i>{MARKA}</span>
+    <div class="kimlik">
+      <span class="marka">
+        <svg width="38" height="32" viewBox="0 0 42 35" fill="none" stroke="var(--marka)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 24C9 29 18 25 22 17C27 7 22 3 17 6C10 10 9 25 18 28C26 31 34 20 34 13C34 7 29 6 25 10C19 16 21 26 29 27C34 28 38 25 40 22" />
+          <path d="M3 17C5 12 10 11 14 15" />
+        </svg>
+        {t("Atölyem")}
+      </span>
+      <div class="dil segment" role="radiogroup" aria-label={t("Dil · Language")}>
+        <button role="radio" lang="tr" aria-checked={DIL === "tr"} class={{ secili: DIL === "tr" }} onclick={() => dilSec("tr")}>{t("Türkçe")}</button>
+        <button role="radio" lang="en" aria-checked={DIL === "en"} class={{ secili: DIL === "en" }} onclick={() => dilSec("en")}>{t("English")}</button>
+      </div>
+    </div>
   {/if}
   <div class="sag">
     {#if sure}
@@ -45,122 +57,91 @@
 
 <style>
   .ust-marka {
-    min-height: 58px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .kimlik {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .dil {
+    margin-left: auto;
+  }
+
+  .dil button {
+    font-size: 12px;
+    min-width: 52px;
+  }
+
+  :global(html:lang(en)) .marka {
+    font-size: clamp(21px, 6.7vw, 30px);
   }
 
   .marka {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    flex: none;
-    color: var(--murekkep);
-    font-size: 27px;
-    font-weight: 830;
-    font-stretch: 71%;
-    line-height: 1;
-    letter-spacing: -0.025em;
+    gap: 6px;
+    font-family: var(--baslik);
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 39px;
+    letter-spacing: -.8px;
   }
 
-  /* Marka işareti: kök boya kırmızısı düğüm (dört yapraklı ilmek). */
-  .marka i {
-    position: relative;
-    width: 22px;
-    height: 22px;
-    flex: none;
-  }
-
-  .marka i::before,
-  .marka i::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    margin: auto;
-    border: 2.5px solid var(--marka);
-    border-radius: 50%;
-  }
-
-  .marka i::before {
-    width: 22px;
-    height: 10px;
-  }
-
-  .marka i::after {
-    width: 10px;
-    height: 22px;
-  }
+  .marka svg { margin-top: 2px; }
 
   .baslik {
-    font-size: 30px;
-    font-weight: 790;
-    font-stretch: 73%;
-    line-height: 1.05;
-    letter-spacing: -0.024em;
+    font-size: clamp(28px, 8.7vw, 38px);
   }
 
   .sag {
     display: flex;
     align-items: center;
-    gap: 2px;
+    gap: 6px;
     min-width: 0;
-    margin-right: -10px;
+    margin-left: auto;
   }
 
   .sure {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 4px 8px;
+    padding: 5px 10px;
+    border-radius: 24px;
+    background: var(--alan);
     color: var(--ikincil);
     font-size: 13px;
-    font-weight: 480;
+    font-weight: 600;
     line-height: 1.25;
-    text-align: right;
   }
 
   .sure b {
     color: var(--murekkep);
-    font-family: var(--mono);
-    font-size: 13px;
-    font-weight: 650;
     font-variant-numeric: tabular-nums;
-    word-spacing: -0.22em;
   }
 
-  .sure:active {
-    background: var(--dokunus);
-  }
+  .sure:active { background: var(--dokunus); }
 
   .duyuru {
     margin: 4px var(--kenar) 12px;
-    padding: 11px 12px;
-    border-left: 3px solid var(--uyari);
+    padding: 11px 15px;
+    border-radius: 16px;
     background: var(--uyari-zemin);
     color: var(--uyari);
-    font-size: 14.5px;
-    line-height: 1.4;
+    font-size: 14px;
   }
 
-  @media (max-width: 359px) {
-    .marka {
-      gap: 6px;
-      font-size: 24px;
-    }
-
-    .baslik {
-      font-size: 26px;
-    }
-
-    .sure {
-      gap: 4px;
-      padding: 4px;
-      font-size: 12px;
-    }
-
-    .sure b {
-      font-size: 12px;
-    }
+  @media (max-width: 374px) {
+    .marka { font-size: 24px; }
+    .marka svg { width: 30px; }
+    .dil button { padding-inline: 5px; }
+    .sure { padding-inline: 6px; font-size: 12px; }
+    .sure :global(svg) { display: none; }
   }
 </style>

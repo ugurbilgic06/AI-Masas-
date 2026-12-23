@@ -26,22 +26,25 @@ type Bildirimler = {
 
 const sessiz = (p: unknown) => Promise.resolve(p).catch(() => {});
 
-let sonKoyu: boolean | null = null;
-/** Canlı derste üst çubuk kamerayla aynı (siyah), diğer ekranlarda kâğıt rengi. */
-export function durumCubugu(koyu: boolean, zemin = "#FBFAF4") {
-  const renk = koyu ? "#000000" : zemin;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
-  const sb = eklenti<DurumCubugu>("StatusBar");
-  if (!sb || sonKoyu === koyu) return;
-  sonKoyu = koyu;
-  sessiz(sb.setStyle({ style: koyu ? "DARK" : "LIGHT" }));
-  sessiz(sb.setBackgroundColor({ color: renk }));
-  // Android 15'ten beri yukarıdaki arka plan çağrısı etkisiz; açılış ekranı kapanırken de sistem simge rengini değiştiriyor.
-  // Derste altta beyaz yaprak durur, üstte kamera.
-  sessiz(eklenti<CubukZemini>("CubukZemini")?.boya({ ust: renk, alt: koyu ? "#FFFFFF" : zemin }));
+/** Sistem teması değiştiğinde WebView ve yerel çubuklar aynı zemini kullanır.
+ * Capacitor DARK, koyu zeminde açık renk simge anlamına gelir. */
+export function durumCubugu() {
+  const aydinlik = window.matchMedia("(prefers-color-scheme: light)");
+  function guncelle() {
+    const renk = getComputedStyle(document.documentElement).getPropertyValue("--kagit").trim();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", renk);
+    const sb = eklenti<DurumCubugu>("StatusBar");
+    sessiz(sb?.setStyle({ style: aydinlik.matches ? "LIGHT" : "DARK" }));
+    sessiz(sb?.setBackgroundColor({ color: renk }));
+    // Android 15 ve sonrasında setBackgroundColor etkisiz.
+    sessiz(eklenti<CubukZemini>("CubukZemini")?.boya({ ust: renk, alt: renk }));
+  }
+  guncelle();
+  aydinlik.addEventListener("change", guncelle);
+  return () => aydinlik.removeEventListener("change", guncelle);
 }
 
-/** Kısa dokunsal geri bildirim: adım tamamlanınca, fotoğraf çekilince. */
+/** Hocanın onayladığı yeni ders adımı için dokunsal geri bildirim. */
 export function titres(tur: "hafif" | "orta" | "basari" = "hafif") {
   const h = eklenti<Dokunsal>("Haptics");
   if (h) {

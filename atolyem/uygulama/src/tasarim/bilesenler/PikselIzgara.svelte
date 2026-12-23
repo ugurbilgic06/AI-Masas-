@@ -55,7 +55,7 @@
 
   .no {
     fill: var(--ikincil);
-    font-family: var(--mono);
+    font-family: var(--govde);
     font-size: 5.6px;
     text-anchor: middle;
   }

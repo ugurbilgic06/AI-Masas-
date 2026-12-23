@@ -8,7 +8,19 @@ const yerelSunucu = { "/api": { target: "http://127.0.0.1:8787", ws: true }, "/p
 export default defineConfig({
   plugins: [svelte()],
   base: "./",
-  build: { outDir: "dist", target: "es2022", assetsInlineLimit: 0, sourcemap: false, emptyOutDir: true },
+  build: {
+    outDir: "dist",
+    target: "es2022",
+    assetsInlineLimit: 0,
+    sourcemap: false,
+    emptyOutDir: true,
+    // Çevrimdışı kataloglar uygulamayla birlikte yüklenir, ayrı dosyada paketlenir.
+    rolldownOptions: {
+      output: {
+        codeSplitting: { groups: [{ name: "katalog", test: /\/(web|global\/icerik)\/.*\.json$/ }] },
+      },
+    },
+  },
   // Projelerin yedeği atolyem/web/projeler.json (sunucuyla tek kaynak).
   server: { port: 5173, strictPort: true, proxy: yerelSunucu, fs: { allow: [".."] } },
   preview: { port: 4173, strictPort: true, proxy: yerelSunucu },

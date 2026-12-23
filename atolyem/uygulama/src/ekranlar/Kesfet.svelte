@@ -2,7 +2,7 @@
   // Keşfet (2.0 ana sayfa): kaldığın yer, sonra dünyada ve sosyal medyada öne çıkan işler. Her kartın fotoğrafı
   // ve tarifi Atölyem'in kendi örnek çalışmasıdır; platform, etiket ve kaynak olduğu gibi yazılır (izlenme
   // sayısı uydurulmaz). "Hocayla yap" projeyi açar, oradan canlı derse geçilir.
-  import { DIL, dilSec, INGILIZCE, MARKA, seviyeAdi, t } from "../cekirdek/dil";
+  import { INGILIZCE, MARKA, seviyeAdi, t } from "../cekirdek/dil";
   import { SUNUCU } from "../cekirdek/ortam";
   import { metinPaylas } from "../cekirdek/platform";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -31,7 +31,7 @@
     tumProjeler,
   } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
-  import { VARSAYILAN_VURGU, sonDers, vurguRenkleri } from "../cekirdek/yardimci";
+  import { sonDers } from "../cekirdek/yardimci";
   import { SERBEST, atolyesi, type Proje } from "../icerik/tipler";
   import type { AkisKarti } from "../cekirdek/api";
 
@@ -75,15 +75,8 @@
 <div class="ekran kesfet sekmeli">
   <UstMarka />
 
-  <!-- Dil ana sayfada seçilir (Mirac 21 Ara 2026: ülkede başka dil konuşanlar da var). Seçim saklanır, uygulama yeniden yüklenir. -->
-  <div class="dil segment" role="radiogroup" aria-label="Dil · Language">
-    <button role="radio" lang="tr" aria-checked={DIL === "tr"} class={{ secili: DIL === "tr" }} onclick={() => dilSec("tr")}>Türkçe</button>
-    <button role="radio" lang="en" aria-checked={DIL === "en"} class={{ secili: DIL === "en" }} onclick={() => dilSec("en")}>English</button>
-  </div>
-
   {#if devam && il}
-    {const renk = $derived(vurguRenkleri(devam.renk ?? VARSAYILAN_VURGU))}
-    <section class="devam" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+    <section class="devam" data-proje={devam.id} style:--ip={devam.renk}>
       <button class="devam-foto" onclick={() => git("proje", devam)} aria-label={devam.baslik}><ProjeGorsel proje={devam} kare={kareAl(devam.id)} /></button>
       <div class="devam-yazi">
         <span class="etiket">{t("Kaldığın yer")}{#if il.son}{" · "}{sonDers(il.son)}{/if}</span>
@@ -101,8 +94,7 @@
       <h1 class="h2">{t("Ne yapmak istersin?")}</h1>
       <p>{t("Beğendiğin işe dokun, canlı hocan kameradan işine bakıp adım adım anlatsın.")}</p>
       {#if ilk}
-        {const renk = $derived(vurguRenkleri(ilk.renk ?? VARSAYILAN_VURGU))}
-        <article class="devam ilk-kart" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+        <article class="devam ilk-kart" data-proje={ilk.id} style:--ip={ilk.renk}>
           <button class="devam-foto" onclick={() => git("proje", ilk)} aria-label={ilk.baslik}><ProjeGorsel proje={ilk} /></button>
           <div class="devam-yazi">
             <span class="etiket">{t("İLK DERS İÇİN")}</span>
@@ -138,8 +130,7 @@
       {#each gorunen as k (k.id)}
         {const p = $derived(projeBul(k.proje))}
         {#if p}
-          {const renk = $derived(vurguRenkleri(p.renk ?? VARSAYILAN_VURGU))}
-          <article class="kart" style:--vurgu={renk.vurgu} style:--vurgu-yazi={renk.yazi} style:--vurgu-zemin={renk.zemin}>
+          <article class="kart" data-proje={p.id} style:--ip={p.renk}>
             <button class="kart-foto" onclick={() => git("proje", p)} aria-label={p.baslik}>
               <ProjeGorsel proje={p} />
               <span class="kaynak-etiket mono" lang={k.tur === "kultur" ? undefined : "en"}>{etiketi(k)}</span>
@@ -169,11 +160,6 @@
 </div>
 
 <style>
-  .dil {
-    align-self: flex-end;
-    margin: 0 var(--kenar) 10px 0;
-  }
-
   .devam {
     display: grid;
     grid-template-columns: 64px minmax(0, 1fr);

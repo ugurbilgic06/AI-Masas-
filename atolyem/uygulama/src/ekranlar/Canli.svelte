@@ -4,6 +4,7 @@
   // şemada sıradaki ilmek ve üç büyük düğme. Hoca bağlanmadan önce masa kontrolü yapılır.
   // 2.0.1: adımın tekniği varsa Göster düğmesi; gösterim açıkken yaprakta adım yazısının yerine çizimli kareler durur.
   import { onMount } from "svelte";
+  import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import SemaSerit from "../tasarim/bilesenler/SemaSerit.svelte";
@@ -65,7 +66,7 @@
 <div class="canli">
   <div class="kadraj">
     <video bind:this={video} class={{ ayna: d.ayna }} poster={SAYDAM} aria-hidden="true" playsinline muted autoplay></video>
-    {#if d.flas}<div class="flas" out:fade={{ duration: 180 }}></div>{/if}
+    {#if d.flas}<div class="flas" out:fade={{ duration: prefersReducedMotion.current ? 0 : 180 }}></div>{/if}
 
     <div class="ust">
       <span class="plaka mono">
@@ -78,18 +79,18 @@
     </div>
 
     {#if d.uyari}
-      <p class="uyari" transition:fade={{ duration: 150 }}>{d.uyari}</p>
+      <p class="uyari" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 150 }}>{d.uyari}</p>
     {/if}
 
     {#if d.yakinSayim}
-      <div class="sayim" transition:fade={{ duration: 120 }}>
+      <div class="sayim" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 120 }}>
         <span class="mono">{d.yakinSayim}</span>
         <small>{t("İşini kameraya yaklaştır")}</small>
       </div>
     {/if}
 
     {#if d.altyazi && d.hal === "canli" && !d.yakinSayim}
-      <p class="altyazi" bind:this={altyazi} transition:fade={{ duration: 120 }}><span class="mono">{t("HOCA")}</span>{d.altyazi}</p>
+      <p class="altyazi" bind:this={altyazi} transition:fade={{ duration: prefersReducedMotion.current ? 0 : 120 }}><span class="mono">{t("HOCA")}</span>{d.altyazi}</p>
     {/if}
   </div>
 
@@ -167,7 +168,7 @@
       {:else}
         <h2 class="h2">{d.serbest ? t("Serbest ders") : adim.baslik}</h2>
         {#if d.not}
-          <div class="not" transition:fade={{ duration: 140 }}>
+          <div class="not" transition:fade={{ duration: prefersReducedMotion.current ? 0 : 140 }}>
             <span class="etiket">{t("Hocanın notu")}</span>
             <p>{d.not}</p>
           </div>
@@ -213,6 +214,15 @@
     color: var(--murekkep);
   }
 
+  .canli::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--ust);
+    background: var(--kagit);
+    z-index: 2;
+  }
+
   .kadraj {
     position: relative;
     isolation: isolate;
@@ -241,7 +251,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--beyaz);
+    background: var(--altyazi-yazi);
   }
 
   .ust {
@@ -397,7 +407,7 @@
     overscroll-behavior: contain;
     border-radius: 9px;
     background: var(--altyazi);
-    color: var(--beyaz);
+    color: var(--altyazi-yazi);
     font-size: clamp(18px, 4.8vw, 20px);
     font-weight: 490;
     font-stretch: 97%;

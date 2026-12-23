@@ -277,7 +277,7 @@
   .bas-satir span {
     flex: none;
     color: var(--ikincil);
-    font-family: var(--mono);
+    font-family: var(--govde);
     font-size: 12px;
     font-weight: 500;
     font-variant-numeric: tabular-nums;

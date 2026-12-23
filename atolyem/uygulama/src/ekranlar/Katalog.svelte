@@ -89,10 +89,8 @@
   .izgara {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 14px;
+    gap: 17px 14px;
     margin: 18px var(--kenar) 0;
-    padding-top: 16px;
-    border-top: 1px solid var(--murekkep);
   }
 
   .bos {

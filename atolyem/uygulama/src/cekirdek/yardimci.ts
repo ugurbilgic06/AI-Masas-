@@ -52,44 +52,6 @@ export function sonDers(ms: number, simdi = Date.now()): string {
   return tarihYaz(ms);
 }
 
-/** "#D04B57" → [208, 75, 87] */
-function rgb(hex: string): [number, number, number] {
-  const h = hex.replace("#", "");
-  const t = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
-  const n = parseInt(t.slice(0, 6), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-const hexle = (r: number, g: number, b: number) =>
-  "#" + [r, g, b].map((x) => Math.round(Math.max(0, Math.min(255, x))).toString(16).padStart(2, "0")).join("").toUpperCase();
-
-function parlaklik([r, g, b]: [number, number, number]): number {
-  const k = (c: number) => {
-    const s = c / 255;
-    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * k(r) + 0.7152 * k(g) + 0.0722 * k(b);
-}
-
-export function karsitlik(a: string, b: string): number {
-  const [x, y] = [parlaklik(rgb(a)), parlaklik(rgb(b))].sort((m, n) => n - m);
-  return (x + 0.05) / (y + 0.05);
-}
-
-/**
- * Projenin ip rengini arayüze uygun hâle getirir: yazı için beyaz zeminde en az 4,6:1 karşıtlık
- * sağlayana dek koyulaştırılmış hâli ve çok açık bir zemin tonu.
- */
-export const VARSAYILAN_VURGU = "#CF3A49";
-
-export function vurguRenkleri(hex: string): { vurgu: string; yazi: string; zemin: string } {
-  const temel = /^#?[0-9a-f]{3}([0-9a-f]{3})?$/i.test(hex) ? (hex.startsWith("#") ? hex : "#" + hex) : "#CF3A49";
-  const [r, g, b] = rgb(temel);
-  let yazi = temel;
-  for (let k = 1; k > 0.3 && karsitlik(yazi, "#FFFFFF") < 4.6; k -= 0.04) yazi = hexle(r * k, g * k, b * k);
-  const zemin = hexle(r + (255 - r) * 0.86, g + (255 - g) * 0.86, b + (255 - b) * 0.86);
-  return { vurgu: hexle(r, g, b), yazi, zemin };
-}
-
 /** Davet kodu: büyük harf, yalnız harf ve rakam (sunucudakiyle aynı kural). Türkçe klavyedeki i/ı da I olur. */
 export function davetKoduTemizle(ham: string): string {
   return String(ham || "")
