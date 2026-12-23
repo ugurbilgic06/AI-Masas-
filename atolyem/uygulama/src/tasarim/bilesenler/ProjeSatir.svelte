@@ -23,22 +23,42 @@
   const tarih = $derived(il.son ? new Date(il.son).toLocaleDateString(YEREL, { day: "numeric", month: "short" }).toLocaleUpperCase(YEREL) : "");
 </script>
 
-<button class={["satir psatir", { buyuk }]} onclick={tikla ?? (() => git("proje", p))} data-proje={p.id} style:--ip={p.renk}>
-  <span class="foto"><ProjeGorsel proje={p} {kare} /></span>
+<button class={["psatir", { buyuk, satir: !buyuk }]} onclick={tikla ?? (() => git("proje", p))} data-proje={p.id} style:--ip={p.renk}>
+  <span class={["foto", { kare }]}>
+    <ProjeGorsel proje={p} {kare} />
+    {#if buyuk}
+      <span class="bilgi">
+        <span>{atolyeAdi(p, true)}</span>
+        {#if tarih && (bitti || yarim)}<span>{tarih}</span>{/if}
+      </span>
+      {#if !yarim}
+        <span class={["ac", { bitti }]}><Simge ad={bitti ? "tamam" : "devam"} boyut={24} /></span>
+      {/if}
+    {/if}
+  </span>
   <span class="yazi">
-    {#if etiket}<span class="at" style:--kare={atRenk}><i class="renk-kare"></i>{atolyeAdi(p)}</span>{/if}
+    {#if etiket && !buyuk}<span class="at" style:--kare={atRenk}><i class="renk-kare"></i>{atolyeAdi(p)}</span>{/if}
     <b>{p.baslik}</b>
-    {#if yarim}
+    {#if yarim && buyuk}
+      <span class="ilerleme">
+        {t("Adım {adim} / {n}", { adim: il.adim + 1, n: p.adimlar.length })}
+        <Ilerleme toplam={p.adimlar.length} tamam={il.tamam} simdi={il.adim} />
+      </span>
+    {:else if yarim}
       <span class="cubuk"><Ilerleme toplam={p.adimlar.length} tamam={il.tamam} simdi={il.adim} /></span>
       <span class="meta"><span>{t("{tamam}/{n} ADIM", { tamam: il.tamam.length, n: p.adimlar.length })}</span><span>{tarih}</span></span>
     {:else}
       <span class={["meta", { bitti }]}>
-        <span>{#if bitti}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{projeMeta(p)}</span>
-        {#if bitti && tarih}<span>{tarih}</span>{/if}
+        <span>{#if bitti}<Simge ad="tamam" boyut={12} kalinlik={2.6} />{/if}{projeMeta(p, !buyuk)}</span>
+        {#if !buyuk && bitti && tarih}<span>{tarih}</span>{/if}
       </span>
     {/if}
   </span>
-  <Simge ad="sag" boyut={18} />
+  {#if !buyuk}
+    <Simge ad="sag" boyut={18} />
+  {:else if yarim}
+    <span class="devam-et">{t("Devam et")}</span>
+  {/if}
 </button>
 
 <style>
@@ -53,8 +73,83 @@
   }
 
   .psatir.buyuk {
-    grid-template-columns: clamp(84px, 27vw, 128px) minmax(0, 1fr) 18px;
-    min-height: 108px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 0;
+    width: 100%;
+    text-align: left;
+  }
+
+  .buyuk .foto {
+    grid-column: 1 / -1;
+    position: relative;
+    aspect-ratio: 350 / 183;
+    border-radius: 25px;
+  }
+  .buyuk .foto.kare { aspect-ratio: 350 / 198; }
+
+  .bilgi, .ac { position: absolute; }
+  .bilgi span, .ac {
+    display: flex;
+    align-items: center;
+    background: var(--oynat);
+    color: var(--oynat-yazi);
+    border-radius: 24px;
+  }
+  .bilgi {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .bilgi span { padding: 5px 10px; }
+  .ac {
+    justify-content: center;
+    bottom: 13px;
+    right: 14px;
+    width: 46px;
+    height: 46px;
+    box-shadow: var(--oynat-golge);
+  }
+  .buyuk .yazi { gap: 2px; }
+  .ac:not(.bitti) :global(svg) { fill: currentColor; }
+  .buyuk b {
+    font-size: 21px;
+    line-height: 29px;
+    letter-spacing: -.59px;
+  }
+  .buyuk .meta, .ilerleme {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--ikincil);
+  }
+  .ilerleme {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    --vurgu-yazi: var(--marka);
+    --ilmek: var(--soluk);
+  }
+  .ilerleme :global(svg) { flex: 1; max-width: 95px; }
+  .devam-et {
+    display: grid;
+    place-items: center;
+    width: clamp(104px, 32vw, 125px);
+    min-height: 52px;
+    padding: 8px;
+    background: var(--marka);
+    color: var(--marka-yazi);
+    font-size: 18px;
+    font-weight: 800;
+    text-align: center;
+    border-radius: var(--dugme-kose);
+    box-shadow: var(--golge);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .buyuk:active .devam-et { animation: minik-sicrayis .42s ease-in-out; }
   }
 
   .psatir > :global(svg) {

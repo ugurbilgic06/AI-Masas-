@@ -3,7 +3,7 @@
   import Simge from "./Simge.svelte";
   import { aboneMi, durum, git, panelAc, satisMumkun } from "../../cekirdek/uygulama.svelte";
 
-  let { satir = false }: { satir?: boolean } = $props();
+  let { satir = false, yalnizSure = false }: { satir?: boolean; yalnizSure?: boolean } = $props();
 
   const sure = $derived.by(() => {
     if (durum.kalan_sn == null) return null;
@@ -30,10 +30,12 @@
       <span>{#if sure.sayi}<b>{sure.sayi}</b>{" "}{/if}{sure.ek}</span>
     </button>
   {/if}
-  <button class={satir ? "satir" : "ikon-dugme"} onclick={() => panelAc("hesap")} aria-label={t("Hesap ve ayarlar")}>
-    <Simge ad="ayar" />
-    {#if satir}{t("Hesap ve ayarlar")}<Simge ad="sag" boyut={18} />{/if}
-  </button>
+  {#if !yalnizSure}
+    <button class={satir ? "satir" : "ikon-dugme"} onclick={() => panelAc("hesap")} aria-label={t("Hesap ve ayarlar")}>
+      <Simge ad="ayar" />
+      {#if satir}{t("Hesap ve ayarlar")}<Simge ad="sag" boyut={18} />{/if}
+    </button>
+  {/if}
 </div>
 
 <style>

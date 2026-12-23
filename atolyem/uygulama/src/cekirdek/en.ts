@@ -3,6 +3,11 @@
 export type Karsilik = string | { one: string; other: string };
 
 export const EN: Record<string, Karsilik> = {
+  "{n} adım": { one: "{n} step", other: "{n} steps" },
+  "Adım {adim} / {n}": "Step {adim} / {n}",
+  "{g}×{y}": "{g}×{y}",
+  "{n}. sayfa": "Page {n}",
+  "Beğendiğin bitmiş bir işin fotoğrafını çek ya da seç. Hocan adımları çıkarır, sonra seninle yapar.": "Take or choose a photo of a finished piece you like. Your teacher works out the steps, then makes it with you.",
   // ortak
   "Atölyem": "My Workshop",
   "{n} dk": "{n} min",

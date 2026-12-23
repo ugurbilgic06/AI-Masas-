@@ -657,7 +657,7 @@ button.satir:active {
 }
 
 /* Yüzen menünün iki yanında alttaki rafın başlığı görünmesin. */
-.sekmeli:is(.kesfet, .atolyeler, .masa, .katalog)::after {
+.sekmeli:is(.kesfet, .atolyeler, .masa, .katalog, .projelerim, .fotograf)::after {
   background: linear-gradient(var(--saydam) 10px, var(--kagit) 24px);
 }
 
@@ -848,5 +848,45 @@ button.satir:active {
 
   button:active, button:active .foto, .segment button:active, .kutu .kare svg {
     transform: none !important;
+  }
+}
+
+/* Proje yolu ve fotoğraftaki örnek iş */
+:root {
+  --yun-acik: #ffb1ac;
+  --yun: #de4e64;
+  --yun-koyu: #78172c;
+  --yun-parlak: #ffd0bc;
+  --ip-kenar: #741a32;
+  --ip-golge: #03141799;
+  --ip-isik: #f29890;
+  --ip-bas: #eb5668;
+  --ip-son: #b33f56;
+  --dugum: #15343a;
+  --dugum-kenar: #ce8790;
+  --dugum-yazi: #ffced1;
+  --dugum-dolu: #ffc2c7;
+  --dugum-dolu-kenar: #ffd6d7;
+  --dugum-dolu-yazi: #471322;
+  --dugum-secili: #ffb5be;
+  --ornek-kenar: #b5dfd54a;
+  --ornek-sayi: #65988e;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --ip-kenar: #bb485b;
+    --ip-golge: #76383129;
+    --ip-bas: #ef9296;
+    --ip-son: #ca5263;
+    --dugum: #fffcf8;
+    --dugum-kenar: #ce7580;
+    --dugum-yazi: #71313b;
+    --dugum-dolu: #fbc6c5;
+    --dugum-dolu-kenar: #eba5a6;
+    --dugum-dolu-yazi: #5a242d;
+    --dugum-secili: #a83145;
+    --ornek-kenar: #ffffffaa;
+    --ornek-sayi: var(--marka);
   }
 }

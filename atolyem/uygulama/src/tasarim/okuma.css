@@ -1,0 +1,161 @@
+/* Fotoğraftan tarif ve yazılı desen için ortak sayfa düzeni */
+.okuma {
+  overflow-wrap: anywhere;
+  padding-bottom: calc(16px + var(--alt));
+}
+
+.okuma.sekmeli { padding-bottom: var(--menu-pay); }
+
+.okuma .ust-cubuk {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  gap: 0;
+  text-align: center;
+}
+
+.okuma .ust-cubuk .h1 {
+  font-size: clamp(25px, 9vw, 37px);
+  line-height: 1.18;
+}
+
+.okuma .bas {
+  padding: 10px var(--kenar) 0;
+  text-align: center;
+}
+
+.okuma .bas p, .okuma .giris-yazi, .okuma .okunuyor p {
+  margin-top: 8px;
+  color: var(--ikincil);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: -.3px;
+}
+
+.okuma .giris-yazi {
+  width: min(100% - 44px, 390px);
+  text-align: center;
+  text-wrap: balance;
+  margin: 0 auto 2px;
+}
+
+.okuma .bolum, .okuma .not, .okuma .uyari { margin: 18px var(--kenar) 0; }
+
+.okuma .bolum .h3 { margin-bottom: 8px; font-size: 24px; }
+
+.okuma .not, .okuma .uyari, .okuma .hata {
+  padding: 16px;
+  border-radius: var(--foto-kose);
+  background: var(--alan);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.okuma .not b { display: block; font-size: 17px; }
+.okuma .not ul { margin: 8px 0 0 18px; }
+.okuma .not small { display: block; margin-top: 6px; color: var(--ikincil); font-size: 14px; }
+.okuma .uyari { background: var(--uyari-zemin); color: var(--uyari); }
+.okuma .hata { margin-bottom: 12px; color: var(--tehlike); }
+
+.okuma .ilmekler, .okuma .malzeme { list-style: none; }
+.okuma .ilmekler li {
+  position: relative;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  min-height: 40px;
+  padding-block: 4px;
+}
+.okuma .ilmekler li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 20px;
+  height: 100%;
+  border-left: 1.5px dashed var(--ornek-sayi);
+}
+.okuma .sayi {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--marka-zemin);
+  color: var(--marka);
+  box-shadow: inset 0 0 0 1.5px var(--ornek-sayi);
+  font: 600 19px/24px var(--baslik);
+}
+.okuma .ilmekler li:first-child .sayi, .okuma .ilmekler .bitti .sayi, .okuma .ilmekler .simdi .sayi {
+  background: var(--marka);
+  color: var(--marka-yazi);
+  box-shadow: none;
+}
+
+.okuma .malzeme li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 16px;
+}
+
+.okuma .alt-alan {
+  position: static;
+  margin-top: auto;
+  padding: 10px var(--kenar) 0;
+  background: none;
+  box-shadow: none;
+}
+
+.okuma .alt-alan .kutu {
+  padding: 10px 0 5px;
+  font-size: 14px;
+  line-height: 19px;
+  gap: 12px;
+  letter-spacing: -.15px;
+  color: var(--ikincil);
+}
+
+.okuma .kutu .bag { display: block; margin: 0; }
+.okuma .alt-alan .dugme:not(.ince) { min-height: 56px; }
+.okuma .alt-alan > .dugme + .dugme { margin-top: 8px; }
+.okuma .dugme.ikincil:disabled {
+  background: var(--beyaz);
+  color: var(--soluk);
+  box-shadow: inset 0 0 0 1px var(--cizgi-guclu);
+}
+
+.okuma .alt-alan small {
+  display: block;
+  margin-top: 8px;
+  color: var(--ikincil);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+.okuma .alt-alan small svg { display: inline-block; vertical-align: -2px; margin-right: 4px; }
+
+.okuma .okunuyor {
+  padding: 16px var(--kenar);
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.okuma .cerceve {
+  position: relative;
+  overflow: hidden;
+  width: min(80%, 340px);
+  aspect-ratio: 1;
+  margin: 0 auto 22px;
+  border-radius: 25px;
+  box-shadow: var(--golge);
+  background: var(--alan);
+}
+.okuma .cerceve img { width: 100%; height: 100%; object-fit: contain; }
+.okuma .kucuk-cerceve { width: min(48%, 180px); transform: rotate(-5deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .okuma .simdi .sayi, .okuma .okunuyor .cerceve { animation: minik-sicrayis .42s ease-in-out; }
+}

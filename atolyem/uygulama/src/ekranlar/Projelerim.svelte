@@ -1,10 +1,11 @@
 <script lang="ts">
   // Projelerim: bütün atölyelerden devam eden ve biten projeler, kaydedilenler ve kendi desenlerin
-  // (yazılı desen, fotoğraftan çıkan tarif, ütü boncuğu). Satır atölyenin adını ve rengini taşır.
+  // (yazılı desen, fotoğraftan çıkan tarif, ütü boncuğu).
   import { t } from "../cekirdek/dil";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import ProjeGorsel from "../tasarim/bilesenler/ProjeGorsel.svelte";
   import ProjeSatir from "../tasarim/bilesenler/ProjeSatir.svelte";
+  import HesapYollari from "../tasarim/bilesenler/HesapYollari.svelte";
   import UstMarka from "../tasarim/bilesenler/UstMarka.svelte";
   import { dersBaslat, desenler, fotografAc, ilerlemeOku, kaydedilenler, projeBasladi, projeBitti, projeBul, sekmeAc, tumProjeler } from "../cekirdek/uygulama.svelte";
   import { kareAl } from "../cekirdek/depo";
@@ -51,7 +52,10 @@
     {#each liste as p (p.id)}
       <ProjeSatir proje={p} buyuk />
     {:else}
-      <p class="bos">{bosYazi}</p>
+      <div class="bos">
+        <Simge ad={bolum === "kayitli" ? "kaydet" : bolum === "biten" ? "tamam" : bolum === "kendi" ? "izgara" : "klasor"} boyut={40} />
+        <p>{bosYazi}</p>
+      </div>
       {#if bolum !== "kendi"}
         <button class="dugme ikincil" onclick={() => sekmeAc("kesfet")}>{t("Keşfet'e bak")}<Simge ad="ileri" boyut={22} /></button>
       {/if}
@@ -73,33 +77,40 @@
         <Simge ad="sag" boyut={18} />
       </button>
     {/if}
+    <HesapYollari satir yalnizSure />
   </section>
 </div>
 
 <style>
   .bolumler {
-    margin: 4px var(--kenar) 0;
+    margin: 6px calc(var(--kenar) - 4px) 0;
+    display: grid;
+    grid-template-columns: 113fr 62fr 72fr 103fr;
+    overflow: visible;
   }
-
+  .bolumler[role="tablist"] button {
+    padding-inline: 2px;
+    overflow-wrap: anywhere;
+  }
   .liste {
-    margin: 10px var(--kenar) 0;
+    display: grid;
+    gap: 22px;
+    margin: 19px var(--kenar) 0;
   }
-
-  .liste > :global(.satir:first-child) {
-    border-top: 0;
-  }
-
   .bos {
-    padding: 22px 0 14px;
-    color: var(--ikincil);
-    font-size: 16px;
-    line-height: 1.45;
+    display: grid;
+    justify-items: center;
+    gap: 14px;
+    padding: 32px 16px 8px;
+    color: var(--marka);
+    text-align: center;
   }
+  .bos p { color: var(--ikincil); font-size: 16px; }
 
   .ekler {
     margin: 26px var(--kenar) 0;
     padding-top: 18px;
-    border-top: 1px solid var(--murekkep);
+    border-top: 1px solid var(--cizgi);
   }
 
   .ek-yazi {
@@ -142,7 +153,7 @@
   .serbest b {
     font-size: 18px;
     font-weight: 680;
-    font-stretch: 91%;
+    font-family: var(--baslik);
   }
 
   .serbest .yazi span {
