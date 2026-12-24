@@ -386,9 +386,8 @@ export class CanliHoca {
           break;
         }
         if (!this.susturuldu && x.delta) {
-          const motor = sesMotoru();
-          if (PLATFORM === "ios" && !this.kulaklik) motor.mikrofonAra();
-          motor.cal(x.delta);
+          this.hoparloreAl();
+          sesMotoru().cal(x.delta);
         }
         break;
       case "hoca.nabiz":
@@ -465,10 +464,20 @@ export class CanliHoca {
     clearTimeout(this.kuyrukZ);
     this.kuyrukZ = window.setTimeout(() => {
       if (sesMotoru().caliyor) return;
-      if (!this.bitirildi) sesMotoru().mikrofonDon();
+      if (!this.bitirildi && !this.gosterim) sesMotoru().mikrofonDon();
       this.sonKonusma = Date.now();
       if (this.hal === "canli") this.alt = this.bosAlt();
     }, ms);
+  }
+
+  /** iPhone'da kulaklık yokken hoparlörden ses çalacaksa mikrofona ara verilir (ses.ts mikrofonAra). */
+  private hoparloreAl() {
+    if (PLATFORM === "ios" && !this.kulaklik) sesMotoru().mikrofonAra();
+  }
+
+  /** Örnek bitti: hoca konuşmuyorsa mikrofon geri açılır (konuşuyorsa sözü bitince açılır). */
+  private dinlemeyeDon() {
+    if (!this.bitirildi && !sesMotoru().caliyor) sesMotoru().mikrofonDon();
   }
 
   /** Hocanın sesi bitene (yanıt tamam, çalma kuyruğu boş, 350 ms sessizlik) ya da en çok 15 sn bekler. */
@@ -578,11 +587,13 @@ export class CanliHoca {
       if (this.hazir) this.sesiKes();
       this.gosterim = ad === "birlikte" ? "birlikte" : "gosteriyor";
       this.gosterimCaliyor = true;
+      this.hoparloreAl();
       if (this.hal === "canli") this.alt = this.gosterim;
     } else {
       if (!this.gosterim) return;
       this.gosterim = null;
       this.gosterimCaliyor = false;
+      this.dinlemeyeDon();
       this.sonKonusma = Date.now();
       if (this.hal === "canli") this.alt = this.bosAlt();
     }
@@ -627,6 +638,7 @@ export class CanliHoca {
       else {
         if (this.hal === "canli") this.alt = birlikte ? "birlikte" : "gosteriyor";
         this.gosterimCaliyor = true;
+        this.hoparloreAl();
         if (vurus) r = this.b.vurusGoster ? await this.b.vurusGoster(String(x.vurus ?? ""), x.tekrar ?? null) : { hata: "Bu sürümde resimli vuruş rehberi yok; vuruşu ornek_cal ile göster." };
         else r = birlikte ? await this.b.birlikte(x.tempo ?? null, x.tekrar ?? null, x.ek ?? null) : await this.b.ornek(x.tempo ?? null, x.tekrar ?? null, x.ek ?? null);
       }
@@ -636,6 +648,7 @@ export class CanliHoca {
     }
     this.gosterimCaliyor = false;
     this.gosterim = null;
+    this.dinlemeyeDon();
     // Çalarken öğrenci konuşmadı sayılır: sessizlik molası hemen işlemesin.
     this.sonKonusma = Date.now();
     if (this.hal === "canli") this.alt = this.bosAlt();
@@ -884,6 +897,8 @@ export class CanliHoca {
     this.kapatKanal(true);
     const motor = sesMotoru();
     motor.kes();
+    // Ders, hoca konuşurken bitmiş olabilir: akort gibi adımlar mikrofonsuz kalmasın.
+    motor.mikrofonDon();
     motor.onParca = null;
     motor.onCalma = () => {};
     this.kamera.kapat();

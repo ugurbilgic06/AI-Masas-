@@ -928,7 +928,7 @@
 
 <style>
   /* Dar ekranda ana sayfa düğmesiyle sığmayan başlık kesilmesin, iki satıra insin. */
-  .ust-cubuk .orta-baslik { white-space: normal; line-height: 1.2; }
+  .ust-cubuk .orta-baslik { white-space: normal; line-height: 1.2; text-wrap: balance; }
   .ders {
     display: flex;
     flex-direction: column;

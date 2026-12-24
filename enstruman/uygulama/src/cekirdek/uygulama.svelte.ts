@@ -141,6 +141,7 @@ class Uygulama {
 
   /** Karşılamada kategoriden dersi olmayan bir enstrüman seçildi: sayfası açılır, geri tuşu Keşfet'e götürür. */
   karsilaGor(enstId: string) {
+    this.enstrumanSec(enstId);
     this.kayit.karsilandi = true;
     this.kaydet();
     this.gecmis = [{ ad: "kesfet" }];

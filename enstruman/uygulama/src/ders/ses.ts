@@ -44,8 +44,12 @@ export class SesMotoru {
   private acilis: Promise<void> | null = null;
   /** Mikrofon açık kalmalı: iz kendiliğinden biterse yeniden açılır. */
   private istenen = false;
-  /** Hoca konuşurken mikrofona ara verildi (mikrofonAra). */
+  /** Hoparlörden hoca ya da örnek çalarken mikrofona ara verildi (mikrofonAra). */
   private ara = false;
+  /** mikrofonAc() sözünü bekleyen çağrı sayısı: onlar sürerken ara verilmez (alıştırma mikrofonsuz başlamasın). */
+  private bekleyen = 0;
+  /** Mikrofona ara verilince (gösterge son okuduğunda kalmasın). */
+  onAra: (() => void) | null = null;
   private bekciZ = 0;
   private toparlaniyor = false;
   private durukTur = 0;
@@ -103,10 +107,21 @@ export class SesMotoru {
 
   /** Mikrofonu açar; açıksa bir şey yapmaz, izi bittiyse yeniden açar. İzin verilmezse hata fırlatır. */
   async mikrofonAc(): Promise<void> {
+    this.bekleyen++;
+    try {
+      await this.yenidenDinle();
+    } finally {
+      this.bekleyen--;
+    }
+  }
+
+  private yenidenDinle(): Promise<void> {
     this.uyandir();
     this.istenen = true;
     this.ara = false;
-    if (this.akis?.getAudioTracks().some((iz) => iz.readyState === "live")) return;
+    if (this.akis?.getAudioTracks().some((iz) => iz.readyState === "live")) return Promise.resolve();
+    // Süren bir açılışın arasına ara girmiş olabilir: oturum yeniden kayda alınır.
+    oturumTuru("play-and-record");
     this.acilis ??= this.ac().finally(() => (this.acilis = null));
     return this.acilis;
   }
@@ -147,20 +162,21 @@ export class SesMotoru {
   }
 
   /**
-   * iPhone'da mikrofon açıkken hocanın sesi çok kısılabiliyor ya da hoparlör yerine ahizeden gelebiliyor (WebKit 236219,
-   * 326286). Kulaklık yoksa hoca konuşurken mikrofon hocaya zaten gitmez: o sürede bırakılır, ses medya sesi olarak
+   * iPhone'da mikrofon açıkken hocanın sesi ve örnekler çok kısılabiliyor ya da hoparlör yerine ahizeden gelebiliyor
+   * (WebKit 236219, 326286). Kulaklık yoksa o sürede mikrofon hocaya zaten gitmez: bırakılır, ses medya sesi olarak
    * hoparlörden çalar. mikrofonDon() ya da mikrofonAc() geri açar.
    */
   mikrofonAra() {
-    if (!this.istenen || this.ara) return;
+    if (!this.istenen || this.ara || this.bekleyen) return;
     this.ara = true;
     this.birak();
     oturumTuru("playback");
+    this.onAra?.();
   }
 
-  /** Hoca sustu: ara verilen mikrofon yeniden açılır (açılamazsa bekçi yeniden dener). */
+  /** Ses bitti: ara verilen mikrofon yeniden açılır (açılamazsa bekçi yeniden dener). */
   mikrofonDon() {
-    if (this.ara && this.istenen) void this.mikrofonAc().catch(() => {});
+    if (this.ara && this.istenen) void this.yenidenDinle().catch(() => {});
   }
 
   mikrofonKapat() {

@@ -49,8 +49,19 @@ export class Dinleme {
     this.c = new Cozumleyici(enstrumanAyari(this.alt, this.ust));
     motor.cozumleyici = this.c;
     motor.onKare = () => this.kare();
+    // iPhone'da hoca konuşurken mikrofona ara verilir: ibre son okuduğu sesi göstermesin.
+    motor.onAra = () => this.sustur();
     this.acik = true;
     return true;
+  }
+
+  private sustur() {
+    this.kilit?.sifirla();
+    this.son = [];
+    this.midi = null;
+    this.sabitPerde = null;
+    this.sabit = 0;
+    this.duzey = 0;
   }
 
   private kare() {
@@ -89,6 +100,7 @@ export class Dinleme {
     const motor = sesMotoru();
     if (motor.cozumleyici === this.c) motor.cozumleyici = null;
     motor.onKare = null;
+    motor.onAra = null;
     this.c = null;
     this.acik = false;
     this.midi = null;
