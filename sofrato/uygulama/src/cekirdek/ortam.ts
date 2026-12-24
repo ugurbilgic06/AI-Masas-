@@ -2,7 +2,7 @@
 
 import { turkceMi } from "../dil/dil";
 
-export const SURUM = "1.0.0";
+export const SURUM = "1.0.1";
 export const SUNUCU = "sofrato.vardan.systems";
 
 type Capacitor = {
