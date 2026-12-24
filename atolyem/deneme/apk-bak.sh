@@ -8,6 +8,9 @@ P=com.vardan.atolyem
 mkdir -p "$O"
 S="$O/sonuc.txt"
 : > "$S"
+# Öykünücü donarsa adb beklemede kalır: her komut süreyle sınırlı, hangi adımda kalındığı günlüğe yazılır.
+ADB=$(command -v adb)
+adb() { echo "adb $*" >&2; timeout 90 "$ADB" "$@"; }
 
 adb install "$APK" >> "$S" 2>&1 || { echo "KALDI kurulum" >> "$S"; exit 1; }
 adb shell settings put global hide_error_dialogs 1
