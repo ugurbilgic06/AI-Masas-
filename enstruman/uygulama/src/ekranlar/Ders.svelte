@@ -38,6 +38,7 @@
   import VurusDeseni from "../tasarim/bilesenler/VurusDeseni.svelte";
   import VurusRehberi from "../tasarim/bilesenler/VurusRehberi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
   import SonucKarti from "../tasarim/bilesenler/SonucKarti.svelte";
 
   let { id, adim: ilkAdim, canli: canliIste = false, donus = false }: { id: string; adim?: number; canli?: boolean; donus?: boolean } = $props();
@@ -628,10 +629,12 @@
 
 <main class={["ekran ders", { "canli": !!hoca }]} style:--denetimler={hoca?.hal === "canli" ? cubukBoyu + "px" : "var(--alt)"}>
   <div class="ust-cubuk">
-    <button type="button" class="ikon-dugme cerceveli" aria-label={t("Dersten çık")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
+    <!-- Canlı derste başlık dar (süre ve kapatma düğmesi yanında): çıkış tek düğme olur ve ana sayfaya götürür. -->
+    <button type="button" class="ikon-dugme cerceveli" aria-label={t("Dersten çık")} onclick={() => (hoca ? ui.anaSayfa() : ui.geri())}><Simge ad={hoca ? "ev" : "geri"} /></button>
     <span class="orta-baslik">{ders && e ? `${enstrumanAdi(e)} · ${t("Ders {0}", ders.sira)}` : e ? t("{0} ile tanış", enstrumanAdi(e)) : ""}</span>
-    {#if !hoca && e}
-      <button type="button" class="ikon-dugme hoca-simge" aria-label={t("Canlı hocayla çal")} onclick={() => hocaHazirla()}><Simge ad="hoca" /></button>
+    {#if !hoca}
+      {#if e}<button type="button" class="ikon-dugme hoca-simge" aria-label={t("Canlı hocayla çal")} onclick={() => hocaHazirla()}><Simge ad="hoca" /></button>{/if}
+      <AnaSayfaDugmesi />
     {:else}
       <span class="bosluk"></span>
     {/if}
@@ -924,6 +927,8 @@
 {/if}
 
 <style>
+  /* Dar ekranda ana sayfa düğmesiyle sığmayan başlık kesilmesin, iki satıra insin. */
+  .ust-cubuk .orta-baslik { white-space: normal; line-height: 1.2; }
   .ders {
     display: flex;
     flex-direction: column;

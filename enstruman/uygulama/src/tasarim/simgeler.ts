@@ -4,6 +4,7 @@ export type Parca = { p?: string; r?: [number, number, number, number, number]; 
 
 export const SIMGELER = {
   geri: [{ p: "M14.5 5.5 8 12l6.5 6.5" }],
+  ev: [{ p: "M3.5 11.2 12 4l8.5 7.2M6 9.8V20h12V9.8M10 20v-5.5h4V20" }],
   ileri: [{ p: "M4.5 12h15M13.5 6l6 6-6 6" }],
   sag: [{ p: "m9.5 5.5 6.5 6.5-6.5 6.5" }],
   asagi: [{ p: "m5 9 7 7 7-7" }],

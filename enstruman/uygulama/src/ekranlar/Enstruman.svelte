@@ -9,6 +9,7 @@
   import { adCevir } from "../muzik/nota";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
 
   let { id }: { id: string } = $props();
 
@@ -51,7 +52,7 @@
   <header class="ust-cubuk">
     <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
     <span class="orta-baslik">{bolge}</span>
-    <span class="bosluk-44" aria-hidden="true"></span>
+    <AnaSayfaDugmesi />
   </header>
 
   {#if e}

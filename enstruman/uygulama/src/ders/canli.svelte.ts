@@ -385,7 +385,11 @@ export class CanliHoca {
           if (this.yanitVar) this.calimdaSustu = this.susturuldu = true;
           break;
         }
-        if (!this.susturuldu && x.delta) sesMotoru().cal(x.delta);
+        if (!this.susturuldu && x.delta) {
+          const motor = sesMotoru();
+          if (PLATFORM === "ios" && !this.kulaklik) motor.mikrofonAra();
+          motor.cal(x.delta);
+        }
         break;
       case "hoca.nabiz":
         this.yanitliyor = true;
@@ -461,6 +465,7 @@ export class CanliHoca {
     clearTimeout(this.kuyrukZ);
     this.kuyrukZ = window.setTimeout(() => {
       if (sesMotoru().caliyor) return;
+      if (!this.bitirildi) sesMotoru().mikrofonDon();
       this.sonKonusma = Date.now();
       if (this.hal === "canli") this.alt = this.bosAlt();
     }, ms);

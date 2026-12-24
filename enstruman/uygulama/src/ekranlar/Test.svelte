@@ -10,6 +10,7 @@
   import AileSimgesi from "../tasarim/bilesenler/AileSimgesi.svelte";
   import EnstrumanResmi from "../tasarim/bilesenler/EnstrumanResmi.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
 
   let { ilk = false }: { ilk?: boolean } = $props();
 
@@ -59,7 +60,7 @@
     {#if !bitti}
       <button type="button" class="ikon-dugme" aria-label={t("Kapat")} onclick={() => ui.geri()}><Simge ad="kapat" /></button>
     {:else}
-      <span class="bosluk-44" aria-hidden="true"></span>
+      <AnaSayfaDugmesi />
     {/if}
   </header>
 

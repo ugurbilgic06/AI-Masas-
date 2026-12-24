@@ -14,6 +14,7 @@
   import EnstrumanKarti from "../tasarim/bilesenler/EnstrumanKarti.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import AnaSayfaDugmesi from "../tasarim/bilesenler/AnaSayfaDugmesi.svelte";
 
   let { k }: { k: Koleksiyon } = $props();
 
@@ -104,11 +105,10 @@
   <header class="ust-cubuk">
     <button type="button" class="ikon-dugme cerceveli" aria-label={t("Geri")} onclick={() => ui.geri()}><Simge ad="geri" /></button>
     <span class="orta-baslik">{ustBaslik}</span>
-    {#if k.tur === "tumu"}
-      <span class="bosluk-44" aria-hidden="true"></span>
-    {:else}
+    {#if k.tur !== "tumu"}
       <button type="button" class="ikon-dugme cerceveli" aria-label={t("Enstrüman ara")} aria-expanded={aramaAcik} onclick={() => { aramaAcik = !aramaAcik; if (!aramaAcik) arama = ""; }}><Simge ad={aramaAcik ? "kapat" : "ara"} /></button>
     {/if}
+    <AnaSayfaDugmesi />
   </header>
 
   <div class="sayfa">

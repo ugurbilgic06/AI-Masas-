@@ -87,7 +87,7 @@
   },
   {
    "k": "Ailelerine göre",
-   "n": "ekran: ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
+   "n": "ekran: ekranlar/Karsilama.svelte, ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
   },
   {
    "k": "Aklındaki müziğe en yakın olanı seç.",
@@ -152,6 +152,10 @@
   {
    "k": "Ana menü",
    "n": "ekran: tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Ana sayfa",
+   "n": "ekran: tasarim/bilesenler/AnaSayfaDugmesi.svelte"
   },
   {
    "k": "Anadolu ve Kafkasya",
@@ -648,6 +652,10 @@
   {
    "k": "Dersi bitir",
    "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Dersi hazır",
+   "n": "ekran: ekranlar/Karsilama.svelte"
   },
   {
    "k": "Dersler",
@@ -2159,7 +2167,7 @@
   },
   {
    "k": "{0} enstrüman",
-   "n": "{0} = k.enstrumanlar.length | {0} = bolgeSayisi(k, b.id) | {0} = aileSayisi(k, a.id) | {0} = liste.length · ekran: ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
+   "n": "{0} = ui.katalog.enstrumanlar.length | {0} = k.enstrumanlar.length | {0} = bolgeSayisi(k, b.id) | {0} = aileSayisi(k, a.id) | {0} = liste.length · ekran: ekranlar/Calis.svelte, ekranlar/Kesfet.svelte, ekranlar/Koleksiyon.svelte"
   },
   {
    "k": "{0} enstrüman içinde ara",

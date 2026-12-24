@@ -9,10 +9,10 @@
   import EnstrumanResmi from "./EnstrumanResmi.svelte";
   import Simge from "./Simge.svelte";
 
-  let { e, tur = "satir" }: { e: Enstruman; tur?: "buyuk" | "satir" } = $props();
+  let { e, tur = "satir", sec }: { e: Enstruman; tur?: "buyuk" | "satir"; sec?: () => void } = $props();
   const tam = $derived(e.katman === "tam");
   const rozet = $derived(tam ? "tam" : e.katman === "baslangic" ? "yakinda" : "");
-  const ac = () => ui.git({ ad: "enstruman", id: e.id });
+  const ac = () => (sec ? sec() : ui.git({ ad: "enstruman", id: e.id }));
 </script>
 
 {#if tur === "buyuk"}
