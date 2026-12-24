@@ -2,7 +2,7 @@
   import { t } from "../cekirdek/dil";
   import Hareket from "../tasarim/bilesenler/Hareket.svelte";
   import DersSayaci from "../tasarim/bilesenler/DersSayaci.svelte";
-  import { ustalar } from "../icerik/ustalar";
+  import { atolyeUstasi } from "../icerik/ustalar";
   import { atolyesi } from "../icerik/tipler";
   import { onMount } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
@@ -44,7 +44,7 @@
   const p = $derived(d.proje);
   const n = $derived(p.adimlar.length);
   let oynatici = $state<Gosterim>();
-  const usta = $derived(ustalar[atolyesi(p)] ?? ustalar.orgu);
+  const usta = $derived(atolyeUstasi(atolyesi(p)));
   const bitti = $derived(d.tamamlanan);
   const sira = $derived(bitti?.adim ?? d.ilerleme.adim);
   const adim = $derived(p.adimlar[sira] ?? p.adimlar[0]);
@@ -223,7 +223,11 @@
     <section class="ders">
       <div class="soz">
         <div class="usta">
-          <img src={usta.resim} alt="" />
+          {#if usta.resim}
+            <img src={usta.resim} alt="" />
+          {:else}
+            <span class="yuz" aria-hidden="true"><Simge ad="kisi" boyut={30} /></span>
+          {/if}
           <span class={{ konusuyor: d.alt === "konusuyor" }} aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           <b>{usta.ad}</b>
         </div>
@@ -554,7 +558,7 @@
     background: var(--ders-isik);
     z-index: -1;
   }
-  .usta img {
+  .usta img, .usta .yuz {
     width: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
@@ -562,7 +566,8 @@
     box-shadow: 0 0 0 1.5px var(--ders-yuz), var(--golge);
     margin-bottom: 7px;
   }
-  .usta span {
+  .usta .yuz { position: static; display: grid; place-items: center; background: var(--marka-zemin); color: var(--marka); filter: none; }
+  .usta span:not(.yuz) {
     position: absolute;
     inset: 51px 0 auto;
     display: flex;

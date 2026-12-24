@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from "../../cekirdek/dil";
   import { atolyesi, type Proje } from "../../icerik/tipler";
-  import { ustalar } from "../../icerik/ustalar";
+  import { atolyeUstasi, ustalar } from "../../icerik/ustalar";
   import { projeGorseli } from "../../icerik/gorseller";
   import suna from "../../varliklar/hoca/suna-kesik.webp";
   import ProjeGorsel from "./ProjeGorsel.svelte";
@@ -9,7 +9,7 @@
 
   let { proje, kare, tamam }: { proje: Proje; kare: string | null; tamam: number } = $props();
   const urun = $derived(projeGorseli(proje));
-  const usta = $derived(ustalar[atolyesi(proje)] ?? ustalar.orgu);
+  const usta = $derived(atolyeUstasi(atolyesi(proje)));
 </script>
 
 <section class="kutlama">
@@ -43,7 +43,12 @@
     <p><Simge ad="tamam" kalinlik={2.5} />{t("{tamam} / {n} adım tamam", { tamam, n: proje.adimlar.length })}</p>
   </div>
   <div class="usta">
-    <img class={{ portre: usta !== ustalar.orgu }} src={usta === ustalar.orgu ? suna : usta.resim} alt={usta.ad} />
+    {#if usta.resim}
+      <img class={{ portre: usta !== ustalar.orgu }} src={usta === ustalar.orgu ? suna : usta.resim} alt={usta.ad} />
+    {:else}
+      <!-- Portresi olmayan hoca: yalnız alkışlayan eller; boşluk ellerin yerini tutar. -->
+      <span class="yuzsuz"></span>
+    {/if}
     <svg class="alkis" viewBox="0 0 158 111" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="skin" x1="0" y1="0" x2=".7" y2="1">
@@ -171,7 +176,7 @@
     overflow: hidden;
     filter: drop-shadow(0 5px 9px var(--urun-golge));
   }
-  .usta img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+  .usta img, .yuzsuz { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
   .usta .portre { width: 82%; margin: 6% auto 2%; border-radius: 50%; object-fit: cover; }
   .alkis { position: absolute; bottom: 0; left: 0; width: 91%; }
   .alkis .backhand { transform-origin: 37px 85px; animation: arka 2.1s ease-in-out infinite; }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { INGILIZCE, seviyeAdi, t, tn } from "../cekirdek/dil";
+  import { INGILIZCE, MARKA, YEREL, seviyeAdi, t, tn } from "../cekirdek/dil";
   import { onMount } from "svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import IsikliUrun from "../tasarim/bilesenler/IsikliUrun.svelte";
@@ -8,7 +8,10 @@
   import Yumak from "../tasarim/bilesenler/Yumak.svelte";
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import PikselIzgara from "../tasarim/bilesenler/PikselIzgara.svelte";
-  import { atolyeAdi, bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, kaydedildiMi, kaydetDegistir, panelAc, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
+  import { atolyeAdi, bildir, dersBaslat, desenKaldir, geri, ilerlemeOku, ilerlemeSifirla, kalipAc, kaydedildiMi, kaydetDegistir, panelAc, paylasimAc, ui } from "../cekirdek/uygulama.svelte";
+  import { gorselPaylas } from "../cekirdek/platform";
+  import { kalipYap } from "../icerik/kalip";
+  import { kalipPdf } from "../icerik/kalipSayfa";
   import { kareAl } from "../cekirdek/depo";
   import { okurkenAcik } from "../cekirdek/platform";
   import { hafizaOku, sozAl } from "../cekirdek/hafiza";
@@ -25,7 +28,7 @@
   const basladi = $derived(il.tamam.length > 0 || il.adim > 0);
   const tur = $derived(
     p.desen
-      ? [p.kaynak === "piksel" ? t("Ütü boncuğu deseni") : p.kaynak === "foto" ? t("Fotoğraftan") : t("Kendi desenin"), p.kaynak ? atolyeAdi(p) : turAdi(p)].filter(Boolean).join(" · ")
+      ? [p.kaynak === "piksel" ? t("Ütü boncuğu deseni") : p.kaynak === "foto" ? t("Fotoğraftan") : p.kaynak === "kalip" ? t("Ölçüden kalıp") : t("Kendi desenin"), p.kaynak ? atolyeAdi(p) : turAdi(p)].filter(Boolean).join(" · ")
       : turAdi(p) || atolyeAdi(p),
   );
   const desen = $derived(pikselGorunum(p.piksel, INGILIZCE));
@@ -83,6 +86,27 @@
   function basla() {
     if (bitti) ilerlemeSifirla(p);
     dersBaslat(p);
+  }
+
+  /** 2.1: katalogdaki kalıp projesi önce ölçü ister; kullanıcının kalıp projesi PDF'ini yeniden verebilir. */
+  const katalogKalibi = $derived(!p.desen && !!p.kalip);
+  const kendiKalibi = $derived(p.kaynak === "kalip" && !!p.kalip?.olculer);
+  let pdfHazirlaniyor = $state(false);
+  async function kalipPdfAl() {
+    const kk = p.kalip;
+    if (!kk?.olculer || pdfHazirlaniyor) return;
+    pdfHazirlaniyor = true;
+    try {
+      const k = kalipYap(kk.tur, kk.olculer);
+      const birim = kk.birim ?? "cm";
+      const blob = await kalipPdf(k, kk.kagit ?? "A4", birim, YEREL, MARKA);
+      const s = await gorselPaylas(blob, YEREL === "tr-TR" ? `atolyem-${kk.tur}-kalibi.pdf` : `my-workshop-${kk.tur}-pattern.pdf`, `${MARKA} · ${k.ad}`);
+      if (s === "olmadi") bildir(t("PDF paylaşılamadı. Bir daha dener misin?"));
+      else if (s !== "vazgecildi") bildir(t("Basarken ölçeği %100 ya da Gerçek boyut seç."), 5000);
+    } catch {
+      bildir(t("PDF hazırlanamadı. Bir daha dener misin?"));
+    }
+    pdfHazirlaniyor = false;
   }
 </script>
 
@@ -152,16 +176,28 @@
   </section>
 
   <div class="alt-alan">
-    <button class="dugme" onclick={basla}>
-      {bitti ? t("Yeniden yap") : basladi ? t("{n}. adımdan devam et", { n: il.adim + 1 }) : t("Canlı derse başla")}
-    </button>
-    {#if bitti}
-      <button class="dugme ince" onclick={() => paylasimAc(p)}>{t("İşini paylaş")}</button>
+    {#if katalogKalibi && p.kalip}
+      <button class="dugme" onclick={() => kalipAc({ tur: p.kalip!.tur })}>{t("Ölçünle kalıbını çıkar")}</button>
+    {:else}
+      <button class="dugme" onclick={basla}>
+        {bitti ? t("Yeniden yap") : basladi ? t("{n}. adımdan devam et", { n: il.adim + 1 }) : t("Canlı derse başla")}
+      </button>
+      {#if bitti}
+        <button class="dugme ince" onclick={() => paylasimAc(p)}>{t("İşini paylaş")}</button>
+      {/if}
     {/if}
   </div>
 
   <div class="ekler">
-    <p>{t("Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.")}</p>
+    {#if katalogKalibi}
+      <p>{t("Ölçülerini gir; kalıbın ve dikiş adımların sana göre hazırlanır.")}</p>
+    {:else}
+      {#if kendiKalibi}
+        <button class="dugme ince" disabled={pdfHazirlaniyor} onclick={kalipPdfAl}>{pdfHazirlaniyor ? t("PDF hazırlanıyor…") : t("Kalıbı PDF olarak al")}</button>
+        <button class="dugme ince" onclick={() => kalipAc(p.kalip ?? null)}>{t("Ölçüleri değiştir")}</button>
+      {/if}
+      <p>{t("Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.")}</p>
+    {/if}
     {#if p.alt}<p>{p.alt}</p>{/if}
     {#if basladi}
       <button class={["dugme ince sifirla", { uyari: sifirOnay }]} onclick={sifirla}>

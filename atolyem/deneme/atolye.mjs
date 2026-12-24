@@ -129,16 +129,19 @@ try {
   v = (await al(`/api/vitrin?deneme=${DENEME}`)).j;
   not("doğru kodla dikiş görünür (deneme)", v && v.atolyeler.map((a) => `${a.id}:${a.durum}`).join() === "orgu:acik,dikis:deneme" && v.atolye === "orgu", JSON.stringify(v && v.atolyeler));
   v = (await al(`/api/vitrin?atolye=dikis&deneme=${DENEME}`)).j;
-  not("dikiş vitrini", v && v.atolye === "dikis" && raflar(v) === "devam,kategoriler,liste:yeni-baslayan,liste:tum,kendi" && v.kategoriler.length === 6, v && `${raflar(v)} · ${v.kategoriler.map((k) => k.id).join(",")}`);
+  not("dikiş vitrini", v && v.atolye === "dikis" && raflar(v) === "devam,kategoriler,liste:yeni-baslayan,liste:tum,kendi" && v.kategoriler.map((k) => k.id).join() === "makine,onarim,el-dikisi,ev-tekstili", v && `${raflar(v)} · ${v.kategoriler.map((k) => k.id).join(",")}`);
   const p3 = await al(`/api/projeler?atolye=dikis&deneme=${DENEME}`);
-  not("dikiş kataloğu", p3.durum === 200 && p3.j.projeler.length >= 3 && p3.j.projeler.some((p) => p.id === "serbest"), p3.j && p3.j.projeler.map((p) => p.id).join(","));
+  // 2.1: kalıp projeleri ("katalog": 3) yalnız k=3 gönderen uygulamaya; 1.2 ve 2.0 k=2 gönderir.
+  not("dikiş kataloğu", p3.durum === 200 && p3.j.projeler.map((p) => p.id).join() === "dikis-dugme-sokuk,dikis-yastik-kilifi", p3.j && p3.j.projeler.map((p) => p.id).join(","));
+  const p3k = await al(`/api/projeler?atolye=dikis&k=3&deneme=${DENEME}`);
+  not("dikiş kataloğu k=3 (2.1)", p3k.durum === 200 && p3k.j.projeler.length === 5 && p3k.j.projeler.filter((p) => p.kalip).length === 3, p3k.j && p3k.j.projeler.map((p) => p.id).join(","));
 
   // 5) Dikiş dersi dikiş hocasıyla, örgü dersi bugünkü hocayla açılır
   let once = (await gunluk()).length;
   const d1 = await ders(`cihaz=atolye-${randomBytes(8).toString("hex")}&proje=dikis-dugme-sokuk&atolye=dikis&deneme=${DENEME}`);
   let yeni = (await gunluk()).slice(once);
   not("dikiş dersi açıldı", !!d1.hazir && !d1.durdu, JSON.stringify(d1));
-  not("dikiş hocasının rolü", yeni.some((s) => s.includes("rol el dikişi, onarım, nakış")), yeni.filter((s) => s.includes(" rol ")).join(" | "));
+  not("dikiş hocasının rolü", yeni.some((s) => s.includes("rol el dikişi, onarım, dikiş makinesinde temel dikiş ve ölçüden kalıpla")), yeni.filter((s) => s.includes(" rol ")).join(" | "));
   not("dikiş projesi talimatta", yeni.some((s) => s.includes("Proje: Düğme dikme ve sökük onarımı")));
   const d2 = await ders(`cihaz=atolye-${randomBytes(8).toString("hex")}&proje=dikis-dugme-sokuk&atolye=dikis&deneme=yanlis-kod-123`);
   not("yanlış kodla dikiş dersi açılmaz", d2.durdu === "atolye" && !d2.hazir, JSON.stringify(d2));

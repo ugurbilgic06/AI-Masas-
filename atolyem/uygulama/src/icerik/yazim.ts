@@ -24,6 +24,11 @@ const US_YAZIM: [RegExp, string | ((m: string, ...g: string[]) => string)][] = [
   [/\b([Aa])luminium\b/g, "$1luminum"],
   [/\b([Cc])osy\b/g, "$1ozy"],
   [/\b([Ww])hilst\b/g, "$1hile"],
+  // 2.1 dikiş: İngiltere'deki overlocker ve viscose ABD'de serger ve rayon
+  [/\b([Oo])verlocker(s?)\b/g, (m, o, s) => (o === "O" ? "S" : "s") + "erger" + s],
+  [/\b([Vv])iscose\b/g, (m, v) => (v === "V" ? "R" : "r") + "ayon"],
+  [/\b([Cc])ushion pad(s?)\b/g, (m, c, s) => (c === "C" ? "P" : "p") + "illow form" + s],
+  [/(?<!pin )\b([Cc])ushion(s?)\b/g, (m, c, s) => (c === "C" ? "P" : "p") + "illow" + s],
 ];
 /** Kimlik ve kod alanları (ör. proje kimliği "kil-mumluk", seviye kodu) olduğu gibi kalır. */
 const US_ATLA = new Set(["id", "proje", "atolye", "kategori", "etiket", "renk", "ne", "seviye", "eklendi", "dal", "kaynak_id", "renkler", "satirlar", "durum", "tur"]);
