@@ -5,6 +5,7 @@
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: node atolyem/deneme/kalip.mjs (yaklaşık 20 saniye)
 // Denemede atolye_durum ve desen ayarları yazılır; sonda geri alınır.
 import { randomBytes } from "node:crypto";
+import fs from "node:fs";
 
 const S = "http://127.0.0.1:8787";
 const MODEL = "http://127.0.0.1:8790";
@@ -108,11 +109,13 @@ try {
   // 6) Katalog kapısı: kalıp projeleri yalnız k=3'e
   await ayar({ atolye_durum: "dikis=acik" });
   const ids = (j) => (j?.projeler || []).map((p) => p.id).join();
+  const dikisKatalog = JSON.parse(fs.readFileSync(new URL("../web/atolyeler/dikis.json", import.meta.url), "utf8")).projeler;
+  const kalipsiz = ids({ projeler: dikisKatalog.filter((p) => !p.kalip) });
   const p2 = (await al("/api/projeler?atolye=dikis&k=2")).j;
   const p3 = (await al("/api/projeler?atolye=dikis&k=3")).j;
   const pYok = (await al("/api/projeler?atolye=dikis")).j;
-  not("dikiş kataloğu: k=2 ve k'sız kalıpsız", ids(p2) === "dikis-dugme-sokuk,dikis-yastik-kilifi" && ids(pYok) === ids(p2), ids(p2) + " / " + ids(pYok));
-  not("dikiş kataloğu: k=3 kalıplı", ids(p3) === "dikis-kese,dikis-etek,dikis-tisort,dikis-dugme-sokuk,dikis-yastik-kilifi" && p3.projeler[0].kalip?.tur === "kese" && p3.projeler[0].katalog === 3, ids(p3));
+  not("dikiş kataloğu: k=2 ve k'sız kalıpsız", ids(p2) === kalipsiz && ids(pYok) === ids(p2), ids(p2) + " / " + ids(pYok));
+  not("dikiş kataloğu: k=3 kalıplı", ids(p3) === ids({ projeler: dikisKatalog }) && p3.projeler[0].kalip?.tur === "kese" && p3.projeler[0].katalog === 3, ids(p3));
   const pEn = (await al("/api/projeler?atolye=dikis&k=3&dil=en-US")).j;
   const enMetin = JSON.stringify(pEn?.projeler || []);
   not("dikiş kataloğu en-US: aynı sıra, ABD yazımı", ids(pEn) === ids(p3) && pEn.projeler[4].baslik === "Envelope pillow cover on the machine" && enMetin.includes("pillow form") && !UK.test(enMetin), (enMetin.match(UK) || [])[0]);
@@ -121,7 +124,7 @@ try {
   const v2 = (await al("/api/vitrin?atolye=dikis")).j;
   const v3 = (await al("/api/vitrin?atolye=dikis&k=3")).j;
   const raf = (v, id) => (v?.raflar || []).find((x) => x.id === id);
-  not("vitrin: k'sız kalıp rafı ve kategorisi yok", v2?.atolye === "dikis" && !raf(v2, "kalip") && !(v2.kategoriler || []).some((k) => k.id === "kalip" || k.id === "giyim"), JSON.stringify(v2?.raflar?.map((x) => x.id)));
+  not("vitrin: k'sız kalıp rafı ve kategorisi yok", v2?.atolye === "dikis" && !raf(v2, "kalip") && !(v2.kategoriler || []).some((k) => k.id === "kalip"), JSON.stringify(v2?.raflar?.map((x) => x.id)));
   not("vitrin: k=3 kalıp rafı ikinci sırada", raf(v3, "kalip")?.projeler?.join() === "dikis-kese,dikis-etek,dikis-tisort" && v3.raflar[1]?.id === "kalip" && v3.kategoriler.some((k) => k.id === "kalip" && k.sayi === 3), JSON.stringify(v3?.raflar?.map((x) => x.id)));
   const v3en = (await al("/api/vitrin?atolye=dikis&k=3&dil=en-GB")).j;
   not("vitrin İngilizce: dikiş ve kalıp rafı", v3en?.atolyeler?.some((a) => a.id === "dikis" && a.ad === "Sewing and tailoring") && raf(v3en, "kalip")?.baslik === "Sew it to your size");

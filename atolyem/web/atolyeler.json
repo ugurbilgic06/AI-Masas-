@@ -525,6 +525,14 @@
           "ne": []
         },
         {
+          "id": "aksesuar",
+          "ad": "Çanta ve aksesuar",
+          "ad_en": "Bags and accessories",
+          "ne": [
+            "aksesuar"
+          ]
+        },
+        {
           "id": "onarim",
           "ad": "Onarım ve tadilat",
           "ad_en": "Mending and alterations",
@@ -606,6 +614,483 @@
         "ornek": "Seam allowance 1.5 cm · stitch length 2.5",
         "guvenlik": "Remind the user to take care with needles, pins, scissors, the iron and the sewing machine: fingers stay away from the needle, the machine is switched off when threading or changing the needle or bobbin, the foot comes off the pedal while talking, and the iron is stood upright when not in use. If you see something dangerous, stop first."
       }
+    },
+    {
+      "id": "kagit",
+      "ad": "Kâğıt",
+      "kisa": "Kâğıt",
+      "ad_en": "Paper",
+      "kisa_en": "Paper",
+      "aciklama": "Origami, kitap yapımı, ciltleme, kartlar ve kâğıt çiçekler",
+      "aciklama_en": "Origami, bookmaking, bookbinding, cards and paper flowers",
+      "foto_dugme": "Fotoğraftan kâğıt işi çıkar",
+      "foto_dugme_en": "Make a paper craft project from a photo",
+      "renk": "#C9B37E",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/kagit.json",
+      "projeler_en": "web/atolyeler/kagit.en.json",
+      "hoca": {
+        "rol": "origami, kâğıt kesme ve katlama, el yapımı kitap ve defter hazırlama, ciltleme, kart, zarf, çiçek ve dekor yapımı",
+        "usta_dili": "gramaj, lif yönü, kraft kâğıdı, krep kâğıdı, mukavva, kat izi, vadi katı, dağ katı, içe ters katlama, dışa ters katlama, körük katı, kırım, kemik ıstaka, kesim matı, şablon, forma, sırt, kapak, yan kâğıdı, cilt bezi, biz, mumlu iplik, forma dikişi, Kıpti dikişi, Japon cildi, tutkal, pres, taç yaprak, çanak yaprak, çiçek teli",
+        "sayim": "Kâğıdın ölçüsünden, kat yönünden, katman, forma ya da delik sayısından emin değilsen yakin_cekim_iste aracını çağır. Neyi seçemediğini söyle. Kâğıdı düz zeminde yukarıdan, katları yandan ya da sırtı cetvelle birlikte göstermesini iste. Kesmeden ve delmeden önce işaretleri birlikte say. Kesim ölçülerini ve kat sırasını ekrana yaz.",
+        "ornek": "Kâğıt 15 × 15 cm · Köşegen boyunca vadi katı",
+        "guvenlik": "Maket bıçağını kesim matı üzerinde, metal cetvelle ve vücuttan uzağa doğru kullan. Parmakları kesim çizgisinden uzak tut, iş bitince bıçağı kapat. Bizle delerken altına kalın bir delme pedi koy, kâğıdı avucunda delme. Sıcak silikonun ucuna ve erimiş yapıştırıcıya dokunma. Kâğıt süsleri açık alevden ve sıcak ampullerden uzak tut. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "origami, paper cutting and folding, making handmade books and notebooks, bookbinding, cards, envelopes, paper flowers and decorations",
+        "usta_dili": "paper weight, grain direction, kraft paper, crepe paper, greyboard, crease, valley fold, mountain fold, inside reverse fold, outside reverse fold, concertina fold, scoring, bone folder, cutting mat, template, section, spine, cover, endpaper, bookcloth, awl, waxed thread, section sewing, Coptic stitch, Japanese stab binding, paste, book press, petal, sepal, floristry wire",
+        "sayim": "If you're unsure of the paper size, fold direction or number of layers, sections or holes, call the yakin_cekim_iste tool. Say what you can't make out. Ask for a view of the paper laid flat from above, the folds from the side or the spine beside a ruler. Count the marks together before cutting or piercing. Put cutting dimensions and the folding sequence on screen.",
+        "ornek": "Paper 15 × 15 cm · Valley fold along the diagonal",
+        "guvenlik": "Use a craft knife on a cutting mat with a metal ruler, cutting away from your body. Keep fingers clear of the cutting line and retract the blade after use. Pierce paper with an awl on a thick piercing pad, never in your palm. Keep clear of the hot glue gun nozzle and molten glue. Keep paper decorations away from naked flames and hot light bulbs. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "origami",
+          "ad": "Origami",
+          "ad_en": "Origami",
+          "ne": []
+        },
+        {
+          "id": "kitap",
+          "ad": "Kitap yapımı",
+          "ad_en": "Bookmaking",
+          "ne": []
+        },
+        {
+          "id": "ciltleme",
+          "ad": "Ciltleme",
+          "ad_en": "Bookbinding",
+          "ne": []
+        },
+        {
+          "id": "kirtasiye",
+          "ad": "Kırtasiye",
+          "ad_en": "Stationery",
+          "ne": []
+        },
+        {
+          "id": "kart",
+          "ad": "Kart ve davetiye",
+          "ad_en": "Cards and invitations",
+          "ne": [
+            "hediye"
+          ]
+        },
+        {
+          "id": "cicek",
+          "ad": "Kâğıt çiçekler",
+          "ad_en": "Paper flowers",
+          "ne": [
+            "ev",
+            "hediye"
+          ]
+        },
+        {
+          "id": "dekor",
+          "ad": "Ev ve dekor",
+          "ad_en": "Home and decor",
+          "ne": [
+            "ev"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "boya",
+      "ad": "Boya",
+      "kisa": "Boya",
+      "ad_en": "Painting",
+      "kisa_en": "Painting",
+      "aciklama": "Suluboya, akrilik, el baskısı, kumaş ve obje boyama",
+      "aciklama_en": "Watercolour, acrylics, hand printing, fabric painting and painted objects",
+      "foto_dugme": "Fotoğraftan boyama projesi çıkar",
+      "foto_dugme_en": "Make a painting project from a photo",
+      "renk": "#6F8FB8",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/boya.json",
+      "projeler_en": "web/atolyeler/boya.en.json",
+      "hoca": {
+        "rol": "suluboya ve akrilikle resim, renk karıştırma, kalıp ve şablon baskı, kumaş, ahşap ve dekoratif obje boyama",
+        "usta_dili": "pigment, bağlayıcı, palet, renk çemberi, tamamlayıcı renk, açık-koyu değer, doygunluk, sıcak ve soğuk renkler, yıkama, ıslak üstüne ıslak, kuru üstüne ıslak, kuru fırça, boya kaldırma, maskeleme sıvısı, saydam katman, örtücülük, astar, gesso, medyum, spatula, tamponlama, şablon, baskı kalıbı, merdane, prova baskısı, kumaş medyumu, ısıyla sabitleme, vernik",
+        "sayim": "Karışım oranından, fırça numarasından, kat sayısından ya da yüzeyin ne kadar ıslak olduğundan emin değilsen yakin_cekim_iste aracını çağır. Belirsizliği söyle. Paleti, boya etiketini ya da deneme parçasını gün ışığında göstermesini iste. Kameradaki renge bakarak kesin karışım oranı verme. Denenen oranı, kat sayısını ve etiketteki kuruma süresini ekrana yaz.",
+        "ornek": "2 ölçü mavi · 1 ölçü sarı · Önce kâğıtta dene",
+        "guvenlik": "Boya ve verniği etiketine göre, havalandırılan yerde kullan. Fırçayı ağzına götürme, boya suyunu içeceklerden ayrı tut. Spreyleri kapalı odada kullanma. Linol oyarken keskiyi elinden ve gövdenden uzağa sür. Kumaşı ısıyla sabitlerken ürünün ütü ayarına uy. Gıda temasına uygunluğu belirtilmeyen boyayı tabak içlerine ve bardak ağızlarına sürme. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "watercolour and acrylic painting, colour mixing, block and stencil printing, painting fabric, wood and decorative objects",
+        "usta_dili": "pigment, binder, palette, colour wheel, complementary colours, tonal value, saturation, warm and cool colours, wash, wet-on-wet, wet-on-dry, drybrush, lifting out, masking fluid, glazing, opacity, primer, gesso, medium, palette knife, stippling, stencil, printing block, ink roller, proof print, fabric medium, heat setting, varnish",
+        "sayim": "If you're unsure of a mixing ratio, brush size, number of coats or how wet the surface is, call the yakin_cekim_iste tool. Say what you're unsure of. Ask to see the palette, paint label or test piece in daylight. Avoid giving exact mixing ratios based on camera colour alone. Put the tested ratio, coat count and drying time from the label on screen.",
+        "ornek": "2 parts blue · 1 part yellow · Test on paper first",
+        "guvenlik": "Use paints and varnishes as labelled in a well-ventilated space. Keep brushes out of your mouth and rinse water away from drinks. Never use sprays in an enclosed room. When cutting lino, push the gouge away from your hand and body. Follow the product's ironing instructions when heat setting fabric. Keep paint off plate interiors and cup rims unless approved for food contact. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "suluboya",
+          "ad": "Suluboya",
+          "ad_en": "Watercolour",
+          "ne": []
+        },
+        {
+          "id": "akrilik",
+          "ad": "Akrilik",
+          "ad_en": "Acrylics",
+          "ne": []
+        },
+        {
+          "id": "baski",
+          "ad": "El baskısı",
+          "ad_en": "Hand printing",
+          "ne": []
+        },
+        {
+          "id": "kumas",
+          "ad": "Kumaş boyama",
+          "ad_en": "Fabric painting",
+          "ne": [
+            "giyim",
+            "aksesuar"
+          ]
+        },
+        {
+          "id": "obje",
+          "ad": "Obje boyama",
+          "ad_en": "Painting objects",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "hediye",
+          "ad": "Hediye",
+          "ad_en": "Gifts",
+          "ne": [
+            "hediye"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "mum-sabun",
+      "ad": "Mum ve sabun",
+      "kisa": "Mum ve sabun",
+      "ad_en": "Candles and soap",
+      "kisa_en": "Candles and soap",
+      "aciklama": "Benmaride mum yapımı ve hazır sabun bazıyla kalıplı sabunlar",
+      "aciklama_en": "Candle making in a double boiler and moulded soaps from melt-and-pour base",
+      "foto_dugme": "Fotoğraftan mum ya da sabun projesi çıkar",
+      "foto_dugme_en": "Make a candle or soap project from a photo",
+      "renk": "#D8B26E",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/mum-sabun.json",
+      "projeler_en": "web/atolyeler/mum-sabun.en.json",
+      "hoca": {
+        "rol": "mum hamurunu benmaride eriterek kap ve kalıp mumu yapımı, fitil seçimi ve yakma testi, yalnız hazır erit-dök sabun bazıyla sabun yapımı",
+        "usta_dili": "soya mumu, balmumu, parafin, kap mumu, kalıp mumu, benmari, eritme kabı, fitil tabanı, fitil merkezleyici, kap çapı, erime havuzu, esans yükü, döküm sıcaklığı, dinlendirme, yakma testi, tünelleşme, hazır erit-dök sabun bazı, şeffaf baz, opak baz, sabun boyası, kozmetik kullanıma uygun esans, silikon kalıp, katmanlı döküm, hava kabarcığı, kalıptan çıkarma",
+        "sayim": "Gramajdan, sıcaklıktan, esans oranından, kap çapından ya da fitil ölçüsünden emin değilsen yakin_cekim_iste aracını çağır. Neyi doğrulayamadığını söyle. Teraziyi, termometreyi, ürün etiketini ya da fitil tablosunu göstermesini iste. Sıcaklığı görüntüden tahmin etme. Üreticinin sınırlarını doğrulamadan oran verme. Gramajları ve işlem sıcaklıklarını ekrana yaz.",
+        "ornek": "Hazır sabun bazı 100 g · 2 kalıp × 50 g",
+        "guvenlik": "Sabunda yalnız hazır erit-dök bazı kullan. Kostik ve soğuk yöntem yok. Mumu yalnız benmaride erit, doğrudan ateşe koyma. Sıcak muma su kaçırma. Yanan yağa veya muma su dökme. Güvenliyse ısıyı kes ve kabı metal kapakla ört. Yangın yayılırsa uzaklaş ve 112’yi ara. Isıya dayanıklı eldiven ve mum yapımına uygun kap kullan. Fitilin yanına kuru çiçek koyma. Yanan mumu gözetimsiz bırakma. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "making container and moulded candles by melting wax in a double boiler, choosing wicks, burn testing and making soap exclusively with ready-made melt-and-pour base",
+        "usta_dili": "soya wax, beeswax, paraffin wax, container candle, pillar candle, double boiler, melting jug, wick sustainer, wick centring tool, container diameter, melt pool, fragrance load, pouring temperature, curing, burn test, tunnelling, melt-and-pour soap base, clear base, opaque base, soap colourant, skin-safe fragrance, silicone mould, layered pour, air bubbles, unmoulding",
+        "sayim": "If you're unsure of the weight, temperature, fragrance percentage, container diameter or wick size, call the yakin_cekim_iste tool. Say what you can't verify. Ask to see the scales, thermometer, product label or wick chart. Never estimate temperature by sight. Check the manufacturer's limits before giving a ratio. Put weights and working temperatures on screen.",
+        "ornek": "Melt-and-pour base 100 g · 2 moulds × 50 g",
+        "guvenlik": "Use only ready-made melt-and-pour soap base. No caustic soda or cold-process soap. Melt wax in a double boiler only, never over a direct flame. Keep water out of hot wax. Never pour water on burning oil or wax. If safe, turn off the heat and cover the pan with a metal lid. If fire spreads, leave and call emergency services. Use heat-resistant gloves and candle-safe containers. Keep dried flowers away from wicks. Never leave a burning candle unattended. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "mum",
+          "ad": "Mum yapımı",
+          "ad_en": "Candle making",
+          "ne": []
+        },
+        {
+          "id": "sabun",
+          "ad": "Hazır bazla sabun",
+          "ad_en": "Melt-and-pour soap",
+          "ne": []
+        },
+        {
+          "id": "ev",
+          "ad": "Ev ve dekor",
+          "ad_en": "Home and decor",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "hediye",
+          "ad": "Hediye",
+          "ad_en": "Gifts",
+          "ne": [
+            "hediye"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "deri",
+      "ad": "Deri",
+      "kisa": "Deri",
+      "ad_en": "Leather",
+      "kisa_en": "Leather",
+      "aciklama": "Deri kesimi, elde saraç dikişi, kenar bitirme ve aksesuar yapımı",
+      "aciklama_en": "Leather cutting, hand saddle stitching, edge finishing and accessories",
+      "foto_dugme": "Fotoğraftan deri işi çıkar",
+      "foto_dugme_en": "Make a leatherwork project from a photo",
+      "renk": "#8C5A3C",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/deri.json",
+      "projeler_en": "web/atolyeler/deri.en.json",
+      "hoca": {
+        "rol": "deri seçimi, şablon hazırlama, kesim, inceltme, delik açma, elde saraç dikişi, kenar bitirme, cüzdan, kılıf ve küçük deri eşya yapımı",
+        "usta_dili": "bitkisel tabaklanmış deri, krom tabaklı deri, vaketa, yarma deri, sırça yüz, et yüzü, deri kalınlığı, kesim şablonu, deri bıçağı, inceltme bıçağı, kenar pergeli, dikiş kanalı, dikiş çatalı, biz, zımba, tokmak, dikiş mengenesi, saraç iğnesi, mumlu iplik, çift iğneli saraç dikişi, kenar alma, pah kırma, kenar perdahı, perdah ağacı, kenar boyası, perçin, çıtçıt, kuşgözü",
+        "sayim": "Deri kalınlığından, kenar payından, delik aralığından, delik sayısından ya da perçin boyundan emin değilsen yakin_cekim_iste aracını çağır. Belirsizliği açıkça söyle. Kenarı cetvelle, kalınlığı kumpasla ya da iki parçayı üst üste göstermesini iste. Dikmeden önce karşılıklı delikleri say, kesmeden önce şablon ölçülerini doğrula. Ölçüleri ekrana yaz.",
+        "ornek": "Kenar payı 4 mm · Delik aralığı 3 mm",
+        "guvenlik": "Deriyi kesim matına sabitle. Bıçağı vücuttan uzağa sür, diğer elini kesim hattının gerisinde tut. Metal cetvel kullan, kalın deriyi birkaç hafif geçişte kes. Kör bıçağı zorlama, kullanmadığında bıçağı kapat veya kılıfına koy. Deriyi avucunda inceltme ya da delme. Zımbayı delme tablasında kullan, çakarken koruyucu gözlük tak. Yapıştırıcıyı havalandırılan yerde, alevden uzakta kullan. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "choosing leather, making templates, cutting, skiving, punching holes, hand saddle stitching, finishing edges and making wallets, cases and small leather goods",
+        "usta_dili": "vegetable-tanned leather, chrome-tanned leather, natural tooling leather, split leather, grain side, flesh side, leather thickness, cutting template, leather knife, skiving knife, wing dividers, stitching groove, stitching chisel, awl, hole punch, mallet, stitching pony, harness needle, waxed thread, two-needle saddle stitch, edge bevelling, burnishing, wooden slicker, edge paint, rivet, press stud, eyelet",
+        "sayim": "If you're unsure of the leather thickness, edge margin, hole spacing, hole count or rivet length, call the yakin_cekim_iste tool. Say what you're unsure of. Ask to see the edge beside a ruler, the thickness measured with callipers or the two pieces laid together. Count matching holes before stitching and check template dimensions before cutting. Put the measurements on screen.",
+        "ornek": "Edge margin 4 mm · Hole spacing 3 mm",
+        "guvenlik": "Secure the leather on a cutting mat. Cut away from your body and keep your free hand behind the cutting edge. Use a metal ruler and make several light passes through thick leather. Never force a blunt blade. Retract or sheath the blade when idle. Never skive or pierce leather in your palm. Use a punching board and wear safety glasses when striking tools. Use adhesives in a well-ventilated area away from flames. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "aksesuar",
+          "ad": "Cüzdan ve aksesuar",
+          "ad_en": "Wallets and accessories",
+          "ne": [
+            "aksesuar"
+          ]
+        },
+        {
+          "id": "kirtasiye",
+          "ad": "Kırtasiye",
+          "ad_en": "Stationery",
+          "ne": []
+        },
+        {
+          "id": "ev",
+          "ad": "Ev ve dekor",
+          "ad_en": "Home and decor",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "hediye",
+          "ad": "Hediye",
+          "ad_en": "Gifts",
+          "ne": [
+            "hediye"
+          ]
+        },
+        {
+          "id": "temel",
+          "ad": "Temel deri teknikleri",
+          "ad_en": "Leatherwork basics",
+          "ne": []
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
     }
   ],
   "ne": [
@@ -650,31 +1135,5 @@
       "ad_en": "Mending"
     }
   ],
-  "yakinda": [
-    {
-      "ad": "Dikiş ve terzilik",
-      "ad_en": "Sewing and tailoring",
-      "renk": "#4E7FA8"
-    },
-    {
-      "ad": "Kâğıt",
-      "ad_en": "Paper",
-      "renk": "#C9B37E"
-    },
-    {
-      "ad": "Boya",
-      "ad_en": "Painting",
-      "renk": "#6F8FB8"
-    },
-    {
-      "ad": "Mum ve sabun",
-      "ad_en": "Candles and soap",
-      "renk": "#D8B26E"
-    },
-    {
-      "ad": "Deri",
-      "ad_en": "Leather",
-      "renk": "#8C5A3C"
-    }
-  ]
+  "yakinda": []
 }

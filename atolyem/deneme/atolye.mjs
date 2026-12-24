@@ -120,6 +120,8 @@ try {
   const d0 = await ders(`cihaz=atolye-${randomBytes(8).toString("hex")}&proje=dikis-dugme-sokuk&atolye=dikis`);
   not("kapalı atölyenin dersi açılmaz", d0.durdu === "atolye" && !d0.hazir, JSON.stringify(d0));
 
+  const dikisKatalog = JSON.parse(fs.readFileSync(path.join(ATOLYEM, "web/atolyeler/dikis.json"), "utf8")).projeler;
+
   // 4) İç deneme: yalnız doğru kodu giren görür
   await ayar({ atolye_durum: "dikis=deneme," + KAPALI_20, atolye_deneme: `dikis=${DENEME}` });
   v = (await al("/api/vitrin")).j;
@@ -129,12 +131,12 @@ try {
   v = (await al(`/api/vitrin?deneme=${DENEME}`)).j;
   not("doğru kodla dikiş görünür (deneme)", v && v.atolyeler.map((a) => `${a.id}:${a.durum}`).join() === "orgu:acik,dikis:deneme" && v.atolye === "orgu", JSON.stringify(v && v.atolyeler));
   v = (await al(`/api/vitrin?atolye=dikis&deneme=${DENEME}`)).j;
-  not("dikiş vitrini", v && v.atolye === "dikis" && raflar(v) === "devam,kategoriler,liste:yeni-baslayan,liste:tum,kendi" && v.kategoriler.map((k) => k.id).join() === "makine,onarim,el-dikisi,ev-tekstili", v && `${raflar(v)} · ${v.kategoriler.map((k) => k.id).join(",")}`);
+  not("dikiş vitrini", v && v.atolye === "dikis" && raflar(v) === "devam,kategoriler,liste:yeni-baslayan,liste:tum,kendi" && v.kategoriler.map((k) => k.id).join() === "giyim,makine,aksesuar,onarim,el-dikisi,ev-tekstili,hediye", v && `${raflar(v)} · ${v.kategoriler.map((k) => k.id).join(",")}`);
   const p3 = await al(`/api/projeler?atolye=dikis&deneme=${DENEME}`);
   // 2.1: kalıp projeleri ("katalog": 3) yalnız k=3 gönderen uygulamaya; 1.2 ve 2.0 k=2 gönderir.
-  not("dikiş kataloğu", p3.durum === 200 && p3.j.projeler.map((p) => p.id).join() === "dikis-dugme-sokuk,dikis-yastik-kilifi", p3.j && p3.j.projeler.map((p) => p.id).join(","));
+  not("dikiş kataloğu", p3.durum === 200 && p3.j.projeler.map((p) => p.id).join() === dikisKatalog.filter((p) => !p.kalip).map((p) => p.id).join(), p3.j && p3.j.projeler.map((p) => p.id).join(","));
   const p3k = await al(`/api/projeler?atolye=dikis&k=3&deneme=${DENEME}`);
-  not("dikiş kataloğu k=3 (2.1)", p3k.durum === 200 && p3k.j.projeler.length === 5 && p3k.j.projeler.filter((p) => p.kalip).length === 3, p3k.j && p3k.j.projeler.map((p) => p.id).join(","));
+  not("dikiş kataloğu k=3 (2.1)", p3k.durum === 200 && p3k.j.projeler.length === dikisKatalog.length && p3k.j.projeler.filter((p) => p.kalip).length === 3, p3k.j && p3k.j.projeler.map((p) => p.id).join(","));
 
   // 5) Dikiş dersi dikiş hocasıyla, örgü dersi bugünkü hocayla açılır
   let once = (await gunluk()).length;

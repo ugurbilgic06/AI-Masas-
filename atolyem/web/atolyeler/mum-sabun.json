@@ -1,0 +1,942 @@
+{
+  "surum": 1,
+  "not": "Mum ve sabun atölyesi (taslak, kapalı). Kimlikler ve adım sırası mum-sabun.en.json ile aynıdır; biri değişirse öteki de değişir.",
+  "projeler": [
+    {
+      "id": "mum-kavanoz",
+      "baslik": "Kavanozda ilk soya mumum",
+      "alt": "Kehribar camda krem rengi, kokusuz mum. İlk yakıştan önce 48 saat dinlenir",
+      "seviye": "Başlangıç",
+      "sure_dk": 35,
+      "renk": "#C38B50",
+      "kategori": [
+        "mum",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Kavanoz mumu için doğal soya mumu (130 g, 75 °C'de eritilip 55 °C'de dökülen tür)",
+        "Mum yapımına uygun, düz kenarlı kehribar cam kavanoz (iç çapı 6 cm, iç yüksekliği 7 cm)",
+        "6 cm çaplı soya mumu için metal tabanlı pamuk fitil (10 cm)",
+        "Isıya dayanıklı fitil yapıştırma etiketi",
+        "İki tahta çubuk ve 2 lastik",
+        "Dijital mutfak terazisi",
+        "Saplı metal mum eritme kabı ve metal kaşık",
+        "Ocak, tencere, su ve eritme kabına uyan metal kapak",
+        "Dijital mum termometresi",
+        "Fırın eldiveni ve ısıya dayanıklı altlık",
+        "Cetvel ve makas"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kavanozu hazırla",
+          "anlatim": "Kavanozu ışığa tut, çatlak ya da kırık varsa kullanma. İçi temiz ve kuru olsun. Düz bir yere altlığı koy, kavanozu üstüne yerleştir. Sıcak işlemleri bir yetişkin yapsın, çocukları çalışma yerinden uzak tut.",
+          "kontrol": "Kavanozun ağzını ve tabanını yakından göstermesini iste. Camda çatlak, içeride su damlası var mı?"
+        },
+        {
+          "baslik": "Fitili ortaya yapıştır",
+          "anlatim": "Etiketi fitilin metal tabanına yapıştır. Tabanı kavanozun tam ortasına indir ve kaşığın sapıyla bastır. Fitilin camın her yanına uzaklığı aynı olsun.",
+          "kontrol": "Kavanozu tepeden göstermesini iste. Fitilin tabanı ortada mı, kenarı kalkmış mı?",
+          "hedef": "Camdan her yönde yaklaşık 3 cm"
+        },
+        {
+          "baslik": "Fitili dik tut",
+          "anlatim": "İki çubuğun uçlarını lastiklerle birbirine tuttur. Fitili çubukların arasından geçir ve çubukları kavanozun ağzına yatır. Fitili tabanını sökmeden hafifçe ger.",
+          "kontrol": "Fitil hem üstten hem yandan bakınca ortada ve dik mi? Eğriyse çubukları biraz kaydırmasını söyle.",
+          "hedef": "1 dik fitil"
+        },
+        {
+          "baslik": "Benmariyi kur",
+          "anlatim": "Kuru eritme kabını terazide sıfırla ve 130 g soya mumu tart. Tencereye 3-4 cm su koy, eritme kabını devrilmeyecek biçimde içine oturt. Su kabın içine girmesin. Metal kapağı yakında tut. Mum yağı tutuşursa su dökme, güvenliyse ocağı söndürüp kabı kapakla ört.",
+          "kontrol": "Terazide 130 g görünüyor mu? Eritme kabı dengeli mi, su seviyesi ağzından yeterince aşağıda mı? Kapağı hazır mı?",
+          "hedef": "130 g soya mumu, 3-4 cm su"
+        },
+        {
+          "baslik": "Soya mumunu erit",
+          "anlatim": "Ocağı kısık ateşte aç. Mumu doğrudan ateşe koyma ve benmarinin başından ayrılma. Kaşıkla yavaşça karıştır, termometrenin ucunu kaba değdirmeden mumun içinde tut. Mum eriyip 75 °C'ye gelince ocağı söndür.",
+          "kontrol": "Ekrandaki sıcaklığı göstermesini iste. Mumda erimemiş pul kaldı mı? Buhara ve sıcak metale dikkat etmesini hatırlat.",
+          "hedef": "75 °C"
+        },
+        {
+          "baslik": "Kavanoza dök",
+          "anlatim": "Eldivenle kabı benmariden çıkar, suyunu tencereye süzdür ve altlığa koy. Termometre 55 °C'yi gösterince mumu fitilin yanından ince bir akışla dök. Sıcak kaba çıplak elle dokunma. Üstte en az 1 cm boşluk bırak.",
+          "kontrol": "Dökmeden önce termometreyi göstermesini iste. Fitil kaymış mı, kavanozun ağzında yeterli boşluk var mı?",
+          "hedef": "55 °C, üstte en az 1 cm boşluk"
+        },
+        {
+          "baslik": "Yerinden oynatmadan soğut",
+          "anlatim": "Kavanozu hava akımı olmayan bir yerde 4-6 saat bırak. Mum soğuyup katılaşana kadar çubukları oynatma. Yüzey önce kenarlardan başlayarak krem rengine dönecek.",
+          "kontrol": "Soğuma süresini ekrana yaz. Yüzeyde hâlâ sıvı görünen bir bölüm var mı? Kavanozun tamamen soğuyup soğumadığını sor.",
+          "hedef": "4-6 saat soğuma"
+        },
+        {
+          "baslik": "Fitili kes ve dinlendir",
+          "anlatim": "Çubukları çıkar. Cetvelle mumun yüzeyinden 5 mm ölç ve fitili makasla kes. Kesilen parçayı al. İlk yakıştan önce dökümden itibaren 48 saat bekle. Mumu altlıkta, çocuklardan ve yanıcı eşyalardan uzakta yak. Yanan mumu asla yalnız bırakma. Mumu bir seferde en çok 4 saat yak. Dipte yaklaşık 1 cm mum kalınca artık yakma.",
+          "kontrol": "Fitili cetvelle birlikte yakından göstermesini iste. Yüzeyde kesik fitil parçası kalmış mı? Dinlenme süresini ekrana yaz.",
+          "hedef": "5 mm fitil, 48 saat dinlenme"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "mum-iki-renk",
+      "baslik": "İki renkli bergamot mumu",
+      "alt": "Altta krem, üstte adaçayı yeşili iki kat. Katlar arasında 2-3 saat, yakmadan önce 7 gün bekler",
+      "seviye": "Orta",
+      "sure_dk": 60,
+      "renk": "#91A68A",
+      "kategori": [
+        "mum",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Kavanoz için krem rengi soya mumu (60 g)",
+        "Kavanoz için hazır adaçayı yeşili soya mumu (60 g, kremle aynı seriden)",
+        "Her iki mumla uyumlu bergamot kokulu mum yağı (6 g, %5 kullanıma uygun)",
+        "Mum yapımına uygun, düz kenarlı şeffaf cam kavanoz (iç çapı 6 cm, iç yüksekliği 7 cm)",
+        "6 cm çaplı kokulu soya mumu için metal tabanlı pamuk fitil (10 cm) ve fitil etiketi",
+        "Fitil ortalama aparatı",
+        "0,1 g hassasiyetli terazi ve 2 küçük cam ölçü kabı",
+        "Dar tabanlı, saplı küçük metal mum eritme kabı (taban çapı yaklaşık 6-7 cm) ve metal kaşık",
+        "Ocak, tencere, su ve eritme kabına uyan metal kapak",
+        "Dijital mum termometresi",
+        "Fırın eldiveni, nitril eldiven ve ısıya dayanıklı altlık",
+        "Cetvel ve makas"
+      ],
+      "adimlar": [
+        {
+          "baslik": "İki katı planla",
+          "anlatim": "İki mumun paketine bak. Bu tarifte 75 °C'ye kadar ısıtılabilen, 70 °C'de koku eklenebilen ve 55 °C'de dökülebilen aynı seri mumları kullan. 75 °C ısıtma hedefidir, mumun erime noktası daha düşük olabilir. Pakette farklı koku ekleme ve döküm sıcaklıkları belirtilmişse sonraki adımlarda üreticinin verdiği değerleri izle. Üreticinin ısıtma sınırını aşma. Temiz, kuru ve çatlaksız kavanozu düz bir altlığa koy. Sıcak işlemleri bir yetişkin yapsın, çocuklar uzakta dursun.",
+          "kontrol": "İki mumun aynı seriden olduğunu ve üreticinin ısıtma, koku ekleme ve döküm talimatlarını kontrol ettir. Hangi sıcaklıkları kullanacağını sor. Kavanozun yanları düz mü, camda çatlak var mı?",
+          "hedef": "Aynı seriden 2 renk"
+        },
+        {
+          "baslik": "Fitili sabitle",
+          "anlatim": "Fitilin metal tabanına etiketi yapıştır ve kavanozun dibine tam ortadan bastır. Fitili aparatın ortasındaki yuvaya geçir. Aparatı kavanozun ağzına oturt.",
+          "kontrol": "Tepeden bakınca fitil ortada mı? Yandan bakınca tabandan yukarı düz çıkıyor mu?",
+          "hedef": "1 dik fitil"
+        },
+        {
+          "baslik": "Kokuyu ikiye böl",
+          "anlatim": "Odayı havalandır ve nitril eldivenlerini tak. Her ölçü kabını ayrı ayrı terazide sıfırla, her birine 3 g bergamot yağı tart. Her 60 g mum için 3 g yağ kullanacağız. Koku yağı alerji yapabilir, tenine değdirme. İçeriğine alerjin varsa kullanma.",
+          "kontrol": "Yağın mum yapımına ve %5 kullanıma uygun olduğunu etiketten göstermesini iste. İki tartımda da 3 g okundu mu?",
+          "hedef": "2 × 3 g yağ, mum ağırlığının %5'i"
+        },
+        {
+          "baslik": "Krem rengi mumu erit",
+          "anlatim": "Eritme kabına 60 g krem mumu tart. Tenceredeki 3-4 cm suya kabı dengeli oturt. Kısık ateşte benmaride karıştırarak 75 °C'ye getir, ocağı söndür. Her ölçümden önce mumu karıştır. Termometrenin algılayıcı ucunu kabın tabanına ve yanlarına değdirmeden erimiş mumun ortasına gereken derinlikte daldır. Doğrudan ateş kullanma, başından ayrılma. Mum yağı tutuşursa su dökme, güvenliyse ocağı söndürüp metal kapağı kapat.",
+          "kontrol": "Teraziyi ve ardından termometreyi göstermesini iste. Termometrenin algılayıcı ucu metale değmeden yeterince batıyor mu? Su eritme kabına sıçrıyor mu? Metal kapak yakında mı?",
+          "hedef": "60 g krem mum, 75 °C"
+        },
+        {
+          "baslik": "İlk katı dök",
+          "anlatim": "Fırın eldiveniyle kabı çıkarıp altlığa al, buhardan sakın. Mum 70 °C'ye inince ilk 3 g yağı ekle ve kaşıkla 2 dakika yavaşça karıştır. 55 °C'de kavanoza dök. Camın üst kısmına sıçratmamaya çalış.",
+          "kontrol": "Yağı eklerken ve dökerken termometreyi göstermesini iste. Krem katın üst çizgisi düz mü, camın üstünde damla var mı?",
+          "hedef": "70 °C'de koku, 2 dakika karıştırma, 55 °C'de döküm"
+        },
+        {
+          "baslik": "Katın oturmasını bekle",
+          "anlatim": "Kavanozu kıpırdatmadan 2-3 saat bekle. Üstü tamamen matlaşsın ve katılaşsın. Kavanoz hâlâ sıcaksa biraz daha bekle. Düz bir renk çizgisi için ilk katın yüzeyini bozma.",
+          "kontrol": "Bekleme süresini ekrana yaz. Parlak sıvı alan kaldı mı? Katın tamamen katılaşıp katılaşmadığını sor. Cetvelle yandan göstermesini iste.",
+          "hedef": "2-3 saat, yaklaşık 2,5 cm krem kat"
+        },
+        {
+          "baslik": "Yeşil mumu hazırla",
+          "anlatim": "Aynı kaba 60 g yeşil mum tart. Tenceredeki su seviyesini kontrol et. Yine benmaride, başından ayrılmadan ve termometreyle izleyerek 75 °C'ye getir. Her ölçümden önce mumu karıştır ve termometrenin algılayıcı ucunu metale değdirmeden erimiş mumun ortasına gereken derinlikte daldır. Ocağı söndür, kabı fırın eldiveniyle altlığa al. 70 °C'de ikinci 3 g yağı ekle ve 2 dakika karıştır. Sıcak mumu sıçratma.",
+          "kontrol": "Yeşil mumun tartımını ve sıcaklıkları göstermesini iste. Termometrenin algılayıcı ucu metale değmeden yeterince batıyor mu? İkinci ölçü kabı boşalmış mı, renk eşit dağılmış mı?",
+          "hedef": "60 g yeşil mum, 3 g yağ, 2 dakika karıştırma"
+        },
+        {
+          "baslik": "İkinci katı dök",
+          "anlatim": "Yeşil mum 55 °C'ye inince kaşığı krem katın hemen üstünde tut. Sıcak mumu kaşığın arkasından yavaşça akıt. Böylece tek noktaya yüklenmez. Camın ağzında en az 1 cm boşluk bırak ve fitili ortada tut.",
+          "kontrol": "Termometre 55 °C'yi gösteriyor mu? Yandan bakınca renkler birbirine karışmış mı? İki katın yüksekliği birbirine yakın mı?",
+          "hedef": "55 °C, yaklaşık 2,5 cm yeşil kat"
+        },
+        {
+          "baslik": "Soğut ve fitili kes",
+          "anlatim": "Mumu 4-6 saat yerinden oynatma. Tamamen soğuyunca aparatı çıkar, fitili yüzeyden 5 mm yukarıdan kes ve kırpıntıyı al. Koku otursun diye 7 gün dinlendir. Altlıkta, çocuklardan ve yanıcı eşyalardan uzakta yak. Yanan mumu yalnız bırakma.",
+          "kontrol": "Soğuduğunu kullanıcıdan doğrula. Fitili cetvelle, ardından iki katı yandan göstermesini iste. Dinlenme süresini ekrana yaz.",
+          "hedef": "4-6 saat soğuma, 5 mm fitil, 7 gün dinlenme"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "mum-kuru-cicek",
+      "baslik": "Papatyalı kapaklı mum",
+      "alt": "Lacivert kutunun kapağında üç kuru papatya. Çiçekli kapak 24 saatte kurur",
+      "seviye": "Başlangıç",
+      "sure_dk": 30,
+      "renk": "#344D70",
+      "kategori": [
+        "mum",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Düz, çıkarılabilir lacivert metal kapaklı hazır kokusuz soya mumu (7 cm çapında, 5 cm yüksekliğinde lacivert kutu, tek pamuk fitil)",
+        "Preslenmiş, beyaz yapraklı ve sarı göbekli 3 kuru papatya (her biri yaklaşık 1,5 cm)",
+        "Boyalı metale uygun, kuruyunca şeffaflaşan su bazlı dekupaj tutkalı ve verniği (tek ürün)",
+        "Küçük yumuşak fırça",
+        "Cımbız",
+        "Kuru, yumuşak bez",
+        "Cetvel ve makas",
+        "Isıya dayanıklı altlık",
+        "Fırçayı yıkamak için su"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kapağı ayır",
+          "anlatim": "Hiç yakılmamış mumu aç. Kapağı çıkar, dış yüzünü kuru bezle sil ve düz yatır. Papatyaları yalnız bu çıkarılabilir kapağın dışına yapıştıracağız. Kuru çiçekler kolay tutuşur, mumun içine ya da fitilin yanına koyma.",
+          "kontrol": "Kapak kutudan tamamen ayrılmış mı? Mumun yüzeyinde çiçek ya da başka süs bulunmadığını tepeden kontrol et.",
+          "hedef": "Süsleme yalnız kapağın dışında"
+        },
+        {
+          "baslik": "Üç papatyayı diz",
+          "anlatim": "Cımbızla bir papatyayı kapağın üst tarafına, diğer ikisini aşağıda sağa ve sola koy. Üç çiçeğin göbekleri küçük bir üçgen oluştursun. Yaprakların arasında lacivert zemin görünsün.",
+          "kontrol": "Kapağı tepeden göstermesini iste. Üç papatya birbirine değmeden duruyor mu? Cetvelle göbekler arasını göstermesini iste.",
+          "hedef": "3 papatya, göbekler arası yaklaşık 2,5 cm"
+        },
+        {
+          "baslik": "Çiçekleri yapıştır",
+          "anlatim": "Bir papatyayı cımbızla kaldır. Altına fırçayla ince bir kat tutkal sür ve çiçeği yerine bırak. Fırçayı göbekten yaprak uçlarına doğru hafifçe gezdir. Kalan iki papatyayı da aynı şekilde yapıştır. Tutkalı gözünden uzak tut, çocuklar bir yetişkinle çalışsın.",
+          "kontrol": "Çiçekler yerinden kaymış mı? Yaprak uçlarında kıvrılma ya da altında büyük tutkal birikintisi var mı?",
+          "hedef": "3 çiçeğin bütün yaprakları yüzeye oturmuş"
+        },
+        {
+          "baslik": "İnce bir katla koru",
+          "anlatim": "Fırçayı hemen suyla yıka ve bezle iyice kurula. Ürünün üzerinde yazan ilk kat kuruma süresini bekle. Ardından aynı ürünü fırçayla kapağın düz dış yüzüne incecik sür. Çiçeklerin uçlarını da kapla. Kapağın içine ve kutuya geçen kenarına ürün sürme. Koruyucu katı bitirince fırçayı tekrar suyla yıka ve bezle kurula.",
+          "kontrol": "İlk kat için ne kadar beklediğini sor. Fırça izi, tutkal gölcüğü ya da kapak kenarına taşma var mı?",
+          "hedef": "1 ince koruyucu kat"
+        },
+        {
+          "baslik": "Kapağı kurut",
+          "anlatim": "Kapağı çiçekler yukarı bakacak şekilde 24 saat ayrı tut. Ürünün etiketinde daha uzun süre yazıyorsa onu bekle. Yüzey tamamen kuruduğunda papatyalar lacivert zeminde belirginleşecek.",
+          "kontrol": "Kuruma süresini ekrana yaz. Beyaz kalan tutkal lekesi var mı? Yüzeyin artık yapışkan olup olmadığını kullanıcıya sor.",
+          "hedef": "En az 24 saat kuruma"
+        },
+        {
+          "baslik": "Fitili hazırla",
+          "anlatim": "Mumun fitilini cetvelle ölç. 5 mm'den uzunsa makasla 5 mm'ye kısalt ve kırpıntıyı al. Mum soğuk ve sönükken kuru kapağı takıp çiçeklerin kutunun üstünde nasıl göründüğüne bak.",
+          "kontrol": "Fitili cetvelle göstermesini iste. Kapak rahat kapanıyor mu, çiçeklerden kopan parça var mı? Bitmiş kutuyu gösterdir.",
+          "hedef": "5 mm fitil"
+        },
+        {
+          "baslik": "Yakmadan önce kapağı kaldır",
+          "anlatim": "Mumu kullanırken çiçekli kapağı tamamen çıkarıp alevden uzağa kaldır. Kutuyu altlığa koy. Çocuklardan ve yanıcı eşyalardan uzak tut, yanan mumu yalnız bırakma. Kapağı ancak mum söndükten ve kutu tamamen soğuduktan sonra tak.",
+          "kontrol": "Çiçekli kapağı yakmadan önce nereye kaldıracağını sor. Mumun üstünün tamamen boş ve altlığın dengeli olduğunu kontrol et."
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "mum-balmumu-rulo",
+      "baslik": "Petek dokulu balmumu mumları",
+      "alt": "Tek bir petek levhadan, ısıtmadan sarılan iki bal rengi mum",
+      "seviye": "Başlangıç",
+      "sure_dk": 25,
+      "renk": "#DAA43B",
+      "kategori": [
+        "mum",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [
+        "kultur"
+      ],
+      "bolge": "Anadolu",
+      "malzemeler": [
+        "Mum yapımına uygun doğal bal rengi balmumu petek levha (20 × 25 cm, yaklaşık 2 mm kalınlığında)",
+        "Yaklaşık 2,5 cm çaplı sarma balmumu mumuna uygun pamuk fitil (24 cm)",
+        "Cetvel",
+        "Makas",
+        "Düz, temiz bir çalışma tahtası",
+        "Tabanı geniş, sarılan mumların çapına uygun 2 metal şamdan",
+        "Isıya dayanıklı altlık"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Peteği yumuşat",
+          "anlatim": "Petek levhayı çalışma tahtasına ser. Soğuksa oda sıcaklığında beklet, sonra avuçlarının arasında hafifçe ısıt. Bir köşesini azıcık bük. Çatlamadan kıvrılınca sarabiliriz. Ocak ya da sıcak su kullanmayacağız.",
+          "kontrol": "Köşeyi hafifçe bükerken göstermesini iste. Petek gözleri ezilmiş mi, kenarda çatlak açılıyor mu?"
+        },
+        {
+          "baslik": "Levhayla fitili ikiye böl",
+          "anlatim": "Cetvelle levhanın 20 cm'lik iki kenarında ortayı bul. Bu iki nokta arasından makasla düz kes. Elinde 10 × 25 cm'lik iki parça olacak. 24 cm'lik fitili de 12'şer cm'lik iki parçaya ayır. Makası çocuklar bir yetişkinle kullansın.",
+          "kontrol": "İki levhayı üst üste koyunca kenarlar çakışıyor mu? Levhaları ve fitilleri cetvelle göstermesini iste.",
+          "hedef": "2 adet 10 × 25 cm levha, 2 adet 12 cm fitil"
+        },
+        {
+          "baslik": "İlk kıvrımı yap",
+          "anlatim": "Bir levhanın 10 cm'lik kısa kenarına bir fitil yatır. Alt ucu levhayla aynı hizada olsun, üstten 2 cm taşsın. Peteğin ilk birkaç milimetresini fitilin üstüne katla ve parmak uçlarınla boydan boya bastır.",
+          "kontrol": "Fitil kısa kenarın tamamı boyunca sarılmış mı? Alt uç tabandan çıkıyor mu, üstte 2 cm kalmış mı?",
+          "hedef": "Üstte 2 cm fitil payı"
+        },
+        {
+          "baslik": "Peteği sıkıca sar",
+          "anlatim": "Fitilli kenardan başlayıp 25 cm boyunca iki elinle sar. Her turda alt kenarı aynı hizada tut. İçeride boşluk kalmasın ama dışarıdaki petek gözlerini de ezme. Son kenarı avucunun sıcaklığıyla gövdeye bastır.",
+          "kontrol": "Mumu alttan göstermesini iste. Ortada büyük bir boşluk var mı? Yan dikiş açılıyor mu, taban düz mü?",
+          "hedef": "10 cm boyunda sıkı bir rulo"
+        },
+        {
+          "baslik": "İkinci mumu sar",
+          "anlatim": "Kalan levhayı ve fitili de aynı yönde sar. İki mumu yan yana dik. Biri eğik duruyorsa alt kenarını tahtaya hafifçe bastırarak düzelt. Dış dikişleri arkaya çevir.",
+          "kontrol": "İki mum aynı boyda ve yakın kalınlıkta mı? Petek deseni dış yüzeyde belirgin mi?",
+          "hedef": "2 adet 10 cm boyunda mum"
+        },
+        {
+          "baslik": "Fitilleri kısalt",
+          "anlatim": "Her mumun üstünden cetvelle 5 mm ölç. Fitilleri makasla bu boyda kes ve kırpıntıları uzaklaştır. Alt tarafta dışarı sarkan fitil kalmasın.",
+          "kontrol": "İki fitili cetvelle yakından göstermesini iste. Fitiller ortada mı, alt yüzler düz mü?",
+          "hedef": "Her iki fitil 5 mm"
+        },
+        {
+          "baslik": "Şamdanlara yerleştir",
+          "anlatim": "Şamdanları altlığa koy, her birine bir mum oturt. Mumlar dik ve sıkı durmalı. Gevşek duran mumu yakma. Yakarken aralarında en az 10 cm bırak, çocuklardan ve yanıcı eşyalardan uzak tut. Mumları cereyandan uzakta yak ve her birini şamdanın ağzının üzerinde yaklaşık 2 cm mum kalınca söndür. Yanan mumları yalnız bırakma.",
+          "kontrol": "Mumları şamdanların içinde yandan göstermesini iste. Yana yatıyorlar mı? Aradaki boşluğu cetvelle kontrol ettir.",
+          "hedef": "2 dik mum, aralarında en az 10 cm"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "mum-kalp-wax",
+      "baslik": "Gül kokulu kalp tabletleri",
+      "alt": "Silikon kalıpta dört pudra pembesi kokulu mum kalbi. 4 saatte donar, 48 saat dinlenir",
+      "seviye": "Başlangıç",
+      "sure_dk": 35,
+      "renk": "#D997A6",
+      "kategori": [
+        "mum",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Kokulu mum tableti için hazır pudra pembesi sert soya mumu (50 g, 75 °C'de eritilip 60 °C'de dökülen tür)",
+        "Mum tabletine uygun gül kokulu mum yağı (2,5 g, %5 kullanıma uygun)",
+        "Dört düz tabanlı kalp gözlü silikon mum kalıbı (her göz yaklaşık 4,5 × 4,2 cm, 20 ml)",
+        "0,1 g hassasiyetli terazi ve küçük cam ölçü kabı",
+        "Dar tabanlı, saplı küçük metal mum eritme kabı (taban çapı yaklaşık 6 cm) ve metal kaşık",
+        "Ocak, tencere, su ve eritme kabına uyan metal kapak",
+        "Dijital mum termometresi",
+        "Fırın eldiveni ve nitril eldiven",
+        "Düz, ısıya dayanıklı altlık",
+        "Kapaklı saklama kutusu",
+        "En az 20 ml hazneli, mum tableti için uygun elektrikli koku ısıtıcısı"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kalp kalıbını hazırla",
+          "anlatim": "Temiz ve kuru silikon kalıbı düz altlığa yerleştir. Dört gözün de köşelerini aç. Bu kalıbı bundan sonra yalnız mum için kullan. Tabletler şekere benzeyecek, çocuklardan ve evcil hayvanlardan uzak tut. Sıcak işlemleri bir yetişkin yapsın.",
+          "kontrol": "Dört kalp gözü de açık mı, içlerinde damla ya da toz var mı? Kalıp eğilmeden düz duruyor mu?",
+          "hedef": "4 temiz ve kuru kalp gözü"
+        },
+        {
+          "baslik": "Mumu ve kokuyu tart",
+          "anlatim": "Eritme kabını terazide sıfırla ve 50 g pembe mum tart. Odayı havalandır, nitril eldivenlerini tak. Küçük ölçü kabında 2,5 g gül yağı tart. Bu, mum ağırlığının yüzde beşi. Yağ alerji yapabilir, tenine değdirme. İçeriğine alerjin varsa kullanma.",
+          "kontrol": "İki tartımı ve yağın etiketini göstermesini iste. Hem mum hem yağ %5 koku kullanımına uygun mu?",
+          "hedef": "50 g mum, 2,5 g yağ (%5)"
+        },
+        {
+          "baslik": "Benmaride erit",
+          "anlatim": "Tencereye 3-4 cm su koy ve eritme kabını dengeli oturt. Kısık ateşte, başından ayrılmadan kaşıkla yavaşça karıştır. Bu ve sonraki adımlarda her ölçümden önce mumu karıştır. Termometrenin algılayıcı kısmını kabın tabanına ve yanlarına değdirmeden erimiş muma tamamen daldır. Termometre 75 °C'yi gösterince ocağı söndür. Mumu doğrudan ateşe koyma. Yağ tutuşursa su dökme, güvenliyse ocağı söndürüp metal kapağı kapat.",
+          "kontrol": "Eritme kabına su giriyor mu? Termometrenin algılayıcı kısmı metale değmeden muma tamamen batmış mı? Termometre ekranını göstermesini iste. Erimemiş parça kaldı mı, kapak el altında mı?",
+          "hedef": "75 °C"
+        },
+        {
+          "baslik": "Gül kokusunu ekle",
+          "anlatim": "Fırın eldiveniyle kabı benmariden çıkar ve altlığa koy. Buhara dikkat et. Mum 70 °C'ye indiğinde, paketi de bu sıcaklıkta koku eklemeye uygunsa 2,5 g yağı dök. Kaşığı dipten geçirerek 2 dakika yavaşça karıştır. Sıcak mumu sıçratma.",
+          "kontrol": "Mumun paketini ve termometredeki değeri göstermesini iste. Ölçü kabında yağ kalmış mı, karışımda ayrı yağ damlaları görünüyor mu?",
+          "hedef": "70 °C, 2 dakika karıştırma"
+        },
+        {
+          "baslik": "Dört kalbe paylaştır",
+          "anlatim": "Termometre 60 °C'yi gösterince eldivenle kabı tut. Dört göze sırayla azar azar dök, sonra kalan mumu aralarında eşit paylaştır. Her göz yaklaşık dörtte üç dolsun. Sıcak kalıbı kaldırma.",
+          "kontrol": "Döküm sıcaklığını göstermesini iste. Dört gözün seviyesi birbirine yakın mı, dışarı taşan mum var mı?",
+          "hedef": "60 °C, 4 eşit kalp"
+        },
+        {
+          "baslik": "Kalpleri çıkar",
+          "anlatim": "Kalıbı oda sıcaklığında 4 saat beklet. Tamamen soğuyup sertleşince silikonu kalbin kenarlarından geriye doğru soy. Sivri ucu en son çıkar. Kalp bükülüyorsa zorlamadan biraz daha bekle.",
+          "kontrol": "Bekleme süresini ekrana yaz. Tamamen soğuduklarını kullanıcıya sor. Dört kalbin uçları sağlam mı, yüzeyleri düzgün mü?",
+          "hedef": "En az 4 saat soğuma, 4 sağlam kalp"
+        },
+        {
+          "baslik": "Dinlendir ve kullan",
+          "anlatim": "Kalpleri kapaklı kutuya koy ve dökümden itibaren 48 saat dinlendir. Kullanırken elektrikli ısıtıcının soğuk haznesine yalnız bir kalp koy. Su ekleme, kalbe fitil takma ve doğrudan yakma. Isıtıcıyı çalışırken yalnız bırakma, sıcak hazneye dokunma. Tabletler yenmez.",
+          "kontrol": "Dört kalbi yan yana göstermesini iste. Isıtıcının haznesi bir kalbi taşırmadan alacak büyüklükte mi? Kutuyu çocukların erişemeyeceği nerede saklayacağını sor.",
+          "hedef": "48 saat dinlenme, kullanımda 1 kalp"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "mum-artik-yenileme",
+      "baslik": "Mum artıklarından iki tealight",
+      "alt": "Temiz soya mumu artıklarından iki küçük mum. İlk yakıştan önce 48 saat dinlenir",
+      "seviye": "Orta",
+      "sure_dk": 30,
+      "renk": "#D6C9B3",
+      "kategori": [
+        "mum",
+        "ev"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Aynı tür kokusuz, krem rengi soya mumundan temiz döküm artıkları (24 g, tealight yapımına uygun, 75 °C'de eritilip 55 °C'de dökülen tür)",
+        "2 yeni alüminyum tealight kabı (iç çapı 38 mm, iç yüksekliği 16 mm)",
+        "38 mm çaplı soya tealight için 2 metal tabanlı, mumlanmış pamuk fitil (3'er cm)",
+        "Isıya dayanıklı 2 fitil etiketi",
+        "0,1 g hassasiyetli terazi",
+        "Dar, saplı metal mum eritme kabı ve metal kaşık",
+        "Ocak, tencere, su ve eritme kabına uyan metal kapak",
+        "Kısa uçlu dijital mum termometresi",
+        "Fırın eldiveni ve düz, ısıya dayanıklı altlık",
+        "Cetvel ve makas"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Artıkları ayır",
+          "anlatim": "Önceki dökümden kalan temiz soya mumu parçalarını seç. Hepsi aynı türden olsun. İçinde yanmış fitil, is, sim ya da kurumuş çiçek bulunan parçaları kullanma. Türünü bilmediğin mumları karıştırma. Kuru eritme kabında 24 g tart.",
+          "kontrol": "Parçaları yakından göstermesini iste. Koyu lekeler ya da yabancı parçalar var mı? Mumun türünü nereden bildiğini sor ve teraziyi kontrol et.",
+          "hedef": "24 g temiz, aynı tür soya mumu"
+        },
+        {
+          "baslik": "Küçük kapları hazırla",
+          "anlatim": "İki alüminyum kabı altlığa koy. Her fitilin metal tabanına bir etiket yapıştır. Tabanları kapların tam ortasına bastır, mumlanmış fitilleri parmaklarınla dikleştir. İnce metal kenarlara dikkat et.",
+          "kontrol": "İki kabı tepeden göstermesini iste. Fitiller ortada mı? Kaplarda ezik, delik ya da keskin bir çıkıntı var mı?",
+          "hedef": "2 kap, 2 ortalanmış fitil"
+        },
+        {
+          "baslik": "Küçük bir benmari kur",
+          "anlatim": "Tencereye yaklaşık 1-2 cm su koy. İçinde mum bulunan dar eritme kabını tencereye yerleştir. Su seviyesini kap yüzmeyecek şekilde ayarla. Ocağı açmadan önce kabın tencerenin tabanına tam oturduğunu ve sallanmadığını kontrol et. Isıtırken su seviyesini izle, tencerenin susuz kalmasına izin verme. Termometrenin ucu eriyen muma yeterince girebilmeli. Sıcak işlemleri bir yetişkin yapsın, çocuklar uzakta dursun. Metal kapağı hazır tut. Mum yağı tutuşursa su dökme, güvenliyse ocağı söndürüp kapağı kapat.",
+          "kontrol": "Ocağı açmadan önce eritme kabının yüzmeden ve sallanmadan tabana oturduğunu göstermesini iste. Su seviyesi kabın ağzından aşağıda mı? Isıtırken tencerede su kaldığını ve termometrenin gerekli daldırma derinliğini kontrol ettir.",
+          "hedef": "Yaklaşık 1-2 cm su, tabana sağlam oturan ve yüzmeyen kap"
+        },
+        {
+          "baslik": "Artıkları erit",
+          "anlatim": "Ocağı kısık ateşte aç ve kaşıkla yavaşça karıştır. Az miktarda mum çabuk ısınır. Termometrenin ucunu metale değdirmeden izle, 75 °C'ye gelince ocağı söndür. Mumu doğrudan ateşe koyma ve başından ayrılma.",
+          "kontrol": "Termometre ekranını göstermesini iste. Karışımda erimemiş parça ya da görünür kir kaldı mı? Kir varsa dökmemesini söyle.",
+          "hedef": "75 °C"
+        },
+        {
+          "baslik": "İki kaba dök",
+          "anlatim": "Eldivenle eritme kabını çıkar, suyu tencereye süzdür ve altlığa al. Mum 55 °C'ye indiğinde iki kaba dönüşümlü olarak ince ince dök. Her birine yaklaşık 12 g düşecek. Kenarlarda en az 2 mm boşluk bırak. Metal kaplar hemen ısınır, elleme.",
+          "kontrol": "Termometreyi göstermesini iste. Kapların dolulukları eşit mi, fitiller yana kaymış mı? Üst kenara kadar taşmış mum var mı?",
+          "hedef": "55 °C, kap başına yaklaşık 12 g, en az 2 mm boşluk"
+        },
+        {
+          "baslik": "Soğut ve fitilleri kes",
+          "anlatim": "Kapları en az 2 saat yerinden oynatma. Mum tamamen katılaşıp metal soğuyunca cetvelle yüzeyden 5 mm ölç ve iki fitili de makasla kes. Kırpıntıları çıkar.",
+          "kontrol": "Soğuma süresini ekrana yaz. Metalin soğuduğunu kullanıcıdan doğrula. İki fitili cetvelle yakından göstermesini iste.",
+          "hedef": "En az 2 saat soğuma, 5 mm fitiller"
+        },
+        {
+          "baslik": "İlk kullanıma hazırla",
+          "anlatim": "İlk yakıştan önce dökümden itibaren 48 saat bekle. Tealight mumları kendi metal kaplarında, altlığın üzerinde ve aralarında en az 10 cm bırakarak kullan. Çocuklardan ve yanıcı eşyalardan uzak tut. Yanan mumları yalnız bırakma, sıcak metal kapları taşıma.",
+          "kontrol": "İki bitmiş tealight mumu göstermesini iste. Altlık düz mü, aralarında yeterli boşluk var mı? Dinlenme süresini ekrana yaz.",
+          "hedef": "48 saat dinlenme, en az 10 cm aralık"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "sabun-ilk-kalip",
+      "baslik": "Deniz kabuğu sabun",
+      "alt": "Hazır bazdan lavanta kokulu ilk sabunun, 3-4 saatte donar",
+      "seviye": "Başlangıç",
+      "sure_dk": 20,
+      "renk": "#D1BCE3",
+      "kategori": [
+        "sabun",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "Bodrum",
+      "malzemeler": [
+        "Beyaz eritip dökülebilir sabun bazı (100 g)",
+        "İstiridye kabuğu biçiminde silikon sabun kalıbı (8,5 cm genişliğinde, 105 ml)",
+        "Sabuna uygun mor sıvı kozmetik boya (1 damla)",
+        "Durulanan sabunlarda en az %0,5 kullanıma uygun, renksiz lavanta kokulu kozmetik koku yağı (0,5 g)",
+        "0,1 g hassasiyetli dijital terazi ve küçük bir kap",
+        "Bıçak ve kesme tahtası",
+        "Mikrodalgaya uygun, kulplu cam ölçü kabı",
+        "Mikrodalga fırın ve fırın eldiveni",
+        "Dijital mutfak termometresi",
+        "Silikon spatula"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kalıbı hazırla",
+          "anlatim": "Kalıbı temiz ve kuru hâlde düz bir yere koy. Kabuğun ince oluklarına yakından bak, içlerinde su kalmasın. Kesme ve ısıtma işlerini bir yetişkin yapsın, çocukları sıcak bazdan uzak tut.",
+          "kontrol": "Kalıp düz duruyor mu? Olukların içinde su damlası ya da kalıntı var mı?"
+        },
+        {
+          "baslik": "Bazı küçük küplere kes",
+          "anlatim": "Terazide 100 g beyaz baz tart. Kesme tahtasında yaklaşık 1,5 cm'lik küplere kesip cam kaba aktar. Bıçağı kullanırken parmaklarını kesim çizgisinden uzak tut.",
+          "kontrol": "Terazinin göstergesini ve küpleri göstermesini iste. Arada çok büyük parçalar kalmış mı?",
+          "hedef": "100 g baz, yaklaşık 1,5 cm küpler"
+        },
+        {
+          "baslik": "Kokuyu tart",
+          "anlatim": "Küçük kabı teraziye koyup sıfırla. İçine 0,5 g lavanta koku yağı tart. Bu, bazın %0,5'i. Ürünün sabun için izin verdiği oranı aşma. Koku alerjin varsa yağı kullanma, yoğun yağı cildine değdirme.",
+          "kontrol": "Yağın etiketinde durulanan ürünlere uygunluk ve kullanım sınırı yazıyor mu? Terazideki miktarı göstermesini iste.",
+          "hedef": "100 g baza 0,5 g koku yağı, %0,5"
+        },
+        {
+          "baslik": "Bazı erit",
+          "anlatim": "Cam kabı mikrodalgada 500 W'ta önce 15 saniye ısıt. Eldivenle çıkarıp spatulayla karıştır. Sonra 5'er saniyelik aralarla devam et. Her seferinde dışarıda sıcaklığı ölç. Baz eriyince dur, paketindeki sıcaklık sınırını aşma. Kaynatma ve başından ayrılma.",
+          "kontrol": "Kabın içinde erimemiş köşeler ya da kaynama kabarcıkları var mı? Termometreyi kameraya tutmasını iste. Termometreyi ve spatulayı mikrodalgaya koymamasını hatırlat.",
+          "hedef": "Tamamen erimiş baz, yaklaşık 55-60 °C"
+        },
+        {
+          "baslik": "Lila rengini ver",
+          "anlatim": "Bir damla mor boya ekle. Spatulayı kabın dibinden gezdirerek yavaşça karıştır. Sıcaklık 55 °C'ye indiğinde tarttığın kokuyu ekle. Sıcak kabı eldivenle tut, karışımı çırpma.",
+          "kontrol": "Renk açık lila mı, dipte mor çizgi kalmış mı? Kokuyu eklemeden önce termometreyi göstermesini iste.",
+          "hedef": "1 damla boya, yaklaşık 55 °C"
+        },
+        {
+          "baslik": "Kabuğun oluklarını doldur",
+          "anlatim": "Önce kalıbın en derin yerine biraz sabun dök. Spatulayla ince oluklara doğru yay, ardından kalanını alçaktan ve ince bir akışla dök. Sıcak sabunu sıçratma. Yüzeydeki iri kabarcıkları spatulanın ucuyla kenara al.",
+          "kontrol": "Kabuğun yelpaze gibi açılan uçlarına sabun ulaşmış mı? Kenardan taşma ya da iri kabarcık var mı?",
+          "hedef": "1 dolu deniz kabuğu kalıbı"
+        },
+        {
+          "baslik": "Dondur ve çıkar",
+          "anlatim": "Kalıbı oynatmadan oda sıcaklığında 3-4 saat beklet. Ortası da soğuyup sertleşince silikonun kenarlarını geriye sıyır. Kabuğun dar ucunu en son çıkar ki ince çizgiler kırılmasın.",
+          "kontrol": "Bekleme süresini ekrana yaz. Ortasının hâlâ ılık ya da esnek olup olmadığını sor. Bitmiş sabunu çevirip kabartmalı yüzünü göstermesini iste.",
+          "hedef": "3-4 saat, 1 lila deniz kabuğu"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "sabun-yulaf-bal",
+      "baslik": "Yulaflı ballı petek sabun",
+      "alt": "Bal içeren hazır bazdan altıgen sabun, 3-4 saatte donar",
+      "seviye": "Başlangıç",
+      "sure_dk": 25,
+      "renk": "#D6A454",
+      "kategori": [
+        "sabun",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Bal içeren kehribar renkli eritip dökülebilir sabun bazı (100 g)",
+        "Kozmetik kullanıma uygun kolloidal yulaf, çok ince öğütülmüş (1 g)",
+        "Petek kabartmalı altıgen silikon sabun kalıbı (karşılıklı düz kenarları arası 7 cm, 110 ml)",
+        "0,1 g hassasiyetli dijital terazi ve küçük, ısıya dayanıklı bir kâse",
+        "Bıçak ve kesme tahtası",
+        "Mikrodalgaya uygun, kulplu cam ölçü kabı",
+        "Mikrodalga fırın ve fırın eldiveni",
+        "Dijital mutfak termometresi",
+        "Çay kaşığı ve silikon spatula"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Petek kalıbını hazırla",
+          "anlatim": "Kuru kalıbı düz bir yere koy. Peteklerin küçük köşelerinde kalıntı kalmasın. Bazın etiketinden bal içerdiğini ve %1 yulaf eklemeye uygun olduğunu kontrol et. Bal ya da yulaf alerjin varsa bu sabunu kullanma.",
+          "kontrol": "Altıgen kalıbın içini yakından göstermesini iste. Bazın etiketindeki malzemeleri ve katkı sınırını okudu mu?"
+        },
+        {
+          "baslik": "Bazı ve yulafı tart",
+          "anlatim": "100 g ballı baz tart. Küçük kâseyi teraziye koyup sıfırla ve 1 g kolloidal yulaf ölç. Tozu havaya kaldırmadan kâsenin dibine yay. İnce tozu solumamaya dikkat et.",
+          "kontrol": "Terazide iki miktarı da göstermesini iste. Yulaf ince bir un gibi mi, içinde iri taneler var mı?",
+          "hedef": "100 g ballı baz, 1 g yulaf"
+        },
+        {
+          "baslik": "Bazı küplere ayır",
+          "anlatim": "Ballı bazı tahtada yaklaşık 1,5 cm'lik küplere kes ve cam kaba koy. Bıçağı parmaklarından uzağa doğru kullan. Kesme ve ısıtma işlerini bir yetişkin yapsın, çocuklar sıcak kaptan uzak dursun.",
+          "kontrol": "Küpler birbirine yakın boyda mı? Tahtada tartılmış bazdan parça kalmış mı?",
+          "hedef": "Yaklaşık 1,5 cm küpler"
+        },
+        {
+          "baslik": "Yavaşça erit",
+          "anlatim": "Cam kabı mikrodalgada 500 W'ta 15 saniye ısıt. Eldivenle çıkar, karıştır ve dışarıda sıcaklığını ölç. 5'er saniyelik aralarla bütün parçalar eriyene kadar devam et. Ballı bazı kaynatma, paketindeki üst sınırı geçme ve başından ayrılma.",
+          "kontrol": "Termometrenin göstergesini göstermesini iste. Dipte parça kalmış mı, yüzey köpürüyor mu? Ölçüm aletini ve spatulayı ısıtmadan önce çıkardı mı?",
+          "hedef": "Yaklaşık 55-60 °C, erimiş baz"
+        },
+        {
+          "baslik": "Yulafı pürüzsüz aç",
+          "anlatim": "Erimiş bazdan iki çay kaşığı alıp yulafın üzerine ekle. Kaşığın arkasıyla kâsenin duvarına ezerek karıştır. Koyu bir krema gibi olunca cam kaba geri sıyır. Sıcak sabunu eline damlatma.",
+          "kontrol": "Kâsenin içini yakından göstermesini iste. Kuru yulaf cepleri ya da beyaz topaklar kalmış mı?",
+          "hedef": "Topaksız yulaf karışımı"
+        },
+        {
+          "baslik": "Peteklere dök",
+          "anlatim": "Karışımı spatulayla yavaşça çevir ve dökmeden önce sıcaklığını ölç. Baz 52 °C'nin altındaysa ya da koyulaştıysa her ısıtmadan önce termometreyi ve spatulayı çıkarıp 500 W'ta 5 saniyelik aralarla yeniden ısıt. Her arada kabı eldivenle çıkar, karıştır ve sıcaklığı ölç. Kaynatma ve paketteki üst sınırı aşma. Baz akışkanken, yaklaşık 52-55 °C'de önce peteklerin üstünü örtecek kadar dök. Köşelere yay ve kalanını ekle. Kabı eldivenle tut, sıcak karışımı sıçratma.",
+          "kontrol": "Dökümden hemen önce termometreyi göstermesini iste. Baz akışkan mı? Altı köşe de dolmuş mu? Yulaf tek bir yerde birikmiş mi?",
+          "hedef": "52-55 °C, 6 köşe dolu"
+        },
+        {
+          "baslik": "Petekleri ortaya çıkar",
+          "anlatim": "Sabunu oda sıcaklığında 3-4 saat beklet. Tamamen soğuyup sertleşince önce altı köşeyi gevşet, sonra kalıbı geriye doğru soy. Sabunu ters çevir ve petekleri ışığa tut.",
+          "kontrol": "Bekleme süresini ekrana yaz. Sabunun ortasının soğuyup sertleştiğini sor. Petek çizgileri belirgin mi, köşeler tam çıkmış mı?",
+          "hedef": "3-4 saat, 1 bal rengi altıgen sabun"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "sabun-katmanli",
+      "baslik": "Mercan ve beyaz katmanlı sabun",
+      "alt": "İki eşit katlı sabun, son dökümden sonra 3-4 saatte donar",
+      "seviye": "Orta",
+      "sure_dk": 40,
+      "renk": "#EE8C80",
+      "kategori": [
+        "sabun",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "Miami",
+      "malzemeler": [
+        "Beyaz eritip dökülebilir sabun bazı (120 g)",
+        "Sabuna uygun, renk geçişi yapmayan mercan pembesi sıvı kozmetik boya (2 damla)",
+        "Düz tabanlı, yarı saydam dikdörtgen silikon kalıp (iç ölçüsü 8 × 5 × 3,2 cm)",
+        "Dijital terazi ve cetvel",
+        "Bıçak ve kesme tahtası",
+        "Mikrodalgaya uygun, kulplu iki cam ölçü kabı",
+        "Mikrodalga fırın ve fırın eldiveni",
+        "Dijital mutfak termometresi",
+        "İki çay kaşığı",
+        "Kürdan",
+        "İnce püskürtmeli şişede %99 izopropil alkol (sabun yapımı için)"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kalıbı düzleştir",
+          "anlatim": "Kuru kalıbı düz bir yere yerleştir. Cetvelle iç yüksekliğine bak. İki katın birleşme çizgisi tabandan yaklaşık 1,4 cm yukarıda olacak. Boya içeriğine alerjin varsa bu boyayı kullanma. Çocukları çalışma alanından uzak tut.",
+          "kontrol": "Kalıbın uzun kenarını cetvelle birlikte yandan göstermesini iste. Taban bir tarafa eğiliyor mu?",
+          "hedef": "8 × 5 cm taban, yaklaşık 1,4 cm ilk kat"
+        },
+        {
+          "baslik": "İki eşit pay ayır",
+          "anlatim": "Bazı tahtada küçük küplere kes. Cam kapları sırayla teraziye koyup sıfırla ve her birine 60 g baz tart. Bıçağı kullanırken parmaklarını içeri kıvır. Kesme ve ısıtma işlerini bir yetişkin yapsın.",
+          "kontrol": "İki kabı yan yana ve her birinin tartımını ayrı ayrı göstermesini iste.",
+          "hedef": "2 × 60 g baz"
+        },
+        {
+          "baslik": "Mercan pembesini karıştır",
+          "anlatim": "İlk kabı mikrodalgada 500 W'ta 10 saniye ısıt. Eldivenle çıkarıp ilk kaşıkla karıştır. Ardından 5'er saniyelik aralarla erit, sıcaklığı dışarıda ölç. Paket sınırını aşma ve başından ayrılma. İki damla mercan boyayı yavaşça karıştır.",
+          "kontrol": "Termometreyi ve karışımın rengini göstermesini iste. Boya çizgileri kalmış mı? Kaşığı ve termometreyi mikrodalgadan uzak tuttu mu?",
+          "hedef": "60 g baza 2 damla boya, yaklaşık 55-60 °C"
+        },
+        {
+          "baslik": "İlk katı dök",
+          "anlatim": "Eldivenle tuttuğun kaptan pembe bazı kalıbın ortasına alçaktan dök. Sıcak sabunu sıçratma. Kabarcıkları kaşığın ucuyla kenara çek. Kalıbı oynatmadan 15-25 dakika beklet.",
+          "kontrol": "Cetveli dış kenara dayayıp iki uçtaki yüksekliği göstermesini iste. Cetvelin sıfırını kalıbın iç tabanının hizasına getir. Silikonun taban kalınlığını ölçüye katma. Pembe çizgi yatay mı? Bekleme süresini ekrana yaz.",
+          "hedef": "Yaklaşık 1,4 cm, 15-25 dakika"
+        },
+        {
+          "baslik": "Birleşme yüzeyini hazırla",
+          "anlatim": "Kürdanın ucuyla bir köşeye hafifçe dokun. Yüzey dalgalanmıyor ve kürdan batmıyorsa üstüne birbirini kesen birkaç sığ çizgi çek. İçinden sıvı çıkarsa biraz daha bekle. Pembe katın kenarlarına kadar çizme.",
+          "kontrol": "Kürdan değdiğinde yüzey hareket ediyor mu? Yakın çekimde çizgiler sığ mı, altından sıvı geliyor mu?",
+          "hedef": "Çökmeyen yüzey, sığ çizgiler"
+        },
+        {
+          "baslik": "Beyaz katı erit",
+          "anlatim": "İkinci kabı da 500 W'ta önce 10 saniye, ardından 5'er saniye ısıt. Temiz ikinci kaşıkla aralarda karıştır. Eldiven kullan, başından ayrılma ve kaynatma. Kabı dışarı alıp sıcaklığı ölç. Beyaz baz akışkanken 50-52 °C'ye inmesini bekle.",
+          "kontrol": "Beyaz bazda pembe iz ya da erimemiş parça var mı? Dökümden önce termometrenin göstergesini göstermesini iste.",
+          "hedef": "50-52 °C, akışkan beyaz baz"
+        },
+        {
+          "baslik": "İki katı birleştir",
+          "anlatim": "Mikrodalgayı kapat. Havadar bir yerde, alev ve kıvılcımdan uzakta pembe yüzeye bir ince fıs alkol sık. Gözünden uzak tut, buharını soluma ve şişeyi kapat. Hemen ardından beyaz bazı kaşığın sırtından yavaşça dök. Sıcak kaba eldivensiz dokunma.",
+          "kontrol": "Yüzeyde alkol birikintisi var mı? Beyaz sabun pembe katı delmeden yayılıyor mu? İki katın birleştiği çizgiyi yandan göstermesini iste.",
+          "hedef": "Yaklaşık 1,4 cm'lik 2 ayrı kat"
+        },
+        {
+          "baslik": "Çizgiyi kontrol et",
+          "anlatim": "Son dökümden sonra 3-4 saat oda sıcaklığında beklet. Sabun tamamen soğuyup sertleşince kalıbı dört kenarından gevşet. Tek parça hâlinde çıkarıp pembe yüzü üste çevir.",
+          "kontrol": "Bekleme süresini ekrana yaz. Ortasının soğuduğunu ve sertleştiğini sor. Sabunu yandan göstermesini iste. Katlar eşit mi, arada açıklık var mı?",
+          "hedef": "3-4 saat, yaklaşık 8 × 5 × 2,8 cm sabun"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "sabun-limon-dilim",
+      "baslik": "Limon dilimli şeffaf sabun",
+      "alt": "İçinde tek bir kuru limon dilimi olan dekoratif sabun, 4-6 saatte donar",
+      "seviye": "Orta",
+      "sure_dk": 45,
+      "renk": "#E8C941",
+      "kategori": [
+        "sabun",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "Amalfi",
+      "malzemeler": [
+        "Renksiz, şeffaf eritip dökülebilir sabun bazı (110 g)",
+        "Tamamen kurutulmuş, çekirdeksiz 1 yuvarlak limon dilimi (4 cm çapında, yaklaşık 2 mm kalınlığında)",
+        "Düz tabanlı, yarı saydam yuvarlak silikon kalıp (iç çapı 7,5 cm, derinliği 3 cm)",
+        "Dijital terazi ve cetvel",
+        "Bıçak ve kesme tahtası",
+        "Mikrodalgaya uygun, kulplu cam ölçü kabı",
+        "Mikrodalga fırın ve fırın eldiveni",
+        "Dijital mutfak termometresi",
+        "Çay kaşığı ve temiz cımbız",
+        "Kürdan",
+        "İnce püskürtmeli şişede en az %70'lik izopropil alkol (sabun yapımı için)"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Limon dilimini seç",
+          "anlatim": "Kabuk halkası bütün, ince ve tamamen kuru bir dilim seç. Cetvelle çapını ölç. Nemli, yapışkan ya da lekeli dilimi kullanma. Gerçek meyve zamanla bozulabileceği için bu sabunu yalnız süs olarak sakla. Narenciye alerjin varsa limona dokunma.",
+          "kontrol": "Dilimi cetvelin yanında ve iki yüzünden göstermesini iste. Kabuk kesintisiz mi? Dilimin tamamen kuru olduğunu sor.",
+          "hedef": "1 kuru dilim, 4 cm çap, yaklaşık 2 mm kalınlık"
+        },
+        {
+          "baslik": "Kalıbın ortasını bul",
+          "anlatim": "Dilimi kuru kalıbın tabanına yerleştir. Çevresinde her yönde yaklaşık 1,75 cm boşluk bırak. Yerini gözünle belirledikten sonra cımbızla çıkar ve kuru bir yerde beklet.",
+          "kontrol": "Kalıbı tepeden göstermesini iste. Limonun çevresindeki boşluklar birbirine yakın mı?",
+          "hedef": "Çevrede yaklaşık 1,75 cm boşluk"
+        },
+        {
+          "baslik": "Şeffaf bazı erit",
+          "anlatim": "110 g bazı tartıp tahtada küçük küplere kes. Cam kapta 500 W'ta önce 15 saniye, sonra 5'er saniyelik aralarla ısıt. Aralarda eldivenle çıkarıp yavaşça karıştır ve dışarıda sıcaklığını ölç. Kaynatma, paket sınırını aşma ve başından ayrılma. Bıçak ve sıcak kap yetişkinde olsun, çocukları uzak tut.",
+          "kontrol": "Teraziyi ve ardından termometreyi göstermesini iste. Bazda erimemiş parça ya da yoğun köpük var mı? Kaşık ve termometre ısıtma sırasında dışarıda mı?",
+          "hedef": "110 g şeffaf baz, yaklaşık 55-60 °C"
+        },
+        {
+          "baslik": "Şeffaf ön yüzü dök",
+          "anlatim": "Kuru kalıbı düz duran teraziye koy ve darasını al. Eldivenle tuttuğun kaptan yaklaşık 24 g sabun dök. Bu miktar yaklaşık 5 mm'lik bir ön kat oluşturur. Yüzeydeki iri kabarcıkları kürdanla patlat. Sıcak sabuna dokunma. Yaklaşık 8-12 dakika, yüzey dilimi taşıyacak kadar toparlanana dek bekle.",
+          "kontrol": "Terazinin sıfırlandığını ve dökümden sonra yaklaşık 24 g gösterdiğini kontrol ettir. Kürdanla kenara hafifçe dokunduğunda yüzey hâlâ dalgalanıyor mu?",
+          "hedef": "Yaklaşık 24 g baz, 5 mm ön kat, yaklaşık 8-12 dakika"
+        },
+        {
+          "baslik": "Dilimi yerleştir",
+          "anlatim": "İzopropil alkol yanıcıdır. Havadar bir yerde, ısı kaynaklarından, alevden ve kıvılcımdan uzakta kullan. Alkolü mikrodalgaya koyma, gözünden uzak tut ve buharını soluma. Mikrodalga kapalıyken ön katın yüzeyine ve limon dilimine birikinti bırakmadan hafifçe alkol püskürt. Şişeyi kapat. Limonun güzel yüzü aşağı baksın. Cımbızla önce bir kenarını sabuna değdir, sonra yavaşça yatır. Böylece dilimin altında hava kalmaz. Ortasını hafifçe bastır, ilk katı delme.",
+          "kontrol": "Kalıbı yukarıdan göstermesini iste. Dilim ortada mı, bir kenarı yukarı kıvrılmış mı? Altında büyük bir hava kabarcığı görünüyor mu?",
+          "hedef": "Ortada 1 düz limon dilimi"
+        },
+        {
+          "baslik": "Dilim için ince bir kat dök",
+          "anlatim": "Kalan baz kabuk bağladıysa kaşığı çıkarıp 5'er saniye ısıt, aralarda karıştır. Eldiven kullan, başından ayrılma. Sıcaklığı dışarıda ölç. Kalıp, ön kat ve limon dilimi terazideyken darayı yeniden al. Baz 50-52 °C'ye gelince mikrodalgayı kapat. Isı ve alevden uzakta, dökümden hemen önce donmuş yüzeye hafifçe alkol püskürt ve şişeyi kapat. Limonun çevresine kaşıkla yaklaşık 12 g daha sabun gezdir. Dilim kalkarsa cımbızla yerinde tut. 5-10 dakika bekle.",
+          "kontrol": "Termometreyi ve ikinci döküm için sıfırlanan terazinin yaklaşık 12 g gösterdiğini kontrol ettir. Dilim yüzüyor mu?",
+          "hedef": "50-52 °C, yaklaşık 12 g ek baz, toplam yaklaşık 8 mm, 5-10 dakika"
+        },
+        {
+          "baslik": "Arka yüzü tamamla",
+          "anlatim": "Kalan bazı gerekirse aynı kısa aralarla yeniden akışkan hâle getir. Başından ayrılma, kaynatma. Termometre 50-52 °C'yi gösterince mikrodalgayı kapat. Isı ve alevden uzakta, dökümden hemen önce donmuş yüzeye hafifçe alkol püskürt ve şişeyi kapat. Kabı eldivenle tutup bazı kaşığın sırtından yavaşça dök. Limonu tamamen ört ve kabarcıkları kürdanla al.",
+          "kontrol": "Termometreyi göstermesini iste. Limonun kabuğu dâhil her yeri sabunun altında mı? Dilim merkezden kaymış mı?",
+          "hedef": "Yaklaşık 2,3-2,5 cm toplam kalınlık"
+        },
+        {
+          "baslik": "Işığa tut",
+          "anlatim": "Son dökümden sonra 4-6 saat oda sıcaklığında beklet. Tamamen soğuyup sertleşince kalıbın kenarlarını sıyır, sabunu çıkarıp ön yüzünü çevir. Kuru bir yerde sergile. Cildinde kullanma, çocuklardan uzak tut ve meyvede bozulma görürsen at.",
+          "kontrol": "Bekleme süresini ekrana yaz. Ortasının soğuyup sertleştiğini sor. Sabunu ışığa tutmasını iste. Sarı kabuk halkası tek parça hâlinde görünüyor mu?",
+          "hedef": "4-6 saat, 7,5 cm çapında 1 dekoratif sabun"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "sabun-ipli",
+      "baslik": "İpli banyo sabunu",
+      "alt": "Adaçayı yeşili oval sabun ve pamuklu askı, 4-6 saatte donar",
+      "seviye": "Başlangıç",
+      "sure_dk": 25,
+      "renk": "#91A78D",
+      "kategori": [
+        "sabun",
+        "ev",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "Datça",
+      "malzemeler": [
+        "Beyaz eritip dökülebilir sabun bazı (100 g)",
+        "Askı delikli oval silikon sabun kalıbı (iç ölçüsü 8 × 6 × 3 cm, kısa uçtan 1,7 cm içeride 1 cm çapında delik pimi)",
+        "Sabuna uygun adaçayı yeşili sıvı kozmetik boya (2 damla)",
+        "Örgülü, boyasız pamuk kordon (40 cm uzunluğunda, 3 mm kalınlığında)",
+        "Dijital terazi ve cetvel",
+        "Bıçak ve kesme tahtası",
+        "Mikrodalgaya uygun, kulplu cam ölçü kabı",
+        "Mikrodalga fırın ve fırın eldiveni",
+        "Dijital mutfak termometresi",
+        "Silikon spatula"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Askı yerini kontrol et",
+          "anlatim": "Kuru kalıbı önüne al. Kısa uca yakın silikon pim dik dursun. Kordonu ikiye katlayıp pimin genişliğiyle karşılaştır. İki kat kordon delikten rahatça geçmeli. Boyaya alerjin varsa kullanma.",
+          "kontrol": "Pimi ve ikiye katlanmış kordonu cetvelin yanında göstermesini iste. Pim eğilmiş mi, çevresinde yeterince boşluk var mı?",
+          "hedef": "1 cm delik, iki kat kordon yaklaşık 6 mm"
+        },
+        {
+          "baslik": "Bazı tart ve kes",
+          "anlatim": "100 g beyaz baz tartıp kesme tahtasında küçük küplere ayır. Bıçağı parmaklarından uzak tut. Kesme ve ısıtma işlerini bir yetişkin yapsın. Çocukları sıcak sabundan ve kordondan uzak tut.",
+          "kontrol": "Terazinin göstergesini göstermesini iste. Küpler birbirine yakın boyda mı?",
+          "hedef": "100 g beyaz baz"
+        },
+        {
+          "baslik": "Bazı erit",
+          "anlatim": "Küpleri cam kaba koy. Mikrodalgada 500 W'ta 15 saniye ısıt, eldivenle çıkarıp karıştır. Sonra 5'er saniyelik aralarla erit. Aralarda sıcaklığı dışarıda ölç. Bazı kaynatma, paket sınırını aşma ve başından ayrılma.",
+          "kontrol": "Termometreyi kameraya göstermesini iste. Dipte küp kalmış mı? Spatula ve termometre ısıtma sırasında dışarıda mı?",
+          "hedef": "Yaklaşık 55-60 °C, tamamen erimiş baz"
+        },
+        {
+          "baslik": "Yeşili karıştır",
+          "anlatim": "İki damla adaçayı yeşili boya ekle. Spatulayı kabın kenarından dibine doğru gezdirerek karıştır. Beyaz baz rengi yumuşatacak. Sıcak kabı eldivenle tut ve köpük yapmamak için yavaş çalış.",
+          "kontrol": "Renk her yerde aynı mı? Kabın dibinde koyu yeşil iz kalmış mı?",
+          "hedef": "2 damla boya, eşit adaçayı yeşili"
+        },
+        {
+          "baslik": "Pimin çevresini doldur",
+          "anlatim": "Önce pimin iki yanına ince bir akışla sabun dök. Ardından kalanını ovalin geniş tarafına boşalt. Pimin tepesi açıkta kalsın. Sıcak karışımı sıçratma ve kalıbı doluyken kaldırma.",
+          "kontrol": "Pimin iki yanında boşluk var mı? Pimin üstü görünüyor mu? Kalıbı yandan ve tepeden göstermesini iste.",
+          "hedef": "Yaklaşık 2,5 cm kalınlık, açıkta kalan pim"
+        },
+        {
+          "baslik": "Deliği bozmadan çıkar",
+          "anlatim": "Kalıbı oda sıcaklığında 4-6 saat beklet. Sabun tamamen soğuyup sertleşince önce dış kenarlarını gevşet. Pimi alttan hafifçe itip silikonu delikten çıkar. Sabunu ince ucundan çekme.",
+          "kontrol": "Bekleme süresini ekrana yaz. Sabunun ortasının soğuyup sertleştiğini sor. Deliğin çevresinde çatlak ya da kopma var mı?",
+          "hedef": "4-6 saat, 1 cm çapında açık delik"
+        },
+        {
+          "baslik": "Kordonu geçir",
+          "anlatim": "40 cm'lik kordonu ikiye katla. Kat yerini delikten geçirip 4 cm kadar dışarı çek. İki serbest ucu bu küçük halkanın içinden birlikte geçir. Kordonu yavaşça çekerek sabuna oturt.",
+          "kontrol": "Kat yeri delikten geçmiş mi? İki uç da küçük halkanın içinden çıkıyor mu? Sabunun kenarında çatlak oluşmuş mu?",
+          "hedef": "40 cm kordon, 1 bağlantı halkası"
+        },
+        {
+          "baslik": "Askıyı düğümle",
+          "anlatim": "İki serbest ucu yan yana tutup birlikte tek bir düğüm at. Düğümün üstünde 2 cm kadar uç bırak. Sabunu halkasından kaldırıp dengede durduğuna bak. Kullanımdan sonra havadar bir yere as. Askıyı çocukların erişemeyeceği yerde tut, boyna ya da bileğe geçirme.",
+          "kontrol": "Düğümün iki ucu da tuttuğunu göstermesini iste. Sabun dik asılıyor mu, kordon deliğin kenarını zorluyor mu?",
+          "hedef": "1 kapalı askı halkası, yaklaşık 2 cm serbest uç"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "sabun-oyuncakli",
+      "baslik": "Sürpriz ördekli çocuk sabunu",
+      "alt": "Şeffaf sabunun içinde sarı bir ördek, 3 yaş üstü için, 4-6 saatte donar",
+      "seviye": "Orta",
+      "sure_dk": 45,
+      "renk": "#F4C63D",
+      "kategori": [
+        "sabun",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Çocukların kullanımına uygun, kokusuz ve renksiz şeffaf eritip dökülebilir sabun bazı (120 g)",
+        "Tek parça sarı ördek biçiminde yıkanabilir oyuncak (5 × 4,5 × 0,8 cm, 3 yaş üstüne uygun, en az 60 °C'ye dayanıklı, deliksiz ve boyasız katı plastik)",
+        "Düz tabanlı, yarı saydam yuvarlak silikon kalıp (iç çapı 8 cm, derinliği 3 cm)",
+        "Dijital terazi ve cetvel",
+        "Bıçak ve kesme tahtası",
+        "Mikrodalgaya uygun, kulplu cam ölçü kabı",
+        "Mikrodalga fırın ve fırın eldiveni",
+        "Dijital mutfak termometresi",
+        "Çay kaşığı ve temiz cımbız",
+        "Kürdan",
+        "Oyuncağı yıkamak için su ve temiz havlu",
+        "İnce püskürtmeli şişede %70'lik izopropil alkol (sabun yapımı için)"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Oyuncağı kontrol et",
+          "anlatim": "Bu sabunu yalnız 3 yaşından büyük çocuklar için hazırla. Oyuncak açığa çıktığında boğulma tehlikesi olabilir. Tek parça, sert, kopan parçası olmayan ve küçük parça testinden geçen bir oyuncak seç. Yaş ve ısı uygunluğunu üretici bilgisinden doğrula. Bütün yapım işini bir yetişkin üstlensin.",
+          "kontrol": "Oyuncağın iki yüzünü ve cetvelle boyunu göstermesini iste. Ayrı göz, tekerlek, kapak ya da delik var mı? Yaş, küçük parça ve sıcaklık bilgilerini doğruladığını sor.",
+          "hedef": "1 tek parça ördek, 5 × 4,5 × 0,8 cm"
+        },
+        {
+          "baslik": "Yıka ve yerini dene",
+          "anlatim": "Ördeği suyla yıka, temiz havluyla kurula ve tamamen kurumasını bekle. Kuru kalıbın ortasına yatır. Gagasının ve kuyruğunun kalıba değmediğine bak. Sonra çıkar. Sabun bazının içeriğini kontrol et, çocuğun alerjisi olan bir madde varsa kullanma.",
+          "kontrol": "Kalıbı tepeden göstermesini iste. Ördeğin çevresinde her yönde boşluk var mı? Oyuncağın tamamen kuruduğunu ve içeriği kontrol ettiğini sor.",
+          "hedef": "Her yönde en az yaklaşık 0,6 cm boşluk"
+        },
+        {
+          "baslik": "Şeffaf bazı hazırla",
+          "anlatim": "120 g bazı tart. Tahtada birbirine yakın boyda küçük küplere kesip cam kaba aktar. Bıçağı parmaklarından uzak tut. Çocukları kesme ve ısıtma alanından uzaklaştır.",
+          "kontrol": "Terazinin göstergesini ve küpleri göstermesini iste. Kullanılan bazın kokusuz ve renksiz olduğunu ambalajdan doğruladı mı?",
+          "hedef": "120 g şeffaf baz"
+        },
+        {
+          "baslik": "Köpürtmeden erit",
+          "anlatim": "Her ısıtmadan önce kaşığı ve termometreyi kaptan çıkar. Cam kabı mikrodalgada 500 W'ta önce 15 saniye ısıt. Eldivenle çıkarıp kaşıkla yavaşça karıştır. Sonra 5'er saniyelik aralarla devam et. Sıcaklığı dışarıda ölç. Paket sınırını aşma, kaynatma ve ısıtırken başından ayrılma.",
+          "kontrol": "Termometreyi göstermesini iste. Erimemiş parça ya da yoğun köpük var mı? Isıtma sırasında kaşıkla termometreyi çıkardı mı?",
+          "hedef": "Yaklaşık 55-60 °C, berrak ve akışkan baz"
+        },
+        {
+          "baslik": "Ön yüzü dök",
+          "anlatim": "Kuru kalıbı düz duran teraziye koy ve darasını al. Yaklaşık 7 mm'lik ön kat için 38-40 g şeffaf baz dök. Kabı eldivenle tut, sıcak sabuna dokunma. İri kabarcıkları kürdanla patlat. Oda sıcaklığında 10-15 dakika kadar bekle. Kenara kürdanla dokunduğunda yüzey çökmemeli.",
+          "kontrol": "Terazinin sıfırlandığını ve dökümden sonra 38-40 g gösterdiğini kontrol ettir. Kürdan yüzeyi deliyor mu? Deliyorsa biraz daha beklet.",
+          "hedef": "38-40 g baz, yaklaşık 7 mm ön kat, yaklaşık 10-15 dakika"
+        },
+        {
+          "baslik": "Ördeği ortaya yatır",
+          "anlatim": "Ördeğin göstermek istediğin yüzünü aşağı çevir. Cımbızla önce kuyruğunu, sonra gövdesini yüzeye yatır. Bir kenarını hafifçe kaldırıp altında kalan havayı çıkar. İlk katı delmeden ortasına yerleştir.",
+          "kontrol": "Tepeden bakınca ördek ortada mı? Gagası ve kuyruğu kenardan uzakta mı? Yan görünüşte bir tarafı havada kalmış mı?",
+          "hedef": "Ortada 1 yatay sarı ördek"
+        },
+        {
+          "baslik": "Oyuncağı sabitle",
+          "anlatim": "Kalan baz koyulaştıysa kaşığı ve termometreyi çıkarıp 5'er saniye ısıt. Eldiven kullan, başından ayrılma ve sıcaklığı dışarıda ölç. Kalıp, ön kat ve oyuncak terazideyken darayı yeniden al. Baz 50-52 °C'ye gelince mikrodalgayı kapat. İzopropil alkol yanıcıdır. Havadar bir yerde, ısı kaynaklarından, alevden ve kıvılcımdan uzakta, dökümden hemen önce donmuş yüzeye ve oyuncağa ince bir kat alkol püskürt. Alkolü mikrodalgaya koyma, gözünden uzak tut, buharını soluma ve şişeyi kapat. Ördeğin çevresine kaşıkla yaklaşık 15 g daha sabun ekle. Yükselirse cımbızla hafifçe tut. 5-10 dakika bekle.",
+          "kontrol": "Termometreyi ve ikinci döküm için sıfırlanan terazinin yaklaşık 15 g gösterdiğini kontrol ettir. Ördek ilk katın üstünde duruyor mu, yana kaymış mı?",
+          "hedef": "50-52 °C, yaklaşık 15 g ek baz, toplam yaklaşık 11 mm sabun yüksekliği"
+        },
+        {
+          "baslik": "Ördeği tamamen ört",
+          "anlatim": "Kalan bazı gerekirse kısa aralarla yeniden erit. Kaynatma ve başından ayrılma. 50-52 °C'ye indiğinde mikrodalgayı kapat. Isı ve alevden uzakta, dökümden hemen önce donmuş yüzeye ve oyuncağın açıkta kalan kısmına ince bir kat alkol püskürt ve şişeyi kapat. Kabı eldivenle tutup bazı kaşığın sırtından yavaşça dök. Ördeğin en yüksek noktası da sabunun altında kalsın.",
+          "kontrol": "Termometreyi ve kalıbı yandan göstermesini iste. Oyuncağın üstünde kesintisiz bir sabun katı var mı? Gagası ya da kuyruğu dışarı çıkmış mı?",
+          "hedef": "Yaklaşık 2,5 cm toplam kalınlık, tamamen kapalı oyuncak"
+        },
+        {
+          "baslik": "Çıkar ve güvenle kullan",
+          "anlatim": "Son dökümden sonra 4-6 saat beklet. Sabun tamamen soğuyup sertleşince kalıbı geriye sıyırarak çıkar. Yalnız 3 yaşından büyük çocuklar yetişkin gözetiminde kullansın. Boğulma riski nedeniyle sabunu ve oyuncağı ağızdan uzak tut. Oyuncak gevşer gevşemez yetişkin çıkarıp yıkasın.",
+          "kontrol": "Bekleme süresini ekrana yaz. Sabunun ortasının soğuyup sertleştiğini sor. İki yüzü de göstermesini iste. Oyuncak bütünüyle içeride mi? Yaş sınırını ve gözetim uyarısını anladığını sor.",
+          "hedef": "4-6 saat, 8 cm çapında 1 ördekli sabun"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    }
+  ]
+}

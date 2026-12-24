@@ -62,7 +62,8 @@ try {
   not("boncuk rafları (viral, Dünyadan)", v.raflar.some((r) => r.id === "viral" && r.projeler.length === 5) && v.raflar.some((r) => r.id === "kultur" && r.projeler.length === 3));
   const aksesuar = v.ne.find((n) => n.id === "aksesuar");
   not("Ne yapılır: aksesuar dört atölyeden", aksesuar && new Set(aksesuar.kaynak.map((k) => k.atolye)).size === 3 && aksesuar.kaynak.length === 4, JSON.stringify(aksesuar));
-  not("yakında listesi", v.yakinda.length === 5 && v.yakinda[0].ad === "Dikiş ve terzilik");
+  // Beş atölye artık kapalı kayıt olarak duruyor; "yakında" listesi boş.
+  not("yakında listesi boş", Array.isArray(v.yakinda) && v.yakinda.length === 0, JSON.stringify(v.yakinda));
   v = (await al("/api/vitrin?atolye=kil&dil=en-US")).j;
   not("en-US vitrin ABD yazımı", v.atolyeler.find((a) => a.id === "boncuk").ad === "Beads and jewelry" && v.ne.some((n) => n.ad === "Jewelry") && !UK.test(JSON.stringify(v)));
   v = (await al("/api/vitrin?atolye=kil&dil=en-GB")).j;
