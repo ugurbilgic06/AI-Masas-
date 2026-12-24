@@ -2,12 +2,14 @@
   // Çalışın sonucu: başlık, puan ve telefonun duyduklarından satırlar.
   import { t } from "../../dil/dil";
   import type { Sonuc } from "../../muzik/degerlendir";
+  import Dalgalar from "./Dalgalar.svelte";
   import Simge from "./Simge.svelte";
 
   let { sonuc }: { sonuc: Sonuc } = $props();
 </script>
 
-<section class={["sonuc", { basarili: sonuc.basarili }]} aria-live="polite">
+<section class={["sonuc", "canli-kart", { basarili: sonuc.basarili }]} aria-live="polite">
+  <Dalgalar />
   <div class="ust">
     <span class="damga" aria-hidden="true"><Simge ad={sonuc.basarili ? "yildiz" : "kulaklik"} boyut={22} /></span>
     <div class="dolgu">
@@ -25,14 +27,18 @@
 <style>
   .sonuc {
     padding: 16px 16px 14px;
-    border: 1px solid var(--cizgi);
-    border-radius: 20px;
-    background: var(--beyaz);
+    --basari: #a5e5c9;
+    --uyari: var(--sari);
+    --tehlike: #ffb697;
+    --ikincil: #ffebc4;
+    --murekkep: #fff6e7;
   }
 
   .sonuc.basarili {
     border-color: var(--basari-cizgi);
   }
+
+  h3 { color: var(--sari); font-weight: 500; }
 
   .ust {
     display: flex;
@@ -46,8 +52,8 @@
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: var(--keten);
-    color: var(--ikincil);
+    background: var(--altin);
+    color: #351a09;
   }
 
   .basarili .damga {

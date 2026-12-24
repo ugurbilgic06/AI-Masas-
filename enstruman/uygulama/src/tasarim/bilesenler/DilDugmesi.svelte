@@ -43,9 +43,9 @@
     flex: none;
     align-items: center;
     gap: 7px;
-    min-height: 44px;
+    min-height: 48px;
     padding: 8px 13px 8px 12px;
-    border: 1.5px solid var(--kontrol-cizgi);
+    border: 1px solid var(--kenarlik);
     border-radius: 99px;
     background: var(--beyaz);
     color: var(--murekkep);
@@ -54,12 +54,7 @@
     letter-spacing: -0.01em;
   }
 
-  /* Karşılama afişinin limon zemininde: kâğıt zemin, çam çerçeve (her iki görünümde aynı). */
-  .dil-dugme.afis {
-    border-color: #102e28;
-    background: var(--kagit-sabit);
-    color: #102e28;
-  }
+  .dil-dugme.afis { box-shadow: var(--golge-kart); }
 
   .not {
     margin-top: 14px;

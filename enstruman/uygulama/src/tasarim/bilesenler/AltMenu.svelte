@@ -32,7 +32,8 @@
     height: var(--menu);
     padding: 0 var(--sag) var(--alt) var(--sol);
     border-top: 1px solid var(--cizgi);
-    background: var(--beyaz);
+    background: var(--serit);
+    box-shadow: 0 -5px 17px #42291a0a;
   }
 
   .icerik {
@@ -49,7 +50,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    position: relative;
+    gap: 5px;
     min-width: 0;
     color: var(--ikincil);
     font-size: 12px;
@@ -74,12 +76,17 @@
   }
 
   .sekme.etkin {
-    color: var(--murekkep);
+    color: var(--vurgu-yazi);
     font-weight: 750;
   }
 
-  .sekme.etkin .kap {
-    background: var(--vurgu);
-    color: var(--vurgu-ustu);
+  .sekme.etkin::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    width: 44px;
+    height: 3px;
+    border-radius: 0 0 6px 6px;
+    background: var(--vurgu-yazi);
   }
 </style>

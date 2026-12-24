@@ -205,10 +205,11 @@
     align-items: center;
     gap: 10px;
     width: 100%;
-    min-height: 70px;
+    min-height: 68px;
+    box-shadow: var(--golge-kart);
     padding: 12px 13px;
-    border: 1.5px solid var(--kontrol-cizgi);
-    border-radius: 18px;
+    border: 1px solid var(--kenarlik);
+    border-radius: 15px;
     background: var(--beyaz);
     color: var(--murekkep);
     text-align: start;
@@ -218,9 +219,9 @@
   }
 
   .plan.sec {
-    padding: 11.5px 12.5px;
+    padding: 11px 12px;
     border: 2px solid var(--vurgu-yazi);
-    background: var(--vurgu-zemin);
+    background: linear-gradient(120deg, var(--pirinc-zemin), var(--vurgu-zemin));
   }
 
   .ek .plan {
@@ -240,8 +241,8 @@
   }
 
   .sec .yuv {
-    border-color: var(--vurgu-ustu);
-    background: var(--vurgu-ustu);
+    border-color: var(--vurgu);
+    background: var(--vurgu);
     color: #fff;
   }
 
@@ -258,9 +259,8 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    font-family: var(--baslik);
-    font-size: 18px;
-    font-weight: 800;
+    font-size: 17px;
+    font-weight: 600;
     line-height: 1.2;
   }
 
@@ -270,7 +270,7 @@
     background: var(--hoca-zemin);
     color: var(--murekkep);
     font-family: var(--govde);
-    font-size: 11.5px;
+    font-size: 12px;
     font-style: normal;
     font-weight: 700;
   }
@@ -290,7 +290,8 @@
   .fiyat {
     flex: none;
     text-align: end;
-    white-space: nowrap;
+    max-width: 49%;
+    overflow-wrap: anywhere;
   }
 
   .fiyat b {
@@ -307,7 +308,8 @@
 
   .ek .fiyat {
     width: 100%;
-    padding-inline-start: 32px;
+    padding-inline-start: 30px;
+    max-width: 100%;
     text-align: start;
   }
 
@@ -340,6 +342,7 @@
   }
 
   .baglantilar {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -350,7 +353,7 @@
   .yasal-bag {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: 48px;
     color: var(--vurgu-yazi);
     font-size: 12.5px;
     font-weight: 650;

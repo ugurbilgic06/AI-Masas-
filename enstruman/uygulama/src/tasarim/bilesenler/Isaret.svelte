@@ -1,9 +1,7 @@
 <script lang="ts">
-  // Müzik Hocam işareti "Karşılık": iki nota başı ve onları bağlayan esnek çizgi (yazısız). Renk currentColor;
-  // varsayılan çam yeşili. Limon zeminde, hoca pembesinde ve kâğıt zeminde kullanılır.
-  import { ISARET } from "../resimler";
-
-  let { boyut = 32, renk = "#102e28" }: { boyut?: number; renk?: string } = $props();
+  let { boyut = 32 }: { boyut?: number } = $props();
 </script>
 
-<svg width={boyut} height={boyut} viewBox="0 0 512 512" style:color={renk} aria-hidden="true">{@html ISARET}</svg>
+<svg width={boyut} height={boyut} aria-hidden="true" viewBox="0 0 50 50" style="filter:drop-shadow(0 2px 2px #28120455)">
+  <use href="#atolye-isaret" />
+</svg>

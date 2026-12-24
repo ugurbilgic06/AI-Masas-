@@ -17,7 +17,7 @@
 
 {#if tur === "buyuk"}
   <button type="button" class="kart kart-buyuk" onclick={ac}>
-    <span class="gorsel"><EnstrumanResmi {e} kivilcim={tam} olcek={0.8} /></span>
+    <span class="gorsel"><EnstrumanResmi {e} olcek={0.97} /></span>
     <span class="bilgi">
       <span class="ad-satir"><b class="ad">{enstrumanAdi(e)}</b>{#if telefonDuyar(e)}<span class="duyar" role="img" aria-label={t("Telefon dinler")}><Simge ad="dalga" boyut={18} /></span>{/if}</span>
       <small class="koken">{koken(ui.katalog, e)}</small>
@@ -63,7 +63,8 @@
     position: relative;
     display: block;
     flex: none;
-    height: 126px;
+    height: 130px;
+    width: 100%;
   }
 
   .bilgi {
@@ -90,7 +91,7 @@
     min-width: 0;
     font-family: var(--baslik);
     font-size: 19px;
-    font-weight: 800;
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
@@ -110,6 +111,8 @@
   }
 
   .kart-buyuk .rozet {
+    color: var(--vurgu-yazi);
+    background: var(--keten);
     margin-top: 8px;
   }
 
@@ -157,6 +160,6 @@
 
   .kart-satir .rozet {
     padding: 4px 7px;
-    font-size: 11.5px;
+    font-size: 12px;
   }
 </style>
