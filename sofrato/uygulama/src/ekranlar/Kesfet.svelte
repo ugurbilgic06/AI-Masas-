@@ -368,7 +368,7 @@
       {/if}
 
       <section class="sonuclar" aria-labelledby="sonuc-baslik">
-        <div class="sonuc-ust">
+        <div class={["sonuc-ust", { sakli: !sonuclar.length && yazdirabilir }]}>
           <div class="sonuc-baslik-satiri">
             <h2 class="h2" id="sonuc-baslik">
               {#if seciliRaf}
@@ -401,8 +401,8 @@
           </div>
           {@render sefDugmesi()}
         {:else}
-          <div class="bos-sonuc">
-            <svg
+          <div class={["bos-sonuc", { yazdirmali: yazdirabilir }]}>
+            {#if !yazdirabilir}<svg
               class="bos-cizim"
               viewBox="0 0 120 94"
               fill="none"
@@ -437,7 +437,7 @@
                 stroke-width="2.4"
               />
               <path d="M17 28h8M21 24v8M99 12h7M102.5 8.5v7" />
-            </svg>
+            </svg>{/if}
 
             {#if kesfet.favori && !favoriSayisi}
               <h3 class="h3">{t("Henüz favorin yok.")}</h3>
@@ -886,6 +886,21 @@
     gap: 17px;
     padding: 28px 0 12px;
     text-align: center;
+  }
+
+  /* iPhone klavyesi sayfanın altını örter: "şefe yazdır" düğmesi yukarıda kalmalı. */
+  .sonuc-ust.sakli {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .bos-sonuc.yazdirmali {
+    gap: 12px;
+    padding-top: 0;
   }
 
   .bos-cizim {
