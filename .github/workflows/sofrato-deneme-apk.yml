@@ -1,13 +1,14 @@
 name: Sofrato · geri bildirim deneme APK'sı (dal)
 # Yalnız claude/project-thread-znysq4 dalında çalışır. Mağaza uygulamasının yanına ayrı bir "Sofrato Deneme" kurulur
-# (paket adının sonuna .deneme eklenir; bu yüzden içinde satın alma çalışmaz). Hiçbir dala yazmaz: APK iş çıktısıdır.
+# (paket adının sonuna .deneme eklenir; bu yüzden içinde satın alma çalışmaz). APK iş çıktısıdır. Yalnız gönderim
+# iletisinde [apk-al] varsa APK ayrıca bu dala geçici olarak konur (bulut oturumu iş çıktısını indiremiyor); alınınca silinir.
 on:
   push:
     branches: [claude/project-thread-znysq4]
     paths: ['.github/workflows/sofrato-deneme-apk.yml', 'sofrato/uygulama/src/**', 'sofrato/store-kit/**']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: sofrato-deneme-apk
   cancel-in-progress: true
@@ -40,3 +41,13 @@ jobs:
           name: sofrato-deneme-apk
           path: sofrato/store-kit/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+      - name: APK'yı geçici olarak bu dala koy
+        if: contains(github.event.head_commit.message, '[apk-al]')
+        run: |
+          mkdir -p sofrato/deneme-apk
+          cp sofrato/store-kit/android/app/build/outputs/apk/debug/app-debug.apk sofrato/deneme-apk/sofrato-deneme.apk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f sofrato/deneme-apk/sofrato-deneme.apk
+          git commit -qm "Sofrato: geçici deneme APK'sı, alınınca silinecek (${{ github.run_number }}) [skip ci]"
+          git push -q origin HEAD:claude/project-thread-znysq4
