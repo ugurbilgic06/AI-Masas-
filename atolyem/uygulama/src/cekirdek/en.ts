@@ -471,6 +471,11 @@ export const EN: Record<string, Karsilik> = {
   "Mina": "Mina",
   "Ela": "Ela",
   "Kaan": "Kaan",
+  "Nermin": "Nermin",
+  "Deniz": "Deniz",
+  "Derya": "Derya",
+  "Selin": "Selin",
+  "Cem": "Cem",
   "Kaldığın yer": "Pick up where you left off",
   // 2.0: hoca hafızası
   "{n}. adım": "Step {n}",

@@ -15,12 +15,11 @@ export const ustalar: Record<string, { ad: string; resim: string }> = {
   nakis: { ad: t("Mina"), resim: mina },
   boncuk: { ad: t("Ela"), resim: ela },
   kil: { ad: t("Kaan"), resim: kaan },
-  // Bu beş hocanın henüz adı yok; ad verilene kadar "Hoca".
-  dikis: { ad: t("Hoca"), resim: dikis },
-  kagit: { ad: t("Hoca"), resim: kagit },
-  boya: { ad: t("Hoca"), resim: boya },
-  "mum-sabun": { ad: t("Hoca"), resim: mumSabun },
-  deri: { ad: t("Hoca"), resim: deri },
+  dikis: { ad: t("Nermin"), resim: dikis },
+  kagit: { ad: t("Deniz"), resim: kagit },
+  boya: { ad: t("Derya"), resim: boya },
+  "mum-sabun": { ad: t("Selin"), resim: mumSabun },
+  deri: { ad: t("Cem"), resim: deri },
 };
 
 /** Atölyenin hocası. Portresi henüz olmayan atölyede adsız "Hoca" döner, başka hocanın yüzü gösterilmez. */
