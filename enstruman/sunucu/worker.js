@@ -760,10 +760,13 @@ const GOZLER_KAPALI = `- Öğrencinin kamerası kapalı, sana hiç kare gelmiyor
 // Uygulama 1.0.0 (4) ve sonrası: ders kamera kapalı başlar, öğrenci "Kamerayı aç" düğmesiyle derste açar (düğmenin ekrandaki adı).
 const KAMERA_DUGMESI = { tr: "Kamerayı aç", en: "Turn on camera", es: "Activar cámara", pt: "Ativar câmera", de: "Kamera einschalten", fr: "Activer la caméra", it: "Attiva fotocamera", id: "Nyalakan kamera", ja: "カメラをオン", ko: "카메라 켜기" };
 const kameraDugmesi = (dil) => KAMERA_DUGMESI[dil] || KAMERA_DUGMESI.en;
+// Düğme ekranın üstünde değil, ders çubuğunda (altta, mikrofon ve duraklat düğmelerinin yanında). "Üstte" denince öğrenci
+// sağ üstte aradı ve bulamadı (24 Ara). Tarif, 1.0.0 (4) ve 1.1.0 yerleşimlerinin ikisinde de doğru.
+const KAMERA_YERI = "ekranın alt tarafındaki, mikrofon ve duraklatma düğmelerinin yanındaki";
 const KAMERA_ACILDI = "Öğrenci kamerasını açtı; artık birkaç saniyede bir kare görüyorsun.";
 const gozlerAcilabilir = (dil) => `- Ders öğrencinin kamerası kapalı başladı. "[Uygulama] Öğrenci kamerasını açtı" mesajı gelene kadar:
 ${GOZLER_KAPALI}
-- Elini görmen gerçekten işe yarayacaksa ekranın üstündeki "${kameraDugmesi(dil)}" düğmesine basmasını önerebilirsin; bütün derste en çok iki kez. İstemezse üsteleme, kamerasız sürdür. Kamera kapalıyken yakin_cekim_iste aracını çağırma.
+- Elini görmen gerçekten işe yarayacaksa ${KAMERA_YERI} "${kameraDugmesi(dil)}" düğmesine basmasını önerebilirsin; bütün derste en çok iki kez. Düğmenin yerini yalnız böyle tarif et; ekranın üstünde ya da sağ üstte deme. İstemezse üsteleme, kamerasız sürdür. Kamera kapalıyken yakin_cekim_iste aracını çağırma.
 - O mesaj geldikten sonra kamerası açıktır, yukarıdaki kapalı kamera kuralları biter ve şunlar geçerlidir:
 ${GOZLER}`;
 
@@ -1958,7 +1961,7 @@ export class Oturum extends DurableObject {
           ? `[Uygulama] Tanışma dersi başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle, ${enst.ad} hakkında tek ilginç cümle söyle ve enstrüman elinde mi, yoksa önce sohbet mi etmek istediğini sor.`
           : !adimVar
             ? "[Uygulama] Serbest çalışma başladı. Öğrenciyi tek kısa cümleyle selamla, yapay zekâ hoca olduğunu söyle ve bugün ne çalışmak istediğini sor."
-            : `[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve yapay zekâ hoca olduğunu söyle. ${o.kamera ? "Telefonu, seni ve enstrümanını görecek şekilde yerleştirmesini iste." : o.kameraAc ? `Elini ve enstrümanını da görmeni isterse ekranın üstündeki "${kameraDugmesi(o.dil)}" düğmesine basabileceğini tek kısa cümleyle söyle; yanıtını bekleme.` : "Telefonu enstrümanının yakınına koymasını iste."} Sonra şu anki alıştırmayı kısaca anlat.`;
+            : `[Uygulama] Ders başladı. Öğrenciyi tek kısa cümleyle selamla ve yapay zekâ hoca olduğunu söyle. ${o.kamera ? "Telefonu, seni ve enstrümanını görecek şekilde yerleştirmesini iste." : o.kameraAc ? `Elini ve enstrümanını da görmeni isterse ${KAMERA_YERI} "${kameraDugmesi(o.dil)}" düğmesine basabileceğini tek kısa cümleyle söyle; yanıtını bekleme.` : "Telefonu enstrümanının yakınına koymasını iste."} Sonra şu anki alıştırmayı kısaca anlat.`;
         uygulamaMesaji(ilk);
       } else if (o.dondu != null)
         uygulamaMesaji(`[Uygulama] Öğrenci ${araYazisi(o.dondu)} ara verip geri döndü. Kendini tanıtmadan tek kısa cümleyle tekrar hoş geldin de, nerede kaldığınızı hatırlat ve sıradaki işi söyle.`);
@@ -2047,7 +2050,7 @@ export class Oturum extends DurableObject {
         gonder({ type: "hoca.arac", ad: "yaz", metin });
         cikti = { durum: "gösterildi" };
       } else if (x.name === "yakin_cekim_iste" && !o.kamera) {
-        cikti = { durum: "kamera_kapali", mesaj: `Öğrencinin kamerası kapalı, fotoğraf gelmeyecek. Elini görmek istiyorsan ekranın üstündeki "${kameraDugmesi(o.dil)}" düğmesine basmasını iste; istemezse sözle sürdür.` };
+        cikti = { durum: "kamera_kapali", mesaj: `Öğrencinin kamerası kapalı, fotoğraf gelmeyecek. Elini görmek istiyorsan ${KAMERA_YERI} "${kameraDugmesi(o.dil)}" düğmesine basmasını iste; istemezse sözle sürdür.` };
       } else if (x.name === "yakin_cekim_iste") {
         gecmisEkle("uyg", "Hoca yakından bakmak istedi.");
         gonder({ type: "hoca.arac", ad: "yakin", neden: String(arg.neden || "").slice(0, 120) });

@@ -217,7 +217,7 @@
     border-left: 1px solid var(--cizgi);
     content: "";
   }
-  .eylemler button[aria-pressed="true"], .eylemler .kes { color: var(--vurgu-yazi); background: var(--keten); border-radius: 13px; }
+  .eylemler button[aria-pressed="true"], .eylemler .kes, .eylemler .kamera-ac { color: var(--vurgu-yazi); background: var(--keten); border-radius: 13px; }
   @media (max-height: 770px) {
     .soz { padding: 8px 10px; }
     p { font-size: 15px; margin-top: 5px; line-height: 1.32; }
