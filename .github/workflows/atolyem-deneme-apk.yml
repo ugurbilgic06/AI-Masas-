@@ -1,6 +1,6 @@
 name: Atölyem · deneme APK'sı (tasarım dalı)
 # Yalnız claude/project-thread-pdtgax dalında, bu dosya değişince çalışır. Yayın yapısını (R8) geçici bir anahtarla
-# imzalar, Android öykünücüsünde açar ve AYNI APK'yı atolyem-deneme-3-0 dalına koyar. Play paketinin durduğu
+# imzalar, Android öykünücüsünde açar (-gpu off: 3.0 tasarımı swiftshader_indirect ile öykünücüyü kapatıyor) ve AYNI APK'yı atolyem-deneme-3-0 dalına koyar. Play paketinin durduğu
 # atolyem-derleme dalına dokunmaz.
 on:
   push:
@@ -62,7 +62,7 @@ jobs:
           profile: pixel_7
           ram-size: 4096M
           emulator-boot-timeout: 420
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: true
           script: bash atolyem/deneme/apk-bak.sh "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/cikti/35"
       - name: Öykünücüde aç (Android 34, video açık)
@@ -78,7 +78,7 @@ jobs:
           profile: pixel_7
           ram-size: 4096M
           emulator-boot-timeout: 420
-          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: false
           script: bash atolyem/deneme/apk-bak.sh "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/cikti/34"
       - name: APK'yı ve sonucu atolyem-deneme-3-0 dalına koy
