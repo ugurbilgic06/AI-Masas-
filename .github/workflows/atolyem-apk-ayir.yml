@@ -1,0 +1,54 @@
+name: Atölyem · öykünücü neden kapanıyor (tasarım dalı)
+# Yalnız claude/project-thread-pdtgax dalında, bu dosya değişince çalışır. Yeni bir şey derlemez, hiçbir dala yazmaz:
+# hazır APK'ları aynı öykünücüde açar. eski = atolyem-derleme'deki eski tasarım (karşılaştırma), yeni = 14.
+on:
+  push:
+    branches: [claude/project-thread-pdtgax]
+    paths: ['.github/workflows/atolyem-apk-ayir.yml']
+permissions:
+  contents: read
+concurrency:
+  group: atolyem-apk-ayir
+  cancel-in-progress: true
+jobs:
+  ac:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { ad: eski, dal: atolyem-derleme, dosya: atolyem-deneme.apk, gpu: swiftshader_indirect }
+          - { ad: yeni-guest, dal: atolyem-deneme-3-0, dosya: atolyem-2.0.4-14.apk, gpu: guest }
+          - { ad: yeni-off, dal: atolyem-deneme-3-0, dosya: atolyem-2.0.4-14.apk, gpu: 'off' }
+    steps:
+      - uses: actions/checkout@v4
+      - name: APK'yı al
+        run: |
+          git fetch -q --depth=1 origin ${{ matrix.dal }}
+          git show FETCH_HEAD:${{ matrix.dosya }} > "$RUNNER_TEMP/a.apk"
+          ls -l "$RUNNER_TEMP/a.apk"
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Öykünücüde aç
+        continue-on-error: true
+        timeout-minutes: 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          emulator-boot-timeout: 420
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          disable-animations: false
+          script: bash atolyem/deneme/apk-bak.sh "$RUNNER_TEMP/a.apk" "$RUNNER_TEMP/cikti"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.ad }}
+          path: ${{ runner.temp }}/cikti
