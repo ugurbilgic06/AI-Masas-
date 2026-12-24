@@ -1,6 +1,6 @@
 # Müzik Hocam: tasarım ilkeleri
 
-**Durum (24 Aralık 2026):** uygulamada 21 Aralık'ta seçilen "Canlı ve neşeli" görünüm var (`uygulama/src/tasarim/temel.css`). Mirac 23 Aralık'ta baştan yeni, **yetişkinlere göre** bir görünüm istedi ("oyun gibi, çocuklara hitap ediyor gibi olmasın"); 23 Aralık'ta **Sade** yönünü seçti (her çalgıya çizim; hocayla çalışma bölümü geliştirilecek). Tıklanabilir deneme henüz onaylanmadı: uygulama kodu onaydan sonra yazılır ve bu dosya o zaman güncellenir.
+**Durum (24 Aralık 2026)** — Uygulama onaylanan [Atölye](../tasarim/atolye/deneme.html) görünümünü kullanır. Source Serif 4 başlıklar ve Inter gövde yazısı uygulamaya gömülüdür. Açık zeminde krem kâğıt, koyu görünümde ceviz, ana eylemlerde bakır, ahşap üzerinde pirinç, canlı hoca kartlarında koyu yeşil kullanılır. Ortak renkler ve yüzeyler uygulama/src/tasarim/temel.css içindedir.
 
 ## Görünümden bağımsız kurallar
 

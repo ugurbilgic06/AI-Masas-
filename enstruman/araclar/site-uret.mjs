@@ -4,6 +4,7 @@
 // Kullanım: node enstruman/araclar/site-uret.mjs            yalnız sayfalar
 //           NODE_PATH=$(npm root -g) node enstruman/araclar/site-uret.mjs --resim   telefon ekranları, yazı tipi, paylaşım görseli
 //           (--resim önce magaza/ekran.mjs'nin TR ve EN ekranlarını ister)
+import { atolye, R } from "./atolye.mjs";
 import { createRequire } from "node:module";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -18,11 +19,6 @@ const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.vardan.en
 mkdirSync(join(KOK, "web/sayfa"), { recursive: true });
 mkdirSync(join(KOK, "web/site"), { recursive: true });
 
-const R = { limon: "#BEF544", pembe: "#FFAFD4", cam: "#102E28", kagit: "#FFFEF9", sari: "#FFDA57" };
-const resimler = readFileSync(join(KOK, "uygulama/src/tasarim/resimler.ts"), "utf8");
-const sabit = (ad) => JSON.parse(resimler.match(new RegExp(`export const ${ad} = ("(?:[^"\\\\]|\\\\.)*")`))[1]);
-const cizim = (id) => JSON.parse(resimler.match(new RegExp(`"${id}": ("(?:[^"\\\\]|\\\\.)*")`))[1]);
-const ISARET = sabit("ISARET"), PATLAMA = sabit("PATLAMA"), KIVILCIM = sabit("KIVILCIM");
 
 // Ürün adları sunucudaki URUN_DILLER ile aynı.
 const DILLER = {
@@ -77,17 +73,17 @@ const DILLER = {
     plan: "Untuk lebih banyak pelajaran langsung, pilih paket bulanan atau tahunan. Saat waktumu habis, kamu bisa membeli menit tambahan sekali bayar.",
   },
 };
-const ENSTRUMANLAR = [["gitar", "#FFAFD4"], ["piyano", "#9CE6FF"], ["keman", "#FFC178"], ["ukulele", "#FFDA57"], ["bas-gitar", "#87E8CB"], ["baglama", "#EAC9FF"]];
+const ENSTRUMANLAR = ["gitar", "piyano", "keman", "ukulele", "bas-gitar", "baglama"];
 const kacis = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const katalog = oku("web/enstrumanlar.json").enstrumanlar;
 
-const YAZI = `@font-face{font-family:Bricolage;font-weight:200 800;font-display:swap;src:url(/site/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
-@font-face{font-family:Bricolage;font-weight:200 800;font-display:swap;src:url(/site/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
+const YAZI = `@font-face{font-family:SourceSerif4;font-weight:200 800;font-display:swap;src:url(/site/source-serif-4-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113}
+@font-face{font-family:SourceSerif4;font-weight:200 800;font-display:swap;src:url(/site/source-serif-4-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}`;
 const BICIM = `${YAZI}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:${R.kagit};color:${R.cam};font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,.marka,.dugme,.yakinda,.adimlar b{font-family:Bricolage,system-ui,-apple-system,sans-serif;font-weight:800;letter-spacing:-.02em}
+body{margin:0;background:${R.kagit};color:${R.murekkep};font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,.marka,.dugme,.yakinda,.adimlar b{font-family:SourceSerif4,system-ui,-apple-system,sans-serif;font-weight:550;letter-spacing:-.02em}
 h1,h2{margin:0;text-wrap:balance}
 h1{font-size:clamp(46px,12.8vw,88px);line-height:.97;letter-spacing:-.035em}
 .uzun h1{font-size:clamp(36px,9.4vw,72px);line-height:1.08}
@@ -97,66 +93,66 @@ h1{font-size:clamp(46px,12.8vw,88px);line-height:.97;letter-spacing:-.035em}
 h2{font-size:clamp(31px,5vw,50px);line-height:1.04;letter-spacing:-.03em}
 p{margin:0;text-wrap:pretty}
 a{color:inherit}
-a:focus-visible,summary:focus-visible{outline:3px solid ${R.cam};outline-offset:3px;border-radius:8px}
+a:focus-visible,summary:focus-visible{outline:3px solid ${R.murekkep};outline-offset:3px;border-radius:8px}
 img,svg{display:block}
 .ic{position:relative;max-width:1120px;margin:0 auto;padding-inline:22px}
-.hero{position:relative;overflow:hidden;background:${R.limon}}
-.patlama{position:absolute;color:${R.pembe};width:min(118vw,780px);aspect-ratio:1;right:max(-34vw,-300px);bottom:-120px;transform:rotate(8deg)}
-.patlama.sari{color:${R.sari};width:min(62vw,340px);left:-110px;right:auto;bottom:-70px;transform:rotate(-19deg)}
+.hero{position:relative;overflow:hidden;background:${R.krem}}
+
+
 .ust{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:76px}
 .marka{display:flex;align-items:center;gap:11px;font-size:20px;line-height:1.1;text-decoration:none}
-.marka svg{flex:none;width:40px;height:40px;padding:7px;border-radius:13px;background:${R.cam};color:${R.limon}}
+.marka svg{flex:none;width:40px;height:40px;filter:drop-shadow(0 2px 2px #28120455)}
 .dil{position:relative;z-index:3}
-.dil summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid ${R.cam};border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.dil summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid ${R.murekkep};border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
 .dil summary::-webkit-details-marker{display:none}
-.dil summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid ${R.cam};border-width:0 2px 2px 0;transform:rotate(45deg)}
-.dil ul{position:absolute;right:0;top:52px;margin:0;padding:8px;list-style:none;min-width:200px;background:${R.kagit};border:2px solid ${R.cam};border-radius:20px}
-.dil li a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:600}
-.dil li a:hover,.dil li a[aria-current]{background:${R.limon}}
+.dil summary::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid ${R.murekkep};border-width:0 2px 2px 0;transform:rotate(45deg)}
+.dil ul{position:absolute;right:0;top:52px;margin:0;padding:8px;list-style:none;min-width:200px;background:${R.kagit};border:2px solid ${R.murekkep};border-radius:20px}
+.dil li a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:600}
+.dil li a:hover,.dil li a[aria-current]{background:${R.krem}}
 .iki{display:grid;gap:34px}
 .soz{padding-top:26px}
 .vaat{margin-top:20px;font-size:clamp(18px,2.2vw,22px);line-height:1.42;font-weight:500;max-width:34em}
 .magaza{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.dugme,.yakinda{display:inline-flex;align-items:center;min-height:56px;padding:8px 25px;border-radius:999px;font-size:18px;line-height:1.15;letter-spacing:-.01em;border:2px solid ${R.cam}}
+.dugme,.yakinda{display:inline-flex;align-items:center;min-height:56px;padding:8px 25px;border-radius:999px;font-size:18px;line-height:1.15;letter-spacing:-.01em;border:2px solid ${R.murekkep}}
 .yakinda{padding-inline:21px;font-size:clamp(14.5px,4.1vw,18px);text-align:center;text-wrap:balance}
-.dugme{background:${R.cam};color:${R.limon};text-decoration:none}
-.dugme:hover{background:#1d4a41}
+.dugme{background:${R.murekkep};color:${R.krem};text-decoration:none}
+.dugme:hover{background:#983c1b}
 .not{margin-top:15px;font-size:15px;max-width:32em}
-.telefon{position:relative;width:min(74vw,304px);margin-inline:auto;padding:8px;border-radius:50px;background:${R.cam};box-shadow:0 22px 50px rgb(16 46 40 / 20%)}
+.telefon{position:relative;width:min(74vw,304px);margin-inline:auto;padding:8px;border-radius:50px;background:${R.murekkep};box-shadow:0 22px 50px rgb(48 28 19 / 20%)}
 .telefon img{width:100%;height:auto;aspect-ratio:390/844;border-radius:42px;background:${R.kagit}}
 .hero .telefon{margin-bottom:-150px}
-.kivilcim{position:absolute;width:34px;fill:${R.cam}}
+
 section{padding-block:clamp(56px,8vw,104px)}
 section .iki{align-items:center}
 section p.metin{margin-top:16px;font-size:18px;max-width:36em}
 .adimlar{display:grid;gap:14px;margin:30px 0 0;padding:0;list-style:none;counter-reset:a}
-.adimlar li{display:flex;align-items:center;gap:15px;min-height:76px;padding:14px 20px;border:2px solid ${R.cam};border-radius:24px;background:${R.kagit};counter-increment:a}
-.adimlar li::before{content:counter(a);flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:${R.cam};color:${R.pembe};font:800 20px/1 Bricolage,system-ui,sans-serif}
+.adimlar li{display:flex;align-items:center;gap:15px;min-height:76px;padding:14px 20px;border:2px solid ${R.murekkep};border-radius:24px;background:${R.kagit};counter-increment:a}
+.adimlar li::before{content:counter(a);flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:${R.murekkep};color:${R.kum};font:800 20px/1 SourceSerif4,system-ui,sans-serif}
 .adimlar b{font-size:22px;line-height:1.1}
-.pembe{background:${R.pembe}}
+.kum{background:${R.kum}}
 .aletler{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:30px 0 0;padding:0;list-style:none}
-.aletler li{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 15px;border-radius:26px;font-weight:700;text-align:center}
+.aletler li{background:radial-gradient(#fffbeb,#e6c99f);display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 10px 15px;border-radius:26px;font-weight:700;text-align:center}
 .aletler svg{width:min(100%,112px);height:auto}
 .sari-zemin{background:${R.sari}}
-.guven{padding:clamp(26px,4vw,46px);border:2px solid ${R.cam};border-radius:34px}
+.guven{padding:clamp(26px,4vw,46px);border:2px solid ${R.murekkep};border-radius:34px}
 .guven h2{font-size:clamp(26px,3.4vw,36px)}
 .guven .metin{font-size:16px;max-width:52em}
 .baglar{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px;font-weight:700}
-.baglar a{display:inline-flex;align-items:center;min-height:44px}
-.son{position:relative;overflow:hidden;background:${R.cam};color:${R.limon};text-align:center}
+.baglar a{display:inline-flex;align-items:center;min-height:48px}
+.son{position:relative;overflow:hidden;background:${R.murekkep};color:${R.krem};text-align:center}
 .son .magaza{justify-content:center}
-.son .dugme{background:${R.limon};color:${R.cam};border-color:${R.limon}}
-.son .yakinda{border-color:${R.limon}}
+.son .dugme{background:${R.krem};color:${R.murekkep};border-color:${R.krem}}
+.son .yakinda{border-color:${R.krem}}
 .son .not{margin-inline:auto}
-footer{padding-block:34px 46px;font-size:14px;line-height:1.55;color:#4d6059}
-footer .baglar{margin:0 0 12px;font-size:15px;color:${R.cam}}
+footer{padding-block:34px 46px;font-size:14px;line-height:1.55;color:#6d5847}
+footer .baglar{margin:0 0 12px;font-size:15px;color:${R.murekkep}}
 @media (min-width:820px){
 .ust{min-height:96px}.marka{font-size:23px}
 .iki{grid-template-columns:1.12fr .88fr;gap:56px}
 .ters .telefon{order:-1}.ters{grid-template-columns:.88fr 1.12fr}
 .soz{padding-block:34px 110px;align-self:center}
 .telefon{width:304px}.hero .telefon{width:320px;margin-block:6px -190px}
-.patlama{right:-70px;bottom:-210px}
+
 .adimlar{grid-template-columns:repeat(3,1fr)}
 .aletler{grid-template-columns:repeat(6,1fr)}
 }
@@ -188,8 +184,7 @@ function sayfa(d) {
   const bag = (adres, yazi) => `<a class="dugme" href="${kacis(adres)}">${kacis(yazi)}</a>`;
   const hap = (yazi) => `<span class="yakinda">${kacis(yazi)}</span>`;
   const dugmeler = `<div class="magaza">${blok("ios", bag(APP_STORE, x.ios))}${blok("ios-yakinda", hap(x.iosYakinda))}${blok("play", bag(GOOGLE_PLAY, x.play))}${blok("play-yakinda", hap(x.playYakinda))}${blok("yakinda", hap(x.yakinda))}</div>`;
-  const ucretsiz = `${t("Canlı hocayla ilk {0} dakika ücretsiz.", 10)}${d === "ja" ? "" : " "}${t("Hesap açmak gerekmez. İlerlemen telefonunda kalır.")}`;
-  const patlama = (s) => `<svg class="patlama ${s}" viewBox="0 0 100 100" aria-hidden="true">${PATLAMA}</svg>`;
+  const ucretsiz = `${t("Ücretsiz deneme") + "."}${d === "ja" ? "" : " "}${t("Hesap açmak gerekmez. İlerlemen telefonunda kalır.")}`;
   const h = x.h.map(kacis);
   const [destek, gizlilik, kosul] = d === "tr" ? ["/destek", "/gizlilik", "/kosullar"] : ["/support", "/privacy", "/terms"];
   const sirket = d === "tr"
@@ -205,7 +200,7 @@ function sayfa(d) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${baslik}</title>
 <meta name="description" content="${ozet}">
-<meta name="theme-color" content="${R.limon}">
+<meta name="theme-color" content="${R.krem}">
 <link rel="icon" href="/simge.svg" type="image/svg+xml">
 <link rel="canonical" href="${ALAN}/${d}">
 ${Object.entries(DILLER).map(([k, v]) => `<link rel="alternate" hreflang="${v.kod || k}" href="${ALAN}/${k}">`).join("\n")}
@@ -222,12 +217,13 @@ ${Object.entries(DILLER).map(([k, v]) => `<link rel="alternate" hreflang="${v.ko
 <style>${BICIM}</style>
 </head>
 <body${["ja", "ko", "id"].includes(d) ? ` class="uzun ${d}"` : ""}>
-<header class="hero">${patlama("")}${patlama("sari")}
+${atolye}
+<header class="hero">
 <div class="ic">
-<div class="ust"><a class="marka" href="/${d}"><svg viewBox="0 0 512 512" aria-hidden="true">${ISARET}</svg>${kacis(x.ad)}</a>
+<div class="ust"><a class="marka" href="/${d}"><svg viewBox="0 0 50 50" aria-hidden="true"><use href="#atolye-isaret"/></svg>${kacis(x.ad)}</a>
 <details class="dil"><summary aria-label="${t("Dil")}: ${x.dil}">${x.dil}</summary><ul>${Object.entries(DILLER).map(([k, v]) => `<li><a href="/${k}" lang="${v.kod || k}" hreflang="${v.kod || k}"${k === d ? ' aria-current="page"' : ""}>${v.dil}</a></li>`).join("")}</ul></details></div>
 <div class="iki"><div class="soz"><h1>${t("Sen çal.")}<br>${t("Ben dinlerim.")}</h1>
-<p class="vaat">${t("Telefonun her notayı dinler. Canlı yapay zekâ hocan seni görür, kendi dilinde yol gösterir.")}</p>
+<p class="vaat">${t("Canlı yapay zekâ hocanla kendi dilinde çalış. Çalarken sesin ve duruşun hakkında geri bildirim alabilirsin.")}</p>
 ${dugmeler}
 <p class="not">${ucretsiz}</p></div>
 ${telefon("canli", h[0], true)}</div>
@@ -235,9 +231,9 @@ ${telefon("canli", h[0], true)}</div>
 <main>
 <section><div class="ic"><h2>${h[0]}</h2><p class="metin">${bolum[1]}</p>
 <ol class="adimlar"><li><b>${t("Dinle")}</b></li><li><b>${t("Birlikte")}</b></li><li><b>${t("Sen çal")}</b></li></ol></div></section>
-<section class="pembe"><div class="ic iki"><div><h2>${h[1]}</h2><p class="metin">${bolum[2]}</p></div>${telefon("bul", h[1])}</div></section>
+<section class="kum"><div class="ic iki"><div><h2>${h[1]}</h2><p class="metin">${bolum[2]}</p></div>${telefon("bul", h[1])}</div></section>
 <section><div class="ic"><h2>${h[2]}</h2><p class="metin">${bolum[3]}</p>
-<ul class="aletler">${ENSTRUMANLAR.map(([id, renk]) => `<li style="background:${renk}"><svg viewBox="0 0 120 120" aria-hidden="true">${cizim(id)}</svg>${aletAdi(id)}</li>`).join("")}</ul></div></section>
+<ul class="aletler">${ENSTRUMANLAR.map((id) => `<li><svg viewBox="0 0 600 420" aria-hidden="true"><use href="#atolye-${id}"/></svg>${aletAdi(id)}</li>`).join("")}</ul></div></section>
 <section class="sari-zemin"><div class="ic iki ters"><div><h2>${h[3]}</h2><p class="metin">${bolum[4]}</p></div>${telefon("kesfet", h[3])}</div></section>
 <section><div class="ic iki"><div><h2>${h[4]}</h2><p class="metin">${bolum[6]}</p>
 <p class="metin">${kacis(x.plan)}</p></div>${telefon("akort", h[4])}</div></section>
@@ -260,19 +256,19 @@ console.log(`${Object.keys(DILLER).length} dilde sayfa yazıldı: web/sayfa/`);
 if (process.argv.includes("--resim")) {
   const { chromium } = createRequire(import.meta.url)("playwright");
   const yazi = join(KOK, "uygulama/node_modules/@fontsource-variable");
-  copyFileSync(join(yazi, "bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2"), join(KOK, "web/site/bricolage-latin.woff2"));
-  copyFileSync(join(yazi, "bricolage-grotesque/files/bricolage-grotesque-latin-ext-wght-normal.woff2"), join(KOK, "web/site/bricolage-latin-ext.woff2"));
+  copyFileSync(join(yazi, "source-serif-4/files/source-serif-4-latin-wght-normal.woff2"), join(KOK, "web/site/source-serif-4-latin.woff2"));
+  copyFileSync(join(yazi, "source-serif-4/files/source-serif-4-latin-ext-wght-normal.woff2"), join(KOK, "web/site/source-serif-4-latin-ext.woff2"));
   // Durum çubuğu ve ada mağaza görsellerindekiyle aynı (magaza/gorsel.mjs).
   const gorsel = readFileSync(join(KOK, "magaza/gorsel.mjs"), "utf8");
-  const durum = gorsel.match(/const DURUM = `([\s\S]*?)`;/)[1].replace(/\$\{R\.cam\}/g, R.cam);
+  const durum = gorsel.match(/const DURUM = `([\s\S]*?)`;/)[1].replace(/\$\{R\.murekkep\}/g, R.murekkep);
   const T = await chromium.launch();
   const veri = (yol, tur) => `data:image/${tur};base64,${readFileSync(yol).toString("base64")}`;
   for (const r of ["tr", "en"]) {
     for (const ad of ["canli", "bul", "kesfet", "akort"]) {
       const s = await T.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
       await s.setContent(`<!doctype html><link rel="stylesheet" href="${pathToFileURL(join(yazi, "inter/wght.css")).href}"><style>body{margin:0;position:relative;height:844px;overflow:hidden;font-family:"Inter Variable",system-ui,sans-serif}img{width:390px;height:844px;display:block}
-.durum{position:absolute;inset:0 0 auto;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 35px 0 41px;box-sizing:border-box;color:${R.cam}}.saat{font-weight:650;font-size:17px;padding-top:4px}.sag{width:74px;padding-top:4px}
-.ada{position:absolute;left:133px;top:11px;width:124px;height:36px;background:#000;border-radius:99px}.ev{position:absolute;left:128px;bottom:8px;width:134px;height:5px;background:${R.cam};border-radius:99px}</style>
+.durum{position:absolute;inset:0 0 auto;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 35px 0 41px;box-sizing:border-box;color:${R.murekkep}}.saat{font-weight:650;font-size:17px;padding-top:4px}.sag{width:74px;padding-top:4px}
+.ada{position:absolute;left:133px;top:11px;width:124px;height:36px;background:#000;border-radius:99px}.ev{position:absolute;left:128px;bottom:8px;width:134px;height:5px;background:${R.murekkep};border-radius:99px}</style>
 <img src="${veri(join(process.env.ENSTRUMAN_MAGAZA || "/tmp/enstruman-magaza", r, `${ad}.png`), "png")}"><div class="durum"><span class="saat">9:41</span>${durum}</div><span class="ada"></span><span class="ev"></span>`);
       await s.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
       await s.screenshot({ path: join(KOK, `web/site/ekran-${ad}-${r}.jpg`), type: "jpeg", quality: 80 });
