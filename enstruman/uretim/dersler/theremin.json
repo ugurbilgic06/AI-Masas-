@@ -1,0 +1,402 @@
+{
+  "dersler": [
+    {
+      "id": "theremin-1",
+      "enstruman": "theremin",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tereminle tanış",
+      "en": "Meet the theremin",
+      "alt": "Duruş, anten ayarı ve ilk ses",
+      "alt_en": "Posture, antenna checks and your first tone",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Meet the two antennas",
+            "anlatim": "Start with a classic two-antenna theremin that's already set up. The settings are for the 2022 Moog Etherwave. Face the front panel. Keep your right shoulder about 60 cm from the upright antenna on your right. Set your feet slightly apart and relax your shoulders.",
+            "bak": "Is the loop on your left and your torso steady?",
+            "kurtarma": "If the upright antenna is on your left, move around so the front panel labels face you.",
+            "ipucu": "The right hand controls pitch and the left controls volume."
+          },
+          "baslik": "İki anteni tanı",
+          "anlatim": "Kurulu, iki antenli klasik tereminle başlayalım. Ayarlar Moog Etherwave 2022 için. Ön panele dön. Sağ omzun sağdaki dik antenden yaklaşık 60 cm uzakta olsun. Ayaklarını hafifçe aç, omuzlarını gevşet.",
+          "bak": "Halka solda mı, gövden sabit mi?",
+          "kontrol": "Dik anten sağda, halka solda ve omuzlar rahat.",
+          "kurtarma": "Dik anten soldaysa ön panelin yazıları sana bakacak şekilde yer değiştir.",
+          "ipucu": "Sağ el perdeyi, sol el sesin şiddetini yönetir."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Check the loop",
+            "anlatim": "Check both antennas at each startup. Keep the amp low to protect your hearing. Turn MUTE off. Set VOLUME RANGE to noon. Starting just above the loop, lift your left hand about 5 cm and lower it again.",
+            "bak": "Does your left hand come down without touching the loop?",
+            "kurtarma": "If the sound comes in abruptly, turn VOLUME RANGE slightly counterclockwise. If there's no sound, move your right hand closer to the upright antenna and try again.",
+            "ipucu": "Left hand down for silence."
+          },
+          "baslik": "Halkayı denetle",
+          "anlatim": "Her açılışta iki anteni de kontrol et. İşitmeni korumak için amfiyi kıs. MUTE kapalı olsun. VOLUME RANGE düğmesini saat 12 konumuna getir. Sol elini halkanın hemen üstünden yaklaşık 5 cm kaldırıp geri indir.",
+          "bak": "Sol el halkaya değmeden iniyor mu?",
+          "kontrol": "El kalkınca ses duyuluyor, halkaya yaklaşınca kesiliyor.",
+          "kurtarma": "Ses birden açılıyorsa VOLUME RANGE düğmesini saat yönünün tersine biraz çevir. Ses yoksa sağ elini dik antene yaklaştırıp yeniden dene.",
+          "ipucu": "Sol el aşağı, ses kapanır."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Check the low end",
+            "anlatim": "Lift your left hand away from the loop. With your right shoulder about 60 cm from the upright antenna, let your right arm hang at your side. Listen for a very low tone. Step back a little and listen for it to drop away into silence. Return and lower your left hand.",
+            "bak": "Is the pitch very low with your right hand at your side?",
+            "kurtarma": "If the pitch stays high, turn PITCH RANGE a tiny bit clockwise. If it's silent from the start, try counterclockwise. Listen with your right arm back at your side after each adjustment.",
+            "ipucu": "Listen after releasing the knob."
+          },
+          "baslik": "Kalın ses sınırını denetle",
+          "anlatim": "Sol elini halkadan kaldır. Sağ omzun dik antenden yaklaşık 60 cm uzaktayken sağ kolunu yanına bırak. Çok kalın bir ses ara. Biraz geri çekilince sesin kalınlaşıp kaybolduğunu dinle. Yerine dön ve sol elini indir.",
+          "bak": "Sağ el yandayken ses çok kalın mı?",
+          "kontrol": "Geri çekilirken ses kalınlaşıp kesiliyor.",
+          "kurtarma": "Ses ince kalırsa PITCH RANGE düğmesini saat yönünde çok az çevir. Baştan sessizse ters yönde dene. Her seferinde sağ kolunu yanına indirip dinle.",
+          "ipucu": "Düğmeyi bıraktıktan sonra dinle."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Start your first tone",
+            "anlatim": "Keep your left hand just above the loop. Rest your right index finger on your thumb. Leave about 30 cm between your right hand and the upright antenna. Slowly lift your left hand until you hear a tone, then lower it.",
+            "bak": "Is your right hand steady as the tone starts?",
+            "kurtarma": "If the pitch is too high, move your right hand a few centimetres away from the upright antenna. If too low, move closer.",
+            "ipucu": "Try 30 cm to start. Adjust by ear."
+          },
+          "baslik": "İlk sesi başlat",
+          "anlatim": "Sol elin halkanın hemen üstünde kalsın. Sağ işaret parmağını başparmağına daya. Sağ elinle dik anten arasında yaklaşık 30 cm bırak. Sol elini ses duyulana kadar yavaşça kaldır, sonra indir.",
+          "bak": "Ses başlarken sağ el sabit mi?",
+          "kontrol": "Ses yumuşakça başlıyor ve sol el inince bitiyor.",
+          "kurtarma": "Ses çok inceyse sağ elini dik antenden birkaç santim uzaklaştır. Çok kalınsa yaklaştır.",
+          "ipucu": "30 cm bir deneme mesafesi. Kulağına göre ayarla."
+        }
+      ]
+    },
+    {
+      "id": "theremin-2",
+      "enstruman": "theremin",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tek sesi koru",
+      "en": "Hold a steady tone",
+      "alt": "Sağ eli sabitle, küçük kaymaları düzelt",
+      "alt_en": "Steady your right hand and correct small pitch changes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Choose a comfortable pitch",
+            "anlatim": "After checking the antennas, hold your right hand about 30 cm from the upright antenna. Slowly lift your left hand away from the loop. Slide your right hand toward the antenna or back until the pitch feels comfortable.",
+            "bak": "Does your torso stay still as your right hand moves?",
+            "kurtarma": "If the pitch is too low, move your right hand closer to the upright antenna. If too high, move away.",
+            "ipucu": "Stop your right hand when you find the pitch."
+          },
+          "baslik": "Rahat bir ses seç",
+          "anlatim": "Antenleri kontrol ettikten sonra sağ elini dik antenden yaklaşık 30 cm uzakta tut. Sol elini halkadan yavaşça kaldır. Sağ elini antene doğru ya da geriye kaydırarak rahatça dinlediğin bir ses seç.",
+          "bak": "Sağ el hareket ederken gövden sabit mi?",
+          "kontrol": "Seçtiğin ses net duyuluyor.",
+          "kurtarma": "Ses çok kalınsa sağ elini dik antene yaklaştır. Fazla inceyse uzaklaştır.",
+          "ipucu": "Sesi bulunca sağ elini durdur."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Hold for four counts",
+            "anlatim": "Bring in your chosen tone. Hold both hands still and count evenly to four in your head. Then lower your left hand toward the loop to end the tone.",
+            "bak": "Do you sway back and forth as you count?",
+            "kurtarma": "If the pitch wavers, relax your shoulders, drop your elbows to waist level and try two counts.",
+            "ipucu": "Keep the shape of your fingers steady."
+          },
+          "baslik": "Dörde kadar tut",
+          "anlatim": "Seçtiğin sesi aç. İki elini de yerinde tutup içinden eşit aralıklarla dörde kadar say. Sonra sol elini halkaya indirerek sesi kes.",
+          "bak": "Sayarken öne arkaya sallanıyor musun?",
+          "kontrol": "Ses sayım boyunca incelmeden ya da kalınlaşmadan sürüyor.",
+          "kurtarma": "Ses dalgalanırsa omuzlarını gevşet, dirseklerini bel hizasına indir ve iki sayıyla dene.",
+          "ipucu": "Parmaklarının şeklini koru."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Correct a drift",
+            "anlatim": "Bring the tone back. Move your right hand about half a centimetre toward the upright antenna. Listen for the rise. Slowly draw your hand back to find the starting pitch. Silence it with your left hand.",
+            "bak": "Can you hear the starting pitch on the way back?",
+            "kurtarma": "If you're below the starting pitch, move a little closer to the upright antenna. If still high, move a little farther away.",
+            "ipucu": "Pause and listen after a small correction."
+          },
+          "baslik": "Kaymayı düzelt",
+          "anlatim": "Sesi yeniden aç. Sağ elini dik antene doğru yaklaşık yarım santim oynat. İncelmeyi dinle. Elini yavaşça geri çekip başlangıç sesini bul. Sol elinle sustur.",
+          "bak": "Geri dönerken başlangıç sesini duyuyor musun?",
+          "kontrol": "Ses biraz inceliyor, sonra başladığı perdeye dönüyor.",
+          "kurtarma": "Başlangıçtan daha kalın duyuyorsan dik antene biraz yaklaş. Hâlâ inceyse biraz daha uzaklaş.",
+          "ipucu": "Küçük bir düzeltmeden sonra dur ve dinle."
+        }
+      ]
+    },
+    {
+      "id": "theremin-3",
+      "enstruman": "theremin",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol elle ses dalgaları",
+      "en": "Volume waves with the left hand",
+      "alt": "Aynı perdede yumuşak ve kısa sesler",
+      "alt_en": "Soft swells and short sounds on one pitch",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Swell and fade",
+            "anlatim": "Hold your right hand steady about 30 cm from the upright antenna. Over two counts, lift your left hand about 5 cm from just above the loop. Lower it over two counts. Move mainly from your wrist.",
+            "bak": "Does your right hand stay in place as your left wrist moves?",
+            "kurtarma": "If the sound is too faint, lift your left hand a little higher. If too loud, bring it closer to the loop.",
+            "ipucu": "Same pitch, changing volume."
+          },
+          "baslik": "Sesi büyüt ve söndür",
+          "anlatim": "Sağ elini dik antenden yaklaşık 30 cm uzakta sabitle. Sol elini halkanın hemen üstünden iki sayıda yaklaşık 5 cm kaldır. İki sayıda geri indir. Hareketi çoğunlukla bileğinden yap.",
+          "bak": "Sol bilek hareket ederken sağ el yerinde mi?",
+          "kontrol": "Ses aynı perdede güçlenip hafifliyor.",
+          "kurtarma": "Ses çok zayıfsa sol elini biraz daha kaldır. Fazla güçlüyse halkaya yaklaştır.",
+          "ipucu": "Perde aynı, sesin gücü değişiyor."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Play three short sounds",
+            "anlatim": "Keep your right hand in place. Lift your left hand quickly away from the loop and lower it immediately. Do this three times in all. Listen for silence in the gaps.",
+            "bak": "Does your left hand come close to the loop each time?",
+            "kurtarma": "If the sounds run together, bring your left hand a little closer to the loop and wait before lifting it again.",
+            "ipucu": "Find silence after each sound."
+          },
+          "baslik": "Üç kısa ses çıkar",
+          "anlatim": "Sağ elin yerinde kalsın. Sol elini halkadan hızla kaldırıp hemen geri indir. Bu hareketi toplam üç kez yap. Aralarda sessizliği dinle.",
+          "bak": "Sol el her seferinde halkaya yaklaşıyor mu?",
+          "kontrol": "Birbirinden ayrı kısa sesler duyuluyor.",
+          "kurtarma": "Sesler birleşirse sol elini halkaya biraz daha yaklaştır ve yeniden kaldırmadan önce bekle.",
+          "ipucu": "Her sesin sonunda sessizliği bul."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Short, short, long",
+            "anlatim": "Play two short sounds with your left hand. On the third lift, keep your hand up for two counts. Lower it slowly to finish.",
+            "bak": "Does your right hand move during the long sound?",
+            "kurtarma": "If the long sound cuts off early, keep your left wrist up until both counts are over.",
+            "ipucu": "Let the long sound fade gradually."
+          },
+          "baslik": "Kısa, kısa, uzun",
+          "anlatim": "Sol elinle iki kısa ses çıkar. Üçüncü kez kaldırdığında elini iki sayım boyunca yukarıda tut. Yavaşça indirerek bitir.",
+          "bak": "Uzun seste sağ el kıpırdıyor mu?",
+          "kontrol": "İki kısa sesin ardından uzun bir ses sönerek bitiyor.",
+          "kurtarma": "Uzun ses erken kesilirse iki sayım bitene kadar sol bileğini yukarıda tut.",
+          "ipucu": "Uzun sesi acele etmeden söndür."
+        }
+      ]
+    },
+    {
+      "id": "theremin-4",
+      "enstruman": "theremin",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki ses arasında kay",
+      "en": "Glide between two pitches",
+      "alt": "Kalın ve ince sesi kesintisiz bağla",
+      "alt_en": "Connect a lower and a higher pitch without a break",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Choose two stopping points",
+            "anlatim": "With your right hand about 30 cm from the upright antenna, lift your left hand to start the tone. This is your low pitch. Slide your right hand about 2 cm toward the upright antenna and stop. This is your high pitch. Mute with your left hand.",
+            "bak": "Does your right hand move horizontally toward the upright antenna?",
+            "kurtarma": "If you hear no difference, go a little closer to the upright antenna. If the gap is too wide, shorten the movement.",
+            "ipucu": "Choose both positions by ear."
+          },
+          "baslik": "İki durak seç",
+          "anlatim": "Sağ elin dik antenden yaklaşık 30 cm uzaktayken sol elini kaldırıp sesi aç. Bu senin kalın sesin. Sağ elini dik antene doğru yaklaşık 2 cm kaydır ve dur. Bu da ince sesin. Sol elinle sustur.",
+          "bak": "Sağ el dik antene doğru yatay mı ilerliyor?",
+          "kontrol": "Yakın konumda daha ince bir ses duyuluyor.",
+          "kurtarma": "Farkı duymuyorsan dik antene biraz daha yaklaş. Fark çok büyükse hareketi küçült.",
+          "ipucu": "İki konumu kulağınla seç."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Glide up",
+            "anlatim": "Return your right hand to the low position. Lift your left hand and hold it still. Listen to the low pitch for one count. Glide to the high pitch over two counts and hold it for one.",
+            "bak": "Does your left hand stay at the same height throughout the glide?",
+            "kurtarma": "If the pitch jumps, move your right hand more slowly and evenly.",
+            "ipucu": "Listen to the whole glide."
+          },
+          "baslik": "Yukarı kay",
+          "anlatim": "Sağ elini kalın sesin konumuna geri getir. Sol elini kaldır ve sabit tut. Kalın sesi bir sayım dinle. İki sayımda ince sese kay, orada bir sayım bekle.",
+          "bak": "Kayış boyunca sol el aynı yükseklikte mi?",
+          "kontrol": "Ses kesilmeden inceliyor ve tepede sabitleniyor.",
+          "kurtarma": "Ses birden sıçrarsa sağ elini daha yavaş ve eşit hızla ilerlet.",
+          "ipucu": "Geçişin tamamını dinle."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Glide back down",
+            "anlatim": "Sound the high pitch. Over two counts, move your right hand about 2 cm away from the upright antenna. Stop when you recognize the low pitch. Lower your left hand toward the loop.",
+            "bak": "Does your right hand keep the same finger shape on the way back?",
+            "kurtarma": "If you went too low, bring your right hand a little closer to the upright antenna. If still high, move farther away.",
+            "ipucu": "Keep your torso steady on the way back too."
+          },
+          "baslik": "Aynı yoldan dön",
+          "anlatim": "İnce sesi duyur. Sağ elini iki sayımda dik antenden yaklaşık 2 cm uzaklaştır. Kalın sesi tanıyınca dur. Sol elini halkaya indir.",
+          "bak": "Sağ el dönerken parmakların şekli aynı mı?",
+          "kontrol": "Ses pürüzsüzce kalınlaşıyor ve tanıdık seste duruyor.",
+          "kurtarma": "Fazla kalınlaştıysa sağ elini dik antene biraz yaklaştır. İnce kaldıysa uzaklaştır.",
+          "ipucu": "Dönüşte de gövden sabit kalsın."
+        }
+      ]
+    },
+    {
+      "id": "theremin-5",
+      "enstruman": "theremin",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Geçişi sessiz yap",
+      "en": "Change pitch in silence",
+      "alt": "Sağ el yer değiştirirken sol elle sesi kapat",
+      "alt_en": "Mute with the left hand while the right changes position",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Mute first",
+            "anlatim": "With your right hand about 30 cm from the upright antenna, lift your left hand. Hold the low pitch for two counts. Keep your right hand still as you lower your left hand to just above the loop.",
+            "bak": "Is your right hand still in place as the sound ends?",
+            "kurtarma": "If the pitch bends upward at the end, keep your right hand still until you hear silence.",
+            "ipucu": "Left hand down first."
+          },
+          "baslik": "Önce sesi kes",
+          "anlatim": "Sağ elin dik antenden yaklaşık 30 cm uzaktayken sol elini kaldır. Kalın sesi iki sayım tut. Sağ elini oynatmadan sol elini halkanın hemen üstüne indir.",
+          "bak": "Ses biterken sağ el hâlâ yerinde mi?",
+          "kontrol": "Ses incelmeden kesiliyor.",
+          "kurtarma": "Sonda ince bir kıvrım duyarsan sağ elini sessizlik başlayana kadar beklet.",
+          "ipucu": "Önce sol el iner."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Move in the silence",
+            "anlatim": "Keep your left hand near the loop and move your right hand about 2 cm closer to the upright antenna. Once your right hand stops, lift your left. Listen to the high pitch and mute again.",
+            "bak": "Does your left hand rise after your right hand stops?",
+            "kurtarma": "If you hear a slide, leave your left hand just above the loop for one more count.",
+            "ipucu": "Right hand stops, left hand rises."
+          },
+          "baslik": "Sessizlikte yer değiştir",
+          "anlatim": "Sol elin halkaya yakınken sağ elini dik antene yaklaşık 2 cm yaklaştır. Sağ elin durunca sol elini kaldır. İnce sesi dinle ve yeniden sustur.",
+          "bak": "Sağ el durduktan sonra mı sol el kalkıyor?",
+          "kontrol": "İnce ses doğrudan başlıyor, arada kayma duyulmuyor.",
+          "kurtarma": "Kayma duyarsan sol elini halkanın hemen üstünde bir sayım daha beklet.",
+          "ipucu": "Sağ el durur, sol el kalkar."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Go from high to low",
+            "anlatim": "Sound the high pitch again. Lower your left hand to mute. Move your right hand about 2 cm away from the upright antenna and stop. Lift your left hand to sound the low pitch, then lower it.",
+            "bak": "Is your left hand close to the loop while your right hand moves back?",
+            "kurtarma": "If the low pitch still sounds too high, move your right hand a little farther away during the silence.",
+            "ipucu": "Make the return silent too."
+          },
+          "baslik": "İnceden kalına geç",
+          "anlatim": "İnce sesi yeniden aç. Sol elini indirip sesi kes. Sağ elini dik antenden yaklaşık 2 cm uzaklaştırıp durdur. Sol elini kaldırarak kalın sesi duyur, sonra indir.",
+          "bak": "Sağ el geri gelirken sol el halkaya yakın mı?",
+          "kontrol": "İnce ve kalın ses arasında kısa bir sessizlik var.",
+          "kurtarma": "Kalın ses hâlâ ince geliyorsa sağ elini sessizlikte biraz daha uzaklaştır.",
+          "ipucu": "Dönüşü de sessiz yap."
+        }
+      ]
+    },
+    {
+      "id": "theremin-6",
+      "enstruman": "theremin",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıda",
+      "en": "By the shore",
+      "alt": "Üç sesle özgün bir soru ve cevap",
+      "alt_en": "An original question and answer using three pitches",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Choose three pitches",
+            "anlatim": "Start the tone with your right hand about 30 cm from the upright antenna. This is low. Move about 1 cm closer to the upright antenna and listen to the middle pitch. Move another centimetre closer for high. Mute with your left hand.",
+            "bak": "Does your right hand pause briefly at each position?",
+            "kurtarma": "If the pitches sound too similar, make the movements a little bigger. If too far apart, make them smaller.",
+            "ipucu": "The middle pitch lies between the other two."
+          },
+          "baslik": "Üç sesi seç",
+          "anlatim": "Sağ elin dik antenden yaklaşık 30 cm uzaktayken sesi aç. Bu kalın ses. Dik antene yaklaşık 1 cm yaklaş ve orta sesi dinle. Bir santim daha yaklaş, ince sesi dinle. Sol elinle sustur.",
+          "bak": "Her durakta sağ el kısa süre duruyor mu?",
+          "kontrol": "Kalın, orta ve ince sesler birbirinden ayırt ediliyor.",
+          "kurtarma": "Sesler çok yakınsa hareketleri biraz büyüt. Aralıklar fazla genişse küçült.",
+          "ipucu": "Orta ses iki durağın arasında."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Return to the low position and start the tone. Play low on one, glide to middle on two and reach high on three. Hold high through four, then lower your left hand.",
+            "bak": "Does your left hand stay up for all four counts?",
+            "kurtarma": "If you reach high too soon, linger on the middle pitch on count two.",
+            "ipucu": "Low, middle, high, hold."
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "Kalın konuma dön ve sesi aç. Birde kalın sesi çal, ikide orta sese kay, üçte ince sese ulaş. Dördüncü sayımın sonuna kadar ince sesi tut, sonra sol elini indir.",
+          "bak": "Sol el dört sayım boyunca yukarıda mı?",
+          "kontrol": "Soru kesintisiz yükseliyor ve ince seste uzuyor.",
+          "kurtarma": "İnce sese erken varırsan ikinci sayımda orta seste biraz bekle.",
+          "ipucu": "Kalın, orta, ince, tut."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Start at the high position. Play high on one, middle on two and low on three. At each change, lower your left hand, move your right hand about 1 cm away from the upright antenna, then bring the sound back. Hold low through four and fade out.",
+            "bak": "Does your left hand dip before your right hand moves at each change?",
+            "kurtarma": "If you hear sliding, count more slowly and bring the sound back when your right hand stops.",
+            "ipucu": "High, middle, low, hold."
+          },
+          "baslik": "Cevabı çal",
+          "anlatim": "İnce konumdan başla. Birde ince, ikide orta, üçte kalın sesi çal. Her geçişte sol elini indir, sağ elini yaklaşık 1 cm dik antenden uzaklaştır, sonra sesi aç. Kalın sesi dördüncü sayımın sonuna kadar tutup söndür.",
+          "bak": "Her geçişte sol el sağ elden önce mi iniyor?",
+          "kontrol": "Cevap ayrı ayrı duyulan seslerle kalına iniyor.",
+          "kurtarma": "Kayma duyarsan daha yavaş say ve sağ elin durunca sesi aç.",
+          "ipucu": "İnce, orta, kalın, tut."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Join the question and answer",
+            "anlatim": "Glide through the question in four counts. Rest for one count. Start the answer with your right hand in the high position. Return to low in separate sounds over four counts and slowly lower your left hand.",
+            "bak": "Does your right hand keep the high position during the rest?",
+            "kurtarma": "If the answer starts with a slide, move only your left hand during the rest.",
+            "ipucu": "Rise, rest, come down in steps."
+          },
+          "baslik": "Soru ve cevabı birleştir",
+          "anlatim": "Dört sayımda soruyu kayarak çal. Bir sayım sessiz kal. Sağ elin ince konumdayken cevaba başla. Dört sayımda ayrı seslerle kalına dön ve sol elini yavaşça indir.",
+          "bak": "Arada sağ el ince konumu koruyor mu?",
+          "kontrol": "Yükseliş akıcı, iniş kesik kesik ve bitiş yumuşak.",
+          "kurtarma": "Cevabın başlangıcı kayıyorsa aradaki sessizlikte yalnız sol elini hareket ettir.",
+          "ipucu": "Yüksel, sus, basamak basamak in."
+        }
+      ]
+    }
+  ]
+}

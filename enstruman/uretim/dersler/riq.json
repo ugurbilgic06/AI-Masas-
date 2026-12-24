@@ -1,0 +1,398 @@
+{
+  "dersler": [
+    {
+      "id": "riq-1",
+      "enstruman": "riq",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Rıkla tanış",
+      "en": "Meet the riq",
+      "alt": "Kabare tutuşu ve ilk düm",
+      "alt_en": "Cabaret grip and your first dum",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol elle C yap",
+          "anlatim": "Sentetik derili Arap rıkıyla çalışacağız. Sağ elle çalmak için sol elini C gibi aç. Çerçeveyi bu ele oturt. Bir zil grubu C’nin ortasında aşağı baksın.",
+          "bak": "Ziller C’nin ortasında mı?",
+          "kontrol": "Zil grubu sol elin açıklığında görünüyor.",
+          "kurtarma": "Elinin ortasına ahşap denk geldiyse çerçeveyi bir zil grubu gelene kadar çevir.",
+          "ipucu": "C’nin içine bir zil grubu al.",
+          "en": {
+            "baslik": "Make a C with your left hand",
+            "anlatim": "We’ll use an Arabic riq with a synthetic head. To play right-handed, shape your left hand like a C. Rest the frame in that hand with one set of jingles facing down in the middle of the C.",
+            "ipucu": "Cradle one jingle set in the C.",
+            "bak": "Are the jingles in the middle of the C?",
+            "kurtarma": "If wood sits in the gap, turn the frame until a jingle set sits there."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Rıkı dengele",
+          "anlatim": "Sol başparmağını arkadaki zile daya. Sol işaret parmağın derinin çerçeveyle birleştiği yeri tutsun. Rıkı hafifçe öne eğ. Sağ elini serbest bırak. Sol elin yorulursa ara ver.",
+          "bak": "Sağ el çerçeveye dayanıyor mu?",
+          "kontrol": "Sağ el ayrılınca rık sol elde dengede kalıyor.",
+          "kurtarma": "Rık kayarsa sol orta parmağını da işaret parmağının yanına koy.",
+          "ipucu": "Sol el tutar, sağ el çalar.",
+          "en": {
+            "baslik": "Balance the riq",
+            "anlatim": "Rest your left thumb against the back jingle. Hold the seam where the head meets the frame with your left index finger. Tilt the riq slightly forward. Keep your right hand free. Rest if your left hand tires.",
+            "ipucu": "Hold with the left, play with the right.",
+            "bak": "Is your right hand resting on the frame?",
+            "kurtarma": "If the riq slips, place your left middle finger beside your index finger."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Gerginliği kontrol et",
+          "anlatim": "Önce deriye bak. Gergin ve düzgünse sesini dene. Sağ işaret parmağının etli kısmıyla merkezin hemen yanına hafifçe vur. Bu tok sese düm diyoruz. Belirli bir nota aramıyoruz.",
+          "bak": "Deri düzgün mü? Düm açıkça duyuluyor mu?",
+          "kontrol": "Deri gergin görünüyor ve tok bir ses duyuluyor.",
+          "kurtarma": "Deri gevşekse dur. Modelinin gerginlik ayarı için üreticinin kılavuzuna bak.",
+          "ipucu": "Önce deriye bak, sonra sesi dinle.",
+          "en": {
+            "baslik": "Check the tension",
+            "anlatim": "Look at the head first. If it looks taut and smooth, test the sound. Tap just off center with the pad of your right index finger. We call this low sound dum. There’s no target pitch.",
+            "ipucu": "Look first, then listen.",
+            "bak": "Is the head smooth? Can you hear the dum clearly?",
+            "kurtarma": "If the head is loose, stop. Check the maker’s guide for tension instructions for your model."
+          }
+        }
+      ]
+    },
+    {
+      "id": "riq-2",
+      "enstruman": "riq",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dümle zamanı tut",
+      "en": "Keep time with dum",
+      "alt": "Dört eşit sayıda ses ve boşluk",
+      "alt_en": "Sound and space over four even counts",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dümü açık çal",
+          "anlatim": "Sağ bileğini kapı kolu çevirir gibi hafifçe sola döndür. İşaret parmağının etli kısmıyla merkezin hemen yanına vurup çek. Sesin sönmesini dinle.",
+          "bak": "Parmak deride kalıyor mu?",
+          "kontrol": "Düm vuruştan sonra kısa süre tınlıyor.",
+          "kurtarma": "Ses kesiliyorsa parmağını deriye bastırmadan geri çek.",
+          "ipucu": "Vur ve çek.",
+          "en": {
+            "baslik": "Let the dum ring",
+            "anlatim": "Turn your right wrist slightly to the left as if turning a doorknob. Strike just off center with your index finger pad and lift away. Listen to the sound fade.",
+            "ipucu": "Strike and lift.",
+            "bak": "Does your finger stay on the head?",
+            "kurtarma": "If the sound cuts off, lift your finger without pressing into the head."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birde vur",
+          "anlatim": "D, düm demek. Her çizgide bir sayı boyunca vurma. Bir, iki, üç, dört diye eşit aralıklarla say. Yalnız birde düm çal.",
+          "bak": "Dörde kadar sayıyor musun?",
+          "kontrol": "Dümden sonra üç sayı boyunca yeni vuruş duyulmuyor.",
+          "kurtarma": "Boşluğu kısaltıyorsan iki, üç, dört diye sesli say.",
+          "ipucu": "Boşlukta da say.",
+          "en": {
+            "baslik": "Play on one",
+            "anlatim": "D means dum. Each dash means one count without a strike. Count one, two, three, four evenly. Play dum only on one.",
+            "ipucu": "Keep counting through the rest.",
+            "bak": "Do you count all the way to four?",
+            "kurtarma": "If you shorten the gap, say two, three, four aloud."
+          },
+          "hedef": {
+            "desen": "D---",
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçe bir düm ekle",
+          "anlatim": "Dört sayıyı iki tur tekrarla. Her turda bir ve üçte düm çal. İki ve dörtte bekle.",
+          "bak": "Tur değişince hızlanıyor musun?",
+          "kontrol": "Dümler eşit aralıklarla duyuluyor.",
+          "kurtarma": "Yeni tura erken giriyorsan dördü sesli söyle.",
+          "ipucu": "Bir vur, bir bekle.",
+          "en": {
+            "baslik": "Add a dum on three",
+            "anlatim": "Count to four twice. Play dum on one and three each time. Rest on two and four.",
+            "ipucu": "Play one, rest one.",
+            "bak": "Do you speed up between rounds?",
+            "kurtarma": "If you restart early, say four aloud."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "bolum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "riq-3",
+      "enstruman": "riq",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kenarda tek",
+      "en": "Tek at the edge",
+      "alt": "Tok düm ile ince teki ayırt et",
+      "alt_en": "Hear the difference between low dum and high tek",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yüzük parmağını kullan",
+          "anlatim": "Sağ bileğini hafifçe sağa çevir. Sağ yüzük parmağının ucuyla deriye, çerçevenin hemen içinden vur. Bu ince sesin adı tek.",
+          "bak": "Parmak deriye mi değiyor?",
+          "kontrol": "Parmak ucu kenardaki deriye değiyor ve ince bir ses çıkıyor.",
+          "kurtarma": "Çerçeveye çarpıyorsan parmağını biraz merkeze doğru kaydır.",
+          "ipucu": "Kenarın hemen içi.",
+          "en": {
+            "baslik": "Use your ring finger",
+            "anlatim": "Turn your right wrist slightly to the right. Tap the head just inside the rim with the tip of your right ring finger. This higher sound is called tek.",
+            "ipucu": "Just inside the rim.",
+            "bak": "Does your finger touch the head?",
+            "kurtarma": "If you hit the frame, shift your finger slightly toward the center."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki tek çal",
+          "anlatim": "T, tek demek. Dörde kadar sayarken bir ve üçte sağ yüzük parmağınla tek çal. İki ve dörtte dinle.",
+          "bak": "İki ses de ince mi?",
+          "kontrol": "İki tek birbirine benziyor.",
+          "kurtarma": "İkinci ses kalınlaşırsa derinin kenarına geri dön.",
+          "ipucu": "Aynı parmak, aynı yer.",
+          "en": {
+            "baslik": "Play two teks",
+            "anlatim": "T means tek. Count to four and play tek with your right ring finger on one and three. Listen on two and four.",
+            "ipucu": "Same finger, same spot.",
+            "bak": "Are both sounds high?",
+            "kurtarma": "If the second sound is lower, return to the edge of the head."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Düm ve teki karşılaştır",
+          "anlatim": "Birde merkeze yakın bir düm çal. İkide bekle. Üçte kenarda tek çal. Dörtte bekle. Aynı sırayı tekrarla.",
+          "bak": "Üçteki ses daha ince mi?",
+          "kontrol": "Tok ve ince sesler sırayla duyuluyor.",
+          "kurtarma": "Sesler benziyorsa dümde işaret, tekte yüzük parmağını kullandığını kontrol et.",
+          "ipucu": "Düm içte, tek kenarda.",
+          "en": {
+            "baslik": "Compare dum and tek",
+            "anlatim": "Play dum near the center on one. Rest on two. Play tek at the edge on three. Rest on four. Repeat the sequence.",
+            "ipucu": "Dum inward, tek at the edge.",
+            "bak": "Is the sound on three higher?",
+            "kurtarma": "If they sound alike, check that you use your index finger for dum and ring finger for tek."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "riq-4",
+      "enstruman": "riq",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Zilleri konuştur",
+      "en": "Bring out the jingles",
+      "alt": "Aynı zile iki elle sırayla vur",
+      "alt_en": "Alternate hands on one jingle",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Öndeki zili bul",
+          "anlatim": "Sol elindeki C’ye bak. Başparmağın arkadaki zile dayalı kalsın. Aynı grupta, C’nin ortasına en yakın ön zili sağ yüzük parmağınla göster.",
+          "bak": "İki parmak aynı zil grubunda mı?",
+          "kontrol": "Sol başparmak arkada, sağ yüzük parmağı önde görünüyor.",
+          "kurtarma": "Yan gruba uzandıysan sol başparmağının önündeki gruba dön.",
+          "ipucu": "Tek grup, iki yüz.",
+          "en": {
+            "baslik": "Find the front jingle",
+            "anlatim": "Look at the C in your left hand. Keep your thumb against the back jingle. With your right ring finger, point to the front jingle closest to the middle of the C in that set.",
+            "ipucu": "One set, two sides.",
+            "bak": "Are both fingers at the same jingle set?",
+            "kurtarma": "If you reached for the next set, return to the set in front of your left thumb."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Zile hafifçe vur",
+          "anlatim": "Sağ yüzük parmağınla öndeki zile hafifçe vurup çek. Metal sesini dinle. Ziller gür çıkabilir, rıkı kulağından uzak tut.",
+          "bak": "Metal sesi seçiliyor mu?",
+          "kontrol": "Deri sesi olmadan zil duyuluyor.",
+          "kurtarma": "Birçok zil birden çalıyorsa rıkı hafifçe öne eğ ve yeniden dene.",
+          "ipucu": "Hafifçe dokun.",
+          "en": {
+            "baslik": "Tap the jingle lightly",
+            "anlatim": "Tap the front jingle lightly with your right ring finger and lift away. Listen for the metallic sound. Jingles can be loud, so keep the riq away from your ears.",
+            "ipucu": "Use a light touch.",
+            "bak": "Can you hear the metallic sound?",
+            "kurtarma": "If several jingles sound together, tilt the riq slightly forward and try again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Eller sırayla",
+          "anlatim": "Aynı ön zile iki elinin yüzük parmaklarıyla sırayla vur. Dört eşit sayıda sağ, sol, sağ, sol çal.",
+          "bak": "Sol parmak da aynı zile ulaşıyor mu?",
+          "kontrol": "Aynı zilde sağ ve sol yüzük parmakları sırayla görünüyor.",
+          "kurtarma": "Sıra karışırsa yalnız sağ ve sol çal, dur ve yeniden başla.",
+          "ipucu": "İki yüzük parmağı, tek zil.",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Alternate your ring fingers on that same front jingle. Play right, left, right, left over four even counts.",
+            "ipucu": "Two ring fingers, one jingle.",
+            "bak": "Does your left finger reach the same jingle?",
+            "kurtarma": "If you lose the order, play just right and left, pause and restart."
+          }
+        }
+      ]
+    },
+    {
+      "id": "riq-5",
+      "enstruman": "riq",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Boşluğun yerini değiştir",
+      "en": "Move the rest",
+      "alt": "Düm ve teki art arda çal",
+      "alt_en": "Play dum and tek back to back",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce söyle",
+          "anlatim": "Rıkı çalmadan dört eşit sayıya düm, tek, sus, tek hecelerini yerleştir. İkinci turda sus yerine içinden üç de.",
+          "bak": "Son tek dörtte mi?",
+          "kontrol": "İki tek arasında bir sayılık boşluk duyuluyor.",
+          "kurtarma": "Son tek erken gelirse üçü tekrar sesli say.",
+          "ipucu": "Üçü içinden say.",
+          "en": {
+            "baslik": "Say it first",
+            "anlatim": "Without playing, say dum, tek, rest, tek over four even counts. On the second round, silently count three instead of saying rest.",
+            "ipucu": "Count three silently.",
+            "bak": "Does the last tek land on four?",
+            "kurtarma": "If the last tek comes early, count three aloud again."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Söylediğini çal",
+          "anlatim": "Birde düm, ikide tek çal. Üçte bekle, dörtte bir tek daha çal. Sağ işaret parmağından yüzük parmağına geçişi dinle.",
+          "bak": "İkideki tek gecikiyor mu?",
+          "kontrol": "Dümün hemen sonraki sayısında ince tek duyuluyor.",
+          "kurtarma": "Geçişte takılırsan saymayı yavaşlatıp yalnız bir ve ikiyi çal.",
+          "ipucu": "Düm, tek, sus, tek.",
+          "en": {
+            "baslik": "Play what you sang",
+            "anlatim": "Play dum on one and tek on two. Rest on three and play another tek on four. Listen as you switch from your right index finger to your ring finger.",
+            "ipucu": "Dum, tek, rest, tek.",
+            "bak": "Is the tek on two late?",
+            "kurtarma": "If the switch feels awkward, slow the count and play just one and two."
+          },
+          "hedef": {
+            "desen": "DT-T",
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Şimdi ikide bekle",
+          "anlatim": "Birde düm çal, ikide bekle. Üç ve dörtte sağ yüzük parmağınla art arda iki tek çal.",
+          "bak": "Tekler yan yana mı?",
+          "kontrol": "Dümden sonra boşluk, ardından iki ince ses duyuluyor.",
+          "kurtarma": "Tekler birbirine karışırsa üç ve dördü daha yavaş say.",
+          "ipucu": "Düm, sus, tek, tek.",
+          "en": {
+            "baslik": "Now rest on two",
+            "anlatim": "Play dum on one and rest on two. Play two consecutive teks with your right ring finger on three and four.",
+            "ipucu": "Dum, rest, tek, tek.",
+            "bak": "Are the teks on consecutive counts?",
+            "kurtarma": "If the teks blur together, count three and four more slowly."
+          },
+          "hedef": {
+            "desen": "D-TT",
+            "bolum": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "riq-6",
+      "enstruman": "riq",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Rıkla soru ve cevap",
+      "en": "Call and response on the riq",
+      "alt": "İki kalıbı bağla ve zille bitir",
+      "alt_en": "Join two patterns and finish with jingles",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki kalıbı bağla",
+          "anlatim": "Dörde kadar iki kez say. İlk turda düm, tek, sus, tek çal. Ara vermeden ikinci turda düm, sus, tek, tek çal.",
+          "bak": "İkinci tur birde dümle başlıyor mu?",
+          "kontrol": "İlk turun son tekiyle ikinci turun dümü arasında fazladan bekleme yok.",
+          "kurtarma": "Geçişte durursan dörtte tek, birde düm çalmayı ayrı çalış.",
+          "ipucu": "Dörtten bire durmadan geç.",
+          "en": {
+            "baslik": "Link the patterns",
+            "anlatim": "Count to four twice. Play dum, tek, rest, tek the first time. Go straight into dum, rest, tek, tek the second time.",
+            "ipucu": "Go straight from four to one.",
+            "bak": "Does the second round start with dum on one?",
+            "kurtarma": "If you pause at the turn, practice tek on four followed by dum on one separately."
+          },
+          "hedef": {
+            "desen": "DT-TD-TT",
+            "bolum": 4
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Zille cevap ver",
+          "anlatim": "Düm, tek, sus, tek çal. Sonraki dört sayıda ön zile yüzük parmaklarınla sağ, sol, sağ, sol vur. Sayma hızını koru.",
+          "bak": "Zile geçince hız değişiyor mu?",
+          "kontrol": "Deri seslerini aynı hızda zil sesleri izliyor.",
+          "kurtarma": "Zili kaçırırsan önce sağ yüzük parmağınla kenarda tek çal, sonra aynı parmakla ön zile vur.",
+          "ipucu": "Son tek ve ilk zil sağ elle.",
+          "en": {
+            "baslik": "Answer with jingles",
+            "anlatim": "Play dum, tek, rest, tek. On the next four counts, tap the front jingle with your ring fingers, right, left, right, left. Keep counting at the same speed.",
+            "ipucu": "Last tek and first jingle with the right hand.",
+            "bak": "Does the pace change on the jingles?",
+            "kurtarma": "If you miss the jingle, practice a tek at the edge with your right ring finger followed by a front jingle tap with that finger."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç turda bitir",
+          "anlatim": "Her tur dört sayı. Önce düm, tek, sus, tek çal. Ardından düm, sus, tek, tek çal. Son turda ön zile sağ, sol, sağ, sol vur ve dur. Zilin sesini dinle.",
+          "bak": "Son zil sol elle mi?",
+          "kontrol": "İki deri kalıbını dört zil vuruşu izliyor ve çalma bitiyor.",
+          "kurtarma": "Sırayı unutursan önce üç turu sesle prova et. Son turda el adlarını söyle.",
+          "ipucu": "İki tur deri, bir tur zil.",
+          "en": {
+            "baslik": "Finish in three rounds",
+            "anlatim": "Each round lasts four counts. Play dum, tek, rest, tek. Then play dum, rest, tek, tek. In the last round, tap the front jingle right, left, right, left and stop. Listen to the jingle fade.",
+            "ipucu": "Two rounds on the head, one on the jingle.",
+            "bak": "Is the last jingle tap with your left hand?",
+            "kurtarma": "If you lose the sequence, rehearse all three rounds aloud. Say the hand names in the last round."
+          }
+        }
+      ]
+    }
+  ]
+}

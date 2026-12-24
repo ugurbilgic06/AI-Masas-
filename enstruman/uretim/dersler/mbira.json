@@ -1,0 +1,370 @@
+{
+  "dersler": [
+    {
+      "id": "mbira-1",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Mbira elde nasıl durur?",
+      "en": "Holding the mbira",
+      "alt": "Üç dil sırasını tanı ve akordu kontrol et.",
+      "alt_en": "Identify the three rows and check the tuning.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dilleri kendine çevir",
+          "anlatim": "Zimbabve’nin Shona çalgısı mbira dzavadzimu ile başlayacağız. Otur, metal diller sana baksın. Tahtanın alt kenarını dizine dayayıp tahtayı dik tut. Solda iki sıra, sağda tek sıra bul.",
+          "bak": "Tahta dik mi?",
+          "kontrol": "Öğrenci soldaki iki sırayı ve sağdaki tek sırayı gösteriyor.",
+          "kurtarma": "Sıralar ters görünüyorsa parmak deliğini sağ alta getir.",
+          "ipucu": "Solda çift, sağda tek.",
+          "en": {
+            "baslik": "Face the keys toward you",
+            "anlatim": "We’ll start with the mbira dzavadzimu of the Shona people of Zimbabwe. Sit with the metal keys facing you. Rest the bottom edge on your knee and hold the board upright. Find two rows on your left and one on your right.",
+            "bak": "Is the board upright?",
+            "kurtarma": "If the rows look reversed, turn the board so the finger hole is at the bottom right.",
+            "ipucu": "Two rows on the left, one on the right."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ellerini yerleştir",
+          "anlatim": "Sağ serçe parmağını sana bakan yüzden arkaya doğru delikten geçir. Sağ orta ve yüzük parmaklarınla tahtayı arkadan destekle. Sol kenarı sol elinin parmak uçlarıyla tut. Başparmaklarını serbestçe oynat.",
+          "bak": "Sağ bilek geriye bükülüyor mu?",
+          "kontrol": "Başparmaklar hareket ederken tahta yerinde kalıyor.",
+          "kurtarma": "Bileğin bükülüyorsa ağırlığı dizine ver. Elin ağrırsa ara ver.",
+          "ipucu": "Tahtayı sıkmadan destekle.",
+          "en": {
+            "baslik": "Place your hands",
+            "anlatim": "Slip your right little finger through the hole from the side facing you toward the back. Support the back with your right middle and ring fingers. Hold the left edge with your left fingertips. Wiggle both thumbs freely.",
+            "bak": "Is the right wrist bent back?",
+            "kurtarma": "If your wrist bends back, let your knee take the weight. Rest if your hand hurts.",
+            "ipucu": "Support the board with a light grip."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kulaktan kontrol et",
+          "anlatim": "Alıştırmadan önce çalgının akorduna ve ses yüksekliğine uygun bir kayıt aç. Sol alt sıranın en sağındaki dili kayıtta dinle. Sol başparmağının eti ve tırnağı dilin ucuna değsin. Aşağı kaydırıp bırak. İki sesi karşılaştır.",
+          "bak": "Aynı konumdaki dil mi dinleniyor?",
+          "kontrol": "Öğrenci çaldığı sesin örneğe yakın mı, daha ince mi, daha kalın mı duyulduğunu söylüyor.",
+          "kurtarma": "Uygun kayıt yoksa veya ses belirgin biçimde farklıysa dilleri oynatmadan yapımcıdan akordu doğrulamasını iste.",
+          "ipucu": "Önce kayıt, sonra aynı dil.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Before you practice, play a reference recording that matches your instrument’s tuning and pitch level. Listen for the rightmost key of the lower left row. Touch the tip with the pad and nail of your left thumb. Slide down off the key. Compare the two sounds.",
+            "bak": "Are you comparing the same key position?",
+            "kurtarma": "If you lack a matching recording or hear a clear difference, leave the keys in place and ask the maker to check the tuning.",
+            "ipucu": "Reference first, then the same key."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-2",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sol başparmakla iki ses",
+      "en": "Two sounds with the left thumb",
+      "alt": "Alt sırada komşu iki dili sırayla çal.",
+      "alt_en": "Alternate two neighboring keys in the lower row.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İçteki dili çal",
+          "anlatim": "Sol alt sıranın en sağındaki dile bu derslerde iç dil diyelim. Sol başparmağının hem eti hem tırnağı ucuna değsin. Aşağı kayıp dili bırak. Sesin sönüşünü dinle.",
+          "bak": "Başparmak dili bıraktı mı?",
+          "kontrol": "Tek bir ses başlıyor ve giderek hafifliyor.",
+          "kurtarma": "Ses hemen kesiliyorsa başparmağını dilin üstüne geri koymadan bekle.",
+          "ipucu": "Çal ve dinle.",
+          "en": {
+            "baslik": "Play the inner key",
+            "anlatim": "We’ll call the rightmost key in the lower left row the inner key. Touch its tip with both the pad and nail of your left thumb. Slide down off the key. Listen as the sound fades.",
+            "bak": "Does the thumb clear the key?",
+            "kurtarma": "If the sound cuts off, wait before putting your thumb back on the key.",
+            "ipucu": "Play and listen."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir dil sola geç",
+          "anlatim": "İç dili çal. Aynı alt sırada hemen solundaki komşu dili sol başparmağınla aşağı doğru çal. Hangisi daha ince geliyor?",
+          "bak": "Başparmak alt sırada mı kalıyor?",
+          "kontrol": "İki ayrı ses duyuluyor.",
+          "kurtarma": "Bir dil atladıysan iç dile dönüp hemen solundaki ucu göster.",
+          "ipucu": "Komşu dil hemen solda.",
+          "en": {
+            "baslik": "Move one key left",
+            "anlatim": "Play the inner key. With your left thumb, play down on its immediate neighbor to the left in the same lower row. Which sounds higher?",
+            "bak": "Does the thumb stay in the lower row?",
+            "kurtarma": "If you skipped a key, return to the inner key and point to the tip just to its left.",
+            "ipucu": "The neighbor is just to the left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Eve dön",
+          "anlatim": "Yavaşça dört say. Birde iç dili, ikide komşuyu, üçte iç dili çal. Dörtte yeni ses çalmadan dinle. Bir kez daha dene.",
+          "bak": "Dörtte başparmak bekliyor mu?",
+          "kontrol": "Başlangıçtaki ses üçte geri geliyor ve dörtte uzuyor.",
+          "kurtarma": "Dörtte de çalıyorsan o sayıda sesli olarak “bekle” de.",
+          "ipucu": "İç, komşu, iç, bekle.",
+          "en": {
+            "baslik": "Come home",
+            "anlatim": "Count slowly to four. Play the inner key on one, its neighbor on two and the inner key on three. Listen on four without playing again. Try it once more.",
+            "bak": "Does the thumb pause on four?",
+            "kurtarma": "If you play on four, say “wait” aloud on that beat.",
+            "ipucu": "Inner, neighbor, inner, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-3",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki başparmak sırayla",
+      "en": "Taking turns with both thumbs",
+      "alt": "Sağ sırayı bul ve iki el arasında geçiş yap.",
+      "alt_en": "Find the right row and switch between hands.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sağ elin başlangıç dili",
+          "anlatim": "Sağdaki tek sıranın sol ucundan sağa doğru üç dil say. Bunları sağ başparmak çalar. Bu sıranın en solundaki dile sağ bir diyelim. Sağ birin ucundan sağ başparmağını aşağı kaydır.",
+          "bak": "Sağ başparmak tek sıranın sol ucunda mı?",
+          "kontrol": "Sağ başparmak sağ biri tek başına çalıyor.",
+          "kurtarma": "Çift sıraya geçtiysen tek sırayı sağ kenardan ortaya doğru izle.",
+          "ipucu": "Sağ bir, sağ sıranın en solunda.",
+          "en": {
+            "baslik": "Starting key for the right hand",
+            "anlatim": "Count three keys from the left end of the single row on your right, moving right. The right thumb plays these keys. We’ll call the leftmost key of this row right one. Slide your right thumb down off its tip.",
+            "bak": "Is the right thumb at the left end of the single row?",
+            "kurtarma": "If you reached the double row, trace the single row from the right edge toward the center.",
+            "ipucu": "Right one is the leftmost key of the right row."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol sorar, sağ yanıtlar",
+          "anlatim": "Sol alt sıranın en sağındaki iç dili sol başparmakla çal. Sesini dinle, sonra sağ başparmakla sağ biri çal. İkisini de aşağı doğru çal.",
+          "bak": "Başparmaklar sırayla mı hareket ediyor?",
+          "kontrol": "Sol sesin ardından sağ ses ayrı duyuluyor.",
+          "kurtarma": "Birlikte çalıyorsan araya bir sayılık bekleme koy.",
+          "ipucu": "Önce sol, sonra sağ.",
+          "en": {
+            "baslik": "Left calls, right answers",
+            "anlatim": "Play the inner key at the far right of the lower left row with your left thumb. Listen, then play right one with your right thumb. Use downward strokes for both.",
+            "bak": "Do the thumbs move in turn?",
+            "kurtarma": "If both sound together, leave a beat between them.",
+            "ipucu": "Left first, then right."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört eşit adım",
+          "anlatim": "Birden dörde eşit aralıklarla say. Bir ve üçte iç dili, iki ve dörtte sağ biri çal. Aynı sırayı tekrarla.",
+          "bak": "Her sayıda el değişiyor mu?",
+          "kontrol": "Sol ve sağ sesler eşit aralıklarla birbirini izliyor.",
+          "kurtarma": "Sağ el acele ediyorsa önce çalmadan “sol, sağ, sol, sağ” de.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "en": {
+            "baslik": "Four even beats",
+            "anlatim": "Count evenly from one to four. Play the inner key on one and three and right one on two and four. Repeat the sequence.",
+            "bak": "Do you change hands on every count?",
+            "kurtarma": "If your right hand rushes, say “left, right, left, right” before playing.",
+            "ipucu": "Left, right, left, right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-4",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sağ işaret parmağı",
+      "en": "The right index finger",
+      "alt": "Sağ sırada aşağı ve yukarı hareketleri birleştir.",
+      "alt_en": "Combine downward and upward strokes in the right row.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üç ile dördü ayır",
+          "anlatim": "Sağdaki tek sırayı soldan sağa say. Üçüncü dil sağ başparmağın çaldığı son dil. Hemen sağındaki dördüncü dili sağ işaret parmağınla göster. Henüz çalma.",
+          "bak": "İki parmak komşu dilleri mi gösteriyor?",
+          "kontrol": "Sağ başparmak üçüncü, sağ işaret parmağı dördüncü dilde.",
+          "kurtarma": "Karışırsa sağ sıranın en solundan yeniden say.",
+          "ipucu": "Sağ üç başparmak, sağ dört işaret.",
+          "en": {
+            "baslik": "Tell three and four apart",
+            "anlatim": "Count the single right row from left to right. The third key is the last one the right thumb plays. Point to the fourth key immediately to its right with your right index finger. Hold off on playing.",
+            "bak": "Are the fingers pointing to neighboring keys?",
+            "kurtarma": "If unsure, count again from the far left of the right row.",
+            "ipucu": "Right three for the thumb, right four for the index."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aşağıdan yukarı çek",
+          "anlatim": "Sağ işaret parmağını sağ dördün serbest ucunun altına getir. Ucu yukarı doğru çekip bırak. Ses sönünce aynı hareketi tekrarla.",
+          "bak": "İşaret parmağı yukarı mı hareket ediyor?",
+          "kontrol": "Sağ dörtten tek bir ses duyuluyor.",
+          "kurtarma": "Komşu dil de çalıyorsa parmağını sağ dördün ucunda ortala.",
+          "ipucu": "İşaret parmağı yukarı.",
+          "en": {
+            "baslik": "Pluck upward",
+            "anlatim": "Bring your right index finger under the free tip of right four. Pluck upward and release. Repeat when the sound fades.",
+            "bak": "Does the index finger move upward?",
+            "kurtarma": "If another key sounds, center your finger under the tip of right four.",
+            "ipucu": "Index finger up."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki yönü birleştir",
+          "anlatim": "Sağ üçü başparmakla aşağı, sağ dördü işaret parmağıyla yukarı çal. Bu ikiliyi yavaşça tekrarla.",
+          "bak": "Sağ başparmak üçüncü dilde kalıyor mu?",
+          "kontrol": "İki ayrı ses duyuluyor ve parmaklar zıt yönlerde hareket ediyor.",
+          "kurtarma": "Takılırsan hareketlerin arasına bir vuruş koy.",
+          "ipucu": "Üç aşağı, dört yukarı.",
+          "en": {
+            "baslik": "Combine the directions",
+            "anlatim": "Play right three downward with your thumb and right four upward with your index finger. Repeat the pair slowly.",
+            "bak": "Does the right thumb stay on the third key?",
+            "kurtarma": "If you stumble, leave a beat between strokes.",
+            "ipucu": "Three down, four up."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-5",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aralara sol eli yerleştir",
+      "en": "Weave in the left hand",
+      "alt": "Sağ elin iki sesi arasına aynı sol sesi yerleştir.",
+      "alt_en": "Fit the same left sound between the two right-hand sounds.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sol elle başla",
+          "anlatim": "Sol alt sıranın en sağındaki iç dili sol başparmağınla çal. Ardından sağdaki tek sırada soldan üçüncü dili sağ başparmağınla aşağı çal.",
+          "bak": "Sağ başparmak sağ üçe mi gidiyor?",
+          "kontrol": "Önce sol, ardından sağ başparmak çalıyor.",
+          "kurtarma": "Sağ biri çaldıysan aynı sırada iki dil sağa geç.",
+          "ipucu": "İç, sağ üç.",
+          "en": {
+            "baslik": "Start with the left hand",
+            "anlatim": "Play the rightmost key of the lower left row, the inner key, with your left thumb. Then play the third key from the left in the single right row downward with your right thumb.",
+            "bak": "Does the right thumb go to right three?",
+            "kurtarma": "If you played right one, move two keys to the right in that row.",
+            "ipucu": "Inner, right three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yanıtı değiştir",
+          "anlatim": "Yine sol başparmakla iç dili çal. Bu kez sağ üçün hemen sağındaki sağ dördü sağ işaret parmağınla yukarı çek.",
+          "bak": "Sağ işaret parmağı dilin altından mı başlıyor?",
+          "kontrol": "İlk ses aynı kalıyor, yanıt değişiyor.",
+          "kurtarma": "Başparmağın da çalıyorsa yalnız sağ dördü dene, sonra iç dili başa ekle.",
+          "ipucu": "İç, sağ dört.",
+          "en": {
+            "baslik": "Change the answer",
+            "anlatim": "Play the inner key with your left thumb again. This time pluck right four, just to the right of right three, upward with your right index finger.",
+            "bak": "Does the right index finger start under the key?",
+            "kurtarma": "If your thumb joins in, try right four alone, then add the inner key at the start.",
+            "ipucu": "Inner, right four."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki yanıtı bağla",
+          "anlatim": "Dört eşit vuruşta iç, sağ üç, iç, sağ dört çal. Sol elin hep aynı sesi çalarken sağ elindeki iki farklı sesi dinle.",
+          "bak": "Bir ve üçte sol başparmak mı çalıyor?",
+          "kontrol": "Aynı sol sesin ardından sırayla iki farklı yanıt duyuluyor.",
+          "kurtarma": "Sıra karışırsa iki çifti ayrı ayrı çal, sonra aradaki beklemeyi kaldır.",
+          "ipucu": "Sol, başparmak, sol, işaret.",
+          "en": {
+            "baslik": "Link the two answers",
+            "anlatim": "In four even beats play inner, right three, inner, right four. Listen for the two different sounds on the right while your left hand keeps playing the same key.",
+            "bak": "Does the left thumb play on one and three?",
+            "kurtarma": "If you lose the order, play each pair separately, then close the gap.",
+            "ipucu": "Left, thumb, left, index."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mbira-6",
+      "enstruman": "mbira",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Döngüye bir renk kat",
+      "en": "Add a twist to the loop",
+      "alt": "Sol elde tek bir sesi değiştirip başlangıca dön.",
+      "alt_en": "Change one left-hand sound and return to the start.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşü çalış",
+          "anlatim": "Sağdaki tek sırada soldan dördüncü dili sağ işaret parmağınla yukarı çek. Hemen sonraki vuruşta sol alt sıranın en sağındaki iç dili sol başparmağınla çal. Bu, döngünün sonundan başına geçiş.",
+          "bak": "Sağ dörtten sonra sol el hazır mı?",
+          "kontrol": "Sağ dörtten iç dile geçerken fazladan bekleme duyulmuyor.",
+          "kurtarma": "Duraklıyorsan yavaşça “dört, bir” sayarak çal.",
+          "ipucu": "Dörtte işaret, birde sol.",
+          "en": {
+            "baslik": "Practice the turn",
+            "anlatim": "Pluck the fourth key from the left in the single right row upward with your right index finger. On the very next beat play the rightmost key of the lower left row, the inner key, with your left thumb. This takes you from the end of the loop to its start.",
+            "bak": "Is the left hand ready after right four?",
+            "kurtarma": "If you hesitate, play while counting “four, one” slowly.",
+            "ipucu": "Index on four, left on one."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üçüncü vuruşu değiştir",
+          "anlatim": "Birde iç dili, ikide sağ üçü çal. Üçte sol başparmağınla iç dilin hemen solundaki komşuyu çal. Dörtte sağ işaret parmağınla sağ dördü yukarı çek.",
+          "bak": "Sol başparmak üçüncü vuruşta bir dil sola geçiyor mu?",
+          "kontrol": "Birinci ve üçüncü vuruşlarda farklı sol sesler duyuluyor.",
+          "kurtarma": "Sağ elin de değişiyorsa önce sağ üç ve sağ dördü sırayla çal, sonra sol eli ekle.",
+          "ipucu": "İç, sağ üç, komşu, sağ dört.",
+          "en": {
+            "baslik": "Change beat three",
+            "anlatim": "Play the inner key on one and right three on two. On three use your left thumb on the neighbor immediately to the left of the inner key. On four pluck right four upward with your right index finger.",
+            "bak": "Does the left thumb move one key left on beat three?",
+            "kurtarma": "If your right hand changes too, review right three and right four in order, then add the left hand.",
+            "ipucu": "Inner, right three, neighbor, right four."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki turu döndür",
+          "anlatim": "İlk turda iç, sağ üç, iç, sağ dört çal. Durmadan ikinci tura geç. İç, sağ üç, komşu, sağ dört çal. Bu iki turu bir kez daha çal ve son sesi dinle.",
+          "bak": "İkinci turdan sonra sol başparmak iç dile dönüyor mu?",
+          "kontrol": "Sağ elin yanıtları aynı kalıyor. Sol elde komşu dil yalnız ikinci turda duyuluyor.",
+          "kurtarma": "Tur değişiminde duruyorsan önce dil adlarını eşit aralıklarla söyle, sonra aynı hızda çal.",
+          "ipucu": "Üçüncü vuruşta ilk turda iç dili, ikinci turda komşuyu çal.",
+          "en": {
+            "baslik": "Loop both rounds",
+            "anlatim": "In the first round play inner, right three, inner, right four. Go straight into round two. Play inner, right three, neighbor, right four. Repeat both rounds once and listen to the final sound.",
+            "bak": "Does the left thumb return to the inner key after round two?",
+            "kurtarma": "If you pause between rounds, say the key names evenly first, then play at that pace.",
+            "ipucu": "On beat three play inner in round one and neighbor in round two."
+          }
+        }
+      ]
+    }
+  ]
+}

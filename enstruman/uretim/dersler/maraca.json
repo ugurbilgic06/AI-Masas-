@@ -1,0 +1,435 @@
+{
+  "dersler": [
+    {
+      "id": "maraca-1",
+      "enstruman": "maraca",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk şıkırtı",
+      "en": "Your first shake",
+      "alt": "Saplı marakas çiftini tut ve iki eli ayrı ayrı dinle.",
+      "alt_en": "Hold a pair of handled maracas and listen to each hand separately.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Her ele bir marakas",
+          "anlatim": "Yaygın bir başlangıç modeli olan saplı marakas çiftiyle çalışacağız. Marakasın sabit perdesi yok, akort gerekmez. Her eline bir sap al. Sıkmadan tut, omuzlarını serbest bırak.",
+          "bak": "Omuzların kulaklarına doğru kalkıyor mu?",
+          "kontrol": "Her elde bir marakas var, omuzlar aşağıda.",
+          "kurtarma": "Omuzların kalkıyorsa ellerini rahat bir yüksekliğe indir.",
+          "ipucu": "Elin yorulursa ara ver.",
+          "en": {
+            "baslik": "One maraca in each hand",
+            "anlatim": "We’ll use a common beginner choice, a pair of handled maracas. They have no fixed pitch and need no tuning. Take one handle in each hand. Keep your grip light and relax your shoulders.",
+            "bak": "Are your shoulders rising toward your ears?",
+            "kurtarma": "If your shoulders rise, lower your hands to a comfortable height.",
+            "ipucu": "Take a break if your hand gets tired."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sağ elle tek ses",
+          "anlatim": "Sol elini sabit tut. Sağındaki marakası kısa bir hareketle öne götür. Tanelerin öne çarpışını dinle. Yavaşça geri getir.",
+          "bak": "Öne giderken kısa bir şık sesi duyuyor musun?",
+          "kontrol": "Öndeki ses geri dönüştekinden daha belirgin.",
+          "kurtarma": "İki ses eşit çıkıyorsa dönüşü yumuşat.",
+          "ipucu": "Dönüşte hafif ses olabilir.",
+          "en": {
+            "baslik": "One sound with the right hand",
+            "anlatim": "Keep your left hand still. Move the right maraca forward in a short stroke. Listen for the beads hitting the front. Bring it back slowly.",
+            "bak": "Do you hear a short shake on the forward stroke?",
+            "kurtarma": "If both sounds are equally loud, soften the return.",
+            "ipucu": "A little sound on the return is fine."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol elle yanıt ver",
+          "anlatim": "Şimdi sağ elin dursun. Sol marakası öne götürüp yumuşakça geri al. Ardından önce sağla, sonra solla birer kez çal.",
+          "bak": "İki elin sesini ayrı ayrı duyuyor musun?",
+          "kontrol": "Sağ elin sesinden sonra sol elin sesi geliyor.",
+          "kurtarma": "Sesler karışırsa sağdaki ses bitene kadar bekle.",
+          "ipucu": "İki marakas farklı tınlayabilir.",
+          "en": {
+            "baslik": "Answer with the left hand",
+            "anlatim": "Now keep your right hand still. Move the left maraca forward and gently back. Then play once with the right and once with the left.",
+            "bak": "Can you hear each hand separately?",
+            "kurtarma": "If the sounds overlap, wait for the right sound to fade.",
+            "ipucu": "The two maracas may sound different."
+          }
+        }
+      ]
+    },
+    {
+      "id": "maraca-2",
+      "enstruman": "maraca",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sayıyla aynı anda",
+      "en": "Right on the count",
+      "alt": "Tanelerin sesini dört eşit vuruşa denk getir.",
+      "alt_en": "Line up the sound of the beads with four steady beats.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce say",
+          "anlatim": "Marakasları sabit tut. Saatin tik takları gibi eşit aralıklarla bir, iki, üç, dört de. Aynı hızda bir tur daha say.",
+          "bak": "Dörtten bire geçerken ara uzuyor mu?",
+          "kontrol": "İki tur arasında fazladan bekleme duyulmuyor.",
+          "kurtarma": "Duraksarsan dört ve ardından bir diyerek geçişi tekrarla.",
+          "ipucu": "Her sayıya aynı süreyi ver.",
+          "en": {
+            "baslik": "Count first",
+            "anlatim": "Hold the maracas still. Count one, two, three, four as evenly as a ticking clock. Count again at the same speed.",
+            "bak": "Does the gap get longer from four to one?",
+            "kurtarma": "If you hesitate, practice saying four followed by one.",
+            "ipucu": "Give each count the same time."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve üç",
+          "anlatim": "D bir kısa vuruş, çizgi sus demek. Dörde kadar say. Sağ elle bir ve üçte çal. İki ve dörtte yalnız sesini duy.",
+          "bak": "Şıkırtı sayıyla birlikte mi geliyor?",
+          "kontrol": "Bir ve üç söylenirken marakas duyuluyor.",
+          "kurtarma": "Ses geç kalırsa elini sayıdan biraz önce harekete geçir.",
+          "ipucu": "Tanelerin öne ulaşması zaman alır.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "D means one short stroke and a dash means rest. Count to four. Play with your right hand on one and three. Hear only your voice on two and four.",
+            "bak": "Does the shake land with the count?",
+            "kurtarma": "If the sound is late, start moving your hand a little before the count.",
+            "ipucu": "The beads take time to reach the front."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört eşit ses",
+          "anlatim": "Sağ elle her sayıda bir kez çal. Bir, iki, üç, dört diye sayarken öne gelen sesleri dinle. İki tur yap.",
+          "bak": "Sesler eşit aralıklı mı?",
+          "kontrol": "Dört kısa ses düzenli aralıklarla duyuluyor.",
+          "kurtarma": "Acele ediyorsan önce daha yavaş say, sonra marakası ekle.",
+          "ipucu": "Sayının başında şık sesini duy.",
+          "en": {
+            "baslik": "Four even sounds",
+            "anlatim": "Play once per count with your right hand. Listen to the forward strokes as you count one, two, three, four. Play two rounds.",
+            "bak": "Are the sounds evenly spaced?",
+            "kurtarma": "If you rush, count more slowly first, then add the maraca.",
+            "ipucu": "Listen for the shake at the start of each count."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "maraca-3",
+      "enstruman": "maraca",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sıra hangi elde?",
+      "en": "Whose turn is it?",
+      "alt": "Dört vuruşu sağ ve sol el arasında paylaş.",
+      "alt_en": "Share four beats between your right and left hands.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sağdan sola",
+          "anlatim": "Birde sağ, ikide sol elle çal. Üç ve dörtte iki elin de dursun. Aynı sırayı tekrarla.",
+          "bak": "Sol el sağdan sonra mı geliyor?",
+          "kontrol": "İki ayrı sesin ardından iki vuruşluk sus var.",
+          "kurtarma": "Eller birlikte gidiyorsa önce sağ, sol, sus, sus diye söyle.",
+          "ipucu": "Sol el ikiye kadar beklesin.",
+          "en": {
+            "baslik": "Right to left",
+            "anlatim": "Play right on one and left on two. Keep both hands still on three and four. Repeat the sequence.",
+            "bak": "Does the left hand follow the right?",
+            "kurtarma": "If your hands move together, say right, left, rest, rest first.",
+            "ipucu": "Let the left hand wait for two."
+          },
+          "hedef": {
+            "desen": "DD--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Elden ele",
+          "anlatim": "Bir ve üçte sağ, iki ve dörtte sol elle çal. Sağ, sol, sağ, sol diyerek iki tur sürdür.",
+          "bak": "Her sayıda tek el mi öne gidiyor?",
+          "kontrol": "Eller sırayla öne gidiyor.",
+          "kurtarma": "Sıra karışırsa yalnız bir ve ikiyi çal, sonra üç ve dördü ekle.",
+          "ipucu": "Her tur sağla başlar.",
+          "en": {
+            "baslik": "Hand to hand",
+            "anlatim": "Play right on one and three, left on two and four. Say right, left, right, left for two rounds.",
+            "bak": "Does just one hand move forward on each count?",
+            "kurtarma": "If you lose the order, play just one and two, then add three and four.",
+            "ipucu": "Start each round on the right."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bu kez sol başlasın",
+          "anlatim": "Bir tur sol, sağ, sol, sağ çal. Aynı sırayla bir tur daha çal.",
+          "bak": "Dörtten sonra hangi el öne gidiyor?",
+          "kontrol": "Dörtte sağ el, yeni turun birinde sol el hareket ediyor.",
+          "kurtarma": "Sağla başlıyorsan önce sol elinle tek vuruş dene.",
+          "ipucu": "Sol el bir ve üçte.",
+          "en": {
+            "baslik": "Lead with the left",
+            "anlatim": "Play left, right, left, right for one round. Repeat in the same order.",
+            "bak": "Which hand moves forward after four?",
+            "kurtarma": "If you start on the right, try a single left stroke first.",
+            "ipucu": "Left on one and three."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "maraca-4",
+      "enstruman": "maraca",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sessiz vuruşlar",
+      "en": "Silent beats",
+      "alt": "Çalmadığın yerde saymayı sürdür ve zamanında geri gir.",
+      "alt_en": "Keep counting through rests and come back in on time.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dörtte sus",
+          "anlatim": "Bir, iki, üçte sağ, sol, sağ çal. Dört derken ellerin dursun. Sonraki birde yine sağla başla.",
+          "bak": "Dörtte yalnız sayıyı duyuyor musun?",
+          "kontrol": "Üç vuruşun ardından bir sayılık sessizlik var.",
+          "kurtarma": "Dördü de çalıyorsan önce şık, şık, şık, sus de.",
+          "ipucu": "Susarken de say.",
+          "en": {
+            "baslik": "Rest on four",
+            "anlatim": "Play right, left, right on one, two, three. Hold still as you say four. Start again with the right on the next one.",
+            "bak": "Do you hear only your voice on four?",
+            "kurtarma": "If you play on four too, say shake, shake, shake, rest first.",
+            "ipucu": "Count through the rest."
+          },
+          "hedef": {
+            "desen": "DDD-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkide boşluk bırak",
+          "anlatim": "Birde sağla çal. İkide sus. Üçte sağ, dörtte sol elle çal. Bir tur daha yap.",
+          "bak": "Boşluk birden sonra mı geliyor?",
+          "kontrol": "Bir tek ses, bir sus ve art arda iki ses duyuluyor.",
+          "kurtarma": "Üçe erken girersen ikiyi yüksek sesle söyle.",
+          "ipucu": "Sağ el yine bir ve üçte.",
+          "en": {
+            "baslik": "Leave a gap on two",
+            "anlatim": "Play right on one. Rest on two. Play right on three and left on four. Play another round.",
+            "bak": "Does the gap follow one?",
+            "kurtarma": "If you come in early on three, say two out loud.",
+            "ipucu": "The right hand still plays one and three."
+          },
+          "hedef": {
+            "desen": "D-DD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluğu taşı",
+          "anlatim": "İki turu bağla. İlk tur sağ, sol, sağ, sus. İkinci tur sağ, sus, sağ, sol. Her turda dörde kadar say.",
+          "bak": "İkinci turda sus hangi sayıda?",
+          "kontrol": "İlk turda dört, ikinci turda iki sessiz.",
+          "kurtarma": "Suslar yer değiştirirse sadece sol eli çalış. İlk tur ikide, ikinci tur dörtte çal.",
+          "ipucu": "Sağ elin düzeni değişmiyor.",
+          "en": {
+            "baslik": "Move the rest",
+            "anlatim": "Join two rounds. First play right, left, right, rest. Then play right, rest, right, left. Count to four in each round.",
+            "bak": "Where is the rest in the second round?",
+            "kurtarma": "If you swap the rests, practice the left hand alone. Play on two in the first round and four in the second.",
+            "ipucu": "The right hand keeps the same pattern."
+          },
+          "hedef": {
+            "desen": "DDD-D-DD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "maraca-5",
+      "enstruman": "maraca",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sayıların arasına gir",
+      "en": "Play between the beats",
+      "alt": "Her vuruşu iki eşit parçaya böl.",
+      "alt_en": "Divide each beat into two equal parts.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Araya bir “ve” koy",
+          "anlatim": "Marakasları sabit tut. Bir ve iki ve üç ve dört ve diye say. Her “ve” iki sayının tam ortasına gelsin. Baştan say.",
+          "bak": "“Ve” derken sonraki sayıya doğru hızlanıyor musun?",
+          "kontrol": "Sayılar ve aradaki “ve”ler eşit aralıklarla duyuluyor.",
+          "kurtarma": "Zor gelirse sadece bir ve iki ve diye yavaşça tekrarla.",
+          "ipucu": "Dörtten sonra da “ve” var.",
+          "en": {
+            "baslik": "Add an “and”",
+            "anlatim": "Hold the maracas still. Count one and two and three and four and. Place each “and” halfway between counts. Start again.",
+            "bak": "Do you rush toward the next number on “and”?",
+            "kurtarma": "If that feels tricky, slowly repeat just one and two and.",
+            "ipucu": "There’s an “and” after four too."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sayı sağda, “ve” solda",
+          "anlatim": "Bir ve iki ve diye say. Sayılarda sağ, her “ve”de sol elle çal. Bu kısa kalıbı tekrarla.",
+          "bak": "Sol el iki sağ vuruşun ortasına denk geliyor mu?",
+          "kontrol": "Bir ve ikide sağ el, her “ve”de sol el duyuluyor.",
+          "kurtarma": "Sol el erken gelirse önce sağla sayılarda çal, “ve”leri söyle. Sonra solu ekle.",
+          "ipucu": "Her D artık yarım vuruş.",
+          "en": {
+            "baslik": "Right on numbers, left on “and”",
+            "anlatim": "Count one and two and. Play the right hand on the numbers and the left on each “and”. Repeat this short pattern.",
+            "bak": "Does the left hand land midway between right strokes?",
+            "kurtarma": "If the left comes in early, play the numbers with your right and say the “ands”. Then add the left.",
+            "ipucu": "Each D now lasts half a beat."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sekiz kısa ses",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Sağ elle sayıları, sol elle “ve”leri çal. Bu eşit yarım vuruşlara sekizlik diyoruz.",
+          "bak": "Dördün ardından sol eli duyuyor musun?",
+          "kontrol": "Sesler eşit aralıklı ve son ses sol elden geliyor.",
+          "kurtarma": "Son “ve” kayboluyorsa üç ve dört ve bölümünü ayrı çalış.",
+          "ipucu": "Sayıların hızı aynı kalsın.",
+          "en": {
+            "baslik": "Eight short sounds",
+            "anlatim": "Count one and two and three and four and. Play the numbers with your right and the “ands” with your left. These equal half beats are eighth notes.",
+            "bak": "Do you hear the left hand after four?",
+            "kurtarma": "If the last “and” disappears, practice three and four and on its own.",
+            "ipucu": "Keep the numbers at the same pace."
+          },
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "maraca-6",
+      "enstruman": "maraca",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki ve dört öne çıksın",
+      "en": "Bring out two and four",
+      "alt": "Sekizliklere hafif vurgu ekle ve kısa bir bitiriş çal.",
+      "alt_en": "Add gentle accents to eighth notes and play a short ending.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Vurguyu duy",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Yalnız sayılarda sağ elle çal. Örnekte iki ve dört vurgulanmıyor. Sen bu iki vuruşu biraz daha güçlü çal. Buna vurgu denir.",
+          "bak": "İki ve dört daha belirgin mi?",
+          "kontrol": "İkinci ve dördüncü vuruşlar biraz daha güçlü duyuluyor.",
+          "kurtarma": "Fark duyulmuyorsa bir ve üçü hafiflet.",
+          "ipucu": "“Ve”lerde sus.",
+          "en": {
+            "baslik": "Hear the accent",
+            "anlatim": "Count one and two and three and four and. Play only the numbers with your right hand. The example leaves beats two and four unaccented. Play them a little louder yourself. That’s an accent.",
+            "bak": "Do two and four stand out?",
+            "kurtarma": "If you hear no difference, soften one and three.",
+            "ipucu": "Rest on the “ands”."
+          },
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol eli ekle",
+          "anlatim": "Sağ elle bir, iki, üç, dört çalarken her “ve”ye hafif bir sol vuruş ekle. Örnekte iki ve dört vurgulanmıyor. Sen sağ elinle iki ve dördü vurgulamaya devam et.",
+          "bak": "Vurgudan sonra sol el acele ediyor mu?",
+          "kontrol": "İki ve dört öne çıkıyor, aralıklar eşit kalıyor.",
+          "kurtarma": "Vurgu kayarsa önce sağ eli tek başına çal. Sonra solu hafifçe ekle.",
+          "ipucu": "Vurguyu küçük tut.",
+          "en": {
+            "baslik": "Add the left hand",
+            "anlatim": "Play one, two, three, four with your right hand and add a soft left stroke on every “and”. The example leaves beats two and four unaccented. Keep accenting them with your right hand.",
+            "bak": "Does the left hand rush after an accent?",
+            "kurtarma": "If the accent shifts, play the right hand alone first. Then add the left softly.",
+            "ipucu": "Keep the accent subtle."
+          },
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 60,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç vuruşla bitir",
+          "anlatim": "İlk turda sayıları sağla, “ve”leri solla çal. Örnekte iki ve dört vurgulanmıyor. İlk turda bu vurguları sen ekle. İkinci turda yalnız bir, iki, üçte sağla çal. Üçten sonra dur, son “ve”ye kadar say.",
+          "bak": "İkinci turda sol el duruyor mu?",
+          "kontrol": "Sekiz kısa sesin ardından daha seyrek üç ses geliyor. Dörtte yeni ses yok.",
+          "kurtarma": "Bitiriş uzarsa ikinci turu tek başına dene. Üçten sonra “ve dört ve” derken ellerin dursun.",
+          "ipucu": "İki turda da aynı hızda say.",
+          "en": {
+            "baslik": "Finish with three strokes",
+            "anlatim": "In the first round play numbers with the right and “ands” with the left. The example leaves beats two and four unaccented. Add those accents yourself in the first round. In the second round play only one, two and three with the right. Stop after three and count through the final “and”.",
+            "bak": "Does the left hand stay still in the second round?",
+            "kurtarma": "If the ending runs on, try the second round alone. After three, hold still as you say “and four and”.",
+            "ipucu": "Count at the same speed in both rounds."
+          },
+          "hedef": {
+            "desen": "DDDDDDDDD-D-D---",
+            "tempo": 60,
+            "bolum": 2
+          }
+        }
+      ]
+    }
+  ]
+}

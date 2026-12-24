@@ -1,0 +1,422 @@
+{
+  "dersler": [
+    {
+      "id": "tombak-1",
+      "enstruman": "tombak",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tombakla tanış",
+      "en": "Meet the tombak",
+      "alt": "Kucakta denge ve ilk tom sesi",
+      "alt_en": "Balance the drum and play your first tom",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Deriyi kontrol et",
+          "anlatim": "Bu derslerde İran’ın geleneksel ahşap davulu tombakla çalışacağız. Üzerinde doğal deri var. Bu modelde akort mekanizması yok. Belirli bir nota aramıyoruz. Vurmadan önce deride yırtık ya da bölgesel gevşeklik var mı diye bak.",
+          "bak": "Derinin bir yanı sarkıyor mu?",
+          "kontrol": "Deri düzgün görünüyor, belirgin yırtık yok.",
+          "kurtarma": "Deriyi ısıtma ya da ıslatma. Gevşeklik oda ortamında geçmezse veya yırtık varsa çalmadan önce bir ustaya göster.",
+          "ipucu": "Önce deriye bak.",
+          "en": {
+            "baslik": "Check the skin",
+            "anlatim": "We’ll start with a traditional wooden Iranian tombak with a natural skin and no tuning mechanism. There’s no target note. Before striking, check the skin for tears or uneven tension.",
+            "bak": "Does one side of the skin sag?",
+            "kurtarma": "Keep heat and water away. If slackness persists at room conditions or you see a tear, consult a drum maker before playing.",
+            "ipucu": "Check the skin first."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Kucağında dengele",
+          "anlatim": "Sağ el düzeniyle çalacağız. Otur, davulu kucağına çapraz koy. Geniş gövde sol uyluğuna otursun, deri sağına, dar açık uç soluna baksın. Sol önkolunu gövdeye hafifçe daya.",
+          "bak": "İki elin de kenara rahatça ulaşıyor mu?",
+          "kontrol": "Gövde sabit, omuzlar aşağıda, bilekler düz.",
+          "kurtarma": "Bileğin bükülüyorsa davulun açısını biraz değiştir.",
+          "ipucu": "Sol önkolunla sıkmadan destekle.",
+          "en": {
+            "baslik": "Balance it on your lap",
+            "anlatim": "We’ll use a right-handed setup. Sit with the drum diagonally across your lap. Rest the bowl on your left thigh with the skin facing your right and the narrow open end pointing to your left. Rest your left forearm lightly on the shell.",
+            "bak": "Can both hands reach the edge comfortably?",
+            "kurtarma": "If your wrist bends sharply, adjust the drum angle slightly.",
+            "ipucu": "Support gently with your left forearm."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk tom",
+          "anlatim": "Sağ avucunda su tutar gibi elini çukurlaştır. Bilekten küçük bir hareketle başparmak dışındaki dört parmağının ucunu derinin merkezine yakın bir yere birlikte vur. Elin hemen geri sıçrasın. Ağrı ya da uyuşma olursa dur.",
+          "bak": "Elin deriden hemen ayrılıyor mu?",
+          "kontrol": "Kalın bir ses duyuluyor ve vuruştan sonra çınlıyor.",
+          "kurtarma": "Ses boğuksa elini deride bekletmeden tekrar dene.",
+          "ipucu": "Dokun ve geri sek.",
+          "en": {
+            "baslik": "Your first tom",
+            "anlatim": "Cup your right hand as if holding water. With a small wrist motion, strike near the centre of the skin with all four fingertips together, leaving out the thumb. Let your hand rebound immediately. Stop if you feel pain or numbness.",
+            "bak": "Does your hand leave the skin right away?",
+            "kurtarma": "If the sound is muffled, try again with an immediate rebound.",
+            "ipucu": "Touch and bounce back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tombak-2",
+      "enstruman": "tombak",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tom ile zamanı tut",
+      "en": "Keep time with tom",
+      "alt": "Eşit sayılar, boş vuruşlar ve ses şiddeti",
+      "alt_en": "Even counts, rests and volume",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve üçte çal",
+          "anlatim": "D sağ elle tom, çizgi bir sayılık sus demek. Birden dörde eşit aralıklarla say. Bir ve üçte tom vur. İki ve dörtte sadece say.",
+          "bak": "Susarken de sayıyor musun?",
+          "kontrol": "İki tom arasında bir sayı boş kalıyor.",
+          "kurtarma": "Acele ediyorsan önce dört sayıyı çalmadan söyle.",
+          "ipucu": "Bir vur, iki bekle.",
+          "en": {
+            "baslik": "Play on one and three",
+            "anlatim": "D means a right-hand tom. A dash means one beat of rest. Count evenly from one to four. Play tom on one and three. Just count on two and four.",
+            "bak": "Do you keep counting through the rests?",
+            "kurtarma": "If you rush, speak all four counts before playing.",
+            "ipucu": "Play on one, wait on two."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her sayıya bir tom",
+          "anlatim": "Aynı hızda yeniden dörde say. Bu kez her sayıda sağ elle merkeze yakın bir tom vur. İki tur çal.",
+          "bak": "Her vuruştan sonra elin sekiyor mu?",
+          "kontrol": "Dört sesin arası eşit duyuluyor.",
+          "kurtarma": "Sonlara doğru hızlanırsan daha yavaş sayarak başla.",
+          "ipucu": "Her sayıda tek ses.",
+          "en": {
+            "baslik": "A tom on every beat",
+            "anlatim": "Count to four again at the same speed. This time play a right-hand tom near the centre on every count. Play twice through.",
+            "bak": "Does your hand rebound after each stroke?",
+            "kurtarma": "If you speed up near the end, start with a slower count.",
+            "ipucu": "One sound per count."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sesi hafiflet",
+          "anlatim": "Dört tom çal. Sonra sayma hızını koruyarak sonraki dört tomu daha hafif çal. İki turda da aynı noktaya vur.",
+          "bak": "Hafif çalarken de kalın sesi duyuyor musun?",
+          "kontrol": "İkinci tur daha hafif, sayıların arası aynı.",
+          "kurtarma": "Ses kesiliyorsa bileğini gevşet ve parmaklarını hemen kaldır.",
+          "ipucu": "Ses azalsın, hız aynı kalsın.",
+          "en": {
+            "baslik": "Play more softly",
+            "anlatim": "Play four toms. Keep counting at the same speed and play four more, softer this time. Strike the same spot both times.",
+            "bak": "Can you still hear the low tone when playing softly?",
+            "kurtarma": "If the sound cuts off, relax your wrist and lift your fingers promptly.",
+            "ipucu": "Softer sound, same speed."
+          },
+          "hedef": {
+            "desen": "DDDD DDDD",
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tombak-3",
+      "enstruman": "tombak",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Bak sesini bul",
+      "en": "Find the bak sound",
+      "alt": "Sağ elle merkezden kenara geçiş",
+      "alt_en": "Move from centre to edge with the right hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Derinin kenarını bul",
+          "anlatim": "Sağ orta ve yüzük parmağının uç boğumlarıyla derinin kenarına hafifçe vur. İki parmak birlikte sekip ayrılsın. Bu ince sesin adı bak. Ahşaba vurma.",
+          "bak": "İki parmağın da deriye mi değiyor?",
+          "kontrol": "Tek, parlak bir ses duyuluyor.",
+          "kurtarma": "Ahşaba değiyorsan temas noktasını biraz merkeze kaydır.",
+          "ipucu": "Derinin kenarında hafifçe sek.",
+          "en": {
+            "baslik": "Find the edge of the skin",
+            "anlatim": "Tap the skin near the rim with the end segments of your right middle and ring fingers. Let both fingers bounce off together. This bright sound is called bak. Avoid hitting the wood.",
+            "bak": "Do both fingers land on the skin?",
+            "kurtarma": "If you touch wood, move the contact point slightly towards the centre.",
+            "ipucu": "Bounce lightly at the skin’s edge."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bak sesini dinle",
+          "anlatim": "T sağ elle bak demek. Dörde sayarken bir ve üçte bak vur. İki ve dörtte parmaklarını deriden uzak tut ve sesi dinle.",
+          "bak": "Her bak tek ses mi?",
+          "kontrol": "İki ayrı ince ses duyuluyor.",
+          "kurtarma": "Çift ses çıkarsa orta ve yüzük parmağını birlikte indir.",
+          "ipucu": "İki parmak, tek ses.",
+          "en": {
+            "baslik": "Listen to bak",
+            "anlatim": "T means a right-hand bak. Count to four and play bak on one and three. On two and four, keep your fingers off the skin and listen.",
+            "bak": "Does each bak sound like one stroke?",
+            "kurtarma": "If you hear a double hit, bring your middle and ring fingers down together.",
+            "ipucu": "Two fingers, one sound."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın ve ince",
+          "anlatim": "Birde sağ elle merkeze yakın tom vur. İkide elini kenara götür. Üçte sağ elle bak vur. Dörtte merkeze dön. İki tur dene.",
+          "bak": "Elin yer değiştirirken deriye sürtüyor mu?",
+          "kontrol": "Önce kalın, sonra ince bir ses duyuluyor.",
+          "kurtarma": "İki ses benziyorsa tom için merkeze biraz daha yaklaş.",
+          "ipucu": "Boş sayıda yer değiştir.",
+          "en": {
+            "baslik": "Low and high",
+            "anlatim": "On one, play a right-hand tom near the centre. On two, move to the edge. On three, play a right-hand bak. On four, return towards the centre. Try two rounds.",
+            "bak": "Does your hand brush the skin as it moves?",
+            "kurtarma": "If the tones sound alike, move a little closer to the centre for tom.",
+            "ipucu": "Move during the rest."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tombak-4",
+      "enstruman": "tombak",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sol elle cevap ver",
+      "en": "Answer with the left hand",
+      "alt": "Tom sesinden sonra hafif bir me",
+      "alt_en": "A soft me after tom",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sol eli dene",
+          "anlatim": "Sol önkolun gövdeyi desteklesin. Sol bileğini ve parmaklarını oynatarak orta ve yüzük parmağının uç boğumlarıyla derinin kenarına hafifçe vur. Parmakların hemen geri seksin.",
+          "bak": "Sol elin hareket ederken davul kayıyor mu?",
+          "kontrol": "Gövde sabit kalıyor ve hafif, ince bir ses çıkıyor.",
+          "kurtarma": "Gövde oynuyorsa geniş kısmı sol uyluğuna yeniden yerleştir.",
+          "ipucu": "Önkol destekler, parmaklar seker.",
+          "en": {
+            "baslik": "Try the left hand",
+            "anlatim": "Keep your left forearm supporting the shell. Use your left wrist and fingers to tap the skin near the rim with the end segments of your middle and ring fingers. Let them rebound at once.",
+            "bak": "Does the drum shift as your left hand moves?",
+            "kurtarma": "If the shell moves, settle the bowl back on your left thigh.",
+            "ipucu": "Forearm supports, fingers bounce."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tom ve me",
+          "anlatim": "K sol elle hafif kenar vuruşu. Tomdan sonra bu sese me diyoruz. Birde sağ elle tom, ikide sol elle me çal. Üç ve dörtte bekle.",
+          "bak": "Sol el sağ elden sonra mı geliyor?",
+          "kontrol": "Kalın sese hafif bir kenar sesi cevap veriyor.",
+          "kurtarma": "İki el aynı anda iniyorsa önce yavaşça tom, me, üç, dört de.",
+          "ipucu": "Sağ, sol, bekle, bekle.",
+          "en": {
+            "baslik": "Tom and me",
+            "anlatim": "K is a soft left-hand edge stroke. After tom we call it me. Play a right-hand tom on one and a left-hand me on two. Rest on three and four.",
+            "bak": "Does the left hand follow the right?",
+            "kurtarma": "If both hands land together, first say tom, me, three, four slowly.",
+            "ipucu": "Right, left, rest, rest."
+          },
+          "hedef": {
+            "desen": "DK--",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı tekrarla",
+          "anlatim": "Tom, me, tom, me diye eşit aralıklarla söyle. Şimdi aynı sırayla çal. Sağ el merkeze yakın, sol el kenarda kalsın.",
+          "bak": "Her tomdan sonra sol eli duyuyor musun?",
+          "kontrol": "Kalın ve ince sesler sırayla duyuluyor.",
+          "kurtarma": "İkinci çift erken gelirse iki çifti de daha yavaş söyle ve çal.",
+          "ipucu": "Her heceye bir el.",
+          "en": {
+            "baslik": "Repeat the answer",
+            "anlatim": "Say tom, me, tom, me evenly. Now play in that order. Keep the right hand near the centre and the left at the edge.",
+            "bak": "Can you hear the left hand after each tom?",
+            "kurtarma": "If the second pair comes early, say and play both pairs more slowly.",
+            "ipucu": "One hand per syllable."
+          },
+          "hedef": {
+            "desen": "DKDK",
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tombak-5",
+      "enstruman": "tombak",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki el kenarda",
+      "en": "Both hands at the edge",
+      "alt": "Bak ve ke ile el değiştir",
+      "alt_en": "Alternate hands with bak and ke",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bak ve ke",
+          "anlatim": "Birde sağ elle bak vur. İkide sol elle aynı hafif kenar vuruşunu yap. Baktan sonra buna ke diyoruz. Me ile hareketi aynı. Üç ve dörtte sus.",
+          "bak": "İki el de ahşaptan uzak mı?",
+          "kontrol": "İki ince sesin ikincisi daha hafif duyuluyor.",
+          "kurtarma": "Sol el baskınsa önce tek başına hafifçe ke çal.",
+          "ipucu": "Bak sağda, ke solda.",
+          "en": {
+            "baslik": "Bak and ke",
+            "anlatim": "Play a right-hand bak on one. On two, play the same soft left-hand edge stroke as before. After bak we call it ke. The motion is the same as for me. Rest on three and four.",
+            "bak": "Do both hands stay clear of the wood?",
+            "kurtarma": "If the left hand dominates, practise a soft ke on its own first.",
+            "ipucu": "Bak on the right, ke on the left."
+          },
+          "hedef": {
+            "desen": "TK--",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayla dört ses",
+          "anlatim": "Bak, ke, bak, ke de. Her hecede bir kez vur. Sağ elle başla, sol elle bitir. Ellerin yorulursa ara ver.",
+          "bak": "Sol elden sonra sağ el acele ediyor mu?",
+          "kontrol": "Dört kenar sesi eşit aralıklarla geliyor.",
+          "kurtarma": "Sesler üst üste binerse her çiftten sonra durup yeniden başla.",
+          "ipucu": "Sağ, sol, sağ, sol.",
+          "en": {
+            "baslik": "Four alternating sounds",
+            "anlatim": "Say bak, ke, bak, ke. Play once per syllable. Start with the right hand and finish with the left. Rest if your hands tire.",
+            "bak": "Does the right hand rush after the left?",
+            "kurtarma": "If the strokes run together, pause after each pair and start again.",
+            "ipucu": "Right, left, right, left."
+          },
+          "hedef": {
+            "desen": "TKTK",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el yer değiştirsin",
+          "anlatim": "Bak, ke, tom, me diye sayarak çal. İkinci sayıda sol el kenara vururken sağ eli merkeze yaklaştır. Üçte tom, dörtte me çal.",
+          "bak": "Sol el iki vuruşunu da kenarda mı yapıyor?",
+          "kontrol": "Yalnız üçüncü ses kalın duyuluyor.",
+          "kurtarma": "Tom gecikirse ke ile tom arasındaki geçişi yavaşça çalış.",
+          "ipucu": "Sol el kenarda kalır.",
+          "en": {
+            "baslik": "Move the right hand",
+            "anlatim": "Say and play bak, ke, tom, me. On beat two, as the left hand taps the edge, move the right towards the centre. Play tom on three and me on four.",
+            "bak": "Does the left hand play both strokes at the edge?",
+            "kurtarma": "If tom is late, practise the move from ke to tom slowly.",
+            "ipucu": "The left hand stays at the edge."
+          },
+          "hedef": {
+            "desen": "TKDK",
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "tombak-6",
+      "enstruman": "tombak",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sekiz sayılık küçük parça",
+      "en": "An eight-beat piece",
+      "alt": "İki kısa ritmi birleştir ve başa dön",
+      "alt_en": "Join two short rhythms and repeat",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk dört sayı",
+          "anlatim": "Birde sağ elle tom vur. İkide susarken sağ eli kenara götür. Üçte sağ elle bak, dörtte sol elle ke çal. Bu sırayı iki kez dene.",
+          "bak": "İkinci sayıda yeni bir ses geliyor mu?",
+          "kontrol": "Tomdan sonra bir sayı boş, ardından iki kenar sesi var.",
+          "kurtarma": "Boşluğu kaçırırsan tom, iki, bak, ke diye sesli say.",
+          "ipucu": "İkide sadece say.",
+          "en": {
+            "baslik": "The first four beats",
+            "anlatim": "Play a right-hand tom on one. Move the right hand to the edge during the rest on two. Play a right-hand bak on three and a left-hand ke on four. Try this twice.",
+            "bak": "Is there a new sound on beat two?",
+            "kurtarma": "If you miss the rest, count aloud using tom, two, bak, ke.",
+            "ipucu": "Just count on two."
+          },
+          "hedef": {
+            "desen": "D-TK",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Son dört sayı",
+          "anlatim": "Yeniden birden başla. Bir ve ikide sağ elle iki ayrı tom, üçte sol elle me çal. Dördü sesli say ama vurma.",
+          "bak": "İkinci tom da açık duyuluyor mu?",
+          "kontrol": "İki kalın ses ve hafif bir cevap duyuluyor, dörtte yeni vuruş yok.",
+          "kurtarma": "İkinci tom boğuksa sağ elini her iki vuruştan sonra da sektir.",
+          "ipucu": "Tom, tom, me, sus.",
+          "en": {
+            "baslik": "The last four beats",
+            "anlatim": "Start counting from one again. Play separate right-hand toms on one and two, then a left-hand me on three. Say four aloud without striking.",
+            "bak": "Does the second tom ring out too?",
+            "kurtarma": "If the second tom sounds muffled, let your right hand rebound after both strokes.",
+            "ipucu": "Tom, tom, me, rest."
+          },
+          "hedef": {
+            "desen": "DDK-",
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birleştir ve başa dön",
+          "anlatim": "İki grubu ara vermeden çal. Tom, sus, bak, ke. Tom, tom, me, sus. Her hece bir sayı sürsün. Son susu tamamlayıp parçayı bir kez daha çal.",
+          "bak": "Son sustan sonra aynı hızla başlıyor musun?",
+          "kontrol": "İlk grupta ikinci, sonraki grupta dördüncü sayı boş duyuluyor.",
+          "kurtarma": "Geçişte duruyorsan önce yalnız ke ile ardından gelen tomu arka arkaya çal.",
+          "ipucu": "Son susu da say.",
+          "en": {
+            "baslik": "Join and repeat",
+            "anlatim": "Play both groups without a break. Tom, rest, bak, ke. Tom, tom, me, rest. Give each syllable one beat. Finish the last rest and play the piece once more.",
+            "bak": "Do you restart at the same speed after the last rest?",
+            "kurtarma": "If you pause between groups, practise just ke and the following tom in succession.",
+            "ipucu": "Count the final rest too."
+          },
+          "hedef": {
+            "desen": "D-TK DDK-",
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

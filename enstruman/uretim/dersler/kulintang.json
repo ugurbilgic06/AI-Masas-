@@ -1,0 +1,386 @@
+{
+  "dersler": [
+    {
+      "id": "kulintang-1",
+      "enstruman": "kulintang",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Sekiz gongu tanı",
+      "en": "Meet the eight gongs",
+      "alt": "Dizilişi kontrol et ve ilk sesi dinle.",
+      "alt_en": "Check the layout and listen to your first sound.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Soldan sağa say",
+          "anlatim": "Mindanao’nun sekiz gonglu Maguindanao kulintangıyla başlayalım. Sıranın karşısına otur. En büyük gong solda, en küçük sağda olsun. Soldan sağa 1’den 8’e kadar say.",
+          "bak": "En büyük gong solunda mı?",
+          "kontrol": "Solda büyük, sağda küçük gong görülüyor.",
+          "kurtarma": "Büyük gong sağındaysa sıranın öbür tarafına geç.",
+          "ipucu": "Soldaki en büyük gong 1.",
+          "en": {
+            "baslik": "Count from left to right",
+            "anlatim": "Start with the eight-gong Maguindanao kulintang from Mindanao. Sit facing the row with the largest gong on your left and the smallest on your right. Count from 1 to 8 from left to right.",
+            "ipucu": "The largest gong on the left is 1.",
+            "bak": "Is the largest gong on your left?",
+            "kurtarma": "If the largest gong is on your right, move to the other side of the row."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ortadaki çıkıntıyı bul",
+          "anlatim": "Her eline hafif bir tahta tokmak al. Gevşek tut. Soldan dördüncü gongun ortasındaki çıkıntıyı bul. Sol tokmağı henüz vurmadan bu çıkıntıya yönelt.",
+          "bak": "Sol tokmak 4 numaralı gongun ortasını gösteriyor mu?",
+          "kontrol": "Sol tokmağın ucu ortadaki iki gongdan soldakinin çıkıntısı üzerinde.",
+          "kurtarma": "Yeri karıştırırsan soldan dört çıkıntı say.",
+          "ipucu": "Her gongun kendi çıkıntısı var.",
+          "en": {
+            "baslik": "Find the raised center",
+            "anlatim": "Take a light wooden beater in each hand. Keep a loose grip. Find the raised center of the fourth gong from the left. Aim the left beater there without striking yet.",
+            "ipucu": "Each gong has its own raised center.",
+            "bak": "Is the left beater pointing at the center of gong 4?",
+            "kurtarma": "If you lose your place, count four raised centers from the left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinleyerek kontrol et",
+          "anlatim": "Her takımın akordu kendine özgü. Alıştırmadan önce 1’den 8’e doğru her çıkıntıya hafifçe bir kez vur. Sol elle başla, elleri sırayla kullan. Seslerin incelişini dinle. Ses kulağını rahatsız ederse dur.",
+          "bak": "Sağa gittikçe ses inceliyor mu?",
+          "kontrol": "Öğrenci solda kalın, sağda ince sesler duyuyor.",
+          "kurtarma": "Bir ses beklenmedik biçimde kalınlaşırsa o gongu ve sol komşusunu soldan sağa tekrar dinle. Sorun sürerse dizilişi öğretmenle kontrol et.",
+          "ipucu": "Sesler arasındaki aralıklar eşit olmak zorunda değil.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Each set has its own tuning. Before practicing, tap each raised center lightly once from 1 to 8. Start with your left hand and alternate hands. Listen for the rise in pitch. Stop if the sound hurts your ears.",
+            "ipucu": "The pitch steps can vary in size.",
+            "bak": "Does the pitch rise as you move right?",
+            "kurtarma": "If a pitch drops unexpectedly, listen again to that gong and its left neighbor in left-to-right order. If it still drops, check the layout with a teacher."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek vuruşu dinle",
+          "anlatim": "Sol tokmakla 4 numaralı gongun çıkıntısına bir kez hafifçe vur. Tokmak geri sıçrasın. Ses kaybolana kadar dinle.",
+          "bak": "Tokmak vuruştan sonra gongdan ayrılıyor mu?",
+          "kontrol": "Tek vuruştan sonra çınlama duyuluyor.",
+          "kurtarma": "Ses hemen kesiliyorsa tokmağı gevşek tutup yeniden dene.",
+          "ipucu": "Vur ve çınlamayı dinle.",
+          "en": {
+            "baslik": "Listen to a single strike",
+            "anlatim": "Tap the raised center of gong 4 lightly once with the left beater. Let it bounce back. Listen until the sound fades.",
+            "ipucu": "Strike and listen to the ring.",
+            "bak": "Does the beater leave the gong after the strike?",
+            "kurtarma": "If the sound cuts off, loosen your grip and try again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulintang-2",
+      "enstruman": "kulintang",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki el, tek gong",
+      "en": "Two hands, one gong",
+      "alt": "Aynı seste elleri sırayla kullan.",
+      "alt_en": "Alternate hands on one pitch.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sağ elle başla",
+          "anlatim": "Sağ tokmakla 4 numaralı gongun çıkıntısına vur. Çınlama bitince aynı yere sol tokmakla vur.",
+          "bak": "İki tokmak da aynı çıkıntıya mı geliyor?",
+          "kontrol": "İki vuruşta da aynı perde duyuluyor.",
+          "kurtarma": "Ses değişirse gözünü 4 numaralı gongun çıkıntısında tut.",
+          "ipucu": "Aynı yer, farklı el.",
+          "en": {
+            "baslik": "Start with the right hand",
+            "anlatim": "Strike the raised center of gong 4 with the right beater. When the ring fades, strike the same spot with the left.",
+            "ipucu": "Same spot, other hand.",
+            "bak": "Do both beaters reach the same raised center?",
+            "kurtarma": "If the pitch changes, keep your eyes on the raised center of gong 4."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Arayı kısalt",
+          "anlatim": "Yavaşça bir, iki diye say. Birde sağ, ikide sol elle 4 numaralı gonga vur. Bu kez çınlama sürerken ikinci vuruş gelebilir.",
+          "bak": "İki ayrı vuruş duyuyor musun?",
+          "kontrol": "Önce sağ, sonra sol tokmak gonga değiyor.",
+          "kurtarma": "Vuruşlar birleşirse sayışı yavaşlat.",
+          "ipucu": "Her sayıya bir vuruş.",
+          "en": {
+            "baslik": "Shorten the gap",
+            "anlatim": "Count one, two slowly. Play gong 4 with your right hand on one and your left on two. This time the second stroke can come while the gong is still ringing.",
+            "ipucu": "One stroke per count.",
+            "bak": "Can you hear two distinct strikes?",
+            "kurtarma": "If the strikes blend together, slow down your count."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "4 numaralı gongda sağ, sol, sağ, sol çal. El adlarını eşit aralıklarla söyleyerek tekrarla. Elin yorulursa ara ver.",
+          "bak": "Sol elden sağa dönerken ara uzuyor mu?",
+          "kontrol": "Vuruşlar eşit aralıklarla duyuluyor.",
+          "kurtarma": "Ortada duraklıyorsan önce el adlarını çalmadan söyle.",
+          "ipucu": "Bileklerin rahat kalsın.",
+          "en": {
+            "baslik": "Four even strokes",
+            "anlatim": "Play right, left, right, left on gong 4. Repeat while saying the hand names evenly. Take a break if your hand gets tired.",
+            "ipucu": "Keep your wrists relaxed.",
+            "bak": "Does the gap grow when you go from left back to right?",
+            "kurtarma": "If you pause in the middle, say the hand names first without playing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulintang-3",
+      "enstruman": "kulintang",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ortadaki iki gong",
+      "en": "The middle pair",
+      "alt": "4 ve 5 numaralı gonglar arasında gidip gel.",
+      "alt_en": "Move back and forth between gongs 4 and 5.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Komşuları bul",
+          "anlatim": "Soldan dördüncü gongu sol elle çal. Hemen sağındaki 5 numaralı gongu sağ elle çal. İki sesi karşılaştır.",
+          "bak": "Sağ elin çaldığı ses daha ince mi?",
+          "kontrol": "Önce kalın, sonra daha ince bir ses duyuluyor.",
+          "kurtarma": "Arada gong kalıyorsa ortadaki iki çıkıntıyı yeniden bul.",
+          "ipucu": "4 solda, 5 sağda.",
+          "en": {
+            "baslik": "Locate the neighbors",
+            "anlatim": "Play the fourth gong from the left with your left hand. Play gong 5 immediately to its right with your right hand. Compare the sounds.",
+            "ipucu": "4 on the left, 5 on the right.",
+            "bak": "Is the sound played by your right hand higher?",
+            "kurtarma": "If there is a gong between them, find the two middle raised centers again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Geri dön",
+          "anlatim": "Bu kez sağ elle 5, sol elle 4 çal. Sonra aynı sırayı bir daha çal.",
+          "bak": "Her çiftte ses kalınlaşıyor mu?",
+          "kontrol": "İki kez inen bir ses çifti duyuluyor.",
+          "kurtarma": "Yön karışırsa önce sağdaki çıkıntıyı gözünle bul.",
+          "ipucu": "İnce sesten başla.",
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "This time play 5 with your right hand and 4 with your left. Repeat in the same order.",
+            "ipucu": "Start on the higher sound.",
+            "bak": "Does the pitch fall in each pair?",
+            "kurtarma": "If you mix up the direction, look for the raised center on the right first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Gidiş geliş",
+          "anlatim": "Sol elle başla. 4, 5, 4, 5 çal. Her sayıda el değiştir. Aynı diziyi ara vermeden tekrarla.",
+          "bak": "Tekrara geçerken vuruşlar düzenli mi?",
+          "kontrol": "İki farklı ses düzenli olarak sırayla duyuluyor.",
+          "kurtarma": "Tekrarda takılırsan yalnızca 4, 5 çiftini yavaşça döndür.",
+          "ipucu": "Sol el 4’te, sağ el 5’te.",
+          "en": {
+            "baslik": "Back and forth",
+            "anlatim": "Start with your left hand. Play 4, 5, 4, 5. Switch hands on each number. Repeat the sequence without a break.",
+            "ipucu": "Left hand on 4, right on 5.",
+            "bak": "Are the beats steady going into the repeat?",
+            "kurtarma": "If you stumble at the repeat, loop just the pair 4, 5 slowly."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulintang-4",
+      "enstruman": "kulintang",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bir sayıyı boş bırak",
+      "en": "Leave one beat open",
+      "alt": "Çınlama sürerken saymaya devam et.",
+      "alt_en": "Keep counting as the sound rings out.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dörde kadar say",
+          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Yalnızca birde sol elle 4 numaralı gonga vur. Kalan sayılarda dinle.",
+          "bak": "Sayarken tek bir vuruş mu duyuyorsun?",
+          "kontrol": "Öğrenci tek vuruşun giderek söndüğünü duyuyor.",
+          "kurtarma": "Dört derken de vuruyorsan saymaya başlamadan önce gongun numarasını söyle.",
+          "ipucu": "Gong numarası yeri, sayış zamanı gösterir.",
+          "en": {
+            "baslik": "Count to four",
+            "anlatim": "Count one, two, three, four evenly. Only on one, strike gong 4 with your left hand. Listen through the remaining counts.",
+            "ipucu": "The gong number tells you where, the count tells you when.",
+            "bak": "Do you hear just one strike as you count?",
+            "kurtarma": "If you also strike on four, say the gong number before you start counting."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç vuruş ve bir sus",
+          "anlatim": "Birde sol elle 4, ikide sağ elle 5, üçte sol elle 4 çal. Dört derken vurma. Çınlama sürebilir.",
+          "bak": "Dörtte tokmaklar gonglardan ayrı mı?",
+          "kontrol": "Üç vuruştan sonra yeni bir vuruş duyulmuyor.",
+          "kurtarma": "Fazladan vuruyorsan önce çalmadan sol, sağ, sol, sus de.",
+          "ipucu": "Susta da say.",
+          "en": {
+            "baslik": "Three strikes and a rest",
+            "anlatim": "On one play 4 with your left hand, on two play 5 with your right, on three play 4 with your left. Do not strike on four. The ring can continue.",
+            "ipucu": "Count through the rest.",
+            "bak": "Are both beaters clear of the gongs on four?",
+            "kurtarma": "If you add a stroke, say left, right, left, rest without playing first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sustan sonra dön",
+          "anlatim": "4, 5, 4, sus kalıbını iki kez çal. Her turda sol, sağ, sol kullan. Sus bir sayı sürsün.",
+          "bak": "Yeni tur tam birde mi başlıyor?",
+          "kontrol": "İki tur arasında bir boş sayım duyuluyor.",
+          "kurtarma": "Erken giriyorsan dört kelimesini sesli söyle, sonra bire dön.",
+          "ipucu": "Her tura sol elle gir.",
+          "en": {
+            "baslik": "Come back after the rest",
+            "anlatim": "Play 4, 5, 4, rest twice. Use left, right, left each time. Give the rest one beat.",
+            "ipucu": "Begin each round with the left hand.",
+            "bak": "Does the next round begin right on one?",
+            "kurtarma": "If you come in early, say four aloud before returning to one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulintang-5",
+      "enstruman": "kulintang",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç gongda küçük adımlar",
+      "en": "Small steps on three gongs",
+      "alt": "Sağ el 5’te kalırken sol eli 3’ten 4’e taşı.",
+      "alt_en": "Keep the right hand on 5 as the left moves from 3 to 4.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Aradaki gongu gör",
+          "anlatim": "Soldan üçüncü gongu sol elle, beşinci gongu sağ elle çal. Aralarında 4 numaralı gong kalsın.",
+          "bak": "İki hedef arasında tek gong var mı?",
+          "kontrol": "Tokmakların arasında 4 numaralı gong görünüyor.",
+          "kurtarma": "Yan yana iki gong çaldıysan 5’ten sola iki gong sayarak 3’ü bul.",
+          "ipucu": "Şimdilik 4’ü atla.",
+          "en": {
+            "baslik": "Spot the gong between",
+            "anlatim": "Play the third gong from the left with your left hand and the fifth with your right. Leave gong 4 between them.",
+            "ipucu": "Skip 4 for now.",
+            "bak": "Is there one gong between the two targets?",
+            "kurtarma": "If you played adjacent gongs, count two gongs left from 5 to find 3."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol eli kaydır",
+          "anlatim": "Sol elle 3, sağ elle 5 çal. Sol tokmağı 3’ün hemen sağındaki 4’e götür ve vur.",
+          "bak": "Sol el ikinci kez vurduğunda 4’e geliyor mu?",
+          "kontrol": "Ses önce yükseliyor, sonra başlangıçtan daha ince bir sese iniyor.",
+          "kurtarma": "Sol el yine 3’e dönüyorsa 5’i çaldıktan sonra durup 4’ü bul.",
+          "ipucu": "Sol el bir gong sağa gider.",
+          "en": {
+            "baslik": "Move the left hand over",
+            "anlatim": "Play 3 with your left hand and 5 with your right. Move the left beater to 4 immediately to the right of 3 and strike.",
+            "ipucu": "The left hand moves one gong to the right.",
+            "bak": "Does the left hand land on 4 for its second strike?",
+            "kurtarma": "If your left hand returns to 3, pause after playing 5 and locate 4."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sağ elle tamamla",
+          "anlatim": "3, 5, 4, 5 çal. Eller sol, sağ, sol, sağ diye sırayla vursun. Eşit aralıklarla bir daha çal.",
+          "bak": "Sağ el iki kez de aynı gonga mı vuruyor?",
+          "kontrol": "Aynı ince ses ikinci ve dördüncü vuruşta duyuluyor.",
+          "kurtarma": "Yerler karışırsa önce 3, 5 çiftini, sonra 4, 5 çiftini ayrı çalış.",
+          "ipucu": "Sağ el hep 5’e döner.",
+          "en": {
+            "baslik": "Finish with the right hand",
+            "anlatim": "Play 3, 5, 4, 5. Alternate left, right, left, right. Play it again with even spacing.",
+            "ipucu": "The right hand always returns to 5.",
+            "bak": "Does the right hand strike the same gong both times?",
+            "kurtarma": "If you lose your place, practice the pairs 3, 5 and 4, 5 separately."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kulintang-6",
+      "enstruman": "kulintang",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa ezgi, iki cümle",
+      "en": "A tune in two phrases",
+      "alt": "İki dört sayılık cümleyi birleştir.",
+      "alt_en": "Join two four-beat phrases.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Sol elle başla ve her vuruşta el değiştir. 3, 5, 4, 5 çal. Son vuruştaki ince sesi aklında tut.",
+          "bak": "Cümle sağ elle 5’te mi bitiyor?",
+          "kontrol": "Dördüncü vuruşta sağ tokmak 5’e geliyor.",
+          "kurtarma": "Son ses kalın gelirse son çifti sol elle 4, sağ elle 5 olarak tekrarla.",
+          "ipucu": "Soru ince seste biter.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Start with your left hand and switch hands on each stroke. Play 3, 5, 4, 5. Remember the high sound of the last stroke.",
+            "ipucu": "The question ends high.",
+            "bak": "Does the phrase end with the right hand on 5?",
+            "kurtarma": "If the final sound is low, repeat the last pair with the left hand on 4 and the right on 5."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yanıtı çal",
+          "anlatim": "Sol elle 4, sağ elle 5, sol elle 3 çal. Dördüncü sayıda vurma. En kalın sesin çınlamasını dinle.",
+          "bak": "Sol el 4’ten 3’e sola gidiyor mu?",
+          "kontrol": "Yanıt kalın bir sesle bitiyor, ardından bir sayılık sus geliyor.",
+          "kurtarma": "Son vuruşta 4’e dönüyorsan 5’i çalmadan önce 3’ü gözünle bul.",
+          "ipucu": "Yanıt 3’te biter.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play 4 with your left hand, 5 with your right and 3 with your left. Rest on the fourth beat. Listen to the lowest of the three sounds ring out.",
+            "ipucu": "The answer ends on 3.",
+            "bak": "Does the left hand move left from 4 to 3?",
+            "kurtarma": "If you return to 4 on the last strike, locate 3 with your eyes before playing 5."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki cümleyi bağla",
+          "anlatim": "3, 5, 4, 5 çal ve ara vermeden 4, 5, 3, sus diye devam et. Her cümleye sol elle başla ve elleri sırayla kullan. Bir sayı sustuktan sonra ezgiyi tekrarla.",
+          "bak": "Yalnızca yanıtın sonunda mı bir sayı boş kalıyor?",
+          "kontrol": "Soru ve yanıt kesintisiz bağlanıyor. Kalın sesin ardından bir sayı boş kalıyor.",
+          "kurtarma": "Ortada duruyorsan sorunun sonundaki sağ el 5 ile yanıtın başındaki sol el 4’ü art arda çal. Sonra baştan dene.",
+          "ipucu": "İnce sesten devam et, kalın sesten sonra bekle.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Play 3, 5, 4, 5 and go straight into 4, 5, 3, rest. Begin each phrase with your left hand and alternate hands. After the one-beat rest, repeat the tune.",
+            "ipucu": "Keep going after the high sound. Wait after the low sound.",
+            "bak": "Is there a one-beat rest only at the end of the answer?",
+            "kurtarma": "If you pause in the middle, play the question’s final right-hand 5 followed by the answer’s opening left-hand 4. Then try from the start."
+          }
+        }
+      ]
+    }
+  ]
+}
