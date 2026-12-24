@@ -1,12 +1,12 @@
 name: Atölyem · öykünücü neden kapanıyor (tasarım dalı)
-# Yalnız claude/project-thread-pdtgax dalında, bu dosya değişince çalışır. Yeni bir şey derlemez, hiçbir dala yazmaz:
-# hazır APK'ları aynı öykünücüde açar. eski = atolyem-derleme'deki eski tasarım (karşılaştırma), yeni = 14.
+# Yalnız claude/project-thread-pdtgax dalında, bu dosya değişince çalışır. Yeni bir şey derlemez: verilen APK'yı (14)
+# öykünücünün ekran kartı kapalıyken açar ve ekranları atolyem-deneme-ekran dalına koyar (çıktı arşivi buluttan inmiyor).
 on:
   push:
     branches: [claude/project-thread-pdtgax]
     paths: ['.github/workflows/atolyem-apk-ayir.yml']
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: atolyem-apk-ayir
   cancel-in-progress: true
@@ -19,8 +19,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { ad: eski, dal: atolyem-derleme, dosya: atolyem-deneme.apk, gpu: swiftshader_indirect }
-          - { ad: yeni-guest, dal: atolyem-deneme-3-0, dosya: atolyem-2.0.4-14.apk, gpu: guest }
           - { ad: yeni-off, dal: atolyem-deneme-3-0, dosya: atolyem-2.0.4-14.apk, gpu: 'off' }
     steps:
       - uses: actions/checkout@v4
@@ -47,8 +45,14 @@ jobs:
           emulator-options: -no-window -gpu ${{ matrix.gpu }} -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           disable-animations: false
           script: bash atolyem/deneme/apk-bak.sh "$RUNNER_TEMP/a.apk" "$RUNNER_TEMP/cikti"
-      - uses: actions/upload-artifact@v4
+      - name: Ekranları atolyem-deneme-ekran dalına koy
         if: always()
-        with:
-          name: ${{ matrix.ad }}
-          path: ${{ runner.temp }}/cikti
+        run: |
+          cd "$RUNNER_TEMP/cikti"
+          pip install -q --disable-pip-version-check pillow
+          python3 -c "import glob,os; from PIL import Image; [(Image.open(f).convert('RGB').resize((360, round(360*Image.open(f).height/Image.open(f).width))).save(f[:-3]+'jpg', quality=80), os.remove(f)) for f in glob.glob('*.png') if os.path.getsize(f)]"
+          rm -f logcat.txt
+          git init -q && git checkout -q -b atolyem-deneme-ekran
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Atölyem APK 14 öykünücü ekranları — $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atolyem-deneme-ekran
