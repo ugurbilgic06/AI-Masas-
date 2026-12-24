@@ -26,22 +26,23 @@
     return s;
   });
   const secili = $derived(new Set(notalar));
-  const G = 100;
+  // Tuşlar genişliğe uyar. Adlar dar ekranda ve üç oktavda da aynı puntoyu korur.
+  const genislik = $derived(100 / beyazlar.length);
 </script>
 
-<svg class="klavye" viewBox="0 0 {beyazlar.length * G} 420" role="img" aria-label={notalar.map((m) => notaAdi(m, ad)).join(", ")}>
+<svg class="klavye" role="img" aria-label={notalar.map((m) => notaAdi(m, ad)).join(", ")}>
   {#each beyazlar as m, i (m)}
-    <rect x={i * G + 2} y="2" width={G - 4} height="414" rx="10" class={["beyaz", { sec: secili.has(m), etkin: etkin === m }]} />
+    <rect x="{(i + 0.02) * genislik}%" y="1%" width="{0.96 * genislik}%" height="98%" rx="3" class={["beyaz", { sec: secili.has(m), etkin: etkin === m }]} />
     {#if secili.has(m) || etkin === m}
-      <text x={i * G + G / 2} y="388" class={["ad", { duyulan: etkin === m }]}>{notaAdi(m, ad, false)}</text>
+      <text x="{(i + 0.5) * genislik}%" y="80%" class={["ad", { duyulan: etkin === m }]}>{notaAdi(m, ad, false)}</text>
     {:else if m % 12 === 0}
-      <text x={i * G + G / 2} y="388" class="ad soluk">{notaAdi(m, ad)}</text>
+      <text x="{(i + 0.5) * genislik}%" y="80%" class="ad soluk">{notaAdi(m, ad)}</text>
     {/if}
   {/each}
   {#each siyahlar as s (s.m)}
-    <rect x={s.x * G - 31} y="2" width="62" height="250" rx="8" class={["siyah", { sec: secili.has(s.m), etkin: etkin === s.m }]} />
+    <rect x="{(s.x - 0.35) * genislik}%" y="1%" width="{0.7 * genislik}%" height="59%" rx="2" class={["siyah", { sec: secili.has(s.m), etkin: etkin === s.m }]} />
     {#if secili.has(s.m) || etkin === s.m}
-      <text x={s.x * G} y="226" class="ad ters">{notaAdi(s.m, ad, false)}</text>
+      <text x="{s.x * genislik}%" y="35%" class={["ad", "ters", { duyulan: etkin === s.m }]}>{notaAdi(s.m, ad, false)}</text>
     {/if}
   {/each}
 </svg>
@@ -49,17 +50,17 @@
 <style>
   .klavye {
     width: 100%;
-    height: auto;
+    height: clamp(100px, 30vw, 162px);
   }
 
   .beyaz {
-    fill: var(--beyaz);
+    fill: url(#ivory);
     stroke: var(--kontrol-cizgi);
-    stroke-width: 3;
+    stroke-width: 0.75;
   }
 
   .siyah {
-    fill: var(--murekkep);
+    fill: url(#lacquer);
   }
 
   .beyaz.sec,
@@ -70,42 +71,44 @@
   .beyaz.sec {
     fill: var(--vurgu-zemin);
     stroke: var(--vurgu-yazi);
-    stroke-width: 6;
+    stroke-width: 1.5;
   }
 
-  /* Telefonun duyduğu tuş sarı; aranan tuşla aynıysa limon (bulundu). Koyu görünümde de aynı renkler, yazı çam. */
+  /* Aranan tuş ve duyulan tuş çakışınca altın rengi. */
   .beyaz.etkin,
   .siyah.etkin {
     fill: var(--sari);
-    stroke: #102e28;
-    stroke-width: 6;
+    stroke: #301c13;
+    stroke-width: 1.5;
   }
 
   .beyaz.sec.etkin,
   .siyah.sec.etkin {
-    fill: var(--vurgu);
+    fill: url(#pearl);
   }
 
-  .ad.duyulan {
-    fill: #102e28;
+  .klavye .ad.duyulan {
+    fill: #301c13;
   }
 
   .ad {
     fill: var(--vurgu-yazi);
     font-family: var(--govde);
-    font-size: 44px;
+    font-size: 12px;
+    dominant-baseline: central;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(-90deg);
     font-weight: 700;
     text-anchor: middle;
   }
 
   .ad.soluk {
-    fill: var(--soluk);
-    font-size: 34px;
+    fill: #381c08;
     font-weight: 600;
   }
 
   .ad.ters {
     fill: var(--vurgu-ustu);
-    font-size: 36px;
   }
 </style>

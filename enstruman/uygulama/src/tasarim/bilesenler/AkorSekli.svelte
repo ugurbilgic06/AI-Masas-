@@ -19,17 +19,10 @@
   const perdeler = $derived(sekil.perde.split(""));
   const parmaklar = $derived(sekil.parmak.split(""));
   const n = $derived(perdeler.length);
-  const enUst = $derived(Math.max(3, ...perdeler.map((c) => (c === "x" ? 0 : parseInt(c, 10) || 0))));
-  const PERDE = 4;
   const sutun = $derived((i: number) => (solak ? n - 1 - i : i));
-  const W = 100;
-  const H = 120;
-  const x0 = 14;
-  const x1 = 86;
-  const y0 = 26;
-  const y1 = 110;
-  const dx = $derived((x1 - x0) / (n - 1));
-  const dy = (y1 - y0) / PERDE;
+  const perdelerY = [60, 92, 122, 150];
+  const basilan = $derived([...new Set(perdeler.filter((p) => Number(p) > 0).map(Number))]);
+  const orta = (f: number) => ((perdelerY[f - 2] ?? 30) + perdelerY[f - 1]) / 2;
   const aciklama = $derived(
     perdeler
       .map((c, i) => {
@@ -44,24 +37,31 @@
 
 <figure class={["sekil", durum, { etkin }]} style:width="{boyut}px">
   <figcaption>{ad}</figcaption>
-  <svg viewBox="0 0 {W} {H}" role="img" aria-label="{ad}: {aciklama}">
-    <line x1={x0} x2={x1} y1={y0} y2={y0} class="esik" />
-    {#each { length: PERDE } as _, f}
-      <line x1={x0} x2={x1} y1={y0 + (f + 1) * dy} y2={y0 + (f + 1) * dy} class="perde" />
+  <svg viewBox="-16 0 166 176" role="img" aria-label="{ad}: {aciklama}">
+    <rect x="3" y="24" width="144" height="130" rx="4" fill="url(#sap-damar)" />
+    <path d="M5 24V154M145 24V154" stroke="#c7915c" stroke-width="3" />
+    <circle cx="75" cy="111" r="4.2" fill="#eddcba" />
+    {#each perdelerY as y}
+      <rect x="5" {y} width="140" height="2.5" fill="#a98f68" />
+    {/each}
+    <rect x="3" y="24" width="144" height="6" fill="#f6e4b8" stroke="#846142" />
+    {#each basilan as f}
+      <text x="-8" y={orta(f) + 6}>{f}.</text>
     {/each}
     {#each perdeler as c, i}
-      {const x = $derived(x0 + sutun(i) * dx)}
-      <line x1={x} x2={x} y1={y0} y2={y1} class="tel" stroke-width={n === 6 ? 1.6 - i * 0.12 : 1.3} />
+      {const x = $derived(15 + sutun(i) * 120 / (n - 1))}
+      <path stroke="#130905" opacity=".68" stroke-width="2" d="M{x + 1.5} 28V154" />
+      <path stroke="#f6e7bd" stroke-width={2.1 - i * 0.21} d="M{x} 24V154" />
+      <text {x} y="172">{n - i}</text>
       {#if c === "x"}
-        <path d="M{x - 4} {y0 - 15}l8 8m0-8-8 8" class="isaret" />
+        <path d="M{x - 5} 8l10 10m0-10-10 10" stroke="currentColor" stroke-width="2" />
       {:else if c === "0"}
-        <circle cx={x} cy={y0 - 11} r="4" class="isaret" />
+        <circle cx={x} cy="13" r="5.2" fill="none" stroke="currentColor" stroke-width="1.9" />
       {:else}
-        {const f = $derived(parseInt(c, 10))}
-        {#if f <= enUst}
-          <circle cx={x} cy={y0 + (f - 0.5) * dy} r="7.6" class="nokta" />
-          <text x={x} y={y0 + (f - 0.5) * dy + 3.6} class="parmak">{parmaklar[i] ?? ""}</text>
-        {/if}
+        {const y = $derived(orta(Number(c)))}
+        <circle cx={x} cy={y + 1} r="12" fill="#2b1003" />
+        <circle cx={x} cy={y} r="10.85" fill="url(#pearl)" stroke="#ffe5a1" />
+        <text x={x} y={y + 5} class="parmak">{parmaklar[i] ?? ""}</text>
       {/if}
     {/each}
   </svg>
@@ -69,67 +69,23 @@
 
 <style>
   .sekil {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 10px 8px 8px;
+    min-width: 136px;
+    max-width: 100%;
+    padding: 6px 2px;
     border: 1px solid var(--cizgi);
     border-radius: 16px;
     background: var(--beyaz);
+    box-shadow: var(--golge-kart);
+    text-align: center;
   }
-
-  figcaption {
-    font-family: var(--baslik);
-    font-size: 26px;
-    line-height: 1;
-  }
-
-  svg {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  .esik {
-    stroke: var(--murekkep);
-    stroke-width: 4;
-    stroke-linecap: round;
-  }
-
-  .perde {
-    stroke: var(--kontrol-cizgi);
-    stroke-width: 1.2;
-  }
-
-  .tel {
-    stroke: var(--murekkep);
-  }
-
-  .isaret {
-    fill: none;
-    stroke: var(--ikincil);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-  }
-
-  .nokta {
-    fill: var(--vurgu);
-    stroke: var(--vurgu-ustu);
-    stroke-width: 2;
-  }
-
-  .parmak {
-    fill: var(--vurgu-ustu);
-    font-family: var(--govde);
-    font-size: 10.5px;
-    font-weight: 700;
-    text-anchor: middle;
-  }
+  figcaption { font: 600 20px/1.2 var(--baslik); }
+  svg { width: 100%; height: auto; overflow: visible; }
+  text { fill: currentColor; font: 650 16px var(--govde); text-anchor: middle; }
+  .parmak { fill: #381c08; }
 
   .etkin {
     border-color: var(--vurgu-ustu);
-    box-shadow: 0 0 0 3px var(--vurgu);
+    box-shadow: 0 0 0 2px var(--vurgu-yazi);
   }
 
   .dogru {

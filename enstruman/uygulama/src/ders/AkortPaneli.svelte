@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Akort (yön A, kare 11): telefon dinler, en yakın teli kendisi bulur ("Otomatik"), ya da dokunulan teli dinler;
+  // Akort: telefon dinler, en yakın teli kendisi bulur ("Otomatik"), ya da dokunulan teli dinler;
   // ibre sent farkını gösterir. Derste "Ölçümü bitir" telefon raporunu üretir (hoca ve sonuç ekranı için).
   // Araçlar ekranı sol üste enstrüman seçicisini `basSecici` ile verir; akort düzeni seçici paneldedir.
   import { onMount, type Snippet } from "svelte";
@@ -74,7 +74,7 @@
     elle = elle == null ? (hedef ?? 0) : null;
   }
 
-  function olcumuBitir() {
+  export function olcumuBitir() {
     const liste: TelOlcumu[] = teller.map((_, i) => ({ ad: telAdi(i), hedef: akort?.teller[i] ?? "", sent: olcum[i] ?? null }));
     const basarili = liste.every((x) => x.sent != null && Math.abs(x.sent) <= 10);
     bitir?.(akortRaporu(liste, ui.adlandirma, dil()), basarili);
@@ -107,7 +107,7 @@
       {t("Otomatik")}<span class={["anahtar", { acik: elle == null }]}><i></i></span>
     </button>
   </div>
-  <div class="teller" style:--n={teller.length}>
+  <div class="teller">
     {#each teller as tel, i (i)}
       {const o = $derived(olcum[i])}
       <button type="button" class={["tel", { sec: hedef === i, iyi: o != null && Math.abs(o) <= 10 }]} aria-pressed={elle === i} onclick={() => (elle = elle === i ? null : i)}>
@@ -121,9 +121,6 @@
 
   <div class="dugmeler">
     <button type="button" class="dugme ikincil" onclick={() => dinlet(hedef ?? 0)}><Simge ad="hoparlor" /> {t("Telin sesini dinle")}</button>
-    {#if bitir}
-      <button type="button" class="dugme" onclick={olcumuBitir}>{t("Ölçümü bitir")}</button>
-    {/if}
   </div>
 </div>
 
@@ -162,7 +159,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
+    min-height: 48px;
     padding: 0 14px;
     border: 1.5px solid var(--kontrol-cizgi);
     border-radius: 99px;
@@ -174,7 +171,7 @@
 
   .kutu {
     padding: 18px 15px;
-    border-radius: 27px;
+    border-radius: var(--r-kart);
   }
 
   .teller-baslik {
@@ -189,7 +186,7 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    min-height: 44px;
+    min-height: 48px;
     color: var(--murekkep);
     font-size: 14px;
     font-weight: 700;
@@ -197,8 +194,8 @@
 
   .teller {
     display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-    gap: 6px;
+    grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+    gap: 10px clamp(1px, calc(10vw - 32px), 4px);
     direction: ltr;
   }
 
@@ -219,7 +216,7 @@
 
   .tel b {
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 600;
   }
 
   .tel small {
@@ -231,8 +228,8 @@
   }
 
   .tel.sec {
-    border: 2px solid var(--vurgu-ustu);
-    background: var(--vurgu);
+    border: 2px solid #153e36;
+    background: var(--yesim);
     color: var(--vurgu-ustu);
   }
 
@@ -249,12 +246,12 @@
     border-radius: 99px;
     background: var(--uyari-zemin);
     color: var(--uyari);
-    font-size: 11px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 600;
   }
 
   .tel.iyi .tel-olcum {
-    background: var(--basari);
+    background: #185548;
     color: var(--ters);
   }
 
@@ -276,6 +273,6 @@
   }
 
   .radyo.sec {
-    border: 7px solid var(--vurgu-ustu);
+    border: 7px solid var(--vurgu-yazi);
   }
 </style>

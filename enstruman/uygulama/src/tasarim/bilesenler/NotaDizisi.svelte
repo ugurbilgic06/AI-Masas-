@@ -35,6 +35,7 @@
     width: calc(var(--sure) * 52px + (var(--sure) - 1) * 6px);
     place-items: center;
     min-width: 46px;
+    max-width: 100%;
     min-height: 46px;
     padding: 6px 8px;
     border: 1px solid var(--cizgi);
@@ -50,7 +51,7 @@
 
   .nota.etkin {
     border-color: var(--vurgu-ustu);
-    background: var(--vurgu);
+    background: var(--bakir);
     color: var(--vurgu-ustu);
     transform: translateY(-2px);
   }
