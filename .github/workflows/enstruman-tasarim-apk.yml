@@ -1,14 +1,13 @@
 name: Enstrüman · yeni görünüş deneme APK'sı (dal)
 # Yalnız claude/project-thread-ggb8xm dalında çalışır. Mağaza uygulamasının yanına ayrı bir "Müzik Hocam Deneme" kurulur
-# (paket adının sonuna .deneme eklenir; bu yüzden içinde satın alma çalışmaz). Hiçbir dala yazmaz: APK iş çıktısıdır ve
-# buluttan alınabilsin diye yayınlanmayan bir taslak sürüme de konur (indirildikten sonra silinir).
+# (paket adının sonuna .deneme eklenir; bu yüzden içinde satın alma çalışmaz). Hiçbir dala yazmaz: APK iş çıktısıdır.
 on:
   push:
     branches: [claude/project-thread-ggb8xm]
     paths: ['.github/workflows/enstruman-tasarim-apk.yml']
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: enstruman-tasarim-apk
   cancel-in-progress: true
@@ -40,10 +39,3 @@ jobs:
           name: muzik-hocam-deneme-apk
           path: enstruman/store-kit/android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
-      - name: Taslak sürüm (yayınlanmaz, etiket açmaz)
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          cp enstruman/store-kit/android/app/build/outputs/apk/debug/app-debug.apk muzik-hocam-deneme.apk
-          gh release create 'deneme-muzik-hocam-${{ github.run_number }}' muzik-hocam-deneme.apk --draft \
-            --title 'Müzik Hocam deneme ${{ github.run_number }}' --notes 'Geçici aktarım; indirilince silinir.' --target '${{ github.sha }}'
