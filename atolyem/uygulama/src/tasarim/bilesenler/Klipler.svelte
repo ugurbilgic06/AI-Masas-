@@ -131,6 +131,9 @@
     object-fit: cover;
   }
 
+  /* iPhone'da video (z-index -1) marka satırının ve atölye adının üstüne biniyordu: yazılar konumlandırılıp üste alınır. */
+  .kimlik, .bilgi { position: relative; }
+
   .kimlik {
     display: flex;
     align-items: center;
