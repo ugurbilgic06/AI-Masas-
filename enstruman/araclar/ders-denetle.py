@@ -2,11 +2,15 @@
 #   python3 enstruman/araclar/ders-denetle.py dersler.json [...]
 # Dosya {"dersler": [...]} ya da doğrudan ders dizisi olabilir. Hata varsa çıkış kodu 1.
 # Ezginin doğru ezgi olup olmadığını ve parmak yerlerinin gerçek çalgıya uyduğunu (sap dışında) kod bilemez.
-import json, pathlib, re, sys
+import json, os, pathlib, re, sys
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
 KATALOG = json.loads((KOK / "web" / "enstrumanlar.json").read_text(encoding="utf-8"))
 ENST = {e["id"]: e for e in KATALOG["enstrumanlar"]}
+# Aday katalogdaki çalgılar (henüz uygulamada değil) sınanmamış sayılır; ses aralıkları uretim/kaynaklar/<id>.json'dan okunur.
+_aday = KOK / "uretim" / "katalog-aday.json"
+for _e in json.loads(_aday.read_text(encoding="utf-8"))["calgilar"] if _aday.exists() else []:
+    ENST.setdefault(_e["id"], {**_e, "katman": "aday", "akortlar": []})
 HARF = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 DO_MAJOR = {0, 2, 4, 5, 7, 9, 11}
 # Duyulan (çıkan) ses aralığı ve varsa sabit ses dizisi. Aralığı burada olmayan ezgili çalgı hata verir:
@@ -27,6 +31,20 @@ ARALIK = {
     "trompet": ("E3", "Bb5", None),
     "ud": ("C2", "F5", None),
 }
+def _aralik_ekle(yol):
+    try:
+        v = json.loads(pathlib.Path(yol).read_text(encoding="utf-8"))
+        v = v.get("ses_araligi", v)
+        if v.get("alt") and v.get("ust"):
+            ARALIK.setdefault(v["id"], (v["alt"], v["ust"], DO_MAJOR if v.get("dizi") else None))
+    except (OSError, ValueError, KeyError, AttributeError):
+        pass
+
+
+for _y in (KOK / "uretim" / "kaynaklar").glob("*.json"):
+    _aralik_ekle(_y)
+if os.environ.get("ARALIK_EK"):
+    _aralik_ekle(os.environ["ARALIK_EK"])
 TURLER = {"durus", "akort", "nota", "bul", "akor", "ritim", "serbest", "vurmali"}
 AKOR = re.compile(r"[A-G](#|b)?(m|7|m7|maj7|sus2|sus4|5)?")
 

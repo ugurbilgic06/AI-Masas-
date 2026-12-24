@@ -1,0 +1,386 @@
+{
+  "dersler": [
+    {
+      "id": "santur-1",
+      "enstruman": "santur",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Santuru tanı",
+      "en": "Meet the santur",
+      "alt": "İki tel grubunu bul ve ilk sesi çıkar",
+      "alt_en": "Find two string groups and play your first sound",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Geniş kenar sana baksın",
+          "anlatim": "Yaygın Sol tipi İran santuruyla başlıyoruz. Geniş kenarı kendine çevir. Telleri taşıyan küçük desteklere eşik denir. Sağda ve solda dokuzar eşik bul.",
+          "bak": "Akort burguları sağında mı?",
+          "kurtarma": "Burgular soldaysa geniş kenarın hangi tarafta olduğunu yeniden kontrol et.",
+          "ipucu": "Geniş kenar yakında, burgular sağda.",
+          "kontrol": "Geniş kenar öğrenciye yakın, burgular sağda.",
+          "en": {
+            "baslik": "Wide edge towards you",
+            "anlatim": "We’ll use the common G model of the Persian santur. Face the wide edge towards you. The little supports under the strings are bridges. Find nine on each side.",
+            "bak": "Are the tuning pins on your right?",
+            "kurtarma": "If the pins are on your left, check which edge faces you.",
+            "ipucu": "Wide edge near you, pins on the right."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki grubu bul ve akordu kontrol et",
+          "anlatim": "Sol sırayı sana en yakın eşikten başlayarak say. Üçüncü eşiğin sağındaki dört tele yakın grup, dördüncünün sağındakilere uzak grup diyelim. Her çalışmadan önce yanındaki bir santurcudan iki grubun akordunu kontrol etmesini iste. Bu derste telefon akordu onaylamaz.",
+          "bak": "Yanındaki santurcu grupları ayrı ayrı çaldığında her gruptan tek bir ses duyuyor musun?",
+          "kurtarma": "Yanında santur bilen biri yoksa ya da bir grupta farklı perdeler duyarsan burguları çevirme. Akort kontrol edilip gerekirse düzeltilene kadar yalnızca grupların yerini göster.",
+          "ipucu": "Yakın grup üçüncü eşiğin, uzak grup dördüncü eşiğin sağında.",
+          "kontrol": "Öğrenci önce yakın grubu, sonra uzak grubu gösterir. Yanındaki santurcu grupları çaldığında her grup kendi içinde tek ses gibi duyulur. Öğrenci yalnızsa grupları göstermekle yetinir.",
+          "en": {
+            "baslik": "Find two groups and check the tuning",
+            "anlatim": "Count the left row from the bridge nearest you. Call the four strings to the right of the third bridge the near group and those to the right of the fourth bridge the far group. Before each practice, ask someone with you who plays the santur to check both groups. Your phone does not confirm the tuning in this lesson.",
+            "bak": "When that person plays each group separately, do you hear one unified sound per group?",
+            "kurtarma": "If no santur player is with you or you hear distinct pitches within a group, leave the tuning pins alone. Just point to the groups until the tuning has been checked and corrected if needed.",
+            "ipucu": "The near group is to the right of the third bridge and the far group is to the right of the fourth."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tokmakları tut",
+          "anlatim": "Her eline bir halkalı tahta tokmak al. İşaret parmağını halkaya geçir, başparmağını sapın yanına koy. Diğer parmaklarını rahat bırak. Elin yorulursa ara ver.",
+          "bak": "İki elinde de işaret parmağın halkanın içinde mi?",
+          "kurtarma": "Elin yumruk gibi kapanıyorsa tokmağı bırakıp yeniden hafifçe tut.",
+          "ipucu": "Halkayı sıkma.",
+          "kontrol": "İki elde de işaret parmağı halkada, diğer parmaklar gevşek.",
+          "en": {
+            "baslik": "Hold the mallets",
+            "anlatim": "Take a wooden ring-handled mallet in each hand. Slip your index finger through the ring and rest your thumb against the side of the handle. Relax the other fingers. Take a break if your hand tires.",
+            "bak": "Is each index finger inside its ring?",
+            "kurtarma": "If your hand forms a fist, put the mallet down and pick it up gently again.",
+            "ipucu": "Keep your grip light."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk tını",
+          "anlatim": "Sağ tokmağı yakın grupta, eşiğin yaklaşık 4 santim sağına getir. Bilekten hafifçe vur. Tokmağın başı dört tele birden değince hemen geri sekmesine izin ver. Sesin sönüşünü dinle.",
+          "bak": "Tokmak kalkınca ses sürüyor mu?",
+          "kurtarma": "Ses hemen kesilirse tokmağı tellerin üstünde tutmadan tekrar dene.",
+          "ipucu": "Dört tele birden vur, tokmak geri gelsin.",
+          "kontrol": "Tek vuruştan sonra uzayan bir ses duyulur.",
+          "en": {
+            "baslik": "Your first sound",
+            "anlatim": "Aim the right mallet at the near group, about 4 cm to the right of its bridge. Tap lightly from the wrist. Let the head touch all four strings together and bounce straight back. Listen to the sound fade.",
+            "bak": "Does the sound continue as the mallet lifts?",
+            "kurtarma": "If the sound cuts off, try again without resting the mallet on the strings.",
+            "ipucu": "Touch all four strings and bounce back."
+          }
+        }
+      ]
+    },
+    {
+      "id": "santur-2",
+      "enstruman": "santur",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki el, tek ses",
+      "en": "Two hands, one sound",
+      "alt": "Yakın grupta sağ ve sol vuruşları eşitle",
+      "alt_en": "Match right and left strokes on the near group",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sağ eli dinle",
+          "anlatim": "Sol sırada sana en yakın eşikten sayarak üçüncüyü bul. Yakın gruba bu eşiğin yaklaşık 4 santim sağında sağ elle vur. Ses söndükten sonra tekrarla.",
+          "bak": "İki ses aynı perdede mi?",
+          "kurtarma": "Perde değişirse vurmadan önce dört teli gözünle eşiğe kadar izle.",
+          "ipucu": "Aynı yere dön.",
+          "kontrol": "İki vuruşta da aynı tel grubu duyulur.",
+          "en": {
+            "baslik": "Listen to the right hand",
+            "anlatim": "Count from the nearest bridge in the left row to the third. Strike the near group with your right hand about 4 cm to the right of this bridge. Repeat once the sound fades.",
+            "bak": "Are both sounds at the same pitch?",
+            "kurtarma": "If the pitch changes, trace the four strings back to their bridge with your eyes before striking.",
+            "ipucu": "Return to the same spot."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol elin sırası",
+          "anlatim": "Sağ tokmağı yoldan çek. Sol tokmakla yakın grupta aynı noktaya bir kez vur. Bileğini serbest bırak ve tınıyı dinle.",
+          "bak": "Sol tokmak da geri sekiyor mu?",
+          "kurtarma": "Dirseğin çok hareket ediyorsa dur ve küçük bir bilek hareketiyle yeniden dene.",
+          "ipucu": "Sol bileği gevşet.",
+          "kontrol": "Sol tokmak tellerden ayrılırken ses sürer.",
+          "en": {
+            "baslik": "The left hand’s turn",
+            "anlatim": "Move the right mallet out of the way. Tap the same spot on the near group once with the left mallet. Keep your wrist loose and listen to the tone.",
+            "bak": "Does the left mallet bounce back too?",
+            "kurtarma": "If your elbow moves a lot, pause and try again with a small wrist motion.",
+            "ipucu": "Relax your left wrist."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sesleri eşleştir",
+          "anlatim": "Yakın gruba önce sağ, sonra sol elle vur. İki sesi karşılaştır. Aynı sırayı bir kez daha çal.",
+          "bak": "Bir el daha mı gür duyuluyor?",
+          "kurtarma": "Daha gür çıkan eli biraz hafiflet.",
+          "ipucu": "İki el aynı gürlükte.",
+          "kontrol": "Sağ ve sol vuruşlar benzer gürlükte duyulur.",
+          "en": {
+            "baslik": "Match the sounds",
+            "anlatim": "Play the near group with the right hand, then the left. Compare the sounds. Play the pair again.",
+            "bak": "Does one hand sound louder?",
+            "kurtarma": "Use a lighter touch with the louder hand.",
+            "ipucu": "Match the volume of both hands."
+          }
+        }
+      ]
+    },
+    {
+      "id": "santur-3",
+      "enstruman": "santur",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dört sayıda bir boşluk",
+      "en": "A gap in four beats",
+      "alt": "Nabzı korurken bir vuruşu boş bırak",
+      "alt_en": "Keep the pulse while leaving a beat open",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce say",
+          "anlatim": "Tokmakları bırak. Yavaşça bir, iki, üç, dört diye say. Aynı hızla başa dön.",
+          "bak": "Dörtten bire geçiş de eşit mi?",
+          "kurtarma": "Başa dönerken duruyorsan iki turu daha yavaş say.",
+          "ipucu": "Dörtten sonra bekleme.",
+          "kontrol": "Sayılar eşit aralıklarla duyulur.",
+          "en": {
+            "baslik": "Count first",
+            "anlatim": "Put the mallets down. Slowly count one, two, three, four. Start again at the same pace.",
+            "bak": "Is the gap from four to one even too?",
+            "kurtarma": "If you pause before starting over, count two rounds more slowly.",
+            "ipucu": "Keep going after four."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Her sayıya bir vuruş",
+          "anlatim": "Yakın grupta, soldaki üçüncü eşiğin yaklaşık 4 santim sağında çal. Birde sağ, ikide sol, üçte sağ, dörtte sol elle vur.",
+          "bak": "Her vuruş sayıyla birlikte mi geliyor?",
+          "kurtarma": "Ellerin öne geçerse önce sağ, sol, sağ, sol diye eşit aralıklarla söyle.",
+          "ipucu": "Sağ, sol, sağ, sol.",
+          "kontrol": "Sayının başıyla tokmak sesi çakışır.",
+          "en": {
+            "baslik": "One stroke per beat",
+            "anlatim": "Play the near group about 4 cm to the right of the third bridge in the left row. Play right on one, left on two, right on three and left on four.",
+            "bak": "Does each stroke land with the count?",
+            "kurtarma": "If your hands rush, first say right, left, right, left evenly.",
+            "ipucu": "Right, left, right, left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dördü boş bırak",
+          "anlatim": "Yakın gruba sağ, sol, sağ vur. Dört derken iki tokmağı da havada tut. Birde sağ elle yeniden başla ve aynı turu tekrarla.",
+          "bak": "Dörtte yalnızca önceki ses mi uzuyor?",
+          "kurtarma": "Boşluk kaybolursa dört sayısını sesli söylemeyi sürdür.",
+          "ipucu": "Dördü say, vurma.",
+          "kontrol": "Dörtte yeni vuruş duyulmaz. Sonraki bir zamanında gelir.",
+          "en": {
+            "baslik": "Leave four open",
+            "anlatim": "Play right, left, right on the near group. Hold both mallets clear as you say four. Start again with your right hand on one and repeat the round.",
+            "bak": "On four, do you hear only the previous sound ringing?",
+            "kurtarma": "If the gap disappears, keep saying four aloud.",
+            "ipucu": "Count four without striking."
+          }
+        }
+      ]
+    },
+    {
+      "id": "santur-4",
+      "enstruman": "santur",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Aynı elle iki vuruş",
+      "en": "Two strokes with one hand",
+      "alt": "Sağ ve sol çiftlerini eşit aralıklarla çal",
+      "alt_en": "Play evenly spaced pairs with each hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sağ çift",
+          "anlatim": "Yakın grubu bul. Sol sırada sana en yakın eşikten sayınca üçüncü eşiğin yaklaşık 4 santim sağında çal. Bir ve iki derken sağ elle birer kez vur.",
+          "bak": "İki vuruşun arasında tokmak kalkıyor mu?",
+          "kurtarma": "Vuruşlar birbirine yapışırsa ilkinden sonra tokmağın geri sekmesini bekle.",
+          "ipucu": "Her sayı için yeni bir vuruş.",
+          "kontrol": "Sağ tokmak iki ayrı ses çıkarır.",
+          "en": {
+            "baslik": "Right pair",
+            "anlatim": "Find the near group. Count from the nearest bridge in the left row and play about 4 cm to the right of the third bridge. Play once with your right hand on one and again on two.",
+            "bak": "Does the mallet lift between strokes?",
+            "kurtarma": "If the strokes run together, wait for the mallet to bounce back after the first.",
+            "ipucu": "A fresh stroke for each count."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol çift",
+          "anlatim": "Aynı noktada bu kez sol elle iki kez vur. Sağ çiftteki sayma hızını koru.",
+          "bak": "İkinci sol vuruş daha mı sert?",
+          "kurtarma": "İkinci vuruş sertse sol başparmağını gevşetip çifti tekrarla.",
+          "ipucu": "Sol, sol.",
+          "kontrol": "İki sol vuruş benzer gürlükte duyulur.",
+          "en": {
+            "baslik": "Left pair",
+            "anlatim": "Play twice with the left hand on the same spot. Count at the same pace as for the right pair.",
+            "bak": "Is the second left stroke harder?",
+            "kurtarma": "If the second stroke is hard, relax your left thumb and repeat the pair.",
+            "ipucu": "Left, left."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çiftleri birleştir",
+          "anlatim": "Yakın grupta dört eşit sayıya sağ, sağ, sol, sol çal. Ara vermeden aynı sırayı tekrarla.",
+          "bak": "El değişirken aralık uzuyor mu?",
+          "kurtarma": "Geçişte durursan el adlarını yavaşça söyle ve söylerken çal.",
+          "ipucu": "Sağ, sağ, sol, sol.",
+          "kontrol": "İkinci sağdan ilk sola geçerken tempo korunur.",
+          "en": {
+            "baslik": "Join the pairs",
+            "anlatim": "Play right, right, left, left on the near group over four even counts. Repeat without a break.",
+            "bak": "Does the gap grow when you switch hands?",
+            "kurtarma": "If you pause at the switch, say the hand names slowly and play along.",
+            "ipucu": "Right, right, left, left."
+          }
+        }
+      ]
+    },
+    {
+      "id": "santur-5",
+      "enstruman": "santur",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Komşu tel grubuna geç",
+      "en": "Move to the next group",
+      "alt": "Yakın ve uzak grupların seslerini ayırt et",
+      "alt_en": "Tell the sounds of the near group and the far group apart",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki hedefi göster",
+          "anlatim": "Sol sırada sana en yakın eşikten başlayarak say. Üçüncü eşik yakın grubu, dördüncü eşik uzak grubu taşır. Her eşiğin yaklaşık 4 santim sağındaki dört teli sırayla göster.",
+          "bak": "Uzak grup yakın grubun hemen ötesinde mi?",
+          "kurtarma": "Karıştırırsan sol sırada sana en yakın eşiği bir sayarak yeniden başla.",
+          "ipucu": "Uzak grup yakın grubun hemen ötesinde.",
+          "kontrol": "Öğrenci önce üçüncü, sonra dördüncü eşiğin sağını gösterir.",
+          "en": {
+            "baslik": "Point to both targets",
+            "anlatim": "Count from the nearest bridge in the left row. The third bridge carries the near group and the fourth carries the far group. Point in turn to the four strings about 4 cm to the right of each bridge.",
+            "bak": "Is the far group just beyond the near group?",
+            "kurtarma": "If you mix them up, start again with the nearest bridge in the left row as one.",
+            "ipucu": "The far group is just beyond the near group."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Farkı dinle",
+          "anlatim": "Sağ elle yakın gruba vur. Tını sönünce aynı elle uzak gruba vur. Hangisi daha ince geliyor? İkisini aynı sırayla yeniden dinle.",
+          "bak": "Uzak gruba geçince perde yükseliyor mu?",
+          "kurtarma": "Aynı sesi duyarsan uzak gruba geçerken bir grup ileri gittiğini kontrol et.",
+          "ipucu": "Yakın gruptan uzak gruba geçince ses incelir.",
+          "kontrol": "Uzak grup yakın gruptan daha ince duyulur.",
+          "en": {
+            "baslik": "Hear the difference",
+            "anlatim": "Strike the near group with your right hand. When it fades, strike the far group with the same hand. Which sounds higher? Listen to both again in the same order.",
+            "bak": "Does the pitch rise as you move to the far group?",
+            "kurtarma": "If you hear the same pitch, check that you moved one group away from you.",
+            "ipucu": "The pitch rises from the near group to the far group."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Gidiş dönüş",
+          "anlatim": "Birde sağ elle yakın grupta, ikide sol elle uzak grupta, üçte sağ elle yakın grupta çal. Dörtte vurma. Yakın gruba dönüşü dinle.",
+          "bak": "Üçte başlangıç sesine döndün mü?",
+          "kurtarma": "Dönüşte şaşırırsan sağ tokmağı yakın grubun, solu uzak grubun üzerinde hazır tut.",
+          "ipucu": "Yakın grup, uzak grup, yakın grup, bekle.",
+          "kontrol": "Ses yükselir, başlangıç perdesine iner ve uzar.",
+          "en": {
+            "baslik": "There and back",
+            "anlatim": "Play the near group with the right hand on one, the far group with the left on two and the near group with the right on three. Skip four. Listen for the return to the near group.",
+            "bak": "Are you back at the starting pitch on three?",
+            "kurtarma": "If you miss the return, keep the right mallet ready over the near group and the left over the far group.",
+            "ipucu": "Near group, far group, near group, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "santur-6",
+      "enstruman": "santur",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir soru ve cevap",
+      "en": "A little question and answer",
+      "alt": "İki tel grubuyla sekiz sayılık bir ezgi çal",
+      "alt_en": "Play an eight-beat tune on two groups",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Sol sırada sana en yakın eşikten say. Sağ tokmağı yakın grubun üzerinde, üçüncü eşiğin 4 santim sağında hazır tut. Sol tokmağı uzak grubun üzerinde, dördüncü eşiğin 4 santim sağında hazır tut. Sağ, sağ, sol çal. Dördü boş bırak.",
+          "bak": "Üçte ince ses geliyor mu?",
+          "kurtarma": "Uzak gruba erken geçersen önce yakın gruptaki iki vuruşu tek başına çal.",
+          "ipucu": "Yakın grup, yakın grup, uzak grup, bekle.",
+          "kontrol": "Aynı ses iki kez duyulur, ardından ince ses uzar.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Count from the nearest bridge in the left row. Get the right mallet ready over the near group, 4 cm to the right of the third bridge, and the left over the far group, 4 cm to the right of the fourth. Play right, right, left. Leave four open.",
+            "bak": "Do you hear the higher sound on three?",
+            "kurtarma": "If you move to the far group early, first practice just the two strokes on the near group.",
+            "ipucu": "Near group, near group, far group, wait."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı çal",
+          "anlatim": "Bu kez sol elle uzak gruba iki kez, sağ elle yakın gruba bir kez vur. Dörtte yeni vuruş yapma.",
+          "bak": "Cevap daha kalın seste bitiyor mu?",
+          "kurtarma": "Yanlış elle başlarsan sol tokmakla uzak grubu gösterip tekrar dene.",
+          "ipucu": "Uzak grup, uzak grup, yakın grup, bekle.",
+          "kontrol": "İki ince sesten sonra yakın grubun sesi uzar.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "This time play the far group twice with the left hand and the near group once with the right. Make no new stroke on four.",
+            "bak": "Does the answer end on the lower sound?",
+            "kurtarma": "If you start with the wrong hand, point to the far group with the left mallet and try again.",
+            "ipucu": "Far group, far group, near group, wait."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki cümleyi bağla",
+          "anlatim": "Sağ el yakın grupta, sol el uzak grupta kalsın. Dörder sayarak çal. Yakın grup, yakın grup, uzak grup, bekle. Uzak grup, uzak grup, yakın grup, bekle. Yakın gruptaki son ses sönene kadar dinle.",
+          "bak": "İki cümlenin de dördüncü sayısında tokmaklar havada mı?",
+          "kurtarma": "Cevaba erken girersen her bekleyişte yüksek sesle dört de.",
+          "ipucu": "Soru uzak grupta, cevap yakın grupta biter.",
+          "kontrol": "Soru ince seste, cevap kalın seste biter. Her iki ses de birer sayım boyunca yeni vuruş olmadan uzar.",
+          "en": {
+            "baslik": "Join the two phrases",
+            "anlatim": "Keep the right hand on the near group and the left on the far group. Count in fours as you play. Near group, near group, far group, wait. Far group, far group, near group, wait. Listen until the last sound on the near group fades.",
+            "bak": "Are both mallets clear of the strings on beat four of each phrase?",
+            "kurtarma": "If you start the answer early, say four aloud during each pause.",
+            "ipucu": "The question ends on the far group, the answer on the near group."
+          }
+        }
+      ]
+    }
+  ]
+}

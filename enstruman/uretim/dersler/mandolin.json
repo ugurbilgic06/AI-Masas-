@@ -1,0 +1,461 @@
+{
+  "dersler": [
+    {
+      "id": "mandolin-1",
+      "enstruman": "mandolin",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dört çift teli tanı",
+      "en": "Meet the four pairs",
+      "alt": "Tutuş, standart akort ve ilk sesler",
+      "alt_en": "Posture, standard tuning and first sounds",
+      "dk": 7,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Mandolini yerleştir",
+          "anlatim": "Standart sekiz telli mandolinle başlayalım. Dik otur. Gövdeyi sağ bacağına koy, karnına yasla. Sapı sol elinle sola ve hafif yukarı tut.",
+          "bak": "Sap yukarı bakıyor mu?",
+          "kontrol": "Gövde sağ bacakta sabit, omuzlar rahat.",
+          "kurtarma": "Sap düşüyorsa sol başparmağınla işaret parmağın arasına yerleştir.",
+          "ipucu": "Gövde sağda, sap solda.",
+          "en": {
+            "baslik": "Settle the mandolin",
+            "anlatim": "Let's start with a standard eight-string mandolin. Sit upright. Rest the body on your right thigh against your stomach. Hold the neck in your left hand, pointing left and slightly up.",
+            "bak": "Does the neck angle up?",
+            "kurtarma": "If the neck drops, cradle it between your left thumb and index finger.",
+            "ipucu": "Body on the right, neck on the left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Penayı tut",
+          "anlatim": "Sağ işaret parmağını kıvır. Penayı bu parmağın yanına koyup başparmağınla tut. Yalnız ucu görünsün. Tellere henüz dokunma.",
+          "bak": "Sağ el yumruk gibi sıkılı mı?",
+          "kontrol": "Pena ucu görünüyor, bilek rahat.",
+          "kurtarma": "Elin kasılıyorsa parmaklarını açıp penayı yeniden hafifçe tut.",
+          "ipucu": "Pena ucu dışarıda, bilek serbest.",
+          "en": {
+            "baslik": "Hold the pick",
+            "anlatim": "Curl your right index finger. Lay the pick against the side of that finger and hold it there with your thumb. Leave just the tip showing. Keep clear of the strings for now.",
+            "bak": "Is the right hand clenched?",
+            "kurtarma": "If your hand tightens, open your fingers and take a lighter grip.",
+            "ipucu": "Tip showing, wrist loose."
+          }
+        },
+        {
+          "tur": "akort",
+          "baslik": "Sekiz teli tek tek kontrol et",
+          "anlatim": "Her çalışmadan önce akordu denetle. Kalından inceye çiftler Sol G3, Re D4, La A4, Mi E5. Perdeye basma. Çiftin bir telini dokunarak sustur, ötekini penayla çal. Akort aletinde hedef sesi bul, sonra aynısını öteki tel için yap.",
+          "bak": "Her seferinde tek tel mi titreşiyor?",
+          "kontrol": "Her çiftin iki teli sırayla çalındığında aynı sesi veriyor.",
+          "kurtarma": "Ses biraz pesse ilgili burguyla teli azıcık ger, tizse gevşet. Tekrar dinle. Tel aşırı gerilirse ya da sesten emin değilsen dur ve yardım iste.",
+          "ipucu": "Her çiftte iki tel, tek ses.",
+          "en": {
+            "baslik": "Check all eight strings separately",
+            "anlatim": "Check tuning before each session. From thick to thin the pairs are G3, D4, A4 and E5. Leave the frets open. Touch one string of a pair to mute it and pick the other. Match the target on a tuner, then swap strings.",
+            "bak": "Is just one string vibrating at a time?",
+            "kurtarma": "If slightly flat, tighten the matching string a little with its peg. If sharp, loosen it. Listen again. Stop and ask for help if the string feels too tight or you are unsure of the pitch.",
+            "ipucu": "Two strings per pair, one pitch."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol, Re, La, Mi",
+          "anlatim": "Boş çalmak, perdeye basmadan çalmaktır. En kalın çiftten başla. Her tıkta bir çifte aşağı, yere doğru vur. O çiftin iki telini tek harekette çal.",
+          "bak": "Pena bir çifti geçip komşuya taşıyor mu?",
+          "kontrol": "Sol, Re, La ve Mi giderek inceliyor.",
+          "kurtarma": "Komşu çift de çınlıyorsa vuruşu kısalt.",
+          "ipucu": "Bir tık, bir çift.",
+          "en": {
+            "baslik": "G, D, A, E",
+            "anlatim": "Open means playing without pressing a fret. Start on the thickest pair. Pick one pair per click, moving down toward the floor. Catch both strings of that pair in one stroke.",
+            "bak": "Does the pick travel past one pair into the next?",
+            "kurtarma": "If the next pair rings too, shorten the stroke.",
+            "ipucu": "One click, one pair.",
+            "yer": "open G, open D, open A, open E"
+          },
+          "hedef": {
+            "notalar": "G3 D4 A4 E5",
+            "konum": "0:0 1:0 2:0 3:0",
+            "tempo": 60,
+            "yer": "Sol boş, Re boş, La boş, Mi boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-2",
+      "enstruman": "mandolin",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Re ile La arasında",
+      "en": "Between D and A",
+      "alt": "İki orta çiftte düzenli aşağı vuruşlar",
+      "alt_en": "Steady downstrokes on the middle pairs",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Ortadaki çiftleri bul",
+          "anlatim": "Akordu kontrol et. Kalın Sol çiftinin yanındaki boş Re çiftine aşağı vur. Dur, sonra ince Mi çiftinin yanındaki boş La çiftine aşağı vur.",
+          "bak": "Pena ortadaki çiftlerde mi?",
+          "kontrol": "La, Re’den daha ince duyuluyor.",
+          "kurtarma": "Karıştırırsan en kalından başlayıp Sol, Re, La, Mi diye say.",
+          "ipucu": "Re kalın tarafa, La ince tarafa yakın.",
+          "en": {
+            "baslik": "Find the middle pairs",
+            "anlatim": "Check tuning. Pick down on open D next to the thick G pair. Pause, then pick down on open A next to the thin E pair.",
+            "bak": "Is the pick on the middle pairs?",
+            "kurtarma": "If unsure, count from the thickest pair, G, D, A, E.",
+            "ipucu": "D is nearer the thick side, A the thin side."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Re ile dört say",
+          "anlatim": "Bir, iki, üç, dört diye say. Her tıkta boş Re çiftine aşağı vur. Bunu iki tur yap.",
+          "bak": "Pena her sayıda aşağı mı gidiyor?",
+          "kontrol": "Re sesleri eşit aralıklarla geliyor.",
+          "kurtarma": "Hızlanırsan bir tur yalnız say, sonra penayı ekle.",
+          "ipucu": "Her sayıda bir Re.",
+          "en": {
+            "baslik": "Count four on D",
+            "anlatim": "Count one, two, three, four. Pick down on open D with each click. Do this twice.",
+            "bak": "Does the pick move down on each count?",
+            "kurtarma": "If you rush, just count for one round, then add the pick.",
+            "ipucu": "One D per count."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "tempo": 60,
+            "olcu": 4,
+            "tekrar": 2,
+            "tel": "Re çifti boş",
+            "resim": {
+              "notalar": "D4"
+            }
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki Re, iki La",
+          "anlatim": "Her tıkta aşağı vur. Boş Re çiftini iki kez, ardından boş La çiftini iki kez çal.",
+          "bak": "Üçüncü vuruşta pena La çiftine geçiyor mu?",
+          "kontrol": "Ses iki vuruştan sonra inceliyor, tempo aynı kalıyor.",
+          "kurtarma": "Geçişte iki çift birden duyulursa durup La’yı bul. Sonra baştan dene.",
+          "ipucu": "Re, Re, La, La.",
+          "en": {
+            "baslik": "Two Ds, two As",
+            "anlatim": "Pick down on every click. Play open D twice, then open A twice.",
+            "bak": "Does the pick move to the A pair on beat three?",
+            "kurtarma": "If both pairs sound at the change, pause to find A. Then try again from the start.",
+            "ipucu": "D, D, A, A.",
+            "yer": "open D, open A"
+          },
+          "hedef": {
+            "notalar": "D4 D4 A4 A4",
+            "konum": "1:0 1:0 2:0 2:0",
+            "tempo": 60,
+            "yer": "Re boş, La boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-3",
+      "enstruman": "mandolin",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Re çiftinde Mi",
+      "en": "E on the D pair",
+      "alt": "Sol işaret parmağıyla ikinci perde",
+      "alt_en": "Fret two with the left index finger",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İkinci perdeyi bul",
+          "anlatim": "Akordu kontrol et. Burguların yanındaki üst eşikten gövdeye doğru iki metal perde teli say. Sol işaret parmağının ucunu Re çiftinde ikinci metalin hemen gerisine, burgular tarafına koy.",
+          "bak": "Parmak iki Re telini de kapsıyor mu?",
+          "kontrol": "Parmak iki metalin arasında, ikinciye yakın.",
+          "kurtarma": "Metalin üstündeysen parmağını burgulara doğru biraz kaydır.",
+          "ipucu": "Eşikten say, ikinciye yaklaş.",
+          "en": {
+            "baslik": "Find fret two",
+            "anlatim": "Check tuning. From the nut by the tuning pegs, count two metal frets toward the body. Place your left index fingertip on the D pair just behind the second fret, on the peg side.",
+            "bak": "Does the fingertip cover both D strings?",
+            "kurtarma": "If on the metal, slide a little toward the pegs.",
+            "ipucu": "Count from the nut, stay close to fret two."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Mi sesini çıkar",
+          "anlatim": "Re çiftinde ikinci perdeye sol işaret parmağınla bas. İki tele birlikte aşağı vur. Temiz bir Mi duyacak kadar bastır. Elin yorulursa ara ver.",
+          "bak": "Sol başparmak sapı sıkıyor mu?",
+          "kontrol": "Mi cızırtısız duyuluyor.",
+          "kurtarma": "Cızırtı varsa parmak ucunu ikinci metale yaklaştır ve iki tele de değdiğini kontrol et.",
+          "ipucu": "Bu Mi, ince boş Mi’den bir oktav kalın.",
+          "en": {
+            "baslik": "Sound the E",
+            "anlatim": "Press fret two on the D pair with your left index finger. Pick down across both strings together. Use just enough pressure for a clear E. Rest if your hand tires.",
+            "bak": "Is the left thumb squeezing the neck?",
+            "kurtarma": "If it buzzes, move closer to the second fret wire and check that you cover both strings.",
+            "ipucu": "This E is an octave below the high open E."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Parmağı kaldır ve bas",
+          "anlatim": "Yalnız Re çiftinde kal. Her tıkta aşağı vur. Boş Re, ikinci perdede Mi, boş Re, ikinci perdede Mi çal.",
+          "bak": "Pena aynı çiftte kalıyor mu?",
+          "kontrol": "Ses aynı çiftte önce inceliyor, sonra kalınlaşıyor ve yeniden inceliyor.",
+          "kurtarma": "Re boğuksa işaret parmağını tellerden tamamen kaldır.",
+          "ipucu": "Boş, iki, boş, iki.",
+          "en": {
+            "baslik": "Lift and press",
+            "anlatim": "Stay on the D pair. Pick down on each click. Play open D, E at fret two, open D, E at fret two.",
+            "bak": "Does the pick stay on the same pair?",
+            "kontrol": "On the same pair, the pitch rises, falls, then rises again.",
+            "kurtarma": "If D sounds muffled, lift your index finger fully off the strings.",
+            "ipucu": "Open, two, open, two.",
+            "yer": "open D, E on the D course at fret 2"
+          },
+          "hedef": {
+            "notalar": "D4 E4 D4 E4",
+            "konum": "1:0 1:2 1:0 1:2",
+            "tempo": 60,
+            "yer": "Re boş, Mi için Re çiftinde 2. perde"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-4",
+      "enstruman": "mandolin",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Küçük Yankı",
+      "en": "Little Echo",
+      "alt": "Re, Mi ve La ile sekiz vuruşluk ezgi",
+      "alt_en": "An eight-beat tune with D, E and A",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Akordu kontrol et. Her tıkta aşağı vur. Boş Re, Re çiftinde ikinci perdeden Mi çal. Ardından boş La çiftine iki kez vur.",
+          "bak": "Mi için sol işaret parmağı Re çiftine basıyor mu?",
+          "kontrol": "Ses iki kez yükseliyor, sonra aynı yükseklikte tekrarlanıyor.",
+          "kurtarma": "La’ya geçerken takılırsan Mi’den sonra durup penayı La çiftine getir.",
+          "ipucu": "Re, Mi, La, La.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Check tuning. Pick down on each click. Play open D, then E at fret two on the D pair. Next play open A twice.",
+            "bak": "Does the left index finger press the D pair for E?",
+            "kurtarma": "If the move to A is awkward, pause after E and bring the pick to the A pair.",
+            "ipucu": "D, E, A, A.",
+            "yer": "open D, E on the D course at fret 2, open A"
+          },
+          "hedef": {
+            "notalar": "D4 E4 A4 A4",
+            "konum": "1:0 1:2 2:0 2:0",
+            "tempo": 60,
+            "yer": "Re boş, Mi için Re çiftinde 2. perde, La boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap",
+          "anlatim": "Boş La ile başla. Re çiftinde ikinci perdeden Mi çal. İşaret parmağını kaldırıp boş Re’yi iki kez çal. Her sese bir tık ayır.",
+          "bak": "Mi’den sonra sol işaret parmağı kalkıyor mu?",
+          "kontrol": "İniş, tekrarlanan iki Re ile bitiyor.",
+          "kurtarma": "İnce Mi duyarsan en ince çifti bırak. Mi’yi Re çiftinde bul.",
+          "ipucu": "La, Mi, Re, Re.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "Start with open A. Play E at fret two on the D pair. Lift your index finger and play open D twice. Give each note one click.",
+            "bak": "Does the left index finger lift after E?",
+            "kurtarma": "If you hear high E, leave the thinnest pair and find E on the D pair.",
+            "ipucu": "A, E, D, D.",
+            "yer": "open A, E on the D course at fret 2, open D"
+          },
+          "hedef": {
+            "notalar": "A4 E4 D4 D4",
+            "konum": "2:0 1:2 1:0 1:0",
+            "tempo": 60,
+            "yer": "La boş, Mi için Re çiftinde 2. perde, Re boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki cümleyi birleştir",
+          "anlatim": "Her tıkta bir aşağı vuruşla çal. Soru Re, Mi, La, La. Ara vermeden cevapla. La, Mi, Re, Re.",
+          "bak": "La çiftinde art arda üç vuruş var mı?",
+          "kontrol": "Ortada üç La eşit aralıkla duyuluyor, ezgi Re’de bitiyor.",
+          "kurtarma": "Ortada duruyorsan yalnız La, La, La, Mi geçişini yavaşça dene.",
+          "ipucu": "Üçüncü La cevabı başlatır.",
+          "en": {
+            "baslik": "Join the two phrases",
+            "anlatim": "Play one downstroke per click. Ask with D, E, A, A. Answer without a pause with A, E, D, D.",
+            "bak": "Are there three consecutive strokes on the A pair?",
+            "kurtarma": "If you pause in the middle, practise just A, A, A, E slowly.",
+            "ipucu": "The third A starts the answer.",
+            "yer": "open D, E on the D course at fret 2, open A"
+          },
+          "hedef": {
+            "notalar": "D4 E4 A4 A4 A4 E4 D4 D4",
+            "konum": "1:0 1:2 2:0 2:0 2:0 1:2 1:0 1:0",
+            "tempo": 60,
+            "yer": "Re boş, Mi için Re çiftinde 2. perde, La boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-5",
+      "enstruman": "mandolin",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol majörle eşlik",
+      "en": "Accompany in G major",
+      "alt": "İki parmakla dört çifti birlikte çal",
+      "alt_en": "Use two fingers and strum all four pairs",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol majörü kur",
+          "anlatim": "Akordu kontrol et. Sol işaret parmağını La çiftinde ikinci perdeye, sol orta parmağını ince Mi çiftinde üçüncü perdeye koy. Sol ve Re çiftleri boş kalsın.",
+          "bak": "Parmak uçları ince iki çiftte mi?",
+          "kontrol": "İşaret parmağı ikinci, orta parmak üçüncü perdede.",
+          "kurtarma": "Yerler karışırsa önce La çiftine işaret parmağını koy, sonra orta parmağı ekle.",
+          "ipucu": "Kalından inceye boş, boş, iki, üç.",
+          "en": {
+            "baslik": "Form G major",
+            "anlatim": "Check tuning. Place your left index finger on the A pair at fret two and your left middle finger on the high E pair at fret three. Leave G and D open.",
+            "bak": "Are the fingertips on the two thinnest pairs?",
+            "kurtarma": "If unsure, place your index finger on the A pair first, then add the middle finger.",
+            "ipucu": "Thick to thin, open, open, two, three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çiftleri ayrı dinle",
+          "anlatim": "Sol majörü tut. Penayla Sol, Re, La ve Mi çiftlerini kalından inceye ayrı ayrı çal. Her çiftin sesini dinle.",
+          "bak": "İşaret parmağı boş Re çiftine değiyor mu?",
+          "kontrol": "Dört çift de boğulmadan çınlıyor.",
+          "kurtarma": "Re susuyorsa işaret parmağını La çiftinde daha dik tut.",
+          "ipucu": "Parmak uçlarını dik tut.",
+          "en": {
+            "baslik": "Listen to each pair",
+            "anlatim": "Hold G major. Pick the G, D, A and E pairs separately from thick to thin. Listen to each pair.",
+            "bak": "Is the index finger touching the open D pair?",
+            "kurtarma": "If D is muted, stand your index finger more upright on the A pair.",
+            "ipucu": "Stay on your fingertips."
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Tek harekette Sol majör",
+          "anlatim": "Sol majörü tut. Birde penayı kalın Sol çiftinden ince Mi çiftine kadar tek harekette aşağı indir. İki, üç, dört diye sayarken akor çınlasın.",
+          "bak": "Pena çiftler arasında duruyor mu?",
+          "kontrol": "Tek bir dolgun akor duyuluyor.",
+          "kurtarma": "Pena takılırsa tutuşunu gevşet ve yalnız ucuyla telleri sıyır.",
+          "ipucu": "Birde vur, çınlamayı dinle.",
+          "en": {
+            "baslik": "G major in one sweep",
+            "anlatim": "Hold G major. On one, sweep down from the thick G pair through the thin E pair in one motion. Let the chord ring as you count two, three, four.",
+            "bak": "Does the pick stop between pairs?",
+            "kurtarma": "If the pick catches, loosen your grip and brush the strings with just the tip.",
+            "ipucu": "Strum on one and listen to the ring."
+          },
+          "hedef": {
+            "akorlar": "G",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 60,
+            "tekrar": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "mandolin-6",
+      "enstruman": "mandolin",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sol majörden Do majöre",
+      "en": "From G major to C major",
+      "alt": "Aynı parmak düzeniyle akor değiştir",
+      "alt_en": "Change chords with the same finger shape",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Parmakları bir çift kaydır",
+          "anlatim": "Akordu kontrol et. Sol majörü kur. İki parmağı da birer çift kalın tarafa taşı. İşaret parmağın Re çiftinde ikinci, orta parmağın La çiftinde üçüncü perdede olsun. Do majörü çift çift dinle.",
+          "bak": "İki dış çift boş mu?",
+          "kontrol": "Boş Sol ve ince Mi serbestçe çınlıyor.",
+          "kurtarma": "İnce Mi boğuksa La çiftindeki orta parmağını biraz daha kıvır.",
+          "ipucu": "Kalından inceye boş, iki, üç, boş.",
+          "en": {
+            "baslik": "Move over one pair",
+            "anlatim": "Check tuning. Form G major. Move both fingers one pair toward the thicker strings. Your index goes to fret two on D and your middle finger to fret three on A. Pick through C major one pair at a time.",
+            "bak": "Are both outer pairs open?",
+            "kurtarma": "If high E sounds muffled, arch your middle finger on the A pair a little more.",
+            "ipucu": "Thick to thin, open, two, three, open."
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Do majörü çal",
+          "anlatim": "Re çiftinde ikinci, La çiftinde üçüncü perdeye bas. Birde Sol çiftinden ince Mi’ye kadar aşağı vur. İki, üç, dört boyunca akoru tut.",
+          "bak": "Parmaklar vuruştan sonra yerinde mi?",
+          "kontrol": "Do majör tek vuruştan sonra çınlamayı sürdürüyor.",
+          "kurtarma": "Ses kesiliyorsa iki parmağını da dört sayana kadar yerinde tut.",
+          "ipucu": "Bir kez vur, dört say.",
+          "en": {
+            "baslik": "Strum C major",
+            "anlatim": "Press fret two on D and fret three on A. On one, strum down from the G pair through high E. Hold the chord through two, three, four.",
+            "bak": "Do the fingers stay in place after the strum?",
+            "kurtarma": "If the sound cuts off, keep both fingers in place through the count of four.",
+            "ipucu": "Strum once, count four."
+          },
+          "hedef": {
+            "akorlar": "C",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 60,
+            "tekrar": 1
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Sol, Do, yeniden Sol",
+          "anlatim": "Sol majör, Do majör, Sol majör çal. Her akora dört vuruş ayır. Birde aşağı vur, iki ve üçte dinle. Dörtte sıradaki akora geç. Son Sol majörü dört boyunca tut.",
+          "bak": "İki parmak birlikte aynı yönde mi ilerliyor?",
+          "kontrol": "Ortadaki akor farklı duyuluyor, bitişte başlangıçtaki ses geri geliyor.",
+          "kurtarma": "Geçiş gecikirse önce vurmadan dört sayarak parmaklarını dörtte taşı.",
+          "ipucu": "Do için kalın tarafa, Sol için ince tarafa.",
+          "en": {
+            "baslik": "G, C, back to G",
+            "anlatim": "Play G major, C major, G major. Give each chord four beats. Strum down on one, listen on two and three. Move to the next chord on four. Hold the final G major through beat four.",
+            "bak": "Do both fingers move together in the same direction?",
+            "kurtarma": "If the change is late, practise counting without strumming and move your fingers on four.",
+            "ipucu": "Toward thicker strings for C, thinner for G."
+          },
+          "hedef": {
+            "akorlar": "G C G",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 60,
+            "tekrar": 1
+          }
+        }
+      ]
+    }
+  ]
+}

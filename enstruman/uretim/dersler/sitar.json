@@ -1,0 +1,370 @@
+{
+  "dersler": [
+    {
+      "id": "sitar-1",
+      "enstruman": "sitar",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Sitarı tanı",
+      "en": "Meet the sitar",
+      "alt": "Ezgi telini bul ve sitarı dengede tut.",
+      "alt_en": "Find the melody string and balance the sitar.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki tel katmanı",
+          "anlatim": "Yaygın bir başlangıç modeli olan yedi ana telli Ravi Shankar tipi sitarla çalışacağız. Kavisli perdelerin üstünden geçen ana telleri ve altından geçen ince sempatik telleri gözünle izle.",
+          "bak": "İki tel grubu görünüyor mu?",
+          "kontrol": "İnce teller perde yaylarının altından geçiyor.",
+          "kurtarma": "Teller üst üste görünüyorsa sapa yandan bak.",
+          "ipucu": "Perde yaylarının altına bak.",
+          "en": {
+            "baslik": "Two layers of strings",
+            "anlatim": "We’ll use a common starter model, a Ravi Shankar style sitar with seven main strings. Trace the main strings over the curved frets and the fine sympathetic strings underneath with your eyes.",
+            "ipucu": "Look under the fret arches.",
+            "bak": "Can you see both groups of strings?",
+            "kurtarma": "If the strings overlap in your view, look from the side of the neck."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ezgi telini bul",
+          "anlatim": "Gövdeyi destekle. Sap yukarıda, teller sana dönük olsun. Perdelerin üstündeki tellerden en sağdakini gözünle köprüye kadar izle. Bu, ezgi telin olan baaj tar.",
+          "bak": "Bakışın en sağdaki ana teli izliyor mu?",
+          "kontrol": "Gösterdiğin tel perdelerin üstünde, sağ kenarda.",
+          "kurtarma": "Düzen farklıysa çalmadan önce öğretmeninle ezgi telini belirle.",
+          "ipucu": "Teller sana bakarken en sağda.",
+          "en": {
+            "baslik": "Find the melody string",
+            "anlatim": "Support the body with the neck pointing up and the strings facing you. Follow the rightmost string above the frets down to the bridge with your eyes. This is your melody string, the baaj tar.",
+            "ipucu": "Farthest right with the strings facing you.",
+            "bak": "Are you following the rightmost main string?",
+            "kurtarma": "If the layout differs, identify the melody string with your teacher before playing."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Gövdeye destek ver",
+          "anlatim": "Yere otur. Sol ayağını içe al, sağ bacağını onun üzerine katla. Kabağı sol ayak tabanına oturt. Sapı sola doğru yaklaşık 45 derece yükselt. Sağ önkolunu kabağın üstüne daya.",
+          "bak": "Sırt dik mi, sağ el tellerin üzerinde serbest mi?",
+          "kontrol": "Kabak sabit, sap sola doğru yükseliyor.",
+          "kurtarma": "Sitar kayarsa çalmadan desteği yeniden kur. Bacağın uyuşursa ara ver.",
+          "ipucu": "Sol ayak altta, sağ önkol üstte.",
+          "en": {
+            "baslik": "Support the body",
+            "anlatim": "Sit on the floor. Tuck your left foot in and fold your right leg over it. Rest the gourd on the sole of your left foot. Angle the neck up to your left at about 45 degrees. Rest your right forearm on the gourd.",
+            "ipucu": "Left foot below, right forearm above.",
+            "bak": "Is your back straight and your right hand free above the strings?",
+            "kurtarma": "If the sitar slips, reset the support before playing. Take a break if your leg goes numb."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sitar-2",
+      "enstruman": "sitar",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Açık telin sesi",
+      "en": "The open string sound",
+      "alt": "Mızrabı tak, akordu kontrol et ve tınıyı dinle.",
+      "alt_en": "Fit the pick, check the tuning and listen to the tone.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Tel mızrabı tak",
+          "anlatim": "Sitarı sol ayağın ve sağ önkolunla destekle. Mızrabı sağ işaret parmağına geçir. Tel uç parmak ucunu biraz geçsin. Sağ başparmağını sapla gövdenin birleştiği yere hafifçe daya.",
+          "bak": "Mızrap parmağınla birlikte hareket ediyor mu?",
+          "kontrol": "Tel uç görünüyor ve mızrap dönmüyor.",
+          "kurtarma": "Sıkışma ya da karıncalanma olursa mızrabı çıkar. Uygun boyla devam et.",
+          "ipucu": "Tel uç biraz dışarıda.",
+          "en": {
+            "baslik": "Fit the wire pick",
+            "anlatim": "Support the sitar with your left foot and right forearm. Slip the mizrab onto your right index finger. Let the wire tip extend just past your fingertip. Rest your right thumb lightly where the neck meets the body.",
+            "ipucu": "Wire tip just past the finger.",
+            "bak": "Does the pick move with your finger?",
+            "kurtarma": "If it pinches or tingles, remove the pick. Continue with a better fit."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "Önce öğretmeninden ya da yapımcıdan açık ezgi telinin notasını ve oktavını öğren. Akort cihazını aç. Perdeye basmadan köprü yakınında mızrap telinin ortasıyla ezgi teline avucuna doğru hafifçe vur. Okunan nota ve oktavı hedefle karşılaştır.",
+          "bak": "Cihazda doğru nota ve oktav görünüyor mu?",
+          "kontrol": "Cihazda beklenen nota ve oktav görünüyor, gösterge ortada.",
+          "kurtarma": "Hedef belirsizse veya akort tutmuyorsa burguları çevirme. Öğretmeninden akordu düzeltmesini iste.",
+          "ipucu": "Her çalışmadan önce açık teli kontrol et.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "First confirm the open melody string’s note and octave with your teacher or maker. Turn on a tuner. Without fretting, gently pluck the melody string near the bridge toward your palm with the middle of the pick wire. Compare the displayed note and octave with your target.",
+            "ipucu": "Check the open string before each practice.",
+            "bak": "Does the tuner show the correct note and octave?",
+            "kurtarma": "If the target is unclear or the tuning is off, leave the pegs alone. Ask your teacher to check and correct the tuning."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Da vuruşunu dinle",
+          "anlatim": "Açık ezgi teline yine avucuna doğru küçük bir vuruş yap. Buna Da denir. Mızrap teli geçince bekle. Sesin nasıl söndüğünü dinle.",
+          "bak": "Mızrap vuruştan sonra telden ayrılıyor mu?",
+          "kontrol": "Tek bir ses başlıyor ve giderek azalıyor.",
+          "kurtarma": "Ses hemen kesiliyorsa mızrabı tekrar tele yaslama.",
+          "ipucu": "İçe vur ve dinle.",
+          "en": {
+            "baslik": "Listen to the Da stroke",
+            "anlatim": "Make another small stroke toward your palm on the open melody string. This is called Da. Once the pick clears the string, wait. Listen as the sound fades.",
+            "ipucu": "Pluck inward and listen.",
+            "bak": "Does the pick clear the string after the stroke?",
+            "kurtarma": "If the sound cuts off, keep the pick from resting back on the string."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sitar-3",
+      "enstruman": "sitar",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Da ve Ra",
+      "en": "Da and Ra",
+      "alt": "Aynı açık telde iki yönü birleştir.",
+      "alt_en": "Connect both directions on one open string.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yönleri sessizce dene",
+          "anlatim": "Sağ başparmağın sapın gövdeyle birleştiği yerde kalsın. Tele değmeden sağ parmaklarını avucuna doğru kıvırırken Da, dışa açarken Ra de.",
+          "bak": "Hareket parmaklarda mı?",
+          "kontrol": "Parmaklar içe ve dışa giderken önkol yerinde kalıyor.",
+          "kurtarma": "Kolun sallanıyorsa hareketi küçült.",
+          "ipucu": "Da içe, Ra dışa.",
+          "en": {
+            "baslik": "Rehearse the directions silently",
+            "anlatim": "Keep your right thumb where the neck meets the body. Without touching the string, say Da as you curl your right fingers toward your palm and Ra as you open them away.",
+            "ipucu": "Da in, Ra out.",
+            "bak": "Are the fingers moving?",
+            "kurtarma": "If your arm swings, make the motion smaller."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşte Ra çal",
+          "anlatim": "Açık ezgi telinde bir Da çal. Dur. Aynı teli bu kez sağ parmaklarını avucundan uzaklaştırarak çal. Bu dışa vuruş Ra.",
+          "bak": "Dönüşte de aynı tel mi çınlıyor?",
+          "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
+          "kurtarma": "Komşu tel duyulursa Ra hareketini kısalt.",
+          "ipucu": "Aynı telden geri dön.",
+          "en": {
+            "baslik": "Play Ra on the return",
+            "anlatim": "Play Da on the open melody string. Pause. Now pluck the same string by moving your right fingers away from your palm. This outward stroke is Ra.",
+            "ipucu": "Return across the same string.",
+            "bak": "Does the same string ring on the return?",
+            "kurtarma": "If you hear a neighbouring string, shorten the Ra motion."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "Yavaşça bir, iki, üç, dört say. Açık ezgi telinde sırayla Da, Ra, Da, Ra çal. Her sayıya bir vuruş koy.",
+          "bak": "Dışa vuruşlar da belirgin mi?",
+          "kontrol": "Vuruşlar eşit aralıklarla duyuluyor.",
+          "kurtarma": "Ra zayıfsa elini sıkmadan tek bir Da ve Ra çiftine dön.",
+          "ipucu": "Her sayıda yön değiştir.",
+          "en": {
+            "baslik": "Four even strokes",
+            "anlatim": "Count one, two, three, four slowly. Play Da, Ra, Da, Ra on the open melody string. Give each count one stroke.",
+            "ipucu": "Change direction on each count.",
+            "bak": "Are the outward strokes clear too?",
+            "kurtarma": "If Ra sounds weak, return to a single Da and Ra pair with a relaxed hand."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sitar-4",
+      "enstruman": "sitar",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Boşluğu say",
+      "en": "Count the gap",
+      "alt": "Ses sürerken yeni vuruşu beklet.",
+      "alt_en": "Let the sound ring while you wait to play again.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce sesinle say",
+          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Bir ve ikide sağ elinle dizine hafifçe vur. Üç ve dörtte yalnızca say.",
+          "bak": "Elin üç ve dörtte bekliyor mu?",
+          "kontrol": "Sayma sürerken dizden gelen ses kesiliyor.",
+          "kurtarma": "Boşluk kısalıyorsa dört sayıyı da daha yavaş söyle.",
+          "ipucu": "El bekler, sayma sürer.",
+          "en": {
+            "baslik": "Count aloud first",
+            "anlatim": "Count one, two, three, four evenly. Tap your knee lightly with your right hand on one and two. Just count on three and four.",
+            "ipucu": "The hand waits, the count continues.",
+            "bak": "Does your hand wait on three and four?",
+            "kurtarma": "If the gap shrinks, say all four counts more slowly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tınıya yer aç",
+          "anlatim": "Açık ezgi telinde birde Da, ikide Ra çal. Üç ve dörtte tele dokunma. Sempatik tellerin ana sese katabileceği ince çınlamayı dinle.",
+          "bak": "Üçte yeni bir vuruş var mı?",
+          "kontrol": "Ra sonrasında yeni bir ses başlamıyor.",
+          "kurtarma": "Elin kendiliğinden dönüyorsa Ra sonrası mızrabı telden ayrı tut.",
+          "ipucu": "Ses sürebilir.",
+          "en": {
+            "baslik": "Leave room for resonance",
+            "anlatim": "On the open melody string, play Da on one and Ra on two. Leave the string untouched on three and four. Listen for the faint ringing the sympathetic strings can add.",
+            "ipucu": "The sound can keep ringing.",
+            "bak": "Is there a new stroke on three?",
+            "kurtarma": "If your hand returns automatically, keep the pick clear after Ra."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yeniden bire gir",
+          "anlatim": "Aynı dört sayıyı iki tur çal. Her turda birde Da, ikide Ra çal, üç ve dörtte bekle. Dörtten hemen sonraki sayıda yeni tura gir.",
+          "bak": "İkinci turdaki Da sayıyla birlikte mi?",
+          "kontrol": "İki vuruş çifti arasında iki sayılık boşluk duyuluyor.",
+          "kurtarma": "Gecikirsen dörtten bire geçişi önce sesli say.",
+          "ipucu": "Dörtten sonra bir.",
+          "en": {
+            "baslik": "Come back on one",
+            "anlatim": "Play two rounds of the same four counts. In each round play Da on one and Ra on two, then wait on three and four. Start the next round on the count right after four.",
+            "ipucu": "One follows four.",
+            "bak": "Does Da land on one in the second round?",
+            "kurtarma": "If you come in late, practise counting from four to one aloud."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sitar-5",
+      "enstruman": "sitar",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir perde, iki ses",
+      "en": "One fret, two sounds",
+      "alt": "Açık tel ile basılı sesi karşılaştır.",
+      "alt_en": "Compare the open and fretted sounds.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol işareti yerleştir",
+          "anlatim": "Sapın üst ucundan gövdeye doğru bak. Karşına çıkan ilk kavisli metal perdeyi seç. Sol başparmağın sapın arkasına hafifçe değsin. Sol işaret parmağının ucunu ezgi telinde bu perdenin hemen burgular tarafına koy.",
+          "bak": "Parmak seçtiğin perdenin burgular tarafında mı?",
+          "kontrol": "Sol avuçla sap arasında boşluk var, parmak perdeye yakın.",
+          "kurtarma": "Parmağın metalin üstündeyse burgulara doğru biraz kaydır.",
+          "ipucu": "Perdenin hemen yanı, burgular tarafı.",
+          "en": {
+            "baslik": "Place your left index finger",
+            "anlatim": "Look from the top of the neck toward the body. Choose the first curved metal fret you encounter. Rest your left thumb lightly behind the neck. Place your left index fingertip on the melody string just beside that fret on the tuning head side.",
+            "ipucu": "Right beside the fret, toward the tuning head.",
+            "bak": "Is your finger on the tuning head side of the chosen fret?",
+            "kurtarma": "If your finger is on the metal, move it slightly toward the tuning head."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Teli perdeye değdir",
+          "anlatim": "Sol işaretinle ezgi telini aynı perdeye değecek kadar bastır. Teli yana çekmeden sağ elinle bir Da çal. Ses sönünce parmağını kaldır.",
+          "bak": "Tel yana kayıyor mu?",
+          "kontrol": "Tel düz kalıyor ve basılı ses çınlıyor.",
+          "kurtarma": "Ses boğuksa parmağını perdeye yaklaştır. Elin yorulursa dinlen.",
+          "ipucu": "Tel perdeye değince daha fazla bastırma.",
+          "en": {
+            "baslik": "Bring the string to the fret",
+            "anlatim": "Press the melody string with your left index just enough to meet that same fret. Without pulling sideways, play Da with your right hand. Lift your finger when the sound fades.",
+            "ipucu": "Press just enough for the string to meet the fret.",
+            "bak": "Does the string move sideways?",
+            "kurtarma": "If the sound is muffled, move closer to the fret. Rest if your hand tires."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Açık sese geri dön",
+          "anlatim": "Ezgi telini önce açık, sonra seçtiğin perdede basılı, sonra yine açık çal. Her ses için bir Da kullan. Aralarda mızrabı tele değdirmeden başlangıç konumuna getir.",
+          "bak": "Ortadaki ses daha ince mi?",
+          "kontrol": "Ses inceliyor ve başladığı yüksekliğe dönüyor.",
+          "kurtarma": "Son ses değişmiyorsa sol işaretini telden tamamen kaldır.",
+          "ipucu": "Açık, basılı, açık.",
+          "en": {
+            "baslik": "Go higher and return",
+            "anlatim": "Play the melody string open, then stopped at your chosen fret, then open again. Use Da for each sound. Between strokes, reset the pick without touching the string.",
+            "ipucu": "Open, fretted, open.",
+            "bak": "Is the middle sound higher?",
+            "kurtarma": "If the last sound stays high, lift your left index clear of the string."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sitar-6",
+      "enstruman": "sitar",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki sesle soru ve cevap",
+      "en": "A question and answer in two pitches",
+      "alt": "Kısa bir cümleyi açık telde bitir.",
+      "alt_en": "End a short phrase on the open string.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Dört eşit sayı tut. Birde açık ezgi telinde Da çal. İkide sol işaretinle sapın üst ucundan ilk kavisli perdeye basıp Ra çal. Üç ve dörtte parmağını kaldırmadan sesin çınlamasına izin ver.",
+          "bak": "Ra ile ses inceliyor mu?",
+          "kontrol": "İnce ses boşlukta sürüyor.",
+          "kurtarma": "Ra erken geliyorsa yavaşla ve önce sol işaretini perdenin hemen burgular tarafına yerleştir.",
+          "ipucu": "Açık Da, basılı Ra.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Count four even beats. On one play Da on the open melody string. On two use your left index at the first curved fret from the top of the neck and play Ra. Let the fretted sound ring through three and four.",
+            "ipucu": "Open Da, fretted Ra.",
+            "bak": "Does the pitch rise on Ra?",
+            "kurtarma": "If Ra comes early, slow down and set your left index just on the tuning head side of the fret first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı çal",
+          "anlatim": "Bu kez birde aynı perdede basılı Da çal. Sol işaretini kaldır. İkide açık telde Ra çal. Üç ve dörtte yeniden vurma.",
+          "bak": "Ra açık telden mi geliyor?",
+          "kontrol": "Cevap daha kalın sesle bitiyor.",
+          "kurtarma": "Açık ses boğuksa sol işaretinin tele değmediğine bak.",
+          "ipucu": "Basılı Da, açık Ra.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "This time play a fretted Da at the same fret on one. Lift your left index. Play an open Ra on two. Make no new stroke on three or four.",
+            "ipucu": "Fretted Da, open Ra.",
+            "bak": "Is Ra on the open string?",
+            "kurtarma": "If the open sound is muffled, check that your left index is clear."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki cümleyi bağla",
+          "anlatim": "Dört sayıda soruyu çal. Açık Da, basılı Ra, bekle, bekle. Hemen sonraki dört sayıda cevap ver. Basılı Da, açık Ra, bekle, bekle. Son çınlamayı dinle.",
+          "bak": "Soru ve cevap arasında sol işaret yerinde mi?",
+          "kontrol": "Soru yükseliyor, cevap başlangıç sesine dönüyor.",
+          "kurtarma": "Geçişte şaşırırsan sorunun Ra vuruşundan cevabın Da vuruşuna kadar aynı perdeye basılı tut.",
+          "ipucu": "Ortadaki iki ses aynı perdede.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Play the question over four counts. Open Da, fretted Ra, wait, wait. Answer on the next four counts. Fretted Da, open Ra, wait, wait. Listen to the final resonance.",
+            "ipucu": "The two middle sounds share a fret.",
+            "bak": "Does your left index stay in place between question and answer?",
+            "kurtarma": "If the transition trips you up, hold the same fret from the question’s Ra through the answer’s Da."
+          }
+        }
+      ]
+    }
+  ]
+}

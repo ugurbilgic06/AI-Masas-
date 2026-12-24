@@ -1,0 +1,394 @@
+{
+  "dersler": [
+    {
+      "id": "tabla-1",
+      "enstruman": "tabla",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki davulu tanı",
+      "en": "Meet the two drums",
+      "alt": "Yerleşim, Na vuruşu ve akort kontrolü",
+      "alt_en": "Setup, the Na stroke and a tuning check",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulları yerleştir",
+          "anlatim": "Kuzey Hindistan tablasını sağ el düzeninde çalacağız. Oturunca küçük davul (dayan) sağında, büyük davul (bayan) solunda olsun. İkisini de halka minderlerine oturt. Dik otur, omuzlarını gevşet.",
+          "bak": "Küçük davul hangi tarafta?",
+          "kontrol": "Küçük davul sağda, iki davul da sabit.",
+          "kurtarma": "Sallanan davulu minderin ortasına al.",
+          "ipucu": "Sağda küçük, solda büyük.",
+          "en": {
+            "baslik": "Set up the drums",
+            "anlatim": "We’ll use a North Indian tabla pair in a right-handed setup. As you sit, put the small drum (dayan) on your right and the large drum (bayan) on your left. Set each on its ring cushion. Sit upright and relax your shoulders.",
+            "ipucu": "Small on the right, large on the left.",
+            "bak": "Which side is the small drum on?",
+            "kurtarma": "Centre any wobbly drum on its cushion."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Na için yerini bul",
+          "anlatim": "Her vuruşun bir hecesi var. Bu hecelere bol denir. İlk hecen Na. Vurmadan sağ yüzük parmağını küçük davuldaki siyah dairenin sınırına koy. Sağ işaret parmağının ucunu dış örgünün hemen içindeki deri halkaya, yani kinara getir.",
+          "bak": "İşaret parmağın deri halkanın üzerinde mi?",
+          "kontrol": "Yüzük parmağı siyahın sınırında, işaret parmağı kinarda.",
+          "kurtarma": "Örgüye değiyorsan işaret parmağını merkeze doğru biraz kaydır.",
+          "ipucu": "Yüzük parmağı içte, işaret parmağı dışta.",
+          "en": {
+            "baslik": "Find the spot for Na",
+            "anlatim": "We call the syllables for strokes bols. Your first one is Na. Without striking, place your right ring finger at the edge of the small drum’s black circle. Bring your right index fingertip to the skin band just inside the outer braid, called the kinar.",
+            "ipucu": "Ring finger in, index finger out.",
+            "bak": "Is your index finger over the band of skin?",
+            "kurtarma": "If you touch the braid, move your index finger slightly towards the centre."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Alıştırmadan önce küçük davulun akordunu kontrol et. Her vuruştan önce sağ yüzük parmağını siyah dairenin sınırına koy. İşaret parmağının uç boğumuyla kinara hafifçe vurup hemen sektir. Vuruşlar arasında davulu minderinde biraz çevirerek Na sesini çevrede birkaç noktada karşılaştır. Davulunun akort sesini biliyorsan onu da açıp dinle.",
+          "bak": "Ses bir noktada inceliyor ya da kalınlaşıyor mu?",
+          "kontrol": "Çevredeki Na sesleri aynı perdeden duyuluyor.",
+          "kurtarma": "Vuruş yerini kontrol edip tekrar dinle. Fark sürerse veya akorttan emin değilsen bir tabla öğretmenine kontrol ettir.",
+          "ipucu": "Her noktada aynı hafif vuruş.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Before practising, check the small drum’s tuning. Before each stroke, place your right ring finger at the edge of the black circle. Tap the kinar lightly with the end segment of your index finger and let it bounce right off. Turn the drum slightly on its cushion between strokes to compare Na at several points around the rim. If you know your drum’s reference pitch, play it for comparison too.",
+            "ipucu": "Use the same light touch at each spot.",
+            "bak": "Does the pitch rise or fall at any spot?",
+            "kurtarma": "Check where you strike and listen again. If the difference persists or you’re unsure of the tuning, have a tabla teacher check it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tabla-2",
+      "enstruman": "tabla",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Na sesini uzat",
+      "en": "Let Na ring",
+      "alt": "Sağ işaret parmağını sektir ve araları say",
+      "alt_en": "Bounce your right index finger and count the gaps",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Na de, sonra çal",
+          "anlatim": "Bir kez Na de. Sağ yüzük parmağını küçük davulda siyahın sınırına koy. Sağ işaret parmağınla kinara vurup sektir. Ses sönene kadar dinle. Elin yorulursa ara ver.",
+          "bak": "Vuruştan sonra ses uzuyor mu?",
+          "kontrol": "Parmak kalkınca ince bir ses duyulmaya devam ediyor.",
+          "kurtarma": "Ses hemen kesiliyorsa işaret parmağını deride bekletme.",
+          "ipucu": "Vur, sektir, dinle.",
+          "en": {
+            "baslik": "Say Na, then play it",
+            "anlatim": "Say Na once. Set your right ring finger at the edge of the black circle on the small drum. Bounce your right index finger off the kinar. Listen until the sound fades. Rest if your hand gets tired.",
+            "ipucu": "Tap, bounce, listen.",
+            "bak": "Does the sound ring after the stroke?",
+            "kurtarma": "If the sound cuts off, lift your index finger sooner."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 4
+          },
+          "baslik": "Bir ve üçte Na",
+          "anlatim": "Dörde kadar eşit aralıklarla say. Ekranda T, Na demek. Birde ve üçte Na çal. Çizgi gördüğün iki ve dörtte saymaya devam et, yeni vuruş yapma.",
+          "bak": "İki Na arasında bir sayı boş kalıyor mu?",
+          "kontrol": "İkinci Na üçe denk geliyor.",
+          "kurtarma": "Erken giriyorsan önce bir, iki, üç, dört diye sesli say. Yalnız bir ve üçü vurgula.",
+          "ipucu": "Birde çal, ikide dinle.",
+          "en": {
+            "baslik": "Na on one and three",
+            "anlatim": "Count evenly to four. T on screen means Na. Play Na on one and three. On the dashes at two and four, keep counting without striking again.",
+            "ipucu": "Play on one, listen on two.",
+            "bak": "Is there one empty count between the two Nas?",
+            "kurtarma": "If you come in early, count one, two, three, four aloud first. Stress only one and three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "TTT-",
+            "bolum": 4
+          },
+          "baslik": "Üç Na ve bir boşluk",
+          "anlatim": "Bir, iki ve üçte aynı noktaya birer Na vur. Dörtte bekle. Dördü de tam sayıp başa dön.",
+          "bak": "Başa dönerken boşluk korunuyor mu?",
+          "kontrol": "Üçüncü Na ile yeni turun ilk Na sesi arasında bir boş sayım var.",
+          "kurtarma": "Boşluğu atlıyorsan dört derken yalnızca dinle.",
+          "ipucu": "Na, Na, Na, bekle.",
+          "en": {
+            "baslik": "Three Nas and a rest",
+            "anlatim": "Play one Na in the same spot on each of beats one, two and three. Rest on four. Give four a full beat before starting again.",
+            "ipucu": "Na, Na, Na, rest.",
+            "bak": "Does the rest stay in place as you repeat?",
+            "kurtarma": "If you skip the rest, just listen as you say four."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tabla-3",
+      "enstruman": "tabla",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Solda Ge sesini bul",
+      "en": "Find Ge on the left",
+      "alt": "Büyük davulun bas sesini Na ile sırala",
+      "alt_en": "Alternate the low sound of the large drum with Na",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol eline kavis ver",
+          "anlatim": "Büyük davulun siyah bölümü küçük davula yakın olsun. Sol avuç tabanını deriye hafifçe daya. Elinde küçük bir top varmış gibi parmaklarını bük. Orta ve yüzük parmağının uçlarını siyahla dış halka arasındaki açık renkli deriye getir.",
+          "bak": "İki parmak ucu açık renkli alanın üzerinde mi?",
+          "kontrol": "Sol el kavisli, orta ve yüzük parmağı açık renkli alana bakıyor.",
+          "kurtarma": "Siyaha denk geliyorsan parmak uçlarını dış halkaya doğru kaydır.",
+          "ipucu": "Avuç kavisli, parmak uçları aşağıda.",
+          "en": {
+            "baslik": "Curve your left hand",
+            "anlatim": "Position the large drum’s black patch close to the small drum. Rest the heel of your left hand lightly on the skin. Curve your fingers as if holding a small ball. Bring your middle and ring fingertips over the pale skin between the black patch and the outer band.",
+            "ipucu": "Cup your hand, fingertips down.",
+            "bak": "Are both fingertips over the pale area?",
+            "kurtarma": "If you’re over the black patch, move your fingertips towards the outer band."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bas sesi dinle",
+          "anlatim": "Ge de. Sol orta ve yüzük parmağının uçlarını açık renkli deriye birlikte vurup sektir. Avuç tabanın yerinde kalsın. Kalın sesin sönmesini bekle.",
+          "bak": "İki parmak tek ses çıkarıyor mu?",
+          "kontrol": "Tek vuruştan sonra kalın bir ses uzuyor.",
+          "kurtarma": "Ses boğuksa avuç tabanının baskısını azalt ve parmak uçlarını hemen kaldır.",
+          "ipucu": "İki parmak, tek Ge.",
+          "en": {
+            "baslik": "Listen for the bass",
+            "anlatim": "Say Ge. Bounce your left middle and ring fingertips together off the pale skin. Keep the heel of your hand in place. Wait for the low sound to fade.",
+            "ipucu": "Two fingers, one Ge.",
+            "bak": "Do the two fingers make one sound?",
+            "kurtarma": "If it sounds muffled, ease the pressure at the heel of your hand and lift the fingertips promptly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DTDT",
+            "bolum": 4
+          },
+          "baslik": "Soldan sağa geç",
+          "anlatim": "Ekranda D soldaki Ge, T sağdaki Na. Önce Ge, Na, Ge, Na diye söyle. Sonra her sayıda bir hece çal.",
+          "bak": "Kalın sesle ince ses sırayla mı geliyor?",
+          "kontrol": "Sol el başlıyor, sağ el cevap veriyor.",
+          "kurtarma": "Eller birlikte iniyorsa Ge sesini dinleyip sonra Na çal. Arayı yavaşça kısalt.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "en": {
+            "baslik": "Move from left to right",
+            "anlatim": "On screen, D is Ge on the left and T is Na on the right. Say Ge, Na, Ge, Na first. Then play one syllable per count.",
+            "ipucu": "Left, right, left, right.",
+            "bak": "Do the low and high sounds alternate?",
+            "kurtarma": "If both hands land together, listen to Ge before playing Na. Gradually shorten the gap."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tabla-4",
+      "enstruman": "tabla",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Ge ile Ka’yı ayır",
+      "en": "Tell Ge and Ka apart",
+      "alt": "Sol elle uzun ve kısa sesler çıkar",
+      "alt_en": "Make long and short sounds with your left hand",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Ka ile sesi kes",
+          "anlatim": "Büyük davulda sol elini düzleştir. Avucun ve parmaklarınla aynı anda hafifçe vur ve sesin uzamaması için elini deride bırak. Bu kısa sesin adı Ka.",
+          "bak": "Avuç ve parmaklar birlikte mi iniyor?",
+          "kontrol": "Kısa, kuru bir ses duyuluyor.",
+          "kurtarma": "Ses uzuyorsa vuruştan sonra elini deride tut.",
+          "ipucu": "Düz el, kısa Ka.",
+          "en": {
+            "baslik": "Make a short Ka",
+            "anlatim": "Flatten your left hand over the large drum. Tap the drumhead gently with your palm and fingers together and leave your hand on the skin to stop it ringing. This short sound is called Ka.",
+            "ipucu": "Flat hand, short Ka.",
+            "bak": "Do your palm and fingers land together?",
+            "kurtarma": "If it rings, keep your hand on the skin after the stroke."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-K-",
+            "bolum": 4
+          },
+          "baslik": "Sesin sonunu dinle",
+          "anlatim": "D bir Ge, K bir Ka. Birde sol parmak uçlarınla Ge çal, ikide dinle. Üçte sol elini düzleştirip Ka çal, dörtte dinle.",
+          "bak": "Hangi ses daha uzun sürüyor?",
+          "kontrol": "Ge uzuyor, Ka hemen bitiyor.",
+          "kurtarma": "İkisi de kısa çıkıyorsa Ge için elini yeniden kavisli tutup parmak uçlarını sektir.",
+          "ipucu": "Ge uzar, Ka kesilir.",
+          "en": {
+            "baslik": "Listen to how each sound ends",
+            "anlatim": "D means Ge and K means Ka. Play Ge with your left fingertips on one and listen on two. Flatten your left hand for Ka on three and listen on four.",
+            "ipucu": "Ge rings, Ka stops.",
+            "bak": "Which sound lasts longer?",
+            "kurtarma": "If both sound short, curve your hand again for Ge and bounce your fingertips off the skin."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DKKT",
+            "bolum": 4
+          },
+          "baslik": "İki kısa vuruş ekle",
+          "anlatim": "Ge, Ka, Ka, Na diye söyle. Solda bir Ge ve iki Ka çal. Dördüncü sayıda sağ elle Na çal.",
+          "bak": "İki Ka arasında tam bir vuruşluk süre var mı?",
+          "kontrol": "İki kısa sol el sesinden sonra sağdaki Na duyuluyor.",
+          "kurtarma": "Ka vuruşları birbirine yapışıyorsa baştan sona daha yavaş ve eşit say.",
+          "ipucu": "Sol, sol, sol, sağ.",
+          "en": {
+            "baslik": "Add two short strokes",
+            "anlatim": "Say Ge, Ka, Ka, Na. Play one Ge and two Kas on the left. On count four, play Na with your right hand.",
+            "ipucu": "Left, left, left, right.",
+            "bak": "Are the two Kas a full beat apart?",
+            "kurtarma": "If the Kas run together, count more slowly and evenly from the start."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tabla-5",
+      "enstruman": "tabla",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki eli Dha’da birleştir",
+      "en": "Bring both hands together for Dha",
+      "alt": "Na ve Ge’yi aynı anda başlat",
+      "alt_en": "Start Na and Ge together",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi hazırla",
+          "anlatim": "Sağda bir Na çal ve dinle. Sonra solda bir Ge çal ve dinle. Şimdi iki elini de bu vuruşlara hazır tut.",
+          "bak": "Sağ işaret parmağın kinarda, sol parmak uçların açık renkli alanın üzerinde mi?",
+          "kontrol": "Önce ince, sonra kalın ses duyuluyor.",
+          "kurtarma": "Ge kısa çıkıyorsa sol elini Ka konumundan çıkarıp yeniden kavis ver.",
+          "ipucu": "Sağ Na, sol Ge.",
+          "en": {
+            "baslik": "Prepare both sounds",
+            "anlatim": "Play a Na on the right and listen. Then play a Ge on the left and listen. Now get both hands ready for those strokes.",
+            "ipucu": "Right Na, left Ge.",
+            "bak": "Is your right index finger at the kinar and are your left fingertips over the pale area?",
+            "kurtarma": "If Ge sounds short, move out of the flat Ka position and cup your left hand again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek hecede buluş",
+          "anlatim": "Dha de. Bir daha Dha derken sağda Na ve solda Ge vuruşlarını aynı anda yap. İki sesin birlikte uzamasını dinle.",
+          "bak": "Tek bir başlangıç mı duyuyorsun, peş peşe iki tane mi?",
+          "kontrol": "İnce ve kalın ses aynı anda başlıyor.",
+          "kurtarma": "Biri erken geliyorsa iki eli de önceden hazırla. Yavaşça say ve birde birlikte vur.",
+          "ipucu": "İki el, tek başlangıç.",
+          "en": {
+            "baslik": "Meet on one syllable",
+            "anlatim": "Say Dha. As you say Dha again, play Na on the right and Ge on the left at the same instant. Listen to them ring together.",
+            "ipucu": "Two hands, one attack.",
+            "bak": "Do you hear one attack or two in quick succession?",
+            "kurtarma": "If one comes early, get both hands ready first. Count slowly and strike together on one."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dha’dan Na’ya geç",
+          "anlatim": "Birde Dha çal, ikide bekle. Üçte yalnız sağ elle Na çal, dörtte bekle. Aynı sırayı tekrarla.",
+          "bak": "Yeni bas vuruşu yalnız birde mi geliyor?",
+          "kontrol": "Birde iki el, üçte yalnız sağ el vuruyor.",
+          "kurtarma": "Sol el üçte de vuruyorsa önce sağ elle bir ve üçü çal. Sonra yalnız bire Ge ekle.",
+          "ipucu": "Birlikte, bekle, sağ, bekle.",
+          "en": {
+            "baslik": "Move from Dha to Na",
+            "anlatim": "Play Dha on one and rest on two. On three, play Na with just your right hand. Rest on four. Repeat the sequence.",
+            "ipucu": "Together, rest, right, rest.",
+            "bak": "Is there a fresh bass stroke only on one?",
+            "kurtarma": "If your left hand also strikes on three, play one and three with your right hand first. Then add Ge only on one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tabla-6",
+      "enstruman": "tabla",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sekiz sayıda bir tur",
+      "en": "An eight-beat loop",
+      "alt": "İki kısa cümleyi durmadan birleştir",
+      "alt_en": "Join two short phrases without stopping",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İlk dört sayıyı çal",
+          "anlatim": "Dha, Na, Ka, Na diye söyle. Birde iki el birlikte, ikide sağ, üçte sol, dörtte sağ elle çal. Her heceye eşit süre ver.",
+          "bak": "Üçteki Ka kısa mı?",
+          "kontrol": "Dha ile başlayan cümlede iki Na arasında kısa bir Ka var.",
+          "kurtarma": "Üçte Ge duyuyorsan solda Ka için avucunu düzleştir.",
+          "ipucu": "Dha, Na, Ka, Na.",
+          "en": {
+            "baslik": "Play the first four beats",
+            "anlatim": "Say Dha, Na, Ka, Na. Play both hands together on one, right on two, left on three and right on four. Give each syllable equal time.",
+            "ipucu": "Dha, Na, Ka, Na.",
+            "bak": "Is the Ka on three short?",
+            "kurtarma": "If you hear Ge on three, flatten your left palm for Ka."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D-TK",
+            "bolum": 4
+          },
+          "baslik": "Beşten sekize say",
+          "anlatim": "Beşte solda Ge çal. Altıda yeni vuruş yapmadan Ge’yi dinle. Yedide sağda Na, sekizde solda Ka çal.",
+          "bak": "Na yediye kadar bekliyor mu?",
+          "kontrol": "Ge ile Na arasında bir sayım boş kalıyor.",
+          "kurtarma": "Na erken gelirse altı sayısını sesli söyle.",
+          "ipucu": "Ge, bekle, Na, Ka.",
+          "en": {
+            "baslik": "Count from five to eight",
+            "anlatim": "Play Ge on the left on five. On six, listen to Ge without striking again. Play Na on the right on seven and Ka on the left on eight.",
+            "ipucu": "Ge, rest, Na, Ka.",
+            "bak": "Does Na wait until seven?",
+            "kurtarma": "If Na comes early, say six aloud."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sekizden bire dön",
+          "anlatim": "Önce söyle, sonra çal. Dha, Na, Ka, Na. Ge, bekle, Na, Ka. Bekle dediğin altıncı sayıda vurma. Sekizdeki Ka’dan sonra ara vermeden birdeki Dha’ya dön. İki tur çal.",
+          "bak": "Sekizden bire geçerken fazladan bekliyor musun?",
+          "kontrol": "Altıda boşluk var, sekizdeki kısa Ka’nın hemen ardından iki el birlikte vuruyor.",
+          "kurtarma": "Dönüş aksarsa yalnız yedi, sekiz, bir diye sayarak Na, Ka, Dha çal. Sonra tüm turu dene.",
+          "ipucu": "Altıda dinle, birde birleş.",
+          "en": {
+            "baslik": "Return from eight to one",
+            "anlatim": "Say it first, then play it. Dha, Na, Ka, Na. Ge, rest, Na, Ka. Skip the stroke on count six where you say rest. Go straight from Ka on eight to Dha on one. Play two rounds.",
+            "ipucu": "Listen on six, meet on one.",
+            "bak": "Is there an extra pause between eight and one?",
+            "kurtarma": "If the join is uneven, count just seven, eight, one and play Na, Ka, Dha. Then try the whole loop."
+          }
+        }
+      ]
+    }
+  ]
+}
