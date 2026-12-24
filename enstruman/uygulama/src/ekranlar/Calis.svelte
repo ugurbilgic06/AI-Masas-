@@ -252,7 +252,7 @@
   .yol li + li { border-top: 1px solid var(--cizgi); }
   .yol-satir, .benim-satir { width: 100%; min-height: 78px; padding: 12px 0; font-size: 15px; }
   .yol-satir b { font-weight: 600; line-height: 1.25; }
-  .sure { color: var(--ikincil); font-size: 13px; }
+  .sure { flex: none; white-space: nowrap; color: var(--ikincil); font-size: 13px; }
   .numara, .isaret-tik {
     display: grid;
     place-items: center;

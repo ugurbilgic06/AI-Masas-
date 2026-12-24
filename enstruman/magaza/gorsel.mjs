@@ -27,18 +27,18 @@ const ekran = (ad) => join(EKRAN, `${ad}.png`);
 // Ders sayısı: altı enstrümanda 36 Çırak dersi; katalog 130 enstrüman (web/enstrumanlar.json).
 const KARELER = EN
   ? [
-      { resim: ekran("canli"), etiket: "Live teacher", baslik: "You play,<br>your teacher listens", alt: "Your AI teacher talks you through it, checks your posture on camera and corrects you right away.", not: "Camera image is illustrative." },
+      { resim: ekran("canli"), etiket: "Live teacher", baslik: "You play,<br>your teacher listens", alt: "Your AI teacher talks you through it, checks your posture on camera and corrects you right away.", not: "Live teacher needs a plan after the free trial. Camera image is illustrative." },
       { resim: ekran("bul"), etiket: "Your phone listens", baslik: "See the right<br>note instantly", alt: "Your phone hears the note you play and shows if it's right, flat or sharp." },
       { resim: ekran("calis"), etiket: "Lessons", baslik: "10 minutes a day,<br>step by step", alt: "Beginner lessons for guitar, bass, piano, violin, ukulele and bağlama." },
-      { resim: ekran("kesfet"), etiket: "Discover", baslik: "130 instruments<br>from everywhere", alt: "From qanun to kalimba, meet each one with your teacher. Full courses for six." },
+      { resim: ekran("kesfet"), etiket: "Discover", baslik: "130 instruments<br>from everywhere", alt: "From qanun to kalimba, meet each one with your teacher. Beginner courses for six." },
       { resim: ekran("akort"), etiket: "Free tools", baslik: "Free tuner<br>and metronome", alt: "Your phone finds the string and tells you to tighten or loosen it." },
       { resim: ekran("test"), etiket: "Your match", baslik: "Which instrument<br>suits you?", alt: "Take a 6-question quiz, find your match and start right away." },
     ]
   : [
-      { resim: ekran("canli"), etiket: "Canlı hoca", baslik: "Sen çal,<br>hocan dinlesin", alt: "Yapay zekâ hocan sesli anlatır, kameradan duruşuna bakar, hatanı hemen düzeltir.", not: "Kamera görüntüsü temsilîdir." },
+      { resim: ekran("canli"), etiket: "Canlı hoca", baslik: "Sen çal,<br>hocan dinlesin", alt: "Yapay zekâ hocan sesli anlatır, kameradan duruşuna bakar, hatanı hemen düzeltir.", not: "Canlı hoca: deneme sonrası abonelik ya da ek dakika. Kamera görüntüsü temsilîdir." },
       { resim: ekran("bul"), etiket: "Telefon dinler", baslik: "Doğru notayı<br>anında gör", alt: "Telefonun çaldığın notayı duyar: doğru mu, pes mi, tiz mi, hemen gösterir." },
       { resim: ekran("calis"), etiket: "Ders yolu", baslik: "Günde 10 dakika,<br>adım adım", alt: "Gitar, bas gitar, piyano, keman, ukulele ve bağlamada sıfırdan başlayan dersler." },
-      { resim: ekran("kesfet"), etiket: "Keşfet", baslik: "Dünyanın<br>130 enstrümanı", alt: "Kanundan kalimbaya hepsini hocanla tanı. Altısında baştan sona kurs var." },
+      { resim: ekran("kesfet"), etiket: "Keşfet", baslik: "Dünyanın<br>130 enstrümanı", alt: "Kanundan kalimbaya hepsini hocanla tanı. Altısında sıfırdan başlayan kurs var." },
       { resim: ekran("akort"), etiket: "Ücretsiz araçlar", baslik: "Akort ve metronom<br>ücretsiz", alt: "Telefonun teli kendisi bulur; sıkmanı mı gevşetmeni mi, söyler." },
       { resim: ekran("test"), etiket: "Sana uygun", baslik: "Hangi enstrüman<br>sana göre?", alt: "6 soruluk testi çöz, sana uygun enstrümanı bul, hemen başla." },
     ];
@@ -60,6 +60,8 @@ function sayfa(k, i, W, H) {
   const kisa = H / W < 2.1; // Play (1:2) biraz daha kısa: yazı ve telefon küçülür
   const px = (n) => `${Math.round(n * s * (kisa ? 0.93 : 1))}px`;
   const zemin = i % 2 ? R.kum : R.krem;
+  // Google Play görselinde iPhone'a özgü parça (ada, ev çizgisi, 9:41) olmaz: Android telefon gibi çizilir.
+  const android = kisa;
   return `<!doctype html><html lang="${DIL}"><head><meta charset="utf-8">${yazilar}
 <style>
   html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
@@ -75,16 +77,17 @@ function sayfa(k, i, W, H) {
   .sahne { flex: 1; min-height: 0; position: relative; display: flex; justify-content: center; align-items: flex-start; margin-top: ${px(kisa ? 48 : 64)}; }
 
   .telefon { position: relative; height: 100%; box-sizing: border-box; padding: ${px(15)}; background: ${R.murekkep};
-    border-radius: ${px(104)}; box-shadow: 0 ${px(30)} ${px(70)} rgb(48 28 19 / 22%); }
-  .ekran { height: 100%; aspect-ratio: 390 / 844; border-radius: ${px(90)}; overflow: hidden; background: ${R.kagit}; position: relative; }
+    border-radius: ${px(android ? 76 : 104)}; box-shadow: 0 ${px(30)} ${px(70)} rgb(48 28 19 / 22%); }
+  .ekran { height: 100%; aspect-ratio: 390 / 844; border-radius: ${px(android ? 62 : 90)}; overflow: hidden; background: ${R.kagit}; position: relative; }
   .ekran img { width: 100%; height: 100%; display: block; }
   .durum { position: absolute; left: 0; right: 0; top: 0; height: ${(54 / 844) * 100}%; display: flex; align-items: center; justify-content: space-between;
     padding: 0 9% 0 10.5%; box-sizing: border-box; }
   .saat { font-weight: 650; font-size: ${px(40)}; letter-spacing: -.01em; padding-top: 2%; }
   .sag { width: 19%; padding-top: 2%; }
   .ada { position: absolute; left: 50%; top: 1.25%; width: 31.5%; aspect-ratio: 125 / 37; transform: translateX(-50%); background: #000; border-radius: 999px; }
+  .delik { position: absolute; left: 50%; top: 1.6%; width: 6.4%; aspect-ratio: 1; transform: translateX(-50%); background: #000; border-radius: 999px; }
   .ev { position: absolute; left: 50%; bottom: ${(8 / 844) * 100}%; width: 34.4%; height: ${(5 / 844) * 100}%; transform: translateX(-50%); background: ${R.murekkep}; border-radius: 999px; }
-  .not { position: absolute; left: 0; right: 0; bottom: ${px(kisa ? 22 : 30)}; text-align: center; font-size: ${px(26)}; font-weight: 500; opacity: .7; }
+  .not { position: absolute; left: ${px(60)}; right: ${px(60)}; bottom: ${px(kisa ? 22 : 30)}; text-align: center; font-size: ${px(26)}; font-weight: 500; opacity: .7; }
 </style></head><body>
   ${atolye}
 
@@ -95,7 +98,7 @@ function sayfa(k, i, W, H) {
 
     <div class="telefon"><div class="ekran">
       <img src="${pathToFileURL(k.resim).href}" alt="">
-      <div class="durum"><span class="saat">9:41</span>${DURUM}</div><span class="ada"></span><span class="ev"></span>
+      <div class="durum"><span class="saat">${android ? "10:00" : "9:41"}</span>${DURUM}</div><span class="${android ? "delik" : "ada"}"></span>${android ? "" : `<span class="ev"></span>`}
     </div></div>
   </div>
   ${k.not ? `<div class="not">${k.not}</div>` : ""}

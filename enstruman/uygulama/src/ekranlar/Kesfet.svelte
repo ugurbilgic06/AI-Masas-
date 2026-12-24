@@ -154,7 +154,7 @@
   .test-yazi small { display: block; margin-top: 6px; color: var(--sari); }
   .test-ok { color: var(--sari); }
   .hizli .cip { padding-inline: 11px; font-size: 13px; border-color: var(--kenarlik); }
-  .tumu { color: var(--vurgu-yazi); gap: 3px; font-size: 14px; font-weight: 600; }
+  .tumu { flex: none; white-space: nowrap; color: var(--vurgu-yazi); gap: 3px; font-size: 14px; font-weight: 600; }
   .raf, .bolgeler {
     display: grid;
     grid-auto-flow: column;
@@ -193,7 +193,7 @@
   }
   .bolge { padding: 10px 12px; gap: 5px; justify-content: flex-end; }
   .bolge-resim { align-self: flex-end; margin-bottom: auto; }
-  .bolge b, .aile b { font: 600 17px/1.1 var(--baslik); letter-spacing: -0.4px; }
+  .bolge b, .aile b { font: 600 17px/1.1 var(--baslik); letter-spacing: -0.4px; -webkit-hyphens: auto; hyphens: auto; }
   .aile b { font-size: 16px; }
   .bolge small, .aile small { font-size: 12px; font-weight: 500; }
   .aile small { margin-top: auto; }

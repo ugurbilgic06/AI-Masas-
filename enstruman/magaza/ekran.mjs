@@ -85,7 +85,7 @@ async function kameraDosyasi(tarayici) {
 }
 
 // Telefonda bir haftalık düzenli çalışma: gitar 1. ders bitti, 2. derste kalındı, bugün 7 dakika, 5 gün üst üste.
-// Her ekran ayrı cihaz kimliğiyle açılır: canlı ders süre harcar, öbür ekranlar 10 dakikalık ücretsiz hakkı gösterir.
+// Her ekran ayrı cihaz kimliğiyle açılır: canlı ders süre harcar, öbür ekranlar 5 dakikalık ücretsiz hakkı gösterir.
 const durum = (dil, ad, ek = {}) => {
   const g = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const simdi = Date.now();
@@ -94,14 +94,14 @@ const durum = (dil, ad, ek = {}) => {
     cihaz: `magaza-${ad}-${Date.now()}`, ayar: { dil, kulaklik: false, kamera: "user", metronom: 0.8, gorunum: "acik" },
     enstrumanlar: ["gitar", "piyano", "baglama"], secili: "gitar", karsilandi: true, son_ders: "gitar-2",
     ilerleme: { "gitar-1": { tamam: [0, 1, 2, 3, 4], adim: 4 }, "gitar-2": { tamam: [0, 1], adim: 2 } },
-    gunler, sure: { [gunler[4]]: 7 * 60 + 12 }, yas: simdi, onay_surum: 3, ...ek,
+    gunler, sure: { [gunler[4]]: 7 * 60 + 12 }, yas: simdi, onay_surum: 3, ...ek, ...(ek.ayar ? { ayar: { dil, ...ek.ayar } } : {}),
   };
 };
 
 const EKRANLAR = [
   // Hocanın düzeltmesi ("parmağını bir perde ileri al") sap resmindeki notalarla birlikte görünsün.
   { ad: "canli", ses: "sessiz", git: { ad: "ders", id: "gitar-6", adim: 0, canli: true }, canli: true,
-    kayit: { ilerleme: { "gitar-1": { tamam: [0, 1, 2, 3, 4], adim: 4 }, "gitar-6": { tamam: [], adim: 0 } }, son_ders: "gitar-6" } },
+    kayit: { ayar: { kulaklik: false, kamera: "user", kamera_acik: true, metronom: 0.8, gorunum: "acik" }, ilerleme: { "gitar-1": { tamam: [0, 1, 2, 3, 4], adim: 4 }, "gitar-6": { tamam: [], adim: 0 } }, son_ders: "gitar-6" } },
   { ad: "bul", ses: "do4", git: { ad: "ders", id: "piyano-1", adim: 2 }, bul: true, kayit: { ilerleme: { "piyano-1": { tamam: [0, 1], adim: 2 } } } },
   { ad: "calis", ses: "sessiz", git: { ad: "calis" } },
   { ad: "kesfet", ses: "sessiz", git: { ad: "kesfet" } },
@@ -109,6 +109,10 @@ const EKRANLAR = [
   // Test yanıtları (soru sırasıyla): şarkılara eşlik, fark etmez, tel, 100 doların altı, yanımda taşımak, hemen çalmak.
   { ad: "test", ses: "sessiz", git: { ad: "test" }, test: [0, 5, 0, 0, 1, 0] },
 ].filter((e) => !SADECE.length || SADECE.includes(e.ad));
+
+// Ücretsiz süre 1.1.0 ile 5 dakikaya iner; görseller de öyle göstersin (yalnız yerel deneme sunucusu).
+const ayar = await fetch("http://127.0.0.1:8787/yonetim/ayar?kod=yerel-test-kodu-1234", { method: "POST", body: new URLSearchParams({ ucretsiz_sn: "300" }), redirect: "manual" });
+if (ayar.status !== 303) throw new Error(`yerel sunucu ayarı yazılamadı: ${ayar.status}`);
 
 const tarayici0 = await chromium.launch();
 const kamera = await kameraDosyasi(tarayici0);
@@ -129,30 +133,35 @@ for (const e of EKRANLAR) {
   await p.evaluate((g) => window.__enstruman.ui.git(g), e.git);
   await p.waitForTimeout(600);
   if (e.canli) {
-    await p.click(".cagir");
+    // Derse "canli" ile girince hoca kendiliğinden çağrılır (1.0.0 (4)'ten beri); düğme yalnız çağrılmadıysa durur.
+    await p.waitForTimeout(500);
+    if (await p.locator(".cagir").count()) await p.click(".cagir");
     // Hoca selam verir, dinler; mikrofon sessiz olduğu için rapor "duymadı" der ve hoca düzeltme cümlesini söyler.
     // Cümle tamamlanınca hemen çekilir: hoca susunca yeniden "dinle" sayımı başlar.
     const son = DIL === "en" ? "play it once more." : "bir kez daha çal.";
     await p.waitForFunction((m) => (document.querySelector(".sahne")?.textContent || "").toLowerCase().includes(m), son, { timeout: 45000, polling: "raf" });
-    // Sap ve canlı hoca kartı aynı kaydırma alanında.
+    // Canlı hoca kartı (kamera ve hocanın sözü) sabit başlığın hemen altında, sap resmi onun altında görünsün.
     await p.evaluate(() => {
-      const ek = document.querySelector(".ders > .sayfa"), r = document.querySelector(".ekran .sap"), h = document.querySelector(".sahne");
-      if (ek && r && h) ek.scrollBy({ top: r.getBoundingClientRect().top - ek.getBoundingClientRect().top - 14, behavior: "instant" });
+      const ek = document.querySelector(".ders > .sayfa"), h = document.querySelector(".sahne");
+      if (ek && h) ek.scrollBy({ top: h.getBoundingClientRect().top - ek.getBoundingClientRect().top - 6, behavior: "instant" });
     });
-    await p.waitForTimeout(120);
+    await p.waitForTimeout(350);
   }
   if (e.bul) {
     // Gösterge alttaki sabit düğmelerin üstünde kalsın; nota duyulup "Buldun, biraz tut" görünür görünmez çekilir.
     // Ekran "Bul · Do4" satırı durum çubuğunun hemen altına gelecek kadar kaydırılır (klavye ve gösterge tam görünür).
     await p.evaluate(() => {
       const ek = document.querySelector(".ders > .sayfa"), h = document.querySelector(".bul .hedef-satir");
-      if (ek && h) ek.scrollBy(0, h.getBoundingClientRect().top - ek.getBoundingClientRect().top - 18);
+      if (ek && h) ek.scrollBy(0, h.getBoundingClientRect().top - ek.getBoundingClientRect().top - 8);
     });
+    // Ton kesik geldiği için gösterge boşalıp yeniden dolar: dolduğu anda çekilsin.
+    await p.mouse.move(0, 0);
+    await p.waitForSelector(".gosterge.bos", { timeout: 20000 });
     await p.waitForSelector(".gosterge.tamam", { timeout: 20000 });
   }
   if (e.test) for (const n of e.test) { await p.click(`.yanit >> nth=${n}`); await p.waitForTimeout(420); }
   if (e.bekle) await p.waitForTimeout(e.bekle);
-  await p.mouse.move(0, 0);
+  if (!e.bul) await p.mouse.move(0, 0);
   await p.screenshot({ path: join(CIKTI, `${e.ad}.png`) });
   console.log("yazıldı", join(CIKTI, `${e.ad}.png`));
   await tarayici.close();
