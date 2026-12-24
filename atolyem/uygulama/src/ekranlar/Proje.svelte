@@ -242,12 +242,13 @@
     line-height: 25px;
     overflow-wrap: anywhere;
   }
-  .meta span + span::before {
+  /* Nokta öğenin ardındadır: satır kırılınca yeni satır noktayla başlamaz. */
+  .meta span:not(:last-child)::after {
     content: "";
     display: inline-block;
     width: 4px;
     height: 4px;
-    margin: 0 10px 3px 0;
+    margin: 0 0 3px 10px;
     border-radius: 50%;
     background: var(--soluk);
   }
@@ -358,9 +359,9 @@
   }
   /* Düğme yüzen menünün hemen üstünde durur. */
   .alt-alan {
-    bottom: calc(var(--menu-pay) - 18px);
+    bottom: calc(var(--menu-pay) - 24px);
     margin-top: 0;
-    padding-block: 6px 18px;
+    padding-block: 6px 24px;
     box-shadow: none;
   }
   .alt-alan .dugme { max-width: 520px; margin-inline: auto; }
