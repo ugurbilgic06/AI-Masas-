@@ -1,0 +1,386 @@
+{
+  "dersler": [
+    {
+      "id": "setar-1",
+      "enstruman": "setar",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Setarla tanış",
+      "en": "Meet the setar",
+      "alt": "Tutuş, akort kontrolü ve ilk ses",
+      "alt_en": "Holding the instrument, checking tuning and playing your first sound",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dört teli bul",
+          "anlatim": "Dört telli İran setarıyla başlayalım. Otur ve tekneyi sağ uyluğuna yerleştir. Sapı sol elinle tut. Yere en yakın tel beyaz, hemen üstündeki sarı.",
+          "bak": "Tekne sağ uylukta mı?",
+          "kontrol": "Tekne sağda, sap solda duruyor.",
+          "kurtarma": "Teller karışırsa yere en yakın kenardan yukarı doğru say.",
+          "ipucu": "Alttan birinci beyaz, ikinci sarı.",
+          "en": {
+            "baslik": "Find the four strings",
+            "anlatim": "Start with a four-string Iranian setar. Sit down and rest the bowl on your right thigh. Hold the neck with your left hand. The string closest to the floor is white and the one just above it is yellow.",
+            "ipucu": "From the bottom, white comes first and yellow second.",
+            "bak": "Is the bowl on your right thigh?",
+            "kurtarma": "If you lose track, count up from the edge closest to the floor."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sağ elini yerleştir",
+          "anlatim": "Sağ elinin yüzük ve serçe parmaklarını yan yana, beyaz telin hemen altında ses tahtasına daya. Başparmağının etli kökünü en üstteki bas telinden üç dört milimetre uzağa, tahtaya koy.",
+          "bak": "İşaret parmağın serbest mi?",
+          "kontrol": "Sağ işaret parmağı tellere değmeden kıvrılabiliyor.",
+          "kurtarma": "Elin yorulursa dur, elini gevşet ve dinlen.",
+          "ipucu": "Parmaklarını tahtaya hafifçe daya.",
+          "en": {
+            "baslik": "Place your right hand",
+            "anlatim": "Rest your right ring and little fingers together on the soundboard just below the white string. Rest the fleshy base of your thumb on the board three to four millimetres from the top bass string.",
+            "ipucu": "Rest your fingers lightly on the board.",
+            "bak": "Can your index finger move freely?",
+            "kurtarma": "If your hand tires, stop, relax it and rest."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce akordu kontrol et",
+          "anlatim": "İlk alıştırmadan önce kromatik akort cihazını aç. Perdeye basmadan her teli sağ işaret parmağının tırnağıyla hafifçe çek. Bu derste alttan yukarı Do, Sol, Do, pes Do kullanıyoruz. Ekranda sırayla C, G, C, C görmelisin.",
+          "bak": "Bas teli beyaz telden daha pes mi?",
+          "kontrol": "Alttaki beyaz tel ve en üstteki bas teli farklı yükseklikte Do sesi veriyor.",
+          "kurtarma": "Düzeni bilmiyorsan ya da sesler uyuşmuyorsa burguları çevirmeden bir setar öğretmenine akordu kontrol ettir.",
+          "ipucu": "Bu düzen için en üst tel pes Do.",
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "Before your first exercise, turn on a chromatic tuner. Leave the strings open and gently pluck each with your right index fingernail. For the C, G, C, low C tuning, look for C, G, C, C from bottom to top.",
+            "ipucu": "In this tuning the top string is low C.",
+            "bak": "Is the bass string lower than the white string?",
+            "kurtarma": "If you are unsure of the tuning or the sounds do not match, leave the pegs alone and have a setar teacher check the tuning."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Beyaz teli dinle",
+          "anlatim": "Sol elinle perdeye basma. Sağ işaret parmağının tırnağını beyaz tele değdir. Parmağını başparmağının köküne doğru kıvırarak teli bir kez çal. Ses sönene kadar dinle.",
+          "bak": "Ses kesilmeden sönüyor mu?",
+          "kontrol": "Tek bir ses başlayıp yavaşça kayboluyor.",
+          "kurtarma": "Ses hemen kesilirse tırnağını titreşen telden uzak tut.",
+          "ipucu": "Bir kez çal ve bekle.",
+          "en": {
+            "baslik": "Listen to the white string",
+            "anlatim": "Leave the string open with your left hand. Touch the white string with your right index fingernail. Curl the finger toward the base of your thumb to pluck once. Listen until the sound fades.",
+            "ipucu": "Pluck once and wait.",
+            "bak": "Does the sound fade naturally?",
+            "kurtarma": "If the sound cuts off, keep your nail clear of the vibrating string."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setar-2",
+      "enstruman": "setar",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tek telde düzenli vuruş",
+      "en": "A steady beat on one string",
+      "alt": "Beyaz telde eşit aralıklarla çal",
+      "alt_en": "Space your strokes evenly on the white string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Nabzı kur",
+          "anlatim": "Akordu ilk dersteki gibi kontrol et. Sonra çalmadan, yavaşça bir, iki, üç, dört diye say. Aynı hızla bir tur daha say.",
+          "bak": "Dörtten sonra hızlanıyor musun?",
+          "kontrol": "Dörtten bire geçerken sayışın temposu değişmiyor.",
+          "kurtarma": "Geçişte takılırsan sayıları daha yavaş söyle.",
+          "ipucu": "Dörtten sonra da aynı hız.",
+          "en": {
+            "baslik": "Find the pulse",
+            "anlatim": "Check tuning as in lesson one. Then count slowly to four without playing. Count again at the same speed.",
+            "ipucu": "Keep the pace after four.",
+            "bak": "Do you speed up after four?",
+            "kurtarma": "If you stumble at the join, count more slowly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Her sayıda bir ses",
+          "anlatim": "Beyaz teli boş bırak. Her sayıda sağ işaret parmağını avucuna doğru kıvırıp çal. Parmağını geri getirirken tele değme.",
+          "bak": "Dönüşte de ses çıkıyor mu?",
+          "kontrol": "Sayıların arasında yeni bir ses başlamıyor.",
+          "kurtarma": "Arada ses duyarsan parmağını telden biraz uzaklaştırarak geri getir.",
+          "ipucu": "İçe çal, sessiz dön.",
+          "en": {
+            "baslik": "One sound per beat",
+            "anlatim": "Leave the white string open. On each count curl your right index finger into your palm to pluck. Bring it back without touching the string.",
+            "ipucu": "Pluck inward and return silently.",
+            "bak": "Do you hear a sound on the return?",
+            "kurtarma": "If you hear an extra sound, bring your finger back a little farther from the string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Saymayı içinden sürdür",
+          "anlatim": "Boş beyaz telde dört vuruş boyunca sesli sayarak çal. Durmadan dört vuruş daha çal, bu kez içinden say.",
+          "bak": "Saymayı içinden sürdürünce aralıklar kısalıyor mu?",
+          "kontrol": "Sesli sayış bitince vuruşlar aynı aralıkla sürüyor.",
+          "kurtarma": "Hızlanırsan sesli saymaya dön.",
+          "ipucu": "Sesin dursa da saymaya devam et.",
+          "en": {
+            "baslik": "Keep counting silently",
+            "anlatim": "Play four beats on the open white string while counting aloud. Play four more without stopping, counting silently this time.",
+            "ipucu": "Keep counting even when your voice stops.",
+            "bak": "Do the gaps shrink when you count silently?",
+            "kurtarma": "If you speed up, count aloud again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setar-3",
+      "enstruman": "setar",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki yönde çal",
+      "en": "Play in both directions",
+      "alt": "Aynı parmakla gidiş ve dönüşü seslendir",
+      "alt_en": "Sound both strokes with the same finger",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Havada bir yay çiz",
+          "anlatim": "Akordu kontrol et. Sağ işaret parmağını beyaz tele değmeden başparmak köküne doğru kıvır. Sonra aynı yoldan aç.",
+          "bak": "Hareketi sağ işaret parmağın mı yapıyor?",
+          "kontrol": "Parmak kıvrılıp açılırken el yerinde kalıyor.",
+          "kurtarma": "Elin kasılırsa ara ver. Sonra küçük bir yay çiz.",
+          "ipucu": "Kıvır ve aç.",
+          "en": {
+            "baslik": "Trace an arc in the air",
+            "anlatim": "Check tuning. Curl your right index finger toward the base of your thumb without touching the white string. Then uncurl it along the same path.",
+            "ipucu": "Curl and uncurl.",
+            "bak": "Is your right index finger making the movement?",
+            "kurtarma": "If your hand tenses, take a break. Then trace a small arc."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dönüşü de duy",
+          "anlatim": "Boş beyaz teli sağ işaret parmağının tırnağıyla içe doğru çal. Bu kez parmağını açarken tırnağın aynı tele hafifçe değsin. Dur ve iki sesi dinle.",
+          "bak": "Dönüşte ayrı bir ses duyuluyor mu?",
+          "kontrol": "Aynı telden art arda iki ses geliyor.",
+          "kurtarma": "Tırnak takılırsa tele daha yüzeyden dokun.",
+          "ipucu": "İçe bir ses, dışa bir ses.",
+          "en": {
+            "baslik": "Hear the return stroke",
+            "anlatim": "Pluck the open white string inward with your right index fingernail. This time let the nail brush the same string as you uncurl the finger. Stop and listen to the pair.",
+            "ipucu": "One sound in, one sound out.",
+            "bak": "Do you hear a separate sound on the return?",
+            "kurtarma": "If the nail catches, skim the surface of the string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki çifti birleştir",
+          "anlatim": "Dörde kadar say. Boş beyaz telde bir ve üçte içe, iki ve dörtte dışa çal.",
+          "bak": "İkinci ve üçüncü vuruş arasına fazladan bekleme giriyor mu?",
+          "kontrol": "İki çift kesintisiz ve eşit aralıklarla duyuluyor.",
+          "kurtarma": "Geçiş aksarsa çalmadan içe, dışa, içe, dışa diye say.",
+          "ipucu": "Bir içe, iki dışa.",
+          "en": {
+            "baslik": "Join two pairs",
+            "anlatim": "Count to four. On the open white string play inward on one and three, outward on two and four.",
+            "ipucu": "One in, two out.",
+            "bak": "Is there an extra pause between beats two and three?",
+            "kurtarma": "If the join falters, say in, out, in, out without playing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setar-4",
+      "enstruman": "setar",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sarı tele geç",
+      "en": "Move to the yellow string",
+      "alt": "İki boş telin sesini ayırt et",
+      "alt_en": "Tell the two open strings apart",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Akordu kontrol et. Önce en alttaki beyaz teli, ses sönünce hemen üstündeki sarı teli çal. İkisinde de sağ işaret parmağının tırnağıyla içe vur. Perdeye basma.",
+          "bak": "Sarı telin sesi daha pes mi?",
+          "kontrol": "Beyazdan sarıya geçince ses kalınlaşıyor.",
+          "kurtarma": "Farkı duyamazsan telleri alttan say ve akordu tekrar kontrol et.",
+          "ipucu": "Sarı tel yukarıda, sesi daha pes.",
+          "en": {
+            "baslik": "Compare the sounds",
+            "anlatim": "Check tuning. Play the bottom white string, let it fade, then play the yellow string just above it. Use an inward stroke of your right index fingernail for both. Leave both strings open.",
+            "ipucu": "The yellow string sits higher and sounds lower.",
+            "bak": "Does the yellow string sound lower?",
+            "kurtarma": "If you cannot hear the difference, count the strings from the bottom and recheck tuning."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sarı teli tek başına çal",
+          "anlatim": "Sağ işaret parmağının tırnağını alttan ikinci tele getir. İçe doğru hafifçe çal. Sessizce geri dön ve aynı teli yeniden çal.",
+          "bak": "Beyaz telin ince sesi de geliyor mu?",
+          "kontrol": "İki vuruşta da aynı pes ses duyuluyor.",
+          "kurtarma": "İki tele birden vurursan harekete sarı tele daha yakın başla.",
+          "ipucu": "Tırnağın sarı telden başlasın.",
+          "en": {
+            "baslik": "Isolate the yellow string",
+            "anlatim": "Bring your right index fingernail to the second string from the bottom. Pluck gently inward. Return silently and play that string again.",
+            "ipucu": "Start with your nail at the yellow string.",
+            "bak": "Can you also hear the higher white string being plucked?",
+            "kurtarma": "If you strike both strings, start closer to the yellow string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkişer vuruşla geç",
+          "anlatim": "Bir ve ikide beyaz, üç ve dörtte sarı teli boş çal. Hep içe vur. Aynı sırayı bir kez daha çal.",
+          "bak": "Ses tam üçte kalınlaşıyor mu?",
+          "kontrol": "İki ince sesi iki kalın ses izliyor.",
+          "kurtarma": "Geç kalırsan ikinci vuruştan sonra tırnağını doğrudan sarı tele götür.",
+          "ipucu": "Beyaz, beyaz, sarı, sarı.",
+          "en": {
+            "baslik": "Switch after two beats",
+            "anlatim": "Play the open white string on one and two and the open yellow string on three and four. Use inward strokes throughout. Repeat the sequence once.",
+            "ipucu": "White, white, yellow, yellow.",
+            "bak": "Does the sound drop right on three?",
+            "kurtarma": "If you are late, move your nail straight to the yellow string after beat two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setar-5",
+      "enstruman": "setar",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Boş vuruşu say",
+      "en": "Count the empty beat",
+      "alt": "Tel çınlarken yeni vuruşu beklet",
+      "alt_en": "Let the string ring while you skip a stroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üçte bekle",
+          "anlatim": "Akordu kontrol et. Bir ve ikide boş beyaz teli içe çal. Üçü sesli söyle ama vurma. Dörtte beyaz teli yeniden içe çal.",
+          "bak": "Üçte önceki ses çınlamaya devam ediyor mu?",
+          "kontrol": "Üçte yeni bir ses başlamıyor, dörtte vuruş duyuluyor.",
+          "kurtarma": "Üçte de vuruyorsan önce çalmadan çal, çal, bekle, çal diye söyle.",
+          "ipucu": "Üçü say, teli bırak çınlasın.",
+          "en": {
+            "baslik": "Wait on three",
+            "anlatim": "Check tuning. Play inward on the open white string on one and two. Say three aloud without striking. Play inward on the white string again on four.",
+            "ipucu": "Count three and let it ring.",
+            "bak": "Does the previous sound keep ringing on three?",
+            "kurtarma": "If you strike on three, practise saying play, play, wait, play first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Beklerken tel değiştir",
+          "anlatim": "Bir ve ikide boş beyaz teli içe çal. Üçte vurmadan sağ işaret parmağının tırnağını sarı tele yaklaştır. Dörtte boş sarı teli içe çal.",
+          "bak": "Pes ses dörtte mi başlıyor?",
+          "kontrol": "Bekleyişin ardından sarı tel duyuluyor.",
+          "kurtarma": "Sarı tel erken duyulursa üçte tırnağınla tel arasında boşluk bırak.",
+          "ipucu": "Üçte hazırlan, dörtte çal.",
+          "en": {
+            "baslik": "Switch strings while you wait",
+            "anlatim": "Play inward on the open white string on one and two. On three bring your right index fingernail close to the yellow string without striking. On four play inward on the open yellow string.",
+            "ipucu": "Get ready on three and play on four.",
+            "bak": "Does the lower sound start on four?",
+            "kurtarma": "If the yellow string sounds early, leave a gap between nail and string on three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bekleyişi sona taşı",
+          "anlatim": "Şimdi boş beyaz teli bir ve ikide, boş sarı teli üçte içe çal. Dörtte bekle. Aynı kalıbı tekrarla.",
+          "bak": "Yeniden bire dönmeden dördü saydın mı?",
+          "kontrol": "Sarı telden sonra bir vuruş boş geçiyor.",
+          "kurtarma": "Erken dönersen dört sayısını yüksek sesle söyle.",
+          "ipucu": "Beyaz, beyaz, sarı, bekle.",
+          "en": {
+            "baslik": "Move the wait to the end",
+            "anlatim": "Now play inward on the open white string on one and two and the open yellow string on three. Wait on four. Repeat the pattern.",
+            "ipucu": "White, white, yellow, wait.",
+            "bak": "Did you count four before returning to one?",
+            "kurtarma": "If you return early, say four aloud."
+          }
+        }
+      ]
+    },
+    {
+      "id": "setar-6",
+      "enstruman": "setar",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki telde soru ve cevap",
+      "en": "Question and answer on two strings",
+      "alt": "Sekiz vuruşluk Kısa Sohbet alıştırmasını çal",
+      "alt_en": "Play the eight-beat exercise Short Conversation",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Akordu kontrol et. Telleri boş bırak. Birde beyaz teli içe, ikide aynı teli dışa çal. Üçte sarı teli içe çal, dörtte bekle.",
+          "bak": "Beyaz telin dönüş vuruşu duyuluyor mu?",
+          "kontrol": "İki ince sesin ardından bir pes ses çınlıyor.",
+          "kurtarma": "Dönüş kaybolursa önce beyaz telde içe ve dışa çalmayı tekrarla.",
+          "ipucu": "Beyaz içe, beyaz dışa, sarı içe, bekle.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Check tuning. Leave the strings open. Play the white string inward on one and outward on two. Play the yellow string inward on three and wait on four.",
+            "ipucu": "White in, white out, yellow in, wait.",
+            "bak": "Can you hear the return stroke on the white string?",
+            "kurtarma": "If the return disappears, repeat the inward and outward strokes on the white string first."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı çal",
+          "anlatim": "Yeniden dörde kadar say. Birde boş sarı teli içe çal. İkide bekle. Üçte boş beyaz teli içe, dörtte dışa çal.",
+          "bak": "Beyaz tel üçte mi giriyor?",
+          "kontrol": "Pes sesin ardından bir vuruş bekleniyor, sonra iki ince ses geliyor.",
+          "kurtarma": "Beyaz tele geç kalırsan ikide sağ işaret parmağını beyaz tele yaklaştır.",
+          "ipucu": "Sarı içe, bekle, beyaz içe, beyaz dışa.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Count to four again. Play the open yellow string inward on one. Wait on two. Play the open white string inward on three and outward on four.",
+            "ipucu": "Yellow in, wait, white in, white out.",
+            "bak": "Does the white string come in on three?",
+            "kurtarma": "If you reach the white string late, bring your right index finger close to it on two."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa Sohbet",
+          "anlatim": "Aynı hızla iki kez dörde kadar say. Önce soruyu, sonra cevabı çal. Beyaz tel çiftlerini içe ve dışa, sarı teli hep içe çal. Beyaz teldeki son vuruşun çınlamasını dinle.",
+          "bak": "İki sarı tel vuruşunun arasında bir boş vuruş var mı?",
+          "kontrol": "Ortada aralıklı iki pes ses, sonda peş peşe iki ince ses duyuluyor.",
+          "kurtarma": "Geçişte durursan yalnızca ortadaki dört vuruşu çalış. Sarı, bekle, sarı, bekle.",
+          "ipucu": "Beyaz, beyaz, sarı, bekle. Sarı, bekle, beyaz, beyaz.",
+          "en": {
+            "baslik": "Short Conversation",
+            "anlatim": "Count to four twice at the same pace. Play the question, then the answer. Play each white pair inward then outward and always play yellow inward. Let the last stroke on the white string ring out.",
+            "ipucu": "White, white, yellow, wait. Yellow, wait, white, white.",
+            "bak": "Is there one empty beat between the two yellow string strokes?",
+            "kurtarma": "If you stop at the join, practise just the middle. Yellow, wait, yellow, wait."
+          }
+        }
+      ]
+    }
+  ]
+}

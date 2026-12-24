@@ -1,0 +1,386 @@
+{
+  "dersler": [
+    {
+      "id": "kora-1",
+      "enstruman": "kora",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Korayı kucağına al",
+      "en": "Hold your kora",
+      "alt": "Tutuş, tel sıraları ve akort kontrolü",
+      "alt_en": "Hand position, string rows and a tuning check",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kabağı dengede tut",
+          "anlatim": "Yaygın 21 telli korayla başlayalım. Otur, kabak gövdeyi kucağına al. Sap yukarı, teller sana dönük olsun.",
+          "bak": "Sap dik mi?",
+          "kontrol": "Gövde kucakta sabit duruyor.",
+          "kurtarma": "Gövde kayarsa dur ve kucağında yeniden dengele.",
+          "ipucu": "Teller sana baksın.",
+          "en": {
+            "baslik": "Balance the gourd",
+            "anlatim": "Start with the common 21-string kora. Sit down and rest the gourd on your lap. Point the neck up with the strings facing you.",
+            "ipucu": "Strings facing you.",
+            "bak": "Is the neck upright?",
+            "kurtarma": "If the body slips, stop and balance it on your lap again."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tutamakları kavra",
+          "anlatim": "Telleri taşıyan köprünün iki yanındaki tahta tutamakları bul. Her elinle kendi tarafındaki tutamağı orta, yüzük ve serçe parmaklarınla tut.",
+          "bak": "Başparmaklar ve işaret parmakları serbest mi?",
+          "kontrol": "İki elde de üç parmak tutamağı sarıyor.",
+          "kurtarma": "Elin yorulursa ara ver. Yeniden başlarken tutamağı daha hafif kavra.",
+          "ipucu": "Üç parmak tutar, ikisi çalar.",
+          "en": {
+            "baslik": "Hold the hand posts",
+            "anlatim": "Find the wooden posts on either side of the bridge that supports the strings. Hold the post on each side with the middle, ring and little fingers of that hand.",
+            "ipucu": "Three fingers hold, two play.",
+            "bak": "Are the thumbs and index fingers free?",
+            "kurtarma": "Rest if your hand gets tired. Use a lighter grip when you start again."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki yakın teli bul",
+          "anlatim": "Kendi sağına ve soluna bak. Her sırada sana en yakın teli bul. Soldakine sol başparmağınla, sağdakine sağ başparmağınla sessizce dokun.",
+          "bak": "İki başparmak da kendi sırasının yakın ucunda mı?",
+          "kontrol": "Her başparmakla öğrenci arasında aynı sırada başka tel yok.",
+          "kurtarma": "Köprüdeki boş çentiği atla. Yalnız telleri say.",
+          "ipucu": "Her sıradan sana en yakın tel.",
+          "en": {
+            "baslik": "Find the two near strings",
+            "anlatim": "Left and right are from your point of view. Find the string closest to you in each row. Silently touch the left one with your left thumb and the right one with your right thumb.",
+            "ipucu": "The closest string in each row.",
+            "bak": "Are both thumbs at the near ends of their rows?",
+            "kurtarma": "Skip any empty notch on the bridge. Count only strings."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce akordu dinle",
+          "anlatim": "Alıştırmadan önce öğretmeninin ya da yapımcının bu koraya uygun akort kaydını aç. Soldaki yakın telin örneğini dinle. Sol başparmağınla o teli hafifçe çekip bırak ve karşılaştır. Sağ yakın tel için sağ başparmağınla tekrarla.",
+          "bak": "Her tel kendi örneğiyle mi karşılaştırılıyor?",
+          "kontrol": "Öğrenci her telin sesini kendi örneğiyle aynı yükseklikte duyuyor.",
+          "kurtarma": "Kayıt yoksa ya da ses farklıysa çalmaya geçmeden öğretmeninden akordu kontrol etmesini iste.",
+          "ipucu": "Her çalışmadan önce kullanacağın telleri böyle kontrol et.",
+          "en": {
+            "baslik": "Listen to the tuning first",
+            "anlatim": "Before practising, open your teacher’s or maker’s tuning recording for this kora. Listen to the sample for the near left string. Gently pull and release that string with your left thumb and compare. Repeat for the near right string with your right thumb.",
+            "ipucu": "Check the strings you will use this way before each session.",
+            "bak": "Is each string compared with its own sample?",
+            "kurtarma": "If you have no recording or hear a difference, ask your teacher to check the tuning before you play."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kora-2",
+      "enstruman": "kora",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Bas sesin izini sür",
+      "en": "Follow the bass sound",
+      "alt": "Sol başparmakla iki komşu tel",
+      "alt_en": "Two neighbouring strings with the left thumb",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bas telini dinle",
+          "anlatim": "Solda sana en yakın tel bas telin. Sol başparmağınla bir kez çal. Ses kaybolana kadar bekle.",
+          "bak": "Başparmak tek tele mi değiyor?",
+          "kontrol": "Tek bir kalın ses duyulup yavaşça sönüyor.",
+          "kurtarma": "İki ses duyarsan başparmağını yalnız bas teline yerleştirip daha küçük bir hareketle çal.",
+          "ipucu": "Sesin sonunu dinle.",
+          "en": {
+            "baslik": "Listen to the bass string",
+            "anlatim": "The left string closest to you is your bass string. Pluck it once with your left thumb. Wait until the sound fades away.",
+            "ipucu": "Listen to the end of the sound.",
+            "bak": "Does the thumb touch just one string?",
+            "kurtarma": "If you hear two sounds, place your thumb on the bass string alone and make a smaller movement."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Komşuyu bul",
+          "anlatim": "Solda bas telinden başlayıp senden uzağa doğru bir tel ilerle. Bu tele komşu diyelim. Akordunu örnekle kontrol et. Sol başparmağınla önce bası, sonra komşuyu çal.",
+          "bak": "İki tel arasında başka tel var mı?",
+          "kontrol": "Bastan sonra daha ince bir ses duyuluyor.",
+          "kurtarma": "Aynı sesi duyarsan bas telini yeniden bul ve hemen yanındaki tele geç.",
+          "ipucu": "Aynı sırada bir tel uzağa.",
+          "en": {
+            "baslik": "Find the neighbour",
+            "anlatim": "Start at the left bass string and move one string away from you. Call this string the neighbour. Check its tuning against the sample. Use your left thumb to play the bass, then the neighbour.",
+            "ipucu": "One string farther away in the same row.",
+            "bak": "Is there another string between the two?",
+            "kurtarma": "If you hear the same sound, find the bass again and move to the very next string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Basa dön",
+          "anlatim": "Sol başparmağınla bas, komşu, bas çal. Her sesten sonra bir nefes kadar bekle. Aynı yolu bir kez daha izle.",
+          "bak": "Başparmak başladığı tele dönüyor mu?",
+          "kontrol": "Ses incelip başlangıçtaki kalın sese dönüyor.",
+          "kurtarma": "Dönüşte şaşırırsan solda sana en yakın teli gözünle bul.",
+          "ipucu": "Kalın, ince, kalın.",
+          "en": {
+            "baslik": "Return to the bass",
+            "anlatim": "Play bass, neighbour, bass with your left thumb. Wait a breath after each sound. Trace the same path once more.",
+            "ipucu": "Low, high, low.",
+            "bak": "Does the thumb return to the starting string?",
+            "kurtarma": "If you lose your place on the way back, look for the closest string on the left."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kora-3",
+      "enstruman": "kora",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İki başparmak sırayla",
+      "en": "Take turns with your thumbs",
+      "alt": "Yakın tellerde düzenli vuruşlar",
+      "alt_en": "A steady beat on the near strings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sağ eli dinle",
+          "anlatim": "Sağ sırada sana en yakın teli sağ başparmağınla çal. Ses sönünce aynı teli yeniden çal.",
+          "bak": "Sol başparmak bekliyor mu?",
+          "kontrol": "Aynı yükseklikte iki ayrı ses duyuluyor.",
+          "kurtarma": "Ses değiştiyse sağ sıranın sana en yakın ucuna dön.",
+          "ipucu": "Sağ el aynı teli bulsun.",
+          "en": {
+            "baslik": "Listen to the right hand",
+            "anlatim": "Pluck the nearest string in the right row with your right thumb. When the sound fades, play it again.",
+            "ipucu": "Find the same string again.",
+            "bak": "Does the left thumb wait?",
+            "kurtarma": "If the pitch changed, return to the near end of the right row."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Soldan sağa geç",
+          "anlatim": "Sol başparmağınla bas telini çal. Sağ başparmağınla sağdaki yakın telden cevap ver. Bu ikiliyi yavaşça tekrarla.",
+          "bak": "Her el kendi yakın telinde mi?",
+          "kontrol": "Kalın sesle daha ince cevap ayrı ayrı duyuluyor.",
+          "kurtarma": "Sesler birlikte başlıyorsa sağ eli çalmadan önce içinden bir say.",
+          "ipucu": "Sol sorar, sağ cevaplar.",
+          "en": {
+            "baslik": "Move from left to right",
+            "anlatim": "Play the bass string with your left thumb. Answer on the near right string with your right thumb. Repeat this pair slowly.",
+            "ipucu": "Left asks, right answers.",
+            "bak": "Is each hand on its own near string?",
+            "kurtarma": "If the sounds start together, count one silently before playing the right string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "Yavaşça bir, iki, üç, dört say. Yakın tellerde her sayıya bir ses ver. Başparmakların sol, sağ, sol, sağ sırasıyla çalsın. Durmadan bir tur daha dön.",
+          "bak": "Dörtten bire geçerken boşluk uzuyor mu?",
+          "kontrol": "Eller değişirken vuruş araları eşit duyuluyor.",
+          "kurtarma": "Önce yalnız say, sonra aynı hızda elleri ekle.",
+          "ipucu": "Bir ve üç solda.",
+          "en": {
+            "baslik": "Four even beats",
+            "anlatim": "Slowly count one, two, three, four. Play one sound per count on the near strings. Use your thumbs in order, left, right, left, right. Repeat without stopping.",
+            "ipucu": "Left on one and three.",
+            "bak": "Does the gap widen from four to one?",
+            "kurtarma": "Count alone first, then add your hands at the same speed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kora-4",
+      "enstruman": "kora",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İnce bir cevap",
+      "en": "A high reply",
+      "alt": "Sağ işaret parmağıyla en ince ses",
+      "alt_en": "The highest sound with the right index finger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İnce teli seç",
+          "anlatim": "Koranın akort şemasında sağ sıranın en ince sesini bul. Bu tele ince tel diyelim. Şemadaki yerini köprüde bul ve sağ işaret parmağınla akort örneğine göre kontrol et.",
+          "bak": "Parmak şemada gösterilen telde mi?",
+          "kontrol": "Telin sesi örnekteki ince sesle örtüşüyor.",
+          "kurtarma": "Şemanın hangi yönden çizildiği belirsizse öğretmeninden teli göstermesini iste.",
+          "ipucu": "En ince sesi şemadan bul.",
+          "en": {
+            "baslik": "Pick out the high string",
+            "anlatim": "Find the highest pitch in the right row on your kora’s tuning chart. Call this the high string. Locate it on the bridge and check it against the tuning sample with your right index finger.",
+            "ipucu": "Find the highest pitch on the chart.",
+            "bak": "Is the finger on the string shown on the chart?",
+            "kurtarma": "If the viewing angle of the chart is unclear, ask your teacher to point out the string."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İşaret parmağınla çal",
+          "anlatim": "Sağ işaret parmağınla ince teli hafifçe çekip bırak. Ses sönünce tekrarla. Diğer üç parmağın tutamakta kalsın.",
+          "bak": "Sağ başparmak bekliyor mu?",
+          "kontrol": "İnce ses tek başına çınlıyor.",
+          "kurtarma": "Komşu tele değiyorsan önce ince tele sessizce dokun, sonra hafifçe çal.",
+          "ipucu": "İnce teli tek başına dinle.",
+          "en": {
+            "baslik": "Play with your index finger",
+            "anlatim": "Gently pull and release the high string with your right index finger. Repeat when the sound fades. Keep the other three fingers on the post.",
+            "ipucu": "Listen to the high string alone.",
+            "bak": "Does the right thumb wait?",
+            "kurtarma": "If you catch another string, touch the high string silently first, then pluck gently."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sağ elde iki ses",
+          "anlatim": "Sağ başparmağınla sağdaki yakın teli çal. Sağ işaret parmağınla ince teli çal. Başparmağınla yakın tele dön.",
+          "bak": "İki parmak sırayla mı çalıyor?",
+          "kontrol": "Ortadaki ses ötekilerden daha ince duyuluyor.",
+          "kurtarma": "Elin gerilirse dinlen. İki tele ayrı ayrı git.",
+          "ipucu": "Başparmak, işaret, başparmak.",
+          "en": {
+            "baslik": "Two sounds in the right hand",
+            "anlatim": "Play the near right string with your right thumb. Play the high string with your right index finger. Return to the near string with your thumb.",
+            "ipucu": "Thumb, index, thumb.",
+            "bak": "Do the fingers take turns?",
+            "kurtarma": "Rest if your hand feels tense. Reach for each string separately."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kora-5",
+      "enstruman": "kora",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir vuruş bekle",
+      "en": "Wait one beat",
+      "alt": "Ses sürerken saymaya devam et",
+      "alt_en": "Keep counting while a string rings",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Boş vuruşu duy",
+          "anlatim": "Dörde kadar eşit say. Birde sol başparmağınla bası çal. İkide bekle. Üçte yine bası çal, dörtte bekle.",
+          "bak": "Beklerken parmak telden uzak mı?",
+          "kontrol": "Bas sesi boş vuruşa uzanıyor.",
+          "kurtarma": "Ses kesiliyorsa başparmağını yeniden çalacağın ana kadar tele değdirme.",
+          "ipucu": "Beklerken saymayı sürdür.",
+          "en": {
+            "baslik": "Hear the empty beat",
+            "anlatim": "Count evenly to four. Play the bass with your left thumb on one. Wait on two. Play the bass again on three and wait on four.",
+            "ipucu": "Keep counting as you wait.",
+            "bak": "Does the finger stay clear of the string while waiting?",
+            "kurtarma": "If the sound cuts off, keep your thumb off the string until you play again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkiye cevap ekle",
+          "anlatim": "Birde sol başparmakla bası, ikide sağ başparmakla sağ yakın teli, üçte yine sol başparmakla bası çal. Dörtte yeni ses ekleme.",
+          "bak": "Dörtte iki el de bekliyor mu?",
+          "kontrol": "Üç sesin ardından bas çınlamaya devam ediyor.",
+          "kurtarma": "Dörtte sağ el de çalıyorsa o vuruşta yüksek sesle “bekle” de.",
+          "ipucu": "Sol, sağ, sol, bekle.",
+          "en": {
+            "baslik": "Add an answer on two",
+            "anlatim": "Play the bass with your left thumb on one, the near right string with your right thumb on two and the bass again with your left thumb on three. Add no new sound on four.",
+            "ipucu": "Left, right, left, wait.",
+            "bak": "Do both hands wait on four?",
+            "kurtarma": "If your right hand plays on four, say “wait” aloud on that beat."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı değiştir",
+          "anlatim": "Aynı dört vuruşu tekrarla. Bu kez ikide sağ işaret parmağınla ince teli çal. Bir ve üçte sol başparmakla bası çal, dörtte bekle.",
+          "bak": "İkide sağ işaret parmağı mı çalıyor?",
+          "kontrol": "İki bas sesi arasında ince bir cevap duyuluyor.",
+          "kurtarma": "Sırayı kaçırırsan önce bas, ince, bas, bekle diye söyle.",
+          "ipucu": "Yalnız cevap değişiyor.",
+          "en": {
+            "baslik": "Change the answer",
+            "anlatim": "Repeat the four beats. This time play the high string with your right index finger on two. Play the bass with your left thumb on one and three, then wait on four.",
+            "ipucu": "Only the answer changes.",
+            "bak": "Does the right index finger play on two?",
+            "kurtarma": "If you lose the order, say “bass, high, bass, wait” first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kora-6",
+      "enstruman": "kora",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kabak ve yankı",
+      "en": "Gourd and echo",
+      "alt": "İki kısa cümleden özgün bir ezgi",
+      "alt_en": "An original tune in two short phrases",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Her sözcüğe bir vuruş ver. Bas, komşu, bas, bekle. Solda sana en yakın iki teli sol başparmağınla çal. Bas sana daha yakın.",
+          "bak": "Sol başparmak komşudan basa dönüyor mu?",
+          "kontrol": "Kalın ses geri gelip dördüncü vuruşa uzanıyor.",
+          "kurtarma": "Komşuyu kaçırırsan bas telinden senden uzağa doğru bir tel say.",
+          "ipucu": "Soruyu sol el çalar.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Give each word one beat. Bass, neighbour, bass, wait. Use your left thumb on the two nearest left strings. The bass is closer to you.",
+            "ipucu": "The left hand asks.",
+            "bak": "Does the left thumb return from the neighbour to the bass?",
+            "kurtarma": "If you miss the neighbour, start at the bass and move one string away from you."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yanıtı çal",
+          "anlatim": "Sağ başparmakla sağ yakın teli, sağ işaret parmağıyla ince teli, sol başparmakla bası çal. Dördüncü vuruşta bekle.",
+          "bak": "Sağ elde önce başparmak mı çalıyor?",
+          "kontrol": "İnce sesin ardından bas duyuluyor.",
+          "kurtarma": "El değişimi zor gelirse yalnız ince telden basa geçişi yavaşça dene.",
+          "ipucu": "Sağ yakın, ince, bas, bekle.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play the near right string with your right thumb, the high string with your right index finger and the bass with your left thumb. Wait on beat four.",
+            "ipucu": "Near right, high, bass, wait.",
+            "bak": "Does the right thumb play first in the right hand?",
+            "kurtarma": "If switching hands is hard, practise just the move from high to bass slowly."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkisini birleştir",
+          "anlatim": "Aynı hızda iki kez dörde say. Bas, komşu, bas, bekle. Sağ yakın, ince, bas, bekle. Son bas sesini sönene kadar dinle.",
+          "bak": "İki cümlede de bekleme bir vuruş mu?",
+          "kontrol": "İkinci cümledeki ince cevap seçiliyor ve ezgi basta bitiyor.",
+          "kurtarma": "Yanıta erken girersen iki cümleyi de önce ritimle söyle. Bekle sözcüğünü de bir vuruşta söyle.",
+          "ipucu": "Her cümleye dört vuruş ver.",
+          "en": {
+            "baslik": "Put them together",
+            "anlatim": "Count to four twice at the same speed. Bass, neighbour, bass, wait. Near right, high, bass, wait. Listen until the final bass sound fades.",
+            "ipucu": "Give each phrase four beats.",
+            "bak": "Does each phrase have a one-beat wait?",
+            "kurtarma": "If the answer starts early, speak both phrases in rhythm first. Give “wait” a full beat too."
+          }
+        }
+      ]
+    }
+  ]
+}

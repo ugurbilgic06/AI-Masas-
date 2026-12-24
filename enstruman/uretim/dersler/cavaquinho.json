@@ -1,0 +1,481 @@
+{
+  "dersler": [
+    {
+      "id": "cavaquinho-1",
+      "enstruman": "cavaquinho",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki ayrı Re",
+      "en": "Two different Ds",
+      "alt": "Brezilya cavaquinho’sunu tut ve dış telleri tanı.",
+      "alt_en": "Hold a Brazilian cavaquinho and find the outer strings.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "en": {
+            "baslik": "Find the four strings",
+            "anlatim": "Start with a standard-size four-string Brazilian cavaquinho. Sit with the body against your torso. Hold the neck in your left hand. Bring your right arm over the body. String 1 is closest to the floor. Point to each string in turn, moving up.",
+            "bak": "Is the thinnest string at the bottom?",
+            "kurtarma": "Take the neck in your left hand and check again that the thin string is closest to the floor.",
+            "ipucu": "Count one, two, three, four from the bottom up."
+          },
+          "kontrol": "Öğrenci en alttan başlayıp en üstteki kalın telde duruyor.",
+          "baslik": "Dört teli bul",
+          "anlatim": "Standart boy, dört telli Brezilya cavaquinho’suyla başlayalım. Otur, gövdeyi kendine yasla. Sapı sol eline al. Sağ kolun gövdenin üzerinden gelsin. Yere en yakın tel birinci tel. En alttan başlayıp telleri sırayla göster.",
+          "bak": "En altta ince tel mi var?",
+          "kurtarma": "Sapı sol eline alıp ince telin yere yakın olduğunu tekrar kontrol et.",
+          "ipucu": "Aşağıdan yukarıya bir, iki, üç, dört.",
+          "tur": "durus"
+        },
+        {
+          "en": {
+            "baslik": "Get your pick ready",
+            "anlatim": "Hold the pick lightly between your right thumb and index finger. Bring the tip next to the thick string. Wait before striking it.",
+            "bak": "Is the tip next to string 4?",
+            "kurtarma": "If your hand tenses up, put the pick down, rest and try again.",
+            "ipucu": "Keep a light grip."
+          },
+          "kontrol": "Pena sağ elde, ucu en üstteki tele yakın.",
+          "baslik": "Penayı hazırla",
+          "anlatim": "Penayı sağ başparmağınla işaret parmağının arasında hafifçe tut. Ucunu kalın telin yanına getir. Henüz tele vurma.",
+          "bak": "Pena ucu dördüncü telin yanında mı?",
+          "kurtarma": "Elin kasılırsa penayı bırak, dinlenip yeniden tut.",
+          "ipucu": "Penayı sıkma.",
+          "tur": "durus"
+        },
+        {
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "Before each practice, turn on a tuner. Sound each string separately without pressing any frets. From string 4 to 1 the tuner should read D4, G4, B4, D5. Overtightening the thin string can break it.",
+            "bak": "Does each string sound on its own?",
+            "kurtarma": "Stop if the note letter or octave differs. If unsure, ask a teacher for help before turning a tuning peg.",
+            "ipucu": "On the tuner, low to high, D4, G4, B4, D5."
+          },
+          "kontrol": "Dış tellerden alttaki Re daha ince duyuluyor.",
+          "baslik": "Önce akordu kontrol et",
+          "anlatim": "Her çalışmadan önce akort cihazını aç. Perdelere basmadan telleri tek tek yokla. Dördüncü telden birinciye cihazda Re4, Sol4, Si4, Re5 görmelisin. İnce teli gereğinden fazla gerersen kopabilir.",
+          "bak": "Her tel tek başına mı duyuluyor?",
+          "kurtarma": "Cihazda harf ya da oktav farklıysa dur. Emin değilsen burguyu çevirmeden bir öğretmenden yardım al.",
+          "ipucu": "Cihazda kalından inceye D4, G4, B4, D5.",
+          "hedef": {
+            "sure_sn": 30
+          },
+          "tur": "serbest"
+        },
+        {
+          "en": {
+            "baslik": "Low D, high D",
+            "anlatim": "Pick open string 4 down. Two beats later, pick open string 1 up. In music written an octave lower for this instrument, written D3 and D4 sound as D4 and D5. The screen uses sounding pitches.",
+            "bak": "Are the outer strings played separately?",
+            "kurtarma": "If you hear an extra note, move the pick clear of the strings and place it below the thin string.",
+            "ipucu": "Top string low, bottom string high.",
+            "yer": "D4 (open string 4), D5 (open string 1)"
+          },
+          "kontrol": "İkinci Re, ilk Re’den bir oktav ince duyuluyor.",
+          "baslik": "Kalın Re, ince Re",
+          "anlatim": "Dördüncü boş tele aşağı vur. İki vuruş sonra birinci boş tele yukarı vur. Bu saz için bir oktav aşağı yazılan Re3 ve Re4, duyduğun Re4 ve Re5’tir. Ekranda duyulan sesleri kullanacağız.",
+          "bak": "İki dış tel ayrı ayrı mı çalınıyor?",
+          "kurtarma": "Arada başka ses varsa penayı tellerden uzaklaştırıp ince telin altına getir.",
+          "ipucu": "Üst tel kalın, alt tel ince.",
+          "hedef": {
+            "notalar": "D4 D5",
+            "tempo": 60,
+            "sureler": "2 2",
+            "yer": "D4 (4. tel boş), D5 (1. tel boş)"
+          },
+          "tur": "nota"
+        }
+      ]
+    },
+    {
+      "id": "cavaquinho-2",
+      "enstruman": "cavaquinho",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört telde gidiş dönüş",
+      "en": "Across the strings and back",
+      "alt": "Açık tellerde Sol ve Si seslerini ayırt et.",
+      "alt_en": "Distinguish G and B on the open strings.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "en": {
+            "baslik": "The middle pair",
+            "anlatim": "Pick down on string 3 just below low D. That’s G. Pick up on string 2 just above high D. That’s B. Both strings are open. Written G3 and B3 sound as G4 and B4.",
+            "bak": "Does the pick stay on the middle strings?",
+            "kurtarma": "If you hear D, move one string inward from the edge.",
+            "ipucu": "String 3 is G, string 2 is B.",
+            "yer": "G4 (open string 3), B4 (open string 2)"
+          },
+          "kontrol": "Si, Sol sesinden daha ince duyuluyor.",
+          "baslik": "Ortadaki ikili",
+          "anlatim": "Kalın Re’nin hemen altındaki üçüncü tele aşağı vur. Bu Sol. İnce Re’nin hemen üstündeki ikinci tele yukarı vur. Bu Si. İkisi de boş. Yazılı Sol3 ve Si3, Sol4 ve Si4 duyulur.",
+          "bak": "Pena ortadaki tellerde mi?",
+          "kurtarma": "Re duyarsan dış telden bir tel içeri geç.",
+          "ipucu": "Üçüncü tel Sol, ikinci tel Si.",
+          "hedef": {
+            "notalar": "G4 B4",
+            "tempo": 60,
+            "sureler": "1 1",
+            "yer": "G4 (3. tel boş), B4 (2. tel boş)"
+          },
+          "tur": "nota"
+        },
+        {
+          "en": {
+            "baslik": "Climb one string at a time",
+            "anlatim": "Count four even beats. Play one open string per beat. From string 4 to 1 play D, G, B, D. Pick down, up, down, up.",
+            "bak": "Do you change strings on each count?",
+            "kurtarma": "If you skip a string, play just D and G first. Then add B and high D.",
+            "ipucu": "One string per count.",
+            "yer": "D4 (open string 4), G4 (open string 3), B4 (open string 2), D5 (open string 1)"
+          },
+          "kontrol": "Sesler kalın Re’den ince Re’ye doğru yükseliyor.",
+          "baslik": "Basamak basamak çık",
+          "anlatim": "Dört eşit vuruş say. Her sayıda bir boş tel çal. Dördüncü telden birinciye Re, Sol, Si, Re. Penayı aşağı, yukarı, aşağı, yukarı kullan.",
+          "bak": "Her sayıda bir tel mi değişiyor?",
+          "kurtarma": "Bir tel atlıyorsan önce yalnız Re ve Sol çal. Sonra Si ile ince Re’yi ekle.",
+          "ipucu": "Her sayıya bir tel.",
+          "hedef": {
+            "notalar": "D4 G4 B4 D5",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "D4 (4. tel boş), G4 (3. tel boş), B4 (2. tel boş), D5 (1. tel boş)"
+          },
+          "tur": "nota"
+        },
+        {
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "Now start on open string 1. Count one, two, three, four as you play high D, B, G, low D. Start with a downstroke and alternate directions.",
+            "bak": "Do you go from string 1 to 4?",
+            "kurtarma": "If you lose your place, play B on string 2 followed by G on string 3.",
+            "ipucu": "From high D to low D.",
+            "yer": "D5 (open string 1), B4 (open string 2), G4 (open string 3), D4 (open string 4)"
+          },
+          "kontrol": "Dört ses giderek kalınlaşıyor.",
+          "baslik": "Geri dön",
+          "anlatim": "Şimdi birinci boş telden başla. Bir, iki, üç, dört diye sayarken ince Re, Si, Sol, kalın Re çal. Aşağı vuruşla başla ve her seste yön değiştir.",
+          "bak": "Sıra birden dörde mi gidiyor?",
+          "kurtarma": "Ortada karışırsan ikinci tel Si ile üçüncü tel Sol’ü sırayla çal.",
+          "ipucu": "İnce Re’den kalın Re’ye.",
+          "hedef": {
+            "notalar": "D5 B4 G4 D4",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "D5 (1. tel boş), B4 (2. tel boş), G4 (3. tel boş), D4 (4. tel boş)"
+          },
+          "tur": "nota"
+        }
+      ]
+    },
+    {
+      "id": "cavaquinho-3",
+      "enstruman": "cavaquinho",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Boş tellerle Sol majör",
+      "en": "Open-string G major",
+      "alt": "Tek tek duyduğun sesleri bir akorda birleştir.",
+      "alt_en": "Bring the separate notes together as a chord.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "en": {
+            "baslik": "Four strings in one stroke",
+            "anlatim": "Leave all strings open. Sweep the pick down from string 4 to string 1 in one motion. Listen to the notes ringing together. This is a G major chord.",
+            "bak": "Does the pick reach high D?",
+            "kurtarma": "If the notes sound separate, move across the strings without pausing.",
+            "ipucu": "Four open strings, one chord."
+          },
+          "kontrol": "Kalın ve ince Re aynı akorda duyuluyor.",
+          "baslik": "Tek harekette dört tel",
+          "anlatim": "Sol elinle hiçbir perdeye basma. Penayı dördüncü telden birinciye tek seferde aşağı geçir. Seslerin birlikte çınlamasını dinle. Bu Sol majör akoru.",
+          "bak": "Pena ince Re’ye ulaşıyor mu?",
+          "kurtarma": "Sesler tek tek ayrılıyorsa tellerin arasında beklemeden geç.",
+          "ipucu": "Dört açık tel, tek akor.",
+          "hedef": {
+            "sure_sn": 30
+          },
+          "tur": "serbest"
+        },
+        {
+          "en": {
+            "baslik": "Four G major strums",
+            "anlatim": "Count evenly from one to four. Strum all four open strings down on each count. Keep the pick clear of the strings on the way back.",
+            "bak": "Does the return motion avoid the strings?",
+            "kurtarma": "If you hear an extra strum, move the pick away from the strings as you return.",
+            "ipucu": "Strum down, return silently."
+          },
+          "kontrol": "Her sayıda bir akor duyuluyor. Araya fazladan vuruş girmiyor.",
+          "baslik": "Dört kez Sol majör",
+          "anlatim": "Birden dörde eşit aralıklarla say. Her sayıda dört boş teli aşağı tara. Penayı geri getirirken tellere değme.",
+          "bak": "Dönüşte teller sessiz mi geçiliyor?",
+          "kurtarma": "Fazladan ses gelirse yukarı dönerken penayı tellerden uzaklaştır.",
+          "ipucu": "Aşağı çal, sessiz dön.",
+          "hedef": {
+            "tempo": 60,
+            "olcu": 4,
+            "vurus": "A A A A",
+            "akorlar": "G",
+            "tekrar": 1
+          },
+          "tur": "akor"
+        },
+        {
+          "en": {
+            "baslik": "Make the return audible",
+            "anlatim": "On G major, strum down from string 4 to 1 on beats one and three. Strum up from string 1 to 4 on two and four. Keep the counts evenly spaced.",
+            "bak": "Does the upstroke start on the thin string?",
+            "kurtarma": "If the upstroke comes too soon, count just one, two and play down, up.",
+            "ipucu": "Down, up, down, up."
+          },
+          "kontrol": "Aşağı ve yukarı vuruşlar eşit aralıklarla duyuluyor.",
+          "baslik": "Dönüşü de duyur",
+          "anlatim": "Sol majörde bir ve üçte dördüncü telden birinciye aşağı tara. İki ve dörtte birinci telden dördüncüye yukarı tara. Sayılar eşit aralıklı olsun.",
+          "bak": "Yukarı vuruş ince telden mi başlıyor?",
+          "kurtarma": "Yukarı dönüş hızlanıyorsa sadece bir, iki sayarak bir aşağı bir yukarı çal.",
+          "ipucu": "Aşağı, yukarı, aşağı, yukarı.",
+          "hedef": {
+            "tempo": 60,
+            "olcu": 4,
+            "vurus": "A Y A Y"
+          },
+          "tur": "ritim"
+        }
+      ]
+    },
+    {
+      "id": "cavaquinho-4",
+      "enstruman": "cavaquinho",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Si’den Do’ya",
+      "en": "From B to C",
+      "alt": "İkinci telde ilk perdeyi kullan.",
+      "alt_en": "Use the first fret on string 2.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "en": {
+            "baslik": "Find the first fret",
+            "anlatim": "Support the neck with your left thumb. Keep your palm off the neck. Find the second string from the floor. Place your left index finger on it between the nut near the tuning pegs and the first metal fret.",
+            "bak": "Is the finger in the first space on string 2?",
+            "kurtarma": "If you are on the metal, move slightly toward the pegs. Rest if your hand gets tired.",
+            "ipucu": "Press between the nut and the first fret wire."
+          },
+          "kontrol": "İşaret parmağı ilk metal perdenin burgular tarafında.",
+          "baslik": "İlk perdeyi bul",
+          "anlatim": "Sol başparmağınla sapı destekle. Avucunu sapa dayama. Yerden ikinci teli bul. Sol işaret parmağını bu telde, burguların yanındaki eşikle ilk metal perde arasına koy.",
+          "bak": "Parmak ikinci telde, ilk aralıkta mı?",
+          "kurtarma": "Metalin üstündeysen parmağını biraz burgulara doğru kaydır. Elin yorulursa ara ver.",
+          "ipucu": "Eşikle ilk metal perde arasına bas.",
+          "tur": "durus"
+        },
+        {
+          "en": {
+            "baslik": "Go up one fret",
+            "anlatim": "Pick open string 2 down. Then press fret 1 on that string with your left index finger and pick up. You went from B to C. Written C4 sounds as C5.",
+            "bak": "Does the pick touch the same string twice?",
+            "kurtarma": "If the notes sound the same, check that you press fret 1 before the second stroke.",
+            "ipucu": "Open B, first fret C.",
+            "yer": "B4 (open string 2), C5 (string 2 fret 1, left index)"
+          },
+          "kontrol": "Do, Si’den biraz ince duyuluyor.",
+          "baslik": "Bir perde yüksel",
+          "anlatim": "İkinci teli boşken aşağı çal. Sonra sol işaret parmağınla aynı telin ilk perdesine basıp yukarı çal. Si’den Do’ya çıktın. Yazılı Do4, Do5 duyulur.",
+          "bak": "Pena iki kez aynı tele mi değiyor?",
+          "kurtarma": "İki ses aynıysa ikinci vuruştan önce ilk perdeye bastığını kontrol et.",
+          "ipucu": "Boş Si, ilk perde Do.",
+          "hedef": {
+            "notalar": "B4 C5",
+            "tempo": 60,
+            "sureler": "1 1",
+            "yer": "B4 (2. tel boş), C5 (2. tel 1. perde, sol işaret)"
+          },
+          "tur": "nota"
+        },
+        {
+          "en": {
+            "baslik": "Press and release",
+            "anlatim": "Start with your left index pressing fret 1 on string 2. Play C, B, C, B. Lift your finger clear for B. Pick once per count, alternating down and up.",
+            "bak": "Does the finger clear the string for B?",
+            "kurtarma": "If B sounds muted, lift your finger clear and play the open string alone.",
+            "ipucu": "Press for C, lift for B.",
+            "yer": "C5 (string 2 fret 1, left index), B4 (open string 2)"
+          },
+          "kontrol": "Her Do’dan sonra açık Si net duyuluyor.",
+          "baslik": "Bas ve bırak",
+          "anlatim": "Başlarken sol işaret parmağınla ikinci telin ilk perdesine bas. Do, Si, Do, Si çal. Si için parmağını telden kaldır. Her sayıda bir kez vur, aşağı ve yukarı sırayla git.",
+          "bak": "Si’de parmak telden ayrılıyor mu?",
+          "kurtarma": "Si boğuksa parmağını tamamen kaldırıp boş teli tek başına çal.",
+          "ipucu": "Do’da bas, Si’de bırak.",
+          "hedef": {
+            "notalar": "C5 B4 C5 B4",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "C5 (2. tel 1. perde, sol işaret), B4 (2. tel boş)"
+          },
+          "tur": "nota"
+        }
+      ]
+    },
+    {
+      "id": "cavaquinho-5",
+      "enstruman": "cavaquinho",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İnce Re’den Mi’ye",
+      "en": "From high D to E",
+      "alt": "Birinci telde orta parmağınla Mi çal.",
+      "alt_en": "Play E with your middle finger on string 1.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "en": {
+            "baslik": "Find fret two",
+            "anlatim": "On the string closest to the floor, count two spaces from the nut toward the body. Place your left middle finger between the first and second fret wires.",
+            "bak": "Is the middle finger on the bottom string?",
+            "kurtarma": "If you are in the first space, move one space toward the body.",
+            "ipucu": "String 1, fret 2."
+          },
+          "kontrol": "Orta parmak ilk iki metal perdenin arasında.",
+          "baslik": "İkinci perdeyi bul",
+          "anlatim": "Yere en yakın telde eşikten gövdeye doğru iki aralık say. Sol orta parmağını birinci ve ikinci metal perde arasına yerleştir.",
+          "bak": "Orta parmak en alttaki telde mi?",
+          "kurtarma": "İlk aralıktaysan bir aralık gövdeye doğru ilerle.",
+          "ipucu": "Birinci tel, ikinci perde.",
+          "tur": "durus"
+        },
+        {
+          "en": {
+            "baslik": "Go up to E and back",
+            "anlatim": "Pick open string 1 down. Press fret 2 with your left middle finger and pick up. Lift the finger and pick down. Listen for high D, E, high D. Written E4 sounds as E5.",
+            "bak": "Does the middle finger press only for E?",
+            "kurtarma": "If E sounds unclear, check that your middle finger is between the two fret wires.",
+            "ipucu": "Open, second fret, open.",
+            "yer": "D5 (open string 1), E5 (string 1 fret 2, left middle)"
+          },
+          "kontrol": "Ortadaki ses yükseliyor, ardından başlangıçtaki Re duyuluyor.",
+          "baslik": "Mi’ye çık ve dön",
+          "anlatim": "Birinci boş tele aşağı vur. Sol orta parmağınla ikinci perdeye bas, yukarı vur. Parmağını kaldır ve aşağı vur. İnce Re, Mi, ince Re duyacaksın. Yazılı Mi4, Mi5 duyulur.",
+          "bak": "Orta parmak yalnız Mi’de mi basıyor?",
+          "kurtarma": "Mi temiz çıkmıyorsa orta parmağının iki metal perde arasında olduğunu kontrol et.",
+          "ipucu": "Boş, ikinci perde, boş.",
+          "hedef": {
+            "notalar": "D5 E5 D5",
+            "tempo": 60,
+            "sureler": "1 1 1",
+            "yer": "D5 (1. tel boş), E5 (1. tel 2. perde, sol orta)"
+          },
+          "tur": "nota"
+        },
+        {
+          "en": {
+            "baslik": "Cross from B to the thin string",
+            "anlatim": "Play B on open string 2. Move to string 1 for open D, E at fret 2 and open D. Pick down, up, down, up in four even beats.",
+            "bak": "Does the pick stay on string 1 after B?",
+            "kurtarma": "If the crossing is awkward, play just the two open strings in order, B then D.",
+            "ipucu": "B on string 2, the rest on string 1.",
+            "yer": "B4 (open string 2), D5 (open string 1), E5 (string 1 fret 2, left middle)"
+          },
+          "kontrol": "Si’den Mi’ye yükselişin ardından ince Re duyuluyor.",
+          "baslik": "Si’den ince tele geç",
+          "anlatim": "İkinci boş telde Si çal. Birinci tele geçip boş Re, ikinci perdede Mi ve boş Re çal. Dört eşit vuruşta aşağı, yukarı, aşağı, yukarı git.",
+          "bak": "Si’den sonra pena birinci telde kalıyor mu?",
+          "kurtarma": "Tel değişimi aksıyorsa önce iki boş teli Si, Re diye sırayla çal.",
+          "ipucu": "Si ikinci telde, diğerleri birinci telde.",
+          "hedef": {
+            "notalar": "B4 D5 E5 D5",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "B4 (2. tel boş), D5 (1. tel boş), E5 (1. tel 2. perde, sol orta)"
+          },
+          "tur": "nota"
+        }
+      ]
+    },
+    {
+      "id": "cavaquinho-6",
+      "enstruman": "cavaquinho",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük dalga",
+      "en": "Little Wave",
+      "alt": "İki telde sekiz vuruşluk bir ezgi çal.",
+      "alt_en": "Play an eight-beat tune on two strings.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "en": {
+            "baslik": "The wave rises",
+            "anlatim": "Give each note one beat. On string 2 play open B and C with your index at fret 1. On string 1 play open D and E with your middle finger at fret 2. Pick down and up twice.",
+            "bak": "Do you change strings between C and D?",
+            "kurtarma": "If you pause at the crossing, practise just C on string 2 followed by open D on string 1.",
+            "ipucu": "B C on string 2, D E on string 1.",
+            "yer": "B4 (open string 2), C5 (string 2 fret 1, left index), D5 (open string 1), E5 (string 1 fret 2, left middle)"
+          },
+          "kontrol": "Si, Do, Re, Mi art arda yükseliyor.",
+          "baslik": "Dalga yükseliyor",
+          "anlatim": "Her sese bir vuruş ver. İkinci telde boş Si ve ilk perdede işaret parmağınla Do çal. Birinci telde boş Re ve ikinci perdede orta parmağınla Mi çal. Penayla iki kez aşağı yukarı git.",
+          "bak": "Tel değişimi Do ile Re arasında mı?",
+          "kurtarma": "Geçişte duruyorsan sadece ikinci telde Do ve birinci telde boş Re’yi sırayla dene.",
+          "ipucu": "İkinci telde Si Do, birinci telde Re Mi.",
+          "hedef": {
+            "notalar": "B4 C5 D5 E5",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "B4 (2. tel boş), C5 (2. tel 1. perde, sol işaret), D5 (1. tel boş), E5 (1. tel 2. perde, sol orta)"
+          },
+          "tur": "nota"
+        },
+        {
+          "en": {
+            "baslik": "The wave falls",
+            "anlatim": "On one play open D on string 1. On two play C with your left index at fret 1 on string 2. On three lift your finger and play B on that same string. Let B ring through four without picking again.",
+            "bak": "Does the pick wait on four?",
+            "kurtarma": "If B is short, say three as you pick the open string and leave it open as you say four.",
+            "ipucu": "D, C, B and hold.",
+            "yer": "D5 (open string 1), C5 (string 2 fret 1, left index), B4 (open string 2)"
+          },
+          "kontrol": "Re ve Do’dan sonra Si iki vuruş sürüyor.",
+          "baslik": "Dalga geri çekiliyor",
+          "anlatim": "Birde birinci boş telde Re çal. İkide ikinci telin ilk perdesinde sol işaret parmağınla Do çal. Üçte parmağını kaldırıp aynı telde Si çal. Dörtte yeniden vurma, Si çınlasın.",
+          "bak": "Dörtte pena bekliyor mu?",
+          "kurtarma": "Si kısa kalırsa boş tele vurduğun anda üç de, dört derken teli boş bırak.",
+          "ipucu": "Re, Do, Si ve bekle.",
+          "hedef": {
+            "notalar": "D5 C5 B4",
+            "tempo": 60,
+            "sureler": "1 1 2",
+            "yer": "D5 (1. tel boş), C5 (2. tel 1. perde, sol işaret), B4 (2. tel boş)"
+          },
+          "tur": "nota"
+        },
+        {
+          "en": {
+            "baslik": "Little Wave",
+            "anlatim": "Count to four twice. Play B, C, D, E in the first four beats. In the next four play D, C, B and let B ring through beat four. Start down and alternate the pick direction for each new note.",
+            "bak": "Does the count continue from E to D?",
+            "kurtarma": "If you stumble after E, practise going from fret 2 to the open first string. Then join the two parts.",
+            "ipucu": "B C D E, D C B hold.",
+            "yer": "B4 (open string 2), C5 (string 2 fret 1, left index), D5 (open string 1), E5 (string 1 fret 2, left middle)"
+          },
+          "kontrol": "Ezgi Mi’ye kadar yükselip uzun bir Si’de bitiyor.",
+          "baslik": "Küçük dalga",
+          "anlatim": "İki kez dörde say. İlk dört vuruşta Si, Do, Re, Mi çal. Sonraki dört vuruşta Re, Do, Si çal ve Si’yi dördüncü vuruşun sonuna kadar uzat. Aşağı başla, her yeni notada pena yönünü değiştir.",
+          "bak": "Mi’den Re’ye geçerken sayış sürüyor mu?",
+          "kurtarma": "Mi’den sonra takılırsan birinci telde ikinci perdeden boş tele dönmeyi dene. Sonra iki bölümü birleştir.",
+          "ipucu": "Si Do Re Mi, Re Do Si tut.",
+          "hedef": {
+            "notalar": "B4 C5 D5 E5 D5 C5 B4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1 1 2",
+            "yer": "B4 (2. tel boş), C5 (2. tel 1. perde, sol işaret), D5 (1. tel boş), E5 (1. tel 2. perde, sol orta)"
+          },
+          "tur": "nota"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "dersler": [
+    {
+      "id": "tulum-1",
+      "enstruman": "tulum",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tulumla tanış",
+      "en": "Meet the tulum",
+      "alt": "Hemşin tulumunda torba, dudula ve nav",
+      "alt_en": "The bag, blowpipe and chanter of a Hemşin tulum",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Torbayı bul",
+          "anlatim": "Bu derslerde iki borusunda da beşer delik bulunan, supaplı Hemşin tulumunu kullanacağız. Deri torbayı koltuğunun altına al. Henüz üfleme.",
+          "bak": "Torba kolunla gövden arasında mı?",
+          "kontrol": "Torba koltuk altında duruyor.",
+          "kurtarma": "Kayıyorsa torbayı yeniden koltuğunun altına yerleştir.",
+          "ipucu": "Torba havayı depolar.",
+          "en": {
+            "baslik": "Find the bag",
+            "anlatim": "We'll use a Hemşin tulum with a blowpipe valve and five holes on each of its two pipes. Tuck the leather bag under your arm. Don't blow yet.",
+            "ipucu": "The bag stores air.",
+            "bak": "Is the bag between your arm and body?",
+            "kurtarma": "If it slips, tuck the bag back under your arm."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Dudulayı göster",
+          "anlatim": "Torbadaki iki parçaya bak. Üfleyeceğin kısa borunun adı dudula. Parmağınla göster.",
+          "bak": "Gösterdiğin boruda parmak delikleri var mı?",
+          "kontrol": "Öğrenci parmak delikleri olmayan ağızlığı gösteriyor.",
+          "kurtarma": "Yan yana delikler gördüysen öteki boruya geç.",
+          "ipucu": "Dudula havanın girişidir.",
+          "en": {
+            "baslik": "Point to the blowpipe",
+            "anlatim": "Look at the two parts attached to the bag. The short pipe you blow into is the dudula. Point to it.",
+            "ipucu": "Air enters through the dudula.",
+            "bak": "Does the pipe you're pointing to have finger holes?",
+            "kurtarma": "If you see paired holes, switch to the other pipe."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Navı incele",
+          "anlatim": "Delikli parçaya nav denir. Torbaya yakın uçtan geniş uca doğru yan yana duran delikleri çift çift say. Geniş uca kepçe denir.",
+          "bak": "Her sırada yan yana iki delik var mı?",
+          "kontrol": "Öğrenci beş çifti sırayla gösteriyor.",
+          "kurtarma": "Tek boru boyunca saydıysan her delikle birlikte yanındaki eşi de göster.",
+          "ipucu": "Üst taraf torbaya, alt taraf kepçeye yakın.",
+          "en": {
+            "baslik": "Explore the chanter",
+            "anlatim": "The part with finger holes is the nav, or chanter. Count the pairs from the bag toward the flared end, called the kepçe.",
+            "ipucu": "The top is near the bag, the bottom near the bell.",
+            "bak": "Are there two holes side by side in each row?",
+            "kurtarma": "If you counted along one pipe, point to each hole and its partner together."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tulum-2",
+      "enstruman": "tulum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Beş parmağı yerleştir",
+      "en": "Place five fingers",
+      "alt": "Üflemeden iki borunun deliklerini birlikte kapat",
+      "alt_en": "Cover both pipes together without blowing",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol el üstte",
+          "anlatim": "Üflemeden çalış. Sol işaret parmağınla torbaya en yakın çifti, sol orta parmağınla hemen altındaki çifti kapat.",
+          "bak": "İki parmağın da iki boruya uzanıyor mu?",
+          "kontrol": "Üstteki iki çift sol elle kapanıyor.",
+          "kurtarma": "Bir delik görünüyorsa parmağını çiftin iki deliğini de örtecek şekilde yerleştir.",
+          "ipucu": "Her çifte bir parmak.",
+          "en": {
+            "baslik": "Left hand on top",
+            "anlatim": "Work without blowing. Cover the pair nearest the bag with your left index finger and the next pair down with your left middle finger.",
+            "ipucu": "One finger per pair.",
+            "bak": "Do both fingers reach across both pipes?",
+            "kurtarma": "If a hole shows, reposition your finger to cover both holes in the pair."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sağ el altta",
+          "anlatim": "Sol elin yerinde kalsın. Üstten üçüncü çifti sağ işaret, dördüncüyü sağ orta, kepçeye en yakın çifti sağ yüzük parmağınla kapat.",
+          "bak": "En altta sağ yüzük parmağın mı var?",
+          "kontrol": "Sağ el alttaki üç çifti örtüyor.",
+          "kurtarma": "Karışırsa kepçeden yukarı doğru sağ yüzük, orta, işaret diye yerleştir.",
+          "ipucu": "Sağ serçe boşta.",
+          "en": {
+            "baslik": "Right hand below",
+            "anlatim": "Keep your left hand in place. Use your right index finger for the third pair from the top, middle for the fourth and ring for the pair nearest the bell.",
+            "ipucu": "Leave your right little finger free.",
+            "bak": "Is your right ring finger at the bottom?",
+            "kurtarma": "If unsure, work up from the bell with your right ring, middle and index fingers."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "En alt çifti aç",
+          "anlatim": "Yalnız sağ yüzük parmağını kaldır. Kepçeye en yakın iki deliği gör, sonra aynı parmakla ikisini birlikte kapat.",
+          "bak": "Sağ orta parmağın yerinde mi?",
+          "kontrol": "Sadece en alt çift açılıp kapanıyor.",
+          "kurtarma": "Üstteki çift de açılıyorsa önce sağ orta parmağını yerine koy.",
+          "ipucu": "İki delik birlikte açılır.",
+          "en": {
+            "baslik": "Uncover the bottom pair",
+            "anlatim": "Lift only your right ring finger. Look for the two holes nearest the bell, then cover both again with that finger.",
+            "ipucu": "Both holes open together.",
+            "bak": "Does your right middle finger stay in place?",
+            "kurtarma": "If the pair above opens too, reset your right middle finger first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tulum-3",
+      "enstruman": "tulum",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İlk ses ve akort kontrolü",
+      "en": "First sound and tuning check",
+      "alt": "İki borunun uyumunu dinle ve sesi sürdür",
+      "alt_en": "Listen for the pipes sounding together and sustain the tone",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Torbayı doldur",
+          "anlatim": "İlk işimiz akort kontrolü. Beş çifti kapat. Torba koltuğunun altındayken duduladan rahat nefeslerle doldur. Başın dönerse hemen dur ve dinlen.",
+          "bak": "Torba dolarken genişliyor mu?",
+          "kontrol": "Deri torba belirgin biçimde şişiyor.",
+          "kurtarma": "Hava ağızlıktan geri geliyorsa zorlama. Supabı bir ustaya kontrol ettir.",
+          "ipucu": "Tek nefeste doldurman gerekmez.",
+          "en": {
+            "baslik": "Fill the bag",
+            "anlatim": "We'll check tuning first. Cover all five pairs. With the bag under your arm, fill it through the blowpipe in comfortable breaths. Stop and rest immediately if you feel dizzy.",
+            "ipucu": "You can take several breaths.",
+            "bak": "Does the bag expand as it fills?",
+            "kurtarma": "If air comes back through the blowpipe, don't force it. Have a maker check the valve."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Beş çift kapalıyken dirseğinin iç tarafıyla torbayı sık. Kısa bir ses al. İki boru aynı perdede birleşiyor mu, yoksa ayrı sesler mi duyuyorsun? Ses rahatsız ederse dur.",
+          "bak": "İki ayrı perde duyuluyor mu?",
+          "kontrol": "Öğrenci tek perdede birleşen bir ses duyuyor.",
+          "kurtarma": "Deliklerin tam kapandığını kontrol edip tekrar dinle. Ayrı sesler sürerse çalışmayı bırakıp akordu ustaya kontrol ettir.",
+          "ipucu": "İki boru, tek perde.",
+          "en": {
+            "baslik": "Listen for tuning",
+            "anlatim": "With all pairs covered, squeeze the bag with the inside of your elbow. Sound a brief tone. Do the pipes blend at the same pitch or do you hear separate pitches? Stop if the volume feels uncomfortable.",
+            "ipucu": "Two pipes, one pitch.",
+            "bak": "Can you hear two distinct pitches?",
+            "kurtarma": "Check that all holes are covered and listen again. If the pitches still differ, stop and have a maker check the tuning."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Nefes alırken sesi koru",
+          "anlatim": "Gerekirse torbayı yeniden doldur. Beş çift kapalıyken sesi başlat. Üflemeye ara verip nefes alırken kolunla torbayı sıkmayı sürdür.",
+          "bak": "Nefes alırken ses kesiliyor mu?",
+          "kontrol": "Nefes sırasında ses devam ediyor.",
+          "kurtarma": "Ses kesilirse torbayı doldurup daha kısa bir sesle dene.",
+          "ipucu": "Nefes alırken havayı torba verir.",
+          "en": {
+            "baslik": "Keep the tone going as you inhale",
+            "anlatim": "Refill if needed. Start the tone with all pairs covered. Keep squeezing with your arm as you pause blowing to breathe in.",
+            "ipucu": "The bag supplies air while you inhale.",
+            "bak": "Does the tone cut out as you inhale?",
+            "kurtarma": "If it cuts out, refill and try a shorter tone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tulum-4",
+      "enstruman": "tulum",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki ses arasında",
+      "en": "Between two tones",
+      "alt": "Sağ yüzük parmağınla sesi değiştir",
+      "alt_en": "Change pitch with your right ring finger",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Başlangıç sesini dinle",
+          "anlatim": "Beş çifti kapat, torbayı doldur ve kolunla sık. Boruların uyumunu dinle. Bu kapalı sesi aklında tut.",
+          "bak": "Ses tek perdede mi?",
+          "kontrol": "Kapalı ses tek perde olarak duyuluyor.",
+          "kurtarma": "Sesler ayrılırsa delikleri kontrol et. Düzelmezse ustaya danış.",
+          "ipucu": "Döneceğin ses bu.",
+          "en": {
+            "baslik": "Listen to the starting tone",
+            "anlatim": "Cover all five pairs, fill the bag and squeeze with your arm. Listen for the pipes blending. Remember this fully covered tone.",
+            "ipucu": "This is your home sound.",
+            "bak": "Do you hear one pitch?",
+            "kurtarma": "If pitches differ, check the holes. If that doesn't help, consult a maker."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir basamak çık",
+          "anlatim": "Kapalı sesi çalarken sağ yüzük parmağını kaldır. Yalnız en alt çift açık kalsın. Sesin nasıl inceldiğini dinle.",
+          "bak": "İki delik de açıldı mı?",
+          "kontrol": "Öğrenci daha ince bir ses duyuyor.",
+          "kurtarma": "İki ayrı ses gelirse en alt çiftin iki deliğinin de açık olduğuna bak.",
+          "ipucu": "Sağ orta parmak yerinde.",
+          "en": {
+            "baslik": "Go up one step",
+            "anlatim": "While playing the fully covered tone, lift your right ring finger. Leave only the bottom pair open. Listen for the rise in pitch.",
+            "ipucu": "Keep your right middle finger down.",
+            "bak": "Did both holes open?",
+            "kurtarma": "If you hear two pitches, check that both bottom holes are open."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Geri dön",
+          "anlatim": "Kapalı sesle başla. Sağ yüzük parmağını kaldır, sonra aynı çifti kapat. Kolunla hava vermeyi sürdür.",
+          "bak": "Dönüşte başlangıç sesini duydun mu?",
+          "kontrol": "Ses kesilmeden incelip kalınlaşıyor.",
+          "kurtarma": "Dönüş farklıysa sağ yüzük parmağının iki deliği de örttüğüne bak.",
+          "ipucu": "Kapalı, açık, kapalı.",
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "Start fully covered. Lift your right ring finger, then cover the same pair again. Keep the air flowing with your arm.",
+            "ipucu": "Closed, open, closed.",
+            "bak": "Did you hear the starting tone again?",
+            "kurtarma": "If the return sounds different, check that your right ring finger covers both holes."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tulum-5",
+      "enstruman": "tulum",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç sesli merdiven",
+      "en": "A three-tone ladder",
+      "alt": "En alttaki iki çifti sırayla aç ve kapat",
+      "alt_en": "Open and close the lowest two pairs in sequence",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sessiz prova",
+          "anlatim": "Üflemeden beş çifti kapat. Önce sağ yüzük parmağını, o havadayken sağ orta parmağını kaldır. Sağ işaret parmağın yerinde kalsın.",
+          "bak": "Kepçeye yakın iki çift açık mı?",
+          "kontrol": "Altta dört delik görünüyor.",
+          "kurtarma": "Üç çift açıldıysa sağ işaret parmağını üstten üçüncü çifte geri koy.",
+          "ipucu": "Önce yüzük, sonra orta.",
+          "en": {
+            "baslik": "Silent practice",
+            "anlatim": "Cover all pairs without blowing. Lift your right ring finger, then lift your right middle finger while the ring finger stays up. Keep your right index down.",
+            "ipucu": "Ring first, then middle.",
+            "bak": "Are the two pairs nearest the bell open?",
+            "kurtarma": "If three pairs opened, put your right index back on the third pair from the top."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üç sesi dinle",
+          "anlatim": "Beş çifti kapatıp torbayı doldur. Kapalı sesin uyumunu dinle. Önce sağ yüzük, ardından sağ orta parmağını kaldır. Her seste bir an bekle.",
+          "bak": "Her kaldırışta ses inceliyor mu?",
+          "kontrol": "Üç farklı ses sırayla duyuluyor.",
+          "kurtarma": "Ortadaki ses kayboluyorsa yalnız en alt çift açıkken biraz daha bekle.",
+          "ipucu": "Yüzük parmağın havada kalsın.",
+          "en": {
+            "baslik": "Listen to all three tones",
+            "anlatim": "Cover all pairs and fill the bag. Listen for the pipes blending on the closed tone. Lift your right ring finger, then your right middle finger. Pause on each tone.",
+            "ipucu": "Keep your ring finger up.",
+            "bak": "Does the pitch rise with each lift?",
+            "kurtarma": "If you miss the middle tone, linger with just the bottom pair open."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Basamakları in",
+          "anlatim": "En alttaki iki çift açıkken çal. Önce sağ orta parmağınla üstten dördüncü çifti, sonra sağ yüzük parmağınla en alt çifti kapat.",
+          "bak": "İnişte ortadaki sesi duyuyor musun?",
+          "kontrol": "Ses iki basamakta kalınlaşıyor.",
+          "kurtarma": "Doğrudan kapalı sese indiysen parmakları ayrı ayrı indir.",
+          "ipucu": "İnişte önce orta parmak.",
+          "en": {
+            "baslik": "Walk back down",
+            "anlatim": "Play with the lowest two pairs open. Cover the fourth pair from the top with your right middle finger, then the bottom pair with your right ring finger.",
+            "ipucu": "Middle finger first on the way down.",
+            "bak": "Can you hear the middle tone on the way down?",
+            "kurtarma": "If you went straight to the closed tone, lower the fingers one at a time."
+          }
+        }
+      ]
+    },
+    {
+      "id": "tulum-6",
+      "enstruman": "tulum",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıda yankı",
+      "en": "Echo by the shore",
+      "alt": "Üç sesle kısa bir soru ve cevap çal",
+      "alt_en": "Play a short question and answer with three tones",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sayarak prova et",
+          "anlatim": "Açık çift sayısına göre seslere sıfır, bir, iki diyelim. Sıfırda hepsi kapalı. Birde en alt çift, ikide en alt iki çift açık. Üflemeden eşit aralıklarla sıfır, bir, iki, iki yap.",
+          "bak": "Son iki sayıda parmaklar sabit mi?",
+          "kontrol": "Sağ yüzük ve orta parmak son iki vuruşta havada kalıyor.",
+          "kurtarma": "İkiyi tekrarlarken elin oynuyorsa son iki vuruş boyunca bekle.",
+          "ipucu": "Aynı sayı gelince bekle.",
+          "en": {
+            "baslik": "Rehearse with a count",
+            "anlatim": "Name each sound by the number of open pairs. Zero means all closed, one means the bottom pair is open, two means the bottom two are open. Without blowing, finger zero, one, two, two in equal beats.",
+            "ipucu": "Hold when the number repeats.",
+            "bak": "Do your fingers stay still on the last two beats?",
+            "kurtarma": "If your hand moves on the repeated two, hold still for the last two beats."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Torbayı doldur, kapalı sesin uyumunu dinle. Sonra her sayıya bir vuruş ver. Sıfır, bir, iki, iki. En ince sesi iki vuruş boyunca sürdür.",
+          "bak": "En ince ses uzuyor mu?",
+          "kontrol": "Yükselen cümle uzun bir sesle bitiyor.",
+          "kurtarma": "Ses erken kesilirse torbayı doldur ve son iki vuruşta kolunla hava vermeyi sürdür.",
+          "ipucu": "İnce seste bekle.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Fill the bag and check that the closed tone blends. Then give each number one beat. Zero, one, two, two. Sustain the highest tone for two beats.",
+            "ipucu": "Hold the high tone.",
+            "bak": "Does the highest tone last longer?",
+            "kurtarma": "If the tone cuts out early, refill and keep supplying air with your arm through the last two beats."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı ekle",
+          "anlatim": "Önce cevabı çal. Bir, iki, bir, sıfır. Dinlenip torbayı doldur. Şimdi ikisini bağla. Sıfır, bir, iki, iki. Bir, iki, bir, sıfır.",
+          "bak": "Cevabın sonunda kapalı sese döndün mü?",
+          "kontrol": "Öğrenci yükselip bekleyen soruyu ve başlangıç sesine dönen cevabı duyuyor.",
+          "kurtarma": "Geçişte takılırsan sorunun sonundaki ikiden bire geçerken yalnız sağ orta parmağını indir.",
+          "ipucu": "Cevapta en alt çift açık başla.",
+          "en": {
+            "baslik": "Add the answer",
+            "anlatim": "Play the answer first. One, two, one, zero. Rest and refill. Now join both parts. Zero, one, two, two. One, two, one, zero.",
+            "ipucu": "Start the answer with only the bottom pair open.",
+            "bak": "Did you return to the closed tone at the end of the answer?",
+            "kurtarma": "If the join is tricky, lower only your right middle finger to move from two at the end of the question to one."
+          }
+        }
+      ]
+    }
+  ]
+}
