@@ -114,7 +114,7 @@
   <div class="sayfa">
     <section class="kahraman alan aile-{alan}">
       {#if cizimli}
-        <svg class="kahraman-resim" viewBox="0 0 120 120" aria-hidden="true">{@html ENSTRUMAN_CIZIM[cizimli.id]}</svg>
+        <svg class="kahraman-resim" viewBox="0 0 600 420" aria-hidden="true">{@html ENSTRUMAN_CIZIM[cizimli.id]}</svg>
       {:else}
         <span class="kahraman-resim aile-resmi" aria-hidden="true"><AileSimgesi aile={resimAile} boyut={104} kalinlik={1.3} /></span>
       {/if}
@@ -221,6 +221,7 @@
   /* Başlık kartı: koleksiyonun renk alanı, sağ üstte eğik çizim. */
   .kahraman {
     min-height: 151px;
+    box-shadow: var(--golge-kart);
     margin-top: 4px;
     padding: 20px;
     border-radius: 25px;
@@ -231,9 +232,10 @@
     z-index: -1;
     width: 133px;
     height: 133px;
-    inset-block-start: -4px;
-    inset-inline-end: -14px;
-    transform: rotate(-6deg);
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    filter: drop-shadow(-3px 4px 3px #49210359);
   }
 
   .aile-resmi {
@@ -246,14 +248,14 @@
     max-width: calc(100% - 118px);
     font-family: var(--baslik);
     font-size: 32px;
-    font-weight: 800;
+    font-weight: 450;
     line-height: 1;
     letter-spacing: -0.035em;
     overflow-wrap: anywhere;
-    text-wrap: balance;
   }
 
   .kahraman-alt {
+    overflow-wrap: anywhere;
     max-width: min(262px, calc(100% - 112px));
     margin-top: 12px;
     font-size: 13.5px;
@@ -281,7 +283,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 44px;
+    min-height: 48px;
     color: var(--vurgu-yazi);
     font-size: 14px;
     font-weight: 700;
@@ -346,9 +348,9 @@
   }
 
   .sec .radyo {
-    border-color: var(--vurgu-ustu);
-    background: var(--vurgu-ustu);
-    color: var(--vurgu);
+    border-color: var(--vurgu);
+    background: var(--vurgu);
+    color: var(--vurgu-ustu);
   }
 
   .suzgec {
@@ -364,6 +366,11 @@
     margin-top: 8px;
   }
 
+  .sec-cipler .cip {
+    white-space: normal;
+    max-width: 100%;
+  }
+
   .panel-alt {
     position: sticky;
     bottom: 0;
@@ -375,9 +382,12 @@
 
   .panel-alt .dugme {
     flex: 1;
+    width: auto;
+    padding-inline: 8px;
   }
 
   .panel-alt .dugme:first-child {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    max-width: 40%;
   }
 </style>

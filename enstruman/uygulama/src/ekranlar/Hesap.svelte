@@ -11,6 +11,7 @@
   import { disAc } from "../cekirdek/platform";
   import { turkceMi } from "../dil/dil";
   import DilDugmesi from "../tasarim/bilesenler/DilDugmesi.svelte";
+  import Dalgalar from "../tasarim/bilesenler/Dalgalar.svelte";
   import Isaret from "../tasarim/bilesenler/Isaret.svelte";
   import Panel from "../tasarim/bilesenler/Panel.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -26,7 +27,7 @@
   let geriYukleniyor = $state(false);
   const ekDk = $derived(Math.max(0, Math.floor((ui.durum.paket_sn ?? 0) / 60)));
   const kalanDk = $derived(ui.durum.kalan_sn != null ? Math.max(0, Math.floor(ui.durum.kalan_sn / 60)) : null);
-  // Aylık plan dakikası ve bu ay kalan plan dakikası (ek paketler hariç): pembe karttaki çubuk.
+  // Aylık plan dakikası ve bu ay kalan plan dakikası (ek paketler hariç): hoca kartıtaki çubuk.
   // Sunucu abonelikte aylık hakkı mağaza bölgesine göre hesaplar (hak_sn); eski sunucuda planlardan.
   const planDk = $derived(
     ui.aboneMi
@@ -80,10 +81,11 @@
   <div class="sayfa">
     <header class="baslik">
       <h1 class="h1">{t("Ayarlar")}</h1>
-      <Isaret boyut={40} renk="currentColor" />
+      <Isaret boyut={40} />
     </header>
 
-    <section class="bakiye">
+    <section class="bakiye canli-kart">
+      <Dalgalar />
       <div class="bakiye-ust">
         <span class="bakiye-plan"><Simge ad="hoca" boyut={20} />{ui.aboneMi ? magaza.planAdi(ui.durum.plan) : t("Ücretsiz deneme")}</span>
         {#if ui.aboneMi}<span class="aktif">{t("Etkin")}</span>{/if}
@@ -97,7 +99,7 @@
         <span class="bakiye-alt sayi"><span>{t("{0} dk ek dakika, süresi dolmaz", ekDk)}</span></span>
       {/if}
       <div class="bakiye-dugmeler">
-        <button type="button" class="dugme koyu kucuk-dugme orta" onclick={() => (ui.aboneMi ? ui.abonelikYonet() : ui.git({ ad: "abonelik" }))}>{ui.aboneMi ? t("Aboneliği yönet") : t("Planları gör")}</button>
+        <button type="button" class="dugme pirinc kucuk-dugme orta" onclick={() => (ui.aboneMi ? ui.abonelikYonet() : ui.git({ ad: "abonelik" }))}>{ui.aboneMi ? t("Aboneliği yönet") : t("Planları gör")}</button>
         {#if ui.satisMumkun}<button type="button" class="ek-al" onclick={() => ui.git({ ad: "abonelik", ek: true })}>{t("Ek dakika al")}<Simge ad="arti" boyut={18} /></button>{/if}
       </div>
     </section>
@@ -229,7 +231,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 20px 0 0;
+    min-height: 72px;
     color: var(--murekkep);
   }
 
@@ -241,16 +243,13 @@
     margin-top: 22px;
   }
 
-  /* Plan ve dakika: pembe hoca kartı. */
+  /* Plan ve dakika: canlı hoca kartı. */
   .bakiye {
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-top: 12px;
     padding: 18px;
-    border-radius: 25px;
-    background: var(--hoca);
-    color: #102e28;
   }
 
   .bakiye-ust {
@@ -261,6 +260,7 @@
   }
 
   .bakiye-plan {
+    color: var(--sari);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -271,7 +271,8 @@
   .aktif {
     padding: 4px 8px;
     border-radius: var(--r-rozet);
-    background: var(--kagit-sabit);
+    background: var(--sari);
+    color: #351a09;
     font-size: 12px;
     font-weight: 700;
   }
@@ -280,7 +281,7 @@
     margin-top: 4px;
     font-family: var(--baslik);
     font-size: 31px;
-    font-weight: 800;
+    font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.03em;
   }
@@ -290,14 +291,14 @@
     height: 6px;
     overflow: hidden;
     border-radius: 6px;
-    background: rgb(16 46 40 / 20%);
+    background: #fff8ec55;
   }
 
   .iz i {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: #102e28;
+    background: var(--sari);
   }
 
   .bakiye-alt {
@@ -309,6 +310,7 @@
   }
 
   .bakiye-dugmeler {
+    flex-wrap: wrap;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -320,13 +322,14 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    min-height: 44px;
-    color: #102e28;
+    min-height: 48px;
+    color: var(--sari);
     font-size: 14px;
     font-weight: 700;
   }
 
   .satir input[type="range"] {
+    height: 48px;
     width: 42%;
     accent-color: var(--vurgu-yazi);
   }

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Araçlar (yön A, kare 11): akort (telefon dinler) ve metronom. Enstrüman alttan açılan panelden seçilir.
+  // Araçlar: akort (telefon dinler) ve metronom. Enstrüman alttan açılan panelden seçilir.
   import { onMount } from "svelte";
   import { t } from "../dil/dil";
   import { calisirkenAcik } from "../cekirdek/platform";
@@ -128,7 +128,7 @@
 
   .ust-segment button {
     flex: 1;
-    min-height: 44px;
+    min-height: 48px;
     padding-inline: 12px;
     border: 1px solid transparent;
     border-radius: 13px;
@@ -140,7 +140,7 @@
   .ust-segment button.sec {
     border-color: var(--kontrol-cizgi);
     background: var(--beyaz);
-    box-shadow: 0 1px 4px rgb(16 46 40 / 7%);
+    box-shadow: 0 1px 4px rgb(48 28 19 / 7%);
     color: var(--murekkep);
   }
 
@@ -152,8 +152,9 @@
     display: grid;
     gap: 22px;
     margin-top: 16px;
-    padding: 22px 18px;
-    border-radius: 27px;
+    padding: 18px 12px;
+    border-radius: var(--r-kart);
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .vuruslar {
@@ -166,17 +167,18 @@
     width: 24px;
     height: 24px;
     border: 2px solid var(--kontrol-cizgi);
+    background: var(--keten);
     border-radius: 50%;
     transition: background-color 60ms linear;
   }
 
   .vuruslar span.ilk {
-    border-color: var(--murekkep);
+    border-color: var(--vurgu-yazi);
   }
 
   .vuruslar span.yanik {
-    border-color: var(--vurgu-ustu);
-    background: var(--vurgu);
+    border-color: #835125;
+    background: var(--altin);
   }
 
   .vuruslar span.yanik.ilk {
@@ -187,7 +189,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 6px;
   }
 
   .buyuk {
@@ -199,13 +201,14 @@
   .deger {
     display: grid;
     justify-items: center;
-    min-width: 140px;
+    min-width: 0;
+    flex: 1;
   }
 
   .deger b {
     font-family: var(--baslik);
-    font-size: 88px;
-    font-weight: 800;
+    font-size: clamp(54px, 18vw, 76px);
+    font-weight: 600;
     line-height: 1;
     letter-spacing: -0.05em;
   }
@@ -218,6 +221,7 @@
 
   input[type="range"] {
     width: 100%;
+    height: 48px;
     accent-color: var(--vurgu-yazi);
   }
 

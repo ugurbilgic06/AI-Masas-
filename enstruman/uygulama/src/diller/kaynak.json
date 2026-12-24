@@ -22,6 +22,10 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "2–3 mm",
+   "n": "ekran: tasarim/bilesenler/DurusResmi.svelte"
+  },
+  {
    "k": "6 soru · 1 dakika",
    "n": "ekran: ekranlar/Karsilama.svelte, ekranlar/Kesfet.svelte"
   },
@@ -558,6 +562,10 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Canlı yapay zekâ hocanla kendi dilinde çalış. Çalarken sesin ve duruşun hakkında geri bildirim alabilirsin.",
+   "n": "ekran: ekranlar/Karsilama.svelte"
+  },
+  {
    "k": "Caz ve doğaçlama",
    "n": "ekran: icerik/test.ts"
   },
@@ -962,10 +970,6 @@
    "n": "{0} = b.dkAy; {1} = p.product.pricePerMonthString · ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {
-   "k": "Her notanı, akorunu ve ritmini ölçer; hoca bu ölçümle düzeltir.",
-   "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
    "k": "Hesap açmadan kullanırsın; ilerlemen bu telefonda saklanır.",
    "n": "ekran: ekranlar/Hesap.svelte"
   },
@@ -1279,7 +1283,7 @@
   },
   {
    "k": "Müzik Hocam",
-   "n": "ekran: ekranlar/Karsilama.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Karsilama.svelte"
   },
   {
    "k": "Müzik Hocam · Sürüm {0}",
@@ -1718,6 +1722,10 @@
    "n": "ekran: muzik/degerlendir.ts"
   },
   {
+   "k": "Telefon notalarını, akorlarını ve ritmini analiz eder. Hocan sonuçlara göre öneriler sunabilir.",
+   "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
    "k": "Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.",
    "n": "ekran: ders/CanliKatman.svelte, ekranlar/Ders.svelte"
   },
@@ -1728,10 +1736,6 @@
   {
    "k": "Telefonu, hoca ellerini ve enstrümanını görecek şekilde karşına koy. Kulaklık takarsan hoca seni daha iyi duyar.",
    "n": "ekran: ders/CanliKatman.svelte"
-  },
-  {
-   "k": "Telefonun her notayı dinler. Canlı yapay zekâ hocan seni görür, kendi dilinde yol gösterir.",
-   "n": "ekran: ekranlar/Karsilama.svelte"
   },
   {
    "k": "Telefonun seni duyabilmesi için mikrofon izni gerekiyor. Telefonun ayarlarından izin verip tekrar dene.",
@@ -2431,7 +2435,7 @@
   },
   {
    "k": "Ölçümü bitir",
-   "n": "ekran: ders/AkortPaneli.svelte"
+   "n": "ekran: ekranlar/Ders.svelte"
   },
   {
    "k": "Ön yüzün ortası",
