@@ -781,6 +781,7 @@ hr {
   outline: 0;
   background: var(--saydam);
   color: var(--murekkep);
+  text-overflow: ellipsis;
 }
 
 .arama input::placeholder {

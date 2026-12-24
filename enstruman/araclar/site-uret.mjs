@@ -184,7 +184,7 @@ function sayfa(d) {
   const bag = (adres, yazi) => `<a class="dugme" href="${kacis(adres)}">${kacis(yazi)}</a>`;
   const hap = (yazi) => `<span class="yakinda">${kacis(yazi)}</span>`;
   const dugmeler = `<div class="magaza">${blok("ios", bag(APP_STORE, x.ios))}${blok("ios-yakinda", hap(x.iosYakinda))}${blok("play", bag(GOOGLE_PLAY, x.play))}${blok("play-yakinda", hap(x.playYakinda))}${blok("yakinda", hap(x.yakinda))}</div>`;
-  const ucretsiz = `${t("Ücretsiz deneme") + "."}${d === "ja" ? "" : " "}${t("Hesap açmak gerekmez. İlerlemen telefonunda kalır.")}`;
+  const ucretsiz = `${t("Canlı hocayla ilk {0} dakika ücretsiz.", 10)}${d === "ja" ? "" : " "}${t("Hesap açmak gerekmez. İlerlemen telefonunda kalır.")}`;
   const h = x.h.map(kacis);
   const [destek, gizlilik, kosul] = d === "tr" ? ["/destek", "/gizlilik", "/kosullar"] : ["/support", "/privacy", "/terms"];
   const sirket = d === "tr"

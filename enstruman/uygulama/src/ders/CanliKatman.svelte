@@ -195,7 +195,11 @@
   }
   .eylemler button {
     position: relative;
-    flex: 1 1 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
     flex-direction: column;
     gap: 4px;
     min-height: 56px;

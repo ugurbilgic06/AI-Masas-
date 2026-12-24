@@ -37,8 +37,7 @@
   }
 
   .icerik {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: flex; /* uzun adlı sekme (Almanca "Einstellungen") bölünmeden yer alır */
     max-width: 560px;
     height: 100%;
     margin-inline: auto;
@@ -52,6 +51,7 @@
     justify-content: center;
     position: relative;
     gap: 5px;
+    flex: 1 1 auto;
     min-width: 0;
     color: var(--ikincil);
     font-size: 12px;
@@ -73,6 +73,7 @@
     overflow: hidden;
     text-align: center;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .sekme.etkin {

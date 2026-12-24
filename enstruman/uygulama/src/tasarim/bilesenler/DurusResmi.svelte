@@ -103,6 +103,19 @@
     fill: #923519;
   }
 
+  /* Koyu görünümde resim koyu kartta durur: açık renkli hale yerine koyu kenar, açık yazı. */
+  :global(:root[data-gorunum="koyu"]) .el-adi {
+    stroke: #24160f;
+  }
+
+  :global(:root[data-gorunum="koyu"]) .el-adi.sag {
+    fill: #a5e5c9;
+  }
+
+  :global(:root[data-gorunum="koyu"]) .el-adi.sol {
+    fill: #ffbd83;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .durus :global(.isik) {
       animation: isik 2.4s ease-in-out infinite;

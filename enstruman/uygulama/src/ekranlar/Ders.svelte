@@ -938,7 +938,8 @@
     border-bottom: 1px solid var(--cizgi);
   }
   .ders.canli .ust-cubuk { padding-right: 179px; gap: 5px; }
-  .ders.canli .orta-baslik { text-align: start; white-space: normal; overflow-wrap: anywhere; font-size: 13px; line-height: 1.15; }
+  /* Canlı derste süre ve düğmeler yanında dar kalır: başlık en çok iki satır, sözcük ortadan bölünmez. */
+  .ders.canli .orta-baslik { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; text-align: start; white-space: normal; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; font-size: 13px; line-height: 1.15; }
   .ders > .sayfa {
     flex: 1 1 0;
     min-height: 0;
@@ -1064,12 +1065,12 @@
   .sayim {
     position: absolute;
     z-index: 5;
-    top: -8px;
+    top: -16px;
     right: -6px;
     display: grid;
     place-items: center;
-    width: 82px;
-    height: 82px;
+    width: 60px;
+    height: 60px;
     border: 3px solid var(--vurgu-ustu);
     border-radius: 50%;
     background: var(--vurgu);
@@ -1078,7 +1079,7 @@
 
   .sayim span {
     font-family: var(--baslik);
-    font-size: 54px;
+    font-size: 38px;
     font-weight: 600;
     line-height: 1;
     animation: sayim-vur 200ms ease-out;
@@ -1386,24 +1387,28 @@
 
   /* Dinle → birlikte çal → sen çal: üç adım tek sırada, numaralı. */
   .yol {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1.25fr;
+    display: flex;
     gap: 8px;
   }
   .yol-adim {
+    flex: 1 1 auto;
     position: relative;
     flex-direction: column;
     gap: 2px;
     min-height: 56px;
-    padding: 10px 6px 8px;
+    padding: 10px 4px 8px;
     font-size: 14.5px;
     line-height: 1.15;
   }
+  /* Uzun adlar sözcük arasından iki satıra iner; kesilmez. */
   .yol-adim > span:last-child {
-    overflow: hidden;
     max-width: 100%;
-    text-overflow: ellipsis;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .yol-adim:last-child {
+    flex-grow: 1.6;
   }
   .yol-no {
     position: absolute;

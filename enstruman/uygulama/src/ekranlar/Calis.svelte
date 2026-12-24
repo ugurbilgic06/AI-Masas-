@@ -132,6 +132,12 @@
       </div>
     </div>
 
+    <div class="araclar">
+      <button type="button" class="arac" onclick={() => ui.git({ ad: "araclar", sekme: "akort", enst: e?.id })}><Simge ad="akort" boyut={20} />{t("Akort")}</button>
+      <button type="button" class="arac" onclick={() => ui.git({ ad: "araclar", sekme: "metronom" })}><Simge ad="metronom" boyut={20} />{t("Metronom")}</button>
+      <button type="button" class="arac" onclick={() => ui.sekme("kesfet")}><Simge ad="kesfet" boyut={20} />{t("{0} enstrüman", ui.katalog.enstrumanlar.length)}</button>
+    </div>
+
     {#if e && dersler.length}
       <section class="bolum">
         <div class="bolum-baslik"><h2 class="h2">{t("Ders yolu")}</h2><span class="kucuk soluk-yazi sayi">{t("{0}/{1} ders bitti", bitenDers, dersler.length)}</span></div>
@@ -152,12 +158,6 @@
       </section>
     {/if}
 
-    <section class="bolum son">
-      <div class="araclar">
-        <button type="button" class="arac" onclick={() => ui.git({ ad: "araclar", sekme: "akort", enst: e?.id })}><Simge ad="akort" boyut={22} />{t("Akort")}</button>
-        <button type="button" class="arac" onclick={() => ui.git({ ad: "araclar", sekme: "metronom" })}><Simge ad="metronom" boyut={22} />{t("Metronom")}</button>
-      </div>
-    </section>
   </div>
 </main>
 
@@ -196,7 +196,7 @@
     font-weight: 600;
     gap: 6px;
   }
-  .secici-ad { min-width: 0; }
+  .secici-ad { min-width: 0; white-space: nowrap; }
   .secici :global(svg), .arac :global(svg) { color: var(--vurgu-yazi); }
   .devam {
     position: relative;
@@ -208,7 +208,9 @@
     background: #412410;
     color: #fff9e9;
     box-shadow: 0 5px 12px #53280d24;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
   .devam::before, .devam::after {
     content: "";
@@ -238,7 +240,8 @@
   .hoca-kart b { font: 400 21px/1.12 var(--baslik); letter-spacing: -0.45px; }
   .hoca-kart small { color: #f8e6c1; font-size: 13px; }
   .hoca-kart > :global(svg:last-child) { color: var(--sari); }
-  .ikili, .araclar { display: grid; grid-template-columns: 1.12fr 1fr; }
+  .ikili { display: grid; grid-template-columns: 1.12fr 1fr; }
+  .araclar { display: flex; flex-wrap: wrap; margin-top: 10px; }
   .ikili { margin-top: 10px; padding: 11px 0; }
   .durum-kutu { padding: 0 10px; }
   .durum-kutu + .durum-kutu { border-left: 1px solid var(--cizgi); }
@@ -264,12 +267,16 @@
   .siradaki, .sec { color: var(--vurgu-yazi); }
   .siradaki .numara { background: var(--bakir); color: white; box-shadow: 0 0 0 2px var(--beyaz), 0 0 0 3px #c88551; }
   .bitti .numara, .isaret-tik { background: #195245; color: white; }
-  .araclar { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .arac { justify-content: center; background: var(--ikincil-dugme); border: 1px solid var(--kenarlik); border-radius: 15px; font-size: 14px; font-weight: 600; min-height: 54px; }
+  .araclar { gap: 8px; }
+  .arac { justify-content: center; background: var(--ikincil-dugme); border: 1px solid var(--kenarlik); border-radius: 15px; font-size: 14px; font-weight: 600; min-height: 54px; flex: 1 1 auto; gap: 5px; padding-inline: 5px; font-size: 13px; white-space: nowrap; }
   .ekle { margin-top: 12px; }
   @media (max-width: 370px) {
     .devam { padding-left: 15px; }
     .devam-baslik { font-size: 24px; }
+    .devam { padding-right: 38%; }
+  }
+  @media (max-width: 340px) {
+    .devam-baslik { font-size: 21px; letter-spacing: -0.6px; }
     .devam-dugme { padding-inline: 10px; }
     .hoca-kart, .durum-kutu { gap: 6px; padding-inline: 8px; }
     .durum-kutu small, .hoca-kart small { font-size: 12px; }
