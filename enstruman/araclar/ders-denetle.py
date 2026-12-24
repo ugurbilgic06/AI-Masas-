@@ -59,6 +59,9 @@ def adim_denetle(enst, a, hata):
     if any("—" in str(v) for v in list(a.values()) + list(en.values())):
         hata("uzun tire var")
     h = a.get("hedef") or {}
+    # Duruş adımında telefon dinlemez: telefon raporuna dayanan ölçüt yazılamaz.
+    if tur == "durus" and "Raporda" in a.get("kontrol", ""):
+        hata("duruş adımında telefon raporu ölçütü")
     if h.get("tempo") is not None and not 30 <= h["tempo"] <= 260:
         hata(f"tempo {h['tempo']}")
     n = h.get("notalar", "").split()
