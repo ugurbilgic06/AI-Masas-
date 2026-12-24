@@ -1,0 +1,474 @@
+{
+  "dersler": [
+    {
+      "id": "kalimba-1",
+      "enstruman": "kalimba",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk Do sesi",
+      "en": "Your first C",
+      "alt": "Kalimbayı tut ve ortadaki dili çal.",
+      "alt_en": "Hold the kalimba and play the middle tine.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kalimbayı tut",
+          "en": {
+            "baslik": "Hold the kalimba",
+            "anlatim": "We’ll use a 17-tine kalimba tuned to C major. Face the tines toward you. Hold the sides with both thumbs in front. Take a break if your hands get tired.",
+            "ipucu": "Keep your other fingers behind the body.",
+            "bak": "Are both thumbs in front of the tines?",
+            "kurtarma": "If the body slips, support it with your fingers at the back."
+          },
+          "anlatim": "Bu derslerde Do majör akortlu 17 dilli kalimba kullanıyoruz. Metal diller sana baksın. Gövdeyi iki yandan tut, başparmakların önde kalsın. Ellerin yorulursa ara ver.",
+          "ipucu": "Diğer parmakların arkada olsun.",
+          "bak": "İki başparmak da dillerin önünde mi?",
+          "kontrol": "Gövde sabit, başparmaklar serbest.",
+          "kurtarma": "Gövde kayıyorsa arkadaki parmaklarınla destekle."
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortadaki dili çal",
+          "en": {
+            "baslik": "Play the middle tine",
+            "anlatim": "The longest tine is in the middle. It’s number 1 and plays C. Use the edge of your right thumbnail to pluck gently downward off the tip.",
+            "ipucu": "Release the tine and listen.",
+            "bak": "Does the right thumb clear the tip of the middle tine?",
+            "kurtarma": "If the sound stops abruptly, avoid touching the tine again after the pluck.",
+            "yer": "1 C in the center"
+          },
+          "anlatim": "En uzun dil ortada. Bu dilin numarası 1, sesi Do. Sağ başparmağının tırnak kenarıyla dilin ucunu hafifçe aşağı doğru sıyırıp bırak.",
+          "ipucu": "Dili bırak ve dinle.",
+          "bak": "Sağ başparmak ortadaki dilin ucundan ayrılıyor mu?",
+          "kontrol": "Tek bir ses çınlıyor.",
+          "kurtarma": "Ses hemen kesiliyorsa çaldıktan sonra dile tekrar dokunma.",
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 50,
+            "yer": "1 Do ortada"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aynı sesi tekrarla",
+          "en": {
+            "baslik": "Repeat the same note",
+            "anlatim": "Play C three times with your right thumb. Pluck once per click.",
+            "ipucu": "Use the same tine each time.",
+            "bak": "Does the thumb return to the middle each time?",
+            "kurtarma": "If the pitch changes, pause and find the longest tine again.",
+            "yer": "1 C in the center"
+          },
+          "anlatim": "Sağ başparmağınla üç kez Do çal. Her tıkta dili bir kez bırak.",
+          "ipucu": "Her seferinde aynı dil.",
+          "bak": "Başparmak her defasında ortaya mı dönüyor?",
+          "kontrol": "Her yeni ses aynı perdeden başlıyor.",
+          "kurtarma": "Farklı bir ses duyarsan dur ve en uzun dili yeniden bul.",
+          "hedef": {
+            "notalar": "C4 C4 C4",
+            "tempo": 50,
+            "yer": "1 Do ortada"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kalimba-2",
+      "enstruman": "kalimba",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Soldaki Re",
+      "en": "D on the left",
+      "alt": "Do ile Re arasında el değiştir.",
+      "alt_en": "Switch hands between C and D.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Re’yi bul",
+          "en": {
+            "baslik": "Find D",
+            "anlatim": "The tine just left of middle C is 2, or D. Pluck it once with your left thumb.",
+            "ipucu": "One tine left of center.",
+            "bak": "Is the left thumb on the tine next to C?",
+            "kurtarma": "If you lose your place, spot the longest tine first, then look left.",
+            "yer": "2 D just left of center"
+          },
+          "anlatim": "Ortadaki Do’nun hemen solundaki dil 2, yani Re. Sol başparmağınla bu dili bir kez çal.",
+          "ipucu": "Ortadan bir dil sola.",
+          "bak": "Sol başparmak Do’nun yanındaki dilde mi?",
+          "kontrol": "En uzun dilin sol komşusu titreşiyor.",
+          "kurtarma": "Yeri karışırsa önce en uzun dili gözünle bul, sonra sola bak.",
+          "hedef": {
+            "notalar": "D4",
+            "tempo": 50,
+            "yer": "2 Re ortanın hemen solunda"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki sesi karşılaştır",
+          "en": {
+            "baslik": "Compare the two notes",
+            "anlatim": "Play C with your right thumb, then D with your left. Listen for the rise in pitch.",
+            "ipucu": "Middle first, then left.",
+            "bak": "Does the left thumb follow the right?",
+            "kurtarma": "If the notes start together, wait for the next click to play D.",
+            "yer": "1 C in the center, 2 D just left of center"
+          },
+          "anlatim": "Sağ başparmakla Do, ardından sol başparmakla Re çal. Sesin nasıl inceldiğini dinle.",
+          "ipucu": "Önce orta, sonra sol.",
+          "bak": "Sağ başparmaktan sola geçiliyor mu?",
+          "kontrol": "İkinci ses ilkinden daha ince.",
+          "kurtarma": "Sesler birlikte başlıyorsa Re için bir sonraki tıkı bekle.",
+          "hedef": {
+            "notalar": "C4 D4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sırayla çal",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Play one note per click. C, D, C, D. Think right, left, right, left.",
+            "ipucu": "Go back and forth between 1 and 2.",
+            "bak": "Do the thumbs move in turn?",
+            "kurtarma": "If you rush, play C and D, pause, then repeat the pair.",
+            "yer": "1 C in the center, 2 D just left of center"
+          },
+          "anlatim": "Her tıkta bir ses çal. Do, Re, Do, Re. İçinden sağ, sol, sağ, sol de.",
+          "ipucu": "1 ve 2 arasında gidip gel.",
+          "bak": "Başparmaklar sırayla mı hareket ediyor?",
+          "kontrol": "Aynı iki ses düzenli aralıklarla tekrarlanıyor.",
+          "kurtarma": "Acele ediyorsan önce Do ve Re çal, dur, sonra ikiliyi tekrarla.",
+          "hedef": {
+            "notalar": "C4 D4 C4 D4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kalimba-3",
+      "enstruman": "kalimba",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sağdaki Mi",
+      "en": "E on the right",
+      "alt": "Üç sesle çık ve geri dön.",
+      "alt_en": "Climb three notes and come back down.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi’yi bul",
+          "en": {
+            "baslik": "Find E",
+            "anlatim": "The tine just right of C is 3, or E. Play it once with your right thumb.",
+            "ipucu": "The tine just right of C.",
+            "bak": "Is the right thumb one tine right of center?",
+            "kurtarma": "If you went too far right, start at the middle and move just one tine over.",
+            "yer": "3 E just right of center"
+          },
+          "anlatim": "Do’nun hemen sağındaki dil 3, yani Mi. Sağ başparmağınla bir kez çal.",
+          "ipucu": "Do’nun sağ komşusu.",
+          "bak": "Sağ başparmak ortanın bir sağında mı?",
+          "kontrol": "Ortadaki dilin sağ komşusu titreşiyor.",
+          "kurtarma": "Çok sağa gittiysen ortadan başlayıp yalnız bir dil ilerle.",
+          "hedef": {
+            "notalar": "E4",
+            "tempo": 50,
+            "yer": "3 Mi ortanın hemen sağında"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç basamak çık",
+          "en": {
+            "baslik": "Climb three steps",
+            "anlatim": "Play C, D, E. As your left thumb plays D, get your right thumb ready for E.",
+            "ipucu": "Middle, left, right.",
+            "bak": "Does the right thumb move from C to E?",
+            "kurtarma": "If the last note sounds low, move your right thumb to E instead of the middle.",
+            "yer": "1 C in the center, 2 D just left of center, 3 E just right of center"
+          },
+          "anlatim": "Do, Re, Mi çal. Sol başparmağın Re’yi çalarken sağ başparmağını Mi’ye hazırla.",
+          "ipucu": "Orta, sol, sağ.",
+          "bak": "Sağ başparmak Do’dan Mi’ye geçiyor mu?",
+          "kontrol": "Her ses bir öncekinden daha ince.",
+          "kurtarma": "Son ses kalın geliyorsa sağ başparmağını ortaya değil, Mi’ye getir.",
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortaya dön",
+          "en": {
+            "baslik": "Return to center",
+            "anlatim": "Now play E, D, C. After E, use your left thumb for D. Finish in the middle with your right thumb.",
+            "ipucu": "Count down from 3 to 1.",
+            "bak": "Does the right thumb return to center on the last note?",
+            "kurtarma": "If you keep returning to E, look at the longest tine as you play D.",
+            "yer": "1 C in the center, 2 D just left of center, 3 E just right of center"
+          },
+          "anlatim": "Şimdi Mi, Re, Do çal. Mi’den sonra sol başparmağınla Re’ye geç. Sağ başparmağınla ortada bitir.",
+          "ipucu": "3, 2, 1 diye geri say.",
+          "bak": "Son harekette sağ başparmak ortaya geliyor mu?",
+          "kontrol": "Sesler adım adım kalınlaşıyor.",
+          "kurtarma": "Mi’ye geri dönüyorsan Re’yi çalarken en uzun dile bak.",
+          "hedef": {
+            "notalar": "E4 D4 C4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kalimba-4",
+      "enstruman": "kalimba",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Fa ile dört ses",
+      "en": "Four notes with F",
+      "alt": "Sol başparmağını Re’den Fa’ya taşı.",
+      "alt_en": "Move your left thumb from D to F.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Re’den Fa’ya geç",
+          "en": {
+            "baslik": "Move from D to F",
+            "anlatim": "Play D with your left thumb. Move one more tine to the left and play F. F is number 4.",
+            "ipucu": "F is the second tine left of center.",
+            "bak": "Does the left thumb play the two neighboring tines separately?",
+            "kurtarma": "If the notes run together, pause after D and play F on its own.",
+            "yer": "2 D just left of center, 4 F two tines left of center"
+          },
+          "anlatim": "Sol başparmağınla Re çal. Bir dil daha sola geç ve Fa çal. Fa’nın numarası 4.",
+          "ipucu": "Fa, ortadan sola ikinci dil.",
+          "bak": "Sol başparmak yan yana iki dili ayrı ayrı mı çalıyor?",
+          "kontrol": "İki ayrı ses duyuluyor, ikincisi daha ince.",
+          "kurtarma": "Sesler birleşiyorsa Re’den sonra durup Fa’yı tek başına çal.",
+          "hedef": {
+            "notalar": "D4 F4",
+            "tempo": 50,
+            "yer": "2 Re ortanın hemen solunda, 4 Fa ortadan sola ikinci dil"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Araya Mi ekle",
+          "en": {
+            "baslik": "Add E in between",
+            "anlatim": "Play D, E, F. Move your left thumb to F while your right thumb plays E.",
+            "ipucu": "Left, right, left.",
+            "bak": "Does the left thumb find F on its second turn?",
+            "kurtarma": "If the last note drops back to D, move one more tine out on the left.",
+            "yer": "2 D just left of center, 3 E just right of center, 4 F two tines left of center"
+          },
+          "anlatim": "Re, Mi, Fa çal. Sağ başparmağın Mi’yi çalarken sol başparmağını Fa’ya taşı.",
+          "ipucu": "Sol, sağ, sol.",
+          "bak": "Sol başparmak ikinci gelişinde Fa’yı buluyor mu?",
+          "kontrol": "Sesler sırayla inceliyor.",
+          "kurtarma": "Son ses Re’ye düşüyorsa solda bir dil daha dışarı git.",
+          "hedef": {
+            "notalar": "D4 E4 F4",
+            "tempo": 50,
+            "yer": "2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında, 4 Fa ortadan sola ikinci dil"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa’dan Do’ya in",
+          "en": {
+            "baslik": "Descend from F to C",
+            "anlatim": "Play F, E, D, C. Alternate hands on each click as you move toward the middle.",
+            "ipucu": "Start on 4 and finish on 1.",
+            "bak": "Does the left thumb move from F to D and the right from E to C?",
+            "kurtarma": "If you lose the order, practice F and E first, then D and C.",
+            "yer": "1 C in the center, 2 D just left of center, 3 E just right of center, 4 F two tines left of center"
+          },
+          "anlatim": "Fa, Mi, Re, Do çal. Her tıkta el değiştirerek ortaya yaklaş.",
+          "ipucu": "4 ile başla, 1 ile bitir.",
+          "bak": "Sol başparmak Fa’dan Re’ye, sağ başparmak Mi’den Do’ya geliyor mu?",
+          "kontrol": "En kalın ses sonda duyuluyor.",
+          "kurtarma": "Sıra karışırsa önce Fa ve Mi’yi, sonra Re ve Do’yu çalış.",
+          "hedef": {
+            "notalar": "F4 E4 D4 C4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında, 4 Fa ortadan sola ikinci dil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kalimba-5",
+      "enstruman": "kalimba",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol ile beş ses",
+      "en": "Five notes with G",
+      "alt": "Sağda Sol’u bul ve beş sesi sırala.",
+      "alt_en": "Find G on the right and play all five notes in order.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi’den Sol’a geç",
+          "en": {
+            "baslik": "Move from E to G",
+            "anlatim": "Play E with your right thumb. Move one more tine to the right and play number 5. This note is G.",
+            "ipucu": "G is on the right.",
+            "bak": "Does the right thumb move to the tine just right of E?",
+            "kurtarma": "If you mix up directions, count two tines to the right from center.",
+            "yer": "3 E just right of center, 5 G two tines right of center"
+          },
+          "anlatim": "Sağ başparmağınla Mi çal. Bir dil daha sağa geçip 5 numaralı dili çal. Bu notanın adı Sol.",
+          "ipucu": "Sol sesi sağda.",
+          "bak": "Sağ başparmak Mi’nin sağ komşusuna geçiyor mu?",
+          "kontrol": "Mi’den sonra daha ince bir ses duyuluyor.",
+          "kurtarma": "Yönü karıştırırsan ortadan sağa iki dil say.",
+          "hedef": {
+            "notalar": "E4 G4",
+            "tempo": 50,
+            "yer": "3 Mi ortanın hemen sağında, 5 Sol ortadan sağa ikinci dil"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beş sesi sırala",
+          "en": {
+            "baslik": "Play five notes in order",
+            "anlatim": "Play C, D, E, F, G. Start with your right thumb and switch hands on every click.",
+            "ipucu": "The right hand plays 1, 3, 5. The left plays 2, 4.",
+            "bak": "Do the thumbs take turns moving outward?",
+            "kurtarma": "If you go back to E after F, practice 3, 4, 5 first.",
+            "yer": "1 C in the center, 2 D just left of center, 3 E just right of center, 4 F two tines left of center, 5 G two tines right of center"
+          },
+          "anlatim": "Do, Re, Mi, Fa, Sol çal. Sağ başparmakla başla ve her tıkta el değiştir.",
+          "ipucu": "Sağ el 1, 3, 5 çalar. Sol el 2, 4 çalar.",
+          "bak": "Başparmaklar sırayla merkezden uzaklaşıyor mu?",
+          "kontrol": "Sesler Do’dan Sol’a kadar hep inceliyor.",
+          "kurtarma": "Fa’dan sonra Mi’ye dönüyorsan önce 3, 4, 5 çalış.",
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında, 4 Fa ortadan sola ikinci dil, 5 Sol ortadan sağa ikinci dil"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’a geri dön",
+          "en": {
+            "baslik": "Return to G",
+            "anlatim": "Play G, F, G. Then play E with your right thumb and D with your left.",
+            "ipucu": "Use the same thumb for 5 and 3.",
+            "bak": "Does the right thumb move to E after the second G?",
+            "kurtarma": "If you stumble at the end, practice 5, 3, 2 separately.",
+            "yer": "2 D just left of center, 3 E just right of center, 4 F two tines left of center, 5 G two tines right of center"
+          },
+          "anlatim": "Sol, Fa, Sol çal. Ardından sağ başparmağınla Mi, sol başparmağınla Re çal.",
+          "ipucu": "5’ten 3’e aynı başparmakla geç.",
+          "bak": "Sağ başparmak ikinci Sol’dan sonra Mi’ye geçiyor mu?",
+          "kontrol": "Başta duyduğun ses Fa’dan sonra yeniden geliyor.",
+          "kurtarma": "Son bölümde takılırsan 5, 3, 2’yi ayrı çalış.",
+          "hedef": {
+            "notalar": "G4 F4 G4 E4 D4",
+            "tempo": 50,
+            "yer": "2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında, 4 Fa ortadan sola ikinci dil, 5 Sol ortadan sağa ikinci dil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kalimba-6",
+      "enstruman": "kalimba",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki cümleyi birleştir",
+      "en": "Join two phrases",
+      "alt": "Beş sesle kısa bir ezgi çal ve son sesi uzat.",
+      "alt_en": "Play a short melody with five notes and let the last note ring.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İlk cümleyi çal",
+          "en": {
+            "baslik": "Play the first phrase",
+            "anlatim": "Play one note per click. C, E, D, G. Use your right thumb for the first two notes.",
+            "ipucu": "1, 3, 2, 5.",
+            "bak": "Does the right thumb move from center to E and reach G after D?",
+            "kurtarma": "If you end on E, aim for the second tine on the right after D.",
+            "yer": "1 C in the center, 2 D just left of center, 3 E just right of center, 5 G two tines right of center"
+          },
+          "anlatim": "Her tıkta bir nota çal. Do, Mi, Re, Sol. İlk iki sesi sağ başparmağınla çal.",
+          "ipucu": "1, 3, 2, 5.",
+          "bak": "Sağ başparmak ortadan Mi’ye geçip Re’den sonra Sol’a uzanıyor mu?",
+          "kontrol": "Ezgi önce yükseliyor, biraz iniyor, sonra en ince sese çıkıyor.",
+          "kurtarma": "Son ses Mi oluyorsa Re’den sonra sağdaki ikinci dili hedefle.",
+          "hedef": {
+            "notalar": "C4 E4 D4 G4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında, 5 Sol ortadan sağa ikinci dil"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkinci cümleyi çal",
+          "en": {
+            "baslik": "Play the second phrase",
+            "anlatim": "Play F, D, E, C. Pluck the final C once and let it ring for two beats.",
+            "ipucu": "4, 2, 3, 1. Count to two on the last note.",
+            "bak": "Does the left thumb play F and then D?",
+            "kurtarma": "If you play C twice, just listen on the second beat.",
+            "yer": "1 C in the center, 2 D just left of center, 3 E just right of center, 4 F two tines left of center"
+          },
+          "anlatim": "Fa, Re, Mi, Do çal. Son Do’yu bir kez çal ve iki vuruş boyunca çınlat.",
+          "ipucu": "4, 2, 3, 1. Son seste ikiye kadar say.",
+          "bak": "Sol başparmak önce Fa’yı, sonra Re’yi çalıyor mu?",
+          "kontrol": "Son Do tekrar çalınmadan uzuyor.",
+          "kurtarma": "Do’yu iki kez çalıyorsan ikinci vuruşta yalnızca dinle.",
+          "hedef": {
+            "notalar": "F4 D4 E4 C4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında, 4 Fa ortadan sola ikinci dil",
+            "sureler": "1 1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona çal",
+          "en": {
+            "baslik": "Play it all the way through",
+            "anlatim": "Start with C, E, D, G. Go straight into F, D, E, C. Let the final C ring for two beats.",
+            "ipucu": "Keep the beat from G to F.",
+            "bak": "Does the left thumb play F right after the right plays G?",
+            "kurtarma": "If you pause in the middle, play D, G, F, D first. Then try again from the start.",
+            "yer": "1 C in the center, 2 D just left of center, 3 E just right of center, 4 F two tines left of center, 5 G two tines right of center"
+          },
+          "anlatim": "Do, Mi, Re, Sol ile başla. Ara vermeden Fa, Re, Mi, Do ile bitir. Son Do’yu iki vuruş çınlat.",
+          "ipucu": "Sol’dan Fa’ya geçerken ritmi koru.",
+          "bak": "Sağ başparmak Sol’u çalınca sırayı sol başparmak Fa’da alıyor mu?",
+          "kontrol": "İki cümle arasında boşluk yok ve son ses daha uzun.",
+          "kurtarma": "Ortada duraksıyorsan önce Re, Sol, Fa, Re çal. Sonra baştan dene.",
+          "hedef": {
+            "notalar": "C4 E4 D4 G4 F4 D4 E4 C4",
+            "tempo": 50,
+            "yer": "1 Do ortada, 2 Re ortanın hemen solunda, 3 Mi ortanın hemen sağında, 4 Fa ortadan sola ikinci dil, 5 Sol ortadan sağa ikinci dil",
+            "sureler": "1 1 1 1 1 1 1 2"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,17 @@ ARALIK = {
     "gitar": ("E2", "E5", None), "bas-gitar": ("E1", "G3", None), "piyano": ("A0", "C8", None),
     "keman": ("G3", "E6", None), "ukulele": ("C4", "A5", None), "baglama": ("G2", "A5", None),
     "blok-flut": ("C5", "D7", None), "kalimba": ("C4", "E6", DO_MAJOR),
+    # Başlangıç çalgıları: kaynaklar uretim/kaynaklar/<id>.json içinde.
+    "akordeon": ("F3", "A6", None),
+    "cello": ("C2", "A5", None),
+    "flut": ("C4", "C7", None),
+    "klarnet": ("D3", "Bb6", None),
+    "mizika": ("C4", "C7", DO_MAJOR),
+    "okarina": ("A4", "F6", None),
+    "saksafon": ("Db3", "Ab5", None),
+    "san": ("E2", "C6", None),
+    "trompet": ("E3", "Bb5", None),
+    "ud": ("C2", "F5", None),
 }
 TURLER = {"durus", "akort", "nota", "bul", "akor", "ritim", "serbest", "vurmali"}
 AKOR = re.compile(r"[A-G](#|b)?(m|7|m7|maj7|sus2|sus4|5)?")
@@ -62,6 +73,9 @@ def adim_denetle(enst, a, hata):
     # Duruş adımında telefon dinlemez: telefon raporuna dayanan ölçüt yazılamaz.
     if tur == "durus" and "Raporda" in a.get("kontrol", ""):
         hata("duruş adımında telefon raporu ölçütü")
+    # Telefon yalnız tam kurs çalgılarında sınandı: ötekilerde puanlı ölçüt yazılmaz.
+    if ENST[enst].get("katman") != "tam" and re.search(r"[Rr]apor|%|\d+ (nota|vuruş)\w* en az|\bsent\b", a.get("kontrol", "")):
+        hata("sınanmamış çalgıda puanlı ölçüt")
     if h.get("tempo") is not None and not 30 <= h["tempo"] <= 260:
         hata(f"tempo {h['tempo']}")
     n = h.get("notalar", "").split()

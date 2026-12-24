@@ -1,0 +1,523 @@
+{
+  "dersler": [
+    {
+      "id": "cello-1",
+      "enstruman": "cello",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Çelloyla ilk ses",
+      "en": "Your first cello sound",
+      "alt": "Otur, çelloyu dengele ve boş Re telini çek.",
+      "alt_en": "Sit, balance the cello and pluck the open D string.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dengeli otur",
+          "anlatim": "Dört telli akustik çelloyla başlayalım. Kolsuz bir sandalyeye otur. Ayaklarını omuz genişliğinde açıp tabanlarını yere koy.",
+          "ipucu": "Ayak uçların ileri baksın.",
+          "bak": "İki ayak da yere basıyor mu?",
+          "kurtarma": "Dizlerin kalçandan yukarıdaysa biraz daha yüksek bir sandalye dene.",
+          "kontrol": "Ayaklar yerde, kalça dizlerden biraz yukarıda.",
+          "en": {
+            "baslik": "Find your balance",
+            "anlatim": "Start with a four-string acoustic cello. Sit on an armless chair with your feet flat on the floor, shoulder-width apart.",
+            "ipucu": "Point your toes forward.",
+            "bak": "Are both feet flat on the floor?",
+            "kurtarma": "If your knees sit above your hips, try a slightly higher chair."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çelloyu yerleştir",
+          "anlatim": "Alttaki metal çubuğu, yani piki, önünde yere daya. Çello iki dizinin içine ve göğsünün hafif soluna yaslansın.",
+          "ipucu": "Dizlerinle sıkma.",
+          "bak": "Pik iki ayağın ortasının önünde mi?",
+          "kurtarma": "Burgu başını yana itiyorsa pik uzunluğunu ayarla. Pik kayıyorsa pik tutucu kullan.",
+          "kontrol": "Çello sabit duruyor, baş yana eğilmiyor.",
+          "en": {
+            "baslik": "Settle the cello",
+            "anlatim": "Rest the metal endpin on the floor in front of you. Let the cello touch the inside of both knees and your chest just left of centre.",
+            "ipucu": "Keep your knees loose.",
+            "bak": "Is the endpin centred in front of your feet?",
+            "kurtarma": "If a peg pushes your head sideways, adjust the endpin length. Use an endpin holder if it slips."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sağ elini hazırla",
+          "anlatim": "Tellerin altındaki uzun siyah parça tuşe. Sağ başparmağını tuşenin yanına hafifçe daya. İşaret parmağını en ince telden sayınca ikinci tele, Re teline koy.",
+          "ipucu": "Sol elin tellere değmesin. Buna boş tel deriz.",
+          "bak": "Başparmak tuşenin yanında mı?",
+          "kurtarma": "Teli karıştırırsan en ince tel olan La’yı bul. Hemen yanındaki Re.",
+          "kontrol": "İşaret parmağı yalnız Re teline değiyor.",
+          "en": {
+            "baslik": "Set up your right hand",
+            "anlatim": "The long black surface under the strings is the fingerboard. Rest your right thumb lightly against its side. Place your index finger on D, the second string from the thinnest.",
+            "ipucu": "Keep your left hand off the strings. This is called an open string.",
+            "bak": "Is your thumb against the side of the fingerboard?",
+            "kurtarma": "If you lose your place, find A, the thinnest string. D is next to it."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re telini çek",
+          "anlatim": "Sağ işaret parmağınla Re telini hafifçe başparmağına doğru çekip bırak. Her tıkta tekrarla. Buna pizzicato denir.",
+          "ipucu": "Her sesten sonra çınlamayı dinle.",
+          "bak": "Parmak yalnız Re telini mi çekiyor?",
+          "kurtarma": "İki tel duyarsan parmağını yeniden Re’ye koy ve daha hafif çek.",
+          "kontrol": "Her seferinde aynı ses çınlayıp sönüyor.",
+          "en": {
+            "baslik": "Pluck the D string",
+            "anlatim": "Draw the D string gently towards your thumb with your right index finger and release it. Repeat on each click. This is called pizzicato.",
+            "ipucu": "Listen to the ring after each pluck.",
+            "bak": "Does your finger pluck only D?",
+            "kurtarma": "If you hear two strings, place your finger back on D and pluck more lightly.",
+            "yer": "Open D"
+          },
+          "hedef": {
+            "notalar": "D3 D3 D3",
+            "tempo": 45,
+            "yer": "Boş Re"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cello-2",
+      "enstruman": "cello",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört boş tel",
+      "en": "Four open strings",
+      "alt": "Kalından inceye git, sonra geri dön.",
+      "alt_en": "Go from low to high and back again.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "akort",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "Sol elin tellerden uzakta olsun. En kalın telden başlayıp sırayla çek. Akort ekranında Do, Sol, Re, La için C2, G2, D3, A3 adlarını ara.",
+          "ipucu": "Sonraki tele geçmeden sesi dinle.",
+          "bak": "Teller tek tek mi çalınıyor?",
+          "kurtarma": "Ses beklediğinden çok farklıysa burguyu zorlama. Akort için öğretmeninden yardım al.",
+          "kontrol": "Her yeni tel bir öncekinden daha ince duyuluyor.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Keep your left hand clear. Pluck each string in turn, starting with the thickest. Look for C2, G2, D3 and A3 on the tuner.",
+            "ipucu": "Listen before moving to the next string.",
+            "bak": "Are the strings played one at a time?",
+            "kurtarma": "If a pitch sounds far off, avoid forcing the peg. Ask your teacher for tuning help."
+          },
+          "hedef": {}
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’dan La’ya",
+          "anlatim": "Her tıkta bir boş tel çek. Do, Sol, Re, La diye içinden söyle.",
+          "ipucu": "Her seferinde komşu tele geç.",
+          "bak": "Sağ işaret parmağı tel atlıyor mu?",
+          "kurtarma": "Sıra karışırsa önce yalnız Do ve Sol’u çal.",
+          "kontrol": "Ses basamak basamak inceliyor.",
+          "en": {
+            "baslik": "From C to A",
+            "anlatim": "Pluck one open string per click. Say C, G, D, A silently as you go.",
+            "ipucu": "Move to the next string each time.",
+            "bak": "Does the right index finger skip a string?",
+            "kurtarma": "If you lose the order, start with just C and G.",
+            "yer": "Open C · Open G · Open D · Open A"
+          },
+          "hedef": {
+            "notalar": "C2 G2 D3 A3",
+            "tempo": 48,
+            "yer": "Boş Do · Boş Sol · Boş Re · Boş La"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’dan Do’ya",
+          "anlatim": "Bu kez en ince telden başla. La, Re, Sol, Do çal. Son Do’nun sönmesini bekle.",
+          "ipucu": "İlk ve son sesi karşılaştır.",
+          "bak": "Sol el tellerden uzakta mı?",
+          "kurtarma": "Ortada duraksarsan Re ve Sol’u sırayla çekip yeniden başla.",
+          "kontrol": "Son ses en kalın duyuluyor.",
+          "en": {
+            "baslik": "From A to C",
+            "anlatim": "Start on the thinnest string this time. Play A, D, G, C. Let the last C fade away.",
+            "ipucu": "Compare the first and last sounds.",
+            "bak": "Is the left hand clear of the strings?",
+            "kurtarma": "If you hesitate in the middle, pluck D then G and start again.",
+            "yer": "Open A · Open D · Open G · Open C"
+          },
+          "hedef": {
+            "notalar": "A3 D3 G2 C2",
+            "tempo": 48,
+            "yer": "Boş La · Boş Re · Boş Sol · Boş Do"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cello-3",
+      "enstruman": "cello",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Re telinde Mi",
+      "en": "E on the D string",
+      "alt": "Sol işaret parmağıyla birinci pozisyonu bul.",
+      "alt_en": "Find first position with your left index finger.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol eline şekil ver",
+          "anlatim": "Sol parmaklarını C harfi gibi kıvır. Başparmağını sapın arkasına hafifçe yasla. İşaret parmağın birinci parmağın.",
+          "ipucu": "Başparmağın hafif bükülü kalsın.",
+          "bak": "Parmak eklemleri yuvarlak mı?",
+          "kurtarma": "Elin yorulursa dur ve dinlen. Sonra sapı sıkmadan yeniden dene.",
+          "kontrol": "Sol parmaklar kavisli, başparmak gevşek.",
+          "en": {
+            "baslik": "Shape your left hand",
+            "anlatim": "Curve your left fingers into a C. Rest your thumb lightly behind the neck. Your index finger is finger one.",
+            "ipucu": "Keep a slight bend in your thumb.",
+            "bak": "Are the knuckles rounded?",
+            "kurtarma": "If your hand tires, stop and rest. Try again with a loose grip."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’yi bul",
+          "anlatim": "Önce boş Re’yi çek. Tuşenin burgulara yakın ucundaki üst eşikten gövdeye doğru tam boy (4/4) çelloda yaklaşık 7,5 cm ilerle. Küçük çellolarda bu mesafe kısalır. 3/4 çelloda yaklaşık 7 cm ilerle. Burada Re teline birinci parmağınla basıp yeniden çek. Bu ses Mi.",
+          "ipucu": "Bu mesafe başlangıç için yaklaşık bir yer. Mi’yi akort ekranında E3 olarak ara. Ses E3’ten pesse parmağını köprüye, tizse burgulara doğru biraz kaydır.",
+          "bak": "İşaret parmağı tele dik iniyor mu?",
+          "kurtarma": "Cızırtı varsa başparmağını sıkmadan parmak ucuna biraz daha ağırlık ver.",
+          "kontrol": "İkinci ses Re’den daha ince ve temiz duyuluyor.",
+          "en": {
+            "baslik": "Find E",
+            "anlatim": "Pluck open D. On a full-size (4/4) cello, move about 7.5 cm towards the body from the nut at the peg end of the fingerboard. The distance is shorter on smaller cellos, about 7 cm on a 3/4 cello. Press the D string there with finger one and pluck again for E.",
+            "ipucu": "The distance is a starting point. Look for E3 on the tuner. If the note is flat, slide your finger slightly towards the bridge. If it’s sharp, slide it slightly towards the pegs.",
+            "bak": "Does the index finger come straight down on the string?",
+            "kurtarma": "If it buzzes, add a little weight through the fingertip while keeping your thumb loose.",
+            "yer": "Open D · E with finger 1 on D"
+          },
+          "hedef": {
+            "notalar": "D3 E3",
+            "tempo": 40,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’yi tekrarla",
+          "anlatim": "Re, Mi, Mi, Re çal. İki Mi boyunca parmağın aynı yerde kalsın. Son Re için kaldır.",
+          "ipucu": "Sağ el her tıkta teli yeniden çeksin.",
+          "bak": "İkinci Mi’de sol parmak yerinde mi?",
+          "kurtarma": "Mi değişiyorsa yalnız iki Mi’yi art arda çal.",
+          "kontrol": "Ortadaki sesler aynı, son ses ilkine dönüyor.",
+          "en": {
+            "baslik": "Repeat E",
+            "anlatim": "Play D, E, E, D. Keep your finger in place for both Es. Lift it for the final D.",
+            "ipucu": "Pluck again with your right hand on each click.",
+            "bak": "Does the left finger stay put for the second E?",
+            "kurtarma": "If the pitch changes, practise just the two Es together.",
+            "yer": "Open D · E with finger 1 on D"
+          },
+          "hedef": {
+            "notalar": "D3 E3 E3 D3",
+            "tempo": 44,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cello-4",
+      "enstruman": "cello",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "La telinde Si",
+      "en": "B on the A string",
+      "alt": "Aynı parmakla iki telde kısa bir ezgi çal.",
+      "alt_en": "Play a short tune on two strings with the same finger.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La’dan Si’ye",
+          "anlatim": "En ince teli boş çek. Mi’yi bulduğun hizaya bu kez La telinde birinci parmağını koy. Si’yi çek, parmağını kaldırıp La’ya dön.",
+          "ipucu": "Si için akort ekranında B3’ü ara.",
+          "bak": "Sol işaret parmağı La teline mi basıyor?",
+          "kurtarma": "Si bulanıksa elini gevşet ve parmağını tele dik indir.",
+          "kontrol": "Ses yükselip ilk La’ya dönüyor.",
+          "en": {
+            "baslik": "From A to B",
+            "anlatim": "Pluck the thinnest string open. Place finger one on A at the same level where you found E on D. Pluck B, lift your finger and return to A.",
+            "ipucu": "Look for B3 on the tuner.",
+            "bak": "Is the left index finger pressing the A string?",
+            "kurtarma": "If B sounds muffled, relax your hand and drop the finger straight onto the string.",
+            "yer": "Open A · B with finger 1 on A"
+          },
+          "hedef": {
+            "notalar": "A3 B3 A3",
+            "tempo": 42,
+            "yer": "Boş La · Si için La telinde 1. parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki telde aynı hareket",
+          "anlatim": "Re, Mi çal. Parmağını kaldır. La teline geçip La, Si çal. Her tıkta bir ses ver.",
+          "ipucu": "Her çift boş telle başlar.",
+          "bak": "La’ya geçerken sol parmak kalkıyor mu?",
+          "kurtarma": "Geçişte takılırsan önce yalnız Mi’den boş La’ya geç.",
+          "kontrol": "Her iki çiftte de ikinci ses daha ince.",
+          "en": {
+            "baslik": "One movement on two strings",
+            "anlatim": "Play D, E. Lift your finger. Move to the A string and play A, B. Play one note per click.",
+            "ipucu": "Each pair starts on an open string.",
+            "bak": "Does the left finger lift for A?",
+            "kurtarma": "If the change feels awkward, practise just E to open A.",
+            "yer": "Open D · E with finger 1 on D · Open A · B with finger 1 on A"
+          },
+          "hedef": {
+            "notalar": "D3 E3 A3 B3",
+            "tempo": 44,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak · Boş La · Si için La telinde 1. parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soru ve cevap",
+          "anlatim": "Önce Re, Mi, La, Si ile sor. Ardından La, La, Mi, Re ile cevap ver. Telleri eşit aralıklarla çek.",
+          "ipucu": "Cevaptaki ikinci La’dan sonra Re teline dön.",
+          "bak": "Mi’ye dönerken parmak Re telinde mi?",
+          "kurtarma": "Cevabı tek başına çal, sonra soruyla birleştir.",
+          "kontrol": "Si en tiz ses, ezgi başladığı Re’de bitiyor.",
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "Ask a question with D, E, A, B. Answer with A, A, E, D. Space the plucks evenly.",
+            "ipucu": "Return to the D string after the second A in the answer.",
+            "bak": "Is your finger on the D string when you return to E?",
+            "kurtarma": "Play the answer alone, then put it together with the question.",
+            "yer": "Open D · E with finger 1 on D · Open A · B with finger 1 on A"
+          },
+          "hedef": {
+            "notalar": "D3 E3 A3 B3 A3 A3 E3 D3",
+            "tempo": 46,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak · Boş La · Si için La telinde 1. parmak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cello-5",
+      "enstruman": "cello",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yayla ilk Re",
+      "en": "Your first bowed D",
+      "alt": "Yayı hazırla ve boş Re telinde iki yönde çal.",
+      "alt_en": "Prepare the bow and play open D in both directions.",
+      "dk": 8,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yayı hazırla",
+          "anlatim": "Yayın ucundaki vidayı sağa doğru azar azar çevir. Kıllarla çubuk arasında boşluk açılınca dur. Çubuk hafif kavisli kalsın.",
+          "ipucu": "Kıllara elinle dokunma.",
+          "bak": "Çubuğun ortası hâlâ kıllara doğru kavisli mi?",
+          "kurtarma": "Çubuk düzleştiyse vidayı sola çevirip gevşet.",
+          "kontrol": "Çubuk kavisli ve ortası kıllardan ayrı.",
+          "en": {
+            "baslik": "Prepare the bow",
+            "anlatim": "Turn the end screw clockwise a little at a time. Stop when there is a gap between hair and stick. Keep a slight curve in the stick.",
+            "ipucu": "Avoid touching the hair with your fingers.",
+            "bak": "Does the middle of the stick still curve towards the hair?",
+            "kurtarma": "If the stick is straight, turn the screw anticlockwise to loosen it."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Reçine sür",
+          "anlatim": "Vidanın yanındaki kalın parçaya topuk denir. Yay kıllarını topuktan uca kadar reçinenin üzerinde hafifçe ileri geri gezdir.",
+          "ipucu": "Az reçineyle başla.",
+          "bak": "Reçine yayın iki ucuna da ulaşıyor mu?",
+          "kurtarma": "Çalarken toz bulutu çıkarsa daha fazla sürme.",
+          "kontrol": "Kıllar reçineye boydan boya temas ediyor.",
+          "en": {
+            "baslik": "Apply rosin",
+            "anlatim": "The thick part near the screw is the frog. Run the bow hair lightly back and forth over the rosin from frog to tip.",
+            "ipucu": "Start with a little rosin.",
+            "bak": "Does the rosin reach both ends of the bow hair?",
+            "kurtarma": "If you see a cloud of dust as you play, skip any further application."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yayı tut",
+          "anlatim": "Sağ başparmağını büküp topukla çubuğun birleştiği köşeye koy. Orta parmağını topuğun metal kenarına, yüzük ve serçe parmaklarını yanına yerleştir. İşaret parmağını biraz ayır.",
+          "ipucu": "Parmakların doğal kıvrımını koru.",
+          "bak": "Başparmak bükülü mü, işaret parmağı biraz ayrı mı?",
+          "kurtarma": "Elin yorulursa yayı bırakıp dinlen. Sonra parmaklarını gevşekçe yerleştir.",
+          "kontrol": "Parmaklar yuvarlak, başparmak kilitlenmiyor.",
+          "en": {
+            "baslik": "Hold the bow",
+            "anlatim": "Bend your right thumb into the corner where the frog meets the stick. Set your middle finger at the metal edge of the frog, with ring and little fingers beside it. Leave a little more space for the index finger.",
+            "ipucu": "Keep the natural curve of your fingers.",
+            "bak": "Is the thumb bent and the index finger slightly apart?",
+            "kurtarma": "If your hand tires, put the bow down and rest. Then set your fingers loosely in place."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sağa çek, sola dön",
+          "anlatim": "Topukla yayın ortası arasında bir noktadan başla. Yay kıllarını tuşenin bittiği yerle köprünün tam ortasında boş Re teline koy. İlk tıkta yayı sağına çek. İkinci tıkta sola it.",
+          "ipucu": "Yayın ağırlığını tel taşısın.",
+          "bak": "Yay aynı noktadan geçiyor mu?",
+          "kurtarma": "Yay ses çıkarmadan kayıyorsa biraz reçine sür. İki tel duyarsan yayı yalnız Re’ye yerleştir.",
+          "kontrol": "Gidişte ve dönüşte tek bir Re duyuluyor.",
+          "en": {
+            "baslik": "Draw right, return left",
+            "anlatim": "Start between the frog and the middle of the bow. Set the hair on open D halfway between the end of the fingerboard and the bridge. Draw the bow to your right on the first click. Push it left on the second.",
+            "ipucu": "Let the string support the bow.",
+            "bak": "Does the bow travel over the same contact point?",
+            "kurtarma": "If the bow slides silently, add a little rosin. If you hear two strings, reset on D alone.",
+            "yer": "Open D"
+          },
+          "hedef": {
+            "notalar": "D3 D3",
+            "tempo": 40,
+            "yer": "Boş Re"
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Yayı kaldır",
+          "anlatim": "Çalışma bitince vidayı sola çevirip kılları gevşet. Yayı kutusuna koy.",
+          "ipucu": "Kaldırmadan önce gevşet.",
+          "bak": "Kılların gerginliği azaldı mı?",
+          "kurtarma": "Kıllar daha da geriliyorsa çevirme yönünü kontrol et.",
+          "kontrol": "Çubuğun doğal kavisi belirginleşiyor.",
+          "en": {
+            "baslik": "Put the bow away",
+            "anlatim": "After practice, turn the screw anticlockwise to loosen the hair. Put the bow in its case.",
+            "ipucu": "Loosen before storing.",
+            "bak": "Is there less tension in the hair?",
+            "kurtarma": "If the hair gets tighter, check which way you are turning the screw."
+          }
+        }
+      ]
+    },
+    {
+      "id": "cello-6",
+      "enstruman": "cello",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Yayla Re ve Mi",
+      "en": "Bowing D and E",
+      "alt": "Tek telde yay yönünü ve sol parmağını birlikte değiştir.",
+      "alt_en": "Coordinate bow changes and your left finger on one string.",
+      "dk": 7,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Başlangıç noktanı bul",
+          "anlatim": "Yayı yeniden gererken çubuğun kavisini koru. Başparmağını büküp yayı tut. Topukla yayın ortası arasında bir noktadan başla. Yay kıllarını tuşeyle köprü arasının ortasında Re teline koy.",
+          "ipucu": "Sol elin şimdilik boşta kalsın.",
+          "bak": "Yay yalnız Re teline mi değiyor?",
+          "kurtarma": "Elin kasılırsa dur, dinlen ve yayı yeniden tut.",
+          "kontrol": "Yay Re telinde dengede, sağ parmaklar kıvrık.",
+          "en": {
+            "baslik": "Find your starting point",
+            "anlatim": "Keep the stick curved as you tighten the bow again. Hold it with your thumb bent. Start between the frog and the middle of the bow. Set the hair on D midway between the fingerboard and bridge.",
+            "ipucu": "Keep your left hand clear for now.",
+            "bak": "Is the bow touching only D?",
+            "kurtarma": "If your hand tenses up, pause, rest and take up the bow again."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yumuşak dönüş",
+          "anlatim": "Boş Re’de sağa, sola, sağa, sola çal. Her tıkta yön değiştir. Dönüşten hemen önce yayı biraz yavaşlat.",
+          "ipucu": "Yeni yöne yumuşak başla.",
+          "bak": "Yay dönüşte köprüye doğru kayıyor mu?",
+          "kurtarma": "Dönüşte sert bir ses çıkarsa elinin ağırlığını biraz azalt.",
+          "kontrol": "Yön değişirken ani bir vurgu duyulmuyor.",
+          "en": {
+            "baslik": "A gentle bow change",
+            "anlatim": "Bow open D to the right, left, right, left. Change direction on each click. Slow the bow slightly just before turning.",
+            "ipucu": "Start gently in the new direction.",
+            "bak": "Does the bow drift towards the bridge at the turn?",
+            "kurtarma": "If you hear a bump, lighten your hand a little at the change.",
+            "yer": "Open D"
+          },
+          "hedef": {
+            "notalar": "D3 D3 D3 D3",
+            "tempo": 44,
+            "yer": "Boş Re"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yay dönerken Mi’ye bas",
+          "anlatim": "Sağa boş Re çal. Sola dönerken birinci parmağınla Mi’ye bas. Sağa dönerken Mi’de kal. Son dönüşte parmağını kaldırıp Re çal.",
+          "ipucu": "İki Mi için iki ayrı yay kullan.",
+          "bak": "Sol parmak iki Mi boyunca sabit mi?",
+          "kurtarma": "Önce yalnız Re ve Mi’yi yayla çal. Sonra devamını ekle.",
+          "kontrol": "Ortadaki iki Mi aynı yükseklikte duyuluyor.",
+          "en": {
+            "baslik": "Place E as the bow turns",
+            "anlatim": "Bow open D to the right. Place finger one for E as you turn left. Keep E down as you turn right. Lift for D on the final turn.",
+            "ipucu": "Use separate bows for the two Es.",
+            "bak": "Does the left finger stay still through both Es?",
+            "kurtarma": "Bow just D and E first. Then add the rest.",
+            "yer": "Open D · E with finger 1 on D"
+          },
+          "hedef": {
+            "notalar": "D3 E3 E3 D3",
+            "tempo": 44,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki cümleyi birleştir",
+          "anlatim": "Sağa çekerek başla. Re, Mi, Mi, Re çal. Durmadan Mi, Re, Mi, Re ile bitir. Her tıkta yay yönünü değiştir.",
+          "ipucu": "İkinci cümlede parmağın her seste inip kalksın.",
+          "bak": "Son Re’de parmak telden ayrılıyor mu?",
+          "kurtarma": "Önce ikinci cümleyi tek başına dene. Elin yorulursa ara ver.",
+          "kontrol": "İlk cümlede Mi tekrarlanıyor, ikincide Mi ile Re sırayla duyuluyor.",
+          "en": {
+            "baslik": "Join two phrases",
+            "anlatim": "Start with a bow to the right. Play D, E, E, D. Continue straight into E, D, E, D. Change bow direction on each click.",
+            "ipucu": "In the second phrase, alternate placing and lifting the finger.",
+            "bak": "Is the finger off the string for the last D?",
+            "kurtarma": "Try the second phrase alone first. Rest if your hand tires.",
+            "yer": "Open D · E with finger 1 on D"
+          },
+          "hedef": {
+            "notalar": "D3 E3 E3 D3 E3 D3 E3 D3",
+            "tempo": 48,
+            "yer": "Boş Re · Mi için Re telinde 1. parmak"
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çalışmayı bitir",
+          "anlatim": "Vidayı sola çevirip kılları gevşet ve yayı kutusuna yerleştir.",
+          "ipucu": "Yay gergin kalmasın.",
+          "bak": "Çubuk yeniden daha kavisli mi?",
+          "kurtarma": "Kıllar hâlâ gerginse vidayı biraz daha sola çevir.",
+          "kontrol": "Yay kutusunda, kıllar gevşek.",
+          "en": {
+            "baslik": "Finish practice",
+            "anlatim": "Turn the screw anticlockwise to loosen the hair and place the bow in its case.",
+            "ipucu": "Release the bow tension.",
+            "bak": "Has the stick regained its deeper curve?",
+            "kurtarma": "If the hair is still taut, turn the screw a little further anticlockwise."
+          }
+        }
+      ]
+    }
+  ]
+}

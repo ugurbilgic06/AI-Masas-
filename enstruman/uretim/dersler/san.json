@@ -1,0 +1,398 @@
+{
+  "dersler": [
+    {
+      "id": "san-1",
+      "enstruman": "san",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Rahat duruş ve nefes",
+      "en": "Posture and breathing",
+      "alt": "Dengeni bul ve nefesini dinle.",
+      "alt_en": "Find your balance and listen to your breath.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dengeni bul",
+          "en": {
+            "baslik": "Find your balance",
+            "anlatim": "Stand with your feet slightly apart and your weight evenly distributed. If you prefer to sit, keep your back upright.",
+            "ipucu": "Stay upright and relaxed.",
+            "bak": "Are you leaning to one side?",
+            "kurtarma": "If standing feels awkward, sit on a chair."
+          },
+          "anlatim": "Ayaklarını hafifçe aç. Ağırlığını iki ayağına eşit ver. Oturmayı seçersen sırtını dik tut.",
+          "ipucu": "Dik ve rahat dur.",
+          "bak": "Gövden bir yana eğiliyor mu?",
+          "kontrol": "Gövden ortada, sırtın dik.",
+          "kurtarma": "Ayakta rahat edemiyorsan sandalyeye otur."
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sessizce nefes al",
+          "en": {
+            "baslik": "Breathe in quietly",
+            "anlatim": "Breathe in comfortably through your nose. Let the air out quietly through your mouth. Let the next breath come naturally.",
+            "ipucu": "In through the nose, out through the mouth.",
+            "bak": "Can you hear a blowing sound as you breathe out?",
+            "kurtarma": "If you’re pushing the air out, return to normal breathing."
+          },
+          "anlatim": "Burnundan rahatça nefes al. Ağzından sessizce ver. Bir sonraki nefesin kendiliğinden gelsin.",
+          "ipucu": "Burundan al, ağızdan ver.",
+          "bak": "Nefes verirken üfleme sesi geliyor mu?",
+          "kontrol": "Nefesin neredeyse duyulmuyor.",
+          "kurtarma": "Havayı itiyorsan normal nefesine dön."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Nefesle dudaklarını titreştir",
+          "en": {
+            "baslik": "Let your breath flutter your lips",
+            "anlatim": "Bring your lips loosely together. Blow as if making bubbles underwater. Leave your singing voice out for now. Stop before you run out of air.",
+            "ipucu": "Keep your lips loose.",
+            "bak": "Do your lips flutter gently?",
+            "kurtarma": "If the flutter won’t start, loosen your lips and try a short puff."
+          },
+          "anlatim": "Dudaklarını gevşekçe birleştir. Suya baloncuk üfler gibi hava ver. Henüz bir nota söyleme. Nefesin tükenmeden dur.",
+          "ipucu": "Dudaklarını büzme.",
+          "bak": "Dudakların hafifçe kıpırdıyor mu?",
+          "kontrol": "Kısa bir pırpır sesi duyuyorsun.",
+          "kurtarma": "Titreşim başlamazsa dudaklarını gevşetip kısacık dene."
+        }
+      ]
+    },
+    {
+      "id": "san-2",
+      "enstruman": "san",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Titreşime ses kat",
+      "en": "Add your voice to the trill",
+      "alt": "Dudak titreşimiyle tek bir sesi sürdür.",
+      "alt_en": "Hold a steady pitch on a lip trill.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce yalnız hava",
+          "en": {
+            "baslik": "Start with air alone",
+            "anlatim": "Breathe in through your nose. Let your lips flutter briefly as you breathe out. Stop if you feel tension or pain.",
+            "ipucu": "Keep it short.",
+            "bak": "Are your lips vibrating freely?",
+            "kurtarma": "If your lips tighten, pause. Start again with a quiet breath."
+          },
+          "anlatim": "Burnundan nefes al. Hava verirken dudaklarını kısa süre titreştir. Gerilme ya da ağrı hissedersen dur.",
+          "ipucu": "Kısa tut.",
+          "bak": "Dudaklar serbestçe titreşiyor mu?",
+          "kontrol": "Dudaklarında kısa bir titreşim görüyorsun.",
+          "kurtarma": "Dudakların sıkışıyorsa ara ver. Sonra sessiz bir nefesle başla."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Motor sesi çıkar",
+          "en": {
+            "baslik": "Make a motor sound",
+            "anlatim": "Now add a comfortable note to the flutter. Make a little motor sound, “brrr”.",
+            "ipucu": "Listen for your voice under the flutter.",
+            "bak": "Can you hear a note along with the flutter?",
+            "kurtarma": "If you hear only air, rest and try a short “brrr”."
+          },
+          "anlatim": "Şimdi titreşime rahatça çıkarabildiğin bir ses ekle. Küçük bir motor gibi “brrr” yap.",
+          "ipucu": "Pırpırın altında sesini dinle.",
+          "bak": "Titreşimle birlikte bir nota duyuyor musun?",
+          "kontrol": "Pırpıra belirgin bir ses eşlik ediyor.",
+          "kurtarma": "Yalnız hava duyuyorsan dinlen. Sonra kısa bir “brrr” dene."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı seste kal",
+          "en": {
+            "baslik": "Stay on one pitch",
+            "anlatim": "Start with an easy “brrr”. Keep the pitch steady as you count to two silently. Finish while you still have air.",
+            "ipucu": "Listen to the ending.",
+            "bak": "Does the pitch drop at the end?",
+            "kurtarma": "If the pitch drops, finish after one count."
+          },
+          "anlatim": "Rahat bir “brrr” ile başla. İçinden ikiye sayarken sesini aynı incelikte tut. Hâlâ nefesin varken bitir.",
+          "ipucu": "Sonunu dinle.",
+          "bak": "Ses sona doğru kalınlaşıyor mu?",
+          "kontrol": "Başta ve sonda aynı notayı duyuyorsun.",
+          "kurtarma": "Ses düşüyorsa tek sayıda bitir."
+        }
+      ]
+    },
+    {
+      "id": "san-3",
+      "enstruman": "san",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Titreşimden ünlüye",
+      "en": "From trill to vowel",
+      "alt": "Aynı notada “a” ve “i” söyle.",
+      "alt_en": "Sing “ah” and “ee” on the same pitch.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sesi “a”ya aç",
+          "en": {
+            "baslik": "Open into “ah”",
+            "anlatim": "Make an easy “brrr”. Open your lips into “ah” without stopping your voice. It should sound like “brrrah”.",
+            "ipucu": "Let the flutter stop while the note continues.",
+            "bak": "Is there a gap before “ah”?",
+            "kurtarma": "If you need a breath in between, shorten the trill."
+          },
+          "anlatim": "Rahat bir “brrr” yap. Sesini kesmeden dudaklarını açıp “a”ya geç. Birlikte “brrra” gibi duyulsun.",
+          "ipucu": "Titreşim bitsin, ses sürsün.",
+          "bak": "“A”dan önce boşluk duyuluyor mu?",
+          "kontrol": "“A” sesi titreşimin hemen ardından geliyor.",
+          "kurtarma": "Arada nefes alman gerekiyorsa “brrr” kısmını kısalt."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bu kez “i” söyle",
+          "en": {
+            "baslik": "Try “ee” this time",
+            "anlatim": "Take a fresh breath. Sing “brrree” the same way. Keep the note steady as you move into “ee”.",
+            "ipucu": "Let only the tone color change.",
+            "bak": "Does the pitch rise as you move into “ee”?",
+            "kurtarma": "If your pitch jumps, find the first note again with a short trill."
+          },
+          "anlatim": "Yeni bir nefes al. Aynı şekilde “brrri” söyle. “İ”ye geçerken notayı koru.",
+          "ipucu": "Yalnızca sesin rengi değişsin.",
+          "bak": "“İ”ye geçerken sesin inceliyor mu?",
+          "kontrol": "Titreşim ve “i” aynı perdede duyuluyor.",
+          "kurtarma": "Sesin sıçrarsa kısa bir “brrr” ile ilk notayı yeniden bul."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki ünlüyü karşılaştır",
+          "en": {
+            "baslik": "Compare the vowels",
+            "anlatim": "Sing “brrrah” once. Take a breath and sing “brrree” starting on the same note. Compare the endings.",
+            "ipucu": "Remember the first pitch.",
+            "bak": "Does the pitch stay the same across the two vowels?",
+            "kurtarma": "If you lose the second pitch, repeat “brrrah” first."
+          },
+          "anlatim": "Bir kez “brrra” söyle. Nefes alıp aynı notadan “brrri” söyle. İki sesin sonunu karşılaştır.",
+          "ipucu": "İlk notayı aklında tut.",
+          "bak": "Ünlüler değişirken perde aynı kalıyor mu?",
+          "kontrol": "“A” ile “i” farklı tınlıyor ama aynı notada bitiyor.",
+          "kurtarma": "İkinci sesi bulamazsan önce “brrra”yı tekrarla."
+        }
+      ]
+    },
+    {
+      "id": "san-4",
+      "enstruman": "san",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Orta Do ve altındaki Si",
+      "en": "Middle C and the B below",
+      "alt": "Tek bir notadan bir adım aşağı in.",
+      "alt_en": "Start on one note and step down.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Aşağı kay",
+          "en": {
+            "baslik": "Slide down",
+            "anlatim": "Start with a voiced lip trill. Slide gently down a little and stop. Stay in your comfortable range.",
+            "ipucu": "A small slide is enough.",
+            "bak": "Does the pitch slide down smoothly?",
+            "kurtarma": "Stop if you feel strain. Make the next slide smaller."
+          },
+          "anlatim": "Sesli bir “brrr” ile başla. Sesini yavaşça biraz kalınlaştır ve dur. Rahat ettiğin aralıkta kal.",
+          "ipucu": "Küçük bir iniş yeter.",
+          "bak": "Ses aşağı doğru kesintisiz kayıyor mu?",
+          "kontrol": "Sesin başladığından daha kalın bitiyor.",
+          "kurtarma": "Zorlanırsan dur. Sonraki denemede daha az in."
+        },
+        {
+          "tur": "nota",
+          "baslik": "Orta Do’yu söyle",
+          "en": {
+            "baslik": "Sing middle C",
+            "anlatim": "Listen to middle C (C4). When it stops, sing C on a short “ah”. If it feels more comfortable, you can sing all the notes an octave below the example in this step and the following note exercises. If this note feels uncomfortable, practice on a pitch that feels easy.",
+            "ipucu": "Listen first, then sing.",
+            "bak": "Can you sing C comfortably in your chosen octave?",
+            "kurtarma": "If unsure, listen to C again and try “ee” this time."
+          },
+          "anlatim": "Orta Do’yu (C4) dinle. Ses kesilince kısa bir “a” ile Do’yu söyle. Daha rahatsa bu adımda ve sonraki nota alıştırmalarında tüm notaları örnekten bir oktav aşağıda söyleyebilirsin. Bu nota rahat gelmiyorsa kendi rahat sesinde çalış.",
+          "ipucu": "Önce dinle, sonra söyle.",
+          "bak": "Seçtiğin oktavda Do’yu rahatça söyleyebiliyor musun?",
+          "kontrol": "Örnekle kendi sesini art arda duyup karşılaştırabiliyorsun.",
+          "kurtarma": "Emin değilsen Do’yu tekrar dinle ve bu kez “i” ile dene.",
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’dan Si’ye in",
+          "en": {
+            "baslik": "Step down from C to B",
+            "anlatim": "Listen to C and the B just below it. Sing one “ah” per beat, first C and then B.",
+            "ipucu": "The second note is slightly lower.",
+            "bak": "Can you hear two distinct notes?",
+            "kurtarma": "If the notes blur together, leave a short gap between them."
+          },
+          "anlatim": "Do ve hemen altındaki Si’yi dinle. Her vuruşta bir “a” söyle. İlk ses Do, ikincisi Si.",
+          "ipucu": "İkinci ses biraz daha kalın.",
+          "bak": "İki ayrı nota duyuyor musun?",
+          "kontrol": "İkinci “a” ilkinden daha kalın duyuluyor.",
+          "kurtarma": "Sesler birbirine karışırsa aralarına kısa bir sessizlik koy.",
+          "hedef": {
+            "notalar": "C4 B3",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "san-5",
+      "enstruman": "san",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Do’dan Re’ye ve geri",
+      "en": "From C to D and back",
+      "alt": "Bir adım yüksel ve başladığın sese dön.",
+      "alt_en": "Step up and return to your starting note.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yukarı kay",
+          "en": {
+            "baslik": "Slide up",
+            "anlatim": "On an easy voiced lip trill, slide gently up a little. Stop before you feel tension.",
+            "ipucu": "Go up just a little.",
+            "bak": "Does the pitch rise without a break?",
+            "kurtarma": "If the flutter stops, try a trill on one steady pitch first."
+          },
+          "anlatim": "Rahat bir “brrr” yaparken sesini yavaşça biraz incelt. Gerilmeden dur.",
+          "ipucu": "Azıcık yüksel.",
+          "bak": "Ses kesilmeden inceliyor mu?",
+          "kontrol": "Sonda daha ince bir ses duyuyorsun.",
+          "kurtarma": "Titreşim kesilirse önce tek seste “brrr” yap."
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir adım yukarı",
+          "en": {
+            "baslik": "One step up",
+            "anlatim": "Listen to middle C and the D above it. Sing C for one beat and D for one beat, both on “ee”.",
+            "ipucu": "This time the second note is higher.",
+            "bak": "Does the second “ee” go up?",
+            "kurtarma": "If D feels uncomfortable, start on an easier note and step up a little."
+          },
+          "anlatim": "Orta Do’yu ve üstündeki Re’yi dinle. Bir vuruş Do, bir vuruş Re söyle. İkisinde de “i” kullan.",
+          "ipucu": "Bu kez ikinci ses daha ince.",
+          "bak": "İkinci “i” yukarı çıkıyor mu?",
+          "kontrol": "Re, Do’dan daha ince duyuluyor.",
+          "kurtarma": "Re rahat gelmezse daha rahat bir sesten başlayıp biraz yüksel.",
+          "hedef": {
+            "notalar": "C4 D4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’ya dön",
+          "en": {
+            "baslik": "Return to C",
+            "anlatim": "Sing one “ee” per beat. Go up from C to D, then back down to C. Compare the first and last notes.",
+            "ipucu": "The middle note is the highest.",
+            "bak": "Does the last pitch match the first?",
+            "kurtarma": "If you miss the return, sing just D and C first."
+          },
+          "anlatim": "Her vuruşta bir “i” söyle. Do’dan Re’ye çık, sonra yeniden Do’ya in. İlk ve son sesi karşılaştır.",
+          "ipucu": "Ortadaki ses en ince.",
+          "bak": "Son ses ilkine benziyor mu?",
+          "kontrol": "Kısa bir yükselişten sonra başlangıç notasını duyuyorsun.",
+          "kurtarma": "Dönüşü kaçırırsan önce yalnız Re ve Do’yu söyle.",
+          "hedef": {
+            "notalar": "C4 D4 C4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "san-6",
+      "enstruman": "san",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Üç notayla kısa bir ezgi",
+      "en": "A short tune with three notes",
+      "alt": "Si, Do ve Re’yi eşit vuruşlarla birleştir.",
+      "alt_en": "Combine B, C and D in a steady beat.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Si’den Do’ya çık",
+          "en": {
+            "baslik": "Step up from B to C",
+            "anlatim": "Listen to the B just below middle C. Sing up from B to C on “ah”, giving each note one beat.",
+            "ipucu": "B is lower, C is higher.",
+            "bak": "Are the notes equally long?",
+            "kurtarma": "If B feels difficult, pick an easy pitch and step up from there."
+          },
+          "anlatim": "Orta Do’nun hemen altındaki Si’yi dinle. “A” ile Si’den Do’ya çık. Her sese bir vuruş ayır.",
+          "ipucu": "Si altta, Do üstte.",
+          "bak": "İki nota eşit uzunlukta mı?",
+          "kontrol": "Eşit süren iki ses duyuyorsun, ikincisi daha ince.",
+          "kurtarma": "Si zor gelirse rahat bir ses seç ve oradan bir adım çık.",
+          "hedef": {
+            "notalar": "B3 C4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Son iki sesi çalış",
+          "en": {
+            "baslik": "Practice the last two notes",
+            "anlatim": "Now step down from D to C. Sing one “ah” per beat. End on C as before.",
+            "ipucu": "Approach C from above this time.",
+            "bak": "Does the second note step down?",
+            "kurtarma": "If you mix up the direction, listen to D and C again."
+          },
+          "anlatim": "Şimdi Re’den Do’ya in. Her vuruşta bir “a” söyle. Az önceki gibi Do’da bitir.",
+          "ipucu": "Bu kez Do’ya yukarıdan gel.",
+          "bak": "İkinci ses aşağı iniyor mu?",
+          "kontrol": "İnişin sonunda tanıdık Do’yu duyuyorsun.",
+          "kurtarma": "Yönü karıştırırsan Re ile Do’yu yeniden dinle.",
+          "hedef": {
+            "notalar": "D4 C4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki parçayı birleştir",
+          "en": {
+            "baslik": "Join the two parts",
+            "anlatim": "Listen to B, C, D, C first. Then sing one “ah” on each beat. Go up two steps and down one.",
+            "ipucu": "The highest note comes on beat three.",
+            "bak": "Do you return to C after D?",
+            "kurtarma": "Stop if you’re short of air. Sing B and C, take a breath, then add D and C."
+          },
+          "anlatim": "Önce Si, Do, Re, Do dizisini dinle. Sonra her vuruşta bir “a” söyle. İki adım çıkıp bir adım in.",
+          "ipucu": "En ince ses üçüncü vuruşta.",
+          "bak": "Re’den sonra Do’ya dönüyor musun?",
+          "kontrol": "İkinci ve son vuruşta aynı notayı duyuyorsun.",
+          "kurtarma": "Nefesin azalırsa dur. Si ile Do’yu söyle, nefes alıp Re ile Do’yu ekle.",
+          "hedef": {
+            "notalar": "B3 C4 D4 C4",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}
