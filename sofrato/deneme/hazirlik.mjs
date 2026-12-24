@@ -79,17 +79,17 @@ function kontrol(ad, kosul, ayrinti = "") {
 const s = (kod, arg) => page.evaluate(kod, arg);
 const ekran = () => s(() => window.__sofrato.ui.ekran);
 const tarifeGit = (id) => s((id) => { const x = window.__sofrato; x.git("tarif", x.tarifBul(id)); }, id);
-const PISIR = /Şefle pişir|adımdan devam et|Yeniden/;
 const durumYazisi = () => page.locator(".durum-yazi").innerText();
 
 await page.goto(ADRES);
-await page.locator(".serit .kart").first().waitFor();
+await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
 await bekle(800);
 
 console.log("Yeni pişirme: önce hazırlık");
 await tarifeGit("menemen");
 await bekle(500);
-await page.getByRole("button", { name: PISIR }).first().click();
+kontrol("dokunmadan her adım okunur", (await page.locator(".adim-listesi .adim-anlatim:visible").count()) === menemen.adimlar.length);
+await page.locator(".tarif .dugme.pisir").click();
 await bekle(400);
 kontrol("hazırlık ekranı açılır", (await ekran()) === "hazirlik");
 kontrol("canlı şef başlamaz", (await s(() => !!window.__sofrato.ders.etkin)) === false);
@@ -148,7 +148,7 @@ console.log("Geri ve yeniden giriş");
 await s(() => window.__sofrato.geri());
 await bekle(400);
 kontrol("geri tarif ekranına döner", (await ekran()) === "tarif");
-await page.getByRole("button", { name: PISIR }).first().click();
+await page.locator(".tarif .dugme.pisir").click();
 await bekle(400);
 kontrol("işaretler korunur", (await ekran()) === "hazirlik" && (await durumYazisi()).includes(`${ekipmanSayisi ? 3 : 2}/${toplam}`));
 
@@ -186,7 +186,7 @@ await bekle(1200);
 await s(() => { const x = window.__sofrato; x.git("tarif", x.tarifBul("serbest")); });
 await bekle(500);
 if ((await s(() => window.__sofrato.ui.tarif?.id)) === "serbest") {
-  await page.getByRole("button", { name: PISIR }).first().click();
+  await page.locator(".tarif .dugme.pisir").click();
   await bekle(600);
   kontrol("serbest pişirmede hazırlık yok", (await ekran()) === "ders");
   await s(() => window.__sofrato.ders.etkin?.bitir(null, "kullanici"));
@@ -201,7 +201,7 @@ const zemin = await s(() => getComputedStyle(document.querySelector(".ekran")).b
 kontrol("koyu zemin", zemin === "rgb(22, 18, 14)", zemin);
 await tarifeGit("karniyarik");
 await bekle(500);
-await page.getByRole("button", { name: PISIR }).first().click();
+await page.locator(".tarif .dugme.pisir").click();
 await bekle(500);
 await page.locator(".liste .isaret").nth(1).click();
 await bekle(200);

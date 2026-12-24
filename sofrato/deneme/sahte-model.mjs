@@ -139,6 +139,24 @@ const DOLAP_TARIF = {
   ],
   guvenlik: [],
 };
+// Keşfet'ten istenen falafel, adıyla ve malzemesiyle tekrar aranabilsin.
+const FALAFEL = {
+  baslik: "Falafel", alt: "Nohut köftesi", raf: "ev", seviye: "Çırak", sure_dk: 35, aktif_dk: 15,
+  malzemeler: [
+    { ad: "nohut", miktar: 200, birim: "g", not: "önceden ıslatılmış", yan: false },
+    { ad: "soğan", miktar: 1, birim: "adet", not: "", yan: false },
+    { ad: "maydanoz", miktar: 1, birim: "demet", not: "", yan: false },
+    { ad: "kimyon", miktar: 1, birim: "çay kaşığı", not: "", yan: false },
+    { ad: "zeytinyağı", miktar: 2, birim: "yemek kaşığı", not: "", yan: false },
+  ],
+  adimlar: [
+    { baslik: "Harcı hazırla", anlatim: "Nohudu süz, soğan ve maydanozla rondodan geçir.", kontrol: "Harcın taneli mi?", hedef: "taneli harç", bekle_dk: 0 },
+    { baslik: "Köfteleri şekillendir", anlatim: "Kimyonu ekle, harcı küçük köftelere ayır.", kontrol: "Köfteler dağılmadan duruyor mu?", hedef: "", bekle_dk: 0 },
+    { baslik: "Fırında pişir", anlatim: "Köftelere yağ sür, 200 °C fırında içi pişene kadar kızart.", kontrol: "Dışı kızardı mı?", hedef: "", bekle_dk: 20 },
+  ],
+  guvenlik: [],
+};
+
 // Gördüğünü pişir (şema "tarif"): yazıda "TARIFYOK" geçerse tarif yok; dolabı fotoğrafla (şema "dolap_foto").
 const GOR = {
   tarif_var: true, neden: "", baslik: "Fırında feta makarna", alt: "Videodaki viral tarif, 2 kişilik", raf: "viral", seviye: "Çırak", kisi: 2, sure_dk: 35, aktif_dk: 10,
@@ -191,7 +209,8 @@ function desenOku(req, res) {
     const yazi = (Array.isArray(parcalar) ? parcalar : [{ text: String(parcalar || "") }]).map((c) => c.text || "").join(" ");
     if (sema === "tarif") log("gor", "model=" + x.model, "video=" + (Array.isArray(parcalar) ? parcalar.some((c) => c.type === "video_url") : false), "resim=" + resimler.length, JSON.stringify(yazi.slice(0, 120)));
     if (sema === "dolap_foto") log("dolap-foto", "resim=" + resimler.length);
-    const icerik = sema === "tarif" ? (/TARIFYOK/.test(yazi) || (resimler.length && Math.max(...resimler) < 30000) ? { ...GOR, tarif_var: false, neden: "Burada bir tarif bulamadım.", adimlar: [], malzemeler: [], belirsiz: [] } : /^\s*Yemeğin fotoğrafı:/.test(yazi) ? GOR_YEMEK : GOR) : sema === "dolap_foto" ? (resimler.length && Math.max(...resimler) < 30000 ? { malzemeler: [], neden: "Fotoğrafta yiyecek göremedim." } : DOLAP_FOTO) : sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? DOLAP_TARIF : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
+    const yemekTarifi = /"baslik"\s*:\s*"falafel"/i.test(yazi) ? FALAFEL : DOLAP_TARIF;
+    const icerik = sema === "tarif" ? (/TARIFYOK/.test(yazi) || (resimler.length && Math.max(...resimler) < 30000) ? { ...GOR, tarif_var: false, neden: "Burada bir tarif bulamadım.", adimlar: [], malzemeler: [], belirsiz: [] } : /^\s*Yemeğin fotoğrafı:/.test(yazi) ? GOR_YEMEK : GOR) : sema === "dolap_foto" ? (resimler.length && Math.max(...resimler) < 30000 ? { malzemeler: [], neden: "Fotoğrafta yiyecek göremedim." } : DOLAP_FOTO) : sema === "dolap_oneri" ? DOLAP_ONERI : sema === "dolap_tarif" ? yemekTarifi : yok ? { ...DESEN, desen: false, neden: "Fotoğrafta bir tarif göremedim.", adimlar: [], malzemeler: [], belirsiz: [] } : DESEN;
     if (sema?.startsWith("dolap")) log("dolap-istek", (x.messages || [])[1]?.content || "");
     setTimeout(() => {
       res.writeHead(200, { "Content-Type": "application/json" });

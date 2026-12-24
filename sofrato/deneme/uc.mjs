@@ -53,13 +53,12 @@ async function gir(page) {
   // İlk açılışın 3. ve 4. adımı: şef seçimi ve mutfak profili (rıza en sonda kaydedilir).
   await page.getByRole("button", { name: /^Devam et$/ }).click();
   await page.getByRole("button", { name: /^Mutfağa geç$/ }).click();
-  await page.getByText("Dolabında ne var?").waitFor();
+  await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
 }
-const PISIR = /Şefle pişir|adımdan devam et|Yeniden/;
 /** Mutfak'taki ilk tarif kartını açar (tarif ekranı). */
 async function tarifAc(page) {
-  await page.locator("button.kart").first().click();
-  await page.getByRole("button", { name: PISIR }).first().waitFor();
+  await page.locator(".mutfak .raf:not(.okul) button.kart").first().click();
+  await page.locator(".tarif .dugme.pisir").waitFor();
 }
 // Yeni pişirmede önce hazırlık ekranı açılır; "Pişirmeye başla" canlı şef ekranına geçirir. Yarım kalan pişirme doğrudan açılır.
 async function hazirliktanGec(page) {
@@ -68,7 +67,7 @@ async function hazirliktanGec(page) {
 }
 async function derseGir(page) {
   await tarifAc(page);
-  await page.getByRole("button", { name: PISIR }).first().click();
+  await page.locator(".tarif .dugme.pisir").click();
   await hazirliktanGec(page);
 }
 const ekranAdi = (page) => page.evaluate(() => window.__sofrato?.ui?.ekran);

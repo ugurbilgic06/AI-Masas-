@@ -1,7 +1,10 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
+  import { aramaDurumu, aramaTarifi, sefOnerisiAcik } from "../cekirdek/dolap.svelte";
   import { t } from "../dil/dil";
   import {
     basaKaydir,
+    desenler,
     favoriler,
     git,
     icerik,
@@ -18,6 +21,7 @@
     DIYETLER,
     rafOzetleri,
     secimVar,
+    sefTarifiOner,
     SEVIYELER,
     SURELER,
     tarifAra
@@ -51,7 +55,23 @@
   // Seçim yokken de tarifAra: "Kendi yemeğin" listede yer almaz, sıra katalog sırası. Favori süzgecinde profil
   // süzgeci uygulanmaz: kullanıcının kendi seçtiği tarif gizlenmesin.
   const favoriSayisi = $derived(favoriler().length);
-  const sonuclar = $derived(tarifAra(kesfet.favori ? icerik.tarifler : liste, icerik.raflar, kesfet, favoriler()));
+  const kayitli = $derived(profilSuzgeci ? desenler().filter(profileUyar) : desenler());
+  const sonuclar = $derived(tarifAra(kesfet.favori ? icerik.tarifler : liste, icerik.raflar, kesfet, favoriler(), kayitli));
+  const q = $derived(kesfet.sorgu.trim());
+  const yazdirabilir = $derived(sefOnerisiAcik() && sefTarifiOner(q, sonuclar));
+  let hata = $state("");
+  let ayrildi = false;
+  onDestroy(() => { ayrildi = true; });
+
+  async function yazdir() {
+    if (aramaDurumu.yaziyor || !yazdirabilir) return;
+    const baslik = q;
+    hata = "";
+    const sonuc = await aramaTarifi(baslik);
+    if (ayrildi || q !== baslik) return;
+    if (sonuc.tarif) git("tarif", sonuc.tarif);
+    else hata = sonuc.neden ?? t("Tarif şu an hazırlanamadı. Bir daha dener misin?");
+  }
 
   function profilSuzgeciDegistir() {
     kesfetProfil.acik = !kesfetProfil.acik;
@@ -107,6 +127,18 @@
     return "";
   }
 </script>
+
+{#snippet sefDugmesi()}
+  {#if yazdirabilir}
+    <div class="yazdir">
+      {#if sonuclar.length}<p>{t("Aradığın bu değil mi?")}</p>{/if}
+      <button class="dugme" disabled={aramaDurumu.yaziyor} onclick={yazdir}>
+        {aramaDurumu.yaziyor ? t("Şef tarifi yazıyor…") : t("“{0}” tarifini şefe yazdır", q)}
+      </button>
+      {#if hata}<p role="alert">{hata}</p>{/if}
+    </div>
+  {/if}
+{/snippet}
 
 {#snippet tarifSatiri(p: Tarif)}
   <button
@@ -168,6 +200,7 @@
           </span>
 
           <input
+            id="kesfet-arama"
             bind:this={aramaAlani}
             bind:value={kesfet.sorgu}
             type="search"
@@ -175,7 +208,7 @@
             placeholder={t("Tarif ya da malzeme ara")}
             enterkeyhint="search"
             autocomplete="off"
-            oninput={() => basaKaydir("kesfet")}
+            oninput={() => { hata = ""; basaKaydir("kesfet"); }}
             onkeydown={(event) => {
               if (eylemTusuMu(event)) {
                 event.currentTarget.blur();
@@ -366,6 +399,7 @@
               {@render tarifSatiri(p)}
             {/each}
           </div>
+          {@render sefDugmesi()}
         {:else}
           <div class="bos-sonuc">
             <svg
@@ -411,6 +445,8 @@
             {:else}
               <h3 class="h3">{t("Bu aramaya uyan tarif yok.")}</h3>
             {/if}
+
+            {@render sefDugmesi()}
 
             <button
               type="button"
@@ -825,6 +861,22 @@
     font-size: 11px;
     font-weight: 650;
     white-space: nowrap;
+  }
+
+  .yazdir {
+    display: grid;
+    width: 100%;
+    gap: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .tarifler + .yazdir {
+    margin-top: 24px;
+  }
+
+  .yazdir [role="alert"] {
+    color: var(--tehlike);
   }
 
   .bos-sonuc {

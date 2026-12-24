@@ -31,13 +31,8 @@
   import { eksikSayisi, marketAc } from "../cekirdek/market.svelte";
   import { uyumsuzluk, uyumsuzlukMetni } from "../icerik/profil";
   import type { Tarif } from "../icerik/tipler";
-  import {
-    KISI_EN_AZ,
-    KISI_EN_COK,
-    malzemeNotu,
-    miktarYaz,
-    oran
-  } from "../icerik/olcu";
+  import { KISI_EN_AZ, KISI_EN_COK } from "../icerik/olcu";
+  import MalzemeListesi from "../tasarim/bilesenler/MalzemeListesi.svelte";
   import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
   import KaynakKarti from "../tasarim/bilesenler/KaynakKarti.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -64,7 +59,6 @@
   // Dolapta olmayan ana malzemeler: "Eksikleri al" marketi ya da alışveriş listesini açar.
   let eksik = $derived(p.id === "serbest" || !p.malzemeler?.length ? 0 : eksikSayisi(p));
   let favori = $derived(favoriMi(p.id));
-  let olcek = $derived(oran(p, kisi));
   let ilerleme = $derived(ilerlemeOku(p.id));
   let sira = $derived(
     Math.max(0, Math.min(ilerleme.adim, p.adimlar.length - 1))
@@ -258,24 +252,7 @@
             {/if}
           </div>
 
-          <ul class="malzeme-listesi">
-            {#each p.malzemeler as m}
-              {const miktar = $derived(miktarYaz(m, olcek))}
-              {const not = $derived(malzemeNotu(m, olcek))}
-              <li>
-                <div class="malzeme-satir">
-                  <span class="malzeme-ad">{m.ad}</span>
-                  {#if miktar}
-                    <span class="nokta" aria-hidden="true"></span>
-                    <span class="miktar mono">{miktar}</span>
-                  {/if}
-                </div>
-                {#if not}
-                  <span class="malzeme-not">{not}</span>
-                {/if}
-              </li>
-            {/each}
-          </ul>
+          <MalzemeListesi tarif={p} {kisi} />
 
           {#if eksik > 0}
             <button class="eksik-al" onclick={() => marketAc("tarif", p)}>
@@ -400,6 +377,7 @@
                   />
                 </div>
 
+                <p class="adim-anlatim">{adim.anlatim}</p>
                 <div
                   class="adim-icerik"
                   id={"adim-icerik-" + i}
@@ -413,8 +391,6 @@
                       baslik={adim.baslik}
                     />
                   {/if}
-
-                  <p>{adim.anlatim}</p>
 
                   {#if adim.kontrol}
                     <div class="ipucu">
@@ -649,51 +625,6 @@
     color: var(--vurgu-yazi);
     font-size: 15px;
     font-weight: 700;
-  }
-
-  .malzeme-listesi {
-    margin-top: 12px;
-  }
-
-  .malzeme-listesi li {
-    padding: 9px 0;
-  }
-
-  .malzeme-satir {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    font-size: 17px;
-    line-height: 1.35;
-  }
-
-  .malzeme-ad {
-    min-width: 0;
-    font-weight: 520;
-    overflow-wrap: anywhere;
-  }
-
-  .nokta {
-    flex: 1;
-    min-width: 12px;
-    border-bottom: 1px dotted var(--soluk);
-  }
-
-  .miktar {
-    flex-shrink: 0;
-    max-width: 52%;
-    color: var(--tarif-yazi);
-    font-weight: 680;
-    text-align: end;
-    overflow-wrap: anywhere;
-  }
-
-  .malzeme-not {
-    display: block;
-    margin-top: 2px;
-    color: var(--ikincil);
-    font-size: 14px;
-    line-height: 1.4;
   }
 
   .ekipman {
@@ -967,8 +898,11 @@
     transform: rotate(180deg);
   }
 
+  .adim-anlatim,
   .adim-icerik {
-    padding: 0 10px 20px 49px;
+    padding: 0 10px 20px;
+    padding-inline-start: 49px;
+    overflow-wrap: anywhere;
     font-size: 16px;
     line-height: 1.55;
   }
@@ -1048,6 +982,7 @@
       font-size: 14px;
     }
 
+    .adim-anlatim,
     .adim-icerik {
       padding-inline-start: 0;
     }
@@ -1238,8 +1173,8 @@
     padding-block-start: 4px;
   }
 
-  .adim-listesi .adim-icerik > p:first-of-type {
-    margin-block-start: 0;
+  .acik .adim-anlatim {
+    padding-bottom: 8px;
   }
 
   @media (max-width: 360px) {

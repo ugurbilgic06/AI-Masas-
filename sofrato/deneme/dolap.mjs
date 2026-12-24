@@ -106,7 +106,7 @@ async function kayiyor() {
 const gunluk = async () => (await fetch(MODEL + "/gunluk")).text();
 
 await page.goto(ADRES);
-await page.getByText("Mercimek çorbası").first().waitFor();
+await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
 await bekle(900);
 
 console.log("Alt menü ve ana sayfa");
@@ -147,7 +147,9 @@ await cek("kesfet-arama");
 await page.getByRole("searchbox").fill("çikolatalı sufle");
 await bekle(400);
 kontrol("sonuç yoksa boş ekran", (await page.locator(".bos-sonuc").count()) === 1);
-await page.getByRole("button", { name: "Süzgeçleri temizle" }).click();
+const bos = page.locator(".bos-sonuc");
+kontrol("boş sonuçta ilk düğme şefe yazdırır", (await bos.getByRole("button").first().innerText()).includes("tarifini şefe yazdır"));
+await bos.getByRole("button", { name: "Süzgeçleri temizle" }).click();
 await bekle(400);
 kontrol("temizle seçimi sıfırlar", (await s(() => window.__sofrato.kesfet.sorgu)) === "" && (await s(() => window.__sofrato.kesfet.sure)) === null);
 
@@ -206,7 +208,7 @@ kontrol("öneri tarife çevrilip açılır", dolapTarifi.dolap === true && /^des
 kontrol("tarif ekranında alt menü yok", (await menu.count()) === 0);
 await cek("dolap-tarif");
 
-await page.getByRole("button", { name: /Şefle pişir|adımdan devam et|Yeniden/ }).first().click();
+await page.locator(".tarif .dugme.pisir").click();
 await hazirliktanGec(page);
 await page.getByRole("button", { name: /Şefi çağır/ }).first().waitFor();
 await bekle(600);

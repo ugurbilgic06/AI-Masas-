@@ -46,6 +46,7 @@ it("yönlendirmede geçen ad düğmenin adıyla aynı", () => {
   const ciftler = [
     ["Devam et", "Bir süredir sessizdin, şefi beklemeye aldım"],
     ["Devam et", CIKTIN],
+    ["Devam et", "Süren işlemiyor. Devam et"],
     ["Satın alımları geri yükle", "Ödemen alındı, abonelik birkaç dakika içinde görünür"],
     ["Favorilere ekle", 'Beğendiğin bir tarifte "Favorilere ekle"ye dokun'],
   ];

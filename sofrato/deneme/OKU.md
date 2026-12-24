@@ -24,6 +24,7 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     NODE_PATH=$(npm root -g) node sofrato/deneme/ekran.mjs [çıktı klasörü]
     NODE_PATH=$(npm root -g) node sofrato/deneme/uc.mjs [izin,kopma,arka,kota,geri]
     NODE_PATH=$(npm root -g) node sofrato/deneme/dolap.mjs
+    NODE_PATH=$(npm root -g) node sofrato/deneme/geribildirim.mjs
     node sofrato/deneme/yenileme.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/paylas.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/davet.mjs
@@ -38,6 +39,7 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `ekran.mjs`: Atölyem'den kaldı, Sofrato'ya uyarlanmadı; ekranlar için `vitrin.mjs` kullanılır.
 - `uc.mjs`: kamera izni reddi, bağlantı kopması ve yeniden bağlanma, arka plana geçiş (45 sn), ücretsiz sürenin bitmesi (yerel süre geçici olarak 45 sn yapılır, sonra 600'e döner), Android geri tuşu. Deneme boyunca sahte modelin bekleme modu kapatılır. Sonda "ÖZET: n / n geçti" yazar.
 - `dolap.mjs`: alt menü, Keşfet (kategori, arama, süzgeç), Dolap (malzeme ekleme, eşleşen tarifler, "Şef önersin", öneriden tarif ve canlı şef), Hesap; ekran görüntüleri `dolap/` klasörüne.
+- `geribildirim.mjs` ana sayfadan aramayı, sahte şefe falafel tarifi yazdırmayı, porsiyonları, canlı Tarif panelini, dar ekranda kumandayı ve Şef okulunu dener. Elle molada mikrofon sesi verir, bağlantının yalnız Devam et ile yeniden açıldığını doğrular.
 - `yenileme.mjs`: model bağlantısının arka planda özetle yenilenmesi (tarayıcısız WebSocket istemcisi; `yenile_sn` geçici olarak 20 sn yapılır, sonda 300'e döner): kopma olmadan en az 2 yenileme, eski bağlantıların "yenilendi" ile kapanması, özetin yeni bağlantıya gitmesi, selamlamanın tekrarlanmaması, yenilemeden sonra yanıt, `oturum.kullanim.yenileme` ve maliyetin bağlantı başına toplanması.
 - Not (20 Ara): GPT-6.3 Astra yeniden tasarımından sonra `uc.mjs`, `dolap.mjs` ve `yenileme.mjs` güncel; diğer betikler Atölyem'den kalan ekran adlarını kullanabilir, çalıştırmadan önce seçicilerini denetle.
 - `paylas.mjs`: "Tabağını paylaş" kartı: biten tarifte kart (pişirmenin son karesiyle), galeriden fotoğraf seçme, paylaşma (tarayıcıda indirme), pişirme sonunda ilerleme kartı, fotoğrafsız tarifte "Fotoğraf çek", açılmayan fotoğraf ve mağaza uygulamasında paylaşım menüsüne giden dosya ile yazı (sahte eklenti; vazgeçince panel açık kalır). Kartlar (1080×1350) ve ekranlar `paylas/` klasörüne yazılır.

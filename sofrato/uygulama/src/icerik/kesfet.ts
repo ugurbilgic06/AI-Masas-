@@ -67,7 +67,7 @@ function puan(p: Tarif, kelimeler: string[], rafAdlari: Map<string, string>): nu
   const baslik = " " + sadelestir(p.baslik);
   const alt = " " + sadelestir(p.alt || "");
   const malzeme = " " + sadelestir(p.malzemeler.map((m) => (typeof m === "string" ? m : m.ad)).join(" "));
-  const raf = " " + sadelestir([p.raf, ...(p.raflar ?? [])].map((r) => (r ? rafAdlari.get(r) ?? "" : "")).join(" "));
+  const raf = p.desen ? "" : " " + sadelestir([p.raf, ...(p.raflar ?? [])].map((r) => (r ? rafAdlari.get(r) ?? "" : "")).join(" "));
   let toplam = 0;
   for (const k of kelimeler) {
     const bas = " " + k;
@@ -84,16 +84,24 @@ function puan(p: Tarif, kelimeler: string[], rafAdlari: Map<string, string>): nu
 
 /** Seçime uyan tarifler: sorgu varsa uyuma göre, yoksa katalog sırasıyla (favori süzgecinde en son eklenen favori
  *  başta). "Kendi yemeğin" listede yer almaz. favoriler: kimlikler, en son eklenen başta. */
-export function tarifAra(tarifler: Tarif[], raflar: Raf[], s: Secim, favoriler: readonly string[] = []): Tarif[] {
+export function tarifAra(tarifler: Tarif[], raflar: Raf[], s: Secim, favoriler: readonly string[] = [], desenler: Tarif[] = []): Tarif[] {
   const kelimeler = sadelestir(s.sorgu).split(" ").filter(Boolean);
   const rafAdlari = new Map(raflar.map((r) => [r.id, r.ad]));
   const favori = new Map(favoriler.map((id, i) => [id, i]));
-  return tarifler
+  // Telefonda saklanan tarifler yalnız metin aramasına katılır, raflara girmez.
+  const adaylar = kelimeler.length && !s.raf ? tarifler.concat(desenler) : tarifler;
+  return adaylar
     .filter((p) => p.id !== SERBEST && suzgectenGecer(p, s, favori))
     .map((p, i) => ({ p, i: s.favori ? (favori.get(p.id) ?? i) : i, puan: puan(p, kelimeler, rafAdlari) }))
     .filter((x) => x.puan > 0)
     .sort((a, b) => b.puan - a.puan || a.i - b.i)
     .map((x) => x.p);
+}
+
+export function sefTarifiOner(sorgu: string, sonuclar: Tarif[]): boolean {
+  const q = sorgu.trim();
+  const ad = sadelestir(q);
+  return [...q].length >= 3 && !sonuclar.some((p) => sadelestir(p.baslik) === ad);
 }
 
 export type RafOzeti = { raf: Raf; sayi: number; kapak: Tarif | null };

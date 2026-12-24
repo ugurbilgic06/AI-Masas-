@@ -74,23 +74,22 @@ const gizle = (g) =>
     Object.defineProperty(document, "visibilityState", { configurable: true, get: () => (g ? "hidden" : "visible") });
     document.dispatchEvent(new Event("visibilitychange"));
   }, g);
-const PISIR = /Şefle pişir|adımdan devam et|Yeniden/;
 async function pisirmeyeGir(id) {
   await s((id) => window.__sofrato.git("tarif", window.__sofrato.tarifBul(id)), id);
-  await page.getByRole("button", { name: PISIR }).first().click();
+  await page.locator(".tarif .dugme.pisir").click();
   await page.waitForFunction(() => { const x = window.__sofrato; return x?.ui?.ekran === "hazirlik" || !!x?.ders?.etkin; }, null, { timeout: 10000 });
   if ((await s(() => window.__sofrato.ui.ekran)) === "hazirlik") await page.getByRole("button", { name: /Pişirmeye başla/ }).click();
   await page.getByRole("button", { name: /Şefi çağır|Kaldığın yerden devam et/ }).waitFor();
   await bekle(1200);
 }
 async function bitir() {
-  await page.getByRole("button", { name: "Pişirmeyi bitir" }).first().click();
+  await page.locator(".kamera-dugmeleri").getByRole("button", { name: "Pişirmeyi bitir" }).click();
   await page.waitForFunction(() => window.__sofrato.ui.ekran === "son", null, { timeout: 10000 });
 }
 
 await fetch(`${MODEL}/ayar?bekle=0&hatirla=`);
 await page.goto(ADRES);
-await page.locator(".serit .kart").first().waitFor();
+await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
 
 // 1) İlk pişirme: iz tutulur, şef not alır
 await pisirmeyeGir(TARIF);
@@ -170,7 +169,7 @@ await bitir();
 
 // 4) Uygulama yeniden açılınca aynı tarifte şef kaldığı yeri hatırlar
 await page.reload();
-await page.locator(".serit .kart").first().waitFor();
+await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
 await pisirmeyeGir(TARIF);
 const donusNotu = page.locator(".donus-notu");
 kontrol("hazırlıkta 'kaldığınız yeri hatırlıyor' notu ve devam düğmesi", (await donusNotu.count()) === 1 && (await page.getByRole("button", { name: /Kaldığın yerden devam et/ }).count()) === 1, (await donusNotu.count()) ? await donusNotu.innerText() : "");

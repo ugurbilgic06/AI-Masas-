@@ -199,8 +199,25 @@ function tarifiSakla(p: Tarif) {
 }
 
 /** Şefe sor'da şefin istediği yeni tarif: dolap tarifi yolundan (dolap boş olsa da) yazdırılır ve saklanır. */
-export async function sohbetTarifi(baslik: string, alt: string): Promise<{ ok: boolean; neden?: string; tarif?: Tarif }> {
-  const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: malzemeler(), temel: temelVar(), oneri: { baslik, alt }, profil: profilGonder(profil()) ?? undefined, kaynak: "sor" });
+export function sohbetTarifi(baslik: string, alt: string) {
+  return sefTarifi(baslik, alt, malzemeler());
+}
+
+/** Keşfet'te şef tarif yazıyor: ekrandan çıkıp dönen ikinci bir istek göndermesin. */
+export const aramaDurumu = $state({ yaziyor: false });
+
+/** Keşfet'te yalnız yemek adıyla istenir, dolaptakilerle sınırlanmaz. */
+export async function aramaTarifi(baslik: string) {
+  aramaDurumu.yaziyor = true;
+  try {
+    return await sefTarifi(baslik, "", []);
+  } finally {
+    aramaDurumu.yaziyor = false;
+  }
+}
+
+async function sefTarifi(baslik: string, alt: string, eldeki: string[]): Promise<{ ok: boolean; neden?: string; tarif?: Tarif }> {
+  const r = await dolapIste("tarif", { cihaz: kayit.cihaz, malzemeler: eldeki, temel: temelVar(), oneri: { baslik, alt }, profil: profilGonder(profil()) ?? undefined, kaynak: "sor" });
   if (!r.ok || !r.tarif) return { ok: false, neden: r.neden ? t(r.neden) : t("Tarif şu an hazırlanamadı. Bir daha dener misin?") };
   const p: Tarif = { ...olcuyeUyar(r.tarif), desen: true, dolap: true };
   tarifiSakla(p);

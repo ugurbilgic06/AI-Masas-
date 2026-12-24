@@ -8,7 +8,7 @@
 // Bekliyor hâlinde bağlantı kapalıdır: süre ve model maliyeti işlemez, kamera ve mikrofon açık kalır.
 // Zamanlayıcılar telefonda çalışır; şef kurar (sofrato.arac zamanlayici) ya da kullanıcı kurar
 // (sunucuya zaman_kur gider). Süre dolunca canlıysa sunucuya zaman gider, şef bekliyorsa uyandi ile
-// yeniden bağlanılır. Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
+// yeniden bağlanılır. Elle verilen molada ses ve süre sonu şefi çağırmaz, yalnız Devam et çağırır.
 //
 // Kaldığı yerden devam: sunucu şefin sözlerini ve uygulama olaylarını (sofrato.iz) telefona da yollar;
 // telefon bunları tarifin ilerlemesinde saklar (iz, 24 saat). Her yeniden bağlanmada ve aynı tarife
@@ -34,6 +34,7 @@ import { sefBul } from "../icerik/sefler";
 import { adimFoto } from "../icerik/gorseller";
 import { izEkle, izGecerli, izOzeti } from "../icerik/hafiza";
 export type Hal = "hazirlik" | "baglaniyor" | "canli" | "bekliyor" | "bitti";
+type Mola = "sessiz" | "arka_plan" | "ses" | "elle";
 export type Alt = "dinliyor" | "bakiyor" | "konusuyor";
 
 export type Sonuc = {
@@ -156,12 +157,14 @@ export class Ders {
   ayna = $state(true);
   /** Çalışan zamanlayıcılar, en yakın biten önce. Biten listeden çıkar. */
   zamanlayicilar = $state<Zamanlayici[]>([]);
-  /** Şef bir zamanlayıcı bitene dek bekliyor (hal "bekliyor"). null ise sessizlik molası. */
+  /** Şef bir zamanlayıcı bitene dek bekliyor (hal "bekliyor"). null ise mola türüne bakılır. */
   bekleme = $state<{ etiket: string; bitis: number } | null>(null);
   /** Geri sayımlar için saniyede bir güncellenen zaman. */
   simdi = $state(Date.now());
-  /** Şef zamanlayıcı beklemiyorken neden bekliyor: sessizlik ya da uygulamadan çıkılması. */
-  mola = $state<"sessiz" | "arka_plan" | "ses" | null>(null);
+  /** Elle durdurulmuşken süresi dolan zamanlayıcılar: mola ekranında Devam et'e dek yazılı kalır. */
+  dolanlar = $state<string[]>([]);
+  /** Zamanlayıcı dışında bekleme nedeni. */
+  mola = $state<Mola | null>(null);
   /** Bu tarifte yakın zamanda şefle konuşuldu: şef kaldığı yerden sürdürür. */
   kaldigiYer = $state(false);
   /** Şefin az önce aldığı not (kısa süre gösterilir). */
@@ -332,18 +335,38 @@ export class Ders {
     this.baglan();
   }
 
+  durdur() {
+    if (!this.basladi) return;
+    // Şef zaten beklerken (zamanlayıcı ya da sessizlik) de durdurulabilir: ses ve süre sonu artık çağırmaz.
+    if (this.hal === "bekliyor") {
+      this.bekleme = null;
+      this.mola = "elle";
+      this.devamSes = 0;
+      return;
+    }
+    if (this.hal !== "canli" && this.hal !== "baglaniyor") return;
+    clearTimeout(this.tekrarZ);
+    this.disarida = false;
+    this.bekletilecek = null;
+    this.molaBaslat(null, "elle");
+  }
+
   devamEt() {
     if (this.hal !== "bekliyor") return;
     this.ses?.uyandir();
     // Uygulamadan bir dakikadan uzun çıkıldıysa (ya da görüşme sürdüyse) şef "tekrar hoş geldin" der, nerede kalındığını hatırlatır;
     // kısa arada sessizce kaldığı yerden sürer.
-    if ((this.mola === "arka_plan" || this.mola === "ses") && this.araT) {
+    if (this.mola === "elle" && Date.now() - this.molaT > 60_000) {
+      this.dondu = Math.round((Date.now() - this.molaT) / 60_000);
+      this.koptu = false;
+    } else if ((this.mola === "arka_plan" || this.mola === "ses") && this.araT) {
       const dk = Math.round((Date.now() - this.araT) / 60000);
       if (dk >= 1) this.dondu = dk;
     }
     this.araT = 0;
     this.bekleme = null;
     this.mola = null;
+    this.dolanlar = [];
     this.sonKonusma = Date.now();
     this.deneme = 0;
     this.baglan();
@@ -352,7 +375,7 @@ export class Ders {
   private baglan() {
     if (this.bitirildi) return;
     // Bu pişirmede ya da bu tarifte yakın zamanda konuşulduysa şef baştan başlamaz: iz ve ara süresiyle bağlanır.
-    const devam = this.konustu || this.kaldigiYer;
+    const devam = this.konustu || this.kaldigiYer || (this.dondu ?? 0) >= 1;
     clearTimeout(this.tekrarZ);
     this.disarida = false;
     this.sesli = false;
@@ -544,7 +567,7 @@ export class Ders {
       return;
     }
     if (this.hal === "bekliyor") {
-      if (document.hidden) return; // arka planda duyulan ses şefi çağırmaz
+      if (document.hidden || this.mola === "elle") return;
       // Eller meşgulken sesle geri dönülür: 0,3 sn net konuşma yeter.
       const net = rms > Math.max(0.03, this.taban * 4);
       this.devamSes = net && this.mikrofonAcik ? this.devamSes + 100 : 0;
@@ -786,7 +809,12 @@ export class Ders {
       else if (this.hal === "baglaniyor") this.bitenler.push(z.etiket);
     }
     const beklenen = this.bekleme && biten.find((z) => z.etiket === this.bekleme!.etiket);
-    if (this.hal === "bekliyor" && beklenen) {
+    if (this.hal === "bekliyor" && this.mola === "elle") {
+      // Şef ancak Devam et ile döner. İlk süreyi bağlantıyla, kalanları hazır olunca bildir.
+      this.bitenler.push(...biten.map((z) => z.etiket));
+      this.dolanlar = [...this.dolanlar, ...biten.map((z) => z.etiket)];
+      this.uyandiran ??= this.bitenler.shift() ?? null;
+    } else if (this.hal === "bekliyor" && beklenen) {
       this.uyandiran = beklenen.etiket;
       this.devamEt();
     } else if (this.hal === "bekliyor" && !this.bekleme) {
@@ -850,8 +878,12 @@ export class Ders {
    * Şef bekler: bağlantı kapanır (süre ve maliyet işlemez), kamera ve mikrofon açık kalır.
    * bekleme verilirse bir zamanlayıcı bekleniyor demektir; yoksa sessizlik, uygulamadan çıkış ya da ses kesintisi molasıdır.
    */
-  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null, mola: "sessiz" | "arka_plan" | "ses" = "sessiz") {
+  beklemeyeAl(bekleme: { etiket: string; bitis: number } | null = null, mola: Exclude<Mola, "elle"> = "sessiz") {
     if (this.hal !== "canli") return;
+    this.molaBaslat(bekleme, mola);
+  }
+
+  private molaBaslat(bekleme: Ders["bekleme"], mola: Mola) {
     this.bekleme = bekleme;
     this.mola = bekleme ? null : mola;
     this.molaT = Date.now();
@@ -956,7 +988,7 @@ export class Ders {
     void this.uyanik.iste();
     // Uygulamaya dönülünce şef kendiliğinden kaldığı yerden sürer (elleri meşgul kullanıcı bir şeye dokunmasın);
     // arka plandayken süresi dolan zamanlayıcı varsa onu kontrol eder.
-    if (this.hal === "bekliyor" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
+    if (this.hal === "bekliyor" && this.mola !== "elle" && (this.mola === "arka_plan" || this.uyandiran)) this.devamEt();
     // Çıkılmışken kopan ya da açılamayan bağlantı beklenmez, yenisi kurulur.
     else if (this.disarida || (this.hal === "baglaniyor" && this.ws?.readyState === 0)) this.baglan();
     this.sesBekcisi();

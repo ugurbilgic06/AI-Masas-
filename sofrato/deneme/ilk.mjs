@@ -96,10 +96,10 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   await page.screenshot({ path: `${CIKTI}/04-profil.png` });
 
   await page.getByRole("button", { name: /^Mutfağa geç$/ }).click();
-  await page.getByText("Dolabında ne var?").waitFor();
+  await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
   dogrula(!!(await kayit(page)).onay?.t, "Mutfağa geç rızayı kaydeder ve mutfağı açar");
   await page.reload();
-  await page.getByText("Dolabında ne var?").waitFor();
+  await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
   dogrula(!(await page.getByRole("button", { name: /Başlayalım/ }).isVisible()), "yeniden açılınca ilk açılış gelmez");
   await ctx.close();
 }
@@ -114,7 +114,7 @@ const kayit = (page) => page.evaluate(() => JSON.parse(JSON.stringify(window.__s
   await page.getByRole("button", { name: "Kabul ediyorum" }).click();
   await page.getByRole("button", { name: /^Devam et$/ }).click();
   await page.getByRole("button", { name: /^Şimdilik atla$/ }).click();
-  await page.getByText("Dolabında ne var?").waitFor();
+  await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
   const k = await kayit(page);
   dogrula(!!k.onay?.t && !k.profil?.diyet && !k.profil?.seviye, "atla: rıza kaydedildi, profil boş");
   dogrula((k.ayar.sef ?? "ada") === "ada", "atla: şef varsayılan Ada");

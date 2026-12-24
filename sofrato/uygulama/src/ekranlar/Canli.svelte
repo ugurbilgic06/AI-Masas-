@@ -4,7 +4,8 @@
   import { fade } from "svelte/transition";
   import { t } from "../dil/dil";
   import type { Ders } from "../ders/motor.svelte";
-  import { kayit, panelAc } from "../cekirdek/uygulama.svelte";
+  import MalzemeListesi from "../tasarim/bilesenler/MalzemeListesi.svelte";
+  import { kayit, panelAc, tarifBul } from "../cekirdek/uygulama.svelte";
   import { saat } from "../cekirdek/yardimci";
   import { sefBul } from "../icerik/sefler";
   import { acilEtiketi } from "../icerik/acil";
@@ -28,6 +29,7 @@
   let adim = $derived(
     d.tarif.adimlar[d.ilerleme.adim] ?? d.tarif.adimlar[0]
   );
+  const yemek = $derived(adim?.sofra ? tarifBul(adim.sofra.tarif) : d.tarif);
   let sira = $derived(d.ilerleme.adim + 1);
   let toplam = $derived(d.tarif.adimlar.length);
   let ilerlemeYuzdesi = $derived(
@@ -99,7 +101,7 @@
 </script>
 
 <div class="canli">
-  <div class="vizor">
+  <div class={["vizor", { duraklatildi: d.basladi && d.hal === "bekliyor" }]}>
     <video
       bind:this={video}
       poster={SAYDAM}
@@ -169,9 +171,9 @@
           <div
             class={["plaka", "sure", "mono", { son: d.kalan < 60 }]}
             role="timer"
-            aria-label={t("Kalan süre {0}", kalanSure)}
+            aria-label={d.hal === "bekliyor" ? t("Süre durdu, kalan {0}", kalanSure) : t("Kalan süre {0}", kalanSure)}
           >
-            <Simge ad="saat" boyut={19} kalinlik={2} />
+            <Simge ad={d.hal === "bekliyor" ? "duraklat" : "saat"} boyut={19} kalinlik={2} />
             <span dir="ltr">{kalanSure}</span>
           </div>
         {/if}
@@ -408,7 +410,14 @@
       </div>
     {:else if d.hal === "bekliyor"}
       <div class="sayfa-icerik mola">
-        {#if d.bekleme}
+        {#if d.mola === "elle"}
+          <h1 class="h1">{t("Şefi durdurdun")}</h1>
+          <div class="bekleme-suresi mono" dir="ltr">{kalanSure}</div>
+          {#each d.dolanlar as etiket}
+            <p class="dolan" role="alert"><Simge ad="zamanlayici" boyut={20} /> {t("Süre doldu: {0}", etiket)}</p>
+          {/each}
+          <p>{t("Süren işlemiyor. Devam et'e dokunana kadar şef beklemede kalır; konuşman onu çağırmaz.")}</p>
+        {:else if d.bekleme}
           {const bekleme = $derived(d.bekleme)}
 
           <h1 class="bekleme-baslik">
@@ -457,6 +466,23 @@
             {d.bekleme ? t("Şefi şimdi çağır") : t("Devam et")}
           </span>
         </button>
+
+        {#if !d.serbest || d.mola !== "elle"}
+          <div class="mola-yan">
+            {#if !d.serbest}
+              <button class="dugme ikincil orta" onclick={() => panelAc("adimlar")}>
+                <Simge ad="liste" boyut={20} />
+                <span>{t("Tarif")}</span>
+              </button>
+            {/if}
+            {#if d.mola !== "elle"}
+              <button class="dugme ikincil orta mola-durdur" onclick={() => d.durdur()}>
+                <Simge ad="duraklat" boyut={20} kalinlik={2.6} />
+                <span>{t("Durdur")}</span>
+              </button>
+            {/if}
+          </div>
+        {/if}
 
         <button class="dugme ince bitir" onclick={bitir}>
           {t("Pişirmeyi bitir")}
@@ -531,6 +557,13 @@
                 {/if}
               </div>
 
+              {#if !d.serbest && yemek?.malzemeler.length}
+                <button class="malzeme-ozeti" onclick={() => panelAc("adimlar")}>
+                  <MalzemeListesi tarif={yemek} kisi={d.tarif.sofra?.kisi ?? d.kisi} kisa />
+                  <Simge ad="sag" boyut={18} />
+                </button>
+              {/if}
+
               {#if d.not}
                 <div class="sef-notu" aria-live="polite">
                   <div class="not-baslik">
@@ -548,6 +581,7 @@
                       : adim?.anlatim ?? d.tarif.alt}
                 </p>
               {/if}
+
 
               {#if oneri}
                 {const zaman = $derived(oneri)}
@@ -633,9 +667,14 @@
             onclick={() => panelAc("adimlar")}
           >
             <Simge ad="liste" boyut={29} kalinlik={1.9} />
-            <span>{t("Adımlar")}</span>
+            <span>{t("Tarif")}</span>
           </button>
         {/if}
+
+        <button class="kumanda-dugme" onclick={() => d.durdur()}>
+          <Simge ad="duraklat" boyut={29} kalinlik={2.6} />
+          <span>{t("Durdur")}</span>
+        </button>
       </div>
     {/if}
   </section>
@@ -1300,6 +1339,15 @@
     overflow-wrap: anywhere;
   }
 
+  /* Mola ekranında kamera durur: yazılar ve düğmeler için sayfa yükselebilir. */
+  .sayfa.bekliyor {
+    max-block-size: 72%;
+  }
+
+  .vizor.duraklatildi {
+    min-block-size: 26%;
+  }
+
   .mola-simge {
     display: grid;
     place-items: center;
@@ -1314,6 +1362,31 @@
 
   .mola-eylem {
     gap: 6px;
+  }
+
+  .mola-yan {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .mola-yan .dugme {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-inline-size: 0;
+    inline-size: 100%;
+  }
+
+  .mola .dolan {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--uyari);
+    font-weight: 650;
   }
 
   .bitir {
@@ -1557,6 +1630,21 @@
     color: var(--murekkep);
   }
 
+  .malzeme-ozeti {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 44px;
+    margin-block: 4px 6px;
+    border-bottom: 1px solid var(--cizgi);
+    color: var(--vurgu-yazi);
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: start;
+  }
+
   /* Kumanda */
 
   .kumanda {
@@ -1569,6 +1657,7 @@
   }
 
   .kumanda-dugme {
+    min-inline-size: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1710,6 +1799,16 @@
   }
 
   @media (width <= 365px) {
+    .kumanda {
+      gap: 5px;
+      padding-inline: 8px;
+    }
+
+    .kumanda-dugme {
+      padding-inline: 2px;
+      font-size: 14px;
+    }
+
     .kamera-ust,
     .plakalar,
     .kamera-dugmeleri {
@@ -1741,6 +1840,46 @@
     .durum {
       gap: 7px;
       font-size: 15px;
+    }
+  }
+
+  @media (height <= 640px) {
+    .mola {
+      padding-block-start: 12px;
+    }
+
+    .mola h1 {
+      font-size: 26px;
+    }
+
+    .mola .bekleme-baslik {
+      font-size: 18px;
+    }
+
+    .bekleme-suresi {
+      margin-block: 6px;
+      font-size: 42px;
+    }
+
+    .mola p {
+      margin-block-start: 6px;
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .mola-simge {
+      display: none;
+    }
+
+    .mola-eylem .ana-dugme,
+    .mola-eylem .mola-yan .dugme {
+      block-size: auto;
+      min-block-size: 50px;
+    }
+
+    .mola-eylem .bitir {
+      min-block-size: 44px;
+      padding-block: 6px;
     }
   }
 

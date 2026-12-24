@@ -5,7 +5,8 @@
   import { sorBaslat } from "../cekirdek/sohbet.svelte";
   import { sefBul } from "../icerik/sefler";
   import { t } from "../dil/dil";
-  import { onMount } from "svelte";
+  import { okulOzeti } from "../cekirdek/okul.svelte";
+  import { flushSync, onMount } from "svelte";
   import {
     aboneMi,
     acilBaslat,
@@ -43,6 +44,13 @@
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import { bugunkuTarifler, planaGit, planGunleri, gunler } from "../cekirdek/plan.svelte";
   import { gunAnahtari } from "../icerik/defter";
+
+  function yemekAra() {
+    kesfeteGit(null);
+    // iOS klavyeyi yalnız dokunma olayı bitmeden verilen odakta açar.
+    flushSync();
+    document.querySelector<HTMLInputElement>("#kesfet-arama")?.focus();
+  }
 
   let simdi = $state(Date.now());
 
@@ -125,13 +133,18 @@
     };
   });
 
-  // Tariflerim: bağlantıdan ya da fotoğraftan okutulan tariflerin hepsi (başka bir yerde listelenmezler).
+  // Tariflerim: bağlantıdan ya da fotoğraftan okutulan tariflerin hepsi.
   let okunanlar = $derived(okunanTarifler());
   // Favorilerim: en son eklenen başta, en çok 12 (hepsi Keşfet'te "Tümü" ile).
   let favoriListe = $derived(favoriTarifler().slice(0, 12));
   // Ana sayfada yalnız seçili raflar şerit olarak durur; bütün kategoriler Keşfet'te.
   const VITRIN = ["viral", "hizli", "ev", "okul"];
-  const okulSirasi = (id: string) => dersSirasi(id) || 99;
+  const okulDurumu = $derived(okulOzeti());
+  const siradakiler = $derived(okulDurumu.dersler
+    .filter((d) => d.durum !== "bitti" && profileUyar(d.tarif))
+    .sort((a, b) => Number(b.durum === "yarim") - Number(a.durum === "yarim"))
+    .slice(0, 3)
+    .map((d) => d.tarif));
   let raflar = $derived.by(() => {
     // Mutfak profiline uymayanlar (kaçınılan malzeme, diyet) vitrine çıkmaz; Keşfet'te hepsi görülebilir.
     const tarifler = icerik.tarifler.filter((p) => p.id !== SERBEST && profileUyar(p));
@@ -140,12 +153,11 @@
       .map((raf) => ({
         raf,
         // Yeni eklenenler (Yeni rozetli) şeridin başına; kendi aralarında katalog sırası korunur.
-        // Şef okulu dersleri okul sırasıyla (Ders 01, 02 ...) durur.
-        tarifler: tarifler
+        tarifler: raf.id === "okul" ? siradakiler : tarifler
           .filter((p) => raftaMi(p, raf.id))
-          .sort(raf.id === "okul" ? (a, b) => okulSirasi(a.id) - okulSirasi(b.id) : (a, b) => Number(yeniMi(b)) - Number(yeniMi(a)))
+          .sort((a, b) => Number(yeniMi(b)) - Number(yeniMi(a)))
       }))
-      .filter((grup) => grup.tarifler.length > 0);
+      .filter((grup) => grup.raf.id === "okul" ? okulDurumu.toplam > 0 : grup.tarifler.length > 0);
   });
 
   // Kategori kutuları: dolu raflar (vitrindeki viral ve okul hariç), en çok 6.
@@ -216,6 +228,14 @@
         </button>
       </li>
     {/each}
+    {#if okul}
+      <li class="kart-yeri">
+        <button class="kart tum-dersler" onclick={() => git("okul", null)}>
+          <span class="h3">{t("Tüm dersler")}</span>
+          <Simge ad="sag" boyut={22} />
+        </button>
+      </li>
+    {/if}
   </ul>
 {/snippet}
 
@@ -253,6 +273,11 @@
         <p>{servisMesaji()}</p>
       </div>
     {/if}
+
+    <button class="yemek-ara" onclick={yemekAra}>
+      <Simge ad="ara" boyut={22} kalinlik={1.8} />
+      {t("Yemek ara")}
+    </button>
 
     {#if devam}
       {const a = $derived(devam)}
@@ -437,13 +462,13 @@
     >
       <div class="raf-baslik">
         {#if okul}
-          <div class="kategori-baslik okul-ust">
-            <div class="raf-isim">
-              <Simge ad="sef" boyut={28} kalinlik={1.5} />
-              <h2 class="h2" id={"raf-" + grup.raf.id}>{grup.raf.ad}</h2>
-            </div>
-            <button class="bag" onclick={() => git("okul", null)}>{t("Tümü")}</button>
-          </div>
+          <h2 id={"raf-" + grup.raf.id}>
+            <button class="kategori-baslik okul-ust" onclick={() => git("okul", null)}>
+              <span class="raf-isim h2"><Simge ad="sef" boyut={28} kalinlik={1.5} />{grup.raf.ad}</span>
+              <span class="okul-sayi mono">{t("{0}/{1} ders", okulDurumu.biten, okulDurumu.toplam)}</span>
+              <Simge ad="sag" boyut={22} />
+            </button>
+          </h2>
         {:else}
           <div class="raf-isim">
             <h2 class="h2" id={"raf-" + grup.raf.id}>{grup.raf.ad}</h2>
@@ -549,6 +574,21 @@
     flex-direction: column;
     gap: 14px;
     padding: 0 var(--kenar);
+  }
+
+  .yemek-ara {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 54px;
+    padding: 8px 15px;
+    border: 1px solid var(--cizgi);
+    border-radius: 15px;
+    background: var(--beyaz);
+    color: var(--ikincil);
+    font-size: 16px;
+    font-weight: 500;
   }
 
   .servis {
@@ -838,12 +878,21 @@
     color: var(--kamera-ikincil);
   }
 
-  .okul-ust {
+  .okul .okul-ust {
+    width: 100%;
+    min-height: 48px;
     align-items: center;
+    text-align: start;
+    color: var(--kamera-vurgu);
   }
 
-  .okul .bag {
-    color: var(--kamera-vurgu);
+  .okul-sayi {
+    margin-inline-start: auto;
+    font-size: 14px;
+  }
+
+  .okul .tum-dersler {
+    justify-content: center;
   }
 
   .okul .kart-yeri {

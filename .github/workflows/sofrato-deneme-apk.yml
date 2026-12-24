@@ -1,0 +1,42 @@
+name: Sofrato · geri bildirim deneme APK'sı (dal)
+# Yalnız claude/project-thread-znysq4 dalında çalışır. Mağaza uygulamasının yanına ayrı bir "Sofrato Deneme" kurulur
+# (paket adının sonuna .deneme eklenir; bu yüzden içinde satın alma çalışmaz). Hiçbir dala yazmaz: APK iş çıktısıdır.
+on:
+  push:
+    branches: [claude/project-thread-znysq4]
+    paths: ['.github/workflows/sofrato-deneme-apk.yml', 'sofrato/uygulama/src/**', 'sofrato/store-kit/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sofrato-deneme-apk
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm run kontrol
+        working-directory: sofrato/uygulama
+      - run: npm ci && npm run web && npx cap sync android
+        working-directory: sofrato/store-kit
+      - name: Ayrı paket adı ve ad
+        working-directory: sofrato/store-kit/android/app
+        run: |
+          sed -i 's/applicationId "com.vardan.sofrato"/applicationId "com.vardan.sofrato.deneme"/' build.gradle
+          grep -q 'com.vardan.sofrato.deneme' build.gradle
+          sed -i -E 's#<string name="(app_name|title_activity_main)">[^<]*</string>#<string name="\1">Sofrato Deneme</string>#' src/main/res/values/strings.xml
+          grep -q 'Sofrato Deneme' src/main/res/values/strings.xml
+      - name: Deneme APK'sı
+        working-directory: sofrato/store-kit/android
+        run: chmod +x gradlew && VERSION_CODE='${{ github.run_number }}' ./gradlew --no-daemon assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sofrato-deneme-apk
+          path: sofrato/store-kit/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

@@ -103,7 +103,7 @@
   },
   {
    "k": "Adımlar",
-   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Desen.svelte, ekranlar/Tarif.svelte"
+   "n": "ekran: ekranlar/Desen.svelte, ekranlar/Tarif.svelte"
   },
   {
    "k": "Adımı bitir",
@@ -168,6 +168,10 @@
   {
    "k": "Ara verdin",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Aradığın bu değil mi?",
+   "n": "ekran: ekranlar/Kesfet.svelte"
   },
   {
    "k": "Aramayı temizle",
@@ -899,7 +903,7 @@
   },
   {
    "k": "Durdur",
-   "n": "ekran: ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Onay.svelte, paneller/SefSecPaneli.svelte"
   },
   {
    "k": "Dünya mutfaklarından üç tarif pişir.",
@@ -2142,8 +2146,16 @@
    "n": "{0} = z.etiket · ekran: ders/motor.svelte.ts"
   },
   {
+   "k": "Süre durdu, kalan {0}",
+   "n": "{0} = kalanSure · ekran: ekranlar/Canli.svelte"
+  },
+  {
    "k": "Süre ekle",
    "n": "ekran: ekranlar/Sor.svelte"
+  },
+  {
+   "k": "Süren işlemiyor. Devam et'e dokunana kadar şef beklemede kalır; konuşman onu çağırmaz.",
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Süren şef bağlanınca işlemeye başlar.",
@@ -2215,7 +2227,7 @@
   },
   {
    "k": "Tarif",
-   "n": "ekran: ekranlar/Sor.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Sor.svelte, paneller/AdimlarPaneli.svelte"
   },
   {
    "k": "Tarif ara",
@@ -2291,7 +2303,7 @@
   },
   {
    "k": "Tarif şu an hazırlanamadı. Bir daha dener misin?",
-   "n": "sunucu iletisi · ekran: cekirdek/dolap.svelte.ts, sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: cekirdek/dolap.svelte.ts, ekranlar/Kesfet.svelte, sunucu/worker.js"
   },
   {
    "k": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
@@ -2466,6 +2478,10 @@
    "n": "ekran: paneller/AdimlarPaneli.svelte"
   },
   {
+   "k": "Tüm dersler",
+   "n": "ekran: ekranlar/Mutfak.svelte"
+  },
+  {
    "k": "Tümü",
    "n": "ekran: ekranlar/Mutfak.svelte"
   },
@@ -2612,6 +2628,10 @@
   {
    "k": "Yemek",
    "n": "ekran: ekranlar/Desen.svelte"
+  },
+  {
+   "k": "Yemek ara",
+   "n": "ekran: ekranlar/Mutfak.svelte"
   },
   {
    "k": "Yemek ekle",
@@ -3163,7 +3183,7 @@
   },
   {
    "k": "{0}/{1} ders",
-   "n": "{0} = ozet.biten; {1} = ozet.toplam · ekran: tasarim/bilesenler/OkulKarnesi.svelte"
+   "n": "{0} = okulDurumu.biten; {1} = okulDurumu.toplam | {0} = ozet.biten; {1} = ozet.toplam · ekran: ekranlar/Mutfak.svelte, ekranlar/Okul.svelte, tasarim/bilesenler/OkulKarnesi.svelte"
   },
   {
    "k": "{0}/{1} hazır",
@@ -3470,6 +3490,10 @@
    "n": "ekran: ekranlar/Desen.svelte"
   },
   {
+   "k": "Şef tarifi yazıyor…",
+   "n": "ekran: ekranlar/Kesfet.svelte"
+  },
+  {
    "k": "Şef tarifi yemeğin görünüşünden çıkardı. Pişirirken tadına bakıp birlikte ayarlarsınız.",
    "n": "ekran: ekranlar/Desen.svelte"
   },
@@ -3524,6 +3548,10 @@
   {
    "k": "Şefi bildir",
    "n": "ekran: paneller/BildirPaneli.svelte"
+  },
+  {
+   "k": "Şefi durdurdun",
+   "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "Şefi çağır",
@@ -3680,6 +3708,10 @@
   {
    "k": "şefle {0} dk",
    "n": "{0} = k.dk · ekran: ekranlar/Defter.svelte, paneller/DefterKaydiPaneli.svelte"
+  },
+  {
+   "k": "“{0}” tarifini şefe yazdır",
+   "n": "{0} = q · ekran: ekranlar/Kesfet.svelte"
   }
  ]
 }

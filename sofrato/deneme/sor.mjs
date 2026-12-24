@@ -80,10 +80,10 @@ const bekleDurum = async (kosul, ms = 30000, ad = "") => {
   console.log("    zaman aşımı", ad, JSON.stringify(d));
   return d;
 };
-const sefeSor = page.getByRole("button", { name: /Şefe sor/ });
+const sefeSor = page.locator(".sef-sahnesi").getByRole("button", { name: "Şefe sor", exact: true });
 
 await page.goto(ADRES);
-await page.locator(".serit .kart").first().waitFor();
+await page.getByRole("button", { name: "Yemek ara", exact: true }).waitFor();
 await bekle(600);
 
 console.log("Ana sayfa");
@@ -101,7 +101,7 @@ await cek("sor-baglandi");
 d = await bekleDurum((x) => x.oneriler.length > 0, 30000, "oneriler");
 kontrol("şefin önerileri geldi (geçersiz kimlik ayıklandı)", JSON.stringify(d.oneriler) === JSON.stringify(["menemen", "mercimek-corbasi", "sutlac"]), JSON.stringify(d.oneriler));
 await bekle(700);
-for (const id of ["menemen", "mercimek-corbasi", "sutlac"]) kontrol(`öneri kartı: ${baslik(id)}`, (await page.getByRole("button", { name: new RegExp(baslik(id)) }).count()) >= 1);
+for (const id of ["menemen", "mercimek-corbasi", "sutlac"]) kontrol(`öneri kartı: ${baslik(id)}`, (await page.locator(".sor .oneriler").getByRole("button", { name: new RegExp(baslik(id)) }).count()) >= 1);
 await cek("sor-oneriler");
 let g = (await yeniGunluk()).join("\n");
 const sorNotu = g.split("\n").find((l) => l.includes("sor-notu")) || "";
@@ -128,7 +128,7 @@ await gunlukIsaretle();
 await sefeSor.click();
 d = await bekleDurum((x) => x.oneriler.length > 0, 30000, "oneriler-2");
 await bekle(500);
-await page.getByRole("button", { name: new RegExp(baslik("sutlac")) }).first().click();
+await page.locator(".sor .oneriler").getByRole("button", { name: new RegExp(baslik("sutlac")) }).first().click();
 d = await bekleDurum((x) => x.ekran === "tarif", 8000, "dokunma");
 kontrol("dokunulan öneri açıldı, sohbet bitti", d.ekran === "tarif" && d.tarif === "sutlac" && !d.etkin, JSON.stringify(d));
 

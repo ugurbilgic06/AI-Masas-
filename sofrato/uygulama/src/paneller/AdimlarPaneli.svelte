@@ -4,7 +4,8 @@
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AdimFotosu from "../tasarim/bilesenler/AdimFotosu.svelte";
-  import { geri, panelAc } from "../cekirdek/uygulama.svelte";
+  import MalzemeListesi from "../tasarim/bilesenler/MalzemeListesi.svelte";
+  import { geri, panelAc, tarifBul } from "../cekirdek/uygulama.svelte";
   import type { Ders } from "../ders/motor.svelte";
 
   let { d }: { d: Ders } = $props();
@@ -20,7 +21,24 @@
   }
 </script>
 
-<Yaprak baslik={t("Adımlar")} kapat={geri}>
+<Yaprak baslik={t("Tarif")} kapat={geri}>
+  {#if p.malzemeler.length || p.sofra}
+    <section class="malzemeler">
+      <h3 class="h3">{t("Malzemeler")}</h3>
+      {#if p.sofra}
+        {#each p.sofra.tarifler as id}
+          {const yemek = $derived(tarifBul(id))}
+          {#if yemek?.malzemeler.length}
+            <h4>{yemek.baslik}</h4>
+            <MalzemeListesi tarif={yemek} kisi={p.sofra.kisi} />
+          {/if}
+        {/each}
+      {:else}
+        <MalzemeListesi tarif={p} kisi={d.kisi} />
+      {/if}
+    </section>
+  {/if}
+
   <section class="simdiki" aria-labelledby="simdiki-baslik">
     <div class="ust">
       <span class="etiket">{t("Adım {0}/{1}", il.adim + 1, n)}</span>
@@ -89,6 +107,7 @@
           <button
             class={["satir adim", { simdi: i === il.adim, tamam }]}
             id={`adim-${iki(i + 1)}`}
+            aria-describedby={"anlatim-" + i}
             aria-current={i === il.adim ? "step" : undefined}
             aria-label={t("Adım {0}: {1}", i + 1, a.baslik) + (tamam ? t(", tamamlandı") : "")}
             onclick={() => git(i)}
@@ -101,7 +120,10 @@
               {/if}
             </span>
 
-            <span class="ad">{a.baslik}</span>
+            <span class="ad">
+              {a.baslik}
+              <span class="adim-anlatim" id={"anlatim-" + i}>{a.anlatim}</span>
+            </span>
 
             {#if i === il.adim}
               <span class="burada" aria-hidden="true">
@@ -128,6 +150,23 @@
 </Yaprak>
 
 <style>
+  .malzemeler {
+    margin-block-end: 20px;
+  }
+
+  .malzemeler h4 {
+    margin-block-start: 18px;
+  }
+
+  .adim-anlatim {
+    display: block;
+    margin-block-start: 6px;
+    color: var(--ikincil);
+    font-size: 0.9375rem;
+    font-weight: 450;
+    line-height: 1.5;
+  }
+
   .simdiki {
     --adim-foto-genis-yuvarlak: 14px;
     /* Yaprakta adım listesi de görünsün diye fotoğraf daha basık; dokununca tam hâli açılır. */

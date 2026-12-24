@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { tarifFoto } from "../src/icerik/gorseller";
-import { bosSecim, rafOzetleri, sadelestir, secimVar, tarifAra } from "../src/icerik/kesfet";
+import { bosSecim, rafOzetleri, sadelestir, secimVar, sefTarifiOner, tarifAra } from "../src/icerik/kesfet";
 import { eslestir, GRUPLAR, malzemeAdi, malzemeOner, tarifEslestir } from "../src/icerik/malzemeler";
 import { raftaMi, SERBEST, type Katalog, type Tarif } from "../src/icerik/tipler";
 
@@ -22,6 +22,25 @@ describe("keşfet araması", () => {
     expect(yumurta).toEqual(expect.arrayContaining(["menemen", "carbonara", "iki-kisilik-pankek"]));
     expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "tatlı" }))).toEqual(expect.arrayContaining(["sutlac", "tiramisu-bardak"]));
     expect(idler(tarifAra(tarifler, raflar, { ...bosSecim(), sorgu: "menemen" }))[0]).toBe("menemen");
+  });
+
+  it("telefondaki tariflerin adı, açıklaması ve malzemesi yalnız raf seçilmemiş aramada yer alır", () => {
+    const desen = { ...bul("menemen"), id: "desen-1", desen: true, raf: "ev", baslik: "İçli köfte", alt: "Fırında", malzemeler: [{ ad: "soğan" }] };
+    const sef = { ...desen, id: "desen-2", dolap: true, baslik: "Soğan çorbası" };
+    const ara = (sorgu: string, raf: string | null = null) =>
+      tarifAra([], raflar, { ...bosSecim(), sorgu, raf }, [], [desen, sef]);
+    expect(ara("icli kofte firinda sogan")).toEqual([desen]);
+    expect(ara("sogan")).toEqual([sef, desen]);
+    expect(ara("sogan", "ev")).toEqual([]);
+    expect(ara("  ")).toEqual([]);
+  });
+
+  it("şefe yazdırmak için en az üç karakter gerekir ve aynı başlıkta öneri çıkmaz", () => {
+    const sonuc = [bul("mercimek-corbasi")];
+    expect(sefTarifiOner("  me ", [])).toBe(false);
+    expect(sefTarifiOner("  mer ", sonuc)).toBe(true);
+    expect(sefTarifiOner("  MERCİMEK CORBASI  ", sonuc)).toBe(false);
+    expect(sefTarifiOner("falafel", [])).toBe(true);
   });
 
   it("her kelime bir yerde geçmeli; uymayan sorgu boş döner", () => {

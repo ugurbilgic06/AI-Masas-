@@ -17,34 +17,13 @@
 
 {#snippet siradakiDers(d: OkulDersi)}
   <section class="siradaki grup" aria-labelledby="siradaki-baslik">
-    <p class="etiket siradaki-etiket">{t("Sıradaki ders")}</p>
-
     <div class="ders-gorseli" style:--tarif={d.tarif.renk || "var(--vurgu)"} aria-hidden="true">
       <TarifGorsel tarif={d.tarif} />
     </div>
 
     <div class="ders-icerigi">
-      <p class="mono ders-no">{t("Ders {0}", dersNo(d.no))}</p>
+      <p class="siradaki-etiket">{t("Sıradaki ders")} · <span class="mono ders-no">{t("Ders {0}", dersNo(d.no))}</span></p>
       <h2 class="h3" id="siradaki-baslik">{d.tarif.baslik}</h2>
-
-      {#if d.tarif.alt}
-        <p class="ders-aciklamasi">{d.tarif.alt}</p>
-      {/if}
-
-      <div class="ders-bilgisi">
-        {#if d.tarif.sure_dk}
-          <span class="sure">
-            <span class="simge" aria-hidden="true"><Simge ad="saat" boyut={17} /></span>
-            {t("{0} dk", d.tarif.sure_dk)}
-          </span>
-        {/if}
-        {#if d.tarif.sure_dk && d.tarif.seviye}
-          <span aria-hidden="true">·</span>
-        {/if}
-        {#if d.tarif.seviye}
-          <span>{t(d.tarif.seviye)}</span>
-        {/if}
-      </div>
 
       {#if d.durum === "yarim"}
         <div class="ders-ilerlemesi">
@@ -52,11 +31,10 @@
           <Ilerleme toplam={d.toplam} tamam={d.tamam} />
         </div>
       {/if}
-
-      <button class="dugme" type="button" onclick={() => dersAc(d)}>
-        {d.durum === "yarim" ? t("Derse devam et") : t("Derse başla")}
-      </button>
     </div>
+    <button class="dugme orta" type="button" onclick={() => dersAc(d)}>
+      {d.durum === "yarim" ? t("Derse devam et") : t("Derse başla")}
+    </button>
   </section>
 {/snippet}
 
@@ -72,10 +50,8 @@
       <div class="giris">
         <span class="simge okul-simgesi" aria-hidden="true"><Simge ad="sef" boyut={30} /></span>
         <h1 class="h1">{t("Şef okulu")}</h1>
-        <p>{t("Kısa teknik dersler. Şef ellerine bakar, tutuşunu ve hızını yerinde düzeltir.")}</p>
+        <p class="mono ilerleme">{t("{0}/{1} ders", ozet.biten, ozet.toplam)}</p>
       </div>
-
-      <OkulKarnesi {ozet} />
 
       {#if ozet.siradaki}
         {@render siradakiDers(ozet.siradaki)}
@@ -130,6 +106,11 @@
         </section>
       {/each}
 
+      <div class="karne-alani">
+        <OkulKarnesi {ozet} />
+        <p>{t("Kısa teknik dersler. Şef ellerine bakar, tutuşunu ve hızını yerinde düzeltir.")}</p>
+      </div>
+
       <footer class="not">
         <span class="simge" aria-hidden="true"><Simge ad="kamera" boyut={19} /></span>
         <p>{t("Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.")}</p>
@@ -169,78 +150,80 @@
   }
 
   .giris {
-    margin-block: 4px 22px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 5px 10px;
   }
 
-  .okul-simgesi {
-    display: flex;
-    inline-size: fit-content;
-    margin-block-end: 9px;
+  .okul-simgesi,
+  .ders-no {
     color: var(--vurgu-yazi);
   }
 
-  .giris p,
+  .ilerleme {
+    grid-column: 2;
+    color: var(--ikincil);
+    font-size: 15px;
+  }
+
   .bolum-aciklamasi,
-  .ders-aciklamasi,
+  .karne-alani p,
   .mezuniyet p {
     color: var(--ikincil);
     line-height: 1.5;
   }
 
-  .giris p {
-    max-inline-size: 48ch;
-    margin-block-start: 10px;
-    font-size: 17px;
+  .karne-alani {
+    margin-block-start: 28px;
+  }
+
+  .karne-alani p {
+    margin-block-start: 12px;
   }
 
   .siradaki,
   .mezuniyet {
     min-inline-size: 0;
-    margin-block-start: 20px;
+    margin-block-start: 16px;
   }
 
   .siradaki {
-    padding: 14px;
-  }
-
-  .siradaki-etiket {
-    margin-block: 2px 12px;
-    margin-inline: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
   }
 
   .ders-gorseli {
     position: relative;
-    inline-size: 100%;
-    aspect-ratio: 16 / 10;
+    flex: none;
+    inline-size: 48px;
+    aspect-ratio: 1;
     overflow: hidden;
-    border-radius: 16px;
+    border-radius: 10px;
     background: var(--tarif);
   }
 
   .ders-icerigi {
     min-inline-size: 0;
-    padding-inline: 2px;
-    padding-block: 16px 2px;
+    flex: 1;
   }
 
-  .ders-no {
+  .ders-no,
+  .siradaki-etiket,
+  .adim-sayisi {
     color: var(--vurgu-yazi);
     font-size: 13px;
-    font-weight: 720;
+    font-weight: 700;
     line-height: 1.4;
   }
 
   .ders-icerigi h2 {
-    margin-block-start: 5px;
+    margin-block-start: 3px;
+    font-size: 19px;
   }
 
-  .ders-aciklamasi {
-    margin-block-start: 7px;
-    font-size: 15px;
-  }
-
-  .ders-bilgisi,
-  .sure,
   .satir-meta,
   .durum {
     display: flex;
@@ -249,36 +232,24 @@
     min-inline-size: 0;
   }
 
-  .ders-bilgisi {
-    gap: 4px 9px;
-    margin-block-start: 12px;
-    color: var(--ikincil);
-    font-size: 14px;
-    font-weight: 560;
-  }
-
-  .sure {
-    gap: 5px;
-  }
-
   .ders-ilerlemesi {
     display: grid;
-    gap: 7px;
-    margin-block-start: 15px;
-    min-inline-size: 0;
+    gap: 4px;
+    margin-block-start: 5px;
   }
 
-  .adim-sayisi {
-    color: var(--vurgu-yazi);
-    font-size: 13px;
-    font-weight: 660;
-  }
-
-  .ders-icerigi .dugme {
-    margin-block-start: 18px;
-    padding-block: 12px;
+  .siradaki .dugme {
+    width: auto;
+    max-inline-size: 40%;
+    padding: 10px;
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 380px) {
+    .ders-gorseli {
+      display: none;
+    }
   }
 
   .mezuniyet {
@@ -303,7 +274,7 @@
 
   .bolum {
     min-inline-size: 0;
-    margin-block-start: 34px;
+    margin-block-start: 22px;
   }
 
   .bolum-aciklamasi {

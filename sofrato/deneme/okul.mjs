@@ -91,7 +91,7 @@ const durum = (page) =>
   page.evaluate(() => {
     const x = window.__sofrato;
     const e = x.ders.etkin;
-    return { ekran: x.ui.ekran, panel: x.ui.panel, tarif: x.ui.tarif?.id ?? null, hal: e?.hal ?? null, adim: e?.adim ?? null, sonuc: x.ders.sonuc ? { kod: x.ders.sonuc.kod, bitti: x.ders.sonuc.tarifBitti } : null };
+    return { ekran: x.ui.ekran, panel: x.ui.panel, tarif: x.ui.tarif?.id ?? null, hal: e?.hal ?? null, adim: e?.ilerleme.adim ?? null, sonuc: x.ders.sonuc ? { kod: x.ders.sonuc.kod, bitti: x.ders.sonuc.tarifBitti } : null };
   });
 async function bekleDurum(page, kosul, ms = 20000, ad = "") {
   const son = Date.now() + ms;
@@ -128,21 +128,23 @@ let { ctx, page, hatalar } = await sayfaAc();
 const serit = page.locator("section.raf.okul");
 kontrol("okul şeridi ana sayfada", (await serit.count()) === 1);
 const numaralar = (await serit.locator(".ders-no").allTextContents()).map((s) => s.trim());
-kontrol("dersler okul sırasıyla: Ders 01-09", numaralar.join(",") === DERSLER.map((_, i) => `Ders ${String(i + 1).padStart(2, "0")}`).join(","), numaralar.join(","));
+kontrol("dersler okul sırasıyla: Ders 01-03", numaralar.join(",") === DERSLER.slice(0, 3).map((_, i) => `Ders ${String(i + 1).padStart(2, "0")}`).join(","), numaralar.join(","));
 kontrol("ilk kart Bıçak tutuşu", (await metin(serit.locator(".kart-isim").first())) === "Bıçak tutuşu", await metin(serit.locator(".kart-isim").first()));
-await serit.getByRole("button", { name: "Tümü" }).click();
+kontrol("son kart Tüm dersler", (await metin(serit.locator(".serit button").last())) === "Tüm dersler");
+await serit.getByRole("button", { name: /Şef okulu/ }).click();
 let d = await bekleDurum(page, (x) => x.ekran === "okul", 4000, "okul");
-kontrol("Tümü → Şef okulu ekranı", d.ekran === "okul", JSON.stringify(d));
+kontrol("Başlık → Şef okulu ekranı", d.ekran === "okul", JSON.stringify(d));
 
 // 2) Şef okulu ekranı
 console.log("Şef okulu ekranı");
 let okul = page.locator(".okul-ekrani");
 kontrol("başlık Şef okulu", (await metin(okul.locator("h1"))) === "Şef okulu");
+kontrol("ilerleme başlığın altında", (await metin(okul.locator(".giris .ilerleme"))) === "0/9 ders");
 kontrol("karne 0/9 ders", (await metin(okul.locator(".karne .ders-sayisi"))) === "0/9 ders", await metin(okul.locator(".karne .ders-sayisi")));
 kontrol("karnede 9 damga", (await okul.locator(".karne .damgalar > li").count()) === 9);
 kontrol("mezuniyete 9 ders kaldı", (await okul.getByText("Mezuniyete 9 ders kaldı").count()) === 1);
-kontrol("sıradaki ders Bıçak tutuşu", (await metin(okul.locator(".siradaki h2"))) === "Bıçak tutuşu", await metin(okul.locator(".siradaki h2")));
-kontrol("sıradaki derste Ders 01 ve Derse başla", (await metin(okul.locator(".siradaki .ders-no"))) === "Ders 01" && (await okul.locator(".siradaki").getByRole("button", { name: "Derse başla" }).count()) === 1);
+kontrol("sıradaki ders Bıçak tutuşu", (await metin(okul.locator("section.siradaki h2"))) === "Bıçak tutuşu", await metin(okul.locator("section.siradaki h2")));
+kontrol("sıradaki derste Ders 01 ve Derse başla", (await metin(okul.locator("section.siradaki .ders-no"))) === "Ders 01" && (await okul.locator("section.siradaki").getByRole("button", { name: "Derse başla" }).count()) === 1);
 const bolumler = await okul.locator(".bolum h2").allTextContents();
 kontrol("üç bölüm", bolumler.map((s) => s.trim()).join("|") === "Bıçak işleri|Ocak başı|Hamur ve tabak", bolumler.join("|"));
 const satirSayilari = await okul.locator(".bolum").evaluateAll((b) => b.map((x) => x.querySelectorAll(".ders-satiri").length));
@@ -154,7 +156,7 @@ await cek(page, "okul-ekrani", true);
 
 // 3) Ders tarif sayfası ve geri dönüş
 console.log("Ders sayfası");
-await okul.locator(".siradaki").getByRole("button", { name: "Derse başla" }).click();
+await okul.locator("section.siradaki").getByRole("button", { name: "Derse başla" }).click();
 d = await bekleDurum(page, (x) => x.ekran === "tarif", 4000, "tarif");
 kontrol("Derse başla → Bıçak tutuşu tarif sayfası", d.ekran === "tarif" && d.tarif === "bicak-tutusu", JSON.stringify(d));
 kontrol("ders etiketi: Şef okulu · Ders 01", (await metin(page.locator(".ders-etiketi"))) === "Şef okulu · Ders 01", await metin(page.locator(".ders-etiketi")));
@@ -186,10 +188,10 @@ const t0 = Date.now();
 await page.evaluate(() => window.__sofrato.git("okul", null));
 okul = page.locator(".okul-ekrani");
 await bekle(400);
-kontrol("yarım ders: Derse devam et", (await okul.locator(".siradaki").getByRole("button", { name: "Derse devam et" }).count()) === 1);
-kontrol("yarım ders: 5/6 adım", (await metin(okul.locator(".siradaki .adim-sayisi"))) === "5/6 adım", await metin(okul.locator(".siradaki .adim-sayisi")));
+kontrol("yarım ders: Derse devam et", (await okul.locator("section.siradaki").getByRole("button", { name: "Derse devam et" }).count()) === 1);
+kontrol("yarım ders: 5/6 adım", (await metin(okul.locator("section.siradaki .adim-sayisi"))) === "5/6 adım", await metin(okul.locator("section.siradaki .adim-sayisi")));
 kontrol("satırda 5/6 adım", (await metin(okul.locator(".ders-satiri .durum.yarim").first())) === "5/6 adım");
-await okul.locator(".siradaki").getByRole("button", { name: "Derse devam et" }).click();
+await okul.locator("section.siradaki").getByRole("button", { name: "Derse devam et" }).click();
 await bekleDurum(page, (x) => x.ekran === "tarif", 4000, "tarif2");
 await page.getByRole("button", { name: /6\. adımdan devam et/ }).first().click();
 await page.getByRole("button", { name: /Şefi çağır|Kaldığın yerden devam et/ }).waitFor({ timeout: 10000 });
@@ -207,7 +209,7 @@ kontrol("şef son adımı onayladı, ders tamam", bitti);
 const g = await yeniGunluk();
 kontrol("şefe ders kipi gitti (okul-notu)", g.some((s) => /okul-notu "Bıçak tutuşu"/.test(s)), g.filter((s) => /okul|tarif/.test(s)).slice(0, 3).join(" | "));
 kontrol("ilk söz dersi tanıtıyor (okul-ilk)", g.some((s) => /okul-ilk/.test(s)));
-await page.getByRole("button", { name: "Pişirmeyi bitir" }).first().click();
+await page.locator(".kamera-dugmeleri").getByRole("button", { name: "Pişirmeyi bitir" }).click();
 d = await bekleDurum(page, (x) => x.ekran === "son", 10000, "son");
 kontrol("ders sonu ekranı, tarif bitti", d.ekran === "son" && d.sonuc?.bitti === true, JSON.stringify(d));
 const sonEkran = page.locator(".son");
@@ -225,9 +227,13 @@ await page.getByRole("button", { name: "Geri" }).first().click();
 d = await bekleDurum(page, (x) => x.ekran === "okul", 4000, "siradaki-geri");
 kontrol("sıradaki dersten geri → Şef okulu", d.ekran === "okul", JSON.stringify(d));
 kontrol("karne 1/9, ilk damga bitti", (await metin(okul.locator(".karne .ders-sayisi"))) === "1/9 ders" && (await okul.locator(".karne .damgalar > li").first().getAttribute("class")).includes("bitti"));
-kontrol("sıradaki ders artık Soğan doğrama", (await metin(okul.locator(".siradaki h2"))) === "Soğan doğrama", await metin(okul.locator(".siradaki h2")));
+kontrol("sıradaki ders artık Soğan doğrama", (await metin(okul.locator("section.siradaki h2"))) === "Soğan doğrama", await metin(okul.locator("section.siradaki h2")));
 kontrol("bitti satırı", (await metin(okul.locator(".ders-satiri").first().locator(".durum.bitti"))) === "Bitti");
 await cek(page, "okul-bir-ders", true);
+await okul.getByRole("button", { name: "Geri" }).click();
+const kalanDersler = page.locator("section.raf.okul .ders-no");
+await kalanDersler.first().waitFor();
+kontrol("biten ders şeritten çıkar", (await kalanDersler.allTextContents()).map((s) => s.trim()).join(",") === "Ders 02,Ders 03,Ders 04");
 await page.evaluate(() => window.__sofrato.git("defter", null));
 await bekle(500);
 const rozet = page.locator(".rozet", { hasText: "İlk ders" });
@@ -265,7 +271,7 @@ const kapandi = await pencere.waitFor({ state: "detached", timeout: 20000 }).the
 const acikSn = (Date.now() - acilisT) / 1000;
 kontrol("kendiliğinden kapandı (~15 sn)", kapandi && acikSn > 13 && acikSn < 18, acikSn.toFixed(1) + " sn");
 kontrol("sayfa hatası yok (göster)", hatalar.length === 0, hatalar.join(" | "));
-await page.getByRole("button", { name: "Pişirmeyi bitir" }).first().click();
+await page.locator(".kamera-dugmeleri").getByRole("button", { name: "Pişirmeyi bitir" }).click();
 await bekle(500);
 await ctx.close();
 
@@ -301,7 +307,7 @@ for (let i = 0; i < 60 && !ge.some((s) => /arac_cikti/.test(s)); i++) {
 kontrol("eski uygulamada şefe 'küçük' sonucu gitti", ge.some((s) => /arac_cikti.*küçük/.test(s)), ge.filter((s) => /arac/.test(s)).join(" | "));
 kontrol("eski uygulamada fotoğraf kendiliğinden açılmadı", (await page.locator("dialog[data-foto-pencere]").count()) === 0);
 kontrol("sayfa hatası yok (eski)", hatalar.length === 0, hatalar.join(" | "));
-await page.getByRole("button", { name: "Pişirmeyi bitir" }).first().click();
+await page.locator(".kamera-dugmeleri").getByRole("button", { name: "Pişirmeyi bitir" }).click();
 await bekle(500);
 await ctx.close();
 
@@ -309,11 +315,12 @@ await ctx.close();
 console.log("Mezuniyet");
 const defter = DERSLER.map((id, i) => ({ id: `m${i}`, tarif: id, baslik: id, raflar: ["okul"], zaman: t0 - (10 - i) * 86400e3, dk: 9 }));
 ({ ctx, page, hatalar } = await sayfaAc({ ek: { defter } }));
-await page.evaluate(() => window.__sofrato.git("okul", null));
+kontrol("mezun olunca yalnız Tüm dersler kartı kalır", (await page.locator("section.raf.okul .serit button").count()) === 1);
+await page.getByRole("button", { name: "Tüm dersler" }).click();
 okul = page.locator(".okul-ekrani");
 await bekle(400);
 kontrol("karne 9/9", (await metin(okul.locator(".karne .ders-sayisi"))) === "9/9 ders");
-kontrol("mezuniyet kartı", (await okul.locator("section.mezuniyet").count()) === 1 && (await okul.locator(".siradaki").count()) === 0);
+kontrol("mezuniyet kartı", (await okul.locator("section.mezuniyet").count()) === 1 && (await okul.locator("section.siradaki").count()) === 0);
 kontrol("karnede Şef okulu mezunu", (await okul.locator(".karne").getByText("Şef okulu mezunu").count()) === 1);
 kontrol("hiçbir satır güncel değil", (await okul.locator('.ders-satiri[aria-current="step"]').count()) === 0);
 await cek(page, "mezun", true);
