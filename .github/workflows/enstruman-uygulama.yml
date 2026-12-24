@@ -12,7 +12,7 @@ permissions:
   contents: write
 env:
   # Yayın paketinin sürüm kodu: iPhone yapı numarasıyla aynı gider, mağazaya her yeni yüklemede ikisi birden bir artar.
-  YAYIN_KODU: '4'
+  YAYIN_KODU: '5'
 concurrency:
   group: enstruman-uygulama
   cancel-in-progress: true
@@ -43,12 +43,12 @@ jobs:
       - name: Çıktıları enstruman-derleme dalına koy
         run: |
           O="$RUNNER_TEMP/out"; mkdir -p "$O"
-          cp android/app/build/outputs/bundle/release/app-release.aab "$O/enstruman-1.0.0-$YAYIN_KODU-imzasiz.aab"
+          cp android/app/build/outputs/bundle/release/app-release.aab "$O/enstruman-1.1.0-$YAYIN_KODU-imzasiz.aab"
           cp android/app/build/outputs/apk/debug/app-debug.apk "$O/enstruman-deneme.apk"
-          printf 'kaynak %s\nsurum 1.0.0\nversionCode (deneme APK) %s\nversionCode (yayın paketi) %s\n' "${{ github.sha }}" "${{ github.run_number }}" "$YAYIN_KODU" > "$O/BILGI.txt"
+          printf 'kaynak %s\nsurum 1.1.0\nversionCode (deneme APK) %s\nversionCode (yayın paketi) %s\n' "${{ github.sha }}" "${{ github.run_number }}" "$YAYIN_KODU" > "$O/BILGI.txt"
           cd "$O" && git init -q && git checkout -q -b enstruman-derleme
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "Enstrüman Android 1.0.0 (${{ github.run_number }}) — ${{ github.sha }}"
+          git add -A && git commit -qm "Enstrüman Android 1.1.0 (${{ github.run_number }}) — ${{ github.sha }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" enstruman-derleme
   ios:
     runs-on: macos-latest
@@ -70,7 +70,7 @@ jobs:
           set -o pipefail
           xcodebuild -version
           xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.0.0 build | tail -25
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} MARKETING_VERSION=1.1.0 build | tail -25
       - id: son
         if: always()
         run: echo "sonuc=${{ job.status }}" >> "$GITHUB_OUTPUT"
