@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { duz, ilkBuyuk, jsonCoz, numaralar } from "../src/cekirdek/yardimci";
+import { duz, gunFarki, ilkBuyuk, jsonCoz, numaralar } from "../src/cekirdek/yardimci";
 import { dilKur } from "../src/dil/dil";
 
 afterEach(() => dilKur("en", {}));
@@ -44,5 +44,13 @@ describe("görünmez satır işaretleri", () => {
     expect(m).toEqual({ ok: true, metin: "การดูด\u2060วงวันนี้", n: 3 });
     expect(duz(m.metin)).toBe("การดูดวงวันนี้");
     expect(duz("Hohe\u00adpriesterin")).toBe("Hohepriesterin");
+  });
+});
+
+describe("gün farkı", () => {
+  it("saate değil takvim gününe bakar", () => {
+    expect(gunFarki(new Date(2027, 7, 21, 1), new Date(2027, 7, 20, 23))).toBe(1);
+    expect(gunFarki(new Date(2027, 7, 21, 1), new Date(2027, 7, 21, 23))).toBe(0);
+    expect(gunFarki(new Date(2027, 3, 1, 0), new Date(2027, 2, 1, 23))).toBe(31);
   });
 });

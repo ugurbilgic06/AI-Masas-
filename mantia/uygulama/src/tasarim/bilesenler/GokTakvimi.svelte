@@ -1,10 +1,10 @@
 <script lang="ts">
   // Gök takvimi: önümüzdeki yeni aylar, dolunaylar, tutulmalar ve Güneş dönüşü koparma takvim yaprakları gibi yan yana.
   // Yaprağa dokununca o gün öne gelir; seçilen gün ya da on iki ayın hepsi telefonun takvimine eklenir.
-  import { onMount } from "svelte";
+  import { untrack } from "svelte";
   import { t } from "../../dil/dil";
   import { tarih } from "../../dil/tarih";
-  import { benimHaritam, gokGunuYazisi, takvimeEkle, ui } from "../../cekirdek/uygulama.svelte";
+  import { benimHaritam, bugunTarih, gokGunuYazisi, takvimeEkle, ui } from "../../cekirdek/uygulama.svelte";
   import { gokGunleri, type GokGunu } from "../../cekirdek/takvim";
   import { CISIM_SEMBOL } from "../../gok/temel";
   import AyEvresi from "./AyEvresi.svelte";
@@ -12,9 +12,15 @@
   let gunler = $state.raw<GokGunu[]>([]);
   let no = $state(0);
   let mesgul = $state(false);
-  // Hesap onlarca milisaniye sürer: ekran çizildikten sonra yapılır.
-  onMount(() => {
-    const z = setTimeout(() => (gunler = gokGunleri(new Date(ui.an), benimHaritam()?.harita)), 60);
+  // Gün başından hesaplanır: bugünün olayı saati geçse de durur, gün dönünce takvim ilerler. Hesap onlarca milisaniye
+  // sürer: ekran çizildikten sonra yapılır.
+  const gun = $derived(bugunTarih(new Date(ui.an)));
+  $effect(() => {
+    void gun;
+    const z = setTimeout(() => {
+      gunler = gokGunleri(new Date(new Date(untrack(() => ui.an)).setHours(0, 0, 0, 0)), benimHaritam()?.harita);
+      no = 0;
+    }, 60);
     return () => clearTimeout(z);
   });
   const secili = $derived(gunler[no]);

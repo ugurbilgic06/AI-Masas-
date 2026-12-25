@@ -7,7 +7,7 @@
   import { ondalik, yuzde } from "../dil/sayi";
   import { saatDakika, tarih } from "../dil/tarih";
   import { aboneMi, benimHaritam, bildir, bugunTarih, git, gunlukBildirimAc, gunlukYorum, hatirlatmaDaveti, hatirlatmaDavetiVar, isaretAdi, isaretHatirla, kaydirmaYeri, kayit, kisiselYorum, kisiselYorumHazir, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
-  import { tarihYaz } from "../cekirdek/yardimci";
+  import { gunFarki, tarihYaz } from "../cekirdek/yardimci";
   import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, olayListesi, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type GokOlayi, type Transit } from "../gok/gunluk";
   import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { kisiselDongu, melekSayisi } from "../gok/sayi";
@@ -47,7 +47,6 @@
 
   const gunVeSaat = (d: Date) => t("{0}, {1}", tarih(d, { weekday: "short", day: "numeric", month: "short" }), saatDakika(d));
   const tamTarih = (d: Date) => tarih(d, { day: "numeric", month: "long", year: "numeric" });
-  const gunKaldi = (d: Date) => Math.max(0, Math.ceil((d.getTime() - simdi.getTime()) / 86_400_000));
 
   // Ağır hesaplar ilk çizimden sonra.
   let hesap = $state<{
@@ -139,7 +138,8 @@
         }),
         transit: k ? transitler(k.harita, an) : [],
         saturn: k ? saturnDonusu(k.harita, an) : null,
-        donus: k ? gunesDonusu(k.harita, an) : null,
+        // Gün başından aranır: dönüş anı geçse de o gün boyunca kutlanır.
+        donus: k ? gunesDonusu(k.harita, new Date(an.getFullYear(), an.getMonth(), an.getDate())) : null,
       };
     }, 30);
     return () => clearTimeout(z);
@@ -319,7 +319,8 @@
               </Acilir>
             {/if}
             {#if hesap.donus}
-              <Acilir baslik={gunKaldi(hesap.donus) === 0 ? t("Happy solar return!") : t("Solar return in {0} days", gunKaldi(hesap.donus))}>
+              {const kaldi = $derived(gunFarki(hesap.donus, simdi))}
+              <Acilir baslik={kaldi <= 0 ? t("Happy solar return!") : kaldi === 1 ? t("Solar return tomorrow") : t("Solar return in {0} days", kaldi)}>
                 <p>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</p>
               </Acilir>
             {/if}

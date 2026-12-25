@@ -166,10 +166,15 @@ export function hatirlatmaZamani(simdi: Date): Date {
   return z;
 }
 
-/** "Bugün", "Yarın" ya da gün adı (takvim gününe göre; yaz saati geçişinde de doğru). */
-export function gunAdi(z: Date, simdi: Date): string {
+/** z'nin günü simdi'nin gününden kaç takvim günü sonra (yaz saati geçişinde de doğru). */
+export function gunFarki(z: Date, simdi: Date): number {
   const gun = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const fark = Math.round((gun(z) - gun(simdi)) / 86_400_000);
+  return Math.round((gun(z) - gun(simdi)) / 86_400_000);
+}
+
+/** "Bugün", "Yarın" ya da gün adı (takvim gününe göre). */
+export function gunAdi(z: Date, simdi: Date): string {
+  const fark = gunFarki(z, simdi);
   if (fark === 0) return t("Today");
   if (fark === 1) return t("Tomorrow");
   return tarih(z, { weekday: "long" });
