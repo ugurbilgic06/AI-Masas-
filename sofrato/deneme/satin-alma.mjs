@@ -238,7 +238,7 @@ try {
     const { ctx, page } = await yeniSayfa(cihaz, { son: true });
     const bant = page.locator(".ekran .servis");
     const metin = await bant.locator("p").innerText();
-    not(`${ad}: ana sayfa söyler`, DIL !== "tr" || metin === (ad === "ağ sınırı" ? "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." : "Bugünkü ücretsiz süre doldu."), metin);
+    not(`${ad}: ana sayfa söyler`, DIL !== "tr" || metin === (ad === "ağ sınırı" ? "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." : "Canlı şef bugün çok yoğun. Yarın yine buradayız."), metin);
     const yol = [];
     for (const e of ["mutfak", "tarif", "hazirlik"]) {
       await page.evaluate(([e, id]) => { const s = window.__sofrato; s.git(e, s.tarifBul(id)); }, [e, TARIF]);
@@ -257,6 +257,10 @@ try {
       await bekle(200);
       not(`${ad}: ücretsiz süresi kalmayana yazılmaz`, (await bant.count()) === 0);
       await page.evaluate(() => (window.__sofrato.durum.kalan_sn = 600));
+      await ayar({ ...GENIS });
+      await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+      not(`${ad}: yer açılınca öne gelen uygulamada uyarı kalkar`, await bant.waitFor({ state: "detached", timeout: 5000 }).then(() => true, () => false));
+      await ayar({ ...GENIS, ...sinir });
     }
     await sefiCagir(page);
     await teklif(page).locator("label.plan").first().waitFor();

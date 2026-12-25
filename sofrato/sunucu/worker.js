@@ -2968,9 +2968,9 @@ export class Merkez extends DurableObject {
   }
   /** Parasını ödeyen şu an pişirebilir mi: satış açık, güvenlik tavanı dolmamış, şefin bütçesi bitmemiş (eski ölçüme bakılmaz). */
   async odemeliAcik() {
-    const [a, g, b] = await Promise.all([this.ayarlar(), this.gunSuresi(), this.butce()]);
+    const [a, g, b, anahtar] = await Promise.all([this.ayarlar(), this.gunSuresi(), this.butce(), this.anahtar()]);
     const bitti = typeof b?.kalan_usd === "number" && Date.now() - b.olcum_ts < 3600e3 && b.kalan_usd < 1;
-    return !!a.satis_acik && g.toplam < a.odemeli_tavan_sn && !bitti;
+    return !!anahtar && !!a.satis_acik && g.toplam < a.odemeli_tavan_sn && !bitti;
   }
   /**
    * Oturumu açar. Ücretsiz sınıra takılan istek "tavan" ile döner: yanıtındaki odemeli alanı, uygulamanın planları gösterip

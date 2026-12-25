@@ -99,11 +99,8 @@ export const planAdi = (p?: string) => (p === "bassef" ? t("Baş Şef") : p === 
 export function servisMesaji(): string | null {
   if (!ui.yuklendi) return null;
   if (durum.servis) return durum.ag_dolu ? t("Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.") : null;
-  if (durum.servis_neden === "yogun") {
-    if (!planlaAcik()) return t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
-    // Ücretsiz süresi zaten kalmayanı bu sınır etkilemez.
-    return (durum.kalan_sn ?? 0) >= 15 ? t("Bugünkü ücretsiz süre doldu.") : null;
-  }
+  // Ücretsiz süresi zaten kalmayanı günlük sınır etkilemez: ödeyene açıksa ona uyarı yok.
+  if (durum.servis_neden === "yogun") return planlaAcik() && (durum.kalan_sn ?? 0) < 15 ? null : t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
   if (durum.servis_neden === "kurulum") return t("Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.");
   return t("Canlı şef şu an kapalı. Biraz sonra tekrar dene.");
 }
@@ -410,8 +407,8 @@ export async function baslat() {
     if (!gizliydi) ders.etkin?.gorunurluk(false);
     // Gece açık kalıp ertesi gün dönülen uygulama da o günün açılışı sayılır (günde en çok bir kez).
     if (!document.hidden) void acilisBildir();
-    // Arada başka bir ağa geçilmiş olabilir.
-    if (!document.hidden && durum.ag_dolu) void durumYenile();
+    // Arada başka bir ağa geçilmiş ya da gün dönmüş olabilir.
+    if (!document.hidden && (durum.ag_dolu || durum.servis_neden === "yogun")) void durumYenile();
   });
   void acilisBildir();
   const [k] = await Promise.all([katalogGetir(dil()), durumYenile(), davetYenile()]);
