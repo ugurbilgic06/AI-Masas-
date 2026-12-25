@@ -84,7 +84,7 @@ def uygulama_denetle(d):
                 hata.append(f"{i}: {u} ülkesi {e['bolge']} bölgesinde değil")
         if (e["aile"] == "kamisli") != (i in SERBEST):
             hata.append(f"{i}: aile {e['aile']}, serbest kamışlı listesiyle uyuşmuyor")
-        if re.search(r"(?:tek|çift) kamışlı[^.;]*flüt", k):
+        if re.search(r"(?:tek|çift|serbest) kamışlı[^.;]*flüt", k):
             hata.append(f"{i}: kamışlı çalgıya flüt deniyor")
         if e["aile"] in ("tahta", "kamisli") and re.search(r"dudak(?:la)? titre|dudak titreşimi", k):
             uyari.append(f"{i}: dudakla çalınıyor ama aile {e['aile']}")
