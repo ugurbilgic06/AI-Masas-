@@ -106,10 +106,18 @@ const esit = (id, n, ne, a, b) => { kural++; bak(a === b, id + " " + n, `${ne}: 
   // Lastik örgüde ilmek çift
   for (const id of ["sis-lastik-orgu", "sis-kulaklik-bandi"]) esit(id, 1, "1'e 1 lastik çift sayı ister", ilkSayi(adim(id, 1).h, "(\\d+)") % 2, 0);
 }
+// Hocanın baktığı "kontrol" sayısı adımın kendisinde ya da komşu adımda geçmeli
+const ekKontrol = { "tig-yuvarlak-lif 4": [3 * ilkSayi(adim("tig-yuvarlak-lif", 3).h, "(\\d+)")] }; // her ilmeğe 3 çubuk
+for (const p of orgu) p.adimlar.forEach((a, i) => {
+  const yakin = [i - 1, i, i + 1].map((n) => p.adimlar[n]).filter(Boolean).map((x) => x.anlatim + " " + (x.hedef || "")).join(" ");
+  const var_ = new Set([...say(yakin, "(\\d+)"), ...(ekKontrol[p.id + " " + (i + 1)] || [])]);
+  const k = a.kontrol.replace(/%\d+|\d+'(?:er|ar|erli|arlı)|(?:yaklaşık|en az) \d+ cm/g, "");
+  for (const n of say(k, "(\\d+)")) if (n > 1) { kural++; bak(var_.has(n), p.id + " " + (i + 1), `kontrolde ${n} yazıyor, adımda yok`); }
+});
 console.log(`ilmek: ${orgu.length} ders, ${kural} hesap`);
 
 // ---------- 2. Malzeme listesi ----------
-const ALET = [["işaretleyici", /işaretleyici/, /işaretleyici/], ["yün iğnesi", /yün iğne/, /yün iğne/], ["elyaf", /elyaf/, /elyaf/], ["mezura", /(?:çevresini|uzunluğu|telefonu|boyunu|bileğini|enini) ölç|mezura/, /mezura|cetvel/], ["makas", /\bkesip?\b/, /makas|bıça|keski|kalıbı/], ["tığ", /(?:^|[^\p{L}])tığ(?:la|ı|ın)?(?!\p{L})/u, /tığ/], ["şiş", /(?:^|[^\p{L}])(?:sağ|sol) şiş/u, /şiş/],
+const ALET = [["işaretleyici", /işaretleyici/, /işaretleyici/], ["yün iğnesi", /yün iğne/, /yün iğne/], ["elyaf", /elyaf/, /elyaf/], ["mezura", /(?:çevresini|uzunluğu|telefonu|boyunu|bileğini|enini) ölç|mezura|(?:taban|kare|çanta|duvar)[^.]* yaklaşık \d+ cm (?:ol|yüksel)/, /mezura|cetvel/], ["makas", /\bkesip?\b/, /makas|bıça|keski|kalıbı/], ["tığ", /(?:^|[^\p{L}])tığ(?:la|ı|ın)?(?!\p{L})/u, /tığ/], ["şiş", /(?:^|[^\p{L}])(?:sağ|sol) şiş/u, /şiş/],
   ["kurdele", /kurdele/, /kurdele/], ["yapıştırıcı", /yapıştırıcı/, /yapıştırıcı/], ["kürdan", /kürdan/, /kürdan/], ["sünger", /sünger/, /sünger/], ["fırça", /fırça/, /fırça/], ["pense", /pense/, /pense|2 pense/], ["cila", /(?:^|[^\p{L}])cila/u, /cila/], ["cetvel", /cetvel/, /cetvel|mezura/], ["bant", /bantla/, /ban[td]/], ["zımpara", /zımpara/, /zımpara/], ["toplu iğne", /toplu iğne/, /toplu iğne/], ["ütü", /(?:^|[^\p{L}])ütü(?:yü|le)|buharla/u, /ütü/], ["havlu", /havlu/, /havlu/],
   ...["kırmızı", "yeşil", "siyah", "turuncu", "krem"].map((r) => [r + " renk", new RegExp("(?:^|[^\\p{L}])" + r + " (?:iple|ip|mulina|iplik|boya)", "u"), new RegExp(r + "|renk")])];
 const kucuk = (t) => t.replaceAll("I", "ı").replaceAll("İ", "i").toLowerCase();
@@ -134,6 +142,12 @@ function cift(ad, tr, en) {
       const yok = eksik(sayilar(a).filter(cok), [...sayilar(b), ...sozler(b, SOZ), ...say(b, "\\b[kp](\\d)tog")]); const fazla = eksik(sayilar(b.replace(/\(?\b[A-Z](?:\/[A-Z])?-\d+\)?|\d+(?:[.,]\d+)?[½¼¾⅓]?(?:[-–]\d+)? ?(?:in\b|inch|°F|oz|ft|yd)|[½¼¾]|\((?:about )?[^)]*(?:in|°F|oz)\)/g, "")), [...sayilar(a), ...sozler(a, SOZTR)]).filter((x) => cok(x) && !hep.includes(x));
       bak(!yok.length, p.id + " " + yer, "İngilizcede olmayan sayı: " + yok.join(", ")); if (!yer.startsWith("malzeme")) bak(!fazla.length, p.id + " " + yer, "yalnız İngilizcede olan sayı: " + fazla.join(", ")); } }
 }
+// ABD metnindeki inç, yanındaki santimle aynı ölçü mü ("6½ in (17 cm)"): yuvarlama payı 0,8 cm ya da yüzde 6
+const KESIR = { "¼": 0.25, "⅓": 1 / 3, "½": 0.5, "⅔": 2 / 3, "¾": 0.75, "⅛": 0.125 }, inc = (t) => (t ? Number(/\d+/.exec(t)?.[0] || 0) + (KESIR[t.slice(-1)] || 0) : null);
+let olcu = 0;
+for (const p of oku("global/icerik/projeler.en-US.json").projeler) for (const m of JSON.stringify(p).matchAll(/(\d*[¼⅓½⅔¾⅛]?)(?:[-–](\d+[¼⅓½⅔¾⅛]?))?[ -]in(?:ch(?:es)?)? \((\d+(?:\.\d+)?)(?:[-–](\d+))? cm\)/g))
+  for (const [i, c] of [[inc(m[1]), m[3]], [inc(m[2]), m[4]]]) if (i && c) { olcu++; bak(Math.abs(i * 2.54 - c) <= Math.max(0.8, c * 0.06), p.id, "inç ve santim ayrı: " + m[0]); }
+console.log(`inç ve santim: ${olcu} ölçü`);
 malzeme(orgu);
 for (const d of ["US", "GB"]) cift("örgü en-" + d, orgu, oku(`global/icerik/projeler.en-${d}.json`).projeler);
 for (const a of oku("web/atolyeler.json").atolyeler) { if (!a.projeler) continue; kapali = a.durum !== "acik"; const tr = oku(a.projeler).projeler; malzeme(tr); cift(a.id, tr, oku(a.projeler_en).projeler);

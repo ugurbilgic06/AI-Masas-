@@ -99,7 +99,7 @@
       {#if d.serbest}
         <strong>{t("Serbest ders")}</strong>
       {:else}
-        <button class="adimlar" onclick={() => panelAc("adimlar")} aria-label={[t("Adımlar"), t("Adım {adim} / {n}", { adim: sira + 1, n })].join(", ")} title={adim?.baslik}>
+        <button class="adimlar" onclick={() => panelAc("adimlar")} aria-label={[p.baslik, t("Adım {adim} / {n}", { adim: sira + 1, n }), t("Adımlar")].join(", ")} title={adim?.baslik}>
           {#if !gosteriliyor}<span>{p.baslik}</span>{/if}
           <strong>{t("Adım {adim} / {n}", { adim: sira + 1, n })}<Simge ad="liste" boyut={17} /></strong>
         </button>
