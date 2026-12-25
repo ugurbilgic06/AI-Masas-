@@ -14,10 +14,6 @@
    "n": "ekran: ekranlar/Sen.svelte"
   },
   {
-   "k": "1 reading",
-   "n": "ekran: ekranlar/Defter.svelte"
-  },
-  {
    "k": "A Japanese system built on the magic square of the I Ching. Your year star is your core nature.",
    "n": "ekran: ekranlar/harita/Cin.svelte"
   },
@@ -563,7 +559,7 @@
   },
   {
    "k": "Chinese zodiac",
-   "n": "ekran: ekranlar/Kurulum.svelte"
+   "n": "ekran: ekranlar/Kurulum.svelte, ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Chinese zodiac · {0}",
@@ -1430,10 +1426,6 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
-   "k": "Image saved.",
-   "n": "ekran: cekirdek/uygulama.svelte.ts"
-  },
-  {
    "k": "Image saved. Share it from your photos.",
    "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
   },
@@ -1979,7 +1971,7 @@
   },
   {
    "k": "More",
-   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Harita.svelte, ekranlar/Hazirlik.svelte"
+   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Hazirlik.svelte, ekranlar/Yil.svelte"
   },
   {
    "k": "Morning reading reminder",
@@ -2147,7 +2139,7 @@
   },
   {
    "k": "Numerology",
-   "n": "ekran: ekranlar/harita/Sayilar.svelte, okuma/turler.ts"
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/harita/Sayilar.svelte, okuma/turler.ts"
   },
   {
    "k": "Oak",
@@ -2819,7 +2811,7 @@
   },
   {
    "k": "Share",
-   "n": "ekran: cekirdek/platform.ts, ekranlar/Gokyuzu.svelte, tasarim/bilesenler/PaylasimSatiri.svelte"
+   "n": "ekran: cekirdek/platform.ts, tasarim/bilesenler/PaylasimSatiri.svelte"
   },
   {
    "k": "Share today's reading",
@@ -2895,7 +2887,7 @@
   },
   {
    "k": "Signs",
-   "n": "ekran: ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Kurulum.svelte, ekranlar/Uyum.svelte, ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Six",
@@ -2931,7 +2923,11 @@
   },
   {
    "k": "Solar return in {0} days",
-   "n": "{0} = gunKaldi(hesap.donus) · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = kaldi · ekran: ekranlar/Bugun.svelte"
+  },
+  {
+   "k": "Solar return tomorrow",
+   "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
    "k": "Someone",
@@ -4930,6 +4926,10 @@
    "n": "completes the sentence '{element} adds …', e.g. 'Fire adds volume, jokes and too many candles.'; witty, lower case, no full stop · ekran: icerik/sozler.ts"
   },
   {
+   "k": "about {0} min",
+   "n": "{0} = tur.dk · ekran: ekranlar/Hazirlik.svelte"
+  },
+  {
    "k": "abundance, confidence and personal power",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
   },
@@ -5395,7 +5395,7 @@
   },
   {
    "k": "{0} entries",
-   "n": "{0} = liste.length · ekran: ekranlar/Defter.svelte"
+   "n": "{0} = tum.length | {0} = liste.length · ekran: ekranlar/Defter.svelte"
   },
   {
    "k": "{0} flows easily with your {1}",
@@ -5483,7 +5483,7 @@
   },
   {
    "k": "{0} min",
-   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk | {0} = tur.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
+   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
   },
   {
    "k": "{0} min a month",
@@ -5532,10 +5532,6 @@
   {
    "k": "{0} pulls against your {1}",
    "n": "sabit değer · ekran: icerik/anlamlar.ts"
-  },
-  {
-   "k": "{0} readings",
-   "n": "{0} = okumaSayisi · ekran: ekranlar/Defter.svelte"
   },
   {
    "k": "{0} remembers where you were. Your minutes only run while {0} is with you.",
