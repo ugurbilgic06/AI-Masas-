@@ -24,15 +24,20 @@ const ayar = async (alanlar) => {
   if (r.status !== 303) throw new Error("ayar kaydedilemedi: " + r.status);
 };
 const sql = (komut) => execFileSync("npx", ["wrangler", "d1", "execute", "sofrato-db", "--local", "--command", komut], { cwd: `${D}/sunucu`, stdio: "ignore" });
+/** Sınıfsız günlük toplamların toplamı (panel_adim). */
+const toplam = () => {
+  const c = execFileSync("npx", ["wrangler", "d1", "execute", "sofrato-db", "--local", "--json", "--command", "SELECT COALESCE(SUM(sayi), 0) AS n FROM panel_adim"], { cwd: `${D}/sunucu`, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  return JSON.parse(c.slice(c.indexOf("[")))[0].results[0].n;
+};
 const durum = async () => (await fetch(`${S}/api/durum?cihaz=adim-${randomUUID()}`)).json();
 const gonder = async (govde, basliklar = {}) => (await fetch(`${S}/api/acilis`, { method: "POST", headers: { "Content-Type": "application/json", ...basliklar }, body: JSON.stringify(govde) })).status;
 const bugun = async () => (await (await fetch(`${S}/api/panel-ozet`)).json()).gunler.at(-1);
 const monitor = async () => (await (await fetch(`${S}/yonetim/monitor.json?kod=${KOD}`)).json()).adimlar;
 const sayi = (g, adim, sinif, p) => g.adimlar?.[adim]?.[sinif]?.[p] ?? 0;
 /** Canlı bağlantı açar, ret kodunu ya da "hazir" döndürür. */
-const gir = (basliklar) =>
+const gir = (basliklar, cihaz = `adim-${randomUUID()}`) =>
   new Promise((coz) => {
-    const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?cihaz=adim-${randomUUID()}&tarif=serbest&adim=0&platform=android`, { headers: basliklar });
+    const ws = new WebSocket(`ws://127.0.0.1:8787/api/canli?cihaz=${cihaz}&tarif=serbest&adim=0&platform=android`, { headers: basliklar });
     let cevap = "yanıt yok";
     ws.onmessage = (m) => {
       const x = JSON.parse(m.data);
@@ -88,6 +93,9 @@ async function telefon() {
     const planlar = { availablePackages: [paket("$rc_monthly", "MONTHLY", "sofrato_sef_aylik", "P1M")] };
     const ek = { availablePackages: [paket("$rc_custom_ek_10", "CUSTOM", "sofrato_ek_10", null)] };
     window.__magaza = { yanit: "vazgec", teklifYok: false };
+    // Dış ağı kapalı makinede tarayıcı kendini çevrimdışı sanar: denemede hangisi olduğu buradan söylenir.
+    window.__cevrimici = true;
+    Object.defineProperty(navigator, "onLine", { get: () => window.__cevrimici });
     window.Capacitor = {
       getPlatform: () => "ios",
       Plugins: {
@@ -116,10 +124,11 @@ async function telefon() {
   const isaret = () => page.evaluate(() => localStorage.getItem("sofrato-adim"));
   return { ctx, page, istek, isaret };
 }
+const ABONE = `adim-abone-${randomUUID()}`;
 const HEPSI = ["alim_hata", "baglanamadi", "basla", "izin", "izin_yok", "riza", "satin_al", "secim", "sure_bitti", "teklif", "urun_yok", "vazgec"];
 
 const sayfa = await (await fetch(`${S}/yonetim?kod=${KOD}`)).text();
-const once = Object.fromEntries(["adim_say", "satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn"].map((k) => [k, (sayfa.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v));
+const once = Object.fromEntries(["adim_say", "satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn"].map((k) => [k, (sayfa.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v));
 try {
   sql(`INSERT INTO panel_ekip (ag, ad) VALUES ('${EKIP}', 'deneme') ON CONFLICT DO NOTHING`);
   await ayar({ adim_say: "0", satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "600", ip_gunluk_sn: "1000000", gunluk_tavan_sn: "1000000" });
@@ -150,6 +159,11 @@ try {
   const ret = [await gir(), await gir({ "CF-Connecting-IP": "203.0.113.7" })];
   b = await bugun();
   not("geri çevrilen bağlantı sunucuda sayılır, sınıfıyla", ret.join() === "gunluk_tavan,gunluk_tavan" && sayi(b, "tavan", "dis", "android") - sayi(a, "tavan", "dis", "android") === 1 && sayi(b, "tavan", "biz", "android") - sayi(a, "tavan", "biz", "android") === 1, JSON.stringify(b.adimlar?.tavan));
+  sql(`INSERT INTO cihaz (id, ilk, son, kullanilan_sn, plan, plan_bas, plan_bitis) VALUES ('${ABONE}', ${Date.now()}, ${Date.now()}, 0, 'sef', ${Date.now()}, ${Date.now() + 86400e3})`);
+  await ayar({ odemeli_tavan_sn: "0" });
+  const aboneRet = await gir(undefined, ABONE);
+  await ayar({ odemeli_tavan_sn: once.odemeli_tavan_sn || "180000" });
+  not("yalnız ücretsiz sınırdan geri çevrilen sayılır: abone sayılmaz", aboneRet === "gunluk_tavan" && JSON.stringify((await bugun()).adimlar.tavan) === JSON.stringify(b.adimlar.tavan), aboneRet);
   await ayar({ gunluk_tavan_sn: "1000000" });
 
   console.log("Açık: uygulama");
@@ -182,12 +196,39 @@ try {
     not("pişirme: tarif ve izin sayılır", istek.map((x) => x.a).join() === "secim,izin", istek.map((x) => x.a).join(" "));
     await ctx.close();
   }
+  {
+    const { ctx, page, istek, isaret } = await telefon();
+    await ctx.addInitScript(() => localStorage.setItem("sofrato", JSON.stringify({ cihaz: "adim-cevrimdisi-1234567890", ilerleme: {}, ayar: { dil: "tr" }, onay: { t: Date.now(), surum: 2 } })));
+    await page.goto(ADRES);
+    await page.waitForFunction(() => window.__sofrato?.ui?.yuklendi);
+    await page.evaluate(() => { window.__cevrimici = false; window.__magaza.teklifYok = true; window.__sofrato.git("abonelik", null); });
+    await page.locator("section.teklif .tekrar").first().waitFor();
+    await bekle(300);
+    const cevrimdisi = [istek.length, await isaret()];
+    await page.evaluate(() => (window.__cevrimici = true));
+    await page.locator("section.teklif .tekrar").first().click();
+    await bekle(500);
+    not("çevrimdışıyken ürün gelmemesi sayılmaz, çevrimiçiyken sayılır", cevrimdisi.join() === "0," && istek.map((x) => x.a).join() === "urun_yok", `${cevrimdisi[0]} istek, sonra ${istek.map((x) => x.a).join(" ")}`);
+    await ctx.close();
+  }
   const m = await monitor();
   const html = await (await fetch(`${S}/yonetim?kod=${KOD}`)).text();
   not("yönetim: son 7 günün tablosu", HEPSI.every((x) => m[x].dis >= 1) && m.basla.biz >= 1 && m.basla.robot >= 1 && html.includes("İlk ekranda Başlayalım") && html.includes("Sayaç açık"), JSON.stringify(m.basla));
   not("özette cihaz kimliği ya da IP yok", !/[0-9a-f]{8}-[0-9a-f]{4}|\b\d{1,3}(\.\d{1,3}){3}\b|saklanmamali/.test(JSON.stringify([b, m])));
 
   console.log("Tablolar yok");
+  sql("ALTER TABLE panel_ekip RENAME TO panel_ekip_saklanan");
+  try {
+    a = await bugun();
+    const toplam0 = toplam();
+    const kod = await gonder({ p: "ios", a: "basla" });
+    await ayar({ gunluk_tavan_sn: "0" });
+    const ret2 = await gir();
+    await ayar({ gunluk_tavan_sn: "1000000" });
+    not("ekip tablosu yokken adım sınıfsız yazılmaz (503), açılış sayılır", kod === 503 && ret2 === "gunluk_tavan" && (await gonder({ p: "ios", ilk: false })) === 200 && toplam() === toplam0 && JSON.stringify((await bugun()).adimlar) === JSON.stringify(a.adimlar), `${kod}, toplam ${toplam0} → ${toplam()}`);
+  } finally {
+    sql("ALTER TABLE panel_ekip_saklanan RENAME TO panel_ekip");
+  }
   const TABLOLAR = ["panel_adim", "panel_adim_ayrim"];
   sql(TABLOLAR.map((t) => `ALTER TABLE ${t} RENAME TO ${t}_saklanan`).join(";"));
   try {
@@ -205,7 +246,7 @@ try {
 } catch (e) {
   not("deneme hatasız bitti", false, String((e && e.stack) || e));
 } finally {
-  sql(`DELETE FROM panel_ekip WHERE ag = '${EKIP}'`);
+  sql(`DELETE FROM panel_ekip WHERE ag = '${EKIP}'; DELETE FROM cihaz WHERE id = '${ABONE}'`);
   await ayar({ ...once, adim_say: once.adim_say || "0" }).catch(() => {});
   await tarayici.close();
 }

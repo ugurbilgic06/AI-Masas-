@@ -85,7 +85,9 @@
 
   // Kimliksiz adım sayacı (cekirdek/acilis.ts).
   $effect(() => {
-    if (!yukleniyor) adimBildir(paketler.length ? "teklif" : "urun_yok");
+    if (yukleniyor) return;
+    if (paketler.length) adimBildir("teklif");
+    else if (navigator.onLine !== false) adimBildir("urun_yok"); // telefon çevrimdışıyken gelmeyen ürün mağazanın yanıtı değildir
   });
   function satinAlDokun() {
     adimBildir("satin_al");

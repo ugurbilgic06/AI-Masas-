@@ -276,7 +276,7 @@ function ekipAginda(ip, ag) {
   const kay = BigInt(x.bit - (uzunluk === undefined ? x.bit : +uzunluk));
   return x.n >> kay === y.n >> kay;
 }
-// Hata sayımı bozmaz: sınıf bulunamazsa ayrıma yazılmaz.
+// Hata sayımı bozmaz: sınıf bulunamazsa (panel_ekip yoksa) ayrıma yazılmaz, adım da yazılmaz (adimYaz).
 async function ayrimSinifi(req, env) {
   try {
     const ip = req.headers.get("CF-Connecting-IP") || "";
@@ -324,7 +324,7 @@ const ACILIS_AG_GUNLUK = 300;
 // ---------- kimliksiz adım sayacı ----------
 // Yalnız adim_say ayarı açıkken. Uygulama her adımı kurulum başına bir kez {p: platform, a: adım} diye gönderir; istekte kimlik
 // yoktur. Gün × platform × adım toplamı ve onun dis/biz/robot ayrımı tutulur (400 gün). "tavan" telefondan değil, günlük
-// ücretsiz sınır yüzünden geri çevrilen bağlantılardan sayılır (her biri). Tablolar yoksa (goc-adim.sql) sayım atlanır.
+// ücretsiz sınır yüzünden geri çevrilen bağlantılardan sayılır (her biri). Tablolar yoksa (goc-ayrim.sql, goc-adim.sql) sayım atlanır.
 const ADIMLAR = {
   basla: "İlk ekranda Başlayalım",
   riza: "Kabul ediyorum",
@@ -343,11 +343,12 @@ const ADIMLAR = {
 const ADIM_AG_GUNLUK = 3000;
 
 async function adimYaz(env, platform, adim, sinif) {
+  if (!sinif) return false; // ayrımı bilinmeyen adım yazılmaz: toplam ile ayrım hep aynı kalır
   try {
     const g = gun();
     await env.DB.batch([
       env.DB.prepare("INSERT INTO panel_adim (gun, platform, adim, sayi) VALUES (?, ?, ?, 1) ON CONFLICT(gun, platform, adim) DO UPDATE SET sayi = sayi + 1").bind(g, platform, adim),
-      ...(sinif ? [env.DB.prepare("INSERT INTO panel_adim_ayrim (gun, platform, adim, sinif, sayi) VALUES (?, ?, ?, ?, 1) ON CONFLICT(gun, platform, adim, sinif) DO UPDATE SET sayi = sayi + 1").bind(g, platform, adim, sinif)] : []),
+      env.DB.prepare("INSERT INTO panel_adim_ayrim (gun, platform, adim, sinif, sayi) VALUES (?, ?, ?, ?, 1) ON CONFLICT(gun, platform, adim, sinif) DO UPDATE SET sayi = sayi + 1").bind(g, platform, adim, sinif),
     ]);
     return true;
   } catch (e) {
@@ -2973,12 +2974,13 @@ export class Merkez extends DurableObject {
   }
   /**
    * Oturumu açar. Ücretsiz sınıra takılan istek "tavan" ile döner: yanıtındaki odemeli alanı, uygulamanın planları gösterip
-   * göstermeyeceğini söyler. Alanı bilmeyen eski uygulama eskisi gibi yalnız nedeni yazar.
+   * göstermeyeceğini söyler. Alanı bilmeyen eski uygulama eskisi gibi yalnız nedeni yazar. adim_say: bu ret sayılsın mı;
+   * parası ödenmiş süre güvenlik tavanına takılırsa sayılmaz.
    */
   async oturumBasla(cihaz, ip, oturum, platform) {
     const r = await this.oturumAc(cihaz, ip, oturum, platform);
     if (r.ok || !["gunluk_tavan", "ip_tavan"].includes(r.kod)) return r;
-    return { ok: true, adim_say: +(await this.ayarlar()).adim_say, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
+    return { ok: true, adim_say: r.ucretsiz ? +(await this.ayarlar()).adim_say : 0, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
   }
   async oturumAc(cihaz, ip, oturum, platform) {
     const a = await this.hakAyarlari(platform);
@@ -2993,11 +2995,12 @@ export class Merkez extends DurableObject {
     }
     const d = await this.cihazDurumu(cihaz, platform);
     if (d.kalan_sn < 15) return { ok: false, kod: "kota", neden: d.plan === "ucretsiz" ? "Ücretsiz canlı şef süren doldu." : "Bu ayki canlı şef süren doldu." };
-    if (d.servis_neden === "yogun") return { ok: false, kod: "gunluk_tavan", neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
+    const ucretsiz = d.plan === "ucretsiz" && !(d.paket_sn > 0);
+    if (d.servis_neden === "yogun") return { ok: false, kod: "gunluk_tavan", ucretsiz, neden: "Canlı şef bugün çok yoğun. Yarın tekrar dene." };
     // Ağ tavanı yalnız ücretsiz denemeler içindir: abone ya da ek dakikası olan aynı ağda da pişirir.
-    if (d.plan === "ucretsiz" && !(d.paket_sn > 0)) {
+    if (ucretsiz) {
       const ipg = await this.env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(ip, gun()).first();
-      if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
+      if ((ipg?.sn || 0) >= a.ip_gunluk_sn) return { ok: false, kod: "ip_tavan", ucretsiz, neden: "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene." };
     }
     this.aktif.set(cihaz, oturum);
     await this.env.DB.prepare("INSERT INTO cihaz (id, ilk, son) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET son = excluded.son, ilk = COALESCE(cihaz.ilk, excluded.ilk)").bind(cihaz, Date.now(), Date.now()).run();
