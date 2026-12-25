@@ -1,0 +1,938 @@
+{
+  "surum": 1,
+  "not": "Sewing and tailoring workshop, English (2.1). Same ids and step order as dikis.json; change both together. Written in UK spelling; the server converts it to US spelling for en-US. The pattern projects' steps were generated from the server's kalipProje with sample sizes (cm, A4); a user's own pattern gets steps in their own measurements and unit.",
+  "projeler": [
+    {
+      "id": "dikis-kese",
+      "baslik": "Drawstring bag",
+      "alt": "Two rectangles and two cords; enter your size and the pattern is drafted for you",
+      "seviye": "Başlangıç",
+      "sure_dk": 60,
+      "renk": "#5E8C6A",
+      "kategori": [
+        "kalip",
+        "makine",
+        "hediye"
+      ],
+      "kalip": {
+        "tur": "kese"
+      },
+      "katalog": 3,
+      "foto": true,
+      "eklendi": "2026-12-21",
+      "malzemeler": [
+        "Woven cotton fabric: 45 cm (110 cm wide)",
+        "Cord: 2 × 85 cm",
+        "Sewing machine and matching thread",
+        "Pins, scissors, ruler or tape measure, tailor's chalk",
+        "Safety pin",
+        "Iron"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Cut the fabric",
+          "anlatim": "On the wrong side of the fabric, draw two rectangles with tailor's chalk and a ruler, each 32 cm wide and 39.5 cm long. You don't need a paper pattern. The 1 cm at the edges is seam allowance and the 3.5 cm at the top is for the casing. Cut along the lines.",
+          "kontrol": "Are both pieces the same size, with square corners? If you can't see the measurement, ask them to hold the tape measure up to the camera.",
+          "hedef": "2 pieces, 32 cm × 39.5 cm"
+        },
+        {
+          "baslik": "Set up the machine",
+          "anlatim": "Thread the machine with the power off and wind the bobbin. Choose straight stitch, length 2.5, and sew a short test line on a fabric scrap.",
+          "kontrol": "Is the test line straight on both sides, without loops of bobbin thread on top? If there are loops, have them check the upper thread tension and threading.",
+          "hedef": "Straight stitch, length 2.5"
+        },
+        {
+          "baslik": "Mark where the side seams stop",
+          "anlatim": "On both side edges of each piece, make a chalk mark 6 cm down from the top edge. The side seam stops at this mark; the part above it stays open so the cord can go through.",
+          "kontrol": "Are the marks at the same height on all four edges?",
+          "hedef": "6 cm from the top"
+        },
+        {
+          "baslik": "Sew the sides and bottom",
+          "anlatim": "Put the pieces right sides together and pin. Start at the mark on one side: sew down that side, across the bottom and up the other side to the mark with a 1 cm seam allowance. Backstitch at the start and end, and turn the corners with the needle down in the fabric.",
+          "kontrol": "Does the seam stop at the mark on both sides, is the allowance 1 cm all the way, and is there backstitching at both ends?",
+          "hedef": "1 cm seam allowance"
+        },
+        {
+          "baslik": "Press and finish the openings",
+          "anlatim": "Press the side seam allowances open. Above the mark, where the seam is open, fold the allowances to the wrong side too, press them and stitch close to their edges down to the mark. This keeps the openings for the cord neat.",
+          "kontrol": "Are the allowances pressed open and flat, and are the edges of the openings stitched?"
+        },
+        {
+          "baslik": "Sew the casing",
+          "anlatim": "With the bag still inside out, fold the top edge 1 cm to the wrong side and press, then fold another 2.5 cm and press and pin. Stitch close to the lower edge of the fold. Sew the front and back casings separately and leave the side openings free.",
+          "kontrol": "Is the casing 2.5 cm all the way along, and are both side openings still open?",
+          "hedef": "2.5 cm casing"
+        },
+        {
+          "baslik": "Thread the cords",
+          "anlatim": "Turn the bag right side out and push the corners out with the back of a pen. Cut two cords 85 cm long. Put a safety pin on the end of the first cord: go in at the left opening, through the front casing, back through the back casing and out at the left opening again, then knot the two ends together. Thread the second cord the same way from the right opening. Pull both cords outwards and the bag closes.",
+          "kontrol": "Do both cords go through both casings, and does the top gather evenly when pulled?",
+          "hedef": "2 cords, 85 cm each"
+        }
+      ]
+    },
+    {
+      "id": "dikis-etek",
+      "baslik": "Elastic-waist A-line skirt",
+      "alt": "Front and back from one piece with an elastic waist, drafted to your measurements",
+      "seviye": "Başlangıç",
+      "sure_dk": 120,
+      "renk": "#B5654A",
+      "kategori": [
+        "kalip",
+        "giyim"
+      ],
+      "kalip": {
+        "tur": "etek"
+      },
+      "katalog": 3,
+      "foto": true,
+      "eklendi": "2026-12-21",
+      "malzemeler": [
+        "Drapey woven fabric (linen, poplin, viscose): 145 cm (140 cm wide)",
+        "Elastic: 67.5 cm, 3 cm wide",
+        "Printer, A4 paper and tape",
+        "Sewing machine and matching thread",
+        "Pins, scissors, tape measure, tailor's chalk",
+        "Safety pin",
+        "Iron"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Print and tape the pattern",
+          "anlatim": "Print the pattern pages at 100% (Actual size) and measure the test square on the first page. Lay the pages out by their codes, A1 top left. Trim the right and bottom margins along the frame line and tape the pages so the lines continue. Cut the pattern out along the solid line.",
+          "kontrol": "Is the test square 5 × 5 cm? Do the lines meet without shifting where the pages join?",
+          "hedef": "Test square 5 × 5 cm"
+        },
+        {
+          "baslik": "Cut the fabric",
+          "anlatim": "Fold the fabric in half lengthwise, right sides together. Put the pattern's PLACE ON FOLD edge on the fold and the grainline arrow parallel to the fabric's edge, then pin and cut. Cut a second piece the same way: one is the front and one the back.",
+          "kontrol": "Were both pieces cut on the fold, and are they symmetrical when opened out?",
+          "hedef": "2 pieces, on the fold"
+        },
+        {
+          "baslik": "Set up and finish the edges",
+          "anlatim": "Thread the machine with the power off, choose straight stitch, length 2.5, and test it on a scrap. Then finish the side edges of both pieces with zigzag or an overlocker so they don't fray.",
+          "kontrol": "Is the test line straight on both sides? Does the zigzag wrap the edge of the fabric?",
+          "hedef": "Straight stitch, length 2.5"
+        },
+        {
+          "baslik": "Sew the side seams",
+          "anlatim": "Put the front and back right sides together and pin the sides. Sew both sides from waist to hem with a 1.5 cm seam allowance, backstitching at the start and end. Press the allowances open.",
+          "kontrol": "Is the allowance 1.5 cm all the way, are both sides the same length, and are the allowances pressed open?",
+          "hedef": "1.5 cm seam allowance"
+        },
+        {
+          "baslik": "Fold the waist casing",
+          "anlatim": "Fold the waist edge 1 cm to the wrong side and press, then fold another 3.5 cm and press and pin. Keep the side seam allowances flat inside the fold.",
+          "kontrol": "Is the fold 3.5 cm all the way round, and do the side seams line up?",
+          "hedef": "3.5 cm casing"
+        },
+        {
+          "baslik": "Sew the casing",
+          "anlatim": "Stitch close to the lower edge of the fold all the way round, leaving a 5 cm gap at the back for the elastic. Backstitch at the start and end.",
+          "kontrol": "Does the stitching catch the edge of the fold, and is there a 5 cm gap?",
+          "hedef": "5 cm gap"
+        },
+        {
+          "baslik": "Thread the elastic",
+          "anlatim": "Cut the elastic to 67.5 cm. Put a safety pin on one end and pin the other end next to the gap so it can't slip in. Work the safety pin through the casing all the way round and out of the same gap.",
+          "kontrol": "Is the elastic lying flat inside the casing without twisting, with both ends outside?",
+          "hedef": "Elastic 67.5 cm, 3 cm wide"
+        },
+        {
+          "baslik": "Join the elastic",
+          "anlatim": "Overlap the ends of the elastic by 2.5 cm and zigzag back and forth over them a few times. Let the elastic go into the casing, spread the gathers evenly round the waist and close the gap with straight stitch.",
+          "kontrol": "Is the elastic untwisted, the join secure and the gathering even?",
+          "hedef": "2.5 cm overlap"
+        },
+        {
+          "baslik": "Hem the skirt",
+          "anlatim": "Try the skirt on and check the length. Fold the hem 1 cm to the wrong side and press, then fold another 2 cm and press and pin. Stitch close to the edge of the fold all the way round and give it a final press.",
+          "kontrol": "Is the hem 2 cm all the way round, and is the stitching straight?",
+          "hedef": "2 cm hem"
+        }
+      ]
+    },
+    {
+      "id": "dikis-tisort",
+      "baslik": "Relaxed-fit T-shirt",
+      "alt": "A relaxed T-shirt in knit fabric, drafted to your measurements",
+      "seviye": "Orta",
+      "sure_dk": 180,
+      "renk": "#4E7FA8",
+      "kategori": [
+        "kalip",
+        "giyim"
+      ],
+      "kalip": {
+        "tur": "tisort"
+      },
+      "katalog": 3,
+      "foto": true,
+      "eklendi": "2026-12-21",
+      "malzemeler": [
+        "Stretchy knit fabric (cotton jersey): 105 cm (150 cm wide)",
+        "Ribbing or the same fabric for the neckband: 37.5 cm × 6 cm",
+        "Printer, A4 paper and tape",
+        "Sewing machine (stretch stitch or zigzag)",
+        "Ballpoint needle and polyester thread",
+        "Pins, scissors, tape measure, tailor's chalk",
+        "Iron"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Print and tape the pattern",
+          "anlatim": "Print the pattern pages at 100% (Actual size) and measure the test square on the first page. Lay the pages out by their codes, A1 top left. Trim the right and bottom margins along the frame line and tape the pages so the lines continue. Cut the pattern out along the solid line.",
+          "kontrol": "Is the test square 5 × 5 cm? Do the lines meet without shifting where the pages join?",
+          "hedef": "Test square 5 × 5 cm"
+        },
+        {
+          "baslik": "Cut the fabric",
+          "anlatim": "Fold the knit fabric in half lengthwise so the stretch runs across. Place the front and back with their PLACE ON FOLD edges on the fold and the sleeve with its grainline arrow parallel to the fabric's edge, then cut; cutting the folded fabric once gives two sleeves. Cut the neckband 37.5 cm × 6 cm with the stretch running along its length. Mark the front and back with chalk.",
+          "kontrol": "Are the front, back, two sleeves and neckband cut, with the fabric's stretch running across the body?",
+          "hedef": "Front 1, back 1, sleeves 2, neckband 1"
+        },
+        {
+          "baslik": "Set up the machine for knits",
+          "anlatim": "With the power off, fit a ballpoint (jersey or stretch) needle. Choose a stretch stitch or a narrow zigzag (width 1 to 1.5, length 2.5) and test it on a scrap: the stitching shouldn't snap when you stretch it. If you have an overlocker, you can use it for the seams.",
+          "kontrol": "Does the test stitching snap when stretched, or does the fabric go wavy? If it's wavy, tell them to sew without pulling or pushing the fabric.",
+          "hedef": "Narrow zigzag, length 2.5"
+        },
+        {
+          "baslik": "Sew the shoulders",
+          "anlatim": "Put the front and back right sides together. Sew the shoulders with a 1 cm seam allowance and press the allowances towards the back.",
+          "kontrol": "Are both shoulder seams the same length, and does the stitching stretch?",
+          "hedef": "1 cm seam allowance"
+        },
+        {
+          "baslik": "Make the neckband",
+          "anlatim": "Sew the short ends of the neckband right sides together with a 1 cm seam allowance to make a loop. Press the allowances open, then fold the loop in half lengthwise, wrong sides together.",
+          "kontrol": "Is the loop untwisted, and do the raw edges line up when folded?"
+        },
+        {
+          "baslik": "Attach the neckband",
+          "anlatim": "Divide the band and the neckline into quarters and mark them with pins; put the band's seam at the centre back. Pin the band to the right side with its raw edges level with the neckline edge, matching the marks. Sew with a 1 cm seam allowance, stretching the band to fit but not the neckline. Press the allowances towards the body.",
+          "kontrol": "Is the band stretched evenly round the neck, with no tucks or puckers, and does the neckline lie flat?",
+          "hedef": "Stretch the band, not the neckline"
+        },
+        {
+          "baslik": "Set in the sleeves",
+          "anlatim": "Match the notch at the top of the sleeve cap to the shoulder seam and the ends of the sleeve to the side edges of the body. Pin the sleeve into the armhole, right sides together, and sew with a 1 cm seam allowance. Set in the other sleeve the same way.",
+          "kontrol": "Does the sleeve cap sit on the shoulder seam, with no tucks in the armhole?",
+          "hedef": "1 cm seam allowance"
+        },
+        {
+          "baslik": "Sew the sides and underarms",
+          "anlatim": "Fold the T-shirt right sides together. Starting at one sleeve end, sew along the underarm, through the armpit and down the side to the hem in one line with a 1 cm seam allowance, matching the underarm seams. Sew the other side the same way.",
+          "kontrol": "Do the underarm seams line up, and are both sides the same length?",
+          "hedef": "1 cm seam allowance"
+        },
+        {
+          "baslik": "Hem the sleeves",
+          "anlatim": "Fold the sleeve ends 2.5 cm to the wrong side, press and pin. From the right side, stitch all the way round 2 cm from the edge with a stretch stitch or a twin needle, so the folded edge is caught in the stitching.",
+          "kontrol": "Is the fold even, does the stitching catch the folded edge, and does it hold when stretched?",
+          "hedef": "2.5 cm hem"
+        },
+        {
+          "baslik": "Hem the body",
+          "anlatim": "Fold the hem 2.5 cm to the wrong side too, press and pin, then stitch all the way round from the right side 2 cm from the edge. Finally, press all the seams.",
+          "kontrol": "Is the hem the same width all the way round, and does the stitching stretch?",
+          "hedef": "2.5 cm hem"
+        }
+      ]
+    },
+    {
+      "id": "dikis-dugme-sokuk",
+      "baslik": "Sew on a button and mend a seam",
+      "alt": "Sew a lost button back on firmly and close a split seam",
+      "seviye": "Başlangıç",
+      "sure_dk": 20,
+      "renk": "#8A6FB0",
+      "kategori": [
+        "onarim",
+        "el-dikisi"
+      ],
+      "foto": true,
+      "malzemeler": [
+        "A garment with a missing button or a split seam",
+        "Sewing thread to match the fabric",
+        "Hand-sewing needle",
+        "A pin or a toothpick",
+        "Scissors",
+        "Tailor's chalk or a pencil"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Thread the needle and knot the end",
+          "anlatim": "Cut about 50 cm (20 in) of thread; longer pieces tangle. Pass it through the eye of the needle, even up the two ends so the thread is doubled and knot the ends together.",
+          "kontrol": "Is the thread through the eye, are the two strands even, and is there a single firm knot at the end? If the knot is very small it may pull through the fabric, so suggest knotting it once more.",
+          "hedef": "Doubled thread, knotted at the end"
+        },
+        {
+          "baslik": "Find where the button goes",
+          "anlatim": "Find the holes from the old stitching, or the point opposite the buttonhole. Mark the spot with a small chalk dot.",
+          "kontrol": "Is the mark in line with the buttonhole and the other buttons? If you're not sure, ask them to button the garment up and check the line."
+        },
+        {
+          "baslik": "Sew the button on with some slack",
+          "anlatim": "Bring the needle up from the wrong side of the fabric, through one hole of the button and back down into the fabric through the opposite hole. Lay a pin or a toothpick on top of the button between the holes and stitch over it. Go through each pair of holes 4 to 5 times.",
+          "kontrol": "Is the button sitting a toothpick's thickness above the fabric rather than flat against it? Has each pair of holes had 4 to 5 passes? On a four-hole button, check that both pairs are sewn.",
+          "hedef": "4 to 5 passes through each pair of holes"
+        },
+        {
+          "baslik": "Wind a shank under the button",
+          "anlatim": "Pull out the toothpick. Bring the needle up between the button and the fabric and wind the thread 3 to 4 times round the threads under the button. Then take the needle through to the wrong side and finish with 2 to 3 small stitches there.",
+          "kontrol": "Has a short, wound shank formed under the button? Is the finish on the back secure, and does the button stay put but still go through the buttonhole easily?"
+        },
+        {
+          "baslik": "Get the split seam ready",
+          "anlatim": "Turn the garment inside out. Bring the two edges of the open seam together so the old stitching lines meet, and pin them.",
+          "kontrol": "Do the edges meet on the old stitching line without the fabric slipping? The right sides of the fabric should be facing each other."
+        },
+        {
+          "baslik": "Sew it with backstitch",
+          "anlatim": "Start 1 cm (⅜ in) before the gap, on top of the sound old stitching. Take the needle one step forward, then come back up where the previous stitch ended: that's backstitch. Keep the stitches 2 to 3 mm long and carry on 1 cm (⅜ in) past the gap.",
+          "kontrol": "Are the stitches even and 2 to 3 mm long, and do they follow the old stitching line? If you can't see them closely, ask for a close-up.",
+          "hedef": "2 to 3 mm backstitch"
+        },
+        {
+          "baslik": "Finish off and check",
+          "anlatim": "Finish with two small stitches on the wrong side and cut the thread. Turn the garment right side out and check that the seam is closed.",
+          "kontrol": "Is the gap completely closed, is the stitching hidden from the right side, and has the fabric stayed flat without puckering?"
+        }
+      ]
+    },
+    {
+      "id": "dikis-yastik-kilifi",
+      "baslik": "Envelope cushion cover on the machine",
+      "alt": "A 45 × 45 cm (18 × 18 in) cover with an overlapping envelope back",
+      "seviye": "Başlangıç",
+      "sure_dk": 60,
+      "renk": "#C9853E",
+      "kategori": [
+        "makine",
+        "ev-tekstili"
+      ],
+      "foto": true,
+      "malzemeler": [
+        "Cotton fabric (48 × 48 cm / 19 × 19 in for the front, two pieces 48 × 35 cm / 19 × 14 in for the back)",
+        "45 × 45 cm (18 × 18 in) cushion pad",
+        "Sewing machine",
+        "Thread to match the fabric",
+        "Pins",
+        "Scissors",
+        "Tape measure or ruler",
+        "Tailor's chalk",
+        "Iron"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Measure and cut",
+          "anlatim": "Measure the cushion pad. For a 45 × 45 cm (18 × 18 in) pad, cut the front piece 48 × 48 cm (19 × 19 in) and the two back pieces 48 × 35 cm (19 × 14 in). The extra at the edges is a 1.5 cm (⅝ in) seam allowance.",
+          "kontrol": "Are the pieces these sizes, with square corners? If you can't see the measurement, ask them to hold the tape measure up to the camera.",
+          "hedef": "Front 48 × 48, two backs 48 × 35 cm"
+        },
+        {
+          "baslik": "Set up the machine and test",
+          "anlatim": "With the machine switched off, thread the upper thread and fit the bobbin. Choose straight stitch, stitch length 2.5, and sew a short test line on a scrap of fabric.",
+          "kontrol": "Is the test line straight on both sides, without loops of bobbin thread on top? If there are loops, have them check the upper thread tension or the threading.",
+          "hedef": "Straight stitch, length 2.5"
+        },
+        {
+          "baslik": "Hem the back pieces",
+          "anlatim": "On each back piece, fold one long edge over 1 cm (⅜ in) and press, then fold another 2 cm (¾ in), press and pin. Stitch along the edge of the inner fold.",
+          "kontrol": "Is the hem 2 cm (¾ in) all the way along, and is the stitching parallel to the edge?"
+        },
+        {
+          "baslik": "Lay the pieces right sides together",
+          "anlatim": "Place the front piece right side up. Lay the two back pieces on top, right sides down, with the outer edges lined up and the hemmed edges overlapping in the middle. Pin all the way round.",
+          "kontrol": "Are the right sides of the fabric facing each other, and do the back pieces overlap by about 16 cm (6 in) in the middle?"
+        },
+        {
+          "baslik": "Sew round with a 1.5 cm allowance",
+          "anlatim": "Sew all the way round 1.5 cm (⅝ in) in from the edge, using the 1.5 line on the needle plate as a guide. Backstitch a few stitches at the start and end. At each corner, leave the needle down in the fabric, lift the foot, turn the fabric, lower the foot and carry on.",
+          "kontrol": "Is the seam allowance 1.5 cm (⅝ in) all the way round, were the corners turned with the needle down, and is there backstitching at the start and end? If bobbin thread shows on top, have them stop and check the tension.",
+          "hedef": "1.5 cm (⅝ in) seam allowance"
+        },
+        {
+          "baslik": "Trim the corners and turn out",
+          "anlatim": "Cut across the corners diagonally to remove the extra fabric without cutting the stitching. Turn the cover right side out through the envelope opening, push the corners out with the back of a pen and press.",
+          "kontrol": "Are the corners sharp and pushed out, and has the cut stayed clear of the stitching?"
+        },
+        {
+          "baslik": "Put the cushion pad in",
+          "anlatim": "Slide the cushion pad in through the envelope opening and straighten the flaps.",
+          "kontrol": "Does the cover fit the pad snugly, and does the envelope opening stay closed?"
+        }
+      ]
+    },
+    {
+      "id": "dikis-fermuarli-canta",
+      "baslik": "Little zipped pouch",
+      "alt": "A lilac make-up bag or pencil case with a lemon-yellow zip",
+      "seviye": "Başlangıç",
+      "sure_dk": 55,
+      "renk": "#B39DDB",
+      "kategori": [
+        "makine",
+        "aksesuar",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Lilac cotton gabardine (30 × 35 cm / 12 × 14 in)",
+        "A lemon-yellow closed-end nylon zip (20 cm / 8 in, with at least 2 cm of plain tape at each end)",
+        "A sewing machine, standard foot and zip foot",
+        "Lilac sewing thread and a bobbin",
+        "Fabric scissors",
+        "A ruler and tailor's chalk",
+        "Sewing clips",
+        "Dressmaking pins",
+        "An iron and ironing board"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Cut two panels",
+          "anlatim": "On the wrong side of the fabric, draw two 24 × 14 cm rectangles, one below the other, and cut them out. The measurements include a 1 cm seam allowance on all four sides. Cut away from your supporting hand.",
+          "kontrol": "Ask them to lay the panels on top of each other. Do the edges match, and does the ruler show 24 × 14 cm?",
+          "hedef": "2 panels, 24 × 14 cm"
+        },
+        {
+          "baslik": "Finish the top edges",
+          "anlatim": "With the machine switched off, fit the standard foot and thread the machine and bobbin with lilac thread. Test a zigzag stitch on a fabric offcut. Machine zigzag along one long edge of each panel. Keep your fingers clear of the needle.",
+          "kontrol": "Does the zigzag cover one long edge on each panel? If the fabric puckers, suggest spacing the stitches further apart.",
+          "hedef": "2 zigzagged long edges"
+        },
+        {
+          "baslik": "Press the zip edges",
+          "anlatim": "Turn the zigzagged edges 1 cm to the wrong side. Set the iron to suit the fabric and press the folds. Keep clear of the hot soleplate and stand the iron upright when you've finished.",
+          "kontrol": "Ask them to show the folds against the ruler. Are both straight and 1 cm deep all the way along?",
+          "hedef": "1 cm folds"
+        },
+        {
+          "baslik": "Centre the zip",
+          "anlatim": "Lay the zip teeth upwards. Place the panels right side up with the folds facing the zip. Leave 2 mm between each fold and the teeth. Position the zip so the stops are 2 cm in from the side edges. Pin each fold to the zip tape along its full length.",
+          "kontrol": "Are the yellow teeth centred between the folds? Ask them to show the positions of the stops against the ruler.",
+          "hedef": "2 cm at each end, 2 mm beside the teeth"
+        },
+        {
+          "baslik": "Machine stitch the zip",
+          "anlatim": "Switch off the machine and fit the zip foot. Set a 2.5 mm straight stitch. Sew each fold to the zip tape 2 mm from the folded edge. As you reach the slider, stop with the needle down, lift the foot and move the slider behind it. Lower the foot and continue. Remove each pin before it reaches the zip foot and keep your fingers clear of the machine needle.",
+          "kontrol": "Are both stitching lines parallel to the teeth? Ask them to open and close the zip. If the slider catches on the fabric, ask for a close-up of that spot.",
+          "hedef": "Two straight lines 2 mm from the folds"
+        },
+        {
+          "baslik": "Sew around the pouch",
+          "anlatim": "Open the zip halfway. Bring the panels right sides together and clip the sides and bottom. Switch off the machine to fit the standard foot. Sew down one side, across the bottom and up the other side with a 1 cm allowance. Backstitch at both ends. Sew only across the plain zip tape. Remove the clips as you go and keep the needle clear of the stops.",
+          "kontrol": "Is the zip open far enough to turn the pouch through? Do the side seams pass beyond the stops, and are the bottom corners square?",
+          "hedef": "1 cm seam allowance on 3 sides"
+        },
+        {
+          "baslik": "Finish the inside edges",
+          "anlatim": "Trim any projecting zip tape level with the fabric. Trim diagonally across the bottom corners, leaving 3 mm before the stitching. Keep the scissors clear of your fingers. Machine zigzag the seam allowances together along all three sides, guiding the fabric well away from the needle.",
+          "kontrol": "Have the cuts left the straight stitching intact? Are there any long, unfinished edges inside that could fray?",
+          "hedef": "At least 3 mm left at the corners"
+        },
+        {
+          "baslik": "Turn through and test",
+          "anlatim": "Turn the pouch right side out through the open zip. Ease the bottom corners out with your fingers and smooth the top edges. Open and close the zip a few times.",
+          "kontrol": "Ask them to show the pouch from the front and side. Is the bottom straight, and does the yellow zip glide freely? Can they show the finished width and height against the ruler?",
+          "hedef": "A flat pouch about 22 × 12 cm (8¾ × 4¾ in)"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "dikis-scrunchie",
+      "baslik": "Gathered fabric scrunchie",
+      "alt": "A full, hand-sewn scrunchie in cherry-red cotton with white polka dots",
+      "seviye": "Başlangıç",
+      "sure_dk": 50,
+      "renk": "#A63450",
+      "kategori": [
+        "el-dikisi",
+        "aksesuar",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Cherry-red cotton poplin with small white polka dots (55 × 15 cm / 22 × 6 in)",
+        "Flat elastic (8 mm wide, 22 cm / 8¾ in long)",
+        "Cherry-red sewing thread",
+        "A hand sewing needle",
+        "2 safety pins",
+        "Fabric scissors",
+        "A tape measure and tailor's chalk",
+        "Sewing clips"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Cut a fabric strip",
+          "anlatim": "Mark out a 54 × 12 cm strip on the wrong side and cut it out. The measurements include 1 cm seam allowances along the long edges and room to join the ends. Keep your supporting hand out of the path of the scissors.",
+          "kontrol": "Ask them to show the strip with the tape measure. Are the long edges parallel and the spotted side undamaged?",
+          "hedef": "A 54 × 12 cm strip"
+        },
+        {
+          "baslik": "Match the long edges",
+          "anlatim": "Fold the strip in half lengthways with the spotted side inside. Clip the long edges together. Draw a stitching line 1 cm from the raw edge along the full length. Leave both short ends open.",
+          "kontrol": "Is the folded strip 6 cm wide? Is the line parallel to the long edge, with both ends open?",
+          "hedef": "6 cm wide, 1 cm seam allowance"
+        },
+        {
+          "baslik": "Backstitch by hand",
+          "anlatim": "Cut about 50 cm of thread, thread the needle and knot one end. Come up 3 mm along the line, go back down at the start and come up 3 mm beyond your first stitch. Continue in the same way. Fasten off and replace the thread as needed. Keep the scissors and needle point clear of your fingers.",
+          "kontrol": "Do the stitches follow the line without gaps? Have both short ends been left open?",
+          "hedef": "Backstitches about 3 mm long"
+        },
+        {
+          "baslik": "Turn the tube right side out",
+          "anlatim": "Fasten a safety pin through one layer at a short end and close it. Push the pin into the tube. Gather the fabric over the pin, then slide it back until the pin comes out of the other end. Point it away from yourself as you undo it.",
+          "kontrol": "Are the dots on the outside and the long seam inside? Is the tube open at both ends and about 5 cm wide?",
+          "hedef": "A 5 cm wide fabric tube"
+        },
+        {
+          "baslik": "Thread the elastic",
+          "anlatim": "Pin one end of the elastic to the entrance of the tube. Fasten the second safety pin to the other end, close it and work it through the tube. As the tube is much longer than the elastic, gather the fabric back onto the elastic as you work the pin along. Check that the pinned end does not slip inside. Keep both ends of the elastic outside. Mind your fingers when opening the pins.",
+          "kontrol": "Can you see both ends of the elastic? Ask them to feel along its length to check that it hasn't twisted inside.",
+          "hedef": "22 cm of elastic, both ends showing"
+        },
+        {
+          "baslik": "Join the elastic into a ring",
+          "anlatim": "Overlap the elastic ends by 2 cm and clip them together. Carefully remove the safety pins. With doubled thread, hand sew a row of small, close backstitches across each end of the overlap. Keep the needle pointed away from your finger. Fasten off, then stretch the elastic gently and release it.",
+          "kontrol": "Ask for a close-up of the join. Do both rows pass through both layers of elastic? Do the ends stay together when stretched?",
+          "hedef": "2 cm overlap, about 20 cm circumference"
+        },
+        {
+          "baslik": "Close the fabric ends",
+          "anlatim": "Turn 1 cm of one end of the tube inwards. Tuck the other end 1 cm inside it and match the long seams. Hand sew all the way round, picking up tiny stitches alternately from the fold and the fabric opposite. Avoid catching the elastic and keep your fingers clear of the needle point.",
+          "kontrol": "Is there a raw edge or gap at the join? Can the fabric slide over the elastic?",
+          "hedef": "A fully closed fabric join"
+        },
+        {
+          "baslik": "Spread the gathers",
+          "anlatim": "Ease the fabric evenly around the elastic a little at a time. Move the long seam towards the inside of the ring. Stretch the scrunchie gently with both hands and let go.",
+          "kontrol": "Are the gathers spread around the whole ring? Does the scrunchie spring back when released? Ask them to show the finished scrunchie to the camera."
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "dikis-kumas-pecete",
+      "baslik": "A pair of mitred fabric napkins",
+      "alt": "Ivory linen blend with a cobalt-blue stitched border",
+      "seviye": "Başlangıç",
+      "sure_dk": 75,
+      "renk": "#355FC0",
+      "kategori": [
+        "makine",
+        "ev-tekstili",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Prewashed ivory cotton-linen blend (90 × 55 cm / 35½ × 21¾ in)",
+        "Cobalt-blue sewing thread and a bobbin",
+        "A sewing machine and standard foot",
+        "Fabric scissors",
+        "A ruler, set square and tailor's chalk",
+        "An iron and ironing board",
+        "Sewing clips"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Cut two squares",
+          "anlatim": "Mark two 44 × 44 cm squares side by side along the 90 cm edge of the fabric. Check the corners with the set square and cut them out. Each edge includes two 1 cm turnings. Keep the scissors clear of your fingers.",
+          "kontrol": "Ask them to lay one square on top of the other. Do all four edges match, and do the corners fit the set square?",
+          "hedef": "2 squares, 44 × 44 cm"
+        },
+        {
+          "baslik": "Press the first turnings",
+          "anlatim": "Turn all four edges of the first square 1 cm to the wrong side and press. Repeat on the second square. Choose a suitable iron setting for the fabric and keep your fingers away from the hot soleplate.",
+          "kontrol": "Ask them to show the width of the folds against the ruler in several places. Is each raw edge turned under by 1 cm throughout?",
+          "hedef": "A first 1 cm turning on all 8 edges"
+        },
+        {
+          "baslik": "Mark the second folds",
+          "anlatim": "Turn each edge under a further 1 cm and press. Now open out just the second folds, leaving the first turnings in place. Look for the point where the two pressed creases meet at each corner. Stand the iron upright between uses.",
+          "kontrol": "Is the first turning still folded under when the second is opened out? Can you see the intersection of the two creases at the corner?",
+          "hedef": "A second 1 cm turning"
+        },
+        {
+          "baslik": "Fold the corner diagonally",
+          "anlatim": "With the first turnings still in place, measure 2 cm along each edge from one folded corner and mark both points. Fold the corner inwards along the line joining those marks. The diagonal fold should cross the intersection of the pressed creases. Move your fingers away before pressing.",
+          "kontrol": "Are the marks equally far from the folded corner? Does the diagonal fold pass through the exact point where the two creases meet? Ask for a close-up.",
+          "hedef": "2 cm along each edge, a 45° fold"
+        },
+        {
+          "baslik": "Form the mitred corners",
+          "anlatim": "Fold both edges back along the second pressed creases. The ends should meet in a diagonal line at the corner. Press the corner and clip it in place once it has cooled. Fold and press the remaining seven corners in the same way, clipping each one once it has cooled. Do not press the iron onto the clips. Keep clear of the hot soleplate.",
+          "kontrol": "Do the folds meet without gaps at all eight corners? If a corner is bulky, ask them to realign the diagonal fold.",
+          "hedef": "8 mitred corners, 1 cm finished hems"
+        },
+        {
+          "baslik": "Test the blue stitching",
+          "anlatim": "Switch off the machine before fitting the standard foot, threading the blue top thread and inserting a bobbin wound with blue thread. Cut a 20 cm length from the remaining 11 cm wide strip of fabric. Fold it in half crossways and test a 2.5 mm straight stitch through both layers. Keep your fingers out of the needle's path.",
+          "kontrol": "Ask to see both sides of the test stitching. Is the blue line straight, with no loops underneath?",
+          "hedef": "2.5 mm straight stitch"
+        },
+        {
+          "baslik": "Stitch the border",
+          "anlatim": "Place the napkin wrong side up. Machine stitch 2 mm inside the inner folded edge, 8 mm from the outside edge. At each corner, stop with the needle down, lift the foot and turn the napkin. Overlap the start by 1 cm. Remove clips as you go and keep fingers clear of the needle. Sew the second napkin too.",
+          "kontrol": "Is the blue border parallel to the edges on the front? On the back, has the stitching caught all the folds and turned neatly at all eight corners?",
+          "hedef": "A blue border 8 mm from the outside edge"
+        },
+        {
+          "baslik": "Finish the pair",
+          "anlatim": "Trim the thread ends without nicking the fabric. Give both napkins a final press on the wrong side and lay them flat. Keep scissors clear of your fingers and switch off the iron when you've finished.",
+          "kontrol": "Ask them to show the napkins side by side and one corner close up. Are the edges straight and the two napkins the same size?",
+          "hedef": "2 napkins, each 40 × 40 cm (15¾ × 15¾ in)"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "dikis-mutfak-onlugu",
+      "baslik": "Kitchen apron with a generous pocket",
+      "alt": "A lined olive-green apron with natural cotton ties",
+      "seviye": "Orta",
+      "sure_dk": 110,
+      "renk": "#788153",
+      "kategori": [
+        "makine",
+        "ev-tekstili",
+        "giyim",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Prewashed olive-green cotton twill (150 × 110 cm / 59 × 43¼ in)",
+        "Natural cotton webbing (2.5 cm / 1 in wide, 240 cm long)",
+        "Olive-green sewing thread and a bobbin",
+        "A sewing machine and standard foot",
+        "Fabric scissors",
+        "A tape measure, long ruler and tailor's chalk",
+        "Sewing clips",
+        "An iron and ironing board"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Cut the body and pocket",
+          "anlatim": "Draw two 70 × 84 cm body panels side by side along the 150 cm edge of the fabric. Mark a 32 × 24 cm pocket on the strip left below them and cut out all three pieces. The body panels include a 1 cm seam allowance. The pocket includes 3 cm at the top and 1 cm on the other edges. Cut away from yourself.",
+          "kontrol": "Do the two body panels match when laid together? Is the 32 cm pocket edge horizontal? Ask them to show the measurements with the tape.",
+          "hedef": "2 panels 70 × 84 cm, 1 pocket 32 × 24 cm"
+        },
+        {
+          "baslik": "Shape the bib",
+          "anlatim": "Stack the body panels. Mark 21 cm in from each top corner along the top edge and 26 cm down each side. Join the two marks on each side with a straight line. Cut through both layers along the lines, keeping fingers clear of the blades.",
+          "kontrol": "Is there a straight 28 cm section left at the top? Are the two sloping edges mirror images?",
+          "hedef": "28 cm top edge, 26 cm armhole depth"
+        },
+        {
+          "baslik": "Prepare the pocket",
+          "anlatim": "Switch off the machine before fitting the standard foot, thread and bobbin. Machine zigzag the sides and bottom of the pocket. Turn the top 1 cm to the wrong side, then a further 2 cm, and press. Straight stitch close to the inner fold. Press the sides and bottom under by 1 cm. Keep fingers clear of the needle and hot iron.",
+          "kontrol": "Is the top of the pocket double folded and straight? Ask them to show the outside measurements of the folded pocket.",
+          "hedef": "A 30 × 20 cm pocket"
+        },
+        {
+          "baslik": "Sew the pocket to the front",
+          "anlatim": "Lay one panel right side up. Position the pocket with its top 36 cm below the raw top edge and its sides 20 cm in from the outer edges. Machine stitch both sides and the bottom 2 mm from the folds. Backstitch a few times at the top corners. Keep fingers clear of the needle.",
+          "kontrol": "Is the pocket centred and level? Is the top open, with the pocket sewn to the front panel only? Are both top corners reinforced?",
+          "hedef": "36 cm from the top, 20 cm from each side"
+        },
+        {
+          "baslik": "Prepare the neck strap and waist ties",
+          "anlatim": "Cut a 62 cm neck strap and two 85 cm waist ties from the webbing. Turn one end of each waist tie under twice by 1 cm and machine stitch it down. Leave the other ends and both neck strap ends raw. Keep your hand clear of the scissors and the machine needle.",
+          "kontrol": "Ask them to show all three lengths against the tape. Has just one end of each waist tie been turned under and sewn?",
+          "hedef": "Cut lengths of 62 cm for the strap and 85 cm for each tie"
+        },
+        {
+          "baslik": "Lay the ties inwards",
+          "anlatim": "Keep the front panel right side up. Align the neck strap ends with the top edge, placing their outer edges 3 cm in from the top corners. Clip the raw ends of the waist ties to the side edges with their upper edges 28 cm below the top. Gather the straps in the centre without twisting the neck loop.",
+          "kontrol": "Does the strap form a flat U inside the panel? Are the finished ends of the ties facing inwards, with all the loose lengths clear of the perimeter seam?",
+          "hedef": "Neck strap 3 cm from the corners, waist ties 28 cm down"
+        },
+        {
+          "baslik": "Join the body panels",
+          "anlatim": "Lay the second panel right side down on top and clip around the edges. Leave a 14 cm turning gap in the centre of the bottom edge. Machine sew the rest of the perimeter with a 1 cm allowance. Sew over the strap ends a second time. Remove clips before the foot reaches them, slow down over thick layers and keep fingers clear of the needle.",
+          "kontrol": "Is the opening at the bottom? Are both neck strap ends and both waist ties held in the seam? Has any loose length been caught accidentally?",
+          "hedef": "1 cm seam allowance, 14 cm turning gap"
+        },
+        {
+          "baslik": "Turn out the corners and press",
+          "anlatim": "Trim diagonally across the top and bottom corners to within 3 mm of the stitching. Do not snip where a slope meets a side. These are wide outward corners. Just trim off any point in the allowance, staying at least 3 mm from the stitching. Keep scissors clear of your fingers. Turn the apron through the gap and ease out the corners with your fingers. Fold in the opening allowances and press the edges. Avoid the hot soleplate.",
+          "kontrol": "Do the sloping edges lie flat without pulling? Are the corners fully turned out and the folds at the bottom opening level?",
+          "hedef": "1 cm turned in on each side of the opening"
+        },
+        {
+          "baslik": "Topstitch the edges",
+          "anlatim": "Machine stitch all the way around the apron 3 mm from the edge, closing the bottom opening as you go. Backstitch where you started. Keep the ties away from the foot and your fingers away from the needle.",
+          "kontrol": "Is the bottom opening completely closed? Is the stitching evenly spaced from the edge? Ask them to show the apron to the camera with the ties spread out.",
+          "hedef": "An apron about 68 × 82 cm (26¾ × 32¼ in), 3 mm topstitching"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "dikis-paca-kisaltma",
+      "baslik": "Shorten trousers with a blind hem",
+      "alt": "Take up both legs of straight-cut trousers by 5 cm using hand stitching",
+      "seviye": "Başlangıç",
+      "sure_dk": 110,
+      "renk": "#555962",
+      "kategori": [
+        "onarim",
+        "el-dikisi",
+        "giyim"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "Straight-cut charcoal trousers that are 5 cm (2 in) too long, unlined and without turn-ups",
+        "The shoes you'll wear most often with the trousers",
+        "A full-length mirror (optional if someone can help)",
+        "Fine charcoal sewing thread",
+        "A fine hand sewing needle",
+        "A seam ripper",
+        "Fabric scissors",
+        "A tape measure and tailor's chalk",
+        "Sewing clips",
+        "An iron and ironing board"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Mark the new length",
+          "anlatim": "Put on the trousers and the shoes you'll wear most often with them. Turn one hem up on the outside by 5 cm and clip it in place. Stand straight and check the length in a mirror or with someone's help, without bending down. If you're happy with it, take the trousers off and mark the fold with chalk. Mark the other leg 5 cm above its original bottom edge too. Remove the clips and unfold the temporary turning. With the trousers still right side out, measure 5 cm up from the original bottom edge on the inside of each leg and mark it with chalk before unpicking the old hems.",
+          "kontrol": "Ask whether this is the length they want. Once the trousers are off, ask them to show the distance from the original edge to the new mark with the tape measure. Are the marks visible on the inside of both legs?",
+          "hedef": "Shorten both legs by 5 cm"
+        },
+        {
+          "baslik": "Unpick the old hems",
+          "anlatim": "Turn the trousers inside out. Slip the fine tip of the seam ripper under just the old hemming thread. Cut every few stitches and pull out the threads between them. Leave the side seams intact. Always work away from your hand and body.",
+          "kontrol": "Are the old hems fully opened on both legs? Are the side seams intact, with no small cuts in the fabric?"
+        },
+        {
+          "baslik": "Press out the folds and complete the lines",
+          "anlatim": "Set the iron according to the care label. Gently press the old folds from the wrong side, keeping the new marks on the inside visible. Lay the legs flat and complete the new hemline all the way round the inside of each leg. Draw all subsequent lines on the wrong side too. Keep clear of the hot soleplate.",
+          "kontrol": "Does each new line meet itself evenly around the leg? When the inside leg seams are laid together, do the marks line up?",
+          "hedef": "Matching new hemlines on both legs"
+        },
+        {
+          "baslik": "Allow for the hem and cut",
+          "anlatim": "Measure 4 cm from the new hemline towards the open end of the leg and draw a second line. The upper line is the fold and the lower line is the cutting line. Cut each leg separately along the lower line. Never cut while wearing the trousers, and keep fingers clear of the scissors.",
+          "kontrol": "Before cutting, ask them to show both lines with the tape measure. Are they 4 cm apart, with the cutting line closer to the open end?",
+          "hedef": "4 cm hem allowance below the new hemline"
+        },
+        {
+          "baslik": "Press the double fold",
+          "anlatim": "Turn the raw edge 1 cm to the inside and press. Turn it up another 3 cm so the bottom edge falls on the new hemline you marked first. Match the side seams, press and clip. Keep your fingers clear of the hot soleplate.",
+          "kontrol": "Is the raw edge enclosed in the fold? Is the inside hem 3 cm deep, with each side seam aligned with itself?",
+          "hedef": "A 1 cm turning followed by 3 cm"
+        },
+        {
+          "baslik": "Start the thread inside the fold",
+          "anlatim": "Cut a separate length of about 70 cm of thread for each leg. Thread the fine needle with the first length as a single strand and knot the long end. Near the inside leg seam, bring the needle out from inside the top fold of the hem. Hide the knot in the fold. Repeat this starting procedure with fresh thread for the second leg. If you run short of thread, fasten it off inside the fold and continue from the same point with fresh thread. Keep the scissors and needle clear of your fingers.",
+          "kontrol": "Is the thread single? Is the knot tucked out of sight inside the fold? Ask for a close-up of where the needle emerges.",
+          "hedef": "Single thread, concealed knot"
+        },
+        {
+          "baslik": "Work the blind hem",
+          "anlatim": "Directly opposite where the needle came out, pick up just one or two threads of the trouser fabric. Slip the needle into the top fold of the hem and bring it out 5-7 mm further along. Let the thread lie flat without pulling. Hand sew around both legs this way. Remove the clips as you go and avoid pushing the needle towards your supporting finger.",
+          "kontrol": "Ask to see the outside after the first few stitches. If there are long lines of thread or puckers, suggest picking up less fabric and loosening the thread.",
+          "hedef": "5-7 mm spacing, 1-2 threads of outer fabric"
+        },
+        {
+          "baslik": "Fasten off and compare the lengths",
+          "anlatim": "On each leg, secure the last stitch to the inside leg seam allowance with two small stitches. Run the thread a short way inside the fold and trim it. Keep the needle and scissors clear of your fingers. Press the hems lightly from the wrong side, taking care around the hot iron. Turn the trousers right side out.",
+          "kontrol": "Ask them to lay the legs together, then show the outside close up. Are the lengths equal, the stitches hidden and the bottom edges free of ripples?",
+          "hedef": "Both legs 5 cm shorter, with 3 cm inside hems"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "dikis-kitap-kilifi",
+      "baslik": "Fabric book cover with inside flaps",
+      "alt": "Starry navy cotton with a cream lining and a golden-yellow ribbon bookmark",
+      "seviye": "Başlangıç",
+      "sure_dk": 65,
+      "renk": "#344B78",
+      "kategori": [
+        "makine",
+        "aksesuar",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "",
+      "malzemeler": [
+        "A book measuring 14 × 21 cm when closed, with a 2 cm spine",
+        "Navy cotton with small white stars (40 × 50 cm / 15¾ × 19¾ in)",
+        "Cream cotton lining fabric (35 × 25 cm / 13¾ × 10 in)",
+        "Golden-yellow satin ribbon (6 mm wide, 27 cm long)",
+        "Navy sewing thread and a bobbin",
+        "A sewing machine and standard foot",
+        "Fabric scissors",
+        "A tape measure, ruler and tailor's chalk",
+        "Sewing clips",
+        "An iron and ironing board"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Measure around the book",
+          "anlatim": "Close the book. Run the tape from the outside edge of the front cover, around the spine and across to the outside edge of the back cover. The two covers and spine together should measure 30 cm, with a height of 21 cm. We'll allow 1 cm of ease in each direction.",
+          "kontrol": "Does the tape follow the covers and spine? Ask them to show the book's height and total width to the camera.",
+          "hedef": "A cover measurement of 30 × 21 cm"
+        },
+        {
+          "baslik": "Cut the outer cover, lining and flaps",
+          "anlatim": "Cut a 33 × 24 cm outer cover from the starry fabric. From the fabric remaining below it, cut two 18 × 24 cm flaps side by side. Cut a 33 × 24 cm cream lining. The measurements include a 1 cm seam allowance around the cover. Cut away from your supporting hand.",
+          "kontrol": "Do the outer cover and lining match when laid together? Are the flaps identical and all four pieces 24 cm high?",
+          "hedef": "2 pieces 33 × 24 cm, 2 flaps 18 × 24 cm"
+        },
+        {
+          "baslik": "Fold the flaps",
+          "anlatim": "Bring the two 24 cm edges of each flap together with the stars on the outside. Press the fold. You'll have two flaps, each 9 cm wide with one closed long edge. Keep your fingers away from the hot soleplate.",
+          "kontrol": "Do both folded flaps measure 9 × 24 cm? Are the closed edges straight and the starry sides facing out?",
+          "hedef": "2 folded flaps, 9 × 24 cm"
+        },
+        {
+          "baslik": "Prepare the ribbon bookmark",
+          "anlatim": "Switch off the machine before fitting the standard foot, thread and bobbin. Turn one end of the ribbon under twice by 5 mm and secure it with a few short machine stitches. Guide the narrow ribbon slowly, keeping your fingers clear of the needle.",
+          "kontrol": "Is the cut end enclosed in the fold? Has the other end been left raw to attach to the cover?",
+          "hedef": "A 26 cm ribbon with one finished end"
+        },
+        {
+          "baslik": "Arrange the layers",
+          "anlatim": "Lay the outer cover stars facing up. Place a flap at each short edge, raw edges outwards and folded edges towards the centre. Clip the raw end of the ribbon to the centre of the top edge. Gather the rest inside. Pause before adding the lining and show the arrangement of the flaps and ribbon to the camera. Lay the cream lining right side down on top and clip around the edges.",
+          "kontrol": "Before the lining goes on, is the ribbon 16.5 cm from both ends of the top edge? Do the folded edges of the flaps face each other? Is the ribbon clear of the bottom seam? Once the lining is in place, are the edges aligned and securely clipped all the way round?",
+          "hedef": "A centred bookmark and a 9 cm flap on each side"
+        },
+        {
+          "baslik": "Machine sew the perimeter",
+          "anlatim": "Leave a 9 cm gap in the centre of the bottom edge. Sew around the remaining perimeter with a 2.5 mm straight stitch, 1 cm from the edge. Backstitch at both ends and sew over the ribbon a second time. Remove clips before they reach the foot and keep your fingers clear of the needle.",
+          "kontrol": "Are all four corners square? Is the stitching continuous apart from the turning gap? Ask them to show the gap against the ruler.",
+          "hedef": "1 cm seam allowance, 9 cm turning gap"
+        },
+        {
+          "baslik": "Turn and close the cover",
+          "anlatim": "Trim diagonally across the corners to within 3 mm of the stitches, keeping the scissors clear of your fingers. Turn through the gap and flip the flaps over the cream lining. Before closing the gap, check that the flaps are sewn only along their top, bottom and outer edges and show them to the camera. Press the opening allowances 1 cm inwards. Avoid the hot soleplate. Move the ribbon up or to one side and clip it well clear of the bottom stitching line. Machine stitch just along the opening 2 mm from the edge, keeping clear of the needle. Remove the clip holding the ribbon.",
+          "kontrol": "After turning the cover and before closing the gap, are the flaps attached along their top, bottom and outer edges, with their folded inner edges free? Is there a starry flap on either side of the cream lining? After the final stitching, is the opening closed and the ribbon hanging freely?",
+          "hedef": "31 × 22 cm open, with two 8 cm flaps"
+        },
+        {
+          "baslik": "Fit the book",
+          "anlatim": "Slide the front cover of the book into one flap. Ease the covers back slightly and slip the back cover into the other flap. Smooth the fabric over the spine and lay the ribbon between the pages.",
+          "kontrol": "Does the fabric pull across the spine when the book closes? Are both covers inside the flaps, with the tip of the ribbon showing below? Ask to see it open and closed."
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "dikis-balikci-sapka",
+      "baslik": "Cotton bucket hat",
+      "alt": "A sage-green bucket hat with three rows of stitching around the brim",
+      "seviye": "Orta",
+      "sure_dk": 150,
+      "renk": "#90A58C",
+      "kategori": [
+        "makine",
+        "giyim",
+        "aksesuar"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Prewashed medium-weight sage-green cotton gabardine (100 × 70 cm / 39½ × 27½ in)",
+        "Sage-green sewing thread and a bobbin",
+        "A sewing machine and standard foot",
+        "Pattern paper (50 × 70 cm) and a pencil",
+        "A pair of compasses that opens to at least 20 cm",
+        "A tape measure, ruler, set square and tailor's chalk",
+        "Paper scissors and fabric scissors",
+        "Sewing clips",
+        "An iron and ironing board"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Measure your head",
+          "anlatim": "Run the tape just above your eyebrows, over the tops of your ears and around the fullest part of the back of your head. Measure without pulling tight. This pattern fits a 56-57 cm head. The finished inside circumference will be about 58 cm.",
+          "kontrol": "Is the tape level around the head? Ask them to show the measurement to the camera and confirm that this size suits them.",
+          "hedef": "56-57 cm head, approximately 58 cm (22¾ in) hat"
+        },
+        {
+          "baslik": "Draw the top and side band",
+          "anlatim": "At one end of the paper, use the compasses to draw a stitching circle with a 9.2 cm radius, then a cutting circle with a 10.2 cm radius from the same centre. Draw a 60 × 11 cm side band along the bottom edge of the fabric, with its 60 cm length running along the 100 cm edge. Both pieces include a 1 cm seam allowance. Keep the compass point away from your hand.",
+          "kontrol": "Do the circles share a centre? Ask them to show the outer diameter against the ruler. Is the band 60 cm long and 11 cm high?",
+          "hedef": "Top diameter 20.4 cm, band 60 × 11 cm"
+        },
+        {
+          "baslik": "Draw the sloping brim pattern",
+          "anlatim": "Choose a new centre on the clear part of the paper. Draw two stitching circles with radii of 12.3 and 18.3 cm. Add cutting circles with radii of 11.3 cm inside and 19.3 cm outside. Use the set square to draw two lines from the centre at right angles. We'll leave one quarter of the ring empty. Mind the compass point.",
+          "kontrol": "Do all four circles share a centre? Do the straight lines form a 90° angle? Is the section to be used three quarters of the ring?",
+          "hedef": "A 270° brim, 6 cm between the stitching lines"
+        },
+        {
+          "baslik": "Cut the patterns and fabric",
+          "anlatim": "Add a parallel 1 cm seam allowance to each straight end of the brim, extending into the empty quarter. Cut the patterns out along the cutting lines with the paper scissors. For the brim, cut both the inner arc with an 11.3 cm radius and the outer arc with a 19.3 cm radius. Lay the two brims side by side across the fabric above the marked band. Place the top in the remaining space. Trace in chalk and cut out the band and the other pieces with the fabric scissors. Keep both pairs of scissors clear of your fingers.",
+          "kontrol": "Are the straight-end allowances present on both brims? Ask to see the pieces side by side. Is there one top, one band and a matching pair of brims?",
+          "hedef": "4 fabric pieces with 1 cm seam allowances"
+        },
+        {
+          "baslik": "Sew three rings",
+          "anlatim": "With the machine switched off, fit the standard foot, thread and bobbin. Bring the short ends of the band right sides together and machine sew with a 1 cm allowance. Join the straight ends of each brim separately in the same way. Press the allowances open. Keep fingers clear of the needle and hot soleplate.",
+          "kontrol": "Is there one band ring and are there two separate brim rings? Ask them to show the circumference of the band at the stitching line with the tape measure.",
+          "hedef": "A band about 58 cm around and 2 brim rings"
+        },
+        {
+          "baslik": "Attach the top to the band",
+          "anlatim": "Fold the top and the upper edge of the band into quarters separately and mark the quarter points in chalk. Snip the upper band allowance every 1.5-2 cm, stopping 2-3 mm short of the stitching line. Keep the scissors clear of your hand. Place right sides together, match the marks and clip between them. Machine sew slowly all the way round with a 1 cm allowance. Zigzag the allowances together. Remove clips as you go and keep fingers clear of the needle.",
+          "kontrol": "Is the top flat and round, without any pleats in the seam? Ask for a close-up of the inside and outside of the stitching.",
+          "hedef": "4 matching marks, 1 cm seam allowance"
+        },
+        {
+          "baslik": "Join the outside edge of the brim",
+          "anlatim": "Place the two brim rings right sides together, matching the back seams. Machine sew only the larger outer circle with a 1 cm allowance. Keep clear of the needle. Cut small triangular notches into the allowance every 2-3 cm, stopping 3 mm before the stitches. Keep scissors clear of your hand. Turn the brim right side out.",
+          "kontrol": "Is the inner circle open? Is the outer edge round and smooth once turned? Have the notches left the stitching intact?",
+          "hedef": "1 cm outer allowance, 3 mm between notches and stitching"
+        },
+        {
+          "baslik": "Sew three rows around the brim",
+          "anlatim": "Smooth the outer edge with your fingers and press it. Keep clear of the hot soleplate. Machine sew three complete circles of straight stitching, 5 mm, 1.5 cm and 2.5 cm from the outer edge. Finish each round at the back seam. Keep your fingers out of the needle's path.",
+          "kontrol": "Are all three rows parallel to the outer edge and spaced 1 cm apart? Ask them to show the brim from above.",
+          "hedef": "3 rows at 0.5, 1.5 and 2.5 cm from the outer edge"
+        },
+        {
+          "baslik": "Attach the brim to the hat",
+          "anlatim": "Quarter-mark the inner brim edge and the bottom of the band. Bring the upper side of the brim against the outside of the band. Match the back seams and quarter marks and clip together. If the inner curve pulls, make small 4 mm snips in the brim allowance only. Keep scissors clear of your hand. Machine sew through all three layers with a 1 cm allowance, removing clips and keeping clear of the needle.",
+          "kontrol": "Are both brim layers attached to the band? Do the back seams match? Has any fabric folded into the seam by mistake?",
+          "hedef": "A complete circular seam with a 1 cm allowance"
+        },
+        {
+          "baslik": "Finish the inside seam and try it on",
+          "anlatim": "Machine zigzag the joining allowances together. Turn them upwards inside the band. From the outside, straight stitch all the way round 5 mm above the join. Keep your fingers clear of the needle. Smooth the hat, try it on and gently ease the brim downwards all the way round.",
+          "kontrol": "Ask them to show the front, side and inside of the hat. Does the top sit smoothly, and does the brim slope evenly? Ask whether the hat feels tight.",
+          "hedef": "About 58 cm inside circumference, a 9 cm band and a 6 cm brim"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    }
+  ]
+}

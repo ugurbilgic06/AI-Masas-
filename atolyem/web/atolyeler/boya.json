@@ -1,0 +1,932 @@
+{
+  "surum": 1,
+  "not": "Boya atölyesi (taslak, kapalı). Kimlikler ve adım sırası boya.en.json ile aynıdır; biri değişirse öteki de değişir.",
+  "projeler": [
+    {
+      "id": "boya-gunbatimi",
+      "baslik": "Suluboya gün batımı",
+      "alt": "Mordan pembeye, pembeden altın sarısına dönen bir gökyüzü ve denizde gün ışığı",
+      "seviye": "Başlangıç",
+      "sure_dk": 55,
+      "renk": "#E88987",
+      "kategori": [
+        "suluboya"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "Ege",
+      "malzemeler": [
+        "Beyaz suluboya kâğıdı (15 × 20 cm, 300 g/m²)",
+        "Düz bir altlık ve kolay sökülen kâğıt bant",
+        "Cetvel ve kurşun kalem",
+        "Toksik olmayan su bazlı suluboya (mor, pembe ve altın sarısı)",
+        "Toksik olmayan su bazlı beyaz guaj boya",
+        "2 cm genişliğinde yassı fırça ve ince yuvarlak fırça",
+        "Palet",
+        "İki kap su ve kâğıt havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Beyaz çerçeveyi ayır",
+          "anlatim": "Kâğıdı dikine altlığa koy. Cetvelle ölçerek dört kenardan birer santim içeriyi bantla. Bandın iç kenarını parmağınla bastır ki altına boya kaçmasın.",
+          "kontrol": "Kâğıt dikine mi, bant dört tarafta da aynı genişlikte mi? Cetvelle birlikte göstermesini iste.",
+          "hedef": "1 cm çerçeve, 13 × 18 cm resim alanı"
+        },
+        {
+          "baslik": "Ufuk çizgisini çek",
+          "anlatim": "Alt bandın iç kenarından yukarı doğru 6 cm ölç. İki yanda birer küçük işaret koy ve cetvelle aralarını çok hafif bir çizgiyle birleştir. Üstte gökyüzüne, altta denize yer ayırdık.",
+          "kontrol": "Çizgi alt kenara paralel mi? Alt bandın iç kenarından başlayarak 6 cm ölçtü mü? Çizgi çok koyuysa kalemi daha hafif tutmasını söyle.",
+          "hedef": "12 cm gökyüzü, 6 cm deniz"
+        },
+        {
+          "baslik": "Üç rengi hazırla",
+          "anlatim": "Paletin ayrı gözlerinde moru, pembeyi ve altın sarısını suyla aç. Her renkten fırçayı birkaç kez dolduracak kadar hazırla. Bir kap suyu fırçayı yıkamak, ötekini temiz su almak için kullan.",
+          "kontrol": "Palette üç ayrı renk var mı? Boyalar fırçayla çekince rahatça akıyor mu? Koyu kalan renge biraz su eklemesini söyle.",
+          "hedef": "3 ayrı renk"
+        },
+        {
+          "baslik": "Gökyüzünü ıslat",
+          "anlatim": "Yassı fırçayla yalnızca ufkun üstüne temiz su sür. Kâğıdı ışığa doğru biraz eğ. Her yeri hafifçe parlasın. Su biriken yerleri kâğıt havluya değdirip suyunu aldığın fırçayla topla.",
+          "kontrol": "Yandan bakınca gökyüzünde kuru adacıklar ya da su birikintileri görünüyor mu? Ufkun altına su taşmış mı?"
+        },
+        {
+          "baslik": "Renkleri buluştur",
+          "anlatim": "Üstten başlayıp yatay hareketlerle yaklaşık 4 cm mor sür. Fırçayı yıka, ortadaki 4 cm'ye pembeyi yay ve morun altına hafifçe gir. Son 4 cm'yi ufuktan yukarı doğru sarıyla boya. Pembe ile sarının buluştuğu yerde fırçayı bir kez gezdir. Altlığı düz bırakıp 15-20 dakika bekle.",
+          "kontrol": "Mor üstte, pembe ortada, sarı ufukta mı? Renkler arasında keskin bir çizgi kaldı mı? Kâğıt hâlâ ıslaksa temiz nemli fırçayla geçişi yumuşatmasını söyle.",
+          "hedef": "3 yumuşak renk geçişi, 15-20 dakika kuruma"
+        },
+        {
+          "baslik": "Denizi boya",
+          "anlatim": "Gökyüzü kuruduğunda ufkun hemen altına ince bir pembe şerit çek. Aşağı indikçe pembeye mor karıştır ve alt kenarı koyu morla bitir. İnce fırçayla aralara birkaç kısa yatay mor çizgi at. 10-15 dakika kurumaya bırak.",
+          "kontrol": "Ufuk düz kalmış mı, deniz aşağı doğru koyulaşıyor mu? Dalga çizgileri yatay mı? Beyaz boyaya geçmeden önce kâğıdın kuruduğunu sor.",
+          "hedef": "6 cm deniz, 10-15 dakika kuruma"
+        },
+        {
+          "baslik": "Güneşi ve yansımasını ekle",
+          "anlatim": "Sol bandın iç kenarından 9 cm sağa, alt bandın iç kenarından 8 cm yukarıya ölçtüğün noktayı güneşin merkezi olarak düşün. İnce fırçayla beyaz guaj kullanarak 2 cm çapında dolu bir daire boya. Tam altına, denizin üstüne dört kısa yatay beyaz çizgi çek. Ufka yakın çizgi 1 cm, en alttaki 3 cm kadar olsun.",
+          "kontrol": "Güneş ufkun biraz üstünde mi? Cetveli resmin yanında göstermesini iste. Dört beyaz çizgi güneşin altında aşağıya doğru uzuyor mu?",
+          "hedef": "2 cm çapında 1 güneş, 4 yansıma çizgisi"
+        },
+        {
+          "baslik": "Çerçeveyi aç",
+          "anlatim": "Beyaz boya için 5-10 dakika bekle. Boya kuruyunca bantları kâğıda yakın tutup dışa doğru yavaşça geri katlayarak sök. Bir köşe kalkarsa orada dur ve öbür uçtan başla.",
+          "kontrol": "Dört kenarda beyaz çerçeve ortaya çıkmış mı? Bitmiş gün batımını kameraya karşı düz tutmasını iste.",
+          "hedef": "Dört yanda 1 cm beyaz kenar"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-cicek-kart",
+      "baslik": "Gelincikli kartpostal",
+      "alt": "İncecik sapların ucunda iki kırmızı gelincik ve bir tomurcuk",
+      "seviye": "Başlangıç",
+      "sure_dk": 40,
+      "renk": "#D94B43",
+      "kategori": [
+        "suluboya",
+        "hediye"
+      ],
+      "etiket": [],
+      "bolge": "Toskana",
+      "malzemeler": [
+        "Beyaz suluboya kartpostalı (10 × 15 cm, 300 g/m²)",
+        "Cetvel, kurşun kalem ve silgi",
+        "Toksik olmayan su bazlı suluboya (kırmızı, koyu mavi ve yeşil)",
+        "Orta boy yuvarlak fırça ve ince uçlu fırça",
+        "Palet",
+        "Bir kap su ve kâğıt havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Çiçeklerin yerini seç",
+          "anlatim": "Kartı dikine koy. Soldan 3,5 cm, üstten 4,5 cm ölçüp ilk çiçeğin ortasına küçük bir nokta koy. İkinci noktayı soldan 7 cm, üstten 8 cm uzağa koy. Kalem izleri koyuysa silgiyle hafiflet.",
+          "kontrol": "Soldaki çiçek sağdakinden daha yukarıda mı? Noktaların yerini cetvelle birlikte göstermesini iste.",
+          "hedef": "Çapraz yerleşmiş 2 çiçek merkezi"
+        },
+        {
+          "baslik": "Kırmızıyı iki tonda aç",
+          "anlatim": "Palette kırmızı boyayı iki göze paylaştır. Birini bol suyla açık kırmızıya çevir, ötekini daha koyu bırak. Orta boy fırçayı açık renkle doldur, ucundaki fazla suyu kâğıt havluya değdir.",
+          "kontrol": "Palette biri açık, biri koyu iki kırmızı görünüyor mu? Fırçanın ucundan boya damlıyorsa fazlasını almasını söyle.",
+          "hedef": "2 kırmızı tonu"
+        },
+        {
+          "baslik": "Büyük gelinciği boya",
+          "anlatim": "Soldaki noktanın hemen yanından başla. Fırçanın karnını bastırıp dışa doğru aç, sonra ucuna doğru kaldır. Yan yana iki böyle iz bir taçyaprak olsun. Ortada minicik bir boşluk bırakarak dört geniş taçyaprak yap. Kenarları hafif dalgalı kalsın. Boya hâlâ ıslakken her taçyaprağın dibine koyu kırmızı dokundur ve rengin kendiliğinden yayılmasına izin ver.",
+          "kontrol": "Dört taçyaprak seçiliyor mu? Çiçek yaklaşık 4 cm genişliğinde mi? Yaprakların dış uçları birbirinin aynısı olmak zorunda değil.",
+          "hedef": "4 cm çapında, 4 taçyapraklı gelincik"
+        },
+        {
+          "baslik": "Küçük gelinciği ekle",
+          "anlatim": "Fırçayı yıkayıp yeniden açık kırmızı al. Sağdaki noktanın çevresine aynı hareketle dört daha kısa taçyaprak boya. Bu çiçek 3 cm genişliğinde olsun. Boya hâlâ ıslakken küçük gelinciğin her taçyaprağının dibine koyu kırmızı dokundur. Rengin kendiliğinden yayılmasına izin ver.",
+          "kontrol": "Sağdaki gelincik daha küçük mü? Koyu kırmızı diplerde toplanıp dışa doğru açılıyor mu? İki çiçek arasında beyaz boşluk kalmış mı?",
+          "hedef": "3 cm çapında, 4 taçyapraklı ikinci gelincik"
+        },
+        {
+          "baslik": "Sapları çek",
+          "anlatim": "Sapları çekmeden önce iki çiçeğin de taçyapraklarının kurumasını bekle. Gerekirse 10 dakika daha bekle. Fırçayı yıka. İnce ucuyla yeşil boya alıp her çiçeğin altından kartın altına doğru hafif kavisli birer sap çek. Sapları alt kenardan 1,5 cm yukarıda, biri soldan 4,5 cm, öteki 5,5 cm uzakta bitir.",
+          "kontrol": "İki ince sap çiçeklere değiyor mu? Saplar alta doğru birbirine yaklaşıyor mu? Çizgiler kalınlaşıyorsa fırçayı dik tutmasını söyle.",
+          "hedef": "2 sap, altta 1,5 cm boşluk"
+        },
+        {
+          "baslik": "Eğik tomurcuğu yap",
+          "anlatim": "Sol sapın alt yarısından sola ve yukarı doğru ince bir dal çıkar. Dalı kartın üst kenarından yaklaşık 8,5 cm aşağıdaki hizaya kadar yükselt, sonra ucunu baston gibi aşağı kıvır. Kartın solundan 2 cm, üstünden 9 cm kadar uzakta, aşağı sarkan 1 cm'lik yeşil bir oval boya. Alt ucuna bir parça kırmızı ekle.",
+          "kontrol": "Dal sol sapa bağlanıyor mu? Tomurcuk aşağı bakıyor mu, ucunda biraz kırmızı görünüyor mu?",
+          "hedef": "1 cm uzunluğunda 1 tomurcuk"
+        },
+        {
+          "baslik": "Göbekleri koyulaştır",
+          "anlatim": "Koyu maviye bir dokunuş kırmızı karıştır. İnce fırçayla iki çiçeğin ortasına da küçük, mürekkep renginde birer göbek yap. Ucuyla çevrelerine birkaç minik nokta bırak.",
+          "kontrol": "İki koyu göbek de kırmızıya dağılmadan seçiliyor mu? Dağılıyorsa ikinci göbeğe geçmeden önce biraz daha beklemesini söyle.",
+          "hedef": "2 koyu çiçek göbeği"
+        },
+        {
+          "baslik": "Kartı kurut",
+          "anlatim": "Kartı düz bırakıp son boya izlerinin kuruması için 5-10 dakika bekle. Tamamen kuruyunca kartı çevir. Arka yüzünü mesajın için boş bırakabilirsin.",
+          "kontrol": "Kartın arkasına boya geçmiş mi? Ön yüzde iki açık gelincik ve bir tomurcuk birlikte görünüyor mu? Bitmiş kartı kameraya göstermesini iste.",
+          "hedef": "2 gelincik ve 1 tomurcuk"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-geometrik-tuval",
+      "baslik": "Geometrik renk tablosu",
+      "alt": "Beyaz çizgilerle ayrılan dört renk alanı ve kobalt mavisi bir daire",
+      "seviye": "Başlangıç",
+      "sure_dk": 100,
+      "renk": "#3157B7",
+      "kategori": [
+        "akrilik"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "Bauhaus, Dessau",
+      "malzemeler": [
+        "Beyaz astarlı kare tuval paneli (24 × 24 cm)",
+        "1 cm genişliğinde ressam maskeleme bandı (1 m)",
+        "Cetvel ve kurşun kalem",
+        "5 cm çapında yuvarlak bir kapak",
+        "Toksik olmayan su bazlı mat akrilik boya (beyaz, kobalt mavisi, açık pembe, hardal sarısı ve kiremit)",
+        "2 cm genişliğinde yassı fırça ve ince yuvarlak fırça",
+        "Palet",
+        "Bir kap su ve kâğıt havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Dikey çizgiyi ayır",
+          "anlatim": "Tuvalin solundan 9 cm ölçüp üst ve alt kenara minicik işaretler koy. Bir parça bandı sol kenarı bu işaretlerden geçecek şekilde yukarıdan aşağıya yapıştır. Uçlarını panelin arkasına kıvır.",
+          "kontrol": "Bant yukarıdan aşağıya düz iniyor mu? Cetvelle solunda 9 cm, sağında 14 cm kaldığını göstermesini iste.",
+          "hedef": "9 cm alan, 1 cm bant, 14 cm alan"
+        },
+        {
+          "baslik": "İki yatay bant ekle",
+          "anlatim": "Soldaki bölümde üstten 14 cm ölç. Bandın üst kenarını bu hizaya getirip soldan dikey banda kadar yapıştır. Sağdaki bölümde aynı işi üstten 9 cm aşağıda yap. Yatay bantların uçlarını dikey bandın üstüne biraz bindir.",
+          "kontrol": "Yatay çizgiler farklı yüksekliklerde mi? Bantların birleştiği yerde açıkta minicik bir boşluk kalmış mı? Dört alanı yukarıdan göstermesini iste.",
+          "hedef": "4 dikdörtgen, 1 cm genişliğinde ayırıcılar"
+        },
+        {
+          "baslik": "Bant kenarlarını kapat",
+          "anlatim": "Bantların kenarlarını parmağınla bastır. Palete biraz beyaz boya al. Yassı fırçayla banttan tuvale doğru çok ince bir kat beyaz sür. Beyaz boya tuvalin dokusundaki küçük aralıkları doldurur. 10-15 dakika kurumasını bekle.",
+          "kontrol": "Boya henüz ıslakken paneli ışığa doğru hafifçe eğip ıslak parlaklığı göstermesini iste. Bütün iç kenarların üzerinden geçtiğini sor. Köşelerde boya yığılmışsa fırçayla yaymasını söyle. Bekleme sonunda boyanın kuruduğunu sor.",
+          "hedef": "10-15 dakika kuruma"
+        },
+        {
+          "baslik": "Sol tarafı boya",
+          "anlatim": "Sol üstteki uzun alanı kobalt mavisine boya. Önce bant kenarlarından içeri doğru ilerle, sonra ortayı uzun fırça hareketleriyle doldur. Fırçayı yıkayıp kâğıt havluyla suyunu al. Sol alttaki kareyi hardal sarısına boya.",
+          "kontrol": "Mavi üstte, sarı altta mı? Bant boyunca kalın boya sırtları oluşmuş mu? Varsa boya ıslakken fırçayla inceltmesini söyle.",
+          "hedef": "9 × 14 cm mavi alan, 9 × 9 cm sarı kare"
+        },
+        {
+          "baslik": "Sağ tarafı boya",
+          "anlatim": "Temiz fırçayla sağ üstteki yatay alanı açık pembeye, sağ alttaki büyük kareyi kiremit rengine boya. Her renk değişiminde fırçayı iyice yıka. Tuvalin beyazı görünüyorsa 10-15 dakika bekleyip o bölgeye ince bir kat daha geç.",
+          "kontrol": "Sağ üst pembe, sağ alt kiremit mi? Dört alanda da açık kalmış tuval dokusu var mı?",
+          "hedef": "14 × 9 cm pembe alan, 14 × 14 cm kiremit kare"
+        },
+        {
+          "baslik": "Bantları sök",
+          "anlatim": "Son katın ıslak parlaklığı azalınca önce yatay bantları, sonra dikey bandı çıkar. Bandı yüzeye yakın tutup kendi üstüne doğru yavaşça çek. Renk bir yerde beyaza taşmışsa boya kuruduktan sonra ince fırçayla beyaz sürerek düzelt.",
+          "kontrol": "Beyaz çizgiler kesintisiz mi? Üç bandın da çıktığını ve renklerin birleşme yerlerinde taşma olmadığını kontrol et.",
+          "hedef": "1 dikey ve 2 yatay beyaz çizgi"
+        },
+        {
+          "baslik": "Dairenin yerini çiz",
+          "anlatim": "Pembe alanın iyice kuruması için 15-20 dakika bekle. Kapağı pembe dikdörtgenin tam ortasına koy. Sağında ve solunda 4,5 cm, üstünde ve altında 2 cm boşluk kalsın. Çevresini kurşun kalemle çok hafif çiz.",
+          "kontrol": "Kapağın çapını cetvelle göstermesini iste. Daire pembe alanın ortasında mı, beyaz çizgilere değiyor mu?",
+          "hedef": "5 cm çapında ortalanmış daire"
+        },
+        {
+          "baslik": "Mavi daireyi doldur",
+          "anlatim": "İnce fırçaya kobalt mavisi al. Önce dairenin iç kenarını kısa kavislerle boya, sonra ortasını doldur. Düzgün bir kenar için paneli çevirerek çalış. Pembe alttan görünüyor ya da mavi sol üstteki alandan farklı duruyorsa ilk katın 10-15 dakika kurumasını bekleyip ikinci bir ince kat sür. Tabloyu düz yatırıp son katı en az 20 dakika kurumaya bırak.",
+          "kontrol": "Daire dolu ve yuvarlak mı? Sol üst alanla aynı mavi mi? Bitmiş tabloyu dört kenarı da görünecek şekilde kameraya göstermesini iste.",
+          "hedef": "4 renk alanı ve 1 mavi daire"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-dag-manzarasi",
+      "baslik": "Sisli dağlar tablosu",
+      "alt": "Şeftali rengi bir gökyüzünün altında koyulaşarak yaklaşan üç dağ sırası",
+      "seviye": "Orta",
+      "sure_dk": 125,
+      "renk": "#526D91",
+      "kategori": [
+        "akrilik"
+      ],
+      "etiket": [],
+      "bolge": "Kaçkar Dağları",
+      "malzemeler": [
+        "Beyaz astarlı tuval paneli (30 × 20 cm)",
+        "Cetvel ve kurşun kalem",
+        "4 cm çapında yuvarlak bir kapak",
+        "Toksik olmayan su bazlı mat akrilik boya (şeftali, fildişi, beyaz ve indigo mavisi)",
+        "3 cm genişliğinde yassı fırça ve küçük yuvarlak fırça",
+        "Palet",
+        "Bir kap su ve kâğıt havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Gökyüzünü boya",
+          "anlatim": "Tuvali yatay koy. Palette şeftali rengine biraz beyaz kat. Üst kenardan başlayıp yassı fırçayla aşağı doğru 13 cm kadar boya. Ufka yaklaştıkça biraz daha beyaz ekle ve yatay hareketlerle iki tonu birbirine yedir. 15 dakika kurumasını bekle.",
+          "kontrol": "Gökyüzü üstte şeftali renginde, altta daha açık mı? Cetvelle boyalı alanın derinliğini göstermesini iste. Fırça izleri arasında beyaz boşluk kalmış mı?",
+          "hedef": "Üstten 13 cm boyalı alan"
+        },
+        {
+          "baslik": "Güneşi yerleştir",
+          "anlatim": "Gökyüzü kuruyunca kapağın sol kenarı için soldan 6 cm, üstten 5 cm uzaklığa hafif bir işaret koy. Üst kenarı için soldan 8 cm, üstten 3 cm uzaklığa ikinci bir işaret koy. Kapağın sol ve üst kenarlarını bu işaretlere hizala. Çevresini hafifçe çiz. Küçük fırçayla dairenin içini fildişi rengine boya. Güneş kururken ilk dağ rengini hazırlayacağız.",
+          "kontrol": "Güneş sol üst tarafta mı? Dairenin çevresi düzgün, içi eşit boyalı mı? Cetvelle çapını göstermesini iste.",
+          "hedef": "4 cm çapında fildişi güneş"
+        },
+        {
+          "baslik": "En açık maviyi hazırla",
+          "anlatim": "Üç mavi tonu da kullanacağın sırada hazırla. Her sıranın tamamını boyamaya ve son rötuşlara yetecek kadar boya kullan. İlk sıra için palette bir parça indigoya altı parça beyaz karıştır. En açık mavi uzaktaki dağ olacak. Orta ve koyu maviyi şimdilik hazırlama.",
+          "kontrol": "Açık mavi eşit biçimde karışmış mı? Bir parça indigoya altı parça beyaz eklediğini ve ilk sırayı dolduracak kadar boya hazırladığını sor.",
+          "hedef": "1 parça indigo ve 6 parça beyazla açık mavi"
+        },
+        {
+          "baslik": "Uzaktaki sırtı çiz",
+          "anlatim": "Tuvalin alt kenarından ölçerek sol kenarda 9 cm, soldan 21 cm uzaklıkta 12 cm, sağ kenarda 8 cm yüksekliğe küçük işaretler koy. Küçük fırçayla açık maviyi alıp noktaları hafif girintili çıkıntılı bir dağ çizgisiyle birleştir. En yüksek tepe sağda kalsın.",
+          "kontrol": "Sırt soldan sağa yükselip tekrar iniyor mu? Güneşle dağ arasında gökyüzü görünüyor mu? Ölçüleri cetvelle göstermesini iste.",
+          "hedef": "En yüksek noktası tabandan 12 cm yukarıda olan arka sırt"
+        },
+        {
+          "baslik": "İlk dağı doldur",
+          "anlatim": "Açık maviyle çizginin altını tuvalin alt kenarına kadar doldur. Tepeye yakın yerlerde küçük fırçayı, geniş alanlarda yassı fırçayı kullan. Fırçaları yıkayıp kâğıt havluyla suyunu al. Boyayı 15 dakika kurumaya bırak.",
+          "kontrol": "Dağın üst çizgisi seçiliyor mu, altında çıplak tuval kalmış mı? Orta tona geçmeden önce ilk katın kuruduğunu sor.",
+          "hedef": "15 dakika kuruma"
+        },
+        {
+          "baslik": "Orta sırayı sola yükselt",
+          "anlatim": "Palette bir parça indigoya iki parça beyaz karıştırarak orta maviyi hazırla. Bu sırayı doldurmaya ve son rötuşlara yetecek kadar karıştır. Bu kez solda 6 cm yükseklikten başla, soldan 8 cm uzakta 8 cm yüksekliğe çık. Sağ kenarda 5 cm'ye in. Aralara küçük tepeler ve geçitler ekle. Çizginin altını orta maviyle doldurup 15 dakika bekle.",
+          "kontrol": "Orta mavi ilk sıradan belirgin biçimde koyu mu? Orta sıranın en yüksek tepesi solda mı? İlk sıranın açık mavisi bütün sırt boyunca yukarıda görünüyor mu? Örtülen bir yer varsa çizgiyi biraz aşağı almasını söyle.",
+          "hedef": "En yüksek noktası tabandan 8 cm yukarıda olan orta sırt"
+        },
+        {
+          "baslik": "Öndeki yamacı boya",
+          "anlatim": "Palete ön yamacı doldurmaya ve son rötuşlara yetecek kadar saf indigo al. Sol kenarda 2 cm yukarıdan başla. Ortaya doğru hafifçe alçal, sonra sağ kenara doğru yükselerek 4 cm'de bitir. Altını koyu maviyle doldur. Bu sırtta daha uzun, sakin bir çizgi kullan.",
+          "kontrol": "Ön yamaç sağa doğru yükseliyor mu? Üç mavi sıra birbirinden ayrılıyor mu? Koyu boyanın tuvalin alt köşelerine kadar ulaştığına bak.",
+          "hedef": "Solda 2 cm, sağda 4 cm yüksekliğinde ön yamaç"
+        },
+        {
+          "baslik": "Sırtları son kez gözden geçir",
+          "anlatim": "Tabloyu biraz uzağa al. Dağların üstünde beyaz bir nokta kaldıysa küçük fırçayla o sıranın renginden dokundur. Paletteki boya kurumuşsa aynı oranlarla az miktarda yeniden hazırla. Güneşin çevresini temiz bırak. Tabloyu düz yatırıp son katı en az 20 dakika kurut.",
+          "kontrol": "En açık dağ arkada, en koyu yamaç önde mi? Güneşin tamamı görünüyor mu? Bitmiş manzarayı kameraya karşı düz tutmasını iste.",
+          "hedef": "3 dağ sırası ve 1 güneş"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-akrilik-dokme",
+      "baslik": "Okyanus desenli akrilik dökme",
+      "alt": "Lacivert, turkuaz ve beyazın mermer gibi dalgalandığı tablo. Düz zeminde 2-3 gün kurur",
+      "seviye": "Orta",
+      "sure_dk": 35,
+      "renk": "#219C9B",
+      "kategori": [
+        "akrilik"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "TikTok",
+      "malzemeler": [
+        "Beyaz astarlı gergin kare tuval (20 × 20 cm, kenar yüksekliği 1,5 cm)",
+        "Toksik olmayan su bazlı, dökmeye hazır akrilik boya (lacivert, turkuaz ve beyaz, her birinden 40 ml)",
+        "Şeffaf plastik ölçü kabı (en az 150 ml, 20 ml aralıklı)",
+        "Tuvali yükseltmek için aynı boyda 4 plastik bardak",
+        "Yalnızca boya işleri için kenarlı plastik tepsi (en az 35 × 35 cm)",
+        "Küçük su terazisi",
+        "Tek kullanımlık eldiven",
+        "Tahta dondurma çubuğu ve kâğıt havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Dökme yerini kur",
+          "anlatim": "Tepsiyi iki üç gün yerinden oynatmayacağın düz bir yere koy. Dört bardağı ters çevirip tepsinin içine yerleştir. Tuvalin ahşap çerçevesi dört köşeye yakın yerlerden bardaklara otursun. Boya için kullandığın kapları sonradan yiyecek için kullanma.",
+          "kontrol": "Dört destek de çerçevenin altında mı? Tuval tepsinin ortasında mı? Hafifçe dokunduğunda sallanıp sallanmadığını sor.",
+          "hedef": "4 destek üzerinde 20 × 20 cm tuval"
+        },
+        {
+          "baslik": "Yataylığı kontrol et",
+          "anlatim": "Su terazisini tuvalin üstüne önce soldan sağa, sonra önden arkaya koy. İki yönde de kabarcık ortadaki çizgilerin arasında olsun. Gerekirse tepsiyi daha düz bir yere taşı. Teraziyi kaldır ve eldivenlerini tak.",
+          "kontrol": "Terazinin kabarcığını iki yönde de kameraya yakından göstermesini iste. Kabarcık çizgilerin arasında mı? Eldivenleri taktı mı?",
+          "hedef": "İki yönde de ortalanmış kabarcık"
+        },
+        {
+          "baslik": "İlk üç rengi dök",
+          "anlatim": "Ölçü kabına 20 ml lacivert dök. Kabı biraz eğip iç duvarından yavaşça turkuaz ekle, seviye 40 ml'ye gelsin. Aynı şekilde beyaz ekleyip 60 ml'ye ulaş. Renkleri karıştırma. Hazır dökme boyasına su ekleme.",
+          "kontrol": "Ölçü kabını göz hizasında kameraya göstermesini iste. Seviye 60 ml'de mi, renkler ayrı katlar halinde seçiliyor mu?",
+          "hedef": "20'şer ml boya, toplam 60 ml"
+        },
+        {
+          "baslik": "Katları tekrarla",
+          "anlatim": "Aynı sırayla birer kez daha dök. Lacivertle 80 ml'ye, turkuazla 100 ml'ye, beyazla 120 ml'ye çık. Kabı düz bırakıp büyük hava kabarcıklarının yüzeye gelmesi için iki dakika bekle.",
+          "kontrol": "Son seviye 120 ml mi? Üstte beyaz görünüyor mu? Kabı çalkalamamasını ve boyayı karıştırmamasını hatırlat.",
+          "hedef": "6 döküş, toplam 120 ml"
+        },
+        {
+          "baslik": "Merkeze halkalar dök",
+          "anlatim": "Kabın ağzını tuvalin merkezinden 2-3 cm yukarıda tut. İnce, kesintisiz bir akışla dökmeye başla. Elinle küçük daireler çizerek boyayı aynı noktaya akıt. Kap boşalırken yavaşla ki ortada iri bir damla kalmasın.",
+          "kontrol": "Boya merkezden çevreye doğru iç içe halkalar halinde yayılıyor mu? Akış renkleri birbirine bulandıracak kadar yüksekten mi geliyor?",
+          "hedef": "Merkezde iç içe renk halkaları"
+        },
+        {
+          "baslik": "Deseni köşelere taşı",
+          "anlatim": "Tuvali alttaki çerçevesinden iki elinle tut. Önce sol üst köşeye doğru yavaşça eğ. Boya köşeye ulaşınca tuvali yeniden düz konuma getir. Sağ alt köşeye doğru aynı hareketi yap. Sonra kalan iki köşeyi kapla. Fazla boya tepsiye aksın. Dökülen boyayı kaymamak için hemen sil.",
+          "kontrol": "Dört köşede de boya var mı? Halkalar sol üstten sağ alta doğru uzamış mı? Renkler fazla akıyorsa tuvali düz konuma getirmesini söyle.",
+          "hedef": "4 köşesi de kaplı tuval"
+        },
+        {
+          "baslik": "Kenarları tamamla",
+          "anlatim": "Tuvali bardakların üstüne geri koy. Kenarda beyaz kalan yerlere tepsideki boyadan tahta çubukla azıcık taşı. Beş dakika sonra çerçevenin altına asılan damlaları çubukla sıyır. Üstteki desene dokunma.",
+          "kontrol": "Tuvalin dört yanını sırayla göstermesini iste. Açıkta beyaz kenar ya da altta iri damlalar var mı? Tuval yine dört desteğe oturuyor mu?",
+          "hedef": "4 boyalı yan yüz"
+        },
+        {
+          "baslik": "Düz zeminde kurut",
+          "anlatim": "Tuvali tozdan uzak, havadar bir yerde 48-72 saat kıpırdatmadan bırak. Boya kalınsa daha uzun sürebilir, ambalajdaki kuruma süresine uy. Alev ya da sıcak hava kullanma. Kapta ve tepside kalan boyayı lavaboya dökme. Fazlasını kâğıt havluyla alıp ambalajdaki atık talimatına göre temizle.",
+          "kontrol": "Tuvalin çevresinde boyaya değebilecek bir şey var mı? Kuruma süresini ekrana yaz. Süre dolunca boyanın kuruduğunu kullanıcıya sor ve bitmiş tabloyu göstermesini iste.",
+          "hedef": "En az 48-72 saat düz zeminde kuruma"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-guaj-limon",
+      "baslik": "Guajla limon dalı",
+      "alt": "Krem kâğıt üzerinde iki güneş sarısı limon ve üç koyu yeşil yaprak",
+      "seviye": "Orta",
+      "sure_dk": 65,
+      "renk": "#E9BF36",
+      "kategori": [
+        "suluboya",
+        "hediye"
+      ],
+      "etiket": [
+        "kultur"
+      ],
+      "bolge": "Amalfi",
+      "malzemeler": [
+        "Krem renkli kalın suluboya kâğıdı (18 × 24 cm, 300 g/m²)",
+        "Cetvel, kurşun kalem ve silgi",
+        "Toksik olmayan su bazlı guaj boya (limon sarısı, sarı okra, koyu yeşil, kahverengi ve beyaz)",
+        "Orta boy yuvarlak fırça ve ince uçlu fırça",
+        "Palet",
+        "Bir kap su ve kâğıt havlu"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Dalı yerleştir",
+          "anlatim": "Kâğıdı dikine koy. Soldan 1 cm, üstten 3 cm içeriden başlayıp sağa doğru hafifçe aşağı inen bir dal çiz. Dalı soldan 16 cm, üstten 11 cm uzakta bitir. Cetveli yalnızca yerleri işaretlemek için kullan, dalı serbest elle kıvır.",
+          "kontrol": "Dal sol üstten sağ alta doğru uzanıyor mu? Kâğıdın sağ kenarına değmeden bitiyor mu? Noktaların yerini cetvelle göstermesini iste.",
+          "hedef": "Sol üstten sağa inen 1 ana dal"
+        },
+        {
+          "baslik": "İki limonu çiz",
+          "anlatim": "İlk limonun merkezini soldan 5,5 cm, üstten 10,5 cm uzağa koy. İkincinin merkezi soldan 12 cm, üstten 14 cm uzakta olsun. Her noktanın çevresine 5 cm genişliğinde, 7 cm boyunda bir oval çiz. Alt uçlarını biraz sivrilt. Tepelerini kısa saplarla dala bağla.",
+          "kontrol": "İki limon birbirine değmeden çapraz duruyor mu? Soldaki yukarıda mı? Cetvelle genişlik ve boylarını göstermesini iste.",
+          "hedef": "Her biri 5 × 7 cm olan 2 limon"
+        },
+        {
+          "baslik": "Üç yaprak ekle",
+          "anlatim": "Dalın sol tarafına aşağı ve sola bakan bir yaprak çiz. İlk limonun sapının yanından sağ üste uzanan ikinci yaprağı, ikinci sapın yanından sağ üste uzanan üçüncüyü ekle. Yaprakları 4-5 cm uzunluğunda, ortaları geniş, uçları sivri yap. Koyu kalem izlerini silgiyle hafiflet.",
+          "kontrol": "Üç yaprak da dala bağlı mı? Limonun yanındaki sol yaprak kâğıdın kenarına değiyor mu? Gerekirse ucunu biraz kısaltmasını söyle.",
+          "hedef": "4-5 cm uzunluğunda 3 yaprak"
+        },
+        {
+          "baslik": "Sarı zemini boya",
+          "anlatim": "Palette limon sarısına fırçanın ucuyla birkaç damla su kat. Boya rahat sürülsün ve kâğıdın rengini örtsün. Orta boy fırçayla iki limonu da sarıya boya. Fırçayı meyvenin yuvarlaklığına uyarak üstten alta doğru kıvır.",
+          "kontrol": "İki limonda da krem kâğıdı gösteren boşluklar kalmış mı? Boya saydam görünüyorsa karışıma biraz daha sarı katmasını söyle.",
+          "hedef": "2 dolu sarı limon"
+        },
+        {
+          "baslik": "Gölgeleri yuvarla",
+          "anlatim": "İki parça limon sarısına bir parça sarı okra karıştır. Her iki limonun sağ alt kenarına yaklaşık 1 cm genişliğinde kavisli bir gölge sür. Fırçayı yıka, suyunu kâğıt havluyla al ve gölgenin iç kenarını tek geçişle yumuşat.",
+          "kontrol": "İki meyvenin de sağ altı daha koyu, sol üstü daha açık mı? Gölge sert bir çizgi gibi duruyorsa nemli fırçayla hafifçe yumuşatmasını söyle.",
+          "hedef": "Sağ altta yaklaşık 1 cm genişliğinde gölge"
+        },
+        {
+          "baslik": "Dalı ve sapları boya",
+          "anlatim": "İnce fırçayla ana dalı kahverengiye boya. Solda yaklaşık 3 mm kalınlıkla başla, sağ uca giderken incelt. İki limonun saplarını da kahverengiyle tamamla. Meyveyle birleşen yerde fırçanın ucuyla küçük bir kavis yap.",
+          "kontrol": "Ana dal uca doğru inceliyor mu? İki sap da meyvelere kadar kesintisiz ulaşıyor mu?",
+          "hedef": "1 kahverengi dal ve 2 sap"
+        },
+        {
+          "baslik": "Yapraklara iki ton ver",
+          "anlatim": "Her yaprağın ortasından ince bir çizgi geçtiğini düşün. Bir yarısını koyu yeşille doldur. Kalan yeşile biraz limon sarısı katıp öbür yarısını boya. Üç yaprakta da açık taraf sol üstte kalsın. 10 dakika kurumasını bekle.",
+          "kontrol": "Üç yaprağın sivri uçları seçiliyor mu? Açık ve koyu yeşiller yaprağın ortasında buluşuyor mu? Işık üçünde de aynı yönden mi geliyor?",
+          "hedef": "İki tonlu 3 yeşil yaprak"
+        },
+        {
+          "baslik": "Damarları ve ışığı ekle",
+          "anlatim": "Açık yeşile biraz beyaz karıştır. İnce fırçayla her yaprağın ortasına sapından ucuna doğru bir damar çek. Fırçayı yıka. Beyaza azıcık limon sarısı ekleyip her limonun sol üstüne 1,5 cm kadar kısa, kavisli bir ışık izi bırak.",
+          "kontrol": "Her yaprakta bir orta damar var mı? İki açık renkli kavis gölgelerin karşı tarafında mı? Fırça izi kalınsa ucuyla çalışmasını söyle.",
+          "hedef": "3 yaprak damarı, 2 ışık izi"
+        },
+        {
+          "baslik": "Resmi kurut",
+          "anlatim": "Kâğıdı düz bırak ve son dokunuşların kuruması için 10-15 dakika bekle. Guaj kurusa da suyla yeniden açılır. Bitmiş resmin yüzünü kuru tut.",
+          "kontrol": "Krem zemin temiz kalmış mı? İki limon, üç yaprak ve aralarından geçen dal birlikte görünüyor mu? Bitmiş resmi kameraya göstermesini iste.",
+          "hedef": "10-15 dakika son kuruma"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-saksi",
+      "baslik": "Ege güneşi saksı",
+      "alt": "Kobalt mavisi kenarlı, krem güneşli toprak saksı. Boya bir gecede kurur",
+      "seviye": "Başlangıç",
+      "sure_dk": 110,
+      "renk": "#3155A5",
+      "kategori": [
+        "akrilik",
+        "obje"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "Bodrum",
+      "malzemeler": [
+        "Üst çapı 12 cm, yüksekliği 10 cm, ağız kuşağı 2 cm olan sırsız toprak saksı",
+        "Toksik olmayan su bazlı mat akrilik boya, kobalt mavisi ve krem",
+        "1 cm genişliğinde düz fırça ve ince yuvarlak fırça",
+        "3 cm çapında yuvarlak kâğıt şablon",
+        "Kurşun kalem ve cetvel",
+        "Boya paleti",
+        "Bir kap su ve bez"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Saksıyı temizle",
+          "anlatim": "Bezi hafifçe nemlendirip saksının dışındaki tozu sil. Saksıyı kurumaya bırak. Güneşi yapacağın yüzü seçerken en düzgün yere bak.",
+          "kontrol": "Yüzeyde toz ya da koyu nem lekeleri var mı? Saksının kuruduğunu kullanıcıya sor."
+        },
+        {
+          "baslik": "Mavi kenarı boya",
+          "anlatim": "Palete biraz kobalt mavisi sık. Düz fırçayla saksının dışındaki kabarık ağız kuşağını boya. Saksıyı yavaşça çevirerek ilerle. İçini ve ağzın üst yüzünü toprak renginde bırak.",
+          "kontrol": "Mavi kuşak saksıyı çepeçevre sarıyor mu? Alt sınırda gövdeye taşan boya var mı?",
+          "hedef": "2 cm genişliğinde mavi kuşak"
+        },
+        {
+          "baslik": "İkinci katı geç",
+          "anlatim": "İlk katı boyanın ambalajında yazan süre kadar kurut. Genellikle 20-30 dakika yeter. Aynı yönde ince bir kat daha geç. Fırçayı suda yıka ve bezle kurula.",
+          "kontrol": "İlk kat için ne kadar beklediğini sor. İkinci kattan sonra mavinin arasından toprak rengi görünüyor mu?",
+          "hedef": "2 ince kat"
+        },
+        {
+          "baslik": "Güneşin yerini çiz",
+          "anlatim": "Mavi kuşak kuruyunca alt kenarından 4 cm aşağıya küçük bir işaret koy. Yuvarlak şablonun merkezini bu işarete getir ve çevresini kurşun kalemle hafifçe çiz.",
+          "kontrol": "Cetveli saksının yanında göstermesini iste. Dairenin merkezi kuşağın 4 cm altında mı?",
+          "hedef": "3 cm çapında daire"
+        },
+        {
+          "baslik": "Güneşi doldur",
+          "anlatim": "Palete krem boya koy. İnce fırçayla dairenin çevresinden geç, sonra içini düz fırçayla doldur. Kısa fırça izlerini aynı yönde birleştir.",
+          "kontrol": "Daire yuvarlak mı, kalem çizgisi kapanmış mı? Kenarda boya birikmişse fırçayla yaymasını söyle."
+        },
+        {
+          "baslik": "Sekiz ışın ekle",
+          "anlatim": "İnce fırçayla önce yukarıya, aşağıya ve iki yana birer krem çizgi çek. Aralarına dört çizgi daha ekle. Her ışını daireden 3 mm uzakta başlat ve 8 mm uzunluğunda yap. Boyanın kurumasını beklerken iki fırçayı da suda yıka ve bezle kurula.",
+          "kontrol": "Sekiz ışın eşit aralıklı mı? Daireyle ışınların arasında ince bir toprak rengi boşluk görünüyor mu?",
+          "hedef": "8 ışın, her biri 8 mm"
+        },
+        {
+          "baslik": "Rengi tamamla ve kurut",
+          "anlatim": "Krem boya kuruyunca daireye ve ışınlara ince bir kat daha geç. İki fırçayı da yeniden suda yıka ve bezle kurula. Saksıyı bir gece, en az 12 saat kurut. Ambalaj daha uzun süre veriyorsa onu bekle. Saksıyı içeride dekoratif dış saksı olarak kullan ve boyalı yüzeyi suda bekletme.",
+          "kontrol": "Güneş ve mavi kuşak temiz görünüyor mu? Kuruma süresini ekrana yaz. Bitmiş saksıyı yavaşça çevirmesini iste.",
+          "hedef": "En az 12 saat kuruma"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-nokta-tas",
+      "baslik": "Turkuaz mandala taşı",
+      "alt": "Siyah taşın üstünde altın ve turkuaz noktalar. Kuruması en az bir gün sürer",
+      "seviye": "Orta",
+      "sure_dk": 45,
+      "renk": "#269F9A",
+      "kategori": [
+        "akrilik",
+        "obje",
+        "hediye"
+      ],
+      "etiket": [
+        "kultur"
+      ],
+      "bolge": "Hindistan",
+      "malzemeler": [
+        "Yaklaşık 8 cm çapında, yuvarlak ve üstü düz siyah çakıl taşı",
+        "Toksik olmayan su bazlı akrilik boya, turkuaz, beyaz ve metalik altın",
+        "8, 6, 5 ve 3 mm düz yuvarlak uçlu noktalama çubukları",
+        "Milimetre bölmeli cetvel ve beyaz kuru boya kalemi",
+        "Deneme için siyah karton",
+        "Boya paleti",
+        "Bir kap su ve bez"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Taşı hazırla",
+          "anlatim": "Taşı suyla yıka, bezle sil ve tamamen kurumasını bekle. En geniş, en düz yüzünü yukarı çevir. Taşın kendi siyahı desenin zemini olacak.",
+          "kontrol": "Taş sallanmadan duruyor mu? Üstünde en az 6 cm genişliğinde düz bir alan var mı? Cetvelle göstermesini iste.",
+          "hedef": "En az 6 cm düz alan"
+        },
+        {
+          "baslik": "Nokta alıştırması yap",
+          "anlatim": "Palete üç rengi birbirine değmeden koy. Çubuğun yalnız düz ucunu boyaya batır, siyah kartona dikçe dokundur ve düz kaldır. Dört uçla da dene. Her noktadan önce yeniden boya al. Alıştırma bitince dört ucu da suda yıka ve bezle iyice kurula.",
+          "kontrol": "Deneme noktaları yuvarlak mı, kenarlarında kuyruk var mı? Kuyruk oluşuyorsa çubuğu yana çekmeden kaldırmasını söyle.",
+          "hedef": "4 farklı nokta boyu"
+        },
+        {
+          "baslik": "Merkezi ve halkaları işaretle",
+          "anlatim": "Cetvelle taşın enini ve boyunu ölç. İkisinin ortasına beyaz kalemle minicik bir işaret koy. Taşa boya sürmeden önce bütün noktaların yerlerini işaretle. Merkezden yukarıya, aşağıya, iki yana ve bu dört yönün tam ortalarına doğru sekiz eşit aralıklı yön belirle. Her yönde merkezden 12 ve 27 mm uzaklığa birer küçük işaret koy. Komşu iki yönün tam arasına denk gelen sekiz ara yönde de merkezden 20 mm uzağa birer işaret koy. Karşılıklı 12 mm işaretlerinin arasının 24 mm olduğunu cetvelle kontrol et. Sonra 8 mm'lik çubukla merkez işaretinin üstüne altın bir nokta bas.",
+          "kontrol": "Boyamadan önce işaretleri tepeden göstermesini iste. Her halkada sekiz işaret var mı? Karşılıklı iç halka işaretlerinin arası 24 mm mi? Orta halka işaretleri ara yönlerde mi? Altın nokta taşın ortasında mı, kenarları düzgün mü?",
+          "hedef": "12, 20 ve 27 mm uzaklıkta 8'er işaret, ortada 1 altın nokta, 8 mm"
+        },
+        {
+          "baslik": "İlk dört noktayı bas",
+          "anlatim": "Merkezden 12 mm uzakta, yukarıda, aşağıda ve iki yanda bulunan dört işaretin üstüne 6 mm'lik uçla birer turkuaz nokta bas.",
+          "kontrol": "Dört turkuaz nokta merkeze eşit uzaklıkta mı? Her biri önceden koyulan işaretin üstünde mi?",
+          "hedef": "4 turkuaz nokta, merkezden 12 mm"
+        },
+        {
+          "baslik": "Turkuaz halkayı tamamla",
+          "anlatim": "İlk halkada kalan dört işaretin üstüne, yine merkezden 12 mm uzağa, 6 mm'lik uçla birer turkuaz nokta daha bas. Taşı çevirerek çalış, elini yaş noktaların üstünden geçirme.",
+          "kontrol": "İlk halkada sekiz turkuaz nokta var mı? Noktalar birbirine değmeden düzgün bir çember oluşturuyor mu?",
+          "hedef": "8 turkuaz nokta, 6 mm"
+        },
+        {
+          "baslik": "Beyaz halkayı kaydır",
+          "anlatim": "İki turkuaz noktanın arasına denk gelen, merkezden 20 mm uzaktaki sekiz işareti bul. Her işaretin üstüne 5 mm'lik uçla beyaz bir nokta bas.",
+          "kontrol": "Sekiz beyaz noktanın her biri iki turkuaz noktanın arasına denk geliyor mu? Deseni tepeden göstermesini iste.",
+          "hedef": "8 beyaz nokta, 5 mm, merkezden 20 mm"
+        },
+        {
+          "baslik": "Altın uçları ekle",
+          "anlatim": "Turkuaz noktalarla aynı doğrultuda, merkezden 27 mm uzakta bulunan sekiz işaretin üstüne 3 mm'lik uçla birer altın nokta bas. Sekizinci noktayı koyunca çubukları suda yıka ve bezle sil.",
+          "kontrol": "Dış halkada sekiz küçük altın nokta var mı? Her biri merkezdeki altın noktayla bir turkuaz noktayı birleştiren çizginin devamında mı?",
+          "hedef": "8 altın nokta, 3 mm, merkezden 27 mm"
+        },
+        {
+          "baslik": "Düz yerde kurut",
+          "anlatim": "Taşı desen yukarı bakacak şekilde düz bir yerde bırak. Kabarık noktaların içi de kurusun diye en az 24 saat bekle. Boyanın ambalajında daha uzun süre yazıyorsa ona uy.",
+          "kontrol": "Ortadaki noktayla birlikte toplam 25 nokta var mı? Birleşen noktalar olmuş mu? Kuruma süresini ekrana yaz.",
+          "hedef": "25 nokta, en az 24 saat kuruma"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-yaprak-baski",
+      "baslik": "Üç yaprak baskılı bez çanta",
+      "alt": "Gerçek yapraklarla zeytin yeşili ve hardal baskı. Ütüden önce 24 saat kurur",
+      "seviye": "Başlangıç",
+      "sure_dk": 40,
+      "renk": "#78854B",
+      "kategori": [
+        "baski",
+        "kumas",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "Ege",
+      "malzemeler": [
+        "Önceden yıkanmış, kuru, düz ekru pamuklu bez çanta (36 × 40 cm)",
+        "Damarları belirgin, sapıyla birlikte yaklaşık 9 × 5 cm boyunda 3 taze gürgen yaprağı veya gürgen bulunamazsa benzer boyda, damarları belirgin, zehirsiz başka bir bitkiden 3 taze yaprak",
+        "Toksik olmayan su bazlı kumaş boyası, zeytin yeşili ve hardal sarısı (24 saat sonra tersten ütüyle sabitlenen tür)",
+        "2 küçük sünger",
+        "Boya paleti",
+        "Çantanın içine girecek 32 × 36 cm düz karton",
+        "4 yaprak A4 kâğıt",
+        "Cetvel",
+        "Ütü ve ütü masası",
+        "Ütüleme sırasında baskıları örtecek büyüklükte temiz, ince pamuklu bez"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Çantayı ger",
+          "anlatim": "Kartonu çantanın içine kaydır ve ön yüzü ellerinle düzelt. Karton iki kumaş katını ayıracak. Çantanın saplarını yukarı doğru aç.",
+          "kontrol": "Karton baskı yapılacak alanın tamamının altında mı? Kumaşta kıvrım kalmış mı?"
+        },
+        {
+          "baslik": "Üç yaprağı yerleştir",
+          "anlatim": "Yaprakları uçları yukarı bakacak şekilde yan yana diz. Sap uçlarını sol kenardan 9, 18 ve 27 cm uzağa getir. İki yandaki saplar çantanın altından 14 cm, ortadaki 17 cm yukarıda olsun. Yerlerine bak, sonra yaprakları kaldır. Her baskıdan hemen önce sap ucunun yerini bu ölçülerle yeniden belirleyeceğiz.",
+          "kontrol": "Cetvelle yerleşimi göstermesini iste. Ortadaki yaprak diğer iki yapraktan 3 cm yukarıda mı?",
+          "hedef": "3 yaprak, araları 9 cm, ortadaki 3 cm yukarıda"
+        },
+        {
+          "baslik": "İlk yaprağı boya",
+          "anlatim": "Bir kâğıdı çalışma yüzeyine ser. İlk yaprağı kabarık damarları yukarı bakacak şekilde üstüne koy. Palete zeytin yeşili boya al. İlk süngerle yaprağın damarlı yüzüne ve sapına ince ince boya tamponla.",
+          "kontrol": "Damarlar boyanın altından hâlâ seçiliyor mu? Boya göllenmişse süngerin temiz tarafıyla fazlasını almasını söyle."
+        },
+        {
+          "baslik": "Soldaki baskıyı al",
+          "anlatim": "Cetvelle sap ucunun yerini çantanın solundan 9 cm, altından 14 cm ölçerek yeniden belirle. Yaprağı sapından tutup boyalı yüzü aşağı, ucu yukarı bakacak şekilde sap ucunu ölçtüğün yere koy. Üstüne temiz bir kâğıt ört. Kaydırmadan, ortadan kenarlara doğru 15-20 saniye parmaklarınla bastır. Kâğıdı kaldır, sonra yaprağı sapından yavaşça soy.",
+          "kontrol": "Baskıda ana damar ve ince yan damarlar görünüyor mu? Kenarlarda çift iz oluşmuş mu?",
+          "hedef": "Solda 1 zeytin yeşili baskı"
+        },
+        {
+          "baslik": "Sağ yaprağı bas",
+          "anlatim": "İkinci yaprağı ilk çalışma kâğıdının temiz bir köşesinde aynı süngerle yeşile boya. Cetvelle sap ucunun yerini çantanın solundan 27 cm, altından 14 cm ölçerek yeniden belirle. Yaprağı boyalı yüzü aşağı, ucu yukarı bakacak şekilde sap ucunu ölçtüğün yere koy. Yeni bir kâğıtla örtüp yine 15-20 saniye bastır ve yaprağı kaldır.",
+          "kontrol": "İki yeşil yaprağın sap uçları aynı hizada mı? Ortada üçüncü yaprağa yer kalmış mı?",
+          "hedef": "Aynı hizada 2 yeşil baskı"
+        },
+        {
+          "baslik": "Ortaya hardal sarısı ekle",
+          "anlatim": "Paletin boş tarafına hardal sarısı koy. Son yaprağı çalışma kâğıdının temiz bir yerinde ikinci süngerle boya. Cetvelle sap ucunun yerini çantanın solundan 18 cm, altından 17 cm ölçerek yeniden belirle. Yaprağı boyalı yüzü aşağı, ucu yukarı bakacak şekilde sap ucunu ölçtüğün yere koy. Son temiz kâğıtla bastır ve sapından kaldır.",
+          "kontrol": "Ortadaki baskı hardal sarısı mı? Yeşil baskılara değmeden biraz yukarıda duruyor mu?",
+          "hedef": "2 zeytin yeşili, 1 hardal sarısı yaprak"
+        },
+        {
+          "baslik": "Baskıyı kurut",
+          "anlatim": "Çantayı baskılı yüzü yukarı bakacak şekilde düz bırak. Boya yüzeyde kuruyunca kartonu kumaşa yapışmadan dikkatlice çıkar. Ütülemeden önce baskıyı 24 saat kurut.",
+          "kontrol": "Karton çıkarılırken arka yüze boya geçmiş mi? Ambalajdaki kuruma süresini göstermesini iste ve süreyi ekrana yaz.",
+          "hedef": "24 saat kuruma"
+        },
+        {
+          "baslik": "Ütüyle sabitle",
+          "anlatim": "Çantayı ters çevirip ütü masasına ser. Çantanın içine, baskılı yüz ile karşı kumaş katı arasına üç baskıyı da örtecek şekilde temiz, ince pamuklu bezi yerleştir. Boyanın ambalajındaki ısı, buhar ayarı ve süreye göre üç baskının da arkasını ütüle. Kumaşın bakım etiketindeki ısı sınırını aşma. Sıcak tabana dokunma, işin bitince ütünün fişini çek. Çanta soğuyunca bezi çıkar ve çantanın düzünü çevir.",
+          "kontrol": "Boya talimatını ve ütünün ayarını göstermesini iste. Pamuklu bez üç baskıyı da karşı kumaş katından ayırıyor mu? Üç baskıyı da belirtilen süreyle sabitledi mi? Soğuduğunu sor ve bitmiş çantayı göstermesini iste.",
+          "hedef": "Ambalajdaki ayar ve süreyle 3 baskı"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-galaksi",
+      "baslik": "Yıldız tozlu galaksi tablo",
+      "alt": "Süngerle mor bir bulutsu, diş fırçasıyla incecik yıldızlar. Bir gecede kurur",
+      "seviye": "Başlangıç",
+      "sure_dk": 40,
+      "renk": "#6542A6",
+      "kategori": [
+        "akrilik"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Siyah astarlı kare tuval (20 × 20 cm)",
+        "Toksik olmayan su bazlı akrilik boya, lacivert, mor ve beyaz",
+        "3 küçük sünger parçası",
+        "Yalnız boya için ayrılmış temiz bir diş fırçası",
+        "İnce uçlu resim fırçası",
+        "Boya paleti",
+        "Bir kap su ve bez",
+        "Deneme için siyah karton",
+        "Geniş koruyucu masa örtüsü",
+        "Koruyucu gözlük",
+        "Cetvel"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Tuvali hazırla",
+          "anlatim": "Koruyucu örtüyü genişçe ser ve tuvali ortasına düz yatır. Siyah kartonu yanına koy. Galaksinin sol alttan sağ üste doğru uzandığını düşün. Öteki iki köşeyi siyah bırakacağız.",
+          "kontrol": "Tuval yatay ve çevresi örtülü mü? Sol alt ile sağ üst köşeyi kamerada işaret etmesini iste.",
+          "hedef": "20 × 20 cm kare tuval"
+        },
+        {
+          "baslik": "Lacivert bulutu kur",
+          "anlatim": "Palete lacivert boya koy. İlk süngere az boya alıp fazlasını kartona vur. Sol alttan sağ üste doğru yaklaşık 8 cm genişliğinde, hafif kıvrılan bir şerit tamponla. Kenarlara geldikçe daha hafif dokun.",
+          "kontrol": "Lacivert şeridin kenarları siyaha yumuşakça karışıyor mu? Sol üst ve sağ alt köşe hâlâ siyah mı?",
+          "hedef": "Yaklaşık 8 cm genişliğinde çapraz bulut"
+        },
+        {
+          "baslik": "Mor katmanı ekle",
+          "anlatim": "İkinci süngerle lacivertin ortasına mor boya tamponla. Bu sefer yaklaşık 4 cm genişliğinde çalış. Bazı yerleri yoğun, bazı yerleri seyrek bırak ki alttaki mavi aradan görünsün.",
+          "kontrol": "Mor alan maviden daha dar mı? Bulutun içinde koyu ve açık bölgeler var mı?",
+          "hedef": "Yaklaşık 4 cm genişliğinde mor şerit"
+        },
+        {
+          "baslik": "Bulutsuyu aydınlat",
+          "anlatim": "Paletin temiz bir yerinde bir ölçü morla iki ölçü beyazı karıştır. Üçüncü süngerle bu açık leylak rengini bulutun ortasına, yer yer kesilen ince bir hat halinde vur. Saf beyazdan yıldızlar için ayır.",
+          "kontrol": "En açık bölüm ortada mı? Leylak rengi tek parça kalın bir çizgiye dönmüşse mor süngerle kenarlarını yumuşatmasını söyle.",
+          "hedef": "1 ölçü mor, 2 ölçü beyaz"
+        },
+        {
+          "baslik": "Yıldızları dene",
+          "anlatim": "Tuvalin yüzeyi kururken koruyucu gözlüğü tak. Diş fırçasının uçlarına biraz beyaz boya al ve bir iki damla suyla incelt. Kılları siyah kartona doğru tutup başparmağınla geriye sıyır. Sıçramayı yüzünden ve telefondan uzağa yönelt.",
+          "kontrol": "Kartonda ince, ayrı ayrı noktalar oluşuyor mu? Büyük damlalar varsa fazla boyayı beze almasını söyle. Gözlüğü takmış mı?"
+        },
+        {
+          "baslik": "Yıldızları sıçrat",
+          "anlatim": "Zemin kuruyunca gözlüğün takılıyken diş fırçasını tuvalin 15-20 cm üstünde tut. Kılları aşağı bakarken birkaç kez hafifçe sıyır. Sıçramayı kendinden uzağa yönelt. Mor bulutun üstünde biraz daha sık, siyah köşelerde seyrek çalış.",
+          "kontrol": "Yıldızlar küçük ve dağınık mı? Lacivert ve mor bulut hâlâ seçiliyor mu? Fırçanın yüksekliğini yandan göstermesini iste.",
+          "hedef": "Tuvalden 15-20 cm yukarıda"
+        },
+        {
+          "baslik": "İki parlak yıldız çiz",
+          "anlatim": "Sıçrayan noktalar kuruyunca ince fırçayı beyaza batır. Bulutun sol alt yarısına 12 mm uzunluğunda dik bir çizgi çek, ortasından daha kısa yatay bir çizgi geçir. Sağ üst yarısına aynı biçimde 8 mm'lik bir yıldız yap. Uçlara doğru fırçayı kaldır.",
+          "kontrol": "İki yıldız da dört sivri uçlu mu? Soldaki sağdakinden biraz büyük mü? Cetveli yakınına tutmasını iste.",
+          "hedef": "2 dört uçlu yıldız, 12 ve 8 mm"
+        },
+        {
+          "baslik": "Tabloyu kurut",
+          "anlatim": "Fırçaları suda temizleyip bezle sil. Tuvali düz bir yerde en az 12 saat kurut. Boyanın ambalajı daha uzun süre veriyorsa onu bekle. Kuruyunca tabloyu dik tutup biraz uzaktan bak.",
+          "kontrol": "İki parlak yıldız ve çapraz bulutsu uzaktan seçiliyor mu? Kuruma süresini ekrana yaz ve bitmiş tabloyu göstermesini iste.",
+          "hedef": "En az 12 saat kuruma"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-kupa",
+      "baslik": "Kiraz desenli porselen kupa",
+      "alt": "Beyaz kupaya bir çift kırmızı kiraz. Fırınlamadan önce 24 saat kurur, fırında soğur",
+      "seviye": "Başlangıç",
+      "sure_dk": 30,
+      "renk": "#C73D48",
+      "kategori": [
+        "obje",
+        "hediye"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "",
+      "malzemeler": [
+        "Ev tipi fırına uygun, düz beyaz porselen kupa (10 cm yüksekliğinde, 8 cm çapında)",
+        "Toksik olmayan su bazlı porselen kalemleri, kiraz kırmızısı ve yaprak yeşili (24 saat kuruyan, soğuk fırında başlatılarak sabitlenen tür)",
+        "İnce uçlu cetvel ya da şeffaf cetvel",
+        "Bir kap su ve temiz bez",
+        "Deneme için bir parça kâğıt",
+        "Fırın ve fırın tepsisi",
+        "Fırın eldiveni"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Kupayı hazırla",
+          "anlatim": "Kupanın dışını nemli bezle sil ve bezin kuru tarafıyla kurula. Kulpu sağa çevir. Deseni sana bakan dış yüzün ortasına yapacağız. İç yüzü, ağız kenarını ve üstten en az 3 cm'lik bölümü boyasız bırak.",
+          "kontrol": "Kupanın fırına uygunluk işaretini ya da üretici bilgisini göstermesini iste. Cetvelle üstteki 3 cm'lik boş alanı gösteriyor mu?",
+          "hedef": "Ağızdan en az 3 cm boyasız alan"
+        },
+        {
+          "baslik": "Kalemleri dene",
+          "anlatim": "Kalemleri ambalajlarındaki tarife göre hazırla. Kâğıtta kırmızı bir daire ve ince yeşil bir çizgi dene. Uçtan birden boya geliyorsa fazlasını kâğıda bırak.",
+          "kontrol": "Kırmızı dolgu kesintisiz mi? Yeşil çizgi damla bırakmadan çıkıyor mu?"
+        },
+        {
+          "baslik": "İki kirazın yerini bul",
+          "anlatim": "Kupanın tabanından 3 cm yukarıda, ön yüzün ortasının iki yanına kırmızı kalemle minicik birer nokta koy. Noktaların arası 2 cm olsun. Bunlar kirazların merkezleri.",
+          "kontrol": "Cetveli kupanın önünde göstermesini iste. İki nokta aynı yükseklikte ve birbirinden 2 cm uzakta mı?",
+          "hedef": "Tabandan 3 cm, merkezler arası 2 cm"
+        },
+        {
+          "baslik": "Kirazları boya",
+          "anlatim": "Her noktanın çevresine 12 mm çapında bir daire çiz. İçini kısa kırmızı çizgilerle doldur. Her kirazın sol üstünde 2 mm kadar küçük bir beyaz parıltı bırak. Bu boşlukta kupanın kendi beyazı görünsün.",
+          "kontrol": "İki kırmızı kiraz benzer büyüklükte mi? İkisinin de sol üstünde küçük bir beyaz boşluk var mı?",
+          "hedef": "2 kiraz, 12 mm çapında"
+        },
+        {
+          "baslik": "Sapları birleştir",
+          "anlatim": "Kırmızı boya yüzeyde kuruyunca yeşil kalemi al. İki kirazın tam ortasının 2,5 cm yukarısına küçük bir işaret koy. Her kirazın üstünden bu işarete doğru ince, hafif kavisli birer sap çiz.",
+          "kontrol": "İki sap aynı noktada buluşuyor mu? Birleşme yeri tabandan yaklaşık 5,5 cm yukarıda mı?",
+          "hedef": "Ortak uçta birleşen 2 yeşil sap"
+        },
+        {
+          "baslik": "Tek yaprak çiz",
+          "anlatim": "Sapların buluştuğu yerden sağa doğru hafifçe yükselen, iki ucu sivri bir yaprak çiz. 14 mm uzunluğunda ve 6 mm genişliğinde olsun. İçini yeşille doldur. Desenin tamamını ağızdan en az 3 cm uzakta tut.",
+          "kontrol": "Bir tane yeşil yaprak var mı? En yüksek boyalı noktayla ağız arasındaki mesafeyi cetvelle göstermesini iste.",
+          "hedef": "1 yeşil yaprak, 14 × 6 mm"
+        },
+        {
+          "baslik": "Bir gün kurut",
+          "anlatim": "Kupayı dik olarak tozsuz bir yerde 24 saat beklet. Bu sırada desene dokunma ve kupayı yıkama. Kalemlerin ambalajındaki fırınlama sıcaklığını ve süreyi oku.",
+          "kontrol": "Kalemin ambalajını kameraya göstermesini iste. Kuruma süresi, fırın sıcaklığı ve pişirme süresi ne yazıyor? Değerleri ekrana yaz.",
+          "hedef": "24 saat kuruma"
+        },
+        {
+          "baslik": "Fırında sabitle",
+          "anlatim": "Kuru kupayı tepsiyle soğuk fırına yerleştir. Kalemin ambalajında yazan sıcaklığa ayarla ve süreyi talimatta belirtilen anda başlat. Sıcaklığı aşma, mutfağı havalandır ve fırını gözetimsiz bırakma. Sıcak tepsiye yalnız fırın eldiveniyle dokun.",
+          "kontrol": "Kupanın fırına soğukken konduğunu sor. Ambalajdaki değerlerle fırın ayarını ve süreyi karşılaştırmak için göstermesini iste.",
+          "hedef": "Kalemin ambalajındaki sıcaklık ve süre"
+        },
+        {
+          "baslik": "Fırında soğut",
+          "anlatim": "Süre dolunca fırını kapat. Ani ısı değişiminde porselen çatlayabilir. Kupayı fırında tamamen soğumaya bırak ve tepsiyi fırın eldiveniyle çıkar. İlk yıkama için kalemin ambalajında yazan süreyi bekle. Yiyecek ve içecek yalnız boyasız iç yüzeye değsin.",
+          "kontrol": "Fırının ve kupanın tamamen soğuduğunu kullanıcıya sor. Çatlak var mı? Ağız ve iç yüzey boyasız mı? Bitmiş kupayı göstermesini iste."
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    },
+    {
+      "id": "boya-tie-dye",
+      "baslik": "Turkuaz spiral batik tişört",
+      "alt": "Üç kollu turkuaz spiral. Açıldıktan sonra 24 saat kurur, ütüyle sabitlenir",
+      "seviye": "Orta",
+      "sure_dk": 45,
+      "renk": "#20ADBD",
+      "kategori": [
+        "kumas"
+      ],
+      "etiket": [
+        "viral"
+      ],
+      "bolge": "San Francisco",
+      "malzemeler": [
+        "Önceden yıkanmış, kuru, beyaz, yüzde yüz pamuklu kısa kollu tişört",
+        "Toksik olmayan su bazlı turkuaz sıvı batik kumaş boyası (100 ml, ince uçlu şişede, kuru kumaşa uygulanan, durulama gerektirmeyen ve 24 saat sonra tersten ütüyle sabitlenen tür)",
+        "3 sağlam, genişçe paket lastiği",
+        "Su geçirmeyen koruyucu masa örtüsü",
+        "Bir çift koruyucu eldiven",
+        "Kâğıt havlu",
+        "Ütü ve ütü masası"
+      ],
+      "adimlar": [
+        {
+          "baslik": "Tişörtü ser",
+          "anlatim": "Örtüyü ser ve tişörtü ön yüzü yukarı bakacak şekilde aç. Kolları iki yana yay, kırışıkları ellerinle düzelt. Boyanın kuru kumaşa uygulandığını ve ütüyle sabitlendiğini ambalajdan kontrol et.",
+          "kontrol": "Tişörtün önü ve arkası üst üste düzgün duruyor mu? Boyanın uygulama ve sabitleme talimatlarını göstermesini iste."
+        },
+        {
+          "baslik": "Spiralin merkezini tut",
+          "anlatim": "Tişörtün iki koltuk altını birleştiren çizginin ortasını bul. Buradan iki parmak kadar aşağı in. Başparmağın ve işaret parmağınla ön ve arka kumaşı birlikte tutup saat yönünde çevirmeye başla.",
+          "kontrol": "Dönüş noktası göğsün ortasında mı? Arka katı da tuttuğunu kullanıcıya sor."
+        },
+        {
+          "baslik": "Yuvarlak bir paket yap",
+          "anlatim": "Bir elinle ortayı çevirmeye devam et. Öteki elinle oluşan kıvrımları merkezin çevresine yatır. Kolları ve eteği en son dış kenara sar. Paket mümkün olduğunca yuvarlak ve yassı olsun.",
+          "kontrol": "Tepeden bakınca kıvrımlar merkezden dışarı doğru dönüyor mu? Dışarıda kalan kol ya da etek ucu var mı?",
+          "hedef": "1 yassı spiral paket"
+        },
+        {
+          "baslik": "Altı dilime ayır",
+          "anlatim": "İlk lastiği paketin tam ortasından geçir. Öteki ikisini de aynı merkezde çaprazlayıp altı eşit dilim oluştur. Lastikleri yüzünden uzakta, fazla germeden tak. Paketi kaldırınca dağılmayacak kadar sıkı olsunlar.",
+          "kontrol": "Üç lastik tek merkezde kesişiyor mu? Altı dilimin genişliği birbirine yakın mı?",
+          "hedef": "3 lastik, 6 dilim"
+        },
+        {
+          "baslik": "Üç dilimi boya",
+          "anlatim": "Eldivenleri tak. Şişenin ucunu kumaşa yakın tut ve bir dilime ortadan dışa doğru azar azar turkuaz boya sık. Bir dilimi beyaz bırak, sonrakini boya. Böyle devam ederek üç dilimi boya. Sıçramaması için şişeyi yüzüne doğru tutma.",
+          "kontrol": "Sırayla bir turkuaz, bir beyaz dilim görünüyor mu? Örtüde boya birikmişse kâğıt havluyla almasını söyle.",
+          "hedef": "3 turkuaz, 3 beyaz dilim"
+        },
+        {
+          "baslik": "Arka yüzü eşleştir",
+          "anlatim": "Örtüdeki boyayı kâğıt havluyla al. Eldivenlerin takılıyken paketi ters çevir. Kenardaki turkuaz izleri takip ederek aynı üç dilimin arkasını boya. Şişenin ucuyla kıvrımları hafifçe arala, içlerine de biraz boya ver. Beyaz dilimlere taşırma.",
+          "kontrol": "Paketi yandan göstermesini iste. Turkuaz dilimler ön ve arka yüzde aynı yerde mi? Beyaz aralıklar korunmuş mu?",
+          "hedef": "İki yüzde eşleşen 3 boyalı dilim"
+        },
+        {
+          "baslik": "Spirali aç",
+          "anlatim": "Boyanın ambalajında bağlı bekleme süresi varsa o kadar bekle. Örtünün temiz kısmına geç. Eldivenlerinle lastikleri birer birer, yüzünden uzakta ve yavaşça çıkar. Tişörtü iki omzundan aç, yaş boyalı yerleri birbirine sürtme. Bu boyayı durulamadan kurutacağız.",
+          "kontrol": "Bütün lastikler çıktı mı? Göğsün ortasından dışarı kıvrılan üç turkuaz kol ve aralarında beyaz alanlar seçiliyor mu?",
+          "hedef": "3 kollu turkuaz spiral"
+        },
+        {
+          "baslik": "Düz kurut",
+          "anlatim": "Tişörtü örtünün temiz, kuru kısmına tek kat halinde yay. Ön ve arka yüzün birbirine yapışmaması için arada kumaş katlarını nazikçe ayır. 24 saat kurut. Kıvrımlarda nem kaldıysa ütülemeden önce biraz daha bekle.",
+          "kontrol": "Tişört açık ve düz duruyor mu? Kuruma süresini ekrana yaz. Ütüye geçmeden önce kalın yerlerin de kuruduğunu kullanıcıya sor.",
+          "hedef": "En az 24 saat kuruma"
+        },
+        {
+          "baslik": "Ütüyle sabitle",
+          "anlatim": "Tişörtü ters çevirip ütü masasına geçir. Önü ve arkayı ayrı ayrı, boyanın ambalajındaki ısı, buhar ayarı ve süreyle ütüle. Her boyalı bölümün üzerinden geç. Kumaş etiketindeki ısı sınırını aşma, sıcak tabana dokunma ve bitince fişi çek. Soğuyunca düzünü çevir. İlk yıkama için boyanın talimatını izle.",
+          "kontrol": "Ütünün ayarını ve boya ambalajını göstermesini iste. İki yüzü de sabitledi mi? Tişörtün soğuduğunu sor ve spirali kameraya göstermesini iste.",
+          "hedef": "İki yüz, ambalajdaki ayar ve süre"
+        }
+      ],
+      "foto": true,
+      "eklendi": "2026-12-24"
+    }
+  ]
+}
