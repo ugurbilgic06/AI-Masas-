@@ -555,6 +555,11 @@ svg.esya {
   overflow-wrap: anywhere;
 }
 
+/* Dar ekranda saat kutusu alt satıra iner, adı sözcük ortasından bölünmez. */
+label.ayar .ayar-adi {
+  flex: 1 0 auto;
+}
+
 .ipuclu span {
   text-decoration: underline dotted var(--ikincil);
   text-decoration-thickness: 1.5px;
@@ -596,7 +601,7 @@ svg.esya {
   -webkit-appearance: none;
   appearance: none;
   min-width: 0;
-  max-width: 50%;
+  max-width: 100%;
   min-height: 44px;
   padding: 0.5rem 0.75rem;
   border: 0;

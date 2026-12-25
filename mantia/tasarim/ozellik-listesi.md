@@ -96,6 +96,8 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] hatırlatma anahtarı, saati, izin kapalı yazısı; görünüm; hafıza; kulaklık; dil
 - [x] ev sistemi, güneş saati; yardım, koşullar, gizlilik, kaynaklar, inceleme girişi
 - [x] verileri sil (iki dokunuş); sürüm notu
+- [x] (yeni) gök takvimi: 12 ayın yeni ay, dolunay, tutulma ve Güneş dönüşü günleri; tek gün ya da hepsi .ics
+- [x] (yeni) gök bildirimleri anahtarı: taklit eklentiyle kurma, saat değişimi, iptal, izin yok
 
 ### Okuma sonu
 - [x] kapat düğmesi (Back to readings), tür ve saat
