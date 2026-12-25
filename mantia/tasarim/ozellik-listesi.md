@@ -57,6 +57,8 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] bu ay gökyüzü (31 gün): retrolar, duruş, evre, giriş; tutulmalar kendi bölümünde; hesap iskeleti
 - [x] melek sayısı girdisi ve okuması
 - [x] eğlence notu
+- [x] (yeni) günün kartı: kapalı kart, dönme, düz/ters söz, deftere kayıt, gün dönünce yenilenme
+- [x] (yeni) yeni ay niyeti: yazma (3 gün), düzenleme, ara günlerde satır, dolunayda geri bakış ve deftere not
 ### Harita
 - [x] kimin haritası, başlık, doğum bilgisi düzenleme
 - [x] haritasız boş hâl ve düğmesi

@@ -36,6 +36,15 @@ export function tarih(d: Date, b: TarihBicimi): string {
   });
 }
 
+/** Takvimin dar yerine sığan ay ve gün adı ("Dec", "Fri"); sondaki kısaltma noktası yazılmaz. */
+const kisa = (d: Date, b: "month" | "weekday") => {
+  const v = VERI[dil()];
+  const ad = v ? v.adlar[b === "month" ? 1 : 0][b === "month" ? d.getMonth() : d.getDay()] : d.toLocaleDateString(yerel(), { [b]: "short" });
+  return ad.replace(/^([^.]+)\.$/, "$1");
+};
+export const kisaAy = (d: Date): string => kisa(d, "month");
+export const kisaGun = (d: Date): string => kisa(d, "weekday");
+
 // Gün adını cümle içinde de büyük harfle yazan diller.
 const BUYUK_GUN = new Set(["de", "el", "en", "fil", "id"]);
 

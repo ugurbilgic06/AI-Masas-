@@ -122,6 +122,10 @@ export type Kayit = {
   sonGizli?: string;
   /** El falı için ayrı onayın verildiği an (ms); yoksa el falı başlamaz. */
   elOnay?: number;
+  /** Günün kartı: en son açıldığı gün (yerel YYYY-AA-GG) ve deftere yazıldıysa kaydın kimliği. */
+  gununKarti?: { tarih: string; kayitId?: string };
+  /** Yeni ay niyeti: hangi yeni ay (ms), kişinin satırı; dolunayda bakılıp not yazıldıysa bakildi. */
+  niyet?: { ay: number; metin: string; bakildi?: boolean };
   /** Günlük açılış sayacının son bildirildiği Türkiye günü (YYYY-AA-GG). Kimlik değil; günde bir kez saymak için. */
   acilisGun?: string;
 };

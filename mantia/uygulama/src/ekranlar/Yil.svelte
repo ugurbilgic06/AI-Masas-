@@ -1,23 +1,25 @@
 <script lang="ts">
   // Önündeki yıl (Harita'dan açılır): yavaş transitler, Jüpiter ve Satürn'ün evleri ve tutulmalar ay ay, kesin günleriyle.
-  // Satıra dokununca kısa açıklaması açılır. Ne olacağını değil, hangi temanın öne çıktığını yazar. Hesap telefonda belirgin
+  // Yıl porselen bir tabaktır: aylar kenarında, olaylar kendi günlerinin açısında. Dokunulan ayın olayları altta yazar,
+  // satıra dokununca kısa açıklaması açılır. Ne olacağını değil, hangi temanın öne çıktığını yazar. Hesap telefonda belirgin
   // sürer: ekran önce çizilir.
   import { onMount } from "svelte";
   import { t } from "../dil/dil";
-  import { tarih } from "../dil/tarih";
+  import { kisaAy, tarih } from "../dil/tarih";
   import { tarihYaz } from "../cekirdek/yardimci";
-  import { benimHaritam, geri, isaretAdi } from "../cekirdek/uygulama.svelte";
+  import { benimHaritam, geri, git } from "../cekirdek/uygulama.svelte";
   import { CISIM_SEMBOL } from "../gok/temel";
-  import type { Tutulma } from "../gok/gunluk";
   import { hazirYil, yilTakvimim, type YilOlayi, type YilTakvimi } from "../gok/yil";
   import { cisimAdi, transitCumlesi } from "../icerik/anlamlar";
   import { evAlani, gezegenAlani } from "../icerik/harita-anlamlari";
+  import { tutulmaAdi } from "../icerik/gok-olaylari";
+  import Acilir from "../tasarim/bilesenler/Acilir.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import TutulmaCizimi from "../tasarim/bilesenler/TutulmaCizimi.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   const k = benimHaritam();
   let takvim = $state.raw<YilTakvimi | null>(k && hazirYil(k.harita));
-  let acik = $state("");
 
   onMount(() => {
     if (!k || takvim) return;
@@ -25,8 +27,35 @@
     return () => clearTimeout(z);
   });
 
-  const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-  const tutulmaYazi = (x: Tutulma) => (x.tur === "solar" ? t("{0} solar eclipse", t(bas(x.cesit))) : t("{0} lunar eclipse", t(bas(x.cesit))));
+  /** Seçili ay; başta içinde olay olan ilk ay. */
+  let secilen = $state<number | null>(null);
+  const no = $derived(secilen ?? Math.max(0, takvim?.aylar.findIndex((a) => a.olaylar.length) ?? 0));
+  const ay = $derived(takvim?.aylar[no]);
+
+  // Tabaktaki yer: aylar tepeden başlar, saat yönünde döner. Koordinatlar tabağın yarıçapının yüzdesidir.
+  const dilim = $derived(360 / (takvim?.aylar.length ?? 12));
+  const yer = (derece: number, r: number) => ({ x: Math.sin((derece * Math.PI) / 180) * r, y: -Math.cos((derece * Math.PI) / 180) * r });
+  const konum = (derece: number, r: number) => {
+    const n = yer(derece, r);
+    return `left: ${(50 + n.x / 2).toFixed(2)}%; top: ${(50 + n.y / 2).toFixed(2)}%`;
+  };
+  /** Olay kendi gününün açısında durur; yakın günler üç halkaya dağılır, üst üste binmez. */
+  const isaretler = $derived.by(() => {
+    const son = [-99, -99, -99];
+    return (takvim?.aylar ?? []).flatMap((a, i) =>
+      a.olaylar.map((o) => {
+        const gun = new Date(a.bas.getFullYear(), a.bas.getMonth() + 1, 0).getDate();
+        const derece = (i - 0.5 + (o.an.getDate() - 0.5) / gun) * dilim;
+        const h = Math.max(0, son.findIndex((s) => derece - s > 13));
+        son[h] = derece;
+        return { o, i, derece, r: [57.5, 47.5, 37.5][h] };
+      }),
+    );
+  });
+  const bugun = new Date();
+  const bugunDerece = $derived(((bugun.getDate() - 0.5) / new Date(bugun.getFullYear(), bugun.getMonth() + 1, 0).getDate() - 0.5) * dilim);
+  const YAPRAK = Array.from({ length: 36 }, (_, i) => i * 10);
+
   const gunler = (d: Date[]) => d.map((x) => tarihYaz(x.getTime())).join(", ");
 
   /** Satırın başlığı, günü ve teması; açılınca görünen açıklama ([ad, anlam]). */
@@ -38,7 +67,7 @@
         baslik: c.baslik,
         alt: [gunler(o.gunler), c.tema],
         acilan: [[cisimAdi(transit), gezegenAlani(transit)], [cisimAdi(natal), c.tema]],
-        ...(anlar.length > 1 ? { not: t("Exact: {0}", anlar.map((d) => `${tarihYaz(d.getTime())} ${d.getFullYear()}`).join(" · ")) } : {}),
+        ...(anlar.length > 1 ? { not: t("Exact: {0}", anlar.map((d) => tarih(d, { day: "numeric", month: "long", year: "numeric" })).join(" · ")) } : {}),
       };
     }
     if (o.tur === "ev")
@@ -48,13 +77,21 @@
         acilan: [[cisimAdi(o.cisim), gezegenAlani(o.cisim)]],
       };
     return {
-      baslik: t("{0} in {1}", tutulmaYazi(o.tutulma), isaretAdi(o.tutulma.isaret)),
+      baslik: tutulmaAdi(o.tutulma),
       alt: [gunler([o.an]), ...(o.ev ? [evAlani(o.ev)] : [])],
       acilan: [],
       not: t("Eclipses are traditionally read as a time to close one chapter and open another."),
     };
   }
 </script>
+
+{#snippet boya()}
+  {#each YAPRAK as a, i (a)}
+    <path class={i % 2 ? "kirmizi" : "mavi"} d="M0 -96.5C2.1 -93.4 2.1 -90.4 0 -87.6C-2.1 -90.4 -2.1 -93.4 0 -96.5Z" transform={`rotate(${a})`} />
+  {/each}
+  <circle r="84.5" class="cizgi ince" />
+  <circle r="65" class="cizgi" />
+{/snippet}
 
 <div class="ekran">
   <header class="ust-cubuk">
@@ -65,63 +102,86 @@
 
   <div class="icerik">
     {#if !k}
-      <p class="kucuk-not">{t("Add your birth details first.")}</p>
+      <div class="tabak" aria-hidden="true">
+        <div class="oyuk"></div>
+        <svg viewBox="-100 -100 200 200">{@render boya()}</svg>
+      </div>
+      <p class="bilgi-yok h3">{t("Add your birth details first.")}</p>
+      <button class="dugme" onclick={() => git("kurulum")}>{t("Add birth details")}</button>
     {:else}
-      <p class="tanitim">{t("The slow planets and eclipses on your chart, month by month. These are themes to reflect on, not predictions.")}</p>
-      {#if k.saatBilinmiyor}
-        <p class="kucuk-not">{t("Birth time unknown: houses and the rising sign aren't shown. Add your time to see them.")}</p>
-      {/if}
-
-      {#if !takvim}
-        <div class="iskelet bolum" aria-hidden="true"><i></i><i></i><i></i></div>
-        <div class="iskelet bolum" aria-hidden="true"><i></i><i></i><i></i></div>
+      {#if !takvim || !ay}
+        <div class="tabak bos" aria-busy="true"><div class="oyuk"></div></div>
       {:else}
-        {#if takvim.simdi.length}
-          <section class="bolum">
-            <h2 class="ay-adi">{t("Now")}</h2>
-            <ul class="cizgili">
-              {#each takvim.simdi as x (x.cisim)}
-                <li>
-                  <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[x.cisim]}</span>
-                  <span class="dolgu"><b>{cisimAdi(x.cisim)}</b><small>{t("House {0}: {1}", x.ev, evAlani(x.ev))}</small></span>
-                </li>
-              {/each}
-            </ul>
-          </section>
-        {/if}
+        <div class="tabak" role="radiogroup" aria-label={t("Your year ahead")}>
+          <div class="oyuk" aria-hidden="true"></div>
+          <svg viewBox="-100 -100 200 200" aria-hidden="true">
+            {@render boya()}
+            {#each takvim.aylar as a, i (a.bas.getTime())}
+              {const p = $derived([yer((i - 0.5) * dilim, 65), yer((i - 0.5) * dilim, 31)])}
+              <path class="cizgi ince" d={`M${p[0].x} ${p[0].y}L${p[1].x} ${p[1].y}`} />
+            {/each}
+            <g class="dilim" style:transform={`rotate(${no * dilim}deg)`}>
+              <path d={(() => {
+                const [a, b, c, d] = [yer(-dilim / 2, 65), yer(dilim / 2, 65), yer(dilim / 2, 31), yer(-dilim / 2, 31)];
+                return `M${a.x} ${a.y}A65 65 0 0 1 ${b.x} ${b.y}L${c.x} ${c.y}A31 31 0 0 0 ${d.x} ${d.y}Z`;
+              })()} />
+            </g>
+          </svg>
+          {#each isaretler as n, i (i)}
+            <span class={["olay-im", "isaret", { sec: n.i === no }]} style={konum(n.derece, n.r)} aria-hidden="true">
+              {#if n.o.tur === "tutulma"}<TutulmaCizimi x={n.o.tutulma} />{:else}{CISIM_SEMBOL[n.o.tur === "ev" ? n.o.cisim : n.o.yt.transit]}{/if}
+            </span>
+          {/each}
+          {#each takvim.aylar as a, i (a.bas.getTime())}
+            <button role="radio" aria-checked={i === no} aria-label={tarih(a.bas, { month: "long", year: "numeric" })} class={["ay-dugme", { sec: i === no, dolu: a.olaylar.length }]} style={konum(i * dilim, 75)} onclick={() => (secilen = i)}>
+              <span>{kisaAy(a.bas)}</span>
+            </button>
+          {/each}
+          <p class="orta" aria-hidden="true">
+            {#key no}<b {@attach sigdir()}>{kisaAy(ay.bas)}</b>{/key}
+            <span>{ay.bas.getFullYear()}</span>
+          </p>
+          <i class="bugun" style={konum(bugunDerece, 65)} aria-hidden="true"></i>
+        </div>
 
-        {#each takvim.aylar as a (a.bas.getTime())}
-          <section class={["bolum", { sakin: !a.olaylar.length }]}>
-            <h2 class="ay-adi">{tarih(a.bas, { month: "long", year: "numeric" })}</h2>
-            {#if a.olaylar.length}
-              <ul class="cizgili">
-                {#each a.olaylar as o, i (i)}
-                  {const y = $derived(yazi(o))}
-                  {const no = $derived(`${a.bas.getTime()}-${i}`)}
-                  <li>
-                    <button class="olay" aria-expanded={acik === no} onclick={() => (acik = acik === no ? "" : no)}>
-                      {#if o.tur === "tutulma"}
-                        <span class="im" aria-hidden="true"><Simge ad={o.tutulma.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
-                      {:else}
-                        <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[o.tur === "ev" ? o.cisim : o.yt.transit]}</span>
-                      {/if}
-                      <span class="dolgu"><b>{y.baslik}</b><small class="ayrik">{#each y.alt as x (x)}<span>{x}</span>{/each}</small></span>
-                      <span class={["ok", { don: acik === no }]} aria-hidden="true"><Simge ad="asagi" boyut={16} /></span>
-                    </button>
-                    {#if acik === no}
+        <section class="ayin" aria-live="polite">
+          {#key no}
+            <div class="giris">
+              <h2 class="h2">{tarih(ay.bas, { month: "long", year: "numeric" })}</h2>
+              {#if ay.olaylar.length}
+                <div class="olaylar yuzey">
+                  {#each ay.olaylar as o, i (i)}
+                    {const y = $derived(yazi(o))}
+                    <Acilir>
+                      {#snippet baslik()}<span class="olay"><small>{y.alt[0]}</small><b>{y.baslik}</b></span>{/snippet}
                       <div class="acilan">
+                        {#if o.tur !== "transit" && y.alt[1]}<p>{y.alt[1]}</p>{/if}
                         {#each y.acilan as [ad, anlam], j (j)}<p><b>{ad}</b> {anlam}</p>{/each}
                         {#if y.not}<p class="not">{y.not}</p>{/if}
                       </div>
-                    {/if}
-                  </li>
-                {/each}
-              </ul>
-            {:else}
-              <p class="bos-ay">{t("A quiet month, no exact dates.")}</p>
-            {/if}
-          </section>
-        {/each}
+                    </Acilir>
+                  {/each}
+                </div>
+              {:else}
+                <p class="bos-ay">{t("A quiet month, no exact dates.")}</p>
+              {/if}
+            </div>
+          {/key}
+        </section>
+
+        <div class="ekler">
+          {#if takvim.simdi.length}
+            <Acilir baslik={t("Now")}>
+              <div class="acilan">
+                {#each takvim.simdi as x (x.cisim)}<p><b>{cisimAdi(x.cisim)}</b> {t("House {0}: {1}", x.ev, evAlani(x.ev))}</p>{/each}
+              </div>
+            </Acilir>
+          {/if}
+          <Acilir baslik={t("More")}><p class="acilan">{t("The slow planets and eclipses on your chart, month by month. These are themes to reflect on, not predictions.")}</p></Acilir>
+        </div>
+        {#if k.saatBilinmiyor}
+          <p class="kucuk-not">{t("Birth time unknown: houses and the rising sign aren't shown. Add your time to see them.")}</p>
+        {/if}
         <p class="eglence-notu">{t("Mantia is for reflection and entertainment. Astrology describes possibilities, not certainties.")}</p>
       {/if}
     {/if}
@@ -133,85 +193,254 @@
   padding-bottom: calc(2.25rem + var(--alt));
 }
 
-.tanitim {
-  margin-top: 0.25rem;
-  line-height: 1.5;
-  text-wrap: pretty;
+/* Yılın tabağı: iki görünümde de porselendir, boyası levha mürekkebidir. */
+.tabak {
+  position: relative;
+  width: min(100%, 24rem);
+  aspect-ratio: 1;
+  margin: 0.25rem auto 0;
+  border-radius: 50%;
+  background: var(--tabak-isik);
+  box-shadow: var(--tabak-golge);
+  color: var(--levha-yazi);
+  direction: ltr;
 }
 
-.ay-adi {
-  margin-bottom: 0.625rem;
-  font-size: 1.5rem;
-  font-weight: 660;
-  font-stretch: 90%;
-  line-height: 1.2;
-  letter-spacing: -0.018em;
+.oyuk {
+  position: absolute;
+  inset: 17.5%;
+  border-radius: 50%;
+  box-shadow: var(--tabak-oyuk);
 }
 
-/* Sakin ay tek satırdır: adı ve notu yan yana. */
-.sakin {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.875rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--serit);
+.bos {
+  animation: nabiz 1.7s ease-in-out infinite;
 }
 
-.sakin .ay-adi {
-  margin-bottom: 0;
+@keyframes nabiz {
+  50% {
+    opacity: 0.6;
+  }
 }
 
-.sakin + .sakin {
-  margin-top: 0.75rem;
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
-.bolum:not(.sakin) + .sakin {
-  margin-top: 1.25rem;
-  padding-top: 0;
-  border-top: 0;
+.mavi {
+  fill: var(--levha-cizgi);
 }
 
-.cizgili > li:has(.olay) {
-  display: block;
-  padding: 0;
+.kirmizi {
+  fill: var(--levha-iz);
+}
+
+.cizgi {
+  fill: none;
+  stroke: var(--levha-cizgi);
+  stroke-width: 0.8;
+}
+
+.cizgi.ince {
+  stroke-width: 0.35;
+  opacity: 0.6;
+}
+
+/* Seçili ayın dilimi tabakta o aya döner. */
+.dilim {
+  fill: var(--tabak-secim);
+  transition: transform 420ms var(--egri);
+}
+
+.ay-dugme,
+.olay-im {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.ay-dugme {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 2.75rem;
+  font-size: 0.875rem;
+  font-weight: 620;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.ay-dugme span {
+  padding: 0.25rem 0.5rem;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.ay-dugme:not(.dolu, .sec) {
+  font-weight: 480;
+}
+
+.ay-dugme.sec span {
+  background: var(--gok-sahne);
+  box-shadow: var(--secim-golge);
+  color: var(--gok-yazi);
+}
+
+.ay-dugme:focus-visible {
+  outline-offset: -4px;
+  border-radius: 99px;
+}
+
+.olay-im {
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  font-size: 1.125rem;
+  line-height: 1;
+  color: var(--levha-cizgi);
+  transition: transform 320ms var(--egri);
+  pointer-events: none;
+  animation: kon 420ms var(--egri) backwards;
+}
+
+.olay-im.sec {
+  color: var(--levha-iz);
+  transform: scale(1.28);
+}
+
+@keyframes kon {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* Bugün: halkanın üstünde küçük kırmızı boncuk. */
+.bugun {
+  position: absolute;
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border-radius: 50%;
+  background: var(--boncuk-isik);
+  box-shadow: var(--secim-golge);
+  translate: -50% -50%;
+}
+
+.orta {
+  position: absolute;
+  inset: 35%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  line-height: 1;
+}
+
+.orta b {
+  font-size: 2.25rem;
+  font-weight: 700;
+  font-stretch: 82%;
+  line-height: 0.95;
+  animation: gel 300ms var(--egri);
+}
+
+.orta span {
+  margin-top: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 560;
+}
+
+.bilgi-yok {
+  position: relative;
+  margin-block: 1.75rem 1.25rem;
+  text-align: center;
+}
+
+.ayin {
+  /* Tabağın gölgesi yazının altında kalır. */
+  position: relative;
+  /* Aylar arasında gezerken sayfa zıplamasın. */
+  min-height: 12rem;
+  margin-top: 1.5rem;
+}
+
+.giris {
+  animation: gel 300ms var(--egri);
+}
+
+@keyframes gel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.olaylar {
+  margin-top: 0.875rem;
+  padding: 0.25rem 1.125rem;
+}
+
+.olaylar :global(.acilir + .acilir) {
+  border-top: 1px solid var(--cizgi);
 }
 
 .olay {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  width: 100%;
-  padding-block: 0.8125rem;
-  text-align: start;
+  display: block;
+  padding-block: 0.1875rem;
 }
 
-.ok {
-  flex: none;
-  margin-top: 0.1875rem;
+.olay small {
+  display: block;
   color: var(--ikincil);
-  transition: transform var(--hizli) var(--egri);
+  font-size: 0.9375rem;
+  font-weight: 540;
 }
 
-.ok.don {
-  transform: rotate(180deg);
+.olay b {
+  display: block;
+  font-weight: 680;
+  text-wrap: balance;
 }
 
 .acilan {
   display: grid;
   gap: 0.375rem;
-  padding-bottom: 1.125rem;
-  padding-inline-start: 2.375rem;
   line-height: 1.5;
-}
-
-.acilan b {
-  margin-inline-end: 0.25rem;
-  font-size: 1rem;
+  text-wrap: pretty;
 }
 
 .acilan .not,
 .bos-ay {
   color: var(--ikincil);
+}
+
+.bos-ay {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.ekler {
+  margin-top: 0.5rem;
+}
+
+.ekler :global(.acilir + .acilir) {
+  border-top: 1px solid var(--serit);
+}
+
+@media (max-width: 350px) {
+  .ay-dugme {
+    width: 2.75rem;
+    font-size: 0.8125rem;
+  }
+
+  .olay-im {
+    width: 0.9375rem;
+    font-size: 0.9375rem;
+  }
+
+  .orta b {
+    font-size: 1.75rem;
+  }
 }
 </style>
