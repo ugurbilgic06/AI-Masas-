@@ -173,6 +173,14 @@ try {
   await bolum("nedeni bildirmeyen sunucu", {}, async (page) => not("nedeni bildirmeyen sunucuda eski uyarı", (await uyariYazisi(page)) === "Canlı hoca şu an kapalı. Biraz sonra tekrar dene."), { ucretsiz_dolu: undefined, satin_alinca: undefined });
 
   await ayar({ ...ACIK, ip_gunluk_sn: "0" });
+  await bolum("yer açılınca", {}, async (page) => {
+    const vardi = await uyari(page).count();
+    await ayar(ACIK);
+    await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));
+    const kalkti = await uyari(page).waitFor({ state: "detached", timeout: 5000 }).then(() => true, () => false);
+    not("yer açılınca öne gelen uygulamada uyarı kalkar", vardi === 1 && kalkti);
+    await ayar({ ...ACIK, ip_gunluk_sn: "0" });
+  });
   await bolum("ağ tavanı", {}, async (page) => {
     const yazi = await uyariYazisi(page);
     not("ağ dolduysa ana ekran derse girmeden söyler, planlar varken yarın demez", yazi === "Bu ağdan bugünkü ücretsiz süre doldu. | Planlara bak", yazi);

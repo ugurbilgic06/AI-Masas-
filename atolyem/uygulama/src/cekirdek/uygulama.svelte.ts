@@ -388,7 +388,11 @@ export async function baslat() {
   for (const a of atolyeler()) if (a.id !== "orgu") atolyeYerel(a.id);
   icerik.akis = akisOnbellek() ?? yerelAkis();
   geriTusu(geri);
-  document.addEventListener("visibilitychange", () => ders.etkin?.gorunurluk(document.hidden));
+  document.addEventListener("visibilitychange", () => {
+    ders.etkin?.gorunurluk(document.hidden);
+    // Uyarı ekrandayken gün ya da ağ değişmiş olabilir.
+    if (!document.hidden && !ders.etkin && (!durum.servis || durum.ag_dolu)) void durumYenile();
+  });
   // Android'de kamera izni verilmeyince "Fotoğraf çek" sessizce kapanır; MainActivity haber verir. Canlı dersin kendi iletisi var.
   window.addEventListener("kameraIzniYok", () => {
     if (!ders.etkin) bildir(t("Fotoğraf çekmek için kamera izni gerekiyor. Telefonun ayarlarından Atölyem'e izin verebilirsin."), 6000);
