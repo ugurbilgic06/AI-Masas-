@@ -1,6 +1,6 @@
 <script lang="ts">
   // Harita: kişinin doğum haritası dört sekmede, her biri kendi nesnesiyle. Batı (pirinç çark), Vedik (kare harita),
-  // Çin (mühür taşları), Daha fazla (sayı taşları ve dünya takvimleri). Hepsi telefonda hesaplanır; ilk bakışta çizim ve
+  // Çin (mühür taşları), Numeroloji (sayı taşları ve dünya takvimleri). Hepsi telefonda hesaplanır; ilk bakışta çizim ve
   // seçilenin kısa sözü durur, ayrıntı dokununca açılır. Rehberle konuşma "harita" okuması olarak açılır.
   import { t } from "../dil/dil";
   import { saatDakika, tarih } from "../dil/tarih";
@@ -28,7 +28,7 @@
     { id: "bati", ad: t("Western") },
     { id: "vedik", ad: t("Vedic") },
     { id: "cin", ad: t("Chinese") },
-    { id: "diger", ad: t("More") },
+    { id: "diger", ad: t("Numerology") },
   ];
   let bolum = $state<Bolum>("bati");
   let dosya = $state<HTMLElement>();
@@ -130,7 +130,7 @@
       <section class="kapilar">
         <button class="gece" onclick={() => git("gokyuzu")}>
           <Yildizlar adet={70} />
-          {#if dogumAyi}<span class="dogum-ayi"><AyEvresi aci={dogumAyi.aci} aydinlik={dogumAyi.aydinlik} boyut={84} /></span>{/if}
+          {#if dogumAyi}<span class="dogum-ayi"><AyEvresi aci={dogumAyi.aci} aydinlik={dogumAyi.aydinlik} boyut={64} /></span>{/if}
           <b>{t("The sky the night you were born")}</b>
         </button>
         {#if OZELLIKLER.onundekiYil}
@@ -214,7 +214,7 @@
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  margin-top: 1.75rem;
+  margin-top: 1.375rem;
 }
 
 .konus .dugme {
@@ -223,9 +223,16 @@
   min-width: 0;
 }
 
-/* İki kapı: doğduğu gecenin göğü büyük ve karanlık, önündeki yıl ince bir kâğıt şerit. */
+/* İki kapı yan yana: doğduğu gecenin karanlık göğü ve önündeki yılın kâğıt yaprağı. */
 .kapilar {
-  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.kapilar > :only-child {
+  grid-column: 1 / -1;
 }
 
 .gece {
@@ -233,8 +240,8 @@
   display: grid;
   align-content: end;
   width: 100%;
-  min-height: 11rem;
-  padding: 1.125rem;
+  min-height: 10.5rem;
+  padding: 1rem;
   overflow: hidden;
   border-radius: var(--yaricap);
   background: var(--gece);
@@ -251,14 +258,14 @@
 
 .dogum-ayi {
   position: absolute;
-  top: 1.125rem;
-  inset-inline-end: 1.25rem;
+  top: 1rem;
+  inset-inline-end: 1rem;
 }
 
 .gece b {
   position: relative;
   max-width: 12em;
-  font-size: 1.5rem;
+  font-size: 1.1875rem;
   font-weight: 660;
   font-stretch: 91%;
   line-height: 1.15;
@@ -267,36 +274,33 @@
 }
 
 .yil {
-  position: relative;
   display: grid;
+  align-content: space-between;
   gap: 0.75rem;
-  width: calc(100% - 1.75rem);
-  margin: -0.375rem 0.875rem 0;
-  padding: 1.25rem 1.125rem 1rem;
+  padding: 1rem;
   border-radius: var(--yaricap);
   background: var(--kart-isik);
   box-shadow: var(--kart-golge);
 }
 
-.gece {
-  z-index: 1;
-}
-
 .yil b {
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   font-weight: 680;
-  font-stretch: 93%;
+  font-stretch: 91%;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
 }
 
 .aylar {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: 3px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3125rem;
 }
 
 .aylar i {
-  height: 0.5rem;
-  border-radius: 2px;
+  aspect-ratio: 1.25;
+  border-radius: 3px;
   background: var(--oyuk-zemin);
   box-shadow: var(--oyuk);
 }

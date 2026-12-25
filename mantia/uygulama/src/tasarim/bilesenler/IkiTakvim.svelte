@@ -1,6 +1,6 @@
 <script lang="ts">
-  // İkinizin takvimi: 30 günlük kâğıt cetvel, üstünde ikisine birden dokunan günler birer boncuk. Dokununca o günün tek
-  // cümlesi yazılır. Boncuğun rengi ipteki gibidir: mavi kolay, kırmızı gergin, sarı ikisinden biraz.
+  // İkinizin takvimi: 30 günlük cetvel, üstünde ikisine birden dokunan günler birer küçük takvim yaprağı. Dokununca o günün tek
+  // cümlesi yazılır. Yaprağın başındaki bant ipteki renklerdedir: mavi kolay, kırmızı gergin, sarı ikisinden biraz.
   import { t } from "../../dil/dil";
   import { tarih } from "../../dil/tarih";
   import { cisimAdi } from "../../icerik/anlamlar";
@@ -53,8 +53,8 @@
 /* Cetvel: her gün bir çentik, haftanın başı uzun; ilk çentik bugündür. */
 .cetvel {
   position: relative;
-  height: 4.25rem;
-  margin: 0.25rem 0.375rem 0.75rem;
+  height: 4.75rem;
+  margin: 0.25rem 0.5rem 0.75rem;
   border-bottom: 2px solid var(--murekkep);
 }
 
@@ -82,12 +82,12 @@ button {
   display: grid;
   place-items: center;
   width: 44px;
-  height: 44px;
+  height: 3.25rem;
   margin-inline-start: -22px;
   animation: iner 340ms var(--egri) backwards;
 }
 
-/* Boncuğu cetveldeki gününe bağlayan iğne. */
+/* Yaprağı cetveldeki gününe bağlayan iğne. */
 button::after {
   position: absolute;
   bottom: -0.625rem;
@@ -99,31 +99,44 @@ button::after {
 }
 
 button span {
+  --bant: var(--pirinc);
   position: relative;
   z-index: 1;
   display: grid;
   place-items: center;
   width: 2.125rem;
-  height: 2.125rem;
-  border-radius: 50%;
-  background: var(--boncuk-altin);
-  box-shadow: var(--boncuk-golge);
-  color: var(--boncuk-yazi);
-  font-size: 0.9375rem;
+  height: 2.625rem;
+  border-top: 0.625rem solid var(--bant);
+  border-radius: 2px 2px 4px 4px;
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
+  color: var(--murekkep);
+  font-size: 1.125rem;
+  font-stretch: 88%;
   font-variant-numeric: tabular-nums;
-  font-weight: 740;
+  font-weight: 700;
   line-height: 1;
-  transition: transform 240ms var(--egri);
+  transition:
+    transform 240ms var(--egri),
+    box-shadow 240ms var(--egri);
+}
+
+/* Yaprağı tutan iki tel. */
+button span::before {
+  position: absolute;
+  top: -0.4375rem;
+  width: 1.125rem;
+  height: 0.25rem;
+  border-inline: 0.25rem solid var(--beyaz);
+  content: "";
 }
 
 .kolay span {
-  background: var(--boncuk-mavi);
-  color: var(--gok-yazi);
+  --bant: var(--uyumlu);
 }
 
 .gergin span {
-  background: var(--boncuk-kirmizi);
-  color: var(--gok-yazi);
+  --bant: var(--marka);
 }
 
 button.on {
@@ -131,8 +144,14 @@ button.on {
 }
 
 button.on span {
-  box-shadow: var(--boncuk-secili);
-  transform: translateY(-5px) scale(1.16);
+  box-shadow: var(--yuksek-golge);
+  transform: translateY(-0.4375rem) rotate(-3deg);
+}
+
+@media (max-width: 359px) {
+  button span {
+    width: 1.875rem;
+  }
 }
 
 button:not(:disabled):active {

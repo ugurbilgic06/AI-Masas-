@@ -4,7 +4,7 @@
   // renklerdedir. Yükselen solda, burçlar saat yönünün tersine ilerler (geleneksel çizim); saat bilinmiyorsa Güneş
   // burcunun başı solda durur ve ev çizilmez.
   // vurgu: rehberin o an anlattığı noktalar parlar, ötekiler geri çekilir. sec verilirse çark dokunulur: seçilen
-  // boncuk kırmızıya döner, burcu, evi ve açıları aydınlanır.
+  // boncuğun çevresine halka gelir (büyümez, komşusunu örtmez), burcu, evi ve açıları aydınlanır.
   import { t } from "../../dil/dil";
   import { isaretAdi } from "../../cekirdek/uygulama.svelte";
   import type { Harita } from "../../gok/harita";
@@ -26,7 +26,7 @@
   const R_GEZEGEN = 58.5;
   const R_ACI = 40;
   const R_EKSEN = 101.5;
-  const EN_AZ_ARALIK = 17;
+  const EN_AZ_ARALIK = 20;
 
   const ref = $derived(harita.asc ?? isaretNo(harita.cisimler.sun.boylam) * 30);
   const nokta = (boylam: number, r: number) => {
@@ -50,7 +50,7 @@
     const l = CISIMLER.filter((c) => sec || c !== "lilith")
       .map((c) => ({ c: c as Cisim, gercek: harita.cisimler[c].boylam, ciz: norm360(harita.cisimler[c].boylam - ref) }))
       .sort((a, b) => a.ciz - b.ciz);
-    for (let tur = 0; tur < 80; tur++) {
+    for (let tur = 0; tur < 240; tur++) {
       let degisti = false;
       for (let i = 0; i < l.length; i++) {
         const a = l[i];
@@ -167,8 +167,8 @@
           {const a = $derived(nokta(cusp, R_BURC))}
           {const b = $derived(nokta(cusp, R_ACI))}
           <line x1={f(a.x)} y1={f(a.y)} x2={f(b.x)} y2={f(b.y)} class={["ev", { eksen: i % 3 === 0 }]} />
-          {const n = $derived(nokta(evOrtasi(i), R_ACI + 4.6))}
-          <text x={f(n.x)} y={f(n.y)} class={["ev-no", { acik: seciliEv === i }]} text-anchor="middle" dominant-baseline="central">{i + 1}</text>
+          {const n = $derived(nokta(evOrtasi(i), R_ACI + 5))}
+          <text x={f(n.x)} y={f(n.y)} class={["ev-no", { kose: i % 3 === 0, acik: seciliEv === i }]} text-anchor="middle" dominant-baseline="central">{i + 1}</text>
         {/each}
       {/if}
       {#each acilar as a, i (i)}
@@ -180,6 +180,7 @@
         {const ic = $derived(nokta(g.gercek, R_BURC - 3))}
         {const bag = $derived(nokta(g.ciz, R_GEZEGEN + 6))}
         <path d={`M${f(uc.x)} ${f(uc.y)}L${f(ic.x)} ${f(ic.y)}L${f(bag.x)} ${f(bag.y)}`} class={["igne", { parlak: parlakMi(g.c) }]} />
+        <circle cx={f(uc.x)} cy={f(uc.y)} r={parlakMi(g.c) ? 1.7 : 1.1} class="derecesi" />
       {/each}
       <circle r="2.6" class="mil" />
     </svg>
@@ -347,6 +348,18 @@
   font-weight: 620;
 }
 
+/* Köşe evleri (1, 4, 7, 10) okunur boydadır, ötekiler aralarını doldurur. */
+.ev-no.kose {
+  font-size: 7.9px;
+  font-weight: 720;
+}
+
+@container (max-width: 330px) {
+  .ev-no.kose {
+    font-size: 9.6px;
+  }
+}
+
 .ev-no.acik {
   fill: var(--pirinc-isik);
   font-weight: 800;
@@ -372,8 +385,12 @@
 .igne {
   fill: none;
   stroke: var(--pirinc-tel);
-  stroke-width: 0.55;
-  opacity: 0.8;
+  stroke-width: 0.6;
+  opacity: 0.9;
+}
+
+.derecesi {
+  fill: var(--pirinc-isik);
 }
 
 .igne.parlak {
@@ -415,9 +432,7 @@ button.yer:not(:disabled):active {
   box-shadow: var(--boncuk-golge);
   color: var(--boncuk-yazi);
   font-size: 5cqw;
-  transition:
-    transform 260ms var(--egri),
-    opacity 400ms ease;
+  transition: opacity 400ms ease;
 }
 
 .boncuk .isaret {
@@ -429,12 +444,12 @@ button.yer:not(:disabled):active {
 }
 
 .boncuk.eksen {
-  width: 8.8cqw;
-  height: 6cqw;
-  border-radius: 1.4cqw;
+  width: max(8.8cqw, 1.875rem);
+  height: max(6cqw, 1.25rem);
+  border-radius: 0.3125rem;
   background: var(--mine);
   color: var(--pirinc-isik);
-  font-size: 3.5cqw;
+  font-size: max(3.7cqw, 0.8125rem);
 }
 
 .boncuk.eksen .isaret {
@@ -453,11 +468,11 @@ button.yer:not(:disabled):active {
   background: var(--boncuk-kirmizi);
   box-shadow: var(--boncuk-secili);
   color: var(--pirinc-isik);
-  transform: scale(1.2);
 }
 
-button.yer:active .boncuk {
-  transform: scale(1.1);
+.boncuk.parlak:not(.eksen) {
+  outline: 1.5px solid var(--pirinc-tel);
+  outline-offset: 3px;
 }
 
 /* Açılışta halkalar yerine döner, boncuklar yerine konur. */

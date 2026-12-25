@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Numeroloji: seçilen sayının taşı büyük durur, ötekiler önünde küçük taşlardır; dokunulan öne gelir. Altında üç
+  // Numeroloji: seçilen sayının taşı büyüktür ve kâğıdının hemen üstünde durur, ötekiler arkasında küçük taşlardır; dokunulan öne gelir. Altında üç
   // takvimin kişiye düşen işareti: Maya sayısı (nokta ve çubuk), Tay günü rengi (ipek), Kelt ağacı (ogham harfi).
   import { t } from "../../dil/dil";
   import { cumledeGun } from "../../dil/tarih";
@@ -37,14 +37,11 @@
 
 <section>
   <h2 class="yalniz-okuyucu">{t("Numerology")}</h2>
-  <div class="buyuk">
-    {#key secili.id}<span class="gelen"><Nesne tur="sayi" sayi={secili.n} /></span>{/key}
-  </div>
-  <div class={["taslar", { dar: taslar.length > 3 }]} {@attach sigdir("small")}>
+  <div class="taslar" {@attach sigdir("small")}>
     {#each taslar as x (x.id)}
       <button type="button" class={{ on: secili.id === x.id }} aria-pressed={secili.id === x.id} aria-label={`${x.ad} ${x.n}`} onclick={() => (id = x.id)}>
-        <Nesne tur="sayi" sayi={x.n} kucuk />
-        <small>{x.ad}</small>
+        <Nesne tur="sayi" sayi={x.n} kucuk={secili.id !== x.id} />
+        {#if secili.id !== x.id}<small>{x.ad}</small>{/if}
       </button>
     {/each}
   </div>
@@ -104,48 +101,43 @@
 </section>
 
 <style>
-.buyuk {
-  width: min(50%, 12rem);
-  margin: 0.25rem auto 0;
-}
-
-.gelen {
-  display: block;
-  animation: one-gelir 380ms var(--egri);
-}
-
 .taslar {
   display: flex;
+  flex-wrap: wrap;
+  align-items: start;
   justify-content: center;
-  gap: 1rem;
-  margin: 0.25rem 0 1rem;
+  gap: 0 0.5rem;
+  margin: 0 0 0.75rem;
 }
 
 .taslar button {
-  flex: 0 1 6.5rem;
+  flex: 0 1 calc(25% - 0.375rem);
   min-width: 0;
   padding: 0.25rem 0 0.5rem;
   text-align: center;
-  opacity: 0.94;
 }
 
-.taslar.dar {
-  flex-wrap: wrap;
-  gap: 0.25rem 0.5rem;
-}
-
-.taslar.dar button {
-  flex-basis: 30%;
+@media (max-width: 359px) {
+  .taslar button {
+    flex-basis: 45%;
+  }
 }
 
 .taslar button > :global(.nesne) {
-  width: 4rem;
+  width: 3.75rem;
   margin-inline: auto;
-  transition: transform 260ms var(--egri);
+}
+
+/* Seçilen: alt sırada tek başına, büyük. Adı kâğıtta yazar. */
+.taslar .on {
+  flex: 0 0 100%;
+  order: 1;
+  padding: 0;
 }
 
 .taslar .on > :global(.nesne) {
-  transform: translateY(-6px) scale(1.08);
+  width: min(46%, 11rem);
+  animation: one-gelir 380ms var(--egri);
 }
 
 .taslar button:not(:disabled):active {
@@ -159,11 +151,6 @@
   font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1.2;
-}
-
-.taslar .on small {
-  color: var(--murekkep);
-  font-weight: 740;
 }
 
 .ad-ekle {
@@ -251,7 +238,7 @@ svg.nesnecik {
 @keyframes one-gelir {
   from {
     opacity: 0;
-    transform: translateY(34px) scale(0.6);
+    transform: translateY(-34px) scale(0.6);
   }
 }
 </style>

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Çin haritası: dört sütun, masada dört mühür taşı (yıl en sağda, geleneksel sıra). Taşa dokununca kalkar, anlamı
-  // kâğıda gelir. Altında beş elementin doğurma çemberi ve Dokuz Yıldız'ın sihirli karesi.
+  // kâğıda gelir. Altında beş elementin doğurma çemberi; Dokuz Yıldız'ın sihirli karesi ve açıklamalar tek kâğıtta, kapalı.
   import { cinYilAdi, kutupluElement } from "../../dil/cin-adi";
   import { t } from "../../dil/dil";
   import type { KisiHaritasi } from "../../gok/kisi";
@@ -82,8 +82,9 @@
     </svg>
     <ul>
       {#each cember as c, i (c.e)}
-        <li style:left={`${c.x}%`} style:top={`${c.y}%`} style:animation-delay={`${i * 60}ms`}>
-          <span class={["top", { yok: !c.n }]} style:--boy={`${2.5 + c.n * 0.4}rem`} style:background-color={c.n ? EL_RENK[c.e] : undefined}>{c.n}</span>
+        <!-- Yandaki ikisinin adı çemberin içine yazılır: altlarından çizgi geçer. -->
+        <li class={{ solda: i === 4, sagda: i === 1 }} style:--boy={`${2.5 + c.n * 0.4}rem`} style:left={`${c.x}%`} style:top={`${c.y}%`} style:animation-delay={`${i * 60}ms`}>
+          <span class={["top", { yok: !c.n }]} style:background-color={c.n ? EL_RENK[c.e] : undefined}>{c.n}</span>
           <b>{t(bas(c.e))}</b>
         </li>
       {/each}
@@ -91,26 +92,28 @@
   </div>
 </section>
 
-<section class="bolum yildiz">
-  <div class="kare" aria-hidden="true">
-    {#each KARE as n (n)}
-      <span class={{ on: n === k.dokuzYildiz.yil, ay: n === k.dokuzYildiz.ay }}>{DOKUZ_YILDIZ_KANJI[n][0]}</span>
-    {/each}
-  </div>
-  <div>
-    <h2 class="ust-yazi">{t("Nine Star Ki")}</h2>
-    <p class="h3">{yildiz.ad}</p>
-    <p class="ust-yazi ayrik"><span>{DOKUZ_YILDIZ_KANJI[k.dokuzYildiz.yil]}</span><span>{t("Month star {0}", k.dokuzYildiz.ay)}</span></p>
-  </div>
-  <p class="yildiz-soz">{yildiz.soz}</p>
-</section>
-
 <div class="yuzey daha">
-  <Acilir baslik={t("More")}>
-    <p>{t("Your animal follows the Lunar New Year, so early-year birthdays can belong to the year before.")}</p>
+  <Acilir baslik={t("Nine Star Ki")}>
+    <div class="yildiz">
+      <div class="kare" aria-hidden="true">
+        {#each KARE as n (n)}
+          <span class={{ on: n === k.dokuzYildiz.yil, ay: n === k.dokuzYildiz.ay }}>{DOKUZ_YILDIZ_KANJI[n][0]}</span>
+        {/each}
+      </div>
+      <div>
+        <p class="h3">{yildiz.ad}</p>
+        <p class="ust-yazi ayrik"><span>{DOKUZ_YILDIZ_KANJI[k.dokuzYildiz.yil]}</span><span>{t("Month star {0}", k.dokuzYildiz.ay)}</span></p>
+      </div>
+    </div>
+    <p class="yildiz-soz">{yildiz.soz}</p>
+    <p>{t("A Japanese system built on the magic square of the I Ching. Your year star is your core nature.")}</p>
+  </Acilir>
+  <Acilir baslik={t("Four Pillars (BaZi)")}>
     <p>{t("In BaZi, the Day Master is you. Korean Saju (사주) reads the same four pillars.")}</p>
     <p>{t("Counted from the stems and branches of your pillars. Elements you have little of are often the ones you seek out.")}</p>
-    <p>{t("A Japanese system built on the magic square of the I Ching. Your year star is your core nature.")}</p>
+  </Acilir>
+  <Acilir baslik={t("Chinese zodiac")}>
+    <p>{t("Your animal follows the Lunar New Year, so early-year birthdays can belong to the year before.")}</p>
   </Acilir>
 </div>
 
@@ -216,9 +219,15 @@
 
 .bes {
   position: relative;
-  width: min(100%, 22rem);
-  margin: 0.75rem auto 0;
+  width: min(88%, 20rem);
+  margin: 0.5rem auto 0;
   aspect-ratio: 1 / 0.92;
+}
+
+@media (max-width: 359px) {
+  .bes {
+    width: 100%;
+  }
 }
 
 .bes svg {
@@ -283,9 +292,21 @@
   white-space: nowrap;
 }
 
+.bes .solda b,
+.bes .sagda b {
+  top: -0.6875rem;
+  left: calc(var(--boy) / 2 + 0.5rem);
+  line-height: 1.375rem;
+}
+
+.bes .sagda b {
+  right: calc(var(--boy) / 2 + 0.5rem);
+  left: auto;
+}
+
 .yildiz {
   display: grid;
-  grid-template-columns: 8.25rem minmax(0, 1fr);
+  grid-template-columns: 7.5rem minmax(0, 1fr);
   align-items: center;
   gap: 0.875rem 1.25rem;
 }
@@ -327,8 +348,9 @@
   margin-block: 0.125rem;
 }
 
-.yildiz-soz {
-  grid-column: 1 / -1;
+.daha .yildiz-soz {
+  color: var(--murekkep);
+  margin-top: 1rem;
   font-size: 1.0625rem;
   line-height: 1.5;
   text-wrap: pretty;
@@ -339,11 +361,15 @@
   padding: 0.25rem 1.125rem;
 }
 
+.daha :global(.acilir + .acilir) {
+  border-top: 1px solid var(--cizgi);
+}
+
 .daha p + p {
   margin-top: 0.75rem;
 }
 
-.daha p {
+.daha p:not(.h3) {
   color: var(--ikincil);
   text-wrap: pretty;
 }

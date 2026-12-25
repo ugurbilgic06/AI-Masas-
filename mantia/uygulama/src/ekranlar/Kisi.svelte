@@ -127,7 +127,7 @@
 
 .tabak-yeri {
   width: min(46%, 11rem);
-  margin: -0.75rem auto 0;
+  margin: 0.25rem auto 0;
 }
 
 .tabak-yeri + .alan-etiket {

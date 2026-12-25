@@ -46,7 +46,7 @@
         <polygon points={EV[i].yol} />
         <text x={EV[i].bx} y={EV[i].by} class="isaret burc" text-anchor="middle" dominant-baseline="central">{ISARET_SEMBOL[e.isaret]}</text>
         {#each yerler(i, e.glifler.length) as y, n (n)}
-          <text x={y.x} y={y.y} class="isaret gezegen" style:animation-delay={`${160 + i * 30}ms`} text-anchor="middle" dominant-baseline="central">{e.glifler[n]}</text>
+          <text x={y.x} y={y.y} class="isaret gezegen" style:animation-delay={`${i * 12}ms`} text-anchor="middle" dominant-baseline="central">{e.glifler[n]}</text>
         {/each}
       </g>
     {/each}
@@ -130,7 +130,7 @@ polygon {
   fill: var(--zerdecal-yazi);
   font-size: 17px;
   font-weight: 560;
-  animation: yazilir 320ms var(--egri) backwards;
+  animation: yazilir 220ms var(--egri) backwards;
 }
 
 @keyframes yazilir {

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Uyum: masada karşı karşıya iki tabak, aralarında iki haritayı bağlayan boncuklu ip. Her boncuk bir açıdır; dokununca
-  // sözü kâğıda gelir. Kişi seçilmemişse eklenen insanların tabakları durur. Hesaplar telefonda
+  // anlamı (kolay, zor, birlik) ve sözü kâğıda gelir. İpin ortasında ikisinin genel tonu yazar. Kişi seçilmemişse eklenen insanların tabakları durur. Hesaplar telefonda
   // (iki haritanın açıları, burç elementleri, Çin burcu ilişkisi, yaşam yolu); uzun yorum abonelerde sunucudan.
   import { kucuk, t } from "../dil/dil";
   import type { Kisi } from "../cekirdek/depo";
@@ -11,7 +11,7 @@
   import { ISARET_SEMBOL, ELEMENT, type Cisim, type Isaret } from "../gok/temel";
   import { caprazAcilar, cinIliskisi, elementIliskisi, uyumTonu, type CaprazAci } from "../gok/uyum";
   import { aciAdi, cisimAdi } from "../icerik/anlamlar";
-  import { sayiTipi } from "../icerik/harita-anlamlari";
+  import { aciSozu, sayiTipi } from "../icerik/harita-anlamlari";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Acilir from "../tasarim/bilesenler/Acilir.svelte";
   import IkiTakvim from "../tasarim/bilesenler/IkiTakvim.svelte";
@@ -59,7 +59,8 @@
   });
   const hava = (x: CaprazAci) => (x.tur === "conjunction" ? "" : x.tur === "trine" || x.tur === "sextile" ? "uyumlu" : "gergin");
   const ACI_SEMBOL = { conjunction: "☌", sextile: "⚹", square: "□", trine: "△", opposition: "☍" } as const;
-  let seciliAci = $state<number | null>(null);
+  // Açılışta ilk (en sıkı) boncuk seçilidir; ortadaki tona ya da seçili boncuğa dokununca genel söz gelir.
+  let seciliAci = $state<number | null>(0);
   const tonYazisi = $derived.by(() => {
     if (!capraz.length) return { baslik: t("A quiet connection"), metin: t("Few close contacts between your charts: a bond you shape yourselves.") };
     if (ton.akis > ton.gerilim * 1.3) return { baslik: t("An easy flow"), metin: t("Lots of natural harmony between your charts. Being together tends to feel simple.") };
@@ -116,7 +117,7 @@
       yorum = null;
       yorumHatasi = "";
       yorumKisi = secili?.id ?? "";
-      seciliAci = null;
+      seciliAci = 0;
     }
   });
   // Paylaşım: iki ad, uyumun tonu, yorum (varsa uzun yorum) ve burç, Ay ve yaşam yolu etiketleri.
@@ -195,6 +196,9 @@
             <svg viewBox="0 0 350 282" aria-hidden="true"><path d={ipYolu} class="ip-golge" /><path d={ipYolu} class="ip" /></svg>
             <span class="tabak-yeri sol"><SofraTabagi ben glif={ISARET_SEMBOL[a.gunes]} /></span>
             <span class="tabak-yeri sag" {@attach kondur}><SofraTabagi glif={ISARET_SEMBOL[b.gunes]} /></span>
+            {#if boncuklar.length}
+              <button type="button" class={["ton", { on: seciliAci == null }]} aria-pressed={seciliAci == null} onclick={() => (seciliAci = null)}><span>{tonYazisi.baslik}</span></button>
+            {/if}
             {#each boncuklar as x, i (i)}
               <button
                 type="button"
@@ -213,7 +217,7 @@
 
       {#if seciliAci != null && enSiki[seciliAci]}
         {const x = $derived(enSiki[seciliAci])}
-        <SecilenKagit anahtar={`${secili.id}-${seciliAci}`} baslik={aciSatiri(x)} metin={ilkBuyuk(ciftTemasi(x.ben, x.o))} />
+        <SecilenKagit anahtar={`${secili.id}-${seciliAci}`} ust={aciSozu(x.tur)} baslik={aciSatiri(x)} metin={ilkBuyuk(ciftTemasi(x.ben, x.o))} />
       {:else}
         <SecilenKagit anahtar={`${secili.id}-ton`} baslik={tonYazisi.baslik} metin={tonYazisi.metin} />
       {/if}
@@ -434,6 +438,47 @@
 .tabak-yeri.sag {
   inset-inline-end: -2%;
   animation: sagdan 460ms var(--egri) backwards;
+}
+
+/* İpin kucağında genel ton. */
+.ton {
+  position: absolute;
+  top: 63%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 38%;
+  min-height: 3.25rem;
+  font-size: 1.125rem;
+  font-weight: 670;
+  font-stretch: 91%;
+  line-height: 1.15;
+  letter-spacing: -0.014em;
+  text-align: center;
+  text-wrap: balance;
+  transform: translate(-50%, -50%);
+}
+
+.ton span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-bottom: 1px dotted var(--sinir);
+}
+
+.ton.on span {
+  border-bottom: 2px solid var(--vurgu);
+}
+
+.ton:not(:disabled):active {
+  transform: translate(-50%, calc(-50% + 2px));
+}
+
+@media (max-width: 359px) {
+  .ton {
+    top: 58%;
+    width: 34%;
+    font-size: 0.9375rem;
+  }
 }
 
 .boncuk {
