@@ -67,10 +67,12 @@
   let bitti = $state(false);
   let hoca = $state<CanliHoca | null>(null);
   let hocaNeden = $state<string | null>(null);
-  /** Canlı ders süre bittiği için mi durdu (kendi süresi ya da ağın ücretsiz süresi): satış açıksa dakika seçeneği görünür. */
-  let sureBitti = $state(false);
-  /** Canlı ders mikrofon izni verilmediği için başlamadı. */
-  let izinYok = $state(false);
+  /** Son canlı dersin bitiş kodu (canli.svelte.ts ya da sunucu): bilgi kartının düğmeleri buna göre seçilir. */
+  let kapanis = $state<string | null>(null);
+  /** Süre bitti (kendi süresi ya da ağın ücretsiz süresi): satış açıksa dakika seçeneği görünür. */
+  const sureBitti = $derived(kapanis === "kota" || kapanis === "ip_tavan");
+  /** Mikrofon izni verilmediği için başlamadı. */
+  const izinYok = $derived(kapanis === "izin");
   let onayPaneli = $state(false);
   const ucretsizDk = $derived(ui.durum.kalan_sn != null && !ui.aboneMi ? Math.floor(ui.durum.kalan_sn / 60) : 0);
   let takilirsan = $state(false);
@@ -451,7 +453,7 @@
     }
     if (cagir) sesMotoru(); // iOS'ta ses ancak dokunuşun içinde açılır; aşağıda mağazanın yaş penceresi beklenebilir
     hocaNeden = null;
-    sureBitti = izinYok = false;
+    kapanis = null;
     // ABD gibi mağazanın yaş güvencesi istediği yerlerde: 18 yaş altına canlı hoca kapalı (Google Gemini şartı).
     yasBekliyor = true;
     const yasK = await yasDenetle().finally(() => (yasBekliyor = false));
@@ -564,8 +566,7 @@
           metronom.durdur();
           mikrofonSal();
           if (neden && kod !== "istemci_kapatti" && kod !== "istemci_bitirdi") hocaNeden = neden;
-          sureBitti = kod === "kota" || kod === "ip_tavan";
-          izinYok = kod === "izin";
+          kapanis = kod;
           void ui.durumYenile();
         },
       },
@@ -582,8 +583,10 @@
   }
 
   function hocayiKapat() {
+    const cagrildi = hoca?.hal !== "hazirlik";
     hoca?.bitir(null, "istemci_bitirdi");
     hoca = null;
+    if (!cagrildi) kapanis = null;
   }
 
   function yasOnayla() {
@@ -660,6 +663,12 @@
           <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="mik" boyut={20} /> {t("Tekrar dene")}</button>
           {#if ayarlarAcilir}<button type="button" class="dugme ikincil" onclick={ayarlariAc}>{t("Ayarları aç")}</button>{/if}
         {/if}
+      </div>
+    {:else if !hoca && kapanis === "istemci_bitirdi" && ucretsizDk > 0}
+      <div class="kart bilgi-kart" role="status">
+        <p class="kalan"><Simge ad="saat" boyut={18} /> <b class="sayi">{t("{0} dk kaldı", ucretsizDk)}</b>{#if !ui.durum.paket_sn} · {t("Ücretsiz")}{/if}</p>
+        <button type="button" class="dugme hoca-dugme" onclick={() => hocaHazirla()}><Simge ad="hoca" boyut={20} /> {t("Hocayı çağır")}</button>
+        {#if ui.satisMumkun}<button type="button" class="dugme ikincil" onclick={() => ui.git({ ad: "abonelik" })}>{t("Planları gör")}</button>{/if}
       </div>
     {/if}
 
@@ -1002,6 +1011,12 @@
 
   .bilgi-kart .dugme + .dugme {
     margin-top: 8px;
+  }
+  .bilgi-kart .kalan {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
   }
 
   .onay .bag {
