@@ -19,19 +19,23 @@
   },
   {
    "k": "A Japanese system built on the magic square of the I Ching. Your year star is your core nature.",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "A balanced mix",
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
-   "k": "A chapter of {0}.",
-   "n": "{0} = dasaAnlami(v.dasa.efendi) · ekran: ekranlar/Harita.svelte"
+   "k": "A calendar for two",
+   "n": "ekran: tasarim/bilesenler/IkiTakvim.svelte"
   },
   {
-   "k": "A daily reading written for you",
-   "n": "ekran: ekranlar/Abonelik.svelte"
+   "k": "A chapter of {0}.",
+   "n": "{0} = dasaAnlami(d.efendi) · ekran: ekranlar/harita/Vedik.svelte"
+  },
+  {
+   "k": "A circle closes. Take a bow.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "A decision I'm facing",
@@ -46,12 +50,20 @@
    "n": "ekran: ekranlar/Onay.svelte"
   },
   {
+   "k": "A gentle hand gets further today.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "A light-colored cup on a plain surface works best. Hold the handle toward you.",
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
    "k": "A little more light, please",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "A little of each, and slowly.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "A live guide that reads with you.",
@@ -62,12 +74,8 @@
    "n": "ekran: okuma/motor.svelte.ts"
   },
   {
-   "k": "A live voice reading of your chart. Ask about love, work or what's ahead this year.",
-   "n": "ekran: ekranlar/Harita.svelte"
-  },
-  {
    "k": "A modern tree calendar (Robert Graves, 1948).",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "A neutral pairing: it's up to you two.",
@@ -134,8 +142,12 @@
    "n": "ekran: ekranlar/Sen.svelte"
   },
   {
+   "k": "Add all 12 months",
+   "n": "ekran: tasarim/bilesenler/GokTakvimi.svelte"
+  },
+  {
    "k": "Add birth details",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Harita.svelte, ekranlar/Uyum.svelte"
   },
   {
    "k": "Add both people's birth details first.",
@@ -162,12 +174,16 @@
    "n": "ekran: ekranlar/Kisi.svelte"
   },
   {
+   "k": "Add to calendar",
+   "n": "ekran: tasarim/bilesenler/GokTakvimi.svelte"
+  },
+  {
    "k": "Add your birth date, time and place to see your Western, Vedic and Chinese charts, your numbers and more.",
    "n": "ekran: ekranlar/Harita.svelte"
   },
   {
    "k": "Add your birth details",
-   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte, ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "Add your birth details first, then add the people in your life to compare charts.",
@@ -182,12 +198,8 @@
    "n": "ekran: ekranlar/Gokyuzu.svelte"
   },
   {
-   "k": "Add your birth details to see the transits touching your own chart.",
-   "n": "ekran: ekranlar/Bugun.svelte"
-  },
-  {
    "k": "Add your birth name",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "Add your birth name for numerology",
@@ -270,6 +282,10 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
+   "k": "Answer the call you keep putting off.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Appearance",
    "n": "ekran: ekranlar/Sen.svelte"
   },
@@ -287,7 +303,7 @@
   },
   {
    "k": "Around the world",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "Ascendant",
@@ -295,7 +311,7 @@
   },
   {
    "k": "Ascendant (Lagna)",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Ash",
@@ -312,6 +328,10 @@
   {
    "k": "Ask anything about your chart, a relationship, timing or today's sky.",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Ask someone who has done it before.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "Ask what the hexagram means for your question.",
@@ -354,8 +374,16 @@
    "n": "ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Back up",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
+  },
+  {
    "k": "Basics",
    "n": "ekran: ekranlar/Abonelik.svelte"
+  },
+  {
+   "k": "Be fair, to yourself as well.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "Before Completion",
@@ -382,10 +410,6 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
-   "k": "Birth chart",
-   "n": "ekran: ekranlar/Harita.svelte"
-  },
-  {
    "k": "Birth chart wheel",
    "n": "ekran: tasarim/bilesenler/HaritaCarki.svelte"
   },
@@ -403,11 +427,11 @@
   },
   {
    "k": "Birth time unknown: houses and the rising sign aren't shown. Add your time to see them.",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Yil.svelte"
+   "n": "ekran: ekranlar/Yil.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Birthday number",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "sabit değer · ekran: ekranlar/harita/Sayilar.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Biting Through",
@@ -419,7 +443,7 @@
   },
   {
    "k": "Born on a {0}. In Thailand, people wear their birthday color for luck.",
-   "n": "{0} = cumledeGun(tay.gun) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = cumledeGun(tay.gun) · ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "Both {0}: you get each other quickly.",
@@ -467,7 +491,7 @@
   },
   {
    "k": "Cancel",
-   "n": "ekran: ekranlar/Defter.svelte, tasarim/bilesenler/GeriBak.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Defter.svelte, tasarim/bilesenler/GeriBak.svelte"
   },
   {
    "k": "Cancel?",
@@ -495,11 +519,11 @@
   },
   {
    "k": "Celtic tree: {0}",
-   "n": "{0} = kelt.ad · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = kelt.ad · ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "Change",
-   "n": "ekran: ekranlar/Hazirlik.svelte, tasarim/bilesenler/DogumFormu.svelte, tasarim/bilesenler/GeriBak.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Hazirlik.svelte, tasarim/bilesenler/DogumFormu.svelte"
   },
   {
    "k": "Changing to {0}. {1}",
@@ -543,7 +567,7 @@
   },
   {
    "k": "Chinese zodiac · {0}",
-   "n": "{0} = k.cin.yil · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = k.cin.yil · ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Chinese zodiac: {0}",
@@ -556,6 +580,10 @@
   {
    "k": "Choose an option",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Choose it, then say it out loud.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "Choose one card for guidance, or three for past, present and future.",
@@ -599,7 +627,7 @@
   },
   {
    "k": "Close",
-   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Yaprak.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/SonucMasasi.svelte, tasarim/bilesenler/Yaprak.svelte"
   },
   {
    "k": "Closer look",
@@ -623,7 +651,7 @@
   },
   {
    "k": "Coming up",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "ekran: tasarim/bilesenler/AySeridi.svelte"
   },
   {
    "k": "Compare our charts",
@@ -699,7 +727,7 @@
   },
   {
    "k": "Couldn't share. Please try again.",
-   "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte"
+   "n": "ekran: tasarim/bilesenler/PaylasimSatiri.svelte, tasarim/bilesenler/Yedek.svelte"
   },
   {
    "k": "Couldn't share. Try again?",
@@ -723,7 +751,7 @@
   },
   {
    "k": "Counted from the stems and branches of your pillars. Elements you have little of are often the ones you seek out.",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Crush",
@@ -751,11 +779,11 @@
   },
   {
    "k": "Date of birth",
-   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+   "n": "ekran: ekranlar/Kurulum.svelte, tasarim/bilesenler/DogumFormu.svelte"
   },
   {
    "k": "Day",
-   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte, ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Sen.svelte, ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Day Master",
@@ -811,7 +839,7 @@
   },
   {
    "k": "Done",
-   "n": "ekran: ekranlar/Kurulum.svelte"
+   "n": "ekran: ekranlar/Kurulum.svelte, paneller/RehberSecPaneli.svelte"
   },
   {
    "k": "Dragon",
@@ -879,11 +907,11 @@
   },
   {
    "k": "Edit",
-   "n": "ekran: ekranlar/Uyum.svelte"
+   "n": "ekran: ekranlar/Sen.svelte, ekranlar/Uyum.svelte, tasarim/bilesenler/YeniAyNiyeti.svelte"
   },
   {
    "k": "Edit birth details",
-   "n": "ekran: ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Sen.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Edit your birth details",
@@ -904,6 +932,10 @@
   {
    "k": "End reading",
    "n": "ekran: ekranlar/Canli.svelte"
+  },
+  {
+   "k": "Enjoy it in broad daylight.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "Enter Mantia",
@@ -986,6 +1018,10 @@
    "n": "witty, concrete remark about how everybody behaves while the Moon is in this sign; not advice. Say it the way a funny native speaker would · ekran: icerik/sozler.ts"
   },
   {
+   "k": "Everything in this backup is already here.",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
+  },
+  {
    "k": "Everything is lit, including what was meant to wait until later.",
    "n": "witty, concrete remark about what the Moon phase in the sky feels like for everyone; not advice. Say it the way a funny native speaker would · ekran: icerik/sozler.ts"
   },
@@ -994,12 +1030,16 @@
    "n": "witty, concrete remark about what happens to everybody while this planet is retrograde; not advice. Say it the way a funny native speaker would · ekran: icerik/sozler.ts"
   },
   {
+   "k": "Everything you need is already on the table.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Exact: {0}",
-   "n": "{0} = hesap.saturn.gecisler.map((d) => tarihYa | {0} = anlar.map((d) => `${tarihYaz(d.getTime() · ekran: ekranlar/Bugun.svelte, ekranlar/Yil.svelte"
+   "n": "{0} = hesap.saturn.gecisler.map(tamTarih).join | {0} = anlar.map((d) => tarih(d, { day: \"numeri · ekran: ekranlar/Bugun.svelte, ekranlar/Yil.svelte"
   },
   {
    "k": "Expression",
-   "n": "numerology: name of the number worked out from all the letters of the full birth name (the 'Expression number') · sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "numerology: name of the number worked out from all the letters of the full birth name (the 'Expression number') · sabit değer · ekran: ekranlar/harita/Sayilar.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Face-down card",
@@ -1051,7 +1091,7 @@
   },
   {
    "k": "First quarter",
-   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/adlar.ts"
+   "n": "sabit değer · ekran: icerik/gok-olaylari.ts, icerik/adlar.ts"
   },
   {
    "k": "First you're friends, then suspiciously good friends. The word for it comes up last, and you both laugh at it.",
@@ -1063,7 +1103,7 @@
   },
   {
    "k": "Five elements",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Fixed",
@@ -1072,10 +1112,6 @@
   {
    "k": "Following",
    "n": "sabit değer · ekran: okuma/iching.ts"
-  },
-  {
-   "k": "For app store reviewers",
-   "n": "ekran: ekranlar/Sen.svelte"
   },
   {
    "k": "For app store reviewers: enter the access code from the review notes to unlock Mantia Pro on this phone.",
@@ -1115,7 +1151,7 @@
   },
   {
    "k": "Four Pillars (BaZi)",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Free",
@@ -1135,7 +1171,7 @@
   },
   {
    "k": "From the 260-day Tzolk'in calendar.",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "From the outside nothing is happening. Inside, the furniture is being moved.",
@@ -1147,11 +1183,7 @@
   },
   {
    "k": "Full Moon",
-   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/anlamlar.ts"
-  },
-  {
-   "k": "Full compatibility readings",
-   "n": "ekran: ekranlar/Abonelik.svelte"
+   "n": "sabit değer · ekran: icerik/anlamlar.ts, icerik/gok-olaylari.ts"
   },
   {
    "k": "Full name at birth",
@@ -1187,7 +1219,11 @@
   },
   {
    "k": "Get ready",
-   "n": "ekran: ekranlar/Canli.svelte"
+   "n": "ekran: ekranlar/Canli.svelte, ekranlar/Hazirlik.svelte"
+  },
+  {
+   "k": "Give your hope one small job.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "Goat",
@@ -1250,10 +1286,6 @@
    "n": "ekran: ekranlar/Sen.svelte"
   },
   {
-   "k": "Guides",
-   "n": "ekran: paneller/RehberSecPaneli.svelte"
-  },
-  {
    "k": "Half gone. Drawers, chats and old plans look surprisingly easy to clear out.",
    "n": "witty, concrete remark about what the Moon phase in the sky feels like for everyone; not advice. Say it the way a funny native speaker would · ekran: icerik/sozler.ts"
   },
@@ -1263,7 +1295,7 @@
   },
   {
    "k": "Happy solar return!",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/Bugun.svelte"
   },
   {
    "k": "Hawthorn",
@@ -1331,7 +1363,7 @@
   },
   {
    "k": "Hour",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "House system",
@@ -1339,11 +1371,15 @@
   },
   {
    "k": "House {0}: {1}",
-   "n": "{0} = x.ev; {1} = evAlani(x.ev) · ekran: ekranlar/Harita.svelte, ekranlar/Yil.svelte"
+   "n": "{0} = x.ev; {1} = evAlani(x.ev) | {0} = y.ev; {1} = evAlani(y.ev) | {0} = secili.ev + 1; {1} = evAlani(secili.ev + 1) · ekran: ekranlar/Yil.svelte, ekranlar/harita/Bati.svelte, ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "How does it feel? Add a note for later.",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
+  },
+  {
+   "k": "How is it going?",
+   "n": "ekran: tasarim/bilesenler/YeniAyNiyeti.svelte"
   },
   {
    "k": "Hybrid",
@@ -1415,19 +1451,7 @@
   },
   {
    "k": "In BaZi, the Day Master is you. Korean Saju (사주) reads the same four pillars.",
-   "n": "ekran: ekranlar/Harita.svelte"
-  },
-  {
-   "k": "In your cup",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
-  },
-  {
-   "k": "In your leaves",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
-  },
-  {
-   "k": "In your palm",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Inappropriate or hurtful",
@@ -1474,6 +1498,10 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
+   "k": "It doesn't have to be clear yet.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "It takes a lot to make you angry, which is why people still talk about the one time somebody managed.",
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise · ekran: icerik/sozler.ts"
   },
@@ -1500,6 +1528,10 @@
   {
    "k": "Journal",
    "n": "ekran: ekranlar/Defter.svelte, tasarim/bilesenler/AltMenu.svelte"
+  },
+  {
+   "k": "Journal backup",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
   },
   {
    "k": "Judgement",
@@ -1530,6 +1562,10 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "Keep a little time for yourself.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Keep reading with your guide",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
@@ -1551,7 +1587,7 @@
   },
   {
    "k": "Key aspects",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Kib' · Owl",
@@ -1583,7 +1619,7 @@
   },
   {
    "k": "Last quarter",
-   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/adlar.ts"
+   "n": "sabit değer · ekran: icerik/gok-olaylari.ts, icerik/adlar.ts"
   },
   {
    "k": "Lasting victory: you don't hurry, you don't boast, and in the end it's your method they use.",
@@ -1606,12 +1642,16 @@
    "n": "ekran: okuma/turler.ts"
   },
   {
+   "k": "Let something finished be finished.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Libra",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
    "k": "Life Path",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, icerik/dayanaklar.ts"
+   "n": "sabit değer · ekran: ekranlar/Kurulum.svelte, ekranlar/harita/Sayilar.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Life Path {0}",
@@ -1642,6 +1682,10 @@
    "n": "I Ching: label of one line of the hexagram; {0} is its number from 1 (bottom) to 6, not a count · {0} = yer | sabit değer · ekran: icerik/dayanaklar.ts"
   },
   {
+   "k": "Listen first. The answer is a quiet one.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Listening",
    "n": "ekran: ekranlar/Canli.svelte"
   },
@@ -1659,7 +1703,7 @@
   },
   {
    "k": "Live reading time left.",
-   "n": "ekran: ekranlar/Abonelik.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Live readings",
@@ -1690,10 +1734,6 @@
    "n": "sunucu iletisi · ekran: sunucu/worker.js"
   },
   {
-   "k": "Live readings by camera and voice",
-   "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
    "k": "Live readings need a plan. Your charts, the daily sky and your journal stay free.",
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
@@ -1708,6 +1748,14 @@
   {
    "k": "Loading plans…",
    "n": "ekran: ekranlar/Abonelik.svelte, tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Look at it upside down before you decide.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
+   "k": "Look at the crack before you paint over it.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "Look back at this reading later?",
@@ -1739,11 +1787,11 @@
   },
   {
    "k": "Make Today about you",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "Manage or cancel",
-   "n": "ekran: ekranlar/Abonelik.svelte"
+   "n": "ekran: ekranlar/Abonelik.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "Manage or cancel subscription",
@@ -1783,7 +1831,7 @@
   },
   {
    "k": "Mantia is for entertainment and self-reflection. Your guide is an AI.",
-   "n": "ekran: ekranlar/Oku.svelte"
+   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/Oku.svelte"
   },
   {
    "k": "Mantia is for reflection and entertainment. Astrology describes possibilities, not certainties.",
@@ -1831,7 +1879,7 @@
   },
   {
    "k": "Maya day sign: {0} {1}",
-   "n": "{0} = k.maya.ton; {1} = maya.ad · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = k.maya.ton; {1} = maya.ad · ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "Me",
@@ -1895,11 +1943,11 @@
   },
   {
    "k": "Month",
-   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Month star {0}",
-   "n": "{0} = k.dokuzYildiz.ay · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = k.dokuzYildiz.ay · ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Monthly",
@@ -1907,15 +1955,15 @@
   },
   {
    "k": "Moon",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, ekranlar/Sen.svelte"
+   "n": "sabit değer · ekran: ekranlar/Kurulum.svelte, ekranlar/Sen.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Moon in pada {0}",
-   "n": "{0} = v.ay.naksatra.pada · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = v.ay.naksatra.pada · ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Moon in {0}",
-   "n": "{0} = isaretAdi(ay.isaret) | {0} = isaretAdi(yarinAy.isaret) | {0} = isaretAdi(a.ay) | {0} = isaretAdi(b.ay) · ekran: ekranlar/Bugun.svelte, ekranlar/Oku.svelte, ekranlar/Uyum.svelte"
+   "n": "{0} = isaretAdi(ay.isaret) | {0} = isaretAdi(gun.ay.isaret) · ekran: ekranlar/Bugun.svelte, ekranlar/Oku.svelte, tasarim/bilesenler/AySeridi.svelte"
   },
   {
    "k": "Moon in {0}, {1}. Tap for your reading.",
@@ -1923,7 +1971,7 @@
   },
   {
    "k": "Moon sign (Rashi)",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Moons: {0} and {1}",
@@ -1931,7 +1979,7 @@
   },
   {
    "k": "More",
-   "n": "ekran: ekranlar/Harita.svelte, tasarim/bilesenler/PaylasimSatiri.svelte"
+   "n": "ekran: ekranlar/Gokyuzu.svelte, ekranlar/Harita.svelte, ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Morning reading reminder",
@@ -1939,7 +1987,7 @@
   },
   {
    "k": "Mostly {0}: {1}.",
-   "n": "{0} = kucuk(t(bas(denge.enCokEl))); {1} = elementAnlami(denge.enCokEl) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = kucuk(t(bas(denge.enCokEl))); {1} = elementAnlami(denge.enCokEl) · ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Muluk · Water",
@@ -1986,12 +2034,8 @@
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
   {
-   "k": "Needs time",
-   "n": "ekran: ekranlar/Harita.svelte"
-  },
-  {
    "k": "Needs your birth time.",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Bati.svelte, ekranlar/harita/Cin.svelte, ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Neptune",
@@ -1999,7 +2043,11 @@
   },
   {
    "k": "New Moon",
-   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/anlamlar.ts"
+   "n": "sabit değer · ekran: icerik/anlamlar.ts, icerik/gok-olaylari.ts"
+  },
+  {
+   "k": "New moon intention",
+   "n": "ekran: tasarim/bilesenler/YeniAyNiyeti.svelte"
   },
   {
    "k": "New people get a careful look first and a snack second. Soon they're telling you about their mother and can't remember how it started.",
@@ -2011,7 +2059,7 @@
   },
   {
    "k": "Next: {0}",
-   "n": "{0} = dasaAdi(v.sonrakiDasa.efendi) | {0} = adimlar[no + 1].ad · ekran: ekranlar/Harita.svelte, tasarim/bilesenler/SonucMasasi.svelte"
+   "n": "{0} = dasaAdi(v.sonrakiDasa.efendi) | {0} = adimlar[no === null ? 0 : no + 1].ad · ekran: ekranlar/harita/Vedik.svelte, tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Night",
@@ -2023,7 +2071,7 @@
   },
   {
    "k": "Nine Star Ki",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "No active Mantia subscription was found for this store account.",
@@ -2091,7 +2139,7 @@
   },
   {
    "k": "Now",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Yil.svelte"
+   "n": "ekran: ekranlar/Yil.svelte, ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Numbers, prices and deadlines look oddly friendly today.",
@@ -2099,7 +2147,7 @@
   },
   {
    "k": "Numerology",
-   "n": "ekran: ekranlar/Harita.svelte, okuma/turler.ts"
+   "n": "ekran: ekranlar/harita/Sayilar.svelte, okuma/turler.ts"
   },
   {
    "k": "Oak",
@@ -2130,6 +2178,10 @@
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise · ekran: icerik/sozler.ts"
   },
   {
+   "k": "On new moons, full moons and your solar return.",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
    "k": "On {0} this reading will be at the top of your journal.",
    "n": "{0} = tarihYaz(kurulu.t) · ekran: tasarim/bilesenler/GeriBak.svelte"
   },
@@ -2138,8 +2190,20 @@
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
+   "k": "One clear rule makes the day lighter.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
+   "k": "One file with your journal and your people. It includes their birth details, so keep it private. Photos stay on this phone.",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
+  },
+  {
    "k": "One last thing",
    "n": "small heading above the closing words of the guide's reading · ekran: tasarim/bilesenler/YorumKarti.svelte"
+  },
+  {
+   "k": "One thing to grow this month",
+   "n": "ekran: tasarim/bilesenler/YeniAyNiyeti.svelte"
   },
   {
    "k": "One-time purchase. Pack minutes never expire and are used after your monthly minutes.",
@@ -2343,15 +2407,19 @@
   },
   {
    "k": "Personal year",
-   "n": "sabit değer · ekran: ekranlar/Bugun.svelte, icerik/dayanaklar.ts"
+   "n": "sabit değer · ekran: icerik/dayanaklar.ts"
   },
   {
    "k": "Personality",
-   "n": "numerology: name of the number worked out from the consonants of the full birth name (the 'Personality number'), not a person's character · sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "numerology: name of the number worked out from the consonants of the full birth name (the 'Personality number'), not a person's character · sabit değer · ekran: ekranlar/harita/Sayilar.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Photo from your reading",
    "n": "ekran: tasarim/bilesenler/SonucMasasi.svelte"
+  },
+  {
+   "k": "Pick one direction and hold the reins.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
   },
   {
    "k": "Pick up your last reading",
@@ -2367,7 +2435,7 @@
   },
   {
    "k": "Place of birth",
-   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+   "n": "ekran: ekranlar/Kurulum.svelte, tasarim/bilesenler/DogumFormu.svelte"
   },
   {
    "k": "Placidus",
@@ -2383,7 +2451,7 @@
   },
   {
    "k": "Planets",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Plans",
@@ -2475,7 +2543,7 @@
   },
   {
    "k": "Read it all",
-   "n": "button that unfolds the full text of the reading · ekran: tasarim/bilesenler/SonucMasasi.svelte"
+   "n": "button that unfolds the full text of the reading · ekran: ekranlar/Bugun.svelte, tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Read live with my AI guide on Mantia.",
@@ -2558,8 +2626,16 @@
    "n": "ekran: ekranlar/OkumaSonu.svelte"
   },
   {
+   "k": "Restore",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
+  },
+  {
    "k": "Restore purchases",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Restored. New entries: {0}. New people: {1}.",
+   "n": "{0} = r.yeniKayit; {1} = r.yeniKisi · ekran: tasarim/bilesenler/Yedek.svelte"
   },
   {
    "k": "Retreat",
@@ -2567,7 +2643,7 @@
   },
   {
    "k": "Retrograde",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Return",
@@ -2607,7 +2683,7 @@
   },
   {
    "k": "Rising",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Kurulum.svelte, ekranlar/Sen.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Rooster",
@@ -2619,7 +2695,7 @@
   },
   {
    "k": "Ruled by {0}. The 27 lunar mansions describe the Moon's mood and your instincts.",
-   "n": "{0} = dasaAdi(v.ay.naksatra.efendi) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = dasaAdi(v.ay.naksatra.efendi) · ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Running timers",
@@ -2659,15 +2735,15 @@
   },
   {
    "k": "Save note",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: ekranlar/OkumaSonu.svelte, tasarim/bilesenler/YeniAyNiyeti.svelte"
   },
   {
    "k": "Saved",
-   "n": "ekran: ekranlar/OkumaSonu.svelte"
+   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/OkumaSonu.svelte, tasarim/bilesenler/Yedek.svelte"
   },
   {
    "k": "Saved to your journal",
-   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/OkumaSonu.svelte"
+   "n": "ekran: cekirdek/uygulama.svelte.ts, ekranlar/OkumaSonu.svelte, tasarim/bilesenler/GununKarti.svelte"
   },
   {
    "k": "Say something",
@@ -2726,6 +2802,10 @@
    "n": "{0} = rehber.ad · ekran: ekranlar/Canli.svelte"
   },
   {
+   "k": "Set out before the plan is perfect.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Settings",
    "n": "ekran: ekranlar/Sen.svelte"
   },
@@ -2775,7 +2855,7 @@
   },
   {
    "k": "Show all {0}",
-   "n": "{0} = hesap.transit.length | {0} = acilar.length · ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
+   "n": "{0} = hesap.transit.length | {0} = acilar.length · ekran: ekranlar/Bugun.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Show each throw to the camera. Your guide records the line and builds the hexagram from the bottom up.",
@@ -2783,11 +2863,11 @@
   },
   {
    "k": "Show fewer",
-   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Show less",
-   "n": "button that folds the text again · ekran: tasarim/bilesenler/SonucMasasi.svelte"
+   "n": "button that folds the text again · ekran: ekranlar/Bugun.svelte, tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Show something",
@@ -2800,10 +2880,6 @@
   {
    "k": "Show the hand you write with, fingers slightly apart, so that it fills the picture. Light from the front, not behind.",
    "n": "ekran: ekranlar/Canli.svelte"
-  },
-  {
-   "k": "Show your coffee cup, tea leaves, tarot cards, coins or palm.",
-   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Show your cup and saucer; your guide reads the shapes with you.",
@@ -2828,6 +2904,14 @@
   {
    "k": "Six throws of three coins build your hexagram.",
    "n": "ekran: okuma/turler.ts"
+  },
+  {
+   "k": "Sky alerts",
+   "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "Sky calendar",
+   "n": "ekran: tasarim/bilesenler/GokTakvimi.svelte"
   },
   {
    "k": "Small Exceeding",
@@ -2871,7 +2955,7 @@
   },
   {
    "k": "Soul Urge",
-   "n": "numerology: name of the number worked out from the vowels of the full birth name (the 'Soul Urge number') · sabit değer · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "numerology: name of the number worked out from the vowels of the full birth name (the 'Soul Urge number') · sabit değer · ekran: ekranlar/harita/Sayilar.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "Sources and credits",
@@ -2951,11 +3035,11 @@
   },
   {
    "k": "Summary",
-   "n": "ekran: ekranlar/Kayit.svelte"
+   "n": "ekran: tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Sun",
-   "n": "sabit değer · ekran: ekranlar/Harita.svelte, ekranlar/Kurulum.svelte, ekranlar/Sen.svelte"
+   "n": "sabit değer · ekran: ekranlar/Kurulum.svelte, ekranlar/Sen.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Sunday",
@@ -2979,7 +3063,7 @@
   },
   {
    "k": "Symbols",
-   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Defter.svelte, tasarim/bilesenler/SonucMasasi.svelte"
   },
   {
    "k": "Symbols found",
@@ -3012,6 +3096,10 @@
   {
    "k": "Tap again to delete everything",
    "n": "ekran: ekranlar/Sen.svelte"
+  },
+  {
+   "k": "Tap to turn it over",
+   "n": "ekran: tasarim/bilesenler/GununKarti.svelte"
   },
   {
    "k": "Tarot",
@@ -3055,7 +3143,7 @@
   },
   {
    "k": "Thai birthday color: {0}",
-   "n": "{0} = tay.renk · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = tay.renk · ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "Thank you. Your report reached us.",
@@ -3179,11 +3267,7 @@
   },
   {
    "k": "The Moon changed signs on your birthday, so your Moon sign depends on your birth time.",
-   "n": "ekran: ekranlar/Harita.svelte"
-  },
-  {
-   "k": "The Moon, retrogrades and the transits touching your own chart.",
-   "n": "ekran: ekranlar/Onay.svelte"
+   "n": "ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "The Receptive",
@@ -3199,7 +3283,7 @@
   },
   {
    "k": "The Sun returns to its exact birth position on {0}. Your astrological new year.",
-   "n": "{0} = tarihYaz(hesap.donus.getTime()) · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = tarihYaz(g.an.getTime()) | {0} = tarihYaz(hesap.donus.getTime()) · ekran: cekirdek/uygulama.svelte.ts, ekranlar/Bugun.svelte"
   },
   {
    "k": "The Sun was up at this moment: these are the stars hidden behind the daylight.",
@@ -3550,6 +3634,10 @@
    "n": "ekran: ekranlar/Kisi.svelte"
   },
   {
+   "k": "There isn't enough space on this phone. Nothing was changed.",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
+  },
+  {
    "k": "They always turn up together",
    "n": "they = two planets in the reader's birth chart that form an aspect; warm and short, no full stop · ekran: icerik/sozler.ts"
   },
@@ -3566,6 +3654,10 @@
    "n": "{0} = tarihYaz(durum.yenilenme) · ekran: ekranlar/OkumaSonu.svelte"
   },
   {
+   "k": "Things are turning. Notice which way.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Things grow around you: basil, interns, other people's ideas. You rarely put your name on them.",
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise. A short title with 'The …' is the image of a BaZi day master, just translate it · ekran: icerik/sozler.ts"
   },
@@ -3574,8 +3666,16 @@
    "n": "ekran: ekranlar/Kayit.svelte"
   },
   {
+   "k": "This file is too large to be a Mantia backup.",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
+  },
+  {
    "k": "This is your sky",
    "n": "ekran: ekranlar/Kurulum.svelte"
+  },
+  {
+   "k": "This isn't a Mantia backup, or the file is damaged. Nothing was changed.",
+   "n": "ekran: tasarim/bilesenler/Yedek.svelte"
   },
   {
    "k": "This month's live minutes are used up.",
@@ -3627,7 +3727,7 @@
   },
   {
    "k": "Time of birth",
-   "n": "ekran: tasarim/bilesenler/DogumFormu.svelte"
+   "n": "ekran: ekranlar/Kurulum.svelte, tasarim/bilesenler/DogumFormu.svelte"
   },
   {
    "k": "Time to look back",
@@ -3674,6 +3774,10 @@
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise. About the reader's day today · ekran: icerik/sozler.ts"
   },
   {
+   "k": "Today's card",
+   "n": "ekran: tasarim/bilesenler/GununKarti.svelte"
+  },
+  {
    "k": "Today's free live readings are all taken. New ones open tomorrow.",
    "n": "sunucu iletisi · ekran: cekirdek/uygulama.svelte.ts, sunucu/worker.js"
   },
@@ -3687,7 +3791,7 @@
   },
   {
    "k": "Tomorrow",
-   "n": "ekran: cekirdek/yardimci.ts, ekranlar/Bugun.svelte"
+   "n": "ekran: cekirdek/yardimci.ts"
   },
   {
    "k": "Too many tries. Please try again tomorrow.",
@@ -3700,10 +3804,6 @@
   {
    "k": "Traditional. Turn off to use clock time, like most apps.",
    "n": "ekran: ekranlar/Sen.svelte"
-  },
-  {
-   "k": "Transits and eclipses on your chart, month by month.",
-   "n": "ekran: ekranlar/Harita.svelte"
   },
   {
    "k": "Transits to your chart",
@@ -3762,6 +3862,10 @@
    "n": "ekran: ekranlar/Sen.svelte"
   },
   {
+   "k": "Upside down: take it a little slower.",
+   "n": "ekran: tasarim/bilesenler/GununKarti.svelte"
+  },
+  {
    "k": "Uranus",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -3779,7 +3883,7 @@
   },
   {
    "k": "Vedic (Jyotish) astrology uses the sidereal zodiac, which sits about {0}° behind the Western one, so your signs may differ.",
-   "n": "{0} = Math.round(v.ayanamsa) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = Math.round(v.ayanamsa) · ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Vedic Moon",
@@ -3830,6 +3934,10 @@
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
   {
+   "k": "Water what you'd like to see grow.",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "Waxing crescent",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -3870,10 +3978,6 @@
    "n": "ekran: okuma/turler.ts"
   },
   {
-   "k": "Western, Vedic and Chinese astrology, plus numerology and the night sky you were born under.",
-   "n": "ekran: ekranlar/Onay.svelte"
-  },
-  {
    "k": "Western, Vedic and Chinese charts",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
@@ -3887,7 +3991,7 @@
   },
   {
    "k": "What has happened since this reading, and what do you think of it now?",
-   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Kayit.svelte"
   },
   {
    "k": "What people meet first",
@@ -3958,6 +4062,10 @@
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise. A two-word title such as 'White Water' is the name of a Nine Star Ki star, just translate it · ekran: icerik/sozler.ts"
   },
   {
+   "k": "Which habit is choosing for you?",
+   "n": "sabit değer · ekran: icerik/gununKarti.ts"
+  },
+  {
    "k": "White Earth",
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise. A two-word title such as 'White Water' is the name of a Nine Star Ki star, just translate it · ekran: icerik/sozler.ts"
   },
@@ -3975,7 +4083,7 @@
   },
   {
    "k": "Whole sign",
-   "n": "ekran: ekranlar/Harita.svelte, ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Sen.svelte, ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Whose sky?",
@@ -4011,7 +4119,7 @@
   },
   {
    "k": "Write a note",
-   "n": "ekran: ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Defter.svelte, ekranlar/Kayit.svelte"
   },
   {
    "k": "Write my portrait",
@@ -4039,7 +4147,7 @@
   },
   {
    "k": "Year",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Yearly",
@@ -4555,11 +4663,11 @@
   },
   {
    "k": "Your Big Three",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Your Day Master",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Your Saturn return is approaching",
@@ -4575,19 +4683,15 @@
   },
   {
    "k": "Your animal follows the Lunar New Year, so early-year birthdays can belong to the year before.",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "Your balance",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Your best ideas come at two in the morning, and some of them still hold up at breakfast.",
    "n": "a witty old friend talking to the reader. Don't translate word for word: say it the way a funny native speaker would, keep the concrete picture, the joke and roughly the length. Don't reveal the reader's gender. No advice, no praise · ekran: icerik/sozler.ts"
-  },
-  {
-   "k": "Your birth chart, read three ways.",
-   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Your birth details, people, journal and photos were deleted.",
@@ -4651,11 +4755,11 @@
   },
   {
    "k": "Your full name at birth unlocks your Expression, Soul Urge and Personality numbers.",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Sayilar.svelte"
   },
   {
    "k": "Your guide",
-   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Sen.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte, tasarim/bilesenler/RehberSahnesi.svelte"
   },
   {
    "k": "Your guide is an AI.",
@@ -4675,15 +4779,11 @@
   },
   {
    "k": "Your guide reads with your chart, and Today becomes about you.",
-   "n": "ekran: ekranlar/Hazirlik.svelte, ekranlar/Oku.svelte"
+   "n": "ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "Your guide reads your cup, cards or coins with you, knowing your chart.",
    "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
-   "k": "Your guide remembers this reading and picks up where you left off.",
-   "n": "ekran: ekranlar/Kayit.svelte"
   },
   {
    "k": "Your guide speaks the language you choose here.",
@@ -4694,10 +4794,6 @@
    "n": "tarot; 'cut in' means the person may interrupt the guide while they talk · ekran: ekranlar/Canli.svelte"
   },
   {
-   "k": "Your guide, every month",
-   "n": "ekran: ekranlar/Abonelik.svelte"
-  },
-  {
    "k": "Your hand, your choice",
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
@@ -4706,8 +4802,12 @@
    "n": "ekran: ekranlar/Defter.svelte"
   },
   {
+   "k": "Your journal is full ({0} entries), so some didn't fit.",
+   "n": "{0} = EN_COK_KAYIT · ekran: tasarim/bilesenler/Yedek.svelte"
+  },
+  {
    "k": "Your life periods (dashas)",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Your live minutes for this month are used up.",
@@ -4727,11 +4827,11 @@
   },
   {
    "k": "Your nakshatra",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "Your note",
-   "n": "ekran: ekranlar/Kayit.svelte"
+   "n": "ekran: ekranlar/Kayit.svelte, ekranlar/OkumaSonu.svelte"
   },
   {
    "k": "Your numbers come from your birth date and full birth name.",
@@ -4758,10 +4858,6 @@
    "n": "ekran: ekranlar/Bugun.svelte"
   },
   {
-   "k": "Your personal star map, ready to share.",
-   "n": "ekran: ekranlar/Harita.svelte"
-  },
-  {
    "k": "Your phone will ask for the camera and microphone so your guide can see and hear you.",
    "n": "ekran: ekranlar/Hazirlik.svelte"
   },
@@ -4775,7 +4871,7 @@
   },
   {
    "k": "Your public image and direction in life.",
-   "n": "ekran: ekranlar/Harita.svelte"
+   "n": "ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Your question or intention",
@@ -4794,16 +4890,8 @@
    "n": "ekran: okuma/motor.svelte.ts, tasarim/bilesenler/YorumKarti.svelte"
   },
   {
-   "k": "Your readings",
-   "n": "ekran: ekranlar/Sen.svelte"
-  },
-  {
    "k": "Your sign",
    "n": "ekran: ekranlar/Bugun.svelte"
-  },
-  {
-   "k": "Your sky, every day.",
-   "n": "ekran: ekranlar/Onay.svelte"
   },
   {
    "k": "Your star map",
@@ -4815,7 +4903,7 @@
   },
   {
    "k": "Your strongest mode is {0}, {1}.",
-   "n": "{0} = kucuk(t(bas(denge.enCokNi))); {1} = nitelikAnlami(denge.enCokNi) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = kucuk(t(bas(denge.enCokNi))); {1} = nitelikAnlami(denge.enCokNi) · ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "Your year ahead",
@@ -4840,10 +4928,6 @@
   {
    "k": "a way around almost anything",
    "n": "completes the sentence '{element} adds …', e.g. 'Fire adds volume, jokes and too many candles.'; witty, lower case, no full stop · ekran: icerik/sozler.ts"
-  },
-  {
-   "k": "about {0} min",
-   "n": "{0} = tur.dk · ekran: ekranlar/Oku.svelte"
   },
   {
    "k": "abundance, confidence and personal power",
@@ -4875,7 +4959,7 @@
   },
   {
    "k": "blue moon",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "sabit değer · ekran: icerik/gok-olaylari.ts"
   },
   {
    "k": "building",
@@ -5038,6 +5122,10 @@
    "n": "ekran: ekranlar/Uyum.svelte"
   },
   {
+   "k": "hunter's",
+   "n": "sabit değer · ekran: icerik/gok-olaylari.ts"
+  },
+  {
    "k": "ideas and connection",
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
@@ -5051,7 +5139,7 @@
   },
   {
    "k": "in {0}",
-   "n": "{0} = isaretAdi(x.isaret) | {0} = isaretAdi(i) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = isaretAdi(y.isaret) | {0} = isaretAdi(isaretBul(boy(x))) · ekran: ekranlar/harita/Bati.svelte, tasarim/bilesenler/HaritaCarki.svelte"
   },
   {
    "k": "insight, learning and inner wisdom",
@@ -5091,7 +5179,7 @@
   },
   {
    "k": "min",
-   "n": "ekran: ekranlar/Abonelik.svelte"
+   "n": "ekran: tasarim/bilesenler/Bilet.svelte"
   },
   {
    "k": "mind and communication",
@@ -5123,7 +5211,7 @@
   },
   {
    "k": "orb {0}°",
-   "n": "{0} = ondalik(a.orb) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = ondalik(a.orb) · ekran: ekranlar/harita/Bati.svelte"
   },
   {
    "k": "passion and action",
@@ -5163,7 +5251,7 @@
   },
   {
    "k": "retrograde",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "ekran: icerik/gok-olaylari.ts"
   },
   {
    "k": "reversed",
@@ -5195,7 +5283,7 @@
   },
   {
    "k": "supermoon",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "ekran: icerik/gok-olaylari.ts"
   },
   {
    "k": "sustaining things",
@@ -5263,7 +5351,7 @@
   },
   {
    "k": "{0} Moon",
-   "n": "{0} = bas(e.ad === \"hunters\" ? \"hunter's\" : e. | {0} = o.ay · ekran: ekranlar/Bugun.svelte, paylasim/icerik.ts"
+   "n": "{0} = bas(e.ad === \"hunters\" ? \"hunter's\" : e. | {0} = o.ay | sabit değer · ekran: icerik/gok-olaylari.ts, paylasim/icerik.ts"
   },
   {
    "k": "{0} Rising",
@@ -5279,7 +5367,7 @@
   },
   {
    "k": "{0} adds {1}.",
-   "n": "{0} = t(bas(yilSutunu.element)); {1} = cinElementAnlami(yilSutunu.element) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = t(bas(burc.element)); {1} = cinElementAnlami(burc.element) | {0} = t(bas(x.s.element)); {1} = cinElementAnlami(x.s.element) · ekran: ekranlar/harita/Cin.svelte"
   },
   {
    "k": "{0} and {1} feed each other.",
@@ -5303,7 +5391,7 @@
   },
   {
    "k": "{0} enters {1}",
-   "n": "{0} = cisimAdi(o.x.cisim); {1} = isaretAdi(o.x.isaret) · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = cisimAdi(o.x.cisim); {1} = isaretAdi(o.x.isaret) | sabit değer · ekran: icerik/gok-olaylari.ts"
   },
   {
    "k": "{0} entries",
@@ -5319,7 +5407,7 @@
   },
   {
    "k": "{0} in {1}",
-   "n": "{0} = evreYazi(o.x); {1} = isaretAdi(o.x.isaret) | {0} = tutulmaYazi(o.x); {1} = isaretAdi(o.x.isaret) | {0} = tutulmaYazi(o.tutulma); {1} = isaretAdi(o.tutulma.isaret) · ekran: ekranlar/Bugun.svelte, ekranlar/Yil.svelte"
+   "n": "{0} = x.tur === \"solar\" ? t(\"{0} solar eclipse; {1} = isaretAdi(x.isaret) | {0} = anaEvreAdi(o.x); {1} = isaretAdi(o.x.isaret) | sabit değer · ekran: icerik/gok-olaylari.ts"
   },
   {
    "k": "{0} is active. Welcome!",
@@ -5387,7 +5475,7 @@
   },
   {
    "k": "{0} lunar eclipse",
-   "n": "{0} = t(bas(x.cesit)) · ekran: ekranlar/Bugun.svelte, ekranlar/Yil.svelte"
+   "n": "{0} = cesit! | {0} = t(bas(x.cesit)) | sabit değer · ekran: cekirdek/uygulama.svelte.ts, icerik/gok-olaylari.ts"
   },
   {
    "k": "{0} meets your {1}",
@@ -5395,7 +5483,7 @@
   },
   {
    "k": "{0} min",
-   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
+   "n": "{0} = Math.max(0, Math.floor(sn / 60)) | {0} = zaman.dk | {0} = k.dk | {0} = tur.dk · ekran: cekirdek/yardimci.ts, ekranlar/Canli.svelte, ekranlar/Kayit.svelte"
   },
   {
    "k": "{0} min a month",
@@ -5411,11 +5499,7 @@
   },
   {
    "k": "{0} min of live reading to try",
-   "n": "{0} = kalanDk | {0} = Math.max(0, kalanDk) · ekran: ekranlar/Hazirlik.svelte, ekranlar/Sen.svelte"
-  },
-  {
-   "k": "{0} min of live readings left",
-   "n": "{0} = kalanDk · ekran: ekranlar/Sen.svelte"
+   "n": "{0} = kalanDk · ekran: ekranlar/Hazirlik.svelte"
   },
   {
    "k": "{0} min to try",
@@ -5443,7 +5527,7 @@
   },
   {
    "k": "{0} period",
-   "n": "{0} = dasaAdi(v.dasa.efendi) · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = dasaAdi(d.efendi) · ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "{0} pulls against your {1}",
@@ -5463,27 +5547,39 @@
   },
   {
    "k": "{0} retrograde",
-   "n": "{0} = t(bas(c)) · ekran: ekranlar/Oku.svelte"
+   "n": "{0} = t(bas(geri[0])) · ekran: ekranlar/Oku.svelte"
   },
   {
    "k": "{0} solar eclipse",
-   "n": "{0} = t(bas(x.cesit)) · ekran: ekranlar/Bugun.svelte, ekranlar/Yil.svelte"
+   "n": "{0} = cesit! | {0} = t(bas(x.cesit)) | sabit değer · ekran: cekirdek/uygulama.svelte.ts, icerik/gok-olaylari.ts"
   },
   {
    "k": "{0} to {1}",
-   "n": "{0} = v.dasa.bas.getFullYear(); {1} = v.dasa.son.getFullYear() · ekran: ekranlar/Harita.svelte"
+   "n": "{0} = x.bas.getFullYear(); {1} = x.son.getFullYear() | {0} = d.bas.getFullYear(); {1} = d.son.getFullYear() · ekran: ekranlar/harita/Vedik.svelte"
   },
   {
    "k": "{0} today",
    "n": "{0} = isaretAdi(isaret) | {0} = o.isaretAd · ekran: ekranlar/Bugun.svelte, paylasim/icerik.ts"
   },
   {
+   "k": "{0} touches your {1} and their {2}: a little ease, a little spark.",
+   "n": "{0} = ...x · ekran: tasarim/bilesenler/IkiTakvim.svelte"
+  },
+  {
+   "k": "{0} touches your {1} and their {2}: an easy day to spend together.",
+   "n": "{0} = ...x · ekran: tasarim/bilesenler/IkiTakvim.svelte"
+  },
+  {
+   "k": "{0} touches your {1} and their {2}: go gently with each other.",
+   "n": "{0} = ...x · ekran: tasarim/bilesenler/IkiTakvim.svelte"
+  },
+  {
    "k": "{0} turns direct",
-   "n": "{0} = cisimAdi(o.x.cisim) · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = cisimAdi(o.x.cisim) | sabit değer · ekran: icerik/gok-olaylari.ts"
   },
   {
    "k": "{0} turns retrograde",
-   "n": "{0} = cisimAdi(o.x.cisim) · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = cisimAdi(o.x.cisim) | sabit değer · ekran: icerik/gok-olaylari.ts"
   },
   {
    "k": "{0} {1}",
@@ -5491,11 +5587,11 @@
   },
   {
    "k": "{0} {1} {2}",
-   "n": "{0} = cisimAdi(a.a); {1} = kucuk(aciAdi(a.tur)); {2} = cisimAdi(a.b) | {0} = cisimAdi(d.a); {1} = kucuk(aciAdi(d.aci)); {2} = cisimAdi(d.b) · ekran: ekranlar/Harita.svelte, icerik/dayanaklar.ts"
+   "n": "{0} = cisimAdi(a.a); {1} = kucuk(aciAdi(a.tur)); {2} = cisimAdi(a.b) | {0} = cisimAdi(d.a); {1} = kucuk(aciAdi(d.aci)); {2} = cisimAdi(d.b) · ekran: ekranlar/harita/Bati.svelte, icerik/dayanaklar.ts"
   },
   {
    "k": "{0} · {1}",
-   "n": "{0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad | {0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: ekranlar/Kurulum.svelte, ekranlar/Oku.svelte, ekranlar/OkumaSonu.svelte"
+   "n": "{0} = olay; {1} = isaretAdi(g.isaret) | {0} = isaretAdi(k.vedik.ay.isaret); {1} = k.vedik.ay.naksatra.ad | {0} = evreAdi(ay.evre); {1} = t(\"{0} retrograde\", t(bas(geri[0]))) | {0} = devam.tur.ad(); {1} = devam.once | {0} = son.tur.ad(); {1} = son.once | {0} = tur.ad(); {1} = saatYazi | {0} = o.turAd; {1} = gunAy(o.zaman) | {0} = o.kisisel ? t(\"My daily reading\") : o.is; {1} = gunAy(Date.now()) · ekran: cekirdek/uygulama.svelte.ts, ekranlar/Kurulum.svelte, ekranlar/Oku.svelte"
   },
   {
    "k": "{0} · {1} min",

@@ -1,7 +1,7 @@
 <script module lang="ts">
   // Nesnelerin resimleri: tasarim/nesneler/uret.py ile modellenip çizilir (Blender). "-k" küçük boydur: listeler ve alt menü.
   const RESIM = import.meta.glob<string>("../nesne/*.webp", { eager: true, query: "?url", import: "default" });
-  export type NesneAdi = "kahve" | "tarot" | "iching" | "el" | "harita" | "cay" | "sayi" | "defter" | "tabak" | "tabak2" | "sahne" | "ay";
+  export type NesneAdi = "kahve" | "tarot" | "iching" | "el" | "harita" | "cay" | "sayi" | "defter" | "tabak" | "tabak2" | "sahne" | "ay" | "paradon";
   export const nesneResmi = (ad: string, kucuk = false): string | undefined => RESIM[`../nesne/${ad}${kucuk ? "-k" : ""}.webp`] ?? RESIM[`../nesne/${ad}.webp`];
   const SAYILAR = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11", "22", "33"];
   /** Bu sayının taşı var mı (1-9, 11, 22, 33). */

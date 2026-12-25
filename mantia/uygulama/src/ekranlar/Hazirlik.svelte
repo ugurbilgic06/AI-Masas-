@@ -16,6 +16,7 @@
   import { fincanMi, type TurBilgisi } from "../okuma/turler";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Nesne from "../tasarim/bilesenler/Nesne.svelte";
+  import ParaAtisi from "../tasarim/bilesenler/ParaAtisi.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
   import Acilir from "../tasarim/bilesenler/Acilir.svelte";
@@ -95,7 +96,7 @@
   <div class="kaydir">
     <div class="icerik">
       <header class="giris">
-        <span class={["nesne-yeri", tur.id]} {@attach kondur}><Nesne tur={tur.id} sayi={k?.sayilar.yasamYolu ?? "?"} canli /></span>
+        <span class={["nesne-yeri", tur.id]} {@attach kondur}>{#if tur.id === "iching" && benimIcin}<ParaAtisi />{:else}<Nesne tur={tur.id} sayi={k?.sayilar.yasamYolu ?? "?"} canli />{/if}</span>
         <h1 class="h1" {@attach sigdir()}>{tur.ad()}</h1>
         <p class="kisa">{tur.kisa()}</p>
       </header>
