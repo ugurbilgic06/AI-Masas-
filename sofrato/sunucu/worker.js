@@ -1605,14 +1605,16 @@ function dolapOneriTemizle(v) {
     .filter((o) => o.baslik);
 }
 
-function dolapTarifTemizle(v) {
+function dolapTarifTemizle(v, dil = "tr") {
   const adimSonucu = desenTemizle({ desen: true, adimlar: v?.adimlar });
   if (!adimSonucu.ok) return { ok: false, neden: "Tarif şu an hazırlanamadı. Bir daha dener misin?" };
   const adimlar = adimSonucu.tarif.adimlar.slice(0, 16);
   const malzemeler = (Array.isArray(v?.malzemeler) ? v.malzemeler : [])
     .slice(0, 18)
     .map((m) => {
-      const x = { ad: desenKes(m?.ad, 60).toLocaleLowerCase("tr") };
+      // Küçük harfe çevirme yalnız Türkçede: öteki dillerde "Italian" "ıtalian" olur, Almanca adlar büyük harfle yazılır.
+      const ad = desenKes(m?.ad, 60);
+      const x = { ad: dil === "tr" ? ad.toLocaleLowerCase("tr") : ad };
       const miktar = Number(m?.miktar);
       if (miktar > 0 && miktar < 10000) {
         x.miktar = Math.round(miktar * 100) / 100;
@@ -1715,7 +1717,7 @@ async function dolapIstek(req, env, ctx, url, tur) {
     if (!oneriler.length) return json({ ok: false, kod: iyi ? "oneri_yok" : "model", neden: iyi ? "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?" : "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" });
     return json({ ok: true, oneriler });
   }
-  const sonuc = iyi ? dolapTarifTemizle(v) : { ok: false, neden: "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" };
+  const sonuc = iyi ? dolapTarifTemizle(v, dil) : { ok: false, neden: "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?" };
   ctx.waitUntil(kaydet(env, "dolap", { tur, kaynak: sohbet ? SOR : undefined, cihaz: cihaz.slice(0, 8), ok: sonuc.ok, http: r ? r.status : 0, adim: sonuc.ok ? sonuc.tarif.adimlar.length : 0, model: ayar.dolap_model, maliyet: sayiMi(j?.usage?.cost), ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) }));
   if (!sonuc.ok) return json({ ok: false, kod: iyi ? "tarif_yok" : "model", neden: sonuc.neden });
   const id = rastgele(12).toLowerCase().replace(/[^a-z0-9]/g, "x");
@@ -2146,9 +2148,9 @@ async function gorModel(anahtar, model, tur, dil, icerik) {
   return { http: r ? r.status : 0, iyi: !!(r && r.ok && v), v, maliyet: sayiMi(j?.usage?.cost), girdi: j?.usage?.prompt_tokens, ms: Date.now() - t0, hata: r && r.ok ? undefined : desenKes(j?.error?.message, 200) };
 }
 
-function gorTemizle(v, tur) {
+function gorTemizle(v, tur, dil) {
   if (!v || v.tarif_var !== true) return { ok: false, neden: desenKes(v && v.neden, 160) || (tur === "yemek" ? "Fotoğrafta bir yemek göremedim. Tabağı yakından ve aydınlıkta çekmeyi dener misin?" : "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?") };
-  const s = dolapTarifTemizle(v);
+  const s = dolapTarifTemizle(v, dil);
   if (!s.ok) return { ok: false, neden: "Tariften yeterince adım çıkaramadım. Başka bir kaynak dener misin?" };
   const kisi = Math.round(Number(v.kisi));
   const tarif = {
@@ -2233,7 +2235,7 @@ async function gorCalis(ayar, anahtar, k, dil, modelYok = false) {
   const m = await gorModel(anahtar, model, tur, dil, icerik);
   Object.assign(kayit, { model, http: m.http, maliyet: m.maliyet, girdi: m.girdi, ms: m.ms, hata: m.hata });
   if (!m.iyi) return { ok: false, kod: "model", neden: "Tarif şu an çıkarılamadı. Biraz sonra tekrar dener misin?", kayit };
-  const s = gorTemizle(m.v, tur);
+  const s = gorTemizle(m.v, tur, dil);
   kayit.adim = s.ok ? s.tarif.adimlar.length : 0;
   if (!s.ok) return { ok: false, kod: "tarif_yok", neden: s.neden, kayit };
   return { ok: true, tarif: s.tarif, belirsiz: s.belirsiz, kaynak, kayit, kapak: await gorKapak(kaynakSonuc) };
