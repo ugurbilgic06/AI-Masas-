@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from "../../dil/dil";
-  // Alttan açılan kâğıt. Arka plana dokununca veya geri tuşuyla kapanır.
+  // Alttan açılan kâğıt. Arka plana dokununca, başlığından aşağı çekince ya da geri tuşuyla kapanır.
   import type { Snippet } from "svelte";
   import { fade, fly } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
@@ -9,6 +9,35 @@
   let { baslik, kapat, children }: { baslik: string; kapat: () => void; children: Snippet } = $props();
 
   const hareketAz = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /** Başlıktan tutup aşağı çekme: 90 noktayı geçince ya da hızla savrulunca kapanır, yoksa yerine döner. */
+  function cek(bas: HTMLElement) {
+    const kagit = bas.parentElement!;
+    let y0 = 0;
+    let t0 = 0;
+    let no: number | null = null;
+    const basla = (e: PointerEvent) => {
+      if ((e.target as Element).closest("button")) return;
+      [no, y0, t0] = [e.pointerId, e.clientY, performance.now()];
+      bas.setPointerCapture(e.pointerId);
+      kagit.style.transition = "none";
+    };
+    const yurut = (e: PointerEvent) => {
+      if (e.pointerId === no) kagit.style.translate = `0 ${Math.max(0, e.clientY - y0)}px`;
+    };
+    const birak = (e: PointerEvent) => {
+      if (e.pointerId !== no) return;
+      no = null;
+      const yol = e.clientY - y0;
+      if (e.type === "pointerup" && (yol > 90 || (yol > 24 && yol / (performance.now() - t0) > 0.6))) return kapat();
+      kagit.style.transition = "";
+      kagit.style.translate = "";
+    };
+    bas.addEventListener("pointerdown", basla);
+    bas.addEventListener("pointermove", yurut);
+    bas.addEventListener("pointerup", birak);
+    bas.addEventListener("pointercancel", birak);
+  }
 
   // Yerel dialog: odak içeride kalır, arka plan ekran okuyucuya kapanır.
   function ac(node: HTMLDialogElement) {
@@ -36,7 +65,7 @@
     class="yaprak"
     transition:fly={{ y: hareketAz ? 0 : 420, duration: hareketAz ? 0 : 260, easing: cubicOut, opacity: 1 }}
   >
-    <header>
+    <header {@attach cek}>
       <span class="tutacak" aria-hidden="true"></span>
       <h2 class="h2">{baslik}</h2>
       <button class="ikon-dugme" onclick={kapat} aria-label={t("Close")}>
@@ -93,9 +122,10 @@ dialog::backdrop {
   max-height: min(calc(var(--ekran) * 0.9), calc(var(--ekran) - var(--ust) - 0.75rem));
   min-height: 0;
   overflow: hidden;
-  border-radius: var(--yaricap) var(--yaricap) 0 0;
-  background: var(--beyaz);
+  border-radius: 1.125rem 1.125rem 0 0;
+  background: var(--kart-isik);
   box-shadow: var(--yuksek-golge);
+  transition: translate 260ms var(--egri);
 }
 
 header {
@@ -108,16 +138,18 @@ header {
   gap: 1rem;
   padding: 1.375rem var(--kenar) 0.375rem;
   padding-inline-end: calc(var(--kenar) - 0.625rem);
-  background: var(--beyaz);
+  touch-action: none;
 }
 
 .tutacak {
   position: absolute;
   top: 0.625rem;
   left: 50%;
-  width: 2.375rem;
-  height: 3px;
-  background: var(--cizgi);
+  width: 2.75rem;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
   transform: translateX(-50%);
 }
 

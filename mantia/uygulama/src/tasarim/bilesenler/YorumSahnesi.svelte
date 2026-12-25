@@ -1,7 +1,7 @@
 <script lang="ts">
   // Sesli okumanın sahnesi: harita sohbetinde kişinin çarkı, numerolojide sayıları, uygulamanın çektiği tarot kartları ya da
   // attığı paraların altıgramı durur; rehber neyi anlatıyorsa o parlar, kartlar anlatıldıkça döner. Zemin iki görünümde de
-  // koyu masa örtüsüdür: çark ve sayılar üstünde açık renkli kâğıttır, örtüye doğrudan yazılan adlar krem renktedir.
+  // koyu masa örtüsüdür: çark tabak, sayılar taş, altıgram kâğıttır; örtüye doğrudan yazılan adlar krem renktedir.
   import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
   import { benimHaritam, kayit } from "../../cekirdek/uygulama.svelte";
@@ -14,6 +14,7 @@
   import type { Okuma } from "../../okuma/motor.svelte";
   import AltigramCizimi from "./AltigramCizimi.svelte";
   import HaritaCarki from "./HaritaCarki.svelte";
+  import Nesne, { sayiTasi } from "./Nesne.svelte";
   import TarotKarti, { kartYazilari } from "./TarotKarti.svelte";
 
   let { d, bolum = null, yaziyor = false }: { d: Okuma; bolum?: YorumBolumu | null; /** Yorum hazırlanıyor. */ yaziyor?: boolean } = $props();
@@ -55,7 +56,7 @@
     <ul class="sayilar">
       {#each sayilar as s (s.ad)}
         <li class={{ parlak: anilan.includes(s.ad), sonuk: anilan.length > 0 && !anilan.includes(s.ad) }}>
-          <b>{s.sayi}</b>
+          {#if sayiTasi(s.sayi)}<span class="tas"><Nesne tur="sayi" sayi={s.sayi} /></span><span class="yalniz-okuyucu">{s.sayi}</span>{:else}<b>{s.sayi}</b>{/if}
           <span>{sayiAdi(s.ad)}</span>
         </li>
       {/each}
@@ -84,6 +85,7 @@
   height: 100%;
   min-height: 0;
   container-type: size;
+  color: var(--gok-yazi);
   --beyaz: var(--gok);
   --keten: var(--gok-yuzey);
   --kagit: var(--gok-derin);
@@ -114,11 +116,6 @@
   --vurgu-sinir: var(--levha-iz);
   --uyumlu: var(--levha-cizgi);
   --gergin: var(--levha-iz);
-}
-
-/* AC ve MC kâğıdın dışında, örtünün üstündedir. */
-.cark-kutu :global(.eksen-yazi) {
-  fill: var(--gok-altin);
 }
 
 .yaziyor > * {
@@ -167,6 +164,16 @@
   transition: transform 0.4s var(--egri);
 }
 
+.tas {
+  width: clamp(3.25rem, 30cqh, 5.75rem);
+  margin-bottom: -0.25rem;
+  transition: transform 0.4s var(--egri);
+}
+
+.sayilar .parlak .tas {
+  transform: translateY(-0.375rem) scale(1.16);
+}
+
 .sayilar .sonuk {
   opacity: 0.62;
 }
@@ -194,7 +201,9 @@
 }
 
 .altigram {
-  --kagit: var(--kamera-plaka);
+  --altigram-cizgi: var(--levha-yazi);
+  --altigram-zemin: var(--levha);
+  --altigram-degisen: var(--levha-iz);
   display: grid;
   gap: clamp(0.5rem, 5cqh, 1.25rem);
   justify-items: center;
@@ -202,8 +211,13 @@
 }
 
 .altigram :global(svg) {
-  width: min(58cqw, calc((100cqh - 4.5rem) * 1.08), 17rem);
+  width: min(58cqw, calc((100cqh - 4.5rem) * 1), 17rem);
   height: auto;
+  padding: 7%;
+  border-radius: 2px;
+  background: var(--levha-isik);
+  box-shadow: var(--yuksek-golge);
+  rotate: -1.2deg;
 }
 
 .altigram p {
@@ -256,7 +270,7 @@
   }
 
   .altigram :global(svg) {
-    width: min(58cqw, calc((100cqh - 2.5rem) * 1.08), 17rem);
+    width: min(58cqw, calc((100cqh - 2.5rem) * 1), 17rem);
   }
 
   .altigram p {

@@ -4,6 +4,8 @@
   export type NesneAdi = "kahve" | "tarot" | "iching" | "el" | "harita" | "cay" | "sayi" | "defter" | "tabak" | "tabak2" | "sahne" | "ay";
   export const nesneResmi = (ad: string, kucuk = false): string | undefined => RESIM[`../nesne/${ad}${kucuk ? "-k" : ""}.webp`] ?? RESIM[`../nesne/${ad}.webp`];
   const SAYILAR = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "11", "22", "33"];
+  /** Bu sayının taşı var mı (1-9, 11, 22, 33). */
+  export const sayiTasi = (n: number): boolean => SAYILAR.includes(String(n));
 </script>
 
 <script lang="ts">

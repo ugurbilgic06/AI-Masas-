@@ -2,7 +2,8 @@
   // Rehberin o an anlattığı bölüm, canlı okumanın alt sayfasında: el falında avuç çizimi, fincanda şeklin fotoğraftaki
   // kesiti, ötekilerde dayandığı kart, çizgi, gezegen ya da sayı; ilk izlenimde ve kapanışta sözün kendisi. Metnin tamamı
   // okuma sonunda ve defterde durur.
-  import { dil, t } from "../../dil/dil";
+  import { ilkCumle } from "../../cekirdek/yardimci";
+  import { t } from "../../dil/dil";
   import { bolumEtiketleri } from "../../icerik/dayanaklar";
   import { elBolgesi, type Kutu, type YorumBolumu } from "../../okuma/dayanak";
   import Dayanaklar from "./Dayanaklar.svelte";
@@ -27,14 +28,6 @@
     /** Yorum deftere yazıldı: kapanışın altında söylenir. */
     kaydedildi?: boolean;
   } = $props();
-
-  /** Metnin ilk cümlesi (kişinin dilinin kurallarıyla; eski WebView'de metnin kendisi, stil üç satırda keser). */
-  function ilkCumle(metin: string): string {
-    try {
-      for (const { segment } of new Intl.Segmenter(dil(), { granularity: "sentence" }).segment(metin)) if (segment.trim()) return segment.trim();
-    } catch {}
-    return metin;
-  }
 
   const bolge = $derived(tur === "el" ? elBolgesi(bolum.yer) : null);
   const ust = $derived(bolum.konu ? t("You asked") : bolum.tip === "ilk" ? t("At first glance") : bolum.tip === "son" ? t("One last thing") : "");

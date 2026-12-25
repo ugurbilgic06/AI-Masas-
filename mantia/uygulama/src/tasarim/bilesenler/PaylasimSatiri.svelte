@@ -5,7 +5,6 @@
   import { bildir } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM } from "../../cekirdek/ortam";
   import { HEDEFLER, hedefePaylas, type Hedef, type Paylasim } from "../../paylasim/paylas";
-  import { sigdir } from "../sigdir";
   import MarkaSimge from "./MarkaSimge.svelte";
   import Simge from "./Simge.svelte";
 
@@ -36,11 +35,10 @@
 
 <section class="paylasim" aria-label={baslik ?? t("Share")}>
   <h2 class="h3">{baslik ?? t("Share")}</h2>
-  <div class="hedefler" {@attach sigdir("small")}>
+  <div class="hedefler">
     {#each HEDEFLER as h (h.id)}
-      <button class="hedef" onclick={() => paylas(h.id)} disabled={!!mesgul} aria-busy={mesgul === h.id}>
-        {#if h.id === "diger"}<Simge ad="paylas" boyut={20} />{:else}<MarkaSimge ad={h.id} boyut={19} />{/if}
-        <small>{h.id === "diger" ? t("More") : h.ad}</small>
+      <button class="hedef" onclick={() => paylas(h.id)} disabled={!!mesgul} aria-busy={mesgul === h.id} aria-label={h.id === "diger" ? t("More") : h.ad}>
+        {#if h.id === "diger"}<Simge ad="disari" boyut={22} />{:else}<MarkaSimge ad={h.id} boyut={21} />{/if}
       </button>
     {/each}
   </div>
@@ -51,25 +49,30 @@
   margin-top: 2rem;
 }
 
-/* Sakin satır: markalar biçimleri ve adlarıyla tanınır, renkleri mürekkeptir. */
+/* Altı kâğıt pul tek sırada: markalar biçimleriyle tanınır, adları ekran okuyucuya söylenir. */
 .hedefler {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 0.75rem;
-  margin-top: 0.375rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.25rem;
+  max-width: 24rem;
+  margin-top: 0.75rem;
 }
 
 .hedef {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-width: 0;
-  min-height: 48px;
+  display: grid;
+  flex: 0 1 3.125rem;
+  place-items: center;
+  height: 3.125rem;
+  border-radius: 50%;
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
   color: var(--murekkep);
 }
 
-.hedef:nth-child(n + 4) {
-  border-top: 1px solid var(--serit);
+.hedef:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: var(--basili-golge);
+  opacity: 1;
 }
 
 .hedef:disabled {
@@ -78,31 +81,6 @@
 
 .hedef[aria-busy="true"] {
   animation: nefes 0.9s var(--egri) infinite alternate;
-}
-
-.hedef > :global(svg) {
-  flex: none;
-}
-
-small {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-size: 0.9375rem;
-  font-weight: 620;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-@media (max-width: 384px) {
-  .hedefler {
-    column-gap: 0.5rem;
-  }
-
-  .hedef {
-    gap: 0.375rem;
-  }
 }
 
 @keyframes nefes {

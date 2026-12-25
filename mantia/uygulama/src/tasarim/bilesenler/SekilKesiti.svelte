@@ -32,10 +32,13 @@
   position: relative;
   display: block;
   flex: none;
+  box-sizing: content-box;
+  margin: -3px;
   overflow: hidden;
-  border: 2px solid var(--sinir);
+  border: 3px solid var(--levha);
   border-radius: 50%;
   background: var(--keten);
+  box-shadow: var(--kagit-dugme);
 }
 
 img {
