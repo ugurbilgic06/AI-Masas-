@@ -1429,3 +1429,12 @@ textarea.satirli:focus-visible {
   outline: 2px solid var(--uyumlu);
   outline-offset: 6px;
 }
+
+/* Örtüye basılmış kabartma (doğum formunda boş yerler): kenarının altına ışık düşer. */
+:root {
+  --kabartma: drop-shadow(0 1px 0 rgb(255 255 255 / 75%));
+}
+
+:root[data-gorunum="koyu"] {
+  --kabartma: drop-shadow(0 1px 0 rgb(12 4 6 / 55%));
+}

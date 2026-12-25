@@ -71,7 +71,7 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] açılar, orb; element dengesi
 - [x] Vedik: tanıtım, Ay/lagna/Güneş, nakşatra, daşa, 9 dönem
 - [x] Çin: yıl burcu, dört sütun, gün ustası, beş element, Nine Star Ki
-- [x] Daha fazla: yaşam yolu, doğum günü, ad sayıları ya da ad ekleme; Maya, Tay rengi, Kelt ağacı
+- [x] Numeroloji: yaşam yolu, doğum günü, ad sayıları ya da ad ekleme; Maya, Tay rengi, Kelt ağacı
 - [x] paylaşım; rehberle konuş, önündeki yıl, yıldız haritası; eğlence notu
 ### Yıl
 - [x] geri, başlık, tanıtım, bilgisiz hâl, saat bilinmiyor notu, iskelet

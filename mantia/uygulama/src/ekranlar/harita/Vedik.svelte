@@ -90,7 +90,6 @@
     <p class="h3">{v.ay.naksatra.ad}</p>
     <p class="ust-yazi">{t("Moon in pada {0}", v.ay.naksatra.pada)}</p>
   </div>
-  <p class="konak-soz">{naksatraAnlami(v.ay.naksatra.no)}</p>
 </section>
 
 <section class="bolum">
@@ -113,9 +112,12 @@
 </section>
 
 <div class="yuzey daha">
-  <Acilir baslik={t("More")}>
-    <p>{t("Vedic (Jyotish) astrology uses the sidereal zodiac, which sits about {0}° behind the Western one, so your signs may differ.", Math.round(v.ayanamsa))}</p>
+  <Acilir baslik={t("Your nakshatra")}>
+    <p class="konak-soz">{naksatraAnlami(v.ay.naksatra.no)}</p>
     <p>{t("Ruled by {0}. The 27 lunar mansions describe the Moon's mood and your instincts.", dasaAdi(v.ay.naksatra.efendi))}</p>
+  </Acilir>
+  <Acilir baslik={t("Signs")}>
+    <p>{t("Vedic (Jyotish) astrology uses the sidereal zodiac, which sits about {0}° behind the Western one, so your signs may differ.", Math.round(v.ayanamsa))}</p>
   </Acilir>
 </div>
 
@@ -126,10 +128,10 @@
 
 .konak {
   display: grid;
-  grid-template-columns: 8.5rem minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   align-items: center;
   gap: 0.75rem 1.125rem;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 
 .tespih {
@@ -166,11 +168,10 @@
   font-size: 1.75rem;
 }
 
-.konak-soz {
-  grid-column: 1 / -1;
+.daha .konak-soz {
+  color: var(--murekkep);
   font-size: 1.0625rem;
   line-height: 1.5;
-  text-wrap: pretty;
 }
 
 /* Dönemlerin eni yıllarıyla orantılıdır; bugünkünün üstünde kırmızı işaret durur. */
@@ -245,6 +246,10 @@
 .daha {
   margin-top: 1.25rem;
   padding: 0.25rem 1.125rem;
+}
+
+.daha :global(.acilir + .acilir) {
+  border-top: 1px solid var(--cizgi);
 }
 
 .daha p + p {

@@ -47,7 +47,7 @@
 
 {#snippet mum()}<span class="mum isaret" aria-hidden="true">{muhur}</span>{/snippet}
 
-<section class="bolum" aria-busy={yaziliyor}>
+<section class="bolum" aria-label={t("Your chart in words")} aria-busy={yaziliyor}>
   {#if p}
     <article class="portre acik yuzey">
       <h2 class="ust-yazi">{t("Your chart in words")}</h2>
@@ -79,22 +79,24 @@
     <article class={["portre", "zarf", "yuzey", { davet: !yaziliyor, yaziliyor }]} role={yaziliyor ? "status" : undefined}>
       <svg class="kapak" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100L52.5 32.4Q50 34 47.5 32.4Z" /></svg>
       {@render mum()}
-      <h2 class="h2">{t("Your chart in words")}</h2>
       {#if yaziliyor}
+        <h2 class="h2">{t("Your chart in words")}</h2>
         <p class="orta">{t("Writing your portrait. This takes about half a minute.")}</p>
         <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
       {:else}
+        <!-- Başlığa dokununca ne olduğu açılır. -->
+        <div class="nedir">
+          <Acilir>
+            {#snippet baslik()}<span class="h2">{t("Your chart in words")}</span>{/snippet}
+            <p>{t("A short portrait written only from your placements: what you need, how you love, how you work and where you trip over your own feet.")}</p>
+          </Acilir>
+        </div>
         <button class="dugme ikincil" onclick={yaz}>{t("Write my portrait")}</button>
         {#if hata}
           <p class="kucuk-not orta" role="alert">{hata}</p>
         {:else if satisMumkun() && !aboneMi()}
           <p class="kucuk-not orta">{t("The opening is free. Mantia Plus and Pro open all five chapters.")}</p>
         {/if}
-        <div class="nedir">
-          <Acilir baslik={t("More")}>
-            <p>{t("A short portrait written only from your placements: what you need, how you love, how you work and where you trip over your own feet.")}</p>
-          </Acilir>
-        </div>
       {/if}
     </article>
   {/if}
@@ -117,14 +119,14 @@
   justify-items: center;
   overflow: hidden;
   padding-top: 0;
-  padding-bottom: 0.25rem;
+  padding-bottom: 1.125rem;
   text-align: center;
 }
 
 .kapak {
   width: calc(100% + 2.25rem);
   max-width: none;
-  height: 6.5rem;
+  height: 4.5rem;
   margin-inline: -1.125rem;
   overflow: visible;
   filter: var(--nesne-golge);
@@ -176,9 +178,16 @@
 
 .nedir {
   width: 100%;
-  margin-top: -0.25rem;
-  border-top: 1px solid var(--cizgi);
-  text-align: start;
+  margin-block: -0.75rem;
+}
+
+/* Başlık ortada, oku hemen yanında. */
+.nedir :global(.acilir-dugme) {
+  justify-content: center;
+}
+
+.nedir :global(.acilir-dugme .dolgu) {
+  flex: 0 1 auto;
 }
 
 .acik {

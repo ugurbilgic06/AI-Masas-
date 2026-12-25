@@ -538,9 +538,9 @@ const BOLUM = {
     await x.dokun(x.s.getByRole("tab", { name: "Chinese" }), 500);
     const cin = await x.ic(".dosya");
     kontrol("Çin: 1994 yılı 甲戌", /甲/.test(cin) && /戌/.test(cin));
-    await x.dokun(x.s.getByRole("tab", { name: "More" }), 500);
+    await x.dokun(x.s.getByRole("tab", { name: "Numerology" }), 500);
     const diger = await x.ic(".dosya");
-    kontrol("Daha fazla: yaşam yolu 7, Maya 2 Akʼbal, pazar kırmızısı, fındık", /Life Path 7/.test(diger) && /2 Ak/.test(diger) && /red/i.test(diger) && /Hazel/i.test(diger), diger.slice(0, 400));
+    kontrol("Numeroloji: yaşam yolu 7, Maya 2 Akʼbal, pazar kırmızısı, fındık", /Life Path 7/.test(diger) && /2 Ak/.test(diger) && /red/i.test(diger) && /Hazel/i.test(diger), diger.slice(0, 400));
     kontrol("ad sayıları var, ad daveti yok", (await x.say(".taslar button")) === 5 && (await x.say(".ad-ekle")) === 0, String(await x.say(".taslar button")));
     // Açık bölgede davetsiz portre: sahte model yazar, telefonda saklanır.
     // Ağ başına günlük portre sınırı sınama boyunca yükseltilir.
@@ -660,12 +660,17 @@ const BOLUM = {
     kontrol("kişi kaydedildi, uyum açıldı", (await x.ekran()) === "uyum" && (await x.kayit()).kisiler[0].iliski === "friend" && /Sam/.test(await x.ic(".adlar")) && /Leo/.test(await x.ic(".adlar")) && /Pisces/.test(await x.ic(".adlar")), await x.ic(".adlar"));
     const boncuk = await x.say(".boncuk");
     kontrol("ipte 1-7 açı boncuğu", boncuk >= 1 && boncuk <= 7, String(boncuk));
-    const once = await x.ic(".secilen");
-    await x.dokun(x.bul(".boncuk").first());
+    const ilkAci = await x.ic(".secilen h2");
+    kontrol("açılışta ilk boncuk seçili, sözü kâğıtta", (await x.bul(".boncuk").first().getAttribute("aria-pressed")) === "true" && /^Your .* their /.test(ilkAci) && (await x.ic(".secilen .ust-yazi")).length > 3, await x.ic(".secilen"));
+    await x.dokun(x.bul(".ton"));
+    const genel = await x.ic(".secilen h2");
+    kontrol("ipin ortasındaki tona dokununca genel söz gelir", genel === (await x.ic(".ton")) && genel !== ilkAci && (await x.say('.boncuk[aria-pressed="true"]')) === 0, genel);
+    const son = x.bul(".boncuk").last();
+    await x.dokun(son);
     const aci = await x.ic(".secilen h2");
-    kontrol("boncuğa dokununca açı yazar", aci !== once && /^Your .* their /.test(aci), aci);
-    await x.dokun(x.bul(".boncuk").first());
-    kontrol("yeniden dokununca genel söze döner", (await x.ic(".secilen")) === once);
+    kontrol("boncuğa dokununca açı yazar", aci !== genel && aci === (await son.getAttribute("aria-label")), aci);
+    await x.dokun(son);
+    kontrol("yeniden dokununca genel söze döner", (await x.ic(".secilen h2")) === genel);
 
     const gunler = x.bul(".iki-takvim .cetvel button");
     const n = await gunler.count();

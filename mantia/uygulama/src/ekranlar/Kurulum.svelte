@@ -98,7 +98,7 @@
         {t("Your Sun shows how you shine, your Moon how you feel, and your rising sign how you meet the world.")}
       </p>
       <div class="fazlasi yuzey">
-        <Acilir baslik={t("More")}>
+        <Acilir baslik={t("Signs")}>
           <dl class="diger">
             <div>
               <dt>{t("Chinese zodiac")}</dt>
@@ -161,6 +161,12 @@
                 {/if}
               </Tabak>
             </span>
+          {:else}
+            <svg class="kabartma" viewBox="-20 -20 40 40" aria-hidden="true">
+              {#if a.id === "tarih"}<circle r="5.5" /><path d="M0-9.5V-13M0 9.5V13M9.5 0H13M-9.5 0H-13M6.7-6.7 9.2-9.2M-6.7-6.7-9.2-9.2M6.7 6.7 9.2 9.2M-6.7 6.7-9.2 9.2" />
+              {:else if a.id === "saat"}<circle r="12.5" /><path d="M0-8V0L5.5 3.5" />
+              {:else}<circle r="12.5" /><ellipse rx="5.3" ry="12.5" /><path d="M-12.5 0H12.5M-10.8-6.4H10.8M-10.8 6.4H10.8" />{/if}
+            </svg>
           {/if}
         </button>
       {/each}
@@ -256,7 +262,7 @@
   text-wrap: pretty;
 }
 
-/* Üç tabak yeri: cevap gelene dek örtüde boş iz, gelince tabak. Sırası gelen izin kenarı kırmızıdır. */
+/* Üç tabak yeri: cevap gelene dek örtüde soluk kabartma, gelince tabak. Sırası gelen izin kenarı kırmızıdır. */
 .ilerleme {
   display: flex;
   flex: none;
@@ -283,6 +289,31 @@
 .yer:not(:disabled):active {
   transform: translateY(2px);
   opacity: 1;
+}
+
+/* Boş yerde beklenen cevabın resmi: örtüye basılmış soluk kabartma. */
+.kabartma {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--soluk);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  opacity: 0.5;
+  filter: var(--kabartma);
+}
+
+.siradaki .kabartma {
+  opacity: 0.85;
+}
+
+/* Yan yollar ana düğmeden sessizdir. */
+.form-ekrani .bag {
+  color: var(--ikincil);
+  font-weight: 560;
+  text-decoration-color: var(--sinir);
 }
 
 .konan {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Kişinin tabağı: porselen tabağın göbeğinde Güneş burcunun işareti. ben: mavi boyalı tabak, ötekiler kırmızı.
+  // Kişinin tabağı: porselen tabağın göbeğinde, tabağın eğimiyle yatırılmış mürekkep gibi Güneş burcunun işareti. ben: mavi boyalı tabak, ötekiler kırmızı.
   import Nesne from "./Nesne.svelte";
   let { glif = "", ben = false }: { glif?: string; ben?: boolean } = $props();
 </script>
@@ -23,12 +23,14 @@
 
 .isaret {
   position: absolute;
-  top: 47%;
-  left: 49%;
+  top: 44.4cqw;
+  left: 50%;
   color: var(--levha-iz);
-  font-size: 34cqw;
+  font-size: 33cqw;
   line-height: 1;
-  transform: translate(-50%, -50%) scaleY(0.88);
+  transform: translate(-50%, -50%) scaleY(0.79);
+  opacity: 0.9;
+  mix-blend-mode: multiply;
   animation: boyanir 420ms var(--egri);
 }
 
@@ -39,7 +41,7 @@
 @keyframes boyanir {
   from {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.35);
+    transform: translate(-50%, -50%) scale(1.35, 1.07);
   }
 }
 </style>
