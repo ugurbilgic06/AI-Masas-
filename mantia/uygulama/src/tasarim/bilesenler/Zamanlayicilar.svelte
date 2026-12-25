@@ -114,10 +114,9 @@
   min-height: 3rem;
   max-width: min(100%, 21rem);
   padding: 0.625rem 0.875rem;
-  border: 1px solid var(--kamera-cizgi);
-  border-radius: 1rem;
-  background: var(--kamera-plaka);
-  color: var(--kamera-yazi);
+  border-radius: var(--kucuk-yaricap);
+  background: var(--beyaz);
+  color: var(--murekkep);
   line-height: 1.25;
   scroll-snap-align: start;
 }
@@ -135,26 +134,20 @@
 .zaman-sure {
   flex-shrink: 0;
   padding-inline-start: 0.6875rem;
-  border-inline-start: 1px solid var(--kamera-cizgi);
-  color: var(--kamera-vurgu);
+  border-inline-start: 1px solid var(--cizgi);
   font-size: 1.25rem;
   font-weight: 680;
   line-height: 1.1;
   letter-spacing: -0.018em;
 }
 
-.zaman.son {
-  border-color: var(--kamera-zaman);
-}
-
 .son .zaman-sure {
-  color: var(--kamera-zaman);
+  color: var(--vurgu-yazi);
 }
 
 .zaman.onay {
-  border-color: var(--kamera-vurgu);
-  background: var(--kamera-tehlike);
-  color: var(--kamera-yazi);
+  background: var(--vurgu);
+  color: var(--ters);
 }
 
 .onay .zaman-etiket {
@@ -162,8 +155,8 @@
 }
 
 .onay .zaman-sure {
-  border-color: var(--kamera-vurgu);
-  color: var(--kamera-yazi);
+  border-color: currentColor;
+  color: inherit;
 }
 
 @media (max-width: 370px) {

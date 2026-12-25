@@ -1,7 +1,7 @@
 <script lang="ts">
   // Sesli okumanın sahnesi: harita sohbetinde kişinin çarkı, numerolojide sayıları, uygulamanın çektiği tarot kartları ya da
   // attığı paraların altıgramı durur; rehber neyi anlatıyorsa o parlar, kartlar anlatıldıkça döner. Zemin iki görünümde de
-  // gece göğüdür, çizimin renkleri burada gökyüzü renklerine çevrilir.
+  // koyu masa örtüsüdür: çark ve sayılar üstünde açık renkli kâğıttır, örtüye doğrudan yazılan adlar krem renktedir.
   import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
   import { benimHaritam, kayit } from "../../cekirdek/uygulama.svelte";
@@ -101,6 +101,24 @@
 
 .cark-kutu {
   width: min(94cqw, 98cqh, 31rem);
+  --beyaz: var(--levha);
+  --kagit: var(--levha);
+  --keten: var(--porselen-alt);
+  --murekkep: var(--levha-yazi);
+  --ikincil: var(--levha-yazi);
+  --soluk: var(--levha-cizgi);
+  --cizgi: var(--levha-cizgi);
+  --sinir: var(--levha-cizgi);
+  --vurgu-yazi: var(--levha-iz);
+  --vurgu-zemin: var(--levha);
+  --vurgu-sinir: var(--levha-iz);
+  --uyumlu: var(--levha-cizgi);
+  --gergin: var(--levha-iz);
+}
+
+/* AC ve MC kâğıdın dışında, örtünün üstündedir. */
+.cark-kutu :global(.eksen-yazi) {
+  fill: var(--gok-altin);
 }
 
 .yaziyor > * {
@@ -139,19 +157,18 @@
   place-items: center;
   width: clamp(2.75rem, 24cqh, 4.625rem);
   aspect-ratio: 1;
-  border: 1px solid var(--vurgu-sinir);
-  border-radius: 50%;
-  background: var(--beyaz);
-  color: var(--vurgu-yazi);
+  background: var(--levha);
+  color: var(--levha-yazi);
   font-family: var(--baslik);
-  font-size: clamp(1.375rem, 11cqh, 2.125rem);
-  font-weight: 480;
+  font-size: clamp(1.75rem, 17cqh, 3.125rem);
+  font-weight: 700;
+  font-stretch: 88%;
   line-height: 1;
   transition: transform 0.4s var(--egri);
 }
 
 .sayilar .sonuk {
-  opacity: 0.42;
+  opacity: 0.62;
 }
 
 .sayilar .parlak {
@@ -159,8 +176,7 @@
 }
 
 .sayilar .parlak b {
-  border: 2px solid var(--vurgu-yazi);
-  background: var(--vurgu-zemin);
+  background: var(--gok-altin);
   transform: scale(1.12);
 }
 
@@ -178,6 +194,7 @@
 }
 
 .altigram {
+  --kagit: var(--kamera-plaka);
   display: grid;
   gap: clamp(0.5rem, 5cqh, 1.25rem);
   justify-items: center;
@@ -196,16 +213,17 @@
   max-width: 88cqw;
   color: var(--murekkep);
   font-family: var(--baslik);
-  font-size: 1.25rem;
-  font-weight: 480;
-  line-height: 1.25;
+  font-size: 1.375rem;
+  font-weight: 640;
+  font-stretch: 92%;
+  line-height: 1.2;
   text-align: center;
   text-wrap: balance;
 }
 
 .altigram b {
   color: var(--vurgu-yazi);
-  font-weight: 560;
+  font-weight: 640;
 }
 
 /* Kısa telefon: tek kartın adı yanına geçer, üç kartta açılan kartın konumu yazılmaz, altıgramın adı küçülür. */

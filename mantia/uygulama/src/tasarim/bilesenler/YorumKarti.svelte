@@ -59,13 +59,9 @@
 <style>
 .yorum-karti {
   display: flex;
-  align-items: center;
-  gap: 1.125rem;
-  margin-top: 0.8125rem;
-  padding: 0.9375rem 1.0625rem;
-  border: 1px solid var(--cizgi);
-  border-radius: 1.125rem;
-  background: var(--sicak-kart);
+  align-items: flex-start;
+  gap: 1rem;
+  margin-top: 0.75rem;
 }
 
 .yazi {
@@ -79,10 +75,11 @@ h2 {
   display: -webkit-box;
   overflow: hidden;
   font-family: var(--baslik);
-  font-size: 1.4375rem;
-  font-weight: 520;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 7.2vw, 2rem);
+  font-weight: 660;
+  font-stretch: 90%;
+  line-height: 1.1;
+  letter-spacing: -0.022em;
   text-wrap: balance;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -90,8 +87,8 @@ h2 {
 }
 
 h2.konu {
-  font-size: 1.125rem;
-  line-height: 1.3;
+  font-size: 1.1875rem;
+  line-height: 1.25;
   letter-spacing: -0.01em;
   -webkit-line-clamp: 2;
   line-clamp: 2;
@@ -108,11 +105,11 @@ h2.konu {
   display: -webkit-box;
   overflow: hidden;
   font-family: var(--baslik);
-  font-size: 1.1875rem;
-  font-style: italic;
-  font-weight: 440;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
+  font-size: clamp(1.25rem, 5.7vw, 1.625rem);
+  font-weight: 620;
+  font-stretch: 93%;
+  line-height: 1.25;
+  letter-spacing: -0.014em;
   text-wrap: pretty;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
@@ -121,7 +118,7 @@ h2.konu {
 
 .kaydedildi {
   color: var(--ikincil);
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.4;
   text-wrap: pretty;
 }
