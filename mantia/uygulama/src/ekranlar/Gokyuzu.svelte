@@ -5,7 +5,7 @@
   import { onMount } from "svelte";
   import { t } from "../dil/dil";
   import { saatDakika, tarih } from "../dil/tarih";
-  import { geri, git, kartPaylas, kayit, kisiler } from "../cekirdek/uygulama.svelte";
+  import { geri, git, kayit, kisiler } from "../cekirdek/uygulama.svelte";
   import type { Dogum } from "../cekirdek/depo";
   import { gokyuzuHesapla, yildizRengi, yildizYaricapi, type Gokyuzu, type TakimyildizVerisi, type YildizVerisi } from "../gok/gokyuzu";
   import { yereldenUtc } from "../gok/zaman";
@@ -31,7 +31,6 @@
   let veri = $state<{ yildiz: YildizVerisi; takimyildiz: TakimyildizVerisi } | null>(null);
   let cizgiler = $state(true);
   let adlar = $state(true);
-  let paylasiliyor = $state(false);
 
   onMount(async () => {
     const [y, tk] = await Promise.all([import("../gok/veri/yildizlar.json"), import("../gok/veri/takimyildizlar.json")]);
@@ -215,24 +214,13 @@
     if (!gok) return null;
     return { gorsel: await posterCiz(gok), ad: "mantia-star-map.png", metin: posterMetni() };
   }
-
-  async function paylas() {
-    if (!gok || paylasiliyor) return;
-    paylasiliyor = true;
-    try {
-      const b = await posterCiz(gok);
-      if (b) await kartPaylas(b, "mantia-star-map.png", posterMetni());
-    } finally {
-      paylasiliyor = false;
-    }
-  }
 </script>
 
 <div class="ekran gece">
   <header class="ust-cubuk">
     <button class="ikon-dugme" aria-label={t("Back")} onclick={geri}><Simge ad="geri" /></button>
     <span class="ust-baslik" {@attach sigdir()}>{t("Star map")}</span>
-    <button class="ikon-dugme" aria-label={t("Share")} onclick={paylas} disabled={!gok || paylasiliyor}><Simge ad="paylas" kalinlik={2} /></button>
+    <span class="ikon-dugme" aria-hidden="true"></span>
   </header>
 
   <div class="icerik">

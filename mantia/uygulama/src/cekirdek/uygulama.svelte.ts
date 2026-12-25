@@ -174,8 +174,12 @@ export function geri() {
   if (ui.ekran === "okuma" && okuma.etkin) return okuma.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return donusYap();
   if (ui.ekran === "hazirlik" || ui.ekran === "son") return git("oku");
-  if (ui.ekran === "gokyuzu" || ui.ekran === "yil") return git("harita");
-  if (ui.ekran === "uyum" || ui.ekran === "kisi") return git("sen");
+  // Yıldız haritası hem Harita'dan hem Sen'den açılır: açıldığı sekmeye dönülür.
+  if (ui.ekran === "gokyuzu") return git(ui.sekme);
+  if (ui.ekran === "yil") return git("harita");
+  if (ui.ekran === "kisi") return git("uyum");
+  // İki kişinin ekranından önce kişi listesine.
+  if (ui.ekran === "uyum") return ui.kisiId ? void (ui.kisiId = null) : git("sen");
   if (ui.ekran === "kayit") return git("defter");
   if (ui.ekran === "kurulum") return profilVar() || kayit.dogumSonra ? donusYap() : kucult();
   if (ui.ekran !== "oku") return git("oku");
@@ -823,15 +827,6 @@ function geriBakAc(id: string) {
   ui.kayitId = id;
   ui.sekme = "defter";
   git("kayit");
-}
-
-// ---------- paylaşım ----------
-export async function kartPaylas(gorsel: Blob, ad: string, metin: string) {
-  const sonuc = await gorselPaylas(gorsel, ad, metin);
-  if (sonuc === "paylasildi") titres("basari");
-  else if (sonuc === "indirildi") bildir(t("Image saved."));
-  else if (sonuc === "olmadi") bildir(t("Couldn't share. Try again?"), 4500);
-  return sonuc;
 }
 
 // ---------- gök takvimi ----------

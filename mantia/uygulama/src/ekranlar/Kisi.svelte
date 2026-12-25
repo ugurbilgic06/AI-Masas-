@@ -50,8 +50,7 @@
     if (!hazir || !yer) return;
     const k = kisiKaydet({ ...(eski ? { id: eski.id } : {}), ad, iliski, dogum: { tarih, saat: saatYok ? null : saat, yer: $state.snapshot(yer) as Yer } });
     ui.kisiId = k.id;
-    if (eski) geri();
-    else git("uyum");
+    git("uyum");
   }
 
   function sil() {
