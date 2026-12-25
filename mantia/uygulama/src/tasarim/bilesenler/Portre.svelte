@@ -1,16 +1,22 @@
 <script lang="ts">
-  // Harita ekranındaki yazılı portre: kişinin haritasından, düz ve gündelik bir dille yazılmış kısa bir kişilik yazısı.
+  // Harita ekranındaki yazılı portre, mühürlü bir mektuptur: kişinin haritasından, düz ve gündelik bir dille yazılmış kısa bir kişilik yazısı.
   // Başlık, giriş ve imza cümlesi herkese açıktır; beş bölümü Plus ve Pro açar. Bir kez yazılır, telefonda durur.
   import { t } from "../../dil/dil";
   import { aboneMi, benimHaritam, git, isaretAdi, portrem, portreYaz, satisMumkun } from "../../cekirdek/uygulama.svelte";
   import { buyukUclu } from "../../gok/kisi";
+  import { ISARET_SEMBOL } from "../../gok/temel";
   import { portreEtiketleri } from "../../icerik/dayanaklar";
   import { portrePaylasimi } from "../../paylasim/icerik";
   import Dayanaklar from "./Dayanaklar.svelte";
   import PaylasimSatiri from "./PaylasimSatiri.svelte";
-  import Simge from "./Simge.svelte";
+  import Acilir from "./Acilir.svelte";
 
   const p = $derived(portrem());
+  /** Mektubun mumunda kişinin Güneş burcu basılıdır. */
+  const muhur = $derived.by(() => {
+    const k = benimHaritam();
+    return k ? ISARET_SEMBOL[k.harita.cisimler.sun.isaret] : "";
+  });
   let yaziliyor = $state(false);
   let hata = $state("");
 
@@ -39,68 +45,149 @@
   }
 </script>
 
-<section class="bolum" aria-busy={yaziliyor}>
-  <div class="bolum-baslik"><h2>{t("Your chart in words")}</h2></div>
+{#snippet mum()}<span class="mum isaret" aria-hidden="true">{muhur}</span>{/snippet}
 
+<section class="bolum" aria-busy={yaziliyor}>
   {#if p}
-    <article class="portre">
+    <article class="portre acik yuzey">
+      <h2 class="ust-yazi">{t("Your chart in words")}</h2>
       <h3 class="h2">{p.baslik}</h3>
       <p class="acilis">{p.acilis}</p>
       {#if p.tam}
-        {#each p.bolumler as b, i (b.id)}
-          <details open={i === 0}>
-            <summary><h4>{b.baslik}</h4><Simge ad="asagi" boyut={20} /></summary>
-            <div class="bolum-metni">
-              <p>{b.metin}</p>
-              <Dayanaklar etiketler={portreEtiketleri(b.dayanak)} />
-            </div>
-          </details>
-        {/each}
+        <div class="bolumler">
+          {#each p.bolumler as b (b.id)}
+            <Acilir baslik={b.baslik}>
+              <div class="bolum-metni">
+                <p>{b.metin}</p>
+                <Dayanaklar etiketler={portreEtiketleri(b.dayanak)} />
+              </div>
+            </Acilir>
+          {/each}
+        </div>
       {:else if satisMumkun()}
         <ul class="kilitli">
-          {#each p.bolumler as b (b.id)}<li>{b.baslik}<Simge ad="kilit" boyut={17} /></li>{/each}
+          {#each p.bolumler as b (b.id)}<li><b>{b.baslik}</b><i aria-hidden="true"></i></li>{/each}
         </ul>
-        <button class="dugme" onclick={() => git("abonelik")}>{t("Open all five chapters")}</button>
+        <button class="dugme ikincil" onclick={() => git("abonelik")}>{t("Open all five chapters")}</button>
         <p class="kucuk-not orta">{t("Included with Mantia Plus and Pro.")}</p>
       {/if}
-      <p class="imza">{p.imza}</p>
+      <div class="son"><p class="imza">{p.imza}</p>{@render mum()}</div>
     </article>
     {#if hata}<p class="kucuk-not" role="alert">{hata}</p>{/if}
     {#key p.imza}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your portrait")} />{/key}
-  {:else if yaziliyor}
-    <article class="portre" role="status">
-      <p class="yaziliyor">{t("Writing your portrait. This takes about half a minute.")}</p>
-      <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
-    </article>
   {:else}
-    <article class="portre davet">
-      <p>{t("A short portrait written only from your placements: what you need, how you love, how you work and where you trip over your own feet.")}</p>
-      <button class="dugme" onclick={yaz}>{t("Write my portrait")}</button>
-      {#if hata}
-        <p class="kucuk-not orta" role="alert">{hata}</p>
-      {:else if satisMumkun() && !aboneMi()}
-        <p class="kucuk-not orta">{t("The opening is free. Mantia Plus and Pro open all five chapters.")}</p>
+    <article class={["portre", "zarf", "yuzey", { davet: !yaziliyor, yaziliyor }]} role={yaziliyor ? "status" : undefined}>
+      <svg class="kapak" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100L52.5 32.4Q50 34 47.5 32.4Z" /></svg>
+      {@render mum()}
+      <h2 class="h2">{t("Your chart in words")}</h2>
+      {#if yaziliyor}
+        <p class="orta">{t("Writing your portrait. This takes about half a minute.")}</p>
+        <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
+      {:else}
+        <button class="dugme ikincil" onclick={yaz}>{t("Write my portrait")}</button>
+        {#if hata}
+          <p class="kucuk-not orta" role="alert">{hata}</p>
+        {:else if satisMumkun() && !aboneMi()}
+          <p class="kucuk-not orta">{t("The opening is free. Mantia Plus and Pro open all five chapters.")}</p>
+        {/if}
+        <div class="nedir">
+          <Acilir baslik={t("More")}>
+            <p>{t("A short portrait written only from your placements: what you need, how you love, how you work and where you trip over your own feet.")}</p>
+          </Acilir>
+        </div>
       {/if}
     </article>
   {/if}
 </section>
 
 <style>
-/* Harita ekranındaki kâğıdın üstüne yazılır, kendi kutusu yoktur. */
 .portre {
+  position: relative;
   display: grid;
   gap: 1rem;
+  padding: 1.5rem 1.125rem;
 }
 
 .portre p {
   text-wrap: pretty;
 }
 
+/* Zarf: kapağı aşağı iner, ucunda kırmızı mum. */
+.zarf {
+  justify-items: center;
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 0.25rem;
+  text-align: center;
+}
+
+.kapak {
+  width: calc(100% + 2.25rem);
+  max-width: none;
+  height: 6.5rem;
+  margin-inline: -1.125rem;
+  overflow: visible;
+  filter: var(--nesne-golge);
+}
+
+.kapak path {
+  fill: var(--beyaz);
+  stroke: var(--cizgi);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.mum {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%;
+  background: var(--boncuk-kirmizi);
+  box-shadow: var(--dugme-golge);
+  color: var(--pirinc-isik);
+  font-size: 1.875rem;
+  line-height: 1;
+}
+
+.zarf .mum {
+  z-index: 1;
+  margin-top: -3.875rem;
+}
+
+.zarf .h2 {
+  font-size: 1.75rem;
+}
+
+.zarf .dugme {
+  width: auto;
+  min-width: 60%;
+}
+
+.zarf .iskelet {
+  width: 100%;
+  padding-bottom: 1.25rem;
+}
+
+.zarf.yaziliyor .mum {
+  animation: isinir 1.6s ease-in-out infinite alternate;
+}
+
+.nedir {
+  width: 100%;
+  margin-top: -0.25rem;
+  border-top: 1px solid var(--cizgi);
+  text-align: start;
+}
+
+.acik {
+  gap: 0.75rem;
+}
+
 .acilis {
-  font-size: 1.1875rem;
+  font-size: 1.125rem;
   line-height: 1.48;
-  letter-spacing: -0.008em;
 }
 
 .acilis,
@@ -110,104 +197,71 @@
   user-select: text;
 }
 
-details {
+.bolumler {
+  border-block: 1px solid var(--cizgi);
+}
+
+.bolumler :global(.acilir + .acilir) {
   border-top: 1px solid var(--cizgi);
-}
-
-.acilis + details {
-  margin-top: 0.25rem;
-}
-
-details + details {
-  margin-top: -1rem;
-}
-
-summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 3.375rem;
-  padding-block: 0.75rem;
-  cursor: pointer;
-  list-style: none;
-}
-
-summary::-webkit-details-marker {
-  display: none;
-}
-
-summary:focus-visible {
-  outline: 3px solid var(--odak);
-  outline-offset: 3px;
-}
-
-summary h4 {
-  min-width: 0;
-  font-size: 1.1875rem;
-  font-weight: 680;
-  line-height: 1.28;
-  letter-spacing: -0.012em;
-  text-wrap: balance;
-}
-
-summary > :global(svg) {
-  color: var(--ikincil);
-  transition: transform 0.2s var(--egri);
-}
-
-details[open] summary > :global(svg) {
-  transform: rotate(180deg);
 }
 
 .bolum-metni {
   display: grid;
   gap: 0.875rem;
-  padding-bottom: 1.25rem;
   font-size: 1.0625rem;
   line-height: 1.52;
 }
 
+/* Kapalı bölüm: başlığı okunur, yazısının yeri silik bir satırdır. */
 .kilitli {
   display: grid;
+  gap: 0.875rem;
+  padding-block: 0.875rem;
   border-top: 1px solid var(--cizgi);
 }
 
-.kilitli li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  min-height: 3rem;
-  padding-block: 0.625rem;
-  color: var(--ikincil);
+.kilitli b {
   font-size: 1.0625rem;
-  font-weight: 620;
   line-height: 1.3;
 }
 
-.kilitli li + li {
-  border-top: 1px solid var(--cizgi);
+.kilitli i {
+  display: block;
+  height: 0.5rem;
+  margin-top: 0.375rem;
+  border-radius: 99px;
+  background: var(--keten);
+}
+
+.kilitli li:nth-child(even) i {
+  width: 72%;
+}
+
+.son {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.25rem;
 }
 
 .imza {
-  padding-top: 1rem;
-  border-top: 2px solid var(--murekkep);
-  font-size: 1.375rem;
+  flex: 1;
+  min-width: 0;
+  font-size: 1.3125rem;
   font-weight: 640;
   font-stretch: 92%;
   line-height: 1.25;
   letter-spacing: -0.014em;
 }
 
-.yaziliyor,
-.davet > p:first-child {
-  font-size: 1.0625rem;
-  line-height: 1.55;
+.portre .orta {
+  margin-top: -0.25rem;
+  text-align: center;
 }
 
-.portre .orta {
-  margin-top: -0.375rem;
-  text-align: center;
+@keyframes isinir {
+  to {
+    transform: scale(1.07);
+  }
 }
 </style>
