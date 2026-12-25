@@ -27,6 +27,7 @@
   let silOnay = $state(false);
   let siliniyor = $state(false);
   let silZ = 0;
+  let silAn = 0;
 
   const saatYazisi = $derived.by(() => {
     const dk = kayit.bildirim?.dk ?? 8 * 60;
@@ -55,10 +56,13 @@
   async function sil() {
     if (!silOnay) {
       silOnay = true;
+      silAn = Date.now();
       clearTimeout(silZ);
       silZ = window.setTimeout(() => (silOnay = false), 5000);
       return;
     }
+    // Hızlı çift dokunuş onay sayılmaz.
+    if (Date.now() - silAn < 600) return;
     siliniyor = true;
     await verileriSil();
     siliniyor = false;

@@ -238,6 +238,11 @@
   pointer-events: none;
 }
 
+/* Altında yerinde duran düğme olan ekranda bildirim düğmenin üstüne çıkar. */
+.kok:has(:global(.alt-alan)) .bildirim {
+  bottom: calc(10rem + var(--alt));
+}
+
 .bildirim.menulu {
   bottom: calc(var(--menu) + 0.875rem);
 }

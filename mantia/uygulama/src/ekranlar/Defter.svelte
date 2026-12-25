@@ -6,6 +6,8 @@
   const PARCA = 40;
   /** Çizilen kayıt sayısı: deftere dönünce liste kaydırıldığı yere kadar yine çizilir. */
   let cizilen = PARCA;
+  /** Yazılmakta olan not: başka sekmeye geçip dönünce kaldığı gibi durur. */
+  let taslak: string | null = null;
 </script>
 
 <script lang="ts">
@@ -31,8 +33,9 @@
   const onceki = kayitAcildi ? sakli : { suzgec: "hepsi" as Suzgec, arama: "", secili: "" };
   kayitAcildi = false;
   let suzgec = $state<Suzgec>(onceki.suzgec);
-  let yaziyor = $state(false);
-  let not = $state("");
+  let yaziyor = $state(taslak !== null);
+  let not = $state(taslak ?? "");
+  $effect(() => void (taslak = yaziyor && not.trim() ? not : null));
 
   const tum = $derived(defter());
   // Geri bakma zamanı gelen okumalar; defter açıkken günü gelen, uygulamaya dönünce görünür.
@@ -117,7 +120,7 @@
 </script>
 
 {#snippet cip(o: Oruntu, ad: string)}
-  <button class={["cip", { sec: secili === o.anahtar }]} aria-pressed={secili === o.anahtar} onclick={() => desenSec(o)}><span>{ad}</span><b>{o.adet}</b></button>
+  <button class={["cip", { sec: secili === o.anahtar }]} aria-pressed={secili === o.anahtar} onclick={() => desenSec(o)}><span>{ad}</span><b>{o.ids.size}</b></button>
 {/snippet}
 
 <div class="ekran sekmeli" {@attach kaydirmaYeri("defter")}>
@@ -178,7 +181,7 @@
 
       {#if oruntu && (desen || !arama.trim())}
         <section class="oruntu">
-          <div class="oruntu-bas"><h2 class="h3">{t("Patterns")}</h2><small>{t("{0} readings", oruntu.okuma)}</small></div>
+          <div class="oruntu-bas"><h2 class="h3">{t("Patterns")}</h2><small>{t("{0} readings", okumaSayisi)}</small></div>
           {#if oruntu.kartlar.length || oruntu.takim || oruntu.ters}
             <div class="ciplar" role="group" aria-label={t("Cards")}>
               <span class="cip-ad">{t("Cards")}</span>

@@ -1,6 +1,7 @@
 <script lang="ts">
   // Okuma sonu: başlıkta kişinin sorusu, altında okunan şey ve bölümlerin metni (SonucMasasi), rehberin özeti, paylaşım,
   // deftere not; süre bittiyse plan teklifi.
+  import { onDestroy } from "svelte";
   import { t } from "../dil/dil";
   import { saatDakika } from "../dil/tarih";
   import { aboneMi, defter, devamKaydi, durum, git, hazirlikAc, kayitNotu, okuma, okumayaDevam, panelAc, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
@@ -76,13 +77,19 @@
   const sakin = $derived(s.kod !== "kullanici" || teklif || ek);
   const ilerler = $derived(!sakin && s.bolumler.filter((b) => b.tip === "parca").length > 1);
 
+  const defterId = okuma.defterId;
   let not = $state(okuma.defterId ? (defter().find((k) => k.id === okuma.defterId)?.not ?? "") : "");
   let notKaydedildi = $state(false);
   function notuKaydet() {
-    if (!okuma.defterId) return;
-    kayitNotu(okuma.defterId, not);
+    if (!defterId) return;
+    kayitNotu(defterId, not);
     notKaydedildi = true;
   }
+  /** Kaydet'e basılmadan alandan ya da ekrandan çıkılırsa yazılan kaybolmaz. */
+  function notuSakla() {
+    if (defterId && not.trim() !== (defter().find((k) => k.id === defterId)?.not ?? "")) notuKaydet();
+  }
+  onDestroy(notuSakla);
 
   // Paylaşım: rehberin kapanış sözü ve özeti (yoksa son notu), kartlar, altıgram ya da semboller ve okumanın fotoğrafı.
   const paylasilir = !engel && !!(s.ozet || s.sonNot || s.kartlar.length || s.semboller.length || s.bolumler.length || ag);
@@ -163,7 +170,7 @@
           <h2 class="h3">{t("Saved to your journal")}</h2>
           <button class="bag" onclick={() => git("defter")}>{t("Open journal")}</button>
         </div>
-        <textarea class="alan" rows="3" maxlength="2000" placeholder={t("How does it feel? Add a note for later.")} bind:value={not} oninput={() => (notKaydedildi = false)}></textarea>
+        <textarea class="alan" rows="3" maxlength="2000" placeholder={t("How does it feel? Add a note for later.")} bind:value={not} oninput={() => (notKaydedildi = false)} onblur={notuSakla}></textarea>
         <div class="not-eylem">
           <button class="dugme ikincil orta" onclick={notuKaydet} disabled={notKaydedildi}>{notKaydedildi ? t("Saved") : t("Save note")}</button>
         </div>

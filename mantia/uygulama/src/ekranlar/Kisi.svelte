@@ -18,6 +18,7 @@
   let yer = $state<Yer | null>(eski?.dogum.yer ?? null);
   let silOnay = $state(false);
   let silZ = 0;
+  let silAn = 0;
 
   const ILISKILER: { id: NonNullable<Kisi["iliski"]>; ad: string }[] = [
     { id: "partner", ad: t("Partner") },
@@ -52,10 +53,13 @@
     if (!eski) return;
     if (!silOnay) {
       silOnay = true;
+      silAn = Date.now();
       clearTimeout(silZ);
       silZ = window.setTimeout(() => (silOnay = false), 4000);
       return;
     }
+    // Hızlı çift dokunuş onay sayılmaz.
+    if (Date.now() - silAn < 600) return;
     kisiSil(eski.id);
     ui.kisiId = null;
     git("uyum");

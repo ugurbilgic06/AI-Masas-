@@ -870,6 +870,10 @@
    "n": "sabit değer · ekran: icerik/harita-anlamlari.ts"
   },
   {
+   "k": "Eclipses ahead",
+   "n": "ekran: ekranlar/Bugun.svelte"
+  },
+  {
    "k": "Eclipses are traditionally read as a time to close one chapter and open another.",
    "n": "ekran: ekranlar/Yil.svelte"
   },
@@ -2454,10 +2458,6 @@
    "n": "sabit değer · ekran: okuma/tarot.ts"
   },
   {
-   "k": "R",
-   "n": "ekran: ekranlar/Harita.svelte"
-  },
-  {
    "k": "Rabbit",
    "n": "sabit değer · ekran: icerik/adlar.ts"
   },
@@ -2775,7 +2775,7 @@
   },
   {
    "k": "Show all {0}",
-   "n": "{0} = hesap.transit.length · ekran: ekranlar/Bugun.svelte"
+   "n": "{0} = hesap.transit.length | {0} = acilar.length · ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
   },
   {
    "k": "Show each throw to the camera. Your guide records the line and builds the hexagram from the bottom up.",
@@ -2783,7 +2783,7 @@
   },
   {
    "k": "Show fewer",
-   "n": "ekran: ekranlar/Bugun.svelte"
+   "n": "ekran: ekranlar/Bugun.svelte, ekranlar/Harita.svelte"
   },
   {
    "k": "Show less",
@@ -5411,7 +5411,7 @@
   },
   {
    "k": "{0} min of live reading to try",
-   "n": "{0} = Math.max(0, kalanDk) · ekran: ekranlar/Sen.svelte"
+   "n": "{0} = kalanDk | {0} = Math.max(0, kalanDk) · ekran: ekranlar/Hazirlik.svelte, ekranlar/Sen.svelte"
   },
   {
    "k": "{0} min of live readings left",
@@ -5451,7 +5451,7 @@
   },
   {
    "k": "{0} readings",
-   "n": "{0} = okumaSayisi | {0} = oruntu.okuma · ekran: ekranlar/Defter.svelte"
+   "n": "{0} = okumaSayisi · ekran: ekranlar/Defter.svelte"
   },
   {
    "k": "{0} remembers where you were. Your minutes only run while {0} is with you.",

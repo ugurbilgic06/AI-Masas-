@@ -33,6 +33,7 @@
   let not = $state("");
   let silOnay = $state(false);
   let silZ = 0;
+  let silAn = 0;
   $effect.pre(() => {
     not = k?.not ?? "";
   });
@@ -54,10 +55,13 @@
     if (!k) return;
     if (!silOnay) {
       silOnay = true;
+      silAn = Date.now();
       clearTimeout(silZ);
       silZ = window.setTimeout(() => (silOnay = false), 4000);
       return;
     }
+    // Hızlı çift dokunuş onay sayılmaz.
+    if (Date.now() - silAn < 600) return;
     defterSil(k.id);
     geri();
   }

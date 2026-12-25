@@ -60,7 +60,7 @@ async function sayfa(tarayici, izinli, onceki) {
   page.on("pageerror", (e) => console.log("  SAYFA HATASI:", e.message));
   page.on("console", (m) => m.type() === "error" && !/WebSocket|ERR_|404|NotAllowedError|Permission/.test(m.text()) && console.log("  KONSOL:", m.text().slice(0, 200)));
   await page.goto(ADRES);
-  await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
+  await page.locator(".gok").waitFor({ timeout: 15000 });
   return { ctx, page };
 }
 const ekranAdi = (page) => page.evaluate(() => window.__mantia?.ui?.ekran);
@@ -70,7 +70,7 @@ const ekran = (page, ad) => page.screenshot({ path: `${CIKTI}/${ad}.png` });
 
 /** Oku → Kahve fincanı kartı → hazırlık ekranı. */
 async function kahveHazirlik(page) {
-  await page.getByRole("button", { name: /Coffee cup/ }).first().click();
+  await page.locator(".masa").getByRole("button", { name: /Coffee cup/ }).first().click();
   await page.waitForFunction(() => window.__mantia?.ui?.ekran === "hazirlik", null, { timeout: 8000 });
 }
 /** Hazırlıktan canlı ekrana geçer (kamera açılır, rehber henüz çağrılmadı). */
@@ -139,7 +139,7 @@ try {
     try {
       // WebSocket yönlendirmesi sayfa açılırken yerleşir: yönlendirme kurulduktan sonra sayfa yeniden yüklenir.
       await page.reload();
-      await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
+      await page.locator(".gok").waitFor({ timeout: 15000 });
       await okumayaGir(page);
       await rehberiCagir(page);
       await page.locator(".altyazi").first().waitFor({ timeout: 30000 });
@@ -222,7 +222,7 @@ try {
     });
     try {
       await page.reload();
-      await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
+      await page.locator(".gok").waitFor({ timeout: 15000 });
       await okumayaGir(page);
       await rehberiCagir(page);
       await page.locator(".altyazi").first().waitFor({ timeout: 30000 });
@@ -392,7 +392,7 @@ try {
     });
     try {
       await page.reload(); // yönlendirme sayfa açılırken yerleşir
-      await page.locator(".gok-seridi").waitFor({ timeout: 15000 });
+      await page.locator(".gok").waitFor({ timeout: 15000 });
       await okumayaGir(page);
       const d = page.getByRole("button", { name: "Call Selene" });
       await d.waitFor({ timeout: 20000 });
@@ -490,7 +490,7 @@ try {
     const { ctx, page } = await sayfa(t, true);
     try {
       await page.reload();
-      await page.locator(".gok-seridi").waitFor();
+      await page.locator(".gok").waitFor();
       await okumayaGir(page);
       await rehberiCagir(page);
       const t0 = Date.now();
@@ -504,9 +504,9 @@ try {
       await ekran(page, "7-kota-bitis");
       await page.getByRole("button", { name: "Back to readings" }).first().click();
       await bekle(300);
-      const hemen = await page.locator("button.cip.dakika").innerText();
+      const hemen = await page.locator("button.dakika").innerText();
       await bekle(2500);
-      const sonra = await page.locator("button.cip.dakika").innerText();
+      const sonra = await page.locator("button.dakika").innerText();
       not("Oku'da hemen \"Get minutes\" yazıyor", /Get minutes/.test(hemen) && /Get minutes/.test(sonra), `hemen: ${JSON.stringify(hemen.trim())}, 2,5 sn sonra: ${JSON.stringify(sonra.trim())}`);
       await ekran(page, "8-kota-oku");
     } catch (e) {
@@ -629,7 +629,7 @@ try {
       window.Capacitor = { getPlatform: () => "web", Plugins: { YasSinyali: { kontrol: async () => { window.__sorulan++; return window.__yas ?? { uygulanir: false, durum: "yok" }; } } } };
     });
     const sor = (cevap) => page.evaluate((c) => { window.__yas = c; localStorage.removeItem("mantia.yas"); document.dispatchEvent(new Event("visibilitychange")); }, cevap);
-    const acik = page.locator(".gok-seridi");
+    const acik = page.locator(".gok");
     try {
       await bekle(600);
       await page.evaluate(() => document.dispatchEvent(new Event("visibilitychange")));

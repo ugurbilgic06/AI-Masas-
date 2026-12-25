@@ -81,6 +81,8 @@
   });
 
   const acilar = $derived(k ? k.harita.acilar.slice(0, 12) : []);
+  let tumAcilar = $state(false);
+  const gorunenAcilar = $derived(tumAcilar ? acilar : acilar.slice(0, 5));
 
   // Paylaşım: büyük üçlü, yaşam yolu ve Çin burcu (doğum tarihi, saati ve yeri karta yazılmaz).
   function kartHazirla() {
@@ -117,6 +119,25 @@
 
   const LISTE: Cisim[] = [...CISIMLER];
 </script>
+
+{#snippet gecisler()}
+  <section class="bolum">
+    <button class="konus" onclick={() => hazirlikAc("harita")}>
+      <span class="dolgu"><b>{t("Talk it through with {0}", rehber.ad)}</b><small>{t("A live voice reading of your chart. Ask about love, work or what's ahead this year.")}</small></span>
+      <Simge ad="sag" boyut={20} />
+    </button>
+    {#if OZELLIKLER.onundekiYil}
+      <button class="gecis ilk-gecis" onclick={() => git("yil")}>
+        <span class="dolgu"><b>{t("Your year ahead")}</b><small>{t("Transits and eclipses on your chart, month by month.")}</small></span>
+        <Simge ad="sag" boyut={18} />
+      </button>
+    {/if}
+    <button class="gecis" onclick={() => git("gokyuzu")}>
+      <span class="dolgu"><b>{t("The sky the night you were born")}</b><small>{t("Your personal star map, ready to share.")}</small></span>
+      <Simge ad="sag" boyut={18} />
+    </button>
+  </section>
+{/snippet}
 
 <div class="ekran sekmeli" {@attach kaydirmaYeri("harita")}>
   <div class="icerik">
@@ -156,6 +177,7 @@
         </section>
 
         {#if !ucretliKapali()}<Portre />{/if}
+        {@render gecisler()}
 
         <section class="bolum">
           <div class="bolum-baslik"><h2>{t("Your Big Three")}</h2></div>
@@ -206,18 +228,22 @@
           <section class="bolum">
             <div class="bolum-baslik"><h2>{t("Key aspects")}</h2></div>
             <ul class="cizgili">
-              {#each acilar as a, i (i)}
+              {#each gorunenAcilar as a, i (i)}
                 {const uyumlu = $derived(a.tur === "trine" || a.tur === "sextile")}
                 <li class="aci-satir">
                   <span class={["im", "isaret", "aci", { uyumlu, gergin: a.tur === "square" || a.tur === "opposition" }]} aria-hidden="true">{ACI_SEMBOL[a.tur]}</span>
                   <span class="dolgu">
                     <b>{t("{0} {1} {2}", cisimAdi(a.a), kucuk(aciAdi(a.tur)), cisimAdi(a.b))}</b>
-                    <small>{aciSozu(a.tur)}</small>
+                    <!-- Açı türünün anlamı ilk geçtiği satırda yazar. -->
+                    {#if gorunenAcilar.findIndex((x) => x.tur === a.tur) === i}<small>{aciSozu(a.tur)}</small>{/if}
                   </span>
                   <span class="orb">{t("orb {0}°", ondalik(a.orb))}</span>
                 </li>
               {/each}
             </ul>
+            {#if acilar.length > 5}
+              <button class="bag" onclick={() => (tumAcilar = !tumAcilar)}>{tumAcilar ? t("Show fewer") : t("Show all {0}", acilar.length)}</button>
+            {/if}
           </section>
         {/if}
 
@@ -399,22 +425,7 @@
 
       {#key dogumYazisi}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your chart")} />{/key}
 
-      <section class="bolum">
-        <button class="konus" onclick={() => hazirlikAc("harita")}>
-          <span class="dolgu"><b>{t("Talk it through with {0}", rehber.ad)}</b><small>{t("A live voice reading of your chart. Ask about love, work or what's ahead this year.")}</small></span>
-          <Simge ad="sag" boyut={20} />
-        </button>
-        {#if OZELLIKLER.onundekiYil}
-          <button class="gecis ilk-gecis" onclick={() => git("yil")}>
-            <span class="dolgu"><b>{t("Your year ahead")}</b><small>{t("Transits and eclipses on your chart, month by month.")}</small></span>
-            <Simge ad="sag" boyut={18} />
-          </button>
-        {/if}
-        <button class="gecis" onclick={() => git("gokyuzu")}>
-          <span class="dolgu"><b>{t("The sky the night you were born")}</b><small>{t("Your personal star map, ready to share.")}</small></span>
-          <Simge ad="sag" boyut={18} />
-        </button>
-      </section>
+      {#if bolum !== "bati"}{@render gecisler()}{/if}
       <p class="eglence-notu">{t("Mantia is for reflection and entertainment. Astrology describes possibilities, not certainties.")}</p>
     {/if}
   </div>
@@ -457,8 +468,10 @@
 /* Dosya sekmeleri: seçilen sekme altındaki kâğıtla birleşir. Kâğıt ekranın iki yanına yaklaşır, uzun yazıya yer açılır. */
 .sekmeler {
   --tasma: calc(var(--kenar) - 0.5rem);
-  position: relative;
-  z-index: 1;
+  position: sticky;
+  z-index: 2;
+  top: var(--ust);
+  background: var(--kagit);
   display: grid;
   grid-auto-columns: minmax(0, auto);
   grid-auto-flow: column;

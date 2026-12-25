@@ -51,6 +51,9 @@
   } | null>(null);
   /** Yarın ya da sonraki ilk gök olayı. */
   const siradaki = $derived(hesap?.olaylar.find((o) => o.an >= new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1)));
+  /** "The sky this month": önümüzdeki 31 gün; yukarıda yazan sıradaki olay yinelenmez, tutulmalar kendi bölümündedir. */
+  const buAy = $derived(hesap?.olaylar.filter((o) => o.ne !== "tutulma" && o !== siradaki && o.an.getTime() - simdi.getTime() < 31 * 86_400_000) ?? []);
+  const tutulmaListesi = $derived(hesap?.olaylar.filter((o) => o.ne === "tutulma" && o !== siradaki) ?? []);
   let tumTransitler = $state(false);
 
   // Günlük yorum
@@ -360,9 +363,17 @@
               <span class="dolgu"><b>{t("{0} is retrograde", cisimAdi(c))}</b><small>{geriAnlami(c)}</small></span>
             </li>
           {/each}
-          {#each hesap.olaylar as o, i (i)}{@render olaySatiri(o)}{/each}
+          {#each buAy as o, i (i)}{@render olaySatiri(o)}{/each}
         </ul>
       </section>
+      {#if tutulmaListesi.length}
+        <section class="bolum">
+          <div class="bolum-baslik"><h2>{t("Eclipses ahead")}</h2></div>
+          <ul class="cizgili">
+            {#each tutulmaListesi as o, i (i)}{@render olaySatiri(o)}{/each}
+          </ul>
+        </section>
+      {/if}
     {:else}
       <div class="iskelet bolum" aria-hidden="true"><i></i><i></i><i></i></div>
     {/if}
