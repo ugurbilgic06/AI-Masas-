@@ -59,7 +59,7 @@ const VARSAYILAN = {
   katalog_acik: 1, // 1.2 kataloğu: "katalog": 2 alanlı yeni projeler k parametresi göndermeyen eski uygulamalara (1.0, 1.1) bu ayar 2 olunca açılır; 1.2 uygulaması k=2 gönderip hep görür, site hepsini gösterir
   goster: 1, // 2.0.1 teknik gösterimi: yetenek=goster gönderen uygulamada hocaya goster aracı (çizimli kareler) verilir; 0 aracı kapatır, öğretme yöntemi sözlü kalır
   hafiza: 1, // 2.0 hoca hafızası: uygulamanın telefonda tuttuğu ders notu (ozet, dondu, ders, sira, ilmek) derse bağlam olarak girer, sunucu saklamaz; 0 notu yok sayar (1.x göndermez)
-  adim_say: 0, // kimliksiz adım sayacı (KIMLIKSIZ_ADIM ve tavan): 0 kapalı, 1 açık. Kapalıyken uygulama göndermez, sunucu yazmaz
+  adim_say: 0, // kimliksiz adım sayacı (KIMLIKSIZ_ADIM ve tavan) ve bütün adımların dış/biz/robot ayrımı: 0 kapalı, 1 açık. Kapalıyken uygulama göndermez, sunucu yazmaz
 };
 
 const TURLER = {
@@ -1084,7 +1084,7 @@ async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
     console.log("ayrim", String(e));
   }
 }
-// Adımların aynı ayrımı. Tablo yoksa yalnız toplam tutulur.
+// Adımların aynı ayrımı (ayar: adim_say). Tablo yoksa yalnız toplam tutulur.
 async function adimAyrimYaz(env, g, platform, ad, sinif, n) {
   try {
     await env.DB.prepare(
@@ -2760,7 +2760,7 @@ export class Merkez extends DurableObject {
     )
       .bind(g, platform, ad, n, yeni)
       .run();
-    if (sinif && n) await adimAyrimYaz(this.env, g, platform, ad, sinif, n);
+    if (sinif && n && (await this.ayarlar()).adim_say) await adimAyrimYaz(this.env, g, platform, ad, sinif, n);
   }
   async acilisGunu() {
     const g = gun();
@@ -4600,7 +4600,7 @@ function monitorHtml(mon, kod) {
 <p>Her içerik üreticisine, QR'a ya da reklama ayrı kod: <b>atolyem.vardan.systems/i/<i>kod</i></b> (küçük harf, rakam, tire). Telefon mağazaya kampanya koduyla gider (App Store'da ct, Play'de utm_source); kurulumlar mağaza panellerinde aynı kodla görünür. Önizleme botları sayılmaz.</p>
 ${tik ? `<table><tr><th>Kod</th><th>iPhone</th><th>Android</th><th>Bilgisayar</th><th>Toplam</th></tr>${tik}</table>` : "<p>Henüz tıklama yok.</p>"}
 <h3 id="adimlar">Adımlar (son 7 gün)</h3>
-<p>basla-ders: cihaz başına günde bir. ${KIMLIKSIZ_ADIM[0]}-${KIMLIKSIZ_ADIM.at(-1)}: kurulum başına bir, kimliksiz; bunlar ve tavan yalnız sayaç açıkken yazılır. Dış, biz ve robot ayrımı göçten (goc-adim.sql) beri tutulur; önceki günler yalnız toplamda.</p>
+<p>basla-ders: cihaz başına günde bir. ${KIMLIKSIZ_ADIM[0]}-${KIMLIKSIZ_ADIM.at(-1)}: kurulum başına bir, kimliksiz; bunlar ve tavan yalnız sayaç açıkken yazılır. Dış, biz ve robot ayrımı da yalnız sayaç açıkken yazılır; kapalıyken sayılan yalnız toplamdadır.</p>
 ${adimTablosu ? `<table><tr><th>Telefon</th><th>Adım</th><th>Toplam</th><th>Dış</th><th>Biz</th><th>Robot</th></tr>${adimTablosu}</table>` : "<p>Henüz adım yok.</p>"}
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}"><label>Kimliksiz adım sayacı (0 kapalı, 1 açık)<input name="adim_say" value="${kacis(mon.ayar?.adim_say)}"></label><button>Kaydet</button></form>
 <h3>Harcama ya da kurulum gir</h3>

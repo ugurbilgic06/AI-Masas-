@@ -1,6 +1,7 @@
 // İlk dersin günlük adımları (sunucu 0.13.14). Önce baslat.sh, sonra node atolyem/deneme/adim.mjs.
 // Günün mevcut toplamlarına göre fark alınır. Aynı anda başka deneme çalıştırma.
-// Sonda kimliksiz adım sayacı (adim_say): kapalıyken yazılmaz, açıkken toplam ve dışarıdan / biz ayrımı, tablo yokken sessizlik.
+// Sonda kimliksiz adım sayacı (adim_say): kapalıyken yeni adım da ayrım da yazılmaz, açıkken toplam ve dışarıdan / biz
+// ayrımı, tablo yokken sessizlik.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
@@ -99,8 +100,11 @@ const canli = (cihaz, platform) => new Promise((bitti) => {
 const hepsiniGonder = async () => {
   for (const ad of kimliksiz) await istek(`/api/adim?ad=${ad}`, ios, 204);
 };
+const goc = () => sql("--file", new URL("../sunucu/goc-adim.sql", import.meta.url).pathname);
+const ayrimSil = () => sql("--command", "DROP TABLE IF EXISTS panel_adim_ayrim");
 try {
-  sql("--command", "DROP TABLE IF EXISTS panel_adim_ayrim");
+  ayrimSil();
+  goc();
   let t = toplamlar();
   const n = (k, onceki = t) => (toplamlar()[k]?.[0] ?? 0) - (onceki[k]?.[0] ?? 0);
 
@@ -113,7 +117,20 @@ try {
   for (const ad of [...kimliksiz, "tavan"]) assert.deepEqual(s["ios/" + ad], t["ios/" + ad], ad);
   console.log("GEÇTİ · sayaç kapalıyken durum yanıtı söylemez, yeni adım yazılmaz");
 
-  await ayar({ adim_say: "1" });
+  // Önceden beri sayılan adımlar kapalıyken de toplama girer; ayrımları yazılmaz.
+  await ayar({ gunluk_tavan_sn: "18000" });
+  const telefon = randomUUID();
+  for (const ad of adlar) await adim(telefon, ad, ios);
+  await ders(telefon);
+  await bekle(500);
+  s = toplamlar();
+  for (const ad of [...adlar, "ders"]) assert.equal(s["ios/" + ad][0] - (t["ios/" + ad]?.[0] ?? 0), 1, ad);
+  assert.deepEqual(ayrim(), {});
+  console.log("GEÇTİ · sayaç kapalıyken önceki adımların toplamı artar, ayrım tablosuna satır girmez");
+
+  ayrimSil();
+  t = toplamlar();
+  await ayar({ adim_say: "1", gunluk_tavan_sn: "0" });
   assert.equal((await durum(yeni)).adim_say, 1);
   await istek("/api/adim?ad=teklif", ios, 204);
   await adim(randomUUID(), "basla", ios);
@@ -122,7 +139,7 @@ try {
   assert.deepEqual([n("ios/teklif"), n("ios/basla"), n("ios/tavan")], [1, 1, 1]);
   console.log("GEÇTİ · ayrım tablosu yokken toplam yazılır, ders ve istekler sürer");
 
-  sql("--file", new URL("../sunucu/goc-adim.sql", import.meta.url).pathname);
+  goc();
   sql("--command", "INSERT OR REPLACE INTO panel_ekip (ag, ad) VALUES ('203.0.113.0/24', 'deneme')");
   t = toplamlar();
   await hepsiniGonder();
@@ -154,5 +171,5 @@ try {
 } finally {
   await ayar({ adim_say: "0", gunluk_tavan_sn: "18000" });
   sql("--command", "DELETE FROM panel_ekip WHERE ad = 'deneme'");
-  sql("--file", new URL("../sunucu/goc-adim.sql", import.meta.url).pathname);
+  goc();
 }
