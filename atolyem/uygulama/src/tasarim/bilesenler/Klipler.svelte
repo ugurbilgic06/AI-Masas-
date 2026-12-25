@@ -12,6 +12,11 @@
     nakis: "nakis-cicek-buketi",
     boncuk: "boncuk-papatya-bileklik",
     kil: "kil-mantar",
+    dikis: "dikis-fermuarli-canta",
+    kagit: "kagit-dev-sakayik",
+    boya: "boya-gunbatimi",
+    "mum-sabun": "mum-kavanoz",
+    deri: "deri-anahtarlik",
   };
   const dosyalar = import.meta.glob<string>("../../varliklar/klip/*.{jpg,mp4}", { eager: true, import: "default" });
   const klipler = $derived(atolyeler().flatMap(({ id, ad }) => {
@@ -52,7 +57,7 @@
   {#if secili}
     <div class="klip" aria-hidden="true">
       {#key secili.id}
-        {#if oynat}
+        {#if oynat && secili.video}
           <video autoplay muted loop playsinline poster={secili.kapak} src={secili.video}></video>
         {:else}
           <img src={secili.kapak} alt="" draggable="false" />
