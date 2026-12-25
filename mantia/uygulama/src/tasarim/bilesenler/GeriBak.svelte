@@ -7,7 +7,6 @@
   import { bildirimDurumu } from "../../cekirdek/platform";
   import { gunuGeldi, type GeriBakSuresi } from "../../cekirdek/geriBak";
   import { defter, geriBakKaldir, geriBakKur } from "../../cekirdek/uygulama.svelte";
-  import Simge from "./Simge.svelte";
 
   let { id }: { id: string } = $props();
 
@@ -41,7 +40,6 @@
 <div class="geri-bak">
   {#if bekliyor && kurulu && !degisiyor}
     <div class="durum" role="status">
-      <Simge ad="zil" boyut={19} />
       <p>
         <b>{izin === "kapali" || izin === "yok" ? t("On {0} this reading will be at the top of your journal.", tarihYaz(kurulu.t)) : t("We'll remind you on {0}.", tarihYaz(kurulu.t))}</b>
         {#if izin === "kapali"}<small>{t("Notifications are off for Mantia. You can allow them in your phone's settings.")}</small>{/if}
@@ -66,12 +64,6 @@
   margin-top: 1rem;
   padding-top: 1rem;
   border-top: 1px solid var(--cizgi);
-}
-
-.durum {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
 }
 
 .durum p {

@@ -4,7 +4,6 @@
   import { prefersReducedMotion } from "svelte/motion";
   import { fade } from "svelte/transition";
   import type { Okuma } from "../../okuma/motor.svelte";
-  import Simge from "./Simge.svelte";
 
   let { d }: { d: Okuma } = $props();
 
@@ -72,11 +71,6 @@
         aria-pressed={onay}
         onclick={() => dokun(z.id)}
       >
-        <Simge
-          ad={onay ? "kapat" : "saat"}
-          boyut={22}
-          kalinlik={2}
-        />
         <span class="zaman-etiket">{onay ? t("Cancel?") : z.etiket}</span>
         <span class="zaman-sure mono">{sure(sn)}</span>
       </button>
@@ -114,11 +108,18 @@
   min-height: 3rem;
   max-width: min(100%, 21rem);
   padding: 0.625rem 0.875rem;
-  border-radius: var(--kucuk-yaricap);
-  background: var(--beyaz);
+  border-radius: var(--dugme-yaricap);
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
   color: var(--murekkep);
   line-height: 1.25;
   scroll-snap-align: start;
+}
+
+.zaman:active {
+  transform: translateY(2px);
+  box-shadow: var(--basili-golge);
+  opacity: 1;
 }
 
 .zaman-etiket {
@@ -146,7 +147,8 @@
 }
 
 .zaman.onay {
-  background: var(--vurgu);
+  background: var(--marka-isik);
+  box-shadow: var(--dugme-golge);
   color: var(--ters);
 }
 

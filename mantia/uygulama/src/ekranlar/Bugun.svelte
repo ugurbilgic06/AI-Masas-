@@ -1,22 +1,28 @@
 <script lang="ts">
-  // Bugün: kişiye özel ya da burca göre günlük yorum, Ay, sırada ne var, transitler, numeroloji, retrolar, yaklaşan gök olayları,
-  // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (o gün telefonda saklanır). Yorum, masaya bırakılmış günün
-  // kâğıdıdır; Ay köşesine konmuş bir tabaktır, gerisi örtünün üstünde ince çizgili satırlardır.
+  // Bugün: o günün sahnesi. Büyük Ay ve gün, altında günün kâğıdı (kişiye özel ya da burca göre yorum: iki satırı görünür,
+  // dokununca tamamı), sonra önündeki ay, transitler, kişisel sayılar, tutulmalar, melek sayısı. Ayrıntılar dokununca açılır.
+  // Hesaplar telefonda; yorum metni sunucudan (o gün telefonda saklanır).
   import { untrack } from "svelte";
-  import { dil, t } from "../dil/dil";
+  import { t } from "../dil/dil";
   import { ondalik, yuzde } from "../dil/sayi";
   import { saatDakika, tarih } from "../dil/tarih";
   import { aboneMi, benimHaritam, bildir, bugunTarih, git, gunlukBildirimAc, gunlukYorum, hatirlatmaDaveti, hatirlatmaDavetiVar, isaretAdi, isaretHatirla, kaydirmaYeri, kayit, kisiselYorum, kisiselYorumHazir, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
-  import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, olayListesi, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type AnaEvre, type GokOlayi, type Transit, type Tutulma } from "../gok/gunluk";
+  import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, olayListesi, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type GokOlayi, type Transit } from "../gok/gunluk";
   import { kisiselDongu, melekSayisi } from "../gok/sayi";
-  import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, isaretBul, type Isaret } from "../gok/temel";
+  import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, type Isaret } from "../gok/temel";
   import { tarihCoz } from "../gok/zaman";
   import { ayBurcuAnlami, cisimAdi, evreAdi, evreAnlami, geriAnlami, kisiselGunAnlami, melekAnlami, transitCumlesi } from "../icerik/anlamlar";
+  import { tutulmaAdi } from "../icerik/gok-olaylari";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
-  import Tabak from "../tasarim/bilesenler/Tabak.svelte";
+  import Acilir from "../tasarim/bilesenler/Acilir.svelte";
+  import AySeridi from "../tasarim/bilesenler/AySeridi.svelte";
+  import Nesne from "../tasarim/bilesenler/Nesne.svelte";
+  import TransitCizimi from "../tasarim/bilesenler/TransitCizimi.svelte";
+  import TutulmaCizimi from "../tasarim/bilesenler/TutulmaCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import { belir, egil, kondur } from "../tasarim/hareket";
   import { sigdir } from "../tasarim/sigdir";
   import { gunlukPaylasimi } from "../paylasim/icerik";
 
@@ -28,14 +34,14 @@
     return new Date(untrack(() => ui.an));
   });
   const ay = $derived(ayDurumu(simdi));
-  const yarinAy = $derived(ayDurumu(new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1, 12)));
+  /** Ay ekranın yarısından biraz fazlasıdır. */
+  const ayBoyu = Math.round(Math.min(212, window.innerWidth * 0.54));
   const k = benimHaritam();
   const gunesIsareti: Isaret | null = k ? k.harita.cisimler.sun.isaret : null;
   // Doğum bilgisi yoksa burç seçilmeden yorum gösterilmez: kişi başkasının burcunu okumasın.
   let secilenIsaret = $state<Isaret | null>(gunesIsareti ?? ISARETLER.find((i) => i === kayit.isaret) ?? null);
   const isaret = $derived(gunesIsareti ?? secilenIsaret);
 
-  const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   const gunVeSaat = (d: Date) => t("{0}, {1}", tarih(d, { weekday: "short", day: "numeric", month: "short" }), saatDakika(d));
   const gunKaldi = (d: Date) => Math.max(0, Math.ceil((d.getTime() - simdi.getTime()) / 86_400_000));
 
@@ -49,11 +55,15 @@
     saturn: ReturnType<typeof saturnDonusu>;
     donus: Date | null;
   } | null>(null);
-  /** Yarın ya da sonraki ilk gök olayı. */
-  const siradaki = $derived(hesap?.olaylar.find((o) => o.an >= new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1)));
-  /** "The sky this month": önümüzdeki 31 gün; yukarıda yazan sıradaki olay yinelenmez, tutulmalar kendi bölümündedir. */
-  const buAy = $derived(hesap?.olaylar.filter((o) => o.ne !== "tutulma" && o !== siradaki && o.an.getTime() - simdi.getTime() < 31 * 86_400_000) ?? []);
-  const tutulmaListesi = $derived(hesap?.olaylar.filter((o) => o.ne === "tutulma" && o !== siradaki) ?? []);
+  const tutulmaListesi = $derived(hesap?.olaylar.flatMap((o) => (o.ne === "tutulma" ? [o.x] : [])) ?? []);
+  const geriler = $derived(hesap?.geri.filter((c) => c !== "pluto" || hesap!.geri.length < 3) ?? []);
+
+  // Dokununca açılanlar.
+  let ayAcik = $state(false);
+  let yorumAcik = $state(false);
+  let burcSeciliyor = $state(false);
+  let geriSecili = $state("");
+  let tutulmaNo = $state(0);
   let tumTransitler = $state(false);
 
   // Günlük yorum
@@ -72,7 +82,10 @@
       return;
     }
     const iz = `${gun} ${isaret}`;
-    if (iz !== yorumIzi) yorum = null;
+    if (iz !== yorumIzi) {
+      yorum = null;
+      yorumAcik = false;
+    }
     yorumIzi = iz;
     yorumYukleniyor = true;
     yorumHatasi = "";
@@ -96,6 +109,7 @@
 
   function isaretSec(i: Isaret) {
     secilenIsaret = i;
+    burcSeciliyor = false;
     isaretHatirla(i);
   }
 
@@ -116,7 +130,7 @@
         olaylar: olayListesi({
           durus: duruslar(an, 60),
           gir: girisler(an, 30, ["sun", "mercury", "venus", "mars", "jupiter", "saturn"]),
-          evre: sonrakiEvreler(an, 4),
+          evre: sonrakiEvreler(an, 5),
           tutulma: tutulmalar(an, 365).slice(0, 4),
         }),
         transit: k ? transitler(k.harita, an) : [],
@@ -155,62 +169,56 @@
       evre: evreAdi(ay.evre),
       ay: t("Moon in {0}", isaretAdi(ay.isaret)),
     });
-
-  // Dolunayın halk adı (Cold Moon, Wolf Moon) İngilizcede yerleşiktir, öteki dillerde yalnız "dolunay" denir.
-  const evreYazi = (e: AnaEvre) =>
-    e.tur === "full"
-      ? (e.ad && dil() === "en" ? t("{0} Moon", bas(e.ad === "hunters" ? "hunter's" : e.ad)) : t("Full Moon")) + (e.super ? ` · ${t("supermoon")}` : "") + (e.mavi ? ` · ${t("blue moon")}` : "")
-      : e.tur === "new"
-        ? t("New Moon")
-        : e.tur === "first-quarter"
-          ? t("First quarter")
-          : t("Last quarter");
-  const tutulmaYazi = (x: Tutulma) => (x.tur === "solar" ? t("{0} solar eclipse", t(bas(x.cesit))) : t("{0} lunar eclipse", t(bas(x.cesit))));
 </script>
-
-{#snippet olaySatiri(o: GokOlayi)}
-  <li>
-    {#if o.ne === "durus"}
-      <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
-      <span class="dolgu yan">
-        <b>{o.x.tur === "retrograde" ? t("{0} turns retrograde", cisimAdi(o.x.cisim)) : t("{0} turns direct", cisimAdi(o.x.cisim))}</b>
-        <small class="ayrik"><span>{tarihYaz(o.an.getTime())}</span><span>{o.x.derece}° {isaretAdi(o.x.isaret)}</span></small>
-      </span>
-    {:else if o.ne === "evre"}
-      <span class="im" aria-hidden="true"><AyEvresi aci={o.x.tur === "new" ? 0 : o.x.tur === "first-quarter" ? 90 : o.x.tur === "full" ? 180 : 270} aydinlik={o.x.tur === "new" ? 0 : o.x.tur === "full" ? 1 : 0.5} boyut={22} /></span>
-      <span class="dolgu yan"><b>{t("{0} in {1}", evreYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{gunVeSaat(o.an)}</small></span>
-    {:else if o.ne === "giris"}
-      <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
-      <span class="dolgu yan"><b>{t("{0} enters {1}", cisimAdi(o.x.cisim), isaretAdi(o.x.isaret))}</b><small class="ayrik"><span>{tarihYaz(o.an.getTime())}</span>{#if o.x.geri}<span>{t("retrograde")}</span>{/if}</small></span>
-    {:else}
-      <span class="im" aria-hidden="true"><Simge ad={o.x.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
-      <span class="dolgu yan"><b>{t("{0} in {1}", tutulmaYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{tarihYaz(o.an.getTime())} {o.an.getFullYear()}</small></span>
-    {/if}
-  </li>
-{/snippet}
 
 <svelte:window ononline={() => !yorum && !yorumYukleniyor && void yorumYukle()} />
 
+{#snippet transitBasligi(x: Transit, buyuk: boolean)}
+  <span class={["transit-bas", { buyuk }]}>
+    <TransitCizimi {x} {buyuk} />
+    <b>{transitCumlesi(x.transit, x.natal, x.tur).baslik}</b>
+  </span>
+{/snippet}
+
 <div class="ekran sekmeli" {@attach kaydirmaYeri("bugun")}>
   <div class="icerik">
-    <header class="bas">
-      <h1 class="h1">{t("Today")}</h1>
+    <!-- Günün sahnesi: tarih ve o geceki Ay. Ay'a dokununca burcu ve evresi anlatılır. -->
+    <header class="sahne">
+      <h1>
+        <span class="yalniz-okuyucu">{t("Today")}, {tarih(simdi, { weekday: "long", day: "numeric", month: "long" })}</span>
+        <span class="gun-ad" aria-hidden="true" {@attach sigdir()}>{tarih(simdi, { weekday: "long" })}</span>
+        <span class="gun-sayi" aria-hidden="true">{simdi.getDate()}</span>
+        <span class="gun-ay" aria-hidden="true">{tarih(simdi, { month: "long", year: "numeric" })}</span>
+      </h1>
+      <button class="buyuk-ay" onclick={() => (ayAcik = !ayAcik)} aria-label={t("Moon in {0}", isaretAdi(ay.isaret))} aria-expanded={ayAcik} {@attach kondur}>
+        <span class="tut" {@attach egil(7)}><AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={ayBoyu} /></span>
+      </button>
     </header>
 
-    <section class="yaprak yuzey">
-      <p class="gun">
-        <span class="yalniz-okuyucu">{tarih(simdi, { weekday: "long", day: "numeric", month: "long" })}</span>
-        <span class="gun-sayi" aria-hidden="true">{simdi.getDate()}</span>
-        <span class="gun-ad" aria-hidden="true"><b>{tarih(simdi, { weekday: "long" })}</b> <span>{tarih(simdi, { month: "long", year: "numeric" })}</span></span>
-      </p>
-      <span class="ay-tabak"><Tabak boyut="100%"><AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} /></Tabak></span>
+    <section class="ay-bolum">
+      <Acilir bind:acik={ayAcik}>
+        {#snippet baslik()}
+          <span class="ay-ad"><b>{t("Moon in {0}", isaretAdi(ay.isaret))}</b> <small>{evreAdi(ay.evre)}</small></span>
+        {/snippet}
+        <p class="ay-metin">{evreAnlami(ay.evre)} {ayBurcuAnlami(ay.isaret)}</p>
+        <p class="ay-alt ayrik">
+          <span>{yuzde(ay.aydinlik)}</span>
+          {#if hesap}
+            {#if hesap.bosta.simdi}<b>{t("Void of course until {0}", saatDakika(hesap.bosta.bit))}</b>{/if}
+            <span>{t("Enters {0} {1}", isaretAdi(hesap.giris.isaret), gunVeSaat(hesap.giris.an))}</span>
+          {/if}
+        </p>
+      </Acilir>
+    </section>
 
+    <section class="yaprak yuzey">
       <div class="yorum-ust">
         <h2 {@attach sigdir()}>{yorum?.kisisel ? t("Your reading") : isaret ? t("{0} today", isaretAdi(isaret)) : t("Your sign")}</h2>
         {#if yorum?.kisisel}<span class="cip">{t("Personal")}</span>{/if}
+        {#if !k && isaret}<button class="dugme ince" aria-expanded={burcSeciliyor} onclick={() => (burcSeciliyor = !burcSeciliyor)}>{burcSeciliyor ? t("Cancel") : t("Change")}</button>{/if}
       </div>
 
-      {#if !k}
+      {#if !k && (!isaret || burcSeciliyor)}
         <div class="isaretler" role="radiogroup" aria-label={t("Your sign")} {@attach sigdir("small")}>
           {#each ISARETLER as i (i)}
             <button role="radio" aria-checked={secilenIsaret === i} class={["isaret-dugme", { sec: secilenIsaret === i }]} onclick={() => isaretSec(i)}>
@@ -222,16 +230,17 @@
       {/if}
 
       {#if isaret}
-      <article class="yorum" aria-busy={yorumYukleniyor}>
-        {#if yorumYukleniyor && !yorum}
-          <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
-        {:else if yorum?.metin}
-          {#if yorum.baslik}<h3 class="h2">{yorum.baslik}</h3>{/if}
-          <p>{yorum.metin}</p>
-        {/if}
-        {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
-        {#if !yorumYukleniyor && (yorumHatasi || !yorum)}<button class="dugme ikincil tekrar" onclick={() => void yorumYukle()}>{t("Try again")}</button>{/if}
-      </article>
+        <article class="yorum" aria-busy={yorumYukleniyor}>
+          {#if yorumYukleniyor && !yorum}
+            <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
+          {:else if yorum?.metin}
+            {#if yorum.baslik}<h3 class="h2">{yorum.baslik}</h3>{/if}
+            {#key yorumAcik}<p class={{ kisa: !yorumAcik }}>{yorum.metin}</p>{/key}
+            <button class="bag tamami" aria-expanded={yorumAcik} onclick={() => (yorumAcik = !yorumAcik)}>{yorumAcik ? t("Show less") : t("Read it all")}</button>
+          {/if}
+          {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
+          {#if !yorumYukleniyor && (yorumHatasi || !yorum)}<button class="dugme ikincil tekrar" onclick={() => void yorumYukle()}>{t("Try again")}</button>{/if}
+        </article>
       {/if}
     </section>
 
@@ -240,151 +249,112 @@
     {/if}
 
     {#if davet || (!yorum?.kisisel && (!k || satisMumkun()))}
-      <div class="cagrilar">
+      <div class="fisler">
         {#if davet}
-          <div class="davet">
-            <button class="gecis" onclick={hatirlatmaAc}>
-              <span class="dolgu"><b>{t("Morning reading reminder")}</b><small>{t("Each day's Moon and your reading")}</small></span>
-            </button>
+          <div class="fis">
+            <button class="fis-dugme" onclick={hatirlatmaAc}><b>{t("Morning reading reminder")}</b><small>{t("Each day's Moon and your reading")}</small></button>
             <button class="ikon-dugme" onclick={() => hatirlatmaDaveti("kapat")} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
           </div>
         {/if}
         {#if !yorum?.kisisel}
           {#if !k}
-            <button class="gecis" onclick={() => git("kurulum")}>
-              <span class="dolgu"><b>{t("Make Today about you")}</b><small>{t("Add your birth details to see the transits touching your own chart.")}</small></span>
-              <Simge ad="sag" boyut={18} />
-            </button>
+            <div class="fis">
+              <button class="fis-dugme" onclick={() => git("kurulum")}><b>{t("Make Today about you")}</b><small>{t("Add your birth details")}</small></button>
+            </div>
           {:else if satisMumkun()}
-            <button class="gecis" onclick={() => git("abonelik")}>
-              <span class="dolgu"><b>{t("Your personal daily reading")}</b><small>{t("Written each morning from your chart and today's transits. Included with Mantia Plus.")}</small></span>
-              <Simge ad="sag" boyut={18} />
-            </button>
+            <div class="fis">
+              <button class="fis-dugme" onclick={() => git("abonelik")}><b>{t("Your personal daily reading")}</b><small>{t("Written each morning from your chart and today's transits. Included with Mantia Plus.")}</small></button>
+            </div>
           {/if}
         {/if}
       </div>
     {/if}
 
-    <section class="bolum ay-bolum">
-      <h2 class="h2" {@attach sigdir()}>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret" aria-hidden="true">{ISARET_SEMBOL[ay.isaret]}</span></h2>
-      <p class="ust-yazi ayrik"><span>{evreAdi(ay.evre)}</span><span>{yuzde(ay.aydinlik)}</span></p>
-      <p class="ay-metin">{evreAnlami(ay.evre)} {ayBurcuAnlami(ay.isaret)}</p>
-      {#if hesap}
-        <p class="ay-alt">
-          {#if hesap.bosta.simdi}<b>{t("Void of course until {0}", saatDakika(hesap.bosta.bit))}</b>{/if}
-          <span>{t("Enters {0} {1}", isaretAdi(hesap.giris.isaret), gunVeSaat(hesap.giris.an))}</span>
-        </p>
-      {/if}
-    </section>
-
     {#if hesap}
-      <section class="bolum">
-        <div class="bolum-baslik"><h2>{t("Coming up")}</h2></div>
-        <ul class="cizgili">
-          <li>
-            <span class="im" aria-hidden="true"><AyEvresi aci={yarinAy.aci} aydinlik={yarinAy.aydinlik} boyut={22} /></span>
-            <span class="dolgu"><b>{t("Moon in {0}", isaretAdi(yarinAy.isaret))}</b><small class="ayrik"><span>{t("Tomorrow")}</span><span>{evreAdi(yarinAy.evre)}</span></small></span>
-          </li>
-          {#if siradaki}{@render olaySatiri(siradaki)}{/if}
-        </ul>
+      <section class="bolum" {@attach belir}>
+        <div class="bolum-baslik"><h2>{t("The sky this month")}</h2></div>
+        {#key gun}<AySeridi an={simdi} olaylar={hesap.olaylar} />{/key}
+        {#if geriler.length}
+          <div class="geriler">
+            <h3>{t("Retrograde")}</h3>
+            {#each geriler as c (c)}
+              <button class={["cip", { sec: geriSecili === c }]} aria-expanded={geriSecili === c} aria-label={t("{0} is retrograde", cisimAdi(c))} onclick={() => (geriSecili = geriSecili === c ? "" : c)}>{cisimAdi(c)}</button>
+            {/each}
+          </div>
+          {#each geriler.filter((c) => c === geriSecili) as c (c)}<p class="acilan-metin">{geriAnlami(c)}</p>{/each}
+        {/if}
       </section>
+    {:else}
+      <div class="iskelet bolum" aria-hidden="true"><i></i><i></i><i></i></div>
     {/if}
 
     {#if k && hesap}
-      <section class="bolum">
+      <section class="bolum" {@attach belir}>
         <div class="bolum-baslik"><h2>{t("Transits to your chart")}</h2></div>
-        {#if hesap.transit.length}
-          <ul class="cizgili">
-            {#each hesap.transit.slice(0, tumTransitler ? 24 : 5) as x, i (i)}
-              {const c = $derived(transitCumlesi(x.transit, x.natal, x.tur))}
-              <li>
-                <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[x.transit]}</span>
-                <span class="dolgu">
-                  <b>{c.baslik}</b>
-                  <small class="ayrik"><span>{c.tema}</span><span>{ondalik(x.orb)}°, {x.yaklasiyor ? t("building") : t("easing")}</span></small>
-                </span>
-              </li>
+        {#if hesap.transit.length || hesap.saturn || hesap.donus}
+          <div class="transitler yuzey">
+            {#each hesap.transit.slice(0, tumTransitler ? 24 : 3) as x, i (`${x.transit}${x.natal}${x.tur}`)}
+              <Acilir>
+                {#snippet baslik()}{@render transitBasligi(x, i === 0)}{/snippet}
+                <p>{transitCumlesi(x.transit, x.natal, x.tur).tema}</p>
+                <p class="ikincil-yazi">{ondalik(x.orb)}°, {x.yaklasiyor ? t("building") : t("easing")}</p>
+              </Acilir>
+            {:else}
+              <p class="kucuk-not sakin">{t("No close transits today. A quiet sky for you.")}</p>
             {/each}
-          </ul>
-          {#if hesap.transit.length > 5}
-            <button class="bag" onclick={() => (tumTransitler = !tumTransitler)}>{tumTransitler ? t("Show fewer") : t("Show all {0}", hesap.transit.length)}</button>
-          {/if}
-        {:else}
-          <p class="kucuk-not">{t("No close transits today. A quiet sky for you.")}</p>
-        {/if}
-
-        {#if hesap.saturn || hesap.donus}
-          <ul class="cizgili donusler">
+            {#if hesap.transit.length > 3}
+              <button class="bag hepsi" onclick={() => (tumTransitler = !tumTransitler)}>{tumTransitler ? t("Show fewer") : t("Show all {0}", hesap.transit.length)}</button>
+            {/if}
             {#if hesap.saturn}
-              <li>
-                <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL.saturn}</span>
-                <span class="dolgu">
-                  <b>{hesap.saturn.durum === "active" ? t("Your Saturn return is here") : hesap.saturn.durum === "approaching" ? t("Your Saturn return is approaching") : t("You've just come through your Saturn return")}</b>
-                  <small>{t("Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.")}</small>
-                  <small class="tarihler">{t("Exact: {0}", hesap.saturn.gecisler.map((d) => tarihYaz(d.getTime()) + " " + d.getFullYear()).join(" · "))}</small>
-                </span>
-              </li>
+              <Acilir baslik={hesap.saturn.durum === "active" ? t("Your Saturn return is here") : hesap.saturn.durum === "approaching" ? t("Your Saturn return is approaching") : t("You've just come through your Saturn return")}>
+                <p>{t("Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.")}</p>
+                <p class="ikincil-yazi">{t("Exact: {0}", hesap.saturn.gecisler.map((d) => tarihYaz(d.getTime()) + " " + d.getFullYear()).join(" · "))}</p>
+              </Acilir>
             {/if}
             {#if hesap.donus}
-              <li>
-                <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL.sun}</span>
-                <span class="dolgu">
-                  <b>{gunKaldi(hesap.donus) === 0 ? t("Happy solar return!") : t("Solar return in {0} days", gunKaldi(hesap.donus))}</b>
-                  <small>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</small>
-                </span>
-              </li>
+              <Acilir baslik={gunKaldi(hesap.donus) === 0 ? t("Happy solar return!") : t("Solar return in {0} days", gunKaldi(hesap.donus))}>
+                <p>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</p>
+              </Acilir>
             {/if}
-          </ul>
+          </div>
+        {:else}
+          <p class="kucuk-not">{t("No close transits today. A quiet sky for you.")}</p>
         {/if}
       </section>
     {/if}
 
     {#if dongu}
-      <section class="bolum">
+      <section class="bolum" {@attach belir}>
         <div class="bolum-baslik"><h2>{t("Your numbers today")}</h2></div>
-        <div class="bugun-sayi">
-          <b>{dongu.gun}</b>
-          <p><span class="ust-yazi">{t("Day")}</span>{kisiselGunAnlami(dongu.gun)}</p>
-        </div>
-        <dl class="dongu">
-          <div><dt>{t("Personal year")}</dt><dd>{dongu.yil}</dd></div>
-          <div><dt>{t("Month")}</dt><dd>{dongu.ay}</dd></div>
+        <dl class="taslar">
+          <div class="gun-tasi"><dt>{t("Personal day")}</dt><dd><span class="yalniz-okuyucu">{dongu.gun}</span><Nesne tur="sayi" sayi={dongu.gun} /></dd></div>
+          <div><dt>{t("Personal month")}</dt><dd><span class="yalniz-okuyucu">{dongu.ay}</span><Nesne tur="sayi" sayi={dongu.ay} /></dd></div>
+          <div><dt>{t("Personal year")}</dt><dd><span class="yalniz-okuyucu">{dongu.yil}</span><Nesne tur="sayi" sayi={dongu.yil} /></dd></div>
         </dl>
+        <p class="gun-sozu">{kisiselGunAnlami(dongu.gun)}</p>
       </section>
     {/if}
 
-    {#if hesap}
-      <section class="bolum">
-        <div class="bolum-baslik"><h2>{t("The sky this month")}</h2></div>
-        <ul class="cizgili">
-          {#each hesap.geri.filter((c) => c !== "pluto" || hesap!.geri.length < 3) as c (c)}
-            <li>
-              <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[c]}</span>
-              <span class="dolgu"><b>{t("{0} is retrograde", cisimAdi(c))}</b><small>{geriAnlami(c)}</small></span>
-            </li>
+    {#if tutulmaListesi.length}
+      {const x = $derived(tutulmaListesi[tutulmaNo] ?? tutulmaListesi[0])}
+      <section class="bolum" {@attach belir}>
+        <div class="bolum-baslik"><h2>{t("Eclipses ahead")}</h2></div>
+        <div class="tutulmalar">
+          {#each tutulmaListesi as y, i (y.an.getTime())}
+            <button class={{ sec: y === x }} aria-pressed={y === x} aria-label={`${tutulmaAdi(y)}, ${tarihYaz(y.an.getTime())} ${y.an.getFullYear()}`} onclick={() => (tutulmaNo = i)}><TutulmaCizimi x={y} /></button>
           {/each}
-          {#each buAy as o, i (i)}{@render olaySatiri(o)}{/each}
-        </ul>
+        </div>
+        <p class="tutulma-ad" aria-live="polite"><b>{tutulmaAdi(x)}</b> <span>{tarihYaz(x.an.getTime())} {x.an.getFullYear()}</span></p>
       </section>
-      {#if tutulmaListesi.length}
-        <section class="bolum">
-          <div class="bolum-baslik"><h2>{t("Eclipses ahead")}</h2></div>
-          <ul class="cizgili">
-            {#each tutulmaListesi as o, i (i)}{@render olaySatiri(o)}{/each}
-          </ul>
-        </section>
-      {/if}
-    {:else}
-      <div class="iskelet bolum" aria-hidden="true"><i></i><i></i><i></i></div>
     {/if}
 
-    <section class="bolum">
+    <section class="bolum" {@attach belir}>
       <div class="bolum-baslik"><h2>{t("Seeing a number?")}</h2></div>
-      <input class="alan" type="text" inputmode="numeric" maxlength="8" placeholder={t("Like 11:11 or 444")} bind:value={melekGirdi} aria-label={t("Angel number")} />
+      <input class="alan melek-alan" type="text" inputmode="numeric" maxlength="8" placeholder={t("Like 11:11 or 444")} bind:value={melekGirdi} aria-label={t("Angel number")} />
       {#if melek && melekOkuma}
         <div class="melek" aria-live="polite">
-          <b class="melek-sayi">{melek.sayi}</b>
-          <div><p>{t("Often read as a sign of {0}.", melekOkuma.anlam)}</p><small>{melekOkuma.desen}</small></div>
+          <p>{t("Often read as a sign of {0}.", melekOkuma.anlam)}</p>
+          <small>{melekOkuma.desen}</small>
         </div>
       {/if}
     </section>
@@ -394,74 +364,151 @@
 </div>
 
 <style>
-/* Günün kâğıdı: köşesine Ay'ın tabağı konmuş takvim yaprağı. */
-.yaprak {
+/* Sahne: gün solda, Ay sağda; Ay'ın ışığı örtüye düşer. */
+.sahne {
   position: relative;
-  margin-top: 1.125rem;
-  padding: 1rem 1.125rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 calc(-1 * var(--kenar));
+  padding: 1.75rem var(--kenar) 0.75rem;
+  /* Ay ışığı yana taşar, sayfayı genişletmez. */
+  overflow-x: clip;
 }
 
-.gun {
-  min-height: 7rem;
+h1 {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 450;
+  /* Uzun gün ve ay adları Ay'ın karanlık kenarına değmeden kırılır. */
+  padding-inline-end: 0.5rem;
+}
+
+.gun-ad {
+  display: block;
+  font-size: 1.375rem;
+  font-weight: 690;
+  font-stretch: 90%;
+  line-height: 1.2;
+  letter-spacing: -0.014em;
 }
 
 .gun-sayi {
   display: block;
-  font-size: 6.75rem;
+  margin-block: 0.375rem 0.5rem;
+  margin-inline-start: -0.04em;
+  font-size: clamp(6rem, 33vw, 8.5rem);
   font-weight: 700;
   font-stretch: 75%;
   font-variant-numeric: lining-nums;
-  line-height: 0.86;
-  letter-spacing: -0.02em;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
 }
 
-.gun-ad {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.5rem;
-  margin-top: 0.625rem;
-  font-size: 1.0625rem;
+.gun-ay {
+  display: block;
+  color: var(--ikincil);
+  font-size: 1rem;
+  font-weight: 560;
   line-height: 1.3;
 }
 
-.gun-ad span {
+.buyuk-ay {
+  --ay-golge: var(--ay-sahne-golge);
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+}
+
+.buyuk-ay::before {
+  position: absolute;
+  inset: -34%;
+  background: var(--ay-isik);
+  content: "";
+  pointer-events: none;
+}
+
+.buyuk-ay:not(:disabled):active {
+  transform: none;
+  opacity: 1;
+}
+
+.tut {
+  position: relative;
+  display: block;
+}
+
+.ay-bolum {
+  position: relative;
+  margin-top: 0.25rem;
+}
+
+.ay-ad {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
+}
+
+.ay-ad small {
+  color: var(--ikincil);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.ay-metin,
+.acilan-metin {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.ay-alt {
+  margin-top: 0.5rem;
   color: var(--ikincil);
 }
 
-.ay-tabak {
-  position: absolute;
-  top: -3.25rem;
-  inset-inline-end: -0.5rem;
-  width: 9.75rem;
+.ay-alt b {
+  color: var(--murekkep);
 }
 
-.ay-tabak :global(.ic svg) {
-  width: 56%;
-  height: 56%;
+/* Günün kâğıdı. Yazının tamamı kâğıda dokununca açılır. */
+.yaprak {
+  position: relative;
+  margin-top: 0.5rem;
+  padding: 1rem 1.125rem 0.625rem;
 }
 
 .yorum-ust {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 0.25rem 0.625rem;
-  margin-top: 1.125rem;
-  padding-top: 1.125rem;
-  border-top: 2px solid var(--murekkep);
 }
 
 .yorum-ust h2 {
   min-width: 0;
   color: var(--ikincil);
-  font-size: 1.0625rem;
-  font-weight: 640;
+  font-size: 1rem;
+  font-weight: 620;
   line-height: 1.3;
+}
+
+.yorum-ust button,
+.isaretler {
+  position: relative;
+  z-index: 1;
 }
 
 .isaretler {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0.5rem -0.375rem 0.625rem;
+  gap: 0.25rem;
+  margin: 0.75rem -0.375rem 0.625rem;
 }
 
 .isaret-dugme {
@@ -480,12 +527,13 @@
 }
 
 .isaret-dugme.sec {
-  background: var(--eylem);
+  background: var(--eylem-isik);
+  box-shadow: var(--secim-golge);
   color: var(--eylem-yazi);
 }
 
 .yorum {
-  margin-top: 0.375rem;
+  margin-top: 0.25rem;
 }
 
 .yorum .iskelet {
@@ -493,11 +541,39 @@
 }
 
 .yorum p {
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   font-size: 1.125rem;
   line-height: 1.5;
   white-space: pre-line;
   text-wrap: pretty;
+  animation: gel 300ms var(--egri);
+}
+
+.yorum .kisa {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@keyframes gel {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Düğmenin alanı bütün kâğıttır. */
+.tamami::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--yaricap);
+  content: "";
+}
+
+.tamami:not(:disabled):active {
+  transform: none;
 }
 
 .yorum .kucuk-not {
@@ -505,146 +581,243 @@
 }
 
 .yorum .tekrar {
-  margin-top: 1rem;
+  position: relative;
+  z-index: 1;
+  margin-block: 1rem 0.5rem;
 }
 
-.cagrilar {
+.fisler {
+  display: grid;
+  gap: 0.875rem;
   margin-top: 1.75rem;
 }
 
-.davet {
+/* Masadaki kâğıt fiş (Oku ekranındakiyle aynı). */
+.fis {
   display: flex;
   align-items: center;
-  border-top: 1px solid var(--serit);
+  padding: 0.625rem 0.25rem 0.625rem 1rem;
+  border-radius: var(--yaricap);
+  background: var(--kart-isik);
+  box-shadow: var(--kart-golge);
+  rotate: -0.6deg;
 }
 
-.davet:last-child {
-  border-bottom: 1px solid var(--serit);
+.fis + .fis {
+  rotate: 0.5deg;
 }
 
-.davet .gecis {
+:global([dir="rtl"]) .fis {
+  padding: 0.625rem 1rem 0.625rem 0.25rem;
+}
+
+.fis-dugme {
   flex: 1 1 auto;
-  width: auto;
   min-width: 0;
-  border: 0;
 }
 
-.ay-bolum .isaret {
-  font-size: 0.85em;
-}
-
-.ay-bolum .ust-yazi {
-  margin-top: 0.3125rem;
-}
-
-.ay-metin {
-  margin-top: 0.75rem;
+.fis b {
+  display: block;
   font-size: 1.0625rem;
-  line-height: 1.5;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.fis small {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  line-height: 1.4;
   text-wrap: pretty;
 }
 
-.ay-alt {
-  display: grid;
-  gap: 0.125rem;
+.geriler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.geriler h3 {
+  margin-inline-end: 0.375rem;
+  color: var(--ikincil);
+  font-size: 1rem;
+  font-weight: 560;
+}
+
+.acilan-metin {
   margin-top: 0.75rem;
+  animation: gel 260ms var(--egri);
+}
+
+.transitler {
+  padding: 0.25rem 1.125rem;
+}
+
+.transitler :global(.acilir + .acilir),
+.transitler :global(.bag + .acilir) {
+  border-top: 1px solid var(--cizgi);
+}
+
+.transitler .ikincil-yazi {
   color: var(--ikincil);
 }
 
-.ay-alt b {
-  color: var(--murekkep);
+.transitler .sakin {
+  padding-block: 0.5rem 1rem;
 }
 
-/* Olayın adı başta, günü satırın sonunda; sığmazsa altına iner. */
-.dolgu.yan {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 1rem;
+.transitler .hepsi {
+  width: 100%;
+  border-top: 1px solid var(--cizgi);
 }
 
-.donusler {
-  margin-top: 1.25rem;
-}
-
-.dolgu .tarihler {
-  margin-top: 0.375rem;
-  color: var(--murekkep);
-  font-weight: 650;
-}
-
-/* Günün sayısı büyük; yıl ve ay altında iki kısa satır. */
-.bugun-sayi {
+.transit-bas {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.875rem;
 }
 
-.bugun-sayi > b {
-  flex: none;
-  font-size: 5rem;
-  font-weight: 700;
-  font-stretch: 80%;
-  line-height: 0.85;
-  letter-spacing: -0.03em;
-}
-
-.bugun-sayi p {
+.transit-bas b {
   min-width: 0;
+  font-size: 1rem;
+  font-weight: 660;
+}
+
+/* En dar açı günün transitidir: büyük çizilir. */
+.transit-bas.buyuk {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1rem;
+  padding-block: 0.875rem 0.25rem;
+}
+
+.transit-bas.buyuk b {
+  font-size: 1.375rem;
+  font-weight: 680;
+  font-stretch: 93%;
+  line-height: 1.2;
+  letter-spacing: -0.014em;
+}
+
+/* Üç taş: günün sayısı önde ve büyük, ay ve yıl arkada. */
+.taslar {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr 1fr;
+  align-items: end;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.taslar div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  align-self: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.taslar div:not(.gun-tasi) {
+  justify-content: flex-start;
+}
+
+.taslar dd {
+  width: 100%;
+  max-width: 11rem;
+}
+
+.taslar dt {
+  min-height: 2.6em;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.taslar .gun-tasi dt {
+  color: var(--murekkep);
+  font-weight: 700;
+}
+
+.gun-sozu {
+  margin-top: 0.25rem;
   font-size: 1.0625rem;
   line-height: 1.45;
   text-wrap: pretty;
 }
 
-.bugun-sayi .ust-yazi {
-  display: block;
-}
-
-.dongu {
-  margin-top: 1rem;
-}
-
-.dongu div {
+.tutulmalar {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-block: 0.5rem;
-  border-top: 1px solid var(--serit);
+  justify-content: center;
+  padding-block: 0.75rem;
 }
 
-.dongu div:last-child {
-  border-bottom: 1px solid var(--serit);
+/* Seçilen öne gelir, ötekiler geride küçük durur. */
+.tutulmalar button {
+  flex: 0 1 6.5rem;
+  border-radius: 50%;
+  transform: scale(0.58);
+  transition: transform 320ms var(--egri);
 }
 
-.dongu dt {
-  color: var(--ikincil);
+.tutulmalar button:not(:disabled):active {
+  transform: scale(0.64);
 }
 
-.dongu dd {
-  font-size: 1.25rem;
-  font-weight: 700;
+.tutulmalar button.sec,
+.tutulmalar button.sec:active {
+  z-index: 1;
+  transform: none;
 }
 
-.melek {
+.tutulma-ad {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.25rem 1rem;
-  margin-top: 1rem;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 0.75rem;
 }
 
-.melek-sayi {
-  font-size: 2.75rem;
+.tutulma-ad b {
+  font-size: 1.25rem;
+  font-weight: 690;
+  font-stretch: 94%;
+  line-height: 1.3;
+}
+
+.tutulma-ad span {
+  color: var(--ikincil);
+}
+
+.melek-alan {
+  font-size: 1.75rem;
   font-weight: 700;
-  font-stretch: 80%;
-  line-height: 1.1;
+  font-stretch: 84%;
+  letter-spacing: 0.02em;
+  text-align: center;
 }
 
-.melek div {
-  flex: 1 1 11rem;
-  min-width: 0;
+.melek-alan::placeholder {
+  font-size: 1.125rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+
+.melek {
+  margin-top: 0.875rem;
+  animation: gel 260ms var(--egri);
+}
+
+.melek p {
+  font-size: 1.125rem;
+  font-weight: 620;
+  line-height: 1.4;
 }
 
 .melek small {
@@ -654,16 +827,8 @@
 }
 
 @media (max-width: 370px) {
-  .ay-tabak {
-    width: 8.25rem;
-  }
-
-  .gun-sayi {
-    font-size: 5.75rem;
-  }
-
-  .gun {
-    min-height: 6rem;
+  .gun-ad {
+    font-size: 1.1875rem;
   }
 }
 </style>
