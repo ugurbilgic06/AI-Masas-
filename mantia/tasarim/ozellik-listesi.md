@@ -1,6 +1,6 @@
 # Mantia: ekran ve özellik listesi (Masa tasarımı)
 
-Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaretlendi. İşaretsiz iki satırın kodu yerinde duruyor, ekranda açılıp görülmedi. Gerçek telefon, mağaza ve bildirim hâlleri tarayıcıda taklitle açıldı.
+Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaretlendi. İşlevi `deneme/ozellik.mjs` ve `deneme/uc.mjs` ile dokunarak denendi (25 Ara 2026). İşaretsiz satır denenmedi, nedeni yanında. Gerçek telefon, mağaza ve bildirim hâlleri tarayıcıda taklitle açıldı.
 
 ### Oku (ana ekran) ve alt menü
 - [x] Tarih, selam ve ad; kalan ücretsiz süre, plan süresi ya da "Get minutes"
@@ -28,6 +28,7 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] Geri, nesne, ad, kisa, gelenek, adımlar
 - [x] Tarot açılım ve deste, I Ching para, fincan hazır mı seçimleri
 - [x] El falı onayı: verilmemiş, verilmiş ve geri alma, kapalı bölge
+- [x] (yeni) I Ching: paraları uygulama atar ("Throw for me"), altı çizgi deftere yazılır
 - [x] Soru alanı, beş öneri, rehber ve değiştir, dil ve hafıza notları
 - [x] Alt düğme: başlat, doğum bilgisi ekle, yeniden dene, dakika al, kapalı; süre ve izin notları, servis iletisi
 ### Abonelik
@@ -52,13 +53,13 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] çağrı: doğum bilgisi ekle / Mantia Plus
 - [x] Ay: evre, yüzde, burç, anlam, boşta Ay, giriş saati
 - [x] Coming up: yarın Ay, sıradaki olay
-- [x] transitler (5, hepsini göster), boş hâl, Satürn dönüşü, Güneş dönüşü
+- [x] transitler (5, hepsini göster), boş hâl, Satürn dönüşü, Güneş dönüşü (yarın, o gün boyunca kutlama, ertesi gün gelecek yıl)
 - [x] kişisel yıl, ay, gün ve anlamı
 - [x] bu ay gökyüzü (31 gün): retrolar, duruş, evre, giriş; tutulmalar kendi bölümünde; hesap iskeleti
 - [x] melek sayısı girdisi ve okuması
 - [x] eğlence notu
 - [x] (yeni) günün kartı: kapalı kart, dönme, düz/ters söz, deftere kayıt, gün dönünce yenilenme
-- [x] (yeni) yeni ay niyeti: yazma (3 gün), düzenleme, ara günlerde satır, dolunayda geri bakış ve deftere not
+- [x] (yeni) yeni ay niyeti: yazma (3 gün), düzenleme, ara günlerde satır, dolunayda geri bakış ve deftere not; bakılmayan niyet sonraki ay yenisi yazılınca deftere geçer
 ### Harita
 - [x] kimin haritası, başlık, doğum bilgisi düzenleme
 - [x] haritasız boş hâl ve düğmesi
@@ -76,12 +77,12 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] geri, başlık, tanıtım, bilgisiz hâl, saat bilinmiyor notu, iskelet
 - [x] Now evleri; aylar; açılan satır (aria-expanded), sakin ay; eğlence notu
 ### Gökyüzü
-- [x] geri, başlık, üstte paylaş (kapalı hâli)
+- [x] geri (açıldığı sekmeye: Harita ya da Sen), başlık; paylaşım yalnız altta
 - [x] kişisiz hâl, kişi seçimi, yükleniyor
 - [x] harita: çizgi, ad, yönler, gezegen, Ay; başlık, yer, saat, koordinat
 - [x] saat yok notu, gündüz notu, çizgi/ad anahtarları, paylaşım, kaynak
 ### Uyum
-- [x] geri, başlık, düzenle; bilgisiz hâl
+- [x] geri (iki kişiden listeye, listeden Sen'e), başlık, düzenle; bilgisiz hâl
 - [x] kişi listesi, ekle, gizlilik notu
 - [x] iki kişi: ad, Güneş, Ay, ilişki; ton
 - [x] burçlar, Çin burcu, yaşam yolu; 7 açı; saat notu
@@ -94,7 +95,7 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 ### Sen
 - [x] ad, büyük üçlü / bilgi ekle, düzenle
 - [x] plan: ücretsiz, abone; dakika, yönet, Plus
-- [ ] plan: inceleme erişimi (kod duruyor; bu hâl ekranda açılıp görülmedi)
+- [x] plan: inceleme erişimi (taklit durum yanıtıyla)
 - [x] insanlar, rehber, yıldız haritası
 - [x] hatırlatma anahtarı, saati, izin kapalı yazısı; görünüm; hafıza; kulaklık; dil
 - [x] ev sistemi, güneş saati; yardım, koşullar, gizlilik, kaynaklar, inceleme girişi
@@ -146,8 +147,14 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] Uyarı, zamanlayıcı kur, iptal onayı, bekleyen mola, devam, bitir
 - [x] Kes, mikrofon kapalı, yakından bak, tabak, bir şey göster, çizgiyi geri al, bitir
 - [x] Kapanış sözü ve "kaydedildi"
-- [ ] Yakın çekim sayımı, rehberin notu, arka plan molası, son dakika rengi: yalnız koddan bakıldı
+- [x] Arka plan molası, son 30 saniye uyarısı; rehber çağrılmadan çıkılan okuma deftere girmez
+- [x] (yeni) rehber kartı çevirince kart döner
+- [ ] Yakın çekim sayımı, rehberin notu: ekranda denenmedi, yalnız koddan bakıldı
 ### Paylaşım kartı
 - [x] Tür ve tarih, başlık, söz, alt satır, metin, etiketler
 - [x] Fincan fotoğrafı, tarot (ters kart), altıgram; el fotoğrafı ve kişinin sorusu yok
 - [x] Mantia, adres, yapay zekâ ve eğlence bildirimi
+### Yalnız gerçek telefonda ya da mağazada denenebilen
+- [ ] Bildirimin telefona düşmesi, titreşim, sistem paylaşım menüsü, .ics dosyasının takvimde açılması
+- [ ] Gerçek satın alma, geri yükleme, mağazanın yaş yanıtı
+- [ ] Rehberin gerçek sesi ve gördüğünü yorumlaması (yerelde sahte model)
