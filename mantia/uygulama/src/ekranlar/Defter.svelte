@@ -124,7 +124,7 @@
   <div class="icerik">
     <header class="bas">
       <div>
-        <p class="ust-yazi">{!tum.length ? t("Private to this phone") : okumaSayisi === 1 ? t("1 reading") : t("{0} readings", okumaSayisi)}</p>
+        <p class="ust-yazi">{!okumaSayisi ? t("Private to this phone") : okumaSayisi === 1 ? t("1 reading") : t("{0} readings", okumaSayisi)}</p>
         <h1 class="h1" {@attach sigdir()}>{t("Journal")}</h1>
       </div>
       {#if !yaziyor}

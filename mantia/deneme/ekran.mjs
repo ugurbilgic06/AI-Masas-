@@ -104,7 +104,7 @@ if (listede("teklif")) {
     console.log("teklif yeri", JSON.stringify(yer));
     await s4.screenshot({ path: `${CIKTI}/teklif-1.png` });
     // 2: yıllık dönem seçili (aynı kademe seçili kalır), 3: alttaki yenileme ve iptal yazısına kadar kaydırılmış.
-    await s4.locator(".donem label", { hasText: "Yearly" }).click();
+    await s4.locator(".donem label").nth(1).click();
     await s4.waitForTimeout(300);
     await s4.screenshot({ path: `${CIKTI}/teklif-2.png` });
     await s4.evaluate(() => document.querySelector(".satin-al")?.parentElement?.lastElementChild?.scrollIntoView({ block: "end" }));

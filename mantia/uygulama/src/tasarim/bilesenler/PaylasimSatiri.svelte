@@ -69,7 +69,7 @@
 }
 
 .hedef:nth-child(n + 4) {
-  border-top: 1px solid var(--cizgi);
+  border-top: 1px solid var(--serit);
 }
 
 .hedef:disabled {

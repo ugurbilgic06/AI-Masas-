@@ -59,7 +59,7 @@
 <div class="ekran">
   <header class="ust-cubuk">
     <button class="ikon-dugme" aria-label={t("Back")} onclick={geri}><Simge ad="geri" /></button>
-    <span class="ust-baslik" {@attach sigdir()}>{t("Your year ahead")}</span>
+    <h1 class="ust-baslik" {@attach sigdir()}>{t("Your year ahead")}</h1>
     <span class="ikon-dugme" aria-hidden="true"></span>
   </header>
 

@@ -295,6 +295,7 @@
   display: inline-flex;
   min-width: 44px;
   min-height: 44px;
+  margin-block: -0.75rem; /* dokunma alanı 44 px kalır, satır aralığını açmaz */
   padding: 0.25rem;
   font-size: inherit;
   line-height: 1.25;

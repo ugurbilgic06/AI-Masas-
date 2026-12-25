@@ -77,7 +77,7 @@
       <p class="servis" role="status">{mesaj}</p>
     {/if}
 
-    <!-- Yarıda kalan okumanın süresi işler: masanın üstünde durur. Bitmiş son okuma ise masanın altındadır. -->
+    <!-- Fişler masanın üstündedir: altta kalınca alt menünün arkasında kaçıyordu. -->
     {#if devam}
       <div class="fis">
         <button class="fis-dugme" onclick={okumayaDevam}>
@@ -89,24 +89,11 @@
       </div>
     {/if}
 
-    <h2 class="gizli-baslik">{t("Live readings")}</h2>
-    <ul class="masa" {@attach sigdir("b")}>
-      {#each masa as tur (tur.id)}
-        <li class={tur.id}>
-          <button onclick={() => hazirlikAc(tur.id)}>
-            <span class="cizim"><Nesne tur={tur.id} {noktalar} sayi={k?.sayilar.yasamYolu ?? "?"} /></span>
-            <span class="ad"><b>{tur.ad()}</b><small>{t("about {0} min", tur.dk)}</small></span>
-          </button>
-        </li>
-      {/each}
-    </ul>
-
     {#if son}
       <div class="fis">
         <button class="fis-dugme" onclick={() => defterdenDevam(son.id)}>
-          <b>{t("Pick up your last reading")}</b>
-          {#if son.niyet}<q><bdi>{son.niyet}</bdi></q>{/if}
-          <small>{t("{0} · {1}", son.tur.ad(), son.once)}</small>
+          <span class="fis-ust"><b>{t("Pick up your last reading")}</b><small>{t("{0} · {1}", son.tur.ad(), son.once)}</small></span>
+          {#if son.niyet}<q class="tek"><bdi>{son.niyet}</bdi></q>{/if}
         </button>
         <button class="ikon-dugme" onclick={() => sonOkumayiGizle(son.id)} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
       </div>
@@ -120,6 +107,18 @@
         </button>
       </div>
     {/if}
+
+    <h2 class="gizli-baslik">{t("Live readings")}</h2>
+    <ul class="masa" {@attach sigdir("b", "small")}>
+      {#each masa as tur (tur.id)}
+        <li class={tur.id}>
+          <button onclick={() => hazirlikAc(tur.id)}>
+            <span class="cizim"><Nesne tur={tur.id} {noktalar} sayi={k?.sayilar.yasamYolu ?? "?"} /></span>
+            <span class="ad"><b>{tur.ad()}</b><small>{t("about {0} min", tur.dk)}</small></span>
+          </button>
+        </li>
+      {/each}
+    </ul>
 
     <p class="eglence-notu">{t("Mantia is for entertainment and self-reflection. Your guide is an AI.")}</p>
   </div>
@@ -217,16 +216,17 @@
   isolation: isolate;
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0.75rem 0.5rem;
+  gap: 0.375rem 0.5rem;
   margin-top: 0.5rem;
 }
 
-/* Örtünün dokuma şeridi. */
+/* Örtünün dokuma şeridi: sayfa kenarındaki boşlukta durur, yazıların altına girmez. */
 .masa::before {
   position: absolute;
   z-index: -1;
-  inset: 0 6% 0 auto;
-  width: 1.75rem;
+  inset-block: 0;
+  inset-inline-end: calc(var(--kenar) * -1);
+  width: calc(var(--kenar) - 2px);
   border: 0 solid var(--serit);
   border-width: 0 3px;
   background: var(--serit-doku);
@@ -266,38 +266,38 @@ li button {
 }
 
 .kahve .cizim {
-  width: 98%;
-  margin-inline-start: -12%;
+  width: 88%;
+  margin-inline-start: -5%;
 }
 
 .tarot .cizim {
   width: 112%;
   margin-inline-start: -4%;
-  padding-top: 14%;
+  padding-top: 6%;
 }
 
 .el .cizim {
-  width: 88%;
+  width: 80%;
 }
 
 .iching .cizim,
 .cay .cizim {
-  width: 94%;
-  padding-top: 10%;
+  width: 86%;
+  padding-top: 6%;
 }
 
 .cay .cizim {
-  width: 80%;
-  padding-top: 20%;
+  width: 74%;
+  padding-top: 14%;
 }
 
 .harita .cizim {
-  width: 68%;
+  width: 60%;
 }
 
 .sayi .cizim {
-  width: 55%;
-  padding-top: 8%;
+  width: 48%;
+  padding-top: 6%;
 }
 
 li button:not(:disabled):active {
@@ -333,15 +333,15 @@ li button:active .cizim {
 .fis {
   display: flex;
   align-items: center;
-  margin-top: 1rem;
-  padding: 0.625rem 0.25rem 0.75rem 1rem;
+  margin-top: 0.625rem;
+  padding: 0.375rem 0.25rem 0.5rem 1rem;
   background: var(--beyaz);
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
   transform: rotate(-0.6deg);
 }
 
 :global([dir="rtl"]) .fis {
-  padding: 0.625rem 1rem 0.75rem 0.25rem;
+  padding: 0.375rem 1rem 0.5rem 0.25rem;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 15px 100%, 0 calc(100% - 15px));
 }
 
@@ -365,6 +365,18 @@ li button:active .cizim {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
+}
+
+.fis q.tek {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.fis-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
 }
 
 .fis small {

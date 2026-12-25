@@ -1,6 +1,6 @@
 <script lang="ts">
   // Kök: açık ekranı, alt menüyü, paneli ve kısa bildirimi çizer. Görünüm varsayılan olarak telefonun gündüz/gece ayarını izler.
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import { fade } from "svelte/transition";
   import { t } from "./dil/dil";
   import Onay from "./ekranlar/Onay.svelte";
@@ -59,13 +59,40 @@
     document.documentElement.dataset.gorunum = gece ? "koyu" : "acik";
     const canli = ekran === "okuma";
     // Yıldız haritası ve gök sahnesiyle başlayan ekranlar gündüz temasında da karanlık: çubuk krem kalırsa üstte şerit olur.
-    const gok = ekran === "gokyuzu" || ui.koyuUst === ekran;
+    const gok = ekran === "gokyuzu";
     const sayfa = gece ? GECE_ZEMIN : GUNDUZ_ZEMIN;
     durumCubugu(canli || gece || gok, canli ? KAMERA_CUBUK : gok ? GOK_CUBUK : sayfa, ekran === "gokyuzu" ? GOK_CUBUK : sayfa);
   });
+
+  // Basılan düğme eski ekranla birlikte gidince odak kaybolur: ekran okuyucu ve klavye yeni ekranın başlığından sürer.
+  $effect(() => {
+    void [ekran, ui.kayitId, ui.kisiId];
+    void tick().then(() => {
+      if (document.activeElement && document.activeElement !== document.body) return;
+      const h = document.querySelector<HTMLElement>(".kok h1");
+      if (!h) return;
+      h.tabIndex = -1;
+      h.focus({ preventScroll: true });
+    });
+  });
+
+  /** Seçenek (radio) ve sekme (tab) kümelerinde ok, Home ve End tuşları. */
+  function okTusu(e: KeyboardEvent) {
+    const rol = (e.target as Element).getAttribute?.("role");
+    if ((rol !== "radio" && rol !== "tab") || e.defaultPrevented) return;
+    const dugmeler = [...((e.target as Element).closest('[role="radiogroup"], [role="tablist"]')?.querySelectorAll<HTMLElement>(`[role="${rol}"]:not(:disabled)`) ?? [])];
+    const i = dugmeler.indexOf(e.target as HTMLElement);
+    const sagaIleri = document.documentElement.dir === "rtl" ? -1 : 1;
+    const adim = { ArrowRight: sagaIleri, ArrowLeft: -sagaIleri, ArrowDown: 1, ArrowUp: -1 }[e.key];
+    const hedef = e.key === "Home" ? 0 : e.key === "End" ? dugmeler.length - 1 : adim ? (i + adim + dugmeler.length) % dugmeler.length : -1;
+    if (i < 0 || hedef < 0) return;
+    e.preventDefault();
+    dugmeler[hedef].focus();
+    dugmeler[hedef].click();
+  }
 </script>
 
-<svelte:window onfocusin={yaziliyor} onfocusout={yaziliyor} />
+<svelte:window onfocusin={yaziliyor} onfocusout={yaziliyor} onkeydown={okTusu} />
 
 <div class="kok">
   {#if ekran === "onay"}

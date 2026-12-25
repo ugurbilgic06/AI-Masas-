@@ -31,7 +31,8 @@
   const yarinAy = $derived(ayDurumu(new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1, 12)));
   const k = benimHaritam();
   const gunesIsareti: Isaret | null = k ? k.harita.cisimler.sun.isaret : null;
-  let secilenIsaret = $state<Isaret>(gunesIsareti ?? ISARETLER.find((i) => i === kayit.isaret) ?? isaretBul(0));
+  // Doğum bilgisi yoksa burç seçilmeden yorum gösterilmez: kişi başkasının burcunu okumasın.
+  let secilenIsaret = $state<Isaret | null>(gunesIsareti ?? ISARETLER.find((i) => i === kayit.isaret) ?? null);
   const isaret = $derived(gunesIsareti ?? secilenIsaret);
 
   const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -62,6 +63,11 @@
 
   async function yorumYukle() {
     const no = ++istek;
+    if (!isaret) {
+      yorum = null;
+      yorumYukleniyor = false;
+      return;
+    }
     const iz = `${gun} ${isaret}`;
     if (iz !== yorumIzi) yorum = null;
     yorumIzi = iz;
@@ -139,7 +145,7 @@
   // Paylaşım: günün yorumu, burç, Ay'ın evresi ve burcu.
   const kartHazirla = () =>
     gunlukPaylasimi({
-      isaretAd: isaretAdi(isaret),
+      isaretAd: isaret ? isaretAdi(isaret) : "",
       baslik: yorum?.baslik,
       metin: yorum?.metin ?? "",
       kisisel: !!yorum?.kisisel,
@@ -197,20 +203,22 @@
       <span class="ay-tabak"><Tabak boyut="100%"><AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} /></Tabak></span>
 
       <div class="yorum-ust">
-        <h2 {@attach sigdir()}>{yorum?.kisisel ? t("Your reading") : t("{0} today", isaretAdi(isaret))}</h2>
+        <h2 {@attach sigdir()}>{yorum?.kisisel ? t("Your reading") : isaret ? t("{0} today", isaretAdi(isaret)) : t("Your sign")}</h2>
         {#if yorum?.kisisel}<span class="cip">{t("Personal")}</span>{/if}
       </div>
 
       {#if !k}
-        <div class="isaretler" role="radiogroup" aria-label={t("Your sign")}>
+        <div class="isaretler" role="radiogroup" aria-label={t("Your sign")} {@attach sigdir("small")}>
           {#each ISARETLER as i (i)}
-            <button role="radio" aria-checked={secilenIsaret === i} class={["isaret-dugme", { sec: secilenIsaret === i }]} onclick={() => isaretSec(i)} aria-label={isaretAdi(i)}>
-              <span class="isaret">{ISARET_SEMBOL[i]}</span>
+            <button role="radio" aria-checked={secilenIsaret === i} class={["isaret-dugme", { sec: secilenIsaret === i }]} onclick={() => isaretSec(i)}>
+              <span class="isaret" aria-hidden="true">{ISARET_SEMBOL[i]}</span>
+              <small>{isaretAdi(i)}</small>
             </button>
           {/each}
         </div>
       {/if}
 
+      {#if isaret}
       <article class="yorum" aria-busy={yorumYukleniyor}>
         {#if yorumYukleniyor && !yorum}
           <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -221,6 +229,7 @@
         {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
         {#if !yorumYukleniyor && (yorumHatasi || !yorum)}<button class="dugme ikincil tekrar" onclick={() => void yorumYukle()}>{t("Try again")}</button>{/if}
       </article>
+      {/if}
     </section>
 
     {#if yorum && !yorumYukleniyor}
@@ -440,16 +449,23 @@
 
 .isaretler {
   display: grid;
-  grid-template-columns: repeat(6, minmax(44px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0.5rem -0.375rem 0.625rem;
 }
 
 .isaret-dugme {
   display: grid;
   place-items: center;
-  min-height: 2.875rem;
+  min-height: 3.75rem;
+  padding: 0.25rem;
   border-radius: var(--kucuk-yaricap);
   font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.isaret-dugme small {
+  max-width: 100%;
+  font-size: 0.875rem;
 }
 
 .isaret-dugme.sec {

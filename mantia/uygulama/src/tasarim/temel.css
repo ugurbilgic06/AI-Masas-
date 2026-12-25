@@ -394,6 +394,11 @@ textarea:focus-visible,
   outline-offset: 3px;
 }
 
+/* Ekran değişince odak başlığa geçer (App.svelte): okuyucu içindir, çerçeve çizilmez. */
+h1[tabindex="-1"]:focus {
+  outline: none;
+}
+
 img,
 video,
 svg {
@@ -929,7 +934,12 @@ textarea.alan::placeholder {
 }
 
 .alan:focus {
-  border-color: var(--vurgu-sinir);
+  border-color: var(--uyumlu);
+}
+
+.alan:focus-visible {
+  outline: 2px solid var(--uyumlu);
+  outline-offset: 0;
 }
 
 input.alan:disabled {

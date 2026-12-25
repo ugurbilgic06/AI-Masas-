@@ -100,12 +100,6 @@
         <p class="gelenek">{tur.gelenek()}</p>
       </header>
 
-      <ol class="adimlar">
-        {#each tur.hazirlik() as adim, i (i)}
-          <li><span class="no" aria-hidden="true">{i + 1}</span><span>{adim}</span></li>
-        {/each}
-      </ol>
-
       {#if tur.id === "tarot"}
         <section class="bolum secim">
           <h2 class="h3">{t("Spread")}</h2>
@@ -163,6 +157,12 @@
         </div>
       </section>
 
+      <ol class="adimlar">
+        {#each tur.hazirlik() as adim, i (i)}
+          <li><span class="no" aria-hidden="true">{i + 1}</span><span>{adim}</span></li>
+        {/each}
+      </ol>
+
       <section class="rehber" aria-label={t("Your guide")}>
         <RehberYuzu {rehber} boyut={54} />
         <div class="dolgu" {@attach sigdir(".etiket", "small")}>
@@ -176,6 +176,9 @@
       <p class="dil-ipucu">{t("Talk in any language you like. {0} answers in yours.", rehber.ad)}</p>
       {#if hafizaVar()}
         <p class="dil-ipucu">{t("{0} remembers your earlier readings from your journal.", rehber.ad)}</p>
+      {/if}
+      {#if !kayit.son_tur && !profilGerek && !kapali}
+        <p class="dil-ipucu">{sesli ? t("Your phone will ask for the microphone so your guide can hear you.") : t("Your phone will ask for the camera and microphone so your guide can see and hear you.")}</p>
       {/if}
     </div>
   </div>
@@ -205,10 +208,11 @@
         <button class="bag" onclick={() => elBolumu?.scrollIntoView({ block: "end", behavior: "smooth" })}>{t("Palm reading needs your consent in the app first.")}</button>
       {:else if !kapali}
         <small>
-          {#if !kayit.son_tur}
-            {sesli ? t("Your phone will ask for the microphone so your guide can hear you.") : t("Your phone will ask for the camera and microphone so your guide can see and hear you.")}
-          {/if}
-          {#if kalanDk}
+          {#if kalanDk && !aboneMi() && !durum.inceleme}
+            <!-- Ana ekrandaki "8 dk" okumanın tamamıdır: ücretsiz sürede ne kadarının deneneceği burada yazar. -->
+            <b>{t("{0} min of live reading to try", kalanDk)}</b>
+            {t("Your minutes start when {0} joins.", rehber.ad)}
+          {:else if kalanDk}
             {t("Your minutes start when {0} joins. {1} min left.", rehber.ad, kalanDk)}
           {:else}
             {t("Your minutes start when {0} joins.", rehber.ad)}
@@ -297,7 +301,7 @@
 }
 
 .adimlar {
-  margin-top: 1.25rem;
+  margin-top: 1.75rem;
 }
 
 .adimlar li {
@@ -399,6 +403,11 @@
   display: grid;
   gap: 0.625rem;
   text-align: center;
+}
+
+.alt-alan small b {
+  display: block;
+  color: var(--murekkep);
 }
 
 .alt-alan small .bag {

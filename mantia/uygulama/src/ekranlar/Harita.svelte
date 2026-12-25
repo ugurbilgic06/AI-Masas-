@@ -141,11 +141,11 @@
     {:else}
       <div class="sekmeler" role="tablist" aria-label={t("Chart systems")} {@attach sigdir("button")}>
         {#each BOLUMLER as b (b.id)}
-          <button role="tab" aria-selected={bolum === b.id} class={{ sec: bolum === b.id }} onclick={() => (bolum = b.id)}>{b.ad}</button>
+          <button role="tab" id="hr-{b.id}" aria-controls="hr-dosya" aria-selected={bolum === b.id} class={{ sec: bolum === b.id }} onclick={() => (bolum = b.id)}>{b.ad}</button>
         {/each}
       </div>
 
-      <div class="dosya yuzey">
+      <div class="dosya yuzey" id="hr-dosya" role="tabpanel" aria-labelledby="hr-{bolum}">
       {#if bolum === "bati"}
         {const uclu = $derived(buyukUclu(k))}
         <section class="cark-alani">
@@ -182,10 +182,9 @@
                 <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[c]}</span>
                 <span class="dolgu">
                   <b>{cisimAdi(c)} <span class="yer">{t("in {0}", isaretAdi(x.isaret))} <span class="isaret">{ISARET_SEMBOL[x.isaret]}</span> {derece(x.boylam)}</span></b>
-                  <small class="ayrik"><span>{gezegenAlani(c)}</span>{#if x.ev}<span>{t("House {0}: {1}", x.ev, evAlani(x.ev))}</span>{/if}</small>
+                  <small class="ayrik"><span>{gezegenAlani(c)}</span>{#if x.geri}<span class="geri">{t("Retrograde")}</span>{/if}{#if x.ev}<span>{t("House {0}: {1}", x.ev, evAlani(x.ev))}</span>{/if}</small>
                   {#if gezegenSozu(c, x.isaret)}<span class="soz">{gezegenSozu(c, x.isaret)}</span>{/if}
                 </span>
-                {#if x.geri}<span class="geri" title={t("Retrograde")}>{t("R")}</span>{/if}
               </li>
             {/each}
             {#if k.harita.asc != null && k.harita.mc != null}

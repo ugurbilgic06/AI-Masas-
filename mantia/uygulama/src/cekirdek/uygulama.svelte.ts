@@ -52,8 +52,6 @@ export const ui = $state({
   /** Açık defter kaydı (kayit ekranı) ya da uyum kişisi. */
   kayitId: null as string | null,
   kisiId: null as string | null,
-  /** Üstü gök sahnesiyle başlayan ekran (karşılamanın ilk adımı, ilk harita) kendini yazar: o ekrandayken durum çubuğu iki temada da gece renginde. */
-  koyuUst: null as Ekran | "onay" | null,
   /** Mağazanın yaş sinyali (yalnız yasanın zorunlu kıldığı yerlerde): "serbest" değilse uygulama kapalı ekranda kalır. */
   yas: "serbest" as YasKarari,
   /** Ekranların "şimdi"si (ms): dakikada bir ve uygulama öne gelince yenilenir; gece yarısını açık geçen ekran yeni güne döner. */
