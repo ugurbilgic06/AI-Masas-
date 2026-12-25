@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EE">
+<title>Atölyem: Canlı El İşi Hocası</title>
+<meta name="description" content="Kameranı aç, usta yanında. Örgü, tığ işi ve amigurumiyi canlı yapay zekâ hocasıyla adım adım öğren.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="simge-180.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<main id="uygulama">
+
+<section id="ekran-karsilama" class="ekran" hidden>
+  <div class="karsilama-ust">
+    <img src="simge.svg" alt="" class="logo" width="96" height="96">
+    <h1>Atölyem</h1>
+    <p class="slogan">Kameranı aç, usta yanında.</p>
+  </div>
+  <ul class="maddeler">
+    <li><span class="madde-simge">👀</span><div><b>Seni görür.</b> Kameradan işine bakar, ilmek kaçınca söyler.</div></li>
+    <li><span class="madde-simge">🧶</span><div><b>Adım adım.</b> Zincirden amigurumiye, bitirilebilir projeler.</div></li>
+    <li><span class="madde-simge">🗣️</span><div><b>Eller serbest.</b> Konuşarak sor, hocan sesle yanıtlasın.</div></li>
+  </ul>
+  <div class="alt-alan">
+    <button class="dugme ana" data-git="izin">Başlayalım</button>
+    <p class="kucuk" data-alan="ucretsiz-metin">İlk 10 dakika canlı ders ücretsiz. Hesap gerekmez.</p>
+  </div>
+</section>
+
+<section id="ekran-izin" class="ekran" hidden>
+  <header class="ust-cubuk"><button class="geri" data-git="karsilama" aria-label="Geri">‹</button><h2>Başlamadan önce</h2></header>
+  <div class="icerik">
+    <ul class="maddeler sade">
+      <li><span class="madde-simge">📷</span><div>Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.</div></li>
+      <li><span class="madde-simge">🔒</span><div>Atölyem görüntünü ve sesini <b>kaydetmez</b>. Yalnız ders süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.</div></li>
+      <li><span class="madde-simge">✋</span><div>Kamerayı ellerine çevir. Yüzünün görünmesi gerekmez.</div></li>
+    </ul>
+    <label class="onay"><input type="checkbox" id="onay-aktarim"><span><a href="gizlilik.html" data-dis>Aydınlatma metnini</a> okudum. Canlı derste görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.</span></label>
+    <label class="onay"><input type="checkbox" id="onay-yas"><span>18 yaşından büyüğüm.</span></label>
+    <p class="kucuk">Yapay zekâ hata yapabilir. Keskin aletlerde dikkatli ol. <a href="kosullar.html" data-dis>Kullanım koşulları</a></p>
+  </div>
+  <div class="alt-alan"><button class="dugme ana" id="onay-dugme" disabled>Kabul ediyorum</button><p class="kucuk ortali" id="onay-ipucu">Devam etmek için iki kutuyu da işaretle.</p></div>
+</section>
+
+<section id="ekran-projeler" class="ekran" hidden>
+  <header class="ust-cubuk"><img src="simge.svg" alt="" class="kucuk-logo" width="34" height="34"><h2>Atölyem</h2><button class="ikon-dugme" data-ac="ayarlar" aria-label="Ayarlar">⚙︎</button></header>
+  <div class="icerik">
+    <button class="hemen-kart" id="hemen-basla">
+      <span class="hemen-simge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></span>
+      <span class="hemen-metin"><b>Canlı derse başla</b><small>İşini kameraya göster, hocan yardım etsin.</small></span>
+    </button>
+    <p class="sure-not"><span data-alan="kalan-etiket">Kalan ücretsiz süren:</span> <b data-alan="kalan">10 dk</b></p>
+    <button class="abonelik-bag" id="abonelik-ac" hidden>Abonelik seçenekleri ›</button>
+    <h3 class="bolum-baslik">Adım adım projeler</h3>
+    <div id="proje-listesi" class="proje-listesi"></div>
+  </div>
+</section>
+
+<section id="ekran-proje" class="ekran" hidden>
+  <header class="ust-cubuk"><button class="geri" data-git="projeler" aria-label="Geri">‹</button><h2 data-alan="proje-baslik">Proje</h2></header>
+  <div class="icerik">
+    <p class="proje-alt" data-alan="proje-alt"></p>
+    <h3>Hazırla</h3>
+    <ul id="malzeme-listesi" class="malzeme-listesi"></ul>
+    <h3 data-alan="adim-ozet">Adımlar</h3>
+    <ol id="adim-listesi" class="adim-listesi"></ol>
+    <p class="ipucu">📱 Telefonu bir bardağa yasla. Ellerin ve işin görünsün, ışık önden gelsin.</p>
+  </div>
+  <div class="alt-alan">
+    <button class="dugme ana" id="canli-basla">Canlı derse başla</button>
+    <button class="dugme ince" id="ilerleme-sifirla">Baştan başla</button>
+  </div>
+</section>
+
+<section id="ekran-canli" class="ekran canli" hidden>
+  <video id="kamera" playsinline muted autoplay></video>
+  <div class="canli-ust">
+    <button class="adim-chip" id="adim-chip" data-ac="adim-panel" aria-label="Adım ayrıntısı">
+      <span class="adim-satir"><span data-alan="adim-no">1/8</span><b data-alan="adim-baslik">Adım</b></span>
+      <small id="sayac-satir" data-alan="sayac-metin" hidden></small>
+    </button>
+    <span class="cam-chip" data-alan="kalan-sure">10:00</span>
+    <button class="cam-chip ikon" id="kamera-cevir" aria-label="Kamerayı çevir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></svg></button>
+  </div>
+  <div class="yakin-katman" id="yakin-katman" hidden><div class="yakin-cerceve"></div><p>İşini kameraya yaklaştır</p><b id="yakin-geri-sayim">3</b></div>
+  <div class="canli-alt">
+    <div class="uyari-bant" id="uyari-bant" hidden></div>
+    <div class="not-kart" id="not-kart" hidden></div>
+    <button class="durum-pill" id="durum-pill" data-durum="baglaniyor"><i></i><span>Bağlanıyor…</span></button>
+    <div class="dugmeler">
+      <button class="kontrol" id="mikrofon" aria-label="Mikrofonu kapat"><span class="daire"><svg class="ikon-acik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg><svg class="ikon-kapali" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1l22 22M9 9v3a3 3 0 0 0 5.1 2.1M15 9.3V4a3 3 0 0 0-5.9-.6"/><path d="M17 17a7 7 0 0 1-12-5v-2m14 0v2c0 .4 0 .8-.1 1.2M12 19v4M8 23h8"/></svg></span><small>Mikrofon</small></button>
+      <button class="kontrol ana" id="yakin-dugme" aria-label="Yakından bak"><span class="daire"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.4-4.4M11 8v6M8 11h6"/></svg></span><small>Yakından bak</small></button>
+      <button class="kontrol kirmizi" id="bitir" aria-label="Dersi bitir"><span class="daire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg></span><small>Bitir</small></button>
+    </div>
+  </div>
+</section>
+
+<section id="ekran-ozet" class="ekran" hidden>
+  <div class="icerik ortali">
+    <div class="ozet-simge" data-alan="ozet-simge">🧶</div>
+    <h2 data-alan="ozet-baslik">Ders bitti</h2>
+    <p data-alan="ozet-metin"></p>
+    <div class="sure-kart"><span>Kalan canlı ders süren</span><b data-alan="kalan">0 dk</b></div>
+  </div>
+  <div class="alt-alan">
+    <button class="dugme ana" id="ozet-devam">Derse devam et</button>
+    <button class="dugme ana" id="ozet-abonelik" hidden>Abonelik seçeneklerine bak</button>
+    <button class="dugme ince" data-git="projeler">Ana sayfaya dön</button>
+    <button class="dugme ince kucuk-bag" data-ac="bildir-panel">Hocanın bir yanıtını bildir</button>
+  </div>
+</section>
+
+<section id="ekran-abonelik" class="ekran" hidden>
+  <header class="ust-cubuk"><button class="geri" data-git="projeler" aria-label="Geri">‹</button><h2>Abonelik</h2></header>
+  <div class="icerik">
+    <p class="abonelik-giris">Canlı hocayla her ay daha uzun çalış. Dakikaların her abonelik ayının başında yenilenir.</p>
+    <div id="plan-listesi" class="plan-listesi" role="radiogroup" aria-label="Abonelik planları"></div>
+    <p class="kucuk ortali" id="abonelik-durum" data-alan="abonelik-durum" role="status" aria-live="polite"></p>
+  </div>
+  <div class="alt-alan">
+    <button class="dugme ana" id="abone-ol" disabled>Abone ol</button>
+    <button class="dugme ince" id="geri-yukle">Satın alımları geri yükle</button>
+    <button class="dugme ince" id="abonelik-yonet" hidden>Aboneliği yönet ya da iptal et</button>
+    <p class="kucuk yasal" data-alan="abonelik-yasal"></p>
+    <p class="kucuk ortali"><a href="kosullar.html" data-dis>Kullanım koşulları</a> · <a href="gizlilik.html" data-dis>Gizlilik</a></p>
+  </div>
+</section>
+
+<div class="perde" id="ayarlar" hidden>
+  <div class="sayfa-alt">
+    <header class="ust-cubuk"><h2>Ayarlar</h2><button class="ikon-dugme" data-kapat="ayarlar" aria-label="Kapat">✕</button></header>
+    <div class="icerik">
+      <div class="sure-kart"><span>Kalan canlı ders süren</span><b data-alan="kalan">10 dk</b></div>
+      <button class="satir bag" id="ayar-abonelik" hidden><span>Abonelik<small data-alan="ayar-abonelik-not"></small></span></button>
+      <label class="satir"><span>Başlangıç kamerası</span><select id="ayar-kamera"><option value="user">Ön kamera</option><option value="environment">Arka kamera</option></select></label>
+      <label class="satir"><span>Kulaklıkla kullanıyorum<small>Hoca konuşurken sözünü kesebilirsin</small></span><input type="checkbox" id="ayar-kulaklik"></label>
+      <a class="satir bag" href="gizlilik.html" data-dis>Gizlilik ve KVKK</a>
+      <a class="satir bag" href="kosullar.html" data-dis>Kullanım koşulları</a>
+      <button class="satir bag" data-ac="bildir-panel">Uygunsuz yanıt ya da sorun bildir</button>
+      <a class="satir bag" href="destek.html" data-dis>Destek ve iletişim</a>
+      <button class="satir bag tehlike" id="verileri-sil">Verilerimi sil</button>
+      <p class="kucuk ortali">Atölyem <span data-alan="surum"></span> · Vardan</p>
+    </div>
+  </div>
+</div>
+
+<div class="perde" id="adim-panel" hidden>
+  <div class="sayfa-alt">
+    <header class="ust-cubuk"><h2 data-alan="adim-panel-baslik">Adım</h2><button class="ikon-dugme" data-kapat="adim-panel" aria-label="Kapat">✕</button></header>
+    <div class="icerik">
+      <p class="adim-hedef" data-alan="adim-hedef" hidden></p>
+      <p class="adim-anlatim" data-alan="adim-anlatim"></p>
+      <div class="adim-gezinti" id="adim-gezinti">
+        <button class="dugme ikincil" id="adim-geri">‹ Önceki</button>
+        <button class="dugme ana" id="adim-ileri">Sonraki adım ›</button>
+      </div>
+      <button class="satir bag" data-ac="bildir-panel">Hocanın bir yanıtını bildir</button>
+    </div>
+  </div>
+</div>
+
+<div class="perde" id="bildir-panel" hidden>
+  <div class="sayfa-alt">
+    <header class="ust-cubuk"><h2>Hocayı bildir</h2><button class="ikon-dugme" data-kapat="bildir-panel" aria-label="Kapat">✕</button></header>
+    <div class="icerik">
+      <p class="kucuk">Hocanın söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son dersindeki ekran notları gider; görüntü ve ses gitmez.</p>
+      <label class="satir"><span>Uygunsuz ya da kırıcı</span><input type="radio" name="bildir-neden" value="uygunsuz"></label>
+      <label class="satir"><span>Yanlış ya da tehlikeli bilgi</span><input type="radio" name="bildir-neden" value="yanlis"></label>
+      <label class="satir"><span>Teknik sorun</span><input type="radio" name="bildir-neden" value="teknik"></label>
+      <label class="satir"><span>Diğer</span><input type="radio" name="bildir-neden" value="diger"></label>
+      <textarea id="bildir-not" class="metin-alan" maxlength="500" placeholder="İstersen ne olduğunu kısaca yaz"></textarea>
+      <button class="dugme ana" id="bildir-gonder" disabled>Gönder</button>
+    </div>
+  </div>
+</div>
+<div class="bildirim" id="bildirim" hidden></div>
+</main>
+<script type="module" src="uygulama.js"></script>
+</body>
+</html>

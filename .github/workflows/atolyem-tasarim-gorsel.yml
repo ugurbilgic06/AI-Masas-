@@ -1,0 +1,22 @@
+name: Atölyem tasarım görselleri
+on:
+  push:
+    branches: [claude/project-thread-bl9i9y]
+    paths: ['atolyem/tasarim/getir.txt', 'atolyem/tasarim/getir.py', '.github/workflows/atolyem-tasarim-gorsel.yml']
+permissions:
+  contents: write
+concurrency:
+  group: atolyem-tasarim-gorsel
+jobs:
+  getir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet pillow && python3 atolyem/tasarim/getir.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atolyem/tasarim/gorsel
+          git commit -q -m "Atölyem tasarım görselleri" || exit 0
+          git pull -q --rebase origin claude/project-thread-bl9i9y
+          git push -q origin HEAD:claude/project-thread-bl9i9y

@@ -1,0 +1,118 @@
+{
+  "identifier": "A701YEM1",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "99.99",
+      "familyShareable": false,
+      "internalID": "6849992574",
+      "localizations": [
+        {
+          "description": "Tek seferlik canlı ders süresi",
+          "displayName": "10 dakika",
+          "locale": "tr"
+        }
+      ],
+      "productID": "atolyem_ek_10",
+      "referenceName": "10 dakika",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "249.99",
+      "familyShareable": false,
+      "internalID": "6849992829",
+      "localizations": [
+        {
+          "description": "Tek seferlik canlı ders süresi",
+          "displayName": "30 dakika",
+          "locale": "tr"
+        }
+      ],
+      "productID": "atolyem_ek_30",
+      "referenceName": "30 dakika",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "tr",
+    "_storefront": "TUR",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "22727899",
+      "localizations": [],
+      "name": "Atölyem",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "499.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6849640448",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Canlı ders",
+              "displayName": "Usta",
+              "locale": "tr"
+            }
+          ],
+          "productID": "atolyem_usta_aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Usta",
+          "subscriptionGroupID": "22727899",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "349.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6849643602",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Canlı ders",
+              "displayName": "Hoca",
+              "locale": "tr"
+            }
+          ],
+          "productID": "atolyem_hoca_aylik",
+          "recurringSubscriptionPeriod": "P1M",
+          "referenceName": "Hoca",
+          "subscriptionGroupID": "22727899",
+          "type": "RecurringSubscription"
+        },
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "2999.99",
+          "familyShareable": false,
+          "groupNumber": 2,
+          "internalID": "6849644768",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "Canlı ders",
+              "displayName": "Hoca, yıllık",
+              "locale": "tr"
+            }
+          ],
+          "productID": "atolyem_hoca_yillik",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Hoca, yıllık",
+          "subscriptionGroupID": "22727899",
+          "type": "RecurringSubscription"
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

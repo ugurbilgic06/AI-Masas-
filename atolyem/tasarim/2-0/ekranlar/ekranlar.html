@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<!--
+ATÖLYEM 2.0 / ATÖLYE DEFTERİ — BİLEŞEN ÖLÇÜLERİ
+Birim px. A = Archivo, M = JetBrains Mono. Yazım: boyut; iç boşluk;
+yazı boyutu/satır yüksekliği/ağırlık/aile; köşe; kenarlık.
+Belirtilmeyen kenarlık ve iç boşluk 0. Tüm ölçüler border-box.
+.board       1840×auto; 38 80 64; 16/22/400/A; 0; 0
+.masthead    1680×202; 0; 16/22/400/A; 0; 0
+.board-label auto×24; 0; 13/18/600/M; 0; 0
+.ruler       100%×14; 0; —; 0; alt 1 ruler
+.phones      4×390; aralık 40×44; 0; —; 0; 0
+.figure      390×auto; 0; —; 0; 0
+.caption     390×40; 18 0 0; 14/20/600/A + 13/20/600/M; 0; 0
+.phone       390×844; 0; 16/21/400/A; 44; iç 1 ink
+.status      390×46; 0 31; 16/20/700/A; 0; 0
+.home        134×5; 0; —; 3; 0; alt 9
+.content     390×auto; 0 20; 16/21/400/A; 0; 0
+.scroll      390×kalan; 0 20; 16/21/400/A; 0; 0
+.apphead     350×54; 0; 32/36/800/A; 0; alt 1 ink
+.nav         350×48; 0; 13/18/600/M; 0; 0
+.brand       auto×44; 0; 31/36/800/A; 0; 0
+.ic          22×22; 0; —; 0; çizgi 1.6, yuvarlak uç
+.mark        34×34; 0; —; 0; madder çizgi
+.iconbtn     44×44; 0; 15/20/600/A; 10; 0
+.btn         100%×50; 0 15; 16/20/700/A; 10; 1 transparent
+.btn--primary ink zemin, white yazı; .btn--secondary paper zemin, 1 ink
+.btn--text   100%×44; 0 8; 15/20/600/A; 10; 0
+.btn--small  auto×44; 0 10; 14/18/600/A; 10; 1 ink
+.tag         auto×24; 4 8; 13/16/600/M, .08em; 3; 0
+.mono        auto; 0; 13/18/500/M; 0; 0
+.eyebrow     auto; 0; 13/18/600/M, .08em; 0; 0
+.title       auto; 0; 30/34/800/A, -.045em; 0; 0
+.section     350×38; 0; 13/18/600/M, .08em; 0; sağ 1 hairline
+.photo       değişken×değişken; 0; —; 3; iç 1 ink %15
+.card        350×auto; 0; 16/21/400/A; 0; 0
+.row         100%×en az 44; 0; 15/20/400/A; 0; alt 1 hairline
+.chips       100%×44; 0; 13/16/600/A; 0; 0; aralık 5
+.chip        auto×44; 0 10; 13/16/600/A; 8; 1 ruler
+.chip--active ink zemin, white yazı, 1 ink
+.swatch      10×10; 0; —; 1; iç 1 ink %22
+.progress    değişken×10; 0; —; 1; 0; aralık 3, etkin 10, diğer 7
+.tabbar      390×94; 8 16 27; 13/16/500/A; 0; üst 1 ink
+.tab         en az 68×57; 0; 13/16/500/A; 0; 0
+.stamp       58×40; 0; —; 10; 0
+.resume      350×85; 10 0; 19/23/700/A; 0; 0
+.trend       350×290; 0; 14/18/400/A; 0; 0; fotoğraf 232×290
+.trend-rail  106×290; 0; 14/18/400/A; 0; 0
+.rail-action 106×48; 0; 14/18/600/A; 0; üst 1 hairline
+.sheet       390×auto; 10 20 37; 16/21/400/A; 18 18 0 0; üst 1 ink
+.grabber     38×4; 0; —; 2; 0
+.tile        56×56; 0; —; 3; iç 1 ink %15
+.workshop    350×78; 0; 15/19/400/A; 0; alt 1 hairline
+.categories  350×176; 0; 15/19/600/A; 0; üst et alt 1 ink
+.category    175×44; 0 8; 15/19/600/A; 0; alt et orta 1 hairline
+.soon        auto×30; 0 9; 13/17/500/A; 5; 1 hairline
+.band        350×115; 0; —; 3; 1 ink
+.banner      350×54; 0 14; 16/20/700/A; 10; 2 clay
+.project-grid 350×auto; 0; 15/19/700/A; 0; 0; aralık 14
+.project     168×154; 0; 15/19/700/A; 0; 0; görsel 168×108
+.viewfinder  350×330; 0; 15/20/500/A; 3; 1 ink
+.brackets    değişken; 0; —; 0; dört köşe 3 madder
+.shutter     78×78; 5; —; 50%; 2 madder
+.tip         350×64; 10 0; 15/20/400/A; 0; üst 1 hairline
+.privacy     auto×30; 0; 13/18/400/A; 0; 0
+.scan        260×292; 0; —; 3; 1 ink
+.checklist   306×186; 0; 15/22/500/M; 0; satır altı 1 hairline
+.facts       216×166; 0; 15/20/500/A; 0; üst ve alt 1 ink
+.question    350×73; 0; 16/21/700/A; 0; 0
+.option      değişken×44; 0 5; 15/19/500/A; 8; 1 ruler
+.calc        350×102; 11 13; 13/21/500/M; 3; 1 hairline
+.similar     350×78; 8 0; 16/20/600/A; 0; alt 1 hairline
+.grid29      290×290; 0; —; 0; 1 ink; hücre 10×10
+.toggle      48×28; 3; —; 14; 1 ruler; dokunma alanı 48×44
+.legend      350×132; 0; 14/18/500/A; 0; satır altı 1 hairline
+.seg         350×48; 2; 14/18/600/A; 10; 1 ruler
+.seg-item    otomatik×44; 0 6; 14/18/600/A; 8; 0
+.saved       350×152; 17 0; 19/23/700/A; 0; alt 1 hairline
+.collage     350×318; 9; —; 3; 1 ink; görsel aralığı 5
+.step        350×46; 0; 16/21/500/A; 0; alt 1 hairline
+.teacher     358×89; 12 15; 16/21/400/A; 3; 1 ink
+.tool        358×148 veya 166; 12 15; 15/20/500/A; 3; 1 ink
+.tool-head   326×29; 0; 13/18/600/M; 0; alt 1 hairline
+.bead        27×27; 0; —; 50%; 1 graphite
+Renkler, yazı aileleri, boşluklar ve temel ölçüler :root içindedir.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atölyem 2.0 — Atölye defteri</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root{
+  --paper:#FBFAF4;
+  --ground:#ECEBE5;
+  --ink:#1C1C19;
+  --graphite:#595A52;
+  --ruler:#888980;
+  --hairline:#CECEC5;
+  --faint-ink:#E5E4DC;
+  --white:#FFFFFF;
+  --madder:#B6322D;
+  --sage:#A7BA9F;
+  --lilac:#CDB8E5;
+  --clay:#DD946F;
+  --sewing:#8FA8C8;
+  --kagit:#E8D9A8;
+  --paint:#9FC3C0;
+  --wax:#E9C9A1;
+  --leather:#B08A6E;
+  --clear:transparent;
+  --shade:color-mix(in srgb,var(--ink) 52%,var(--clear));
+  --soft-shade:color-mix(in srgb,var(--ink) 34%,var(--clear));
+  --photo-line:color-mix(in srgb,var(--ink) 18%,var(--clear));
+  --clay-paper:color-mix(in srgb,var(--clay) 13%,var(--paper));
+  --clay-light:color-mix(in srgb,var(--clay) 35%,var(--paper));
+  --sage-paper:color-mix(in srgb,var(--sage) 20%,var(--paper));
+  --lilac-paper:color-mix(in srgb,var(--lilac) 24%,var(--paper));
+  --tape:color-mix(in srgb,var(--kagit) 80%,var(--clear));
+  --sans:"Archivo",Arial,sans-serif;
+  --mono:"JetBrains Mono",monospace;
+  --screen-w:390px;
+  --screen-h:844px;
+  --gutter:20px;
+  --button-radius:10px;
+  --sheet-radius:18px;
+  --photo-radius:3px;
+  --phone-radius:44px;
+  --touch:44px;
+  --rule:1px solid var(--hairline);
+  --ink-rule:1px solid var(--ink);
+  --muted-rule:1px solid var(--ruler);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--ground);color:var(--ink)}
+body{font:400 16px/1.32 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{appearance:none;border:0;background:var(--clear);color:inherit;font:inherit;padding:0;margin:0;cursor:pointer;text-align:inherit}
+button:focus-visible{outline:2px solid var(--madder);outline-offset:2px}
+h1,h2,h3,h4,p,figure,dl,dd,ol,ul{margin:0}
+h1,h2,h3,h4{font-weight:800}
+img,svg{display:block}
+img{width:100%;height:100%;object-fit:cover;object-position:center}
+svg{flex-shrink:0}
+strong{font-weight:700}
+.sprites{position:absolute;width:0;height:0;overflow:hidden}
+.ic{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:17px;height:17px}
+.ic.lg{width:28px;height:28px}
+.ic.xl{width:38px;height:38px}
+.mark{width:34px;height:34px;color:var(--madder);fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mono{font:500 13px/18px var(--mono);letter-spacing:-.025em}
+.eyebrow,.tag,.board-label{font:600 13px/18px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--graphite)}
+.accent{color:var(--madder)}
+.tag{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:max-content;max-width:100%;padding:4px 8px;line-height:16px;border-radius:3px;background:var(--paper);color:var(--ink)}
+.tag.red{background:var(--madder);color:var(--white)}
+.tag.sage{background:var(--sage);color:var(--ink)}
+.tag.lilac{background:var(--lilac);color:var(--ink)}
+.tag.clay{background:var(--clay);color:var(--ink)}
+.swatch{display:inline-block;flex:none;width:10px;height:10px;background:var(--material,var(--ink));border-radius:1px;box-shadow:inset 0 0 0 1px var(--photo-line)}
+.rule{height:1px;background:var(--hairline);flex:1;min-width:8px}
+.ruler{width:100%;height:14px;color:var(--graphite);overflow:visible}
+.cross{position:relative;display:block;width:10px;height:10px;flex:none;color:var(--ruler)}
+.cross:before,.cross:after{content:"";position:absolute;background:currentColor}
+.cross:before{left:0;top:4px;width:10px;height:1px}
+.cross:after{left:4px;top:0;width:1px;height:10px}
+.spacer{flex:1}
+.photo{position:relative;overflow:hidden;border-radius:var(--photo-radius);background:var(--faint-ink);isolation:isolate}
+.photo:after{content:"";position:absolute;inset:0;pointer-events:none;border:1px solid var(--photo-line);border-radius:inherit;z-index:2}
+.photo>img{position:absolute;inset:0}
+.title{font:800 30px/34px var(--sans);letter-spacing:-.045em}
+.body{font:400 16px/21px var(--sans);letter-spacing:-.015em}
+.small{font:400 13px/18px var(--sans)}
+.section{height:38px;display:flex;align-items:center;gap:10px;font:600 13px/18px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.section:after{content:"";height:1px;flex:1;background:var(--hairline)}
+.section .num{color:var(--madder)}
+.subheading{font:800 20px/24px var(--sans);letter-spacing:-.035em;display:flex;align-items:center;gap:10px}
+.subheading:after{content:"";height:1px;background:var(--ink);flex:1}
+.row{display:flex;align-items:center;min-height:44px;border-bottom:var(--rule);width:100%;font:400 15px/20px var(--sans)}
+.card{width:100%;position:relative}
+.iconbtn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--touch);height:var(--touch);border-radius:var(--button-radius)}
+.btn{position:relative;width:100%;height:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;flex:none;padding:0 15px;border:1px solid var(--clear);border-radius:var(--button-radius);font:700 16px/20px var(--sans);letter-spacing:-.015em;white-space:nowrap;text-align:center}
+.btn--primary{background:var(--ink);color:var(--white)}
+.btn--secondary{background:var(--paper);color:var(--ink);border-color:var(--ink)}
+.btn--text{height:44px;padding:0 8px;border:0;font-size:15px;font-weight:600}
+.btn--small{width:auto;height:44px;padding:0 10px;gap:5px;font-size:14px;line-height:18px;font-weight:600}
+.btn>.end{position:absolute;right:15px;width:20px;height:20px}
+.btn--small>.ic{width:16px;height:16px}
+.chips{display:flex;align-items:center;gap:5px;height:44px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar,.scroll::-webkit-scrollbar{display:none}
+.chip{height:44px;min-width:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;border:var(--muted-rule);border-radius:8px;font:600 13px/16px var(--sans);letter-spacing:-.01em;white-space:nowrap}
+.chip--active{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.progress{display:flex;align-items:center;gap:3px;height:10px;flex:1}
+.progress i{display:block;flex:1;height:7px;background:var(--hairline);border-radius:1px}
+.progress i.done{background:var(--ink)}
+.progress i.current{background:var(--madder);height:10px}
+.privacy{display:flex;align-items:center;justify-content:center;gap:6px;min-height:30px;color:var(--graphite);font:400 13px/18px var(--sans)}
+.privacy .ic{width:15px;height:15px}
+.brackets{position:absolute;inset:18px;pointer-events:none;color:var(--madder);z-index:3}
+.brackets i{position:absolute;width:28px;height:28px;border-color:currentColor;border-style:solid;border-width:0}
+.brackets i:nth-child(1){left:0;top:0;border-top-width:3px;border-left-width:3px}
+.brackets i:nth-child(2){right:0;top:0;border-top-width:3px;border-right-width:3px}
+.brackets i:nth-child(3){left:0;bottom:0;border-bottom-width:3px;border-left-width:3px}
+.brackets i:nth-child(4){right:0;bottom:0;border-bottom-width:3px;border-right-width:3px}
+
+/* Sunum panosu */
+.board{width:1840px;margin:0 auto;padding:38px 80px 64px}
+.masthead{height:202px;display:grid;grid-template-columns:596px 470px 516px;gap:49px}
+.board-label{display:flex;align-items:center;gap:13px;height:24px;color:var(--ink)}
+.board-label:after{content:"";flex:1;height:1px;background:var(--ruler)}
+.board-label .tag{border-radius:0;padding:5px 10px}
+.board-title{display:flex;align-items:center;gap:14px;margin-top:20px}
+.board-title h1{font:800 65px/69px var(--sans);letter-spacing:-.065em;white-space:nowrap}
+.board-title svg{width:135px;height:68px;color:var(--madder)}
+.intro{font-size:17px;line-height:24px;letter-spacing:-.02em;color:var(--graphite);max-width:570px;margin-top:12px}
+.signature{display:flex;align-items:center;gap:28px;height:83px;border-bottom:var(--muted-rule)}
+.signature .brand{font-size:27px;gap:6px;white-space:nowrap}
+.signature .mark{width:30px;height:30px}
+.type-sample{display:flex;align-items:baseline;gap:13px;padding-top:19px;color:var(--graphite);font-size:15px}
+.type-sample strong{font:800 30px/32px var(--sans);color:var(--ink);letter-spacing:-.045em}
+.type-sample .mono{font-size:14px}
+.type-sample b{font:600 21px/28px var(--mono);color:var(--ink)}
+.type-sample i{width:1px;height:23px;background:var(--ruler);margin:0 8px;align-self:center}
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:23px}
+.palette i{display:block;height:77px;background:var(--material);border:1px solid var(--photo-line)}
+.palette b{display:block;font-size:14px;line-height:18px;margin-top:8px;letter-spacing:-.02em}
+.palette small{display:block;font:400 13px/18px var(--mono);color:var(--graphite);letter-spacing:-.035em}
+.board>.ruler{margin:10px 0 29px}
+.phones{display:grid;grid-template-columns:repeat(4,var(--screen-w));column-gap:40px;row-gap:44px}
+.figure{width:var(--screen-w);margin:0}
+.caption{height:40px;display:flex;gap:12px;align-items:center;padding-top:18px;font:600 14px/20px var(--sans);letter-spacing:-.015em}
+.caption b{font:600 13px/20px var(--mono);color:var(--madder)}
+.caption .dash{width:24px;height:1px;background:var(--ink)}
+.caption .rule{background:var(--ruler);opacity:.7}
+.caption .cross{margin-left:0}
+.board-foot{display:flex;align-items:center;gap:16px;margin-top:45px;color:var(--graphite)}
+.board-foot .ruler{flex:1}
+@media screen and (min-width:1000px) and (max-width:1839px){
+  @supports (zoom:calc(100vw / 1840px)){
+    .board{zoom:calc(100vw / 1840px)}
+  }
+}
+@media print{
+  @page{size:1840px 3200px;margin:0}
+  .board{margin:0}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+/* Telefon kabuğu, iOS güvenli alanları ve ortak gezinme */
+.phone{width:var(--screen-w);height:var(--screen-h);position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;flex:none;background:var(--paper);border-radius:var(--phone-radius);font:400 16px/21px var(--sans);letter-spacing:-.01em}
+.phone:after{content:"";position:absolute;inset:0;z-index:100;pointer-events:none;border:var(--ink-rule);border-radius:inherit}
+.status{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;width:100%;height:46px;flex:none;padding:3px 31px 0;color:var(--ink);font:700 16px/20px var(--sans);letter-spacing:-.03em}
+.status svg{width:71px;height:15px}
+.home{position:absolute;z-index:90;bottom:9px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink);pointer-events:none}
+.content{width:100%;padding:0 var(--gutter);flex:none}
+.scroll{position:relative;min-height:0;flex:1;width:100%;overflow-y:auto;overflow-x:hidden;padding:0 var(--gutter);scrollbar-width:none}
+.apphead{height:54px;display:flex;align-items:center;justify-content:space-between;flex:none;border-bottom:var(--ink-rule);margin:0 var(--gutter)}
+.apphead>.iconbtn{margin-right:-7px}
+.apphead>.iconbtn .ic{width:30px;height:30px}
+.apphead h2{font:800 32px/36px var(--sans);letter-spacing:-.05em}
+.brand{height:44px;display:inline-flex;align-items:center;gap:8px;font:800 31px/36px var(--sans);letter-spacing:-.05em}
+.nav{height:48px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;flex:none;margin:0 var(--gutter);position:relative}
+.nav>.iconbtn:first-child{margin-left:-10px}
+.nav>.iconbtn:last-child{margin-right:-10px;justify-self:end}
+.nav>.eyebrow{text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px}
+.nav>.mono{justify-self:end;white-space:nowrap}
+.tabbar{position:relative;z-index:15;height:94px;flex:none;background:var(--paper);display:grid;grid-template-columns:69px 86px 126px 77px;align-items:start;padding:8px 16px 27px;border-top:var(--ink-rule)}
+.tab{height:57px;min-width:44px;display:flex;align-items:center;justify-content:flex-start;flex-direction:column;gap:5px;color:var(--graphite);font:500 13px/16px var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.tab>.ic{width:23px;height:23px;margin-top:4px}
+.tab.active{font-weight:700;color:var(--ink)}
+.tab.active>.ic{stroke-width:2}
+.tab.camera{color:var(--madder);font-weight:700;gap:4px;transform:translateY(-11px)}
+.stamp{width:58px;height:40px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--madder);color:var(--white);border:3px solid var(--paper);border-radius:10px}
+.stamp .ic{width:25px;height:25px}
+
+/* 01 — Keşfet: dikey trend akışı */
+.resume{height:85px;display:flex;align-items:center;gap:12px;padding:10px 0}
+.resume>.photo{width:65px;height:65px;flex:none}
+.resume-main{min-width:0;flex:1}
+.resume .eyebrow{font-weight:500;color:var(--graphite);letter-spacing:.045em}
+.resume h3{font:700 19px/23px var(--sans);letter-spacing:-.035em;margin:1px 0 4px}
+.resume-bottom{display:flex;align-items:center;gap:7px}
+.resume-bottom .mono{font-size:13px;white-space:nowrap}
+.resume-bottom .progress{max-width:71px}
+.resume .btn--small{padding:0 8px}
+.trend{display:grid;grid-template-columns:232px 106px;gap:12px;height:290px}
+.trend>.photo{width:232px;height:290px;aspect-ratio:4/5}
+.trend .tag{position:absolute;left:8px;top:9px;z-index:3;border:var(--ink-rule);font-size:13px;letter-spacing:.035em;padding:5px 7px;white-space:nowrap}
+.trend .tag.multiline{white-space:normal;max-width:214px;display:block}
+.trend-rail{height:290px;display:flex;flex-direction:column;align-items:stretch}
+.trend-rail>.ic{margin:2px 0 9px;width:27px;height:27px;color:var(--madder)}
+.stat{font:400 14px/18px var(--sans);color:var(--graphite);letter-spacing:-.015em;margin-bottom:9px}
+.stat strong{display:block;color:var(--ink);font:700 19px/22px var(--sans);letter-spacing:-.04em}
+.rail-action{height:48px;flex:none;display:flex;align-items:center;gap:8px;border-top:var(--rule);font:600 14px/18px var(--sans)}
+.rail-action .ic{width:20px;height:20px}
+.trend-rail>.small{font-size:13px;line-height:17px;margin-top:auto;color:var(--graphite);white-space:nowrap;letter-spacing:-.035em}
+.feed-card h3{font:800 24px/28px var(--sans);letter-spacing:-.04em;margin:8px 0 2px}
+.feed-card>.mono{color:var(--graphite);white-space:nowrap;letter-spacing:-.04em}
+.feed-card>.btn{margin-top:10px;height:47px}
+.feed-chips{margin:12px -20px 12px 0;padding:9px 0;border-block:var(--rule);display:flex;align-items:center;gap:10px;height:64px}
+.feed-chips>strong{font-size:15px;letter-spacing:-.025em;flex:none}
+.feed-chips .chips{padding-right:20px;flex:1}
+.feed-chips .chip{padding:0 9px;gap:6px}
+.feed-card:last-child{padding-bottom:24px}
+
+/* 02 — Akış kartı detayı */
+.feed-behind{position:absolute;inset:46px 0 0}
+.scrim{position:absolute;inset:0;z-index:20;background:var(--shade)}
+.sheet{position:absolute;z-index:30;bottom:0;left:0;width:100%;padding:10px 20px 37px;background:var(--paper);border-radius:var(--sheet-radius) var(--sheet-radius) 0 0;border-top:var(--ink-rule)}
+.grabber{width:38px;height:4px;background:var(--ruler);margin:0 auto 13px;border-radius:2px}
+.sheet-photo{width:350px;height:244px}
+.sheet-photo>.tag{position:absolute;z-index:3;top:12px;left:12px;border:var(--ink-rule);letter-spacing:.035em}
+.sheet-photo>.iconbtn{position:absolute;z-index:3;right:10px;top:9px;background:var(--paper);border:var(--ink-rule);border-radius:50%}
+.sheet h2{margin-top:13px}
+.sheet .detail-meta{display:flex;align-items:center;gap:8px;margin-top:5px;color:var(--graphite)}
+.detail-copy{margin-top:17px}
+.detail-copy h3{font:700 17px/22px var(--sans);display:flex;align-items:center;gap:12px;letter-spacing:-.02em;margin-bottom:4px}
+.detail-copy h3:after{content:"";height:1px;flex:1;background:var(--hairline)}
+.detail-copy p{font-size:15px;line-height:21px;color:var(--graphite)}
+.sheet .btn--primary{margin-top:19px}
+.sheet .btn--secondary{margin-top:8px;font-size:15px;height:48px}
+.sheet .btn--secondary .ic{width:19px;height:19px}
+
+/* 03 — Atölyeler */
+.workshop{height:78px;gap:12px;width:100%;text-align:left}
+.tile{width:56px;height:56px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--material);color:var(--ink);border-radius:3px;box-shadow:inset 0 0 0 1px var(--photo-line)}
+.tile .ic{width:39px;height:39px;stroke-width:1.25}
+.tile.yarn{background:var(--madder);color:var(--white)}
+.workshop-main{min-width:0;flex:1}
+.workshop-title{display:flex;align-items:baseline;gap:7px;margin-bottom:3px}
+.workshop h3{font:700 18px/23px var(--sans);letter-spacing:-.03em;white-space:nowrap}
+.workshop-title .mono{color:var(--graphite);font-size:13px;white-space:nowrap}
+.workshop-title .new{font:600 13px/17px var(--mono);color:var(--madder);letter-spacing:.035em}
+.workshop-main>p{font-size:15px;line-height:19px;color:var(--graphite);letter-spacing:-.02em;white-space:nowrap}
+.workshop>.ic{width:17px;height:17px;margin-left:-5px;color:var(--graphite)}
+#s03 .section{height:41px}
+.categories{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,44px);height:176px;border-block:var(--ink-rule)}
+.category{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 8px;font:600 15px/19px var(--sans);letter-spacing:-.025em;border-bottom:var(--rule);white-space:nowrap}
+.category:nth-child(odd){padding-left:0;padding-right:12px;border-right:var(--rule)}
+.category:nth-child(even){padding-right:0;padding-left:12px}
+.category:nth-last-child(-n+2){border-bottom:0}
+.category>.mono{color:var(--graphite);margin-left:4px}
+.soon-list{display:flex;flex-wrap:wrap;gap:6px}
+.soon{display:flex;align-items:center;gap:6px;min-height:30px;padding:0 9px;border:var(--rule);border-radius:5px;color:var(--graphite);font:500 13px/17px var(--sans);background:var(--ground)}
+.soon .swatch{width:9px;height:9px}
+
+/* 04 — Atölye: Kil */
+.band{width:350px;height:115px;display:grid;grid-template-columns:105px 1fr;border:var(--ink-rule);border-radius:3px;overflow:hidden}
+.band-art{position:relative;display:flex;align-items:center;justify-content:center;background:var(--clay);border-right:var(--ink-rule)}
+.band-art>.ic{width:71px;height:71px;stroke-width:1.15}
+.band-art .cross{position:absolute;color:var(--ink)}
+.band-art .cross:first-child{top:8px;left:8px}
+.band-art .cross:last-child{right:8px;bottom:8px}
+.band .photo{border-radius:0}
+#s04 .title{margin-top:9px;font-size:32px;line-height:36px}
+#s04 .description{font-size:15px;line-height:20px;color:var(--graphite);margin-top:3px;letter-spacing:-.015em}
+.techniques{margin-top:12px;gap:5px;justify-content:space-between}
+.techniques .chip{padding:0 9px;flex:1}
+.techniques .chip:nth-child(2){flex:1.8}
+.filters{margin-top:7px;justify-content:space-between;gap:5px}
+.filters .chip{padding:0 8px;font-weight:500;border-radius:22px;gap:3px;border-color:var(--hairline);flex:1}
+.filters .ic{width:14px;height:14px}
+.banner{position:relative;width:100%;height:54px;display:flex;align-items:center;padding:0 14px;gap:10px;margin-top:11px;background:var(--clay-paper);border:2px solid var(--clay);border-radius:var(--button-radius);font:700 16px/20px var(--sans);letter-spacing:-.025em}
+.banner .ic:first-child{width:25px;height:25px}
+.banner .ic:last-child{margin-left:auto}
+.project-grid{display:grid;grid-template-columns:repeat(2,168px);column-gap:14px;row-gap:14px;margin-top:15px}
+.project{width:168px;display:block;text-align:left}
+.project .photo{height:108px;width:168px;border:var(--rule);display:flex;align-items:center;justify-content:center}
+.project .photo:after{display:none}
+.project .photo svg{width:100%;height:100%}
+.project h3{margin:6px 0 2px;font:700 15px/19px var(--sans);letter-spacing:-.025em;white-space:nowrap}
+.project .mono{color:var(--graphite);line-height:18px;letter-spacing:-.04em}
+.project:nth-child(1) .photo{background:var(--clay-paper)}
+.project:nth-child(2) .photo{background:var(--sage-paper)}
+.project:nth-child(3) .photo{background:var(--lilac-paper)}
+.project:nth-child(4) .photo{background:var(--clay-paper)}
+
+/* 05 — Fotoğraftan yap: giriş */
+#s05 .title{font-size:35px;line-height:37px;letter-spacing:-.05em;margin-top:6px}
+.selector{margin-top:17px;justify-content:space-between;gap:5px}
+.selector .chip{flex:1;padding:0 7px}
+.selector .chip:first-child{flex:1.25}
+.viewfinder{height:330px;width:350px;margin-top:15px;border:var(--ink-rule);background:var(--ground)}
+.viewfinder .brackets{inset:16px}
+.viewfinder .brackets i{width:32px;height:32px}
+.viewfinder .hint{position:absolute;z-index:4;bottom:24px;left:50%;transform:translateX(-50%);padding:8px 12px;background:var(--paper);border-radius:3px;white-space:nowrap;font:500 15px/20px var(--sans);letter-spacing:-.02em}
+.camera-controls{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;height:108px}
+.gallery{width:112px;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink);font:600 14px/18px var(--sans)}
+.gallery .ic{width:27px;height:27px}
+.shutter{justify-self:center;width:78px;height:78px;background:var(--paper);border:2px solid var(--madder);border-radius:50%;padding:5px}
+.shutter:before{display:block;content:"";width:100%;height:100%;border-radius:50%;background:var(--madder)}
+.tip{display:flex;align-items:center;gap:11px;min-height:64px;border-top:var(--rule);padding:10px 0;color:var(--graphite);font-size:15px;line-height:20px;letter-spacing:-.015em}
+.tip>.ic{width:23px;height:23px;color:var(--ink)}
+.camera-footer{display:flex;justify-content:space-between;align-items:center;border-top:var(--rule);height:56px}
+.camera-footer .tag{font:500 13px/17px var(--mono);letter-spacing:-.025em;text-transform:none;border:1px solid var(--madder);color:var(--madder);padding:5px 8px}
+
+/* 06 — Fotoğraftan yap: okunuyor */
+#s06 .content{display:flex;flex-direction:column;align-items:center;flex:1}
+.scan-frame{position:relative;width:306px;margin-top:42px;padding:12px 23px 15px}
+.scan-frame>.cross{position:absolute;color:var(--ruler)}
+.scan-frame>.cross:nth-child(1){left:0;top:0}
+.scan-frame>.cross:nth-child(2){right:0;top:0}
+.scan-frame>.cross:nth-child(3){left:0;bottom:0}
+.scan-frame>.cross:nth-child(4){right:0;bottom:0}
+.scan{width:260px;height:292px;border:var(--ink-rule)}
+.scan .brackets{color:var(--paper);inset:12px}
+.scan .brackets i{width:21px;height:21px;border-width:0}
+.scan .brackets i:nth-child(1){border-top-width:2px;border-left-width:2px}
+.scan .brackets i:nth-child(2){border-top-width:2px;border-right-width:2px}
+.scan .brackets i:nth-child(3){border-bottom-width:2px;border-left-width:2px}
+.scan .brackets i:nth-child(4){border-bottom-width:2px;border-right-width:2px}
+.scan-line{position:absolute;z-index:4;left:12px;right:12px;top:54%;height:2px;background:var(--madder)}
+.scan-line:before,.scan-line:after{content:"";position:absolute;width:8px;height:8px;top:-3px;border-radius:50%;background:var(--madder)}
+.scan-line:before{left:0}
+.scan-line:after{right:0}
+.scan-ruler{width:260px;margin-top:12px;color:var(--ruler)}
+.checklist{width:306px;margin-top:31px;border-top:var(--ink-rule);list-style:none;padding:0}
+.checklist li{height:62px;display:flex;align-items:center;gap:13px;border-bottom:var(--rule);font:500 15px/22px var(--mono);letter-spacing:-.04em}
+.checklist .ic{width:24px;height:24px}
+.checklist .working{color:var(--madder);font-weight:600}
+.checklist .pending{color:var(--graphite)}
+.checklist .pending .ic{color:var(--ruler)}
+#s06 .btn--text{margin-top:auto;margin-bottom:48px;text-decoration:underline;text-underline-offset:4px}
+
+/* 07 — Fotoğraftan yap: giysi sonucu */
+.result-ready{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--madder);font:600 15px/20px var(--sans);letter-spacing:-.02em}
+.result-ready .ic{width:18px;height:18px}
+#s07 .title{margin-top:4px}
+.result-summary{display:grid;grid-template-columns:122px 216px;gap:12px;margin-top:14px;height:166px}
+.result-summary .photo{height:166px;border:var(--ink-rule)}
+.result-summary .brackets{inset:8px;color:var(--paper)}
+.result-summary .brackets i{width:13px;height:13px}
+.result-summary .brackets i:nth-child(1){border-width:1px 0 0 1px}
+.result-summary .brackets i:nth-child(2){border-width:1px 1px 0 0}
+.result-summary .brackets i:nth-child(3){border-width:0 0 1px 1px}
+.result-summary .brackets i:nth-child(4){border-width:0 1px 1px 0}
+.facts{height:166px;border-block:var(--ink-rule);display:grid;grid-template-rows:repeat(5,1fr)}
+.facts>div{display:grid;align-items:center;grid-template-columns:60px 1fr;border-bottom:var(--rule)}
+.facts>div:last-child{border:0}
+.facts dt{font:400 13px/18px var(--mono);color:var(--graphite)}
+.facts dd{display:flex;align-items:center;gap:6px;font:500 15px/19px var(--sans);letter-spacing:-.025em;white-space:nowrap}
+.color-dot{display:inline-block;width:15px;height:15px;border:var(--muted-rule);border-radius:50%;background:var(--material)}
+.question{margin-top:17px;width:350px}
+.question+.question{margin-top:14px}
+.question h3{font:700 16px/21px var(--sans);letter-spacing:-.02em;margin-bottom:8px}
+.options{display:flex;gap:6px;align-items:center}
+.option{height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:4px;flex:1;padding:0 5px;border:var(--muted-rule);border-radius:8px;font:500 15px/19px var(--sans);white-space:nowrap}
+.option.wide{flex:1.75}
+.option.selected{border-color:var(--madder);color:var(--white);background:var(--madder);font-weight:600}
+.option .ic{width:16px;height:16px}
+.calc{margin-top:18px;padding:11px 13px;width:100%;min-height:102px;border:var(--rule);border-radius:3px;background:var(--ground)}
+.calc .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.calc .eyebrow:after{content:"";height:1px;background:var(--ruler);flex:1}
+.calc p{font:500 13px/21px var(--mono);letter-spacing:-.035em}
+#s07 .btn--primary{margin-top:18px}
+#s07 .btn--text{margin-top:3px}
+#s07 .privacy{margin-top:2px}
+
+/* 08 — Fotoğraftan yap: emin değil */
+.unclear{height:204px;margin-top:7px}
+.unclear:before{content:"";position:absolute;inset:0;z-index:1;background:var(--shade)}
+.unclear .brackets{color:var(--paper);inset:24px 57px}
+.unclear .brackets i{width:24px;height:24px}
+.unclear>.ic{position:absolute;z-index:3;width:43px;height:43px;color:var(--paper);left:50%;top:50%;transform:translate(-50%,-50%);stroke-width:1.3}
+#s08 .title{margin-top:18px;font-size:29px}
+#s08 .body{margin-top:7px;color:var(--graphite);max-width:316px}
+#s08 .btn--primary{margin:17px 0 23px}
+#s08 .subheading{margin-bottom:6px}
+.similar{height:78px;gap:12px;padding:8px 0}
+.similar .photo{width:60px;height:60px;flex:none}
+.similar h3{font:700 16px/20px var(--sans);letter-spacing:-.02em;margin-bottom:4px}
+.similar .mono{color:var(--graphite)}
+.similar>.ic{width:19px;height:19px;margin-left:auto;color:var(--graphite)}
+
+/* 09 — Ütü boncuğu desen sonucu */
+#s09 .title{font-size:28px;line-height:33px;margin-top:3px;letter-spacing:-.045em}
+#s09 .pattern-meta{margin-top:5px;color:var(--graphite);font-size:14px}
+.pattern-preview{position:relative;width:350px;height:290px;margin:15px 0 4px;display:flex;align-items:center;justify-content:center}
+.grid29{display:block;width:290px;height:290px;flex:none;background:var(--faint-ink);outline:1px solid var(--ink);shape-rendering:crispEdges}
+.pattern-preview>.cross{position:absolute}
+.pattern-preview>.cross:nth-child(1){top:0;left:0}
+.pattern-preview>.cross:nth-child(2){right:0;top:0}
+.pattern-preview>.cross:nth-child(3){left:0;bottom:0}
+.pattern-preview>.cross:nth-child(4){right:0;bottom:0}
+.pattern-side{width:13px;height:290px;position:absolute;top:0;left:8px;color:var(--ruler)}
+.pattern-side.right{left:auto;right:8px;transform:scaleX(-1)}
+.toggle-row{height:50px;display:flex;align-items:center;justify-content:space-between;font:600 15px/20px var(--sans);border-bottom:var(--ink-rule)}
+.toggle-hit{height:44px;width:48px;display:flex;align-items:center;justify-content:center}
+.toggle{width:48px;height:28px;border:var(--muted-rule);background:var(--faint-ink);border-radius:14px;padding:3px}
+.toggle:before{content:"";display:block;width:20px;height:20px;border-radius:50%;background:var(--white);border:var(--muted-rule)}
+.legend{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,33px);column-gap:18px}
+.legend>div{display:flex;align-items:center;gap:7px;border-bottom:var(--rule);font:500 14px/18px var(--sans);white-space:nowrap}
+.legend .swatch{width:15px;height:15px;border-radius:3px}
+.legend .mono{margin-left:auto;color:var(--graphite);letter-spacing:-.05em}
+.pattern-total{display:flex;align-items:center;justify-content:space-between;height:41px;border-bottom:var(--ink-rule);font-weight:700}
+.pattern-total .mono{font-size:15px;color:var(--ink);font-weight:600}
+#s09 .btn{margin-top:15px}
+.safety{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;color:var(--graphite);font:400 13px/18px var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.safety .ic{width:16px;height:16px}
+
+/* 10 — Projelerim */
+.seg{display:grid;grid-template-columns:1.15fr .77fr 1.45fr;align-items:center;gap:2px;height:48px;padding:1px;border:var(--muted-rule);border-radius:10px;margin-top:17px}
+.seg-item{height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px;font:600 14px/18px var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.seg-item.active{background:var(--ink);color:var(--white)}
+.saved-list{margin-top:10px}
+.saved{display:flex;align-items:center;width:100%;height:152px;gap:13px;border-bottom:var(--rule);padding:17px 0}
+.saved>.photo{width:112px;height:116px;flex:none}
+.saved-main{flex:1;min-width:0}
+.saved-main>.tag{padding:3px 6px;letter-spacing:.035em;font-size:13px;line-height:16px}
+.saved h3{font:700 19px/23px var(--sans);margin:5px 0 9px;letter-spacing:-.035em;white-space:nowrap}
+.saved .progress{height:10px}
+.saved-meta{display:flex;justify-content:space-between;gap:4px;margin-top:8px;color:var(--graphite);font:500 13px/18px var(--mono);letter-spacing:-.05em;white-space:nowrap}
+.saved>.ic{width:17px;height:17px;color:var(--graphite);margin-left:-5px}
+#s10 .btn--secondary{margin-top:24px}
+
+/* 11 — İlk açılış */
+.collage{height:318px;width:350px;position:relative;padding:9px;margin-top:19px;border:var(--ink-rule);border-radius:3px;display:grid;grid-template-columns:1.08fr .92fr;grid-template-rows:1.08fr .92fr;gap:5px;background:var(--paper)}
+.collage .photo{width:100%;height:100%;min-height:0}
+.collage .photo:nth-child(1) img{object-position:center 54%}
+.collage .photo:nth-child(2) img{object-position:48% 50%}
+.collage .photo:nth-child(3) img{object-position:50% 48%}
+.collage .photo:nth-child(4) img{object-position:50% 47%}
+.tape{display:block;position:absolute;width:86px;height:24px;background:var(--tape);z-index:4;clip-path:polygon(0 0,100% 0,98% 18%,100% 34%,98% 53%,100% 73%,98% 88%,100% 100%,0 100%,2% 83%,0 66%,2% 49%,0 30%,2% 15%)}
+.tape.a{top:-8px;left:24px;transform:rotate(-8deg)}
+.tape.b{bottom:-7px;right:23px;transform:rotate(-7deg)}
+.collage-stamp{position:absolute;z-index:5;bottom:18px;left:18px;border:var(--ink-rule)}
+.welcome-sign{display:flex;align-items:center;gap:10px;height:43px;margin-top:26px}
+.welcome-sign .mark{width:39px;height:39px}
+.welcome-sign .brand{font-size:28px}
+.welcome-sign .rule{background:var(--ink)}
+.welcome-sign .cross{color:var(--ink)}
+#s11 h2{font:800 39px/42px var(--sans);letter-spacing:-.055em;margin-top:9px}
+.steps{list-style:none;padding:0;margin-top:16px;border-top:var(--ink-rule)}
+.step{display:flex;align-items:center;height:46px;border-bottom:var(--rule);font:500 16px/21px var(--sans);letter-spacing:-.02em}
+.step .mono{width:37px;flex:none;color:var(--madder);font-size:15px;font-weight:600}
+#s11 .btn{margin-top:23px;height:53px}
+#s11 .welcome-note{margin:12px auto 0;text-align:center;color:var(--graphite);font:400 13px/18px var(--sans);letter-spacing:-.015em}
+
+/* 12 — Canlı ders: araç şeritleri */
+#s12{background:var(--ink)}
+#s12 .status{color:var(--white)}
+#s12 .home{background:var(--white)}
+.live-back{position:absolute;inset:46px 0 34px;z-index:-1;background:var(--graphite)}
+.live-back img{object-position:53% center}
+.live-back:after{content:"";position:absolute;inset:0;background:var(--soft-shade)}
+.live-stack{width:100%;padding:12px 16px;display:flex;flex-direction:column;gap:9px}
+.teacher,.tool{position:relative;flex:none;background:var(--paper);border:var(--ink-rule);border-radius:3px;padding:12px 15px;overflow:hidden}
+.teacher{height:89px}
+.teacher-top{display:flex;align-items:center;gap:7px;color:var(--madder);height:26px;font:700 17px/22px var(--sans)}
+.teacher-top .mark{width:25px;height:25px}
+.wave{width:207px;height:26px;margin-left:auto;color:var(--madder)}
+.teacher p{font-size:16px;line-height:21px;margin-top:8px;letter-spacing:-.025em;white-space:nowrap}
+.tool{height:148px}
+.tool-head{display:flex;gap:8px;align-items:center;height:29px;padding-bottom:9px;border-bottom:var(--rule)}
+.tool-head .eyebrow{font-size:13px;letter-spacing:.055em}
+.tool-head .swatch{width:13px;height:13px}
+.tool-head>.mono{margin-left:auto;color:var(--graphite)}
+.tool-label{font:600 14px/20px var(--mono);letter-spacing:.035em;text-align:center}
+.stitch-row{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:65px;padding:0 4px}
+.stitch-row .ic{width:26px;height:31px;stroke-width:1.7}
+.stitch-row .next{color:var(--ruler)}
+.stitch-active{display:grid;place-items:center;width:36px;height:40px;color:var(--madder);border:1.5px solid var(--madder);border-radius:5px;background:var(--paper)}
+.bead-strip{position:relative;height:66px;display:flex;align-items:center;justify-content:center;gap:25px}
+.bead-strip:before{content:"";position:absolute;left:5px;right:5px;top:50%;height:1px;background:var(--graphite)}
+.bead{position:relative;width:27px;height:27px;display:grid;place-items:center;border-radius:50%;border:var(--muted-rule);background:var(--material)}
+.bead:after{content:"";height:4px;width:4px;border-radius:50%;background:var(--graphite)}
+.bead.current{outline:2px solid var(--madder);outline-offset:4px}
+.bead.current:before{position:absolute;content:"";width:0;height:0;top:-15px;border-inline:5px solid var(--clear);border-top:6px solid var(--madder)}
+.tool.pattern-tool{height:166px}
+.mini-body{height:115px;display:flex;align-items:center;gap:19px}
+.mini-pattern{width:100px;height:100px;position:relative;flex:none}
+.mini-pattern .grid29{width:100px;height:100px}
+.row-marker{position:absolute;left:-4px;right:-4px;top:calc(11 * 100% / 29 - 2px);height:calc(100% / 29 + 4px);border:1.5px solid var(--madder);background:var(--clear)}
+.row-marker:before{position:absolute;content:"";right:-8px;top:-2px;border-top:4px solid var(--clear);border-bottom:4px solid var(--clear);border-right:5px solid var(--madder)}
+.mini-description{flex:1}
+.mini-description .tool-label{text-align:left;font-size:14px;letter-spacing:-.025em;white-space:nowrap}
+.mini-colors{display:flex;gap:10px;margin-top:15px}
+.mini-colors .bead{width:22px;height:22px}
+.measure{display:grid;grid-template-columns:1fr 104px;gap:15px;align-items:center;height:91px}
+.measure-copy{font:600 16px/21px var(--sans);letter-spacing:-.02em}
+.measure-copy strong{color:var(--madder)}
+.measure-ruler{height:29px;width:100%;margin-top:6px;color:var(--ink)}
+.measure-numbers{display:flex;align-items:center;justify-content:space-between;font:500 13px/16px var(--mono);margin-top:-2px}
+.timer{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-left:var(--rule);height:74px;padding-left:12px}
+.timer .ic{color:var(--madder);width:21px;height:21px}
+.timer .eyebrow{font-size:13px;letter-spacing:.04em}
+.timer strong{font:600 19px/23px var(--mono);letter-spacing:-.04em}
+</style>
+</head>
+<body>
+
+<!-- Ortak vektör kütüphanesi -->
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="i-status" viewBox="0 0 72 15">
+    <g fill="currentColor">
+      <rect x="0" y="9" width="3" height="5" rx=".7"/>
+      <rect x="4.4" y="6.5" width="3" height="7.5" rx=".7"/>
+      <rect x="8.8" y="4" width="3" height="10" rx=".7"/>
+      <rect x="13.2" y="1" width="3" height="13" rx=".7"/>
+      <path d="M23 4.1a12.3 12.3 0 0 1 16.8 0l-1.9 2a9.5 9.5 0 0 0-13 0zm3.1 3.3a7.8 7.8 0 0 1 10.6 0l-1.9 2a5 5 0 0 0-6.8 0zm3.1 3.2a3.2 3.2 0 0 1 4.4 0l-2.2 2.5z"/>
+      <rect x="46" y="3.4" width="20" height="8.2" rx="1.8"/>
+      <path d="M70 5.2q3 2.3 0 4.6z"/>
+    </g>
+    <rect x="44" y="1.5" width="24" height="12" rx="3.2" fill="none" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <symbol id="i-flower" viewBox="0 0 32 32">
+    <g>
+      <path d="M16 13C10 9 11 2 16 2s6 7 0 11Z"/>
+      <path d="M16 13C10 9 11 2 16 2s6 7 0 11Z" transform="rotate(60 16 16)"/>
+      <path d="M16 13C10 9 11 2 16 2s6 7 0 11Z" transform="rotate(120 16 16)"/>
+      <path d="M16 13C10 9 11 2 16 2s6 7 0 11Z" transform="rotate(180 16 16)"/>
+      <path d="M16 13C10 9 11 2 16 2s6 7 0 11Z" transform="rotate(240 16 16)"/>
+      <path d="M16 13C10 9 11 2 16 2s6 7 0 11Z" transform="rotate(300 16 16)"/>
+      <circle cx="16" cy="16" r="3.3"/>
+    </g>
+  </symbol>
+  <symbol id="i-account" viewBox="0 0 32 32">
+    <circle cx="16" cy="16" r="14"/>
+    <circle cx="16" cy="12" r="5"/>
+    <path d="M7.3 26c1.4-5.2 4.3-7.3 8.7-7.3s7.3 2.1 8.7 7.3"/>
+  </symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7 12 3.5 3.5 6.7-7"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24">
+    <path d="M12 2v4m5-2.7-2 3.5m5.7.2-3.5 2M22 12h-4m2.7 5-3.5-2M17 20.7l-2-3.5M12 22v-4m-5 2.7 2-3.5M3.3 17l3.5-2M2 12h4" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24">
+    <path d="M3 6.5h4L9 4h6l2 2.5h4a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H3A1.5 1.5 0 0 1 1.5 18V8A1.5 1.5 0 0 1 3 6.5Z"/>
+    <circle cx="12" cy="13" r="4.2"/><path d="M18.5 9h1"/>
+  </symbol>
+  <symbol id="i-camera-frame" viewBox="0 0 28 28">
+    <path d="M1 8V2h6m14 0h6v6m0 12v6h-6M7 26H1v-6"/>
+    <path d="M5 10h4l2-3h6l2 3h4v11H5Z"/><circle cx="14" cy="15" r="3.5"/>
+  </symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-2.8 6.2-6.2 2.8 2.8-6.2Z"/><path d="m10.3 10.3 3.4 3.4"/>
+  </symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24">
+    <rect x="2.5" y="2.5" width="7.5" height="7.5" rx="1"/><rect x="14" y="2.5" width="7.5" height="7.5" rx="1"/>
+    <rect x="2.5" y="14" width="7.5" height="7.5" rx="1"/><rect x="14" y="14" width="7.5" height="7.5" rx="1"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24">
+    <path d="M3 5h6l2 2h10a1 1 0 0 1 1 1v11a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 19V6a1 1 0 0 1 1-1Z"/><path d="M2 10h20"/>
+  </symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.5h14v17L12 16l-7 4.5Z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M8 10H4v11h16V10h-4"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="m2 18 7-7 4 4L22 6M15 6h7v7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="M3 17l5-5 3 3 5-6 5 6"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M8 16c0-3-3-3.8-3-8a7 7 0 0 1 14 0c0 4.2-3 5-3 8Zm1 3h6m-5 3h4M9 8a3 3 0 0 1 3-3"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 10v2m0 2h.01"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8v5l3 2M9 2h6M12 2v2m6 2 2-2"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M11 3a1.2 1.2 0 0 1 2 0l9 16a1.2 1.2 0 0 1-1 2H3a1.2 1.2 0 0 1-1-2Z"/><path d="M12 9v5m0 3h.01"/></symbol>
+  <symbol id="i-yarn" viewBox="0 0 48 48">
+    <path d="M15 15 5 5q-1-2 1-2l13 10M30 14 41 3q3-1 2 2L33 17"/>
+    <circle cx="22" cy="27" r="16"/>
+    <path d="M7 21q14-3 23 20M6 26q11-2 19 17M7 31q7 0 13 12M10 16q17-1 25 21M15 13q16 2 23 16M22 11q10 3 15 11M28 18q-8 1-14 9m18-5q-8 1-14 9m17-4q-7 1-13 8m14-3q-6 1-10 6M37 36q7-1 7 4t-6 3"/>
+  </symbol>
+  <symbol id="i-embroidery" viewBox="0 0 48 48">
+    <circle cx="22" cy="26" r="18"/><circle cx="22" cy="26" r="15"/>
+    <path d="M17 8V4h10v4M15 4h14m-9-3v5m5-5v5M11 29l3-3m2-2 3-3m3-3 3-3M15 35l3-3m3-3 3-3m2-2 3-3M20 39l3-3m3-3 3-3"/>
+    <path d="m22 34 18-27q2.5-3 4-1.5T43 10L22 34ZM39 12l3-4m-11 19q12 1 12 9 0 8-11 6"/>
+  </symbol>
+  <symbol id="i-beads" viewBox="0 0 48 48">
+    <path d="M17 42C3 42 1 29 8 21l7-6m9-4 6-4c11-7 18 2 13 12l-5 9m-7 8-5 7"/>
+    <g transform="rotate(-35 15 16)"><rect x="9" y="8" width="12" height="16" rx="5"/><path d="M9 12q6 3 12 0m-6-1v3"/></g>
+    <g transform="rotate(-34 30 10)"><rect x="25" y="4" width="10" height="13" rx="4"/><path d="M25 8q5 2 10 0m-5-1v3"/></g>
+    <g transform="rotate(32 35 30)"><rect x="29" y="22" width="12" height="16" rx="5"/><path d="M29 26q6 3 12 0m-6-1v3"/></g>
+    <circle cx="18" cy="38" r="5"/><path d="M16 34q-3 5 2 9"/>
+  </symbol>
+  <symbol id="i-clay" viewBox="0 0 48 48">
+    <path d="M13 15C7 12 8 8 14 7c5-1 15 3 20-3 0 5-5 8-13 8-6 0-8 2-8 3Z"/>
+    <path d="M11 15c-9 2-8 8 1 10 7 2 23 2 27-3 5-6-11-10-21-7-6 2-3 5 4 5 6 1 10-1 9-3"/>
+    <path d="M7 23c-5 5 2 9 16 9 15 0 23-5 17-10M9 29c-5 6 4 10 15 10 13 0 21-6 15-10M11 36c-3 6 5 8 13 8s15-3 13-9"/>
+  </symbol>
+  <symbol id="i-stitch" viewBox="0 0 24 28"><path d="M12 25V3M5 3h14M7 10l10 6"/></symbol>
+  <symbol id="i-stitch-x" viewBox="0 0 24 28"><path d="m5 7 14 14M19 7 5 21"/></symbol>
+  <symbol id="i-stitch-v" viewBox="0 0 24 28"><path d="m3 5 9 19 9-19M7 4H1m22 0h-6"/></symbol>
+  <symbol id="i-stitch-o" viewBox="0 0 24 28"><ellipse cx="12" cy="14" rx="8" ry="4.5"/></symbol>
+
+  <pattern id="p-ruler" width="50" height="14" patternUnits="userSpaceOnUse">
+    <path d="M.5 14V1m10 13V8m10 6V8m10 6V5m10 9V8" fill="none" stroke="currentColor" stroke-width="1"/>
+  </pattern>
+  <symbol id="i-ruler" viewBox="0 0 350 14" preserveAspectRatio="none">
+    <rect width="350" height="14" fill="url(#p-ruler)"/><path d="M0 13.5h350" stroke="currentColor" stroke-width="1"/>
+  </symbol>
+  <pattern id="p-side" width="13" height="50" patternUnits="userSpaceOnUse">
+    <path d="M13 .5H1m12 10H8m5 10H8m5 10H6m7 10H8" fill="none" stroke="currentColor" stroke-width="1"/>
+  </pattern>
+  <symbol id="i-side" viewBox="0 0 13 290"><rect width="13" height="290" fill="url(#p-side)"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 210 27">
+    <path d="M2 12v3m5-5v7m5-9v11m5-7v3m5-8v13m5-16v19m5-13v7m5-9v11m5-14v17m5-20v23m5-17v11m5-9v7m5-5v3m5-4v5m5-7v9m5-6v3m5-8v13m5-15v17m5-13v9m5-6v3m5-5v7m5-10v13m5-16v19m5-22v25m5-20v15m5-11v7m5-12v17m5-13v9m5-7v5m5-12v19m5-16v13m5-9v5m5-8v11m5-7v3m5-5v7m5-11v15m5-12v9m5-11v13m5-9v5m5-7v9m5-6v3m5-5v7m5-5v3m5-4v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-needle" viewBox="0 0 142 70">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M1 45c14-5 28 9 45 1 22-10 12-35-2-26-12 8-3 32 14 31 25-2 31-36 57-35 11 1 17 4 24 11"/>
+      <path d="m70 68 49-57q5-5 8-2t-2 7L70 68Zm48-54 5-4"/>
+      <path d="M121 10c-4-6-13-9-13-4 0 5 9 8 14 8"/>
+    </g>
+  </symbol>
+
+  <!-- Kil proje kartları: özgün, düz renkli teknik çizimler -->
+  <symbol id="art-dish" viewBox="0 0 168 108">
+    <g fill="none" stroke="var(--ruler)" stroke-width=".8"><path d="M8 12h8m-4-4v8m140 80h8m-4-4v8"/><ellipse cx="84" cy="56" rx="51" ry="39" stroke-dasharray="2 4"/></g>
+    <g transform="translate(84 54) rotate(-12)" stroke="var(--ink)" stroke-linejoin="round" stroke-width="1.35">
+      <path fill="var(--clay-light)" d="M-39-10Q-50 0-39 12Q-37 25-21 26Q-10 42 6 33Q21 39 30 25Q45 23 43 8Q53-5 38-16Q-1-38-39-10Z"/>
+      <path fill="var(--paper)" d="M-12-29Q0-43 12-29Q28-35 33-19Q51-15 43-1Q53 12 35 18Q32 34 15 29Q2 41-11 29Q-29 35-34 19Q-52 15-43 1Q-52-13-35-19Q-30-35-12-29Z"/>
+      <path d="M-9-23Q0-32 10-23Q24-28 27-14Q40-11 34 0Q41 9 27 14Q24 26 12 22Q0 31-9 23Q-24 27-28 14Q-40 10-34 0Q-41-10-28-14Q-23-27-9-23Z" fill="var(--ground)" stroke="var(--leather)" stroke-width="1"/>
+      <ellipse cx="0" cy="0" rx="13" ry="10" fill="var(--kagit)"/>
+      <g stroke-width=".9" fill="none"><path d="M-8-2h2m5-3h2m5 3h2M-5 3h2m6 1h2M-17-18l4 7m27-7-4 7m15 11h-8M-25 0h8M-12 12l-5 7m28-7 5 7"/></g>
+    </g>
+    <g fill="var(--madder)"><circle cx="137" cy="23" r="2"/><circle cx="144" cy="29" r="1.5"/><circle cx="28" cy="81" r="2"/></g>
+  </symbol>
+  <symbol id="art-mushroom" viewBox="0 0 168 108">
+    <g fill="none" stroke="var(--ruler)" stroke-width=".8"><path d="M8 12h8m-4-4v8m140 80h8m-4-4v8M29 92h106" stroke-dasharray="3 3"/></g>
+    <g transform="rotate(-7 85 55)" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round">
+      <path d="M72 48Q72 63 62 79Q57 94 83 94Q111 94 105 79Q95 63 95 48Z" fill="var(--paper)"/>
+      <path d="M74 53Q77 67 68 82M93 54Q91 65 98 81" stroke="var(--leather)" fill="none" stroke-width="1"/>
+      <path d="M42 48Q49 6 84 11Q119 10 127 48Q125 64 83 63Q40 63 42 48Z" fill="var(--madder)"/>
+      <path d="M42 48Q78 57 127 48Q124 63 83 63Q43 62 42 48Z" fill="var(--wax)"/>
+      <g fill="var(--paper)" stroke="none"><ellipse cx="66" cy="31" rx="7" ry="5"/><ellipse cx="90" cy="20" rx="6" ry="4"/><ellipse cx="107" cy="36" rx="7" ry="6"/><ellipse cx="81" cy="43" rx="5" ry="4"/><circle cx="54" cy="43" r="3"/><circle cx="93" cy="32" r="2.5"/></g>
+      <path d="M52 51l4 5m8-3 4 6m8-5 1 7m13-7-1 7m13-8-3 6m14-8-4 6" fill="none" stroke-width="1"/>
+    </g>
+    <path d="M30 74q6-15 15-13-1 12-15 13Zm103 2q0-12 9-16 3 12-9 16Z" fill="var(--sage)" stroke="var(--ink)" stroke-width="1"/>
+  </symbol>
+  <symbol id="art-heart" viewBox="0 0 168 108">
+    <g fill="none" stroke="var(--ruler)" stroke-width=".8"><path d="M8 12h8m-4-4v8m140 80h8m-4-4v8"/><path d="M23 25h122M23 84h122" stroke-dasharray="2 5"/></g>
+    <g transform="rotate(20 84 54)" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="81" cy="18" r="12" fill="none"/><circle cx="81" cy="18" r="9" fill="none" stroke-width="1"/>
+      <path d="M81 31q-5 7 0 12t4-9" fill="none"/>
+      <path d="M84 49C65 26 39 45 50 65Q57 80 84 96Q111 80 118 65C129 45 103 26 84 49Z" fill="var(--clay)"/>
+      <path d="M84 45C65 22 39 41 50 61Q57 76 84 92Q111 76 118 61C129 41 103 22 84 45Z" fill="var(--madder)"/>
+      <circle cx="84" cy="47" r="3" fill="var(--paper)"/>
+      <path d="M84 46V36" fill="none"/>
+      <g stroke="var(--paper)" stroke-width="2" fill="none"><path d="M64 49q-5 2-5 7M82 68h11m-5.5-5.5v11M75 57h4m-2-2v4"/></g>
+    </g>
+  </symbol>
+  <symbol id="art-earrings" viewBox="0 0 168 108">
+    <g fill="none" stroke="var(--ruler)" stroke-width=".8"><path d="M8 12h8m-4-4v8m140 80h8m-4-4v8M84 10v88" stroke-dasharray="2 4"/></g>
+    <g id="earring" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round">
+      <circle cx="51" cy="24" r="11" fill="var(--sage)"/>
+      <path d="M29 68V59a22 22 0 0 1 44 0v9H62v-9a11 11 0 0 0-22 0v9Z" fill="var(--clay)"/>
+      <path d="M28 71h13v8a6.5 6.5 0 0 1-13 0Zm33 0h13v8a6.5 6.5 0 0 1-13 0Z" fill="var(--lilac)"/>
+      <circle cx="51" cy="37" r="4" fill="none"/><circle cx="34.5" cy="70" r="3" fill="none"/><circle cx="67.5" cy="70" r="3" fill="none"/>
+      <path d="M39 48l3-3m12-2 4 2m8 9 2 3M45 20l4 2m3 5 3-2" fill="none" stroke-width="1"/>
+    </g>
+    <use href="#earring" transform="translate(66 4)"/>
+  </symbol>
+
+  <!-- 29×29; 683 dolu hücre. Katmanlar tam hücre koordinatlarında. -->
+  <pattern id="p-bead" width="1" height="1" patternUnits="userSpaceOnUse">
+    <path d="M1 0H0V1" fill="none" stroke="var(--paper)" stroke-width=".105" opacity=".8"/>
+    <circle cx=".5" cy=".5" r=".105" fill="var(--ink)" opacity=".2"/>
+  </pattern>
+  <pattern id="p-empty" width="1" height="1" patternUnits="userSpaceOnUse">
+    <rect width="1" height="1" fill="var(--faint-ink)"/>
+    <path d="M1 0H0V1" fill="none" stroke="var(--paper)" stroke-width=".12"/>
+  </pattern>
+  <path id="cat-shape" d="M3 0H6V1H7V2H8V3H9V4H10V5H11V6H18V5H19V4H20V3H21V2H22V1H23V0H26V1H27V3H28V9H29V21H28V24H27V25H26V26H24V27H22V28H19V29H10V28H7V27H5V26H3V25H2V24H1V21H0V9H1V3H2V1H3Z"/>
+  <g id="cat-ear">
+    <path d="M4 3H5V4H6V5H7V6H8V7H9V8H7V9H5V10H3V5H4Z" fill="var(--leather)"/>
+    <path d="M4 5H5V6H6V7H7V8H5V9H4Z" fill="var(--wax)"/>
+  </g>
+  <g id="cat-eye">
+    <path d="M6 13H9V14H10V17H9V18H6V17H5V14H6Z" fill="var(--ink)"/>
+    <path d="M6 15H9V17H6Z" fill="var(--sage)"/>
+    <path d="M7 15H8V17H7Z" fill="var(--ink)"/>
+    <path d="M6 14H7V15H6Z" fill="var(--white)"/>
+  </g>
+  <g id="cat-details">
+    <path d="M1 12H4V13H3V14H1ZM1 16H3V17H1Z" fill="var(--leather)"/>
+    <path d="M4 18H8V19H7V20H4Z" fill="var(--wax)"/>
+    <path d="M2 20H5V21H7V22H5V23H6V24H5V23H2V22H5V21H2Z" fill="var(--ink)"/>
+  </g>
+  <symbol id="cat29" viewBox="0 0 29 29">
+    <rect width="29" height="29" fill="url(#p-empty)"/>
+    <use href="#cat-shape" fill="var(--ink)"/>
+    <path d="M3 1H6V2H7V3H8V4H9V5H10V6H11V7H18V6H19V5H20V4H21V3H22V2H23V1H26V3H27V10H28V20H27V23H26V24H25V25H24V26H22V27H19V28H10V27H7V26H5V25H4V24H3V23H2V20H1V10H2V3H3Z" fill="var(--clay)"/>
+    <use href="#cat-ear"/>
+    <use href="#cat-ear" transform="translate(29 0) scale(-1 1)"/>
+    <path d="M10 7H12V10H10ZM17 7H19V10H17ZM13 7H16V11H15V12H14V11H13Z" fill="var(--leather)"/>
+    <path d="M13 13H16V14H17V16H18V18H20V19H22V20H23V21H25V24H24V26H22V27H19V28H10V27H7V26H5V24H4V21H6V20H7V19H9V18H11V16H12V14H13Z" fill="var(--kagit)"/>
+    <path d="M13 17H16V18H18V19H20V20H21V21H22V23H21V24H20V25H19V26H18V27H11V26H10V25H9V24H8V23H7V21H8V20H9V19H11V18H13Z" fill="var(--white)"/>
+    <use href="#cat-eye"/>
+    <use href="#cat-eye" transform="translate(29 0) scale(-1 1)"/>
+    <use href="#cat-details"/>
+    <use href="#cat-details" transform="translate(29 0) scale(-1 1)"/>
+    <path d="M13 18H16V19H15V20H14V19H13Z" fill="var(--madder)"/>
+    <path d="M14 20H15V21H14ZM13 21H14V22H13ZM15 21H16V22H15ZM10 21H11V22H10ZM18 21H19V22H18ZM11 22H13V23H11ZM16 22H18V23H16Z" fill="var(--ink)"/>
+    <use href="#cat-shape" fill="url(#p-bead)"/>
+  </symbol>
+</defs>
+</svg>
+
+<main class="board">
+  <header class="masthead">
+    <div>
+      <div class="board-label"><span class="tag red">YÖN A</span> ATÖLYEM / 2.0</div>
+      <div class="board-title">
+        <h1>Atölye defteri</h1>
+        <svg aria-hidden="true"><use href="#i-needle"/></svg>
+      </div>
+      <p class="intro">İnce çizgiler, malzeme renkleri ve el işi simgeleri her atölyeye defterde ayrı bir yer açar. Kırmızı kamera damgası her yerde aynı davettir: Fotoğrafını çek, hocayla yap.</p>
+    </div>
+    <div>
+      <div class="board-label">İMZA &amp; TİPOGRAFİ</div>
+      <div class="signature">
+        <div class="brand"><svg class="mark"><use href="#i-flower"/></svg>Atölyem</div>
+        <div class="brand"><svg class="mark"><use href="#i-flower"/></svg>My Workshop</div>
+      </div>
+      <div class="type-sample"><strong>Aa</strong> Archivo <i></i><b>03/08</b><span class="mono">JetBrains Mono</span></div>
+    </div>
+    <div>
+      <div class="board-label">MALZEME RENKLERİ</div>
+      <div class="palette">
+        <div><i style="--material:var(--paper)"></i><b>Kâğıt</b><small>#FBFAF4</small></div>
+        <div><i style="--material:var(--ink)"></i><b>Mürekkep</b><small>#1C1C19</small></div>
+        <div><i style="--material:var(--madder)"></i><b>Kök boya</b><small>#B6322D</small></div>
+        <div><i style="--material:var(--lilac)"></i><b>Lila</b><small>#CDB8E5</small></div>
+        <div><i style="--material:var(--clay)"></i><b>Kiremit</b><small>#DD946F</small></div>
+        <div><i style="--material:var(--sage)"></i><b>Adaçayı</b><small>#A7BA9F</small></div>
+      </div>
+    </div>
+  </header>
+  <svg class="ruler" aria-hidden="true">
+    <rect width="100%" height="14" fill="url(#p-ruler)"/>
+    <path d="M0 13.5H1680" stroke="currentColor"/>
+  </svg>
+
+  <div class="phones">
+
+    <!-- 01 — Keşfet -->
+    <figure class="figure">
+      <section class="phone" id="s01" aria-label="Keşfet">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="apphead">
+          <div class="brand"><svg class="mark" aria-hidden="true"><use href="#i-flower"/></svg>Atölyem</div>
+          <button class="iconbtn" aria-label="Hesap"><svg class="ic"><use href="#i-account"/></svg></button>
+        </header>
+        <div class="scroll">
+          <article class="resume">
+            <div class="photo"><img src="../../../web/projeler/tig-fiyonk.jpg" alt="Kırmızı tığ fiyonk"></div>
+            <div class="resume-main">
+              <div class="eyebrow">KALDIĞIN YER</div>
+              <h3>Tığ fiyonk</h3>
+              <div class="resume-bottom">
+                <div class="progress" aria-hidden="true"><i class="done"></i><i class="done"></i><i class="current"></i><i></i><i></i><i></i><i></i></div>
+                <span class="mono">3/7 adım</span>
+              </div>
+            </div>
+            <button class="btn btn--secondary btn--small">Devam et <svg class="ic"><use href="#i-arrow"/></svg></button>
+          </article>
+
+          <article class="card feed-card">
+            <div class="trend">
+              <div class="photo">
+                <img src="../gorsel/boncuk-canta-susu.jpg" alt="Renkli boncuklardan çanta süsü">
+                <span class="tag">SEUL'DE VİRAL · TIKTOK</span>
+              </div>
+              <aside class="trend-rail">
+                <svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg>
+                <p class="stat"><strong>2,1 milyon</strong>izlenme</p>
+                <p class="stat"><strong>18 bin</strong>kaydetme</p>
+                <div class="spacer"></div>
+                <button class="rail-action"><svg class="ic"><use href="#i-save"/></svg>Kaydet</button>
+                <button class="rail-action"><svg class="ic"><use href="#i-share"/></svg>Paylaş</button>
+                <p class="small">Görsel temsilîdir</p>
+              </aside>
+            </div>
+            <h3>Boncuklu çanta süsü</h3>
+            <p class="mono">Boncuk ve takı · Başlangıç · 40 dk</p>
+            <button class="btn btn--primary">Hocayla yap <svg class="ic end"><use href="#i-arrow"/></svg></button>
+          </article>
+
+          <div class="feed-chips">
+            <strong>Atölyeler</strong>
+            <div class="chips">
+              <button class="chip"><i class="swatch" style="--material:var(--madder)"></i>İp ve iğne</button>
+              <button class="chip"><i class="swatch" style="--material:var(--sage)"></i>Nakış</button>
+              <button class="chip"><i class="swatch" style="--material:var(--lilac)"></i>Boncuk ve takı</button>
+              <button class="chip"><i class="swatch" style="--material:var(--clay)"></i>Kil</button>
+            </div>
+          </div>
+
+          <article class="card feed-card">
+            <div class="trend">
+              <div class="photo">
+                <img src="../gorsel/utu-boncugu.jpg" alt="Ütü boncuklarından çilek deseni">
+                <span class="tag multiline">ŞANGHAY'DA VİRAL<br>· XIAOHONGSHU</span>
+              </div>
+              <aside class="trend-rail">
+                <svg class="ic"><use href="#i-trend"/></svg>
+                <div class="spacer"></div>
+                <button class="rail-action"><svg class="ic"><use href="#i-save"/></svg>Kaydet</button>
+                <button class="rail-action"><svg class="ic"><use href="#i-share"/></svg>Paylaş</button>
+                <p class="small">Görsel temsilîdir</p>
+              </aside>
+            </div>
+            <h3>Ütü boncuğu çilek</h3>
+            <p class="mono">Boncuk ve takı · Başlangıç · 30 dk</p>
+            <button class="btn btn--primary">Hocayla yap <svg class="ic end"><use href="#i-arrow"/></svg></button>
+          </article>
+        </div>
+        <nav class="tabbar" aria-label="Ana gezinme">
+          <button class="tab active" aria-current="page"><svg class="ic"><use href="#i-compass"/></svg>Keşfet</button>
+          <button class="tab"><svg class="ic"><use href="#i-grid"/></svg>Atölyeler</button>
+          <button class="tab camera"><span class="stamp"><svg class="ic"><use href="#i-camera"/></svg></span>Fotoğraftan yap</button>
+          <button class="tab"><svg class="ic"><use href="#i-folder"/></svg>Projelerim</button>
+        </nav>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>01</b><i class="dash"></i>Keşfet<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 02 — Akış kartı detayı -->
+    <figure class="figure">
+      <section class="phone" id="s02" aria-label="Akış kartı detayı">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <div class="feed-behind" aria-hidden="true">
+          <header class="apphead">
+            <div class="brand"><svg class="mark"><use href="#i-flower"/></svg>Atölyem</div>
+            <span class="iconbtn"><svg class="ic"><use href="#i-account"/></svg></span>
+          </header>
+          <div class="content">
+            <div class="resume">
+              <div class="photo"><img src="../../../web/projeler/tig-fiyonk.jpg" alt=""></div>
+              <div class="resume-main">
+                <div class="eyebrow">KALDIĞIN YER</div>
+                <h3>Tığ fiyonk</h3>
+                <div class="resume-bottom">
+                  <div class="progress"><i class="done"></i><i class="done"></i><i class="current"></i><i></i><i></i><i></i><i></i></div>
+                  <span class="mono">3/7 adım</span>
+                </div>
+              </div>
+              <span class="btn btn--secondary btn--small">Devam et <svg class="ic"><use href="#i-arrow"/></svg></span>
+            </div>
+            <div class="trend">
+              <div class="photo"><img src="../gorsel/boncuk-canta-susu.jpg" alt=""></div>
+              <div class="trend-rail"><svg class="ic"><use href="#i-trend"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="scrim"></div>
+        <article class="sheet" role="dialog" aria-labelledby="detail-title">
+          <div class="grabber"></div>
+          <div class="photo sheet-photo">
+            <img src="../gorsel/boncuk-canta-susu.jpg" alt="Çanta süsü ve boncuk malzemeleri">
+            <span class="tag">SEUL'DE VİRAL · TIKTOK</span>
+            <button class="iconbtn" aria-label="Kapat"><svg class="ic"><use href="#i-close"/></svg></button>
+          </div>
+          <h2 class="title" id="detail-title">Boncuklu çanta süsü</h2>
+          <div class="detail-meta mono"><i class="swatch" style="--material:var(--lilac)"></i>Başlangıç · ~40 dk</div>
+          <section class="detail-copy">
+            <h3>Neden viral</h3>
+            <p>Renkli boncuklarla çantanı kişiselleştirmek<br>hem kolay hem de tek derste mümkün.</p>
+          </section>
+          <section class="detail-copy">
+            <h3>Ne gerekir</h3>
+            <p>Renkli boncuklar, inci boncuk, şeffaf misina,<br>çanta klipsi ve boncuk iğnesi.</p>
+          </section>
+          <button class="btn btn--primary">Hocayla yap <svg class="ic end"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--secondary"><svg class="ic"><use href="#i-camera"/></svg>Fotoğrafından kendi versiyonunu yap</button>
+        </article>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>02</b><i class="dash"></i>Akış kartı detayı<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 03 — Atölyeler -->
+    <figure class="figure">
+      <section class="phone" id="s03" aria-label="Atölyeler">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="apphead">
+          <h2>Atölyeler</h2>
+          <button class="iconbtn" aria-label="Hesap"><svg class="ic"><use href="#i-account"/></svg></button>
+        </header>
+        <div class="scroll">
+          <button class="row workshop">
+            <span class="tile yarn"><svg class="ic"><use href="#i-yarn"/></svg></span>
+            <span class="workshop-main">
+              <span class="workshop-title"><h3>İp ve iğne</h3><span class="mono">31 proje</span></span>
+              <p>Tığ, şiş, amigurumi</p>
+            </span>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="row workshop">
+            <span class="tile" style="--material:var(--sage)"><svg class="ic"><use href="#i-embroidery"/></svg></span>
+            <span class="workshop-main">
+              <span class="workshop-title"><h3>Nakış</h3><span class="mono">5 proje</span><span class="new">YENİ</span></span>
+              <p>El nakışı, sashiko, punch needle</p>
+            </span>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="row workshop">
+            <span class="tile" style="--material:var(--lilac)"><svg class="ic"><use href="#i-beads"/></svg></span>
+            <span class="workshop-main">
+              <span class="workshop-title"><h3>Boncuk ve takı</h3><span class="mono">6 proje</span><span class="new">YENİ</span></span>
+              <p>Boncuk dizme, ütü boncuğu</p>
+            </span>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="row workshop">
+            <span class="tile" style="--material:var(--clay)"><svg class="ic"><use href="#i-clay"/></svg></span>
+            <span class="workshop-main">
+              <span class="workshop-title"><h3>Kil</h3><span class="mono">5 proje</span><span class="new">YENİ</span></span>
+              <p>Fırın istemeyen kil, polimer kil</p>
+            </span>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </button>
+
+          <h3 class="section">NE YAPMAK İSTİYORSUN</h3>
+          <div class="categories">
+            <button class="category">Giyim <span class="mono">7</span></button>
+            <button class="category">Aksesuar <span class="mono">12</span></button>
+            <button class="category">Takı <span class="mono">6</span></button>
+            <button class="category">Ev ve dekor <span class="mono">8</span></button>
+            <button class="category">Oyuncak ve figür <span class="mono">5</span></button>
+            <button class="category">Hediye <span class="mono">4</span></button>
+            <button class="category">Bebek ve çocuk <span class="mono">3</span></button>
+            <button class="category">Onarım <span class="mono">2</span></button>
+          </div>
+          <h3 class="section">YAKINDA</h3>
+          <div class="soon-list">
+            <span class="soon"><i class="swatch" style="--material:var(--sewing)"></i>Dikiş ve terzilik</span>
+            <span class="soon"><i class="swatch" style="--material:var(--kagit)"></i>Kağıt</span>
+            <span class="soon"><i class="swatch" style="--material:var(--paint)"></i>Boya</span>
+            <span class="soon"><i class="swatch" style="--material:var(--wax)"></i>Mum</span>
+            <span class="soon"><i class="swatch" style="--material:var(--leather)"></i>Deri</span>
+          </div>
+        </div>
+        <nav class="tabbar" aria-label="Ana gezinme">
+          <button class="tab"><svg class="ic"><use href="#i-compass"/></svg>Keşfet</button>
+          <button class="tab active" aria-current="page"><svg class="ic"><use href="#i-grid"/></svg>Atölyeler</button>
+          <button class="tab camera"><span class="stamp"><svg class="ic"><use href="#i-camera"/></svg></span>Fotoğraftan yap</button>
+          <button class="tab"><svg class="ic"><use href="#i-folder"/></svg>Projelerim</button>
+        </nav>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>03</b><i class="dash"></i>Atölyeler<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 04 — Atölye: Kil -->
+    <figure class="figure">
+      <section class="phone" id="s04" aria-label="Kil atölyesi">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="nav">
+          <button class="iconbtn" aria-label="Geri"><svg class="ic"><use href="#i-back"/></svg></button>
+          <div class="eyebrow"><i class="swatch" style="--material:var(--clay)"></i>ATÖLYE 04</div>
+          <span class="mono muted">5 proje</span>
+        </header>
+        <div class="content">
+          <div class="band">
+            <div class="band-art">
+              <i class="cross"></i>
+              <svg class="ic"><use href="#i-clay"/></svg>
+              <i class="cross"></i>
+            </div>
+            <div class="photo"><img src="../gorsel/kil.jpg" alt="El yapımı kil çalışmaları"></div>
+          </div>
+          <h2 class="title">Kil</h2>
+          <p class="description">Fırın istemeyen kil ve polimer kil.<br>Hocan oranları ve yüzeyi kameradan izler.</p>
+          <div class="chips techniques" aria-label="Teknik">
+            <button class="chip chip--active" aria-pressed="true">Hepsi</button>
+            <button class="chip">Fırın istemeyen</button>
+            <button class="chip">Polimer</button>
+            <button class="chip">Boyama</button>
+          </div>
+          <div class="chips filters" aria-label="Filtreler">
+            <button class="chip">Seviye <svg class="ic"><use href="#i-down"/></svg></button>
+            <button class="chip">Süre <svg class="ic"><use href="#i-down"/></svg></button>
+            <button class="chip">Malzeme <svg class="ic"><use href="#i-down"/></svg></button>
+            <button class="chip">Fotoğraftan <svg class="ic"><use href="#i-down"/></svg></button>
+          </div>
+          <button class="banner">
+            <svg class="ic"><use href="#i-camera-frame"/></svg>
+            Fotoğraftan kil figürü çıkar
+            <svg class="ic"><use href="#i-ne"/></svg>
+          </button>
+          <div class="project-grid">
+            <button class="project">
+              <div class="photo"><svg role="img" aria-label="Papatya biçiminde takı tabağı"><use href="#art-dish"/></svg></div>
+              <h3>Papatya takı tabağı</h3>
+              <div class="mono">Başlangıç · 45 dk</div>
+            </button>
+            <button class="project">
+              <div class="photo"><svg role="img" aria-label="Kırmızı benekli kil mantar"><use href="#art-mushroom"/></svg></div>
+              <h3>Mantar figür</h3>
+              <div class="mono">Başlangıç · 40 dk</div>
+            </button>
+            <button class="project">
+              <div class="photo"><svg role="img" aria-label="Kırmızı kalp anahtarlık"><use href="#art-heart"/></svg></div>
+              <h3>Kalp anahtarlık</h3>
+              <div class="mono">Başlangıç · 35 dk</div>
+            </button>
+            <button class="project">
+              <div class="photo"><svg role="img" aria-label="Renkli polimer kil küpeler"><use href="#art-earrings"/></svg></div>
+              <h3>Polimer kil küpe</h3>
+              <div class="mono">Orta · 50 dk</div>
+            </button>
+          </div>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>04</b><i class="dash"></i>Atölye: Kil<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 05 — Fotoğraftan yap: giriş -->
+    <figure class="figure">
+      <section class="phone" id="s05" aria-label="Fotoğraftan yap, giriş">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="nav">
+          <button class="iconbtn" aria-label="Kapat"><svg class="ic"><use href="#i-close"/></svg></button>
+          <div class="eyebrow">FOTOĞRAFTAN YAP</div>
+          <span></span>
+        </header>
+        <div class="content">
+          <h2 class="title">Fotoğrafını çek,<br>hocayla yap</h2>
+          <div class="chips selector" aria-label="Atölye seç">
+            <button class="chip chip--active" aria-pressed="true">Otomatik</button>
+            <button class="chip">İp ve iğne</button>
+            <button class="chip">Nakış</button>
+            <button class="chip">Boncuk</button>
+            <button class="chip">Kil</button>
+          </div>
+          <div class="photo viewfinder">
+            <img src="../gorsel/kullanici-foto.jpg" alt="Kamerada görünen boncuklu çanta süsü">
+            <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="hint">Bütün işi kareye al, ışık önden gelsin</p>
+          </div>
+          <div class="camera-controls">
+            <button class="gallery"><svg class="ic"><use href="#i-photo"/></svg>Galeriden seç</button>
+            <button class="shutter" aria-label="Fotoğraf çek"></button>
+            <span></span>
+          </div>
+          <div class="tip">
+            <svg class="ic"><use href="#i-bulb"/></svg>
+            <p>Sosyal medyada gördüğün bir işin ekran görüntüsünü de seçebilirsin.</p>
+          </div>
+          <footer class="camera-footer">
+            <div class="privacy"><svg class="ic"><use href="#i-lock"/></svg>Fotoğrafın saklanmaz</div>
+            <span class="tag">1 ücretsiz deneme</span>
+          </footer>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>05</b><i class="dash"></i>Fotoğraftan yap: giriş<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 06 — Fotoğraftan yap: okunuyor -->
+    <figure class="figure">
+      <section class="phone" id="s06" aria-label="Fotoğraf okunuyor">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="nav">
+          <span></span>
+          <div class="eyebrow">FOTOĞRAFTAN YAP</div>
+          <span></span>
+        </header>
+        <div class="content">
+          <div class="scan-frame">
+            <i class="cross"></i><i class="cross"></i><i class="cross"></i><i class="cross"></i>
+            <div class="photo scan">
+              <img src="../../../web/projeler/tig-kova-sapka.jpg" alt="Ölçüleri hesaplanan tığ işi kova şapka">
+              <div class="brackets" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="scan-line"></div>
+          </div>
+          <svg class="ruler scan-ruler" aria-hidden="true"><use href="#i-ruler"/></svg>
+          <ol class="checklist" aria-label="Fotoğraf okuma aşamaları">
+            <li><svg class="ic"><use href="#i-check-circle"/></svg>İşi tanıyorum</li>
+            <li class="working" aria-current="step"><svg class="ic"><use href="#i-loader"/></svg>Ölçüleri hesaplıyorum</li>
+            <li class="pending"><svg class="ic"><use href="#i-circle"/></svg>Adımları yazıyorum</li>
+          </ol>
+          <button class="btn btn--text">Vazgeç</button>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>06</b><i class="dash"></i>Fotoğraftan yap: okunuyor<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 07 — Fotoğraftan yap: sonuç (giysi) -->
+    <figure class="figure">
+      <section class="phone" id="s07" aria-label="Fotoğraftan yap, kova şapka sonucu">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="nav">
+          <button class="iconbtn" aria-label="Geri"><svg class="ic"><use href="#i-back"/></svg></button>
+          <div class="eyebrow">FOTOĞRAFTAN YAP</div>
+          <button class="iconbtn" aria-label="Yeni fotoğraf çek"><svg class="ic"><use href="#i-camera"/></svg></button>
+        </header>
+        <div class="content">
+          <div class="result-ready"><svg class="ic"><use href="#i-check-circle"/></svg>Bunu birlikte yapabiliriz</div>
+          <h2 class="title">Tığla kova şapka</h2>
+          <div class="result-summary">
+            <div class="photo">
+              <img src="../../../web/projeler/tig-kova-sapka.jpg" alt="Yeşil tığ işi kova şapka">
+              <div class="brackets"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <dl class="facts">
+              <div><dt>Teknik</dt><dd>tığ, yarım çubuk</dd></div>
+              <div><dt>Ölçü</dt><dd>baş çevresi 56 cm</dd></div>
+              <div><dt>Renk</dt><dd>2 <i class="color-dot" style="--material:var(--sage)"></i><i class="color-dot" style="--material:var(--paper)"></i></dd></div>
+              <div><dt>Seviye</dt><dd>Orta</dd></div>
+              <div><dt>Süre</dt><dd>~3 saat</dd></div>
+            </dl>
+          </div>
+          <section class="question">
+            <h3>Baş çevren kaç cm?</h3>
+            <div class="options">
+              <button class="option">54</button>
+              <button class="option selected" aria-pressed="true"><svg class="ic"><use href="#i-check"/></svg>56</button>
+              <button class="option">58</button>
+              <button class="option wide">Ölçeceğim</button>
+            </div>
+          </section>
+          <section class="question">
+            <h3>Elindeki ip ne kalınlıkta?</h3>
+            <div class="options">
+              <button class="option">İnce</button>
+              <button class="option selected" aria-pressed="true"><svg class="ic"><use href="#i-check"/></svg>Orta</button>
+              <button class="option">Kalın</button>
+            </div>
+          </section>
+          <section class="calc">
+            <h3 class="eyebrow">HESAP</h3>
+            <p>Tepe: 6 yarım çubuk, 12 artırma sırası<br>Toplam ~1.840 ilmek · ~210 m ip</p>
+          </section>
+          <button class="btn btn--primary">Hocayla başla <svg class="ic end"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn--text"><svg class="ic sm"><use href="#i-save"/></svg>Malzeme listesini kaydet</button>
+          <div class="privacy"><svg class="ic"><use href="#i-lock"/></svg>Fotoğrafın saklanmaz.</div>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>07</b><i class="dash"></i>Fotoğraftan yap: sonuç (giysi)<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 08 — Fotoğraftan yap: emin değil -->
+    <figure class="figure">
+      <section class="phone" id="s08" aria-label="Fotoğraf tam okunamadı">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="nav">
+          <button class="iconbtn" aria-label="Geri"><svg class="ic"><use href="#i-back"/></svg></button>
+          <div class="eyebrow">FOTOĞRAFTAN YAP</div>
+          <span></span>
+        </header>
+        <div class="content">
+          <div class="photo unclear">
+            <img src="../gorsel/kullanici-foto.jpg" alt="Karanlıkta çekilmiş boncuk işi fotoğrafı">
+            <div class="brackets"><i></i><i></i><i></i><i></i></div>
+            <svg class="ic"><use href="#i-focus"/></svg>
+          </div>
+          <h2 class="title">Bunu tam okuyamadım</h2>
+          <p class="body">Işık az ya da işin bir kısmı kadrajın dışında.</p>
+          <button class="btn btn--primary"><svg class="ic"><use href="#i-camera"/></svg>Yeniden çek</button>
+          <h3 class="subheading">Benzer projeler</h3>
+          <button class="row similar">
+            <div class="photo"><img src="../gorsel/boncuk-canta-susu.jpg" alt=""></div>
+            <div>
+              <h3>Boncuklu çanta süsü</h3>
+              <div class="mono">Başlangıç · 40 dk</div>
+            </div>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="row similar">
+            <div class="photo"><img src="../gorsel/boncuk-telefon-askisi.jpg" alt=""></div>
+            <div>
+              <h3>Çiçekli telefon askısı</h3>
+              <div class="mono">Başlangıç · 60 dk</div>
+            </div>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </button>
+          <button class="row similar">
+            <div class="photo"><img src="../gorsel/boncuk-bileklik.jpg" alt=""></div>
+            <div>
+              <h3>Papatya bileklik</h3>
+              <div class="mono">Orta · 75 dk</div>
+            </div>
+            <svg class="ic"><use href="#i-chevron"/></svg>
+          </button>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>08</b><i class="dash"></i>Fotoğraftan yap: emin değil<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 09 — Ütü boncuğu desen sonucu -->
+    <figure class="figure">
+      <section class="phone" id="s09" aria-label="Ütü boncuğu desen sonucu">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="nav">
+          <button class="iconbtn" aria-label="Geri"><svg class="ic"><use href="#i-back"/></svg></button>
+          <div class="eyebrow"><i class="swatch" style="--material:var(--lilac)"></i>ÜTÜ BONCUĞU</div>
+          <button class="iconbtn" aria-label="Yeni fotoğraf çek"><svg class="ic"><use href="#i-camera"/></svg></button>
+        </header>
+        <div class="content">
+          <h2 class="title">Kedinden desen çıkardım</h2>
+          <p class="pattern-meta mono">29×29 kare pano · 1 pano</p>
+          <div class="pattern-preview">
+            <i class="cross"></i><i class="cross"></i><i class="cross"></i><i class="cross"></i>
+            <svg class="pattern-side" aria-hidden="true"><use href="#i-side"/></svg>
+            <svg class="grid29" viewBox="0 0 29 29" role="img" aria-label="29 çarpı 29 karede turuncu, yeşil gözlü kedi yüzü deseni"><use href="#cat29"/></svg>
+            <svg class="pattern-side right" aria-hidden="true"><use href="#i-side"/></svg>
+          </div>
+          <div class="toggle-row">
+            <span>Sıra sıra göster</span>
+            <button class="toggle-hit" role="switch" aria-checked="false" aria-label="Sıra sıra göster"><span class="toggle"></span></button>
+          </div>
+          <div class="legend" aria-label="Boncuk renkleri ve sayıları">
+            <div><i class="swatch" style="--material:var(--ink)"></i>Siyah <span class="mono">161 adet</span></div>
+            <div><i class="swatch" style="--material:var(--white)"></i>Beyaz <span class="mono">93 adet</span></div>
+            <div><i class="swatch" style="--material:var(--clay)"></i>Turuncu <span class="mono">233 adet</span></div>
+            <div><i class="swatch" style="--material:var(--kagit)"></i>Krem <span class="mono">83 adet</span></div>
+            <div><i class="swatch" style="--material:var(--leather)"></i>Kahve <span class="mono">73 adet</span></div>
+            <div><i class="swatch" style="--material:var(--wax)"></i>Şeftali <span class="mono">28 adet</span></div>
+            <div><i class="swatch" style="--material:var(--sage)"></i>Yeşil <span class="mono">8 adet</span></div>
+            <div><i class="swatch" style="--material:var(--madder)"></i>Kırmızı <span class="mono">4 adet</span></div>
+          </div>
+          <div class="pattern-total"><span>Toplam</span><span class="mono">683 boncuk</span></div>
+          <button class="btn btn--primary">Hocayla panoya diz <svg class="ic end"><use href="#i-arrow"/></svg></button>
+          <p class="safety"><svg class="ic"><use href="#i-warning"/></svg>Ütüyü düşük ısıda ve ütü kâğıdıyla kullan.</p>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>09</b><i class="dash"></i>Ütü boncuğu desen sonucu<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 10 — Projelerim -->
+    <figure class="figure">
+      <section class="phone" id="s10" aria-label="Projelerim">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <header class="apphead">
+          <h2>Projelerim</h2>
+          <button class="iconbtn" aria-label="Hesap"><svg class="ic"><use href="#i-account"/></svg></button>
+        </header>
+        <div class="scroll">
+          <div class="seg" role="tablist" aria-label="Proje durumu">
+            <button class="seg-item active" role="tab" aria-selected="true">Devam eden</button>
+            <button class="seg-item" role="tab" aria-selected="false">Biten</button>
+            <button class="seg-item" role="tab" aria-selected="false">Kendi desenlerim</button>
+          </div>
+          <div class="saved-list">
+            <button class="saved">
+              <div class="photo"><img src="../../../web/projeler/tig-fiyonk.jpg" alt="Kırmızı tığ fiyonk"></div>
+              <div class="saved-main">
+                <span class="tag red">İP VE İĞNE</span>
+                <h3>Tığ fiyonk</h3>
+                <div class="progress" aria-label="7 adımın 3. adımı"><i class="done"></i><i class="done"></i><i class="current"></i><i></i><i></i><i></i><i></i></div>
+                <div class="saved-meta"><span>3/7 ADIM</span><span>DÜN 18.40</span></div>
+              </div>
+              <svg class="ic"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="saved">
+              <div class="photo"><img src="../gorsel/boncuk-bileklik.jpg" alt="Papatya motifli boncuk bileklik"></div>
+              <div class="saved-main">
+                <span class="tag lilac">BONCUK VE TAKI</span>
+                <h3>Papatya bileklik</h3>
+                <div class="progress" aria-label="8 adımın 6. adımı"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="current"></i><i></i><i></i></div>
+                <div class="saved-meta"><span>6/8 ADIM</span><span>12 MAY 14.10</span></div>
+              </div>
+              <svg class="ic"><use href="#i-chevron"/></svg>
+            </button>
+            <button class="saved">
+              <div class="photo"><img src="../gorsel/sashiko.jpg" alt="Sashiko nakışı"></div>
+              <div class="saved-main">
+                <span class="tag sage">NAKIŞ</span>
+                <h3>Sashiko nakışı</h3>
+                <div class="progress" aria-label="6 adımın 2. adımı"><i class="done"></i><i class="current"></i><i></i><i></i><i></i><i></i></div>
+                <div class="saved-meta"><span>2/6 ADIM</span><span>08 MAY 10.25</span></div>
+              </div>
+              <svg class="ic"><use href="#i-chevron"/></svg>
+            </button>
+          </div>
+          <button class="btn btn--secondary"><svg class="ic"><use href="#i-camera"/></svg>Bitmiş işinin fotoğrafını ekle</button>
+        </div>
+        <nav class="tabbar" aria-label="Ana gezinme">
+          <button class="tab"><svg class="ic"><use href="#i-compass"/></svg>Keşfet</button>
+          <button class="tab"><svg class="ic"><use href="#i-grid"/></svg>Atölyeler</button>
+          <button class="tab camera"><span class="stamp"><svg class="ic"><use href="#i-camera"/></svg></span>Fotoğraftan yap</button>
+          <button class="tab active" aria-current="page"><svg class="ic"><use href="#i-folder"/></svg>Projelerim</button>
+        </nav>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>10</b><i class="dash"></i>Projelerim<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 11 — Giriş -->
+    <figure class="figure">
+      <section class="phone" id="s11" aria-label="İlk açılış">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <div class="content">
+          <div class="collage">
+            <div class="photo"><img src="../../../web/projeler/tig-lale.jpg" alt="Tığ işi lale"></div>
+            <div class="photo"><img src="../gorsel/boncuk-bileklik.jpg" alt="Boncuk bileklik"></div>
+            <div class="photo"><img src="../gorsel/kil.jpg" alt="El yapımı kil çalışması"></div>
+            <div class="photo"><img src="../gorsel/nakis.jpg" alt="Kasnakta el nakışı"></div>
+            <i class="tape a"></i><i class="tape b"></i>
+            <span class="tag collage-stamp">CANLI DERS · TÜRKÇE</span>
+          </div>
+          <div class="welcome-sign">
+            <div class="brand"><svg class="mark"><use href="#i-flower"/></svg>Atölyem</div>
+            <i class="rule"></i><i class="cross"></i>
+          </div>
+          <h2>Kameranı aç,<br>hocan yanında.</h2>
+          <ol class="steps">
+            <li class="step"><span class="mono">01</span>Telefonu yasla, ellerin görünsün.</li>
+            <li class="step"><span class="mono">02</span>Hocanı çağır, ne yapacağını söyle.</li>
+          </ol>
+          <button class="btn btn--primary">Başlayalım <svg class="ic end"><use href="#i-arrow"/></svg></button>
+          <p class="welcome-note">İlk 10 dakika canlı ders ücretsiz. Hesap gerekmez.</p>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>11</b><i class="dash"></i>Giriş<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+    <!-- 12 — Canlı ders araç şeritleri -->
+    <figure class="figure">
+      <section class="phone" id="s12" aria-label="Canlı ders araç şeritleri">
+        <div class="status"><span>9:41</span><svg aria-hidden="true"><use href="#i-status"/></svg></div>
+        <div class="live-back"><img src="../gorsel/ders-boncuk.jpg" alt="Canlı boncuk dersinde kamera görüntüsü"></div>
+        <div class="live-stack">
+          <div class="teacher">
+            <div class="teacher-top">
+              <svg class="mark"><use href="#i-flower"/></svg>
+              Hocan
+              <svg class="wave" aria-label="Ses dalgası"><use href="#i-wave"/></svg>
+            </div>
+            <p>Güzel gidiyor. Sıradaki: <strong>2 pembe, 1 inci.</strong></p>
+          </div>
+
+          <article class="tool">
+            <header class="tool-head">
+              <i class="swatch" style="--material:var(--madder)"></i>
+              <h3 class="eyebrow">İP VE İĞNE</h3>
+              <span class="mono">A</span>
+            </header>
+            <div class="stitch-row" aria-label="İlmek simgeleri">
+              <svg class="ic"><use href="#i-stitch-o"/></svg>
+              <svg class="ic"><use href="#i-stitch-x"/></svg>
+              <svg class="ic"><use href="#i-stitch"/></svg>
+              <svg class="ic"><use href="#i-stitch"/></svg>
+              <span class="stitch-active"><svg class="ic"><use href="#i-stitch-v"/></svg></span>
+              <svg class="ic next"><use href="#i-stitch"/></svg>
+              <svg class="ic next"><use href="#i-stitch"/></svg>
+              <svg class="ic next"><use href="#i-stitch-x"/></svg>
+              <svg class="ic next"><use href="#i-stitch-o"/></svg>
+            </div>
+            <p class="tool-label">7/15 İLMEK · SIRA 4</p>
+          </article>
+
+          <article class="tool">
+            <header class="tool-head">
+              <i class="swatch" style="--material:var(--lilac)"></i>
+              <h3 class="eyebrow">BONCUK DİZME</h3>
+              <span class="mono">B</span>
+            </header>
+            <div class="bead-strip" aria-label="Sıradaki beş boncuk">
+              <i class="bead current" style="--material:var(--lilac)"></i>
+              <i class="bead" style="--material:var(--lilac)"></i>
+              <i class="bead" style="--material:var(--white)"></i>
+              <i class="bead" style="--material:var(--sage)"></i>
+              <i class="bead" style="--material:var(--lilac)"></i>
+            </div>
+            <p class="tool-label">BONCUK 18 / 46</p>
+          </article>
+
+          <article class="tool pattern-tool">
+            <header class="tool-head">
+              <i class="swatch" style="--material:var(--lilac)"></i>
+              <h3 class="eyebrow">ÜTÜ BONCUĞU</h3>
+              <span class="mono">C</span>
+            </header>
+            <div class="mini-body">
+              <div class="mini-pattern">
+                <svg class="grid29" viewBox="0 0 29 29" role="img" aria-label="Kedi deseninde 12. sıra"><use href="#cat29"/></svg>
+                <i class="row-marker"></i>
+              </div>
+              <div class="mini-description">
+                <p class="tool-label">SIRA 12 / 29 · 3 RENK</p>
+                <div class="mini-colors" aria-label="Siyah, turuncu ve kahverengi">
+                  <i class="bead" style="--material:var(--ink)"></i>
+                  <i class="bead" style="--material:var(--clay)"></i>
+                  <i class="bead" style="--material:var(--leather)"></i>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="tool">
+            <header class="tool-head">
+              <i class="swatch" style="--material:var(--clay)"></i>
+              <h3 class="eyebrow">KİL</h3>
+              <span class="mono">D</span>
+            </header>
+            <div class="measure">
+              <div class="measure-copy">
+                Top çapı <strong>3 cm</strong>
+                <svg class="measure-ruler" viewBox="0 0 195 29" preserveAspectRatio="none" aria-label="0 ile 3 santimetre arasında cetvel">
+                  <path d="M1 4H194M1 4v22M65.3 4v22M129.6 4v22M194 4v22" fill="none" stroke="currentColor" stroke-width="1.3"/>
+                  <path d="M7.4 4v8m6.5-8v8m6.4-8v8m6.4-8v8m6.5-8v15m6.4-15v8m6.4-8v8m6.5-8v8m6.4-8v8M71.7 4v8m6.5-8v8m6.4-8v8m6.4-8v8m6.5-8v15m6.4-15v8m6.4-8v8m6.5-8v8m6.4-8v8M136 4v8m6.5-8v8m6.4-8v8m6.4-8v8m6.5-8v15m6.4-15v8m6.4-8v8m6.5-8v8m6.4-8v8" fill="none" stroke="currentColor" stroke-width="1"/>
+                  <path d="M1 1H194" stroke="var(--madder)" stroke-width="2"/>
+                </svg>
+                <div class="measure-numbers"><span>0</span><span>1</span><span>2</span><span>3</span></div>
+              </div>
+              <div class="timer">
+                <svg class="ic"><use href="#i-clock"/></svg>
+                <span class="eyebrow">KURUMA</span>
+                <strong>23:40</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+        <i class="home"></i>
+      </section>
+      <figcaption class="caption"><b>12</b><i class="dash"></i>Canlı ders araç şeritleri<i class="rule"></i><i class="cross"></i></figcaption>
+    </figure>
+
+  </div>
+
+  <footer class="board-foot">
+    <span class="eyebrow">ATÖLYEM / 2.0</span>
+    <svg class="ruler" aria-hidden="true"><rect width="100%" height="14" fill="url(#p-ruler)"/><path d="M0 13.5H1400" stroke="currentColor"/></svg>
+    <span class="mono">390 × 844</span>
+    <i class="cross"></i>
+    <span class="mono">12 / 12</span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,65 @@
+name: Atölyem · iPhone satın alma denemesi (dal)
+# Yalnız claude/project-thread-bl9i9y dalında çalışır. Uygulamanın kendisi iPhone benzeticisinde açılır, abonelik ve ek
+# dakika Xcode'un sahte mağazasıyla alınır (para geçmez). "eski" yayındaki 2.0.0 (yapı 8), "yeni" bu commit.
+on:
+  push:
+    branches: [claude/project-thread-bl9i9y]
+    paths: ['.github/workflows/atolyem-ios-satinalma.yml', 'atolyem/deneme/ios-satinalma/**']
+  workflow_dispatch:
+    inputs:
+      kaynak: { description: 'yeni, eski', default: '["yeni"]' }
+      makineler: { description: 'Makineler', default: '[{"ad":"macos-15","xcode":"26","ios":"18.6 26.1"},{"ad":"xcode-27","xcode":"27.2","ios":"27.2"}]' }
+permissions:
+  contents: read
+concurrency:
+  group: atolyem-ios-satinalma
+  cancel-in-progress: true
+jobs:
+  dene:
+    name: ${{ matrix.kaynak }} · ${{ matrix.makine.ad }}
+    if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
+    runs-on: ${{ matrix.makine.ad }}
+    timeout-minutes: 60
+    # Deneme: düşse de çalıştırma yeşil biter (hata postası gitmez); sonuç özette ve işin kendi durumunda görünür.
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        # Eski yapı ölçüldü (22 Ara 2026, çalışma 50948751149): iOS 18.6 ve 26.1'de 0 alım. macOS makineleri az: itişte tek iş.
+        kaynak: ${{ fromJSON(inputs.kaynak || '["yeni"]') }}
+        makine: ${{ fromJSON(inputs.makineler || '[{"ad":"macos-15","xcode":"26","ios":"18.6"}]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          path: kaynak
+          ref: ${{ matrix.kaynak == 'eski' && 'bfe962e428a803363d9871494cd59e892fff1dad' || github.sha }}
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: Xcode ${{ matrix.makine.xcode }}
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_${{ matrix.makine.xcode }}*.app | sort -V | tail -1)"
+      - name: Satın almayı dene
+        run: bash atolyem/deneme/ios-satinalma/calistir.sh kaynak "$RUNNER_TEMP/cikti" "${{ matrix.makine.ios }}"
+      - name: Yeni pakette alımlar mağazaya ulaşmalı
+        if: matrix.kaynak == 'yeni'
+        run: |
+          O="$RUNNER_TEMP/cikti/sonuc.txt"; cat "$O"
+          for s in ${{ matrix.makine.ios }}; do
+            case $s in 18.*) N='[12]';; 27.*) N='[012]';; *) N=2;; esac # neden: calistir.sh'nin başı
+            grep -q "^\[$s\] iPhone tarafına ulaşan satın alma çağrısı: 2" "$O" && grep -qE "^\[$s\] SONUÇ $N işlem" "$O" || { echo "KALDI  iOS $s: alım mağazaya ulaşmadı" | tee -a "$O"; exit 1; }
+          done
+      - if: always()
+        run: bash atolyem/deneme/ozet.sh "${{ matrix.kaynak }} paket, iOS ${{ matrix.makine.ios }}" "${{ job.status }}" "$RUNNER_TEMP/cikti/sonuc.txt"
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal
+    if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash atolyem/deneme/mac-bekci.sh bekci ""
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120

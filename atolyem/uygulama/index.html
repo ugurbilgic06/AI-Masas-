@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color">
+<meta name="format-detection" content="telephone=no">
+<title>Atölyem</title>
+</head>
+<body>
+<div id="uygulama"></div>
+<script>
+  // Play'den güncellenmemiş Android WebView uygulamanın kodunu açamaz ve ekran boş kalır; ne yapılacağı söylenir.
+  // (Eski sözdizimi bilerek: bu betik o WebView'da çalışır.)
+  setTimeout(function () {
+    var kok = document.getElementById("uygulama");
+    if (kok.firstChild || !/Android/.test(navigator.userAgent)) return;
+    var tr = /^tr/i.test(navigator.language || "");
+    var p = document.createElement("p");
+    p.id = "acilamadi";
+    p.style.cssText = "position:fixed;top:0;right:0;bottom:0;left:0;margin:0;padding:40vh 28px 0;font:600 17px/1.5 sans-serif;text-align:center";
+    p.textContent = tr
+      ? "Atölyem açılamadı. Google Play'de Android System WebView ve Chrome uygulamalarını güncelleyip yeniden dene."
+      : "My Workshop couldn't start. Update Android System WebView and Chrome in Google Play, then try again.";
+    document.body.appendChild(p);
+  }, 12000);
+</script>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

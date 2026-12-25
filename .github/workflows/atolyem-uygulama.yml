@@ -1,0 +1,83 @@
+name: Atölyem · uygulama derlemesi (dal)
+# Yalnız claude/project-thread-bl9i9y dalında çalışır, main'de çalışmaz.
+# 1) Android: imzasız yayın paketi (.aab) ve telefona kurulabilir deneme APK'sı üretir, atolyem-derleme dalına koyar.
+#    Yayın paketi CI dışında yükleme anahtarıyla imzalanır (CI'da imza gizlisi yok).
+# 2) iOS: imzasız derleme ile Xcode projesinin derlendiğini doğrular (mağaza yüklemesi Mac'te yapılır).
+on:
+  push:
+    branches: [claude/project-thread-bl9i9y]
+    paths: ['.github/workflows/atolyem-uygulama.yml', 'atolyem/store-kit/**', 'atolyem/uygulama/**', 'atolyem/web/projeler.json']
+  workflow_dispatch: # push [skip ci] ile gittiyse elle başlatılır
+permissions:
+  contents: write
+concurrency:
+  group: atolyem-uygulama
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: atolyem/store-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Arayüz denetimi (tipler, tasarım kuralları, testler)
+        working-directory: atolyem/uygulama
+        run: npm ci && npm run kontrol
+      - run: npm ci
+      - run: npm run web && npx cap sync android
+      - name: Deneme APK'sı ve imzasız yayın paketi
+        working-directory: atolyem/store-kit/android
+        env: { VERSION_CODE: '${{ github.run_number }}' }
+        # Kitaplık indirirken ağ kesilebilir (22 Ara 2026): bir kez daha denenir, gerçek derleme hatası ikinci kez de düşer.
+        run: chmod +x gradlew && { ./gradlew --no-daemon assembleDebug bundleRelease || { sleep 30; ./gradlew --no-daemon assembleDebug bundleRelease; }; }
+      - name: Çıktıları atolyem-derleme dalına koy
+        run: |
+          O="$RUNNER_TEMP/out"; mkdir -p "$O"
+          V=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' android/app/build.gradle)
+          cp android/app/build/outputs/bundle/release/app-release.aab "$O/atolyem-$V-${{ github.run_number }}-imzasiz.aab"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "$O/atolyem-deneme.apk"
+          printf 'kaynak %s\nsurum %s\nversionCode %s\n' "${{ github.sha }}" "$V" "${{ github.run_number }}" > "$O/BILGI.txt"
+          cd "$O" && git init -q && git checkout -q -b atolyem-derleme
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Atölyem Android $V (${{ github.run_number }}) — ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atolyem-derleme
+  ios:
+    # macOS makineleri az: iPhone projesine dokunmayan ya da başka işte derlenen commit'in iletisine [macos atla] yazılır.
+    if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
+    runs-on: macos-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: atolyem/store-kit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npm run web && npx cap sync ios
+      - name: İmzasız iOS derlemesi (derleniyor mu?)
+        working-directory: atolyem/store-kit/ios/App
+        shell: bash # pipefail: derleme düşünce "| tail" hatayı yutmasın
+        run: |
+          xcodebuild -version
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }} build | tail -25
+  bekci: # boş Mac bulunamayınca hata postası yerine iptal
+    if: ${{ !contains(github.event.head_commit.message, '[macos atla]') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read, actions: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: bak
+        run: bash atolyem/deneme/mac-bekci.sh bekci "android|ios"
+      - if: steps.bak.outputs.iptal == 'evet'
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/cancel" && sleep 120

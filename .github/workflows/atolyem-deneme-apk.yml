@@ -1,0 +1,100 @@
+name: Atölyem · deneme APK'sı (tasarım dalı)
+# Yalnız claude/project-thread-pdtgax dalında, bu dosya değişince çalışır. Yayın yapısını (R8) geçici bir anahtarla
+# imzalar, Android öykünücüsünde açar (-gpu off: 3.0 tasarımı swiftshader_indirect ile öykünücüyü kapatıyor) ve AYNI APK'yı atolyem-deneme-3-0 dalına koyar. Play paketinin durduğu
+# atolyem-derleme dalına dokunmaz.
+on:
+  push:
+    branches: [claude/project-thread-pdtgax]
+    paths: ['.github/workflows/atolyem-deneme-apk.yml']
+permissions:
+  contents: write
+concurrency:
+  group: atolyem-deneme-apk
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    # Açılış denemesi düşse de çalıştırma yeşil biter (hata postası gitmez); sonuç BILGI.txt ve acilis/sonuc.txt'de.
+    continue-on-error: true
+    timeout-minutes: 60
+    env:
+      VERSION_CODE: '14'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Arayüzü derle
+        run: |
+          (cd atolyem/uygulama && npm ci)
+          cd atolyem/store-kit && npm ci && npm run web && npx cap sync android
+      - name: Yayın yapısı ve kurulabilir APK
+        run: |
+          cd atolyem/store-kit/android && chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease || { sleep 30; ./gradlew --no-daemon assembleRelease; }
+          P="$RUNNER_TEMP/paket"; mkdir -p "$P"; cp app/build/outputs/apk/release/app-release-unsigned.apk "$P/ham.apk"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cd "$P"
+          keytool -genkeypair -keystore gecici.jks -storepass gecici1 -keypass gecici1 -alias gecici -dname CN=Deneme -keyalg RSA -keysize 2048 -validity 1000
+          imzala() { "$BT/zipalign" -f -p 4 "$1" hizali.apk && "$BT/apksigner" sign --ks gecici.jks --ks-pass pass:gecici1 --ks-key-alias gecici --out "$2" hizali.apk; }
+          imzala ham.apk magaza.apk
+          # Denetim kopyası: kod aynı, yalnız Capacitor ayarında WebView denetimi açık.
+          mkdir ic && (cd ic && unzip -q ../ham.apk assets/capacitor.config.json)
+          node -e 'const f="ic/assets/capacitor.config.json",fs=require("fs"),c=JSON.parse(fs.readFileSync(f));c.android={...c.android,webContentsDebuggingEnabled:true};fs.writeFileSync(f,JSON.stringify(c))'
+          cp ham.apk acik.apk && (cd ic && zip -q ../acik.apk assets/capacitor.config.json)
+          imzala acik.apk denetim.apk
+          ls -la *.apk
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Öykünücüde aç (Android 35, hareket kapalı)
+        id: ac35
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          emulator-boot-timeout: 420
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          disable-animations: true
+          script: bash atolyem/deneme/apk-bak.sh "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/cikti/35"
+      - name: Öykünücüde aç (Android 34, video açık)
+        id: ac34
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        timeout-minutes: 14
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          ram-size: 4096M
+          emulator-boot-timeout: 420
+          emulator-options: -no-window -gpu off -no-snapshot -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
+          disable-animations: false
+          script: bash atolyem/deneme/apk-bak.sh "$RUNNER_TEMP/paket/magaza.apk" "$RUNNER_TEMP/cikti/34"
+      - name: APK'yı ve sonucu atolyem-deneme-3-0 dalına koy
+        if: always()
+        env:
+          DENEME: 'Android 35 hareket kapalı ${{ steps.ac35.outcome }}, Android 34 video açık ${{ steps.ac34.outcome }}'
+        run: |
+          O="$RUNNER_TEMP/dal"; mkdir -p "$O/acilis"
+          cp "$RUNNER_TEMP/paket/magaza.apk" "$O/atolyem-2.0.4-14.apk"
+          if [ -d "$RUNNER_TEMP/cikti" ]; then
+            pip install -q --disable-pip-version-check pillow
+            (cd "$RUNNER_TEMP/cikti" && python3 -c "import glob,os; from PIL import Image; [(Image.open(f).convert('RGB').resize((480, round(480*Image.open(f).height/Image.open(f).width))).save(f[:-3]+'jpg', quality=82), os.remove(f)) for f in glob.glob('*/*.png') if os.path.getsize(f)]")
+            cp -r "$RUNNER_TEMP"/cikti/. "$O/acilis/"
+          fi
+          printf 'kaynak %s\ndeneme %s\n' "$GITHUB_SHA" "$DENEME" > "$O/BILGI.txt"
+          cd "$O" && git init -q && git checkout -q -b atolyem-deneme-3-0
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm "Atölyem 3.0 deneme APK'sı (14) — $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" atolyem-deneme-3-0

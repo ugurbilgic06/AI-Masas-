@@ -1,0 +1,82 @@
+/* Gösterim sahnesinde çalışan ip mercan, biten ilmek ve tığ sahne renginde. */
+.teknik-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.teknik-svg :is(.ipk, .ip, .es, .alt-ip, .makas, .tig-cizgi, .kumas-cizgi, .disk-cizgi,
+  .el-cizgi, .dokuma, .kasnak-k, .kasnak, .desen, .desen-koyu, .ok) {
+  fill: none;
+}
+.teknik-svg .ipk { stroke: var(--murekkep); stroke-width: 7.6; }
+.teknik-svg .ip { stroke: var(--goster-ip); stroke-width: 4.4; }
+.teknik-svg .es { stroke: var(--goster-alet); stroke-width: 4.4; }
+.teknik-svg .ipk.ince { stroke-width: 5.6; }
+.teknik-svg :is(.ip, .es).ince { stroke-width: 3; }
+.teknik-svg .kesik { stroke-linecap: butt; }
+.teknik-svg .alt-ip { stroke: var(--goster-ip); stroke-width: 2.4; stroke-dasharray: 5 5; }
+
+.teknik-svg :is(.tig, .igne, .kumas, .el, .disk) {
+  fill: var(--goster-alet);
+  stroke: var(--murekkep);
+  stroke-width: 2;
+}
+.teknik-svg :is(.tig-cizgi, .kumas-cizgi, .el-cizgi, .disk-cizgi) {
+  stroke: var(--goster-iz);
+  stroke-width: 1.6;
+}
+.teknik-svg .makas { stroke: var(--murekkep); stroke-width: 2.2; }
+.teknik-svg .golge { fill: var(--alan); stroke: var(--goster-iz); stroke-width: 1.6; }
+.teknik-svg .dokuma { stroke: var(--cizgi); stroke-width: 1.2; }
+.teknik-svg .desen { stroke: var(--soluk); stroke-width: 1.6; stroke-dasharray: 5 5; }
+.teknik-svg .desen-koyu { stroke: var(--marka); stroke-width: 2.4; stroke-dasharray: 6 5; }
+.teknik-svg .kasnak-k { stroke: var(--murekkep); stroke-width: 12; }
+.teknik-svg .kasnak { stroke: var(--alan); stroke-width: 8; }
+.teknik-svg .delik-ic { fill: var(--kagit); stroke: var(--murekkep); stroke-width: 2; }
+.teknik-svg .nokta { fill: var(--murekkep); }
+
+.teknik-svg .ok { stroke: var(--marka); stroke-width: 2.6; stroke-dasharray: 1; }
+.teknik-svg .ok-uc, .teknik-svg .rozet circle { fill: var(--marka); }
+.teknik-svg .rozet text { fill: var(--marka-yazi); font: 600 13px var(--baslik); }
+.teknik-svg .numara { fill: var(--murekkep); font: 800 12px var(--govde); }
+
+/* Oynatıcı (Gosterim.svelte): sahnede yalnız açık kare görünür. Kare görünür olunca ok baştan çizilir
+   (display: none olan öğenin animasyonu yeniden başlar). */
+.teknik-sahne .kare {
+  display: none;
+}
+.teknik-sahne[data-kare="0"] .kare[data-k="0"],
+.teknik-sahne[data-kare="1"] .kare[data-k="1"],
+.teknik-sahne[data-kare="2"] .kare[data-k="2"],
+.teknik-sahne[data-kare="3"] .kare[data-k="3"],
+.teknik-sahne[data-kare="4"] .kare[data-k="4"] {
+  display: inline;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .teknik-sahne .ok {
+    animation: teknik-ciz 650ms var(--egri) both;
+  }
+  .teknik-sahne .ok-uc {
+    animation: teknik-belir 160ms linear 520ms both;
+  }
+}
+@keyframes teknik-ciz {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes teknik-belir {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
