@@ -34,9 +34,9 @@
 		<string>arm64</string>
 	</array>
 	<key>NSCameraUsageDescription</key>
-	<string>Used only if you choose to show your posture and hands to the live teacher. Frames go to the teacher during the lesson only; the app does not save them.</string>
+	<string>Used only if you choose to show your posture and hands to the live teacher. Frames go to the teacher during the lesson only; the app does not save them. Images are sent to an AI service (Google Gemini).</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Your phone listens to the notes you play in the tuner and exercises. The microphone is also used to talk with the live teacher.</string>
+	<string>Your phone listens to the notes you play in the tuner and exercises. The microphone is also used to talk with the live teacher. In a lesson your voice, and what you play in lessons your phone does not score, are sent to an AI service (Google Gemini).</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>UISupportedInterfaceOrientations</key>

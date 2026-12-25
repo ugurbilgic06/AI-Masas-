@@ -48,7 +48,7 @@ await onay.waitFor({ timeout: 6000 }).catch(() => {});
 const metin = await s.evaluate(() => document.querySelector(".onay")?.innerText || "");
 await s.waitForTimeout(500);
 await s.screenshot({ path: `${CIKTI}/1-puansiz-onay.png` });
-sonuc("puansız ders: onay kendi metniyle yeniden soruldu", (await onay.count()) === 1 && /Bu derste telefon puan vermez/.test(metin) && !/yalnız telefon dinler/.test(metin));
+sonuc("puansız ders: onay kendi metniyle yeniden soruldu", (await onay.count()) === 1 && /Bu derste telefon puan vermez; mikrofon açıkken çaldığın da hocaya gider/.test(metin) && !/yalnız telefon dinler/.test(metin));
 sonuc("onaylanmadan bağlanmadı", (await baglanti()) === once);
 await onay.click();
 await s.waitForFunction((n) => window.__ac > n, once, { timeout: 8000 }).catch(() => {});
