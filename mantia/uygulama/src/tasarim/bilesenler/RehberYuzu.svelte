@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Rehberin yüzü: gece zemininde altın simge (ay, yıldız, kuyruklu yıldız). Konuşurken halka nefes alır.
+  // Rehberin yüzü: kendi renginde, kenarı porselen çizgili bir tabak ve simgesi (ay, yıldız, kuyruklu yıldız). Konuşurken halka nefes alır.
   import type { Rehber } from "../../okuma/rehberler";
   import Simge from "./Simge.svelte";
 
@@ -21,7 +21,7 @@
   border-radius: 50%;
   background: var(--selene);
   box-shadow: var(--rehber-golge);
-  color: var(--gok-altin);
+  color: var(--gok-yazi);
 }
 
 .orion {
@@ -32,17 +32,11 @@
   background: var(--nova);
 }
 
-.yuz::before,
 .yuz::after {
   position: absolute;
   border-radius: 50%;
   content: "";
   pointer-events: none;
-}
-
-.yuz::before {
-  inset: 9%;
-  border: 1px solid var(--gok-ince);
 }
 
 .yuz::after {

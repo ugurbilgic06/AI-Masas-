@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Mantia yazısı: ince serif harfler, i'nin noktası hilal.
+  // Mantia yazısı: dar ve sıkı harfler, i'nin noktası hilal.
   let { boyut = 34 }: { boyut?: number } = $props();
 </script>
 
@@ -10,12 +10,13 @@
 <style>
 .marka {
   display: inline-block;
-  color: var(--vurgu-yazi);
+  color: var(--murekkep);
   font-family: var(--baslik);
-  font-weight: 460;
+  font-weight: 760;
+  font-stretch: 86%;
   font-optical-sizing: auto;
   line-height: 1.05;
-  letter-spacing: 0.022em;
+  letter-spacing: -0.03em;
   white-space: nowrap;
 }
 
@@ -25,10 +26,10 @@
 
 .i svg {
   position: absolute;
-  top: -0.045em;
+  top: 0.02em;
   left: 50%;
-  width: 0.31em;
-  height: 0.31em;
+  width: 0.4em;
+  height: 0.4em;
   fill: var(--vurgu-yazi);
   transform: translateX(-50%) rotate(-22deg);
 }

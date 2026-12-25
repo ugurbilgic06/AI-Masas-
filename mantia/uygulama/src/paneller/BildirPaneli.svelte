@@ -75,14 +75,14 @@
   width: 0.75rem;
   height: 0.75rem;
   border-radius: 50%;
-  background: var(--vurgu-sinir);
+  background: var(--murekkep);
   content: "";
   transform: scale(0);
   transition: transform var(--hizli) var(--egri);
 }
 
 .yuv.sec {
-  border-color: var(--vurgu-sinir);
+  border-color: var(--murekkep);
 }
 
 .yuv.sec::after {

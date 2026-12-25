@@ -30,68 +30,46 @@
 </Yaprak>
 
 <style>
-.liste {
-  display: grid;
-  gap: 0.875rem;
+.liste li + li {
+  border-top: 1px solid var(--cizgi);
 }
 
 .rehber {
   display: flex;
   align-items: flex-start;
-  gap: 0.9375rem;
+  gap: 1rem;
   width: 100%;
-  padding: 1.125rem 1rem;
-  border: 1px solid var(--sinir);
-  border-radius: var(--yaricap);
-  background: var(--kart-isik);
-  box-shadow: var(--kart-golge);
+  padding: 1.125rem 0;
   color: var(--murekkep);
   text-align: start;
-}
-
-.rehber.sec {
-  border-color: var(--vurgu-sinir);
-  background: var(--sicak-kart);
-  outline: 1px solid var(--vurgu-sinir);
-  outline-offset: -2px;
-}
-
-.rehber.sec:focus-visible {
-  outline: 3px solid var(--odak);
-  outline-offset: 3px;
-}
-
-.rehber > :global(svg:last-child) {
-  color: var(--vurgu-yazi);
 }
 
 b {
   display: block;
   font-family: var(--baslik);
-  font-size: 1.4375rem;
-  font-weight: 520;
-  line-height: 1.2;
-  letter-spacing: -0.023em;
+  font-size: 1.5rem;
+  font-weight: 680;
+  font-stretch: 90%;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .unvan {
   display: block;
-  margin-top: 0.25rem;
-  color: var(--vurgu-yazi);
-  font-size: 0.9375rem;
-  font-weight: 680;
+  margin-top: 0.125rem;
+  font-size: 1rem;
+  font-weight: 640;
   line-height: 1.35;
 }
 
 .rehber small {
-  margin-top: 0.5rem;
-  color: var(--ikincil);
-  font-size: 1rem;
-  line-height: 1.45;
+  margin-top: 0.375rem;
 }
 
 .not {
-  margin-top: 1.25rem;
+  margin-top: 0.5rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--cizgi);
   color: var(--ikincil);
   font-size: 1rem;
   line-height: 1.5;

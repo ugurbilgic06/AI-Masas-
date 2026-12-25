@@ -54,6 +54,11 @@
   text-transform: uppercase;
 }
 
+.alan::placeholder {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .hata {
   margin-top: 0.625rem;
   color: var(--tehlike);

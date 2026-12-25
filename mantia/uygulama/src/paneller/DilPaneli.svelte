@@ -23,23 +23,8 @@
 </Yaprak>
 
 <style>
-.liste {
-  overflow: hidden;
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yaricap);
-  background: var(--beyaz);
-}
-
-.satir {
-  padding-inline: 1rem;
-}
-
 .liste li:last-child .satir {
   border-bottom: 0;
-}
-
-.satir[aria-checked="true"] {
-  background: var(--vurgu-zemin);
 }
 
 .not {

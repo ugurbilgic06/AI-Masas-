@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from "../../dil/dil";
-  // Alttan açılan sayfa. Arka plana dokununca veya geri tuşuyla kapanır.
+  // Alttan açılan kâğıt. Arka plana dokununca veya geri tuşuyla kapanır.
   import type { Snippet } from "svelte";
   import { fade, fly } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
@@ -93,10 +93,8 @@ dialog::backdrop {
   max-height: min(calc(var(--ekran) * 0.9), calc(var(--ekran) - var(--ust) - 0.75rem));
   min-height: 0;
   overflow: hidden;
-  border: 1px solid var(--cizgi);
-  border-bottom: 0;
-  border-radius: 1.875rem 1.875rem 0 0;
-  background: var(--kagit);
+  border-radius: var(--yaricap) var(--yaricap) 0 0;
+  background: var(--beyaz);
   box-shadow: var(--yuksek-golge);
 }
 
@@ -108,9 +106,9 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.5rem var(--kenar) 0.9375rem;
-  border-bottom: 1px solid var(--cizgi);
-  background: var(--kagit);
+  padding: 1.375rem var(--kenar) 0.375rem;
+  padding-inline-end: calc(var(--kenar) - 0.625rem);
+  background: var(--beyaz);
 }
 
 .tutacak {
@@ -118,9 +116,8 @@ header {
   top: 0.625rem;
   left: 50%;
   width: 2.375rem;
-  height: 0.25rem;
-  border-radius: 99px;
-  background: var(--soluk);
+  height: 3px;
+  background: var(--cizgi);
   transform: translateX(-50%);
 }
 
@@ -131,7 +128,6 @@ h2 {
 
 .ikon-dugme {
   flex: none;
-  background: var(--keten);
   color: var(--murekkep);
 }
 
@@ -139,7 +135,7 @@ h2 {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 1.25rem var(--kenar) calc(1.625rem + var(--alt));
+  padding: 0.625rem var(--kenar) calc(1.625rem + var(--alt));
   overscroll-behavior: contain;
   scroll-padding-block: 1rem calc(1.625rem + var(--alt));
   overflow-wrap: anywhere;
@@ -152,8 +148,7 @@ h2 {
 
   .yaprak {
     max-height: calc(var(--ekran) * 0.85);
-    border-bottom: 1px solid var(--cizgi);
-    border-radius: 1.875rem;
+    border-radius: var(--yaricap);
   }
 }
 </style>

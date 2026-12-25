@@ -156,17 +156,24 @@
 
 .kapali {
   display: grid;
-  place-items: center;
+  align-items: center;
   padding-bottom: var(--alt);
-  text-align: center;
 }
 
 .kapali .icerik {
   display: grid;
-  justify-items: center;
-  gap: 1.375rem;
+  justify-items: start;
+  gap: 1rem;
   max-width: 29rem;
   padding-block: 2rem;
+}
+
+.kapali .h2 {
+  margin-top: 1.5rem;
+}
+
+.kapali .dugme {
+  margin-top: 0.75rem;
 }
 
 .kapali p {
@@ -177,7 +184,7 @@
 }
 
 .inceleme-bag {
-  margin-top: 2rem;
+  margin-top: 1rem;
   color: var(--ikincil);
   font-size: 0.875rem;
 }
@@ -192,11 +199,10 @@
   max-width: min(32rem, calc(100% - 2 * var(--kenar) - var(--sol) - var(--sag)));
   margin-inline: auto;
   padding: 0.9375rem 1.125rem;
-  border: 1px solid var(--sinir);
-  border-radius: 1rem;
-  background: var(--murekkep);
+  border-radius: var(--kucuk-yaricap);
+  background: var(--eylem);
   box-shadow: var(--yuksek-golge);
-  color: var(--kagit);
+  color: var(--eylem-yazi);
   font-size: 1rem;
   font-weight: 590;
   line-height: 1.4;

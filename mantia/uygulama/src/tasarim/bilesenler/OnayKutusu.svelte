@@ -49,9 +49,9 @@ input {
   width: 1.5rem;
   height: 1.5rem;
   border: 2px solid var(--sinir);
-  border-radius: 0.4375rem;
+  border-radius: var(--kucuk-yaricap);
   background: var(--beyaz);
-  color: var(--ters);
+  color: var(--eylem-yazi);
 }
 
 .kare :global(svg) {
@@ -63,8 +63,8 @@ input {
 }
 
 input:checked + .kare {
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu);
+  border-color: var(--eylem);
+  background: var(--eylem);
 }
 
 input:checked + .kare :global(svg) {
@@ -78,7 +78,7 @@ input:focus-visible + .kare {
 }
 
 .kutu:active .kare {
-  border-color: var(--vurgu-sinir);
+  border-color: var(--murekkep);
 }
 
 .metin {

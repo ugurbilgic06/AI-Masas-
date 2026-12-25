@@ -128,14 +128,8 @@
   flex: 0 1 auto;
   min-height: 3.375rem;
   padding-inline: 0.875rem;
-  border-radius: var(--kucuk-yaricap);
   font-size: 1rem;
   line-height: 1.25;
-}
-
-.saat-satiri .cip.altin {
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu-zemin);
 }
 
 .secili {
@@ -150,7 +144,7 @@
 }
 
 .secili :global(svg) {
-  color: var(--vurgu-yazi);
+  color: var(--ikincil);
 }
 
 .secili .bag {
