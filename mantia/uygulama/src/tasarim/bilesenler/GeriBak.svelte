@@ -72,12 +72,10 @@
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
-  color: var(--vurgu-yazi);
 }
 
 .durum p {
   min-width: 0;
-  color: var(--murekkep);
 }
 
 .durum b {

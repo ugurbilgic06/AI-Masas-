@@ -53,18 +53,18 @@ g {
 }
 
 .cizgi {
-  fill: var(--vurgu-yazi);
+  fill: var(--altigram-cizgi, var(--vurgu-yazi));
 }
 
 .degisen {
-  fill: var(--kagit);
-  stroke: var(--vurgu-yazi);
+  fill: var(--altigram-zemin, var(--kagit));
+  stroke: var(--altigram-degisen, var(--vurgu-yazi));
   stroke-width: 2;
 }
 
 .degisen-x {
   fill: none;
-  stroke: var(--vurgu-yazi);
+  stroke: var(--altigram-degisen, var(--vurgu-yazi));
   stroke-width: 2.6;
   stroke-linecap: round;
 }

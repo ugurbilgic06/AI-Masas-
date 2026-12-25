@@ -33,7 +33,7 @@
   display: block;
   flex: none;
   overflow: hidden;
-  border: 2px solid var(--vurgu-sinir);
+  border: 2px solid var(--sinir);
   border-radius: 50%;
   background: var(--keten);
 }

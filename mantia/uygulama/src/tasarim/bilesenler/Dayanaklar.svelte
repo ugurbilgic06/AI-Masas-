@@ -17,28 +17,24 @@
 .dayanaklar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.375rem;
+  gap: 0.25rem 1rem;
 }
 
 li {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.375rem;
   max-width: 100%;
-  min-height: 1.75rem;
-  padding: 0.1875rem 0.625rem;
-  border: 1px solid var(--vurgu-sinir);
-  border-radius: 99px;
-  background: var(--vurgu-zemin);
-  color: var(--vurgu-yazi);
-  font-size: 0.875rem;
-  font-weight: 640;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  font-weight: 620;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
 
 li .isaret {
-  font-size: 0.9375rem;
+  color: var(--vurgu-yazi);
+  font-size: 1rem;
   font-weight: 700;
 }
 </style>

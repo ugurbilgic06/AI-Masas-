@@ -123,7 +123,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  border-radius: 0.75rem;
+  border-radius: 0.375rem;
   background: var(--tarot-zemin);
   box-shadow: var(--tarot-golge);
   color: var(--gok-altin);
@@ -176,7 +176,7 @@
   position: absolute;
   inset: 0.3125rem;
   border: 1px solid var(--gok-parlak);
-  border-radius: 0.5rem;
+  border-radius: 0.1875rem;
 }
 
 .sirt .cerceve::before,
@@ -220,6 +220,7 @@
   font-size: 0.75rem;
   line-height: 1;
   transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 .no b {
@@ -274,17 +275,8 @@ figcaption b {
 .konum,
 .ters-yazi {
   color: var(--ikincil);
-  font-size: 0.75rem;
-  font-weight: 670;
-  letter-spacing: 0.055em;
-  text-transform: uppercase;
-}
-
-.kucuk .konum,
-.kucuk .ters-yazi,
-.sahne .konum,
-.sahne .ters-yazi {
-  letter-spacing: 0.01em;
+  font-size: 0.875rem;
+  font-weight: 560;
 }
 
 @media (max-height: 720px) {

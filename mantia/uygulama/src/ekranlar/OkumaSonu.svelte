@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Okuma sonu: rehberin özeti ve anlattığı yorumun yazısı, bulunan semboller, kartlar ya da altıgram; deftere not; süre
-  // bittiyse plan teklifi.
+  // Okuma sonu: başlıkta kişinin sorusu, altında okunan şey ve bölümlerin metni (SonucMasasi), rehberin özeti, paylaşım,
+  // deftere not; süre bittiyse plan teklifi.
   import { t } from "../dil/dil";
   import { saatDakika } from "../dil/tarih";
   import { aboneMi, defter, devamKaydi, durum, git, hazirlikAc, kayitNotu, okuma, okumayaDevam, panelAc, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
@@ -8,17 +8,14 @@
   import type { Sonuc } from "../okuma/motor.svelte";
   import { rehberBul } from "../okuma/rehberler";
   import { kayit } from "../cekirdek/uygulama.svelte";
-  import { altigram, altigramSimgesi } from "../okuma/iching";
+  import { altigram } from "../okuma/iching";
   import { okumaPaylasimi } from "../paylasim/icerik";
   import { OZELLIKLER } from "../cekirdek/ozellikler";
   import GeriBak from "../tasarim/bilesenler/GeriBak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
-  import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
-  import { sigdir } from "../tasarim/sigdir";
-  import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
-  import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
+  import SonucMasasi from "../tasarim/bilesenler/SonucMasasi.svelte";
 
   const s = okuma.sonuc as Sonuc;
   const tur = ui.tur;
@@ -72,6 +69,13 @@
     return "";
   });
 
+  // Okumada bir şey bulunduysa başlık kişinin sorusudur; okumanın nasıl bittiği altında yazar.
+  const icerikVar = !!(s.ozet || s.kartlar.length || s.semboller.length || s.bolumler.length || ag);
+  const soru = icerikVar ? (defter().find((k) => k.id === okuma.defterId)?.niyet ?? null) : null;
+  // Tek ana eylem: okuma olağan bittiyse sıradaki bölüm; kesildiyse ya da teklif varsa alttaki düğme.
+  const sakin = $derived(s.kod !== "kullanici" || teklif || ek);
+  const ilerler = $derived(!sakin && s.bolumler.filter((b) => b.tip === "parca").length > 1);
+
   let not = $state(okuma.defterId ? (defter().find((k) => k.id === okuma.defterId)?.not ?? "") : "");
   let notKaydedildi = $state(false);
   function notuKaydet() {
@@ -106,31 +110,24 @@
   </header>
 
   <div class="icerik govde">
-    <h1 class="h1">{baslik}</h1>
+    {#if soru}
+      <h1 class={soru.length > 60 ? "h2" : "h1"}><bdi>{soru}</bdi></h1>
+      {#if baslik !== t("Your reading")}<p class="durum">{baslik}</p>{/if}
+    {:else}
+      <h1 class="h1">{baslik}</h1>
+    {/if}
     {#if aciklama}<p class="aciklama">{aciklama}</p>{/if}
 
-    {#if s.kare && !engel}
-      <img class="kare" src={s.kare} alt={t("Photo from your reading")} />
-    {/if}
-
-    {#if s.kartlar.length}
-      <div class="kartlar" {@attach kartYazilari}>
-        {#each s.kartlar as k, i (i)}<TarotKarti kart={k} />{/each}
-      </div>
-    {/if}
-
-    {#if ag}
-      <div class="altigram yuzey">
-        <AltigramCizimi cizgiler={s.cizgiler} genislik={96} />
-        <div {@attach sigdir("b", "small")}>
-          <span class="hanzi">{altigramSimgesi(ag.no)}</span>
-          <b>{ag.no}. {t(ag.ad)}</b>
-          {#if ag.donusen}
-            <small>{t("Changing to {0}. {1}", ag.donusen.no, t(ag.donusen.ad))}</small>
-          {/if}
-        </div>
-      </div>
-    {/if}
+    <SonucMasasi
+      tur={tur?.id ?? ""}
+      bolumler={s.bolumler}
+      kartlar={s.kartlar}
+      cizgiler={s.cizgiler}
+      semboller={s.semboller}
+      sembolBaslik={tur?.id === "cay" ? t("In your leaves") : tur?.id === "el" ? t("In your palm") : t("In your cup")}
+      foto={engel && !s.bolumler.length ? null : s.kare}
+      {sakin}
+    />
 
     {#if s.ozet}
       <figure class="ozet">
@@ -144,21 +141,7 @@
       </figure>
     {/if}
 
-    {#if s.bolumler.length && tur}
-      <YorumMetni tur={tur.id} bolumler={s.bolumler} cizgiler={s.cizgiler} foto={s.kare} kisa />
-    {:else if s.semboller.length}
-      <section class="bolum">
-        <h2 class="h3">{tur?.id === "cay" ? t("In your leaves") : tur?.id === "el" ? t("In your palm") : t("In your cup")}</h2>
-        <ul class="semboller">
-          {#each s.semboller as x, i (i)}
-            <li>
-              <Simge ad="yildiz" boyut={16} kalinlik={2} />
-              <span><b>{x.ad}</b>{#if x.anlam}<small>{x.anlam}</small>{/if}</span>
-            </li>
-          {/each}
-        </ul>
-      </section>
-    {/if}
+    <p class="eglence-notu">{t("For entertainment and self-reflection. Your guide is an AI and can be wrong.")}</p>
 
     {#if paylasilir}
       <PaylasimSatiri hazirla={kartHazirla} baslik={t("Share your reading")} />
@@ -175,15 +158,14 @@
     {/if}
 
     {#if kayitVar}
-      <section class="bolum not yuzey">
+      <section class="bolum not">
         <div class="not-baslik">
-          <Simge ad="defter" boyut={19} />
-          <b>{t("Saved to your journal")}</b>
+          <h2 class="h3">{t("Saved to your journal")}</h2>
+          <button class="bag" onclick={() => git("defter")}>{t("Open journal")}</button>
         </div>
         <textarea class="alan" rows="3" maxlength="2000" placeholder={t("How does it feel? Add a note for later.")} bind:value={not} oninput={() => (notKaydedildi = false)}></textarea>
         <div class="not-eylem">
-          <button class="bag" onclick={() => git("defter")}>{t("Open journal")}</button>
-          <button class="dugme ince orta" onclick={notuKaydet} disabled={notKaydedildi}>{notKaydedildi ? t("Saved") : t("Save note")}</button>
+          <button class="dugme ikincil orta" onclick={notuKaydet} disabled={notKaydedildi}>{notKaydedildi ? t("Saved") : t("Save note")}</button>
         </div>
         {#if OZELLIKLER.geriBak && okuma.defterId}<GeriBak id={okuma.defterId} />{/if}
       </section>
@@ -191,16 +173,14 @@
 
     <div class="eylemler">
       {#if devam}
-        <button class="dugme" onclick={okumayaDevam}><Simge ad="devam" boyut={22} />{t("Continue where you left off")}</button>
+        <button class={["dugme", { ikincil: ilerler }]} onclick={okumayaDevam}><Simge ad="devam" boyut={22} />{t("Continue where you left off")}</button>
         <p class="devam-notu">{t("{0} remembers where you were. Your minutes only run while {0} is with you.", rehber.ad)}</p>
       {:else if yeniden && tur}
         <button class="dugme" onclick={() => hazirlikAc(tur.id)}>{t("Try again")}</button>
       {/if}
-      <button class={["dugme", { ikincil: devam || yeniden || teklif || ek }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
+      <button class={["dugme", { ikincil: devam || yeniden || teklif || ek || ilerler }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
       <button class="bag bildir" onclick={() => panelAc("bildir")}><Simge ad="bayrak" boyut={16} />{t("Report a problem with this reading")}</button>
     </div>
-
-    <p class="eglence-notu">{t("For entertainment and self-reflection. Your guide is an AI and can be wrong.")}</p>
   </div>
 </div>
 
@@ -226,183 +206,86 @@
   padding-bottom: 0.75rem;
 }
 
-.aciklama {
-  margin-top: 0.75rem;
-  color: var(--ikincil);
-  font-size: 1rem;
-  line-height: 1.55;
-}
-
-.kare {
-  width: 100%;
-  max-height: min(calc(var(--ekran) * 0.46), 24rem);
-  margin-top: 1.375rem;
-  border: 1px solid var(--cizgi);
-  border-radius: 1.5rem;
-  background: var(--kamera);
-  object-fit: contain;
-}
-
-.kartlar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.altigram {
-  display: flex;
-  align-items: center;
-  gap: 1.125rem;
-  margin-top: 1.5rem;
-  padding: 1.125rem;
-}
-
-.altigram div {
-  display: grid;
-  gap: 0.375rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.hanzi {
+.durum {
+  margin-top: 0.5rem;
   color: var(--vurgu-yazi);
-  font-size: 2.125rem;
-  line-height: 1;
+  font-size: 1.0625rem;
+  font-weight: 680;
+  line-height: 1.35;
 }
 
-.altigram b {
-  font-family: var(--baslik);
-  font-size: 1.3125rem;
-  font-weight: 520;
-  line-height: 1.25;
-}
-
-.altigram small {
-  color: var(--ikincil);
-  font-size: 1rem;
-}
-
-.ozet {
-  margin-top: 1.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--cizgi);
-  border-radius: var(--yaricap);
-  background: var(--sicak-kart);
-  box-shadow: var(--kart-golge);
-}
-
-.ozet::before {
-  display: block;
-  width: 2.375rem;
-  height: 2px;
-  margin-bottom: 0.875rem;
-  border-radius: 99px;
-  background: var(--vurgu-sinir);
-  content: "";
-}
-
-.ozet blockquote {
-  font-family: var(--baslik);
-  font-size: 1.3125rem;
-  font-weight: 440;
-  line-height: 1.52;
-  letter-spacing: -0.012em;
-  white-space: pre-line;
+.aciklama {
+  margin-top: 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
+.ozet {
+  margin-top: 2rem;
+}
+
+.ozet blockquote {
+  font-size: 1.3125rem;
+  font-weight: 560;
+  font-stretch: 94%;
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+  white-space: pre-line;
+  text-wrap: pretty;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 .ozet figcaption {
-  margin-top: 0.875rem;
-  color: var(--vurgu-yazi);
-  font-size: 0.9375rem;
-  font-weight: 680;
-}
-
-.semboller {
   margin-top: 0.625rem;
-}
-
-.semboller li {
-  display: grid;
-  grid-template-columns: 1.25rem minmax(0, 1fr);
-  align-items: start;
-  gap: 0.75rem;
-  padding: 0.875rem 0;
-  color: var(--vurgu-yazi);
-}
-
-.semboller li + li {
-  border-top: 1px solid var(--cizgi);
-}
-
-.semboller b {
-  display: block;
-  color: var(--murekkep);
-  font-size: 1.0625rem;
-  line-height: 1.3;
-}
-
-.semboller small {
-  display: block;
-  margin-top: 0.25rem;
   color: var(--ikincil);
   font-size: 1rem;
-  line-height: 1.5;
-}
-
-.not {
-  padding: 1.125rem;
+  font-weight: 620;
 }
 
 .not-baslik {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
-  margin-bottom: 0.875rem;
-  color: var(--vurgu-yazi);
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-bottom: 0.375rem;
 }
 
-.not-baslik b {
+.not-baslik .bag {
   color: var(--murekkep);
-  font-size: 1rem;
 }
 
 .not-eylem {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+  justify-content: flex-end;
   margin-top: 0.75rem;
 }
 
 .not-eylem .dugme {
-  background: var(--vurgu-zemin);
-}
-
-.not-eylem .dugme:disabled {
-  background: var(--pasif);
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
 }
 
 .eylemler {
   display: grid;
   gap: 0.75rem;
-  margin-top: 1.875rem;
+  margin-top: 2.25rem;
 }
 
 .bildir {
   justify-self: center;
   color: var(--ikincil);
-  font-size: 1rem;
 }
 
 .devam-notu {
   margin-top: -0.25rem;
   color: var(--ikincil);
   font-size: 0.9375rem;
-  line-height: 1.5;
+  line-height: 1.45;
   text-align: center;
+  text-wrap: pretty;
 }
 </style>

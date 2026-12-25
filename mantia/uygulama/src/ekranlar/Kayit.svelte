@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Defter kaydının ayrıntısı: fotoğraf, niyet, rehberin özeti ve yorumunun yazısı, kartlar, altıgram, semboller ve
-  // kişinin notu.
+  // Defter kaydının ayrıntısı: kişinin sorusu, okunan şey ve bölümlerin metni (SonucMasasi, okuma sonuyla aynı), rehberin
+  // özeti ve kişinin notu.
   // Not alandan çıkınca kaydedilir; silmek iki dokunuş ister (sistem penceresi açılmaz).
   import { t } from "../dil/dil";
   import { saatDakika, tarih } from "../dil/tarih";
@@ -10,14 +10,11 @@
   import { gunuGeldi } from "../cekirdek/geriBak";
   import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { turBul } from "../okuma/turler";
-  import { altigram, altigramSimgesi, type Cizgi } from "../okuma/iching";
+  import { altigram, type Cizgi } from "../okuma/iching";
   import GeriBak from "../tasarim/bilesenler/GeriBak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import TarotKarti, { kartYazilari } from "../tasarim/bilesenler/TarotKarti.svelte";
-  import { sigdir } from "../tasarim/sigdir";
-  import AltigramCizimi from "../tasarim/bilesenler/AltigramCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
-  import YorumMetni from "../tasarim/bilesenler/YorumMetni.svelte";
+  import SonucMasasi from "../tasarim/bilesenler/SonucMasasi.svelte";
   import { okumaPaylasimi } from "../paylasim/icerik";
 
   const k = $derived(defter().find((x) => x.id === ui.kayitId) ?? null);
@@ -25,6 +22,8 @@
   const ag = $derived(k?.cizgiler?.length === 6 ? altigram(k.cizgiler as Cizgi[]) : null);
   const okumaMi = $derived(devamEdilebilir(k));
   const mesaj = $derived(servisMesaji());
+  // Ana eylem sıradaki bölümdür; okunacak bölüm yoksa okumaya devam.
+  const ilerler = $derived((k?.bolumler?.filter((b) => b.tip === "parca").length ?? 0) > 1);
   const baslik = $derived(!k ? "" : k.tur === "not" ? t("Note") : k.tur === "gunluk" ? t("Daily reading") : turBul(k.tur).ad());
 
   // Geri bakma zamanı geldiyse üstte sorulur; not yazınca ya da kapatınca kalkar.
@@ -92,11 +91,12 @@
     {#if !k}
       <p class="kucuk-not">{t("This entry was deleted.")}</p>
     {:else}
+      {#if k.niyet}<h1 class={k.niyet.length > 60 ? "h2" : "h1"}><bdi>{k.niyet}</bdi></h1>{/if}
       <p class="ust-yazi zaman">{zaman}{k.dk ? ` · ${t("{0} min", k.dk)}` : ""}</p>
-      {#if k.son}<p class="ust-yazi devam-zaman">{t("Continued {0}", sonZaman(k.son))}</p>{/if}
+      {#if k.son}<p class="ust-yazi">{t("Continued {0}", sonZaman(k.son))}</p>{/if}
 
       {#if geriBakma}
-        <section class="geri-bakma yuzey">
+        <section class="geri-bakma">
           <h2 class="h3">{t("Time to look back")}</h2>
           <p>{t("What has happened since this reading, and what do you think of it now?")}</p>
           <div>
@@ -106,51 +106,30 @@
         </section>
       {/if}
 
-      {#if foto}<img src={foto} alt={t("Photo from your reading")} class="foto" />{/if}
-
-      {#if k.niyet}
-        <section class="bolum kucuk-bolum">
-          <h2 class="etiket-baslik">{t("You asked")}</h2>
-          <p class="niyet">“{k.niyet}”</p>
+      {#if k.tur === "not"}
+        <section class="not-kagidi">
+          <h2 class="h3">{t("Your note")}</h2>
+          <blockquote>{k.ozet}</blockquote>
         </section>
-      {/if}
-
-      {#if k.kartlar?.length}
-        <div class="kartlar" {@attach kartYazilari}>{#each k.kartlar as c, i (i)}<TarotKarti kart={c} />{/each}</div>
-      {/if}
-
-      {#if ag}
-        <div class="altigram yuzey">
-          <AltigramCizimi cizgiler={k.cizgiler as Cizgi[]} genislik={84} />
-          <div {@attach sigdir("b", "small")}>
-            <span class="hanzi">{altigramSimgesi(ag.no)}</span>
-            <b>{ag.no}. {t(ag.ad)}</b>
-            {#if ag.donusen}<small>{t("Changing to {0}. {1}", ag.donusen.no, t(ag.donusen.ad))}</small>{/if}
-          </div>
-        </div>
-      {/if}
-
-      {#if k.ozet}
-        <section class="bolum kucuk-bolum">
-          <h2 class="etiket-baslik">{k.tur === "not" ? t("Your note") : t("Summary")}</h2>
-          <blockquote class="ozet">{k.ozet}</blockquote>
-        </section>
-      {/if}
-
-      {#if k.bolumler?.length}
-        <section class="bolum kucuk-bolum okunan">
-          <h2 class="etiket-baslik">{t("Your reading")}</h2>
-          <YorumMetni tur={k.tur} bolumler={k.bolumler} cizgiler={k.cizgiler} {foto} />
-        </section>
-      {:else if k.semboller?.length}
-        <section class="bolum kucuk-bolum">
-          <h2 class="etiket-baslik">{t("Symbols")}</h2>
-          <ul class="satirlar yuzey">
-            {#each k.semboller as s, i (i)}
-              <li><span class="glif" aria-hidden="true"><Simge ad="yildiz" boyut={15} /></span><span class="dolgu"><b>{s.ad}</b>{#if s.anlam}<small>{s.anlam}</small>{/if}</span></li>
-            {/each}
-          </ul>
-        </section>
+      {:else}
+        {#key k.id}
+          <SonucMasasi
+            tur={k.tur}
+            bolumler={k.bolumler}
+            kartlar={k.kartlar}
+            cizgiler={k.cizgiler}
+            semboller={k.semboller}
+            sembolBaslik={t("Symbols")}
+            {foto}
+          />
+        {/key}
+        {#if k.ozet}
+          <section class="bolum">
+            <h2 class="h3">{t("Summary")}</h2>
+            <blockquote class="ozet">{k.ozet}</blockquote>
+          </section>
+        {/if}
+        <p class="eglence-notu">{t("For entertainment and self-reflection. Your guide is an AI and can be wrong.")}</p>
       {/if}
 
       {#if paylasilir}
@@ -158,8 +137,8 @@
       {/if}
 
       {#if k.tur !== "not"}
-        <section class="bolum kucuk-bolum">
-          <label class="etiket-baslik" for="ky-not">{t("Looking back")}</label>
+        <section class="bolum">
+          <label class="h3" for="ky-not">{t("Looking back")}</label>
           <textarea id="ky-not" bind:this={notAlani} class="alan" rows="3" maxlength="2000" bind:value={not} onblur={notuKaydet} placeholder={t("Add a note: what happened next, how it felt…")}></textarea>
           {#if OZELLIKLER.geriBak && !geriBakma}<GeriBak id={k.id} />{/if}
         </section>
@@ -167,7 +146,7 @@
 
       <div class="eylemler">
         {#if okumaMi}
-          <button class="dugme" disabled={!!mesaj && (ucretliKapali() || !durum.servis)} onclick={devamEt}><Simge ad="devam" boyut={18} />{t("Continue this reading")}</button>
+          <button class={["dugme", { ikincil: ilerler }]} disabled={!!mesaj && (ucretliKapali() || !durum.servis)} onclick={devamEt}><Simge ad="devam" boyut={18} />{t("Continue this reading")}</button>
           <small class="devam-notu">{t("Your guide remembers this reading and picks up where you left off.")}</small>
           <button class="bag" onclick={() => hazirlikAc(k.tur as OkumaTuru)}><Simge ad="yenile" boyut={17} />{t("New reading")}</button>
         {/if}
@@ -183,36 +162,17 @@
 }
 
 .zaman {
-  margin-top: 0.75rem;
-  color: var(--ikincil);
-  font-size: 0.8125rem;
-  letter-spacing: 0.075em;
+  margin-top: 0.5rem;
 }
 
-.devam-zaman {
-  margin-top: 0.25rem;
-  color: var(--ikincil);
-  font-size: 0.8125rem;
-  letter-spacing: 0.075em;
-}
-
-.devam-notu {
-  max-width: 22rem;
-  margin-top: -0.25rem;
-  color: var(--ikincil);
-  font-size: 0.875rem;
-  line-height: 1.45;
-  text-align: center;
-  text-wrap: pretty;
-}
-
+/* Geri bakma zamanı: ekrandaki tek dikkat isteyen kâğıt. */
 .geri-bakma {
   display: grid;
-  gap: 0.625rem;
-  margin-top: 1rem;
-  padding: 1.125rem;
-  border-color: var(--vurgu-sinir);
-  background: var(--sicak-kart);
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 1rem 1.125rem;
+  border-inline-start: 5px solid var(--vurgu);
+  background: var(--beyaz);
 }
 
 .geri-bakma p {
@@ -225,113 +185,72 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: 0.25rem 1rem;
+  gap: 0.25rem 1.25rem;
 }
 
-.geri-bakma .dugme {
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu-zemin);
+.geri-bakma .bag {
+  color: var(--murekkep);
 }
 
-.foto {
-  width: 100%;
-  max-height: calc(var(--ekran) * 0.55);
-  margin-top: 1rem;
-  border: 1px solid var(--cizgi);
-  border-radius: 1.375rem;
-  background: var(--kamera);
-  object-fit: contain;
-}
-
-.kucuk-bolum {
-  margin-top: 1.75rem;
-}
-
-.etiket-baslik {
-  display: block;
-  margin-bottom: 0.75rem;
-  color: var(--ikincil);
-  font-size: 0.8125rem;
-  font-weight: 720;
-  letter-spacing: 0.105em;
-  text-transform: uppercase;
-}
-
-.okunan :global(.yorum-metni) {
-  margin-top: 0;
-}
-
-.niyet {
-  color: var(--vurgu-yazi);
-  font-family: var(--baslik);
-  font-size: 1.4375rem;
-  font-style: italic;
-  font-weight: 430;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
-  text-wrap: pretty;
-}
-
-.kartlar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.625rem;
-  margin-top: 1.5rem;
-}
-
-.altigram {
-  display: flex;
-  align-items: center;
-  gap: 1.125rem;
-  margin-top: 1.5rem;
-  padding: 1.125rem;
-}
-
-.altigram div {
-  display: grid;
-  gap: 0.375rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.hanzi {
-  color: var(--vurgu-yazi);
-  font-size: 2rem;
-  line-height: 1;
-}
-
-.altigram small {
-  color: var(--ikincil);
-  font-size: 1rem;
-}
-
-.ozet {
-  padding-inline-start: 1rem;
-  border-inline-start: 2px solid var(--vurgu-sinir);
-  font-family: var(--baslik);
-  font-size: 1.25rem;
-  font-weight: 430;
-  line-height: 1.58;
-  letter-spacing: -0.01em;
+.ozet,
+.not-kagidi blockquote {
   white-space: pre-line;
   text-wrap: pretty;
   -webkit-user-select: text;
   user-select: text;
 }
 
+.ozet {
+  margin-top: 0.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+/* Kişinin kendi notu: masadaki tek kâğıt. */
+.not-kagidi {
+  margin-top: 1.25rem;
+  padding: 1.375rem 1.25rem 1.75rem;
+  background: var(--beyaz);
+  box-shadow: var(--kart-golge);
+}
+
+.not-kagidi blockquote {
+  margin-top: 0.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+label.h3 {
+  display: block;
+  margin-bottom: 0.625rem;
+}
+
 .eylemler {
   display: grid;
   justify-items: center;
   gap: 0.75rem;
-  margin-top: 2rem;
+  margin-top: 2.25rem;
 }
 
-.sil {
+.eylemler .bag {
+  color: var(--murekkep);
+}
+
+.devam-notu {
+  max-width: 22rem;
+  margin-top: -0.25rem;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.eylemler .sil {
   color: var(--ikincil);
 }
 
-.sil.onay {
+.eylemler .sil.onay {
   padding-inline: 1rem;
   border-radius: var(--kucuk-yaricap);
   background: var(--tehlike-zemin);
