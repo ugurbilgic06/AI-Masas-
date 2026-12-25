@@ -574,6 +574,8 @@
           mikrofonSal();
           if (neden && kod !== "istemci_kapatti" && kod !== "istemci_bitirdi") hocaNeden = neden;
           kapanis = kod;
+          if (kod === "baglanti") void ui.hocaAdimi("baglanamadi");
+          if (kod === "kota") void ui.hocaAdimi("sure_bitti");
           void ui.durumYenile();
         },
       },

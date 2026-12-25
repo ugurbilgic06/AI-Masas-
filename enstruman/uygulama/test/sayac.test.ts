@@ -79,3 +79,32 @@ describe("kimliksiz günlük açılış sayacı", () => {
     expect(k.hoca_adim).toEqual({ onay: 1 });
   });
 });
+
+describe("ek adım sayacı", () => {
+  it("sunucu açmadıysa ek adım ne işaretlenir ne gönderilir", async () => {
+    const { ui } = await import("../src/cekirdek/uygulama.svelte");
+    giden.length = 0;
+    ui.kayit.hoca_adim = undefined;
+    ui.durum = { ok: true, kalan_sn: 600, hak_sn: 600, servis: true };
+    await ui.hocaAdimi("teklif");
+    expect(giden).toHaveLength(0);
+    expect(ui.kayit.hoca_adim).toBeUndefined();
+  });
+
+  it("açıksa bir kez, yalnız platform ve adımla gider; sayaç kapanınca bekleyen ek adım öbürlerini tutmaz", async () => {
+    const { ui } = await import("../src/cekirdek/uygulama.svelte");
+    giden.length = 0;
+    ui.durum = { ...ui.durum, adim_say: 1 };
+    await ui.hocaAdimi("teklif");
+    await ui.hocaAdimi("teklif");
+    expect(giden.map((x) => x.govde)).toEqual([{ p: "android", a: "teklif" }]);
+    baglanti = false;
+    await ui.hocaAdimi("satin_al");
+    baglanti = true;
+    giden.length = 0;
+    ui.durum = { ...ui.durum, adim_say: undefined };
+    await ui.hocaAdimi("onay");
+    expect(giden.map((x) => x.govde)).toEqual([{ p: "android", a: "onay" }]);
+    expect(ui.kayit.hoca_adim).toEqual({ teklif: 1, satin_al: 0, onay: 1 });
+  });
+});

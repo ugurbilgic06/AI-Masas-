@@ -1,7 +1,7 @@
 // Uygulamanın durumu: kayıt (telefonda), katalog, sunucu durumu ve hangi ekranın açık olduğu.
 // Ekranlar yalnız buradaki durumu okur ve yöntemleri çağırır.
 
-import { katalogGetir, durumGetir, ilkDurum, acilisSay, adimSay, type Durum, type HocaAdimi } from "./api";
+import { katalogGetir, durumGetir, ilkDurum, acilisSay, adimSay, ekAdimMi, type Durum, type HocaAdimi } from "./api";
 import { kayitYukle, kayitYaz, katalogOnbellek, katalogOnbellekYaz, type Kayit, type Ilerleme } from "./depo";
 import { gunAnahtari, seri } from "./yardimci";
 import { dil, t } from "../dil/dil";
@@ -53,6 +53,8 @@ class Uygulama {
   private bildirimZ = 0;
   private sayiliyor = false;
   private adimGidiyor = false;
+  /** Sunucunun durumu gelmeden ulaşılan ek adımlar: sayacın açık olup olmadığı belli olunca sayılır ya da unutulur. */
+  private erkenAdim: HocaAdimi[] = [];
 
   constructor() {
     if (!this.kayit.karsilandi) this.ekran = { ad: "karsilama" };
@@ -69,6 +71,8 @@ class Uygulama {
       katalogOnbellekYaz(k);
     }
     if (d) this.durum = d;
+    for (const a of this.erkenAdim.splice(0)) void this.hocaAdimi(a);
+    if (d?.adim_say) void this.hocaAdimi();
     await ek;
   }
 
@@ -108,9 +112,14 @@ class Uygulama {
   /**
    * Canlı hocaya giden yolun adımları (gizlilik metninde "Canlı hocaya giden adımlar"): 18 yaş onayı verildi, mikrofon izni
    * verildi ya da reddedildi. Her adım bu kurulumda bir kez, kimliksiz sayılır; gitmezse sonraki açılışta yeniden denenir.
+   * Ek adımlar sunucu sayacı açmadıysa ne işaretlenir ne gönderilir.
    */
   async hocaAdimi(a?: HocaAdimi) {
     const k = this.kayit;
+    if (a && ekAdimMi(a) && !this.durum.adim_say) {
+      if (!this.durum.ok) this.erkenAdim.push(a);
+      return;
+    }
     if (a && k.hoca_adim?.[a] == null) {
       k.hoca_adim = { ...k.hoca_adim, [a]: 0 };
       this.kaydet();
@@ -119,7 +128,7 @@ class Uygulama {
     this.adimGidiyor = true;
     try {
       let bekleyen: HocaAdimi | undefined;
-      while ((bekleyen = (Object.keys(this.kayit.hoca_adim ?? {}) as HocaAdimi[]).find((x) => !this.kayit.hoca_adim![x]))) {
+      while ((bekleyen = (Object.keys(this.kayit.hoca_adim ?? {}) as HocaAdimi[]).find((x) => !this.kayit.hoca_adim![x] && (this.durum.adim_say || !ekAdimMi(x))))) {
         if (!(await adimSay(bekleyen))) return;
         this.kayit.hoca_adim = { ...this.kayit.hoca_adim, [bekleyen]: 1 };
         this.kaydet();
@@ -164,6 +173,7 @@ class Uygulama {
   /** Karşılamada kategoriden dersi olmayan bir enstrüman seçildi: sayfası açılır, geri tuşu Keşfet'e götürür. */
   karsilaGor(enstId: string) {
     this.enstrumanSec(enstId);
+    void this.hocaAdimi("secim");
     this.kayit.karsilandi = true;
     this.kaydet();
     this.gecmis = [{ ad: "kesfet" }];
@@ -364,7 +374,10 @@ class Uygulama {
 
   /** İlk açılış bitti. İndirilecek dersler için çalgıyı, paketli içerikte ilk dersi ya da tanışmayı aç. */
   karsila(enstId: string | null) {
-    if (enstId) this.enstrumanSec(enstId);
+    if (enstId) {
+      this.enstrumanSec(enstId);
+      void this.hocaAdimi("secim");
+    }
     this.kayit.karsilandi = true;
     this.kaydet();
     this.gecmis = [];

@@ -72,13 +72,18 @@
     yukleniyor = false;
   }
   onMount(() => void yukle());
+  $effect(() => {
+    if (!yukleniyor) void ui.hocaAdimi(paketler.length ? "teklif" : "urun_yok");
+  });
 
   async function al() {
     if (!secilen || mesgul) return;
     mesgul = true;
     mesaj = "";
     const onceki = ui.durum.paket_sn ?? 0;
+    void ui.hocaAdimi("satin_al");
     const s = await magaza.satinAl(secilen);
+    if (s === "vazgecti" || s === "hata") void ui.hocaAdimi(s === "hata" ? "alim_hata" : "vazgec");
     if (s === "tamam" && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ui.ekBekle(onceki)) {

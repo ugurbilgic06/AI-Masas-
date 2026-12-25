@@ -14,6 +14,10 @@
   import Simge from "../tasarim/bilesenler/Simge.svelte";
 
   let adim = $state<1 | 2>(1);
+  function basla() {
+    adim = 2;
+    void ui.hocaAdimi("basla");
+  }
   /** Seçili kategori (aile); boşsa dersi hazır enstrümanlar. */
   let aile = $state("");
   const aileninkiler = $derived(aile ? suz(ui.katalog, { aile: [aile] }) : []);
@@ -37,7 +41,7 @@
     <div class="sayfa metin">
       <h1 class="gosteri">{t("Sen çal.")}<br />{t("Ben dinlerim.")}</h1>
       <p class="vaat">{t("Canlı yapay zekâ hocanla kendi dilinde çalış. Çalarken sesin ve duruşun hakkında geri bildirim alabilirsin.")}</p>
-      <button type="button" class="dugme basla" onclick={() => (adim = 2)}>{t("Başla")}<Simge ad="ileri" boyut={22} /></button>
+      <button type="button" class="dugme basla" onclick={basla}>{t("Başla")}<Simge ad="ileri" boyut={22} /></button>
       <p class="kucuk soluk-yazi alt-not">
         {#if ucretsizDk > 0}{t("Canlı hocayla ilk {0} dakika ücretsiz.", ucretsizDk)}{:else}{t("Hesap açmak gerekmez. İlerlemen telefonunda kalır.")}{/if}
       </p>

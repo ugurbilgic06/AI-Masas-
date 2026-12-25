@@ -137,6 +137,8 @@
               <Simge ad="hoca" boyut={20} />
               <span class="hoca-yazi">{dakikaAl ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<small class="sayi">{t("{0} dk kaldı", kalanDk)}</small>{/if}</span>
             </button>
+          {:else}
+            <p class="kucuk soluk-yazi hoca-not">{t("Canlı hoca süren bitti")}</p>
           {/if}
         {:else if !e.ekDersSurumu}
           <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{dakikaAl ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
