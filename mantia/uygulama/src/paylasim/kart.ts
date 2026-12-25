@@ -1,6 +1,7 @@
-// Paylaşım kartı: 1080×1920 (Instagram ve TikTok hikâyesi, WhatsApp durumu) masa örtüsünün üstünde bir
-// kâğıt: üstte baskı fotoğraf, tarot kartları, altıgram ya da harita çizimi, altta okumanın özü. Kart uygulamanın görünümünden
-// bağımsız olarak gündüz masasıdır (renkler temel.css'in açık görünümüyle aynı). Telefonda çizilir, sunucuya gitmez.
+// Paylaşım kartı: 1080×1920 (Instagram ve TikTok hikâyesi, WhatsApp durumu). Üstünden ışık vuran keten örtüde bir kâğıt; kâğıdın
+// üst kenarına baskı fotoğraf, tarot kartları, altıgram ya da okumanın nesnesi biner, altında okumanın özü yazar. Marka, hikâyede
+// hesap adının durduğu üst şeridin altındadır. Kart uygulamanın görünümünden bağımsız olarak gündüz masasıdır (renkler
+// temel.css'in açık görünümüyle, nesneler ekrandakiyle aynı). Telefonda çizilir, sunucuya gitmez.
 
 import { t } from "../dil/dil";
 import { boySec, kirp, satirla, tekSatir } from "./satir";
@@ -24,8 +25,14 @@ export type KartIcerigi = {
   cizgiler?: number[];
   /** Tarot: kartların resimleri; fotoğraf yoksa kâğıdın üstüne yan yana dizilir, ters kart baş aşağı. */
   kartlar?: { resim: string; ters: boolean }[];
-  /** Kâğıdın arkasından harita çizimi çıkar (günlük yorum, doğum haritası, uyum). */
-  harita?: boolean;
+  /** Fotoğrafı, kartı ya da altıgramı olmayan kartta kâğıdın üstünde duran nesne (tasarim/nesne/ altındaki ad). */
+  nesne?: string;
+};
+
+const NESNELER = import.meta.glob<string>("../tasarim/nesne/*.webp", { eager: true, query: "?url", import: "default" });
+const nesneYukle = (ad?: string) => {
+  const adres = ad && NESNELER[`../tasarim/nesne/${ad}.webp`];
+  return adres ? resimYukle(adres) : Promise.resolve(null);
 };
 
 const G = 1080;
@@ -35,19 +42,16 @@ const DIS = 60;
 const IC = 64;
 const GENIS = G - (DIS + IC) * 2;
 /** Kâğıdın durabileceği en üst ve en alt yer (üstünde marka, altında davet ve adres). */
-const UST_SINIR = 262;
+const UST_SINIR = 330;
 const ALT_SINIR = 1652;
 
 const ORTU = "#cfdad6";
-const IPLIK = "rgba(127, 159, 160, 0.26)";
-const SERIT = "#7f9fae";
 const KAGIT = "#fbfaf5";
 const KETEN = "#e2e8e3";
 const MUREKKEP = "#1d2a2b";
 const IKINCIL = "#435452";
 const VURGU = "#a3262a";
-const MAVI = "#2d5e86";
-const GOLGE = "rgba(29, 42, 43, 0.28)";
+const GOLGE = "rgba(29, 42, 43, 0.3)";
 
 type Cizer = CanvasRenderingContext2D;
 
@@ -61,16 +65,34 @@ function yuvarlak(x: Cizer, sx: number, sy: number, w: number, h: number, r: num
   x.closePath();
 }
 
-/** Örtüye düşen gölgeyle dolu şekil. */
-function golgeli(x: Cizer, renk: string, ciz: () => void) {
-  x.save();
-  x.shadowColor = GOLGE;
-  x.shadowBlur = 26;
-  x.shadowOffsetY = 12;
-  x.fillStyle = renk;
-  ciz();
-  x.fill();
-  x.restore();
+/** Örtüye düşen gölgeyle dolu şekil: önce ışığın uzattığı geniş gölge, sonra kenara yapışık koyu gölge. */
+function golgeli(x: Cizer, renk: string | CanvasGradient, ciz: () => void) {
+  for (const [bulanik, sag, asagi] of [[70, 16, 44], [12, 2, 5]]) {
+    x.save();
+    x.shadowColor = GOLGE;
+    x.shadowBlur = bulanik;
+    x.shadowOffsetX = sag;
+    x.shadowOffsetY = asagi;
+    x.fillStyle = renk;
+    ciz();
+    x.fill();
+    x.restore();
+  }
+}
+
+/** Kâğıdın üstüne vuran ışık (temel.css --kart-isik): sol üst parlak, sağ alt sıcak. */
+function kagitIsigi(x: Cizer, sx: number, sy: number, w: number, h: number): CanvasGradient {
+  const g = x.createLinearGradient(sx, sy, sx + w * 0.2, sy + h);
+  g.addColorStop(0, "#fffefb");
+  g.addColorStop(0.46, KAGIT);
+  g.addColorStop(1, "#f0ecdf");
+  return g;
+}
+
+/** Nesne resmi, en ve boy sınırına sığdırılır; ortası 0,0. Gölgesi resmin içindedir. */
+function nesneCiz(x: Cizer, r: HTMLImageElement, en: number, boy = en) {
+  const o = Math.min(en / r.width, boy / r.height);
+  x.drawImage(r, (-r.width * o) / 2, (-r.height * o) / 2, r.width * o, r.height * o);
 }
 
 function resimYukle(src: string): Promise<HTMLImageElement | null> {
@@ -82,48 +104,21 @@ function resimYukle(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
-/** Örtü: iplik dokusu ve altta dokuma şerit. */
-function ortuCiz(x: Cizer) {
+/** Örtü: keten dokusu, sol üstten vuran ışık, altta toplanan gölge. */
+function ortuCiz(x: Cizer, doku: HTMLImageElement | null) {
   x.fillStyle = ORTU;
   x.fillRect(0, 0, G, Y);
-  x.fillStyle = IPLIK;
-  for (let i = 0; i < G; i += 8) x.fillRect(i, 0, 3, Y);
-  for (let i = 0; i < Y; i += 8) x.fillRect(0, i, G, 3);
-  x.fillStyle = SERIT;
-  for (const [dy, h] of [[0, 8], [22, 34], [70, 8]]) x.fillRect(0, 1548 + dy, G, h);
-}
-
-/** Gökyüzüne dayanan kartta kâğıdın arkasından çıkan harita çizimi (masadaki nesneyle aynı; ortası 0,0). */
-function harita(x: Cizer, r: number) {
-  golgeli(x, KAGIT, () => {
-    x.beginPath();
-    x.arc(0, 0, r, 0, Math.PI * 2);
-  });
-  x.strokeStyle = MAVI;
-  x.lineWidth = r * 0.032;
-  for (const o of [0.89, 0.67]) {
-    x.beginPath();
-    x.arc(0, 0, r * o, 0, Math.PI * 2);
-    x.stroke();
+  const desen = doku && x.createPattern(doku, "repeat");
+  if (desen) {
+    x.fillStyle = desen;
+    x.fillRect(0, 0, G, Y);
   }
-  const yer = (derece: number, o: number) => [Math.cos((derece * Math.PI) / 180) * r * o, Math.sin((derece * Math.PI) / 180) * r * o] as const;
-  x.beginPath();
-  for (let i = 0; i < 12; i++) {
-    x.moveTo(...yer(i * 30, 0.67));
-    x.lineTo(...yer(i * 30, 0.89));
-  }
-  x.stroke();
-  const gezegen = [205, 262, 318, 20, 78, 140].map((a) => yer(a, 0.58));
-  x.strokeStyle = VURGU;
-  x.lineWidth = r * 0.02;
-  x.beginPath();
-  gezegen.forEach((a, i) => gezegen.slice(i + 2).forEach((b) => (x.moveTo(...a), x.lineTo(...b))));
-  x.stroke();
-  x.fillStyle = MUREKKEP;
-  for (const [gx, gy] of gezegen) {
-    x.beginPath();
-    x.arc(gx, gy, r * 0.07, 0, Math.PI * 2);
-    x.fill();
+  for (const [mx, my, r, renk] of [[130, -60, 1250, "255, 255, 255, 0.5"], [G, Y + 120, 1150, "29, 42, 43, 0.2"]] as const) {
+    const g = x.createRadialGradient(mx, my, 0, mx, my, r);
+    g.addColorStop(0, `rgba(${renk})`);
+    g.addColorStop(1, `rgba(${renk.replace(/[^,]+$/, " 0")})`);
+    x.fillStyle = g;
+    x.fillRect(0, 0, G, Y);
   }
 }
 
@@ -134,6 +129,12 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   await Promise.all([760, 660, 560, 480].map((kalinlik) => document.fonts.load(`${kalinlik} 42px ${aile}`, tumu))).catch(() => {});
   const foto = k.foto ? await resimYukle(k.foto) : null;
   const kartlar = foto ? [] : (await Promise.all((k.kartlar ?? []).map(async (c) => ({ ters: c.ters, resim: await resimYukle(c.resim) })))).filter((c) => c.resim);
+  const [doku, nesne, yanNesne] = await Promise.all([
+    nesneYukle("ortu-acik"),
+    foto || kartlar.length ? null : nesneYukle(k.nesne),
+    // Baskının ya da altıgram kâğıdının köşesinde duran eşya: fincan, paralar.
+    nesneYukle(foto && (k.nesne === "kahve" || k.nesne === "cay") ? k.nesne : k.cizgiler?.length === 6 ? "iching" : undefined),
+  ]);
   const cizgiler = !foto && k.cizgiler?.length === 6 ? k.cizgiler : null;
 
   const c = document.createElement("canvas");
@@ -183,7 +184,8 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   const METIN_ARALIK = 60;
   const ETIKET_ARALIK = 76;
   yazi(480, 42);
-  const tumMetin = k.metin ? satirla(x, k.metin, GENIS) : [];
+  // Kart bir bakışta okunur: uzun yorumun başı yazar, gerisi uygulamadadır.
+  const tumMetin = k.metin ? kirp(x, satirla(x, k.metin, GENIS), 6, GENIS) : [];
   // Kâğıtta metin dışında kalan: kenarlar, ilk satır, başlık, ikinci satır ve etiketler.
   const sabit =
     IC * 2 +
@@ -192,11 +194,11 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
     (altSatir.length ? 14 + altSatir.length * ALT_ARALIK : 0) +
     (tumMetin.length ? 34 : 0) +
     (etiketSirasi.length ? 34 + etiketSirasi.length * ETIKET_ARALIK - 16 : 0);
-  // Metin uzunsa üstteki nesne biraz küçülür; yine sığmazsa metin üç noktayla kesilir.
-  const tamBoy = foto ? 700 : cizgiler ? 430 : kartlar.length ? (kartlar.length === 1 ? 640 : 500) : k.harita ? 250 : 0;
+  // Yer varsa üstteki nesne büyür, metin uzunsa küçülür; yine sığmazsa metin üç noktayla kesilir.
+  const tamBoy = foto ? 760 : cizgiler ? 500 : kartlar.length ? (kartlar.length === 1 ? 720 : 600) : nesne ? 430 : 0;
   let nesneBoyu = 0;
   let metinYeri = 0;
-  for (const oran of [1, 0.86, 0.74, 0.62, 0.5]) {
+  for (const oran of [1.2, 1.1, 1, 0.9, 0.8, 0.7, 0.6, 0.5]) {
     nesneBoyu = Math.round(tamBoy * oran);
     const yer = ALT_SINIR - UST_SINIR - nesneBoyu - sabit;
     metinYeri = Math.max(0, yer);
@@ -212,7 +214,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   const nesneY = UST_SINIR + ustBosluk;
   const kagitY = nesneY + nesneBoyu;
 
-  ortuCiz(x);
+  ortuCiz(x, doku);
 
   // Marka: "Mantia", i'nin noktası hilal (Marka.svelte ile aynı).
   x.direction = "ltr";
@@ -221,7 +223,7 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
   const parcalar = ["Mant", "ı", "a"];
   const genislikler = parcalar.map((p) => x.measureText(p).width);
   let mx = G / 2 - genislikler.reduce((a, b) => a + b, 0) / 2;
-  const markaY = 196;
+  const markaY = 268;
   parcalar.forEach((p, i) => {
     x.fillStyle = MUREKKEP;
     x.fillText(p, mx, markaY);
@@ -240,15 +242,15 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
     mx += genislikler[i];
   });
 
-  // Kâğıdın üstündeki nesne; fotoğraf ve harita kâğıdın altına biraz girer.
+  // Okumanın kendisi: baskı, kartlar ve altıgram kâğıdı alttaki kâğıdın altına biraz girer; eşya ve nesne en üstte durur.
   x.save();
   if (foto) {
     const PAY = 26;
-    const w = Math.round(nesneBoyu * 0.92);
-    const h = nesneBoyu + 40;
-    x.translate(G / 2, nesneY + h / 2);
-    x.rotate(-0.028);
-    golgeli(x, KAGIT, () => {
+    const w = Math.round(nesneBoyu * 0.9);
+    const h = nesneBoyu + 46;
+    x.translate(G / 2 - (yanNesne ? (rtl ? -70 : 70) : 0), nesneY + h / 2);
+    x.rotate(-0.035);
+    golgeli(x, kagitIsigi(x, -w / 2, -h / 2, w, h), () => {
       x.beginPath();
       x.rect(-w / 2, -h / 2, w, h);
     });
@@ -260,19 +262,19 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
     x.drawImage(foto, (-foto.width * oran) / 2, (-foto.height * oran) / 2, foto.width * oran, foto.height * oran);
   } else if (cizgiler) {
     // Altıgram: alttan üste altı çizgi; değişen çizgiler (6, 9) kırmızı.
-    const kare = nesneBoyu - 44;
-    x.translate(G / 2, nesneY + kare / 2);
-    x.rotate(0.02);
-    golgeli(x, KAGIT, () => {
+    const kare = nesneBoyu + 30;
+    x.translate(G / 2 + (rtl ? 60 : -60), nesneY + kare / 2);
+    x.rotate(-0.025);
+    golgeli(x, kagitIsigi(x, (-kare * 1.12) / 2, -kare / 2, kare * 1.12, kare), () => {
       x.beginPath();
       x.rect((-kare * 1.12) / 2, -kare / 2, kare * 1.12, kare);
     });
-    const w = kare * 0.8;
-    const h = kare * 0.075;
-    const ara = (kare * 0.76 - h * 6) / 5;
+    const w = kare * 0.76;
+    const h = kare * 0.07;
+    const ara = (kare * 0.66 - h * 6) / 5;
     cizgiler.forEach((c, i) => {
-      const cy = kare * 0.38 - h - i * (h + ara);
-      x.fillStyle = c === 6 || c === 9 ? VURGU : MAVI;
+      const cy = kare * 0.31 - h - i * (h + ara);
+      x.fillStyle = c === 6 || c === 9 ? VURGU : MUREKKEP;
       if (c === 7 || c === 9) x.fillRect(-w / 2, cy, w, h);
       else {
         x.fillRect(-w / 2, cy, w * 0.43, h);
@@ -280,31 +282,42 @@ export async function hikayeKarti(k: KartIcerigi): Promise<Blob | null> {
       }
     });
   } else if (kartlar.length) {
-    // Tarot kartları: ortadaki düz, yandakiler hafif eğik durur.
-    const ARA = 26;
-    const kartBoyu = nesneBoyu - 50;
-    const w = Math.min(kartBoyu * 0.61, (G - DIS * 2 - 30 - ARA * (kartlar.length - 1)) / kartlar.length);
-    const h = w / 0.61;
-    kartlar.forEach((c, i) => {
-      const yer = (rtl ? kartlar.length - 1 - i : i) - (kartlar.length - 1) / 2;
+    // Tarot kartları elden bırakılmış gibi üst üste biner: ortadaki düz ve üstte, yandakiler eğik.
+    const h = nesneBoyu + 34;
+    const w = h * 0.61;
+    const yerler = kartlar.map((c, i) => ({ ...c, yer: (rtl ? kartlar.length - 1 - i : i) - (kartlar.length - 1) / 2 }));
+    const ara = Math.min(w * 0.88, (G - DIS * 2 - 60 - w) / Math.max(1, kartlar.length - 1));
+    for (const c of yerler.sort((a, b) => Math.abs(b.yer) - Math.abs(a.yer))) {
       x.save();
-      x.translate(G / 2 + yer * (w + ARA), nesneY + kartBoyu / 2 + Math.abs(yer) * 8);
-      x.rotate(yer * 0.03 + (c.ters ? Math.PI : 0));
-      golgeli(x, MUREKKEP, () => yuvarlak(x, -w / 2, -h / 2, w, h, 16));
-      yuvarlak(x, -w / 2, -h / 2, w, h, 16);
+      x.translate(G / 2 + c.yer * ara, nesneY + h / 2 + Math.abs(c.yer) * 26);
+      x.rotate((kartlar.length === 1 ? -0.03 : c.yer * 0.09) + (c.ters ? Math.PI : 0));
+      golgeli(x, MUREKKEP, () => yuvarlak(x, -w / 2, -h / 2, w, h, 18));
+      yuvarlak(x, -w / 2, -h / 2, w, h, 18);
       x.clip();
       x.drawImage(c.resim!, -w / 2, -h / 2, w, h);
+      x.lineWidth = 6;
+      x.strokeStyle = "rgba(235, 204, 148, 0.7)";
+      yuvarlak(x, -w / 2, -h / 2, w, h, 18);
+      x.stroke();
       x.restore();
-    });
-  } else if (k.harita) {
-    const r = nesneBoyu;
-    x.translate(rtl ? DIS + r * 0.95 : G - DIS - r * 0.95, nesneY + r);
-    x.rotate(-0.2);
-    harita(x, r);
+    }
   }
   x.restore();
 
-  golgeli(x, KAGIT, () => yuvarlak(x, DIS, kagitY, G - DIS * 2, kagitBoyu, 8));
+  golgeli(x, kagitIsigi(x, DIS, kagitY, G - DIS * 2, kagitBoyu), () => yuvarlak(x, DIS, kagitY, G - DIS * 2, kagitBoyu, 10));
+
+  // Eşya baskının köşesine, nesne kâğıdın üst kenarına biner.
+  if (yanNesne && nesneBoyu > 300) {
+    x.save();
+    x.translate(rtl ? 215 : G - 215, kagitY - (foto ? 150 : 130));
+    nesneCiz(x, yanNesne, foto ? 400 : 330);
+    x.restore();
+  } else if (nesne) {
+    x.save();
+    x.translate(G / 2, nesneY + nesneBoyu / 2 + 10);
+    nesneCiz(x, nesne, 640, nesneBoyu + 60);
+    x.restore();
+  }
 
   x.direction = yon;
   x.textAlign = "start";
