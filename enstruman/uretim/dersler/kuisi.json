@@ -1,0 +1,386 @@
+{
+  "dersler": [
+    {
+      "id": "kuisi-1",
+      "enstruman": "kuisi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kuisi ile ilk ses",
+      "en": "Your first sound on the kuisi",
+      "alt": "Beş deliği tanı, ellerini yerleştir ve pes bir ses çıkar.",
+      "alt_en": "Find the five holes, place your hands and play a low tone.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Delikleri say",
+          "anlatim": "Bu derslerde beş delikli uzun Kuisi bunsi, yani gaita hembra kullanıyoruz. Ağızlığa en yakın delikten başlayıp gövde boyunca birden beşe say.",
+          "bak": "İlk delik ağızlığa en yakın olan mı?",
+          "kontrol": "Öğrenci beş gövde deliğini sırayla gösteriyor.",
+          "kurtarma": "Başlıktaki hava çıkışını sayma. Yalnız gövdedeki sırayı izle.",
+          "ipucu": "Ağızlığa en yakın delik bir.",
+          "en": {
+            "baslik": "Count the holes",
+            "anlatim": "We use the long five-hole kuisi bunsi, also called gaita hembra. Count from one to five along the body, starting with the hole nearest the mouthpiece.",
+            "bak": "Is hole one closest to the mouthpiece?",
+            "kurtarma": "Skip the air outlet in the head. Follow just the row on the body.",
+            "ipucu": "Start nearest the mouthpiece."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akort düzenini kontrol et",
+          "anlatim": "Kuisi’nin akordu yapımına göre değişir. Üflemeden önce parmaklarını deliklerden kaldır. Üstteki dört deliğin açık olduğunu kontrol et. Beşinci delik açık ya da mumla kapalı olabilir. Onu olduğu gibi bırak.",
+          "bak": "İlk dört delikten biri mumla kapalı mı?",
+          "kontrol": "Üstteki dört delik açık görünüyor.",
+          "kurtarma": "İlk dört delikten biri mumla kapalıysa mumu sökme. Başlamadan önce yapımcıya bu düzeni sor.",
+          "ipucu": "Beşinci deliğe dokunma.",
+          "en": {
+            "baslik": "Check the tuning setup",
+            "anlatim": "Tuning varies with construction. Before blowing, take your fingers off the holes. Check that the top four holes are open. Hole five may be open or waxed shut. Leave it as it is.",
+            "bak": "Is wax blocking any of the top four holes?",
+            "kurtarma": "If any of the top four holes is waxed shut, leave the wax in place. Ask the maker about this setup before starting.",
+            "ipucu": "Leave hole five as it is."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Dört deliği kapat",
+          "anlatim": "Sol işaret parmağınla birinci, sol yüzük parmağınla ikinci deliği kapat. Sağ işaret parmağını üçüncüye, sağ yüzük parmağını dördüncüye koy. Başparmakların arkadan, orta parmakların önden destek versin.",
+          "bak": "Sol el ağızlığa daha yakın mı?",
+          "kontrol": "Öğrenci üstteki dört deliği kapatıyor ve beşinci deliğe dokunmuyor.",
+          "kurtarma": "Delik kenarı görünüyorsa parmağının orta kısmını deliğin üstüne getir. Elin ağrırsa ara ver.",
+          "ipucu": "Her elde önce işaret, sonra yüzük.",
+          "en": {
+            "baslik": "Cover four holes",
+            "anlatim": "Cover hole one with your left index finger and two with your left ring finger. Put your right index on three and right ring finger on four. Support the back with your thumbs and the front with your middle fingers.",
+            "bak": "Is the left hand closer to the mouthpiece?",
+            "kurtarma": "If a rim shows, center the middle part of your finger over the hole. Rest if your hand hurts.",
+            "ipucu": "Index then ring on each hand."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk sesi dinle",
+          "anlatim": "Üstteki dört deliği kapalı tut. Ağızlık borusunu ısırmadan dudaklarınla sıkıca kavra. Yanaklarını şişirmeden yumuşakça üfle ve dur. Başın dönerse hemen bırakıp dinlen.",
+          "bak": "Dudaklar ağızlığı çevreliyor mu?",
+          "kontrol": "Öğrenci hava sesinin içinde belirgin bir ton duyuyor.",
+          "kurtarma": "Yalnız hava duyuyorsan deliklerin tam kapandığına bak. Sonra hava akışını azar azar artır.",
+          "ipucu": "Dudaklarınla tut, dişlerinle sıkma.",
+          "en": {
+            "baslik": "Listen for your first tone",
+            "anlatim": "Keep the top four holes covered. Hold the mouthpiece tube firmly with your lips without biting. Blow gently without puffing your cheeks, then stop. If you feel dizzy, stop immediately and rest.",
+            "bak": "Do the lips surround the mouthpiece?",
+            "kurtarma": "If you hear only air, check the seal on the holes. Then increase the airflow a little at a time.",
+            "ipucu": "Hold with your lips and keep your teeth off the tube."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kuisi-2",
+      "enstruman": "kuisi",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tek sesi uzat",
+      "en": "Sustain one tone",
+      "alt": "Dört delik kapalıyken sesin yüksekliğini koru.",
+      "alt_en": "Keep the pitch steady with four holes covered.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Başlangıç sesini bul",
+          "anlatim": "Ağızlık tarafından başlayarak dört deliği kapat. Buna dört konumu diyeceğiz. Hafifçe üfle ve çıkan pes sesi dinle.",
+          "bak": "Parmakların beşinci delikten uzak mı?",
+          "kontrol": "Öğrenci kısa bir pes ses duyuyor.",
+          "kurtarma": "Ses birden tizleşirse dur. Daha yavaş hava vererek yeniden başla.",
+          "ipucu": "Sayı, parmaklarınla kaç deliği kapattığını gösterir.",
+          "en": {
+            "baslik": "Find your starting tone",
+            "anlatim": "Cover four holes starting at the mouthpiece end. We call this position four. Blow gently and listen to the low tone.",
+            "bak": "Are your fingers clear of hole five?",
+            "kurtarma": "If the pitch jumps up, stop. Start again with slower air.",
+            "ipucu": "The number tells you how many holes to cover with your fingers."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki vuruş sürdür",
+          "anlatim": "Dört konumunda üflerken içinden eşit aralıklarla bir, iki say. İki bitince dur ve rahatça nefes al.",
+          "bak": "Parmaklar ses boyunca yerinde mi?",
+          "kontrol": "Ses iki vuruş boyunca kesilmeden sürüyor.",
+          "kurtarma": "Nefesin yetmiyorsa tek vuruşla çalış. Zorlanmadan uzat.",
+          "ipucu": "İkiyi de sesle doldur.",
+          "en": {
+            "baslik": "Hold for two beats",
+            "anlatim": "Blow in position four and count one, two silently at an even pace. Stop after beat two and breathe comfortably.",
+            "bak": "Do the fingers stay in place throughout?",
+            "kurtarma": "If you run short of breath, practice for one beat. Extend it without straining.",
+            "ipucu": "Play through beat two."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı sesi tekrarla",
+          "anlatim": "İki vuruş çal. Dinlenip yeniden nefes al. Aynı konumda iki vuruş daha çal ve seslerin başlangıcını karşılaştır.",
+          "bak": "İki ses arasında sessizlik var mı?",
+          "kontrol": "Öğrenci iki sesin de aynı yükseklikte başladığını duyuyor.",
+          "kurtarma": "İkinci ses daha tizse yeniden denerken havayı daha yavaş başlat.",
+          "ipucu": "İki ayrı nefes, aynı ses.",
+          "en": {
+            "baslik": "Repeat the tone",
+            "anlatim": "Play for two beats. Rest and take a fresh breath. Play two more beats in the same position and compare how the tones start.",
+            "bak": "Is there silence between the tones?",
+            "kurtarma": "If the second tone is higher, start it with slower air on your next try.",
+            "ipucu": "Two separate breaths, same pitch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kuisi-3",
+      "enstruman": "kuisi",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sağ yüzük parmağını kaldır",
+      "en": "Lift your right ring finger",
+      "alt": "Dört ve üç konumları arasında geçiş yap.",
+      "alt_en": "Move between positions four and three.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üç konumunu hazırla",
+          "anlatim": "Üflemeden dört konumunu kur. Yalnız sağ yüzük parmağını kaldır. Ağızlığa en yakın üç delik kapalı kalsın.",
+          "bak": "Sağ işaret parmağı üçüncü deliği örtüyor mu?",
+          "kontrol": "Dördüncü delik açık ve öğrenci beşinci deliğe dokunmuyor.",
+          "kurtarma": "Üçüncü delik de açıldıysa sağ işaret parmağını yeniden yerleştir.",
+          "ipucu": "Sadece sağ yüzük kalkıyor.",
+          "en": {
+            "baslik": "Set up position three",
+            "anlatim": "Start in position four without blowing. Lift only your right ring finger. Keep the three holes nearest the mouthpiece covered.",
+            "bak": "Does the right index cover hole three?",
+            "kurtarma": "If hole three opened too, put your right index finger back in place.",
+            "ipucu": "Only the right ring finger lifts."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Dört konumunda kısa bir pes ses çal. Dur, nefes al ve sağ yüzük parmağını kaldır. Üç konumunda aynı yumuşaklıkta üfle.",
+          "bak": "İkinci seste dördüncü delik açık mı?",
+          "kontrol": "Öğrenci üç konumunda biraz daha tiz bir ses duyuyor.",
+          "kurtarma": "Fark duymuyorsan dördüncü deliği önce tam kapatıp sonra tamamen aç.",
+          "ipucu": "Havayı sabit tut, parmağı değiştir.",
+          "en": {
+            "baslik": "Compare the tones",
+            "anlatim": "Play a short low tone in position four. Stop, breathe and lift your right ring finger. Blow just as gently in position three.",
+            "bak": "Is hole four open for the second tone?",
+            "kurtarma": "If you hear no difference, cover hole four fully and then uncover it completely.",
+            "ipucu": "Keep the air steady and change the fingering."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Başladığın sese dön",
+          "anlatim": "Dört, üç, dört sırasıyla çal. Her ses için ayrı nefes al. Dönüşte sağ yüzük parmağınla dördüncü deliği ört.",
+          "bak": "Dönüşte yalnız sağ yüzük parmağı mı iniyor?",
+          "kontrol": "Öğrenci sesin yükselip başlangıç sesine döndüğünü duyuyor.",
+          "kurtarma": "Dönüş sesi belirsizse üflemeden önce dördüncü deliğin kenarını tamamen ört.",
+          "ipucu": "Kaldır, sonra aynı deliğe dön.",
+          "en": {
+            "baslik": "Return to the starting tone",
+            "anlatim": "Play four, three, four. Take a separate breath for each tone. On the return, cover hole four with your right ring finger.",
+            "bak": "Does only the right ring finger come down on the return?",
+            "kurtarma": "If the return sounds unclear, cover the entire rim of hole four before blowing.",
+            "ipucu": "Lift and return to the same hole."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kuisi-4",
+      "enstruman": "kuisi",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üç seste gezin",
+      "en": "Explore three tones",
+      "alt": "Sağ işaret parmağınla iki konumuna geç.",
+      "alt_en": "Use your right index finger to reach position two.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki konumunu kur",
+          "anlatim": "Üç konumunda başla. Sağ yüzük parmağın havadayken sağ işaret parmağını da kaldır. Sol işaret ve yüzük parmakların ilk iki deliği kapatsın.",
+          "bak": "Sağ başparmak arkadan destek veriyor mu?",
+          "kontrol": "Öğrenci parmaklarıyla yalnız ağızlığa en yakın iki deliği kapatıyor.",
+          "kurtarma": "Gövde oynuyorsa sağ orta parmağını önde destek olarak tut.",
+          "ipucu": "Sol el yerinde kalır.",
+          "en": {
+            "baslik": "Set up position two",
+            "anlatim": "Start in position three. With your right ring finger up, lift your right index finger too. Keep the first two holes covered with your left index and ring fingers.",
+            "bak": "Does the right thumb support the back?",
+            "kurtarma": "If the body shifts, keep your right middle finger against the front for support.",
+            "ipucu": "The left hand stays in place."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Üçten ikiye geç",
+          "anlatim": "Üç konumunda yumuşakça üfle. Dur ve sağ işaret parmağını kaldır. Nefes alıp iki konumunda çal.",
+          "bak": "Üçüncü delik tamamen açılıyor mu?",
+          "kontrol": "Öğrenci ikinci sesin daha tiz olduğunu duyuyor.",
+          "kurtarma": "Ses birden çok tizleşirse iki konumunu daha yavaş hava vererek dene.",
+          "ipucu": "Sağ yüzük parmağı yukarıda kalsın.",
+          "en": {
+            "baslik": "Move from three to two",
+            "anlatim": "Blow gently in position three. Stop and lift your right index finger. Take a breath and play in position two.",
+            "bak": "Does hole three open fully?",
+            "kurtarma": "If the pitch jumps very high, try position two with slower air.",
+            "ipucu": "Keep the right ring finger up."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Adım adım in",
+          "anlatim": "İki konumunda çal. Sağ işaret parmağınla üçüncü deliği kapatıp çal. Sonra sağ yüzük parmağınla dördüncüyü de kapatıp çal. Her sese yeni bir nefesle başla.",
+          "bak": "Sağ işaret parmağı yüzükten önce mi iniyor?",
+          "kontrol": "Öğrenci giderek pesleşen üç ayrı ses duyuyor.",
+          "kurtarma": "Ortadaki ses kaybolursa üç konumunda dur. Dördüncü deliğin açık olduğunu görüp tekrar çal.",
+          "ipucu": "İki, üç, dört. Önce işaret iner.",
+          "en": {
+            "baslik": "Step down",
+            "anlatim": "Play in position two. Cover hole three with your right index and play. Then cover hole four as well with your right ring finger and play. Start each tone with a fresh breath.",
+            "bak": "Does the right index come down before the ring finger?",
+            "kurtarma": "If the middle tone disappears, pause in position three. Check that hole four is open and play again.",
+            "ipucu": "Two, three, four. Index down first."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kuisi-5",
+      "enstruman": "kuisi",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Ses ve sessizlik",
+      "en": "Sound and silence",
+      "alt": "Dört vuruşa kısa ses, sus ve uzun ses yerleştir.",
+      "alt_en": "Fit a short tone, a rest and a long tone into four beats.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sayarak prova et",
+          "anlatim": "Çalgıyı bir kenara koy. Eşit hızda dört vuruş say. Birde “ta” de, ikide sus, üçte “taa” deyip dördün sonuna kadar uzat.",
+          "bak": "İkinci vuruş sessiz mi?",
+          "kontrol": "Öğrenci kısa bir hece, boşluk ve uzun bir hece duyuyor.",
+          "kurtarma": "Uzun hece erken bitiyorsa üç ve dördü önce içinden say.",
+          "ipucu": "Bir vuruş çal, bir vuruş sus, iki vuruş çal.",
+          "en": {
+            "baslik": "Rehearse by counting",
+            "anlatim": "Set the instrument aside. Count four even beats. Say “ta” on one, stay silent on two and say “taa” on three, holding it through four.",
+            "bak": "Is beat two silent?",
+            "kurtarma": "If the long syllable ends early, count three and four silently first.",
+            "ipucu": "Play for one beat, rest for one, play for two."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek sesle çal",
+          "anlatim": "Dört konumunda içinden say. Birde çal, ikide durup nefes al. Üçte yeniden başla ve dördün sonuna kadar çal.",
+          "bak": "Susarken parmaklar sabit mi?",
+          "kontrol": "Öğrenci aynı perdede kısa ve uzun bir sesin arasındaki boşluğu duyuyor.",
+          "kurtarma": "İkide nefes almak için acele ediyorsan daha yavaş say.",
+          "ipucu": "Üç ve dört tek ses.",
+          "en": {
+            "baslik": "Play on one pitch",
+            "anlatim": "Count silently in position four. Play on one, stop and breathe on two. Start again on three and play through the end of four.",
+            "bak": "Do the fingers stay still during the rest?",
+            "kurtarma": "If the breath on two feels rushed, count more slowly.",
+            "ipucu": "Three and four form one tone."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Susta konum değiştir",
+          "anlatim": "Birinci vuruşta dört konumunda çal. İkide sus, nefes al ve sağ yüzük parmağını kaldır. Üç ve dördü üç konumunda tek sesle doldur.",
+          "bak": "Parmak sessizlikte mi kalkıyor?",
+          "kontrol": "Öğrenci boşluktan sonra daha tiz ve uzun bir ses duyuyor.",
+          "kurtarma": "Geç kalıyorsan önce üflemeden sayıp ikide parmağını kaldır.",
+          "ipucu": "İkide hazır ol, üçte çal.",
+          "en": {
+            "baslik": "Change position during the rest",
+            "anlatim": "Play position four on beat one. On two, rest, breathe and lift your right ring finger. Sustain position three through beats three and four.",
+            "bak": "Does the finger lift during the silence?",
+            "kurtarma": "If you come in late, count without blowing first and lift your finger on two.",
+            "ipucu": "Get ready on two and play on three."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kuisi-6",
+      "enstruman": "kuisi",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıda yankı",
+      "en": "Echo by the shore",
+      "alt": "Üç sesle kısa bir soru ve cevap çal.",
+      "alt_en": "Play a short call and response using three pitches.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Dört vuruş say. Birde dört konumunda kısa çal. İkide susup nefes al ve sağ yüzük parmağını kaldır. Üçte üç konumunda başla, dördün sonuna kadar sürdür.",
+          "bak": "Uzun seste üçüncü delik kapalı mı?",
+          "kontrol": "Öğrenci kısa sesten sonra yükselen uzun bir ses duyuyor.",
+          "kurtarma": "Uzun ses dalgalanırsa üç konumunu tek başına iki vuruş çalış.",
+          "ipucu": "Dörtten üçe yüksel.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Count four beats. Play a short tone in position four on one. Rest, breathe and lift your right ring finger on two. Start position three on beat three and hold through four.",
+            "bak": "Is hole three covered for the long tone?",
+            "kurtarma": "If the long tone wavers, practice position three alone for two beats.",
+            "ipucu": "Rise from four to three."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı çal",
+          "anlatim": "Birde iki konumunda kısa çal. İkide susup nefes al. Sağ işaret parmağını üçüncü, sağ yüzük parmağını dördüncü deliğe koy. Üç ve dört boyunca dört konumunda çal.",
+          "bak": "İki parmak da ses başlamadan yerleşiyor mu?",
+          "kontrol": "Öğrenci kısa tiz sesin ardından uzun pes sesi duyuyor.",
+          "kurtarma": "Arada fazladan ses çıkıyorsa iki deliği de kapatana kadar üfleme.",
+          "ipucu": "İkiden dörde in.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Play a short tone in position two on beat one. Rest and breathe on two. Put your right index on hole three and right ring finger on hole four. Play position four through beats three and four.",
+            "bak": "Are both fingers in place before the sound starts?",
+            "kurtarma": "If an extra tone slips in, wait until both holes are covered before blowing.",
+            "ipucu": "Drop from two to four."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kıyıda yankı",
+          "anlatim": "Soruyu çal. İki vuruş dinlenirken nefes alıp sağ işaret parmağını da kaldır. Cevabı çal. Her bölümde kısa ses, bir vuruş sus ve iki vuruş uzun ses sırasını koru.",
+          "bak": "Cevaba başlarken parmakların yalnız üstteki iki deliği mi kapatıyor?",
+          "kontrol": "Öğrenci sorunun yükseldiğini ve cevabın başlangıç sesine döndüğünü duyuyor.",
+          "kurtarma": "Sıra karışırsa üflemeden konumları söyle ve parmaklarını yerleştir. Dört, üç. Bekle. İki, dört.",
+          "ipucu": "Soru dört, üç. Cevap iki, dört.",
+          "en": {
+            "baslik": "Echo by the shore",
+            "anlatim": "Play the call. During a two-beat rest, breathe and lift your right index finger too. Play the response. In each part, keep the pattern of a short tone, one beat of rest and a two-beat tone.",
+            "bak": "Do your fingers cover only the top two holes when you start the response?",
+            "kurtarma": "If you lose your place, say the positions and finger them without blowing. Four, three. Wait. Two, four.",
+            "ipucu": "Call four, three. Response two, four."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "dersler": [
+    {
+      "id": "khim-1",
+      "enstruman": "khim",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Khim’in başına geç",
+      "en": "Get seated at the khim",
+      "alt": "Oturuş, çubuklar ve akort kontrolü",
+      "alt_en": "Posture, beaters and a tuning check",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki eşiği bul",
+          "anlatim": "Başlangıçta yaygın olan 42 telli kelebek biçimli Tayland khim’iyle çalışacağız. Khim’i akort burguları sağında kalacak şekilde yere koy. Tam ortasına denk gelecek şekilde karşısına bağdaş kurup dik otur. Telleri taşıyan iki uzun tahta parçayı bul. Bunlara eşik diyoruz.",
+          "bak": "Gövden iki eşiğin arasında ortalanmış mı?",
+          "kontrol": "Öğrenci dik oturuyor ve khim tam önünde duruyor. Akort burguları öğrencinin sağında.",
+          "kurtarma": "Bir yana eğiliyorsan oturduğun yeri kaydır.",
+          "ipucu": "İki eşiğin ortasına bak.",
+          "en": {
+            "baslik": "Find both bridges",
+            "anlatim": "We’ll use a common starter model, the 42-string Thai butterfly khim. Place the khim on the floor with the tuning pins on your right. Sit upright and cross-legged, facing its centre. Find the two long wooden supports under the strings. These are the bridges.",
+            "ipucu": "Look midway between the bridges.",
+            "bak": "Are you centred between the bridges?",
+            "kurtarma": "If you lean sideways, shift your seat."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çubukları kavra",
+          "anlatim": "Her eline bir çubuk al. Sapı işaret parmağının uç eklemine yerleştir. Başparmağını üstüne koy. Sapın sonu serçe parmağına dayansın. Diğer parmaklarını sıkmadan kapat. Elin yorulursa ara ver.",
+          "bak": "Sapın ucu serçe parmağına değiyor mu?",
+          "kontrol": "İki başparmak da sapların üstünde, diğer parmaklar altta.",
+          "kurtarma": "Sap kayıyorsa işaret parmağınla başparmağını biraz yaklaştır.",
+          "ipucu": "Başparmak üstte, bilek rahat.",
+          "en": {
+            "baslik": "Hold the beaters",
+            "anlatim": "Take a beater in each hand. Rest the handle on the first joint from the tip of your index finger. Place your thumb on top. Let the butt rest against your little finger. Close the other fingers gently. Rest if your hand gets tired.",
+            "ipucu": "Thumb on top, wrist relaxed.",
+            "bak": "Does the butt touch your little finger?",
+            "kurtarma": "If the handle slips, bring your index finger and thumb a little closer."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Uzanma payını ayarla",
+          "anlatim": "Sağ eşikte sana en yakın tel grubundan uzağa doğru yedi grup say. Sağ çubuğu vurmadan en uzaktaki grubun üzerine götür.",
+          "bak": "Uzanırken gövden öne gidiyor mu?",
+          "kontrol": "Çubuk en uzak gruba ulaşıyor, sırt dik kalıyor.",
+          "kurtarma": "Öne eğiliyorsan biraz yaklaş. Yakındaki grupta sıkışıyorsan biraz geri gel.",
+          "ipucu": "Mesafeyi en uzak grupla dene.",
+          "en": {
+            "baslik": "Check your reach",
+            "anlatim": "On the right bridge, count seven courses from nearest to farthest. Each course is a group of strings. Reach over the farthest one with your right beater without striking.",
+            "ipucu": "Test your reach on the farthest course.",
+            "bak": "Does your torso lean forward as you reach?",
+            "kurtarma": "Move closer if you lean forward. Move back slightly if the nearest course feels cramped."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Çalmadan önce bir khim öğretmenine ya da ustasına akordu kontrol ettir. Sağ eşikte sana en yakın üç grubu sırayla çalmasını iste. Her grupta üç telin tek ses gibi çınlayışını dinle.",
+          "bak": "Her grupta tek bir ses mi duyuyorsun?",
+          "kontrol": "Öğrenci her grupta tek bir ses duyuyor.",
+          "kurtarma": "Bir grupta ayrı sesler duyarsan o grubu gösterip yeniden kontrol ettir. Burguları kendin çevirme.",
+          "ipucu": "Önce akort, sonra vuruş.",
+          "en": {
+            "baslik": "Listen to the tuning",
+            "anlatim": "Before you play, have a khim teacher or technician check the tuning. Ask them to play the three courses nearest you on the right bridge in order. Listen for the three strings in each course ringing as one.",
+            "ipucu": "Check tuning before striking.",
+            "bak": "Do you hear one pitch per course?",
+            "kurtarma": "If you hear separate pitches in a course, point it out and have it checked again. Leave the pins alone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "khim-2",
+      "enstruman": "khim",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tek vuruşun çınlaması",
+      "en": "One ringing stroke",
+      "alt": "Sağ eşikte bir tel grubunu iki elle sırayla çal",
+      "alt_en": "Take turns playing one course on the right bridge",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yakın grubu seç",
+          "anlatim": "Sağ eşikte sana en yakın dayanağın üstünden geçen üç teli bul. Buna yakın grup diyeceğiz. Telleri sola doğru izle. Sol çubuğun başını eşikten bir buçuk santim solda, bu üç telin üzerinde tut.",
+          "bak": "Çubuk başı üç teli de kapsıyor mu?",
+          "kontrol": "Çubuk başı sağ eşiğin solunda, yakın grubun üzerinde.",
+          "kurtarma": "Komşu telleri karıştırırsan sağ eşikteki en yakın dayanağa geri bak.",
+          "ipucu": "Üç teli dayanakta bul.",
+          "en": {
+            "baslik": "Find the near course",
+            "anlatim": "Find the three strings crossing the support nearest you on the right bridge. We’ll call this the near course. Follow the strings to the left. Hold the left beater head over these strings a centimetre and a half to the left of the bridge.",
+            "ipucu": "Find the three strings at the support.",
+            "bak": "Does the beater head span all three strings?",
+            "kurtarma": "If the strings look alike, look back at the nearest support on the right bridge."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol elle vur ve kaldır",
+          "anlatim": "Sol çubuğu eşikle paralel tut. Bileğinden küçük bir hareketle yakın grubun üç teline aynı anda bir kez vur. Çubuğun hemen geri sekmesine izin ver. Sesin sönmesini dinle.",
+          "bak": "Çubuk başı tellerden hemen ayrılıyor mu?",
+          "kontrol": "Vuruştan sonra ses çınlayarak azalıyor.",
+          "kurtarma": "Ses kesikse çubuğu tellerin üzerinde tutma. Değer değmez kaldır.",
+          "ipucu": "Dokun ve kaldır.",
+          "en": {
+            "baslik": "Strike and lift with the left hand",
+            "anlatim": "Hold the left beater parallel to the bridge. With a small wrist motion, strike all three strings of the near course together once. Let the beater rebound immediately. Listen as the sound fades.",
+            "ipucu": "Touch and lift.",
+            "bak": "Does the head leave the strings immediately?",
+            "kurtarma": "If the sound cuts off, lift the beater the moment it touches the strings."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sağ elle aynı sesi bul",
+          "anlatim": "Sol çubuğu kenara çek. Sağ çubukla yakın grupta aynı yere bir kez vur. Çınlama bitince sol elle, ardından sağ elle tekrar dene.",
+          "bak": "İki elden de aynı ses mi geliyor?",
+          "kontrol": "El değişince sesin perdesi değişmiyor.",
+          "kurtarma": "Farklı bir ses gelirse dur. Her iki çubuğu sırayla aynı üç telin üzerine getir.",
+          "ipucu": "El değişsin, yer aynı kalsın.",
+          "en": {
+            "baslik": "Match the sound with the right hand",
+            "anlatim": "Move the left beater aside. Strike the same spot on the near course once with the right beater. When the sound fades, try again with the left hand, then the right.",
+            "ipucu": "Switch hands, keep the spot.",
+            "bak": "Do both hands produce the same pitch?",
+            "kurtarma": "If the pitch changes, stop. Bring each beater in turn over the same three strings."
+          }
+        }
+      ]
+    },
+    {
+      "id": "khim-3",
+      "enstruman": "khim",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dört eşit vuruş",
+      "en": "Four even strokes",
+      "alt": "Yakın grupta el değiştir ve sesleri dengele",
+      "alt_en": "Alternate hands and balance the sound on the near course",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bir çift vuruş",
+          "anlatim": "Sağ eşikte sana en yakın üçlü grubu bul. Eşiğin bir buçuk santim solunda önce sol, sonra sağ elle vur. Sol çubuk tellerden ayrılınca sağ çubuğu indir.",
+          "bak": "Çubuklar sırayla mı iniyor?",
+          "kontrol": "İki ayrı vuruş duyuluyor.",
+          "kurtarma": "Çubuklar çarpışırsa araya kısa bir bekleme koy.",
+          "ipucu": "Sol kalkar, sağ iner.",
+          "en": {
+            "baslik": "A pair of strokes",
+            "anlatim": "Find the nearest three-string course on the right bridge. Play a centimetre and a half to its left, left hand first, then right. Lower the right beater once the left clears the strings.",
+            "ipucu": "Left lifts, right comes down.",
+            "bak": "Do the beaters come down in turn?",
+            "kurtarma": "If the beaters collide, pause briefly between strokes."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sesleri dengele",
+          "anlatim": "Yakın grupta sol, sağ diye birkaç kez tekrarla. Çubukları aynı yüksekliğe kaldır. Hangi elin daha gür çıktığını dinle.",
+          "bak": "Bir el ötekini bastırıyor mu?",
+          "kontrol": "İki elin vuruşları benzer gürlükte duyuluyor.",
+          "kurtarma": "Gür çıkan elinle daha hafif vurup çifti yeniden çal.",
+          "ipucu": "İki el, eşit gürlük.",
+          "en": {
+            "baslik": "Balance the strokes",
+            "anlatim": "Repeat left, right a few times on the near course. Lift both beaters to the same height. Listen for the louder hand.",
+            "ipucu": "Two hands, equal volume.",
+            "bak": "Does one hand overpower the other?",
+            "kurtarma": "Play more lightly with the louder hand and repeat the pair."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dörde kadar say",
+          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Yakın grupta her sayıya bir vuruş koy. Sol, sağ, sol, sağ. Aynı sırayla bir tur daha çal.",
+          "bak": "Son iki vuruş birbirine yaklaşıyor mu?",
+          "kontrol": "Vuruşlar sayımla birlikte, eşit aralıklarla geliyor.",
+          "kurtarma": "Hızlanırsan önce sadece say. Sonra ellerini bu sayışa kat.",
+          "ipucu": "Her sayıda bir vuruş.",
+          "en": {
+            "baslik": "Count to four",
+            "anlatim": "Count one, two, three, four evenly. Play one stroke per count on the near course. Left, right, left, right. Play another round in the same order.",
+            "ipucu": "One stroke per count.",
+            "bak": "Do the last two strokes get closer together?",
+            "kurtarma": "If you speed up, count alone first. Then add your hands."
+          }
+        }
+      ]
+    },
+    {
+      "id": "khim-4",
+      "enstruman": "khim",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Komşu gruba geç",
+      "en": "Move to the next course",
+      "alt": "İki ses arasında gidip gel",
+      "alt_en": "Move back and forth between two pitches",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki yeri göster",
+          "anlatim": "Sağ eşikte sana en yakın üçlü tel grubunu bul. Senden uzağa doğru bir dayanak ilerle. Buradaki üç tele orta grup diyeceğiz. Vurmadan yakını ve ortayı sırayla göster.",
+          "bak": "İki grup aynı eşikte yan yana mı?",
+          "kontrol": "Çubuk sağ eşikte birbirine komşu iki grubu gösteriyor.",
+          "kurtarma": "Arada bir dayanak kaldıysa yakına dön ve yalnız bir dayanak ilerle.",
+          "ipucu": "Orta, yakının hemen ötesinde.",
+          "en": {
+            "baslik": "Point out both spots",
+            "anlatim": "Find the nearest three-string course on the right bridge. Move one support away from you. We’ll call these three strings the middle course. Point to near and middle in turn without striking.",
+            "ipucu": "Middle is just beyond near.",
+            "bak": "Are the two courses next to each other on the same bridge?",
+            "kurtarma": "If you skipped a support, go back to near and move just one support away."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Sol elle yakına, sağ elle ortaya vur. İki vuruş da sağ eşiğin bir buçuk santim solunda olsun. Ortadaki sesin nasıl inceldiğini dinle.",
+          "bak": "Sağ çubuk senden biraz daha uzakta mı?",
+          "kontrol": "Önce kalın, sonra daha ince bir ses duyuluyor.",
+          "kurtarma": "Aynı sesi duyarsan sağ çubuğun bir sonraki dayanağa geçtiğini kontrol et.",
+          "ipucu": "Sol yakın, sağ orta.",
+          "en": {
+            "baslik": "Compare the pitches",
+            "anlatim": "Play near with the left hand and middle with the right. Strike a centimetre and a half to the left of the right bridge both times. Listen for the higher pitch on middle.",
+            "ipucu": "Left near, right middle.",
+            "bak": "Is the right beater slightly farther from you?",
+            "kurtarma": "If you hear the same pitch, check that the right beater moved to the next support."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Geri dön",
+          "anlatim": "Dört eşit sayıda yakın, orta, orta, yakın çal. Eller sol, sağ, sol, sağ gitsin. Üçüncü sayıda sol el de ortaya gelir.",
+          "bak": "Ortadaki iki vuruş aynı gruba mı geliyor?",
+          "kontrol": "İnce ses iki kez duyuluyor, ardından başlangıç sesi geri geliyor.",
+          "kurtarma": "Erken dönüyorsan önce ortada sağ, sol çal. Sonra dört vuruşu birleştir.",
+          "ipucu": "Ortada el değiştir.",
+          "en": {
+            "baslik": "Come back",
+            "anlatim": "On four even counts play near, middle, middle, near. Use left, right, left, right. On count three the left hand also moves to middle.",
+            "ipucu": "Switch hands on middle.",
+            "bak": "Do both middle strokes land on the same course?",
+            "kurtarma": "If you return too soon, play right, left on middle alone. Then put all four strokes together."
+          }
+        }
+      ]
+    },
+    {
+      "id": "khim-5",
+      "enstruman": "khim",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Bir sayıyı boş bırak",
+      "en": "Leave one count open",
+      "alt": "Çınlama sürerken ritmi koru",
+      "alt_en": "Keep time as the strings ring",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İki vur, iki bekle",
+          "anlatim": "Sağ eşikteki en yakın grupta dörde kadar say. Birde sol, ikide sağ elle vur. Üç ve dört derken yeniden vurma. Teller çınlasın.",
+          "bak": "Beklerken çubukları tellere değdirmeden havada tutuyor musun?",
+          "kontrol": "Üç ve dörtte yalnızca önceki sesin kuyruğu duyuluyor.",
+          "kurtarma": "Ses aniden kesiliyorsa sağ çubuğu ikinci vuruştan hemen sonra kaldır.",
+          "ipucu": "Beklerken de say.",
+          "en": {
+            "baslik": "Play two, wait two",
+            "anlatim": "Count to four on the nearest course on the right bridge. Play left on one and right on two. Make no new stroke on three or four. Let the strings ring.",
+            "ipucu": "Keep counting while you wait.",
+            "bak": "Do you hold the beaters above the strings without touching them while you wait?",
+            "kurtarma": "If the sound stops abruptly, lift the right beater immediately after the second stroke."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Boşluktan sonra gir",
+          "anlatim": "Yakın grupta birde sol elle vur. İkiyi boş bırak. Üçte sağ elle vur. Dördü boş bırak. Sayıları aynı hızda söyle.",
+          "bak": "Sağ el üçü bekliyor mu?",
+          "kontrol": "Vuruşlar bir ve üçle birlikte duyuluyor.",
+          "kurtarma": "Sağ el erken gelirse iki derken çubukları havada tut.",
+          "ipucu": "Bir ve üçte vur.",
+          "en": {
+            "baslik": "Come in after the gap",
+            "anlatim": "On the near course play left on one. Leave two open. Play right on three. Leave four open. Count at a steady pace.",
+            "ipucu": "Play on one and three.",
+            "bak": "Does the right hand wait for three?",
+            "kurtarma": "If the right hand comes in early, hold both beaters up as you say two."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı değiştir",
+          "anlatim": "Birde sol elle yakına vur. İkide bekle. Üçte sağ elle bir grup uzağa, ortaya vur. Dörtte bekle. Aynı kalıbı tekrarla.",
+          "bak": "Boş sayılarda yeni bir vuruş duyuluyor mu?",
+          "kontrol": "Kalın ve ince sesler aralarında birer boş sayıyla duyuluyor.",
+          "kurtarma": "Geç kalıyorsan iki derken gözünü orta gruba taşı.",
+          "ipucu": "İkide bak, üçte vur.",
+          "en": {
+            "baslik": "Change the answer",
+            "anlatim": "Play near with the left hand on one. Wait on two. On three play middle, one course farther away, with the right hand. Wait on four. Repeat the pattern.",
+            "ipucu": "Look on two, play on three.",
+            "bak": "Is there a new stroke on either open count?",
+            "kurtarma": "If you come in late, look at middle as you say two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "khim-6",
+      "enstruman": "khim",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Üç damla",
+      "en": "Three Drops",
+      "alt": "Üç tel grubuyla kısa bir soru ve cevap çal",
+      "alt_en": "Play a short question and answer on three courses",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Üçüncü grubu ekle",
+          "anlatim": "Sağ eşikte kendinden uzağa doğru üç dayanak say. Bunlara yakın, orta ve uzak diyelim. Uzak, bu üçlünün sonuncusu. Sol elle ortaya, sağ elle uzağa vur.",
+          "bak": "Uzak grup sana en yakın uçtan üçüncü mü?",
+          "kontrol": "Ortadan uzağa geçince ses inceliyor.",
+          "kurtarma": "Fazla ilerlediysen ortaya dön. Senden uzağa yalnız bir grup geç.",
+          "ipucu": "Uzak, sağ eşikteki üçüncü grup.",
+          "en": {
+            "baslik": "Add the third course",
+            "anlatim": "Count three supports on the right bridge starting nearest you. Call them near, middle and far. Far is the last of these three. Play middle with your left hand and far with your right.",
+            "ipucu": "Far is the third course on the right bridge.",
+            "bak": "Is far the third course from the end nearest you?",
+            "kurtarma": "If you overshoot, return to middle. Move just one course away from you."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Dört eşit sayıda yakın, orta, uzak, orta çal. Eller sol, sağ, sol, sağ. Sağ el iki kez aynı yere, ortaya iner.",
+          "bak": "Sol el yakından uzağa geçiyor mu?",
+          "kontrol": "Ses basamak basamak inceliyor ve bir basamak geri dönüyor.",
+          "kurtarma": "Uzağı kaçırırsan ikinci sayıda sağ el ortaya vururken üçüncü gruba bak.",
+          "ipucu": "Sağ el ortayı bulsun.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "On four even counts play near, middle, far, middle. Use left, right, left, right. The right hand lands on middle both times.",
+            "ipucu": "Keep the right hand on middle for its strokes.",
+            "bak": "Does the left hand move from near to far?",
+            "kurtarma": "If you miss far, look at the third course as the right hand plays middle on count two."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı çal",
+          "anlatim": "Birde sol elle ortaya, ikide sağ elle yakına vur. Üç ve dört boyunca yeniden vurma. Yakın grubun çınlamasını dinle.",
+          "bak": "Son sesin çınlamasına zaman kalıyor mu?",
+          "kontrol": "Ses kalınlaşıyor ve yeni bir vuruş gelmeden sönüyor.",
+          "kurtarma": "Son sesi kısa kesiyorsan sağ çubuğu kaldırıp üç ve dördü sesli say.",
+          "ipucu": "Yakına dön ve dinle.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "On one play middle with the left hand. On two play near with the right. Make no new stroke on three or four. Listen to the near course ring.",
+            "ipucu": "Return to near and listen.",
+            "bak": "Does the last sound have time to ring?",
+            "kurtarma": "If you cut the final sound short, lift the right beater and count three and four aloud."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki cümleyi birleştir",
+          "anlatim": "Sol elle başla ve her vuruşta el değiştir. Yakın, orta, uzak, orta. Ara vermeden orta, yakın, bekle, bekle. Her söze bir sayı ayır.",
+          "bak": "İki cümlenin birleştiği yerde orta grup iki kez duyuluyor mu?",
+          "kontrol": "Ortada iki eşit vuruş duyuluyor. Ezgi yakın grupta bitiyor.",
+          "kurtarma": "Birleşirken duruyorsan yalnızca orta, orta, yakın çal. Sağ, sol, sağ kullan. Sonra baştan dene.",
+          "ipucu": "Ortada sağ, sonra sol.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Start with the left hand and switch hands on every stroke. Near, middle, far, middle. Go straight on to middle, near, wait, wait. Give each word one count.",
+            "ipucu": "On middle play right, then left.",
+            "bak": "Do you hear middle twice where the phrases meet?",
+            "kurtarma": "If you pause at the join, play just middle, middle, near with right, left, right. Then try from the start."
+          }
+        }
+      ]
+    }
+  ]
+}

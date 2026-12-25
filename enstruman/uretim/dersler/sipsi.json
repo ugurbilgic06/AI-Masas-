@@ -1,0 +1,370 @@
+{
+  "dersler": [
+    {
+      "id": "sipsi-1",
+      "enstruman": "sipsi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Sipsini tanı",
+      "en": "Meet your sipsi",
+      "alt": "Gövde, ağızlık ve karar tutuşu",
+      "alt_en": "Body, mouthpiece and home position",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki parçayı bul",
+          "anlatim": "Yaygın Teke sipsisiyle başlayalım. Tek gövdeli, ayrı kamış ağızlıklı modeli al. Ağızlığın delikli gövdeyle birleştiği yeri göster.",
+          "bak": "Birleşim görünüyor mu?",
+          "kontrol": "Öğrenci birleşimi gösteriyor.",
+          "kurtarma": "Delikli boruyu ağızlığa doğru izle.",
+          "ipucu": "Kısa parça ağızlık.",
+          "en": {
+            "baslik": "Find the two parts",
+            "anlatim": "Start with the common Teke sipsi. Use a single pipe with a separate cane mouthpiece. Point to where it meets the body with finger holes.",
+            "bak": "Is the joint visible?",
+            "kurtarma": "Follow the pipe toward the mouthpiece.",
+            "ipucu": "The short part is the mouthpiece."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Delikleri say",
+          "anlatim": "Ağızlık yukarıdayken öndeki beş deliği say. Gövdeyi çevirip arkadaki tek deliği bul.",
+          "bak": "Arkada kaç delik var?",
+          "kontrol": "Önde beş, arkada bir delik görünüyor.",
+          "kurtarma": "Uç açıklığını sayma. Sayı farklıysa altı parmak delikli modeli kullan.",
+          "ipucu": "Önde beş, arkada bir.",
+          "en": {
+            "baslik": "Count the holes",
+            "anlatim": "With the mouthpiece up, count the five front holes. Turn the pipe and find the single back hole.",
+            "bak": "How many holes are on the back?",
+            "kurtarma": "Skip the open end. If the count differs, use a model with six finger holes.",
+            "ipucu": "Five in front, one behind."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Karar tutuşu",
+          "anlatim": "Sol elin ağızlığa yakın, sağ elin aşağıda olsun. Sol başparmakla arkayı kapat. Önde ağızlığa en yakın deliği sol işaret parmağınla, ikinciyi sol orta parmağınla kapat. Üçüncü ve dördüncü delikleri de ört. Bu, karar tutuşu.",
+          "bak": "Önde hangi delik açık?",
+          "kontrol": "Yalnız en alt ön delik açık görünüyor.",
+          "kurtarma": "Gövdeyi çevirip arkayı da kontrol et.",
+          "ipucu": "En alt ön delik açık.",
+          "en": {
+            "baslik": "Home position",
+            "anlatim": "Place your left hand near the mouthpiece and your right hand lower down. Cover the back hole with your left thumb. Cover the front hole nearest the mouthpiece with your left index finger and the second with your left middle finger. Cover the third and fourth front holes too. This is home position.",
+            "bak": "Which front hole is open?",
+            "kurtarma": "Turn the pipe to check the back too.",
+            "ipucu": "Bottom front hole open."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sipsi-2",
+      "enstruman": "sipsi",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İlk karar sesi",
+      "en": "First home tone",
+      "alt": "Akort kontrolü ve kısa üfleme",
+      "alt_en": "Tuning check and a short breath",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Örnek sesi bul",
+          "anlatim": "Çalmadan önce yapımcının bu sipsi için belirttiği karar sesini kontrol et. Varsa aynı sipsinin karar kaydını dinle. Boya göre ses değişir.",
+          "bak": "Örnek hangi sipsiye ait?",
+          "kontrol": "Öğrenci karar sesinin adını söylüyor veya kaydı dinletiyor.",
+          "kurtarma": "Bilgi yoksa yapımcıya sor. Ağızlık ayarını değiştirme.",
+          "ipucu": "Kendi sipsini esas al.",
+          "en": {
+            "baslik": "Find a reference",
+            "anlatim": "Before playing, check the home pitch specified by the maker for this sipsi. Listen to a recording of its home tone if available. Pitch varies with size.",
+            "bak": "Which sipsi is the reference for?",
+            "kurtarma": "If unsure, ask the maker. Leave the mouthpiece adjustment alone.",
+            "ipucu": "Use a reference for your own sipsi."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ağızlığı yerleştir",
+          "anlatim": "Karar tutuşunu kur. Ağızlığı gövdeyle birleştiği yere kadar ağzına al. Ağızlığın uç deliğini dilinle kapat. Henüz üfleme.",
+          "bak": "Dudaklar birleşimde mi?",
+          "kontrol": "Delikli gövde ağız dışında kalıyor.",
+          "kurtarma": "Rahatsız olursan çıkar ve dinlen. Zorlama.",
+          "ipucu": "Dil uçta, dudaklar birleşimde.",
+          "en": {
+            "baslik": "Position the mouthpiece",
+            "anlatim": "Set home position. Take the mouthpiece into your mouth up to the joint. Seal its end hole with your tongue. Wait before blowing.",
+            "bak": "Are the lips at the joint?",
+            "kurtarma": "If uncomfortable, take it out and rest. Never force it.",
+            "ipucu": "Tongue at tip, lips at joint."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir vuruş üfle",
+          "anlatim": "Yalnız en alt ön delik açıkken bir vuruş üfle. Dur ve varsa karar kaydıyla karşılaştır. Başın dönerse hemen bırak.",
+          "bak": "Belirgin bir ton geliyor mu?",
+          "kontrol": "Kısa bir kamış sesi duyuluyor.",
+          "kurtarma": "Yalnız hava gelirse dilinle ucu, parmaklarınla delikleri kontrol et. Akort farkı sürerse yapımcıya danış.",
+          "ipucu": "Kısa üfle, dinlen.",
+          "en": {
+            "baslik": "Blow for one beat",
+            "anlatim": "With only the bottom front hole open, blow for one beat. Stop and compare with the reference if available. Stop immediately if dizzy.",
+            "bak": "Is there a clear tone?",
+            "kurtarma": "If you hear only air, check the tongue seal and covered holes. If tuning stays off, consult the maker.",
+            "ipucu": "Blow briefly, then rest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sipsi-3",
+      "enstruman": "sipsi",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sesi düz tut",
+      "en": "Keep the tone steady",
+      "alt": "Karar sesini uzat ve araya sessizlik koy.",
+      "alt_en": "Hold the home tone and leave room for silence.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kararı hatırla",
+          "anlatim": "Arkayı ve üstteki dört ön deliği kapat. Ağızlık ucunu dilinle kapatıp kısa bir ses çal.",
+          "bak": "Ses kayıyor mu?",
+          "kontrol": "Ses tek perdede duyuluyor.",
+          "kurtarma": "Ses kayarsa dudak baskını sabit tut.",
+          "ipucu": "Dudak baskın değişmesin.",
+          "en": {
+            "baslik": "Recall the home tone",
+            "anlatim": "Cover the back and top four front holes. Seal the mouthpiece tip with your tongue and play a short tone.",
+            "bak": "Does the pitch slide?",
+            "kurtarma": "If it slides, keep lip pressure steady.",
+            "ipucu": "Keep lip pressure even."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkiye kadar say",
+          "anlatim": "İçinden bir, iki sayarken karar sesini kesmeden sürdür. Ardından dinlen.",
+          "bak": "Sonunda ses inceliyor mu?",
+          "kontrol": "Ses iki vuruş boyunca kesilmiyor.",
+          "kurtarma": "Sona doğru daha güçlü üfleme. Dudakların yorulursa ara ver.",
+          "ipucu": "Tek nefeste iki vuruş.",
+          "en": {
+            "baslik": "Count to two",
+            "anlatim": "Silently count one, two while holding the home tone. Then rest.",
+            "bak": "Does pitch rise at the end?",
+            "kurtarma": "Avoid blowing harder at the end. Rest if your lips tire.",
+            "ipucu": "Two beats in one breath."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sessizliği say",
+          "anlatim": "İki vuruş çal, iki vuruş sus. Aynı tutuşla iki vuruş daha çal.",
+          "bak": "Arada sessizlik var mı?",
+          "kontrol": "Aralarında sessizlik olan iki benzer ses duyuluyor.",
+          "kurtarma": "Erken giriyorsan boşlukta içinden bir, iki say.",
+          "ipucu": "Çal, sus, yine çal.",
+          "en": {
+            "baslik": "Count the silence",
+            "anlatim": "Play two beats, rest two beats. Play two more with the same fingering.",
+            "bak": "Is the gap silent?",
+            "kurtarma": "If you come in early, silently count one, two in the gap.",
+            "ipucu": "Play, rest, play again."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sipsi-4",
+      "enstruman": "sipsi",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İnce sesi bul",
+      "en": "Find the higher tone",
+      "alt": "Sol başparmak ve orta parmak yerinde kalsın.",
+      "alt_en": "Keep the left thumb and middle finger in place.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üstteki iki delik",
+          "anlatim": "Sol başparmağın arkayı örtsün. Ağızlığa en yakın ön deliğe sol işaret parmağını, hemen altına sol orta parmağını koy.",
+          "bak": "Orta parmak nerede?",
+          "kontrol": "Sol orta parmak önde yukarıdan ikinci delikte.",
+          "kurtarma": "Ön sırayı ağızlıktan aşağı say.",
+          "ipucu": "İşaret üstte, orta altında.",
+          "en": {
+            "baslik": "The top two holes",
+            "anlatim": "Cover the back with your left thumb. Put your left index finger on the front hole nearest the mouthpiece and your left middle finger just below it.",
+            "bak": "Where is the middle finger?",
+            "kurtarma": "Count down the front from the mouthpiece.",
+            "ipucu": "Index above, middle below."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki delik kapalı",
+          "anlatim": "Sol işaret parmağını kaldır. Sol başparmak arkayı, sol orta parmak önde yukarıdan ikinci deliği örtsün. Diğer delikleri aç.",
+          "bak": "En üst delik açık mı?",
+          "kontrol": "Önde yalnız yukarıdan ikinci delik kapalı.",
+          "kurtarma": "Alttaki üç ön deliğin de açık olduğunu kontrol et.",
+          "ipucu": "Arkayı ve önde ikinciyi ört.",
+          "en": {
+            "baslik": "Two holes covered",
+            "anlatim": "Lift your left index finger. Keep your left thumb over the back and your left middle finger over the second front hole from the top. Open all other holes.",
+            "bak": "Is the top hole open?",
+            "kurtarma": "Check that the lower three front holes are open too.",
+            "ipucu": "Cover the back and the second front hole."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sesleri karşılaştır",
+          "anlatim": "Bu tutuşla kısa bir ses çal. Dur. Karar tutuşuna dönüp tekrar üfle. Hangisi ince?",
+          "bak": "Karara iniş duyuluyor mu?",
+          "kontrol": "Önce ince, sonra daha kalın bir ses duyuluyor.",
+          "kurtarma": "Fark belirsizse arkayı kapalı tutup iki tutuşu üflemeden karşılaştır.",
+          "ipucu": "Önce ince, sonra karar.",
+          "en": {
+            "baslik": "Compare the tones",
+            "anlatim": "Play a short tone with this fingering. Stop. Return home and blow again. Which sounds higher?",
+            "bak": "Can you hear the drop to home?",
+            "kurtarma": "If unsure, keep the back covered and compare both fingerings without blowing.",
+            "ipucu": "High first, then home."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sipsi-5",
+      "enstruman": "sipsi",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki sesi bağla",
+      "en": "Connect two tones",
+      "alt": "Nefesi kesmeden tutuş değiştir.",
+      "alt_en": "Change fingering in one continuous breath.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sessiz geçiş",
+          "anlatim": "Karar tutuşundan başla. Sol başparmak ve sol orta parmak yerinde kalırken diğer kapalı delikleri birlikte aç. Karara dön.",
+          "bak": "Sol orta parmak kalkıyor mu?",
+          "kontrol": "Önde yukarıdan ikinci delik kapalı kalıyor.",
+          "kurtarma": "Dönüşte en alt ön deliği açık bırak.",
+          "ipucu": "İki parmak sabit.",
+          "en": {
+            "baslik": "Silent change",
+            "anlatim": "Start at home. Keep your left thumb and middle finger in place as you uncover the other closed holes together. Return home.",
+            "bak": "Does the left middle finger lift?",
+            "kurtarma": "Leave the bottom front hole open on the return.",
+            "ipucu": "Keep two fingers still."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Karardan inceye",
+          "anlatim": "Birde karar sesiyle başla. İkide üflemeyi sürdürürken ince sesin tutuşuna geç. Sonra dur.",
+          "bak": "Geçişte boşluk var mı?",
+          "kontrol": "Ses kesilmeden inceliyor.",
+          "kurtarma": "Araya başka ses girerse delikleri birlikte açmayı sessizce dene.",
+          "ipucu": "Nefes sürsün.",
+          "en": {
+            "baslik": "From home to high",
+            "anlatim": "Start on home on beat one. On beat two keep blowing as you switch to the higher fingering. Then stop.",
+            "bak": "Is there a gap?",
+            "kurtarma": "If an extra pitch slips in, practice opening the holes together in silence.",
+            "ipucu": "Keep the air flowing."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İnceden karara",
+          "anlatim": "İnce sesi bir vuruş çal. Nefesi kesmeden karara dön ve bir vuruş çal.",
+          "bak": "Karar sesi net mi?",
+          "kontrol": "İnce ses boşluk olmadan karara iniyor.",
+          "kurtarma": "Dönüş bulanıksa üstteki dört ön deliği tam ört.",
+          "ipucu": "En alt ön delik hep açık.",
+          "en": {
+            "baslik": "From high to home",
+            "anlatim": "Play high for one beat. Keep blowing and return home for one beat.",
+            "bak": "Is the home tone clear?",
+            "kurtarma": "If the return sounds unclear, fully cover the top four front holes.",
+            "ipucu": "The bottom front hole stays open."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sipsi-6",
+      "enstruman": "sipsi",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Yamaçta yankı",
+      "en": "Hillside echo",
+      "alt": "İki sesle soru ve cevap çal.",
+      "alt_en": "Play a question and answer with two tones.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Soruyu çal",
+          "anlatim": "Bir vuruş karar çal. İnce sese bağla ve onu iki vuruş tut. Durup dinlen.",
+          "bak": "Hangi ses uzun?",
+          "kontrol": "İnce ses daha uzun duyuluyor.",
+          "kurtarma": "Süreler eşitse önce söyle. Karar, ince, tut.",
+          "ipucu": "İnce sesi uzat.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Play home for one beat. Connect to high and hold it for two beats. Stop and rest.",
+            "bak": "Which tone lasts longer?",
+            "kurtarma": "If both last equally long, say it first. Home, high, hold.",
+            "ipucu": "Hold the higher tone."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Cevabı çal",
+          "anlatim": "Bir vuruş ince çal. Karara bağla ve karar sesini iki vuruş tut.",
+          "bak": "Cevap hangi seste bitiyor?",
+          "kontrol": "Cevap uzun bir karar sesiyle bitiyor.",
+          "kurtarma": "Karar kısa kalırsa içinden iki, üç sayarken üflemeyi sürdür.",
+          "ipucu": "Bu kez kararı uzat.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Play high for one beat. Connect to home and hold it for two beats.",
+            "bak": "Which tone ends the answer?",
+            "kurtarma": "If home ends early, keep blowing while silently counting two, three.",
+            "ipucu": "This time hold home."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankıyı birleştir",
+          "anlatim": "Bir vuruş karar, iki vuruş ince çal. Bir vuruş sus. Bir vuruş ince, iki vuruş karar çal. Her bölümde sesleri bağla.",
+          "bak": "Aranın iki yanında aynı ses mi var?",
+          "kontrol": "İnce ses aradan sonra yeniden duyuluyor ve ezgi kararda bitiyor.",
+          "kurtarma": "Susarken ince sesin tutuşunu koru. Nefesin yetmezse daha uzun dinlen.",
+          "ipucu": "İncede dur, inceden başla.",
+          "en": {
+            "baslik": "Put the echo together",
+            "anlatim": "Play home for one beat and high for two. Rest one beat. Play high for one beat and home for two. Connect the tones within each phrase.",
+            "bak": "Is the pitch the same on both sides of the rest?",
+            "kurtarma": "Keep the high fingering during the rest. Take a longer break if you need air.",
+            "ipucu": "Pause on high, restart on high."
+          }
+        }
+      ]
+    }
+  ]
+}
