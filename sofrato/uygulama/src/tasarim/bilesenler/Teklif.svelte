@@ -72,7 +72,7 @@
     mesaj = "";
     const onceki = durum.paket_sn ?? 0;
     const s = await magaza.satinAl(secilen);
-    if (s !== "tamam") adimBildir(s === "hata" ? "alim_hata" : "vazgec");
+    if (s === "vazgecti" || s === "hata") adimBildir(s === "hata" ? "alim_hata" : "vazgec");
     if (s === "tamam" && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ekBekle(onceki, (m) => (mesaj = m))) mesaj = "";
