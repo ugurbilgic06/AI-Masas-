@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><title>Yön A · Masa</title>
+{{ortak}}
+<style>
+@font-face{font-family:Bri;src:url({{font:@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2}});font-weight:200 800;font-stretch:75% 100%}
+:root{--zemin:#cfdad6;--iplik:#b9c8c4;--iplik2:#7f9fae;--yazi:#1d2a2b;--ikinci:#435452;--kagit:#fbfaf5;--kagit-yazi:#1d2a2b;--kagit-ikinci:#56605c;--levha:#fbfaf5;--porselen:#fdfdfb;--porselen2:#e3e8e6;--telve:#4a2b1c;--telve2:#7a4d33;--golge:rgb(29 42 43/.2);--vurgu:#a3262a;--vurgu-yazi:#fff;--odak:#a3262a;--pirinc:#b98d3e;--pirinc2:#8c6524;--cay:#a7632a}
+:root[data-g=koyu]{--zemin:#371a22;--iplik:#40212a;--iplik2:#7d4a4c;--yazi:#f7ede4;--ikinci:#d3b9b4;--kagit:#4d2a33;--kagit-yazi:#f9f0e6;--kagit-ikinci:#dcc3bc;--levha:#e9e1d2;--porselen:#efeae0;--porselen2:#cfc7bb;--telve:#2e1910;--telve2:#5c3825;--golge:rgb(0 0 0/.42);--vurgu:#f2b84b;--vurgu-yazi:#2a1408;--odak:#ffd98f;--pirinc:#cfa353;--pirinc2:#7d5c25;--cay:#8d4f1e}
+.telefon{font-family:Bri,sans-serif;font-size:16px;line-height:1.4;
+ background:
+  linear-gradient(180deg,transparent 664px,var(--iplik2) 664px 667px,transparent 667px 672px,var(--iplik2) 672px 684px,transparent 684px 689px,var(--iplik2) 689px 692px,transparent 692px),
+  repeating-linear-gradient(0deg,var(--iplik) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--iplik) 0 1px,transparent 1px 3px),var(--zemin)}
+.menu{background:var(--kagit);color:var(--kagit-ikinci);font-weight:500;box-shadow:0 -2px 0 var(--golge)}
+.menu .sec{color:var(--kagit-yazi);font-weight:750}
+.menu .sec::after{content:"";display:block;width:26px;height:4px;background:var(--vurgu);margin:1px auto -5px}
+h1{font-weight:640;font-size:33px;line-height:1.02;letter-spacing:-.025em;font-stretch:88%}
+/* Ana ekran */
+#ana header{position:absolute;inset:22px 20px auto;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;z-index:3}
+#ana header p{font-size:15px;color:var(--ikinci);margin-top:5px}
+.sure{flex:none;min-height:44px;padding:0 14px;background:var(--vurgu);color:var(--vurgu-yazi);font-weight:700;font-size:15px;border-radius:4px;transform:rotate(1.5deg)}
+.nesne{position:absolute;display:block;transition:transform .25s cubic-bezier(.2,.8,.3,1)}
+.nesne:hover,.nesne:focus-visible{transform:translateY(-5px)}
+.nesne svg,.nesne img{display:block;filter:drop-shadow(0 5px 5px var(--golge))}
+.ad{position:absolute;white-space:nowrap;font-weight:720;font-size:17px;line-height:1.1;letter-spacing:-.01em}
+.ad small{display:block;font-weight:480;font-size:14px;color:var(--ikinci);letter-spacing:0;margin-top:2px}
+.kart{position:absolute;width:74px;height:123px;border-radius:6px;filter:none!important;box-shadow:0 4px 8px var(--golge)}
+.son{position:absolute;left:14px;right:14px;bottom:90px;padding:13px 16px 14px;background:var(--kagit);color:var(--kagit-yazi);box-shadow:0 5px 10px var(--golge);transform:rotate(-.7deg);display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;width:calc(100% - 28px);clip-path:polygon(0 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%)}
+.son q{font-size:18px;font-weight:620;letter-spacing:-.01em;line-height:1.2}
+.son small{font-size:14px;color:var(--kagit-ikinci)}
+.son b{grid-row:1/3;grid-column:2;color:var(--vurgu);font-size:15px}
+/* Okuma */
+#okuma{background:#120b08}
+#okuma>img{position:absolute;width:640px;left:-145px;top:-70px}
+.ust{position:absolute;inset:18px 16px auto;display:flex;justify-content:space-between;z-index:3}
+.ust button,.ust span{height:44px;padding:0 15px;display:flex;align-items:center;background:var(--kagit);color:var(--kagit-yazi);font-weight:680;font-size:15px;border-radius:4px;font-variant-numeric:tabular-nums}
+.igne{position:absolute;z-index:2}
+.igne i{position:absolute;border:3px solid #fff;border-radius:50%;width:64px;height:64px;left:-32px;top:-32px;box-shadow:0 0 0 2px rgb(0 0 0/.35)}
+.igne.eski i{width:20px;height:20px;left:-10px;top:-10px;border-width:2px}
+.igne b{position:absolute;left:18px;top:-15px;white-space:nowrap;padding:4px 9px;background:var(--kagit);color:var(--kagit-yazi);font-size:14px;font-weight:650;border-radius:3px}
+.soz{position:absolute;inset:auto 0 0;background:var(--kagit);color:var(--kagit-yazi);padding:22px 20px 24px;z-index:3;box-shadow:0 -6px 18px rgb(0 0 0/.35)}
+.soz h2{font-size:29px;line-height:1.05;letter-spacing:-.022em;font-weight:660;font-stretch:90%}
+.soz .kim{display:flex;justify-content:space-between;font-size:14px;color:var(--kagit-ikinci);margin-bottom:12px}
+.soz .kim b{color:var(--kagit-yazi)}
+.soz p{font-size:18px;line-height:1.42;margin-top:10px}
+.soz p span{color:var(--kagit-ikinci)}
+.tus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tus button{height:54px;border-radius:4px;text-align:center;font-weight:680;background:var(--kagit-yazi);color:var(--kagit)}
+.tus button+button{background:none;box-shadow:inset 0 0 0 2px var(--kagit-yazi);color:var(--kagit-yazi)}
+/* Sonuç */
+#sonuc{background:repeating-linear-gradient(0deg,var(--iplik) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,var(--iplik) 0 1px,transparent 1px 3px),var(--zemin)}
+#sonuc h1{position:absolute;left:20px;top:78px;width:330px;font-size:31px}
+#sonuc .geri{position:absolute;left:12px;top:18px;height:44px;padding:0 8px;font-weight:650;font-size:15px}
+#sonuc .an{position:absolute;right:20px;top:29px;font-size:14px;color:var(--ikinci)}
+.foto{position:absolute;left:20px;top:160px;width:236px;height:286px;padding:9px;background:var(--kagit);box-shadow:0 7px 14px var(--golge);transform:rotate(-2.2deg)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto i{position:absolute;width:27px;height:27px;margin:-13px;border-radius:50%;background:var(--kagit);color:var(--kagit-yazi);font:700 15px/27px Bri;text-align:center;box-shadow:0 2px 5px rgb(0 0 0/.45)}
+.foto i.sec{background:var(--vurgu);color:var(--vurgu-yazi)}
+.fis{position:absolute;right:0;top:176px;width:122px}
+.fis button{display:block;width:100%;padding:9px 10px 10px 0;font-size:15px;line-height:1.18;font-weight:620;color:var(--ikinci);min-height:44px}
+.fis .sec{color:var(--yazi);font-weight:760}
+.fis b{display:block;font-size:14px;color:var(--vurgu)}
+.not{position:absolute;left:14px;right:14px;top:428px;bottom:0;background:var(--kagit);color:var(--kagit-yazi);padding:24px 20px;box-shadow:0 -3px 12px var(--golge);transform:rotate(.5deg);transform-origin:0 0}
+.not h2{font-size:27px;line-height:1.06;letter-spacing:-.022em;font-weight:660;font-stretch:90%}
+.not p{font-size:17px;line-height:1.47;margin-top:11px}
+.not .bul{color:var(--kagit-ikinci);font-size:15px;margin-top:3px}
+.altta{position:absolute;inset:auto 0 0;padding:14px 20px 16px;background:var(--kagit);color:var(--kagit-yazi);z-index:3}
+.altta .tus{margin-top:0}
+.altta small{display:block;font-size:13px;color:var(--kagit-ikinci);margin-top:10px;text-align:center}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="telve" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="17" xChannelSelector="R" yChannelSelector="G"/></filter>
+<g id="para"><circle r="25" fill="var(--pirinc)"/><circle r="21" fill="none" stroke="var(--pirinc2)" stroke-width="1.6"/><path d="M-7-7h14v14h-14z" fill="var(--zemin)" stroke="var(--pirinc2)" stroke-width="2"/><path d="M-4-17h8M0-17v6M-5 13h10M-3 17h6M-17-5v9M-13-2h-7M14-4h6M17-4v8" stroke="var(--pirinc2)" stroke-width="2" fill="none"/></g>
+</defs></svg>
+
+<main class="telefon" id="ana">
+ <header><div><h1>What shall we<br>read, Ava?</h1><p>Friday 25 December</p></div><button class="sure">3 free min</button></header>
+
+ <button class="nesne" style="left:-26px;top:128px" aria-label="Coffee cup"><svg width="238" height="214" viewBox="0 0 238 214">
+  <circle cx="112" cy="107" r="103" fill="var(--porselen)"/><circle cx="112" cy="107" r="96" fill="none" stroke="#2d5e86" stroke-width="5" stroke-dasharray="3 7"/><circle cx="112" cy="107" r="89" fill="none" stroke="#a3262a" stroke-width="1.6"/><circle cx="112" cy="107" r="76" fill="var(--porselen2)"/>
+  <path d="M160 138c10 24 28 34 38 24s-2-26-22-36" fill="none" stroke="var(--golge)" stroke-width="15" stroke-linecap="round"/><path d="M160 135c10 24 28 34 38 24s-2-26-22-36" fill="none" stroke="var(--porselen)" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="112" cy="105" r="66" fill="var(--porselen)"/><circle cx="112" cy="105" r="58" fill="#efe6d8"/>
+  <clipPath id="ic"><circle cx="112" cy="105" r="58"/></clipPath><g clip-path="url(#ic)"><g filter="url(#telve)"><path d="M50 60h124v26c-18-2-20-16-38-14-14 1-15 13-28 14-9 1-11-8-20-5-12 4-8 20-14 30-4 7-13 8-24 6Z" fill="var(--telve)"/><path d="M50 122c12 0 16 10 27 13 14 4 18 14 33 12 17-2 20-16 35-19 10-2 18 2 29-3v45H50Z" fill="var(--telve)"/><path d="M56 88c10 6 22 6 24 18s-10 16-6 30" fill="none" stroke="var(--telve2)" stroke-width="13"/><path d="M150 84c10 9 11 22 4 34" fill="none" stroke="var(--telve2)" stroke-width="6"/></g><path d="M78 72c-6 12 8 16 5 27-3 10-13 11-10 22 2 8 10 9 11 18" fill="none" stroke="#efe6d8" stroke-width="3.4" filter="url(#telve)"/><circle cx="121" cy="116" r="6.5" fill="none" stroke="var(--telve2)" stroke-width="3"/></g></svg></button>
+ <span class="ad" style="left:20px;top:346px">Coffee cup<small>8 min</small></span>
+
+ <button class="nesne" style="left:212px;top:128px;width:170px;height:166px" aria-label="Tarot">
+  <img class="kart" src="{{resim:deste/two-of-cups@220x}}" style="left:4px;top:26px;transform:rotate(-13deg)" alt=""><img class="kart" src="{{resim:deste/tower@220x}}" style="left:48px;top:13px;transform:rotate(1deg)" alt=""><img class="kart" src="{{resim:deste/star@220x}}" style="left:90px;top:22px;transform:rotate(14deg)" alt=""></button>
+ <span class="ad" style="left:226px;top:299px">Tarot<small>8 min</small></span>
+
+ <button class="nesne" style="left:158px;top:326px" aria-label="I Ching coins"><svg width="112" height="96" viewBox="0 0 112 96"><use href="#para" x="33" y="32"/><use href="#para" transform="translate(80 45) rotate(24)"/><use href="#para" transform="translate(42 67) rotate(-15) scale(.98)"/></svg></button>
+ <span class="ad" style="left:166px;top:427px">I Ching coins<small>9 min</small></span>
+
+ <button class="nesne" style="left:285px;top:352px" aria-label="Tea leaves"><svg width="96" height="96" viewBox="0 0 96 96"><circle cx="48" cy="48" r="45" fill="var(--porselen)" opacity=".75"/><circle cx="48" cy="48" r="36" fill="var(--cay)"/><circle cx="48" cy="48" r="36" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><g fill="#2d3a1d"><path d="m35 60 14-7-4 11zM52 64l12-9-1 11zM43 44l10-5-1 9zM58 45l8-6 1 8zM30 47l8-5v9z"/></g><path d="M22 36c4-8 10-12 18-14" stroke="#fff" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
+ <span class="ad" style="left:288px;top:453px">Tea leaves<small>7 min</small></span>
+
+ <button class="nesne" style="left:16px;top:408px" aria-label="Palm reading"><svg width="126" height="152" viewBox="0 0 126 152"><g transform="rotate(-3 63 76)"><path d="M6 7h113v138H6z" fill="var(--levha)"/><g transform="translate(5 6) scale(.92)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M41 147C40 133 31 123 27 108C24 97 23 88 21 78L16 53C15 45 26 42 28 50L34 71L33 34C33 25 46 25 47 34L49 67L51 24C51 14 65 14 65 24L65 67L72 33C74 25 86 27 85 36L81 73C81 79 83 83 87 84L98 71C104 63 115 70 110 79L97 105C91 117 83 128 83 147" stroke="#2d5e86" stroke-width="2.6"/><path d="M23 87C37 92 56 89 69 73M85 89C68 90 49 97 32 109M85 89C67 95 56 116 60 145" stroke="#a3262a" stroke-width="2.6"/></g></g></svg></button>
+ <span class="ad" style="left:22px;top:566px">Palm reading<small>8 min</small></span>
+
+ <button class="nesne" style="left:160px;top:478px" aria-label="Talk about my chart"><svg width="120" height="120" viewBox="-60 -60 120 120"><circle r="57" fill="var(--levha)"/><g fill="none" stroke="#2d5e86" stroke-width="1.8"><circle r="51"/><circle r="38"/><path d="M0-51v13M0 51V38M-51 0h13M51 0H38M25.5-44.2 19-33M44.2-25.5 33-19M44.2 25.5 33 19M25.5 44.2 19 33M-25.5 44.2-19 33M-44.2 25.5-33 19M-44.2-25.5-33-19M-25.5-44.2-19-33"/></g><path d="M-30-14 20-28 26 20-18 28-30-14 26 20M20-28-18 28" fill="none" stroke="#a3262a" stroke-width="1.6"/><g fill="#1d2a2b"><circle cx="-30" cy="-14" r="4"/><circle cx="20" cy="-28" r="4"/><circle cx="26" cy="20" r="4"/><circle cx="-18" cy="28" r="4"/></g></svg></button>
+ <span class="ad" style="left:170px;top:601px">Talk about<br>my chart<small>10 min</small></span>
+
+ <button class="nesne" style="left:286px;top:512px" aria-label="Numerology"><svg width="80" height="84" viewBox="0 0 80 84"><g transform="rotate(6 40 42)"><path d="M7 6h66v72H7z" fill="var(--vurgu)"/><text x="40" y="65" text-anchor="middle" font-family="Bri" font-weight="700" font-size="66" fill="var(--vurgu-yazi)">7</text></g></svg></button>
+ <span class="ad" style="left:281px;top:601px">Numerology<small>8 min</small></span>
+
+ <button class="son"><q>Should I take the new job?</q><small>Tarot with Selene, today 9:58</small><b>Pick it up</b></button>
+ <nav class="menu"><button class="sec">Table</button><button>Today</button><button>Chart</button><button>Journal</button><button>You</button></nav>
+</main>
+
+<section class="telefon" id="okuma">
+ <img src="{{resim:fincan@900x}}" alt="">
+ <div class="ust"><span>2:47 left</span><button>End reading</button></div>
+ <div class="igne eski" style="left:238px;top:108px"><i></i></div>
+ <div class="igne eski" style="left:86px;top:345px"><i></i></div>
+ <div class="igne" style="left:206px;top:454px"><i></i></div>
+ <div class="soz"><div class="kim"><span><b>Selene</b>, AI guide, is speaking</span><span>1 of 4</span></div><h2>A small ring</h2><p><span>You stand ankle-deep, tell everyone it’s fine,</span> and only go under once you’ve figured out where you’ll dry off.</p><div class="tus"><button>Interrupt</button><button>Look closer</button></div></div>
+</section>
+
+<section class="telefon" id="sonuc">
+ <button class="geri">Back to the table</button><span class="an">Coffee cup, 2:54 PM</span>
+ <h1>Is it time to move to another city?</h1>
+ <div class="foto"><img src="{{resim:fincan@620x}}" alt="Your cup photo" style="object-position:50% 40%"><i class="sec" style="left:55%;top:66%">1</i><i style="left:62%;top:17%">2</i><i style="left:35%;top:50%">3</i><i style="left:42%;top:27%">4</i></div>
+ <div class="fis"><button class="sec"><b>1</b>A small ring</button><button><b>2</b>A gliding bird</button><button><b>3</b>A winding path</button><button><b>4</b>A smooth stone</button></div>
+ <div class="not"><h2>You tie the knot before leaving</h2><p>That little white ring sits untouched by the thick dark grounds climbing the other side. Readers in Istanbul call a ring a promise you’ve already made. It’s the same way you get into cold water. You stand ankle-deep, tell everyone it’s fine, and only go under once you’ve figured out where you’ll dry off.</p></div>
+ <div class="altta"><div class="tus"><button>Next: a gliding bird</button><button>Share</button></div><small>For entertainment and self-reflection. Your guide is an AI.</small></div>
+</section>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><title>Yön B · Takvim yaprağı</title>
+{{ortak}}
+<style>
+@font-face{font-family:Dar;src:url({{font:@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2}});font-weight:1 1000}
+@font-face{font-family:Lit;src:url({{font:@fontsource-variable/literata/files/literata-latin-opsz-normal.woff2}});font-weight:200 900}
+@font-face{font-family:Lit;font-style:italic;src:url({{font:@fontsource-variable/literata/files/literata-latin-wght-italic.woff2}});font-weight:200 900}
+:root{--duvar:#b4bac4;--zemin:#b4bac4;--yaprak:#fafaf8;--alt1:#e9eaec;--alt2:#d9dbe0;--yazi:#17181d;--ikinci:#565962;--cizgi:#17181d;--ince:#c6c8cf;--kirmizi:#c4161c;--ustu:#fff;--odak:#c4161c;--vurgu:#c4161c;--cilt:#17181d;--ayacik:#fafaf8;--aykoyu:#17181d}
+:root[data-g=koyu]{--duvar:#08080a;--zemin:#08080a;--yaprak:#1a1b1f;--alt1:#151619;--alt2:#101114;--yazi:#f3f2ee;--ikinci:#b3b4ba;--cizgi:#f3f2ee;--ince:#3b3d45;--kirmizi:#ff6355;--ustu:#1b0705;--odak:#ff9d92;--vurgu:#ff6355;--cilt:#c4161c;--ayacik:#f3f2ee;--aykoyu:#303239}
+.telefon{font-family:Lit,serif;font-size:17px;line-height:1.5;background:var(--duvar)}
+.dar{font-family:Dar,sans-serif}
+.yaprak{position:absolute;inset:18px 12px 0;background:var(--yaprak);box-shadow:4px 0 0 -1px var(--alt1),7px 4px 0 -1px var(--alt2)}
+.cilt{height:20px;background:var(--cilt);position:relative}
+.cilt::after{content:"";position:absolute;inset:auto 0 -9px;height:0;border-top:2px dotted var(--ince)}
+.menu{background:var(--yaprak);left:12px;right:12px;border-top:2px solid var(--cizgi);font-family:Dar;font-weight:600}
+.menu button{font-size:19px;color:var(--ikinci)}
+.menu .sec{color:var(--kirmizi);font-weight:850}
+/* Ana */
+.bas{display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:22px 18px 0}
+.gun{font:850 212px/.74 Dar;letter-spacing:-.035em;color:var(--kirmizi);padding-top:9px;margin-left:-5px}
+.yan{font-family:Dar;line-height:1.08;align-self:end;border-top:2px solid var(--cizgi);padding-top:8px}
+.yan b{display:block;font-size:37px;font-weight:820;line-height:.95}
+.yan table{width:100%;margin-top:9px;border-collapse:collapse;font-size:18px;font-weight:520;font-variant-numeric:tabular-nums}
+.yan td{padding:3px 0;border-top:1px solid var(--ince)}.yan td+td{text-align:right;font-weight:750}
+.aylar{display:flex;justify-content:space-between;margin:20px 18px 0;padding:10px 0 9px;border-block:2px solid var(--cizgi)}
+.aylar svg{width:25px;overflow:visible}
+.aylar div{text-align:center;font:600 16px/1 Dar;color:var(--ikinci)}
+.aylar svg{display:block;margin-bottom:5px}
+.aylar .sec{color:var(--kirmizi);font-weight:900}
+.fal{padding:15px 18px 0}
+.fal h2,.dizin h2{font:820 30px/1 Dar}
+.fal p{margin-top:6px;font-size:16.5px;line-height:1.46}
+.fal button{color:var(--kirmizi);font:750 19px/1 Dar;min-height:44px}
+.dizin{padding:3px 18px 0}
+.dizin h2{border-top:2px solid var(--cizgi);padding-top:11px;margin-bottom:3px;display:flex;justify-content:space-between;align-items:baseline}
+.dizin h2 small{font-size:18px;font-weight:600;color:var(--ikinci)}
+.dizin li button{display:flex;width:100%;height:46px;align-items:center;font:640 24px/1 Dar;border-top:1px solid var(--ince)}
+.dizin i{flex:1}
+.dizin span{font-size:19px;font-weight:560;color:var(--ikinci);font-variant-numeric:tabular-nums}
+/* Okuma */
+.oust{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 0;font:640 20px/1 Dar}
+.oust button{height:44px;font-weight:760;color:var(--kirmizi)}
+.oust b{font-weight:850;font-size:26px;font-variant-numeric:tabular-nums}
+.kartlar{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:8px 18px 0;align-items:end}
+.kartlar img{width:100%;display:block;border-radius:5px}
+.kartlar figcaption{font:640 18px/1.1 Dar;padding-top:7px;color:var(--ikinci)}
+.kartlar .sec figcaption{color:var(--kirmizi);font-weight:850}
+.sozb{position:absolute;inset:auto 18px 118px}
+.sozb h2{font:850 52px/.88 Dar;letter-spacing:-.012em}
+.sozb p{font-size:21px;line-height:1.42;margin-top:14px}
+.sozb p span{color:var(--ikinci)}
+.sozb .kim{font:640 19px/1 Dar;color:var(--ikinci);margin-bottom:12px;padding-top:14px;border-top:2px solid var(--cizgi)}
+.iki{position:absolute;inset:auto 18px 26px;display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+.iki button{height:58px;font:780 23px/1 Dar;text-align:center;background:var(--kirmizi);color:var(--ustu)}
+.iki button+button{background:none;color:var(--yazi);box-shadow:inset 0 0 0 2px var(--cizgi)}
+.gel{position:relative;padding:20px 18px 0;display:grid;grid-template-columns:92px 1fr 92px;gap:0;align-items:center}
+.gel img{width:100%;display:block;border-radius:6px}
+.gel .yanda{filter:brightness(.55)}
+.gel img,.kartlar img{outline:1px solid var(--ince)}
+/* Sonuç */
+.soru{padding:6px 18px 0;font:850 58px/.86 Dar;letter-spacing:-.018em}
+.kunye{padding:11px 18px 13px;font:600 19px/1.1 Dar;color:var(--ikinci)}
+.hukum{margin:16px 18px 0;padding-top:12px;border-top:2px solid var(--cizgi);font-size:18.5px;line-height:1.43}
+.hukum::first-line{font-weight:700}
+.bolumler{margin:12px 18px 0}
+.bolumler button{display:flex;justify-content:space-between;align-items:center;width:100%;height:46px;border-top:1px solid var(--ince);font:660 23px/1 Dar}
+.bolumler span{color:var(--kirmizi);font-size:19px}
+.yirt{position:absolute;inset:auto 0 0;height:122px;padding:20px 18px 0;background:var(--yaprak);border-top:2px dotted var(--ikinci)}
+.yirt .iki{position:static}
+.yirt small{display:block;font:560 16px/1 Dar;color:var(--ikinci);margin-top:11px;text-align:center}
+</style>
+<main class="telefon" id="ana"><div class="yaprak"><div class="cilt"></div>
+ <div class="bas"><div class="gun">25</div><div class="yan"><b>Friday<br>December</b><table><tr><td>Moon</td><td>Cancer, 96%</td></tr><tr><td>Moonrise</td><td>17:39</td></tr><tr><td>Sunset</td><td>15:55</td></tr></table></div></div>
+ <div class="aylar" id="aylar"></div>
+ <section class="fal"><h2>Leo: a quiet turn</h2><p>With the Moon moving through your 5th solar house, Leo is invited to slow down and notice what is already working. A small, honest conversation could open more than you expect.</p><button>Read the whole day</button></section>
+ <section class="dizin"><h2>Sit down with Selene <small>3 free min</small></h2><ul><li><button>Coffee cup<i></i><span>8 min</span></button></li><li><button>Tarot<i></i><span>8 min</span></button></li><li><button>Talk about my chart<i></i><span>10 min</span></button></li><li><button>Palm reading<i></i><span>8 min</span></button></li></ul></section></div>
+ <nav class="menu"><button class="sec">Today</button><button>Read</button><button>Chart</button><button>Journal</button><button>You</button></nav></main>
+
+<section class="telefon" id="okuma"><div class="yaprak"><div class="cilt"></div>
+ <div class="oust"><span>Tarot with Selene</span><b>2:38</b><button>End</button></div>
+ <div class="gel"><img class="yanda" src="{{resim:deste/tower@300x}}" alt="The Tower"><img src="{{resim:deste/star@420x}}" alt="The Star" style="width:196px;margin:0 -14px;position:relative"><img class="yanda" src="{{resim:deste/two-of-cups@300x}}" alt="Two of Cups"></div>
+ <div class="sozb"><p class="kim dar">Your AI guide is speaking. Present, 2 of 3</p><h2>The quiet pour</h2><p><span>You pick a plain one, rewrite the first line twice,</span> and hand over something so calm nobody guesses how loud your head was.</p></div>
+ <div class="iki"><button>Interrupt</button><button>Show a card</button></div></div></section>
+
+<section class="telefon" id="sonuc"><div class="yaprak"><div class="cilt"></div>
+ <div class="oust"><span></span><button>Close</button></div>
+ <h1 class="soru">Should I take the new job?</h1><p class="kunye">Friday 25 December, Moon in Cancer. Tarot with Selene</p>
+ <div class="kartlar"><figure><img src="{{resim:deste/tower@330x}}" alt=""><figcaption>The Tower</figcaption></figure><figure><img src="{{resim:deste/star@330x}}" alt=""><figcaption>The Star</figcaption></figure><figure><img src="{{resim:deste/two-of-cups@330x}}" alt=""><figcaption>Two of Cups</figcaption></figure></div>
+ <p class="hukum">You wait until everyone else has ordered before choosing the thing that actually fits the room.</p>
+ <div class="bolumler"><button>The clean break<span>Past</span></button><button>The quiet pour<span>Present</span></button><button>The fair trade<span>Future</span></button></div>
+ <div class="yirt"><div class="iki"><button>Tear off and share</button><button>Keep a note</button></div><small>For entertainment and self-reflection. Your guide is an AI.</small></div></div></section>
+<script>
+// Ay'ın gerçek evreleri (Aralık 2026, astronomy-engine): açı 0 yeni ay, 180 dolunay.
+const F=[273,285,297,309,320,332,343,354,5,16,27,38,48,59,70,81,93,105,118,130,144,158,172,186,201,215,228,241,254,266,278];
+function ay(a,r){const k=Math.cos(a*Math.PI/180),sag=a<180,rx=Math.abs(k)*r;return `<svg viewBox="${-r} ${-r} ${2*r} ${2*r}"><circle r="${r}" fill="var(--aykoyu)"/><path d="M0 ${-r}A${r} ${r} 0 0 ${sag?1:0} 0 ${r}A${rx} ${r} 0 0 ${(k>0)===sag?0:1} 0 ${-r}" fill="var(--ayacik)"/><circle r="${r-.5}" fill="none" stroke="var(--cizgi)" stroke-width="1"/></svg>`}
+document.getElementById("aylar").innerHTML=F.map((a,i)=>[a,i+1]).slice(20,31).map(([a,g])=>`<div class="${g===25?"sec":""}">${ay(a,12)}${g}</div>`).join("");
+</script></html>

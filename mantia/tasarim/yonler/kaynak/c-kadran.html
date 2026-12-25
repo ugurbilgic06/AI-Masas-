@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><title>Yön C · Kadran</title>
+{{ortak}}
+<style>
+@font-face{font-family:Han;src:url({{font:@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2}});font-weight:100 900}
+@font-face{font-family:Isaret;src:url({{isaret}})}
+:root{--zemin:#eef1f3;--yuz:#fff;--yazi:#0e1e3a;--ikinci:#4b5a75;--cizgi:#0e1e3a;--ince:#c3ccd8;--mavi:#1f49c7;--ibre:#ef4a23;--ibre-yazi:#1c0a05;--odak:#ef4a23;--vurgu:#ef4a23;--eylem:#0e1e3a;--eylem-yazi:#fff}
+:root[data-g=koyu]{--zemin:#0b2a30;--yuz:#103a41;--yazi:#f1ecdd;--ikinci:#a9c2c1;--cizgi:#f1ecdd;--ince:#2c5a60;--mavi:#8fd0d6;--ibre:#ff7d57;--ibre-yazi:#200c05;--odak:#ffb59f;--vurgu:#ff7d57;--eylem:#f1ecdd;--eylem-yazi:#0b2a30}
+.telefon{font-family:Han,sans-serif;font-size:16px;line-height:1.45}
+.menu{border-top:1px solid var(--ince);color:var(--ikinci);font-weight:550;background:var(--zemin)}
+.menu .sec{color:var(--yazi);font-weight:800}
+svg{display:block}
+.isaret{font-family:Isaret}
+#ana .ust{position:absolute;inset:10px 20px auto;display:flex;justify-content:space-between;align-items:center;z-index:3;font-weight:600}
+#ana .ust button{height:44px;padding:0 0 0 12px;font-weight:750;color:var(--ibre)}
+:root:not([data-g=koyu]) #ana .ust button,:root:not([data-g=koyu]) .kirmizi{color:#c2310d}
+#kadran{position:absolute;left:0;top:0;touch-action:none;cursor:grab}
+.sec-ad{position:absolute;left:20px;right:20px;bottom:96px}
+.sec-ad h1{font-size:44px;font-weight:760;letter-spacing:-.04em;line-height:1}
+.sec-ad p{font-size:17px;color:var(--ikinci);margin:9px 0 17px;max-width:32ch;min-height:49px}
+.basla{width:100%;height:62px;border-radius:31px;background:var(--eylem);color:var(--eylem-yazi);font-size:18px;font-weight:720;display:flex;justify-content:space-between;align-items:center;padding:0 26px}
+.basla span{font-weight:560;font-size:16px}
+#okuma .pencere{position:absolute;left:20px;top:84px;width:350px;height:350px}
+.cam{position:absolute;inset:27px;border-radius:50%;overflow:hidden}
+.cam img{position:absolute;width:410px;left:-62px;top:-110px}
+.cam svg{position:absolute;inset:0}
+.pencere>svg{position:absolute;inset:0}
+.oust{position:absolute;inset:20px 20px auto;display:flex;justify-content:space-between;align-items:center;font-weight:650;height:44px}
+.oust button{height:44px;font-weight:750}
+.sozc{position:absolute;inset:462px 20px auto}
+.sozc small{font-size:15px;color:var(--ikinci);font-weight:550}
+.sozc h2{font-size:31px;letter-spacing:-.032em;line-height:1.05;font-weight:750;margin:5px 0 10px}
+.sozc p{font-size:19px;line-height:1.42}.sozc p span{color:var(--ikinci)}
+.tusc{position:absolute;inset:auto 20px 28px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tusc button{height:60px;border-radius:30px;text-align:center;font-weight:720;font-size:17px;background:var(--eylem);color:var(--eylem-yazi)}
+.tusc button+button{background:none;color:var(--yazi);box-shadow:inset 0 0 0 1.5px var(--cizgi)}
+#sonuc .halka{position:absolute;left:45px;top:70px}
+#sonuc .metin{position:absolute;inset:392px 20px auto}
+#sonuc h1{font-size:33px;letter-spacing:-.035em;line-height:1.04;font-weight:760}
+#sonuc .metin small{font-size:15px;color:var(--ikinci);font-weight:550}
+#sonuc .metin p{font-size:17.5px;line-height:1.47;margin-top:11px}
+#sonuc .tusc{bottom:54px}
+.dip{position:absolute;inset:auto 20px 20px;text-align:center;font-size:13.5px;color:var(--ikinci)}
+</style>
+<main class="telefon" id="ana">
+ <svg id="kadran" width="390" height="560" viewBox="0 0 390 560"></svg>
+ <div class="ust"><span>Friday 25 December</span><button>3 free min</button></div>
+ <div class="sec-ad"><h1 id="ad"></h1><p id="kisa"></p><button class="basla">Start with Selene<span id="dk"></span></button></div>
+ <nav class="menu"><button class="sec">Read</button><button>Today</button><button>Chart</button><button>Journal</button><button>You</button></nav>
+</main>
+<section class="telefon" id="okuma">
+ <div class="oust"><span>Palm reading</span><button class="kirmizi">End reading</button></div>
+ <div class="pencere"><div class="cam"><img src="{{resim:avuc@820x}}" alt=""><svg width="296" height="296" viewBox="0 0 296 296" fill="none" stroke-linecap="round"><path d="M207 175c-32 14-55 45-57 78" stroke="#fff" stroke-width="3" stroke-opacity=".7"/><path d="M207 172C172 180 128 190 85 226" stroke="var(--ibre)" stroke-width="5"/></svg></div><svg id="surec" width="350" height="350" viewBox="-175 -175 350 350"></svg></div>
+ <div class="sozc"><small>Selene, AI guide, is speaking. 2:21 left</small><h2>Head line</h2><p><span>Even with a menu you already know,</span> you read it from top to bottom twice, picture every plate, and check what the table next to you ordered.</p></div>
+ <div class="tusc"><button>Interrupt</button><button>Other hand</button></div>
+</section>
+<section class="telefon" id="sonuc">
+ <div class="oust"><button>Close</button><span>Palm reading, 2:55 PM</span></div>
+ <svg class="halka" id="halka" width="300" height="300" viewBox="-150 -150 300 300"></svg>
+ <div class="metin"><small>Head line, 2 of 4</small><h1>Careful start, then imagination runs</h1><p>Even with a menu you already know, you read it from top to bottom twice, picture every plate, and check what the table next to you ordered. By the time the server arrives, you still ask for the one thing you spotted first.</p></div>
+ <div class="tusc"><button>Heart line next</button><button>Share</button></div><p class="dip">For entertainment and self-reflection. Your guide is an AI.</p>
+</section>
+<script>
+const R=Math.PI/180,xy=(a,r)=>[Math.cos(a*R)*r,Math.sin(a*R)*r];
+const yay=(a,b,r)=>{const[x,y]=xy(a,r),[p,q]=xy(b,r);return`M${x} ${y}A${r} ${r} 0 ${b-a>180?1:0} 1 ${p} ${q}`};
+const T=[["Coffee cup","Show your cup and saucer; your guide reads the shapes with you.",8],["Tea leaves","Loose-leaf tea, a light-colored cup and a few quiet minutes.",7],["Tarot","Draw from your own deck and show each card, or let Mantia draw for you.",8],["I Ching coins","Six throws of three coins build your hexagram.",9],["Palm reading","Show your open hand; your guide reads your lines and mounts with you.",8],["Talk about my chart","A voice conversation about your birth chart and today’s sky.",10],["Numerology","A voice reading of your life path, name numbers and this year’s cycle.",8]];
+// Bugünün gerçek gökyüzü (25 Aralık 2026, uygulamanın kendi hesabı): boylam ve gezegen işareti.
+const G=[["☉",273.7],["☽",116.1],["☿",269.6],["♀",227.2],["♂",158.9],["♃",146.8],["♄",8.1],["♅",62.5],["♆",1.7],["♇",304.2]],B=[..."♈♉♊♋♌♍♎♏♐♑♒♓"];
+const cx=66,cy=306,adim=17.5;let sec=2,kay=0;
+function ciz(){let s=`<g transform="translate(${cx} ${cy})">`;
+ s+=`<circle r="246" fill="var(--yuz)"/><circle r="246" fill="none" stroke="var(--cizgi)" stroke-width="1.5"/>`;
+ for(let i=-90;i<90;i+=2.5){const u=i%17.5===0;const[a,b]=xy(i,246),[c,d]=xy(i,u?233:240);s+=`<path d="M${a} ${b}L${c} ${d}" stroke="var(--cizgi)" stroke-width="${u?2:1}"/>`}
+ T.forEach((t,i)=>{const a=(i-sec)*adim+kay,on=Math.abs(a)<adim/2,[x,y]=xy(a,224);
+  s+=`<g data-i="${i}" style="cursor:pointer" transform="translate(${x} ${y}) rotate(${a})"><rect x="-140" y="-22" width="150" height="44" fill="transparent"/><text text-anchor="end" dominant-baseline="central" font-size="${on?20:17}" font-weight="${on?780:560}" fill="${on?"var(--yazi)":"var(--ikinci)"}">${i===5?"My chart":t[0]}</text></g>`});
+ s+=`<circle r="106" fill="var(--zemin)" stroke="var(--cizgi)" stroke-width="1.5"/><circle r="81" fill="none" stroke="var(--ince)"/>`;
+ // Burç kuşağı: Ay'ın olduğu yer ibrenin hizasında.
+ const don=l=>116.1-l;
+ B.forEach((b,i)=>{const[x,y]=xy(don(i*30+15),93.5);const[p,q]=xy(don(i*30),106),[u,v]=xy(don(i*30),81);s+=`<path d="M${p} ${q}L${u} ${v}" stroke="var(--ince)"/><text class="isaret" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="17" fill="var(--mavi)">${b}\ufe0e</text>`});
+ G.forEach(([g,l],i)=>{const[x,y]=xy(don(l),i===8?66:i%2?66:48);if(i===1)return;s+=`<text class="isaret" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="17" fill="var(--yazi)">${g}\ufe0e</text>`});
+ s+=`<circle cx="62" r="11" fill="var(--ibre)"/><path d="M0-3.5 L52 -1.5V1.5L0 3.5zM106-1.5h11v3h-11z" fill="var(--ibre)"/><circle r="9" fill="var(--ibre)"/><path d="M246 0l19-11v22z" fill="var(--ibre)"/></g>`;
+ kadran.innerHTML=s;const t=T[sec];ad.textContent=t[0];kisa.textContent=t[1];dk.textContent=`about ${t[2]} min`}
+ciz();let y0=null;kadran.onpointerdown=e=>{y0=e.clientY};onpointermove=e=>{if(y0==null)return;kay=(e.clientY-y0)/4.6;if(Math.abs(kay)>adim/2){const d=-Math.sign(kay),n=sec+d;if(T[n]){sec=n;y0=e.clientY+Math.sign(kay)*-40+Math.sign(kay)*0;kay=(e.clientY-y0)/4.6}else kay=Math.sign(kay)*adim/2.1}ciz()};
+onpointerup=e=>{const i=e.target.closest?.("[data-i]")?.dataset.i;if(y0!=null&&i!=null&&Math.abs(kay)<1)sec=+i;y0=null;kay=0;ciz()};
+// Süre halkası: 3 dakika; geçen süre dolu, anlatılan bölümler çentik.
+{let s="";for(let i=0;i<180;i+=3){const a=-90+i*2,u=i%30===0,[p,q]=xy(a,u?155:160),[c,d]=xy(a,171);s+=`<path d="M${p} ${q}L${c} ${d}" stroke="${i<=39?"var(--ibre)":"var(--cizgi)"}" stroke-width="${i<=39?3.5:u?2:1}" ${i>39&&!u?'opacity=".55"':""}/>`}surec.innerHTML=s}
+{const P=["Thumb and life line","Head line","Heart line","Fate line"];let s="";P.forEach((p,i)=>{const a=-90+i*90+2.5,b=a+85,on=i===1;s+=`<path id="y${i}" d="${yay(a,b,136)}" fill="none" stroke="${on?"var(--ibre)":"var(--ince)"}" stroke-width="${on?9:4}"/>`});
+ const et=[[92,-104,"start",0],[92,112,"start",1],[-92,112,"end",2],[-92,-104,"end",3]];
+ s+=`<g transform="translate(-72 -94) scale(1.18)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M41 147C40 133 31 123 27 108C24 97 23 88 21 78L16 53C15 45 26 42 28 50L34 71L33 34C33 25 46 25 47 34L49 67L51 24C51 14 65 14 65 24L65 67L72 33C74 25 86 27 85 36L81 73C81 79 83 83 87 84L98 71C104 63 115 70 110 79L97 105C91 117 83 128 83 147" fill="var(--yuz)" stroke="var(--cizgi)" stroke-width="1.5"/><path d="M23 87C37 92 56 89 69 73M85 89C67 95 56 116 60 145M53 144C55 123 57 101 57 78" stroke="var(--ikinci)" stroke-width="1.4"/><path d="M85 89C68 90 49 97 32 109" stroke="var(--ibre)" stroke-width="4"/></g>`;
+ halka.innerHTML=s}
+</script></html>
