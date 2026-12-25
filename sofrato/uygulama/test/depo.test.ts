@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { katalogOnbellekYaz, kareAl, kareYaz, kayitYaz, type Kayit } from "../src/cekirdek/depo";
+import { katalogOnbellekYaz, kareAl, kareYaz, kayitYaz, kayitYukle, yereliSil, type Kayit } from "../src/cekirdek/depo";
 
 /** Sınırı olan telefon deposu: anahtarlar tarayıcıdaki gibi nesnenin kendi alanlarıdır, sınır aşılınca hata verir. */
 function depoKur(sinir: number) {
@@ -58,5 +58,21 @@ describe("dolu telefon deposu", () => {
     kayitYaz(kayit(2000));
     expect(d["sofrato"]).toContain("c".repeat(300));
     expect(d["sofrato"].length).toBeLessThan(1000);
+  });
+});
+
+describe("satın alma izi", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("yeni kurulumda baştan false, eski sürümün kaydında yok, veriler silinince kalır", () => {
+    const d = depoKur(100_000);
+    expect(kayitYukle().alim_oldu).toBe(false);
+    d["sofrato"] = JSON.stringify({ cihaz: "eski-surum", ilerleme: {}, ayar: {}, onay: { t: 1, surum: 2 } });
+    expect(kayitYukle().alim_oldu).toBeUndefined();
+    for (const iz of [true, false, undefined]) {
+      kayitYaz({ ...kayitYukle(), alim_oldu: iz });
+      expect(yereliSil("eski-surum").alim_oldu).toBe(iz);
+      expect(kayitYukle().alim_oldu).toBe(iz);
+    }
   });
 });

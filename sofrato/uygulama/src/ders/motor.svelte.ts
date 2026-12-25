@@ -296,7 +296,7 @@ export class Ders {
   /** Kamera ve mikrofon açılır, masa kontrolü başlar. Şef henüz bağlı değildir. */
   async hazirla(video: HTMLVideoElement) {
     try {
-      await this.kamera.ac(this.b.ayar.kamera);
+      await (this.izin = this.kamera.ac(this.b.ayar.kamera));
       if (this.bitirildi) return this.kamera.kapat();
       await this.kamera.bagla(video);
       this.ayna = this.kamera.yon === "user";
@@ -322,6 +322,9 @@ export class Ders {
     if (this.b.hemen && !document.hidden) void this.sefiCagir();
   }
 
+  /** Kamera ve mikrofon izni: pencere yanıtlanana kadar bekler. */
+  private izin: Promise<unknown> = Promise.resolve();
+
   async sefiCagir() {
     if (this.hal !== "hazirlik") return;
     this.ses?.uyandir();
@@ -331,6 +334,9 @@ export class Ders {
     const yas = await yasDenetle();
     if (this.bitirildi) return;
     if (yas !== "serbest") return this.bitir(yasMesaji(yas), `yas_${yas}`);
+    // İzin penceresi açıkken bağlanılmaz: şef görmeden ve duymadan süre işlemesin. İzin verilmezse hazirla() dersi bitirir.
+    await this.izin.catch(() => {});
+    if (this.bitirildi) return;
     this.deneme = 0;
     this.baglan();
   }

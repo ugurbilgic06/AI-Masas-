@@ -23,6 +23,8 @@ export type Durum = {
   /** Ek dakika paketleri: kalan bakiye (sn), en yakın bitiş (süresizse null) ve satıştaki ürünler (ürün = dakika). */
   paket_sn?: number;
   paket_bitis?: number | null;
+  /** Sunucunun işlediği ek dakika alımlarının sayısı (harcananlar dahil). */
+  paket_adet?: number;
   paketler?: Record<string, number> | null;
   /** Yalnız plandan ya da ücretsiz süreden kalan (sn); kalan_sn buna ek dakikayı da katar. */
   taban_kalan_sn?: number;
@@ -42,12 +44,17 @@ export type DesenSonucu = { ok: boolean; kod?: string; neden?: string; tarif?: T
 export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: true });
 
 export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | null> {
+  // Yanıt vermeyen sunucu satın alma ekranını kilitlemesin.
+  const iptal = new AbortController();
+  const z = setTimeout(() => iptal.abort(), 15_000);
   try {
-    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
+    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store", signal: iptal.signal });
     const j = (await r.json()) as Durum;
     return j.ok ? j : null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(z);
   }
 }
 

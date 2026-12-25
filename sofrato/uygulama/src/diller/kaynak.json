@@ -2143,7 +2143,7 @@
   },
   {
    "k": "Süre doldu: {0}",
-   "n": "{0} = z.etiket · ekran: ders/motor.svelte.ts"
+   "n": "{0} = z.etiket | {0} = etiket · ekran: ders/motor.svelte.ts, ekranlar/Canli.svelte"
   },
   {
    "k": "Süre durdu, kalan {0}",
@@ -2879,7 +2879,7 @@
   },
   {
    "k": "{0} dakika eklendi.",
-   "n": "{0} = Math.round((yeni - onceki) / 60) · ekran: cekirdek/uygulama.svelte.ts"
+   "n": "{0} = Math.round(gelen / 60) | {0} = Math.round((yeni - onceki) / 60) · ekran: cekirdek/uygulama.svelte.ts"
   },
   {
    "k": "{0} dal",
@@ -3235,6 +3235,10 @@
   },
   {
    "k": "Ödemen alındı, dakikaların ekleniyor…",
+   "n": "ekran: tasarim/bilesenler/Teklif.svelte"
+  },
+  {
+   "k": "Ödemen henüz onaylanmadı. Onaylanırsa kendiliğinden eklenir, yeniden satın almadan önce biraz bekle.",
    "n": "ekran: tasarim/bilesenler/Teklif.svelte"
   },
   {

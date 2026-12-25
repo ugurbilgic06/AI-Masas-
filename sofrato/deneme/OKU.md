@@ -34,6 +34,9 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
     node sofrato/deneme/paket.mjs
     node sofrato/deneme/tavan.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/satin-alma.mjs [--dil=en]
+    node sofrato/deneme/odeme.mjs [alim,bildirim,yenileme,erken,gecikme,yanitsiz,ay,dakika]
+    NODE_PATH=$(npm root -g) node sofrato/deneme/odeme-ekran.mjs [askida,acilis,kesilen,sahip,sunucu,iki,android,tazele,geri,diger]
+    NODE_PATH=$(npm root -g) node sofrato/deneme/izin.mjs
     NODE_PATH=$(npm root -g) node sofrato/deneme/yas.mjs
 
 - `ekran.mjs`: Atölyem'den kaldı, Sofrato'ya uyarlanmadı; ekranlar için `vitrin.mjs` kullanılır.
@@ -49,6 +52,9 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `paket.mjs`: ek dakika paketi: satın alma bir kez yazılır, ücretsiz ya da plan süresi bitince ders paketten düşer, abonede paket bekler, geri yüklemede kalan süre yeni cihaza geçer.
 - `tavan.mjs`: süre tavanları: ağın ücretsiz süresi ya da ücretsiz denemelerin günlük bütçesi dolunca yalnız ücretsiz deneme durur, abone ve ek dakikası olan girer; ücretli süre ücretsiz sayaçlara yazılmaz; ücretli sürenin kendi güvenlik tavanı vardır. Şefin OpenRouter bütçesi azalınca (`butce_pay_usd`) ücretsiz canlı şef, tarif okuma ve dolap istekleri durur, ödeyenlerinki sürer; satış kapalıyken ve mağaza incelemesinde durmaz.
 - `satin-alma.mjs`: satın alma ekranları, sahte mağaza eklentisiyle: planlar ve ek dakika paketleri, vazgeçme, mağaza hatası, süre bitince ek dakika alıp kaldığı adımdan sürdürme, abonelik ekranından geri dönüş, abonenin yalnız ek dakika görmesi, paketler yüklenemezse yeniden deneme. Denemede satış açılır, sonda kapanır.
+- `odeme.mjs`: ödeme durumları, sunucu tarafı (tarayıcısız, yaklaşık 3 dakika): bildirim gelmediğinde, RevenueCat yanıt vermediğinde, yenileme erken ya da geç geldiğinde, plan değiştiğinde ve pişirme sürerken abonelik ayı döndüğünde plan ve dakikalar yerinde mi; dakika yalnız şef bağlıyken ve bir kez mi düşüyor. Ödeme denemelerini (`odeme.mjs`, `odeme-ekran.mjs`) birer dakika arayla çalıştır.
+- `odeme-ekran.mjs`: ödeme durumları, uygulama tarafı (sahte mağaza eklentisi, yaklaşık 4 dakika): onay bekleyen ödeme, eski sürümden güncelleyen alıcı, mağazaya ne zaman bağlanıldığı, para alınıp hata dönen alım, yeni telefon, yanıt vermeyen sunucu, ikinci kez ödetmeme, Android'de yavaş mağaza, eski bakiye, geri yükleme, yanlış telefon saati.
+- `izin.mjs`: kamera ve mikrofon izni penceresi açıkken şef bağlanmaz, süre işlemez (yaklaşık 15 saniye).
 - `ios-satinalma/`: iPhone'da satın almanın uçtan uca denemesi (macOS gerekir; iş akışı `sofrato-ios-satinalma.yml`): uygulamanın kendisi benzeticide açılır, Xcode'un sahte mağazasından ek dakika ve abonelik alır, yeni telefonda geri yükler; plan ve dakikaları depodaki sunucu kodu verir. Yalnız RevenueCat'in sunucusu taklittir, para geçmez.
 - `yas.mjs`: mağazanın yaş sinyali, sahte eklentiyle: 18 yaş altında ve yaş paylaşılmadığında canlı şef ve Şefe sor açılmaz, sunucuya bağlanılmaz; 18 ve üstünde, eklenti yokken ve mağaza zorunlu demezken şef olağan başlar.
 - `tarif-denetle.mjs [--bozma]` (tarayıcı ve yerel düzen istemez): `web/tarifler.json` ile bütün çevirileri denetler: kümes hayvanı, kıyma, balık ve bütün et sıcaklıkları, reçel kavanozu, 8 alerjen (kereviz, hardal, sülfit gibi ötekiler yok), malzeme ile adım uyumu, çeviride eksik uyarı ve kayan derece, dakika, saat sayıları. `--bozma` bilerek bozulan 17 veriyi yakalayıp yakalamadığını sınar. Uyarılar kusur değildir, elle bakılır.

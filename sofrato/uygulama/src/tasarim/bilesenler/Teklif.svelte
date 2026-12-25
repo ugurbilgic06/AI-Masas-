@@ -4,7 +4,8 @@
   import { onMount } from "svelte";
   import Simge from "./Simge.svelte";
   import * as magaza from "../../cekirdek/magaza";
-  import { durum, durumYenile, ekBekle, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
+  import { alimIzi, durum, durumYenile, ekBekle, kayit, magazaTazele, planBekle } from "../../cekirdek/uygulama.svelte";
+  import { bekle } from "../../cekirdek/yardimci";
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
   import { disAc } from "../../cekirdek/platform";
 
@@ -58,6 +59,7 @@
     paketler = !hazir ? [] : ek ? await magaza.ekPaketler(durum.paketler) : await magaza.paketler(durum.planlar);
     secili = paketler[0]?.identifier ?? null;
     yukleniyor = false;
+    if (hazir) void magazaTazele(); // ödenmiş ama sunucuya düşmemiş alım varsa yeniden satılmadan önce gelsin
   }
   onMount(() => {
     void yukle();
@@ -68,28 +70,53 @@
   async function al() {
     if (!secilen || mesgul) return;
     mesgul = true;
+    // Mağazada etkin abonelik varsa ikincisi satılmaz: sunucunun görmesi beklenir. Mağazaya bakmak birkaç saniye sürebilir.
+    mesaj = ek ? "" : t("Planlar yükleniyor…");
+    const abone = !ek && (await magaza.magazadaEtkin());
     mesaj = "";
+    if (abone) {
+      alimIzi(); // sunucu şimdi göremezse sonraki açılışta yeniden bakılır
+      mesaj = t("Aboneliğin bulundu, açılıyor…");
+      if (await planBekle((m) => (mesaj = m))) mesaj = "";
+      mesgul = false;
+      return;
+    }
+    // Dakikaların geldiği bakiyenin artmasından anlaşılır: bakiye alımdan hemen önce tazelenir.
+    if (ek) await Promise.race([durumYenile(), bekle(4000)]);
     const onceki = durum.paket_sn ?? 0;
+    alimIzi(); // mağaza penceresinden önce: ödeme sırasında kapanan uygulama açılışta sorar
     const s = await magaza.satinAl(secilen);
     if (s === "tamam" && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ekBekle(onceki, (m) => (mesaj = m))) mesaj = "";
     } else if (s === "tamam") {
       mesaj = t("Ödemen alındı, aboneliğin açılıyor…");
-      await planBekle((m) => (mesaj = m));
+      if (await planBekle((m) => (mesaj = m))) mesaj = "";
+    } else if (s === "bekliyor") {
+      mesaj = t("Ödemen henüz onaylanmadı. Onaylanırsa kendiliğinden eklenir, yeniden satın almadan önce biraz bekle.");
+      await magazaTazele();
+      if ((durum.paket_sn ?? 0) > onceki) mesaj = "";
+    } else if (s === "zaten") {
+      mesgul = false;
+      return geriYukle(t("Satın alma tamamlanamadı. Biraz sonra tekrar dene."));
     } else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
     mesgul = false;
   }
 
-  async function geriYukle() {
+  async function geriYukle(yokMesaji = t("Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.")) {
     if (mesgul) return;
     mesgul = true;
     mesaj = "";
+    const onceki = durum.paket_sn ?? 0;
     const s = await magaza.geriYukle();
-    if (s === "bulundu") {
+    if (s === "bulundu") alimIzi();
+    if (s === "bulundu" && !ek) {
       mesaj = t("Aboneliğin bulundu, açılıyor…");
-      await planBekle((m) => (mesaj = m));
-    } else mesaj = s === "yok" ? t("Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
+      mesaj = (await planBekle(() => {})) ? "" : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
+    } else if (s !== "hata") {
+      await magazaTazele(); // abonelik yok ama ek dakika gelmiş olabilir
+      if ((durum.paket_sn ?? 0) <= onceki) mesaj = yokMesaji;
+    } else mesaj = t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
     mesgul = false;
   }
 </script>
@@ -154,7 +181,7 @@
         <span aria-hidden="true">·</span>
       {/if}
       {#if !ek}
-        <button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Satın alımları geri yükle")}</button>
+        <button class="bag" onclick={() => geriYukle()} disabled={mesgul}>{t("Satın alımları geri yükle")}</button>
       {/if}
     </div>
   {/if}

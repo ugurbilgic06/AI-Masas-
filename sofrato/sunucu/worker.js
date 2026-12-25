@@ -2415,6 +2415,8 @@ const cihazMi = (x) => typeof x === "string" && /^[a-zA-Z0-9-]{16,64}$/.test(x);
 const sayiMi = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const RC_API = "https://api.revenuecat.com/v1/subscribers/";
 const RC_ARALIK_MS = 3000; // aynı cihaz için RevenueCat'e en sık bu aralıkla sorulur
+const RC_SURE_MS = 8000; // RevenueCat bu sürede yanıt vermezse okunamadı sayılır
+const YENILEME_PAYI_MS = 6 * 3600e3; // yenilenmesi beklenen abonelik dönem bitince en çok bu kadar daha sürer
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Abonelik ayı: satın alma anından başlar, her ay aynı gün yenilenir (ay kısaysa ayın son günü).
@@ -2433,7 +2435,7 @@ function ayBasi(bas, simdi, ileri = 0) {
 async function rcMusteri(ayar, cihaz) {
   const anahtar = ayar.rc_ios || ayar.rc_android;
   if (!anahtar) return null;
-  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" } });
+  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" }, signal: AbortSignal.timeout(RC_SURE_MS) }).catch((e) => ({ ok: false, status: String(e) }));
   if (!r.ok) {
     console.log("revenuecat", r.status);
     return null;
@@ -2459,17 +2461,29 @@ async function rcTest(env, cihaz) {
   return sonuc;
 }
 
+// Google yenileme ödemesini dönem bittikten sonra, kimi zaman saatler sonra bildirir; o arada yetki boş görünür. Yenilenmesi açık
+// abonelik bu sürede kapatılmaz (revenuecat.com/docs/customers/google-play-renewal-extensions).
+function yenilenmesiBekleniyor(abone, urun, bitis, simdi) {
+  const kok = String(urun || "").split(":")[0];
+  const a = Object.entries(abone.subscriptions || {}).find(([ad]) => ad.split(":")[0] === kok)?.[1];
+  return !!a && a.store === "play_store" && simdi - bitis < YENILEME_PAYI_MS && !a.unsubscribe_detected_at && !a.billing_issues_detected_at && !a.refunded_at && !a.auto_resume_date;
+}
+
 // Etkin yetkiden plan: Baş Şef, Şef'ten önce gelir. Ödeme sorunu ek süresi de etkin sayılır.
 function rcPlan(abone, simdi) {
   const ms = (t) => (t ? Date.parse(t) || 0 : 0);
-  for (const plan of ["bassef", "sef"]) {
+  // Önce süresi geçmemiş planlar: yenilenmesi beklenen eski plan, geçilen ve ödenmiş yeni planın önüne geçmez.
+  for (const [plan, bekleyen] of [["bassef", false], ["sef", false], ["bassef", true], ["sef", true]]) {
     const y = abone.entitlements && abone.entitlements[plan];
     if (!y) continue;
     const suresiz = y.expires_date == null;
-    const bitis = Math.max(ms(y.expires_date), ms(y.grace_period_expires_date));
-    if (!suresiz && bitis <= simdi) continue;
+    let bitis = Math.max(ms(y.expires_date), ms(y.grace_period_expires_date));
+    if (!suresiz && bitis <= simdi) {
+      if (!bekleyen || !yenilenmesiBekleniyor(abone, y.product_identifier, bitis, simdi)) continue;
+      bitis += YENILEME_PAYI_MS;
+    }
     const bas = ms(y.purchase_date) || simdi;
-    return { plan, bas, bitis: suresiz ? bas + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
+    return { plan, bas, bitis: suresiz ? simdi + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
   }
   return null;
 }
@@ -2495,7 +2509,12 @@ async function rcEsitle(env, cihaz, yeniOlabilir = false) {
     ).bind(cihaz, simdi, p.plan, p.bitis, p.bas, p.urun, simdi).run();
   else if (k && k.plan !== "ucretsiz")
     await env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = MIN(COALESCE(plan_bitis, ?), ?) WHERE id = ?").bind(simdi, simdi, cihaz).run();
-  await paketleriIsle(env, await merkez(env).ayarlar(), cihaz, abone).catch((e) => console.log("paket", String(e)));
+  try {
+    await paketleriIsle(env, await merkez(env).ayarlar(), cihaz, abone);
+  } catch (e) {
+    console.log("paket", String(e));
+    return { hata: true };
+  }
   return { plan: p ? p.plan : "ucretsiz", abone };
 }
 
@@ -2534,12 +2553,14 @@ async function paketleriIsle(env, ayar, cihaz, abone) {
   return ifadeler.length;
 }
 
-// Cihazın geçerli paket bakiyesi: süresi bitmemiş, harcanmamış paketler; en yakın bitiş (süresizse null).
+// Cihazın geçerli paket bakiyesi: süresi bitmemiş, harcanmamış paketler; en yakın bitiş (süresizse null). adet: bitenler dahil
+// işlenen bütün alımlar (uygulama, mağazada görünüp buraya düşmemiş alımı bununla fark eder).
 async function paketBakiye(env, cihaz, simdi = Date.now()) {
-  const r = await env.DB.prepare(
-    "SELECT COALESCE(SUM(sn - harcanan), 0) AS sn, MIN(bitis) AS bitis FROM paket WHERE cihaz = ? AND harcanan < sn AND (bitis IS NULL OR bitis > ?)"
-  ).bind(cihaz, simdi).first();
-  return { sn: r?.sn || 0, bitis: r?.bitis || null };
+  const [r, n] = await env.DB.batch([
+    env.DB.prepare("SELECT COALESCE(SUM(sn - harcanan), 0) AS sn, MIN(bitis) AS bitis FROM paket WHERE cihaz = ? AND harcanan < sn AND (bitis IS NULL OR bitis > ?)").bind(cihaz, simdi),
+    env.DB.prepare("SELECT COUNT(*) AS adet FROM paket WHERE cihaz = ?").bind(cihaz),
+  ]);
+  return { sn: r.results?.[0]?.sn || 0, bitis: r.results?.[0]?.bitis || null, adet: n.results?.[0]?.adet || 0 };
 }
 
 // Plan ya da ücretsiz süre bitince harcanan süre paketlerden düşer: önce süresi en yakın biten, sonra en eski paket.
@@ -2585,11 +2606,14 @@ async function revenuecatAl(req, env, ctx) {
   for (const id of kimlikler) {
     const s = await rcEsitle(env, id, true);
     if (!s) continue;
-    islenen++;
     // Az önce başka bir istekle okunduysa, bildirimdeki değişiklik kaçmasın diye kısa süre sonra yeniden okunur.
-    if (s.atlandi) ctx.waitUntil(bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id)).catch((x) => console.log("rc", String(x))));
-    if (id === e.app_user_id && s.abone) asil = s.abone;
+    const son = s.atlandi ? await bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id, true)) : s;
+    if (!son?.abone) continue;
+    islenen++;
+    if (id === e.app_user_id) asil = son.abone;
   }
+  // Okunamayan cihaz varsa bildirim geri çevrilir: RevenueCat 200 dışındaki yanıtta aynı olayı sonra yeniden gönderir (5 kez).
+  if (islenen < kimlikler.length) return json({ ok: false, cihaz: islenen, hata: "sonra" }, 503);
   // Gelir monitörü için kayıt: yalnız ürünü RevenueCat'te doğrulanan bilinen cihaz. Ürünsüz olay (ör. TRANSFER) bilinen cihazla yazılır.
   const bilinen = cihazMi(e.app_user_id) && (await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ?").bind(e.app_user_id).first());
   if (bilinen) {
@@ -2757,18 +2781,32 @@ export class Merkez extends DurableObject {
   }
   async cihazDurumu(cihaz, platform = "") {
     const a = await this.hakAyarlari(platform);
-    const c = await this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
+    const oku = () => this.env.DB.prepare("SELECT kullanilan_sn, ek_sn, plan, plan_bitis, plan_bas, plan_olay_ms, donem_bas, donem_sn0 FROM cihaz WHERE id = ?").bind(cihaz).first();
+    const bitti = (x) => !!(x && x.plan && x.plan !== "ucretsiz" && (x.plan_bitis || 0) <= Date.now());
+    let c = await oku();
+    // Dönemi bitmiş görünen abonelik (kişi uygulamayı haftalar sonra açmış da olabilir): yenileme bildirimi gecikmiş ya da kaçmış
+    // olabilir, "süren bitti" demeden RevenueCat'ten okunur. Dönem bittikten sonra az önce sorulduysa (aynı istekte) ikinci kez beklenmez.
+    if (bitti(c) && !(c.plan_olay_ms > c.plan_bitis && Date.now() - c.plan_olay_ms < RC_SURE_MS + RC_ARALIK_MS)) {
+      await rcEsitle(this.env, cihaz).catch((e) => console.log("rc", String(e)));
+      c = await oku();
+    }
     const simdi = Date.now();
+    // RevenueCat okunamadıysa plan kapanmaz: parasını ödeyen kişi başkasının arızasında kapıda kalmasın.
+    const bekleyen = bitti(c) && simdi - c.plan_bitis < YENILEME_PAYI_MS;
     // Ek dakika paketleri: plan ya da ücretsiz süre bitince harcanır. kalan_sn ikisinin toplamıdır, taban_kalan_sn yalnız plan/ücretsiz süre.
     const pk = await paketBakiye(this.env, cihaz, simdi);
     const paketler = a.satis_acik ? Object.fromEntries([...paketHaritasi(a)].map(([u, sn]) => [u, Math.round(sn / 60)])) : null;
     const ortak = {
       satis: !!a.satis_acik, planlar: { sef_dk: a.sef_dk, bassef_dk: a.bassef_dk }, rc: a.satis_acik ? { ios: a.rc_ios, android: a.rc_android } : null,
-      paket_sn: pk.sn, paket_bitis: pk.bitis, paketler, paket_gun: +a.paket_gun || 0,
+      paket_sn: pk.sn, paket_bitis: pk.bitis, paket_adet: pk.adet, paketler, paket_gun: +a.paket_gun || 0,
     };
-    if (c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi) {
+    if (c && c.plan && c.plan !== "ucretsiz" && ((c.plan_bitis || 0) > simdi || bekleyen)) {
       // Abone: dakikalar abonelik ayının başında yenilenir. Ay başındaki toplam kullanım saklanır; veri silme sayacı sıfırlamaz.
-      const bas = ayBasi(c.plan_bas || simdi, simdi);
+      // Yenileme beklenirken önceki ayın kalanı geçerlidir, yeni ayın dakikası yenileme kesinleşince gelir.
+      const an = Math.min(simdi, c.plan_bitis - YENILEME_PAYI_MS - 60e3);
+      // Apple yenilemenin parasını dönem başlamadan önce (24 saate kadar) alabilir: yeni dönem başlayana kadar eski ay sürer.
+      const erken = (c.plan_bas || 0) > simdi;
+      const bas = !erken ? ayBasi(c.plan_bas || simdi, an) : c.donem_bas > c.plan_bas - 32 * 86400e3 ? c.donem_bas : simdi;
       let sn0 = c.donem_sn0;
       if (c.donem_bas !== bas || sn0 == null) {
         sn0 = c.kullanilan_sn || 0;
@@ -2784,7 +2822,7 @@ export class Merkez extends DurableObject {
         donem: "abonelik",
         plan: c.plan,
         plan_bitis: c.plan_bitis,
-        yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1),
+        yenilenme: erken ? c.plan_bas : ayBasi(c.plan_bas || simdi, an, 1),
         ...(await this.servisDurumu(a, true, platform)),
         ...ortak,
       };
@@ -2806,7 +2844,7 @@ export class Merkez extends DurableObject {
       donem: a.ucretsiz_donem,
       plan: "ucretsiz",
       ...(await this.servisDurumu(a, pk.sn > 0, platform)),
-      plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3),
+      plan_gecti: bitti(c),
       ...ortak,
     };
   }
@@ -2960,13 +2998,25 @@ export class Oturum extends DurableObject {
         let tabandan = s.taban == null ? ek : Math.min(ek, Math.max(0, s.taban));
         if (s.taban != null) s.taban -= tabandan;
         const paketIfade = [];
+        let yazilan = 0;
+        if (ek - tabandan > 0 && s.taban != null && !s.ucretsiz) {
+          // Pişirme sürerken abonelik ayı döndüyse önce yeni ayın dakikası harcanır, ek dakikaya dokunulmaz.
+          if (tabandan > 0) await env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ? WHERE id = ?").bind(tabandan, o.cihaz).run();
+          yazilan = tabandan;
+          const d = await m.cihazDurumu(o.cihaz, o.platform);
+          if (d.plan !== "ucretsiz" && d.taban_kalan_sn > 0) {
+            const yeni = Math.min(ek - tabandan, d.taban_kalan_sn);
+            s.taban = d.taban_kalan_sn - yeni;
+            tabandan += yeni;
+          }
+        }
         if (ek - tabandan > 0) {
           const h = await paketHarca(env, o.cihaz, ek - tabandan, simdi);
           paketIfade.push(...h.ifadeler);
           tabandan += h.artan;
         }
         const ifadeler = [
-          env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ?, son = ? WHERE id = ?").bind(tabandan, simdi, o.cihaz),
+          env.DB.prepare("UPDATE cihaz SET kullanilan_sn = kullanilan_sn + ?, son = ? WHERE id = ?").bind(tabandan - yazilan, simdi, o.cihaz),
           ...paketIfade,
           env.DB.prepare("INSERT INTO gunluk (gun, sn, oturum) VALUES (?, ?, 0) ON CONFLICT(gun) DO UPDATE SET sn = sn + excluded.sn").bind(gun(), ek),
           // Ücretsiz deneme sayaçları (bu ağ ve bütün ağlar): abonelik ve ek dakika sayılmaz.
@@ -3449,8 +3499,14 @@ export class Oturum extends DurableObject {
         }, (izinliSn - 30) * 1000),
       );
     zamanlayicilar.push(
-      setTimeout(() => {
-        if (kotaBiter) bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
+      setTimeout(async () => {
+        if (kotaBiter) {
+          // Bu arada abonelik ayı döndüyse şef susmaz: uygulama sessizce yeniden bağlanır.
+          await yaz(false);
+          const d = await m.cihazDurumu(o.cihaz, o.platform).catch(() => null);
+          if (d && d.plan !== "ucretsiz" && d.kalan_sn >= 15) return bitir("yenile", null);
+          bitir("kota", izin.plan && izin.plan !== "ucretsiz" ? "Bu ayki canlı şef süren doldu." : "Ücretsiz canlı şef süren doldu.");
+        }
         else if (tarif.sor) bitir("sor_sure", "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.");
         else if (tarif.acil) bitir("acil_sure", "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.");
         else bitir("yenile", null);

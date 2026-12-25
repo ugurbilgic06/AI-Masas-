@@ -2,6 +2,7 @@
 // Plan ve dakikalar sunucuda tutulur; RevenueCat bildirimi cihaz kimliğiyle gelir, sunucu doğrular.
 
 import { eklenti, PLATFORM } from "./ortam";
+import { bekle } from "./yardimci";
 
 import { t, yerel } from "../dil/dil";
 export type Paket = {
@@ -9,7 +10,13 @@ export type Paket = {
   packageType?: string;
   product: { identifier: string; priceString: string; price?: number; currencyCode?: string; pricePerMonthString?: string; subscriptionPeriod?: string };
 };
-type MusteriBilgisi = { entitlements?: { active?: Record<string, unknown> }; managementURL?: string | null };
+type MusteriBilgisi = {
+  entitlements?: { active?: Record<string, unknown> };
+  managementURL?: string | null;
+  /** Şimdiye kadar alınan bütün ürünler (süresi bitenler dahil). */
+  allPurchasedProductIdentifiers?: string[];
+  nonSubscriptionTransactions?: { productIdentifier?: string }[];
+};
 type TeklifListesi = { availablePackages?: Paket[] };
 type Purchases = {
   configure(o: { apiKey: string; appUserID: string }): Promise<void>;
@@ -17,6 +24,7 @@ type Purchases = {
   purchasePackage(o: { aPackage: Paket }): Promise<unknown>;
   restorePurchases(): Promise<{ customerInfo?: MusteriBilgisi }>;
   getCustomerInfo(): Promise<{ customerInfo?: MusteriBilgisi }>;
+  syncPurchases(): Promise<void>;
 };
 
 const rc = () => eklenti<Purchases>("Purchases");
@@ -24,12 +32,16 @@ let hazir: Promise<boolean> | null = null;
 
 export const magazaVar = () => PLATFORM !== "web" && !!rc();
 
+/** Mağaza yanıt vermezse ekran "Planlar yükleniyor…" yazısında ya da kapalı düğmeyle kalmasın: bu süreden sonra hata sayılır. Pencere açan
+ *  çağrılarda (satın alma, geri yükleme) kullanılmaz, orada kullanıcı beklenir. */
+const MAGAZA_BEKLE_MS = 12_000;
+const sureli = <T>(is: Promise<T>, ms = MAGAZA_BEKLE_MS): Promise<T> => Promise.race([is, bekle(ms).then(() => Promise.reject(new Error("mağaza yanıt vermedi")))]);
+
 export function hazirla(anahtar: string | undefined, cihaz: string): Promise<boolean> {
   const r = rc();
   if (!r || !anahtar) return Promise.resolve(false);
   if (!hazir) {
-    hazir = r
-      .configure({ apiKey: anahtar, appUserID: cihaz })
+    hazir = sureli(r.configure({ apiKey: anahtar, appUserID: cihaz }))
       .then(() => true)
       .catch(() => {
         hazir = null;
@@ -53,7 +65,7 @@ export async function paketler(planlar?: { sef_dk?: number; bassef_dk?: number }
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
-    const o = await r.getOfferings();
+    const o = await sureli(r.getOfferings());
     return (o.current?.availablePackages || []).slice().sort((a, b) => paketBilgi(a, planlar).sira - paketBilgi(b, planlar).sira);
   } catch {
     return [];
@@ -74,7 +86,7 @@ export async function ekPaketler(harita?: Record<string, number> | null): Promis
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
-    const o = await r.getOfferings();
+    const o = await sureli(r.getOfferings());
     return (o.all?.[EK_TEKLIF]?.availablePackages || []).filter((p) => ekDk(p, harita) > 0).sort((a, b) => ekDk(a, harita) - ekDk(b, harita));
   } catch {
     return [];
@@ -92,14 +104,27 @@ export function dkBasiFiyat(p: Paket, dk: number): string | null {
   }
 }
 
-export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
+/** RevenueCat hata kodları (purchases-capacitor, PURCHASES_ERROR_CODE). */
+const VAZGECTI = "1";
+/** Ödeme onay bekliyor (20: kasada ödeme, ebeveyn ya da banka onayı), sürüyor (15) ya da para alınıp alınmadığı belli değil:
+ *  mağaza sorunu (2), alımı bildirirken kesilen ağ (10, 35) ve yanıt vermeyen RevenueCat (12, 16). */
+const BELLI_DEGIL = new Set(["20", "15", "2", "10", "35", "12", "16"]);
+/** Bu mağaza hesabı ürünün zaten sahibi (6) ya da alım başka bir cihaz kimliğinde (7, 13, 40): geri yükleme gerekir. */
+const ZATEN = new Set(["6", "7", "13", "40"]);
+
+export type AlimSonucu = "tamam" | "vazgecti" | "bekliyor" | "zaten" | "hata";
+
+export async function satinAl(p: Paket): Promise<AlimSonucu> {
   try {
     // iPhone köprüsü yalnız düz nesne geçirir: Svelte'in $state ile sardığı nesne (Proxy) giderse alım hiç başlamaz.
     await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
     return "tamam";
   } catch (e) {
-    const h = e as { userCancelled?: boolean; code?: string };
-    return h?.userCancelled || h?.code === "1" ? "vazgecti" : "hata";
+    const h = e as { userCancelled?: boolean; code?: string | number };
+    const kod = String(h?.code ?? "");
+    if (BELLI_DEGIL.has(kod)) return "bekliyor";
+    if (ZATEN.has(kod)) return "zaten";
+    return h?.userCancelled || kod === VAZGECTI ? "vazgecti" : "hata";
   }
 }
 
@@ -114,13 +139,29 @@ export async function geriYukle(): Promise<"bulundu" | "yok" | "hata"> {
   }
 }
 
-/** Mağazada etkin abonelik var mı (sunucunun bilmediği bir yenilenmeyi yakalamak için). */
+/** Yeni abonelik satılmadan önce: bu mağaza hesabında süren abonelik var mı. App Store aynı gruptan ikincisini kendisi engeller; Google Play
+ *  ayrıca satar, bu yüzden Android'de önce hesaptaki alımlar eşitlenir (ör. eski telefonda alınmış). Eşitleme pencere açmaz. Sınır kısa
+ *  olursa yavaş mağazada var olan abonelik görülmez ve ikincisi satılır; ikisi birlikte en çok 15 saniye. */
 export async function magazadaEtkin(): Promise<boolean> {
   try {
     if (!(await hazir)) return false;
-    return etkin((await rc()!.getCustomerInfo()).customerInfo);
+    if (PLATFORM === "android") await sureli(rc()!.syncPurchases()).catch(() => {});
+    return etkin((await sureli(rc()!.getCustomerInfo(), 3_000)).customerInfo);
   } catch {
     return false;
+  }
+}
+
+/** Mağazanın bu cihazda bildiği alımlar: etkin abonelik, ek dakika sayısı (harcananlar dahil) ve şimdiye kadar bir şey alınıp alınmadığı;
+ *  okunamazsa null. */
+export async function magazadaki(harita?: Record<string, number> | null): Promise<{ abone: boolean; ek: number; almis: boolean } | null> {
+  try {
+    if (!(await hazir)) return null;
+    const m = (await sureli(rc()!.getCustomerInfo())).customerInfo;
+    const ek = (m?.nonSubscriptionTransactions ?? []).filter((x) => !!harita?.[(x.productIdentifier || "").split(":")[0]]).length;
+    return { abone: etkin(m), ek, almis: etkin(m) || ek > 0 || !!m?.allPurchasedProductIdentifiers?.length };
+  } catch {
+    return null;
   }
 }
 
