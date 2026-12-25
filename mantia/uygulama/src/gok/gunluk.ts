@@ -389,3 +389,16 @@ export function yilOzeti(natal: Harita, an: Date): string {
   if (tut.length) satirlar.push(`Eclipses: ${tut.slice(0, 5).join("; ")}.`);
   return satirlar.join("\n");
 }
+
+/** Tarihi belli gök olayları tek listede. */
+export type GokOlayi = { an: Date } & ({ ne: "durus"; x: Durus } | { ne: "evre"; x: AnaEvre } | { ne: "giris"; x: Giris } | { ne: "tutulma"; x: Tutulma });
+
+/** Yaklaşan olaylar zaman sırasıyla. */
+export function olayListesi(o: { durus: Durus[]; evre: AnaEvre[]; gir: Giris[]; tutulma: Tutulma[] }): GokOlayi[] {
+  return [
+    ...o.durus.map((x): GokOlayi => ({ ne: "durus", an: x.an, x })),
+    ...o.evre.map((x): GokOlayi => ({ ne: "evre", an: x.an, x })),
+    ...o.gir.map((x): GokOlayi => ({ ne: "giris", an: x.an, x })),
+    ...o.tutulma.map((x): GokOlayi => ({ ne: "tutulma", an: x.an, x })),
+  ].sort((a, b) => a.an.getTime() - b.an.getTime());
+}

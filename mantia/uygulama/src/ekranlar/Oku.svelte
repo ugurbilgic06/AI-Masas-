@@ -2,7 +2,7 @@
   // Ana sayfa (Oku): günün göğünden kısa bir şerit ve canlı okuma türleri.
   import { t } from "../dil/dil";
   import { yuzde } from "../dil/sayi";
-  import { aboneMi, defterdenDevam, devamiBirak, devamKaydi, durum, elKapali, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, defterdenDevam, devamiKapat, devamKaydi, durum, elKapali, geceMi, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, okumayaDevam, planAdi, profilVar, servisMesaji, sonOkuma, sonOkumayiGizle, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
   import { sonZaman, tarihYaz, vurguRenkleri } from "../cekirdek/yardimci";
   import { TURLER, turBul } from "../okuma/turler";
   import { ayDurumu, geriGidenler } from "../gok/gunluk";
@@ -12,11 +12,12 @@
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
-  const simdi = new Date();
-  const ay = ayDurumu(simdi);
-  const geri = geriGidenler(simdi).filter((c) => c !== "pluto");
-  const saat = simdi.getHours();
-  const selam = saat < 5 ? t("Good night") : saat < 12 ? t("Good morning") : saat < 18 ? t("Good afternoon") : t("Good evening");
+  // Ekran açık kalsa da selam, tarih ve Ay o anı gösterir.
+  const simdi = $derived(new Date(ui.an));
+  const ay = $derived(ayDurumu(simdi));
+  const geri = $derived(geriGidenler(simdi).filter((c) => c !== "pluto"));
+  const saat = $derived(simdi.getHours());
+  const selam = $derived(saat < 5 ? t("Good night") : saat < 12 ? t("Good morning") : saat < 18 ? t("Good afternoon") : t("Good evening"));
   const ad = kayit.profil?.ad;
   const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -25,16 +26,17 @@
   const gece = $derived(geceMi());
   // Yarıda kalan okuma (30 dk içinde): kaldığı yerden sürdürülebilir.
   const devam = $derived.by(() => {
+    const an = ui.an; // dakikada bir yeniden bakılır: süresi dolan kart kalkar
     const d = devamKaydi();
     if (!d || (mesaj && (ucretliKapali() || !durum.servis))) return null;
-    const dk = Math.max(0, Math.floor((simdi.getTime() - d.t) / 60000));
-    return { tur: turBul(d.tur), once: dk < 1 ? t("just now") : t("{0} min ago", dk) };
+    const dk = Math.max(0, Math.floor((an - d.t) / 60000));
+    return { tur: turBul(d.tur), niyet: d.niyet.trim(), once: dk < 1 ? t("just now") : t("{0} min ago", dk) };
   });
   // Yarım okuma yoksa son 7 günün en yeni okuması: rehber kaldığı yerden sürdürür (defterden devam).
   const son = $derived.by(() => {
     if (devam || (mesaj && (ucretliKapali() || !durum.servis))) return null;
     const k = sonOkuma();
-    return k ? { id: k.id, tur: turBul(k.tur), once: sonZaman(k.son ?? k.zaman) } : null;
+    return k ? { id: k.id, tur: turBul(k.tur), niyet: k.niyet, once: sonZaman(k.son ?? k.zaman, ui.an) } : null;
   });
   // Harita sohbeti ve numeroloji profil varsa en üstte, yoksa en altta.
   const sesli = TURLER.filter((x) => !x.kamera);
@@ -86,10 +88,11 @@
           <span class="dolgu" {@attach sigdir("b")}>
             <b>{t("Continue your reading")}</b>
             <small>{t("{0} · {1}", devam.tur.ad(), devam.once)}</small>
+            {#if devam.niyet}<span class="niyet">“<bdi>{devam.niyet}</bdi>”</span>{/if}
           </span>
           <Simge ad="devam" boyut={22} />
         </button>
-        <button class="ikon-dugme kapat" onclick={devamiBirak} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+        <button class="ikon-dugme kapat" onclick={devamiKapat} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
       </div>
     {:else if son}
       {const renk = $derived(vurguRenkleri(son.tur.renk, gece))}
@@ -99,6 +102,7 @@
           <span class="dolgu" {@attach sigdir("b")}>
             <b>{t("Pick up your last reading")}</b>
             <small>{t("{0} · {1}", son.tur.ad(), son.once)}</small>
+            {#if son.niyet}<span class="niyet">“<bdi>{son.niyet}</bdi>”</span>{/if}
           </span>
           <Simge ad="devam" boyut={22} />
         </button>
@@ -220,17 +224,18 @@
   position: absolute;
   z-index: -1;
   top: 50%;
-  left: calc(1.25rem + 26px);
+  inset-inline-start: calc(1.25rem + 26px - 2.25rem);
   width: 4.5rem;
   height: 4.5rem;
   border: 1px solid var(--gok-ince);
   border-radius: 50%;
   content: "";
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
 .gok-seridi::after {
+  inset-inline-start: calc(1.25rem + 26px - 3.4375rem);
   width: 6.875rem;
   height: 6.875rem;
   opacity: 0.45;
@@ -314,6 +319,21 @@
 
 .devam b {
   font-size: 1.0625rem;
+}
+
+.devam .niyet {
+  display: -webkit-box;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  color: var(--ikincil);
+  font-family: var(--baslik);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 
 .tur-simge.kucuk {

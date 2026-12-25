@@ -1,13 +1,13 @@
 <script lang="ts">
-  // Bugün: Ay, kişiye özel ya da burca göre günlük yorum, transitler, numeroloji, retrolar, yaklaşan gök olayları,
-  // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (yoksa telefondaki kısa anlamlardan).
-  import { onMount } from "svelte";
+  // Bugün: kişiye özel ya da burca göre günlük yorum, Ay, sırada ne var, transitler, numeroloji, retrolar, yaklaşan gök olayları,
+  // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (o gün telefonda saklanır).
+  import { untrack } from "svelte";
   import { dil, t } from "../dil/dil";
   import { ondalik, yuzde } from "../dil/sayi";
   import { saatDakika, tarih } from "../dil/tarih";
-  import { aboneMi, benimHaritam, git, gunlukYorum, isaretAdi, kaydirmaYeri, kayit, kisiselYorum, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { aboneMi, benimHaritam, bildir, bugunTarih, git, gunlukBildirimAc, gunlukYorum, hatirlatmaDaveti, hatirlatmaDavetiVar, isaretAdi, isaretHatirla, kaydirmaYeri, kayit, kisiselYorum, kisiselYorumHazir, satisMumkun, ui } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
-  import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type AnaEvre, type Durus, type Giris, type Transit, type Tutulma } from "../gok/gunluk";
+  import { ayDurumu, ayGirisi, bostaAy, duruslar, geriGidenler, girisler, gunesDonusu, olayListesi, saturnDonusu, sonrakiEvreler, transitler, tutulmalar, type AnaEvre, type GokOlayi, type Transit, type Tutulma } from "../gok/gunluk";
   import { kisiselDongu, melekSayisi } from "../gok/sayi";
   import { CISIM_SEMBOL, ISARETLER, ISARET_SEMBOL, isaretBul, type Isaret } from "../gok/temel";
   import { tarihCoz } from "../gok/zaman";
@@ -18,11 +18,18 @@
   import { sigdir } from "../tasarim/sigdir";
   import { gunlukPaylasimi } from "../paylasim/icerik";
 
-  const simdi = new Date();
-  const ay = ayDurumu(simdi);
+  // Gün (gece yarısı, ertesi gün öne gelen uygulama) ya da saat dönünce ekran yeni ana geçer; arada hesaplar yinelenmez.
+  const gun = $derived(bugunTarih(new Date(ui.an)));
+  const saatDilimi = $derived(`${gun} ${new Date(ui.an).getHours()}`);
+  const simdi = $derived.by(() => {
+    void saatDilimi;
+    return new Date(untrack(() => ui.an));
+  });
+  const ay = $derived(ayDurumu(simdi));
+  const yarinAy = $derived(ayDurumu(new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1, 12)));
   const k = benimHaritam();
   const gunesIsareti: Isaret | null = k ? k.harita.cisimler.sun.isaret : null;
-  let secilenIsaret = $state<Isaret>(gunesIsareti ?? isaretBul(0));
+  let secilenIsaret = $state<Isaret>(gunesIsareti ?? ISARETLER.find((i) => i === kayit.isaret) ?? isaretBul(0));
   const isaret = $derived(gunesIsareti ?? secilenIsaret);
 
   const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -34,84 +41,105 @@
     giris: { an: Date; isaret: Isaret };
     bosta: { bas: Date; bit: Date; simdi: boolean };
     geri: ReturnType<typeof geriGidenler>;
-    durus: Durus[];
-    gir: Giris[];
-    evre: AnaEvre[];
-    tutulma: Tutulma[];
+    olaylar: GokOlayi[];
     transit: Transit[];
     saturn: ReturnType<typeof saturnDonusu>;
     donus: Date | null;
   } | null>(null);
+  /** Yarın ya da sonraki ilk gök olayı. */
+  const siradaki = $derived(hesap?.olaylar.find((o) => o.an >= new Date(simdi.getFullYear(), simdi.getMonth(), simdi.getDate() + 1)));
   let tumTransitler = $state(false);
 
   // Günlük yorum
   let yorum = $state<{ baslik?: string; metin?: string; kisisel: boolean } | null>(null);
   let yorumYukleniyor = $state(true);
   let yorumHatasi = $state("");
+  /** En son istek: başka burç seçilince ya da gün dönünce geç gelen yanıt ekrana yazılmaz. */
+  let istek = 0;
+  let yorumIzi = "";
 
   async function yorumYukle() {
+    const no = ++istek;
+    const iz = `${gun} ${isaret}`;
+    if (iz !== yorumIzi) yorum = null;
+    yorumIzi = iz;
     yorumYukleniyor = true;
     yorumHatasi = "";
-    if (k && aboneMi()) {
+    let yeni: typeof yorum = null;
+    let hata = "";
+    if (k && (aboneMi() || kisiselYorumHazir())) {
       const r = await kisiselYorum();
-      if (r.ok && r.metin) yorum = { baslik: r.baslik, metin: r.metin, kisisel: true };
-      else yorumHatasi = r.neden ?? t("Couldn't write your reading right now. Try again in a moment.");
+      if (r.ok && r.metin) yeni = { baslik: r.baslik, metin: r.metin, kisisel: true };
+      else hata = r.neden ?? t("Couldn't write your reading right now. Try again in a moment.");
     }
-    if (!yorum) {
+    if (!yeni) {
       const r = await gunlukYorum(isaret);
-      yorum = r?.metin ? { baslik: r.baslik, metin: r.metin, kisisel: false } : null;
+      if (r) yeni = { baslik: r.baslik, metin: r.metin, kisisel: false };
+      else hata ||= navigator.onLine === false ? t("Couldn't connect. Check your internet and try again.") : t("Couldn't write your reading right now. Try again in a moment.");
     }
+    if (no !== istek) return;
+    yorum = yeni;
+    yorumHatasi = hata;
     yorumYukleniyor = false;
   }
 
-  function yenidenDene() {
-    yorum = null;
-    void yorumYukle();
-  }
-
-  async function isaretSec(i: Isaret) {
+  function isaretSec(i: Isaret) {
     secilenIsaret = i;
-    yorum = null;
-    await yorumYukle();
+    isaretHatirla(i);
   }
 
-  onMount(() => {
+  // Gün, burç ya da plan değişince (bildirimden açılışta plan ekrandan sonra okunur).
+  const abone = $derived(aboneMi());
+  $effect(() => {
+    void [gun, isaret, abone];
+    untrack(() => void yorumYukle());
+  });
+
+  $effect(() => {
+    const an = simdi;
     const z = window.setTimeout(() => {
       hesap = {
-        giris: ayGirisi(simdi),
-        bosta: bostaAy(simdi),
-        geri: geriGidenler(simdi),
-        durus: duruslar(simdi, 60),
-        gir: girisler(simdi, 30, ["sun", "mercury", "venus", "mars", "jupiter", "saturn"]),
-        evre: sonrakiEvreler(simdi, 4),
-        tutulma: tutulmalar(simdi, 365).slice(0, 4),
-        transit: k ? transitler(k.harita, simdi) : [],
-        saturn: k ? saturnDonusu(k.harita, simdi) : null,
-        donus: k ? gunesDonusu(k.harita, simdi) : null,
+        giris: ayGirisi(an),
+        bosta: bostaAy(an),
+        geri: geriGidenler(an),
+        olaylar: olayListesi({
+          durus: duruslar(an, 60),
+          gir: girisler(an, 30, ["sun", "mercury", "venus", "mars", "jupiter", "saturn"]),
+          evre: sonrakiEvreler(an, 4),
+          tutulma: tutulmalar(an, 365).slice(0, 4),
+        }),
+        transit: k ? transitler(k.harita, an) : [],
+        saturn: k ? saturnDonusu(k.harita, an) : null,
+        donus: k ? gunesDonusu(k.harita, an) : null,
       };
     }, 30);
-    void yorumYukle();
     return () => clearTimeout(z);
   });
 
+  // Sabah hatırlatmasına davet: yorum okunduktan sonra, bir kez.
+  const davet = $derived(!!yorum && hatirlatmaDavetiVar());
+  $effect(() => {
+    if (davet) hatirlatmaDaveti("goruldu");
+  });
+  async function hatirlatmaAc() {
+    if (await gunlukBildirimAc()) bildir(t("Reminder set for {0}.", saatDakika(new Date(2000, 0, 1, 8))));
+  }
+
   // Numeroloji
   const dogum = kayit.profil?.dogum ? tarihCoz(kayit.profil.dogum.tarih) : null;
-  const dongu = dogum ? kisiselDongu(dogum.ay, dogum.gun, { yil: simdi.getFullYear(), ay: simdi.getMonth() + 1, gun: simdi.getDate() }) : null;
+  const dongu = $derived(dogum ? kisiselDongu(dogum.ay, dogum.gun, { yil: simdi.getFullYear(), ay: simdi.getMonth() + 1, gun: simdi.getDate() }) : null);
 
   // Melek sayısı
   let melekGirdi = $state("");
   const melek = $derived(melekSayisi(melekGirdi));
   const melekOkuma = $derived(melek ? melekAnlami(melek.sayi, melek.desen, melek.kok) : null);
 
-  // Yerel yedek yorum: Ay evresi + Ay burcu + kişisel gün.
-  const yedek = $derived([evreAnlami(ay.evre), ayBurcuAnlami(ay.isaret), dongu ? kisiselGunAnlami(dongu.gun) : ""].filter(Boolean).join(" "));
-
-  // Paylaşım: günün yorumu (yoksa telefondaki kısa yorum), burç, Ay'ın evresi ve burcu.
+  // Paylaşım: günün yorumu, burç, Ay'ın evresi ve burcu.
   const kartHazirla = () =>
     gunlukPaylasimi({
       isaretAd: isaretAdi(isaret),
       baslik: yorum?.baslik,
-      metin: yorum?.metin ?? yedek,
+      metin: yorum?.metin ?? "",
       kisisel: !!yorum?.kisisel,
       evre: evreAdi(ay.evre),
       ay: t("Moon in {0}", isaretAdi(ay.isaret)),
@@ -129,31 +157,35 @@
   const tutulmaYazi = (x: Tutulma) => (x.tur === "solar" ? t("{0} solar eclipse", t(bas(x.cesit))) : t("{0} lunar eclipse", t(bas(x.cesit))));
 </script>
 
+{#snippet olaySatiri(o: GokOlayi)}
+  <li>
+    {#if o.ne === "durus"}
+      <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
+      <span class="dolgu">
+        <b>{o.x.tur === "retrograde" ? t("{0} turns retrograde", cisimAdi(o.x.cisim)) : t("{0} turns direct", cisimAdi(o.x.cisim))}</b>
+        <small>{tarihYaz(o.an.getTime())} · {o.x.derece}° {isaretAdi(o.x.isaret)}</small>
+      </span>
+    {:else if o.ne === "evre"}
+      <span class="glif" aria-hidden="true"><AyEvresi aci={o.x.tur === "new" ? 0 : o.x.tur === "first-quarter" ? 90 : o.x.tur === "full" ? 180 : 270} aydinlik={o.x.tur === "new" ? 0 : o.x.tur === "full" ? 1 : 0.5} boyut={24} /></span>
+      <span class="dolgu"><b>{t("{0} in {1}", evreYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{gunVeSaat(o.an)}</small></span>
+    {:else if o.ne === "giris"}
+      <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
+      <span class="dolgu"><b>{t("{0} enters {1}", cisimAdi(o.x.cisim), isaretAdi(o.x.isaret))}</b><small>{tarihYaz(o.an.getTime())}{o.x.geri ? ` · ${t("retrograde")}` : ""}</small></span>
+    {:else}
+      <span class="glif" aria-hidden="true"><Simge ad={o.x.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
+      <span class="dolgu"><b>{t("{0} in {1}", tutulmaYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{tarihYaz(o.an.getTime())} {o.an.getFullYear()}</small></span>
+    {/if}
+  </li>
+{/snippet}
+
+<svelte:window ononline={() => !yorum && !yorumYukleniyor && void yorumYukle()} />
+
 <div class="ekran sekmeli" {@attach kaydirmaYeri("bugun")}>
   <div class="icerik">
     <header class="bas">
       <p class="ust-yazi">{tarih(simdi, { weekday: "long", day: "numeric", month: "long" })}</p>
       <h1 class="h1">{t("Today")}</h1>
     </header>
-
-    <section class="ay-karti">
-      <div class="ay-ust">
-        <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} />
-        <div>
-          <p class="ust-yazi">{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</p>
-          <h2 {@attach sigdir()}>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret">{ISARET_SEMBOL[ay.isaret]}</span></h2>
-        </div>
-      </div>
-      <p class="ay-metin">{evreAnlami(ay.evre)} {ayBurcuAnlami(ay.isaret)}</p>
-      {#if hesap}
-        <div class="ay-alt">
-          {#if hesap.bosta.simdi}
-            <span class="cip uyari-cip"><Simge ad="kum" boyut={15} />{t("Void of course until {0}", saatDakika(hesap.bosta.bit))}</span>
-          {/if}
-          <span class="cip">{t("Enters {0} {1}", isaretAdi(hesap.giris.isaret), gunVeSaat(hesap.giris.an))}</span>
-        </div>
-      {/if}
-    </section>
 
     <section class="bolum">
       <div class="bolum-baslik">
@@ -177,16 +209,23 @@
         {:else if yorum?.metin}
           {#if yorum.baslik}<h3 class="h3">{yorum.baslik}</h3>{/if}
           <p>{yorum.metin}</p>
-        {:else}
-          <!-- Ay'ın sözleri yukarıdaki kartta duruyor: burada yinelenmez. -->
-          <p>{dongu ? kisiselGunAnlami(dongu.gun) : t("Couldn't write your reading right now. Try again in a moment.")}</p>
         {/if}
         {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
-        {#if !yorumYukleniyor && (yorumHatasi || !yorum)}<button class="dugme ikincil tekrar" onclick={yenidenDene}>{t("Try again")}</button>{/if}
+        {#if !yorumYukleniyor && (yorumHatasi || !yorum)}<button class="dugme ikincil tekrar" onclick={() => void yorumYukle()}>{t("Try again")}</button>{/if}
       </article>
 
-      {#if !yorumYukleniyor}
+      {#if yorum && !yorumYukleniyor}
         {#key `${isaret}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share today's reading")} />{/key}
+      {/if}
+
+      {#if davet}
+        <div class="davet yuzey">
+          <button class="davet-dugme" onclick={hatirlatmaAc}>
+            <Simge ad="zil" boyut={22} />
+            <span class="dolgu"><b>{t("Morning reading reminder")}</b><small>{t("Each day's Moon and your reading")}</small></span>
+          </button>
+          <button class="ikon-dugme" onclick={() => hatirlatmaDaveti("kapat")} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+        </div>
       {/if}
 
       {#if !yorum?.kisisel}
@@ -205,6 +244,38 @@
         {/if}
       {/if}
     </section>
+
+    <section class="ay-karti">
+      <div class="ay-ust">
+        <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} />
+        <div>
+          <p class="ust-yazi">{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</p>
+          <h2 {@attach sigdir()}>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret">{ISARET_SEMBOL[ay.isaret]}</span></h2>
+        </div>
+      </div>
+      <p class="ay-metin">{evreAnlami(ay.evre)} {ayBurcuAnlami(ay.isaret)}</p>
+      {#if hesap}
+        <div class="ay-alt">
+          {#if hesap.bosta.simdi}
+            <span class="cip uyari-cip"><Simge ad="kum" boyut={15} />{t("Void of course until {0}", saatDakika(hesap.bosta.bit))}</span>
+          {/if}
+          <span class="cip">{t("Enters {0} {1}", isaretAdi(hesap.giris.isaret), gunVeSaat(hesap.giris.an))}</span>
+        </div>
+      {/if}
+    </section>
+
+    {#if hesap}
+      <section class="bolum">
+        <div class="bolum-baslik"><h2>{t("Coming up")}</h2></div>
+        <ul class="satirlar yuzey">
+          <li>
+            <span class="glif" aria-hidden="true"><AyEvresi aci={yarinAy.aci} aydinlik={yarinAy.aydinlik} boyut={24} /></span>
+            <span class="dolgu"><b>{t("Moon in {0}", isaretAdi(yarinAy.isaret))}</b><small>{t("{0} · {1}", t("Tomorrow"), evreAdi(yarinAy.evre))}</small></span>
+          </li>
+          {#if siradaki}{@render olaySatiri(siradaki)}{/if}
+        </ul>
+      </section>
+    {/if}
 
     {#if k && hesap}
       <section class="bolum">
@@ -274,33 +345,7 @@
               <span class="dolgu"><b>{t("{0} is retrograde", cisimAdi(c))}</b><small>{geriAnlami(c)}</small></span>
             </li>
           {/each}
-          {#each hesap.durus as x, i (i)}
-            <li>
-              <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[x.cisim]}</span>
-              <span class="dolgu">
-                <b>{x.tur === "retrograde" ? t("{0} turns retrograde", cisimAdi(x.cisim)) : t("{0} turns direct", cisimAdi(x.cisim))}</b>
-                <small>{tarihYaz(x.an.getTime())} · {x.derece}° {isaretAdi(x.isaret)}</small>
-              </span>
-            </li>
-          {/each}
-          {#each hesap.evre as e, i (i)}
-            <li>
-              <span class="glif" aria-hidden="true"><AyEvresi aci={e.tur === "new" ? 0 : e.tur === "first-quarter" ? 90 : e.tur === "full" ? 180 : 270} aydinlik={e.tur === "new" ? 0 : e.tur === "full" ? 1 : 0.5} boyut={24} /></span>
-              <span class="dolgu"><b>{t("{0} in {1}", evreYazi(e), isaretAdi(e.isaret))}</b><small>{gunVeSaat(e.an)}</small></span>
-            </li>
-          {/each}
-          {#each hesap.gir as g, i (i)}
-            <li>
-              <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[g.cisim]}</span>
-              <span class="dolgu"><b>{t("{0} enters {1}", cisimAdi(g.cisim), isaretAdi(g.isaret))}</b><small>{tarihYaz(g.an.getTime())}{g.geri ? ` · ${t("retrograde")}` : ""}</small></span>
-            </li>
-          {/each}
-          {#each hesap.tutulma as x, i (i)}
-            <li>
-              <span class="glif" aria-hidden="true"><Simge ad={x.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
-              <span class="dolgu"><b>{t("{0} in {1}", tutulmaYazi(x), isaretAdi(x.isaret))}</b><small>{tarihYaz(x.an.getTime())} {x.an.getFullYear()}</small></span>
-            </li>
-          {/each}
+          {#each hesap.olaylar as o, i (i)}{@render olaySatiri(o)}{/each}
         </ul>
       </section>
     {:else}
@@ -327,7 +372,7 @@
 .ay-karti {
   position: relative;
   isolation: isolate;
-  margin-top: 1.375rem;
+  margin-top: 2rem;
   overflow: hidden;
   padding: 1.3125rem 1.1875rem;
   border: 1px solid var(--gok-ince);
@@ -348,14 +393,14 @@
   position: absolute;
   z-index: -1;
   top: 50%;
-  left: 42px;
+  inset-inline-start: calc(42px - 3.1875rem);
   width: 6.375rem;
   height: 6.375rem;
   border: 1px solid var(--gok-ince);
   border-radius: 50%;
   box-shadow: var(--ay-hale);
   content: "";
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
 }
 
 .ay-ust > div {
@@ -459,8 +504,41 @@
   font-size: 1rem;
 }
 
+.yorum .kucuk-not:first-child {
+  margin-top: 0;
+}
+
 .yorum .tekrar {
   margin-top: 1rem;
+}
+
+.davet {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  padding: 0.375rem;
+}
+
+.davet-dugme {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.8125rem;
+  min-width: 0;
+  padding: 0.625rem;
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.davet-dugme > :global(svg) {
+  flex: 0 0 auto;
+  color: var(--vurgu-yazi);
+}
+
+.davet b {
+  font-size: 1.0625rem;
+  line-height: 1.35;
 }
 
 .ozel {

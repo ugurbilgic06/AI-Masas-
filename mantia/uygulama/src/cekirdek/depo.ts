@@ -99,6 +99,12 @@ export type Kayit = {
   defter?: DefterKaydi[];
   /** Günlük kişisel yorumun önbelleği: tarih (yerel YYYY-AA-GG) ve dil değişince yenilenir. */
   yorum?: { tarih: string; dil: string; metin: string; baslik?: string };
+  /** Herkese açık günlük yorumların önbelleği (burç → yorum): tarih ya da dil değişince baştan başlar. */
+  gunluk?: { tarih: string; dil: string; yorumlar: Record<string, { baslik?: string; metin: string }> };
+  /** Doğum bilgisi yokken Bugün ekranında seçilen burç. */
+  isaret?: string;
+  /** Bugün ekranındaki hatırlatma daveti: göründüğü gün (yalnız o gün durur) ya da kapatıldıysa "kapali". */
+  hatirlatmaDaveti?: string;
   /** Harita ekranındaki yazılı portre: hangi harita (iz) ve dil için yazıldıysa onunla; ikisinden biri değişince yenisi istenir. */
   portre?: { iz: string; dil: string; veri: Portre };
   /** Sabah yorumu bildirimi: açık mı, saat (gece yarısından dakika). */

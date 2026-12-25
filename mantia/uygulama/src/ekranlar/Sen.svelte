@@ -1,9 +1,10 @@
 <script lang="ts">
   // Sen: profil (büyük üçlü, doğum bilgileri), plan ve dakikalar, insanlar, rehber, sabah bildirimi, görünüm,
   // dil, harita ayarları (ev sistemi, BaZi'de güneş saati), yardım, yasal sayfalar, kaynaklar, verileri silme.
+  import { onMount } from "svelte";
   import { t, dil, DILLER, dilSecenekleri } from "../dil/dil";
   import {
-    aboneMi, abonelikYonet, ayarYaz, benimHaritam, bildirimMumkun, durum, git, gorunumSec, gunlukBildirimAc, gunlukBildirimKapat,
+    aboneMi, abonelikYonet, ayarYaz, benimHaritam, bildirimKapaliYazisi, bildirimMumkun, durum, git, gorunumSec, gunlukBildirimAc, gunlukBildirimKapat,
     gunlukBildirimKur, incelemeGirisi, isaretAdi, kaydet, kaydirmaYeri, kayit, kisiler, panelAc, planAdi, satisMumkun, ucretliKapali, verileriSil,
   } from "../cekirdek/uygulama.svelte";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
@@ -33,7 +34,14 @@
     return `${String(Math.floor(dk / 60)).padStart(2, "0")}:${String(dk % 60).padStart(2, "0")}`;
   });
 
+  // Hatırlatma açık ama izin sonradan telefonun ayarından kapatılmış olabilir.
+  let izinYok = $state(false);
+  onMount(async () => {
+    if (kayit.bildirim?.acik) izinYok = !(await gunlukBildirimKur()) && !!kayit.bildirim?.acik;
+  });
+
   async function bildirimDegistir() {
+    izinYok = false;
     if (kayit.bildirim?.acik) await gunlukBildirimKapat();
     else await gunlukBildirimAc(kayit.bildirim?.dk ?? 8 * 60);
   }
@@ -124,7 +132,7 @@
         {#if bildirimMumkun()}
           <div class="satir ic">
             <span class="glif" aria-hidden="true"><Simge ad="zil" boyut={16} /></span>
-            <span class="dolgu">{t("Morning reading reminder")}<small>{t("Each day's Moon and your reading")}</small></span>
+            <span class="dolgu">{t("Morning reading reminder")}<small>{izinYok ? bildirimKapaliYazisi() : t("Each day's Moon and your reading")}</small></span>
             <button class={["anahtar", { acik: kayit.bildirim?.acik }]} role="switch" aria-checked={!!kayit.bildirim?.acik} aria-label={t("Morning reading reminder")} onclick={bildirimDegistir}><i></i></button>
           </div>
           {#if kayit.bildirim?.acik}

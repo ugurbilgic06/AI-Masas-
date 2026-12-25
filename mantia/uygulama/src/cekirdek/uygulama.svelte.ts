@@ -19,7 +19,8 @@ import { ayDurumu, gokOzeti, transitOzeti, yilOzeti } from "../gok/gunluk";
 import { isoTarih, tarihCoz } from "../gok/zaman";
 import { kisiselDongu } from "../gok/sayi";
 import { ISARETLER } from "../gok/temel";
-import { dil, t } from "../dil/dil";
+import { evreAdi } from "../icerik/anlamlar";
+import { dil, kucuk, t } from "../dil/dil";
 
 export type Ekran =
   | "oku" | "bugun" | "harita" | "defter" | "sen"
@@ -53,6 +54,8 @@ export const ui = $state({
   koyuUst: null as Ekran | "onay" | null,
   /** Mağazanın yaş sinyali (yalnız yasanın zorunlu kıldığı yerlerde): "serbest" değilse uygulama kapalı ekranda kalır. */
   yas: "serbest" as YasKarari,
+  /** Ekranların "şimdi"si (ms): dakikada bir ve uygulama öne gelince yenilenir; gece yarısını açık geçen ekran yeni güne döner. */
+  an: Date.now(),
 });
 
 export const okuma = $state({
@@ -239,15 +242,45 @@ export async function uyumYorumu(k: Kisi) {
 /** Yerel bugünün tarihi (YYYY-AA-GG). */
 export const bugunTarih = (d = new Date()) => isoTarih(d.getFullYear(), d.getMonth() + 1, d.getDate());
 
-/** Herkese açık günlük yorum (Güneş burcuna göre; profil yoksa seçilen burç). */
-export async function gunlukYorum(isaret: string) {
-  return gunlukGetir(isaret, bugunTarih());
+/** "Şimdi"yi yeniler; gün döndüyse Bugün başa kayar ve sabah bildirimlerinin yedi günü baştan kurulur. */
+export function anGuncelle() {
+  const once = bugunTarih(new Date(ui.an));
+  ui.an = Date.now();
+  // Süresi okuma ekranının dışındayken dolan yarım okuma deftere geçer.
+  if (!okuma.etkin && kayit.devam && !devamKaydi()) devamiBirak();
+  if (bugunTarih(new Date(ui.an)) === once) return;
+  kaydirmalar.delete("bugun");
+  if (ui.ekran === "bugun") basaKaydir("bugun");
+  if (kayit.bildirim?.acik) void gunlukBildirimKur();
 }
+
+/** Herkese açık günlük yorum (Güneş burcuna göre; profil yoksa seçilen burç): günde bir kez sunucudan, sonra telefonda. */
+export async function gunlukYorum(isaret: string): Promise<{ baslik?: string; metin: string } | null> {
+  const tarih = bugunTarih();
+  const bugunku = () => (kayit.gunluk?.tarih === tarih && kayit.gunluk.dil === dil() ? kayit.gunluk.yorumlar : null);
+  const hazir = bugunku()?.[isaret];
+  if (hazir) return hazir;
+  const r = await gunlukGetir(isaret, tarih);
+  if (!r?.metin) return null;
+  const yorum = { metin: r.metin, ...(r.baslik ? { baslik: r.baslik } : {}) };
+  kayit.gunluk = { tarih, dil: dil(), yorumlar: { ...bugunku(), [isaret]: yorum } };
+  kaydet();
+  return yorum;
+}
+
+/** Doğum bilgisi yokken Bugün'de seçilen burç hatırlanır. */
+export function isaretHatirla(isaret: string) {
+  kayit.isaret = isaret;
+  kaydet();
+}
+
+/** Bugünün kişisel yorumu telefonda mı (plan daha okunmadıysa ya da çevrimdışıyken de gösterilir). */
+export const kisiselYorumHazir = () => kayit.yorum?.tarih === bugunTarih() && kayit.yorum.dil === dil();
 
 /** Kişiye özel günlük yorum: günde bir kez sunucudan, sonra telefonda. */
 export async function kisiselYorum(yenile = false): Promise<{ ok: boolean; baslik?: string; metin?: string; kod?: string; neden?: string }> {
   const tarih = bugunTarih();
-  if (!yenile && kayit.yorum?.tarih === tarih && kayit.yorum.dil === dil()) return { ok: true, baslik: kayit.yorum.baslik, metin: kayit.yorum.metin };
+  if (!yenile && kayit.yorum && kisiselYorumHazir()) return { ok: true, baslik: kayit.yorum.baslik, metin: kayit.yorum.metin };
   const k = benimHaritam();
   if (!k) return { ok: false, kod: "profil", neden: t("Add your birth details first.") };
   const simdi = new Date();
@@ -378,6 +411,7 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
         }
       : undefined,
     devamYaz: (x) => {
+      if (kayit.devam && kayit.devam.kimlik !== kimlik) yarimiSakla(kayit.devam);
       kayit.devam = {
         kimlik,
         tur: tur.id,
@@ -416,6 +450,10 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   git("okuma");
 }
 
+/** Okumadan deftere yazılacak bir şey kaldı mı. */
+const icerikVar = (s: Pick<Sonuc, "ozet" | "kartlar" | "semboller" | "cizgiler" | "bolumler" | "sureDk">) =>
+  !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.bolumler.length || s.sureDk >= 2);
+
 /** Okuma bitti: deftere yazılır (devam eden okumada önceki kayıt güncellenir). Defter kaydının kimliğini döndürür. */
 function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: string; rehber: string }): string | undefined {
   const tur = okuma.etkin?.tur ?? ui.tur;
@@ -423,7 +461,7 @@ function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: stri
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (o && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(o.kalan));
   okuma.etkin = null;
-  const icerik = !!(s.ozet || s.kartlar.length || s.semboller.length || s.cizgiler.length || s.bolumler.length || s.sureDk >= 2);
+  const icerik = icerikVar(s);
   if (tur && icerik && oncekiKayit && defter().some((k) => k.id === oncekiKayit)) okuma.defterId = defterGuncelle(oncekiKayit, s);
   else okuma.defterId = tur && icerik ? defterEkle(tur.id, s, ek.niyet, ek.rehber) : null;
   okuma.sonuc = s;
@@ -454,11 +492,33 @@ export function okumayaDevam() {
   okumaBaslat(turBul(d.tur), { niyet: d.niyet, acilim: d.acilim, cekilen: d.cekilen as Kart[] | undefined, atilan: d.atilan as Cizgi[] | undefined, fincanHazir: d.fincanHazir, devam: d });
 }
 
-/** Yarım okumanın kaydını siler (kullanıcı vazgeçti ya da süresi geçti). */
-export function devamiBirak() {
+/** Okuma sürerken uygulama kapandıysa okuma deftere hiç yazılmamıştır: yarım okuma silinmeden önce deftere geçer.
+ *  Defter kaydının kimliğini döndürür. */
+function yarimiSakla(d: DevamKaydi): string | undefined {
+  if (d.defterId) return d.defterId;
+  const s: Sonuc = {
+    kod: "yarim", neden: null, sureDk: d.dk, kare: null, sonNot: null, ozet: d.ozet, semboller: d.semboller,
+    kartlar: d.kartlar as Kart[], cizgiler: d.cizgiler as Cizgi[], bolumler: d.bolumler ?? [], iz: d.iz,
+  };
+  return icerikVar(s) ? defterEkle(d.tur, s, d.niyet, d.rehber, d.t) : undefined;
+}
+
+/** Yarım okumanın kaydını kaldırır (süresi geçti); okuma defterde kalır. */
+export function devamiBirak(): string | undefined {
   if (!kayit.devam) return;
+  const id = yarimiSakla($state.snapshot(kayit.devam) as DevamKaydi);
   delete kayit.devam;
   kaydet();
+  return id;
+}
+
+/** Ana sayfadaki kart kapatıldı: aynı okuma hemen "son okuman" diye geri gelmez, defterde durur. */
+export function devamiKapat() {
+  const defterdeydi = !!kayit.devam?.defterId;
+  const id = devamiBirak();
+  if (!id) return;
+  sonOkumayiGizle(id);
+  if (!defterdeydi) bildir(t("Saved to your journal"));
 }
 
 // ---------- rehberin hafızası ve defterden devam ----------
@@ -613,6 +673,7 @@ function defterGuncelle(id: string, s: Sonuc): string {
   if (!k) return id;
   k.dk = Math.max(k.dk ?? 0, s.sureDk);
   k.son = Date.now();
+  if (kayit.sonGizli === id) delete kayit.sonGizli; // yeniden sürdürüldü: kartı yine görünebilir
   if (s.ozet) k.ozet = s.ozet;
   if (s.iz.length) k.iz = s.iz;
   if (s.semboller.length) k.semboller = s.semboller;
@@ -627,11 +688,11 @@ function defterGuncelle(id: string, s: Sonuc): string {
   return id;
 }
 
-export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: string): string {
+export function defterEkle(tur: OkumaTuru, s: Sonuc, niyet?: string, rehber?: string, zaman = Date.now()): string {
   const k: DefterKaydi = {
     id: rastgeleId(),
     tur,
-    zaman: Date.now(),
+    zaman,
     dk: s.sureDk,
     ...(s.ozet ? { ozet: s.ozet } : {}),
     ...(niyet?.trim() ? { niyet: niyet.trim().slice(0, 300) } : {}),
@@ -686,8 +747,17 @@ export const metniPaylas = (metin: string) => metinPaylas(metin);
 // ---------- günlük bildirim ----------
 export const bildirimMumkun = () => bildirimVar();
 
-/** Önümüzdeki 7 gün için sabah bildirimleri: her günün Ay burcu ve evresiyle. */
-export async function gunlukBildirimKur(): Promise<boolean> {
+// Kurma ve iptal sırayla yürür: kapatılan hatırlatma, süren bir kurulumla geri gelmesin.
+let bildirimSira: Promise<unknown> = Promise.resolve();
+
+/** Önümüzdeki 7 gün için sabah bildirimleri: her günün Ay burcu ve evresiyle. Kapalıysa ya da izin yoksa false. */
+export function gunlukBildirimKur(): Promise<boolean> {
+  const is = bildirimSira.then(bildirimleriYaz);
+  bildirimSira = is.catch(() => {});
+  return is;
+}
+
+async function bildirimleriYaz(): Promise<boolean> {
   const b = kayit.bildirim;
   if (!b?.acik) {
     await planBildirimleriIptal();
@@ -698,24 +768,36 @@ export async function gunlukBildirimKur(): Promise<boolean> {
     z.setDate(z.getDate() + i);
     z.setHours(Math.floor(b.dk / 60), b.dk % 60, 0, 0);
     const a = ayDurumu(z);
-    const evre = t(a.evre.replace(/-/g, " "));
-    return { zaman: z, baslik: t("Your day with Mantia"), metin: t("Moon in {0}, {1}. Tap for your reading.", t(a.isaret.charAt(0).toUpperCase() + a.isaret.slice(1)), evre), ek: { ekran: "bugun" } };
+    return { zaman: z, baslik: t("Your day with Mantia"), metin: t("Moon in {0}, {1}. Tap for your reading.", isaretAdi(a.isaret), kucuk(evreAdi(a.evre))), ek: { ekran: "bugun" } };
   });
   return planBildirimleriKur(liste);
 }
 
+/** İzin yalnız kişi hatırlatmayı açarken istenir. Verilmediyse nereden açılacağı söylenir. */
 export async function gunlukBildirimAc(dk = 8 * 60): Promise<boolean> {
   const izin = await bildirimIzni();
   kayit.bildirim = { acik: izin, dk };
   kaydet();
   if (izin) await gunlukBildirimKur();
+  else bildir(bildirimKapaliYazisi(), 6000);
   return izin;
+}
+export const bildirimKapaliYazisi = () => t("Notifications are off for Mantia. You can allow them in your phone's settings.");
+
+/** Bugün'deki hatırlatma daveti: hatırlatmaya hiç dokunmamış kişiye tek bir gün görünür. */
+export const hatirlatmaDavetiVar = () =>
+  bildirimMumkun() && !kayit.bildirim && (!kayit.hatirlatmaDaveti || kayit.hatirlatmaDaveti === bugunTarih(new Date(ui.an)));
+export function hatirlatmaDaveti(ne: "goruldu" | "kapat") {
+  const yeni = ne === "kapat" ? "kapali" : bugunTarih();
+  if (kayit.hatirlatmaDaveti === yeni) return;
+  kayit.hatirlatmaDaveti = yeni;
+  kaydet();
 }
 
 export async function gunlukBildirimKapat() {
   kayit.bildirim = { acik: false, dk: kayit.bildirim?.dk ?? 8 * 60 };
   kaydet();
-  await planBildirimleriIptal();
+  await gunlukBildirimKur();
 }
 
 // ---------- açılış ----------
@@ -739,7 +821,8 @@ export async function yasBak() {
 export async function baslat() {
   geriTusu(geri);
   bildirimDokunusu((ek) => {
-    if (ek.ekran === "bugun") git("bugun");
+    // Süren okuma bildirimle yarıda bırakılmaz.
+    if (ek.ekran === "bugun" && !okuma.etkin) git("bugun");
   });
   let gizliydi = document.hidden;
   document.addEventListener("visibilitychange", () => {
@@ -748,6 +831,7 @@ export async function baslat() {
     gizliydi = document.hidden;
     okuma.etkin?.gorunurluk(document.hidden);
     if (document.hidden) return;
+    anGuncelle();
     void acilisSay();
     // Bölge kapısı bellekte kalmış uygulamada takılı kalmasın: açık bir ülkeye dönen yeniden sorar.
     // Bağlantı kopmuştu ya da bilgi eskidi (yenilenen dakikalar, açılan servis) ise de sorulur.
@@ -760,8 +844,9 @@ export async function baslat() {
   window.addEventListener("online", agDegisti);
   window.addEventListener("offline", agDegisti);
   void acilisSay();
-  // Süresi geçen yarım okuma kaydı silinir.
+  // Süresi geçen yarım okuma deftere geçer.
   if (kayit.devam && Date.now() - kayit.devam.t > DEVAM_MS) devamiBirak();
+  window.setInterval(anGuncelle, 60_000);
   if (kayit.onay && !profilVar() && !kayit.dogumSonra) ui.ekran = "kurulum";
   await durumYenile();
   ui.yuklendi = true;
@@ -904,4 +989,4 @@ export const isaretAdi = (i: string) => t(i.charAt(0).toUpperCase() + i.slice(1)
 export { ISARETLER };
 
 // Yerel denemede (vite dev) ekran betikleri durumu buradan sürer; mağaza paketinde yoktur.
-if (import.meta.env.DEV && typeof window !== "undefined") (window as unknown as { __mantia: unknown }).__mantia = { okuma, ui, kayit, durum, git, geri, hazirlikAc, okumaBaslat, profilKaydet, durumYenile };
+if (import.meta.env.DEV && typeof window !== "undefined") (window as unknown as { __mantia: unknown }).__mantia = { okuma, ui, kayit, durum, git, geri, hazirlikAc, okumaBaslat, profilKaydet, durumYenile, anGuncelle };
