@@ -51,6 +51,7 @@ Site (tanıtım ve tarif sayfaları): yerelde `/` uygulamayı açar; tanıtım s
 - `satin-alma.mjs`: satın alma ekranları, sahte mağaza eklentisiyle: planlar ve ek dakika paketleri, vazgeçme, mağaza hatası, süre bitince ek dakika alıp kaldığı adımdan sürdürme, abonelik ekranından geri dönüş, abonenin yalnız ek dakika görmesi, paketler yüklenemezse yeniden deneme. Denemede satış açılır, sonda kapanır.
 - `ios-satinalma/`: iPhone'da satın almanın uçtan uca denemesi (macOS gerekir; iş akışı `sofrato-ios-satinalma.yml`): uygulamanın kendisi benzeticide açılır, Xcode'un sahte mağazasından ek dakika ve abonelik alır, yeni telefonda geri yükler; plan ve dakikaları depodaki sunucu kodu verir. Yalnız RevenueCat'in sunucusu taklittir, para geçmez.
 - `yas.mjs`: mağazanın yaş sinyali, sahte eklentiyle: 18 yaş altında ve yaş paylaşılmadığında canlı şef ve Şefe sor açılmaz, sunucuya bağlanılmaz; 18 ve üstünde, eklenti yokken ve mağaza zorunlu demezken şef olağan başlar.
+- `tarif-denetle.mjs [--bozma]` (tarayıcı ve yerel düzen istemez): `web/tarifler.json` ile bütün çevirileri denetler: et, balık ve kanatlı sıcaklıkları, alerjen listesi, malzeme ile adım uyumu, çeviride kayan sayılar ve eksik uyarılar. `--bozma` bilerek bozulan veriyi yakalayıp yakalamadığını sınar. Uyarılar kusur değildir, elle bakılır.
 - Ekran ya da akış değiştiğinde ikisini de çalıştır; geçmeyen denemeyi düzelt, kapatma.
 
 ## Durdur

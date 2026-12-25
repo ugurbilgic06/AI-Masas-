@@ -51,7 +51,7 @@ function gir(cihaz, sureMs = 0, platform = "deneme") {
 }
 
 const sayfa = await (await fetch(`${S}/yonetim?kod=${KOD}`)).text();
-const once = Object.fromEntries(["satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn", "butce_pay_usd", "inceleme_bitis", "magaza_ios", "magaza_android"]
+const once = Object.fromEntries(["satis_acik", "rc_ios", "ucretsiz_sn", "ip_gunluk_sn", "gunluk_tavan_sn", "odemeli_tavan_sn", "butce_pay_usd", "inceleme_bitis", "magaza_ios", "magaza_android", "desen_acik"]
   .map((k) => [k, (sayfa.match(new RegExp(`name="${k}" value="([^"]*)"`)) || [])[1]]).filter(([, v]) => v !== undefined));
 const eskiRc = JSON.parse(fs.existsSync(RC) ? fs.readFileSync(RC, "utf8") || "{}" : "{}");
 try {
@@ -65,7 +65,7 @@ try {
     },
   }));
   const GENIS = { gunluk_tavan_sn: "100000", odemeli_tavan_sn: "180000" };
-  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "600", ip_gunluk_sn: "100000", ...GENIS });
+  await ayar({ satis_acik: "1", rc_ios: "appl_yerel_deneme", ucretsiz_sn: "600", ip_gunluk_sn: "100000", desen_acik: "1", ...GENIS }); // tarif okuma kapalıyken bütçe sınırı sınanamaz
   const p0 = await durum(paketli, true), a0 = await durum(abone, true);
   not("satın almalar okundu", p0.plan === "ucretsiz" && p0.paket_sn === 600 && a0.plan === "sef", `paketli ${p0.plan} + ${p0.paket_sn} sn, abone ${a0.plan}`);
 
