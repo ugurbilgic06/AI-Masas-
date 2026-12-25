@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Ay evresi çizimi: aydınlık kısım altın, karanlık kısım gece. aci: 0 yeni ay, 180 dolunay (büyürken sağ yarı aydınlık).
+  // Ay evresi çizimi: aydınlık kısım altın, karanlık kısım gece mavisi. aci: 0 yeni ay, 180 dolunay (büyürken sağ yarı aydınlık).
   let { aci, aydinlik, boyut = 56 }: { aci: number; aydinlik: number; boyut?: number } = $props();
 
   const r = 10;
@@ -31,7 +31,7 @@ svg {
 }
 
 .karanlik {
-  fill: var(--ay-karanlik);
+  fill: var(--gok);
 }
 
 .aydinlik {

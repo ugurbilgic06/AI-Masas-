@@ -1079,3 +1079,101 @@ input.alan:disabled {
     transform: none !important;
   }
 }
+
+/* İçerik ekranları (Bugün, Harita, Yıl, Uyum, Sen): örtünün ya da tek bir kâğıdın üstünde başlık ve ince çizgili satırlar. */
+.cizgili {
+  --satir-cizgi: var(--serit);
+}
+
+.yuzey .cizgili,
+.cizgili.kagitta {
+  --satir-cizgi: var(--cizgi);
+}
+
+.cizgili > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-block: 0.8125rem;
+  border-top: 1px solid var(--satir-cizgi);
+}
+
+.cizgili > li:last-child {
+  border-bottom: 1px solid var(--satir-cizgi);
+}
+
+.cizgili b {
+  font-size: 1.0625rem;
+  font-weight: 680;
+  line-height: 1.35;
+  letter-spacing: -0.008em;
+}
+
+.cizgili .dolgu > b {
+  display: block;
+}
+
+.cizgili .dolgu small {
+  margin-top: 0.125rem;
+}
+
+/* Satırın başındaki gezegen, açı ya da sayı: zemini ve çerçevesi yok, yazıyla aynı mürekkep. */
+.im {
+  display: grid;
+  flex: 0 0 1.625rem;
+  place-items: center;
+  height: 1.4375rem;
+  font-size: 1.3125rem;
+  line-height: 1;
+}
+
+/* Yan yana kısa bilgiler: aralarında nokta değil boşluk durur. */
+.ayrik {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.875rem;
+}
+
+.dolgu small.ayrik {
+  display: flex;
+}
+
+/* Örtünün üstünde, başka ekrana götüren satır. */
+.gecis {
+  display: flex;
+  align-items: center;
+  gap: 0.8125rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding-block: 0.8125rem;
+  border-top: 1px solid var(--serit);
+  color: var(--murekkep);
+  text-align: start;
+}
+
+.gecis:last-of-type {
+  border-bottom: 1px solid var(--serit);
+}
+
+.gecis b {
+  display: block;
+  font-size: 1.0625rem;
+  font-weight: 680;
+  line-height: 1.35;
+}
+
+.gecis > svg:last-child {
+  color: var(--ikincil);
+}
+
+.gecis .dolgu small {
+  margin-top: 0.125rem;
+}
+
+.yalniz-okuyucu {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

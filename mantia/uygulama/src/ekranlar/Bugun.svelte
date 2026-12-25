@@ -1,6 +1,7 @@
 <script lang="ts">
   // Bugün: kişiye özel ya da burca göre günlük yorum, Ay, sırada ne var, transitler, numeroloji, retrolar, yaklaşan gök olayları,
-  // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (o gün telefonda saklanır).
+  // melek sayısı. Hesaplar telefonda; yorum metni sunucudan (o gün telefonda saklanır). Yorum, masaya bırakılmış günün
+  // kâğıdıdır; Ay köşesine konmuş bir tabaktır, gerisi örtünün üstünde ince çizgili satırlardır.
   import { untrack } from "svelte";
   import { dil, t } from "../dil/dil";
   import { ondalik, yuzde } from "../dil/sayi";
@@ -14,6 +15,7 @@
   import { ayBurcuAnlami, cisimAdi, evreAdi, evreAnlami, geriAnlami, kisiselGunAnlami, melekAnlami, transitCumlesi } from "../icerik/anlamlar";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import AyEvresi from "../tasarim/bilesenler/AyEvresi.svelte";
+  import Tabak from "../tasarim/bilesenler/Tabak.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
   import { sigdir } from "../tasarim/sigdir";
   import { gunlukPaylasimi } from "../paylasim/icerik";
@@ -160,20 +162,20 @@
 {#snippet olaySatiri(o: GokOlayi)}
   <li>
     {#if o.ne === "durus"}
-      <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
-      <span class="dolgu">
+      <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
+      <span class="dolgu yan">
         <b>{o.x.tur === "retrograde" ? t("{0} turns retrograde", cisimAdi(o.x.cisim)) : t("{0} turns direct", cisimAdi(o.x.cisim))}</b>
-        <small>{tarihYaz(o.an.getTime())} · {o.x.derece}° {isaretAdi(o.x.isaret)}</small>
+        <small class="ayrik"><span>{tarihYaz(o.an.getTime())}</span><span>{o.x.derece}° {isaretAdi(o.x.isaret)}</span></small>
       </span>
     {:else if o.ne === "evre"}
-      <span class="glif" aria-hidden="true"><AyEvresi aci={o.x.tur === "new" ? 0 : o.x.tur === "first-quarter" ? 90 : o.x.tur === "full" ? 180 : 270} aydinlik={o.x.tur === "new" ? 0 : o.x.tur === "full" ? 1 : 0.5} boyut={24} /></span>
-      <span class="dolgu"><b>{t("{0} in {1}", evreYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{gunVeSaat(o.an)}</small></span>
+      <span class="im" aria-hidden="true"><AyEvresi aci={o.x.tur === "new" ? 0 : o.x.tur === "first-quarter" ? 90 : o.x.tur === "full" ? 180 : 270} aydinlik={o.x.tur === "new" ? 0 : o.x.tur === "full" ? 1 : 0.5} boyut={22} /></span>
+      <span class="dolgu yan"><b>{t("{0} in {1}", evreYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{gunVeSaat(o.an)}</small></span>
     {:else if o.ne === "giris"}
-      <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
-      <span class="dolgu"><b>{t("{0} enters {1}", cisimAdi(o.x.cisim), isaretAdi(o.x.isaret))}</b><small>{tarihYaz(o.an.getTime())}{o.x.geri ? ` · ${t("retrograde")}` : ""}</small></span>
+      <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[o.x.cisim]}</span>
+      <span class="dolgu yan"><b>{t("{0} enters {1}", cisimAdi(o.x.cisim), isaretAdi(o.x.isaret))}</b><small class="ayrik"><span>{tarihYaz(o.an.getTime())}</span>{#if o.x.geri}<span>{t("retrograde")}</span>{/if}</small></span>
     {:else}
-      <span class="glif" aria-hidden="true"><Simge ad={o.x.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
-      <span class="dolgu"><b>{t("{0} in {1}", tutulmaYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{tarihYaz(o.an.getTime())} {o.an.getFullYear()}</small></span>
+      <span class="im" aria-hidden="true"><Simge ad={o.x.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
+      <span class="dolgu yan"><b>{t("{0} in {1}", tutulmaYazi(o.x), isaretAdi(o.x.isaret))}</b><small>{tarihYaz(o.an.getTime())} {o.an.getFullYear()}</small></span>
     {/if}
   </li>
 {/snippet}
@@ -183,14 +185,20 @@
 <div class="ekran sekmeli" {@attach kaydirmaYeri("bugun")}>
   <div class="icerik">
     <header class="bas">
-      <p class="ust-yazi">{tarih(simdi, { weekday: "long", day: "numeric", month: "long" })}</p>
       <h1 class="h1">{t("Today")}</h1>
     </header>
 
-    <section class="bolum">
-      <div class="bolum-baslik">
+    <section class="yaprak yuzey">
+      <p class="gun">
+        <span class="yalniz-okuyucu">{tarih(simdi, { weekday: "long", day: "numeric", month: "long" })}</span>
+        <span class="gun-sayi" aria-hidden="true">{simdi.getDate()}</span>
+        <span class="gun-ad" aria-hidden="true"><b>{tarih(simdi, { weekday: "long" })}</b> <span>{tarih(simdi, { month: "long", year: "numeric" })}</span></span>
+      </p>
+      <span class="ay-tabak"><Tabak boyut="100%"><AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} /></Tabak></span>
+
+      <div class="yorum-ust">
         <h2 {@attach sigdir()}>{yorum?.kisisel ? t("Your reading") : t("{0} today", isaretAdi(isaret))}</h2>
-        {#if yorum?.kisisel}<span class="cip altin">{t("Personal")}</span>{/if}
+        {#if yorum?.kisisel}<span class="cip">{t("Personal")}</span>{/if}
       </div>
 
       {#if !k}
@@ -203,74 +211,67 @@
         </div>
       {/if}
 
-      <article class="yorum yuzey" aria-busy={yorumYukleniyor}>
+      <article class="yorum" aria-busy={yorumYukleniyor}>
         {#if yorumYukleniyor && !yorum}
           <div class="iskelet" aria-hidden="true"><i></i><i></i><i></i></div>
         {:else if yorum?.metin}
-          {#if yorum.baslik}<h3 class="h3">{yorum.baslik}</h3>{/if}
+          {#if yorum.baslik}<h3 class="h2">{yorum.baslik}</h3>{/if}
           <p>{yorum.metin}</p>
         {/if}
         {#if yorumHatasi}<p class="kucuk-not">{yorumHatasi}</p>{/if}
         {#if !yorumYukleniyor && (yorumHatasi || !yorum)}<button class="dugme ikincil tekrar" onclick={() => void yorumYukle()}>{t("Try again")}</button>{/if}
       </article>
-
-      {#if yorum && !yorumYukleniyor}
-        {#key `${isaret}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share today's reading")} />{/key}
-      {/if}
-
-      {#if davet}
-        <div class="davet yuzey">
-          <button class="davet-dugme" onclick={hatirlatmaAc}>
-            <Simge ad="zil" boyut={22} />
-            <span class="dolgu"><b>{t("Morning reading reminder")}</b><small>{t("Each day's Moon and your reading")}</small></span>
-          </button>
-          <button class="ikon-dugme" onclick={() => hatirlatmaDaveti("kapat")} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
-        </div>
-      {/if}
-
-      {#if !yorum?.kisisel}
-        {#if !k}
-          <button class="cagri yuzey" onclick={() => git("kurulum")}>
-            <Simge ad="harita" boyut={22} />
-            <span class="dolgu"><b>{t("Make Today about you")}</b><small>{t("Add your birth details to see the transits touching your own chart.")}</small></span>
-            <Simge ad="sag" boyut={18} />
-          </button>
-        {:else if satisMumkun()}
-          <button class="cagri yuzey" onclick={() => git("abonelik")}>
-            <Simge ad="kilit" boyut={22} />
-            <span class="dolgu"><b>{t("Your personal daily reading")}</b><small>{t("Written each morning from your chart and today's transits. Included with Mantia Plus.")}</small></span>
-            <Simge ad="sag" boyut={18} />
-          </button>
-        {/if}
-      {/if}
     </section>
 
-    <section class="ay-karti">
-      <div class="ay-ust">
-        <AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={84} />
-        <div>
-          <p class="ust-yazi">{evreAdi(ay.evre)} · {yuzde(ay.aydinlik)}</p>
-          <h2 {@attach sigdir()}>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret">{ISARET_SEMBOL[ay.isaret]}</span></h2>
-        </div>
+    {#if yorum && !yorumYukleniyor}
+      {#key `${isaret}:${yorum?.metin ?? ""}`}<PaylasimSatiri hazirla={kartHazirla} baslik={t("Share today's reading")} />{/key}
+    {/if}
+
+    {#if davet || (!yorum?.kisisel && (!k || satisMumkun()))}
+      <div class="cagrilar">
+        {#if davet}
+          <div class="davet">
+            <button class="gecis" onclick={hatirlatmaAc}>
+              <span class="dolgu"><b>{t("Morning reading reminder")}</b><small>{t("Each day's Moon and your reading")}</small></span>
+            </button>
+            <button class="ikon-dugme" onclick={() => hatirlatmaDaveti("kapat")} aria-label={t("Dismiss")}><Simge ad="kapat" boyut={18} /></button>
+          </div>
+        {/if}
+        {#if !yorum?.kisisel}
+          {#if !k}
+            <button class="gecis" onclick={() => git("kurulum")}>
+              <span class="dolgu"><b>{t("Make Today about you")}</b><small>{t("Add your birth details to see the transits touching your own chart.")}</small></span>
+              <Simge ad="sag" boyut={18} />
+            </button>
+          {:else if satisMumkun()}
+            <button class="gecis" onclick={() => git("abonelik")}>
+              <span class="dolgu"><b>{t("Your personal daily reading")}</b><small>{t("Written each morning from your chart and today's transits. Included with Mantia Plus.")}</small></span>
+              <Simge ad="sag" boyut={18} />
+            </button>
+          {/if}
+        {/if}
       </div>
+    {/if}
+
+    <section class="bolum ay-bolum">
+      <h2 class="h2" {@attach sigdir()}>{t("Moon in {0}", isaretAdi(ay.isaret))} <span class="isaret" aria-hidden="true">{ISARET_SEMBOL[ay.isaret]}</span></h2>
+      <p class="ust-yazi ayrik"><span>{evreAdi(ay.evre)}</span><span>{yuzde(ay.aydinlik)}</span></p>
       <p class="ay-metin">{evreAnlami(ay.evre)} {ayBurcuAnlami(ay.isaret)}</p>
       {#if hesap}
-        <div class="ay-alt">
-          {#if hesap.bosta.simdi}
-            <span class="cip uyari-cip"><Simge ad="kum" boyut={15} />{t("Void of course until {0}", saatDakika(hesap.bosta.bit))}</span>
-          {/if}
-          <span class="cip">{t("Enters {0} {1}", isaretAdi(hesap.giris.isaret), gunVeSaat(hesap.giris.an))}</span>
-        </div>
+        <p class="ay-alt">
+          {#if hesap.bosta.simdi}<b>{t("Void of course until {0}", saatDakika(hesap.bosta.bit))}</b>{/if}
+          <span>{t("Enters {0} {1}", isaretAdi(hesap.giris.isaret), gunVeSaat(hesap.giris.an))}</span>
+        </p>
       {/if}
     </section>
 
     {#if hesap}
       <section class="bolum">
         <div class="bolum-baslik"><h2>{t("Coming up")}</h2></div>
-        <ul class="satirlar yuzey">
+        <ul class="cizgili">
           <li>
-            <span class="glif" aria-hidden="true"><AyEvresi aci={yarinAy.aci} aydinlik={yarinAy.aydinlik} boyut={24} /></span>
-            <span class="dolgu"><b>{t("Moon in {0}", isaretAdi(yarinAy.isaret))}</b><small>{t("{0} · {1}", t("Tomorrow"), evreAdi(yarinAy.evre))}</small></span>
+            <span class="im" aria-hidden="true"><AyEvresi aci={yarinAy.aci} aydinlik={yarinAy.aydinlik} boyut={22} /></span>
+            <span class="dolgu"><b>{t("Moon in {0}", isaretAdi(yarinAy.isaret))}</b><small class="ayrik"><span>{t("Tomorrow")}</span><span>{evreAdi(yarinAy.evre)}</span></small></span>
           </li>
           {#if siradaki}{@render olaySatiri(siradaki)}{/if}
         </ul>
@@ -281,14 +282,14 @@
       <section class="bolum">
         <div class="bolum-baslik"><h2>{t("Transits to your chart")}</h2></div>
         {#if hesap.transit.length}
-          <ul class="satirlar yuzey">
+          <ul class="cizgili">
             {#each hesap.transit.slice(0, tumTransitler ? 24 : 5) as x, i (i)}
               {const c = $derived(transitCumlesi(x.transit, x.natal, x.tur))}
               <li>
-                <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[x.transit]}</span>
+                <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[x.transit]}</span>
                 <span class="dolgu">
                   <b>{c.baslik}</b>
-                  <small>{c.tema} · {ondalik(x.orb)}° · {x.yaklasiyor ? t("building") : t("easing")}</small>
+                  <small class="ayrik"><span>{c.tema}</span><span>{ondalik(x.orb)}°, {x.yaklasiyor ? t("building") : t("easing")}</span></small>
                 </span>
               </li>
             {/each}
@@ -300,25 +301,28 @@
           <p class="kucuk-not">{t("No close transits today. A quiet sky for you.")}</p>
         {/if}
 
-        {#if hesap.saturn}
-          <div class="ozel yuzey">
-            <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL.saturn}</span>
-            <div>
-              <b>{hesap.saturn.durum === "active" ? t("Your Saturn return is here") : hesap.saturn.durum === "approaching" ? t("Your Saturn return is approaching") : t("You've just come through your Saturn return")}</b>
-              <small>{t("Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.")}</small>
-              <small class="tarihler">{t("Exact: {0}", hesap.saturn.gecisler.map((d) => tarihYaz(d.getTime()) + " " + d.getFullYear()).join(" · "))}</small>
-            </div>
-          </div>
-        {/if}
-
-        {#if hesap.donus}
-          <div class="ozel yuzey">
-            <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL.sun}</span>
-            <div>
-              <b>{gunKaldi(hesap.donus) === 0 ? t("Happy solar return!") : t("Solar return in {0} days", gunKaldi(hesap.donus))}</b>
-              <small>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</small>
-            </div>
-          </div>
+        {#if hesap.saturn || hesap.donus}
+          <ul class="cizgili donusler">
+            {#if hesap.saturn}
+              <li>
+                <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL.saturn}</span>
+                <span class="dolgu">
+                  <b>{hesap.saturn.durum === "active" ? t("Your Saturn return is here") : hesap.saturn.durum === "approaching" ? t("Your Saturn return is approaching") : t("You've just come through your Saturn return")}</b>
+                  <small>{t("Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.")}</small>
+                  <small class="tarihler">{t("Exact: {0}", hesap.saturn.gecisler.map((d) => tarihYaz(d.getTime()) + " " + d.getFullYear()).join(" · "))}</small>
+                </span>
+              </li>
+            {/if}
+            {#if hesap.donus}
+              <li>
+                <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL.sun}</span>
+                <span class="dolgu">
+                  <b>{gunKaldi(hesap.donus) === 0 ? t("Happy solar return!") : t("Solar return in {0} days", gunKaldi(hesap.donus))}</b>
+                  <small>{t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(hesap.donus.getTime()))}</small>
+                </span>
+              </li>
+            {/if}
+          </ul>
         {/if}
       </section>
     {/if}
@@ -326,22 +330,24 @@
     {#if dongu}
       <section class="bolum">
         <div class="bolum-baslik"><h2>{t("Your numbers today")}</h2></div>
-        <div class="sayilar" {@attach sigdir("span")}>
-          <div class="yuzey"><span>{t("Personal year")}</span><b>{dongu.yil}</b></div>
-          <div class="yuzey"><span>{t("Month")}</span><b>{dongu.ay}</b></div>
-          <div class="yuzey altin-kutu"><span>{t("Day")}</span><b>{dongu.gun}</b></div>
+        <div class="bugun-sayi">
+          <b>{dongu.gun}</b>
+          <p><span class="ust-yazi">{t("Day")}</span>{kisiselGunAnlami(dongu.gun)}</p>
         </div>
-        <p class="kucuk-not">{kisiselGunAnlami(dongu.gun)}</p>
+        <dl class="dongu">
+          <div><dt>{t("Personal year")}</dt><dd>{dongu.yil}</dd></div>
+          <div><dt>{t("Month")}</dt><dd>{dongu.ay}</dd></div>
+        </dl>
       </section>
     {/if}
 
     {#if hesap}
       <section class="bolum">
         <div class="bolum-baslik"><h2>{t("The sky this month")}</h2></div>
-        <ul class="satirlar yuzey">
+        <ul class="cizgili">
           {#each hesap.geri.filter((c) => c !== "pluto" || hesap!.geri.length < 3) as c (c)}
             <li>
-              <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[c]}</span>
+              <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[c]}</span>
               <span class="dolgu"><b>{t("{0} is retrograde", cisimAdi(c))}</b><small>{geriAnlami(c)}</small></span>
             </li>
           {/each}
@@ -356,10 +362,9 @@
       <div class="bolum-baslik"><h2>{t("Seeing a number?")}</h2></div>
       <input class="alan" type="text" inputmode="numeric" maxlength="8" placeholder={t("Like 11:11 or 444")} bind:value={melekGirdi} aria-label={t("Angel number")} />
       {#if melek && melekOkuma}
-        <div class="melek yuzey" aria-live="polite">
+        <div class="melek" aria-live="polite">
           <b class="melek-sayi">{melek.sayi}</b>
-          <p>{t("Often read as a sign of {0}.", melekOkuma.anlam)}</p>
-          <small>{melekOkuma.desen}</small>
+          <div><p>{t("Often read as a sign of {0}.", melekOkuma.anlam)}</p><small>{melekOkuma.desen}</small></div>
         </div>
       {/if}
     </section>
@@ -369,133 +374,101 @@
 </div>
 
 <style>
-.ay-karti {
+/* Günün kâğıdı: köşesine Ay'ın tabağı konmuş takvim yaprağı. */
+.yaprak {
   position: relative;
-  isolation: isolate;
-  margin-top: 2rem;
-  overflow: hidden;
-  padding: 1.3125rem 1.1875rem;
-  border: 1px solid var(--gok-ince);
-  border-radius: 1.5rem;
-  background: var(--ay-sahne);
-  box-shadow: var(--gok-golge);
-  color: var(--gok-yazi);
-}
-
-.ay-ust {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.ay-ust::before {
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  inset-inline-start: calc(42px - 3.1875rem);
-  width: 6.375rem;
-  height: 6.375rem;
-  border: 1px solid var(--gok-ince);
-  border-radius: 50%;
-  box-shadow: var(--ay-hale);
-  content: "";
-  transform: translateY(-50%);
-}
-
-.ay-ust > div {
-  min-width: 0;
-}
-
-.ay-ust .ust-yazi {
-  color: var(--gok-altin);
-  font-size: 0.75rem;
-  letter-spacing: 0.095em;
-}
-
-.ay-ust h2 {
-  margin-top: 0.375rem;
-  font-family: var(--baslik);
-  font-size: clamp(1.375rem, 6.25vw, 1.875rem);
-  font-weight: 505;
-  line-height: 1.16;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-
-.ay-ust .isaret {
-  color: var(--gok-altin);
-  font-size: 0.9em;
-}
-
-.ay-metin {
   margin-top: 1.125rem;
-  color: var(--gok-yazi);
-  font-size: 1.0625rem;
-  line-height: 1.55;
-  text-wrap: pretty;
+  padding: 1rem 1.125rem 1.5rem;
 }
 
-.ay-alt {
+.gun {
+  min-height: 7rem;
+}
+
+.gun-sayi {
+  display: block;
+  font-size: 6.75rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variant-numeric: lining-nums;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+}
+
+.gun-ad {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  padding-top: 0.875rem;
-  border-top: 1px solid var(--gok-ince);
+  gap: 0 0.5rem;
+  margin-top: 0.625rem;
+  font-size: 1.0625rem;
+  line-height: 1.3;
 }
 
-.ay-alt .cip {
-  min-height: 1.75rem;
-  padding: 0.3125rem 0.625rem;
-  background: var(--gok-yuzey);
-  color: var(--gok-ikincil);
-  font-size: 0.875rem;
+.gun-ad span {
+  color: var(--ikincil);
 }
 
-.ay-alt .uyari-cip {
-  background: var(--gok-altin-zemin);
-  color: var(--gok-altin);
+.ay-tabak {
+  position: absolute;
+  top: -3.25rem;
+  inset-inline-end: -0.5rem;
+  width: 9.75rem;
+}
+
+.ay-tabak :global(.ic svg) {
+  width: 56%;
+  height: 56%;
+}
+
+.yorum-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.625rem;
+  margin-top: 1.125rem;
+  padding-top: 1.125rem;
+  border-top: 2px solid var(--murekkep);
+}
+
+.yorum-ust h2 {
+  min-width: 0;
+  color: var(--ikincil);
+  font-size: 1.0625rem;
+  font-weight: 640;
+  line-height: 1.3;
 }
 
 .isaretler {
   display: grid;
   grid-template-columns: repeat(6, minmax(44px, 1fr));
-  gap: 0.375rem;
-  margin-bottom: 0.875rem;
+  margin: 0.5rem -0.375rem 0.625rem;
 }
 
 .isaret-dugme {
   display: grid;
   place-items: center;
-  min-height: 3rem;
-  border: 1px solid var(--sinir);
-  border-radius: 0.9375rem;
-  background: var(--beyaz);
-  color: var(--ikincil);
-  font-size: 1.375rem;
-}
-
-.isaret-dugme.sec {
-  border-color: var(--vurgu-sinir);
-  background: var(--vurgu-zemin);
-  color: var(--vurgu-yazi);
-  box-shadow: var(--secim-golge);
-}
-
-.yorum {
-  padding: 1.3125rem 1.1875rem;
-}
-
-.yorum .h3 {
-  margin-bottom: 0.75rem;
-  color: var(--vurgu-yazi);
+  min-height: 2.875rem;
+  border-radius: var(--kucuk-yaricap);
   font-size: 1.5rem;
 }
 
+.isaret-dugme.sec {
+  background: var(--eylem);
+  color: var(--eylem-yazi);
+}
+
+.yorum {
+  margin-top: 0.375rem;
+}
+
+.yorum .iskelet {
+  padding-block: 0.75rem;
+}
+
 .yorum p {
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
   white-space: pre-line;
   text-wrap: pretty;
 }
@@ -504,138 +477,166 @@
   font-size: 1rem;
 }
 
-.yorum .kucuk-not:first-child {
-  margin-top: 0;
-}
-
 .yorum .tekrar {
   margin-top: 1rem;
+}
+
+.cagrilar {
+  margin-top: 1.75rem;
 }
 
 .davet {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  margin-top: 1.5rem;
-  padding: 0.375rem;
+  border-top: 1px solid var(--serit);
 }
 
-.davet-dugme {
-  display: flex;
+.davet:last-child {
+  border-bottom: 1px solid var(--serit);
+}
+
+.davet .gecis {
   flex: 1 1 auto;
-  align-items: center;
-  gap: 0.8125rem;
+  width: auto;
   min-width: 0;
-  padding: 0.625rem;
-  color: var(--murekkep);
-  text-align: start;
+  border: 0;
 }
 
-.davet-dugme > :global(svg) {
-  flex: 0 0 auto;
-  color: var(--vurgu-yazi);
+.ay-bolum .isaret {
+  font-size: 0.85em;
 }
 
-.davet b {
-  font-size: 1.0625rem;
-  line-height: 1.35;
+.ay-bolum .ust-yazi {
+  margin-top: 0.3125rem;
 }
 
-.ozel {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.875rem;
+.ay-metin {
   margin-top: 0.75rem;
-  padding: 1rem;
-}
-
-.ozel b,
-.ozel small {
-  display: block;
-  font-size: 1rem;
-}
-
-.ozel small {
-  margin-top: 0.375rem;
-  color: var(--ikincil);
+  font-size: 1.0625rem;
   line-height: 1.5;
+  text-wrap: pretty;
 }
 
-.ozel .tarihler {
-  margin-top: 0.625rem;
-  color: var(--vurgu-yazi);
-  font-weight: 650;
-}
-
-.sayilar {
+.ay-alt {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5625rem;
-}
-
-.sayilar div {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.625rem;
-  min-height: 6.25rem;
-  padding: 0.9375rem 0.75rem;
-}
-
-.sayilar span {
+  gap: 0.125rem;
+  margin-top: 0.75rem;
   color: var(--ikincil);
-  font-size: 0.875rem;
+}
+
+.ay-alt b {
+  color: var(--murekkep);
+}
+
+/* Olayın adı başta, günü satırın sonunda; sığmazsa altına iner. */
+.dolgu.yan {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.donusler {
+  margin-top: 1.25rem;
+}
+
+.dolgu .tarihler {
+  margin-top: 0.375rem;
+  color: var(--murekkep);
   font-weight: 650;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
 }
 
-.sayilar b {
-  font-family: var(--baslik);
-  font-size: 2.125rem;
-  font-weight: 490;
-  line-height: 1;
+/* Günün sayısı büyük; yıl ve ay altında iki kısa satır. */
+.bugun-sayi {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
-.altin-kutu {
-  border-color: var(--vurgu-sinir);
-  background: var(--sicak-kart);
-  color: var(--vurgu-yazi);
+.bugun-sayi > b {
+  flex: none;
+  font-size: 5rem;
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+}
+
+.bugun-sayi p {
+  min-width: 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.bugun-sayi .ust-yazi {
+  display: block;
+}
+
+.dongu {
+  margin-top: 1rem;
+}
+
+.dongu div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-top: 1px solid var(--serit);
+}
+
+.dongu div:last-child {
+  border-bottom: 1px solid var(--serit);
+}
+
+.dongu dt {
+  color: var(--ikincil);
+}
+
+.dongu dd {
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .melek {
-  margin-top: 0.75rem;
-  padding: 1.125rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+  margin-top: 1rem;
 }
 
 .melek-sayi {
-  color: var(--vurgu-yazi);
-  font-family: var(--baslik);
-  font-size: 2rem;
-  font-weight: 490;
-  line-height: 1.2;
-  letter-spacing: 0.045em;
+  font-size: 2.75rem;
+  font-weight: 700;
+  font-stretch: 80%;
+  line-height: 1.1;
 }
 
-.melek p,
+.melek div {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+
 .melek small {
   display: block;
-  margin-top: 0.5rem;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-.melek small {
+  margin-top: 0.25rem;
   color: var(--ikincil);
 }
 
 @media (max-width: 370px) {
-  .ay-karti {
-    padding-inline: 1rem;
+  .ay-tabak {
+    width: 8.25rem;
   }
 
-  .ay-ust {
-    gap: 0.75rem;
+  .gun-sayi {
+    font-size: 5.75rem;
+  }
+
+  .gun {
+    min-height: 6rem;
   }
 }
 </style>
