@@ -1,5 +1,6 @@
 // Satın alma denemesi (yerel): uygulamanın gerçek abonelik ekranı ve gerçek sunucu kodu, taklit mağazayla. Plan, ek
-// dakika, vazgeçme, hata ve geri yükleme; iPhone ve Android köprüsü ayrı ayrı.
+// dakika, vazgeçme, hata, geri yükleme, askıda ve yarım kalan ödeme, mağazada var olan abonelik, yanıt vermeyen sunucu;
+// iPhone ve Android köprüsü ayrı ayrı.
 // Köprüler gerçeğindeki gibi davranır: iPhone'da veri structured clone ile, Android'de JSON metniyle geçer; geçemeyen
 // çağrıda Capacitor hatayı yutar ve çağrı hiç yanıt vermez (22 Ara'da bulunan kusur böyleydi).
 // Önce: enstruman/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node enstruman/deneme/satin-alma.mjs
@@ -58,18 +59,24 @@ function rcYaz(cihaz, urun, android) {
 }
 
 const tarayici = await chromium.launch();
-async function ac({ platform, sonuc = "tamam", ek = false, onceden }) {
+// yarim: mağaza ödemeyi alır ya da onaya bırakır ama RevenueCat henüz bilmez; gerçek kitaplık gibi, onaylanan alım uygulama
+// kitaplığı bir sonraki açışında (configure) gönderilir. hesapta: mağaza hesabında zaten olan abonelik (başka telefonda alınmış).
+const KODLAR = { bekliyor: "20", kopuk: "10", sahip: "6", hata: "3" };
+async function ac({ platform, sonuc = "tamam", ek = false, onceden, hesapta, saat = 0 }) {
   const cihaz = "satis-" + Math.random().toString(36).slice(2, 12) + Math.random().toString(36).slice(2, 12);
   const android = platform === "android";
   if (onceden) rcYaz(cihaz, onceden, android);
   const ctx = await tarayici.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, locale: "tr-TR" });
   const p = await ctx.newPage();
+  if (saat) await p.clock.setSystemTime(Date.now() + saat); // telefonun saati yanlış
   const gelen = [];
   await p.exposeFunction("__magazayaGelen", (x) => {
     gelen.push(x);
     if (x.metot === "purchasePackage" && sonuc === "tamam") rcYaz(cihaz, x.veri.aPackage.product.identifier, android);
+    if (x.metot === "teslim") rcYaz(cihaz, x.veri.urun, android);
+    if (hesapta && /^(restore|sync)Purchases$/.test(x.metot)) rcYaz(cihaz, hesapta, android);
   });
-  await p.addInitScript(({ platform, teklifler, sonuc, bulunur, kayit }) => {
+  await p.addInitScript(({ platform, teklifler, sonuc, kod, bulunur, hesapta, kayit }) => {
     if (!localStorage.getItem("enstruman")) localStorage.setItem("enstruman", JSON.stringify(kayit));
     const gecir = platform === "ios" ? (v) => structuredClone(v) : (v) => JSON.parse(JSON.stringify(v));
     // Gerçek köprü gibi: geçemeyen veri yalnız konsola yazılır, söz (Promise) hiç sonuçlanmaz.
@@ -80,19 +87,30 @@ async function ac({ platform, sonuc = "tamam", ek = false, onceden }) {
     });
     const musteri = (etkin) => ({ customerInfo: { entitlements: { active: etkin ? { hoca: { isActive: true } } : {} }, managementURL: null } });
     const hata = (code, userCancelled) => Object.assign(new Error("mağaza"), { ek: { code, userCancelled } });
+    let esitlendi = false;
+    const teslim = async (v) => {
+      const urun = localStorage.getItem("deneme-yarim");
+      if (urun && localStorage.getItem("deneme-onay")) { localStorage.removeItem("deneme-yarim"); await window.__magazayaGelen({ metot: "teslim", veri: { urun } }); }
+      return v;
+    };
     window.Capacitor = {
       getPlatform: () => platform,
       isNativePlatform: () => true,
       Plugins: { Purchases: {
-        configure: cagri("configure", () => ({})),
+        configure: (v) => cagri("configure", () => ({}))(v).then(teslim),
         getOfferings: cagri("getOfferings", () => teklifler),
-        getCustomerInfo: cagri("getCustomerInfo", () => musteri(false)),
-        restorePurchases: cagri("restorePurchases", () => musteri(bulunur)),
-        purchasePackage: cagri("purchasePackage", (o) => sonuc === "tamam" ? { productIdentifier: o.aPackage.product.identifier, ...musteri(true) } : sonuc === "vazgec" ? hata("1", true) : hata("2", false)),
+        getCustomerInfo: cagri("getCustomerInfo", () => musteri(esitlendi)),
+        restorePurchases: cagri("restorePurchases", () => musteri(bulunur || hesapta)),
+        syncPurchases: cagri("syncPurchases", () => ((esitlendi = !!hesapta), {})),
+        purchasePackage: (v) => {
+          if (["bekliyor", "kopuk", "kapandi"].includes(sonuc)) localStorage.setItem("deneme-yarim", v.aPackage.product.identifier);
+          const c = cagri("purchasePackage", (o) => sonuc === "tamam" ? { productIdentifier: o.aPackage.product.identifier, ...musteri(true) } : sonuc === "vazgec" ? hata("1", true) : hata(kod, false))(v);
+          return sonuc === "kapandi" ? new Promise(() => {}) : c;
+        },
       } },
     };
   }, {
-    platform, sonuc, bulunur: !!onceden, teklifler: teklifler(android),
+    platform, sonuc, kod: KODLAR[sonuc], bulunur: !!onceden, hesapta: !!hesapta, teklifler: teklifler(android),
     kayit: { cihaz, ayar: { dil: "tr", kulaklik: false, kamera: "user", metronom: 0.8, gorunum: "acik" }, enstrumanlar: ["gitar"], secili: "gitar", karsilandi: true, son_ders: "gitar-1", ilerleme: {}, gunler: [], sure: {}, yas: Date.now(), onay_surum: 3 },
   });
   const hatalar = [];
@@ -106,6 +124,10 @@ async function ac({ platform, sonuc = "tamam", ek = false, onceden }) {
   return {
     p, cihaz, gelen, hatalar,
     sec: (fiyat) => p.locator(".plan", { has: p.locator(".fiyat b", { hasText: fiyat }) }).click({ timeout: 15000 }),
+    ileti: async () => (await p.locator(".teklif .durum[role=status]").allInnerTexts())[0] ?? "",
+    /** Mağaza onayladı; uygulama kapatılıp açıldı. */
+    onaylaVeAc: async (onay = true) => { if (onay) await p.evaluate(() => localStorage.setItem("deneme-onay", "1")); await p.reload({ waitUntil: "load" }); },
+    abone: (ms = 12000) => p.waitForFunction(() => window.__enstruman?.ui?.aboneMi, null, { timeout: ms }).then(() => true, () => false),
     al: (fiyat) => p.locator(".teklif", { has: p.locator('.plan[aria-checked="true"] .fiyat b', { hasText: fiyat }) }).locator(".al").click(),
     durum: () => fetch(`${SUNUCU}/api/durum?cihaz=${cihaz}`).then((r) => r.json()),
     resim: (ad) => RESIM && p.screenshot({ path: `${RESIM}/${ad}.png` }),
@@ -167,11 +189,111 @@ try {
     // Aynı cihaz kimliğiyle mağazada abonelik bulunur (başka telefonda alınmış gibi).
     rcYaz(e.cihaz, "enstruman_hoca_aylik", false);
     await e.p.evaluate(() => { window.Capacitor.Plugins.Purchases.restorePurchases = async () => ({ customerInfo: { entitlements: { active: { hoca: {} } } } }); });
-    await e.p.waitForTimeout(3200); // sunucu aynı cihazı en sık 3 saniyede bir sorar
+    await e.p.waitForTimeout(3200); // önceki soru geride kalsın
     await e.p.getByRole("button", { name: "Satın alımları geri yükle" }).click();
     not("ios: geri yüklenen abonelik açılır", await e.p.waitForFunction(() => window.__enstruman.ui.aboneMi, null, { timeout: 25000 }).then(() => true, () => false));
     await e.kapat();
   }
+
+  // 5) Askıda ödeme: onay beklediği söylenir; onaylanınca uygulama açılışta kendisi tamamlar, reddedilirse yeniden alınabilir.
+  for (const platform of ["android", "ios"]) {
+    const e = await ac({ platform, sonuc: "bekliyor" });
+    await e.sec("₺349.99");
+    await e.al("₺349.99");
+    await e.p.waitForTimeout(900);
+    const ileti = await e.ileti();
+    not(`${platform}: onay bekleyen ödeme söylenir`, /onay bekliyor/.test(ileti), ileti || "ileti yok");
+    await e.onaylaVeAc(platform === "android");
+    const acildi = await e.abone(platform === "android" ? 12000 : 3000);
+    if (platform === "android") not("android: onaylanan ödeme uygulama açılınca abonelik olur", acildi);
+    else {
+      await e.p.evaluate(() => window.__enstruman.ui.git({ ad: "abonelik" }));
+      not("ios: reddedilen ödeme hak açmaz, yeniden satın alınabilir", !acildi && (await e.p.locator(".teklif .al").first().isEnabled({ timeout: 8000 }).catch(() => false)));
+    }
+    await e.kapat();
+  }
+
+  // 5b) Onay ya da kopan bağlantı uygulama açıkken sonuçlanır: hak kendiliğinden gelir, ileti kalkar.
+  for (const [platform, sonuc, ek, fiyat, urun, ad] of [["android", "bekliyor", false, "₺349.99", "enstruman_hoca:aylik", "onaylanan abonelik"], ["ios", "kopuk", true, "₺99.99", "enstruman_ek_10", "sonucu belirsiz ek dakika"]]) {
+    const e = await ac({ platform, sonuc, ek });
+    await e.sec(fiyat);
+    await e.al(fiyat);
+    await e.p.waitForTimeout(900);
+    const once = await e.ileti();
+    rcYaz(e.cihaz, urun, platform === "android");
+    const geldi = await e.p.waitForFunction((ek) => (ek ? (window.__enstruman.ui.durum.paket_sn ?? 0) >= 600 : window.__enstruman.ui.aboneMi), ek, { timeout: 30000 }).then(() => true, () => false);
+    await e.p.waitForTimeout(400);
+    not(`${platform}: ${ad} uygulama kapanmadan gelir, ileti kalkar`, !!once && geldi && !(await e.ileti()), (await e.ileti()) || "ileti yok");
+    await e.kapat();
+  }
+
+  // 6) Mağaza parayı aldı, yanıt gelirken bağlantı koptu ya da uygulama kapandı: açılışta tamamlanır.
+  for (const [sonuc, ad] of [["kopuk", "bağlantı kopunca"], ["kapandi", "uygulama ödeme sırasında kapanınca"]]) {
+    const e = await ac({ platform: "android", sonuc, ek: true });
+    await e.sec("₺99.99");
+    await e.al("₺99.99");
+    await e.p.waitForTimeout(900);
+    const ileti = await e.ileti();
+    if (sonuc === "kopuk") not("android: sonucu belirsiz ödemede 'tamamlanamadı' denmez", /henüz belli değil/.test(ileti), ileti || "ileti yok");
+    await e.onaylaVeAc();
+    const geldi = await e.p.waitForFunction(() => (window.__enstruman?.ui?.durum.paket_sn ?? 0) >= 600, null, { timeout: 12000 }).then(() => true, () => false);
+    not(`android: ${ad} ek dakika açılışta gelir`, geldi, `${(await e.durum()).paket_sn} sn`);
+    await e.kapat();
+  }
+
+  // 7) Mağaza hesabında abonelik var ama bu telefon bilmiyor (yeni telefon, silip kurma): ikinci abonelik satılmaz, var olan açılır.
+  {
+    const e = await ac({ platform: "android", hesapta: "enstruman_hoca:aylik" });
+    await e.sec("₺499.99");
+    await e.al("₺499.99");
+    const acildi = await e.abone();
+    not("android: aboneliği olan ikinci kez ödemez, aboneliği açılır", acildi && !satinAlinan(e).length, `satın alma çağrısı ${satinAlinan(e).length}, plan ${(await e.durum()).plan}`);
+    await e.kapat();
+    const s = await ac({ platform: "ios", sonuc: "sahip", hesapta: "enstruman_hoca_aylik" });
+    await s.sec("₺349.99");
+    await s.al("₺349.99");
+    not("ios: mağaza 'zaten sahipsin' derse abonelik açılır", await s.abone(), (await s.ileti()) || "ileti yok");
+    await s.kapat();
+  }
+
+  // 8) Telefonun saati ileri ya da geri: hak sunucunun saatiyle açılır. Koşullar ve gizlilik satın alma ekranından açılır.
+  for (const [yon, saat] of [["ileri", 400 * 86400e3], ["geri", -400 * 86400e3]]) {
+    const e = await ac({ platform: "ios", saat });
+    await e.sec("₺349.99");
+    if (saat > 0) {
+      const acilan = await e.p.evaluate(() => { const a = []; window.open = (x) => (a.push(x), null); document.querySelectorAll(".teklif .yasal-bag").forEach((b) => b.click()); return [...new Set(a)]; });
+      not("ios: koşullar ve gizlilik satın alma ekranından açılır", acilan.length === 2 && acilan.every((x) => /^https:\/\//.test(x)), acilan.join(" "));
+    }
+    await e.al("₺349.99");
+    const acildi = await e.abone(25000), d = await e.durum();
+    not(`ios: telefon saati bir yıl ${yon}yken alınan abonelik açılır, dakika değişmez`, acildi && d.plan === "hoca" && d.kalan_sn === d.hak_sn, `kalan ${d.kalan_sn / 60} dk`);
+    await e.kapat();
+  }
+
+  // 9) Ödeme alındı ya da abonelik bulundu, sunucu yanıt vermiyor: ekran kilitli kalmaz, ne olacağı söylenir.
+  await Promise.all([
+    (async () => {
+      const e = await ac({ platform: "ios" });
+      await e.p.route("**/api/durum*", () => {});
+      await e.sec("₺349.99");
+      await e.al("₺349.99");
+      const bitti = await e.p.locator(".teklif .durum[role=status]", { hasText: "birkaç dakika içinde açılacak" }).waitFor({ timeout: 34000 }).then(() => true, () => false);
+      not("ios: ödemeden sonra sunucu yanıt vermezse ekran kilitlenmez", bitti && (await e.p.locator(".teklif .al").first().isEnabled()), await e.ileti());
+      await e.p.unroute("**/api/durum*");
+      await e.onaylaVeAc(false);
+      not("ios: sunucu dönünce abonelik açılır", await e.abone());
+      await e.kapat();
+    })(),
+    (async () => {
+      const e = await ac({ platform: "ios" });
+      await e.p.evaluate(() => { window.Capacitor.Plugins.Purchases.restorePurchases = async () => ({ customerInfo: { entitlements: { active: { hoca: {} } } } }); });
+      await e.p.getByRole("button", { name: "Satın alımları geri yükle" }).click({ timeout: 15000 });
+      await e.p.waitForFunction(() => { const b = [...document.querySelectorAll(".teklif .bag")].at(-1); return b && !b.disabled; }, null, { timeout: 34000 }).catch(() => {});
+      const ileti = await e.ileti();
+      not("ios: bulunan abonelik gecikirse 'açılıyor' yazısında kalmaz", /birkaç dakika içinde/.test(ileti), ileti);
+      await e.kapat();
+    })(),
+  ]);
 } finally {
   await ayar({ satis_acik: eskiAcik, satis_android: "0" });
   await tarayici.close();

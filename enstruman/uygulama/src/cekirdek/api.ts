@@ -35,12 +35,17 @@ export const ilkDurum = (): Durum => ({ kalan_sn: null, hak_sn: 600, servis: tru
 
 /** yokla: sunucu planı RevenueCat'ten hemen yeniden okur (satın alma ve geri yükleme sonrası). */
 export async function durumGetir(cihaz: string, yokla = false): Promise<Durum | null> {
+  // Yanıt vermeyen sunucu satın alma ekranını kilitlemesin.
+  const denetim = new AbortController();
+  const zaman = setTimeout(() => denetim.abort(), 12000);
   try {
-    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store" });
+    const r = await fetch(`${API}/api/durum?cihaz=${encodeURIComponent(cihaz)}${yokla ? "&yokla=1" : ""}`, { cache: "no-store", signal: denetim.signal });
     const j = (await r.json()) as Durum;
     return j.ok ? j : null;
   } catch {
     return null;
+  } finally {
+    clearTimeout(zaman);
   }
 }
 

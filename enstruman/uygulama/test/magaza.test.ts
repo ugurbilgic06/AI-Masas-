@@ -48,7 +48,7 @@ describe("satın alma çağrısı", () => {
   it("vazgeçme ile hata ayrılır", async () => {
     kopru(() => Promise.reject({ code: "1", userCancelled: true }));
     expect(await satinAl(paket("enstruman_ek_10", "TRY"))).toBe("vazgecti");
-    kopru(() => Promise.reject({ code: "2" }));
+    kopru(() => Promise.reject({ code: "3" }));
     expect(await satinAl(paket("enstruman_ek_10", "TRY"))).toBe("hata");
   });
 });

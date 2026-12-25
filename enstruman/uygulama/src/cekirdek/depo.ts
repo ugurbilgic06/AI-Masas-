@@ -69,7 +69,11 @@ export type Kayit = {
   sayac_yeni?: boolean;
   /** Canlı hocaya giden yolda ulaşılan adımlar: 0 henüz sayılmadı, 1 sayıldı (kimliksiz, kurulum başına bir kez). */
   hoca_adim?: Partial<Record<HocaAdimi, 0 | 1>>;
+  /** Başlatılmış, hakkı henüz sunucuda görünmemiş satın alma: başlama zamanı ve o andaki ek dakika (sn). */
+  odeme?: { plan?: BekleyenOdeme; ek?: BekleyenOdeme };
 };
+/** adet: dakikası henüz gelmemiş ek dakika alımı sayısı (yoksa 1). */
+export type BekleyenOdeme = { t: number; paket_sn: number; adet?: number };
 
 const ANAHTAR = "enstruman";
 const KATALOG = "enstruman-katalog";
@@ -123,9 +127,10 @@ export function katalogOnbellekYaz(k: Katalog) {
 }
 
 /** "Verilerimi sil": ilerleme, hafıza ve ayarlar gider; cihaz kimliği kalır (sunucudaki silme bu kimlikle). */
-export function yereliSil(cihaz: string, sayac_gun?: string, hoca_adim?: Kayit["hoca_adim"]): Kayit {
+export function yereliSil(cihaz: string, sayac_gun?: string, hoca_adim?: Kayit["hoca_adim"], odeme?: Kayit["odeme"]): Kayit {
   // Sayacın günü ve sayılan adımlar kalır: yeniden sayılmasın (kimliksiz işaretler, kişisel veri değil).
-  const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {}, ...(sayac_gun ? { sayac_gun } : {}), ...(hoca_adim ? { hoca_adim } : {}) };
+  // Hakkı henüz gelmemiş satın almanın işareti de kalır: parası ödenmiş dakika kaybolmasın.
+  const k: Kayit = { cihaz, ayar: ilkAyar(), enstrumanlar: [], ilerleme: {}, gunler: [], sure: {}, ...(sayac_gun ? { sayac_gun } : {}), ...(hoca_adim ? { hoca_adim } : {}), ...(odeme ? { odeme } : {}) };
   kayitYaz(k);
   try {
     localStorage.removeItem("enstruman.yas");
