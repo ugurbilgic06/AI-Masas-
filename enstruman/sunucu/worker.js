@@ -1254,7 +1254,10 @@ async function durum(req, env, url, ctx) {
   const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz, (req.cf && req.cf.country) || "", magazaPlatformu(req));
   if ((await merkez(env).ayarlar()).adim_say) d.adim_say = 1;
   // Ağın bugünkü ücretsiz süresi dolduysa uygulama bunu derse girmeden söyler. Abone ve ek dakikası olan etkilenmez.
-  if (d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15 && (await merkez(env).agDolu(await ipKimligi(req, env), magazaPlatformu(req)))) d.ag_dolu = true;
+  if (d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15) {
+    if (await merkez(env).agDolu(await ipKimligi(req, env), magazaPlatformu(req))) d.ag_dolu = true;
+    if (d.ag_dolu || d.servis_neden === "yogun") d.satin_alinca = await merkez(env).odeyeneAcik(null, magazaPlatformu(req));
+  }
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   return json({ ok: true, surum: SURUM, ...d });
 }
@@ -1371,8 +1374,10 @@ async function acilisSay(req, env, url) {
   const p = g && SAYAC_PLATFORM.includes(g.p) ? g.p : null;
   if (!p) return json({ ok: false }, 400);
   if (g.a != null) {
-    if (!HOCA_ADIMI.includes(g.a) && !(EK_ADIM.includes(g.a) && (await merkez(env).ayarlar()).adim_say)) return json({ ok: false }, 400);
-    await adimYaz(env, p, g.a, await ayrimSinifi(req, env));
+    const acik = !!+(await merkez(env).ayarlar()).adim_say;
+    if (!HOCA_ADIMI.includes(g.a) && !(acik && EK_ADIM.includes(g.a))) return json({ ok: false }, 400);
+    // Ayrım da yalnız sayaç açıkken tutulur; kapalıyken HOCA_ADIMI eskisi gibi yalnız toplam olarak sayılır.
+    await adimYaz(env, p, g.a, acik ? await ayrimSinifi(req, env) : null);
     return json({ ok: true });
   }
   const yeni = g.y === 1 || g.y === true ? 1 : 0;
@@ -1838,7 +1843,8 @@ export class Merkez extends DurableObject {
     if (this.tavanDoldu(a, g, odemeli) || (!odemeli && (await this.butceAz(a)))) return { servis: false, servis_neden: "yogun" };
     return { servis: true, servis_neden: null };
   }
-  /** Ücretsiz ders bugün doluydu: telefon başına günde bir kez sayılır. Kimlik yalnız bellekte durur, saklanmaz. */
+  /** Ücretsiz ders bugün doluydu: telefon başına günde bir kez sayılır. Kimlik yalnız bellekte durur, saklanmaz; nesne
+   *  bellekten atılırsa aynı telefon o gün bir kez daha sayılabilir. */
   async tavanSay(cihaz, platform, sinif) {
     if (!(await this.ayarlar()).adim_say) return;
     if (this.tavanGunu !== gun()) [this.tavanGunu, this.tavanGoren] = [gun(), new Set()];
@@ -1854,7 +1860,8 @@ export class Merkez extends DurableObject {
   }
   /** Abone ya da ek dakikası olan bugün derse girebilir mi: güvenlik tavanı dolmadıysa ve anahtarda para duruyorsa. Kalan
    *  on dakikada bir ölçülür; bir doların altında ona da söz verilmez. */
-  async odeyeneAcik(a) {
+  async odeyeneAcik(a, platform = "") {
+    a ||= await this.hakAyarlari(platform);
     return !this.tavanDoldu(a, await this.gunSuresi(), true) && !(await this.butceAz({ butce_pay_usd: 1 }));
   }
   /** Ücretsiz dersler bugünlük kapalı: uygulama dakika seçeneğini yalnız ödeyen gerçekten derse girebiliyorsa gösterir. */
@@ -3381,7 +3388,7 @@ async function yonetim(req, env, url, ctx) {
 ${alan("model", "Model")}${alan("kare_ms", "Kare aralığı (ms)")}${alan("kare_esik", "Durgun görüntüde kare atlama eşiği (0 kapalı)")}${alan("kare_max_ms", "Durgun görüntüde en uzun kare aralığı (ms)")}${alan("ucretsiz_sn", "Ücretsiz süre (sn)")}${alan("ucretsiz_donem", "Ücretsiz süre dönemi (toplam / ay / gun)")}${alan("gunluk_tavan_sn", "Ücretsiz denemeler: günlük tavan (sn)")}${alan("odemeli_tavan_sn", "Abone ve ek dakika: günlük güvenlik tavanı (sn)")}${alan("ip_gunluk_sn", "Ağ başına günlük (sn)")}${alan("inceleme_bitis", "Mağaza incelemesi bitişi (ISO tarih; geçmiş tarih kapatır)")}${alan("inceleme_sn", "İnceleme sürerken ücretsiz süre (sn)")}${alan("inceleme_ip_sn", "İnceleme sürerken ağ başına günlük (sn)")}${alan("oturum_max_sn", "Tek oturum (sn)")}${alan("yenile_sn", "Model bağlantısını arka planda yenile (sn, 0 kapalı)")}${alan("kopuk_sn", "Bağlantısı kopan telefonun dersini kapat (sn, 0 kapalı)")}${alan("ses_tut_ms", "Arkada televizyon varken hocadan söz beklenince mikrofonu tut (ms, 0 kapalı)")}${alan("ses_tepe_kat", "Televizyonlu odada öğrencinin sözü, arka planın en yüksek yerinin kaç katı (0 kapalı)")}${alan("ses", "Ses (boş: varsayılan, '-' sıfırla)")}${alan("satis_acik", "Abonelik ekranı (0 kapalı, 1 açık)")}${alan("satis_android", "Abonelik ekranı Android'de de (Play ürünleri etkinleşince 1)")}${alan("hoca_dk", "Hoca: aylık dakika (Türkiye)")}${alan("usta_dk", "Usta: aylık dakika (Türkiye)")}${alan("hoca_dk_dis", "Hoca: aylık dakika (Türkiye dışı)")}${alan("usta_dk_dis", "Usta: aylık dakika (Türkiye dışı)")}${alan("urun_plan", "Mağaza ürünü = plan")}${alan("paket_urun", "Ek dakika paketi: ürün = saniye")}${alan("paket_gun", "Ek paket geçerliliği (gün, 0 süresiz)")}${alan("rc_ios", "RevenueCat iOS genel anahtarı")}${alan("rc_android", "RevenueCat Android genel anahtarı")}${alan("anahtar_limit_usd", "OpenRouter anahtar sınırı (USD)")}${alan("rapor_max", "Telefon raporu en uzun (karakter)")}${alan("yasal_acik", "Gizlilik ve koşullar sayfaları (0 kapalı, 1 yayında)")}${alan("yayin_ios", "Tanıtım sayfasında App Store düğmesi (0 yakında, 1 yayında)")}${alan("yayin_android", "Tanıtım sayfasında Google Play düğmesi (0 yakında, 1 yayında)")}
 <button>Kaydet</button></form>
 <h2 id="adimlar">Adımlar (son 7 gün)</h2>
-<p>Kurulum başına bir kez, kimliksiz. Yalnız onay, mikrofon ve mikrofon_yok her zaman sayılır; öbürleri sayaç açıkken. Dış, biz ve robot ayrımı goc-adim.sql çalışınca başlar.</p>
+<p>Kurulum başına bir kez, kimliksiz. Yalnız onay, mikrofon ve mikrofon_yok her zaman sayılır; öbürleri sayaç açıkken. Dış, biz ve robot ayrımı da sayaç açıkken tutulur (goc-adim.sql).</p>
 ${adimSatirlari ? `<table><tr><th>Telefon</th><th>Adım</th><th>Toplam</th><th>Dış</th><th>Biz</th><th>Robot</th></tr>${adimSatirlari}</table>` : "<p>Henüz adım yok.</p>"}
 <form method="post" action="/yonetim/ayar?kod=${encodeURIComponent(kod)}">${alan("adim_say", "Ek adım sayacı (0 kapalı, 1 açık)")}<button>Kaydet</button></form>
 <h2>Bildirimler (son 20)</h2>${bildirimler ? `<table><tr><th>Zaman</th><th>Neden</th><th>Not</th><th>Ders/adım</th><th>Hocanın son notları</th></tr>${bildirimler}</table>` : "<p>Bildirim yok.</p>"}

@@ -70,9 +70,7 @@ class Uygulama {
       this.temel = yerellestir(k);
       katalogOnbellekYaz(k);
     }
-    if (d) this.durum = d;
-    for (const a of this.erkenAdim.splice(0)) void this.hocaAdimi(a);
-    if (d?.adim_say) void this.hocaAdimi();
+    this.durumAl(d);
     await ek;
   }
 
@@ -138,9 +136,15 @@ class Uygulama {
     }
   }
 
+  private durumAl(d: Durum | null) {
+    if (!d) return;
+    this.durum = d;
+    for (const a of this.erkenAdim.splice(0)) void this.hocaAdimi(a);
+    if (d.adim_say) void this.hocaAdimi();
+  }
+
   async durumYenile() {
-    const d = await durumGetir(this.kayit.cihaz);
-    if (d) this.durum = d;
+    this.durumAl(await durumGetir(this.kayit.cihaz));
   }
 
   kaydet() {

@@ -12,6 +12,8 @@ export type Durum = {
   servis_neden?: "kurulum" | "yogun" | null;
   /** Bu ağın bugünkü ücretsiz süresi doldu (yalnız ücretsiz süresi kalan telefonda gelir). */
   ag_dolu?: boolean;
+  /** Ücretsiz dersler bugünlük doluyken gelir: dakikası ya da aboneliği olan girebiliyor mu. */
+  satin_alinca?: boolean;
   plan?: string;
   /** "abonelik" ya da ücretsiz sürenin dönemi ("toplam", "ay", "gun"). */
   donem?: string;

@@ -52,6 +52,13 @@ try {
   console.log("GEÇTİ · ayrım tablosu yokken toplam yazılır, yönetim sayfası açılır");
 
   sql("--file", goc);
+  await ayar({ adim_say: "0" });
+  t = toplam();
+  await say("android", "onay", 200);
+  assert.deepEqual([fark(t, "android/onay"), Object.keys(ayrim()).length], [1, 0]);
+  console.log("GEÇTİ · sayaç kapalıyken onay yalnız toplam olarak sayılır, ayrımı yazılmaz");
+
+  await ayar({ adim_say: "1" });
   sql("--command", "INSERT OR REPLACE INTO panel_ekip (ag, ad) VALUES ('203.0.113.0/24', 'deneme')");
   t = toplam();
   for (const a of EK) await say("ios", a, 200);
@@ -70,6 +77,7 @@ try {
 
   await ayar({ odemeli_tavan_sn: "0" });
   assert.equal((await canli(randomUUID())).satin_alinca, false);
+  assert.deepEqual([(await durum()).servis_neden, (await durum()).satin_alinca], ["yogun", false]);
   console.log("GEÇTİ · ödeyenin tavanı da doluysa sunucu dakika seçeneğini önermez");
 
   const ozet = await (await fetch(`${S}/api/panel-ozet?_ip=178.105.28.169`)).json();

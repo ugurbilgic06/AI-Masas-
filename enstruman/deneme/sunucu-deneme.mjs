@@ -555,7 +555,7 @@ for (const [enst, dersId, beklenen] of [["erhu", "tanis-erhu", "tanışma sohbet
   for (const g of [{ p: "android", a: "onay" }, { p: "android", a: "onay" }, { p: "android", a: "mikrofon", cihaz: "gonderilse-de-saklanmaz" }, { p: "ios", a: "mikrofon_yok" }, { p: "android", a: "baska" }, { p: "web", a: "onay" }, { p: "android", a: "" }]) adimYanit.push((await say(g)).durum);
   const adimSonra = adimlar();
   const fark = (k) => (adimSonra[k] || 0) - (adimOnce[k] || 0);
-  not("Adım sayacı: yalnız üç bilinen adım, gün ve platform başına toplam", adimYanit.join() === "200,200,200,200,400,400,400" && fark("android/onay") === 2 && fark("android/mikrofon") === 1 && fark("ios/mikrofon_yok") === 1 && Object.keys(adimSonra).every((k) => /^(ios|android)\/(onay|mikrofon|mikrofon_yok)$/.test(k)), `${adimYanit} ${JSON.stringify({ adimOnce, adimSonra })}`);
+  not("Adım sayacı: ek adımlar kapalıyken yalnız üç bilinen adım, gün ve platform başına toplam", adimYanit.join() === "200,200,200,200,400,400,400" && fark("android/onay") === 2 && fark("android/mikrofon") === 1 && fark("ios/mikrofon_yok") === 1 && Object.keys(adimSonra).every((k) => /^(ios|android)\/(onay|mikrofon|mikrofon_yok)$/.test(k) || fark(k) === 0), `${adimYanit} ${JSON.stringify({ adimOnce, adimSonra })}`);
   const sonra = await oku();
   const s0 = (alan, p) => (once.bugun && once.bugun[alan] ? once.bugun[alan][p] || 0 : 0);
   const b = sonra.bugun || {};
