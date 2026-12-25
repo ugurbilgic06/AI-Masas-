@@ -194,6 +194,7 @@
         {/if}
       {/if}
     </div>
+      <p class="dipnot">{t("Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.")}</p>
   {:else if ekTeklif && p}
     <div class="teklif-yer">
       <Teklif tur="ek" baslik={t("Ek dakikayla devam et.")} vazgec={() => anaSayfa()} tamam={() => (ekAlindi = true)} />
