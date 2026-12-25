@@ -52,6 +52,19 @@ function ortulenler([en, boy, [ust, sag, alt, sol]]) {
     if (e.closest(".alt-menu, .eylem, .panel .ayak") && k.bottom > boy - alt + 1) kotu.push(`altta ${Math.round(k.bottom - boy + alt)} pt: ${ad}`);
     if (e.closest(".ust-cubuk, .panel .ust, .sahne .ust") && k.top < ust - 1) kotu.push(`üstte ${Math.round(ust - k.top)} pt: ${ad}`);
   }
+  // Açık panel: görünen satırların üstüne başka düğme binmez, başlığı zemininden ayrılır.
+  const panel = document.querySelector(".panel");
+  if (panel) {
+    const govde = panel.querySelector(".govde").getBoundingClientRect();
+    for (const e of panel.querySelectorAll("button")) {
+      const k = e.getBoundingClientRect(), y = k.top + k.height / 2;
+      if (e.closest(".govde") && (y < govde.top || y > govde.bottom)) continue;
+      const ustteki = document.elementFromPoint(k.left + k.width / 2, y);
+      if (ustteki && !panel.contains(ustteki)) kotu.push(`panelin üstünde: ${(ustteki.closest("button") ?? ustteki).textContent.trim().slice(0, 30)}`);
+    }
+    const renk = (e) => getComputedStyle(e).color;
+    if (panel.querySelector(".satir") && renk(panel.querySelector("h2")) !== renk(panel.querySelector(".satir"))) kotu.push("panel başlığı satırlardan ayrı renkte");
+  }
   const ekran = document.querySelector(".ekran");
   const tasma = Math.max(document.documentElement.scrollWidth - en, ekran ? ekran.scrollWidth - ekran.clientWidth : 0);
   if (tasma > 1) kotu.push(`sayfa yana ${tasma} pt kayıyor`);

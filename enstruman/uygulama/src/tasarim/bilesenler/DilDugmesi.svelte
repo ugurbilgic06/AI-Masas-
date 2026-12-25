@@ -10,10 +10,10 @@
   const ad = DILLER.find((d) => d.kod === dil())?.ad ?? "";
 </script>
 
-<button type="button" class={genis ? "satir" : ["dil-dugme", { afis }]} aria-label={t("Dil: {0}. Değiştir", ad)} onclick={() => (acik = true)}>
+<button type="button" class={genis ? "satir" : ["dil-dugme", { afis }]} aria-label={genis ? undefined : t("Dil: {0}. Değiştir", ad)} onclick={() => (acik = true)}>
   <Simge ad="dunya" boyut={genis ? 22 : 18} />
   {#if genis}
-    <span class="dolgu">{t("Dil")}<small>{ad}</small></span>
+    <span class="dolgu">{t("Dil")} <small>{ad}</small></span>
     <Simge ad="sag" boyut={18} />
   {:else}
     <span>{ad}</span>

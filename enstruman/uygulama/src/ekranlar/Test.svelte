@@ -77,7 +77,7 @@
             {const aile = $derived(y.simge?.startsWith("aile-") ? y.simge.slice(5) : y.simge ? HEDEF_ALAN[y.simge]?.aile : undefined)}
             {const alan = $derived(y.simge?.startsWith("aile-") ? y.simge.slice(5) : y.simge ? HEDEF_ALAN[y.simge]?.alan : undefined)}
             {const cizgi = $derived(y.simge && !y.simge.startsWith("aile-") ? HEDEF_ALAN[y.simge]?.simge : undefined)}
-            <li>
+            <li role="presentation">
               <button type="button" class={["yanit", { sec: yanit[soru.id] === y.id }]} role="radio" aria-checked={yanit[soru.id] === y.id} onclick={() => sec(soru.id, y.id)}>
                 {#if alan}
                   <span class="damga alan aile-{alan}" aria-hidden="true">

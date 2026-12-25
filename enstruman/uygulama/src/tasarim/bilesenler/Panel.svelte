@@ -41,6 +41,7 @@
     padding-bottom: calc(16px + var(--alt));
     border-radius: var(--r-sayfa) var(--r-sayfa) 0 0;
     background: var(--kagit);
+    color: var(--murekkep); /* koyu afişin içinden açılınca onun açık yazı rengini almasın */
     box-shadow: var(--golge-sayfa);
   }
 

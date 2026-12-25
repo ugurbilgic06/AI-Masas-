@@ -94,6 +94,7 @@
   .giris, .secim .sayfa { display: flex; flex-direction: column; }
   .sahne {
     position: relative;
+    z-index: 1; /* dil paneli burada açılır: yapışkan "Başla" düğmesi panelin üstüne binmesin */
     isolation: isolate;
     flex: 1 0 92px;
     width: 100%;
