@@ -4,7 +4,7 @@ Dallar: `claude/hesapa-muzik` (taban `claude/project-thread-577agp`, uygulama ve
 
 ## 4.1 İçerik (bitti)
 - Katalogdan sabit tohumla 100 kayıt iki kaynakla karşılaştırıldı; uygulamadaki 36 ders ile 84 pilot ders nota, perde, akor ve ritim yönünden denetlendi.
-- Düzeltilen (on dilde): duduk, okarina, cuatro. Kaynak `enstruman/araclar/katalog-uret.py`, çıktı `web/enstrumanlar.json`, çeviriler `web/ceviri/*.json`.
+- Düzeltilen (on dilde): duduk, okarina, cuatro, hulusi, dutar. Yerli flütün Türkçe metninde bir yazım yanlışı. Kaynak `enstruman/araclar/katalog-uret.py`, çıktı `web/enstrumanlar.json`, çeviriler `web/ceviri/*.json`.
 - Betikler `claude/hesapa-muzik-icerik` dalında: `ders-celiski.py`, `katalog-denetle.py`, aday düzeltmeleri `katalog-aday-duzeltme.json`.
 - Çevirileri "enstruman-ceviri" iş akışı sunucudan yeniden yazar: birleştirdikten sonra sunucuda çeviri yenilenmeli.
 
