@@ -24,6 +24,7 @@
   import TransitCizimi from "../tasarim/bilesenler/TransitCizimi.svelte";
   import TutulmaCizimi from "../tasarim/bilesenler/TutulmaCizimi.svelte";
   import PaylasimSatiri from "../tasarim/bilesenler/PaylasimSatiri.svelte";
+  import YeniAyNiyeti from "../tasarim/bilesenler/YeniAyNiyeti.svelte";
   import { belir, egil, kondur } from "../tasarim/hareket";
   import { sigdir } from "../tasarim/sigdir";
   import { gunlukPaylasimi } from "../paylasim/icerik";
@@ -251,6 +252,7 @@
     {/if}
 
     {#if OZELLIKLER.gununKarti}<GununKarti {gun} />{/if}
+    {#if OZELLIKLER.yeniAyNiyeti}<YeniAyNiyeti an={simdi} />{/if}
 
     {#if davet || (!yorum?.kisisel && (!k || satisMumkun()))}
       <div class="fisler">
