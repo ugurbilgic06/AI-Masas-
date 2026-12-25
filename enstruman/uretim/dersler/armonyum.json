@@ -1,0 +1,483 @@
+{
+  "dersler": [
+    {
+      "id": "armonyum-1",
+      "enstruman": "armonyum",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Körük ve orta Do",
+      "en": "Bellows and middle C",
+      "alt": "Çalgıyı hazırla, akordu dinle ve ilk sesini uzat.",
+      "alt_en": "Set up, check the tuning by ear and sustain your first note.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki elin görevi",
+          "anlatim": "Elle körüklenen, klavyesi sabit, 42 tuşlu bir Hint armonyumu kullanıyoruz. Çalgıyı düz bir masaya koy. Tuşlar sana baksın. Dik otur, sol elini arkadaki körüğe, sağ elini tuşlara götür. Henüz hava verme.",
+          "bak": "İki bilek de rahat mı?",
+          "kontrol": "Sol el körüğe uzanırken gövde dik kalıyor.",
+          "kurtarma": "Öne eğiliyorsan sandalyeyi yaklaştır.",
+          "ipucu": "Sol el hava verir, sağ el çalar.",
+          "en": {
+            "baslik": "A job for each hand",
+            "anlatim": "We use a hand-pumped Indian harmonium with a fixed 42-key keyboard. Set it on a level table with the keys facing you. Sit upright, left hand at the rear bellows and right hand at the keys. Hold off on pumping.",
+            "bak": "Are both wrists relaxed?",
+            "kurtarma": "Move your chair closer if you lean forward.",
+            "ipucu": "Left hand for air, right hand for notes."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tek kamış sırasını aç",
+          "anlatim": "Körük kilidini aç. Öndeki düğmelerden yalnız orta ses sırasını (Male) dışarı çek. Bas, sürekli ses (drone) ve varsa oktav bağlayıcı kapalı kalsın. Bütün sıralar kapalıyken körüğü çalıştırma.",
+          "bak": "Kilit açık mı, hangi düğme dışarıda?",
+          "kontrol": "Yalnız orta sıranın düğmesi dışarıda.",
+          "kurtarma": "Düğmeler etiketsizse orta sırayı modelin kılavuzundan bul.",
+          "ipucu": "Male orta ses sırasıdır.",
+          "en": {
+            "baslik": "Select one reed bank",
+            "anlatim": "Unlock the bellows. Pull out only the front knob for the middle register (Male). Leave bass, drones and any octave coupler off. Never pump with all registers closed.",
+            "bak": "Is the lock open? Which knob is out?",
+            "kurtarma": "If the knobs are unmarked, identify the middle register in the model guide.",
+            "ipucu": "Male is the middle register."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce akordu dinle",
+          "anlatim": "Bu modelde en soldaki tuş Do3 (C3). Soldan ikinci ikili siyah tuş grubunun hemen solundaki beyaz tuş orta Do (C4). Önce La4 = 440 Hz ayarlı bir akort cihazından C4 dinle. Sağ başparmağınla orta Do’ya basıp sol elinle körüğü yavaşça açıp kapat. İki sesi karşılaştır.",
+          "bak": "Doğru ikili grup mu?",
+          "kontrol": "Armonyumun sesi referansla aynı yükseklikte duyuluyor.",
+          "kurtarma": "Belirgin fark varsa tuşu ve orta sırayı kontrol et. Fark sürerse kamışlara dokunmadan bir ustaya danış.",
+          "ipucu": "Üçlü grupları sayma.",
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "The far left key on this model is C3. Middle C (C4) is the white key just left of the second pair of black keys from the left. First listen to C4 on a tuner set to A4 = 440 Hz. Press middle C with your right thumb and slowly open and close the bellows with your left hand. Compare the pitches.",
+            "bak": "Is it the correct pair?",
+            "kurtarma": "If clearly different, check the key and middle register. If it persists, leave the reeds alone and consult a technician.",
+            "ipucu": "Skip groups of three."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’yu dört vuruş tut",
+          "anlatim": "Sağ başparmağınla orta Do’ya bas. Sol elinle düzenli hava verirken dörde kadar say. Dördüncü vuruş bitince tuşu bırak ve körüğü durdur.",
+          "bak": "Ses körük yön değiştirince kesiliyor mu?",
+          "kontrol": "Do kesilmeden sürüyor ve tuş bırakılınca susuyor.",
+          "kurtarma": "Ses sertleşirse körüğü daha hafif sık.",
+          "ipucu": "Tek basış, uzun ses.",
+          "en": {
+            "baslik": "Hold C for four beats",
+            "anlatim": "Press middle C with your right thumb. Count to four while supplying steady air with your left hand. Release the key and stop pumping at the end of beat four.",
+            "bak": "Does the sound break when the bellows change direction?",
+            "kurtarma": "If the tone gets harsh, squeeze more gently.",
+            "ipucu": "One press, one long sound."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "tempo": 60,
+            "sureler": "4"
+          }
+        },
+        {
+          "baslik": "İki kısa Do, bir uzun Do",
+          "bak": "Son Do dördüncü vuruş boyunca duyuluyor mu?",
+          "kontrol": "Üç ayrı Do duyuluyor. Sonuncusu iki vuruş sürüyor.",
+          "kurtarma": "Sesler birleşirse her basıştan önce tuşun yukarı dönmesine izin ver.",
+          "ipucu": "Bir, iki, üçte bas. Dörtte tut.",
+          "en": {
+            "baslik": "Two short Cs and a long C",
+            "bak": "Can you hear the last C throughout beat four?",
+            "kurtarma": "If the notes blend together, let the key rise before each new press.",
+            "ipucu": "Press on one, two and three. Hold through four.",
+            "anlatim": "Play C, C, C on the middle C key with your right thumb. Give the first two notes one beat each and hold the last for two beats. Supply steady air with your left hand. Release the key and stop pumping at the end."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 C4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          },
+          "anlatim": "Sağ başparmağınla orta Do tuşunda Do, Do, Do çal. İlk iki sesi birer vuruş çal, son sesi iki vuruş tut. Sol elinle havayı düzenli ver. Sonunda tuşu bırakıp körüğü durdur."
+        }
+      ]
+    },
+    {
+      "id": "armonyum-2",
+      "enstruman": "armonyum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sa ve Re",
+      "en": "Sa and Re",
+      "alt": "Yan yana iki beyaz tuşta çık ve geri dön.",
+      "alt_en": "Step up and back on two adjacent white keys.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sa’yı seç",
+          "anlatim": "Sa, ezginin dayandığı sestir. Bu derslerde Sa olarak orta Do’yu seçiyoruz. Sağ başparmağını orta Do’ya, işaret parmağını aynı siyah ikilinin arasındaki beyaz Re’ye koy.",
+          "bak": "Parmaklar komşu beyaz tuşlarda mı?",
+          "kontrol": "İşaret parmağı başparmağın hemen sağındaki beyaz tuşta.",
+          "kurtarma": "Do için soldan ikinci siyah ikilinin soluna dön.",
+          "ipucu": "Sa solda, Re sağda.",
+          "en": {
+            "baslik": "Choose Sa",
+            "anlatim": "Sa is the home note. We use middle C as Sa in these lessons. Rest your right thumb on middle C and index finger on D, the white key between the same two black keys.",
+            "bak": "Are the fingers on neighboring white keys?",
+            "kurtarma": "For C, go back to the left edge of the second black pair from the left.",
+            "ipucu": "Sa on the left, Re on the right."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki uzun ses",
+          "anlatim": "Sol elle düzenli hava ver. Sağ başparmakla Do’yu iki vuruş tut. Do’yu bırakırken işaret parmağınla Re’ye geç ve iki vuruş tut.",
+          "bak": "Do’dan Re’ye geçerken iki tuş birlikte basılı mı?",
+          "kontrol": "Do’dan sonra tek başına daha ince bir ses duyuluyor.",
+          "kurtarma": "İki ses karışırsa Do’yu bırakıp kısa bir ara ver.",
+          "ipucu": "Her sese iki vuruş.",
+          "en": {
+            "baslik": "Two long notes",
+            "anlatim": "Keep the air steady with your left hand. Hold C for two beats with your right thumb. As you release C, switch to D with your index finger for two beats.",
+            "bak": "Do both keys stay down as you move from C to D?",
+            "kurtarma": "If the notes blend, release C and pause briefly.",
+            "ipucu": "Two beats each."
+          },
+          "hedef": {
+            "notalar": "C4 D4",
+            "tempo": 60,
+            "sureler": "2 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sa’ya dön",
+          "anlatim": "Do ve Re’yi birer vuruş çal. Başparmağınla Do’ya dönüp iki vuruş bekle. Körük hareketini tuş değişimine göre hızlandırma.",
+          "bak": "Dönüşte hangi parmak basıyor?",
+          "kontrol": "Ses yükselip başlangıç sesine dönüyor ve orada uzuyor.",
+          "kurtarma": "Acele ediyorsan önce “Sa, Re, Sa” de ve son Sa’yı uzat.",
+          "ipucu": "Kısa, kısa, uzun.",
+          "en": {
+            "baslik": "Return to Sa",
+            "anlatim": "Play C and D for one beat each. Return to C with your thumb and hold for two beats. Keep the bellows steady through the key changes.",
+            "bak": "Which finger plays the return?",
+            "kurtarma": "If you rush, say “Sa, Re, Sa” first and stretch the final Sa.",
+            "ipucu": "Short, short, long."
+          },
+          "hedef": {
+            "notalar": "C4 D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "armonyum-3",
+      "enstruman": "armonyum",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Ga ile üç ses",
+      "en": "Three notes with Ga",
+      "alt": "Mi’yi ekle ve üç sesi tek tek duy.",
+      "alt_en": "Add E and hear each of the three notes clearly.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İkilinin sağındaki Mi",
+          "anlatim": "Sağ başparmak orta Do’da, işaret parmağı Re’de kalsın. Orta parmağını aynı siyah ikilinin hemen sağındaki beyaz tuşa koy. Bu Mi, yani Ga.",
+          "bak": "Orta parmak Mi’de mi?",
+          "kontrol": "Üç parmak art arda üç beyaz tuşa değiyor.",
+          "kurtarma": "Bir sonraki siyah üçlünün soluna geldiysen bir beyaz tuş sola dön.",
+          "ipucu": "Re ortada, Mi sağda.",
+          "en": {
+            "baslik": "E to the right of the pair",
+            "anlatim": "Keep your right thumb on middle C and index finger on D. Place your middle finger on the white key immediately right of the same black pair. This is E, or Ga.",
+            "bak": "Is the middle finger on E?",
+            "kurtarma": "If you reached the white key just left of the next black trio, move one white key left.",
+            "ipucu": "D in the middle, E on the right."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ga’da bekle",
+          "anlatim": "Körüğü yumuşakça çalıştır. Do, Re, Mi çal. Do ve Re birer vuruş, Mi iki vuruş sürsün.",
+          "bak": "Mi uzarken Re serbest mi?",
+          "kontrol": "Ses iki kez yükseliyor, Mi tek başına sürüyor.",
+          "kurtarma": "Re de duyuluyorsa Mi’ye basarken işaret parmağını kaldır.",
+          "ipucu": "Ga’yı orta parmak tutar.",
+          "en": {
+            "baslik": "Stay on Ga",
+            "anlatim": "Pump gently. Play C, D, E. Give C and D one beat each and E two beats.",
+            "bak": "Is D released as E rings?",
+            "kurtarma": "If D still sounds, lift your index finger as you press E.",
+            "ipucu": "Hold Ga with the middle finger."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’den eve",
+          "anlatim": "Mi, Re, Do çal. Orta parmaktan işaret parmağına, oradan başparmağa geç. Mi ve Re birer vuruş, Do iki vuruş.",
+          "bak": "El sola kaymadan parmaklar sırayla kalkıyor mu?",
+          "kontrol": "Ses adım adım kalınlaşıp orta Do’da duruyor.",
+          "kurtarma": "Mi’den doğrudan Do’ya atlıyorsan önce yalnız Mi ve Re’yi çal.",
+          "ipucu": "Ga, Re, Sa.",
+          "en": {
+            "baslik": "Home from E",
+            "anlatim": "Play E, D, C. Move from middle finger to index to thumb. Give E and D one beat each and C two.",
+            "bak": "Do the fingers lift in turn without the hand sliding left?",
+            "kurtarma": "If you skip straight from E to C, play just E and D first.",
+            "ipucu": "Ga, Re, Sa."
+          },
+          "hedef": {
+            "notalar": "E4 D4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "armonyum-4",
+      "enstruman": "armonyum",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Ses ve sessizlik",
+      "en": "Sound and silence",
+      "alt": "Aynı tuşa yeniden bas ve bir vuruş boşluk bırak.",
+      "alt_en": "Repeat a key and leave a beat of silence.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "Tuşlara basmadan “bir, iki, üç, dört” diye eşit aralıklarla say. Bir tur daha sayarken yalnız bir ve üçte “Sa” de. İki ve dördü içinden say.",
+          "bak": "İki hecenin arasına bir vuruş sığıyor mu?",
+          "kontrol": "İki Sa arasında bir vuruşluk sessizlik var.",
+          "kurtarma": "Boşluk kısalıyorsa önce bütün sayıları sesli söyle.",
+          "ipucu": "Sessizlikte de say.",
+          "en": {
+            "baslik": "Four even beats",
+            "anlatim": "Count “one, two, three, four” evenly without playing. On the next round say “Sa” on beats one and three. Count two and four silently.",
+            "bak": "Is there a beat between the syllables?",
+            "kurtarma": "If the gap shrinks, say all the numbers aloud first.",
+            "ipucu": "Keep counting in silence."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’yu yeniden çal",
+          "anlatim": "Orta Do tuşunda iki tur çal. Do, sus, Do, sus | Do, sus, Do, sus. Her ses ve her sus bir vuruş sürsün. Sol elle hafif hava ver. Sağ başparmağınla bir ve üçte bas, iki ve dörtte tuşu tamamen bırak.",
+          "bak": "İki ve dörtte tuş yukarıda mı?",
+          "kontrol": "Aynı perdede kısa sesler ve aralarında sessizlik duyuluyor.",
+          "kurtarma": "Ses hiç susmuyorsa tuşu tamamen bırak ve sürekli ses düğmelerini kontrol et.",
+          "ipucu": "Bir ve üçte bas.",
+          "en": {
+            "baslik": "Play C again",
+            "anlatim": "Play two rounds on middle C. C, rest, C, rest | C, rest, C, rest. Give each note and rest one beat. Supply gentle air with your left hand. Press with your right thumb on one and three and release fully on two and four.",
+            "bak": "Is the key up on two and four?",
+            "kurtarma": "If the sound never stops, release the key fully and check the drone knobs.",
+            "ipucu": "Press on one and three."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 - C4 - C4 -",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boşluktan sonra Re",
+          "anlatim": "Do, sus, Re çal. Birde orta Do’ya bas, ikide bırak ve bir vuruş sus. Üçte sağ işaret parmağınla Re’ye bas. Dördüncü vuruşun sonuna kadar tut.",
+          "bak": "Re sessizlikten sonra mı başlıyor?",
+          "kontrol": "Kısa Do’dan sonra bir boşluk ve uzun Re duyuluyor.",
+          "kurtarma": "Re erken gelirse ikide içinden “sus” de.",
+          "ipucu": "Do, sus, Re’yi tut.",
+          "en": {
+            "baslik": "D after the gap",
+            "anlatim": "Play C, rest, D. Press middle C on one, release on two and rest for one beat. Press D with your right index finger on three. Hold to the end of beat four.",
+            "bak": "Does D begin after the silence?",
+            "kurtarma": "If D comes early, think “rest” on two.",
+            "ipucu": "C, rest, hold D."
+          },
+          "hedef": {
+            "notalar": "C4 - D4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "armonyum-5",
+      "enstruman": "armonyum",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki küçük cümle",
+      "en": "Two short phrases",
+      "alt": "Aynı başlangıca iki ayrı son çal.",
+      "alt_en": "Play two different endings to the same opening.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Re’de kalan soru",
+          "anlatim": "Orta Do’dan başla. Do, Mi, Re çal. Başparmağından orta parmağına geçerken Re’yi atla. Sonra işaret parmağınla Re’yi iki vuruş tut. Do ve Mi birer vuruş.",
+          "bak": "Do’dan Mi’ye geçerken Re’ye dokunuyor musun?",
+          "kontrol": "Do’dan Mi’ye doğrudan sıçrama ve ardından uzun Re duyuluyor.",
+          "kurtarma": "Araya Re giriyorsa önce Do ve Mi’yi yavaşça sırayla çal.",
+          "ipucu": "Sa, Ga, Re.",
+          "en": {
+            "baslik": "A question ending on D",
+            "anlatim": "Start on middle C. Play C, E, D. Skip D as you move from thumb to middle finger. Then hold D with your index finger for two beats. C and E take one beat each.",
+            "bak": "Do you hit D on the way from C to E?",
+            "kurtarma": "If D slips in, alternate C and E slowly first.",
+            "ipucu": "Sa, Ga, Re."
+          },
+          "hedef": {
+            "notalar": "C4 E4 D4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’ya dönen cevap",
+          "anlatim": "Yine Do ve Mi’yi birer vuruş çal. Bu kez başparmağınla orta Do’ya dönüp iki vuruş tut. Re tuşu boş kalsın.",
+          "bak": "Mi’den sonra başparmak mı basıyor?",
+          "kontrol": "Cümlenin başında ve sonunda aynı Do duyuluyor.",
+          "kurtarma": "Re ile bitiriyorsan işaret parmağını serbest bırakıp başparmağına bak.",
+          "ipucu": "Sa, Ga, Sa.",
+          "en": {
+            "baslik": "An answer ending on C",
+            "anlatim": "Again play C and E for one beat each. This time return to middle C with your thumb and hold for two beats. Leave D untouched.",
+            "bak": "Does the thumb play after E?",
+            "kurtarma": "If you end on D, relax your index finger and watch your thumb.",
+            "ipucu": "Sa, Ga, Sa."
+          },
+          "hedef": {
+            "notalar": "C4 E4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Soruyu cevaba bağla",
+          "anlatim": "Do, Mi, Re ardından Do, Mi, Do çal. Her cümlenin başındaki Do ve Mi birer vuruş sürsün. Sorunun Re’sini ve cevabın Do’sunu ikişer vuruş tut.",
+          "bak": "İki cümlede de körük düzenli mi?",
+          "kontrol": "Aynı başlangıç iki kez duyuluyor. Biri Re’de, diğeri Do’da bitiyor.",
+          "kurtarma": "Sonlar karışırsa çalmadan önce “Re’de kal, Do’ya dön” de.",
+          "ipucu": "Re’de bekle, Do’da bitir.",
+          "en": {
+            "baslik": "Join question and answer",
+            "anlatim": "Play C, E, D followed by C, E, C. Give the opening C and E of each phrase one beat each. Hold the question’s D and the answer’s C for two beats each.",
+            "bak": "Are the bellows steady through both phrases?",
+            "kurtarma": "If the endings get mixed up, say “stay on D, return to C” before playing.",
+            "ipucu": "Pause on D, finish on C."
+          },
+          "hedef": {
+            "notalar": "C4 E4 D4 C4 E4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "armonyum-6",
+      "enstruman": "armonyum",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sese eşlik",
+      "en": "Accompany a voice",
+      "alt": "Söylenen cümlenin boşluğuna kısa bir cevap yerleştir.",
+      "alt_en": "Fit a short response into the gap after a sung line.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce söyle",
+          "anlatim": "Orta Do, Re, Mi’yi sırayla dinlemek için çal ve bırak. Şimdi “Sa, Re, Ga” söyle. Sa ve Re birer vuruş, Ga iki vuruş sürsün. Sesin kalınsa bir oktav aşağıdan söylemen de doğru. Sesini zorlama.",
+          "bak": "Ga hecesi uzuyor mu?",
+          "kontrol": "Ses basamak basamak yükseliyor ve Ga’da uzuyor.",
+          "kurtarma": "Zorlanırsan aynı ritimde heceleri konuşarak söyle.",
+          "ipucu": "Söylerken tuşlar boş.",
+          "en": {
+            "baslik": "Sing first",
+            "anlatim": "Play middle C, D and E in turn to hear them, then release. Now sing “Sa, Re, Ga”. Give Sa and Re one beat each and Ga two. Singing an octave lower is also correct for a low voice. Keep your voice comfortable.",
+            "bak": "Does the Ga syllable last longer?",
+            "kurtarma": "If singing feels strained, speak the syllables in rhythm.",
+            "ipucu": "Keep the keys up while singing."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevabı hazırla",
+          "anlatim": "Sağ elinle Re, Mi, Do çal. İşaret ve orta parmağa birer vuruş ver. Başparmağınla orta Do’yu iki vuruş tut.",
+          "bak": "Cevap Re ile mi başlıyor?",
+          "kontrol": "Re’den Mi’ye yükselen ses doğrudan Do’ya iniyor.",
+          "kurtarma": "Yanlış yerden başlarsan orta Do’nun sağındaki ilk beyaz tuşu bul.",
+          "ipucu": "Re, Ga, Sa.",
+          "en": {
+            "baslik": "Prepare the reply",
+            "anlatim": "Play D, E, C with your right hand. Give the index and middle fingers one beat each. Hold middle C with your thumb for two beats.",
+            "bak": "Does the reply start on D?",
+            "kurtarma": "If you start in the wrong place, find the first white key to the right of middle C.",
+            "ipucu": "Re, Ga, Sa."
+          },
+          "hedef": {
+            "notalar": "D4 E4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "baslik": "İki cümleyi tuşlarda çal",
+          "bak": "Mi biter bitmez Re’ye geçiyor musun?",
+          "kontrol": "İlk cümle Mi’de, cevap Do’da uzuyor. Araya fazladan vuruş girmiyor.",
+          "kurtarma": "Geçişte duraksarsan Mi’yi tutarken işaret parmağını Re’nin üzerinde hazırla.",
+          "ipucu": "İlk cümle başparmakla, cevap işaret parmağıyla başlar.",
+          "en": {
+            "baslik": "Play both phrases on the keys",
+            "bak": "Do you move to D as soon as E ends?",
+            "kurtarma": "If you hesitate, get your index finger ready over D while holding E.",
+            "ipucu": "Start the first phrase with your thumb and the reply with your index finger.",
+            "anlatim": "This time play both phrases without singing. Start on middle C. Play C, D, E and answer immediately with D, E, C. In each phrase give the first two notes one beat each and hold the last for two beats."
+          },
+          "tur": "nota",
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 E4 C4",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1 2"
+          },
+          "anlatim": "Bu kez iki cümleyi de söylemeden çal. Orta Do’dan başla. Do, Re, Mi çal ve ara vermeden Re, Mi, Do ile cevap ver. Her cümlede ilk iki sesi birer vuruş, son sesi iki vuruş tut."
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Dört vuruş söyle, dört vuruş çal",
+          "anlatim": "Bir ve ikide “Sa, Re” söyle, üç ve dörtte “Ga”yı uzat. Yeniden saymaya başla. Birinci vuruşta Re, ikinci vuruşta Mi çal. Üç ve dörtte orta Do’yu tut. Tuşu bırakıp körüğü durdur. Baştan bir kez daha dene.",
+          "bak": "Tuşlar Ga bittikten sonra mı devreye giriyor?",
+          "kontrol": "Önce yalnız insan sesi, ardından yalnız armonyum duyuluyor. Tempo değişmiyor.",
+          "kurtarma": "Erken giriyorsan Ga’yı söylerken üç ve dördü içinden say. Elin yorulursa ara ver.",
+          "ipucu": "Ga bitsin, Re girsin.",
+          "en": {
+            "baslik": "Sing four beats, play four",
+            "anlatim": "Sing “Sa, Re” on one and two, holding “Ga” through three and four. On the next round play D on one, E on two. Hold middle C through three and four. Release the key and stop pumping. Try it once more from the start.",
+            "bak": "Do the keys come in after Ga ends?",
+            "kurtarma": "If you enter early, count three and four silently as you sing Ga. Rest if your hand tires.",
+            "ipucu": "Let Ga finish before D comes in."
+          }
+        }
+      ]
+    }
+  ]
+}

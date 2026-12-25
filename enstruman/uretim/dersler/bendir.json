@@ -1,0 +1,435 @@
+{
+  "dersler": [
+    {
+      "id": "bendir-1",
+      "enstruman": "bendir",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bendirle tanış",
+      "en": "Meet the bendir",
+      "alt": "Sol dizde tutuş ve ilk düm",
+      "alt_en": "Hold the drum on your left knee and play your first düm",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Bendiri yerleştir",
+          "anlatim": "Başlangıç için sentetik derili, sabit gergili bir bendir kullanıyoruz. Otur. İç yüzü sana bakacak şekilde bendiri sol dizine hafif eğik yerleştir. Sol elinle kasnağın sol yanını tut. Elin yorulursa ara ver.",
+          "bak": "Kasnak sol dizde dengede mi?",
+          "kontrol": "Sağ el serbestken bendir kaymıyor.",
+          "kurtarma": "Kayarsa dur ve kasnağı sol dizine yeniden oturt.",
+          "ipucu": "Sol diz destek olsun.",
+          "en": {
+            "baslik": "Set up your drum",
+            "anlatim": "We’ll start with a fixed-tension bendir with a synthetic head. Sit down. Rest it at a slight angle on your left knee with the open side facing you. Hold the left side of the frame with your left hand. Take a break if your hand gets tired.",
+            "ipucu": "Let your left knee support the drum.",
+            "bak": "Is the frame balanced on your left knee?",
+            "kurtarma": "If it slips, stop and reseat the frame on your left knee."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akort kontrolü",
+          "anlatim": "Çalmadan önce kasnağa bak. Sabit gergili modelde akort ayarı gerekmez. Ayar vidası görürsen modelinin kılavuzundan akordunu kontrol et.",
+          "bak": "Kasnakta ayar vidası var mı?",
+          "kontrol": "Kasnağın çevresini gözden geçirdin.",
+          "kurtarma": "Modeli ayırt edemiyorsan vidalara dokunmadan kılavuza bak.",
+          "ipucu": "Önce kasnağı incele.",
+          "en": {
+            "baslik": "Check the tuning setup",
+            "anlatim": "Look at the frame before playing. A fixed-tension model needs no tuning adjustment. If you see tuning screws, check the tuning against your model’s guide.",
+            "ipucu": "Inspect the frame first.",
+            "bak": "Are there tuning screws on the frame?",
+            "kurtarma": "If you’re unsure of the model, leave the screws alone and check the guide."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İlk düm",
+          "anlatim": "Derinin merkezinden sağ kenarına bir çizgi hayal et. Çizginin tam ortasına sağ orta parmağının ucuyla hafifçe vur. Sesin sönmesini dinle.",
+          "bak": "Parmak ucu merkezle kenarın ortasına mı geliyor?",
+          "kontrol": "Tok bir düm duyuyorsun.",
+          "kurtarma": "Ses inceyse kenardan merkeze doğru gel ve yarı yolda tekrar dene.",
+          "ipucu": "Orta parmak, yarı yol.",
+          "en": {
+            "baslik": "Your first düm",
+            "anlatim": "Imagine a line from the centre of the head to its right edge. Tap the midpoint gently with the tip of your right middle finger. Listen as the sound fades.",
+            "ipucu": "Middle finger, halfway in.",
+            "bak": "Does your fingertip land halfway between centre and edge?",
+            "kurtarma": "If it sounds thin, move in from the edge towards the centre and try again halfway."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bendir-2",
+      "enstruman": "bendir",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kenardaki tek",
+      "en": "The edge stroke",
+      "alt": "Düm ve tek seslerini ayırt et",
+      "alt_en": "Tell düm and tek apart",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kenarı bul",
+          "anlatim": "Sağ işaret parmağının iç yüzünü derinin sağ kenarına, kasnağın hemen yanına getir. Henüz vurma.",
+          "bak": "Parmak derinin üzerinde mi?",
+          "kontrol": "İşaret parmağın derinin kenarını gösteriyor.",
+          "kurtarma": "Parmağın kasnağın üzerindeyse merkeze doğru kayıp deriye geç.",
+          "ipucu": "Kasnağın hemen içi.",
+          "en": {
+            "baslik": "Find the edge",
+            "anlatim": "Bring the pad of your right index finger to the right edge of the head, just beside the frame. Hold off on striking.",
+            "ipucu": "Just inside the frame.",
+            "bak": "Is your finger over the head?",
+            "kurtarma": "If your finger is over the frame, move towards the centre onto the head."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Teki dinle",
+          "anlatim": "Sağ işaret parmağının iç yüzüyle bulduğun yere hafifçe vur. Biraz bekle ve aynı sesi yeniden çal.",
+          "bak": "İki ses de kısa ve net mi?",
+          "kontrol": "İki ince tek sesi duyuyorsun.",
+          "kurtarma": "Ses kalınsa derinin üzerinde sağ kenara biraz daha yaklaş.",
+          "ipucu": "İşaret parmağı kenarda.",
+          "en": {
+            "baslik": "Listen to tek",
+            "anlatim": "Tap that spot gently with the pad of your right index finger. Pause and play the same sound again.",
+            "ipucu": "Index finger at the edge.",
+            "bak": "Are both sounds crisp and clear?",
+            "kurtarma": "If it sounds low, move a little closer to the right edge while staying on the head."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Ekranda D düm, T tek demek. Sağ orta parmak ucuyla yarı yolda düm çal. Sonraki sayıda sağ işaret parmağının iç yüzüyle kenarda tek çal.",
+          "bak": "İkinci ses daha ince mi?",
+          "kontrol": "Tok sesi daha ince bir ses izliyor.",
+          "kurtarma": "Sesler benziyorsa iki yeri vurmadan göster, sonra yavaşça çal.",
+          "ipucu": "Düm içte, tek kenarda.",
+          "en": {
+            "baslik": "Compare the sounds",
+            "anlatim": "On screen, D means düm and T means tek. Play düm halfway in with your right middle fingertip. On the next count play tek at the edge with the pad of your right index finger.",
+            "ipucu": "Düm further in, tek at the edge.",
+            "bak": "Is the second sound higher?",
+            "kurtarma": "If they sound alike, point to both spots without striking, then play slowly."
+          },
+          "hedef": {
+            "desen": "D T",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bendir-3",
+      "enstruman": "bendir",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dört eşit sayım",
+      "en": "Four even counts",
+      "alt": "Aynı hızda dümden teke geç",
+      "alt_en": "Switch from düm to tek at a steady pace",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dört düm",
+          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Her sayıda sağ orta parmak ucuyla bir düm çal.",
+          "bak": "Son iki düm birbirine yaklaşıyor mu?",
+          "kontrol": "Vuruşlar sayımla birlikte geliyor.",
+          "kurtarma": "Hızlanırsan önce yalnız say, sonra dümü ekle.",
+          "ipucu": "Her sayıya bir düm.",
+          "en": {
+            "baslik": "Four düm strokes",
+            "anlatim": "Count one, two, three, four evenly. Play a düm with your right middle fingertip on each count.",
+            "ipucu": "One düm per count.",
+            "bak": "Do the last two strokes come closer together?",
+            "kurtarma": "If you speed up, count alone first, then add düm."
+          },
+          "hedef": {
+            "desen": "D D D D",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte değiştir",
+          "anlatim": "Bir ve ikide düm çal. Üç ve dörtte sağ işaret parmağınla kenarda tek çal.",
+          "bak": "Üçten önce fazladan bekliyor musun?",
+          "kontrol": "İki tok sesin ardından aynı hızda iki ince ses geliyor.",
+          "kurtarma": "Geç kalırsan dört sayıyı da yavaşlat.",
+          "ipucu": "Üçte kenara geç.",
+          "en": {
+            "baslik": "Switch on three",
+            "anlatim": "Play düm on one and two. Play tek at the edge with your right index finger on three and four.",
+            "ipucu": "Move to the edge on three.",
+            "bak": "Is there an extra pause before three?",
+            "kurtarma": "If you come in late, slow down all four counts."
+          },
+          "hedef": {
+            "desen": "D D T T",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayla çal",
+          "anlatim": "Bir ve üçte düm, iki ve dörtte tek çal. Sağ elinde orta parmakla işaret parmağını sırayla kullan.",
+          "bak": "İki düm de aynı yere mi geliyor?",
+          "kontrol": "Tok ve ince sesler eşit aralıklarla sırayla geliyor.",
+          "kurtarma": "Karışırsa düm tek de, sonra bu ikiliyi iki kez çal.",
+          "ipucu": "Orta, işaret, orta, işaret.",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Play düm on one and three, tek on two and four. Alternate your right middle and index fingers.",
+            "ipucu": "Middle, index, middle, index.",
+            "bak": "Do both düm strokes land in the same spot?",
+            "kurtarma": "If you lose track, say düm tek, then play the pair twice."
+          },
+          "hedef": {
+            "desen": "D T D T",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bendir-4",
+      "enstruman": "bendir",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Boş sayımı duy",
+      "en": "Hear the rest",
+      "alt": "Vurmadan saymaya devam et",
+      "alt_en": "Keep counting through a rest",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve üç",
+          "anlatim": "Çizgi bir sayımlık sus demek. Dörde kadar say. Bir ve üçte düm çal. İki ve dörtte saymaya devam et ama vurma.",
+          "bak": "Boş sayımlarda elin deriden uzak mı?",
+          "kontrol": "İki düm arasında bir boş sayım var.",
+          "kurtarma": "Erken vurursan iki ve dördü sesli söyle.",
+          "ipucu": "Çizgide elin beklesin.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "A dash means a one-count rest. Count to four. Play düm on one and three. Keep counting on two and four without striking.",
+            "ipucu": "Wait on the dash.",
+            "bak": "Is your hand clear of the head on the rests?",
+            "kurtarma": "If you strike early, say two and four aloud."
+          },
+          "hedef": {
+            "desen": "D - D -",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte tek",
+          "anlatim": "Birde düm çal. İkiyi boş geçir. Üçte kenarda tek çal ve dörtte bekle.",
+          "bak": "Tek tam üçe geliyor mu?",
+          "kontrol": "Düm ile tek arasında iki sayısını duyuyorsun.",
+          "kurtarma": "Tek erken gelirse önce sesli olarak düm, iki, tek, dört de.",
+          "ipucu": "İkiyi say, üçte vur.",
+          "en": {
+            "baslik": "Tek on three",
+            "anlatim": "Play düm on one. Rest on two. Play tek at the edge on three and rest on four.",
+            "ipucu": "Count two, strike on three.",
+            "bak": "Does tek land right on three?",
+            "kurtarma": "If tek comes early, first say düm, two, tek, four aloud."
+          },
+          "hedef": {
+            "desen": "D - T -",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sona bir tek ekle",
+          "anlatim": "Birde düm çal, ikide bekle. Üçte ve dörtte birer tek çal.",
+          "bak": "İkinci tek dörde denk geliyor mu?",
+          "kontrol": "Boş sayımı iki ayrı tek izliyor.",
+          "kurtarma": "Tekler sıkışırsa üç ve dördü yavaşça sayarak yeniden çal.",
+          "ipucu": "Yalnız iki boş.",
+          "en": {
+            "baslik": "Add a final tek",
+            "anlatim": "Play düm on one and rest on two. Play a tek on three and another on four.",
+            "ipucu": "Rest only on two.",
+            "bak": "Does the second tek land on four?",
+            "kurtarma": "If the strokes bunch up, count three and four slowly as you play again."
+          },
+          "hedef": {
+            "desen": "D - T T",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bendir-5",
+      "enstruman": "bendir",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "Boşluğu değiştirerek iki kalıp kur",
+      "alt_en": "Build two patterns by moving the rest",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "Birde düm, ikide tek çal. Üçü boş bırak. Dörtte bir tek daha çal.",
+          "bak": "İki tek arasında boşluk var mı?",
+          "kontrol": "Üçte yeni bir vuruş duymuyorsun.",
+          "kurtarma": "Üçte de vuruyorsan düm, tek, sus, tek diye söyle ve tekrar çal.",
+          "ipucu": "Üçte bekle.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Play düm on one and tek on two. Rest on three. Play another tek on four.",
+            "ipucu": "Wait on three.",
+            "bak": "Is there a gap between the tek strokes?",
+            "kurtarma": "If you strike on three, say düm, tek, rest, tek and play again."
+          },
+          "hedef": {
+            "desen": "D T - T",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Yine dümle başla. İki ve üçte tek çal. Bu kez dördü boş bırak.",
+          "bak": "Tekler peş peşe mi?",
+          "kontrol": "Son tekten sonra bir boş sayım duyuyorsun.",
+          "kurtarma": "Dörtte de vurursan önce düm, tek, tek, dört diye söyle.",
+          "ipucu": "Dörtte bekle.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Start with düm again. Play tek on two and three. This time rest on four.",
+            "ipucu": "Wait on four.",
+            "bak": "Do the tek strokes come one after the other?",
+            "kurtarma": "If you strike on four, say düm, tek, tek, four first."
+          },
+          "hedef": {
+            "desen": "D T T -",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu cevapla",
+          "anlatim": "İki kez dörde kadar say. İlk turda düm, tek, sus, tek çal. Ara vermeden ikinci turda düm, tek, tek, sus çal.",
+          "bak": "İkinci turun dümü zamanında mı?",
+          "kontrol": "İlk turun son tekini hemen sonraki sayıda bir düm izliyor.",
+          "kurtarma": "Geçişte durursan sadece dörtte tek, birde düm çalmayı dene.",
+          "ipucu": "Önce üç boş, sonra dört.",
+          "en": {
+            "baslik": "Answer the call",
+            "anlatim": "Count to four twice. Play düm, tek, rest, tek the first time. Go straight into düm, tek, tek, rest the second time.",
+            "ipucu": "Rest on three first, then on four.",
+            "bak": "Does the second round’s düm arrive on time?",
+            "kurtarma": "If you pause at the change, practise just tek on four and düm on one."
+          },
+          "hedef": {
+            "desen": "D T - T D T T -",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bendir-6",
+      "enstruman": "bendir",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir eşlik",
+      "en": "A short accompaniment",
+      "alt": "İki kalıbı birleştir ve başa dön",
+      "alt_en": "Join two patterns and loop back",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Girişi tekrarla",
+          "anlatim": "Düm, sus, tek, tek kalıbını iki kez çal. İkinci tura geçerken sayımı sürdür.",
+          "bak": "İki turda da ikinci sayım boş mu?",
+          "kontrol": "Her dümün ardından bir sayım boş kalıyor.",
+          "kurtarma": "Başa dönerken acele edersen dört ve biri eşit aralıkla say.",
+          "ipucu": "Her turda ikiyi boş bırak.",
+          "en": {
+            "baslik": "Repeat the opening",
+            "anlatim": "Play düm, rest, tek, tek twice. Keep counting into the second round.",
+            "ipucu": "Rest on two each time.",
+            "bak": "Is count two empty both times?",
+            "kurtarma": "If you rush the restart, space four and one evenly."
+          },
+          "hedef": {
+            "desen": "D - T T D - T T",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sonunu değiştir",
+          "anlatim": "Önce düm, sus, tek, tek çal. Ardından düm, tek, tek, sus ile cevap ver. Sondaki boşluğu da say.",
+          "bak": "Boşluk ikiden dörde geçti mi?",
+          "kontrol": "İkinci dümün hemen ardından tek geliyor.",
+          "kurtarma": "İkinci dümden sonra beklersen cevabı tek başına çal, sonra birleştir.",
+          "ipucu": "Girişte iki, cevapta dört boş.",
+          "en": {
+            "baslik": "Change the ending",
+            "anlatim": "Play düm, rest, tek, tek. Answer with düm, tek, tek, rest. Count the final rest too.",
+            "ipucu": "Rest on two in the opening and four in the response.",
+            "bak": "Did the rest move from two to four?",
+            "kurtarma": "If you pause after the second düm, play the response alone, then join the parts."
+          },
+          "hedef": {
+            "desen": "D - T T D T T -",
+            "bolum": 1,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Eşliği iki kez çal",
+          "anlatim": "Girişle cevabı art arda çal. Cevabın dördünü sayıp hemen başa dön. İkisini bir kez daha çal ve son boş sayımda bitir.",
+          "bak": "Başa dönerken fazladan bekliyor musun?",
+          "kontrol": "İlk cevabın son tekiyle yeni girişin dümü arasında bir boş sayım var.",
+          "kurtarma": "Dönüş uzarsa üçte tek, dörtte sus, birde düm diye söyleyip yeniden dene.",
+          "ipucu": "Dördü say, birde dön.",
+          "en": {
+            "baslik": "Play the accompaniment twice",
+            "anlatim": "Play the opening and response in sequence. Count four in the response and go straight back to the start. Play both once more and finish on the final rest.",
+            "ipucu": "Count four and return on one.",
+            "bak": "Do you add a pause when you loop back?",
+            "kurtarma": "If the turnaround drags, say tek on three, rest on four, düm on one and try again."
+          },
+          "hedef": {
+            "desen": "D - T T D T T - D - T T D T T -",
+            "bolum": 1,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

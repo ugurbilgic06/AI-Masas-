@@ -1,0 +1,440 @@
+{
+  "dersler": [
+    {
+      "id": "khol-1",
+      "enstruman": "khol",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kholü kucağına al",
+      "en": "Set the khol on your lap",
+      "alt": "İki yüzü tanı ve akordu dinle",
+      "alt_en": "Find both heads and check the tuning",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Küçük yüz sağda",
+          "anlatim": "Geleneksel toprak gövdeli Bengal kholüyle başlayalım. Yere bağdaş kur. Davulu iki elle destekleyip yatay olarak kucağına al. Küçük yüz sağında, büyük yüz solunda olsun. Gövde kırılabilir, yere yavaşça bırak.",
+          "bak": "Küçük yüz sağda mı?",
+          "kontrol": "Davul kucakta yatay ve sabit duruyor.",
+          "kurtarma": "Ters duruyorsa iki elle destekleyerek çevir.",
+          "ipucu": "Sağ küçük, sol büyük.",
+          "en": {
+            "baslik": "Small head on the right",
+            "anlatim": "Start with a traditional clay Bengali khol. Sit cross-legged on the floor. Support the drum with both hands and lay it across your lap, small head on your right and large head on your left. The body can break, so set it down gently.",
+            "bak": "Is the small head on the right?",
+            "kurtarma": "If reversed, support it with both hands as you turn it around.",
+            "ipucu": "Small right, large left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Siyah daireleri bul",
+          "anlatim": "Omuzlarını gevşet. Dirseklerin yanlarında, yaklaşık dik açıyla bükülü olsun. Vurmadan sağ elinle küçük yüzdeki siyah daireyi, sol elinle büyük yüzdeki daireyi göster.",
+          "bak": "İki el de rahatça yetişiyor mu?",
+          "kontrol": "Omuzlar kalkmadan eller dairelere ulaşıyor.",
+          "kurtarma": "Uzanıyorsan davulu kucağında biraz kendine doğru yuvarla.",
+          "ipucu": "Dirsekler yanında.",
+          "en": {
+            "baslik": "Find the black patches",
+            "anlatim": "Relax your shoulders. Keep your elbows at your sides, bent at about a right angle. Without striking, point to the black patch on the small head with your right hand and the one on the large head with your left.",
+            "bak": "Can both hands reach easily?",
+            "kurtarma": "If you have to stretch, roll the drum a little closer on your lap.",
+            "ipucu": "Elbows by your sides."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Akordu kulakla kontrol et",
+          "anlatim": "T-D- desenini çal. T (ta) için sağ işaret parmağının ucuyla küçük yüzdeki siyah daireye hafifçe vurup hemen çek. D (ge) için büyük yüzdeki siyah daireye sol işaret, orta ve yüzük parmaklarının uçlarıyla hafifçe vurup hemen çek. Her çizgide bir sayım vurmadan dinle ve iki sesi karşılaştır.",
+          "bak": "Hangi yüz daha kalın duyuluyor?",
+          "kontrol": "Sağdan ince, soldan kalın ses geliyor.",
+          "kurtarma": "Ses boğuksa parmaklarını daha çabuk kaldır. Fark hâlâ belirsizse gergiyi değiştirmeden bir khol öğretmenine danış.",
+          "ipucu": "Sağ ince, sol kalın.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Play T-D-. For T (ta), lightly tap the black patch on the small head with your right index fingertip and lift it immediately. For D (ge), lightly tap the black patch on the large head with your left index, middle and ring fingertips and lift them immediately. On each dash, listen for one count without striking and compare the two sounds.",
+            "bak": "Which head sounds lower?",
+            "kurtarma": "If muffled, lift your fingers sooner. If the difference is still unclear, leave the tension alone and consult a khol teacher.",
+            "ipucu": "High right, low left."
+          },
+          "hedef": {
+            "desen": "T-D-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "khol-2",
+      "enstruman": "khol",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sağ elde ta",
+      "en": "Right-hand ta",
+      "alt": "Küçük yüzde çınlayan bir ses çıkar",
+      "alt_en": "Make the small head ring",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki temas noktası",
+          "anlatim": "Sağ işaret parmağını küçük yüze sessizce yerleştir. Orta eklemi kasnağa, ucu siyah daireye değsin.",
+          "bak": "Parmak ucu siyah alanda mı?",
+          "kontrol": "Orta eklem kasnağa, uç siyah daireye değiyor.",
+          "kurtarma": "Uç dışarıda kalırsa parmağını merkeze doğru biraz kaydır. Zorlama.",
+          "ipucu": "Eklem kasnakta, uç siyahta.",
+          "en": {
+            "baslik": "Two contact points",
+            "anlatim": "Silently place your right index finger on the small head. Rest its middle joint on the rim and its tip on the black patch.",
+            "bak": "Is the tip on the black area?",
+            "kurtarma": "If the tip falls short, slide your finger slightly towards the centre. Avoid strain.",
+            "ipucu": "Joint on rim, tip on black."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vur ve bırak",
+          "anlatim": "T--- desenini çal. Birde T (ta) için sağ işaret parmağını kaldırıp orta ekleminle kasnağa ve ucuyla siyah daireye aynı anda hafifçe vur. Parmağın hemen geri sıçrasın. Her çizgide bir sayım bekle. İki, üç, dört diye sayarken çınlamayı dinle.",
+          "bak": "Parmak hemen ayrılıyor mu?",
+          "kontrol": "Parmak kalktıktan sonra ses çınlıyor.",
+          "kurtarma": "Ses kesikse parmağını deride bekletmeden yeniden dene.",
+          "ipucu": "Ta çınlasın.",
+          "en": {
+            "baslik": "Strike and rebound",
+            "anlatim": "Play T---. On one, play T (ta). Lift your right index finger and lightly tap the rim with its middle joint and the black patch with its tip at the same time. Let the finger bounce straight back. Wait one count per dash. Listen to the ring as you count two, three, four.",
+            "bak": "Does the finger lift immediately?",
+            "kurtarma": "If the sound cuts off, try again without resting your finger on the head.",
+            "ipucu": "Let ta ring."
+          },
+          "hedef": {
+            "desen": "T---",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ta ve bekle",
+          "anlatim": "T-T- desenini çal. Birer saniye arayla bir, iki, üç, dört say. Bir ve üçte T (ta) için sağ işaret parmağınla küçük yüze vurup hemen sektir. İki ve dörtte çizgi var, vurmadan dinle.",
+          "bak": "Beklerken sayış sürüyor mu?",
+          "kontrol": "İki ta arasında bir sayım boş kalıyor.",
+          "kurtarma": "Erken giriyorsan önce “ta, sus, ta, sus” de.",
+          "ipucu": "Çizgide dinle.",
+          "en": {
+            "baslik": "Ta and wait",
+            "anlatim": "Play T-T-. Count one, two, three, four, one second apart. On one and three, play T (ta) by tapping the small head with your right index finger and letting it rebound immediately. On the dashes at two and four, listen without striking.",
+            "bak": "Does counting continue through the rests?",
+            "kurtarma": "If you come in early, say “ta, rest, ta, rest” first.",
+            "ipucu": "Listen on each dash."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "khol-3",
+      "enstruman": "khol",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol elde ka",
+      "en": "Left-hand ka",
+      "alt": "Büyük yüzde kısa ses çıkar ve ta ile birleştir",
+      "alt_en": "Make a short sound on the large head and pair it with ta",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Elini deride bırak",
+          "anlatim": "K--- desenini çal. Sol elini gevşet. Birde K (ka) için büyük yüze sol avucun ve parmaklarınla birlikte hafifçe vur. Elin bir an deride kalsın. Sonra elini kaldır ve üç çizgiyi vurmadan say.",
+          "bak": "Avuç ve parmaklar birlikte değiyor mu?",
+          "kontrol": "Sol el deride kalınca ses hemen kesiliyor.",
+          "kurtarma": "Ses uzarsa avucunu erken kaldırıp kaldırmadığına bak.",
+          "ipucu": "Gevşek el, kısa ses.",
+          "en": {
+            "baslik": "Leave your hand on the head",
+            "anlatim": "Play K---. Relax your left hand. On one, play K (ka) by gently tapping the large head with your left palm and fingers together. Keep your hand on the head for a moment. Then lift it and count the three dashes without striking.",
+            "bak": "Do palm and fingers land together?",
+            "kurtarma": "If the sound rings, check whether your palm lifts too soon.",
+            "ipucu": "Loose hand, short sound."
+          },
+          "hedef": {
+            "desen": "K---",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kısa ka",
+          "anlatim": "K-K- desenini çal. Bir ve üçte K (ka) için sol avucun ve parmaklarınla büyük yüze vurup elini bir an deride tut. Her çizgide elini kaldırıp sonraki vuruşa hazırlan. Dört sayımı eşit tut.",
+          "bak": "El çizgide kalkıyor mu?",
+          "kontrol": "İki kısa sesin arasında sessizlik var.",
+          "kurtarma": "Elin yorulursa ara ver. Yeniden başlarken daha hafif vur.",
+          "ipucu": "Ka, sus, ka, sus.",
+          "en": {
+            "baslik": "Two short ka strokes",
+            "anlatim": "Play K-K-. On one and three, play K (ka) by tapping the large head with your left palm and fingers and keeping them there briefly. Lift your hand on each dash to prepare for the next stroke. Keep all four counts even.",
+            "bak": "Does the hand lift on the dash?",
+            "kurtarma": "Rest if your hand gets tired. Use a lighter touch when you resume.",
+            "ipucu": "Ka, rest, ka, rest."
+          },
+          "hedef": {
+            "desen": "K-K-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "T-K- desenini çal. Birde T (ta) için sağ işaret parmağını küçük yüzden sektir. İkide çınlamayı dinle. Üçte K (ka) için sol avucun ve parmaklarınla büyük yüze vurup elini bir an deride tut. Dörtte bekle. Aynı sırayı tekrarla.",
+          "bak": "Hangi el deride kalıyor?",
+          "kontrol": "Sağ parmak sıçrıyor, sol el bir an deride kalıyor.",
+          "kurtarma": "İkisi de kısa çıkarsa sağ elde geri sıçramayı tek başına çalış.",
+          "ipucu": "Ta çınlar, ka kesilir.",
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "Play T-K-. On one, bounce your right index finger off the small head for T (ta). Listen to it ring on two. On three, tap the large head with your left palm and fingers and leave them there briefly for K (ka). Rest on four. Repeat the sequence.",
+            "bak": "Which hand stays on the head?",
+            "kurtarma": "If both sound short, practise the right-hand rebound alone.",
+            "ipucu": "Ta rings, ka stops."
+          },
+          "hedef": {
+            "desen": "T-K-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "khol-4",
+      "enstruman": "khol",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Büyük yüzde açık ge",
+      "en": "Open ge on the large head",
+      "alt": "Aynı yüzden iki farklı ses al",
+      "alt_en": "Get two different sounds from one head",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol elin üç parmağı",
+          "anlatim": "Sol işaret, orta ve yüzük parmaklarının uçlarını büyük yüzdeki siyah daireye koy. Avucunun bu parmaklarla birleştiği yer kasnağa değsin.",
+          "bak": "Kasnağa avucun hangi kısmı değiyor?",
+          "kontrol": "Parmak kökleri kasnakta, üç parmak ucu siyah alanda.",
+          "kurtarma": "Parmak uçların siyah daireye yetişmiyorsa elini zorlamadan merkeze doğru biraz kaydır. Parmak köklerin kasnağa değsin.",
+          "ipucu": "Üç uç siyah dairede.",
+          "en": {
+            "baslik": "Three left fingers",
+            "anlatim": "Place the tips of your left index, middle and ring fingers on the black patch of the large head. Touch the rim with the part of your palm where these fingers begin.",
+            "bak": "Which part of the palm touches the rim?",
+            "kurtarma": "If your fingertips fall short of the black patch, slide your hand slightly towards the centre until the bases of your fingers touch the rim. Avoid strain.",
+            "ipucu": "Three tips on black."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın sesi dinle",
+          "anlatim": "D-D- desenini çal. Bir ve üçte D (ge) için sol işaret, orta ve yüzük parmaklarının kökleriyle kasnağa, uçlarıyla siyah daireye aynı anda vur. Parmaklarını hemen sektir. İki ve dörtte kalın sesi dinle.",
+          "bak": "Üç uç birlikte kalkıyor mu?",
+          "kontrol": "Sol parmaklar ayrılınca kalın ses devam ediyor.",
+          "kurtarma": "Ka gibi kısa çıkarsa parmak uçlarını deriden daha çabuk ayır.",
+          "ipucu": "Ge çınlasın.",
+          "en": {
+            "baslik": "Listen for the low ring",
+            "anlatim": "Play D-D-. On one and three, play D (ge) by striking the rim with the bases of your left index, middle and ring fingers and the black patch with their tips at the same time. Let the fingers rebound immediately. Listen to the low sound on two and four.",
+            "bak": "Do the three tips lift together?",
+            "kurtarma": "If it sounds short like ka, let the fingertips leave the head sooner.",
+            "ipucu": "Let ge ring."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ge ile ka arasındaki fark",
+          "anlatim": "D-K- desenini çal. Yalnız sol elini kullan. Birde D (ge) için üç parmak ucunu büyük yüzden sektir. Üçte K (ka) için avucun ve parmaklarınla vurup elini bir an deride tut. İki ve dörtte vurmadan dinle.",
+          "bak": "Ge ve ka aynı yüzden mi geliyor?",
+          "kontrol": "Büyük yüzde önce çınlayan, sonra kısa bir ses duyuluyor.",
+          "kurtarma": "İkisi de çınlıyorsa ka için bütün elini bir an deride tut.",
+          "ipucu": "Ge seker, ka kalır.",
+          "en": {
+            "baslik": "Hear the difference between ge and ka",
+            "anlatim": "Play D-K-. Use only your left hand. On one, bounce three fingertips off the large head for D (ge). On three, strike with your palm and fingers and leave them there briefly for K (ka). Listen on two and four without striking.",
+            "bak": "Do ge and ka come from the same head?",
+            "kurtarma": "If both ring, keep the whole hand on the head briefly for ka.",
+            "ipucu": "Ge rebounds, ka stays."
+          },
+          "hedef": {
+            "desen": "D-K-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "khol-5",
+      "enstruman": "khol",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki el sırayla",
+      "en": "Alternating hands",
+      "alt": "Kalın ve ince seslerle dört sayımı doldur",
+      "alt_en": "Fill four counts with low and high sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Aralarda el değiştir",
+          "anlatim": "D-T-K-T- desenini çal. D (ge) için sol elinin üç parmak ucunu büyük yüzden, T (ta) için sağ işaret parmağını küçük yüzden sektir. K (ka) için sol avucun ve parmaklarınla büyük yüze vurup elini bir an deride tut. “Ge, sus, ta, sus, ka, sus, ta, sus” diye say. Her çizgide diğer elini hazırla.",
+          "bak": "İki ta vuruşunu da sağ elle çalıyor musun?",
+          "kontrol": "Ge ve ka solda, iki ta sağda.",
+          "kurtarma": "Karışırsa önce “ge, ta” sonra “ka, ta” de.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "en": {
+            "baslik": "Switch hands during the rests",
+            "anlatim": "Play D-T-K-T-. For D (ge), bounce three left fingertips off the large head. For T (ta), bounce your right index finger off the small head. For K (ka), tap the large head with your left palm and fingers and leave them there briefly. Count “ge, rest, ta, rest, ka, rest, ta, rest”. Get the other hand ready on each dash.",
+            "bak": "Do you play both ta strokes with your right hand?",
+            "kurtarma": "If you mix them up, say “ge, ta” first, then “ka, ta”.",
+            "ipucu": "Left, right, left, right."
+          },
+          "hedef": {
+            "desen": "D-T-K-T-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki açık ses",
+          "anlatim": "DT-- desenini çal. D (ge) için sol elinin üç parmak ucunu büyük yüzden, T (ta) için sağ işaret parmağını küçük yüzden sektir. Birde ge, ikide ta çal. Üç ve dördü içinden sayarken sesleri dinle.",
+          "bak": "İkinci ses birinciden ince mi?",
+          "kontrol": "Kalın sesi ince ses izliyor, ardından yeni vuruş gelmiyor.",
+          "kurtarma": "İki el birlikte iniyorsa ge ve ta hecelerini ayrı ayrı söyleyerek çal.",
+          "ipucu": "Önce kalın, sonra ince.",
+          "en": {
+            "baslik": "Two open sounds",
+            "anlatim": "Play DT--. For D (ge), bounce three left fingertips off the large head. For T (ta), bounce your right index finger off the small head. Play ge on one and ta on two. Listen as you count three and four silently.",
+            "bak": "Is the second sound higher than the first?",
+            "kurtarma": "If the hands land together, say ge and ta separately as you play.",
+            "ipucu": "Low first, then high."
+          },
+          "hedef": {
+            "desen": "DT--",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukları doldur",
+          "anlatim": "DTKT desenini çal. D (ge) için sol elinin üç parmak ucunu büyük yüzden, T (ta) için sağ işaret parmağını küçük yüzden sektir. K (ka) için sol avucun ve parmaklarınla büyük yüze vurup elini bir an deride tut. “Ge, ta, ka, ta” diye sayarak boşluk bırakmadan tekrarla.",
+          "bak": "Sol el üçte sesi kesiyor mu?",
+          "kontrol": "Üçte kısa ka duyuluyor, dörtte ta yeniden çınlıyor.",
+          "kurtarma": "Üçte ge çıkarsa yalnız “ka, ta” ikilisini yavaşça çalış.",
+          "ipucu": "Üçte sol el kalır.",
+          "en": {
+            "baslik": "Fill the gaps",
+            "anlatim": "Play DTKT. For D (ge), bounce three left fingertips off the large head. For T (ta), bounce your right index finger off the small head. For K (ka), tap the large head with your left palm and fingers and leave them there briefly. Repeat without gaps, counting “ge, ta, ka, ta”.",
+            "bak": "Does the left hand stop the sound on three?",
+            "kurtarma": "If you play ge on three, practise just “ka, ta” slowly.",
+            "ipucu": "Left hand stays on three."
+          },
+          "hedef": {
+            "desen": "DTKT",
+            "tempo": 30,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "khol-6",
+      "enstruman": "khol",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sekiz sayımlık soru ve cevap",
+      "en": "An eight-count call and response",
+      "alt": "İki kısa deseni birleştir ve başa dön",
+      "alt_en": "Join two short patterns and loop back",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "DTK- desenini çal. D (ge) için sol elinin üç parmak ucunu büyük yüzden, T (ta) için sağ işaret parmağını küçük yüzden sektir. K (ka) için sol avucun ve parmaklarınla büyük yüze vurup elini bir an deride tut. Sol elle ge, sağ elle ta, sol elle ka çal. Dördüncü sayımda “sus” de ve sol elini kaldır.",
+          "bak": "Dörtte sağ el bekliyor mu?",
+          "kontrol": "Ka sonrasında bir sayım sessizlik var.",
+          "kurtarma": "Dörtte ta çalıyorsan önce “ge, ta, ka, sus” diye söyle.",
+          "ipucu": "Ka sonrası sus.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Play DTK-. For D (ge), bounce three left fingertips off the large head. For T (ta), bounce your right index finger off the small head. For K (ka), tap the large head with your left palm and fingers and leave them there briefly. Play left ge, right ta, left ka. On count four say “rest” and lift your left hand.",
+            "bak": "Does the right hand wait on four?",
+            "kurtarma": "If you play ta on four, first say “ge, ta, ka, rest”.",
+            "ipucu": "Rest after ka."
+          },
+          "hedef": {
+            "desen": "DTK-",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "D-TK desenini çal. D (ge) için sol elinin üç parmak ucunu büyük yüzden, T (ta) için sağ işaret parmağını küçük yüzden sektir. K (ka) için sol avucun ve parmaklarınla büyük yüze vurup elini bir an deride tut. Birde sol elle ge çal. İkide çınlamayı dinle. Üçte sağ elle ta, dörtte sol elle ka çalarak bitir.",
+          "bak": "Boşluk ge sesinden hemen sonra mı?",
+          "kontrol": "Ge uzuyor, ardından ta ve ka art arda geliyor.",
+          "kurtarma": "Ta erken gelirse ikinci sayımı sesli söyle.",
+          "ipucu": "Ge, sus, ta, ka.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Play D-TK. For D (ge), bounce three left fingertips off the large head. For T (ta), bounce your right index finger off the small head. For K (ka), tap the large head with your left palm and fingers and leave them there briefly. Play left-hand ge on one. Listen to it ring on two. Finish with right ta on three and left ka on four.",
+            "bak": "Is the rest right after ge?",
+            "kurtarma": "If ta comes early, say count two aloud.",
+            "ipucu": "Ge, rest, ta, ka."
+          },
+          "hedef": {
+            "desen": "D-TK",
+            "tempo": 30,
+            "bolum": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sekiz sayımda başa dön",
+          "anlatim": "DTK-D-TK desenini çal. D (ge) için sol elinin üç parmak ucunu büyük yüzden, T (ta) için sağ işaret parmağını küçük yüzden sektir. K (ka) için sol avucun ve parmaklarınla büyük yüze vurup elini bir an deride tut. “Ge, ta, ka, sus” çal. Ara vermeden “ge, sus, ta, ka” ile cevapla. Son ka kısa kalsın. Sol elini kaldırıp aynı elle baştaki ge vuruşuna dön. İki tur çal.",
+          "bak": "Tur sonunda sol el ka sesinden ge sesine geçiyor mu?",
+          "kontrol": "Turun sonundaki kısa sesi fazladan beklemeden kalın bir çınlama izliyor.",
+          "kurtarma": "Dönüşte takılırsan son iki sayımla ilk iki sayımı birleştir. Yavaşça “ta, ka, ge, ta” çal.",
+          "ipucu": "Son ka ve ilk ge solda.",
+          "en": {
+            "baslik": "Loop all eight counts",
+            "anlatim": "Play DTK-D-TK. For D (ge), bounce three left fingertips off the large head. For T (ta), bounce your right index finger off the small head. For K (ka), tap the large head with your left palm and fingers and leave them there briefly. Play “ge, ta, ka, rest”. Go straight into “ge, rest, ta, ka”. Keep the last ka short. Lift your left hand and use it again for the opening ge. Play two rounds.",
+            "bak": "Does the left hand switch from ka to ge at the turn?",
+            "kurtarma": "If the turn trips you up, join the last two counts to the first two. Slowly play “ta, ka, ge, ta”.",
+            "ipucu": "Last ka and first ge both use the left hand."
+          },
+          "hedef": {
+            "desen": "DTK-D-TK",
+            "tempo": 30,
+            "bolum": 2
+          }
+        }
+      ]
+    }
+  ]
+}

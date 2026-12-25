@@ -1,0 +1,430 @@
+{
+  "dersler": [
+    {
+      "id": "angklung-1",
+      "enstruman": "angklung",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Angklungu eline al",
+      "en": "Pick up the angklung",
+      "alt": "İki tüpü tanı ve C4 sesini kontrol et.",
+      "alt_en": "Identify the two tubes and check C4.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Büyük tüp sağda",
+          "anlatim": "Bu derslerde iki tüplü, diyatonik bir Padaeng melodi angklungu kullanacağız. Takımın çizelgesinden ana sesi C4 (orta do) olan çalgıyı bul. Derslerde bu tek çerçeveyi kullan. Büyük tüp senin sağında, küçük tüp solunda olsun.",
+          "bak": "Büyük tüp hangi tarafta?",
+          "kontrol": "Büyük tüp öğrencinin sağında.",
+          "kurtarma": "Tersse çerçeveyi dik ekseni etrafında yarım tur çevirip iki tüpün boyuna yeniden bak.",
+          "ipucu": "Uzun tüp sağda.",
+          "en": {
+            "baslik": "Big tube on the right",
+            "anlatim": "We'll use a two-tube diatonic Padaeng melody angklung. Use the set chart to find the instrument whose main pitch is C4 (middle C). Use this one frame throughout the lessons. Put the big tube on your right and the small one on your left.",
+            "ipucu": "Long tube on the right.",
+            "bak": "Which side is the big tube on?",
+            "kurtarma": "If reversed, turn the frame around and compare the tube lengths again."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çerçeveyi dengede tut",
+          "anlatim": "Orta dikmeyle üst yatay çubuğun birleştiği yeri sol elinle tut. Çalgı dik sarksın. Sağ elinle yatay taban borusunun sağ ucunu tut.",
+          "bak": "Ellerin ses tüplerine değiyor mu?",
+          "kontrol": "Çerçeve dik, iki ses tüpü de serbest.",
+          "kurtarma": "Çalgı yana yatıyorsa sol elini orta dikmedeki birleşim yerine getir.",
+          "ipucu": "Sol el ortada, sağ el sağ alt köşede.",
+          "en": {
+            "baslik": "Balance the frame",
+            "anlatim": "Hold the joint where the middle post meets the upper crossbar with your left hand. Let the frame hang upright. Hold the right end of the horizontal base tube with your right hand.",
+            "ipucu": "Left hand in the middle, right hand at the bottom right.",
+            "bak": "Are your hands touching the sounding tubes?",
+            "kurtarma": "If the frame tilts, move your left hand to the joint on the middle post."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinle",
+          "anlatim": "Çalmaya başlamadan önce etiketteki notayı piyanoda ya da bir akort cihazından dinle. Sol elin sabitken sağ bileğinle tabanı hafifçe sağa sola salla. Duyduğun kalın sesi örnekle karşılaştır.",
+          "bak": "Kalın ses örnekle uyuşuyor mu?",
+          "kontrol": "Öğrenci örnekle aynı notayı duyuyor.",
+          "kurtarma": "Emin değilsen nota adını ve oktavı takımın çizelgesinden doğrula. Ses hâlâ farklıysa çalgıyı öğretmenine kontrol ettir.",
+          "ipucu": "İnce ses de duyabilirsin. Kalın olanı dinle.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before playing, listen to the labelled note on a piano or a tuner that plays tones. Keep your left hand still and gently shake the base from side to side with your right wrist. Compare the lower sound with the reference.",
+            "ipucu": "You may hear a higher sound too. Listen for the lower one.",
+            "bak": "Does the lower sound match the reference?",
+            "kurtarma": "If unsure, check the note name and octave on the set chart. If the sound still differs, have your teacher check the instrument."
+          }
+        }
+      ]
+    },
+    {
+      "id": "angklung-2",
+      "enstruman": "angklung",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kesintisiz ses",
+      "en": "A continuous sound",
+      "alt": "Kurulung tekniğiyle sesi uzat ve durdur.",
+      "alt_en": "Use kurulung to sustain and stop the sound.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bileği çalıştır",
+          "anlatim": "Sol elin çerçeveyi ortadan taşısın. Sağ bileğinle tabanı art arda sağa sola salla. Birkaç saniye sürdür. Bu sürekli sallamaya kurulung denir.",
+          "bak": "Sol el yerinde kalıyor mu?",
+          "kontrol": "Çalgı dik duruyor ve art arda bambu sesleri geliyor.",
+          "kurtarma": "Çerçeve savruluyorsa dur. Sol elini sabit tutup sağ bileğinle daha küçük hareketler yap.",
+          "ipucu": "Elin yorulursa ara ver.",
+          "en": {
+            "baslik": "Use your wrist",
+            "anlatim": "Support the middle of the frame with your left hand. Shake the base from side to side repeatedly with your right wrist for a few seconds. This continuous shake is called kurulung.",
+            "ipucu": "Take a break if your hand gets tired.",
+            "bak": "Does your left hand stay still?",
+            "kurtarma": "If the frame swings, stop. Keep your left hand still and make smaller movements with your right wrist."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sesi birleştir",
+          "anlatim": "“C4 -” dizisini çal. Birde sallamaya başla, iki boyunca sürdür. Üçte dur ve bir vuruş bekle. “-” işareti sus demektir.",
+          "bak": "İkiye geçerken ses kesiliyor mu?",
+          "kontrol": "İki sayıya yayılan tek bir ses duyuluyor.",
+          "kurtarma": "Ayrı tıkırtılar duyuyorsan bileğini kasmadan biraz daha hızlı salla.",
+          "ipucu": "Her sayıda birkaç kez sağa sola git.",
+          "en": {
+            "baslik": "Join the sounds",
+            "anlatim": "Play “C4 -”. Start shaking on one and continue through two. Stop on three and rest for one beat. The “-” sign means a rest.",
+            "ipucu": "Move back and forth several times per beat.",
+            "bak": "Is there a gap going into two?",
+            "kurtarma": "If you hear separate clicks, shake a little faster with a relaxed wrist."
+          },
+          "hedef": {
+            "notalar": "C4 -",
+            "sureler": "2 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sessizliği dinle",
+          "anlatim": "“C4 - C4 -” dizisini çal. Her turda dörde kadar say. Bir ve ikide salla, üç ve dörtte bekle. Bunu iki tur çal.",
+          "bak": "Beklerken taban hareket ediyor mu?",
+          "kontrol": "Sesin ardından iki vuruş boyunca yeni bir tıkırtı gelmiyor.",
+          "kurtarma": "Fazladan ses gelirse üçte sağ elini tabanla birlikte durdur.",
+          "ipucu": "Üçte dur, dörtte bekle.",
+          "en": {
+            "baslik": "Listen to the silence",
+            "anlatim": "Play “C4 - C4 -”. Count to four each round. Shake through one and two, then rest on three and four. Play two rounds.",
+            "ipucu": "Stop on three, wait on four.",
+            "bak": "Does the base move while you wait?",
+            "kurtarma": "If you hear an extra click, stop your right hand and the base together on three."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "angklung-3",
+      "enstruman": "angklung",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sıranı bekle",
+      "en": "Wait your turn",
+      "alt": "Susarken saymayı sürdür ve zamanında gir.",
+      "alt_en": "Keep counting through rests and come in on time.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce say",
+          "anlatim": "Çalgıyı sabit tut. Bir, iki, üç, dört diye say. Bir ve ikiyi içinden, üç ve dördü sesli söyle. Yeniden başla.",
+          "bak": "Üçten önce boşluk var mı?",
+          "kontrol": "Çalgı sessiz kalıyor, yalnız üç ve dört duyuluyor.",
+          "kurtarma": "Saymayı kaybedersen bir tur bütün sayıları sesli söyle.",
+          "ipucu": "Sessizken de say.",
+          "en": {
+            "baslik": "Count first",
+            "anlatim": "Hold the instrument still. Count one, two, three, four. Count one and two silently and say three and four aloud. Start again.",
+            "ipucu": "Count even in silence.",
+            "bak": "Is there a gap before three?",
+            "kurtarma": "If you lose your place, say all four counts aloud for one cycle."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üçte gir",
+          "anlatim": "“- C4” dizisini çal. Şimdi içinden dörde kadar say. Bir ve ikide bekle. Üçte sağ bileğinle sallamaya başla. Dört boyunca sürdür, sonraki birde dur.",
+          "bak": "İkide sağ bilek hâlâ duruyor mu?",
+          "kontrol": "İki sessiz vuruştan sonra bambu sesi başlıyor.",
+          "kurtarma": "Erken giriyorsan önce üçü sesli söyle ve hareketi o sözle başlat.",
+          "ipucu": "Bir, iki, sonra çal.",
+          "en": {
+            "baslik": "Come in on three",
+            "anlatim": "Play “- C4”. Now count to four silently. Wait on one and two. Start shaking with your right wrist on three. Continue through four and stop on the next one.",
+            "ipucu": "One, two, then play.",
+            "bak": "Is your right wrist still on two?",
+            "kurtarma": "If you come in early, say three aloud and start moving as you say it."
+          },
+          "hedef": {
+            "notalar": "- C4",
+            "sureler": "2 2",
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boşluğu değiştir",
+          "anlatim": "“- C4 - C4 - C4 - C4” dizisini çal. Dört vuruşluk bir turda yalnız ikide ve dörtte salla. Her ses bir vuruş sürsün. Sonraki turda da bir ve üç sessiz kalsın.",
+          "bak": "Dörtten sonra boşluk duyuluyor mu?",
+          "kontrol": "Ses ve sessizlik sırayla geliyor.",
+          "kurtarma": "Turlar birleşiyorsa birde sağ elini durdurup ikiye kadar bekle.",
+          "ipucu": "Bekle, çal, bekle, çal.",
+          "en": {
+            "baslik": "Move the rest",
+            "anlatim": "Play “- C4 - C4 - C4 - C4”. In a four-beat cycle, shake only on two and four. Give each sound one beat. Repeat with one and three silent again.",
+            "ipucu": "Wait, play, wait, play.",
+            "bak": "Is there a gap after four?",
+            "kurtarma": "If the cycles run together, stop your right hand on one and wait until two."
+          },
+          "hedef": {
+            "notalar": "- C4 - C4 - C4 - C4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 64
+          }
+        }
+      ]
+    },
+    {
+      "id": "angklung-4",
+      "enstruman": "angklung",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tek bir kısa ses",
+      "en": "One short sound",
+      "alt": "Centok ile kısa ses çıkar ve uzun sesle birleştir.",
+      "alt_en": "Play a short centok and pair it with a sustained sound.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Çek ve dur",
+          "anlatim": "Çerçeve sol elinden dik sarksın. Sağ elinin parmaklarıyla tabanın sağ ucunu sağ avucuna doğru hızla çek ve dur. Bu tek sese centok denir.",
+          "bak": "Çekişten sonra taban geri sekiyor mu?",
+          "kontrol": "Tek kısa bambu sesi duyuluyor.",
+          "kurtarma": "İkinci bir ses gelirse tabanı avucunda durdur. Geri sallama.",
+          "ipucu": "Bir çekiş yeter.",
+          "en": {
+            "baslik": "Pull and stop",
+            "anlatim": "Let the frame hang upright from your left hand. With your right fingers, pull the right end of the base quickly into your right palm and stop. This single sound is called centok.",
+            "ipucu": "One pull is enough.",
+            "bak": "Does the base bounce back after the pull?",
+            "kurtarma": "If you hear a second sound, stop the base in your palm. Avoid swinging it back."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kısa çağrı",
+          "anlatim": "“D---D---” desenini çal. Her vuruş iki eşit parçaya ayrılır. D için tabanı bir kez sağ avucuna çekip dur (centok). “-” sırasında çalgı sessiz kalsın. Dörde kadar say. Birde bir centok yap. İkide sessizce hazırlan. Üçte bir centok daha yap, dörtte bekle.",
+          "bak": "Hazırlanırken ses geliyor mu?",
+          "kontrol": "İki kısa ses arasında sessizlik var.",
+          "kurtarma": "Hazırlık duyuluyorsa daha yavaş say ve sağ parmaklarını yavaşça gevşet.",
+          "ipucu": "Bir ve üçte çek.",
+          "en": {
+            "baslik": "Two short calls",
+            "anlatim": "Play “D---D---”. Each beat has two equal parts. For D, pull the base into your right palm once and stop (centok). Keep the instrument silent on “-”. Count to four. Play one centok on one. Reset quietly on two. Play another centok on three and wait on four.",
+            "ipucu": "Pull on one and three.",
+            "bak": "Do you hear anything as you reset?",
+            "kurtarma": "If the reset makes a sound, count more slowly and slowly relax your right fingers."
+          },
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa başla, uzun bitir",
+          "anlatim": "“D---TTTT” desenini çal. Her vuruş iki eşit parçaya ayrılır. D için tabanı bir kez sağ avucuna çekip dur (centok). T boyunca tabanı sağa sola salla (kurulung). Yan yana gelen T’lerde sesi kesme. “-” sırasında çalgı sessiz kalsın. Birde tek çekiş yap. İkide bekle. Üç ve dört boyunca sağa sola salla. Sonraki birde dur.",
+          "bak": "Üçte hareket değişiyor mu?",
+          "kontrol": "Kısa sesi bir boşluk ve uzun bir ses izliyor.",
+          "kurtarma": "İki ses de kısa kalırsa yalnız üç ve dördü sürekli sallayarak çalış.",
+          "ipucu": "Çek, bekle, salla ve sürdür.",
+          "en": {
+            "baslik": "Start short, finish long",
+            "anlatim": "Play “D---TTTT”. Each beat has two equal parts. For D, pull the base into your right palm once and stop (centok). Shake the base from side to side for each T (kurulung). Keep the sound continuous across consecutive Ts. Keep the instrument silent on “-”. Make a single pull on one. Wait on two. Shake from side to side through three and four. Stop on the next one.",
+            "ipucu": "Pull, wait, shake and sustain.",
+            "bak": "Does the motion change on three?",
+            "kurtarma": "If both sounds come out short, practise just three and four with a continuous shake."
+          },
+          "hedef": {
+            "desen": "D---TTTT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "angklung-5",
+      "enstruman": "angklung",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aynı hızda iki gürlük",
+      "en": "Two volumes at one speed",
+      "alt": "Sallama hızını koruyarak sesi değiştir.",
+      "alt_en": "Change the volume while keeping the shake steady.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Hafif çal",
+          "anlatim": "C4 çal. Sağ bileğinle hafifçe sağa sola salla. Birden dörde kadar yavaşça sayarken yumuşak sesi sürdür. Dört bitince dur.",
+          "bak": "Hafif ses kesiliyor mu?",
+          "kontrol": "Hafif bir bambu sesi kesilmeden sürüyor.",
+          "kurtarma": "Ses kaybolursa aynı hızda biraz daha belirgin salla.",
+          "ipucu": "Bileğini rahat bırak.",
+          "en": {
+            "baslik": "Play softly",
+            "anlatim": "Play “C4”. Shake gently from side to side with your right wrist. Sustain a soft sound as you count slowly from one to four. Stop at the end of four.",
+            "ipucu": "Keep your wrist loose.",
+            "bak": "Does the soft sound break up?",
+            "kurtarma": "If the sound fades out, shake a little more firmly at the same speed."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "4",
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Biraz daha güçlü çal",
+          "anlatim": "“C4 - C4” dizisini çal. İki vuruş hafif çal. İki vuruş dinlen. Aynı hızda biraz daha güçlü sallayarak iki vuruş çal.",
+          "bak": "Ses artarken bilek hızlanıyor mu?",
+          "kontrol": "İkinci ses daha gür, iki sesin süresi aynı.",
+          "kurtarma": "Hızlanıyorsan gürlük farkını küçült ve eşit say.",
+          "ipucu": "Hızı koru.",
+          "en": {
+            "baslik": "Play a little louder",
+            "anlatim": "Play “C4 - C4”. Play softly for two beats. Rest for two. Play for two beats with a slightly firmer shake at the same speed.",
+            "ipucu": "Keep the speed steady.",
+            "bak": "Does your wrist speed up as the sound gets louder?",
+            "kurtarma": "If you speed up, make the volume change smaller and count evenly."
+          },
+          "hedef": {
+            "notalar": "C4 - C4",
+            "sureler": "2 2 2",
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sesi geri çek",
+          "anlatim": "C4 çal. Bir ve ikide belirgin bir sesle başla. Sallamayı kesmeden üçte hafifle, dördün sonuna kadar hafif çal.",
+          "bak": "Üçte araya sessizlik giriyor mu?",
+          "kontrol": "Tek uzun sesin son kısmı daha hafif duyuluyor.",
+          "kurtarma": "Ses kesiliyorsa sağ bileğini hareket ettirmeyi sürdür ve kuvveti azar azar azalt.",
+          "ipucu": "Üçte yumuşa.",
+          "en": {
+            "baslik": "Bring the volume down",
+            "anlatim": "Play “C4”. Start with a clear, full sound on one and two. Soften on three without stopping the shake. Stay soft through the end of four.",
+            "ipucu": "Soften on three.",
+            "bak": "Is there a gap on three?",
+            "kurtarma": "If the sound breaks, keep your right wrist moving and ease off gradually."
+          },
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "4",
+            "tempo": 64
+          }
+        }
+      ]
+    },
+    {
+      "id": "angklung-6",
+      "enstruman": "angklung",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Bambu cevap veriyor",
+      "en": "The bamboo answers",
+      "alt": "Sesinle sor, angklungla yanıtla.",
+      "alt_en": "Call with your voice and answer on the angklung.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu söyle",
+          "anlatim": "“----TTTT” desenini çal. Her vuruş iki eşit parçaya ayrılır. T boyunca tabanı sağa sola salla (kurulung). Yan yana gelen T’lerde sesi kesme. “-” sırasında çalgı sessiz kalsın. Dört vuruş say. Bir ve ikide rahat bir sesten iki kısa “la” söyle. Üç ve dört boyunca angklungu sürekli salla.",
+          "bak": "Söylerken çalgı sessiz mi?",
+          "kontrol": "İki kısa hecenin ardından uzun bambu sesi geliyor.",
+          "kurtarma": "Sesler üst üste biniyorsa ikinci heceyi kısalt ve üçü bekle.",
+          "ipucu": "İki hece, bir uzun cevap.",
+          "en": {
+            "baslik": "Sing the call",
+            "anlatim": "Play “----TTTT”. Each beat has two equal parts. Shake the base from side to side for each T (kurulung). Keep the sound continuous across consecutive Ts. Keep the instrument silent on “-”. Count four beats. Sing two short “la” sounds at a comfortable pitch on one and two. Shake the angklung continuously through three and four.",
+            "ipucu": "Two syllables, one long answer.",
+            "bak": "Is the instrument quiet while you sing?",
+            "kurtarma": "If the sounds overlap, shorten the second syllable and wait for three."
+          },
+          "hedef": {
+            "desen": "----TTTT",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı kısalt",
+          "anlatim": "“----D-D-” desenini çal. Her vuruş iki eşit parçaya ayrılır. D için tabanı bir kez sağ avucuna çekip dur (centok). “-” sırasında çalgı sessiz kalsın. Yavaş say. Bu kez bir ve iki boyunca tek bir “la” uzat. Üçte bir centok yap ve dur. Dörtten önce sağ elinin parmaklarını gevşetip tabanı sessizce başlangıç konumuna getir. Dörtte bir centok daha yap ve dur.",
+          "bak": "Üçte sesin yerini çalgı alıyor mu?",
+          "kontrol": "Uzun hecenin ardından iki ayrı kısa ses duyuluyor.",
+          "kurtarma": "Çekişler birleşirse daha yavaş say. Üçteki çekişi avucunda durdur.",
+          "ipucu": "Uzun soru, iki kısa cevap.",
+          "en": {
+            "baslik": "Shorten the answer",
+            "anlatim": "Play “----D-D-”. Each beat has two equal parts. For D, pull the base into your right palm once and stop (centok). Keep the instrument silent on “-”. Count slowly. This time hold one “la” through one and two. Play a centok on three and stop. Before four, relax the fingers of your right hand and quietly guide the base back to its starting position. Play another centok on four and stop.",
+            "ipucu": "One long call, two short answers.",
+            "bak": "Does the instrument take over on three?",
+            "kurtarma": "If the pulls blend together, count more slowly. Stop the pull on three in your palm."
+          },
+          "hedef": {
+            "desen": "----D-D-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki turu birleştir",
+          "anlatim": "“----TTTT----D-D-” desenini çal. Her vuruş iki eşit parçaya ayrılır. D için tabanı bir kez sağ avucuna çekip dur (centok). T boyunca tabanı sağa sola salla (kurulung). Yan yana gelen T’lerde sesi kesme. “-” sırasında çalgı sessiz kalsın. Her turda dörde kadar say. İlk turda bir ve ikide iki kısa “la” söyle, üç ve dört boyunca hafifçe salla. İkinci turda bir ve ikide tek “la” uzat. Üçte bir centok yap ve dur. Tabanı sessizce başlangıç konumuna getirip dörtte bir centok daha yap. Sonra sessizliği dinle.",
+          "bak": "İkinci tura girerken sallama bitiyor mu?",
+          "kontrol": "İlk cevap hafif ve uzun, ikinci cevap iki kısa sesten oluşuyor.",
+          "kurtarma": "Sıra karışırsa çalgıyı sabit tutup önce cevapları söyle. İlk turda “uzun”, ikinci turda “kısa kısa” de.",
+          "ipucu": "Her turda üçte cevap ver.",
+          "en": {
+            "baslik": "Join the two rounds",
+            "anlatim": "Play “----TTTT----D-D-”. Each beat has two equal parts. For D, pull the base into your right palm once and stop (centok). Shake the base from side to side for each T (kurulung). Keep the sound continuous across consecutive Ts. Keep the instrument silent on “-”. Count to four in each round. In round one, sing two short “la” sounds on one and two, then shake softly through three and four. In round two, hold one “la” through one and two. Play a centok on three and stop. Quietly return the base to its starting position, then play another centok on four. Listen to the silence at the end.",
+            "ipucu": "Answer on three in each round.",
+            "bak": "Does the shake stop as round two begins?",
+            "kurtarma": "If you lose the order, hold the instrument still and speak the answers first. Say “long” in round one and “short short” in round two."
+          },
+          "hedef": {
+            "desen": "----TTTT----D-D-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

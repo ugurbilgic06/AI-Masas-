@@ -1,0 +1,456 @@
+{
+  "dersler": [
+    {
+      "id": "electronic-organ-1",
+      "enstruman": "electronic-organ",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Orgda ilk ses",
+      "en": "Your first organ sound",
+      "alt": "Ses ayarı ve orta Do",
+      "alt_en": "Sound settings and middle C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çalmadan önce",
+          "en": {
+            "baslik": "Before you play",
+            "anlatim": "We'll use a single 61-key electronic organ with drawbars. Keep the main volume low to protect your hearing. Before touching the keys, check the tuning. Set A4 to 440 Hz and Transpose to 0.",
+            "bak": "Is the main volume low?",
+            "kurtarma": "If you can't find the settings, look up Master Tune and Key Transpose in the manual.",
+            "ipucu": "Check the settings before each session."
+          },
+          "anlatim": "61 tuşlu, tek klavyeli ve çekme çubuklu bir elektronik org kullanacağız. İşitmeni korumak için ana sesi kıs. Tuşlara basmadan akort ayarını kontrol et. La4 440 Hz, Transpose 0 olsun.",
+          "bak": "Ana ses düşük mü?",
+          "kontrol": "Ana ses düğmesi düşük konumda.",
+          "kurtarma": "Ayarları bulamazsan kılavuzda Master Tune ve Key Transpose başlıklarına bak.",
+          "ipucu": "Her çalışmadan önce ayarları kontrol et."
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tek bir org sesi seç",
+          "en": {
+            "baslik": "Choose one organ sound",
+            "anlatim": "Select the organ sound. Push all nine drawbars fully in. Pull the third bar from the left, marked 8′, halfway toward you. You'll hear the note at the pitch you play.",
+            "bak": "Which bar is out?",
+            "kurtarma": "Look for 8′ on the tip. The numbers along the bar show volume.",
+            "ipucu": "Third bar from the left."
+          },
+          "anlatim": "Org sesini seç. Dokuz çubuğu sonuna kadar içeri it. Soldan üçüncü, üzerinde 8′ yazan çubuğu yarıya kadar kendine çek. Böylece bastığın notayı aynı perdeden duyarsın.",
+          "bak": "Hangi çubuk dışarıda?",
+          "kontrol": "Yalnız 8′ çubuğu dışarıda.",
+          "kurtarma": "Çubuğun ucundaki 8′ işaretine bak. Gövdedeki sayılar ses düzeyini gösterir.",
+          "ipucu": "Soldan üçüncü çubuk."
+        },
+        {
+          "tur": "durus",
+          "baslik": "Orta Do’yu bul",
+          "en": {
+            "baslik": "Locate middle C",
+            "anlatim": "Sit comfortably. Keep your right forearm, wrist and hand in line. Count only the pairs of black keys from the left. Rest your right thumb without pressing on the white key immediately left of the third pair. This is middle C (C4).",
+            "bak": "Is the thumb to the left of the pair?",
+            "kurtarma": "Skip groups of three and count again from the left.",
+            "ipucu": "Keep your fingers gently curved."
+          },
+          "anlatim": "Rahat otur. Sağ önkolun, bileğin ve elin aynı hizada olsun. Soldan sağa yalnız ikili siyah tuş gruplarını say. Üçüncü çiftin hemen solundaki beyaz tuşa sağ başparmağını basmadan koy. Burası orta Do (C4).",
+          "bak": "Başparmak çiftin solunda mı?",
+          "kontrol": "Başparmak üçüncü çiftin hemen solundaki beyaz tuşta.",
+          "kurtarma": "Üçlü grupları atlayıp soldan yeniden say.",
+          "ipucu": "Parmakların hafif kıvrık olsun."
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’yu tut ve bırak",
+          "en": {
+            "baslik": "Hold and release C",
+            "anlatim": "Press middle C with your right thumb. Count one, two slowly. Release on three and listen to the sound end.",
+            "bak": "When does the sound end?",
+            "kurtarma": "If there's no sound, check that the 8′ bar is out. Raise the main volume gradually.",
+            "ipucu": "Keep your hand relaxed as you hold the key."
+          },
+          "anlatim": "Sağ başparmağınla orta Do’ya bas. Yavaşça bir, iki diye say. Üç derken bırak ve sesin bitişini dinle.",
+          "bak": "Ses ne zaman bitiyor?",
+          "kontrol": "Do basılıyken sürüyor, bırakınca kesiliyor.",
+          "kurtarma": "Ses yoksa 8′ çubuğunun dışarıda olduğunu kontrol et. Ana sesi yavaşça artır.",
+          "ipucu": "Tuşu tutarken elini sıkma.",
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "electronic-organ-2",
+      "enstruman": "electronic-organ",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Do’nun komşuları",
+      "en": "C and its neighbors",
+      "alt": "Sağ elle Do, Re ve Mi",
+      "alt_en": "C, D and E with the right hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "bul",
+          "baslik": "Çiftin ortasında Re",
+          "en": {
+            "baslik": "D between the black keys",
+            "anlatim": "Rest your right thumb on middle C. Press and release the white key between the same two black keys with your right index finger. That's D (D4).",
+            "bak": "Is the index finger between the two black keys?",
+            "kurtarma": "Move one white key right from middle C.",
+            "ipucu": "Let your thumb rest."
+          },
+          "anlatim": "Sağ başparmağın orta Do’da dursun. Aynı siyah çiftin arasındaki beyaz tuşa sağ işaret parmağınla bas ve bırak. Bu Re (D4).",
+          "bak": "İşaret parmağı iki siyahın arasında mı?",
+          "kontrol": "Yalnız Re tuşu iniyor.",
+          "kurtarma": "Orta Do’dan sağa bir beyaz tuş ilerle.",
+          "ipucu": "Başparmağın dinlensin.",
+          "hedef": {
+            "notalar": "D4",
+            "sureler": "1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "bul",
+          "baslik": "Çiftin sağında Mi",
+          "en": {
+            "baslik": "E to the right of the pair",
+            "anlatim": "Play the white key just to the right of the same black pair with your right middle finger. That's E (E4).",
+            "bak": "Is E immediately to the right of D?",
+            "kurtarma": "If you're immediately left of the group of three, go back one white key to the left.",
+            "ipucu": "D and E are neighbors."
+          },
+          "anlatim": "Sağ orta parmağınla aynı siyah çiftin hemen sağındaki beyaz tuşu çal. Bu Mi (E4).",
+          "bak": "Mi, Re’nin hemen sağında mı?",
+          "kontrol": "Orta parmak çiftin sağındaki beyaz tuşa basıyor.",
+          "kurtarma": "Üçlü grubun soluna geldiysen bir beyaz tuş sola dön.",
+          "ipucu": "Re ile Mi yan yana.",
+          "hedef": {
+            "notalar": "E4",
+            "sureler": "1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çık ve dön",
+          "en": {
+            "baslik": "Up and back",
+            "anlatim": "Play C, D, E, D with your right hand. Use thumb, index, middle, index. Play one key per count.",
+            "bak": "Which way does the pitch move after E?",
+            "kurtarma": "After E, keep your thumb still. Return to D with your index finger.",
+            "ipucu": "One step left on the way back."
+          },
+          "anlatim": "Sağ elle Do, Re, Mi, Re çal. Başparmak, işaret, orta, işaret sırasını izle. Her sayıda bir tuşa bas.",
+          "bak": "Mi’den sonra ses hangi yöne gidiyor?",
+          "kontrol": "Ses Mi’ye kadar yükselip Re’ye iniyor.",
+          "kurtarma": "Mi’den sonra başparmağını beklet. İşaret parmağınla Re’ye dön.",
+          "ipucu": "Dönüşte bir adım sola.",
+          "hedef": {
+            "notalar": "C4 D4 E4 D4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "electronic-organ-3",
+      "enstruman": "electronic-organ",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Tuşu ne zaman bırakmalı?",
+      "en": "When to release the key",
+      "alt": "Aynı seste tekrar ve iki vuruşluk sesler",
+      "alt_en": "Repeated notes and two-beat holds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Ses ve sessizlik",
+          "en": {
+            "baslik": "Sound and silence",
+            "anlatim": "Count evenly to four. Press middle C with your right thumb on one and release on two. Press again on three and release on four.",
+            "bak": "Is there silence on two?",
+            "kurtarma": "On two, let the key come all the way up.",
+            "ipucu": "One beat of sound, one of silence."
+          },
+          "anlatim": "Dörde kadar eşit aralıklarla say. Sağ başparmağınla orta Do’ya birde bas, ikide bırak. Üçte yeniden bas, dörtte bırak.",
+          "bak": "İkide sessizlik var mı?",
+          "kontrol": "İki Do arasında sessizlik duyuluyor.",
+          "kurtarma": "İkide tuşun tamamen yukarı gelmesini bekle.",
+          "ipucu": "Bir ses, bir sus."
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkişer kez çal",
+          "en": {
+            "baslik": "Play each key twice",
+            "anlatim": "Play C, C with your right thumb, then E, E with your right middle finger. Start a new sound on each count.",
+            "bak": "Can you hear each repeat separately?",
+            "kurtarma": "If the notes merge, slow down and release the key between repeats.",
+            "ipucu": "Press the same key again."
+          },
+          "anlatim": "Sağ başparmağınla Do, Do, ardından sağ orta parmağınla Mi, Mi çal. Her sayıda yeni bir ses başlat.",
+          "bak": "Tekrarlar ayrı duyuluyor mu?",
+          "kontrol": "Her tuş tekrar basılmadan önce yükseliyor.",
+          "kurtarma": "Ses tek parça olursa yavaşla ve tekrarlar arasında tuşu bırak.",
+          "ipucu": "Aynı tuşa yeniden bas.",
+          "hedef": {
+            "notalar": "C4 C4 E4 E4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa ve uzun",
+          "en": {
+            "baslik": "Short and long",
+            "anlatim": "Play D with your right index finger on one and two. Press E with your right middle finger on three and hold through four. Play E again on the next one and hold for two beats.",
+            "bak": "Are the Es longer than the Ds?",
+            "kurtarma": "Practice the Es separately. Count one, two for each.",
+            "ipucu": "Keep holding on four."
+          },
+          "anlatim": "Sağ işaret parmağınla birde ve ikide Re çal. Üçte sağ orta parmağınla Mi’ye bas, dört boyunca tut. Yeni sayımın birinde Mi’ye yeniden bas ve iki vuruş tut.",
+          "bak": "Mi’ler Re’lerden uzun mu?",
+          "kontrol": "İki kısa Re’den sonra iki uzun Mi duyuluyor.",
+          "kurtarma": "Mi’leri ayrı çalış. Her biri için bir, iki say.",
+          "ipucu": "Dörtte yeniden basma.",
+          "hedef": {
+            "notalar": "D4 D4 E4 E4",
+            "sureler": "1 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "electronic-organ-4",
+      "enstruman": "electronic-organ",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Beş parmak, beş tuş",
+      "en": "Five fingers, five keys",
+      "alt": "Fa ve Sol ile sağ eli tamamla",
+      "alt_en": "Add F and G to the right hand",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "bul",
+          "baslik": "Üçlü grubun başında Fa",
+          "en": {
+            "baslik": "F beside the group of three",
+            "anlatim": "Keep your right thumb on middle C. Press the white key immediately right of E with your right ring finger. That's F (F4).",
+            "bak": "How many black keys are in the group immediately to the right of F?",
+            "kurtarma": "Of the two white keys between the pair and the group of three, choose the one on the right.",
+            "ipucu": "There's no black key between E and F."
+          },
+          "anlatim": "Sağ başparmağın orta Do’da kalsın. Mi’nin hemen sağındaki beyaz tuşa sağ yüzük parmağınla bas. Bu Fa (F4).",
+          "bak": "Fa’nın hemen sağındaki grupta kaç siyah tuş var?",
+          "kontrol": "Yüzük parmağı üçlü grubun hemen solunda.",
+          "kurtarma": "İkili ve üçlü grup arasındaki iki beyaz tuştan sağdakini seç.",
+          "ipucu": "Mi ile Fa arasında siyah tuş yok.",
+          "hedef": {
+            "notalar": "F4",
+            "sureler": "1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "bul",
+          "baslik": "Sol’u bul",
+          "en": {
+            "baslik": "Find G",
+            "anlatim": "Press the white key immediately right of F with your right little finger. That's G (G4). Look between the first and second black keys from the left in the group of three.",
+            "bak": "Which gap is the little finger in?",
+            "kurtarma": "If you're in the gap on the right, move one white key left.",
+            "ipucu": "Rest if your hand gets tired."
+          },
+          "anlatim": "Fa’nın hemen sağındaki beyaz tuşa sağ serçe parmağınla bas. Bu Sol (G4). Üçlü grubun soldan birinci ve ikinci siyah tuşları arasına bak.",
+          "bak": "Serçe parmak hangi aralıkta?",
+          "kontrol": "Serçe parmak üçlü grubun soldaki aralığında.",
+          "kurtarma": "Sağdaki aralıktaysan bir beyaz tuş sola gel.",
+          "ipucu": "Elin yorulursa ara ver.",
+          "hedef": {
+            "notalar": "G4",
+            "sureler": "1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’dan eve dön",
+          "en": {
+            "baslik": "Back home from G",
+            "anlatim": "Play G, F, E, D, C with your right hand. Move from little finger to thumb. Give each note one beat and hold C for two.",
+            "bak": "Does each step sound lower?",
+            "kurtarma": "If you skip a key, slowly play just G, F, E.",
+            "ipucu": "One white key per finger."
+          },
+          "anlatim": "Sağ elle Sol, Fa, Mi, Re, Do çal. Serçe parmaktan başparmağa doğru ilerle. Her sese bir vuruş ver, Do’yu iki vuruş tut.",
+          "bak": "Her geçişte ses kalınlaşıyor mu?",
+          "kontrol": "Sesler basamak basamak orta Do’ya iniyor.",
+          "kurtarma": "Bir tuş atlarsan yalnız Sol, Fa, Mi bölümünü yavaşça çal.",
+          "ipucu": "Her parmağa bir beyaz tuş.",
+          "hedef": {
+            "notalar": "G4 F4 E4 D4 C4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "electronic-organ-5",
+      "enstruman": "electronic-organ",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Aynı tuş, başka renk",
+      "en": "One key, a new tone",
+      "alt": "8′ ve 4′ çubuklarını dinle",
+      "alt_en": "Listen to the 8′ and 4′ drawbars",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yalın sesi dinle",
+          "en": {
+            "baslik": "Listen to the plain tone",
+            "anlatim": "With only 8′ out, play C, E, G with your right hand. Use thumb, middle and little finger in turn. Give C and E one beat each and G two beats.",
+            "bak": "Do the white keys in between stay up?",
+            "kurtarma": "Start by moving from C to E. Skip D.",
+            "ipucu": "Remember the tone of G."
+          },
+          "anlatim": "Yalnız 8′ açıkken sağ elle Do, Mi, Sol çal. Başparmak, orta ve serçe parmağını sırayla kullan. Do ve Mi birer vuruş, Sol iki vuruş sürsün.",
+          "bak": "Aradaki beyaz tuşlar yerinde mi?",
+          "kontrol": "Re ve Fa’ya basılmadan üç ayrı ses duyuluyor.",
+          "kurtarma": "Önce Do’dan Mi’ye geç. Re’yi atla.",
+          "ipucu": "Sol’un rengini aklında tut.",
+          "hedef": {
+            "notalar": "C4 E4 G4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İnce sesi ekle",
+          "en": {
+            "baslik": "Add the higher sound",
+            "anlatim": "Keep the main volume low. Leave 8′ in place. Pull the fourth bar from the left (4′) slightly toward you. Play the same C, E, G with your right hand. Each note gains a sound an octave higher.",
+            "bak": "How did the tone of G change?",
+            "kurtarma": "If you missed the difference, play G with your right little finger. Release it, pull 4′ out a little more and play again.",
+            "ipucu": "Listen to the same keys."
+          },
+          "anlatim": "Ana sesi düşük tut. 8′ yerinde kalsın. Soldan dördüncü çubuğu (4′) biraz kendine çek. Sağ elle aynı Do, Mi, Sol’u çal. Her sese bir oktav yukarıdan bir ses eklenir.",
+          "bak": "Sol’un rengi nasıl değişti?",
+          "kontrol": "8′ ile 4′ birlikte dışarıda ve ses daha parlak.",
+          "kurtarma": "Farkı duymadıysan sağ serçe parmağınla Sol’u çal. Bırak, 4′ çubuğunu biraz daha çek ve tekrar çal.",
+          "ipucu": "Aynı tuşları dinle."
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yalın sese dön",
+          "en": {
+            "baslik": "Return to the plain tone",
+            "anlatim": "Push 4′ fully in. Leave only 8′ out. Play G, E, C with your right hand. Give G and E one beat each and C two beats.",
+            "bak": "Is the added higher sound gone?",
+            "kurtarma": "If the sound disappears, pull 8′ halfway out again.",
+            "ipucu": "Little finger, middle finger, thumb."
+          },
+          "anlatim": "4′ çubuğunu tamamen içeri it. Yalnız 8′ dışarıda kalsın. Sağ elle Sol, Mi, Do çal. Sol ve Mi birer vuruş, Do iki vuruş sürsün.",
+          "bak": "Eklediğin ince ses kayboldu mu?",
+          "kontrol": "Sadece 8′ dışarıda ve başlangıçtaki sade ses geri geliyor.",
+          "kurtarma": "Ses kesildiyse 8′ çubuğunu yeniden yarıya kadar çek.",
+          "ipucu": "Serçe, orta, başparmak.",
+          "hedef": {
+            "notalar": "G4 E4 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "electronic-organ-6",
+      "enstruman": "electronic-organ",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir soru",
+      "en": "A little question",
+      "alt": "İki müzik cümlesini birleştir",
+      "alt_en": "Join two musical phrases",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soruyu çal",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Use only 8′. Place your right thumb on middle C. Play C, E, D, F, G. Give each note before G one beat. Hold G for three beats.",
+            "bak": "Which finger goes down after D?",
+            "kurtarma": "Skip E when moving from D to F.",
+            "ipucu": "Count to three on G."
+          },
+          "anlatim": "Yalnız 8′ açık olsun. Sağ başparmağını orta Do’ya yerleştir. Do, Mi, Re, Fa, Sol çal. Sol’a kadar her sese bir vuruş ver. Sol’u üç vuruş tut.",
+          "bak": "Re’den sonra hangi parmak iniyor?",
+          "kontrol": "İşaret parmağından sonra yüzük parmağı Fa’ya basıyor.",
+          "kurtarma": "Re’den Fa’ya geçerken aradaki Mi’yi atla.",
+          "ipucu": "Sol’da üçe kadar say.",
+          "hedef": {
+            "notalar": "C4 E4 D4 F4 G4",
+            "sureler": "1 1 1 1 3",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıtı çal",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Start on F with your right ring finger. Play F, E, G, D, C. Give each note before C one beat. Hold middle C for three beats.",
+            "bak": "Can you hear the jump from G down to D?",
+            "kurtarma": "Practice G and D alone. Move from your right little finger to your index finger.",
+            "ipucu": "Count to three on C."
+          },
+          "anlatim": "Sağ yüzük parmağınla Fa’dan başla. Fa, Mi, Sol, Re, Do çal. Do’ya kadar her sese bir vuruş ver. Orta Do’yu üç vuruş tut.",
+          "bak": "Sol’dan Re’ye geçiş duyuluyor mu?",
+          "kontrol": "Sol’dan sonra Re, ardından uzun bir Do duyuluyor.",
+          "kurtarma": "Sol ve Re’yi tek başına çalış. Sağ serçe parmağından işaret parmağına geç.",
+          "ipucu": "Do’da üçe kadar say.",
+          "hedef": {
+            "notalar": "F4 E4 G4 D4 C4",
+            "sureler": "1 1 1 1 3",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük bir soru",
+          "en": {
+            "baslik": "A little question",
+            "anlatim": "Play straight through with your right hand. C, E, D, F, G. F, E, G, D, C. Hold the G ending the first phrase and the C ending the second for three beats each. Give every other note one beat.",
+            "bak": "Is the G in the second phrase short?",
+            "kurtarma": "If you pause at the join, practice holding the long G for three beats and going straight to F.",
+            "ipucu": "Have your ring finger ready after the long G."
+          },
+          "anlatim": "Sağ elle ara vermeden çal. Do, Mi, Re, Fa, Sol. Fa, Mi, Sol, Re, Do. İlk cümlenin sonundaki Sol ile ikinci cümlenin sonundaki Do’yu üçer vuruş tut. Diğer sesler birer vuruş.",
+          "bak": "İkinci cümledeki Sol kısa mı?",
+          "kontrol": "Uzun Sol’dan sonra Fa duyuluyor. Ezgi uzun Do ile bitiyor.",
+          "kurtarma": "Geçişte duruyorsan uzun Sol’u üç vuruş tutup hemen Fa’ya geçmeyi dene.",
+          "ipucu": "Uzun Sol’dan sonra yüzük parmağı hazır.",
+          "hedef": {
+            "notalar": "C4 E4 D4 F4 G4 F4 E4 G4 D4 C4",
+            "sureler": "1 1 1 1 3 1 1 1 1 3",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

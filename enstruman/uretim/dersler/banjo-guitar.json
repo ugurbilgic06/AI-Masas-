@@ -1,0 +1,461 @@
+{
+  "dersler": [
+    {
+      "id": "banjo-guitar-1",
+      "enstruman": "banjo-guitar",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Banjo gitarla ilk ses",
+      "en": "Your first banjo guitar note",
+      "alt": "Tutuş, akort kontrolü ve ince Mi",
+      "alt_en": "Holding, checking tuning and playing high E",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Gövdeyi yerleştir",
+          "anlatim": "Standart gitar akortlu, tam boy altı telli banjo gitar kullanıyoruz. Otur, yuvarlak gövdeyi kucağına al. Sapı sola doğru hafifçe yükselt. Ağırlık seni zorlarsa mola ver.",
+          "bak": "Burgular göz hizanın altında mı?",
+          "kontrol": "Gövde kucakta sabit, sol el sapın başına rahatça ulaşıyor.",
+          "kurtarma": "Uzanmak zor geliyorsa gövdeyi kucağında biraz yükselt.",
+          "ipucu": "Gövde kucakta, sap solda.",
+          "en": {
+            "baslik": "Settle the body",
+            "anlatim": "We’re using a full-size six-string banjo guitar in standard guitar tuning. Sit with the round body in your lap. Angle the neck slightly up to your left. Take a break if the weight strains you.",
+            "bak": "Are the tuning pegs below eye level?",
+            "kurtarma": "If reaching feels hard, move the body a little higher in your lap.",
+            "ipucu": "Body in your lap, neck to the left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Penayı hazırla",
+          "anlatim": "Sağ elini gevşekçe kapat. Penayı işaret parmağının üzerine koy, başparmağınla tut. Çalmadan, ucunu yere en yakın ince telin yanına getir. Bu birinci tel.",
+          "bak": "Pena sağ elinde mi? Ucu en ince telin yanında mı?",
+          "kontrol": "Pena ucu birinci tele yakın, el gevşek.",
+          "kurtarma": "Elin kasılırsa parmaklarını açıp penayı yeniden tut.",
+          "ipucu": "En ince tel birinci tel.",
+          "en": {
+            "baslik": "Get your pick ready",
+            "anlatim": "Make a loose fist with your right hand. Lay the pick on your index finger and hold it with your thumb. Without playing, bring the tip next to the thin string nearest the floor. That’s string one.",
+            "bak": "Is the pick in your right hand with its tip by the thinnest string?",
+            "kurtarma": "If your hand tenses up, open your fingers and take the pick again.",
+            "ipucu": "The thinnest string is string one."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce akordu kontrol et",
+          "anlatim": "Her çalışmadan önce akort cihazında standart gitarı seç. Perdeye basmadan telleri kalından inceye tek tek çal. Altıncı telden birinciye hedefler Mi, La, Re, Sol, Si, Mi. Cihazda sırasıyla E2, A2, D3, G3, B3, E4 ara.",
+          "bak": "Cihaz her tel için doğru sesi ve akordun yerinde olduğunu gösteriyor mu?",
+          "kontrol": "Kalın Mi ile ince Mi belirgin biçimde farklı duyuluyor.",
+          "kurtarma": "Ses biraz pesse ilgili teli azıcık ger. Tizse biraz pese kadar gevşetip hedefe doğru ger. Burgudan emin değilsen dur ve yardım al.",
+          "ipucu": "Boş tel, perdeye basmadan çaldığın teldir.",
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "Before each practice, select standard guitar on your tuner. Pick the strings one at a time from thick to thin without fretting. From string six to one, aim for E, A, D, G, B, E. Look for E2, A2, D3, G3, B3, E4 in order.",
+            "bak": "Does the tuner show the right pitch and indicate each string is in tune?",
+            "kurtarma": "If slightly flat, tighten that string a little. If sharp, loosen to just below pitch and tighten up to the target. If unsure which peg to use, stop and ask for help.",
+            "ipucu": "An open string is played without fretting."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce Mi’yi dinle",
+          "anlatim": "Birinci teli boş bırak. Sağ elindeki penayla yere doğru bir kez vur. Sesin sönüşünü dinle. Gitar yazısında Mi5 olan bu nota bir oktav aşağıdan Mi4 duyulur.",
+          "bak": "Pena yalnız en ince tele değdi mi?",
+          "kontrol": "Tek bir parlak ses duyuluyor.",
+          "kurtarma": "İki ses gelirse penayı birinci ve ikinci tel arasından başlat.",
+          "ipucu": "Bir kez vur ve dinle.",
+          "en": {
+            "baslik": "Listen to high E",
+            "anlatim": "Leave string one open. Pick down toward the floor once with your right hand. Listen as the sound fades. Written E5 in guitar notation sounds an octave lower at E4.",
+            "bak": "Did the pick touch only the thinnest string?",
+            "kurtarma": "If you hear two pitches, start with the pick between strings one and two.",
+            "ipucu": "Pick once and listen."
+          },
+          "hedef": {
+            "notalar": "E4",
+            "tempo": 60,
+            "sureler": "1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banjo-guitar-2",
+      "enstruman": "banjo-guitar",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Mi ile dört say",
+      "en": "Count to four on E",
+      "alt": "Eşit vuruşlar ve uzun sesler",
+      "alt_en": "Steady beats and long notes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Her sayıda bir Mi",
+          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Her sayıda boş birinci tele bir kez aşağı vur.",
+          "bak": "Vuruşlar sayılarla aynı anda mı?",
+          "kontrol": "Mi sesleri eşit aralıklarla başlıyor.",
+          "kurtarma": "Hızlanırsan önce yalnız say, sonra penayı ekle.",
+          "ipucu": "Her sayıya bir vuruş.",
+          "en": {
+            "baslik": "An E on every beat",
+            "anlatim": "Count one, two, three, four evenly. Pick the open first string down once on each count.",
+            "bak": "Do the strokes line up with your count?",
+            "kurtarma": "If you speed up, count alone first, then add the pick.",
+            "ipucu": "One stroke per count."
+          },
+          "hedef": {
+            "notalar": "E4 E4 E4 E4",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir ve üçte çal",
+          "anlatim": "Yine dörde kadar say. Boş birinci tele birde ve üçte vur. İki ve dörtte ses sürsün.",
+          "bak": "İki ve dörtte pena tele değmeden bekliyor mu?",
+          "kontrol": "İki uzun Mi duyuluyor.",
+          "kurtarma": "Araya vuruş girerse çal, bekle, çal, bekle diye say.",
+          "ipucu": "Bir ve üçte vur.",
+          "en": {
+            "baslik": "Play on one and three",
+            "anlatim": "Count to four again. Pick the open first string on one and three. Let it ring on two and four.",
+            "bak": "Does the pick stay clear on two and four?",
+            "kurtarma": "If you add an extra stroke, say play, wait, play, wait.",
+            "ipucu": "Pick on one and three."
+          },
+          "hedef": {
+            "notalar": "E4 E4",
+            "tempo": 60,
+            "sureler": "2 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa, kısa, uzun",
+          "anlatim": "Boş ince Mi’yi bir, iki ve üçte çal. Dörtte yeni vuruş yapmadan üçteki sesi dinle.",
+          "bak": "Üçten sonra saymaya devam ettin mi?",
+          "kontrol": "Üçüncü Mi önceki seslerden uzun sürüyor.",
+          "kurtarma": "Dörtte de vuruyorsan dört sayısını sesli söyle ve penayı beklet.",
+          "ipucu": "Üçte vur, dörtte dinle.",
+          "en": {
+            "baslik": "Short, short, long",
+            "anlatim": "Play open high E on one, two and three. Listen to the note from beat three through beat four without picking again.",
+            "bak": "Did you keep counting after three?",
+            "kurtarma": "If you also pick on four, say four aloud and keep the pick still.",
+            "ipucu": "Play on three, listen on four."
+          },
+          "hedef": {
+            "notalar": "E4 E4 E4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banjo-guitar-3",
+      "enstruman": "banjo-guitar",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "İlk perdede Fa",
+      "en": "F at the first fret",
+      "alt": "Sol işaret parmağıyla Mi ve Fa arasında geçiş",
+      "alt_en": "Move between E and F with your left index finger",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İlk perdeyi bul",
+          "anlatim": "Burgulardan gövdeye doğru say. Sapı enine kesen ilk metal perdeyi bul. Sol işaret parmağını birinci telde bu metalin hemen yanına, burgular tarafına koy. Elin ağrırsa dur.",
+          "bak": "Parmağın metalin üstüne mi geldi?",
+          "kontrol": "İşaret parmağı ilk perdenin hemen gerisinde.",
+          "kurtarma": "Metale bastıysan parmağını biraz burgulara doğru çek.",
+          "ipucu": "Metale yakın, burgular tarafında.",
+          "en": {
+            "baslik": "Find the first fret",
+            "anlatim": "Count from the tuning pegs toward the body. Find the first metal fret across the neck. Place your left index finger on string one just beside that fret on the peg side. Stop if your hand hurts.",
+            "bak": "Is your finger on top of the metal?",
+            "kurtarma": "If you’re on the metal, move slightly toward the pegs.",
+            "ipucu": "Close to the fret on the peg side."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’den Fa’ya çık",
+          "anlatim": "İnce teli boş çal. Sonra sol işaret parmağınla aynı telde birinci perdeye bas ve tekrar vur. Yazılı Fa5, Fa4 duyulur.",
+          "bak": "İkinci ses daha tiz mi?",
+          "kontrol": "Mi’den sonra biraz daha tiz ve net bir Fa geliyor.",
+          "kurtarma": "Cızırtı varsa parmağını metalin üstüne çıkmadan perdeye yaklaştır.",
+          "ipucu": "Boş Mi, birinci perde Fa.",
+          "en": {
+            "baslik": "Step from E to F",
+            "anlatim": "Pick the thin string open. Then fret that same string at the first fret with your left index finger and pick again. Written F5 sounds as F4.",
+            "bak": "Is the second pitch higher?",
+            "kurtarma": "If it buzzes, move closer to the fret without touching the metal.",
+            "ipucu": "Open E, first fret F."
+          },
+          "hedef": {
+            "notalar": "E4 F4",
+            "tempo": 60,
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’ye dön",
+          "anlatim": "Birinci telde boş Mi, birinci perdede Fa çal. İşaret parmağını kaldırıp boş Mi’ye tekrar vur. Bu Mi’yi iki sayım uzat.",
+          "bak": "Dönüşte parmağın telden ayrıldı mı?",
+          "kontrol": "Baştaki ve sondaki Mi aynı yükseklikte duyuluyor.",
+          "kurtarma": "Dönüş sesi boğuksa işaret parmağının tele değmediğine bak.",
+          "ipucu": "Boş, bas, kaldır.",
+          "en": {
+            "baslik": "Return to E",
+            "anlatim": "On string one, play open E, then F at fret one. Lift your index finger and pick open E again. Let that E ring for two counts.",
+            "bak": "Did your finger clear the string on the return?",
+            "kurtarma": "If the return sounds muffled, check that your index finger is clear of the string.",
+            "ipucu": "Open, press, lift."
+          },
+          "hedef": {
+            "notalar": "E4 F4 E4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banjo-guitar-4",
+      "enstruman": "banjo-guitar",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üçüncü perdede Sol",
+      "en": "G at the third fret",
+      "alt": "Yüzük parmağıyla Sol’u bul ve Fa’ya dön",
+      "alt_en": "Find G with your ring finger and return to F",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi’den Sol’a atla",
+          "anlatim": "Boş ince Mi’yi çal. Burgulardan gövdeye doğru sayarak üçüncü metal perdeyi bul. Sol yüzük parmağınla bu perdenin hemen gerisinde, burgular tarafında birinci tele bas ve çal. Yazılı Sol5, Sol4 duyulur.",
+          "bak": "Yüzük parmağın üçüncü perdenin yanında mı?",
+          "kontrol": "Sol, boş Mi’den daha tiz duyuluyor.",
+          "kurtarma": "Yerini şaşırırsan ilk metal perdeden başlayarak yeniden say.",
+          "ipucu": "Birinci tel, üçüncü perde.",
+          "en": {
+            "baslik": "Skip from E to G",
+            "anlatim": "Play open high E. Count to the third metal fret from the pegs toward the body. Press string one with your left ring finger just behind that fret on the peg side and pick. Written G5 sounds as G4.",
+            "bak": "Is your ring finger beside the third fret?",
+            "kurtarma": "If you lose your place, count again from the first metal fret.",
+            "ipucu": "String one, fret three."
+          },
+          "hedef": {
+            "notalar": "E4 G4",
+            "tempo": 60,
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sol’dan Fa’ya in",
+          "anlatim": "Birinci telde yüzük parmağınla üçüncü perdede Sol çal. Yüzük parmağını kaldır. İşaret parmağınla birinci perdede Fa çal.",
+          "bak": "Fa’ya geçerken yüzük parmağın kalktı mı?",
+          "kontrol": "Sol’dan Fa’ya inerken ses pesleşiyor.",
+          "kurtarma": "Aynı ses sürüyorsa yüzük parmağını kaldırdıktan sonra Fa’ya yeniden vur.",
+          "ipucu": "Üçten bire dön.",
+          "en": {
+            "baslik": "Step down from G to F",
+            "anlatim": "Play G on string one at fret three with your ring finger. Lift it. Play F at fret one with your index finger.",
+            "bak": "Did your ring finger lift as you moved to F?",
+            "kurtarma": "If the pitch stays the same, pick F again after lifting your ring finger.",
+            "ipucu": "Go from three to one."
+          },
+          "hedef": {
+            "notalar": "G4 F4",
+            "tempo": 60,
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çık ve geri gel",
+          "anlatim": "Birinci telde Mi, Fa, Sol, Fa, Mi çal. Her vuruşta bir ses ilerle. Dönüşteki boş Mi’yi iki vuruş uzat.",
+          "bak": "En tiz ses ortada mı?",
+          "kontrol": "Sesler iki adım yükselip iki adım iniyor.",
+          "kurtarma": "İnişte takılırsan Sol, Fa ve boş Mi’yi yavaşça tekrarla.",
+          "ipucu": "Boş, bir, üç, bir, boş.",
+          "en": {
+            "baslik": "Go up and back",
+            "anlatim": "Play E, F, G, F, E on string one. Move one note per beat. Hold the returning open E for two beats.",
+            "bak": "Is the highest note in the middle?",
+            "kurtarma": "If the descent trips you up, slowly repeat G, F, open E.",
+            "ipucu": "Open, one, three, one, open."
+          },
+          "hedef": {
+            "notalar": "E4 F4 G4 F4 E4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banjo-guitar-5",
+      "enstruman": "banjo-guitar",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Komşu telde Si",
+      "en": "B on the next string",
+      "alt": "İkinci ve birinci telleri ayrı ayrı çal",
+      "alt_en": "Pick strings two and one separately",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Boş Si’yi bul",
+          "anlatim": "En ince telden tavana doğru bir tel ilerle. Bu ikinci tel. Sol elle basmadan kısa bir aşağı vuruşla yalnız bu teli çal. Yazılı Si4, Si3 duyulur.",
+          "bak": "Pena ince Mi’ye de değdi mi?",
+          "kontrol": "Tek bir Si duyuluyor.",
+          "kurtarma": "Mi de duyulursa aşağı hareketi kısalt.",
+          "ipucu": "İnce Mi’nin hemen üstü Si.",
+          "en": {
+            "baslik": "Find open B",
+            "anlatim": "Move one string toward the ceiling from the thinnest string. That’s string two. Leave it open and play just that string with a short downstroke. Written B4 sounds as B3.",
+            "bak": "Did the pick also touch high E?",
+            "kurtarma": "If E rings too, shorten your downstroke.",
+            "ipucu": "B is just above high E."
+          },
+          "hedef": {
+            "notalar": "B3",
+            "tempo": 60,
+            "sureler": "1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si ile Mi’yi karşılaştır",
+          "anlatim": "Birde boş ikinci teli çal. İkide dinle. Üçte boş birinci teli çal. Dörtte dinle.",
+          "bak": "Üçte daha ince tele geçtin mi?",
+          "kontrol": "Si’den sonra daha tiz bir Mi başlıyor.",
+          "kurtarma": "Sesler aynıysa çalmadan önce iki teli sırayla göster.",
+          "ipucu": "İkinci tel Si, birinci tel Mi.",
+          "en": {
+            "baslik": "Compare B and E",
+            "anlatim": "Pick open string two on one. Listen on two. Pick open string one on three. Listen on four.",
+            "bak": "Did you move to the thinner string on three?",
+            "kurtarma": "If the pitches match, point to each string in turn before playing.",
+            "ipucu": "String two is B, string one is E."
+          },
+          "hedef": {
+            "notalar": "B3 E4",
+            "tempo": 60,
+            "sureler": "2 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si’ye geri dön",
+          "anlatim": "Her sayıda bir kez aşağı vur. Boş tellerde Si, Mi, Mi, Si çal. İki Mi boyunca birinci telde kal.",
+          "bak": "İkinci Mi’den sonra ikinci tele döndün mü?",
+          "kontrol": "İki tiz Mi’nin öncesinde ve sonrasında daha pes bir Si duyuluyor.",
+          "kurtarma": "Erken dönüyorsan önce tel numaralarını söyle. İki, bir, bir, iki.",
+          "ipucu": "Ortada Mi’yi tekrarla.",
+          "en": {
+            "baslik": "Come back to B",
+            "anlatim": "Pick down once per count. Play B, E, E, B on open strings. Stay on string one for both E notes.",
+            "bak": "Did you return to string two after the second E?",
+            "kurtarma": "If you return early, say the string numbers first. Two, one, one, two.",
+            "ipucu": "Repeat E in the middle."
+          },
+          "hedef": {
+            "notalar": "B3 E4 E4 B3",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "banjo-guitar-6",
+      "enstruman": "banjo-guitar",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük Yankı",
+      "en": "Little Echo",
+      "alt": "İki kısa cümleden bir ezgi kur",
+      "alt_en": "Build a tune from two short phrases",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soruyu çal",
+          "anlatim": "Dörde kadar eşit say. Boş ikinci telde Si ile başla. Birinci tele geçip boş Mi, birinci perdede Fa ve üçüncü perdede Sol çal.",
+          "bak": "Si’den sonra birinci telde kaldın mı?",
+          "kontrol": "Dört ses giderek tizleşiyor.",
+          "kurtarma": "Tel geçişi gecikirse önce Si ve Mi’yi çalış, sonra Fa ve Sol’u ekle.",
+          "ipucu": "Si, Mi, Fa, Sol.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Count four steady beats. Start with B on open string two. Move to string one for open E, F at fret one and G at fret three.",
+            "bak": "Did you stay on string one after B?",
+            "kurtarma": "If the string change comes late, practise B and E first, then add F and G.",
+            "ipucu": "B, E, F, G."
+          },
+          "hedef": {
+            "notalar": "B3 E4 F4 G4",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıtı çal",
+          "anlatim": "Birinci telde birde Sol, ikide Fa, üçte boş Mi çal. Dörtte Mi’nin sürmesine izin ver.",
+          "bak": "Dördüncü sayıda yeni bir ses başladı mı?",
+          "kontrol": "İniş uzun bir Mi ile bitiyor.",
+          "kurtarma": "Fa yerine Sol duyarsan yüzük parmağını kaldırıp Fa’yı yeniden çal.",
+          "ipucu": "Sol, Fa, uzun Mi.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "On string one, play G on one, F on two and open E on three. Let E ring through four.",
+            "bak": "Did a new note start on beat four?",
+            "kurtarma": "If you hear G instead of F, lift your ring finger and play F again.",
+            "ipucu": "G, F, hold E."
+          },
+          "hedef": {
+            "notalar": "G4 F4 E4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki cümleyi birleştir",
+          "anlatim": "İki kez dörde kadar say. İlk dört sayıda Si, Mi, Fa, Sol çal. Ara vermeden Sol, Fa, Mi ile yanıtla. Bitişte Mi iki sayım sürsün.",
+          "bak": "Cümleler birleşirken Sol’a iki ayrı vuruş yaptın mı?",
+          "kontrol": "Ortada Sol tekrarlanıyor, ezgi uzun Mi’de bitiyor.",
+          "kurtarma": "Bir Sol eksiliyorsa yüzük parmağını üçüncü perdede tutup dörtte ve sonraki birde tele ayrı ayrı vur.",
+          "ipucu": "Si Mi Fa Sol, Sol Fa Mi.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Count to four twice. Play B, E, F, G over the first four beats. Answer without a gap with G, F, E. Hold the final E for two counts.",
+            "bak": "Did you pick G twice where the phrases meet?",
+            "kurtarma": "If a G is missing, keep your ring finger at fret three and pick on four and again on one.",
+            "ipucu": "B E F G, G F E."
+          },
+          "hedef": {
+            "notalar": "B3 E4 F4 G4 G4 F4 E4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1 1 2"
+          }
+        }
+      ]
+    }
+  ]
+}

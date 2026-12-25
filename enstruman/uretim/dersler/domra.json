@@ -1,0 +1,465 @@
+{
+  "dersler": [
+    {
+      "id": "domra-1",
+      "enstruman": "domra",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk sesin La",
+      "en": "Your first A",
+      "alt": "Üç telli prima domrayı tut ve akordunu kontrol et",
+      "alt_en": "Hold a three-string prima domra and check its tuning",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Domrayı yerleştir",
+          "anlatim": "Üç telli prima domra kullanıyoruz. Sandalyenin ön yarısına otur, sağ ayağını ayak sehpasına koy. Teller dışa baksın. Gövdenin altını sağ uyluğuna, üst kenarını göğsüne yasla. Burgular sol omuz hizana gelsin.",
+          "bak": "Omuzların aynı hizada mı?",
+          "kontrol": "Gövde kaymıyor, sap sola doğru yükseliyor.",
+          "kurtarma": "Sap düşüyorsa sağ önkolunun ortasıyla gövdenin kenarını hafifçe destekle.",
+          "ipucu": "Burgular sol omuz hizasında.",
+          "hedef": {},
+          "en": {
+            "baslik": "Settle the domra",
+            "anlatim": "We’re using a three-string prima domra. Sit on the front half of a chair with your right foot on a footstool. Face the strings outward. Rest the bottom of the body on your right thigh and the top edge against your chest. Bring the pegs level with your left shoulder.",
+            "ipucu": "Pegs level with your left shoulder.",
+            "bak": "Are your shoulders level?",
+            "kurtarma": "If the neck drops, steady the rim lightly with the middle of your right forearm."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Penayı hazırla",
+          "anlatim": "Sapı sol işaret parmağının köküyle başparmağının yastığı arasında destekle. Penayı sağ başparmağınla kıvrık işaret parmağının ucu arasına al. Öteki parmaklarını gevşekçe bük. Elin yorulursa ara ver.",
+          "bak": "Sap avucuna gömülüyor mu?",
+          "kontrol": "Sol avuçla sap arasında boşluk var.",
+          "kurtarma": "Elin kasılırsa penayı bırakıp parmaklarını gevşet ve yeniden tut.",
+          "ipucu": "Sapı sıkma.",
+          "hedef": {},
+          "en": {
+            "baslik": "Get the pick ready",
+            "anlatim": "Support the neck between the base of your left index finger and the pad of your thumb. Hold the pick between your right thumb and the tip of your curved index finger. Keep the other fingers loosely curled. Rest if your hand gets tired.",
+            "ipucu": "Keep a light grip on the neck.",
+            "bak": "Does the neck sink into your palm?",
+            "kurtarma": "If your hand tightens, put the pick down, relax your fingers and take it again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Her çalışmadan önce akordu kontrol et",
+          "anlatim": "Kromatik akort cihazını aç. Perdeye basmadan kalından inceye her tele sağ bileğinden küçük bir hareketle bir kez aşağı vur. Üçüncü tel Mi4 (E4), ortadaki ikinci tel La4 (A4), ince birinci tel Re5 (D5) olmalı.",
+          "bak": "Her telde beklediğin nota görünürken gösterge ortalanıyor mu?",
+          "kontrol": "Mi, La ve Re sırayla inceliyor ve ayrı ayrı duyuluyor.",
+          "kurtarma": "İki tel duyarsan sesin sönmesini bekleyip tek teli dene. Akort tutmuyorsa devam etmeden bir öğretmenden yardım al.",
+          "ipucu": "Boş tel, üzerine basmadığın teldir.",
+          "hedef": {},
+          "en": {
+            "baslik": "Check tuning before each practice",
+            "anlatim": "Turn on a chromatic tuner. Without fretting, give each string one small downstroke from your right wrist, thickest to thinnest. String 3 should be E4, middle string 2 A4 and thin string 1 D5.",
+            "ipucu": "An open string is one you play without pressing it down.",
+            "bak": "Does the needle center on the expected note for each string?",
+            "kurtarma": "If you hear two strings, let them fade and try one alone. If the tuning is off, get a teacher’s help before continuing."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortadaki La",
+          "anlatim": "Penayı ortadaki tele getir. Bir kez aşağı vur ve boş La sesini sonuna kadar dinle.",
+          "bak": "Komşu tel de çınlıyor mu?",
+          "kontrol": "Tek bir La sesi yavaşça sönüyor.",
+          "kurtarma": "Re de duyulursa bilek hareketini küçült.",
+          "ipucu": "Ortaya bak, bir kez vur.",
+          "hedef": {
+            "notalar": "A4",
+            "sureler": "1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The middle A",
+            "anlatim": "Bring the pick to the middle string. Play one downstroke and listen until the open A fades.",
+            "ipucu": "Look at the middle string and play once.",
+            "bak": "Does a neighboring string ring too?",
+            "kurtarma": "If D rings too, make the wrist motion smaller."
+          }
+        }
+      ]
+    },
+    {
+      "id": "domra-2",
+      "enstruman": "domra",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "La ile düzenli vuruş",
+      "en": "A steady beat on A",
+      "alt": "Aşağı vuruşları eşitle ve sesi uzat",
+      "alt_en": "Space your downstrokes evenly and let notes ring",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Dört adım",
+          "anlatim": "Akordu kontrol et. Dörde kadar eşit aralıklarla say. Her sayıda boş La teline bir kez aşağı vur. Penayı geri getirirken tele değme.",
+          "bak": "Dönüşte fazladan ses var mı?",
+          "kontrol": "La sesleri eşit aralıklarla başlıyor.",
+          "kurtarma": "Önce yalnızca bir ve iki diye sayarak dene.",
+          "ipucu": "Her sayıya bir ses.",
+          "hedef": {
+            "notalar": "A4 A4 A4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Four steps",
+            "anlatim": "Check the tuning. Count evenly to four. Play one downstroke on open A per count. Clear the string on the way back.",
+            "ipucu": "One sound per count.",
+            "bak": "Is there an extra sound on the return?",
+            "kurtarma": "Try counting just one and two first."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir ve üçte vur",
+          "anlatim": "Dörde kadar say. Boş La teline birde ve üçte aşağı vur. İkide ve dörtte ses sürsün.",
+          "bak": "İki ve dörtte pena telden uzak mı?",
+          "kontrol": "İki La arasında bir sayım boyunca yeni ses başlamıyor.",
+          "kurtarma": "Elin erken giderse önce sayıları söyle, yalnız bir ve üçü vurgula.",
+          "ipucu": "Vur, bekle, vur, bekle.",
+          "hedef": {
+            "notalar": "A4 A4",
+            "sureler": "2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Play on one and three",
+            "anlatim": "Count to four. Play downstrokes on open A on one and three. Let it ring on two and four.",
+            "ipucu": "Play, wait, play, wait.",
+            "bak": "Is the pick clear of the string on two and four?",
+            "kurtarma": "If you move early, say the counts first, stressing only one and three."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki kısa, bir uzun",
+          "anlatim": "Boş La telinde bir, iki ve üçte aşağı vur. Üçte başlayan La dört boyunca çınlasın.",
+          "bak": "Dörtte yeniden vuruyor musun?",
+          "kontrol": "İki kısa La ardından daha uzun bir La duyuluyor.",
+          "kurtarma": "Üçe gelince penayı telden uzak tutarak dördü sesli say.",
+          "ipucu": "Üçte vur, dörtte dinle.",
+          "hedef": {
+            "notalar": "A4 A4 A4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Two short, one long",
+            "anlatim": "Play downstrokes on open A on one, two and three. Let the A on three ring through four.",
+            "ipucu": "Play on three, listen on four.",
+            "bak": "Are you striking again on four?",
+            "kurtarma": "After striking on three, keep the pick clear and count four aloud."
+          }
+        }
+      ]
+    },
+    {
+      "id": "domra-3",
+      "enstruman": "domra",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üç tel arasında",
+      "en": "Across three strings",
+      "alt": "La telinden iki komşusuna git ve geri dön",
+      "alt_en": "Visit both neighbors of the A string and return",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İnce tele geç",
+          "anlatim": "Akordu kontrol et. Boş tellerde her notaya bir aşağı vuruş yap. Ortadaki La, ince Re, tekrar La. Dörtte La çınlasın.",
+          "bak": "Re için ince tele geçtin mi?",
+          "kontrol": "Ses yükselip başladığı La sesine dönüyor.",
+          "kurtarma": "Geçişi önce sessizce prova et. Penayı sırasıyla ikinci, birinci ve ikinci telin üstüne getir.",
+          "ipucu": "Orta, ince, orta.",
+          "hedef": {
+            "notalar": "A4 D5 A4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Move to the thin string",
+            "anlatim": "Check the tuning. Use one downstroke per note on open strings. Play middle A, thin D, then A again. Let A ring through four.",
+            "ipucu": "Middle, thin, middle.",
+            "bak": "Did you move to the thin string for D?",
+            "kurtarma": "Rehearse silently. Position the pick over strings two, one and two in turn."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın tele geç",
+          "anlatim": "Bu kez boş La, kalın Mi, boş La çal. Her notaya aşağı vur. Dörtte La sesini dinle.",
+          "bak": "Mi için üçüncü tele gittin mi?",
+          "kontrol": "Ortadaki ses diğerlerinden daha kalın.",
+          "kurtarma": "Ses inceliyorsa ortadaki telin öbür komşusunu seç.",
+          "ipucu": "Orta, kalın, orta.",
+          "hedef": {
+            "notalar": "A4 E4 A4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Move to the thick string",
+            "anlatim": "Now play open A, low open E and open A. Use downstrokes. Listen to A on four.",
+            "ipucu": "Middle, thick, middle.",
+            "bak": "Did you reach string three for E?",
+            "kurtarma": "If the pitch rises, choose the other neighbor of the middle string."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalından inceye",
+          "anlatim": "Boş tellerde her sayıda bir kez aşağı vur. Mi, La, Re, La çal. Re’den sonra ortada dur.",
+          "bak": "İnce tele giderken La duyuluyor mu?",
+          "kontrol": "Üç ses basamak basamak yükseliyor, ardından La geliyor.",
+          "kurtarma": "Tel atlarsan çalmadan önce tel numaralarını söyle. Üç, iki, bir, iki.",
+          "ipucu": "Mi’den başla, La’da bitir.",
+          "hedef": {
+            "notalar": "E4 A4 D5 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Low to high",
+            "anlatim": "Use one downstroke per count on open strings. Play E, A, D, A. Finish on the middle string after D.",
+            "ipucu": "Start on E and finish on A.",
+            "bak": "Do you hear A on the way to the thin string?",
+            "kurtarma": "If you skip a string, say the string numbers before playing. Three, two, one, two."
+          }
+        }
+      ]
+    },
+    {
+      "id": "domra-4",
+      "enstruman": "domra",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "La telinde Si",
+      "en": "B on the A string",
+      "alt": "Sol işaret parmağınla ikinci perdeyi bul",
+      "alt_en": "Find the second fret with your left index finger",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İkinci perdeyi bul",
+          "anlatim": "Akordu kontrol et. Burguların yanındaki üst eşikten gövdeye doğru metal perde çubuklarını say. Ortadaki La telinde birinci ve ikinci çubuk arasına sol işaret parmağını koy. Henüz vurma.",
+          "bak": "İşaret parmağın iki çubuğun arasında mı?",
+          "kontrol": "Sol işaret parmağı orta telde ikinci perde aralığında.",
+          "kurtarma": "Üst eşiği saydıysan baştan başla. Eşikten sonraki ilk metal çubukla saymaya başla.",
+          "ipucu": "Eşiği sayma.",
+          "hedef": {},
+          "en": {
+            "baslik": "Find the second fret",
+            "anlatim": "Check the tuning. Starting at the nut near the pegs, count the metal fret wires toward the body. Place your left index finger on the middle A string between wires one and two. Wait before picking.",
+            "ipucu": "Skip the nut when counting.",
+            "bak": "Is your index finger between the two wires?",
+            "kurtarma": "If you counted the nut, start again with the first metal wire after it."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La’dan Si’ye",
+          "anlatim": "Parmağını kaldırıp boş La çal. Sol işaret parmağınla aynı telin ikinci perdesine bas ve tekrar aşağı vur. Bu ses Si4.",
+          "bak": "Si duyulurken başparmağın sapı sıkıyor mu?",
+          "kontrol": "Aynı telden La’dan daha ince ve temiz bir Si geliyor.",
+          "kurtarma": "Cızırtı varsa parmağını ikinci perde çubuğunun hemen gerisine, çubuğun üstüne çıkmadan yerleştir. Cızırtı sürerse basıncı yalnızca ses temizlenene kadar artır.",
+          "ipucu": "Aynı tel, ikinci perde.",
+          "hedef": {
+            "notalar": "A4 B4",
+            "sureler": "1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "From A to B",
+            "anlatim": "Lift your finger and play open A. Press the second fret of the same string with your left index finger and play another downstroke. This is B4.",
+            "ipucu": "Same string, second fret.",
+            "bak": "Is your thumb squeezing the neck as B sounds?",
+            "kurtarma": "If the string buzzes, place your finger just behind the second fret wire without touching the top of the wire. If the buzzing continues, increase pressure only until the note sounds clear."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si’yi tekrarla",
+          "anlatim": "Her sayıda bir aşağı vuruşla La, Si, Si, La çal. İki Si boyunca işaret parmağın ikinci perdede kalsın. Dördüncü vuruştan önce kaldır.",
+          "bak": "İki Si arasında parmak kalkıyor mu?",
+          "kontrol": "İki Si aynı yükseklikte, dönüşte La açıkça duyuluyor.",
+          "kurtarma": "La boğuksa işaret parmağının tele değmediğini kontrol et.",
+          "ipucu": "İki Si için bir kez bas.",
+          "hedef": {
+            "notalar": "A4 B4 B4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Repeat B",
+            "anlatim": "Play A, B, B, A with one downstroke per count. Keep your index finger on fret two for both Bs. Lift it before beat four.",
+            "ipucu": "Press once for both Bs.",
+            "bak": "Does the finger lift between the Bs?",
+            "kurtarma": "If A sounds muffled, check that your index finger clears the string."
+          }
+        }
+      ]
+    },
+    {
+      "id": "domra-5",
+      "enstruman": "domra",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Si’nin yanındaki Do",
+      "en": "C next to B",
+      "alt": "Orta parmağınla üçüncü perdeye geç",
+      "alt_en": "Move to the third fret with your middle finger",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir perde ilerle",
+          "anlatim": "Akordu kontrol et. La telinde sol işaret parmağınla ikinci perdeden Si çal. Gövdeye doğru bir aralık ileride, ikinci ve üçüncü çubuk arasına sol orta parmağınla bas. Tekrar aşağı vur. Bu ses Do5.",
+          "bak": "Orta parmak üçüncü perde aralığında mı?",
+          "kontrol": "Do, Si’den biraz daha ince duyuluyor.",
+          "kurtarma": "Ses çok yükselirse arada boş bir perde bırakıp bırakmadığına bak.",
+          "ipucu": "Si ve Do yan yana.",
+          "hedef": {
+            "notalar": "B4 C5",
+            "sureler": "1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Move up one fret",
+            "anlatim": "Check the tuning. Play B on the A string with your left index finger at fret two. One space toward the body, press between wires two and three with your left middle finger. Play another downstroke. This is C5.",
+            "ipucu": "B and C are neighbors.",
+            "bak": "Is your middle finger in the third fret space?",
+            "kurtarma": "If the pitch jumps too far, check for a skipped fret."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Si’ye geri dön",
+          "anlatim": "La telinde Si, Do, Si çal. Her notaya aşağı vur. Do’dan dönerken orta parmağını kaldır ve işaret parmağınla ikinci perdeye bas. Dörtte Si çınlasın.",
+          "bak": "Dönüşte orta parmak telden ayrılıyor mu?",
+          "kontrol": "Do’nun iki yanındaki Si sesleri aynı yükseklikte.",
+          "kurtarma": "Do sürüyorsa orta parmağını kaldırıp Si’yi tek başına dene.",
+          "ipucu": "İşaret, orta, işaret.",
+          "hedef": {
+            "notalar": "B4 C5 B4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Return to B",
+            "anlatim": "Play B, C, B on the A string with downstrokes. To return from C, lift your middle finger and press fret two with your index finger. Let B ring through four.",
+            "ipucu": "Index, middle, index.",
+            "bak": "Does the middle finger clear the string on the return?",
+            "kurtarma": "If C persists, lift the middle finger and try B alone."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük tepe",
+          "anlatim": "La telinde boş, iki, üç, iki, boş sırasıyla aşağı vur. La, Si, Do, Si, La. Beşte başladığın La altıda da sürsün.",
+          "bak": "Boş La için iki parmak da telden kalktı mı?",
+          "kontrol": "Ezgi Do’ya kadar çıkıp La’ya geri iniyor.",
+          "kurtarma": "İnişte takılırsan sadece Do, Si, La bölümünü yavaşça çal.",
+          "ipucu": "Do’dan sonra geriye say.",
+          "hedef": {
+            "notalar": "A4 B4 C5 B4 A4",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A little hill",
+            "anlatim": "Use downstrokes on the A string in this order. Open, two, three, two, open. Play A, B, C, B, A. Let the A on five ring through six.",
+            "ipucu": "Count back down after C.",
+            "bak": "Are both fingers clear for open A?",
+            "kurtarma": "If the descent is tricky, slowly play just C, B, A."
+          }
+        }
+      ]
+    },
+    {
+      "id": "domra-6",
+      "enstruman": "domra",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıda yankı",
+      "en": "Echo by the shore",
+      "alt": "İki kısa cümleyi sekiz vuruşta birleştir",
+      "alt_en": "Join two short phrases in eight beats",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soruyu çal",
+          "anlatim": "Akordu kontrol et. La telinde aşağı vuruşlarla boş La, ikinci perdede Si ve üçüncü perdede Do çal. Do’yu üçte başlat, dörtte yeniden vurma.",
+          "bak": "Dörtte orta parmağın hâlâ üçüncü perdede mi?",
+          "kontrol": "La ve Si’den sonra Do daha uzun sürüyor.",
+          "kurtarma": "Do erken kesilirse dördü sayana kadar orta parmağını yerinde tut.",
+          "ipucu": "La, Si, uzun Do.",
+          "hedef": {
+            "notalar": "A4 B4 C5",
+            "sureler": "1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Check the tuning. Use downstrokes on the A string for open A, B at fret two and C at fret three. Start C on three and let it ring on four.",
+            "ipucu": "A, B, long C.",
+            "bak": "Is your middle finger still on fret three on four?",
+            "kurtarma": "If C cuts off early, keep the middle finger down through four."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıtı çal",
+          "anlatim": "İnce boş Re ile başla. Ortadaki tele dönüp üçüncü perdeden Do, ikinci perdeden Si ve boş La çal. Her sayıya bir aşağı vuruş ver.",
+          "bak": "Re’den sonra pena orta tele döndü mü?",
+          "kontrol": "Re’den La’ya doğru her ses bir öncekinden daha kalın.",
+          "kurtarma": "Geçiş zor gelirse yalnız boş Re ve orta teldeki Do’yu sırayla dene.",
+          "ipucu": "Re ince telde, gerisi ortada.",
+          "hedef": {
+            "notalar": "D5 C5 B4 A4",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Start on the thin open D. Return to the middle string for C at fret three, B at fret two and open A. Play one downstroke per count.",
+            "ipucu": "D on the thin string, the rest on the middle one.",
+            "bak": "Did the pick return to the middle string after D?",
+            "kurtarma": "If the crossing feels hard, try just open D followed by C on the middle string."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kıyıda yankı",
+          "anlatim": "İki kez dörde say. İlk dörtte La, Si, Do çal ve Do’yu uzat. İkinci grubun ilk vuruşunda boş Re’ye geç. İki, üç, dörtte Do, Si, La ile bitir. Her notaya bir kez aşağı vur.",
+          "bak": "Uzun Do’dan sonra Re ikinci grubun başında mı geliyor?",
+          "kontrol": "Ezgi Do’da uzuyor, Re’ye çıkıp La’ya iniyor.",
+          "kurtarma": "Re erken gelirse önce çalmadan say. İlk grubun dördünde Do’yu tut, ikinci gruba “Re” diyerek başla.",
+          "ipucu": "Dörtte tut, birde Re.",
+          "hedef": {
+            "notalar": "A4 B4 C5 D5 C5 B4 A4",
+            "sureler": "1 1 2 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Echo by the shore",
+            "anlatim": "Count to four twice. Play A, B, C in the first four beats and hold C through four. Go straight to open D on the next one. Finish with C, B, A on two, three, four. Use one downstroke per note.",
+            "ipucu": "Hold on four, D on one.",
+            "bak": "Does D come on the next one after the long C?",
+            "kurtarma": "If D comes early, count without playing. Hold C on four of the first group and say D on the next one."
+          }
+        }
+      ]
+    }
+  ]
+}

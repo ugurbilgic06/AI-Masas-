@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "thavil-1",
+      "enstruman": "thavil",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Thavil ile tanış",
+      "en": "Meet the thavil",
+      "alt": "Oturarak hazırlan ve sol deriyi dinle",
+      "alt_en": "Set up seated and listen to the left head",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki deriyi tanı",
+          "anlatim": "Bu derslerde tek tokmakla çalınan çift derili Thavil kullanacağız. Otur ve davulu önüne yatay yerleştir. Büyük deri sağında, küçük deri solunda olsun. Davul ağırsa yardım iste.",
+          "bak": "Büyük deri öğrencinin sağında mı?",
+          "kontrol": "Davul sabit duruyor ve büyük deri sağda.",
+          "kurtarma": "Davul yuvarlanıyorsa çalmadan önce birinden gövdeyi sabitlemek için yardım iste.",
+          "ipucu": "Büyük deri sağda.",
+          "en": {
+            "baslik": "Find the two heads",
+            "anlatim": "We’ll use a double-headed thavil played with one stick. Sit down and place the drum horizontally in front of you. Keep the larger head on your right and the smaller one on your left. Get help if the drum is heavy.",
+            "bak": "Is the larger head on the player’s right?",
+            "kurtarma": "If the drum rolls, ask someone to help secure the shell before you play.",
+            "ipucu": "Large head on the right."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çalmadan önce gergiyi kontrol et",
+          "anlatim": "İki deriye ve gergi bağlarına bak. Sağ deri çok gergin, sol deri daha gevşek olur. Belirli bir notaya akort yapmayacağız. Deride yırtık ya da çıkmış bir bağ varsa çalma.",
+          "bak": "Deriler sağlam mı, bağlar yerinde mi?",
+          "kontrol": "Derilerde görünür yırtık yok ve bağlar yerinde.",
+          "kurtarma": "Gergiden emin değilsen ayarı değiştirmeden bir Thavil ustasına kontrol ettir.",
+          "ipucu": "Önce derilere ve bağlara bak.",
+          "en": {
+            "baslik": "Check tension before playing",
+            "anlatim": "Look at both heads and the tension straps. The right head is very tight and the left is looser. We won’t tune to a specific note. If a head is torn or a strap has come off, don’t play.",
+            "bak": "Are the heads intact and the straps in place?",
+            "kurtarma": "If unsure about tension, have a thavil specialist check it before making adjustments.",
+            "ipucu": "Check heads and straps first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tokmakla tek ses",
+          "anlatim": "Kulak koruyucu tak ve hafif çal. Kısa, kalın tokmağı sol eline al. Ekranda D sol tokmak, her çizgi bir sayım bekle demek. Birde sol deriye bir kez vur. İki, üç, dört diye sayarken sesi dinle.",
+          "bak": "Tokmak hangi deriye değiyor?",
+          "kontrol": "Tek bir tokmak sesi duyuluyor, ardından yeni vuruş gelmiyor.",
+          "kurtarma": "İkinci bir ses geliyorsa tek vuruştan sonra tokmağı deriden uzak tut.",
+          "ipucu": "Bir kez vur, üç sayım dinle.",
+          "en": {
+            "baslik": "One stick stroke",
+            "anlatim": "Wear hearing protection and play softly. Take the short, thick stick in your left hand. D means left stick and each dash means wait one count. Strike the left head once on one. Listen as you count two, three, four.",
+            "bak": "Which head does the stick touch?",
+            "kurtarma": "If you hear a second hit, keep the stick clear of the head after the stroke.",
+            "ipucu": "Strike once, listen for three counts."
+          },
+          "hedef": {
+            "desen": "D---",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "thavil-2",
+      "enstruman": "thavil",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sol elle nabız tut",
+      "en": "Keep time with the left hand",
+      "alt": "Tokmakla eşit aralıklar ve suslar",
+      "alt_en": "Even spacing and rests with the stick",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve üç",
+          "anlatim": "D sol elindeki tokmak. Her tıkta bir sayı söyle. Birde ve üçte sol deriye hafifçe vur. İkide ve dörtte yalnızca say.",
+          "bak": "Boş sayımlarda tokmak deriden ayrı mı?",
+          "kontrol": "İki tokmak sesi arasında bir boş sayım duyuluyor.",
+          "kurtarma": "Peş peşe vuruyorsan önce “vur, bekle, vur, bekle” de.",
+          "ipucu": "Bir, sus, üç, sus.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "D is the stick in your left hand. Say one number per click. Tap the left head softly on one and three. Just count on two and four.",
+            "bak": "Does the stick stay clear on rests?",
+            "kurtarma": "If the hits run together, say “play, wait, play, wait” first.",
+            "ipucu": "One, rest, three, rest."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her tıkta bir ses",
+          "anlatim": "Şimdi birden dörde kadar her sayıda sol deriye tokmakla vur. Aynı ses düzeyinde kal. Bir tur dinlenip yeniden çal.",
+          "bak": "Sona doğru vuruşlar sıklaşıyor mu?",
+          "kontrol": "Tokmak sesleri eşit aralıklarla geliyor.",
+          "kurtarma": "Hızlanırsan bir tur sadece tıkları dinle, sonraki birde gir.",
+          "ipucu": "Her tıkta tek vuruş.",
+          "en": {
+            "baslik": "A stroke on every click",
+            "anlatim": "Now strike the left head with the stick on every count from one to four. Keep the volume steady. Rest for one round and play again.",
+            "bak": "Do the strokes get closer together near the end?",
+            "kurtarma": "If you speed up, listen to the clicks for a round and enter on the next one.",
+            "ipucu": "One stroke per click."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dördü boş bırak",
+          "anlatim": "Sol tokmakla bir, iki, üçte çal. Dörtte vurma. Saymayı kesmeden aynı dörtlüyü tekrarla.",
+          "bak": "Dörtte tokmak duruyor mu?",
+          "kontrol": "İki üçlü vuruş grubu arasında bir sayım boşluk var.",
+          "kurtarma": "Erken giriyorsan “dört” kelimesini sesli söyle, sonra bire dön.",
+          "ipucu": "Dördü de say.",
+          "en": {
+            "baslik": "Leave four empty",
+            "anlatim": "Play the left stick on one, two, three. Rest on four. Keep counting and repeat the same group of four.",
+            "bak": "Does the stick pause on four?",
+            "kurtarma": "If you come in early, say “four” aloud before returning to one.",
+            "ipucu": "Count four too."
+          },
+          "hedef": {
+            "desen": "DDD- DDD-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "thavil-3",
+      "enstruman": "thavil",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sağ elin keskin sesi",
+      "en": "The sharp sound of the right hand",
+      "alt": "Parmak başlıklarıyla tek vuruşu çalış",
+      "alt_en": "Practice a single stroke with finger caps",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Başlıkları tak",
+          "anlatim": "Tokmağı bırak. Sağ elinin her parmak ucuna bir Thavil parmak başlığı tak. Elini sağdaki büyük deriye yaklaştır. Ağrı hissedersen dur.",
+          "bak": "Başlıklar sağ elin parmak uçlarında mı?",
+          "kontrol": "Başlıklar sağ elde ve el büyük derinin yanında.",
+          "kurtarma": "Başlıklar sıkıyor ya da düşüyorsa uygun boy bulana kadar vurmadan çalış.",
+          "ipucu": "Sağ el başlıklı.",
+          "en": {
+            "baslik": "Put on the caps",
+            "anlatim": "Put down the stick. Fit a thavil cap on each fingertip of your right hand. Bring your hand close to the large head on your right. Stop if you feel pain.",
+            "bak": "Are the caps on the right fingertips?",
+            "kurtarma": "If the caps pinch or slip off, rehearse without striking until you have the right size.",
+            "ipucu": "Caps on the right hand."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek bir parmak sesi",
+          "anlatim": "T sağ el vuruşu demek. Birde sağ elinin başlık takılı dört parmağıyla sağ deriye birlikte hafifçe vur. Üç sayım boyunca sesin nasıl söndüğünü dinle.",
+          "bak": "Parmaklar birlikte mi değiyor?",
+          "kontrol": "Parmaklardan tek, keskin bir ses geliyor.",
+          "kurtarma": "Sesler dağılıyorsa önce havada dört parmağını birlikte hareket ettir.",
+          "ipucu": "Dört parmak, tek ses.",
+          "en": {
+            "baslik": "A single finger stroke",
+            "anlatim": "T means a right-hand stroke. On one, lightly tap the right head with four capped fingers together. Listen to the sound fade for three counts.",
+            "bak": "Do the fingers land together?",
+            "kurtarma": "If the sounds scatter, practice moving the four fingers together in the air first.",
+            "ipucu": "Four fingers, one sound."
+          },
+          "hedef": {
+            "desen": "T---",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ elle iki çağrı",
+          "anlatim": "Birde ve üçte sağ deriye aynı hafif parmak vuruşunu yap. İkide ve dörtte bekle. İki sesin tınısını karşılaştır.",
+          "bak": "İkinci vuruşta parmaklar ayrılıyor mu?",
+          "kontrol": "İki vuruşta da benzer bir çıt sesi duyuluyor.",
+          "kurtarma": "İkinci ses sertleşirse bir tur ara ver ve daha hafif dene.",
+          "ipucu": "Aynı hafif sesi ara.",
+          "en": {
+            "baslik": "Two calls with the right hand",
+            "anlatim": "Repeat the same light finger stroke on the right head on one and three. Rest on two and four. Compare the tone of the two strokes.",
+            "bak": "Do the fingers separate on the second stroke?",
+            "kurtarma": "If the second sound gets harsh, rest for a round and try a lighter touch.",
+            "ipucu": "Match the light tone."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "thavil-4",
+      "enstruman": "thavil",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki deri sırayla",
+      "en": "Alternate the two heads",
+      "alt": "Sol tokmağı ve sağ parmakları sırayla çal",
+      "alt_en": "Take turns with the left stick and right fingers",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Birde sol tokmakla sol deriye vur. İkide bekle. Üçte sağ elinin başlıklı parmaklarıyla sağ deriye vur. Dörtte bekle. Hangi ses daha tiz geliyor?",
+          "bak": "Her vuruşta yalnız bir el mi çalıyor?",
+          "kontrol": "Önce daha pes tokmak sesi, sonra daha tiz parmak sesi duyuluyor.",
+          "kurtarma": "Farkı duyamıyorsan her sesi ayrı bir turda dinle.",
+          "ipucu": "D sol, T sağ.",
+          "en": {
+            "baslik": "Compare the two sounds",
+            "anlatim": "On one, strike the left head with the left stick. Rest on two. On three, tap the right head with your capped right fingers. Rest on four. Which sound is higher?",
+            "bak": "Does just one hand play each stroke?",
+            "kurtarma": "If the difference is hard to hear, listen to each sound in a separate round.",
+            "ipucu": "D left, T right."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Arayı kapat",
+          "anlatim": "Birde sol tokmak, ikide sağ parmaklar çalsın. Üç ve dörtte iki el de beklesin. Bu ikiliyi birkaç kez tekrarla.",
+          "bak": "Sağ el ikinci sayımı bekliyor mu?",
+          "kontrol": "İki ayrı sesin ardından iki sayım boşluk var.",
+          "kurtarma": "Eller birlikte vuruyorsa önce “sol, sağ” diye iki tık boyunca say.",
+          "ipucu": "Sol, sağ, bekle, bekle.",
+          "en": {
+            "baslik": "Close the gap",
+            "anlatim": "Play the left stick on one and right fingers on two. Rest both hands on three and four. Repeat the pair a few times.",
+            "bak": "Does the right hand wait for the second count?",
+            "kurtarma": "If the hands strike together, say “left, right” over two clicks first.",
+            "ipucu": "Left, right, wait, wait."
+          },
+          "hedef": {
+            "desen": "DT--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayı koru",
+          "anlatim": "Bir ve üçte sol tokmakla, iki ve dörtte sağ parmaklarla çal. Dört sayımı aynı hızda tekrarla.",
+          "bak": "El değişirken araya boşluk giriyor mu?",
+          "kontrol": "Pes ve tiz sesler eşit aralıklarla yer değiştiriyor.",
+          "kurtarma": "Sıra karışırsa iki vuruşa dön. Sonra aynı ikiliyi arka arkaya çal.",
+          "ipucu": "Sol, sağ, sol, sağ.",
+          "en": {
+            "baslik": "Keep alternating",
+            "anlatim": "Play the left stick on one and three and the right fingers on two and four. Repeat all four counts at the same speed.",
+            "bak": "Is there a gap when the hands switch?",
+            "kurtarma": "If you lose the order, go back to two strokes. Then play the pair twice in a row.",
+            "ipucu": "Left, right, left, right."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "thavil-5",
+      "enstruman": "thavil",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Susu yerinden oynat",
+      "en": "Move the rest",
+      "alt": "Sağ elle başla ve boş sayımdan sonra geri gir",
+      "alt_en": "Start on the right and come back after a rest",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el önde",
+          "anlatim": "Bu kez birde sağ parmaklarla başla. İkide sol tokmakla cevap ver. Üçte sağ, dörtte sol çal.",
+          "bak": "İlk hareket sağ elden mi geliyor?",
+          "kontrol": "Dörtlü tiz sesle başlıyor ve pes sesle bitiyor.",
+          "kurtarma": "Sol el önce giriyorsa bir tur sadece birde sağ eli çal.",
+          "ipucu": "T ile başla.",
+          "en": {
+            "baslik": "Lead with the right",
+            "anlatim": "This time start with the right fingers on one. Answer with the left stick on two. Play right on three and left on four.",
+            "bak": "Does the right hand move first?",
+            "kurtarma": "If the left hand comes in first, play just the right hand on one for a round.",
+            "ipucu": "Start with T."
+          },
+          "hedef": {
+            "desen": "TDTD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkide sus",
+          "anlatim": "Birde sağ parmaklarla vur. İkiyi boş say. Üçte sol tokmakla, dörtte sağ parmaklarla çal.",
+          "bak": "Sol tokmak üçü bekliyor mu?",
+          "kontrol": "Tiz sesten sonra boşluk, ardından pes ve tiz ses duyuluyor.",
+          "kurtarma": "Tokmak erken geliyorsa “sağ, sus, sol, sağ” diye söyle ve sonra çal.",
+          "ipucu": "İki boş, üç sol.",
+          "en": {
+            "baslik": "Rest on two",
+            "anlatim": "Strike with the right fingers on one. Count two as a rest. Play the left stick on three and the right fingers on four.",
+            "bak": "Does the left stick wait for three?",
+            "kurtarma": "If the stick comes in early, say “right, rest, left, right” and then play.",
+            "ipucu": "Rest on two, left on three."
+          },
+          "hedef": {
+            "desen": "T-DT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte sus",
+          "anlatim": "Şimdi sağı birde, solu ikide çal. Üçte iki el de beklesin. Dörtte sağ parmaklarla bitir.",
+          "bak": "Üçüncü sayımda iki el de duruyor mu?",
+          "kontrol": "Tokmak sesinden sonra bir sayım boşluk duyuluyor.",
+          "kurtarma": "Dördü kaçırıyorsan önce sadece üç ve dördü “sus, sağ” diye çalış.",
+          "ipucu": "Sağ, sol, sus, sağ.",
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "Now play right on one and left on two. Rest both hands on three. Finish with the right fingers on four.",
+            "bak": "Are both hands still on count three?",
+            "kurtarma": "If you miss four, practice just three and four as “rest, right” first.",
+            "ipucu": "Right, left, rest, right."
+          },
+          "hedef": {
+            "desen": "TD-T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "thavil-6",
+      "enstruman": "thavil",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "İki dörtlüğü sekiz sayımlık bir ritimde birleştir",
+      "alt_en": "Join two groups of four into an eight-count rhythm",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "Sol tokmakla başla, sağ parmaklarla devam et, sol tokmağa dön. Dörtte bekle. Bu soruyu bir kez daha çal.",
+          "bak": "Bir ve üçte aynı el mi çalıyor?",
+          "kontrol": "Soru pes sesle başlayıp pes sesle bitiyor.",
+          "kurtarma": "Son sesi karıştırıyorsan önce yalnız bir ve üçte sol tokmakla çal.",
+          "ipucu": "Sol, sağ, sol, sus.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Start with the left stick, follow with the right fingers and return to the left stick. Rest on four. Play the call once more.",
+            "bak": "Does the same hand play on one and three?",
+            "kurtarma": "If you mix up the last stroke, play only the left stick on one and three first.",
+            "ipucu": "Left, right, left, rest."
+          },
+          "hedef": {
+            "desen": "DTD-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "Ellerin sırasını tersine çevir. Sağ parmaklar, sol tokmak, sağ parmaklar. Dördü yine boş bırak.",
+          "bak": "Cevap sağ elle mi başlıyor?",
+          "kontrol": "Cevabın başında ve sonunda tiz ses duyuluyor.",
+          "kurtarma": "Soruya dönüyorsan çalmadan önce “sağ, sol, sağ, sus” de.",
+          "ipucu": "Sağ, sol, sağ, sus.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Reverse the hand order. Right fingers, left stick, right fingers. Leave four empty again.",
+            "bak": "Does the response start with the right hand?",
+            "kurtarma": "If you slip back into the call, say “right, left, right, rest” before playing.",
+            "ipucu": "Right, left, right, rest."
+          },
+          "hedef": {
+            "desen": "TDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkisini bağla",
+          "anlatim": "İki kez dörde kadar say. İlk turda soruyu sol elle, ikinci turda cevabı sağ elle başlat. Her iki turda da dörtte sus. Sekiz sayımı tamamlayınca dur ve ritmi içinden tekrarla.",
+          "bak": "İlk turun dördünden sonra sağ el zamanında giriyor mu?",
+          "kontrol": "İlk grup pes, ikinci grup tiz sesle başlıyor. Arada tek boş sayım var.",
+          "kurtarma": "Geçiş uzuyorsa ilk turun üçünden başlayıp “sol, sus, sağ” diye çal. Sonra başa dön.",
+          "ipucu": "Birinci tur sol, ikinci tur sağ.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Count to four twice. Start the call with your left hand in the first round and the response with your right in the second. Rest on four both times. After eight counts, stop and repeat the rhythm in your head.",
+            "bak": "Does the right hand enter on time after four in the first round?",
+            "kurtarma": "If the gap stretches, start on three of the first round and play “left, rest, right”. Then go back to the start.",
+            "ipucu": "Left leads the first round, right leads the second."
+          },
+          "hedef": {
+            "desen": "DTD- TDT-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

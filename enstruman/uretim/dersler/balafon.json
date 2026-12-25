@@ -1,0 +1,456 @@
+{
+  "dersler": [
+    {
+      "id": "balafon-1",
+      "enstruman": "balafon",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tahtadan gelen ses",
+      "en": "The sound of wood",
+      "alt": "Balafonu tanı ve tek tuşu çınlat.",
+      "alt_en": "Meet the balafon and let one bar ring.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ortayı bul",
+          "anlatim": "Mali ve Burkina Faso’da çalınan 16 tuşlu pentatonik balafonla başlıyoruz. Pentatonik, her oktavda beş ses var demek. Soldan sekizinci tahta tuşu göster. Altındaki su kabağı sesi büyütür.",
+          "bak": "Parmağın ortadaki iki tuştan soldakinde mi?",
+          "kontrol": "Seçtiğin tuşun solunda yedi tuş görüyorsun.",
+          "kurtarma": "Karışırsa en soldaki tuşa bir diyerek say. Tuş sayın farklıysa ortaya yakın bir tuş seç ve derslerde onu merkez al.",
+          "ipucu": "Bu tuşa merkez diyelim.",
+          "en": {
+            "baslik": "Find the middle",
+            "anlatim": "We’ll start with a 16-bar pentatonic balafon played in Mali and Burkina Faso. Pentatonic means five pitches per octave. Point to the eighth wooden bar from your left. The gourd below amplifies its sound.",
+            "bak": "Are you pointing to the left bar of the middle pair?",
+            "kurtarma": "If unsure, count the far left bar as one. If your bar count differs, choose a bar near the middle as your home bar throughout.",
+            "ipucu": "Call this your home bar."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "Çalmadan önce yapımcının akort bilgisini kontrol et. Varsa bu çalgının akort kaydında merkez tuşu dinle. Her eline birer kauçuk başlı tokmak al. Sapları gevşek tut.",
+          "bak": "İki tokmağın da kauçuk başı tuşların üzerinde mi?",
+          "kontrol": "Her elde bir tokmak var ve eller sıkılı görünmüyor.",
+          "kurtarma": "Akort bilgisi yoksa yapımcıya sor. Şimdilik tuşları yerlerine göre takip et. Ellerin yorulursa ara ver.",
+          "ipucu": "Akort çalgıdan çalgıya değişebilir.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before playing, check the maker’s tuning information. If you have a tuning recording for this instrument, listen to the home bar. Take a rubber-headed mallet in each hand with a relaxed grip.",
+            "bak": "Are both rubber heads above the bars?",
+            "kurtarma": "If tuning information is missing, ask the maker. For now, follow the bars by position. Rest if your hands get tired.",
+            "ipucu": "Tuning can vary between instruments."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek vuruşu dinle",
+          "anlatim": "Ses kontrolü için sağ tokmakla merkez tuşun tam ortasına hafifçe vur. Tokmak geri sıçrasın. Kayıt varsa duyduğun sesi kayıttaki aynı tuşla karşılaştır.",
+          "bak": "Tokmak vuruştan sonra tahtadan ayrılıyor mu?",
+          "kontrol": "Tek bir vuruş duyuyor ve ardından sesin sönüşünü işitiyorsun.",
+          "kurtarma": "Ses hemen kesilirse tokmağı tuşa bastırmadan tekrar dene. Perde kayıttan belirgin biçimde farklıysa yapımcıya danış.",
+          "ipucu": "Hafif bir vızıltı kabaktaki zardan gelebilir.",
+          "en": {
+            "baslik": "Listen to one stroke",
+            "anlatim": "For a sound check, tap the very middle of the home bar gently with your right mallet. Let it bounce off. If you have a recording, compare the pitch with the same bar on it.",
+            "bak": "Does the mallet leave the wood after contact?",
+            "kurtarma": "If the sound cuts off, try again without pressing down. If the pitch clearly differs from the recording, consult the maker.",
+            "ipucu": "A soft buzz can come from the gourd membrane."
+          }
+        },
+        {
+          "baslik": "Vur ve dinle",
+          "bak": "Beklerken tokmak tuştan uzakta mı?",
+          "kontrol": "İki vuruşun arasında ilk sesin söndüğünü duyuyorsun.",
+          "kurtarma": "Erken vuruyorsan önce “vur, bekle, vur, bekle” diye say.",
+          "ipucu": "Sesi kesmeden bekle.",
+          "en": {
+            "baslik": "Tap and listen",
+            "bak": "Does the mallet stay clear of the bar as you wait?",
+            "kurtarma": "If you come in early, say “tap, wait, tap, wait” first.",
+            "ipucu": "Wait without cutting the sound short.",
+            "anlatim": "Play D---D---. For D, tap the middle of the home bar gently with the right mallet and let it rebound. Read two symbols per beat. Let the sound ring through each dash. Tap on one and three, listen on two and four."
+          },
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "D---D---",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "anlatim": "D---D--- desenini çal. D için sağ tokmakla merkez tuşun ortasına hafifçe vur ve tokmağı sektir. Her sayıda iki işaret ilerle. Her kısa çizgide sesi kendi hâline bırak. Birde ve üçte vur, ikide ve dörtte dinle."
+        }
+      ]
+    },
+    {
+      "id": "balafon-2",
+      "enstruman": "balafon",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki el, tek tuş",
+      "en": "Two hands, one bar",
+      "alt": "Aynı sesi iki elle sırayla çal.",
+      "alt_en": "Take turns playing the same pitch.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol eli dene",
+          "anlatim": "T---T--- desenini çal. Seçtiğin merkez tuşu bul. Sağ tokmağı kenarda tut. T için sol tokmakla tuşun ortasına vur. Birde ve üçte çal, ikide ve dörtte sesi dinle.",
+          "bak": "Sol tokmak tek tuşa mı değiyor?",
+          "kontrol": "Komşu tuştan ikinci bir ses gelmiyor.",
+          "kurtarma": "İki tuşa birden değersen önce tokmağı merkezin tam ortasında havada beklet.",
+          "ipucu": "Gözün vuruş yerinde olsun.",
+          "en": {
+            "baslik": "Try your left hand",
+            "anlatim": "Play T---T---. Find your home bar. Keep the right mallet aside. For T, strike the middle of the bar with the left mallet. Play on one and three and listen on two and four.",
+            "bak": "Does the left mallet touch just one bar?",
+            "kurtarma": "If you catch two bars, hover over the exact middle of the home bar first.",
+            "ipucu": "Watch the spot you want to hit."
+          },
+          "hedef": {
+            "desen": "T---T---",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayı devret",
+          "anlatim": "D-T----- desenini çal. Merkez tuşa birde sağ tokmakla (D), ikide sol tokmakla (T) vur. Sağ tokmak tuştan ayrılınca sol elin gelsin. Üçte ve dörtte bekle.",
+          "bak": "Tokmaklar birbirine değiyor mu?",
+          "kontrol": "Aynı perdeden iki ayrı vuruş duyuyorsun.",
+          "kurtarma": "Tokmaklar çarpışırsa iki vuruş arasında biraz daha bekle.",
+          "ipucu": "Sağ, sol.",
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "Play D-T-----. Strike home on one with the right mallet (D) and on two with the left (T). Bring the left in once the right has cleared the bar. Rest on three and four.",
+            "bak": "Do the mallets touch each other?",
+            "kurtarma": "If the mallets collide, wait a little longer between strokes.",
+            "ipucu": "Right, left."
+          },
+          "hedef": {
+            "desen": "D-T-----",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dördü eşitle",
+          "anlatim": "D-T-D-T- desenini çal. Merkez tuşa D için sağ, T için sol tokmakla vur. Dörde kadar sayarken her sayıda el değiştir. İki elin sesini eşit tut.",
+          "bak": "Bir el diğerinden daha mı güçlü duyuluyor?",
+          "kontrol": "Vuruşlar eşit aralıklarla ve benzer gürlükte duyuluyor.",
+          "kurtarma": "Baskın çıkan elle daha hafif vur ve çifti yeniden dinle.",
+          "ipucu": "Her sayıda bir ses.",
+          "en": {
+            "baslik": "Even out four strokes",
+            "anlatim": "Play D-T-D-T-. Strike home with the right mallet for D and the left for T. Count to four, switching hands on each beat. Match the volume of both hands.",
+            "bak": "Does one hand sound louder?",
+            "kurtarma": "Play more softly with the louder hand and listen to the pair again.",
+            "ipucu": "One sound per count."
+          },
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "bolum": 2,
+            "tempo": 64
+          }
+        }
+      ]
+    },
+    {
+      "id": "balafon-3",
+      "enstruman": "balafon",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Komşu tuşa geç",
+      "en": "Move next door",
+      "alt": "Merkezle sağ komşusunu kulağınla ayır.",
+      "alt_en": "Tell home and its right neighbor apart by ear.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yan yana iki tuş",
+          "anlatim": "Sol tokmağı merkez tuşun, sağ tokmağı hemen sağındaki tuşun ortasına getir. 16 tuşlu balafonda bunlar soldan sekizinci ve dokuzuncu tuşlar. Vurmadan yerlerine bak.",
+          "bak": "İki tokmak arasında boşta tuş var mı?",
+          "kontrol": "Tokmaklar yan yana iki tuşun üzerinde.",
+          "kurtarma": "Arada tuş kaldıysa sağ tokmağı merkeze komşu tuşa getir.",
+          "ipucu": "Sol el merkezde.",
+          "en": {
+            "baslik": "Two adjacent bars",
+            "anlatim": "Place the left mallet over the middle of home and the right over the very next bar to its right. On a 16-bar balafon these are bars eight and nine from the left. Check before striking.",
+            "bak": "Is there an unused bar between the mallets?",
+            "kurtarma": "If you skipped a bar, move the right mallet to the bar next to home.",
+            "ipucu": "Left hand over home."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sesleri karşılaştır",
+          "anlatim": "T---K--- desenini çal. Birde sol elle merkeze (T), üçte sağ elle sağ komşuya (K) vur. İkide ve dörtte dinle. Hangi ses daha ince?",
+          "bak": "Her el kendi tuşunun ortasına mı vuruyor?",
+          "kontrol": "İki tuşun seslerini birbirinden ayırt edebiliyorsun.",
+          "kurtarma": "Fark belirsizse iki tuşa da aynı hafiflikte vur.",
+          "ipucu": "Sesin inceliğine kulak ver.",
+          "en": {
+            "baslik": "Compare the pitches",
+            "anlatim": "Play T---K---. On one, strike home with your left hand (T). On three, strike the right neighbor with your right hand (K). Listen on two and four. Which pitch is higher?",
+            "bak": "Does each hand strike the middle of its own bar?",
+            "kurtarma": "If the difference is unclear, use equally gentle strokes.",
+            "ipucu": "Listen for pitch."
+          },
+          "hedef": {
+            "desen": "T---K---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gidip gel",
+          "anlatim": "T-K-T-K-T-K-T-K- desenini çal. T için sol elle merkeze, K için sağ elle sağ komşuya vur. Her sayıda bir tuş çal. Dörde kadar iki kez say ve arada durma.",
+          "bak": "Yeni tura sol el mi giriyor?",
+          "kontrol": "İki ses sırayla duyuluyor ve tur değişirken ara açılmıyor.",
+          "kurtarma": "Geçişte duruyorsan önce yalnızca “dört, bir” diye say. Dörtte sağ elle, birde sol elle çal.",
+          "ipucu": "Dörtten sonra hemen bir.",
+          "en": {
+            "baslik": "Back and forth",
+            "anlatim": "Play T-K-T-K-T-K-T-K-. For T, strike home with your left hand. For K, strike the right neighbor with your right. Play one bar per beat. Count to four twice without stopping between rounds.",
+            "bak": "Does the left hand start the next round?",
+            "kurtarma": "If you pause at the join, just say four, one. Play right on four and left on one.",
+            "ipucu": "Go straight from four to one."
+          },
+          "hedef": {
+            "desen": "T-K-T-K-T-K-T-K-",
+            "bolum": 2,
+            "tempo": 64
+          }
+        }
+      ]
+    },
+    {
+      "id": "balafon-4",
+      "enstruman": "balafon",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Boş vuruşu say",
+      "en": "Count the rest",
+      "alt": "Bir vuruşu boş bırakırken tempoyu koru.",
+      "alt_en": "Keep time through a one-beat rest.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dördü boş bırak",
+          "anlatim": "D-T-D--- desenini çal. Merkezde D için sağ, T için sol tokmakla vur. Bir, iki, üç diye sayarak sağ, sol, sağ çal. Dörtte kalan sesi dinle.",
+          "bak": "Dörtte tokmaklar havada mı?",
+          "kontrol": "Dörtte yeni bir vuruş duyulmuyor.",
+          "kurtarma": "Elin yine iniyorsa “dört” yerine sesli olarak “sus” de.",
+          "ipucu": "Bir, iki, üç, sus.",
+          "en": {
+            "baslik": "Rest on four",
+            "anlatim": "Play D-T-D---. On home, use the right mallet for D and the left for T. Play right, left, right as you count one, two, three. Listen to the fading sound on four.",
+            "bak": "Are both mallets up on four?",
+            "kurtarma": "If your hand still comes down, say rest aloud instead of four.",
+            "ipucu": "One, two, three, rest."
+          },
+          "hedef": {
+            "desen": "D-T-D---",
+            "bolum": 2,
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki sese taşı",
+          "anlatim": "T-K-T--- desenini çal. T için sol elle merkeze, K için sağ elle sağ komşuya vur. Birde merkezden başla, ikide komşuya geç, üçte merkeze dön. Dörtte sus.",
+          "bak": "Üçte sol el merkeze dönüyor mu?",
+          "kontrol": "İlk ve üçüncü vuruş aynı perdede duyuluyor.",
+          "kurtarma": "Sıra karışırsa vurmadan sol, sağ, sol, sus diye say.",
+          "ipucu": "Merkez, sağ, merkez, sus.",
+          "en": {
+            "baslik": "Use two pitches",
+            "anlatim": "Play T-K-T---. For T, strike home with your left hand. For K, strike the right neighbor with your right. Start on home on one, move to its neighbor on two and return home on three. Rest on four.",
+            "bak": "Does your left hand play home again on three?",
+            "kurtarma": "If you lose the order, say left, right, left, rest without playing.",
+            "ipucu": "Home, right, home, rest."
+          },
+          "hedef": {
+            "desen": "T-K-T---",
+            "bolum": 2,
+            "tempo": 64
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluktan sonra dön",
+          "anlatim": "T-K-T---T-K-T---T-K-T--- desenini çal. T için sol elle merkeze, K için sağ elle sağ komşuya vur. Merkez, sağ komşu, merkez, sus kalıbını üç tur çal. Dördü de diğer sayılar kadar uzun tut.",
+          "bak": "Sus boyunca sayışın sürüyor mu?",
+          "kontrol": "Her turun ardından aynı uzunlukta bir boşluk duyuyorsun.",
+          "kurtarma": "Erken giriyorsan bir tur yalnız say, sonraki turda çalmaya katıl.",
+          "ipucu": "Sus da bir vuruş sürer.",
+          "en": {
+            "baslik": "Come back after the rest",
+            "anlatim": "Play T-K-T---T-K-T---T-K-T---. For T, strike home with your left hand. For K, strike the right neighbor with your right. Play home, right neighbor, home, rest for three rounds. Give four as much time as any other count.",
+            "bak": "Do you keep counting through the rest?",
+            "kurtarma": "If you come in early, count one round without playing and join in on the next.",
+            "ipucu": "The rest lasts one beat too."
+          },
+          "hedef": {
+            "desen": "T-K-T---T-K-T---T-K-T---",
+            "bolum": 2,
+            "tempo": 68
+          }
+        }
+      ]
+    },
+    {
+      "id": "balafon-5",
+      "enstruman": "balafon",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç tuşta bir gezinti",
+      "en": "A walk across three bars",
+      "alt": "Merkezin iki yanına sırayla uzan.",
+      "alt_en": "Visit each side of home in turn.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol komşuyu ekle",
+          "anlatim": "T-D-T-D- desenini çal. Bu kez T için sol elle merkezin hemen solundaki tuşa, D için sağ elle merkeze vur. Her sayıda bir vuruşla bu çifti iki kez çal.",
+          "bak": "Sol tokmak merkezin hemen solunda mı?",
+          "kontrol": "Yan yana iki tuştan farklı sesler geliyor.",
+          "kurtarma": "Yön karışırsa merkezden sola yalnız bir tuş ilerle.",
+          "ipucu": "Sağ el bu kez merkezde.",
+          "en": {
+            "baslik": "Add the left neighbor",
+            "anlatim": "Play T-D-T-D-. This time, strike the bar immediately left of home with your left hand for T and home with your right for D. Play the pair twice, one strike per beat.",
+            "bak": "Is the left mallet just left of home?",
+            "kurtarma": "If unsure, move just one bar left from home.",
+            "ipucu": "This time the right hand plays home."
+          },
+          "hedef": {
+            "desen": "T-D-T-D-",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ komşuya ulaş",
+          "anlatim": "T-D-K--- desenini çal. T için sol elle sol komşuya, D için sağ elle merkeze, K için sağ elle sağ komşuya vur. İlk üç sayıda soldan sağa ilerle. Dörtte bekle.",
+          "bak": "Sağ el iki ayrı tuşa sırayla vuruyor mu?",
+          "kontrol": "Boşluktan önce üç ayrı perde duyuyorsun.",
+          "kurtarma": "Merkezi atlarsan önce yalnız sağ elle merkez ve sağ komşuyu çalış.",
+          "ipucu": "Sol el, sağ el, sağ el, sus.",
+          "en": {
+            "baslik": "Reach the right neighbor",
+            "anlatim": "Play T-D-K---. Use your left hand on the left neighbor (T) and your right hand on home (D) and the right neighbor (K). Move from left to right over the first three beats. Rest on four.",
+            "bak": "Does the right hand strike two different bars in sequence?",
+            "kurtarma": "If you skip home, practice just home and the right neighbor with your right hand.",
+            "ipucu": "Left hand, right hand, right hand, rest."
+          },
+          "hedef": {
+            "desen": "T-D-K---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Geri dön",
+          "anlatim": "K-D-T--- desenini çal. T için sol elle sol komşuya, D için sağ elle merkeze, K için sağ elle sağ komşuya vur. Bu kez sağdan sola ilerle. Dörtte bekle.",
+          "bak": "Sağ tokmak ikinci vuruşta merkezde mi?",
+          "kontrol": "Sesler önceki sıranın tersine gidiyor.",
+          "kurtarma": "Başlangıcı kaçırırsan sağ komşuyu gözünle bulup yeniden say.",
+          "ipucu": "Sağdan sola, sonra sus.",
+          "en": {
+            "baslik": "Retrace your steps",
+            "anlatim": "Play K-D-T---. Use your left hand on the left neighbor (T) and your right hand on home (D) and the right neighbor (K). This time move from right to left. Rest on four.",
+            "bak": "Is the right mallet over home on beat two?",
+            "kurtarma": "If you miss the start, locate the right neighbor by sight and count in again.",
+            "ipucu": "Right to left, then rest."
+          },
+          "hedef": {
+            "desen": "K-D-T---",
+            "bolum": 2,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "balafon-6",
+      "enstruman": "balafon",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "İki kısa cümleyi birleştir ve kendi cevabını seç.",
+      "alt_en": "Join two short phrases and choose your own answer.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "T-D-K--- desenini çal. T için sol elle sol komşuya, D için sağ elle merkeze, K için sağ elle sağ komşuya vur. Soldan sağa çal ve dörtte sus. Bu cümleyi bir soru gibi dinle.",
+          "bak": "Her tuşa bir sayı ayırıyor musun?",
+          "kontrol": "Soru sağ komşuda bitiyor ve ardından bir vuruş boş kalıyor.",
+          "kurtarma": "Acele ediyorsan önce dört eşit sayı say, sonra aynı hızda çal.",
+          "ipucu": "Soldan sağa, sonra sus.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Play T-D-K---. Use your left hand on the left neighbor (T) and your right hand on home (D) and the right neighbor (K). Play from left to right and rest on four. Hear the phrase as a question.",
+            "bak": "Does each bar get one count?",
+            "kurtarma": "If you rush, count four even beats first and play at that speed.",
+            "ipucu": "Left to right, then rest."
+          },
+          "hedef": {
+            "desen": "T-D-K---",
+            "bolum": 2,
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı bağla",
+          "anlatim": "T-D-K---K-D-T--- desenini çal. T için sol elle sol komşuya, D için sağ elle merkeze, K için sağ elle sağ komşuya vur. Soruyu soldan sağa çal ve dörtte sus. Yeni birde sağ komşudan başlayıp sola doğru cevap ver. Dörtte yine sus.",
+          "bak": "Boşluğun iki yanında sağ el aynı tuşta mı?",
+          "kontrol": "Sorunun son sesiyle cevabın ilk sesi aynı perdede duyuluyor.",
+          "kurtarma": "Geçişi tek başına çalış. Sağ komşuya vur, bir vuruş bekle, aynı tuşa tekrar vur.",
+          "ipucu": "Sağ komşu, sus, sağ komşu.",
+          "en": {
+            "baslik": "Add the response",
+            "anlatim": "Play T-D-K---K-D-T---. Use your left hand on the left neighbor (T) and your right hand on home (D) and the right neighbor (K). Play the call from left to right and rest on four. On the next one, start the answer on the right neighbor and move left. Rest again on four.",
+            "bak": "Does the right hand play the same bar on both sides of the pause?",
+            "kurtarma": "Practice the join alone. Strike the right neighbor, rest for one beat, then strike it again.",
+            "ipucu": "Right neighbor, rest, right neighbor."
+          },
+          "hedef": {
+            "desen": "T-D-K---K-D-T---",
+            "bolum": 2,
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kendi sonunu seç",
+          "anlatim": "Soruyu aynı çal. Cevapta sağ elle sağ komşuyu ve merkezi çal. Üçte ya sol elle sol komşuya dön ya da sağ elle merkezi tekrarla. Dörtte sus. İki sonu da dene ve sevdiğini tekrarla.",
+          "bak": "Cevabın üçüncü vuruşunda hangi tuşu seçtin?",
+          "kontrol": "Soru aynı kalıyor ve iki cevabın son sesleri farklı duyuluyor.",
+          "kurtarma": "Karışırsa yalnız cevapları çal. Birini sol komşuda, diğerini merkezde bitir.",
+          "ipucu": "Yalnız cevabın son sesini değiştir.",
+          "en": {
+            "baslik": "Choose your ending",
+            "anlatim": "Keep the call the same. For the answer, play the right neighbor and home with your right hand. On three, either return to the left neighbor with your left or repeat home with your right. Rest on four. Try both endings and repeat your favorite.",
+            "bak": "Which bar did you choose on beat three of the answer?",
+            "kurtarma": "If you get lost, play just the answers. End one on the left neighbor and the other on home.",
+            "ipucu": "Change only the last sound of the answer."
+          }
+        }
+      ]
+    }
+  ]
+}

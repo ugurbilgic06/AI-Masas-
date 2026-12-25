@@ -1,0 +1,526 @@
+{
+  "dersler": [
+    {
+      "id": "xun-1",
+      "enstruman": "xun",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Xun ile ilk ses",
+      "en": "Your first sound on the xun",
+      "alt": "On deliği kapat, temel sesi bul",
+      "alt_en": "Cover all ten holes and find the base tone",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Modelini tanı",
+          "anlatim": "Başlangıç için yaygın bir model seçtik. Tepesinde üfleme deliği, önde sekiz, arkada iki parmak deliği var. Şemanda ilk açılan delik sol serçe parmağına mı denk geliyor? Bu derslerde o düzeni kullanacağız.",
+          "bak": "Tepedeki deliği saymadan kaç delik görüyorsun?",
+          "kontrol": "Önde sekiz, arkada iki parmak deliği görünüyor.",
+          "kurtarma": "Şeman farklıysa bu derslerdeki sol serçe hareketini kendi şemanda ilk açılan parmakla yap.",
+          "ipucu": "Üfleme deliği ayrı.",
+          "en": {
+            "baslik": "Identify your model",
+            "anlatim": "We chose a common beginner model. It has a blowhole on top, eight finger holes in front and two on the back. Does your chart show the left little finger lifting first? That is the layout we will use.",
+            "ipucu": "Count the blowhole separately.",
+            "bak": "How many holes do you see excluding the top one?",
+            "kurtarma": "If your chart differs, use the first finger it shows lifting whenever we lift the left little finger."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ellerini yerleştir",
+          "anlatim": "Dik otur, ayaklarını yere bas. İki başparmağınla sana bakan iki deliği kapat. Önde her elde yukarıdan aşağıya işaret, orta, yüzük ve serçe parmaklarını yerleştir.",
+          "bak": "İki serçe parmak da kendi tarafındaki en alt delikte mi?",
+          "kontrol": "Eller gövdeyi iki yandan tutuyor ve ön delikler kapalı.",
+          "kurtarma": "Bir delik görünüyorsa elini gevşetip parmaklarını üstten alta yeniden yerleştir.",
+          "ipucu": "Başparmaklar arkada, serçeler altta.",
+          "en": {
+            "baslik": "Place your hands",
+            "anlatim": "Sit upright with your feet on the floor. Cover the two holes facing you with your thumbs. On the front, place each hand’s index, middle, ring and little fingers in order from top to bottom.",
+            "ipucu": "Thumbs behind, little fingers at the bottom.",
+            "bak": "Is each little finger on the lowest hole on its side?",
+            "kurtarma": "If a hole is showing, relax your hand and place the fingers again from top to bottom."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Akort kontrolüne hazırlan",
+          "anlatim": "Üflemeden önce kendi parmak şemanda tüm delikler kapalıyken çıkan sesi bul. Akort cihazını aç. Çalgının üstündeki harf temel sesi göstermeyebilir.",
+          "bak": "Şemada on deliğin de kapalı olduğu satırı buldun mu?",
+          "kontrol": "Öğrenci şemada kapalı konumu gösteriyor.",
+          "kurtarma": "Şemada ses adı yoksa ilk denemede cihazda gördüğün sesi sonraki denemeyle karşılaştır.",
+          "ipucu": "Önce kapalı konuma bak.",
+          "en": {
+            "baslik": "Prepare to check tuning",
+            "anlatim": "Before blowing, find the all-closed pitch on your fingering chart. Turn on a tuner. The letter on the instrument may refer to a different pitch.",
+            "ipucu": "Check the all-closed position first.",
+            "bak": "Can you find the row with all ten holes closed?",
+            "kurtarma": "If the chart gives no pitch name, compare the tuner reading on your first try with the next one."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Karşı kenara üfle",
+          "anlatim": "Alt dudağını tepedeki deliğin sana yakın kenarına daya. Çenenin ortası gövdeye değsin. Karşı kenara hafifçe üfle. Akort cihazında gördüğün notayı şemadakiyle karşılaştır. Dinlenip yeniden dene. Başın dönerse dur ve normal nefes al.",
+          "bak": "Hışırtının içinde belirgin bir ses duyuyor musun?",
+          "kontrol": "Kısa, belirgin bir ses duyuluyor.",
+          "kurtarma": "Yalnız hava sesi varsa delikleri kontrol et. Çalgıyı kendine doğru çok az eğip dene, olmazsa ters yöne eğ.",
+          "ipucu": "Şişe ağzına üfler gibi.",
+          "en": {
+            "baslik": "Blow across the rim",
+            "anlatim": "Rest your lower lip on the near rim of the top hole. Let the middle of your chin touch the body. Blow gently toward the far edge. Compare the tuner reading with your chart. Rest and try again. Stop and breathe normally if you feel dizzy.",
+            "ipucu": "Think of blowing across a bottle.",
+            "bak": "Can you hear a distinct tone in the rush of air?",
+            "kurtarma": "If you only hear air, check the seals. Tilt the instrument slightly toward you and try again, then tilt the other way if needed."
+          },
+          "hedef": {
+            "sure_sn": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "xun-2",
+      "enstruman": "xun",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sesi sabit tut",
+      "en": "Keep the tone steady",
+      "alt": "Kısa bir sesten iki vuruşa",
+      "alt_en": "From a short tone to two beats",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Temel sesi hatırla",
+          "anlatim": "On deliği kapat. Alt dudağını yakın kenara yerleştir. Karşı kenara hafifçe üfleyip kısa bir ses çıkar ve dur. Sesi dinle, nefesini toparla ve aynı kısa sesi yeniden çal.",
+          "bak": "Ses hemen beliriyor mu?",
+          "kontrol": "Hışırtıdan ayrı bir ses duyuluyor.",
+          "kurtarma": "Dudak aralığın çok genişse biraz daraltıp tekrar dene.",
+          "ipucu": "Hafif üfle.",
+          "en": {
+            "baslik": "Recall the base tone",
+            "anlatim": "Close all ten holes. Place your lower lip on the near rim. Blow gently across to the far edge for a short tone and stop. Listen, catch your breath and play the same short tone again.",
+            "ipucu": "Blow gently.",
+            "bak": "Does the tone start promptly?",
+            "kurtarma": "If the gap between your lips is wide, narrow it a little and try again."
+          },
+          "hedef": {
+            "sure_sn": 20
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İkiye kadar say",
+          "anlatim": "İçinden düzenli say. Birde üflemeye başla, ikide sürdür, üçte dur. Parmakların hep kapalı kalsın. Dinlenip tekrarla, ikinci vuruşun sonunu dinle.",
+          "bak": "İkide ses kesiliyor mu?",
+          "kontrol": "İki vuruş boyunca tek ses duyuluyor.",
+          "kurtarma": "Nefesin yetmiyorsa biraz daha hızlı say. Zorlama.",
+          "ipucu": "Bir, iki, dur.",
+          "en": {
+            "baslik": "Count to two",
+            "anlatim": "Count a steady beat silently. Start blowing on one, keep going on two and stop on three. Keep all holes closed. Rest and repeat, listening to the end of the second beat.",
+            "ipucu": "One, two, stop.",
+            "bak": "Does the tone break on two?",
+            "kurtarma": "If you run short of air, count a little faster. Stay comfortable."
+          },
+          "hedef": {
+            "sure_sn": 23
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Aynı sesi yeniden bul",
+          "anlatim": "İki vuruş çal. Rahatça nefes al. Çalgının açısını koruyarak iki vuruş daha çal. İki sesi karşılaştır. Dinlenip bu ikiliyi aynı açıyla tekrarla.",
+          "bak": "İkinci ses daha ince mi geliyor?",
+          "kontrol": "Arada sessizlik var ve iki ses aynı perdede duyuluyor.",
+          "kurtarma": "Ses değişiyorsa çenendeki temas noktasını ve üfleme gücünü koru.",
+          "ipucu": "Aynı açı, aynı hava.",
+          "en": {
+            "baslik": "Find the same tone again",
+            "anlatim": "Play for two beats. Take a comfortable breath. Keep the angle steady and play for two more beats. Compare the tones. Rest and repeat the pair at the same angle.",
+            "ipucu": "Same angle, same airflow.",
+            "bak": "Does the second tone sound higher?",
+            "kurtarma": "If the pitch changes, keep the contact point on your chin and the air pressure steady."
+          },
+          "hedef": {
+            "sure_sn": 28
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kısa sesi uzatarak yanıtla",
+          "anlatim": "On delik kapalıyken birde çal, ikide sus, üç ve dört boyunca aynı sesi tut. Bitişi dinle. Rahatça nefes alıp aynı ritmi tekrarla.",
+          "bak": "Uzun sesin sonunda perde değişti mi?",
+          "kontrol": "Kısa ve uzun ses aynı perdede duyuluyor.",
+          "kurtarma": "Son ses incelirse dördüncü vuruşta havayı hızlandırmadan dene.",
+          "ipucu": "Kısa, sus, uzun.",
+          "en": {
+            "baslik": "Answer a short tone with a long one",
+            "anlatim": "With all ten holes closed, play on one, rest on two and hold the same tone through three and four. Listen to the ending. Take a comfortable breath and repeat the rhythm.",
+            "bak": "Did the pitch change at the end of the long tone?",
+            "kurtarma": "If the last tone rises, try again without speeding up the air on beat four.",
+            "ipucu": "Short, rest, long."
+          },
+          "hedef": {
+            "sure_sn": 24
+          }
+        }
+      ]
+    },
+    {
+      "id": "xun-3",
+      "enstruman": "xun",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Bir delikle iki ses",
+      "en": "Two tones with one hole",
+      "alt": "Sol serçe parmağınla sesi incelt",
+      "alt_en": "Raise the pitch with your left little finger",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sessiz prova",
+          "anlatim": "Tüm delikleri kapat. Üflemeden sol serçe parmağını kendi deliği tamamen görününceye kadar kaldır. Sonra aynı deliği kapat.",
+          "bak": "Sol yüzük parmağın yerinde mi?",
+          "kontrol": "Yalnız sol serçenin altındaki delik açılıp kapanıyor.",
+          "kurtarma": "Gövde kayıyorsa dizlerinin üzerinde iki elinle yeniden kavra.",
+          "ipucu": "Yalnız sol serçe.",
+          "en": {
+            "baslik": "Silent rehearsal",
+            "anlatim": "Cover every hole. Without blowing, lift your left little finger until its hole is fully visible. Cover the same hole again.",
+            "ipucu": "Only the left little finger.",
+            "bak": "Does your left ring finger stay in place?",
+            "kurtarma": "If the body slips, hold it over your lap and reset both hands."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İnce sesi dinle",
+          "anlatim": "Tüm delikler kapalıyken kısa bir ses çal. Dur, yalnız sol serçeni kaldır. Aynı açıyla bir kısa ses daha çal. İki sesi dinle. Dinlenip tüm delikleri kapatarak aynı çifti tekrarla.",
+          "bak": "Hangi ses daha ince?",
+          "kontrol": "İkinci ses ilkinden daha ince duyuluyor.",
+          "kurtarma": "Fark duymuyorsan sol serçenin deliği tamamen açtığını kontrol et.",
+          "ipucu": "Kapalı kalın, açık ince.",
+          "en": {
+            "baslik": "Listen for the higher tone",
+            "anlatim": "Play a short tone with all holes closed. Stop and lift only your left little finger. Play another short tone at the same angle. Listen to the pair. Rest, close all the holes and repeat the pair.",
+            "ipucu": "Closed is lower, open is higher.",
+            "bak": "Which tone is higher?",
+            "kurtarma": "If they sound alike, check that your left little finger has uncovered the entire hole."
+          },
+          "hedef": {
+            "sure_sn": 26
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kalın sese dön",
+          "anlatim": "Yalnız sol serçenin deliği açıkken çal. Dur, deliği kapat ve tekrar çal. Şimdi sesin hangi yöne gittiğini dinle. Dinlenip yine ince sesten başlayarak bu inişi tekrarla.",
+          "bak": "Dönüşte temel sesi tanıdın mı?",
+          "kontrol": "İnce sesten sonra kalın ses duyuluyor.",
+          "kurtarma": "Dönüş sesi bulanıksa sol serçeni deliğin ortasına getir.",
+          "ipucu": "Açık başla, kapalı bitir.",
+          "en": {
+            "baslik": "Return to the lower tone",
+            "anlatim": "Play with only the left little finger hole open. Stop, cover it and play again. Listen for the direction of the change. Rest and repeat the descent starting high again.",
+            "ipucu": "Start open, finish closed.",
+            "bak": "Do you recognize the base tone on the return?",
+            "kurtarma": "If the return sounds fuzzy, center your left little finger over its hole."
+          },
+          "hedef": {
+            "sure_sn": 26
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "İki ses karşılaştırması",
+          "anlatim": "Tüm delikler kapalıyken birde kalın çal. İkide susup sol serçeni kaldır. Üçte ince çal, dörtte susup deliği kapat. Dinlen, iki sesi içinden duy ve aynı sırayla yeniden çal.",
+          "bak": "İkinci turda da ses yükseldi mi?",
+          "kontrol": "Her turda iki kısa sesin arasında bir vuruş boşluk var ve ikinci ses daha ince.",
+          "kurtarma": "İnce ses gecikirse parmağını sessiz vuruşun başında kaldır.",
+          "ipucu": "Kalın, sus, ince, sus.",
+          "en": {
+            "baslik": "Compare two tones",
+            "anlatim": "With all holes closed, play low on one. Rest on two and lift your left little finger. Play high on three, then rest on four and close the hole. Take a break, hear the two tones in your head and play them again in the same order.",
+            "bak": "Did the pitch rise again on the second pass?",
+            "kurtarma": "If the high tone comes late, lift your finger at the start of the rest.",
+            "ipucu": "Low, rest, high, rest."
+          },
+          "hedef": {
+            "sure_sn": 26
+          }
+        }
+      ]
+    },
+    {
+      "id": "xun-4",
+      "enstruman": "xun",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sesleri bağla",
+      "en": "Connect the tones",
+      "alt": "Nefesi kesmeden parmak değiştir",
+      "alt_en": "Change fingering without interrupting the air",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Tek nefeste yüksel",
+          "anlatim": "On deliği de kapatarak başla. Birde çal, ikide üflemeyi sürdürürken sol serçeni kaldır, üçte dur. Geçişi dinle. Dinlenip aynı çıkışı tekrarla.",
+          "bak": "Seslerin arasında boşluk var mı?",
+          "kontrol": "Ses kesilmeden inceliyor.",
+          "kurtarma": "Arada boşluk varsa önce iki vuruş düz ses çal, sonra parmak hareketini ekle.",
+          "ipucu": "Hava aksın, parmak kalksın.",
+          "en": {
+            "baslik": "Rise in one breath",
+            "anlatim": "Start with all ten holes closed. Play on one, lift your left little finger on two while still blowing, then stop on three. Listen to the transition. Rest and repeat the rise.",
+            "ipucu": "Keep blowing as the finger lifts.",
+            "bak": "Is there a gap between the tones?",
+            "kurtarma": "If there is a gap, play one steady tone for two beats first, then add the finger movement."
+          },
+          "hedef": {
+            "sure_sn": 23
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek nefeste alçal",
+          "anlatim": "Yalnız sol serçeni kaldır. Birde ince sesi çal. İkide üflerken deliği kapat. Üçte dur. Dinlenip inişi tekrarla, arada boşluk olup olmadığını dinle.",
+          "bak": "Deliği kapatınca ses kalınlaşıyor mu?",
+          "kontrol": "Ses aralıksız olarak kalına dönüyor.",
+          "kurtarma": "Ses sönerse diğer parmaklarının kayıp kaymadığına bak.",
+          "ipucu": "Üflerken kapat.",
+          "en": {
+            "baslik": "Descend in one breath",
+            "anlatim": "Lift only your left little finger. Play the higher tone on one. Cover the hole on two as you blow. Stop on three. Rest and repeat the descent, listening for a gap.",
+            "ipucu": "Close while blowing.",
+            "bak": "Does the pitch drop as you cover the hole?",
+            "kurtarma": "If the tone fades, check whether your other fingers have slipped."
+          },
+          "hedef": {
+            "sure_sn": 23
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çık ve dön",
+          "anlatim": "Birde tüm delikler kapalı çal. İkide sol serçeni kaldır, üçte geri koy, dörtte dur. Üç sesi tek nefeste bağla. Dinlenip aynı üç sesi tekrar bağla.",
+          "bak": "Başlangıçla bitiş aynı mı?",
+          "kontrol": "Ortadaki ses daha ince ve iki geçiş de kesintisiz.",
+          "kurtarma": "Nefesin daralırsa dur. Dinlenip geçişleri ayrı ayrı çalış.",
+          "ipucu": "Kalın, ince, kalın.",
+          "en": {
+            "baslik": "Up and back",
+            "anlatim": "Play with all holes closed on one. Lift your left little finger on two, put it back on three and stop on four. Connect the three tones in one breath. Rest and connect the same three tones again.",
+            "ipucu": "Low, high, low.",
+            "bak": "Do the start and finish match?",
+            "kurtarma": "If you feel short of breath, stop. Rest and practice each change separately."
+          },
+          "hedef": {
+            "sure_sn": 28
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çık ve dön ezgisini tersine çevir",
+          "anlatim": "Tek nefeste kalın, ince, kalın çal. Her sese bir vuruş ver. Dinlen. Bu kez yalnız sol serçen havadayken başla. İkide kapat, üçte kaldır ve dörtte dur. İnce, kalın, ince dizisini dinleyip tekrarla.",
+          "bak": "İkinci dizide en kalın ses nerede?",
+          "kontrol": "İkinci dizide ses kesilmeden alçalıyor ve başladığı perdeye dönüyor.",
+          "kurtarma": "Geçişte zorlanırsan önce üflemeden kaldır, kapat, kaldır hareketini yap.",
+          "ipucu": "Her dizinin başı ve sonu aynı.",
+          "en": {
+            "baslik": "Reverse Rise and Return",
+            "anlatim": "Play low, high, low in one breath, one beat per tone. Rest. Now start with only your left little finger raised. Close the hole on two, lift your finger on three and stop on four. Listen to the high, low, high sequence and repeat it.",
+            "bak": "Where is the lowest tone in the second sequence?",
+            "kurtarma": "If the change is hard, practise lifting, covering and lifting again without blowing.",
+            "ipucu": "Each sequence ends where it started."
+          },
+          "hedef": {
+            "sure_sn": 25
+          }
+        }
+      ]
+    },
+    {
+      "id": "xun-5",
+      "enstruman": "xun",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sessizliği say",
+      "en": "Count the silence",
+      "alt": "Dört vuruşta kısa ve uzun sesler",
+      "alt_en": "Short and long tones in four beats",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Boş vuruşu bul",
+          "anlatim": "İçinden dörde kadar say. Tüm delikler kapalıyken birde çal, ikide sus, üçte çal, dörtte sus. Boşlukları dinle ve aynı dört vuruşu tekrarla.",
+          "bak": "Sessiz vuruşlar da aynı uzunlukta mı?",
+          "kontrol": "İki kısa ses arasında bir vuruş sessizlik duyuluyor.",
+          "kurtarma": "Acele ediyorsan önce çalmadan dört eşit vuruş say.",
+          "ipucu": "Çal, sus, çal, sus.",
+          "en": {
+            "baslik": "Find the rest",
+            "anlatim": "Count to four silently. With all holes covered, play on one, rest on two, play on three and rest on four. Listen to the rests and repeat the same four beats.",
+            "ipucu": "Play, rest, play, rest.",
+            "bak": "Are the silent beats just as long?",
+            "kurtarma": "If you rush, count four even beats without playing first."
+          },
+          "hedef": {
+            "sure_sn": 24
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bitişi uzat",
+          "anlatim": "Yine tüm delikleri kapat. Birde çal, ikide sus. Üçte yeniden başla ve dördüncü vuruşun sonuna kadar sürdür. Dinlenip tekrarla, uzun sesi kısa sesle karşılaştır.",
+          "bak": "İkinci ses ne kadar sürdü?",
+          "kontrol": "Kısa bir ses ve bir boşluktan sonra uzun bir ses duyuluyor.",
+          "kurtarma": "Dörtte kesiyorsan dördüncü vuruş boyunca da üfle.",
+          "ipucu": "Kısa, sus, uzun.",
+          "en": {
+            "baslik": "Extend the ending",
+            "anlatim": "Keep all holes closed again. Play on one and rest on two. Start again on three and sustain through the end of four. Rest and repeat, comparing the long tone with the short one.",
+            "ipucu": "Short, rest, long.",
+            "bak": "How long was the second tone?",
+            "kurtarma": "If you stop on four, keep the sound going through that beat."
+          },
+          "hedef": {
+            "sure_sn": 24
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Boşlukta parmak değiştir",
+          "anlatim": "Birde kalın sesi çal. İkide susarken sol serçeni kaldır. Üç ve dört boyunca ince sesi tut, sonra dur. Dinlen, deliği kapat ve aynı kalıbı yeniden çal.",
+          "bak": "İnce ses tam üçte mi başlıyor?",
+          "kontrol": "Arada sessizlik var ve uzun ses daha ince.",
+          "kurtarma": "Geç kalıyorsan birinci ses biter bitmez parmağını kaldır.",
+          "ipucu": "İkide hazırla, üçte çal.",
+          "en": {
+            "baslik": "Change fingers during the rest",
+            "anlatim": "Play the low tone on one. Lift your left little finger during the rest on two. Hold the high tone through three and four, then stop. Rest, cover the hole and play the pattern again.",
+            "ipucu": "Prepare on two, play on three.",
+            "bak": "Does the higher tone start right on three?",
+            "kurtarma": "If you are late, lift your finger as soon as the first tone ends."
+          },
+          "hedef": {
+            "sure_sn": 28
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Uzun sesi başa al",
+          "anlatim": "Yalnız sol serçen havadayken ince sesi bir ve iki boyunca tut. Üçte susarken deliği kapat. Dörtte kısa bir kalın ses çal. Dinlenip aynı ritmi tekrarla.",
+          "bak": "Sessizlik bu kez hangi vuruşta?",
+          "kontrol": "İki vuruşluk ince sesi bir vuruş sessizlik ve kısa bir kalın ses izliyor.",
+          "kurtarma": "Kalın sese erken giriyorsan üçte yalnızca deliği kapat, dördü bekle.",
+          "ipucu": "Uzun, sus, kısa.",
+          "en": {
+            "baslik": "Put the long tone first",
+            "anlatim": "With only your left little finger raised, hold the high tone through one and two. Close the hole during the rest on three. Play a short low tone on four. Rest and repeat the rhythm.",
+            "bak": "Which beat is silent this time?",
+            "kurtarma": "If the low tone comes early, just cover the hole on three and wait for four.",
+            "ipucu": "Long, rest, short."
+          },
+          "hedef": {
+            "sure_sn": 28
+          }
+        }
+      ]
+    },
+    {
+      "id": "xun-6",
+      "enstruman": "xun",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki sesle soru cevap",
+      "en": "A two-tone conversation",
+      "alt": "Özgün mini ezgi Zil ve Yankı",
+      "alt_en": "An original miniature, Bell and Echo",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Zil",
+          "anlatim": "Tüm delikler kapalı başla. Birde kalın çal, ikide sol serçeni kaldır. İnce sesi üçüncü vuruşun sonuna kadar tut. Dörtte sus. İnce sesin süresini dinle. Dinlenip Zil’i tekrarla.",
+          "bak": "İnce ses iki vuruş sürüyor mu?",
+          "kontrol": "Kısa kalın ses uzun ince sese bağlanıyor.",
+          "kurtarma": "Üçte yeniden üflüyorsan ikinci ve üçüncü vuruşları tek ses olarak çalış.",
+          "ipucu": "Kalın, inceyi uzat, sus.",
+          "en": {
+            "baslik": "Bell",
+            "anlatim": "Start with all holes closed. Play low on one and lift your left little finger on two. Hold the high tone through three. Rest on four. Listen to the length of the high tone. Rest and repeat Bell.",
+            "ipucu": "Low, hold high, rest.",
+            "bak": "Does the high tone last two beats?",
+            "kurtarma": "If you restart on three, practice beats two and three as one tone."
+          },
+          "hedef": {
+            "sure_sn": 26
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yankı",
+          "anlatim": "Yalnız sol serçenin deliği açık başla. Birde ince çal, ikide deliği kapat. Kalın sesi üçüncü vuruşun sonuna kadar tut. Dörtte sus. Kalın sesin süresini dinle. Dinlenip Yankı’yı tekrarla.",
+          "bak": "Bu kez hangi ses uzun?",
+          "kontrol": "Kısa ince ses uzun kalın sese bağlanıyor.",
+          "kurtarma": "İnce başlamak zor gelirse üflemeden önce sol serçeni kaldır.",
+          "ipucu": "İnce, kalını uzat, sus.",
+          "en": {
+            "baslik": "Echo",
+            "anlatim": "Start with only the left little finger hole open. Play high on one and cover the hole on two. Hold the low tone through the end of three. Rest on four. Listen to the length of the low tone. Rest and repeat Echo.",
+            "ipucu": "High, hold low, rest.",
+            "bak": "Which tone is long this time?",
+            "kurtarma": "If starting high is tricky, lift your left little finger before blowing."
+          },
+          "hedef": {
+            "sure_sn": 26
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Zil ve Yankı",
+          "anlatim": "İki kez dörde kadar say. İlk turda birde kalın, iki ve üçte ince çal. Dörtte nefes al, sol serçen havada kalsın. İkinci turda birde ince, iki ve üçte kalın çal. Dörtte sus.",
+          "bak": "Aradan sonra aynı ince sesi yeniden duyuyor musun?",
+          "kontrol": "Ezgi yükseliyor, kısa bir sessizlikten sonra aynı ince sesten başlayıp kalına dönüyor.",
+          "kurtarma": "Arada yetişemezsen daha uzun dinlen. Sonra iki bölümü aynı hızda birleştir.",
+          "ipucu": "Soruyu ince bitir, cevaba ince başla.",
+          "en": {
+            "baslik": "Bell and Echo",
+            "anlatim": "Count to four twice. First play low on one and high on two and three. Breathe on four with your left little finger still raised. Next play high on one and low on two and three. Rest on four.",
+            "ipucu": "End the question high and start the answer high.",
+            "bak": "Do you hear the same high tone after the break?",
+            "kurtarma": "If you need more time between parts, take a longer rest. Then join them at the same pace."
+          },
+          "hedef": {
+            "sure_sn": 30
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Zil ve Yankı’yı ezberden çal",
+          "anlatim": "Zil ve Yankı’yı çalıp dördüncü vuruşlardaki boşlukları dinle. Dinlendikten sonra ekrana bakmadan tekrarla. İlk ölçüde kalın çal, inceyi iki vuruş tut ve sus. İkinci ölçüde ince çal, kalını iki vuruş tut ve sus.",
+          "bak": "İki ölçüde de aynı ritmi duydun mu?",
+          "kontrol": "Her ölçüde kısa sesi uzun ses ve bir vuruş sessizlik izliyor.",
+          "kurtarma": "Sırayı unutursan önce Zil’i çal. Son sesini hatırlayıp Yankı’ya o sesle başla.",
+          "ipucu": "Parmak yön değiştirir, ritim aynı kalır.",
+          "en": {
+            "baslik": "Play Bell and Echo from memory",
+            "anlatim": "Play Bell and Echo and listen for the rests on both fourth beats. Take a break, then repeat without looking at the screen. In the first bar play low, hold high for two beats and rest. In the second bar play high, hold low for two beats and rest.",
+            "bak": "Did you hear the same rhythm in both bars?",
+            "kurtarma": "If you forget the order, play Bell first. Recall its last tone and start Echo on that tone.",
+            "ipucu": "The finger changes direction, the rhythm stays the same."
+          },
+          "hedef": {
+            "sure_sn": 36
+          }
+        }
+      ]
+    }
+  ]
+}
