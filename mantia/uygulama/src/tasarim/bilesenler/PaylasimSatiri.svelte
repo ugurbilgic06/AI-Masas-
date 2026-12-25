@@ -60,7 +60,7 @@
 .hedefler {
   display: flex;
   justify-content: space-between;
-  gap: 0.375rem;
+  gap: 0.25rem;
   max-width: 24rem;
   margin-top: 0.75rem;
 }

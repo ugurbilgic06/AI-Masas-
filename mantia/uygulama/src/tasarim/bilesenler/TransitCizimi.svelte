@@ -26,7 +26,7 @@
   align-items: center;
   /* Aralık sola açılır: kâğıt taşlar alt alta aynı hizada durur. */
   justify-content: flex-end;
-  width: 5.25rem;
+  width: 4.75rem;
 }
 
 .buyuk {
@@ -70,7 +70,7 @@
 
 .tel {
   flex: none;
-  width: calc(var(--aralik) * 1.75rem);
+  width: calc(var(--aralik) * 1.25rem);
   height: 3px;
   background: var(--renk);
 }

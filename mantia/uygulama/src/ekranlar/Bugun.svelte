@@ -46,6 +46,7 @@
   const isaret = $derived(gunesIsareti ?? secilenIsaret);
 
   const gunVeSaat = (d: Date) => t("{0}, {1}", tarih(d, { weekday: "short", day: "numeric", month: "short" }), saatDakika(d));
+  const tamTarih = (d: Date) => tarih(d, { day: "numeric", month: "long", year: "numeric" });
   const gunKaldi = (d: Date) => Math.max(0, Math.ceil((d.getTime() - simdi.getTime()) / 86_400_000));
 
   // Ağır hesaplar ilk çizimden sonra.
@@ -314,7 +315,7 @@
             {#if hesap.saturn}
               <Acilir baslik={hesap.saturn.durum === "active" ? t("Your Saturn return is here") : hesap.saturn.durum === "approaching" ? t("Your Saturn return is approaching") : t("You've just come through your Saturn return")}>
                 <p>{t("Saturn comes back to where it was when you were born, about every 29 years. It's a classic time to grow up a little more: commitments, limits and what you're building.")}</p>
-                <p class="ikincil-yazi">{t("Exact: {0}", hesap.saturn.gecisler.map((d) => tarihYaz(d.getTime()) + " " + d.getFullYear()).join(" · "))}</p>
+                <p class="ikincil-yazi">{t("Exact: {0}", hesap.saturn.gecisler.map(tamTarih).join(" · "))}</p>
               </Acilir>
             {/if}
             {#if hesap.donus}
@@ -333,9 +334,9 @@
       <section class="bolum" {@attach belir}>
         <div class="bolum-baslik"><h2>{t("Your numbers today")}</h2></div>
         <dl class="taslar">
-          <div class="gun-tasi"><dt>{t("Personal day")}</dt><dd><span class="yalniz-okuyucu">{dongu.gun}</span><Nesne tur="sayi" sayi={dongu.gun} /></dd></div>
-          <div><dt>{t("Personal month")}</dt><dd><span class="yalniz-okuyucu">{dongu.ay}</span><Nesne tur="sayi" sayi={dongu.ay} /></dd></div>
-          <div><dt>{t("Personal year")}</dt><dd><span class="yalniz-okuyucu">{dongu.yil}</span><Nesne tur="sayi" sayi={dongu.yil} /></dd></div>
+          <div class="gun-tasi"><dt>{t("Today")}</dt><dd><span class="yalniz-okuyucu">{dongu.gun}</span><Nesne tur="sayi" sayi={dongu.gun} /></dd></div>
+          <div><dt>{t("Month")}</dt><dd><span class="yalniz-okuyucu">{dongu.ay}</span><Nesne tur="sayi" sayi={dongu.ay} /></dd></div>
+          <div><dt>{t("Year")}</dt><dd><span class="yalniz-okuyucu">{dongu.yil}</span><Nesne tur="sayi" sayi={dongu.yil} /></dd></div>
         </dl>
         <p class="gun-sozu">{kisiselGunAnlami(dongu.gun)}</p>
       </section>
@@ -347,10 +348,10 @@
         <div class="bolum-baslik"><h2>{t("Eclipses ahead")}</h2></div>
         <div class="tutulmalar">
           {#each tutulmaListesi as y, i (y.an.getTime())}
-            <button class={{ sec: y === x }} aria-pressed={y === x} aria-label={`${tutulmaAdi(y)}, ${tarihYaz(y.an.getTime())} ${y.an.getFullYear()}`} onclick={() => (tutulmaNo = i)}><TutulmaCizimi x={y} /></button>
+            <button class={{ sec: y === x }} aria-pressed={y === x} aria-label={`${tutulmaAdi(y)}, ${tamTarih(y.an)}`} onclick={() => (tutulmaNo = i)}><TutulmaCizimi x={y} /></button>
           {/each}
         </div>
-        <p class="tutulma-ad" aria-live="polite"><b>{tutulmaAdi(x)}</b> <span>{tarihYaz(x.an.getTime())} {x.an.getFullYear()}</span></p>
+        <p class="tutulma-ad" aria-live="polite"><b>{tutulmaAdi(x)}</b> <span>{tamTarih(x.an)}</span></p>
       </section>
     {/if}
 
@@ -711,7 +712,7 @@ h1 {
 /* Üç taş: günün sayısı önde ve büyük, ay ve yıl arkada. */
 .taslar {
   display: grid;
-  grid-template-columns: 1.75fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr;
   align-items: end;
   gap: 0.25rem;
   text-align: center;
@@ -726,22 +727,16 @@ h1 {
   min-width: 0;
 }
 
-.taslar div:not(.gun-tasi) {
-  justify-content: flex-start;
-}
-
 .taslar dd {
   width: 100%;
   max-width: 11rem;
 }
 
 .taslar dt {
-  min-height: 2.6em;
   color: var(--ikincil);
   font-size: 0.9375rem;
   font-weight: 560;
   line-height: 1.3;
-  text-wrap: balance;
 }
 
 .taslar .gun-tasi dt {
@@ -750,7 +745,7 @@ h1 {
 }
 
 .gun-sozu {
-  margin-top: 0.25rem;
+  margin-top: 0.75rem;
   font-size: 1.0625rem;
   line-height: 1.45;
   text-wrap: pretty;
@@ -759,7 +754,10 @@ h1 {
 .tutulmalar {
   display: flex;
   justify-content: center;
-  padding-block: 0.75rem;
+  margin-inline: calc(-1 * var(--kenar));
+  padding: 0.75rem var(--kenar);
+  /* Güneş'in halesi yana taşar, sayfayı genişletmez. */
+  overflow-x: clip;
 }
 
 /* Seçilen öne gelir, ötekiler geride küçük durur. */
@@ -835,6 +833,10 @@ h1 {
 @media (max-width: 370px) {
   .gun-ad {
     font-size: 1.1875rem;
+  }
+
+  .transit-bas {
+    gap: 0.625rem;
   }
 }
 </style>
