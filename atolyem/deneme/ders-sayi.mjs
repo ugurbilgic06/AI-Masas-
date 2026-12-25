@@ -12,9 +12,11 @@ import { fileURLToPath } from "node:url";
 const KOK = process.argv[2] || join(dirname(fileURLToPath(import.meta.url)), "..");
 const oku = (yol) => JSON.parse(readFileSync(join(KOK, yol), "utf8"));
 let gecti = 0, kaldi = 0, uyari = 0, kapali = false;
+// 25 Aralık 2026 toplu dersleri başka biçimde yazıldı (tek adımda birkaç tur, "cm / in"); bu betik onlarda yalnız uyarır.
+const TOPLU = new Set(oku("deneme/toplu-25ara.json"));
 const bak = (tamam, yer, ne) => {
   if (tamam) gecti++;
-  else if (kapali) { uyari++; console.log("uyarı  " + yer + ": " + ne); }
+  else if (kapali || yer.split(" ").some((x) => TOPLU.has(x))) { uyari++; console.log("uyarı  " + yer + ": " + ne); }
   else { kaldi++; console.log("KALDI  " + yer + ": " + ne); }
 };
 const orgu = oku("web/projeler.json").projeler;

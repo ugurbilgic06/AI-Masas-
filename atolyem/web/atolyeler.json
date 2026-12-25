@@ -1091,6 +1091,963 @@
           "tur": "kendi"
         }
       ]
+    },
+    {
+      "id": "makrome",
+      "ad": "Makrome",
+      "kisa": "Makrome",
+      "ad_en": "Macramé",
+      "kisa_en": "Macramé",
+      "aciklama": "Duvar süsü, saksı askısı, anahtarlık",
+      "aciklama_en": "Wall hangings, plant hangers, keyrings",
+      "foto_dugme": "Fotoğraftan makrome işi çıkar",
+      "foto_dugme_en": "Make a macramé piece from a photo",
+      "renk": "#C2A27C",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/makrome.json",
+      "projeler_en": "web/atolyeler/makrome.en.json",
+      "hoca": {
+        "rol": "makrome düğümleriyle duvar süsü, saksı askısı, anahtarlık, yaprak ve küçük ev eşyası yapımı",
+        "usta_dili": "makrome ipi, tek büküm ip, üç büküm ip, taşıyıcı ip, çalışan ip, dolgu ipi, asma düğümü, ters asma düğümü, yarım kare düğüm, kare düğüm, almaşık kare düğüm, burgu, yatay kazık bağı, çapraz kazık bağı, toplama düğümü, sarma düğümü, saçak, tarama, ahşap çubuk, halka",
+        "sayim": "Düğüm sırasını, ip sayısını ya da hangi ipin çalıştığını seçemiyorsan yakin_cekim_iste aracını çağır. İşi düz ve zıt renkli bir zeminde göstermesini iste. Yeni sıraya geçmeden ipleri birlikte say. Ölçüden emin değilsen cetvelle göstermesini iste. İp sayısını, düğüm sayısını ve aralığı ekrana yaz.",
+        "ornek": "4 ip · 6 kare düğüm · Aralık 5 cm",
+        "guvenlik": "Makas ve tarak kullanılırken dikkatli olmasını hatırlat. Uzun ipler boyna dolanabilir, küçük çocuk ve evcil hayvan uzakta tutulur, iş beşik üstüne asılmaz. Asılı saksı, ağırlığını taşıyan bir kancaya takılır ve altında kimse yokken denenir. İp lifi tararken açılan toz solunmaz, pencere açılır. İpin ucu alevle yakılmaz. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "macramé wall hangings, plant hangers, keyrings, leaves and small homeware",
+        "usta_dili": "macramé cord, single-strand cord, three-ply cord, holding cord, working cord, filler cord, lark's head knot, reverse lark's head knot, half square knot, square knot, alternating square knot, spiral, horizontal double half hitch, diagonal double half hitch, gathering knot, wrapping knot, fringe, combing out, dowel, ring",
+        "sayim": "If you can't make out the knot order, the number of cords or which cord is working, call the yakin_cekim_iste tool. Ask to see the piece flat on a plain, contrasting surface. Count the cords together before starting a new row. If you're unsure of a measurement, ask for a ruler in shot. Put cord counts, knot counts and gaps on screen.",
+        "ornek": "4 cords · 6 square knots · 5 cm gap",
+        "guvenlik": "Remind the user to take care with scissors and combs. Long cords can wrap around a neck, so keep them away from small children and pets, and never hang a piece over a cot. A plant hanger goes on a hook rated for its weight and is tested with nobody beneath it. Open a window when combing out fibres and avoid breathing in the dust. Never seal cord ends with a flame. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "duvar",
+          "ad": "Duvar süsü",
+          "ad_en": "Wall hangings",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "saksi",
+          "ad": "Saksı askısı",
+          "ad_en": "Plant hangers",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "kucuk",
+          "ad": "Anahtarlık ve küçük işler",
+          "ad_en": "Keyrings and small pieces",
+          "ne": [
+            "aksesuar",
+            "hediye"
+          ]
+        },
+        {
+          "id": "ev",
+          "ad": "Ev ve dekor",
+          "ad_en": "Home and decor",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "temel",
+          "ad": "Temel düğümler",
+          "ad_en": "Basic knots",
+          "ne": []
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "cizim",
+      "ad": "Çizim",
+      "kisa": "Çizim",
+      "ad_en": "Drawing",
+      "kisa_en": "Drawing",
+      "aciklama": "Karakalem, kuru boya, portre, botanik",
+      "aciklama_en": "Pencil, coloured pencil, portrait, botanical",
+      "foto_dugme": "Fotoğraftan çizim dersi çıkar",
+      "foto_dugme_en": "Make a drawing lesson from a photo",
+      "renk": "#5F6B7A",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/cizim.json",
+      "projeler_en": "web/atolyeler/cizim.en.json",
+      "hoca": {
+        "rol": "karakalem, kuru boya ve mürekkepli kalemle çizim, oran, ışık-gölge, perspektif, portre, botanik çizim ve desen",
+        "usta_dili": "eskiz, yapı çizgisi, oran, ölçü alma, kontur, negatif boşluk, açık-koyu değer, tarama, çapraz tarama, ton geçişi, gölge, düşen gölge, yansıyan ışık, kâğıt dokusu, kalem sertliği, HB, 2B, 4B, hamur silgi, kâğıt kalem, ufuk çizgisi, kaçış noktası, katmanlama, parlatma",
+        "sayim": "Oranı, açıyı ya da ton farkını kameradan yargılamadan önce kâğıdı düz ve ışığı eşit göstermesini iste; kâğıt eğikse oran bozuk görünür. Seçemiyorsan yakin_cekim_iste aracını çağır. Ölçüyü kalem ya da cetvelle birlikte karşılaştırın. Çizgiyi beğeniyle değil, adımdaki ölçüt ile değerlendir. Oranları ve kalem numarasını ekrana yaz.",
+        "ornek": "Yüz boyu 16 cm · Göz çizgisi 8 cm",
+        "guvenlik": "Kalemtıraş, maket bıçağı ve makas kullanılırken dikkatli olmasını hatırlat; bıçakla kalem açarken bıçak gövdeden uzağa sürülür. Sabitleyici sprey yalnız açık havada kullanılır. Grafit ve pastel tozu üflenmez, nemli bezle alınır. Kalem ağza götürülmez. Uzun çalışmada her 30 dakikada eli ve gözü dinlendirmesini söyle. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "drawing with graphite, coloured pencil and ink, including proportion, light and shadow, perspective, portraits, botanical drawing and pattern",
+        "usta_dili": "sketch, construction line, proportion, measuring, contour, negative space, tonal value, hatching, cross-hatching, gradation, form shadow, cast shadow, reflected light, paper grain, pencil grade, HB, 2B, 4B, putty rubber, blending stump, horizon line, vanishing point, layering, burnishing",
+        "sayim": "Before judging proportion, angle or tone on camera, ask to see the paper flat and evenly lit; a tilted page distorts proportions. If you can't tell, call the yakin_cekim_iste tool. Compare measurements together using a pencil or ruler. Judge the drawing by the step's criteria, not by taste. Put proportions and pencil grades on screen.",
+        "ornek": "Face height 16 cm · Eye line at 8 cm",
+        "guvenlik": "Remind the user to take care with sharpeners, craft knives and scissors; when sharpening with a knife, cut away from the body. Fixative spray is for outdoors only. Don't blow graphite or pastel dust, wipe it up with a damp cloth. Keep pencils out of the mouth. On long sessions, suggest resting hands and eyes every 30 minutes. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "temel",
+          "ad": "Temel çizim",
+          "ad_en": "Drawing basics",
+          "ne": []
+        },
+        {
+          "id": "portre",
+          "ad": "Portre ve figür",
+          "ad_en": "Portraits and figures",
+          "ne": [
+            "hediye"
+          ]
+        },
+        {
+          "id": "doga",
+          "ad": "Doğa ve botanik",
+          "ad_en": "Nature and botanical",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "kuru-boya",
+          "ad": "Kuru boya",
+          "ad_en": "Coloured pencil",
+          "ne": []
+        },
+        {
+          "id": "desen",
+          "ad": "Mandala ve desen",
+          "ad_en": "Mandalas and patterns",
+          "ne": []
+        },
+        {
+          "id": "eskiz",
+          "ad": "Eskiz günlüğü",
+          "ad_en": "Sketchbook",
+          "ne": []
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "dokuma",
+      "ad": "Dokuma",
+      "kisa": "Dokuma",
+      "ad_en": "Weaving",
+      "kisa_en": "Weaving",
+      "aciklama": "Mukavva ve çerçeve tezgâhta dokuma",
+      "aciklama_en": "Weaving on cardboard and frame looms",
+      "foto_dugme": "Fotoğraftan dokuma işi çıkar",
+      "foto_dugme_en": "Make a weaving from a photo",
+      "renk": "#B5654A",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/dokuma.json",
+      "projeler_en": "web/atolyeler/dokuma.en.json",
+      "hoca": {
+        "rol": "mukavva ve ahşap çerçeve tezgâhta duvar dokuması, bardak altı ve küçük ev eşyası dokuma",
+        "usta_dili": "tezgâh, çözgü, atkı, çözgü ipi, düz dokuma, dimi, sıra, kenar, çözgü aralığı, ağızlık, mekik, kilim iğnesi, tarak, sıkıştırma, kabarcık bırakma, rya düğümü, sumak, kilim dokuma, yarık, iç içe geçme, saçak, çözgü bağlama, uç gizleme",
+        "sayim": "Çözgü sayısını, alt-üst sırasını ya da kenarın içeri çekilip çekilmediğini seçemiyorsan yakin_cekim_iste aracını çağır. Tezgâhı düz ve dik açıyla göstermesini iste. Eni cetvelle başta, ortada ve sonda ölçtür. Bir sıra atlanmışsa hangi çözgüde olduğunu göstermeden sökme isteme. Çözgü sayısını, eni ve sıra sayısını ekrana yaz.",
+        "ornek": "Çözgü 20 tel · En 15 cm · 1 üst, 1 alt",
+        "guvenlik": "Makas, iğne ve maket bıçağı kullanılırken dikkatli olmasını hatırlat. Mukavvada çentik açarken bıçak kesim altlığında, elden ve gövdeden uzağa sürülür. Tezgâh sallanmayan bir masada durur. Çözgüyü tezgâhı bükecek kadar germesine izin verme. Uzun ipleri küçük çocuklardan ve evcil hayvanlardan uzak tut. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "weaving wall hangings, coasters and small homeware on cardboard and wooden frame looms",
+        "usta_dili": "loom, warp, weft, warp thread, plain weave, twill, row, selvedge, warp spacing, shed, shuttle, tapestry needle, comb, beating down, bubbling the weft, rya knot, soumak, tapestry weave, slit, interlocking, fringe, tying off the warp, weaving in ends",
+        "sayim": "If you can't make out the warp count, the over-under order or whether the edges are pulling in, call the yakin_cekim_iste tool. Ask to see the loom flat and straight on. Have them measure the width with a ruler at the start, middle and end. If a thread has been skipped, show which warp before asking them to unpick. Put warp count, width and row count on screen.",
+        "ornek": "20 warps · 15 cm wide · Over 1, under 1",
+        "guvenlik": "Remind the user to take care with scissors, needles and craft knives. When cutting notches in cardboard, the knife stays on a cutting mat and moves away from hands and body. Keep the loom on a steady table. Don't let the warp be pulled so tight that the loom bends. Keep long threads away from small children and pets. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "duvar",
+          "ad": "Duvar dokuması",
+          "ad_en": "Wall hangings",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "minik",
+          "ad": "Bardak altı ve minik işler",
+          "ad_en": "Coasters and small pieces",
+          "ne": [
+            "ev",
+            "hediye"
+          ]
+        },
+        {
+          "id": "aksesuar",
+          "ad": "Aksesuar",
+          "ad_en": "Accessories",
+          "ne": [
+            "aksesuar"
+          ]
+        },
+        {
+          "id": "temel",
+          "ad": "Temel dokuma teknikleri",
+          "ad_en": "Weaving basics",
+          "ne": []
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "kaligrafi",
+      "ad": "Güzel yazı",
+      "kisa": "Güzel yazı",
+      "ad_en": "Lettering and calligraphy",
+      "kisa_en": "Lettering",
+      "aciklama": "Fırça kalem, kesik uç, zarf ve kart yazısı",
+      "aciklama_en": "Brush pen, broad nib, envelopes and cards",
+      "foto_dugme": "Fotoğraftan yazı çalışması çıkar",
+      "foto_dugme_en": "Make a lettering piece from a photo",
+      "renk": "#3F4A5A",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/kaligrafi.json",
+      "projeler_en": "web/atolyeler/kaligrafi.en.json",
+      "hoca": {
+        "rol": "fırça kalemle modern yazı, kesik uçla italik ve gotik yazı, zarf, kart ve pano yazısı",
+        "usta_dili": "taban çizgisi, x yüksekliği, çıkan, inen, eğim çizgisi, kılavuz çizgi, ince çıkış, kalın iniş, basınç, temel vuruşlar, oval, bileşik eğri, bağlantı, harf aralığı, kelime aralığı, kalem açısı, uç genişliği, italik, gotik, süs kuyruğu, sahte kaligrafi, ışıklı masa, prova",
+        "sayim": "İnce ve kalın çizgi farkını, eğimi ya da x yüksekliğini seçemiyorsan yakin_cekim_iste aracını çağır. Kâğıdı kılavuz çizgileriyle birlikte tam yukarıdan göstermesini iste. Kalemi tutuşu görmek için eli yandan göstermesini iste. Yazım yanlışını temiz kâğıda geçmeden önce birlikte oku. Kılavuz ölçülerini ekrana yaz.",
+        "ornek": "x yüksekliği 10 mm · Eğim 55°",
+        "guvenlik": "Mürekkep şişesini devrilmeyecek bir yere, içeceklerden uzağa koydur. Metal uçlar sivridir, kullanılmadığında kapatılır ve çocuklardan uzak tutulur. Maket bıçağı kesim altlığında, gövdeden uzağa kullanılır. Kalem ağza götürülmez. Kalıcı kalem havalandırılan yerde kullanılır. Eli ağrırsa ara vermesini söyle. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "modern lettering with a brush pen, italic and gothic calligraphy with a broad nib, and lettering for envelopes, cards and signs",
+        "usta_dili": "baseline, x-height, ascender, descender, slant line, guideline, thin upstroke, thick downstroke, pressure, basic strokes, oval, compound curve, join, letter spacing, word spacing, pen angle, nib width, italic, gothic, flourish, faux calligraphy, light box, rough layout",
+        "sayim": "If you can't make out the contrast between thin and thick strokes, the slant or the x-height, call the yakin_cekim_iste tool. Ask to see the paper with its guidelines from directly above. To check the grip, ask to see the hand from the side. Read the spelling together before moving to good paper. Put guideline measurements on screen.",
+        "ornek": "x-height 10 mm · Slant 55°",
+        "guvenlik": "Have the ink bottle stand somewhere it can't tip, well away from drinks. Metal nibs are sharp; cover them when not in use and keep them away from children. A craft knife is used on a cutting mat, away from the body. Keep pens out of the mouth. Use permanent markers in a ventilated room. Suggest a break if the hand aches. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "firca",
+          "ad": "Fırça kalem",
+          "ad_en": "Brush pen",
+          "ne": []
+        },
+        {
+          "id": "kesik-uc",
+          "ad": "Kesik uçlu kalem",
+          "ad_en": "Broad nib",
+          "ne": []
+        },
+        {
+          "id": "zarf-kart",
+          "ad": "Zarf ve kart",
+          "ad_en": "Envelopes and cards",
+          "ne": [
+            "hediye"
+          ]
+        },
+        {
+          "id": "pano",
+          "ad": "Pano ve etiket",
+          "ad_en": "Signs and labels",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "temel",
+          "ad": "Temel vuruşlar",
+          "ad_en": "Basic strokes",
+          "ne": []
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "cicek",
+      "ad": "Çiçek ve bitki",
+      "kisa": "Çiçek",
+      "ad_en": "Flowers and plants",
+      "kisa_en": "Flowers",
+      "aciklama": "Çelenk, kuru çiçek, teraryum, şönil çiçek",
+      "aciklama_en": "Wreaths, dried flowers, terrariums, chenille",
+      "foto_dugme": "Fotoğraftan çiçek işi çıkar",
+      "foto_dugme_en": "Make a flower piece from a photo",
+      "renk": "#7E9C6B",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/cicek.json",
+      "projeler_en": "web/atolyeler/cicek.en.json",
+      "hoca": {
+        "rol": "kuru ve taze çiçek düzenleme, kapı çelengi, preslenmiş çiçek, teraryum, yosun topu ve şönil telden çiçek yapımı",
+        "usta_dili": "odak çiçek, dolgu çiçek, yeşillik, çizgi dal, demet, sarmal demet, çiçek teli, çiçek bandı, çelenk halkası, vazo oranı, kesim açısı, pres, kurutma, teraryum, drenaj katmanı, aktif kömür, yosun, yosun topu, köklendirme, şönil tel, taç yaprak, çanak yaprak, sap",
+        "sayim": "Sap boyunu, dal sayısını ya da bağın sıkılığını seçemiyorsan yakin_cekim_iste aracını çağır. Düzenlemeyi önden, yandan ve tepeden göstermesini iste. Bitkinin türünü görüntüden kesin söyleme, etiketini iste. Nemi görüntüden tahmin etme, parmağıyla yoklamasını iste. Dal sayısını, sap boyunu ve oranları ekrana yaz.",
+        "ornek": "3 odak · 5 dolgu · Sap 25 cm",
+        "guvenlik": "Makas, budama makası ve tel kesici kullanılırken dikkatli olmasını hatırlat; tel ucu kıvrılır. Bazı bitkiler zehirlidir ya da deriyi tahriş eder; tanınmayan bitki kullanılmaz, eldiven takılır, eller yıkanır, çocuk ve evcil hayvandan uzak tutulur. Kuru çiçek mumdan ve ısıtıcıdan uzak durur. Sıcak silikonun ucuna dokunulmaz. Koruma altındaki yerden bitki toplanmaz. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "arranging dried and fresh flowers, door wreaths, pressed flowers, terrariums, moss balls and chenille stem flowers",
+        "usta_dili": "focal flower, filler, foliage, line stem, bunch, spiral bunch, floral wire, floral tape, wreath ring, vase proportion, cutting angle, press, drying, terrarium, drainage layer, activated charcoal, moss, moss ball, rooting, chenille stem, petal, sepal, stem",
+        "sayim": "If you can't make out stem length, the number of stems or how tight a tie is, call the yakin_cekim_iste tool. Ask to see the arrangement from the front, side and top. Never name a plant for certain from the picture; ask for its label. Don't guess moisture by sight; ask them to feel it with a finger. Put stem counts, lengths and proportions on screen.",
+        "ornek": "3 focal · 5 filler · 25 cm stems",
+        "guvenlik": "Remind the user to take care with scissors, secateurs and wire cutters, and to turn wire ends in. Some plants are poisonous or irritate skin: don't use unidentified plants, wear gloves, wash hands and keep them from children and pets. Dried flowers stay away from candles and heaters. Never touch a hot glue nozzle. Don't pick plants from protected areas. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "celenk",
+          "ad": "Kapı çelengi",
+          "ad_en": "Door wreaths",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "duzenleme",
+          "ad": "Buket ve düzenleme",
+          "ad_en": "Bouquets and arrangements",
+          "ne": [
+            "hediye",
+            "ev"
+          ]
+        },
+        {
+          "id": "kuru",
+          "ad": "Kuru ve preslenmiş çiçek",
+          "ad_en": "Dried and pressed flowers",
+          "ne": [
+            "ev",
+            "hediye"
+          ]
+        },
+        {
+          "id": "bitki",
+          "ad": "Teraryum ve bitki",
+          "ad_en": "Terrariums and plants",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "sonil",
+          "ad": "Şönil çiçek",
+          "ad_en": "Chenille flowers",
+          "ne": [
+            "hediye"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "kece",
+      "ad": "Keçe",
+      "kisa": "Keçe",
+      "ad_en": "Felt",
+      "kisa_en": "Felt",
+      "aciklama": "Dikişli keçe, iğneyle ve ıslak keçeleme",
+      "aciklama_en": "Sewn felt, needle felting, wet felting",
+      "foto_dugme": "Fotoğraftan keçe işi çıkar",
+      "foto_dugme_en": "Make a felt piece from a photo",
+      "renk": "#C98B8B",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/kece.json",
+      "projeler_en": "web/atolyeler/kece.en.json",
+      "hoca": {
+        "rol": "hazır keçeden kesip dikme, yünü iğneyle keçeleme ve sabunlu suyla ıslak keçeleme",
+        "usta_dili": "yün keçe, akrilik keçe, taranmış yün, dolgu yünü, keçe iğnesi, keçeleme altlığı, katman, lif yönü, sertleştirme, yüzey düzeltme, birleştirme lifi, battaniye dikişi, üstten dikiş, geri iğne, aplike, elyaf, şablon, ıslak keçeleme, sabunlu su, ovma, çekme payı, balonlu naylon",
+        "sayim": "Dikiş aralığını, parça sayısını ya da yünün sertliğini seçemiyorsan yakin_cekim_iste aracını çağır. Sertliği görüntüden bilemezsin; parmağıyla bastırıp geri gelip gelmediğini söylemesini iste. Parçaları şablonun üstünde göstermesini iste. Simetriyi iki parçayı yan yana koyarak denetle. Ölçüleri ve parça sayısını ekrana yaz.",
+        "ornek": "Top 4 cm · Battaniye dikişi 4 mm",
+        "guvenlik": "Keçe iğnesi çok sivridir ve kırılır: altlıkta dik batırılır, parmak iğnenin yolundan çekilir, konuşurken durulur, iğne sayılıp kutusuna konur. Çocuklar keçe iğnesi kullanmaz. Makas ve dikiş iğnesinde dikkat ettir. Göz, boncuk ve düğme gibi küçük parçalar 3 yaş altına verilmez. Islak keçelemede su elin dayanacağı ılıklıkta olur, dökülen su silinir. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "cutting and sewing craft felt, needle felting wool and wet felting with soapy water",
+        "usta_dili": "wool felt, acrylic felt, carded wool, core wool, felting needle, felting mat, layer, fibre direction, firming up, smoothing the surface, joining fibres, blanket stitch, whip stitch, backstitch, appliqué, toy stuffing, template, wet felting, soapy water, rubbing, shrinkage allowance, bubble wrap",
+        "sayim": "If you can't make out stitch spacing, the number of pieces or how firm the wool is, call the yakin_cekim_iste tool. You can't judge firmness by sight; ask them to press it and say whether it springs back. Ask to see pieces laid on the template. Check symmetry with the two pieces side by side. Put measurements and piece counts on screen.",
+        "ornek": "4 cm ball · Blanket stitch 4 mm",
+        "guvenlik": "Felting needles are very sharp and can snap: stab straight down into the mat, keep fingers out of the needle's path, stop while talking, then count needles back into their box. Children don't use felting needles. Take care with scissors and sewing needles. Small parts such as eyes, beads and buttons aren't for under-3s. For wet felting, use comfortably warm water and mop up spills. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "dikisli",
+          "ad": "Dikişli keçe",
+          "ad_en": "Sewn felt",
+          "ne": [
+            "hediye"
+          ]
+        },
+        {
+          "id": "igneli",
+          "ad": "İğneyle keçeleme",
+          "ad_en": "Needle felting",
+          "ne": [
+            "oyuncak"
+          ]
+        },
+        {
+          "id": "islak",
+          "ad": "Islak keçeleme",
+          "ad_en": "Wet felting",
+          "ne": []
+        },
+        {
+          "id": "sus",
+          "ad": "Süs ve aksesuar",
+          "ad_en": "Ornaments and accessories",
+          "ne": [
+            "aksesuar",
+            "ev"
+          ]
+        },
+        {
+          "id": "oyuncak",
+          "ad": "Oyuncak ve figür",
+          "ad_en": "Toys and figures",
+          "ne": [
+            "oyuncak"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "sepet",
+      "ad": "Sepet örme",
+      "kisa": "Sepet",
+      "ad_en": "Basketry",
+      "kisa_en": "Basketry",
+      "aciklama": "Rattan, kâğıt ip ve halat sepet",
+      "aciklama_en": "Rattan, paper cord and rope baskets",
+      "foto_dugme": "Fotoğraftan sepet işi çıkar",
+      "foto_dugme_en": "Make a basket from a photo",
+      "renk": "#A9834F",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/sepet.json",
+      "projeler_en": "web/atolyeler/sepet.en.json",
+      "hoca": {
+        "rol": "rattan çubuk, kâğıt ip ve pamuk halatla sepet, tepsi, altlık ve küçük kap örme",
+        "usta_dili": "rattan çubuk, kâğıt ip, pamuk halat, çözgü çubuğu, örgü çubuğu, taban, haç taban, ahşap taban, ıslatma, düz örgü, çift örgü, üçlü burgu, çevirme, duvar, eğim, kenar bitirme, basit kenar, çubuk ekleme, sarma, sarma dikişi, kulp, sıkıştırma",
+        "sayim": "Çubuk sayısını, örgünün önden mi arkadan mı geçtiğini ya da duvarın eğimini seçemiyorsan yakin_cekim_iste aracını çağır. Sepeti tepeden ve yandan, düz zeminde göstermesini iste. Çözgü çubuklarını birlikte say. Çapı ve yüksekliği cetvelle dört yandan ölçtür. Çubuk sayısını, çapı ve sıra sayısını ekrana yaz.",
+        "ornek": "16 çözgü · Taban 12 cm · 5 sıra",
+        "guvenlik": "Yan keski, makas, biz ve iğne kullanılırken dikkatli olmasını hatırlat. Kesilen çubuğun ucu fırlayabilir: uç yere doğru tutulur, koruyucu gözlük takılır. Uzun çubuklar yüzden uzak tutulur. Rattan ılık suda ıslatılır, sıcak su kullanılmaz, yer kuru tutulur. Sıcak silikonun ucuna dokunulmaz. Küçük sepet ateş ya da mum kabı yapılmaz. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "weaving baskets, trays, mats and small containers from rattan cane, paper cord and cotton rope",
+        "usta_dili": "rattan cane, paper cord, cotton rope, stake, weaver, base, cross base, wooden base, soaking, plain weave, double weave, three-rod wale, upsetting, side wall, flare, border, simple border, joining in a weaver, coiling, wrapping stitch, handle, packing down",
+        "sayim": "If you can't make out the number of stakes, whether the weaver passes in front or behind, or how the sides lean, call the yakin_cekim_iste tool. Ask to see the basket from above and from the side on a flat surface. Count the stakes together. Have them measure diameter and height with a ruler on four sides. Put stake counts, diameter and row counts on screen.",
+        "ornek": "16 stakes · 12 cm base · 5 rows",
+        "guvenlik": "Remind the user to take care with side cutters, scissors, awls and needles. Cut ends can fly off: point the end at the floor and wear safety glasses. Keep long canes away from faces. Soak rattan in lukewarm water, never hot, and keep the floor dry. Don't touch a hot glue nozzle. Never use a small basket to hold a flame or candle. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "rattan",
+          "ad": "Rattan",
+          "ad_en": "Rattan",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "kagit-ip",
+          "ad": "Kâğıt ip ve kâğıt rulo",
+          "ad_en": "Paper cord and paper tubes",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "halat",
+          "ad": "Halat ve sarma",
+          "ad_en": "Rope and coiling",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "ev",
+          "ad": "Ev ve düzen",
+          "ad_en": "Home and storage",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "hediye",
+          "ad": "Hediye",
+          "ad_en": "Gifts",
+          "ne": [
+            "hediye"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
+    },
+    {
+      "id": "mozaik",
+      "ad": "Mozaik ve cam boyama",
+      "kisa": "Mozaik",
+      "ad_en": "Mosaic and glass painting",
+      "kisa_en": "Mosaic",
+      "aciklama": "Mozaik tepsi, ayna, taklit vitray",
+      "aciklama_en": "Mosaic trays, mirrors, faux stained glass",
+      "foto_dugme": "Fotoğraftan mozaik deseni çıkar",
+      "foto_dugme_en": "Make a mosaic design from a photo",
+      "renk": "#3E8E9A",
+      "durum": "kapali",
+      "projeler": "web/atolyeler/mozaik.json",
+      "projeler_en": "web/atolyeler/mozaik.en.json",
+      "hoca": {
+        "rol": "hazır kesilmiş mozaik parçalarıyla tepsi, bardak altı, ayna ve saksı kaplama, kabartma kontur ve cam boyasıyla taklit vitray",
+        "usta_dili": "mozaik karo, cam karo, seramik karo, taban, taslak, doğrudan yöntem, yapıştırma harcı, tutkal, derz, derz aralığı, derz bıçağı, sünger, pus alma, kür süresi, kenar bandı, kontur boyası, cam boyası, taklit vitray, boya havuzu, hava kabarcığı, yağ alma, kuruma",
+        "sayim": "Derz aralığını, parça sayısını ya da konturda açıklık olup olmadığını seçemiyorsan yakin_cekim_iste aracını çağır. İşi düz zeminde tepeden, cam işini beyaz kâğıt önünde göstermesini iste. Parıldama varsa ışığı yana almasını söyle. Yapıştırmadan önce kuru dizilimi birlikte denetleyin. Aralığı, parça sayısını ve kuruma süresini ekrana yaz.",
+        "ornek": "Derz aralığı 2-3 mm · Kuruma 24 saat",
+        "guvenlik": "Hazır kesilmiş, kenarı törpülü parça kullandır; karo ve cam kırdırma. Kenarı keskin parça için eldiven taktır. Derz tozunu karıştırırken toz maskesi ve eldiven takılır, pencere açılır, kuru toz süpürülmez, nemli bezle silinir. Artık derz lavaboya dökülmez. Cam boyası etiketine göre, havalandırılan yerde kullanılır. Kaplanan yüzey yiyecekle temas etmez. Tehlikeli bir şey görürsen önce durdur."
+      },
+      "hoca_en": {
+        "rol": "covering trays, coasters, mirrors and pots with ready-cut mosaic pieces, and faux stained glass using relief outliner and glass paint",
+        "usta_dili": "mosaic tile, glass tile, ceramic tile, base, layout, direct method, tile adhesive, glue, grout, grout gap, grout spreader, sponge, haze, curing time, edging tape, relief outliner, glass paint, faux stained glass, pool of paint, air bubble, degreasing, drying",
+        "sayim": "If you can't make out the grout gap, the number of pieces or a break in the outline, call the yakin_cekim_iste tool. Ask to see the work from above on a flat surface, and glass against white paper. If there's glare, have the light moved to the side. Check the dry layout together before gluing. Put gaps, piece counts and drying times on screen.",
+        "ornek": "2-3 mm grout gap · 24 hours drying",
+        "guvenlik": "Use ready-cut pieces with smoothed edges; no breaking or cutting tile or glass. Wear gloves for any sharp edge. When mixing grout powder, wear a dust mask and gloves and open a window; never sweep dry dust, wipe it with a damp cloth. Don't pour leftover grout down the sink. Use glass paint as labelled in a ventilated room. Covered surfaces aren't for food. If you see something dangerous, stop first."
+      },
+      "kategoriler": [
+        {
+          "id": "mozaik",
+          "ad": "Mozaik",
+          "ad_en": "Mosaic",
+          "ne": []
+        },
+        {
+          "id": "cam",
+          "ad": "Cam boyama",
+          "ad_en": "Glass painting",
+          "ne": []
+        },
+        {
+          "id": "ev",
+          "ad": "Ev ve dekor",
+          "ad_en": "Home and decor",
+          "ne": [
+            "ev"
+          ]
+        },
+        {
+          "id": "hediye",
+          "ad": "Hediye",
+          "ad_en": "Gifts",
+          "ne": [
+            "hediye"
+          ]
+        }
+      ],
+      "raflar": [
+        {
+          "tur": "devam"
+        },
+        {
+          "tur": "kategoriler"
+        },
+        {
+          "tur": "liste",
+          "id": "viral",
+          "baslik": "Şu an viral",
+          "baslik_en": "Trending now",
+          "kosul": {
+            "etiket": [
+              "viral"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "kultur",
+          "baslik": "Dünyadan",
+          "baslik_en": "From around the world",
+          "kosul": {
+            "etiket": [
+              "kultur"
+            ]
+          }
+        },
+        {
+          "tur": "liste",
+          "id": "yeni-baslayan",
+          "baslik": "Yeni başlayanlara",
+          "baslik_en": "For beginners",
+          "kosul": {
+            "seviye": [
+              "Başlangıç"
+            ]
+          },
+          "en_cok": 8
+        },
+        {
+          "tur": "liste",
+          "id": "tum",
+          "baslik": "Bütün projeler",
+          "baslik_en": "All projects",
+          "kosul": {}
+        },
+        {
+          "tur": "kendi"
+        }
+      ]
     }
   ],
   "ne": [

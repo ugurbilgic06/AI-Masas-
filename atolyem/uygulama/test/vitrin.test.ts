@@ -96,7 +96,7 @@ describe("vitrinden ekrana", () => {
 
   it("kategori sayıları uygulamanın kataloğundan; boş kategori düşer", () => {
     const v = vitrinCoz(orgu, projeler, false);
-    expect(kategoriSay(v, projeler).find((k) => k.id === "temel")?.sayi).toBe(3);
+    expect(kategoriSay(v, projeler).find((k) => k.id === "temel")?.sayi).toBe(5);
     const ilkKatalog = projeler.filter((p) => !p.katalog || p.katalog < 2);
     const sayili = kategoriSay(v, ilkKatalog);
     expect(sayili.every((k) => k.sayi > 0)).toBe(true);

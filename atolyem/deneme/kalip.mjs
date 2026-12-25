@@ -48,7 +48,7 @@ function ders(sorgu, sureMs = 2500) {
 const KESE = { tur: "kese", olculer: { en: 30, boy: 35 }, degerler: { kesim_en: 32, kesim_boy: 39.5, ip: 85, tunel: 2.5, kivir: 1, pay: 1, kumas_boy: 45, kumas_en: 110 }, birim: "cm", kagit: "A4" };
 const ETEK = { tur: "etek", olculer: { bel: 72, basen: 98, boy: 60 }, degerler: { lastik: 67.5, lastik_en: 3, yan_pay: 1.5, tunel: 4.5, kivir: 1, uc_pay: 3, kumas_boy: 145, kumas_en: 140 }, birim: "in", kagit: "Letter" };
 const TISORT = { tur: "tisort", olculer: { gogus: 96, boy: 68, omuz: 44, kol: 20 }, degerler: { pay: 1, uc_pay: 2.5, bant_en: 37.5, bant_boy: 6, kumas_boy: 105, kumas_en: 150 }, birim: "cm", kagit: "A4" };
-const UK = /colour|centre|overlocker|viscose|cushion|towards/i;
+const UK = /colour|centre|overlocker|viscose|(?<!pin ?)cushion|towards/i;
 
 try {
   await ayar({ atolye_durum: "-", atolye_deneme: "-", desen_acik: "1", desen_deneme: "20", ip_gunluk_sn: "100000", gunluk_tavan_sn: "100000" });

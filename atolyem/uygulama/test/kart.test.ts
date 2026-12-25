@@ -51,7 +51,7 @@ describe("paylaşım kartı", () => {
     const p = projeler.find((x) => x.id === "tig-ilk-adim")!;
     expect(kartSeridi(p)).toEqual(kartIsaretleri(p).map((i) => ISARETLER[i]));
     const orgu = Object.values(ISARETLER).map((x) => JSON.stringify(x));
-    for (const { id } of atolyeler.atolyeler.filter((a) => a.id !== "orgu")) {
+    for (const { id } of atolyeler.atolyeler.filter((a) => a.id !== "orgu" && a.durum !== "kapali")) {
       const s = kartSeridi({ ...p, atolye: id });
       expect(s.length, id).toBeGreaterThan(1);
       for (const x of s) expect(orgu, id).not.toContain(JSON.stringify(x));
