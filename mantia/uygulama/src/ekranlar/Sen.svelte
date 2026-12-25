@@ -18,7 +18,9 @@
   import Bilet from "../tasarim/bilesenler/Bilet.svelte";
   import GokTakvimi from "../tasarim/bilesenler/GokTakvimi.svelte";
   import RehberSahnesi from "../tasarim/bilesenler/RehberSahnesi.svelte";
+  import Simge from "../tasarim/bilesenler/Simge.svelte";
   import Tabak from "../tasarim/bilesenler/Tabak.svelte";
+  import { taslakSil } from "./Hazirlik.svelte";
   import { belir, hareketAz } from "../tasarim/hareket";
   import { sigdir } from "../tasarim/sigdir";
 
@@ -89,6 +91,7 @@
     if (Date.now() - silAn < 600) return;
     siliniyor = true;
     await verileriSil();
+    taslakSil();
     siliniyor = false;
     silOnay = false;
   }
@@ -98,7 +101,7 @@
 {#snippet ayar(kimlik: string, ad: string, aciklama: string, denetim: Snippet, altta = false, uyari = "")}
   <div class={["ayar", { altta }]}>
     {#if aciklama}
-      <button class="ayar-adi ipuclu" aria-expanded={acilan === kimlik} onclick={() => (acilan = acilan === kimlik ? "" : kimlik)}><span>{ad}</span></button>
+      <button class="ayar-adi ipuclu" aria-expanded={acilan === kimlik} onclick={() => (acilan = acilan === kimlik ? "" : kimlik)}><span>{ad}</span><span class="acilir-ok"><Simge ad="asagi" boyut={20} kalinlik={2.4} /></span></button>
     {:else}
       <span class="ayar-adi">{ad}</span>
     {/if}
@@ -114,7 +117,7 @@
 
 {#snippet cekmeceler(kimlik: string, ad: string, ic: Snippet)}
   <section class={["cekmece", { acik: cekmece === kimlik }]}>
-    <h2><button class="cekmece-yuz" aria-expanded={cekmece === kimlik} onclick={() => (cekmece = cekmece === kimlik ? "" : kimlik)}><span>{ad}</span><i class="kulp" aria-hidden="true"></i></button></h2>
+    <h2><button class="cekmece-yuz" aria-expanded={cekmece === kimlik} onclick={() => (cekmece = cekmece === kimlik ? "" : kimlik)}><span>{ad}</span><i class="kulp" aria-hidden="true"></i><span class="acilir-ok"><Simge ad="asagi" boyut={20} kalinlik={2.4} /></span></button></h2>
     {#if cekmece === kimlik}<div class="cekmece-ic" transition:slide={{ duration: sure, easing: cubicOut }}>{@render ic()}</div>{/if}
   </section>
 {/snippet}
@@ -255,7 +258,7 @@
     </div>
 
     <div class={["sil", { onay: silOnay }]} role="group">
-      <button class="bag" onclick={sil} disabled={siliniyor}>{silOnay ? t("Tap again to delete everything") : t("Delete my data")}</button>
+      <button class="bag islem" onclick={sil} disabled={siliniyor}>{silOnay ? t("Tap again to delete everything") : t("Delete my data")}</button>
       {#if silOnay}<p role="status" transition:slide={{ duration: sure * 0.7 }}>{t("Birth details, people, journal and photos on this phone, and your account data on our server.")}</p>{/if}
     </div>
 
@@ -515,6 +518,7 @@ svg.esya {
 
 .kulp {
   flex: none;
+  margin-inline-start: auto;
   width: 3.25rem;
   height: 1.125rem;
   border-radius: 0.25rem 0.25rem 0.875rem 0.875rem;
@@ -560,10 +564,9 @@ label.ayar .ayar-adi {
   flex: 1 0 auto;
 }
 
-.ipuclu span {
-  text-decoration: underline dotted var(--ikincil);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.28em;
+.ipuclu {
+  justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .ayar.altta .ayar-adi {

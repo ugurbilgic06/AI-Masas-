@@ -106,7 +106,7 @@
           <h2 class="h3">{t("Time to look back")}</h2>
           <p>{t("What has happened since this reading, and what do you think of it now?")}</p>
           <div>
-            <button class="bag" onclick={() => geriBakKaldir(k.id)}>{t("Dismiss")}</button>
+            <button class="bag islem" onclick={() => geriBakKaldir(k.id)}>{t("Dismiss")}</button>
             <button class="dugme ince" onclick={() => notAlani?.focus()}>{t("Write a note")}</button>
           </div>
         </section>
@@ -129,6 +129,9 @@
             {foto}
           />
         {/key}
+        {#if okumaMi}
+          <button class="dugme devam" disabled={!!mesaj && (ucretliKapali() || !durum.servis)} onclick={devamEt}>{t("Continue this reading")}</button>
+        {/if}
         <p class="eglence-notu">{t("For entertainment and self-reflection. Your guide is an AI and can be wrong.")}</p>
       {/if}
 
@@ -146,10 +149,9 @@
 
       <div class="eylemler">
         {#if okumaMi}
-          <button class="dugme" disabled={!!mesaj && (ucretliKapali() || !durum.servis)} onclick={devamEt}>{t("Continue this reading")}</button>
           <button class="dugme ince" onclick={() => hazirlikAc(k.tur as OkumaTuru)}>{t("New reading")}</button>
         {/if}
-        <button class={["bag", "sil", { onay: silOnay }]} onclick={sil}>{silOnay ? t("Tap again to delete") : t("Delete")}</button>
+        <button class={["bag", "islem", "sil", { onay: silOnay }]} onclick={sil}>{silOnay ? t("Tap again to delete") : t("Delete")}</button>
       </div>
     {/if}
   </div>
@@ -165,6 +167,7 @@
   flex-wrap: wrap;
   gap: 0 0.875rem;
   margin-top: 0.5rem;
+  padding-bottom: 0.75rem; /* dönerek açılan kartın payı */
 }
 
 /* Geri bakma zamanı: ekrandaki tek dikkat isteyen kâğıt, üstünden defterin kurdelesi sarkar. */
@@ -243,8 +246,8 @@
   margin-top: 2rem;
 }
 
-.eylemler .dugme:first-child {
-  flex: 1 0 100%;
+.devam {
+  margin-top: 1.25rem;
 }
 
 .eylemler .sil {

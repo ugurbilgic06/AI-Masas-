@@ -9,7 +9,7 @@
 
   const parcalar: Parca[] = $derived(ad ? SIMGELER[ad] : []);
   /** Yön bildiren simgeler sağdan sola dillerde aynalanır. */
-  const YONLU = new Set<SimgeAdi>(["geri", "ileri", "sag"]);
+  const YONLU = new Set<SimgeAdi>(["geri", "ileri"]);
   const kutu = "0 0 24 24";
 </script>
 

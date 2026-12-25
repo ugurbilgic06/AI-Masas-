@@ -468,4 +468,11 @@
     position: static;
   }
 }
+
+/* Klavye açıkken şehir aranırken "Doğum yerini seç" satırı çekilir: iki sonuç görünecek yer kalır. */
+@media (max-height: 640px) {
+  .form-ekrani:has(:global(input[type="search"]:focus)) .alt-alan .bag {
+    display: none;
+  }
+}
 </style>

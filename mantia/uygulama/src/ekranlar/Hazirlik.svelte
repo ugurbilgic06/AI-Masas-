@@ -1,6 +1,8 @@
 <script module lang="ts">
   /** Dakika almaya ya da doğum bilgisi girmeye gidip dönen kişinin yazdığı soru kaybolmasın. */
   let taslak: { tur: string; niyet: string } | null = null;
+  /** Kişi verilerini silince yazdığı soru da gider. */
+  export const taslakSil = () => void (taslak = null);
 </script>
 
 <script lang="ts">
@@ -55,6 +57,15 @@
     git(ekran);
   }
 
+  /** Dakikaların ne zaman saymaya başladığı: okuma başlatılabiliyorsa başlığın altında yazar. */
+  const baslangic = $derived(
+    profilGerek || ui.cevrimdisi || dakikaAl || kapali || (elMi && elKapali())
+      ? ""
+      : kalanDk && (aboneMi() || durum.inceleme)
+        ? t("Your minutes start when {0} joins. {1} min left.", rehber.ad, kalanDk)
+        : t("Your minutes start when {0} joins.", rehber.ad),
+  );
+
   let elBolumu = $state<HTMLElement>();
   let niyet = $state(untrack(() => (taslak?.tur === tur.id ? taslak.niyet : "")));
   taslak = null;
@@ -95,10 +106,11 @@
 
   <div class="kaydir">
     <div class="icerik">
-      <header class="giris">
+      <header class={["giris", { "riza-bekler": elMi && !elKapali() && !kayit.elOnay }]}>
         <span class={["nesne-yeri", tur.id]} {@attach kondur}>{#if tur.id === "iching" && benimIcin}<ParaAtisi />{:else}<Nesne tur={tur.id} sayi={k?.sayilar.yasamYolu ?? "?"} canli />{/if}</span>
         <h1 class="h1" {@attach sigdir()}>{tur.ad()}</h1>
         <p class="kisa">{tur.kisa()}</p>
+        <p class="sure"><span>{t("about {0} min", tur.dk)}</span>{#if baslangic}<span>{baslangic}</span>{/if}</p>
       </header>
 
       {#if tur.id === "tarot"}
@@ -139,7 +151,7 @@
             {#if kayit.elOnay}
               <p class="el-verildi">
                 <Simge ad="tamam" boyut={17} kalinlik={2.2} />{t("You agreed on {0}.", tarihYaz(kayit.elOnay))}
-                <button class="bag" onclick={elOnayGeriAl}>{t("Withdraw")}</button>
+                <button class="bag islem" onclick={elOnayGeriAl}>{t("Withdraw")}</button>
               </p>
             {:else}
               <OnayKutusu bind:checked={elKabul}>{t("I agree to show my palm to the camera for palm readings.")}</OnayKutusu>
@@ -210,22 +222,12 @@
       {#if elMi && elKapali()}
         <small>{t("Palm reading isn't available in your state. Your other readings work as usual.")}</small>
       {:else if !kapali && !elHazir}
-        <button class="bag" onclick={() => elBolumu?.scrollIntoView({ block: "end", behavior: "smooth" })}>{t("Palm reading needs your consent in the app first.")}</button>
-      {:else if !kapali}
-        <small>
-          {#if kalanDk && !aboneMi() && !durum.inceleme}
-            <!-- Ana ekrandaki "8 dk" okumanın tamamıdır: ücretsiz sürede ne kadarının deneneceği burada yazar. -->
-            <b>{t("{0} min of live reading to try", kalanDk)}</b>
-            {t("Your minutes start when {0} joins.", rehber.ad)}
-          {:else if kalanDk}
-            {t("Your minutes start when {0} joins. {1} min left.", rehber.ad, kalanDk)}
-          {:else}
-            {t("Your minutes start when {0} joins.", rehber.ad)}
-          {/if}
-          {#if kalanDk === 0 && satisMumkun()}
-            <button class="bag" onclick={() => ayril("abonelik")}>{t("Get minutes")}</button>
-          {/if}
-        </small>
+        <button class="bag islem yol" onclick={() => elBolumu?.scrollIntoView({ block: "end", behavior: "smooth" })}>{t("Palm reading needs your consent in the app first.")}</button>
+      {:else if !kapali && kalanDk && !aboneMi() && !durum.inceleme}
+        <!-- Başlığın altındaki süre okumanın tamamıdır: ücretsiz sürede ne kadarının deneneceği burada yazar. -->
+        <small><b>{t("{0} min of live reading to try", kalanDk)}</b></small>
+      {:else if !kapali && kalanDk === 0 && satisMumkun()}
+        <button class="bag" onclick={() => ayril("abonelik")}>{t("Get minutes")}</button>
       {/if}
     {/if}
   </div>
@@ -287,6 +289,34 @@
   font-size: 1.0625rem;
   line-height: 1.4;
   text-wrap: balance;
+}
+
+.sure {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 0.75rem;
+  margin-top: 0.5rem;
+  color: var(--ikincil);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* El falı onayı verilmeden: rıza metni ve kutusu ilk görünüme girsin diye el küçülür. */
+.riza-bekler .nesne-yeri.el {
+  width: 6.5rem;
+  margin-top: -1.25rem;
+}
+
+.riza-bekler + .bolum {
+  margin-top: 0.875rem;
+}
+
+.riza-bekler + .el-onay p {
+  font-size: 0.9375rem;
+  line-height: 1.42;
 }
 
 .gelenek {
@@ -410,8 +440,12 @@
   color: var(--murekkep);
 }
 
-.alt-alan small .bag {
-  margin-inline-start: 0.375rem;
+/* Başlat düğmesinin neden kapalı olduğu: hata değil, yol gösteren sakin bir satır. */
+.alt-alan .yol {
+  color: var(--ikincil);
+  font-size: 0.875rem;
+  font-weight: 560;
+  text-wrap: balance;
 }
 
 .servis {
@@ -423,6 +457,62 @@
   color: var(--uyari);
   font-size: 1rem;
   font-weight: 580;
+}
+
+/* Alçak ekran: nesne ve şerit küçülür, ilk seçim kaydırmadan görünür. */
+@media (max-height: 700px) {
+  .ust-cubuk {
+    min-height: 3.5rem;
+    padding-block: 0.25rem;
+  }
+
+  .nesne-yeri {
+    width: min(47%, 11.75rem, calc(var(--ekran) * 0.21));
+    margin-top: -0.5rem;
+  }
+
+  .nesne-yeri.kahve,
+  .nesne-yeri.tarot {
+    width: min(57%, 13.5rem, calc(var(--ekran) * 0.25));
+  }
+
+  .nesne-yeri.sayi,
+  .nesne-yeri.el {
+    width: min(40%, 9.75rem, calc(var(--ekran) * 0.18));
+  }
+
+  .kisa {
+    margin-top: 0.25rem;
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .sure {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .giris + .bolum {
+    margin-top: 1rem;
+  }
+
+  .secim {
+    gap: 0.5rem;
+  }
+
+  .alt-alan {
+    gap: 0.375rem;
+    padding-block: 0.625rem calc(0.625rem + var(--alt));
+  }
+
+  .alt-alan .dugme {
+    min-height: 3.25rem;
+    padding-block: 0.75rem;
+  }
+
+  .alt-alan small {
+    font-size: 0.9375rem;
+  }
 }
 
 @media (max-height: 560px) {

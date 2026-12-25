@@ -176,7 +176,7 @@
         <button class="dugme" onclick={() => hazirlikAc(tur.id)}>{t("Try again")}</button>
       {/if}
       <button class={["dugme", { ikincil: devam || yeniden || teklif || ek }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
-      <button class="bag bildir" onclick={() => panelAc("bildir")}>{t("Report a problem with this reading")}</button>
+      <button class="bag islem bildir" onclick={() => panelAc("bildir")}>{t("Report a problem with this reading")}</button>
     </div>
   </div>
 </div>

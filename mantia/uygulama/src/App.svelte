@@ -108,7 +108,7 @@
         <h1 class="h2">{t("Mantia isn't available in your region")}</h1>
         <p>{t("We're sorry, Mantia isn't offered in every country. If you're travelling, it will work again once you're back in a country where it's available.")}</p>
         {#if kapaliIncelemeGirisi()}
-          <button class="bag inceleme-bag" onclick={() => panelAc("inceleme")}>{t("Store review access")}</button>
+          <button class="bag islem inceleme-bag" onclick={() => panelAc("inceleme")}>{t("Store review access")}</button>
         {/if}
       </div>
     </div>

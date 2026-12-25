@@ -556,6 +556,7 @@ const BOLUM = {
     await x.dokun(x.dugme("Save"), 500);
     await x.dokun(x.dugme("Done"));
     kontrol("saat değişince harita değişir, eski portre kalkar", (await x.ekran()) === "harita" && !/Virgo/.test(await x.ic(".uc-ad")) && (await x.say(".portre.acik")) === 0, await x.ic(".uc-ad"));
+    await x.dokun(x.bul(".paylasim").last().locator(".acilir-dugme"), 600);
     const kart = await x.inen(x.bul(".paylasim").last().getByRole("button", { name: "More" }));
     kontrol("paylaşım kartı iner", /^mantia-.*\.(jpg|jpeg|png)$/.test(kart.ad), kart.ad);
     await x.dokun(x.dugme("Your year ahead"), 1500);
@@ -607,11 +608,12 @@ const BOLUM = {
     kontrol("çizgiler ve adlar kapanır", (await x.say("svg .takim")) === 0 && (await x.say(".adlar text")) === 0);
     await x.dokun(x.dugme("Names"));
     kontrol("üst çubukta ikinci paylaş düğmesi yok", (await x.say(".ust-cubuk button")) === 1);
+    await x.dokun(x.bul(".paylasim").locator(".acilir-dugme"), 600);
     const kart = await x.inen(x.bul(".paylasim").getByRole("button", { name: "More" }));
     kontrol("alttaki paylaşımdan harita iner", kart.ad === "mantia-star-map.png" && readFileSync(kart.yol).length > 50_000, kart.ad);
     await x.dokun(x.s.getByRole("radio", { name: "Sam" }), 800);
     kontrol("öteki kişinin göğü, saatsiz notu 10 PM", /The night Sam was born/.test(await x.ic("figcaption")) && /shows 10 PM/.test(await x.ic(".not")));
-    await x.dokun(".acilir-dugme", 400);
+    await x.dokun(x.bul(".acilir-dugme", { hasText: "More" }), 400);
     kontrol("saat ve koordinat", /40\.71° N, 74\.01° W/.test(await x.ic(".ayrinti")), await x.ic(".ayrinti"));
     await x.geri();
     kontrol("Sen'den açılan yıldız haritasından geri: Sen", (await x.ekran()) === "sen", await x.ekran());
@@ -731,7 +733,7 @@ const BOLUM = {
     ];
     const x = await telefon({ kayit: { defter: kayitlar } });
     await x.sekme("Journal");
-    kontrol("okuma sayısı notları saymaz", (await x.ic(".bas .ust-yazi")).toLowerCase() === "47 readings", await x.ic(".bas .ust-yazi"));
+    kontrol("üstteki sayı listedeki bütün kayıtlar", (await x.ic(".bas .ust-yazi")).toLowerCase() === "48 entries", await x.ic(".bas .ust-yazi"));
     kontrol("günü gelen okuma üstte", /A bird near the rim/.test(await x.ic(".bakma")));
     await x.dokun(x.dugme("Search your journal"));
     const ara = x.bul(".arama input");
@@ -786,6 +788,7 @@ const BOLUM = {
     kontrol("bir ay sonrası, 10.00-20.00 arasında", new Date(gb.t).getMonth() === beklenen.getMonth() && +new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/London" }).format(gb.t) >= 10 && +new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hour12: false, timeZone: "Europe/London" }).format(gb.t) <= 20, new Date(gb.t).toISOString());
     await x.dokun(x.dugme("Remove reminder"));
     kontrol("hatırlatma kalkar", !(await x.kayit()).defter.find((d) => d.id === "t1").geriBak);
+    await x.dokun(x.bul(".paylasim").locator(".acilir-dugme"), 600);
     const kart = await x.inen(x.bul(".paylasim").getByRole("button", { name: "More" }));
     kontrol("paylaşım kartı iner", /^mantia-tarot/.test(kart.ad), kart.ad);
     const sil = x.bul(".eylemler .sil");
@@ -851,12 +854,21 @@ const BOLUM = {
     await z.sekme("Journal");
     await z.dokun(z.dugme("Write a note"));
     await z.bul("#df-not").fill("Unsaved private draft");
+    // Doğum bilgisi eklemeye giderken saklanan soru.
+    await z.s.evaluate(() => { const m = window.__mantia; window.__profil = m.kayit.profil; m.kayit.profil = undefined; m.hazirlikAc("sayi"); });
+    await bekle(300);
+    await z.bul("#hz-niyet").fill("Private question");
+    await z.dokun(".alt-alan .dugme", 400);
+    await z.git("oku");
     await z.sekme("You");
     await z.dokun(".sil .bag", 750);
     await z.dokun(".sil .bag", 1200);
     await z.s.evaluate((t) => { const m = window.__mantia; m.kayit.onay = { t, surum: 1 }; m.kayit.dogumSonra = true; m.git("defter"); }, t);
     await bekle(300);
     kontrol("verileri sil yarım kalan notu da siler", (await z.say("#df-not")) === 0);
+    await z.s.evaluate(() => window.__mantia.hazirlikAc("sayi"));
+    await bekle(300);
+    kontrol("verileri sil saklanan soruyu da siler", (await z.bul("#hz-niyet").inputValue()) === "");
     await z.kapat("verileri sil");
   },
 

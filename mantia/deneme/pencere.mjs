@@ -95,6 +95,8 @@ async function pencere([ad, dil, en, boy, paylar]) {
     await s.waitForTimeout(500);
     const bak = async (ekran) => {
       ekranSayisi++;
+      // Giriş hareketi (alttan gelen şerit) sürerken ölçülmez: biten hareketlerin son yeri denetlenir.
+      await s.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {}))));
       await s.screenshot({ path: `${CIKTI}/${ad}-${dil}-${ekran}.jpg`, type: "jpeg", quality: 82 });
       for (const k of await s.evaluate(ortulenler, [en, boy, paylar])) bulunan.push(`${ekran}: ${k}`);
     };
