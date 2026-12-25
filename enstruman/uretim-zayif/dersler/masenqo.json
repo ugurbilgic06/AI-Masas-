@@ -1,0 +1,390 @@
+{
+  "dersler": [
+    {
+      "id": "masenqo-1",
+      "enstruman": "masenqo",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dizlerinin arasında bir kutu",
+      "en": "A box between your knees",
+      "alt": "Oturuş, yayın yeri ve boş tel",
+      "alt_en": "Sitting, bow placement and open string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kutuyu dizlerinle tut",
+          "anlatim": "Masenqo, Etiyopya ve Eritre'nin kare gövdeli, tek telli kemanıdır. Otur ve gövdeyi dizlerinin arasına al. Sapı sol omzuna yasla, burgu sol koltuk altına gelsin. Dizlerini çok sıkma.",
+          "bak": "Çalgı ellerin olmadan da ayakta duruyor mu?",
+          "kontrol": "Gövde dizlerinin arasında, sap sol omzunda.",
+          "kurtarma": "Sallanıyorsa sandalyenin ucuna otur ve gövdeyi yeniden yerleştir.",
+          "ipucu": "Gövde dizde, sap omuzda.",
+          "en": {
+            "baslik": "Hold the box with your knees",
+            "anlatim": "The masenqo is a one-string fiddle with a square body from Ethiopia and Eritrea. Sit and place the body between your knees. Lean the neck on your left shoulder so the tuning peg sits under your left armpit. Do not squeeze too hard.",
+            "bak": "Does it stand without your hands?",
+            "kurtarma": "If it sways, sit on the edge of the chair and set the body again.",
+            "ipucu": "Body at the knees, neck at the shoulder."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yayın değeceği yer",
+          "anlatim": "Yayı sağ eline al. Eşiği, yani teli derinin üstünde tutan küçük parçayı bul. Yay, eşiğin beş altı santim yukarısında tele değmeli. Ses çıkarmadan yayı o noktaya koy ve kaldır.",
+          "bak": "Yay eşiğin üstüne değil, biraz yukarısına mı değiyor?",
+          "kontrol": "Yayı üç kez aynı yere koyabiliyorsun.",
+          "kurtarma": "Yeri bulamıyorsan eşikten yukarı üç dört parmak eni ölç.",
+          "ipucu": "Eşiğin beş altı santim üstü.",
+          "en": {
+            "baslik": "Where the bow meets the string",
+            "anlatim": "Take the bow in your right hand. Find the bridge, the small piece that lifts the string above the skin. The bow should touch the string five to six centimetres above it. Place the bow there silently and lift it off.",
+            "bak": "Does the bow touch above the bridge, not on it?",
+            "kurtarma": "If you cannot find the spot, measure three or four finger widths up from the bridge.",
+            "ipucu": "Five to six centimetres above the bridge."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk uzun çekişler",
+          "anlatim": "Yaya reçine sürülmüş olmalı, yoksa kıl teli kavramaz. A yayın bir yönü, Y dönüşüdür. Birde A başlat ve ikide sürdür. Üçte Y başlat, dörtte sürdür. Çizgide yeni ses başlatma.",
+          "bak": "Yay yarı yolda duruyor mu?",
+          "kontrol": "İki uzun ses, aralarında tek bir dönüş var.",
+          "kurtarma": "Yay kaygansa reçineyi bir büyüğünle birlikte sür.",
+          "ipucu": "İki sayı git, iki sayı gel.",
+          "hedef": {
+            "vurus": "A - Y -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "First long strokes",
+            "anlatim": "The bow hair needs rosin or it will not grip the string. A is one bow direction, Y is the return. Start A on one and carry it through two. Start Y on three and carry it through four. Start nothing new on a dash.",
+            "bak": "Does the bow stop halfway?",
+            "kurtarma": "If the bow slips, apply rosin with an adult's help.",
+            "ipucu": "Two counts out, two counts back."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun ve kısa çekiş",
+          "anlatim": "Birde uzun bir A çek ve ikide sürdür. Üçte kısa Y, dörtte kısa A gelir. İkinci turda her yön tersine döner. Uzun ses için yayın çoğunu, kısa ses için azını kullan.",
+          "bak": "Kısa seslerde yay daha az mı yol alıyor?",
+          "kontrol": "Her dört sayıda bir uzun, iki kısa ses var.",
+          "kurtarma": "Yayın bitiyorsa uzun sesi daha yavaş çek.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "hedef": {
+            "vurus": "A - Y A Y - A Y",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Long and short strokes",
+            "anlatim": "Draw one long A on one and carry it through two. A short Y comes on three and a short A on four. In the second round every direction is reversed. Use most of the bow for the long note, little for the short ones.",
+            "bak": "Does the bow travel less on short notes?",
+            "kurtarma": "If you run out of bow, draw the long note more slowly.",
+            "ipucu": "Long, short, short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "masenqo-2",
+      "enstruman": "masenqo",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Düz parmak, hafif dokunuş",
+      "en": "Straight fingers, light touch",
+      "alt": "Sol el tele yandan değer",
+      "alt_en": "The left hand meets the string from the side",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Boş telden parmağa",
+          "anlatim": "Sol avucun sapta dursun, parmakların düz uzansın. Tele yandan hafifçe değ, onu bastıracak bir tuşe yoktur. D boş tel, T parmaklı ince sestir. İki sayı uzun D, iki sayı uzun T çal.",
+          "bak": "Parmağın teli sapa itmeden mi duruyor?",
+          "kontrol": "İkinci uzun ses birinciden ince.",
+          "kurtarma": "Ses çatallanıyorsa parmağını telde biraz kaydırıp temiz yeri ara.",
+          "ipucu": "Yandan ve hafif.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "From open string to finger",
+            "anlatim": "Rest your left palm on the neck and keep your fingers straight. Touch the string lightly from the side; there is no fingerboard to press against. D is the open string, T the higher fingered note. Play a two-count D, then a two-count T.",
+            "bak": "Is your finger resting without pushing the string to the neck?",
+            "kurtarma": "If the note cracks, slide the finger slightly until it clears.",
+            "ipucu": "From the side, lightly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçüncü sayıda dokun",
+          "anlatim": "Üç sayılık bir dönüş çal: boş, boş, parmaklı. Dört tur yap. Parmak üçüncü sayıya hazırlanmak için ikinci sayıda tele yaklaşsın ama değmesin.",
+          "bak": "Parmak ikinci sayıda telden uzak mı?",
+          "kontrol": "Her üç sesin sonuncusu ince.",
+          "kurtarma": "Parmak erken değiyorsa ikiyi uzun söyle.",
+          "ipucu": "Boş, boş, dokun.",
+          "hedef": {
+            "desen": "DDTDDTDDTDDT",
+            "tempo": 76,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Touch on three",
+            "anlatim": "Play a turn of three counts: open, open, fingered. Do four rounds. On count two let the finger come near the string to prepare, but do not touch yet.",
+            "bak": "Is the finger clear of the string on two?",
+            "kurtarma": "If it touches early, stretch the word two.",
+            "ipucu": "Open, open, touch."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Parmak kapıyı açar kapar",
+          "anlatim": "Şimdi parmaklı sesle başla: T, D, T, T. Ardından D, T, D, D. İkinci yarı birincinin tersidir. Parmağın telden yalnız birkaç milim uzaklaşsın.",
+          "bak": "Hareketin küçük kaldığını görüyor musun?",
+          "kontrol": "İlk yarı inceyle, ikinci yarı kalınla bitiyor.",
+          "kurtarma": "Dolaşıyorsan iki yarıyı ayrı ayrı çal.",
+          "ipucu": "İlk yarının aynası.",
+          "hedef": {
+            "desen": "TDTTDTDD",
+            "tempo": 70,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The finger opens and closes",
+            "anlatim": "This time begin with the fingered note: T, D, T, T. Then D, T, D, D. The second half is the reverse of the first. Lift the finger only a few millimetres from the string.",
+            "bak": "Can you see that the movement stays small?",
+            "kurtarma": "If you get tangled, play the halves separately.",
+            "ipucu": "A mirror of the first half."
+          }
+        }
+      ]
+    },
+    {
+      "id": "masenqo-3",
+      "enstruman": "masenqo",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Çabuk yay",
+      "en": "The quick bow",
+      "alt": "Kısa ve hızlı çekişler",
+      "alt_en": "Short, fast strokes",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yerinde sayan yay",
+          "anlatim": "Masenqo çoğunlukla hızlı yay hareketleriyle çalınır. Yayın yalnız ortasını kullan: sekiz sayı boyunca A ve Y sırayla gelsin. Omzun değil, elin ve bileğin çalışsın. Yorulursan dinlen.",
+          "bak": "Omzun aşağıda ve gevşek mi?",
+          "kontrol": "Sekiz kısa ses eşit aralıkla duyuluyor.",
+          "kurtarma": "Sesler karışıyorsa çekişleri daha da kısalt.",
+          "ipucu": "Kısa yol, çabuk dönüş.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 112,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "The bow jogs on the spot",
+            "anlatim": "The masenqo is usually played with fast bow movements. Use only the middle of the bow and alternate A and Y for eight counts. Let the hand and wrist work, not the shoulder. Rest if you get tired.",
+            "bak": "Is your shoulder low and loose?",
+            "kurtarma": "If the notes blur, make the strokes even shorter.",
+            "ipucu": "Short path, quick turn."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Koş ve dur",
+          "anlatim": "Beş çabuk ses çal: A Y A Y A. Sonra üç sayı sus. Bir sonraki tur Y ile başlar. Susarken yay telin üstünde kalsın ama kıpırdamasın.",
+          "bak": "Durduğunda tel hemen susuyor mu?",
+          "kontrol": "Beş sesten sonra net bir sessizlik geliyor.",
+          "kurtarma": "Altıncı sesi kaçırıyorsan beşe kadar say.",
+          "ipucu": "Beş koş, üç dur.",
+          "hedef": {
+            "vurus": "A Y A Y A - - - Y A Y A Y - - -",
+            "tempo": 112,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Run and stop",
+            "anlatim": "Play five quick notes: A Y A Y A. Then rest for three counts. The next round starts with Y. During the rest leave the bow on the string without moving it.",
+            "bak": "Does the string fall silent as you stop?",
+            "kurtarma": "If a sixth note escapes, count up to five.",
+            "ipucu": "Run five, stop three."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aynı hızda uzun ve çabuk",
+          "anlatim": "İki sayılık uzun A ve uzun Y çal, ardından dört çabuk ses: A Y A Y. Sayma hızın aynı kalsın, yalnız yayın uzunluğu değişsin. Bu geçişi üç kez dene.",
+          "bak": "Çabuk seslere geçince sayman hızlanıyor mu?",
+          "kontrol": "İki uzun ses, dört kısa sesle aynı süreyi dolduruyor.",
+          "kurtarma": "Kısa sesler kaçıyorsa ayağınla sayı vur.",
+          "ipucu": "İki uzun, dört kısa.",
+          "hedef": {
+            "vurus": "A - Y - A Y A Y",
+            "tempo": 100,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Long and quick at one speed",
+            "anlatim": "Play a long A and a long Y, two counts each, then four quick notes: A Y A Y. Keep the counting speed the same; only the length of bow changes. Try this switch three times.",
+            "bak": "Does your counting speed up at the quick notes?",
+            "kurtarma": "If the short notes run away, tap the beat with your foot.",
+            "ipucu": "Two long, four short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "masenqo-4",
+      "enstruman": "masenqo",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Telin içindeki ince ses",
+      "en": "The high voice inside the string",
+      "alt": "Doğuşkan sesi aramak",
+      "alt_en": "Looking for a harmonic",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tüy gibi değ",
+          "anlatim": "Parmak tele çok hafif değerse doğuşkan denen, cam gibi ince bir ses çıkar. Bu, çalgının ses genişliğini artırır. D boş tel, T doğuşkandır. Birde D, üçte T çal ve T için yayı yavaş çek.",
+          "bak": "Parmağının ağırlığını hissetmeyecek kadar hafif misin?",
+          "kontrol": "En az bir kez ıslık gibi ince bir ses duyuyorsun.",
+          "kurtarma": "Ses çıkmıyorsa parmağını telin ortasına doğru yavaşça gezdir.",
+          "ipucu": "Tüy gibi.",
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 50,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Touch it like a feather",
+            "anlatim": "If a finger touches the string very lightly, a glassy high note called a harmonic appears. It widens the range of the instrument. D is the open string, T the harmonic. Play D on one and T on three, drawing the bow slowly for T.",
+            "bak": "Is your touch so light you hardly feel it?",
+            "kurtarma": "If nothing appears, move the finger slowly towards the middle of the string.",
+            "ipucu": "Like a feather."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İnce sesi beklet",
+          "anlatim": "Birde boş teli çal. İkide doğuşkanı başlat ve dördüncü sayının sonuna kadar uzat. Üç ve dörtte yeni ses yok. Yayı yavaş ve aynı hızda çek, sonra hepsini yinele.",
+          "bak": "Parmağın uzun ses boyunca aynı yerde mi?",
+          "kontrol": "İnce ses kopmadan üç sayı sürüyor.",
+          "kurtarma": "Erken sönüyorsa yayın başından başla.",
+          "ipucu": "Kısa kalın, uzun cam ses.",
+          "hedef": {
+            "desen": "DT--DT--",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Make the high note wait",
+            "anlatim": "Play the open string on one. Start the harmonic on two and hold it to the end of count four, with nothing new on three and four. Draw slowly and evenly, then repeat everything.",
+            "bak": "Does the finger stay in one place?",
+            "kurtarma": "If it dies early, start from the end of the bow.",
+            "ipucu": "Short low, long glass."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yankı oyunu",
+          "anlatim": "Bu alıştırmada doğuşkan bir yankıdır. İki boş ses çal, bir sayı sus, dördüncü sayıda T ile uzaktan cevap ver. Dört tur çal. Yankı çıkmazsa durma, sıradaki tura geç.",
+          "bak": "Susarken parmağını yankıya hazırlıyor musun?",
+          "kontrol": "Yankının geldiği turlarda ince ses dördüncü sayıda.",
+          "kurtarma": "Yankı hiç gelmiyorsa ilk adıma dönüp yeri yeniden ara.",
+          "ipucu": "Çal, çal, sus, yankı.",
+          "hedef": {
+            "desen": "DD-TDD-TDD-TDD-T",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The echo game",
+            "anlatim": "In this exercise the harmonic is an echo. Play two open notes, rest one count, then answer from far away with T on four. Play four rounds. If the echo fails, do not stop, go to the next round.",
+            "bak": "Do you prepare the finger during the rest?",
+            "kurtarma": "If the echo never comes, return to step one and search again.",
+            "ipucu": "Play, play, rest, echo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "masenqo-5",
+      "enstruman": "masenqo",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Azmari gibi şarkının ardından",
+      "en": "Following the song like an azmari",
+      "alt": "Söyle, çal ve birlikte git",
+      "alt_en": "Sing, play and move together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Önce ses, sonra yay",
+          "anlatim": "Masenqo çalan gezgin ozanlara azmari denir. Çalgı, şarkının ezgisini izler. İlk dört sayıda boş telin sesini la diye mırıldan. Sonraki dört sayıda aynı ritmi yayla çal: A Y A Y.",
+          "bak": "Mırıltın telin sesine yakın mı?",
+          "kontrol": "Dört sayı insan sesi, dört sayı tel sesi var.",
+          "kurtarma": "Sesi bulamıyorsan önce teli çal, sonra mırıldan.",
+          "ipucu": "Söyle, sonra çal.",
+          "hedef": {
+            "vurus": "- - - - A Y A Y",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Voice first, then bow",
+            "anlatim": "The travelling singers who play the masenqo are called azmaris. The instrument follows the tune of the song. For four counts hum the open string on la. For the next four, bow the same rhythm: A Y A Y.",
+            "bak": "Is your humming close to the string's sound?",
+            "kurtarma": "If you cannot find the pitch, play the string first, then hum.",
+            "ipucu": "Sing, then play."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa bir dolaşma",
+          "anlatim": "Soru: D, T, T, D. Cevap: T, D, D, sus. Yayı her seste çevir. Çalarken ezginin iniş çıkışını sesinle hafifçe izle. Bu küçük parça geleneksel değil, ders için yazıldı.",
+          "bak": "Sesin de T'de inceliyor mu?",
+          "kontrol": "Cevabın sonunda bir sayılık sessizlik var.",
+          "kurtarma": "İkisi birden zorsa önce mırıldan, sonra çal.",
+          "ipucu": "Ses ve tel yan yana.",
+          "hedef": {
+            "desen": "DTTDTDD-DTTDTDD-",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A short wander",
+            "anlatim": "Question: D, T, T, D. Answer: T, D, D, rest. Turn the bow on every note. As you play, let your voice softly follow the rise and fall. This little piece is not traditional: we wrote it for the lesson.",
+            "bak": "Does your voice rise on T too?",
+            "kurtarma": "If both at once is hard, hum first, then play.",
+            "ipucu": "Voice and string side by side."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tizita dinle",
+          "anlatim": "Azmarilerin çok sevdiği tizita, beş sesli bir dizidir ve özlemle anılır. Masenqolu bir tizita kaydı bul, bir dakika dinle. Kemanın şarkıcıyı ne zaman izlediğine, ne zaman süslediğine kulak ver.",
+          "bak": "Çalgı ile sesin birlikte indiği bir yer duydun mu?",
+          "kontrol": "Kayıtta en az bir ortak iniş ya da süsleme yakaladın.",
+          "kurtarma": "Kayıt karışık geliyorsa yalnız yaylı sesi izle.",
+          "ipucu": "Beş ses, bir özlem.",
+          "en": {
+            "baslik": "Listen to tizita",
+            "anlatim": "Tizita, a great favourite of azmaris, is a five-note scale linked with longing. Find a tizita recording with masenqo and listen for a minute. Notice when the fiddle follows the singer and when it decorates.",
+            "bak": "Did you hear voice and fiddle fall together?",
+            "kurtarma": "If the recording is busy, follow only the bowed sound.",
+            "ipucu": "Five notes, one longing."
+          }
+        }
+      ]
+    }
+  ]
+}

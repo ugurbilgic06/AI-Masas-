@@ -1,0 +1,379 @@
+{
+  "dersler": [
+    {
+      "id": "mizwad-1",
+      "enstruman": "mizwad",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Torbayı koltuğunun altına al",
+      "en": "Tuck the bag under your arm",
+      "alt": "Doldur, bas, sürdür",
+      "alt_en": "Fill, press, sustain",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Torbayı yerleştir",
+          "anlatim": "Mizwad, Tunus'un deri torbalı gaydasıdır. Torbayı bir koltuğunun altına al, üfleme borusunu ağzına yaklaştır. Ucunda iki inek boynuzu olan çift boru önünde dursun, ellerin delikleri bulsun.",
+          "bak": "Kolun torbanın yanına yaslanıyor mu?",
+          "kontrol": "Torba koltuğunun altında, iki elin de boruda.",
+          "kurtarma": "Torba kayıyorsa kolunu gövdene biraz daha yaklaştır.",
+          "ipucu": "Kol torbada, eller boruda.",
+          "en": {
+            "baslik": "Place the bag",
+            "anlatim": "The mizwad is Tunisia's bagpipe with a skin bag. Put the bag under one arm and bring the blowpipe to your mouth. Let the double pipe, tipped with two cow horns, hang in front so your hands can find the holes.",
+            "bak": "Is your arm resting against the side of the bag?",
+            "kurtarma": "If the bag slides, bring your arm closer to your body.",
+            "ipucu": "Arm on the bag, hands on the pipes."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört nefeste doldur",
+          "anlatim": "X burada torbaya verilen bir nefestir. Birde, üçte, beşte ve yedide üfle, aradaki sayılarda nefes al. Kolunla henüz basma. Başın dönerse bırak ve dinlen, acele yok.",
+          "bak": "Torba her nefeste biraz daha geriliyor mu?",
+          "kontrol": "Torba kolunun altında dolu ve esnek.",
+          "kurtarma": "Torba dolmuyorsa daha uzun ve sakin üfle.",
+          "ipucu": "Üfle, al, üfle, al.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Fill it in four breaths",
+            "anlatim": "Here X is one breath into the bag. Blow on one, three, five and seven, and breathe in on the counts between. Do not press with your arm yet. If you feel dizzy, stop and rest; there is no hurry.",
+            "bak": "Does the bag tighten a little with each breath?",
+            "kurtarma": "If the bag does not fill, blow longer and more calmly.",
+            "ipucu": "Blow, breathe, blow, breathe."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kolunla sesi başlat",
+          "anlatim": "Torba doluyken X, kolunla basmaya başladığın andır. Birde bas ve dörde kadar aynı güçte tut. Beşten sekize kadar gevşet ve torbayı yeniden doldur. Kamışlar basınçla titrer.",
+          "bak": "Ağzın boştayken de ses çıkıyor mu?",
+          "kontrol": "Sesi nefesin değil, kolun yönetiyor.",
+          "kurtarma": "Ses gıcırdayıp susuyorsa biraz daha kararlı bas.",
+          "ipucu": "Kol, çalgının ciğeridir.",
+          "hedef": {
+            "vurus": "X - - - - - - - X - - - - - - -",
+            "tempo": 80,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Start the sound with your arm",
+            "anlatim": "With the bag full, X is the moment your arm starts to press. Press on one and hold the same force through four. From five to eight release and refill the bag. The reeds vibrate from the pressure.",
+            "bak": "Is there sound even when your mouth is idle?",
+            "kurtarma": "If it squeaks and dies, press a little more firmly.",
+            "ipucu": "The arm is the instrument's lung."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizwad-2",
+      "enstruman": "mizwad",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Hiç kesilmeyen ses",
+      "en": "The sound that never breaks",
+      "alt": "Nefes ve kol nöbetleşir",
+      "alt_en": "Breath and arm take turns",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Nöbet değiştir",
+          "anlatim": "Ses sürerken birde ve ikide torbaya üfle, üç ve dörtte burnundan nefes al. Nefes alırken kolun biraz daha basar, üflerken biraz gevşer. X üflediğin sayıdır.",
+          "bak": "Nefes alırken ses zayıflıyor mu?",
+          "kontrol": "Dört tur boyunca ses hiç kopmuyor.",
+          "kurtarma": "Kopuyorsa daha kısa nefes al ve kolunu erken devreye sok.",
+          "ipucu": "Ağız dinlenir, kol çalışır.",
+          "hedef": {
+            "vurus": "X X - - X X - - X X - - X X - -",
+            "tempo": 72,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Take turns",
+            "anlatim": "While the sound goes on, blow into the bag on one and two, and breathe in through your nose on three and four. The arm presses a little more as you inhale and eases as you blow. X marks a count where you blow.",
+            "bak": "Does the sound weaken while you inhale?",
+            "kurtarma": "If it breaks, inhale more briefly and let the arm come in earlier.",
+            "ipucu": "The mouth rests, the arm works."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Basıncı eşitle",
+          "anlatim": "Fazla hava sesi oynatır, az hava düşürür. Birde kolunu biraz fazla bastır, beşte eski güce dön. X değişim anlarıdır. Sesin nasıl yer değiştirdiğini dinle, sonra onu sabit tutmaya çalış.",
+          "bak": "Beşten sonra ses eski yerine dönüyor mu?",
+          "kontrol": "Kolundaki değişikliği kulağınla yakalıyorsun.",
+          "kurtarma": "Fark duymuyorsan değişikliği biraz büyüt, ama torbayı ezme.",
+          "ipucu": "Kulak kolu düzeltir.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Even out the pressure",
+            "anlatim": "Extra air shifts the note and too little lets it sag. On one press slightly harder, on five return to the earlier force. X marks the changes. Listen to how the note moves, then try to keep it steady.",
+            "bak": "Does the note settle back after five?",
+            "kurtarma": "If you hear no change, exaggerate a bit, but do not crush the bag.",
+            "ipucu": "The ear corrects the arm."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sekiz sayı dümdüz",
+          "anlatim": "Birde ve beşte torbaya kısa birer nefes ver, geri kalan sayılarda yalnız kolun çalışsın. Amaç iki tur boyunca aynı sesi duymaktır. Kolun yanarsa bırak ve dinlen.",
+          "bak": "Nefes verdiğin anda ses sıçrıyor mu?",
+          "kontrol": "On altı sayı boyunca tek bir düz ses var.",
+          "kurtarma": "Sıçrıyorsa nefesi daha yumuşak ver.",
+          "ipucu": "Kısa nefes, düz ses.",
+          "hedef": {
+            "vurus": "X - - - X - - - X - - - X - - -",
+            "tempo": 76,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Eight level counts",
+            "anlatim": "Give the bag one short breath on one and one on five; on the other counts only the arm works. The aim is to hear the same note for two rounds. If your arm burns, stop and rest.",
+            "bak": "Does the note jump when you blow?",
+            "kurtarma": "If it jumps, blow more gently.",
+            "ipucu": "Short breath, level note."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizwad-3",
+      "enstruman": "mizwad",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Delikler konuşmaya başlıyor",
+      "en": "The holes start to speak",
+      "alt": "Parmakla ses ayırmak",
+      "alt_en": "Separating notes with your fingers",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Alt deliklerle başla",
+          "anlatim": "Çift boruda beş ya da altı delik sırası var. Hepsini kapat. Artık X, parmağının sesi değiştirdiği andır: birde en alttakini aç, beşte kapat. Ses arada hiç susmaz.",
+          "bak": "Ses kesilmeden mi değişiyor?",
+          "kontrol": "İki ayrı ses birbirine yapışık geliyor.",
+          "kurtarma": "Değişim bulanıksa parmağını tek hamlede kaldır.",
+          "ipucu": "Açmak da çalmaktır, kapamak da.",
+          "hedef": {
+            "vurus": "X - - - X - - - X - - - X - - -",
+            "tempo": 80,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Begin with the lower holes",
+            "anlatim": "The double pipe has five or six rows of holes. Cover them all. From now on X is the moment your finger changes the note: open the lowest on one, close it on five. The sound never stops in between.",
+            "bak": "Does the note change without a gap?",
+            "kurtarma": "If the change is blurry, lift the finger in one move.",
+            "ipucu": "Opening plays, closing plays."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Hızlı kapı",
+          "anlatim": "Birde aç, ikide kapat, üçte aç, dörtte kapat. Sonra dört sayı kapalı kal. Mizwadda sus yoktur; uzun kapalı ses, ezginin dinlendiği yerdir.",
+          "bak": "Kolun parmaklarla birlikte hızlanıyor mu?",
+          "kontrol": "Dört çabuk değişimden sonra uzun bir ses geliyor.",
+          "kurtarma": "Kol da oynuyorsa önce kolu, sonra parmağı düşün.",
+          "ipucu": "Parmak oynak, kol sakin.",
+          "hedef": {
+            "vurus": "X X X X - - - - X X X X - - - -",
+            "tempo": 88,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "A quick door",
+            "anlatim": "Open on one, close on two, open on three, close on four. Then stay covered for four counts. The mizwad has no rests; the long covered note is where the tune gets its rest.",
+            "bak": "Does your arm speed up along with the fingers?",
+            "kurtarma": "If the arm jerks too, set the arm first, then think of the finger.",
+            "ipucu": "Lively finger, calm arm."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki parmaklı cümle",
+          "anlatim": "Birde en alttakini aç, üçte bir üsttekini de aç, beşte üsttekini kapat, yedide hepsini kapat. Her değişim iki sayı sürer. Bu küçük tepe bir alıştırmadır.",
+          "bak": "Üçteki ses cümlenin tepesi gibi mi?",
+          "kontrol": "Ezgi çıkıyor ve aynı yerden iniyor.",
+          "kurtarma": "Sıra karışırsa parmak adlarını yüksek sesle say.",
+          "ipucu": "Aç, aç, kapat, kapat.",
+          "hedef": {
+            "vurus": "X - X - X - X - X - X - X - X -",
+            "tempo": 92,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "A two-finger phrase",
+            "anlatim": "Open the lowest on one, the next one up on three, close that upper one on five, and cover everything on seven. Each change lasts two counts. This little hill is an exercise.",
+            "bak": "Does the note on three feel like the top of the phrase?",
+            "kurtarma": "If the order slips, name the fingers out loud.",
+            "ipucu": "Open, open, close, close."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizwad-4",
+      "enstruman": "mizwad",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Fezzani: düğünün ritmi",
+      "en": "Fezzani: the wedding rhythm",
+      "alt": "Geleneksel kalıbı parmağa taşımak",
+      "alt_en": "Moving a traditional pattern to the fingers",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Kalıbı el çırparak öğren",
+          "anlatim": "Mizwad şarkılarının başlıca ritimlerinden biri fezzanidir. Çalgıyı bırak ve el çırp: bir, iki, dört, beş, yedi. Üç, altı ve sekizde sus. İki tur yap.",
+          "bak": "Dört ve beş yan yana mı geliyor?",
+          "kontrol": "Beş vuruşluk kalıp kendi kendine dönüyor.",
+          "kurtarma": "Şaşırırsan yavaşla ve sekize kadar sesli say.",
+          "ipucu": "Bir iki, dört beş, yedi.",
+          "hedef": {
+            "vurus": "X X - X X - X - X X - X X - X -",
+            "tempo": 112,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Learn it by clapping",
+            "anlatim": "One of the main rhythms of mizwad songs is the fezzani. Put the instrument down and clap: one, two, four, five, seven. Stay silent on three, six and eight. Do two rounds.",
+            "bak": "Do four and five fall side by side?",
+            "kurtarma": "If you get lost, slow down and count to eight aloud.",
+            "ipucu": "One two, four five, seven."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız kalın vuruşlar",
+          "anlatim": "Davulcunun kalın sesi birde ve beşte gelir. Torbayı doldur, yalnız bu iki sayıda parmağını oynat: birde en alttakini aç, beşte kapat. Kalıbın öbür vuruşlarını kafandan say.",
+          "bak": "Parmağın davulla aynı anda mı düşüyor?",
+          "kontrol": "Ezgi, ritmin iki ayağına basıyor.",
+          "kurtarma": "Kayıyorsan ayağınla bir ve beşe vur.",
+          "ipucu": "Bir ve beş zemindir.",
+          "hedef": {
+            "vurus": "X - - - X - - - X - - - X - - -",
+            "tempo": 120,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Only the heavy strokes",
+            "anlatim": "The drummer's low sound comes on one and five. Fill the bag and move your finger only on those counts: open the lowest on one, close it on five. Count the other strokes in your head.",
+            "bak": "Does your finger land with the drum?",
+            "kurtarma": "If you drift, tap your foot on one and five.",
+            "ipucu": "One and five are the floor."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bütün kalıbı parmakla çal",
+          "anlatim": "Şimdi beş vuruşun hepsinde parmak değişsin: birde aç, ikide kapat, dörtte aç, beşte kapat, yedide aç. Sekizde kapatıp başa dön. Ritmin kendisi geleneksel, parmaklar alıştırmadır.",
+          "bak": "Üçte ve altıda parmağın duruyor mu?",
+          "kontrol": "Boruda el çırptığın kalıbın aynısı var.",
+          "kurtarma": "Dolaşıyorsa el çırpmaya bir tur geri dön.",
+          "ipucu": "Parmak artık darbuka gibi.",
+          "hedef": {
+            "vurus": "X X - X X - X - X X - X X - X -",
+            "tempo": 104,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Finger the whole pattern",
+            "anlatim": "Now change the finger on all five strokes: open on one, close on two, open on four, close on five, open on seven. Close quietly on eight and go round. The rhythm is traditional, the fingering is an exercise.",
+            "bak": "Is your finger still on three and six?",
+            "kurtarma": "If it tangles, go back to clapping for a round.",
+            "ipucu": "The finger now acts like a darbuka."
+          }
+        }
+      ]
+    },
+    {
+      "id": "mizwad-5",
+      "enstruman": "mizwad",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dönüp gelen ezgi",
+      "en": "The tune that keeps returning",
+      "alt": "Tekrar, yanıt ve küçük parça",
+      "alt_en": "Repetition, reply and a short piece",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Cümleyi dört kez döndür",
+          "anlatim": "Mizwad şarkılarında kısa bir ezgi defalarca yinelenir. Birde aç, üçte ikinciyi aç, dörtte onu kapat, beşte hepsini kapat ve sekize dek bekle. Bunu dört kez, hiç değiştirmeden çal.",
+          "bak": "Dördüncü tur birincinin eşi mi?",
+          "kontrol": "Ezgi artık düşünmeden dönüyor.",
+          "kurtarma": "Değişiyorsa iki tur çal, dur, yeniden başla.",
+          "ipucu": "Aynı kalmak da ustalıktır.",
+          "hedef": {
+            "vurus": "X - X X X - - - X - X X X - - - X - X X X - - - X - X X X - - -",
+            "tempo": 108,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Turn the phrase four times",
+            "anlatim": "In mizwad songs a short tune is repeated many times. Open one on one, the second on three, close it on four, cover all on five and wait to eight. Play this four times without changing it.",
+            "bak": "Is the fourth round a twin of the first?",
+            "kurtarma": "If it drifts, play two rounds, stop, begin again.",
+            "ipucu": "Staying the same is a skill."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Şarkıcıya yanıt ver",
+          "anlatim": "İlk dört sayıda hepsi kapalı dur ve içinden bir söz söyle. Beş, altı ve yedide aç, kapat, aç; sekizde yine kapat. Mizwad düz sesle şarkıcıya yer açar, sonra konuşur.",
+          "bak": "Dört sayı beklerken sesin düz kalıyor mu?",
+          "kontrol": "Söz ve yanıt birbirinin üstüne binmiyor.",
+          "kurtarma": "Erken giriyorsan dördü yüksek sesle söyle.",
+          "ipucu": "Dört dinle, dört söyle.",
+          "hedef": {
+            "vurus": "- - - - X X X X - - - - X X X X",
+            "tempo": 100,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Answer a singer",
+            "anlatim": "For the first four counts stay covered and sing a line in your head. On five, six and seven open, close, open; on eight close again. The mizwad makes room for the singer with a level note, then speaks.",
+            "bak": "Does your note stay level during the four counts of waiting?",
+            "kurtarma": "If you come in early, say four out loud.",
+            "ipucu": "Listen for four, speak for four."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük düğün parçası",
+          "anlatim": "Sekiz sayı düz sesle başla, birde bir kez aç ve öyle tut. Sonra iki tur fezzani çal, en son hepsini kapatıp sekiz sayı bekle. Bu parça bu ders için yazıldı. Bitince kolunu dinlendir.",
+          "bak": "Başlangıç ve bitiş aynı sakinlikte mi?",
+          "kontrol": "Sakin, hareketli, sakin üç bölüm duyuyorsun.",
+          "kurtarma": "Hava yetmiyorsa ritimden önce torbayı doldur.",
+          "ipucu": "Sakin gir, oyna, sakin çık.",
+          "hedef": {
+            "vurus": "X - - - - - - - X X - X X - X - X X - X X - X - X - - - - - - -",
+            "tempo": 104,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "A little wedding piece",
+            "anlatim": "Begin with eight counts of a level note: open once on one and keep it. Then play two rounds of fezzani, and finally cover all on one and hold for eight. This piece was written for this lesson. Rest your arm afterward.",
+            "bak": "Are the start and the end equally calm?",
+            "kurtarma": "If the air runs low, fill the bag before the rhythm.",
+            "ipucu": "Enter calm, dance, leave calm."
+          }
+        }
+      ]
+    }
+  ]
+}

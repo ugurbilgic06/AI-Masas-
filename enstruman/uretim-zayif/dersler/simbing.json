@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "simbing-1",
+   "enstruman": "simbing",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Çubukları kavra",
+   "en": "Grip the two sticks",
+   "alt": "Tutuş ve iki başparmak",
+   "alt_en": "The hold and the two thumbs",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Teller sana baksın",
+     "anlatim": "Simbing, Batı Afrika'da avcıların su kabağı gövdeli arpıdır; Mali'de simbi denir. Ayakta dur, teller sana baksın. Gövdeden çıkan iki düz çubuğu iki elinle tut. Başparmakların ve işaret parmakların serbest kalsın.",
+     "bak": "İki başparmağın da tellere yetişiyor mu?",
+     "kontrol": "Çubuklar avuçlarında, dört parmağın çalmaya hazır.",
+     "kurtarma": "Ayakta zor geliyorsa otur, tutuşu öyle öğren.",
+     "ipucu": "Öteki parmaklar tutar, dördü çalar.",
+     "en": {
+      "baslik": "Strings facing you",
+      "anlatim": "The simbing is the gourd harp of West African hunters; in Mali it is called simbi. Stand with the strings facing you. Hold the two straight sticks that rise from the body. Keep your thumbs and index fingers free.",
+      "bak": "Can both thumbs reach the strings?",
+      "kurtarma": "If standing is hard, sit down and learn the grip that way.",
+      "ipucu": "The other fingers hold, these four play."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sol başparmak",
+     "anlatim": "Sol başparmağına yakın bir tel seç. D bu sestir. Dörde kadar say ve her sayıda bir kez çek. Öteki parmakların çubuğu bırakmasın. Metal telli çalgıda parmağın acırsa dinlen.",
+     "bak": "Çekerken çubuğu hâlâ tutuyor musun?",
+     "kontrol": "Dört eşit ses duyuyorsun, çalgı sallanmıyor.",
+     "kurtarma": "Çalgı oynuyorsa kavrayışı biraz sıklaştır.",
+     "ipucu": "Tut ve çek.",
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Left thumb",
+      "anlatim": "Choose a string close to your left thumb. D is this sound. Count to four and pluck it once on each count. Do not let the other fingers leave the stick. On a metal-strung harp, rest if your finger hurts.",
+      "bak": "Do you still hold the stick as you pluck?",
+      "kurtarma": "If the harp moves, firm up the grip a little.",
+      "ipucu": "Hold and pluck."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ başparmak",
+     "anlatim": "Şimdi sağ başparmağına yakın başka bir tel seç. T bu sestir. Dört kez çek. Simbinin genellikle yedi teli tek sıradadır, bu yüzden iki elin aynı sıraya iki yandan uzanır.",
+     "bak": "Sağ elin farklı bir tel mi çekiyor?",
+     "kontrol": "T, D'den farklı bir ses veriyor.",
+     "kurtarma": "İki ses aynıysa bir yan tele geç.",
+     "ipucu": "Tek sıra, iki el.",
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Right thumb",
+      "anlatim": "Now choose another string close to your right thumb. T is this sound. Pluck it four times. The simbi usually has seven strings in a single row, so both hands reach into the same row from two sides.",
+      "bak": "Is the right hand on a different string?",
+      "kurtarma": "If both sound the same, move to the next string.",
+      "ipucu": "One row, two hands."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simbing-2",
+   "enstruman": "simbing",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Dört parmak buluşur",
+   "en": "Four fingers meet",
+   "alt": "Başparmaklar ve işaret parmağı",
+   "alt_en": "Thumbs and index finger",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki başparmak sırayla",
+     "anlatim": "Birde sol D, ikide sağ T, üçte D, dörtte T. Çubukları sıkma, elin gerilirse başparmak yavaşlar. Aynı iki telde kal ve sayıyı bozma.",
+     "bak": "Başparmaklar sırayla mı çekiyor?",
+     "kontrol": "İki ses düzenli olarak yer değiştiriyor.",
+     "kurtarma": "Karışırsa sol, sağ de.",
+     "ipucu": "Gevşek el, çevik parmak.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Thumbs in turn",
+      "anlatim": "Left D on one, right T on two, D on three, T on four. Do not squeeze the sticks; a tense hand slows the thumb. Stay on the same two strings and keep the count.",
+      "bak": "Do the thumbs take turns?",
+      "kurtarma": "If you mix them up, say left, right.",
+      "ipucu": "Loose hand, quick thumb."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İşaret parmağı katılır",
+     "anlatim": "Sağ işaret parmağın için üçüncü bir tel seç. K bu sestir. Birde K, ikide sus, üçte K, dörtte sus. Çizgi sus demektir. Başparmaklar bu kez dinleniyor.",
+     "bak": "Yalnız işaret parmağı mı oynuyor?",
+     "kontrol": "İki K ve iki boşluk, iki kez geliyor.",
+     "kurtarma": "Parmak tele takılıyorsa daha kısa bir hareket yap.",
+     "ipucu": "K, sağ işaret parmağı.",
+     "hedef": {
+      "desen": "K-K-K-K-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The index finger joins",
+      "anlatim": "Choose a third string for your right index finger. K is this sound. K on one, rest on two, K on three, rest on four. A dash means rest. This time the thumbs rest.",
+      "bak": "Is only the index finger moving?",
+      "kurtarma": "If the finger catches, make the movement shorter.",
+      "ipucu": "K is the right index finger."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç parmak, üç tel",
+     "anlatim": "Birde D, ikide T, üçte K, dörtte T çal. Sağ elin başparmağı ve işaret parmağı sırayla çalışır, sol başparmak başı tutar. Kalıbı iki kez döndür.",
+     "bak": "Dörtte yeniden sağ başparmak mı var?",
+     "kontrol": "Üç ayrı ses dönüyor, baş hep D.",
+     "kurtarma": "Zorsa önce yalnız T K T çal.",
+     "ipucu": "Sol başlatır, sağ sürdürür.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three fingers, three strings",
+      "anlatim": "Play D on one, T on two, K on three, T on four. The right thumb and index finger take turns while the left thumb marks the start. Turn the pattern round twice.",
+      "bak": "Is the right thumb back on count four?",
+      "kurtarma": "If it is hard, play only T K T first.",
+      "ipucu": "Left starts, right carries on."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simbing-3",
+   "enstruman": "simbing",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üçe bölünen sayı",
+   "en": "The count in three",
+   "alt": "Avcı müziğinin üçlü akışı",
+   "alt_en": "The three-part flow of hunters' music",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir-ve-de",
+     "anlatim": "Simbiden gelen Kulanjan ezgisinde her sayı üçe bölünür. Önce yalnız sol başparmakla dene: her sayıda üç eşit D. Bir-ve-de, iki-ve-de diye say. Dört sayıda on iki ses çıkar.",
+     "bak": "Üç ses birbirine eşit mi?",
+     "kontrol": "Her sayıda üç eşit ses duyuyorsun.",
+     "kurtarma": "Dağılırsa ayağını yalnız sayılarda yere vur.",
+     "ipucu": "Üç küçük adım, bir sayı.",
+     "hedef": {
+      "desen": "DDDDDDDDDDDD",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "One-and-a",
+      "anlatim": "In Kulanjan, a tune that comes from the simbi, each count splits into three. First try it with the left thumb alone: three even Ds in each count. Say one-and-a, two-and-a. Four counts give twelve sounds.",
+      "bak": "Are the three sounds even?",
+      "kurtarma": "If it falls apart, tap your foot only on the counts.",
+      "ipucu": "Three small steps, one count."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç parmak, bir sayı",
+     "anlatim": "Her sayının üç parçasını üç parmağa dağıt: D T K. Dört sayı boyunca sürdür. Sol başparmak sayının başını, sağ başparmak ve işaret parmağı kalanını çalar.",
+     "bak": "Her sayının başında D mi var?",
+     "kontrol": "D T K dalgası dört kez geliyor.",
+     "kurtarma": "Parmak sırası bozulursa bir sayıda durup yeniden başla.",
+     "ipucu": "Her sayı bir dalga.",
+     "hedef": {
+      "desen": "DTKDTKDTKDTK",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Three fingers, one count",
+      "anlatim": "Share the three parts of each count among three fingers: D T K. Keep it going for four counts. The left thumb plays the start of the count, the right thumb and index finger play the rest.",
+      "bak": "Is D at the start of each count?",
+      "kurtarma": "If the order breaks, stop after one count and start again.",
+      "ipucu": "Every count is a wave."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Baştaki ve sondaki",
+     "anlatim": "Her sayıda ilk parça D, orta parça sus, son parça T olsun: D sus T. Dört sayı boyunca yinele. Müzik böyle topallar gibi, ama düzenli yürür.",
+     "bak": "Ortadaki parça gerçekten boş mu?",
+     "kontrol": "Uzun, kısa, uzun, kısa bir yürüyüş duyuyorsun.",
+     "kurtarma": "Eşit çıkıyorsa bir-ve-de sözünde ve'yi fısılda.",
+     "ipucu": "Uzun, kısa.",
+     "hedef": {
+      "desen": "D-TD-TD-TD-T",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "The first and the last",
+      "anlatim": "In each count the first part is D, the middle part is a rest, the last part is T: D rest T. Repeat it for four counts. The music walks with a limp, but steadily.",
+      "bak": "Is the middle part really empty?",
+      "kurtarma": "If it sounds even, whisper the and of one-and-a.",
+      "ipucu": "Long, short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simbing-4",
+   "enstruman": "simbing",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Büyük örgü",
+   "en": "The wide weave",
+   "alt": "İki sayıya üç eşit ses",
+   "alt_en": "Three even sounds over two counts",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Önce altı parça",
+     "anlatim": "Altı eşit parça say: bir, iki, üç, dört, beş, altı. Birde, üçte ve beşte bir tel çek, ötekilerde sus. X bir çekiştir. Çektiğin üç ses birbirine eşit uzaklıkta olsun.",
+     "bak": "Çift sayılarda sessiz misin?",
+     "kontrol": "Altı sayıda üç eşit aralıklı ses var, iki kez.",
+     "kurtarma": "Kaçırıyorsan önce tek sayıları yüksek sesle söyle.",
+     "ipucu": "Tek sayılarda çek.",
+     "hedef": {
+      "vurus": "X - X - X - X - X - X -",
+      "tempo": 100,
+      "olcu": 6
+     },
+     "en": {
+      "baslik": "Six parts first",
+      "anlatim": "Count six even parts: one, two, three, four, five, six. Pluck a string on one, three and five, rest on the others. X is one pluck. The three sounds should be evenly spaced.",
+      "bak": "Are you silent on the even numbers?",
+      "kurtarma": "If you miss, first say the odd numbers aloud.",
+      "ipucu": "Pluck on the odd numbers."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki sayının üstüne üç ses",
+     "anlatim": "Aynı üç sesi şimdi iki sayıya yay. Bir-ve-de, iki-ve-de say: D birde, T birin de'sinde, K ikinin ve'sinde gelir. Bu örgü Kulanjan'ın ritim temeli olarak gösterilir. İki kez çal.",
+     "bak": "Ayağın yalnız iki sayıda mı vuruyor?",
+     "kontrol": "Ayağın iki vururken elin üç eşit ses çalıyor.",
+     "kurtarma": "Zorsa ayağı bırak, önce yalnız eli çal.",
+     "ipucu": "Ayak iki, el üç.",
+     "hedef": {
+      "desen": "D-T-K-D-T-K-",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Three sounds over two counts",
+      "anlatim": "Spread the same three sounds over two counts. Say one-and-a, two-and-a: D on one, T on the a of one, K on the and of two. This weave is given as the rhythmic base of Kulanjan. Play it twice.",
+      "bak": "Does your foot tap only the two counts?",
+      "kurtarma": "If it is hard, leave the foot out and play the hand alone.",
+      "ipucu": "Foot two, hand three."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dalga ve örgü",
+     "anlatim": "İlk iki sayıda D T K, D T K dalgasını çal. Son iki sayıda örgüye geç: D sus T sus K sus. Parçaların hızı hiç değişmez, yalnız kimi parça susar.",
+     "bak": "Geçişte küçük parçaların hızı aynı mı?",
+     "kontrol": "Önce dolu, sonra seyrek bir akış duyuyorsun.",
+     "kurtarma": "Geçişte duruyorsan bir-ve-de saymayı kesme.",
+     "ipucu": "Dolu, sonra seyrek.",
+     "hedef": {
+      "desen": "DTKDTKD-T-K-",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Wave, then weave",
+      "anlatim": "In the first two counts play the wave D T K, D T K. In the last two counts change to the weave: D rest T rest K rest. The small parts never change speed; some of them simply fall silent.",
+      "bak": "Is the speed of the small parts the same at the change?",
+      "kurtarma": "If you stop there, keep saying one-and-a.",
+      "ipucu": "Full, then sparse."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simbing-5",
+   "enstruman": "simbing",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Kabak davul olur",
+   "en": "The gourd becomes a drum",
+   "alt": "Gövdeye hafif vuruşlar",
+   "alt_en": "Light taps on the body",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "İki kişilik çalgı",
+     "anlatim": "Tellerin sesine kabağın sesi de katılabilir: kaynaklar şarkıcının su kabağına çubuklarla vurduğunu anlatır. Bir arkadaşın varsa ona ince bir çubuk ver. Yalnızsan kucağındaki bir kutuyu kullan.",
+     "bak": "Vurulacak yer tellerden uzak mı?",
+     "kontrol": "Hafif, tok bir ses çıkıyor.",
+     "kurtarma": "Ses sertse çubuğu daha gevşek tut.",
+     "ipucu": "Kabak kırılabilir, hafif vur.",
+     "en": {
+      "baslik": "An instrument for two",
+      "anlatim": "The sound of the gourd can join the strings: sources tell of the singer tapping the gourd with sticks. If you have a friend, give them a thin stick. If you are alone, use a box on your lap.",
+      "bak": "Is the tapping spot away from the strings?",
+      "kurtarma": "If the sound is harsh, hold the stick more loosely.",
+      "ipucu": "A gourd can crack, so tap lightly."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Vuran kişinin işi",
+     "anlatim": "X kabağa ya da kutuya bir vuruştur. Birde ve üçte vur, ikide ve dörtte sus. Vuran kişi hızı taşır, çalan kişi onu dinler. İki tur yap, sonra görev değiştirin.",
+     "bak": "Vuruşlar bir ve üçte mi?",
+     "kontrol": "Dört vuruş eşit aralıkla geliyor.",
+     "kurtarma": "Hız kayıyorsa birlikte yüksek sesle sayın.",
+     "ipucu": "Az vur, düzgün vur.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The tapper's job",
+      "anlatim": "X is one tap on the gourd or box. Tap on one and three, rest on two and four. The tapper carries the speed and the player listens. Do two rounds, then swap jobs.",
+      "bak": "Are the taps on one and three?",
+      "kurtarma": "If the speed drifts, count aloud together.",
+      "ipucu": "Tap little, tap evenly."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tel ve kabak",
+     "anlatim": "Yalnız bu alıştırmada K kabağa ya da kutuya vuruştur. Birde sol başparmak D, ikide vuruş K, üçte sağ başparmak T, dörtte vuruş K. Tek başınaysan yavaş çal ya da vuruşu ayağınla yap.",
+     "bak": "Vuruşlar iki ve dörtte mi?",
+     "kontrol": "Tel, vuruş, tel, vuruş sırası şaşmıyor.",
+     "kurtarma": "Yetişemiyorsan vuruşu arkadaşına bırak.",
+     "ipucu": "Bir tel, bir kabak.",
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 50,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "String and gourd",
+      "anlatim": "In this exercise only, K is a tap on the gourd or box. Left thumb D on one, tap K on two, right thumb T on three, tap K on four. If you are alone, play slowly or tap with your foot.",
+      "bak": "Are the taps on two and four?",
+      "kurtarma": "If you cannot keep up, leave the taps to your friend.",
+      "ipucu": "One string, one gourd."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simbing-6",
+   "enstruman": "simbing",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Avcı müzikçisinin izinde",
+   "en": "In the footsteps of the hunters' musician",
+   "alt": "Soru, cevap ve küçük parça",
+   "alt_en": "Question, answer and a small piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "K yeniden sağ işaret parmağıdır. Soru iki sayı: D T K, T sus sus. Cevap iki sayı: K T D, D sus sus. Her sayı üç parçadır. Cevap sol başparmakta dinlenir.",
+     "bak": "Cevap K ile başlayıp D ile mi bitiyor?",
+     "kontrol": "İki kısa cümle ve aralarında soluk var.",
+     "kurtarma": "Uzun gelirse her cümleyi ayrı çalış.",
+     "ipucu": "Soru açık, cevap kapalı.",
+     "hedef": {
+      "desen": "DTKT--KTDD--",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "K is the right index finger again. Question, two counts: D T K, T rest rest. Answer, two counts: K T D, D rest rest. Each count has three parts. The answer comes to rest on the left thumb.",
+      "bak": "Does the answer start on K and end on D?",
+      "kurtarma": "If it feels long, practise each phrase alone.",
+      "ipucu": "The question is open, the answer closes."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Öyküye zemin",
+     "anlatim": "Avcıların müzikçisi av ve hayvanlar üstüne öykülü şarkılar söyler. Bu müzik törenlerde de yer alır, ona saygıyla yaklaşırız. Bizim alıştırma zeminimiz: D sus T, K sus T. Dört sayı boyunca iki kez çal.",
+     "bak": "K ikinci ve dördüncü sayının başında mı?",
+     "kontrol": "Kalıp yürüyüş gibi düzgün dönüyor.",
+     "kurtarma": "Kayıyorsan yalnız D ve K'yi sayılarda çal.",
+     "ipucu": "Zemin sakin olur.",
+     "hedef": {
+      "desen": "D-TK-TD-TK-T",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "A ground for a story",
+      "anlatim": "The hunters' musician sings narrative songs about the hunt and the animals. This music also belongs to ceremonies, so we approach it with respect. Our practice ground is D rest T, K rest T. Play it twice over four counts.",
+      "bak": "Is K at the start of counts two and four?",
+      "kurtarma": "If it slips, play only D and K on the counts.",
+      "ipucu": "A ground stays calm."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Bu parçayı ders için yazdık, geleneksel değildir. Sekiz sayı var: önce iki dalga D T K, sonra örgü D sus T sus K sus, sonra yine iki dalga, sonunda D sus sus, D sus sus.",
+     "bak": "Örgü üçüncü sayıda mı başlıyor?",
+     "kontrol": "Sekiz sayıyı durmadan çalıp iki sakin D ile bitiriyorsun.",
+     "kurtarma": "Takılırsan dalga, örgü, dalga, son diye bölümle.",
+     "ipucu": "Dalga, örgü, dalga, son.",
+     "hedef": {
+      "desen": "DTKDTKD-T-K-DTKDTKD--D--",
+      "tempo": 45,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "We wrote this piece for the lesson; it is not traditional. It has eight counts: two waves D T K, then the weave D rest T rest K rest, two waves again, and at the end D rest rest, D rest rest.",
+      "bak": "Does the weave start on count three?",
+      "kurtarma": "If you stumble, split it: wave, weave, wave, ending.",
+      "ipucu": "Wave, weave, wave, ending."
+     }
+    }
+   ]
+  }
+ ]
+}

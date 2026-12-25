@@ -1,461 +1,461 @@
 {
- "dersler": [
-  {
-   "id": "goema-1",
-   "enstruman": "goema",
-   "seviye": "Çırak",
-   "sira": 1,
-   "baslik": "Fıçıdan doğan davul",
-   "en": "A drum born from a barrel",
-   "alt": "Davulu tanı, koltuğunun altına al, ilk avuç vuruşunu yap",
-   "alt_en": "Meet the drum, tuck it under your arm and play your first palm strokes",
-   "dk": 4,
-   "adimlar": [
+  "dersler": [
     {
-     "tur": "durus",
-     "baslik": "Fıçı ve deri",
-     "anlatim": "Goema, Güney Afrika'nın Cape Town kentinden küçük bir el davuludur. Eskiden gemilerde su ya da şarap taşıyan bir fıçının tek ağzına deri gerilerek yapılırdı. Davulunda derili ağzı ve gövdenin fıçı kavisini bul.",
-     "bak": "Gövdenin ortası şişkin mi?",
-     "kontrol": "Derili ağzı ve fıçı biçimini parmağınla gösterdin.",
-     "kurtarma": "Elinde goema yoksa küçük bir el davulunda tek derili yüzü seç.",
-     "ipucu": "Fıçı gövde, tek deri.",
-     "en": {
-      "baslik": "Barrel and skin",
-      "anlatim": "The goema is a small hand drum from Cape Town, South Africa. It used to be made by stretching a skin over one end of a barrel that had carried water or wine on ships. On your drum, find the skin end and the barrel curve.",
-      "bak": "Does the body bulge in the middle?",
-      "kurtarma": "No goema at hand? Pick the single skin side of a small hand drum.",
-      "ipucu": "Barrel body, one skin."
-     }
+      "id": "goema-1",
+      "enstruman": "goema",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Fıçıdan doğan davul",
+      "en": "A drum born from a barrel",
+      "alt": "Davulu tanı, koltuğunun altına al, ilk avuç vuruşunu yap",
+      "alt_en": "Meet the drum, tuck it under your arm and play your first palm strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Fıçı ve deri",
+          "anlatim": "Goema, Güney Afrika'nın Cape Town kentinden küçük bir el davuludur. Eskiden gemilerde su ya da şarap taşıyan bir fıçının tek ağzına deri gerilerek yapılırdı. Davulunda derili ağzı ve gövdenin fıçı kavisini bul.",
+          "bak": "Gövdenin ortası şişkin mi?",
+          "kontrol": "Derili ağzı ve fıçı biçimini parmağınla gösterdin.",
+          "kurtarma": "Elinde goema yoksa küçük bir el davulunda tek derili yüzü seç.",
+          "ipucu": "Fıçı gövde, tek deri.",
+          "en": {
+            "baslik": "Barrel and skin",
+            "anlatim": "The goema is a small hand drum from Cape Town, South Africa. It used to be made by stretching a skin over one end of a barrel that had carried water or wine on ships. On your drum, find the skin end and the barrel curve.",
+            "bak": "Does the body bulge in the middle?",
+            "kurtarma": "No goema at hand? Pick the single skin side of a small hand drum.",
+            "ipucu": "Barrel body, one skin."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Koltuk altında taşı",
+          "anlatim": "Davulu sol koltuğunun altına al. Askısı varsa omzundan geçir. İki avucun da deriye yetişmeli. Ağır gelirse otur, omzun ağrırsa bırak ve dinlen.",
+          "bak": "Sol kolun davulu tutarken eli serbest mi?",
+          "kontrol": "İki avucun da deriye değiyor ve davul düşmüyor.",
+          "kurtarma": "Kayıyorsa askıyı kısalt ya da oturup kucağına yasla.",
+          "ipucu": "Kol sarar, avuçlar çalar.",
+          "en": {
+            "baslik": "Carry it under your arm",
+            "anlatim": "Tuck the drum under your left arm. If it has a strap, put that over your shoulder. Both palms should reach the skin. If it feels heavy, sit down, and if your shoulder hurts, stop and rest.",
+            "bak": "Is your left hand free while the arm holds the drum?",
+            "kurtarma": "If it slips, shorten the strap or sit and rest it on your lap.",
+            "ipucu": "The arm hugs, the palms play."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dört avuç",
+          "anlatim": "D ana vuruştur: avucunla deriye dolgun bir vuruş. Sağ avuçla başla, sol avuçla sürdür. Dörde kadar sayarken her sayıya bir D düşsün.",
+          "bak": "Sol avuç da deriye tam değiyor mu?",
+          "kontrol": "Dört dolgun ses birbirine eşit uzaklıkta.",
+          "kurtarma": "Sol zor yetişiyorsa davulu biraz öne çevir.",
+          "ipucu": "Sağ avuç, sol avuç.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four palms",
+            "anlatim": "D is the main stroke: a full stroke on the skin with your palm. Begin with the right palm and go on with the left. Let one D fall on each count up to four.",
+            "bak": "Does the left palm land fully too?",
+            "kurtarma": "If the left can hardly reach, turn the drum a little forward.",
+            "ipucu": "Right palm, left palm."
+          }
+        }
+      ]
     },
     {
-     "tur": "durus",
-     "baslik": "Koltuk altında taşı",
-     "anlatim": "Davulu sol koltuğunun altına al, derisi öne baksın. Askısı varsa omzundan geçir. İki avucun da deriye yetişmeli. Ağır gelirse otur, omzun ağrırsa bırak ve dinlen.",
-     "bak": "Sol kolun davulu tutarken eli serbest mi?",
-     "kontrol": "İki avucun da deriye değiyor ve davul düşmüyor.",
-     "kurtarma": "Kayıyorsa askıyı kısalt ya da oturup kucağına yasla.",
-     "ipucu": "Kol sarar, avuçlar çalar.",
-     "en": {
-      "baslik": "Carry it under your arm",
-      "anlatim": "Tuck the drum under your left arm with the skin facing forward. If it has a strap, put that over your shoulder. Both palms should reach the skin. If it feels heavy, sit down, and if your shoulder hurts, stop and rest.",
-      "bak": "Is your left hand free while the arm holds the drum?",
-      "kurtarma": "If it slips, shorten the strap or sit and rest it on your lap.",
-      "ipucu": "The arm hugs, the palms play."
-     }
+      "id": "goema-2",
+      "enstruman": "goema",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Yürüyen davul",
+      "en": "A drum that walks",
+      "alt": "Vuruşlarını adımlarına bağla",
+      "alt_en": "Tie your strokes to your steps",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Her adıma bir D",
+          "anlatim": "Goema yürürken çalınabilecek kadar küçüktür. Olduğun yerde adımla ve her adımda bir D çal: sekiz adım, sekiz vuruş. Avuçların sırayla çalsın.",
+          "bak": "Ayağınla avucun birlikte mi iniyor?",
+          "kontrol": "Sekiz vuruşun her biri bir adımla aynı anda.",
+          "kurtarma": "Ayrılıyorlarsa önce yalnız adımla, sonra avucu ekle.",
+          "ipucu": "Ayak ne derse avuç onu yapar.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One D per step",
+            "anlatim": "The goema is small enough to play while walking. March on the spot and play a D on every step: eight steps, eight strokes. Let your palms take turns.",
+            "bak": "Do foot and palm land together?",
+            "kurtarma": "If they drift apart, march alone first, then add the palm.",
+            "ipucu": "The palm copies the foot."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Adım sürer, davul susar",
+          "anlatim": "Adımların hiç durmasın. İlk iki adımda çal, sonraki iki adımda yalnız yürü. Toplam sekiz adımda bunu iki kez yap.",
+          "bak": "Davul susunca adımların yavaşlıyor mu?",
+          "kontrol": "Sessiz iki adımda da ayakların aynı hızda.",
+          "kurtarma": "Yavaşlıyorsan sessiz adımlarda sol, sağ diye say.",
+          "ipucu": "Ayak saat gibi işler.",
+          "hedef": {
+            "desen": "DD--DD--",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Steps go on, drum rests",
+            "anlatim": "Never stop stepping. Play on the first two steps, then just walk for two. Over eight steps you do this twice.",
+            "bak": "Do your steps slow down when the drum stops?",
+            "kurtarma": "If they do, say left, right on the silent steps.",
+            "ipucu": "Your feet are the clock."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçüncü adıma yük bindir",
+          "anlatim": "Bu turda yalnız bir, üç ve dördüncü adımda çal, ikincide yürü geç. Üçüncü adımdaki vuruşu biraz daha güçlü yap ki yürüyüşün ağırlığı oraya düşsün.",
+          "bak": "Güçlü vuruş hep üçte mi?",
+          "kontrol": "Üçüncü adımın sesi ötekilerden dolgun çıkıyor.",
+          "kurtarma": "Hepsi güçlü çıkıyorsa öteki ikisini fısıltı gibi çal.",
+          "ipucu": "Bir, yürü, ÜÇ, dört.",
+          "hedef": {
+            "desen": "D-DDD-DD",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Put weight on step three",
+            "anlatim": "This time play only on steps one, three and four, and simply walk through step two. Make the stroke on three a bit stronger, so that the weight of the walk falls there.",
+            "bak": "Is the strong stroke always on three?",
+            "kurtarma": "If all are strong, play the other two like a whisper.",
+            "ipucu": "One, walk, THREE, four."
+          }
+        }
+      ]
     },
     {
-     "tur": "vurmali",
-     "baslik": "Dört avuç",
-     "anlatim": "D ana vuruştur: avucunla deriye dolgun bir vuruş. Sağ avuçla başla, sol avuçla sürdür. Dörde kadar sayarken her sayıya bir D düşsün.",
-     "bak": "Sol avuç da deriye tam değiyor mu?",
-     "kontrol": "Dört dolgun ses birbirine eşit uzaklıkta.",
-     "kurtarma": "Sol zor yetişiyorsa davulu biraz öne çevir.",
-     "ipucu": "Sağ avuç, sol avuç.",
-     "hedef": {
-      "desen": "DDDD",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Four palms",
-      "anlatim": "D is the main stroke: a full stroke on the skin with your palm. Begin with the right palm and go on with the left. Let one D fall on each count up to four.",
-      "bak": "Does the left palm land fully too?",
-      "kurtarma": "If the left can hardly reach, turn the drum a little forward.",
-      "ipucu": "Right palm, left palm."
-     }
+      "id": "goema-3",
+      "enstruman": "goema",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kalın temel, ince söz",
+      "en": "Low ground, high talk",
+      "alt": "Deride ikinci bir ses ara ve onu kullan",
+      "alt_en": "Look for a second sound on the skin and use it",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Deride gezin",
+          "anlatim": "Goema kalıbında biri pes, öteki daha tiz iki ses konuşur. Avucunu derinin farklı yerlerine, bazen bütün, bazen yalnız parmaklarla hafifçe vur. Kendi davulunda en kalın ve en ince çıkan iki yeri seç.",
+          "bak": "Seçtiğin iki yerin sesi gerçekten farklı mı?",
+          "kontrol": "Gözün kapalıyken iki sesi birbirinden ayırıyorsun.",
+          "kurtarma": "Fark azsa daha hafif vur, kenara doğru ilerle.",
+          "ipucu": "Bir kalın, bir ince yer seç.",
+          "en": {
+            "baslik": "Wander over the skin",
+            "anlatim": "The goema pattern uses two voices, one low and one higher. Tap lightly on different parts of the skin, sometimes with the whole palm, sometimes with the fingers only. On your own drum, choose the spots that sound lowest and highest.",
+            "bak": "Do your two spots really sound different?",
+            "kurtarma": "If there is little difference, tap more lightly and move outwards.",
+            "ipucu": "Choose one low spot and one high spot."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç D, bir T",
+          "anlatim": "D artık kalın sesin, T ise ince sesindir. Bir, iki ve üçte D, dörtte T çal. İnce ses cümleyi kapatan nokta gibi dursun.",
+          "bak": "T'yi aynı yerden mi çıkarıyorsun?",
+          "kontrol": "Her dördüncü sayıda ince ses duyuluyor.",
+          "kurtarma": "T kayboluyorsa oraya bakarak vur.",
+          "ipucu": "Üç kalın, bir ince.",
+          "hedef": {
+            "desen": "DDDTDDDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Three Ds, one T",
+            "anlatim": "From now on D is your low sound and T your high one. Play D on one, two and three, T on four. Let the high sound close the phrase like a full stop.",
+            "bak": "Do you get T from the same spot each time?",
+            "kurtarma": "If the T gets lost, look at the spot as you strike.",
+            "ipucu": "Three low, one high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek D, üç T",
+          "anlatim": "Şimdi yalnız birde D var. İki, üç, dört ince seslerin. Kalın vuruş yeni turun başladığını haber versin.",
+          "bak": "Biri yitirmeden sürdürebiliyor musun?",
+          "kontrol": "Her turun başında tek kalın ses var.",
+          "kurtarma": "İnce sesler koşuyorsa daha hafif vur, sayıya uy.",
+          "ipucu": "Kalın ses başı gösterir.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One D, three Ts",
+            "anlatim": "Now only the first count is a D. Two, three and four are high. Let the low stroke announce that a new round has begun.",
+            "bak": "Can you go on without losing the one?",
+            "kurtarma": "If the high sounds run away, tap softer and follow the count.",
+            "ipucu": "The low sound marks the start."
+          }
+        }
+      ]
+    },
+    {
+      "id": "goema-4",
+      "enstruman": "goema",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sağ avuç araya girer",
+      "en": "The right palm slips in",
+      "alt": "Sol avuç sayıda, sağ avuç arada",
+      "alt_en": "Left palm on the count, right palm in between",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol tutar, sağ doldurur",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Goemada sol el vuruşu tutar, sağ el ritmi işler. Sol avuç her sayıda D, sağ avuç her ve sözünde T çalsın. İki avuç durmadan yer değiştirir.",
+          "bak": "T'ler D'lerin tam ortasında mı?",
+          "kontrol": "Kalın ve ince sesler kesintisiz sıralanıyor.",
+          "kurtarma": "Topallıyorsa D'leri tek başına çal, sonra T'leri ekle.",
+          "ipucu": "Sol sayı, sağ ve.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Left holds, right fills",
+            "anlatim": "Count one and two and three and four and. On the goema the left hand marks the beat while the right works the rhythm. Play D with the left palm on every number and T with the right on every and. The palms keep trading places.",
+            "bak": "Are the Ts exactly between the Ds?",
+            "kurtarma": "If it limps, play the Ds alone, then add the Ts.",
+            "ipucu": "Left on the number, right on the and."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ yalnız iki kez",
+          "anlatim": "Sol avuç dört sayıyı da çalmaya devam etsin. Sağ avuç yalnız ikinin ve dördün ardındaki ve sözünde bir T eklesin.",
+          "bak": "Birin ve üçün ardı boş mu?",
+          "kontrol": "Dört kalın sesin arasında iki ince ses sayıyorsun.",
+          "kurtarma": "Fazla T kaçıyorsa sağ eli boş yerlerde havada tut.",
+          "ipucu": "Dum, dum-ta, dum, dum-ta.",
+          "hedef": {
+            "desen": "D-DTD-DT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Right only twice",
+            "anlatim": "The left palm keeps playing all four counts. The right adds one T on the and after two and one on the and after four.",
+            "bak": "Is it empty after one and after three?",
+            "kurtarma": "If extra Ts slip out, hold the right hand up in the gaps.",
+            "ipucu": "Doom, doom-ta, doom, doom-ta."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ öne geçer",
+          "anlatim": "Bu kez T'ler birin ve üçün ardından gelsin. Sol avuç yine hiçbir sayıyı atlamaz. Aynı parçalar, ama cümle başka yerden nefes alır.",
+          "bak": "İki ve dörtten sonra sessizlik var mı?",
+          "kontrol": "İnce ses her kalın çiftin içinde ilk vuruştan sonra geliyor.",
+          "kurtarma": "Önceki kalıba kayıyorsan dum-ta, dum diye mırıldan.",
+          "ipucu": "Dum-ta, dum.",
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The right moves forward",
+            "anlatim": "This time the Ts come after one and after three. The left palm still skips no count. The parts are the same, but the phrase breathes in another place.",
+            "bak": "Is there silence after two and after four?",
+            "kurtarma": "If you slide back to the last pattern, hum doom-ta, doom.",
+            "ipucu": "Doom-ta, doom."
+          }
+        }
+      ]
+    },
+    {
+      "id": "goema-5",
+      "enstruman": "goema",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Goemanın temel kalıbı",
+      "en": "The basic goema beat",
+      "alt": "Kalın ses her sayıda, ince ses aralarda",
+      "alt_en": "Low sound on every count, high sound in the gaps",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sayıyı dörde böl",
+          "anlatim": "Goema kalıbında kalın ses her sayıya basar, tiz sesler araya kayar. Önce zemini kur: her sayıda D çal ve her sayının içinde sessizce dörde kadar hızlı say.",
+          "bak": "İçinden saydığın dörtler eşit mi?",
+          "kontrol": "Dört kalın vuruşun arası hep aynı uzunlukta.",
+          "kurtarma": "Şaşırıyorsan bir-i-ki-i gibi dört hece söyle.",
+          "ipucu": "Zemin sağlam, aralar boş.",
+          "hedef": {
+            "desen": "D---D---D---D---",
+            "tempo": 40,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Split the count in four",
+            "anlatim": "In the goema pattern the low sound falls on every count while higher sounds shift in between. Build the ground first: play D on each count and silently count a quick four inside it.",
+            "bak": "Are the quick fours even?",
+            "kurtarma": "If you get lost, use a word with four syllables on each count.",
+            "ipucu": "Firm ground, empty gaps."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Son parçaya T",
+          "anlatim": "Zemin sürsün. Birinci ve üçüncü sayının dört küçük parçasından sonuncusuna bir T koy. T hemen ardındaki D'ye yaslanır gibi duyulur.",
+          "bak": "T, sonraki D'ye çok mu yapışıyor?",
+          "kontrol": "İnce sesin hemen peşinden kalın ses geliyor.",
+          "kurtarma": "T erken geliyorsa üçüncü parçayı sessizce söyle.",
+          "ipucu": "Bekle, bekle, ta-dum.",
+          "hedef": {
+            "desen": "D--TD---D--TD---",
+            "tempo": 40,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "A T on the last part",
+            "anlatim": "Keep the ground going. Put a T on the last of the four small parts in counts one and three. The T seems to lean on the D right after it.",
+            "bak": "Is the T glued to the next D?",
+            "kurtarma": "If the T comes early, say the third part silently.",
+            "ipucu": "Wait, wait, ta-doom."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Temel kalıbı tamamla",
+          "anlatim": "Şimdi ikinci ve dördüncü sayının tam ortasına da bir T ekle. Bu vuruş sırası, araştırmacıların Cape Town korolarında yazıya geçirdiği temel goema kalıbıdır. Kalın ses yine her sayıda kalır.",
+          "bak": "Kalın ses hâlâ her sayıda mı?",
+          "kontrol": "Kalın, bekle, ince-kalın, ince sırası yalpalamadan dönüyor.",
+          "kurtarma": "Yalpalıyorsa bir önceki adıma dön.",
+          "ipucu": "Dum, ta-dum-ta.",
+          "hedef": {
+            "desen": "D--TD-T-D--TD-T-",
+            "tempo": 40,
+            "bolum": 4
+          },
+          "en": {
+            "baslik": "Complete the basic beat",
+            "anlatim": "Now add a T exactly in the middle of counts two and four as well. This order of strokes is the basic goema beat that researchers wrote down from Cape Town choirs. The low sound stays on every count.",
+            "bak": "Is the low sound still on every count?",
+            "kurtarma": "If it wobbles, go back to the step before.",
+            "ipucu": "Doom, ta-doom-ta."
+          }
+        }
+      ]
+    },
+    {
+      "id": "goema-6",
+      "enstruman": "goema",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sokakta küçük geçit",
+      "en": "A small street parade",
+      "alt": "Bir cümle, bir kapanış ve yürüyerek çalma",
+      "alt_en": "A phrase, an ending and playing on the move",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Yürüyüş cümlesi",
+          "anlatim": "Cümle dört sayıdır. Birde ve üçte D ile birlikte ardındaki ve sözüne T ekle, iki ve dörtte yalnız D çal. İki kez arka arkaya çal ki yürüyüş duygusu otursun.",
+          "bak": "İkinci tur birinciyle aynı mı?",
+          "kontrol": "İki tur arasında duraklama yok.",
+          "kurtarma": "Duraklıyorsan dördü söylerken birin hazırlığını yap.",
+          "ipucu": "Cümle döner, durmaz.",
+          "hedef": {
+            "desen": "DTD-DTD-DTD-DTD-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The marching phrase",
+            "anlatim": "The phrase is four counts long. On one and three play D and add a T on the and that follows, on two and four play only D. Play it twice in a row to settle into the march.",
+            "bak": "Is the second round the same as the first?",
+            "kurtarma": "If you pause, prepare for one while saying four.",
+            "ipucu": "The phrase turns, it does not stop."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapanış",
+          "anlatim": "Kapanış bir kez çalınır: birde D, ikide D ve ardından T, üçte D ve ardından T, dörtte son bir D. Son vuruştan sonra iki avucun da havada kalsın.",
+          "bak": "Son D'den sonra ses geliyor mu?",
+          "kontrol": "Kapanış dörtte tek bir kalın sesle bitiyor.",
+          "kurtarma": "Durmak zorsa son vuruşta dur de.",
+          "ipucu": "Dum, dum-ta, dum-ta, dum.",
+          "hedef": {
+            "desen": "D-DTDTD-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The ending",
+            "anlatim": "The ending is played once: D on one, D on two followed by a T, D on three followed by a T, one last D on four. After the last stroke leave both palms in the air.",
+            "bak": "Does any sound follow the last D?",
+            "kurtarma": "If stopping is hard, say stop on the last stroke.",
+            "ipucu": "Doom, doom-ta, doom-ta, doom."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Geçidi tamamla",
+          "anlatim": "Önce yürüyüş cümlesini bir kez, hemen ardından kapanışı çal. Toplam sekiz sayı eder. Yer varsa sekiz adımda odayı geç ve sekizincide dur.",
+          "bak": "Son vuruşla son adım birlikte mi?",
+          "kontrol": "Sekizinci sayıda hem ayak hem davul duruyor.",
+          "kurtarma": "Adımlar karıştırıyorsa önce oturarak çal.",
+          "ipucu": "Yürü, çal, dur.",
+          "hedef": {
+            "desen": "DTD-DTD-D-DTDTD-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Finish the parade",
+            "anlatim": "Play the marching phrase once and go straight into the ending. That makes eight counts. If there is room, cross it in eight steps and stop on the eighth.",
+            "bak": "Do the last stroke and last step meet?",
+            "kurtarma": "If the steps confuse you, play it sitting down first.",
+            "ipucu": "Walk, play, stop."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Karnavalı dinle",
+          "anlatim": "Goema, Cape Town'daki minstrel karnavalında ve Malay korolarında çalınır. Bir kayıt aç, önce her sayıya basan kalın sesi bul, sonra onun üstünde kayan tiz vuruşları izle.",
+          "bak": "Kalın sese ayağınla eşlik edebiliyor musun?",
+          "kontrol": "Kayıtta hem temeli hem kayan sesi yakaladın.",
+          "kurtarma": "Kalabalıkta kaybolursan koro kayıtlarından birini seç.",
+          "ipucu": "Önce temel, sonra söz.",
+          "en": {
+            "baslik": "Listen to the carnival",
+            "anlatim": "The goema is played in Cape Town's minstrel carnival and in Malay choirs. Play a recording, find the low sound on every count first, then follow the higher strokes shifting over it.",
+            "bak": "Can your foot go along with the low sound?",
+            "kurtarma": "If the crowd is too much, pick a choir recording.",
+            "ipucu": "First the ground, then the talk."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "goema-2",
-   "enstruman": "goema",
-   "seviye": "Çırak",
-   "sira": 2,
-   "baslik": "Yürüyen davul",
-   "en": "A drum that walks",
-   "alt": "Vuruşlarını adımlarına bağla",
-   "alt_en": "Tie your strokes to your steps",
-   "dk": 4,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Her adıma bir D",
-     "anlatim": "Goema yürürken çalınabilecek kadar küçüktür. Olduğun yerde adımla ve her adımda bir D çal: sekiz adım, sekiz vuruş. Avuçların sırayla çalsın.",
-     "bak": "Ayağınla avucun birlikte mi iniyor?",
-     "kontrol": "Sekiz vuruşun her biri bir adımla aynı anda.",
-     "kurtarma": "Ayrılıyorlarsa önce yalnız adımla, sonra avucu ekle.",
-     "ipucu": "Ayak ne derse avuç onu yapar.",
-     "hedef": {
-      "desen": "DDDDDDDD",
-      "tempo": 72,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "One D per step",
-      "anlatim": "The goema is small enough to play while walking. March on the spot and play a D on every step: eight steps, eight strokes. Let your palms take turns.",
-      "bak": "Do foot and palm land together?",
-      "kurtarma": "If they drift apart, march alone first, then add the palm.",
-      "ipucu": "The palm copies the foot."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Adım sürer, davul susar",
-     "anlatim": "Adımların hiç durmasın. İlk iki adımda çal, sonraki iki adımda yalnız yürü. Toplam sekiz adımda bunu iki kez yap.",
-     "bak": "Davul susunca adımların yavaşlıyor mu?",
-     "kontrol": "Sessiz iki adımda da ayakların aynı hızda.",
-     "kurtarma": "Yavaşlıyorsan sessiz adımlarda sol, sağ diye say.",
-     "ipucu": "Ayak saat gibi işler.",
-     "hedef": {
-      "desen": "DD--DD--",
-      "tempo": 72,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Steps go on, drum rests",
-      "anlatim": "Never stop stepping. Play on the first two steps, then just walk for two. Over eight steps you do this twice.",
-      "bak": "Do your steps slow down when the drum stops?",
-      "kurtarma": "If they do, say left, right on the silent steps.",
-      "ipucu": "Your feet are the clock."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Üçüncü adıma yük bindir",
-     "anlatim": "Bu turda yalnız bir, üç ve dördüncü adımda çal, ikincide yürü geç. Üçüncü adımdaki vuruşu biraz daha güçlü yap ki yürüyüşün ağırlığı oraya düşsün.",
-     "bak": "Güçlü vuruş hep üçte mi?",
-     "kontrol": "Üçüncü adımın sesi ötekilerden dolgun çıkıyor.",
-     "kurtarma": "Hepsi güçlü çıkıyorsa öteki ikisini fısıltı gibi çal.",
-     "ipucu": "Bir, yürü, ÜÇ, dört.",
-     "hedef": {
-      "desen": "D-DDD-DD",
-      "tempo": 72,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Put weight on step three",
-      "anlatim": "This time play only on steps one, three and four, and simply walk through step two. Make the stroke on three a bit stronger, so that the weight of the walk falls there.",
-      "bak": "Is the strong stroke always on three?",
-      "kurtarma": "If all are strong, play the other two like a whisper.",
-      "ipucu": "One, walk, THREE, four."
-     }
-    }
-   ]
-  },
-  {
-   "id": "goema-3",
-   "enstruman": "goema",
-   "seviye": "Çırak",
-   "sira": 3,
-   "baslik": "Kalın temel, ince söz",
-   "en": "Low ground, high talk",
-   "alt": "Deride ikinci bir ses ara ve onu kullan",
-   "alt_en": "Look for a second sound on the skin and use it",
-   "dk": 4,
-   "adimlar": [
-    {
-     "tur": "serbest",
-     "baslik": "Deride gezin",
-     "anlatim": "Goema kalıbında biri pes, öteki daha tiz iki ses konuşur. Avucunu derinin farklı yerlerine, bazen bütün, bazen yalnız parmaklarla hafifçe vur. Kendi davulunda en kalın ve en ince çıkan iki yeri seç.",
-     "bak": "Seçtiğin iki yerin sesi gerçekten farklı mı?",
-     "kontrol": "Gözün kapalıyken iki sesi birbirinden ayırıyorsun.",
-     "kurtarma": "Fark azsa daha hafif vur, kenara doğru ilerle.",
-     "ipucu": "Bir kalın, bir ince yer seç.",
-     "en": {
-      "baslik": "Wander over the skin",
-      "anlatim": "The goema pattern uses two voices, one low and one higher. Tap lightly on different parts of the skin, sometimes with the whole palm, sometimes with the fingers only. On your own drum, choose the spots that sound lowest and highest.",
-      "bak": "Do your two spots really sound different?",
-      "kurtarma": "If there is little difference, tap more lightly and move outwards.",
-      "ipucu": "Choose one low spot and one high spot."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Üç D, bir T",
-     "anlatim": "D artık kalın sesin, T ise ince sesindir. Bir, iki ve üçte D, dörtte T çal. İnce ses cümleyi kapatan nokta gibi dursun.",
-     "bak": "T'yi aynı yerden mi çıkarıyorsun?",
-     "kontrol": "Her dördüncü sayıda ince ses duyuluyor.",
-     "kurtarma": "T kayboluyorsa oraya bakarak vur.",
-     "ipucu": "Üç kalın, bir ince.",
-     "hedef": {
-      "desen": "DDDTDDDT",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Three Ds, one T",
-      "anlatim": "From now on D is your low sound and T your high one. Play D on one, two and three, T on four. Let the high sound close the phrase like a full stop.",
-      "bak": "Do you get T from the same spot each time?",
-      "kurtarma": "If the T gets lost, look at the spot as you strike.",
-      "ipucu": "Three low, one high."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Tek D, üç T",
-     "anlatim": "Şimdi yalnız birde D var. İki, üç, dört ince seslerin. Kalın vuruş yeni turun başladığını haber versin.",
-     "bak": "Biri yitirmeden sürdürebiliyor musun?",
-     "kontrol": "Her turun başında tek kalın ses var.",
-     "kurtarma": "İnce sesler koşuyorsa daha hafif vur, sayıya uy.",
-     "ipucu": "Kalın ses başı gösterir.",
-     "hedef": {
-      "desen": "DTTTDTTT",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "One D, three Ts",
-      "anlatim": "Now only the first count is a D. Two, three and four are high. Let the low stroke announce that a new round has begun.",
-      "bak": "Can you go on without losing the one?",
-      "kurtarma": "If the high sounds run away, tap softer and follow the count.",
-      "ipucu": "The low sound marks the start."
-     }
-    }
-   ]
-  },
-  {
-   "id": "goema-4",
-   "enstruman": "goema",
-   "seviye": "Çırak",
-   "sira": 4,
-   "baslik": "Sol avuç araya girer",
-   "en": "The left palm slips in",
-   "alt": "Sağ avuç sayıda, sol avuç arada",
-   "alt_en": "Right palm on the count, left palm in between",
-   "dk": 3,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Sağ tutar, sol doldurur",
-     "anlatim": "Bir ve iki ve üç ve dört ve diye say. Sağ avuç her sayıda D, sol avuç her ve sözünde T çalsın. Böylece iki avuç hiç durmadan yer değiştirir.",
-     "bak": "T'ler D'lerin tam ortasında mı?",
-     "kontrol": "Kalın ve ince sesler kesintisiz sıralanıyor.",
-     "kurtarma": "Topallıyorsa D'leri tek başına çal, sonra T'leri ekle.",
-     "ipucu": "Sağ sayı, sol ve.",
-     "hedef": {
-      "desen": "DTDTDTDT",
-      "tempo": 54,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Right holds, left fills",
-      "anlatim": "Count one and two and three and four and. The right palm plays D on every number, the left plays T on every and. The two palms keep trading places without a stop.",
-      "bak": "Are the Ts exactly between the Ds?",
-      "kurtarma": "If it limps, play the Ds alone, then add the Ts.",
-      "ipucu": "Right on the number, left on the and."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Sol yalnız iki kez",
-     "anlatim": "Sağ avuç dört sayıyı da çalmaya devam etsin. Sol avuç yalnız ikinin ve dördün ardındaki ve sözünde bir T eklesin.",
-     "bak": "Birin ve üçün ardı boş mu?",
-     "kontrol": "Dört kalın sesin arasında iki ince ses sayıyorsun.",
-     "kurtarma": "Fazla T kaçıyorsa sol eli boş yerlerde havada tut.",
-     "ipucu": "Dum, dum-ta, dum, dum-ta.",
-     "hedef": {
-      "desen": "D-DTD-DT",
-      "tempo": 54,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Left only twice",
-      "anlatim": "The right palm keeps playing all four counts. The left adds one T on the and after two and one on the and after four.",
-      "bak": "Is it empty after one and after three?",
-      "kurtarma": "If extra Ts slip out, hold the left hand up in the gaps.",
-      "ipucu": "Doom, doom-ta, doom, doom-ta."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Sol öne geçer",
-     "anlatim": "Bu kez T'ler birin ve üçün ardından gelsin. Sağ avuç yine hiçbir sayıyı atlamaz. Aynı parçalar, ama cümle başka yerden nefes alır.",
-     "bak": "İki ve dörtten sonra sessizlik var mı?",
-     "kontrol": "İnce ses her kalın çiftin içinde ilk vuruştan sonra geliyor.",
-     "kurtarma": "Önceki kalıba kayıyorsan dum-ta, dum diye mırıldan.",
-     "ipucu": "Dum-ta, dum.",
-     "hedef": {
-      "desen": "DTD-DTD-",
-      "tempo": 54,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "The left moves forward",
-      "anlatim": "This time the Ts come after one and after three. The right palm still skips no count. The parts are the same, but the phrase breathes in another place.",
-      "bak": "Is there silence after two and after four?",
-      "kurtarma": "If you slide back to the last pattern, hum doom-ta, doom.",
-      "ipucu": "Doom-ta, doom."
-     }
-    }
-   ]
-  },
-  {
-   "id": "goema-5",
-   "enstruman": "goema",
-   "seviye": "Çırak",
-   "sira": 5,
-   "baslik": "Goemanın kaydırma fikri",
-   "en": "The goema's shifting idea",
-   "alt": "Kalın ses her sayıda, ince ses beklenmeyen yerde",
-   "alt_en": "Low on every count, high where you least expect it",
-   "dk": 4,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Sayıyı dörde böl",
-     "anlatim": "Goema kalıbında kalın ses her sayıya basar, tiz sesler araya kayar. Önce zemini kur: her sayıda D çal ve her sayının içinde sessizce dörde kadar hızlı say.",
-     "bak": "İçinden saydığın dörtler eşit mi?",
-     "kontrol": "Dört kalın vuruşun arası hep aynı uzunlukta.",
-     "kurtarma": "Şaşırıyorsan bir-i-ki-i gibi dört hece söyle.",
-     "ipucu": "Zemin sağlam, aralar boş.",
-     "hedef": {
-      "desen": "D---D---D---D---",
-      "tempo": 40,
-      "bolum": 4
-     },
-     "en": {
-      "baslik": "Split the count in four",
-      "anlatim": "In the goema pattern the low sound falls on every count while higher sounds shift in between. Build the ground first: play D on each count and silently count a quick four inside it.",
-      "bak": "Are the quick fours even?",
-      "kurtarma": "If you get lost, use a word with four syllables on each count.",
-      "ipucu": "Firm ground, empty gaps."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Son parçaya T",
-     "anlatim": "Zemin sürsün. İkinci ve dördüncü sayının dört küçük parçasından sonuncusuna bir T koy. T hemen ardındaki D'ye yaslanır gibi duyulur.",
-     "bak": "T, sonraki D'ye çok mu yapışıyor?",
-     "kontrol": "İnce sesin hemen peşinden kalın ses geliyor.",
-     "kurtarma": "T erken geliyorsa üçüncü parçayı sessizce söyle.",
-     "ipucu": "Bekle, bekle, ta-dum.",
-     "hedef": {
-      "desen": "D---D--TD---D--T",
-      "tempo": 40,
-      "bolum": 4
-     },
-     "en": {
-      "baslik": "A T on the last part",
-      "anlatim": "Keep the ground going. Put a T on the last of the four small parts in counts two and four. The T seems to lean on the D right after it.",
-      "bak": "Is the T glued to the next D?",
-      "kurtarma": "If the T comes early, say the third part silently.",
-      "ipucu": "Wait, wait, ta-doom."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Her sayıda kaydır",
-     "anlatim": "Şimdi dört sayının hepsinde son parçaya bir T gelsin. Bu, goemanın kaydırma fikrini çalışmak için yazılmış bir alıştırmadır, topluluklardaki kalıbın kendisi değildir.",
-     "bak": "Kalın ses hâlâ her sayıda mı?",
-     "kontrol": "Dört kalın, dört ince ses yalpalamadan dönüyor.",
-     "kurtarma": "Yalpalıyorsa bir önceki adıma dön.",
-     "ipucu": "Dum, ta-dum, ta-dum.",
-     "hedef": {
-      "desen": "D--TD--TD--TD--T",
-      "tempo": 40,
-      "bolum": 4
-     },
-     "en": {
-      "baslik": "Shift on every count",
-      "anlatim": "Now put a T on the last part of all four counts. This is an exercise for the goema's shifting idea, not the very pattern the troupes play.",
-      "bak": "Is the low sound still on every count?",
-      "kurtarma": "If it wobbles, go back to the step before.",
-      "ipucu": "Doom, ta-doom, ta-doom."
-     }
-    }
-   ]
-  },
-  {
-   "id": "goema-6",
-   "enstruman": "goema",
-   "seviye": "Çırak",
-   "sira": 6,
-   "baslik": "Sokakta küçük geçit",
-   "en": "A small street parade",
-   "alt": "Bir cümle, bir kapanış ve yürüyerek çalma",
-   "alt_en": "A phrase, an ending and playing on the move",
-   "dk": 4,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Yürüyüş cümlesi",
-     "anlatim": "Cümle dört sayıdır. Birde ve üçte D ile birlikte ardındaki ve sözüne T ekle, iki ve dörtte yalnız D çal. İki kez arka arkaya çal ki yürüyüş duygusu otursun.",
-     "bak": "İkinci tur birinciyle aynı mı?",
-     "kontrol": "İki tur arasında duraklama yok.",
-     "kurtarma": "Duraklıyorsan dördü söylerken birin hazırlığını yap.",
-     "ipucu": "Cümle döner, durmaz.",
-     "hedef": {
-      "desen": "DTD-DTD-DTD-DTD-",
-      "tempo": 60,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "The marching phrase",
-      "anlatim": "The phrase is four counts long. On one and three play D and add a T on the and that follows, on two and four play only D. Play it twice in a row to settle into the march.",
-      "bak": "Is the second round the same as the first?",
-      "kurtarma": "If you pause, prepare for one while saying four.",
-      "ipucu": "The phrase turns, it does not stop."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Kapanış",
-     "anlatim": "Kapanış bir kez çalınır: birde D, ikide D ve ardından T, üçte D ve ardından T, dörtte son bir D. Son vuruştan sonra iki avucun da havada kalsın.",
-     "bak": "Son D'den sonra ses geliyor mu?",
-     "kontrol": "Kapanış dörtte tek bir kalın sesle bitiyor.",
-     "kurtarma": "Durmak zorsa son vuruşta dur de.",
-     "ipucu": "Dum, dum-ta, dum-ta, dum.",
-     "hedef": {
-      "desen": "D-DTDTD-",
-      "tempo": 60,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "The ending",
-      "anlatim": "The ending is played once: D on one, D on two followed by a T, D on three followed by a T, one last D on four. After the last stroke leave both palms in the air.",
-      "bak": "Does any sound follow the last D?",
-      "kurtarma": "If stopping is hard, say stop on the last stroke.",
-      "ipucu": "Doom, doom-ta, doom-ta, doom."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Geçidi tamamla",
-     "anlatim": "Önce yürüyüş cümlesini bir kez, hemen ardından kapanışı çal. Toplam sekiz sayı eder. Yer varsa sekiz adımda odayı geç ve sekizincide dur.",
-     "bak": "Son vuruşla son adım birlikte mi?",
-     "kontrol": "Sekizinci sayıda hem ayak hem davul duruyor.",
-     "kurtarma": "Adımlar karıştırıyorsa önce oturarak çal.",
-     "ipucu": "Yürü, çal, dur.",
-     "hedef": {
-      "desen": "DTD-DTD-D-DTDTD-",
-      "tempo": 60,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Finish the parade",
-      "anlatim": "Play the marching phrase once and go straight into the ending. That makes eight counts. If there is room, cross it in eight steps and stop on the eighth.",
-      "bak": "Do the last stroke and last step meet?",
-      "kurtarma": "If the steps confuse you, play it sitting down first.",
-      "ipucu": "Walk, play, stop."
-     }
-    },
-    {
-     "tur": "serbest",
-     "baslik": "Karnavalı dinle",
-     "anlatim": "Goema, Cape Town'daki minstrel karnavalında ve Malay korolarında çalınır. Bir kayıt aç, önce her sayıya basan kalın sesi bul, sonra onun üstünde kayan tiz vuruşları izle.",
-     "bak": "Kalın sese ayağınla eşlik edebiliyor musun?",
-     "kontrol": "Kayıtta hem temeli hem kayan sesi yakaladın.",
-     "kurtarma": "Kalabalıkta kaybolursan koro kayıtlarından birini seç.",
-     "ipucu": "Önce temel, sonra söz.",
-     "en": {
-      "baslik": "Listen to the carnival",
-      "anlatim": "The goema is played in Cape Town's minstrel carnival and in Malay choirs. Play a recording, find the low sound on every count first, then follow the higher strokes shifting over it.",
-      "bak": "Can your foot go along with the low sound?",
-      "kurtarma": "If the crowd is too much, pick a choir recording.",
-      "ipucu": "First the ground, then the talk."
-     }
-    }
-   ]
-  }
- ]
+  ]
 }

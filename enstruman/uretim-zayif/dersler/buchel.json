@@ -1,0 +1,487 @@
+{
+ "dersler": [
+  {
+   "id": "buchel-1",
+   "enstruman": "buchel",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dudakların titresin",
+   "en": "Let your lips buzz",
+   "alt": "Büchel'i trompet gibi tut ve ilk sesi bul",
+   "alt_en": "Hold the büchel like a trumpet and find a first note",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Katlanmış alphorn",
+     "anlatim": "Büchel, borusu üçe katlanmış bir alphorndur. Bu yüzden yere dayanmaz: trompet gibi iki elinle, yere paralel tutarsın. Dik dur, omuzlarını bırak ve çalgıyı ağzına getir. Başını çalgıya doğru uzatma.",
+     "bak": "Boru yere paralel mi?",
+     "kontrol": "Çalgı iki elinde dengede ve omuzların aşağıda.",
+     "kurtarma": "Kolların yorulursa çalgıyı indir ve dinlen.",
+     "ipucu": "Çalgı sana gelir, sen ona gitme.",
+     "en": {
+      "baslik": "A folded alphorn",
+      "anlatim": "The büchel is an alphorn with its tube folded into three. That is why it doesn't rest on the ground: you hold it level in both hands like a trumpet. Stand tall, drop your shoulders and bring it to your mouth. Don't stretch your head toward it.",
+      "bak": "Is the tube level with the floor?",
+      "kurtarma": "If your arms get tired, lower it and rest.",
+      "ipucu": "It comes to you, you don't go to it."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çalgısız vızıltı",
+     "anlatim": "Sesi dudakların yapar, çalgı onu büyütür. Dudaklarını hafifçe kapat ve aralarından hava üfle: bir vızıltı çıksın. Bir vuruş vızılda, üç vuruş nefeslen. X vızıltı, çizgi sustur. Başın dönerse bırak ve dinlen.",
+     "bak": "Dudakların gıdıklanıyor mu?",
+     "kontrol": "Her X'te kısa bir vızıltı duyuyorsun.",
+     "kurtarma": "Yalnız hava çıkıyorsa dudaklarını biraz daha yaklaştır.",
+     "ipucu": "Arı gibi vızılda.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Buzzing without the horn",
+      "anlatim": "Your lips make the sound and the horn makes it bigger. Close your lips lightly and blow air between them until they buzz. Buzz for one beat, breathe for three. X is a buzz, a dash is a rest. If you feel dizzy, stop and rest.",
+      "bak": "Do your lips tickle?",
+      "kurtarma": "If only air comes out, bring your lips a little closer.",
+      "ipucu": "Buzz like a bee."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Ağızlığı bastırma",
+     "anlatim": "Ağızlığı dudaklarının ortasına koy. Yaklaşık üçte ikisi üst dudakta, üçte biri alt dudakta dursun. Hava kaçırmayacak kadar değdir, ama bastırma. Yanlardan ya da burnundan nefes al.",
+     "bak": "Ağızlık dudağında iz bırakıyor mu?",
+     "kontrol": "Ağızlık yerinde duruyor ve dudakların acımıyor.",
+     "kurtarma": "Acıyorsa hemen indir, daha hafif değdir.",
+     "ipucu": "Değdir, bastırma.",
+     "en": {
+      "baslik": "Don't press the mouthpiece",
+      "anlatim": "Place the mouthpiece in the middle of your lips. About two thirds sits on the upper lip and one third on the lower. Touch just enough to seal the air, but don't press. Breathe at the sides or through your nose.",
+      "bak": "Does the mouthpiece leave a mark on your lips?",
+      "kurtarma": "If it hurts, take it off at once and touch more lightly.",
+      "ipucu": "Touch, don't press."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk ses: Do",
+     "anlatim": "Şimdi vızıltını çalgıya ver. Rahat ve gevşek dudakla orta Do'yu (C4) ara. Bu notalar C büchel'e göredir. B büchel'de hepsi bir ton pes duyulur. Dört vuruş çal, dört vuruş dinlen.",
+     "bak": "Ses düz bir çizgi gibi mi?",
+     "kontrol": "Dört vuruş boyunca tek ve düz bir ses duyuyorsun.",
+     "kurtarma": "Daha ince bir ses çıkarsa dudaklarını biraz gevşet.",
+     "ipucu": "Gevşek dudak, bol hava.",
+     "hedef": {
+      "notalar": "C4 - C4 -",
+      "sureler": "4 4 4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "First note: C",
+      "anlatim": "Now give your buzz to the horn. With easy, loose lips look for middle C (C4). These notes are for a C büchel. On a B flat büchel everything sounds one tone lower. Play for four beats, rest for four.",
+      "bak": "Is the sound like a straight line?",
+      "kurtarma": "If a higher note comes out, loosen your lips a little.",
+      "ipucu": "Loose lips, plenty of air."
+     }
+    }
+   ]
+  },
+  {
+   "id": "buchel-2",
+   "enstruman": "buchel",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Deliksiz iki ses",
+   "en": "Two notes, no holes",
+   "alt": "Dudak ve dille Do'dan Sol'e geç",
+   "alt_en": "Move from C to G with lips and tongue",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Sol'ü ara",
+     "anlatim": "Büchel'de delik ve piston yoktur, sesi dudağın değiştirir. Dudaklarını biraz sıkılaştır, dilini damağına doğru kabart ve havayı hızlandır. Sol (G4) çıkana dek dene. Dört çal, dört dinlen.",
+     "bak": "Ağızlığı bastırmadan mı incelttin?",
+     "kontrol": "Do'dan belirgin biçimde ince bir ses duyuyorsun.",
+     "kurtarma": "Çıkmıyorsa önce o sesi mırıldan, sonra çal.",
+     "ipucu": "Dil yukarı, hava hızlı.",
+     "hedef": {
+      "notalar": "G4 - G4 -",
+      "sureler": "4 4 4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Look for G",
+      "anlatim": "The büchel has no holes or valves, so your lips change the note. Tighten them a little, arch your tongue toward the roof of your mouth and speed up the air. Try until G (G4) comes out. Play four, rest four.",
+      "bak": "Did you go higher without pressing the mouthpiece?",
+      "kurtarma": "If it won't come, hum the note first and then play.",
+      "ipucu": "Tongue up, fast air."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do ve Sol",
+     "anlatim": "İki sesi sırayla çal: Do, Sol, Do, Sol. Her ses iki vuruş, her sesin ardından iki vuruş sus. Suslarda bir sonraki sesi kafanda duy.",
+     "bak": "Hangi ses daha çok hava istiyor?",
+     "kontrol": "Pes ve ince ses sırayla geliyor.",
+     "kurtarma": "Hep aynı ses çıkarsa ikisini önce dudağınla vızılda.",
+     "ipucu": "Önce duy, sonra üfle.",
+     "hedef": {
+      "notalar": "C4 - G4 - C4 - G4 -",
+      "sureler": "2 2 2 2 2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "C and G",
+      "anlatim": "Play the two notes in turn: C, G, C, G. Each lasts two beats, with two beats of rest after it. In the rests, hear the next note in your head.",
+      "bak": "Which note asks for more air?",
+      "kurtarma": "If the same note keeps coming, buzz both with your lips first.",
+      "ipucu": "Hear first, then blow."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aradan geçmeden",
+     "anlatim": "Şimdi sus yok: Do'dan Sol'e tek nefeste geç, sonra geri dön. Her ses iki vuruş sürsün. Geçişte araya başka ses karışabilir, bu normaldir. Bir turdan sonra nefes al.",
+     "bak": "Geçiş ani mi, kaygan mı?",
+     "kontrol": "Tek nefeste iki ayrı ses duyuyorsun.",
+     "kurtarma": "Nefesin yetmezse her sesi bir vuruşa indir.",
+     "ipucu": "Hava hiç kesilmesin.",
+     "hedef": {
+      "notalar": "C4 G4 C4 -",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Straight across",
+      "anlatim": "No rests now: go from C to G in one breath, then come back. Hold each note for two beats. Another note may slip in between, which is normal. Take a breath after each round.",
+      "bak": "Is the change sudden or sliding?",
+      "kurtarma": "If you run out of breath, cut each note to one beat.",
+      "ipucu": "Keep the air moving."
+     }
+    }
+   ]
+  },
+  {
+   "id": "buchel-3",
+   "enstruman": "buchel",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üç sesli çağrı",
+   "en": "A three-note call",
+   "alt": "Mi'yi ekle, dağ çağrısı gibi üç sesle dolaş",
+   "alt_en": "Add E and move through three notes like a mountain call",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Aradaki Mi",
+     "anlatim": "Do ile Sol'ün arasında Mi (E4) vardır. Sol'den başla ve dudağını azıcık gevşet: Mi gelir. Önce Sol, sonra Mi çal, her biri iki vuruş. Dört vuruş dinlen ve yinele.",
+     "bak": "Mi iki komşusunun ortasında mı duyuluyor?",
+     "kontrol": "Sol'den bir basamak pes bir ses duyuyorsun.",
+     "kurtarma": "Do'ya düşüyorsan daha az gevşet.",
+     "ipucu": "Azıcık gevşet.",
+     "hedef": {
+      "notalar": "G4 E4 - G4 E4 -",
+      "sureler": "2 2 4 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "E in between",
+      "anlatim": "Between C and G there is E (E4). Start on G and loosen your lips just a little: E appears. Play G and then E, two beats each. Rest for four beats and repeat.",
+      "bak": "Does E sit in the middle of its neighbours?",
+      "kurtarma": "If you drop to C, loosen less.",
+      "ipucu": "Just a little looser."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç basamak yukarı",
+     "anlatim": "Do, Mi, Sol sırasıyla çık. İlk iki ses birer vuruş, Sol iki vuruş sürsün. Sonra dört vuruş dinlen. Her basamakta dilini biraz daha kabart.",
+     "bak": "Sol'e gelince ağızlığa yükleniyor musun?",
+     "kontrol": "Üç ses sırayla inceliyor.",
+     "kurtarma": "Mi atlanıyorsa yalnız Do ve Mi'yi yinele.",
+     "ipucu": "Do, Mi, Sol.",
+     "hedef": {
+      "notalar": "C4 E4 G4 - C4 E4 G4 -",
+      "sureler": "1 1 2 4 1 1 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Three steps up",
+      "anlatim": "Climb in order: C, E, G. The first two last one beat each and G lasts two. Then rest for four beats. Arch your tongue a little more at each step.",
+      "bak": "Are you leaning on the mouthpiece when you reach G?",
+      "kurtarma": "If E gets skipped, repeat only C and E.",
+      "ipucu": "C, E, G."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aşağı in",
+     "anlatim": "Şimdi geri dön: Sol, Mi, Do. Sol ve Mi birer vuruş, Do iki vuruş. İnerken havayı kesme, yalnız dudağını gevşet. Arada dört vuruş dinlen.",
+     "bak": "Do'da ses kalın ve rahat mı?",
+     "kontrol": "Üç ses sırayla pesleşiyor ve Do'da duruyor.",
+     "kurtarma": "Do titriyorsa daha çok hava ver.",
+     "ipucu": "Hava sürer, dudak gevşer.",
+     "hedef": {
+      "notalar": "G4 E4 C4 - G4 E4 C4 -",
+      "sureler": "1 1 2 4 1 1 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Come back down",
+      "anlatim": "Now return: G, E, C. G and E last one beat each and C lasts two. Don't cut the air on the way down, only loosen your lips. Rest for four beats in between.",
+      "bak": "Is C full and relaxed?",
+      "kurtarma": "If C shakes, give it more air.",
+      "ipucu": "Air goes on, lips let go."
+     }
+    }
+   ]
+  },
+  {
+   "id": "buchel-4",
+   "enstruman": "buchel",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Dilin vuruşu",
+   "en": "The stroke of the tongue",
+   "alt": "Sesleri dille ayır, vurguyu öğren",
+   "alt_en": "Separate notes with your tongue and learn to accent",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Dü, dü, dü",
+     "anlatim": "Her sesin başında dilinle hafifçe dü de. Rahat bir ses seç ve dört eşit vuruş çal, sonra dört vuruş dinlen. X dille başlatılan sestir. Hava sürer, dil onu yalnız böler.",
+     "bak": "Seslerin başı net mi?",
+     "kontrol": "Dört ayrı ses duyuyorsun, aralarında nefes yok.",
+     "kurtarma": "Sesler patlıyorsa dilini daha yumuşak değdir.",
+     "ipucu": "Dü, dü, dü, dü.",
+     "hedef": {
+      "vurus": "X X X X - - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Du, du, du",
+      "anlatim": "Start each note by lightly saying du with your tongue. Pick an easy note and play four even beats, then rest for four. X is a note started with the tongue. The air goes on and the tongue only divides it.",
+      "bak": "Are the starts of the notes clear?",
+      "kurtarma": "If the notes explode, touch more softly with your tongue.",
+      "ipucu": "Du, du, du, du."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir dü, üç hü",
+     "anlatim": "Schwyz'li bir büchelci yalnız vurgulamak istediği sesi diliyle başlatır: dü-hü-hü-hü. Birinci vuruşta dilini kullan, öbür üçünü nefesinle it. Hepsi aynı seste kalsın, sonra dört vuruş dinlen.",
+     "bak": "Birinci ses ötekilerden belirgin mi?",
+     "kontrol": "Dört sesin ilki daha keskin başlıyor.",
+     "kurtarma": "Hü'de ses kaybolursa karnından biraz daha hava it.",
+     "ipucu": "Dü-hü-hü-hü.",
+     "hedef": {
+      "vurus": "X X X X - - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One du, three hu",
+      "anlatim": "A büchel player from Schwyz uses the tongue only for the notes he wants to stress: du-hu-hu-hu. Use your tongue on beat one and push the other three with your breath. Stay on one note, then rest for four beats.",
+      "bak": "Does the first note stand out?",
+      "kurtarma": "If the sound vanishes on hu, push a little more air from your belly.",
+      "ipucu": "Du-hu-hu-hu."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun, kısa, kısa",
+     "anlatim": "Sol'de bir kalıp çal: iki vuruşluk bir ses, sonra birer vuruşluk iki ses. Ardından aynısını Do'da yap ve dört vuruş dinlen. Uzun sese dü ile gir, kısaları da dille ayır.",
+     "bak": "Uzun ses tam iki vuruş mu?",
+     "kontrol": "Uzun, kısa, kısa kalıbı iki seste de aynı duyuluyor.",
+     "kurtarma": "Do'ya geçiş zorsa ikisini de Do'da çal.",
+     "ipucu": "Uzun, kısa, kısa.",
+     "hedef": {
+      "notalar": "G4 G4 G4 C4 C4 C4 -",
+      "sureler": "2 1 1 2 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Long, short, short",
+      "anlatim": "Play a pattern on G: one note of two beats, then two of one beat. Then do the same on C and rest for four beats. Begin the long note with du and separate the short ones with your tongue too.",
+      "bak": "Is the long note a full two beats?",
+      "kurtarma": "If moving to C is hard, play both on C.",
+      "ipucu": "Long, short, short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "buchel-5",
+   "enstruman": "buchel",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yukarıdaki Do",
+   "en": "The higher C",
+   "alt": "Bir basamak daha çık ve sesleri kulağınla bul",
+   "alt_en": "Climb one more step and find notes by ear",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Sol'den ince Do'ya",
+     "anlatim": "Sol'ün üstünde kullanacağın sıradaki ses ince Do'dur (C5). Sol'ü iki vuruş çal, dilini yükselt ve havayı hızlandır. Do'yu iki vuruş tut, dört vuruş dinlen. Zorlama: başın dönerse ya da dudağın yorulursa bırak ve dinlen.",
+     "bak": "İnce Do'yu itmeden mi buldun?",
+     "kontrol": "Sol'den sonra açıkça daha ince bir ses duyuyorsun.",
+     "kurtarma": "Çıkmazsa bugünlük Sol'de kal, yarın yeniden dene.",
+     "ipucu": "Hızlı hava, hafif ağızlık.",
+     "hedef": {
+      "notalar": "G4 C5 - G4 C5 -",
+      "sureler": "2 2 4 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "From G to high C",
+      "anlatim": "The next note you will use above G is high C (C5). Play G for two beats, raise your tongue and speed up the air. Hold C for two beats and rest for four. Don't force it: if you feel dizzy or your lips tire, stop and rest.",
+      "bak": "Did you find high C without pushing?",
+      "kurtarma": "If it won't come, stay on G today and try again tomorrow.",
+      "ipucu": "Fast air, light mouthpiece."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dört basamak",
+     "anlatim": "Do, Mi, Sol, ince Do. İlk üçü birer vuruş, sonuncusu iki vuruş sürsün, sonra üç vuruş dinlen. İki kez çal. Her sesi başlamadan önce içinden duy.",
+     "bak": "İnce Do ilk Do'ya benziyor mu?",
+     "kontrol": "Dört ses atlamadan yükseliyor.",
+     "kurtarma": "Sonuncusu gelmezse ilk üçünü çal, dördüncüyü mırıldan.",
+     "ipucu": "Dört basamak, tek nefes.",
+     "hedef": {
+      "notalar": "C4 E4 G4 C5 - C4 E4 G4 C5 -",
+      "sureler": "1 1 1 2 3 1 1 1 2 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Four steps",
+      "anlatim": "C, E, G, high C. The first three last one beat each and the last lasts two, then rest for three beats. Play it twice. Hear each note inside before you start.",
+      "bak": "Does the high C resemble the first C?",
+      "kurtarma": "If the last one won't come, play three and hum the fourth.",
+      "ipucu": "Four steps, one breath."
+     }
+    },
+    {
+     "tur": "bul",
+     "baslik": "Atlayarak bul",
+     "anlatim": "Sırayla gitmeden doğrudan bul: Sol, Do, Mi, Sol. Her ses iki vuruş, ardından iki vuruş sus. Suslarda sıradaki sesi mırıldan. Yanlış ses çıkarsa durma, yalnız dinle.",
+     "bak": "Hangi atlayış en zor?",
+     "kontrol": "Çıkan sesin istediğinden pes mi ince mi olduğunu söylüyorsun.",
+     "kurtarma": "Çok ıskalıyorsan dört basamağı bir kez daha çal.",
+     "ipucu": "Mırıldan, sonra üfle.",
+     "hedef": {
+      "notalar": "G4 - C4 - E4 - G4 -",
+      "sureler": "2 2 2 2 2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Find it with leaps",
+      "anlatim": "Find the notes directly, not in order: G, C, E, G. Each lasts two beats, with two beats of rest after it. In the rests, hum the next note. If a wrong note comes, don't stop, just listen.",
+      "bak": "Which leap is the hardest?",
+      "kurtarma": "If you miss a lot, play the four steps once more.",
+      "ipucu": "Hum, then blow."
+     }
+    }
+   ]
+  },
+  {
+   "id": "buchel-6",
+   "enstruman": "buchel",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Karşı tepeye bir çağrı",
+   "en": "A call to the next hill",
+   "alt": "Soru ve cevaptan küçük bir parça kur",
+   "alt_en": "Build a small piece from a question and an answer",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Alphorn-Fa'yı dinle",
+     "anlatim": "Muotathal vadisinden bir büchel kaydı aç. Doğal sesler piyanoya tam uymaz. En ünlüsü alphorn-Fa'dır: Fa ile Fa diyez arasında bir sestir. Sana eğri gelen o sesi bul, geleneğin tadı oradadır.",
+     "bak": "Eğri ses ezginin neresinde geliyor?",
+     "kontrol": "En az bir yerde alışılmadık bir ses duydun.",
+     "kurtarma": "Duyamazsan ezginin en ince yerlerini dinle.",
+     "ipucu": "Eğri değil, doğal.",
+     "en": {
+      "baslik": "Listen for the alphorn fa",
+      "anlatim": "Play a büchel recording from the Muota valley. Natural notes don't quite match a piano. The most famous is the alphorn fa, a note between F and F sharp. Find the note that sounds bent to you: it gives the tradition its flavour.",
+      "bak": "Where in the tune does the bent note come?",
+      "kurtarma": "If you can't hear it, listen to the highest parts.",
+      "ipucu": "Not wrong, just natural."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Karşı tepeye sesleniyorsun: Do, Mi, Sol, sonra Mi ve uzun Sol. İlk dört ses birer vuruş, son ses dört vuruş. Ardından dört vuruş sus ve yankıyı düşün.",
+     "bak": "Son ses bir soru gibi mi kalıyor?",
+     "kontrol": "Beş ses sırayla geliyor ve Sol'de duruyor.",
+     "kurtarma": "Zorsa yalnız Do, Mi, Sol ile sor.",
+     "ipucu": "Sol'de asılı kal.",
+     "hedef": {
+      "notalar": "C4 E4 G4 E4 G4 -",
+      "sureler": "1 1 1 1 4 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "The question",
+      "anlatim": "You are calling to the next hill: C, E, G, then E and a long G. The first four notes last one beat and the last lasts four. Then rest for four beats and imagine the echo.",
+      "bak": "Does the last note hang like a question?",
+      "kurtarma": "If it is hard, ask with only C, E, G.",
+      "ipucu": "Stay hanging on G."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Karşı tepe yanıt veriyor: Sol, Sol, Mi, Sol ve uzun Do. İlk dört ses birer vuruş, Do dört vuruş sürsün. Bunu daha yumuşak çal, uzaktan geliyormuş gibi.",
+     "bak": "Do ezgiyi bitiriyor mu?",
+     "kontrol": "Beş ses geliyor ve pes Do'da dinleniyor.",
+     "kurtarma": "Sol'den Do'ya iniş zorsa araya Mi koy.",
+     "ipucu": "Uzaktan, yumuşak.",
+     "hedef": {
+      "notalar": "G4 G4 E4 G4 C4 -",
+      "sureler": "1 1 1 1 4 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The next hill replies: G, G, E, G and a long C. The first four notes last one beat and C lasts four. Play it more softly, as if it came from far away.",
+      "bak": "Does C finish the tune?",
+      "kurtarma": "If the drop from G to C is hard, put E in between.",
+      "ipucu": "Far away, soft."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çağrının tamamı",
+     "anlatim": "Soruyu çal, dört vuruş dinlen, cevabı çal. Bu küçük çağrı bu ders için yazıldı. Geleneksel büchel ezgilerinde ölçü çoğu zaman serbesttir, sen de uzun sesleri dilediğin kadar tutabilirsin. Bitince dudağını dinlendir.",
+     "bak": "Nefesi arada mı alıyorsun, ezginin içinde mi?",
+     "kontrol": "Soru ile cevabı baştan sona çalıyorsun.",
+     "kurtarma": "Yorulduysan soruyu çal, cevabı mırıldan.",
+     "ipucu": "Çağır, bekle, yanıtla.",
+     "hedef": {
+      "notalar": "C4 E4 G4 E4 G4 - G4 G4 E4 G4 C4",
+      "sureler": "1 1 1 1 4 4 1 1 1 1 4",
+      "tempo": 66
+     },
+     "en": {
+      "baslik": "The whole call",
+      "anlatim": "Play the question, rest for four beats, play the answer. This little call was written for this lesson. Traditional büchel tunes are often free in time, so you may hold the long notes as long as you like. Rest your lips when you finish.",
+      "bak": "Do you breathe in the gap or inside the tune?",
+      "kurtarma": "If you are tired, play the question and hum the answer.",
+      "ipucu": "Call, wait, answer."
+     }
+    }
+   ]
+  }
+ ]
+}

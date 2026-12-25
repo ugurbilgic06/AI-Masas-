@@ -1,0 +1,492 @@
+{
+  "dersler": [
+    {
+      "id": "gimbri-1",
+      "enstruman": "gimbri",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kalın telin sesi",
+      "en": "The voice of the low string",
+      "alt": "Oturuş ve başparmak",
+      "alt_en": "Sitting and the thumb",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Otur, kucağına yerleştir",
+          "anlatim": "Gimbri, Gnawa topluluğunun üç telli bas sazıdır; törenlerde onu usta çalar ve kutsal sayılır. Saygıyla otur, uzun gövdeyi dizlerine koy ya da karnına yasla. Bir elin sapta, öbür elin derinin üstünde dursun.",
+          "bak": "Gövde sen tutmasan da kayıyor mu?",
+          "kontrol": "Çalgı yerinden oynamıyor, iki elin de serbest.",
+          "kurtarma": "Kayıyorsa oturduğun yeri alçalt.",
+          "ipucu": "Diz taşır, eller çalar.",
+          "en": {
+            "baslik": "Sit and settle it in your lap",
+            "anlatim": "The gimbri is the three-string bass lute of the Gnawa community; in ceremonies a master plays it and it is held sacred. Sit with respect, rest the long body on your knees or against your belly. One hand is on the neck, the other over the skin.",
+            "bak": "Does the body slide when you stop holding it?",
+            "kurtarma": "If it slides, sit lower.",
+            "ipucu": "Knees carry, hands play."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Başparmağı düşür",
+          "anlatim": "Teller birbirine göre akort edilir; biz sol, do ve bir üst sol düzenini kullanıyoruz. En kalın tel sol. Başparmağının iç yanını bu telin üstüne aşağı doğru düşür. Dört kez çal, her ses iki sayı sürsün.",
+          "bak": "Ses bir sonrakine dek uzuyor mu?",
+          "kontrol": "Dört kalın ve yuvarlak ses duydun.",
+          "kurtarma": "Ses kısa kalıyorsa başparmağını telden hemen uzaklaştır.",
+          "ipucu": "Çekme, düşür.",
+          "hedef": {
+            "notalar": "G2 G2 G2 G2",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Drop the thumb",
+            "anlatim": "The strings are tuned to one another; we use the setting G, C and a higher G. The thickest string is G. Drop the inside of your thumb downward onto it. Play it four times, letting each sound last two counts.",
+            "bak": "Does the sound last until the next one?",
+            "kurtarma": "If it is short, move your thumb off the string at once.",
+            "ipucu": "Do not pull, drop."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çal ve sustur",
+          "anlatim": "Yalnız kalın telde çalış. X bir başparmak vuruşudur. Birde ve ikide çal, üçte elini tele değdirip sustur, dörtte bekle. Teli kendin germeye çalışma: fazla gerilen tel kopup yüzüne gelebilir.",
+          "bak": "Üçte ses tamamen kesiliyor mu?",
+          "kontrol": "İki ses, ardından temiz bir sessizlik var.",
+          "kurtarma": "Tel vızıldıyorsa parmağını daha yumuşak ama tam değdir.",
+          "ipucu": "Sessizliği de sen çalıyorsun.",
+          "hedef": {
+            "vurus": "X X - - X X - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Play and silence",
+            "anlatim": "Stay on the low string. X is one thumb stroke. Play on one and two, touch the string on three to silence it, wait on four. Do not overtighten the string yourself: a string pulled too far can snap toward your face.",
+            "bak": "Does the sound stop completely on three?",
+            "kurtarma": "If it buzzes, touch more softly but fully.",
+            "ipucu": "You play the silence too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gimbri-2",
+      "enstruman": "gimbri",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kısa tel cevap verir",
+      "en": "The short string answers",
+      "alt": "Bir oktav yukarı",
+      "alt_en": "One octave up",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Ortadaki kısa tel",
+          "anlatim": "Ortadaki tel sapın yarısında biter. Kalın telle aynı notayı verir, ama bir oktav ince: üst sol. Bu tele parmak basılmaz, hep boş çalınır. İşaret parmağınla aşağı doğru vur; dört ses, her biri birer sayı.",
+          "bak": "Yalnız kısa tel mi titriyor?",
+          "kontrol": "İnce ve açık dört ses duyuyorsun.",
+          "kurtarma": "Yan tele çarpıyorsan parmağını daha az aç.",
+          "ipucu": "Kısa tel hep boş çalar.",
+          "hedef": {
+            "notalar": "G3 G3 G3 G3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The short string in the middle",
+            "anlatim": "The middle string ends halfway up the neck. It gives the same note as the thick one but an octave higher: the upper G. This string is never pressed; it always rings open. Strike downward with your index finger: four sounds, one count each.",
+            "bak": "Is only the short string shaking?",
+            "kurtarma": "If you hit the next string, swing the finger less.",
+            "ipucu": "The short string always rings open."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalın sor, ince cevapla",
+          "anlatim": "Birde kalın sol, ikide üst sol, üçte kalın sol, dörtte üst sol. Kalını başparmakla, inceyi işaret parmağıyla çal. İkisi aynı nota ailesinden olduğu için birbirine karışıp tek ses gibi duyulabilir.",
+          "bak": "İki parmağın sırayla mı çalışıyor?",
+          "kontrol": "Ses bir aşağı bir yukarı sallanıyor.",
+          "kurtarma": "Parmaklar dolaşıyorsa önce havada aynı sırayı yap.",
+          "ipucu": "Başparmak, işaret, başparmak, işaret.",
+          "hedef": {
+            "notalar": "G2 G3 G2 G3",
+            "sureler": "1 1 1 1",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "Low asks, high answers",
+            "anlatim": "Low G on one, upper G on two, low G on three, upper G on four. Use the thumb for the low one and the index finger for the high one. Because they share the same note name they can blend like a single sound.",
+            "bak": "Are your two fingers taking turns?",
+            "kurtarma": "If your fingers tangle, make the same order in the air first.",
+            "ipucu": "Thumb, index, thumb, index."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa tel iki kez",
+          "anlatim": "Kalın sol tam bir sayı sürsün, ardından üst solu yarımşar sayıyla iki kez çal. Bunu dört kez yinele. İnce sesler aceleye gelmesin; iki ses bir sayının içine eşit yerleşir.",
+          "bak": "İki ince ses arasındaki boşluk eşit mi?",
+          "kontrol": "Bir uzun, iki kısa düzeni dört kez döndü.",
+          "kurtarma": "Hızlanıyorsan 'uzun, kı-sa' diye söyleyerek çal.",
+          "ipucu": "Bir uzun, iki kısa.",
+          "hedef": {
+            "notalar": "G2 G3 G3 G2 G3 G3 G2 G3 G3 G2 G3 G3",
+            "sureler": "1 0.5 0.5 1 0.5 0.5 1 0.5 0.5 1 0.5 0.5",
+            "tempo": 56
+          },
+          "en": {
+            "baslik": "The short string twice",
+            "anlatim": "Let the low G last a full count, then play the upper G twice in half counts. Repeat this four times. Do not hurry the high sounds; the two fit evenly inside one count.",
+            "bak": "Is the space between the two high sounds even?",
+            "kurtarma": "If you speed up, say 'long, short-short' as you play.",
+            "ipucu": "One long, two short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gimbri-3",
+      "enstruman": "gimbri",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Deri de çalar",
+      "en": "The skin plays too",
+      "alt": "Telle davul bir elde",
+      "alt_en": "String and drum in one hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Deriye dokun",
+          "anlatim": "Gimbri hem telli çalgı hem davuldur: boştaki parmaklar gergin deriye vurur. T deriye hafif bir vuruştur. İkide ve dörtte vur, birde ve üçte sus. Deri incedir, tırnağını ve yüzüğünü kullanma.",
+          "bak": "Vuruş kuru ve kısa mı?",
+          "kontrol": "İkinci ve dördüncü sayıda tok bir tıkırtı var.",
+          "kurtarma": "Ses boğuksa parmağını deride bırakma, hemen kaldır.",
+          "ipucu": "Dokun ve kalk.",
+          "hedef": {
+            "desen": "-T-T-T-T",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Tap the skin",
+            "anlatim": "The gimbri is a string instrument and a drum at once: the free fingers tap the stretched skin. T is a light tap on the skin. Tap on two and four, rest on one and three. The skin is thin, so keep nails and rings off it.",
+            "bak": "Is the tap dry and short?",
+            "kurtarma": "If it is muffled, lift the finger at once instead of leaving it.",
+            "ipucu": "Touch and lift."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tel, deri, tel, deri",
+          "anlatim": "D kalın telde başparmak vuruşu, T deriye vuruştur. Birde ve üçte D, ikide ve dörtte T çal. Başparmak telden ayrılırken öbür parmaklar deriye iner.",
+          "bak": "Elin bilekten mi sallanıyor?",
+          "kontrol": "Kalın ses ile kuru tıkırtı sırayla geliyor.",
+          "kurtarma": "Karışıyorsa önce yalnız D'leri, sonra yalnız T'leri çal.",
+          "ipucu": "Başparmak tele, parmaklar deriye.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "String, skin, string, skin",
+            "anlatim": "D is a thumb stroke on the thick string, T is a tap on the skin. Play D on one and three, T on two and four. As the thumb leaves the string, the other fingers fall to the skin.",
+            "bak": "Is your hand swinging from the wrist?",
+            "kurtarma": "If it tangles, play only the D strokes, then only the T taps.",
+            "ipucu": "Thumb to string, fingers to skin."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Araya sıkışan vuruş",
+          "anlatim": "Şimdi her sayıyı ikiye böl: bir ve iki ve üç ve dört ve. D'ler birde ve üçte. T'ler ikide, üçün 've'sinde ve dörtte. Kalan yerlerde sus. Bu kalıp senin için yazılmış bir alıştırmadır.",
+          "bak": "Üçten sonraki T hemen arkasından mı geliyor?",
+          "kontrol": "Kalıp iki turda da aynı duyuluyor.",
+          "kurtarma": "Zorsa yalnız üç ve dört bölümünü yinele.",
+          "ipucu": "Üç ve dört: tel, deri, deri.",
+          "hedef": {
+            "desen": "D-T-DTT-D-T-DTT-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The tap squeezed in",
+            "anlatim": "Now split each count in two: one and two and three and four and. D falls on one and three. T falls on two, on the 'and' of three and on four. Rest elsewhere. This pattern is an exercise written for you.",
+            "bak": "Does the T after three follow right behind it?",
+            "kurtarma": "If it is hard, repeat only the part from three to four.",
+            "ipucu": "Three and four: string, skin, skin."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gimbri-4",
+      "enstruman": "gimbri",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Üçüncü ses: do",
+      "en": "The third sound: C",
+      "alt": "Bir dörtlü yukarı",
+      "alt_en": "A fourth above",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Öbür uzun tel",
+          "anlatim": "Üçüncü tel de uzundur ve kalın solden bir dörtlü yukarıdadır: do. Boş bırak ve aşağı doğru vur. Önce iki kez kalın sol, sonra iki kez do çal. Her ses birer sayı.",
+          "bak": "Do, kalın solden ince ama üst solden kalın mı?",
+          "kontrol": "İkişer ses, iki ayrı yükseklikte duruyor.",
+          "kurtarma": "Hangisi olduğunu şaşırırsan önce üç teli tek tek dinle.",
+          "ipucu": "Sol sol, do do.",
+          "hedef": {
+            "notalar": "G2 G2 C3 C3",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The other long string",
+            "anlatim": "The third string is long too and sits a fourth above the low G: it is C. Leave it open and strike downward. Play low G twice, then C twice. Each sound is one count.",
+            "bak": "Is C higher than the low G but lower than the upper G?",
+            "kurtarma": "If you lose track, listen to the three strings one at a time.",
+            "ipucu": "G G, C C."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç basamak",
+          "anlatim": "Kalından inceye çık: kalın sol, do, üst sol. Üst sol iki sayı sürsün. Sonra üst solden aşağı in: üst sol, do, kalın sol; son ses yine iki sayı.",
+          "bak": "Çıkış ve iniş aynı üç sesten mi geçiyor?",
+          "kontrol": "Üç basamak çıktın, üç basamak indin.",
+          "kurtarma": "Yanlış tele gidiyorsan adımları nota adıyla söyle.",
+          "ipucu": "Do hep ortadan geçer.",
+          "hedef": {
+            "notalar": "G2 C3 G3 G3 C3 G2",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Three steps",
+            "anlatim": "Climb from low to high: low G, C, upper G. Let the upper G last two counts. Then come down from it: upper G, C, low G; the last sound again lasts two counts.",
+            "bak": "Do the climb and the descent pass through the same three sounds?",
+            "kurtarma": "If you hit the wrong string, say the note names.",
+            "ipucu": "C is always the step between."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dem kalır, üst ses gezer",
+          "anlatim": "Kalın sol dem sesidir, hep geri gelir. Birde kalın sol, ikide do, üçte kalın sol, dörtte üst sol. İki tur çal. Kalın sesi unutma; öbür sesler onun üstünde yer değiştirir.",
+          "bak": "Her ikinci adımda kalın sole dönüyor musun?",
+          "kontrol": "Kalın ses düzenli olarak geri geliyor.",
+          "kurtarma": "Kaçırıyorsan yalnız kalın solleri çal, öbürlerinde sus.",
+          "ipucu": "Ev hep kalın sol.",
+          "hedef": {
+            "notalar": "G2 C3 G2 G3 G2 C3 G2 G3",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The drone stays, the top moves",
+            "anlatim": "The low G is the drone and always returns. Low G on one, C on two, low G on three, upper G on four. Play two rounds. Do not lose the low sound; the others change places above it.",
+            "bak": "Do you return to low G every second step?",
+            "kurtarma": "If you miss it, play only the low Gs and rest on the others.",
+            "ipucu": "Low G is always home."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gimbri-5",
+      "enstruman": "gimbri",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dönen kalıp",
+      "en": "The turning pattern",
+      "alt": "Aynısını yinelemenin gücü",
+      "alt_en": "The power of repeating",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kısa bir döngü kur",
+          "anlatim": "Gimbri müziği yinelenen kısa kalıplarla yürür. Bu alıştırmada kalın sol bir sayı, iki do yarımşar sayı, kalın sol bir sayı, üst sol bir sayı. Dört sayı bitince hiç durmadan başa dön ve ikinci turu çal.",
+          "bak": "Turlar arasında boşluk kalıyor mu?",
+          "kontrol": "İkinci tur birincinin aynısı.",
+          "kurtarma": "Başa dönerken duraklıyorsan son sesle ilk sesi ayrıca çalış.",
+          "ipucu": "Son ses ilk sese kapı açar.",
+          "hedef": {
+            "notalar": "G2 C3 C3 G2 G3 G2 C3 C3 G2 G3",
+            "sureler": "1 0.5 0.5 1 1 1 0.5 0.5 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Build a short cycle",
+            "anlatim": "Gimbri music moves in short repeated patterns. In this exercise: low G for one count, two Cs for half a count each, low G for one count, upper G for one count. When four counts end, go back without stopping for the second round.",
+            "bak": "Is there a gap between rounds?",
+            "kurtarma": "If you pause on returning, practice the last and first sounds alone.",
+            "ipucu": "The last sound opens to the first."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalıbı deride tut",
+          "anlatim": "Aynı döngünün ritmini bu kez tel ve deriyle çal. D kalın tel, T deri. Birde D, ikide ve ikinin 've'sinde T, üçte D, dörtte T. Bir önceki adımda bu yerlerde hangi sesler vardı, içinden duy.",
+          "bak": "İki T, ikinin içine eşit sığıyor mu?",
+          "kontrol": "Döngü notasız da tanınıyor.",
+          "kurtarma": "Sıkışıyorsa daha yavaş say, vuruşu hafiflet.",
+          "ipucu": "Tel, deri-deri, tel, deri.",
+          "hedef": {
+            "desen": "D-TTD-T-D-TTD-T-",
+            "tempo": 60,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Keep it on the skin",
+            "anlatim": "Now play the rhythm of that cycle with string and skin. D is the low string, T the skin. D on one, T on two and on the 'and' of two, D on three, T on four. Hear inside which notes stood there in the last step.",
+            "bak": "Do the two Ts fit evenly inside count two?",
+            "kurtarma": "If it feels cramped, count slower and tap lighter.",
+            "ipucu": "String, skin-skin, string, skin."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sekiz sayı dayan",
+          "anlatim": "Yalnız kalın telde, her sayıda bir başparmak vuruşu yap. Sekiz sayı boyunca ne hızlan ne yavaşla. Son iki sayıda, yedi ve sekizde sus; ses kendiliğinden sönsün.",
+          "bak": "Altıncı vuruş birinci kadar sakin mi?",
+          "kontrol": "Altı eş vuruş ve sönen bir ses var.",
+          "kurtarma": "Hızlanıyorsan ayağınla hafifçe say.",
+          "ipucu": "Sakin başla, sakin bitir.",
+          "hedef": {
+            "vurus": "X X X X X X - -",
+            "tempo": 72,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Hold for eight counts",
+            "anlatim": "On the low string only, make one thumb stroke on every count. Neither speed up nor slow down. On the last two counts, seven and eight, rest and let the sound fade by itself.",
+            "bak": "Is the sixth stroke as calm as the first?",
+            "kurtarma": "If you speed up, count lightly with your foot.",
+            "ipucu": "Start calm, end calm."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Halkalı plakanın çınlaması",
+          "anlatim": "Sapın ucuna bazen halkalı bir metal plaka takılır; adı sersera. Tel çaldıkça halkalar titrer ve ses cızırdar. Bir Gnawa kaydında önce kalın teli, sonra bu cızırtıyı, en son derideki tıkırtıyı bul.",
+          "bak": "Üç sesi ayrı ayrı gösterebiliyor musun?",
+          "kontrol": "Tel, halka ve deri seslerini ayırıyorsun.",
+          "kurtarma": "Demir zilleri duyuyorsan o başka çalgı: karkabu.",
+          "ipucu": "Bir çalgı, üç ses.",
+          "en": {
+            "baslik": "The jingle of the metal plate",
+            "anlatim": "Sometimes a metal plate with rings, called the sersera, is fixed to the end of the neck. As the strings sound, the rings shake and buzz. In a Gnawa recording find the low string first, then this buzz, and last the tapping on the skin.",
+            "bak": "Can you point out the three sounds separately?",
+            "kurtarma": "If you hear iron clappers, that is another instrument: the qraqeb.",
+            "ipucu": "One instrument, three sounds."
+          }
+        }
+      ]
+    },
+    {
+      "id": "gimbri-6",
+      "enstruman": "gimbri",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir parça",
+      "en": "A small piece",
+      "alt": "Bildiklerini birleştir",
+      "alt_en": "Put it all together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru cümlesi",
+          "anlatim": "Dört sayılık bir soru: kalın sol, do, üst sol birer sayı, sonra do bir sayı. Do'da kalınca cümle bitmemiş gibi duyulur. İki kez çal, ikincisinde biraz daha hafif.",
+          "bak": "Cümle havada kalmış gibi mi?",
+          "kontrol": "İki soru da do sesinde duruyor.",
+          "kurtarma": "Do yerine sol çıkıyorsa son iki sesi ayrı çalış.",
+          "ipucu": "Soru do'da bekler.",
+          "hedef": {
+            "notalar": "G2 C3 G3 C3 G2 C3 G3 C3",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The question",
+            "anlatim": "A four-count question: low G, C and upper G for one count each, then C for one count. Ending on C makes the phrase sound unfinished. Play it twice, a little softer the second time.",
+            "bak": "Does the phrase feel left hanging?",
+            "kurtarma": "If G comes out instead of C, practice the last two sounds alone.",
+            "ipucu": "The question waits on C."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap cümlesi",
+          "anlatim": "Cevap yukarıdan başlar: üst sol yarımşar sayıyla iki kez, do bir sayı, kalın sol iki sayı. Kalın sole varınca cümle evine döner. Bunu da iki kez çal.",
+          "bak": "Son ses tam iki sayı sürüyor mu?",
+          "kontrol": "Cümle kalın solde dinleniyor.",
+          "kurtarma": "Son sesi kısa kesiyorsan elini telden uzak tut.",
+          "ipucu": "Cevap kalın sole iner.",
+          "hedef": {
+            "notalar": "G3 G3 C3 G2 G3 G3 C3 G2",
+            "sureler": "0.5 0.5 1 2 0.5 0.5 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "The answer starts at the top: upper G twice in half counts, C for one count, low G for two counts. Reaching the low G brings the phrase home. Play this twice as well.",
+            "bak": "Does the last sound last two full counts?",
+            "kurtarma": "If you cut the last sound short, keep your hand away from the string.",
+            "ipucu": "The answer comes down to low G."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sor ve cevapla",
+          "anlatim": "Soruyu bir kez, cevabı bir kez çal, sonra ikisini yinele. Aralarda durma. Bu parça ders için yazıldı; törenlerde söylenen Gnawa ezgilerinden biri değildir.",
+          "bak": "Soru ile cevap ayrı ayrı seçiliyor mu?",
+          "kontrol": "On altı sayılık parça baştan sona aktı.",
+          "kurtarma": "Takılırsan yalnız soru ile cevabın birleştiği yeri çalış.",
+          "ipucu": "Do'da bekle, solde dinlen.",
+          "hedef": {
+            "notalar": "G2 C3 G3 C3 G3 G3 C3 G2 G2 C3 G3 C3 G3 G3 C3 G2",
+            "sureler": "1 1 1 1 0.5 0.5 1 2 1 1 1 1 0.5 0.5 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Ask and answer",
+            "anlatim": "Play the question once and the answer once, then repeat both. Do not stop in between. This piece was written for the lesson; it is not one of the Gnawa songs sung in ceremonies.",
+            "bak": "Can you tell the question from the answer?",
+            "kurtarma": "If you get stuck, practice only the join between question and answer.",
+            "ipucu": "Wait on C, rest on G."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Deriyle bitir",
+          "anlatim": "Parçayı kapatan kalıp: D kalın tel, T deri. Birde D, ikide T, üçte D, dörtte T; beşte ve altıda T, yedide D, sekizde sus. Son D'yi bırak, kendiliğinden sönsün.",
+          "bak": "Beş ve altı aynı hafiflikte mi?",
+          "kontrol": "Kalıp kalın bir sesle kapanıyor.",
+          "kurtarma": "Yedide teli kaçırıyorsan son üç vuruşu yinele.",
+          "ipucu": "İki tıkırtı, bir kalın ses, sessizlik.",
+          "hedef": {
+            "desen": "DTDTTTD-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Finish on the skin",
+            "anlatim": "A pattern to close the piece: D is the low string, T the skin. D on one, T on two, D on three, T on four; T on five and six, D on seven, rest on eight. Leave the last D to fade by itself.",
+            "bak": "Are five and six equally light?",
+            "kurtarma": "If you miss the string on seven, repeat the last three strokes.",
+            "ipucu": "Two taps, one low sound, silence."
+          }
+        }
+      ]
+    }
+  ]
+}

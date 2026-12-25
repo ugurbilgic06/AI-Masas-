@@ -5,443 +5,95 @@
       "enstruman": "kebero",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "İki yüzü tanı",
-      "en": "Meet the two heads",
-      "alt": "Davulu as, iki elin sesini ayır",
-      "alt_en": "Sling the drum, hear each hand",
+      "baslik": "İki yüzlü tören davulu",
+      "en": "The two-faced festival drum",
+      "alt": "Etiyopya ve Eritre'nin keberosunu gözün ve kulağınla tanı",
+      "alt_en": "Get to know the kebero of Ethiopia and Eritrea by eye and ear",
       "dk": 5,
       "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bir büyük, bir küçük yüz",
+          "anlatim": "Kebero, Etiyopya, Eritre ve Sudan'da çalınan büyük bir el davuludur. İçi oyulmuş ağaç gövdenin iki ucu da deriyle kaplıdır ve bir yüz ötekinden büyüktür. Bir fotoğrafta önce büyük, sonra küçük yüzü bul.",
+          "bak": "İki yüzün boyu gerçekten farklı mı?",
+          "kontrol": "Büyük ve küçük yüzü fotoğrafta ayrı ayrı gösterdin.",
+          "kurtarma": "Yalnız tek yüz görünüyorsa davulun yandan çekilmiş fotoğrafını ara.",
+          "ipucu": "Bir gövde, iki yüz.",
+          "en": {
+            "baslik": "One large face, one small",
+            "anlatim": "The kebero is a large hand drum played in Ethiopia, Eritrea and Sudan. Its hollowed wooden body has skin on both ends, and one face is larger than the other. In a photo, find the large face first and then the small one.",
+            "bak": "Are the two faces really different in size?",
+            "kurtarma": "If only one face shows, look for a photo taken from the side.",
+            "ipucu": "One body, two faces."
+          }
+        },
         {
           "tur": "durus",
-          "baslik": "Kayışı omzuna al",
-          "anlatim": "Kebero, Etiyopya ve Eritre'nin iki yüzlü davuludur. Kayışını omzuna geçir, davul önünde yatay dursun. Büyük yüz sağ eline, küçük yüz sol eline gelsin. Kayışın sağlam olduğundan emin ol.",
-          "bak": "İki elin de birer yüze rahatça uzanıyor mu?",
-          "kontrol": "Büyük yüz sağda, küçük yüz solda, omuzların gevşek.",
-          "kurtarma": "Kayış omzunu ağrıtıyorsa çalmayı bırak, davulu indir ve dinlen.",
-          "ipucu": "Büyük sağda, küçük solda.",
+          "baslik": "Omuzdaki askı",
+          "anlatim": "Davulcu keberoyu bir kayışla omzundan asar, davul önünde yatay durur. Sağ el büyük yüze, sol el küçük yüze vurur, çubuk kullanılmaz. Karnının önünde bir yastığı yan tut ve iki elini iki ucuna koy.",
+          "bak": "Sağ elin yastığın bir ucunda, sol elin öbüründe mi?",
+          "kontrol": "İki elin de kendi ucuna rahatça uzanıyor.",
+          "kurtarma": "Omuzların kalkıyorsa yastığı biraz aşağı indir.",
+          "ipucu": "Büyük yüz sağa, küçük yüz sola.",
           "en": {
-            "baslik": "Strap over the shoulder",
-            "anlatim": "The kebero is a two-headed drum of Ethiopia and Eritrea. Put the strap over your shoulder so the drum hangs level in front of you. The large head faces your right hand, the small head your left. Make sure the strap is secure.",
-            "bak": "Can each hand reach its own head comfortably?",
-            "kurtarma": "If the strap hurts your shoulder, stop, put the drum down and rest.",
-            "ipucu": "Large on the right, small on the left."
+            "baslik": "A strap over the shoulder",
+            "anlatim": "The drummer hangs the kebero from a shoulder strap so that it lies level in front. The right hand strikes the large face, the left hand the small one, with no sticks. Hold a cushion sideways at your belly and put a hand on each end.",
+            "bak": "Is your right hand on one end and your left on the other?",
+            "kurtarma": "If your shoulders rise, lower the cushion a little.",
+            "ipucu": "Large face right, small face left."
           }
         },
         {
-          "tur": "vurmali",
-          "baslik": "Büyük yüz: kalın ses",
-          "anlatim": "D büyük yüze sağ elle vuruştur. Kebero çıplak elle çalınır, çubuk kullanma. Birde vur, iki, üç ve dörtte sus. Sesin nasıl kalın çıktığını dinle.",
-          "bak": "Elin vurduktan sonra deriden kalkıyor mu?",
-          "kontrol": "Her birde tek, kalın bir ses duyuyorsun.",
-          "kurtarma": "Ses boğuksa elini deride bekletme, hemen kaldır.",
-          "ipucu": "Vur ve kaldır.",
-          "hedef": {
-            "desen": "D---D---",
-            "tempo": 60,
-            "bolum": 1
-          },
+          "tur": "serbest",
+          "baslik": "Kalın yüz, ince yüz",
+          "anlatim": "Büyük yüz kalın, küçük yüz daha ince ses verir. Bazen davul yere konur ve yalnız kalın sesli yüze vurulur. Bir kebero kaydı bul, sesi kısık tut ve kalın vuruşlarla ince vuruşları ayır.",
+          "bak": "Kalın vuruş mu, ince vuruş mu daha sık geliyor?",
+          "kontrol": "En az bir kalın ve bir ince vuruşu ayırt ettin.",
+          "kurtarma": "Şarkı davulu örtüyorsa sözlerin sustuğu yeri bekle.",
+          "ipucu": "Büyük deri kalın, küçük deri ince.",
           "en": {
-            "baslik": "Large head: low sound",
-            "anlatim": "D is a stroke on the large head with your right hand. The kebero is played with bare hands, so no stick. Strike on one, stay silent on two, three and four. Listen to how low it sounds.",
-            "bak": "Does your hand leave the skin after the stroke?",
-            "kurtarma": "If the sound is choked, do not leave your hand on the skin; lift it at once.",
-            "ipucu": "Strike and lift."
+            "baslik": "Low face, high face",
+            "anlatim": "The large face sounds low and the small face higher. Sometimes the drum stands on the ground and only the low face is struck. Find a kebero recording, keep it quiet, and separate the low strokes from the high ones.",
+            "bak": "Which comes more often, the low stroke or the high one?",
+            "kurtarma": "If the singing covers the drum, wait for a gap in the words.",
+            "ipucu": "Large skin low, small skin high."
           }
         },
         {
-          "tur": "vurmali",
-          "baslik": "Küçük yüz: ince ses",
-          "anlatim": "T küçük yüze sol elle vuruştur. Yine birde vur, öbür üç sayıda sus. Bu ses, büyük yüzün sesinden daha ince çıkar.",
-          "bak": "Sol elin de sağ elin kadar rahat mı?",
-          "kontrol": "Her birde ince bir ses duyuyorsun.",
-          "kurtarma": "Ses çok cılızsa bileğini gevşet, gücü artırma.",
-          "ipucu": "Sol el, ince ses.",
+          "tur": "ritim",
+          "baslik": "Altıya kadar say",
+          "anlatim": "Bir ders blogu, Etiyopya'nın kuzeyindeki müziğin çoğunun chikchika denen altı zamanlı bir ritme dayandığını yazar. Altılı döngüyü hisset: birde ve dörtte çırp, öteki sayılarda sus. Bu yalnız bir sayma alıştırmasıdır.",
+          "bak": "Altıdan sonra beklemeden bire dönüyor musun?",
+          "kontrol": "İki çırpış arasında hep iki sessiz sayı var.",
+          "kurtarma": "Kaybolursan her çırpışta yeniden üçe kadar say.",
+          "ipucu": "Bir ve dört, gerisi sessiz.",
           "hedef": {
-            "desen": "T---T---",
-            "tempo": 60,
-            "bolum": 1
+            "vurus": "X - - X - - X - - X - -",
+            "tempo": 120,
+            "olcu": 6
           },
           "en": {
-            "baslik": "Small head: high sound",
-            "anlatim": "T is a stroke on the small head with your left hand. Again strike on one and stay silent for the other three counts. It sounds higher than the large head.",
-            "bak": "Is your left hand as relaxed as your right?",
-            "kurtarma": "If the sound is weak, loosen your wrist instead of adding force.",
-            "ipucu": "Left hand, high sound."
-          }
-        }
-      ]
-    },
-    {
-      "id": "kebero-2",
-      "enstruman": "kebero",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "Sağ ve sol sırayla",
-      "en": "Right and left in turn",
-      "alt": "İki elle eşit vuruş",
-      "alt_en": "Even strokes with two hands",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Yarım ölçü sağ, yarım sol",
-          "anlatim": "Bir ve ikide sağ elle büyük yüze, üç ve dörtte sol elle küçük yüze vur. D kalın, T ince sestir. Dört sayıyı iki kez say.",
-          "bak": "El değişirken hızın aynı kalıyor mu?",
-          "kontrol": "İki kalın, iki ince ses eşit aralıkla geliyor.",
-          "kurtarma": "El değişirken duraklıyorsan daha yavaş say.",
-          "ipucu": "Kalın, kalın, ince, ince.",
-          "hedef": {
-            "desen": "DDTTDDTT",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Two right, two left",
-            "anlatim": "On one and two strike the large head with your right hand, on three and four the small head with your left. D is low, T is high. Count to four twice.",
-            "bak": "Does the speed stay the same when hands change?",
-            "kurtarma": "If you pause at the change, count more slowly.",
-            "ipucu": "Low, low, high, high."
+            "baslik": "Count to six",
+            "anlatim": "A course blog says that much music of northern Ethiopia rests on a rhythm in six called chikchika. Feel the cycle of six: clap on one and four, stay silent on the other counts. This is only a counting exercise.",
+            "bak": "Do you go from six straight back to one?",
+            "kurtarma": "If you get lost, count to three again from each clap.",
+            "ipucu": "One and four, the rest is silent."
           }
         },
         {
-          "tur": "vurmali",
-          "baslik": "Her sayıda el değiştir",
-          "anlatim": "Şimdi eller tek tek sırayla: bir sağ, iki sol, üç sağ, dört sol. Kollarını değil, bileklerini oynat.",
-          "bak": "İki ses aynı uzaklıkta mı?",
-          "kontrol": "Kalın ve ince sesler sırayla, birbirine karışmadan geliyor.",
-          "kurtarma": "İki el aynı anda düşüyorsa yalnız sağ eli say, sonra solu ekle.",
-          "ipucu": "Sağ, sol, sağ, sol.",
-          "hedef": {
-            "desen": "DTDTDTDT",
-            "tempo": 60,
-            "bolum": 1
-          },
+          "tur": "serbest",
+          "baslik": "Kilisede ve düğünde",
+          "anlatim": "Büyük kebero, Etiyopya Ortodoks Kilisesi'nin ilahilerine eşlik eder. Yanında sistrum denen metal çıngırak da duyulur. Küçükleri düğün gibi şenliklerde çalınır. Biri ayinden, biri düğünden iki kayıt dinle.",
+          "bak": "İki kayıtta davulun hızı aynı mı?",
+          "kontrol": "Ayin ile düğün arasındaki bir farkı söyledin.",
+          "kurtarma": "Ayin kaydı uzunsa davulun girdiği bölüme atla.",
+          "ipucu": "Ayini sessizce ve saygıyla dinle.",
           "en": {
-            "baslik": "Change hands every count",
-            "anlatim": "Now the hands alternate one by one: one right, two left, three right, four left. Move your wrists, not your whole arms.",
-            "bak": "Are the two sounds evenly spaced?",
-            "kurtarma": "If both hands land together, play the right hand alone, then add the left.",
-            "ipucu": "Right, left, right, left."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Bir boşluk bırak",
-          "anlatim": "Bir sağ, iki sol, üç sağ, dörtte sus. Boş sayıda iki elin de havada beklesin. Sonra aynı kalıbı bir kez daha çal.",
-          "bak": "Dördüncü sayıda gerçekten sessizlik var mı?",
-          "kontrol": "Üç sesten sonra bir sayılık boşluk duyuyorsun.",
-          "kurtarma": "Boşlukta acele ediyorsan dört sayısını yüksek sesle söyle.",
-          "ipucu": "Susmak da ritmin parçası.",
-          "hedef": {
-            "desen": "DTD-DTD-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Leave a gap",
-            "anlatim": "One right, two left, three right, silent on four. Let both hands wait in the air on the empty count. Then play the pattern once more.",
-            "bak": "Is count four really silent?",
-            "kurtarma": "If you rush the gap, say the number four out loud.",
-            "ipucu": "Silence is part of the rhythm."
-          }
-        }
-      ]
-    },
-    {
-      "id": "kebero-3",
-      "enstruman": "kebero",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "Davul yerde",
-      "en": "Drum on the ground",
-      "alt": "Tek yüzle sayma ve sus",
-      "alt_en": "Counting and rests on one head",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "durus",
-          "baslik": "Küçük yüz alta",
-          "anlatim": "Kebero bazen yere konur: küçük yüz altta, büyük yüz üstte kalır. O zaman yalnız büyük yüz çalınır. Davulu düz bir zemine böyle koy ve yanına otur.",
-          "bak": "Davul sallanmadan duruyor mu?",
-          "kontrol": "Büyük yüz yukarıda ve elin ona rahat ulaşıyor.",
-          "kurtarma": "Davul sallanıyorsa daha düz bir yer bul.",
-          "ipucu": "Yerdeyken tek yüz, tek ses.",
-          "en": {
-            "baslik": "Small head down",
-            "anlatim": "The kebero is sometimes set on the ground with the small head underneath and the large head on top. Then only the large head is played. Place it like this on a flat floor and sit beside it.",
-            "bak": "Does the drum stand without wobbling?",
-            "kurtarma": "If it wobbles, find a flatter spot.",
-            "ipucu": "On the ground: one head, one sound."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Bir ve üç",
-          "anlatim": "Yalnız büyük yüzü çal. Bir ve üçte vur, iki ve dörtte sus. Ellerini sırayla kullan: birde sağ, üçte sol.",
-          "bak": "İki elin sesi birbirine benziyor mu?",
-          "kontrol": "Vuruşlar arasında hep bir sayılık boşluk var.",
-          "kurtarma": "Sol el zayıf kalıyorsa sağı ona uydur, daha hafif vur.",
-          "ipucu": "Vur, bekle, vur, bekle.",
-          "hedef": {
-            "desen": "D-D-D-D-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "One and three",
-            "anlatim": "Play only the large head. Strike on one and three, rest on two and four. Alternate hands: right on one, left on three.",
-            "bak": "Do both hands sound alike?",
-            "kurtarma": "If the left is weaker, soften the right to match it.",
-            "ipucu": "Strike, wait, strike, wait."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Boşluğun yeri değişsin",
-          "anlatim": "İlk dörtte bir, iki ve üçte vur, dörtte sus. İkinci dörtte bir ve dörtte vur, iki ve üçte sus. Sekiz sayıyı kesmeden say.",
-          "bak": "İkinci dörtteki uzun boşluğu bekleyebildin mi?",
-          "kontrol": "Önce kısa, sonra uzun boşluğu duyuyorsun.",
-          "kurtarma": "Karışıyorsa iki dörtlüğü ayrı ayrı çal, sonra birleştir.",
-          "ipucu": "Önce üç vuruş, sonra iki.",
-          "hedef": {
-            "desen": "DDD-D--D",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Move the gap",
-            "anlatim": "In the first four, strike on one, two and three and rest on four. In the second four, strike on one and four and rest on two and three. Keep counting without a break.",
-            "bak": "Could you wait through the longer gap in the second four?",
-            "kurtarma": "If it gets mixed up, play each four separately, then join them.",
-            "ipucu": "Three strokes, then two."
-          }
-        }
-      ]
-    },
-    {
-      "id": "kebero-4",
-      "enstruman": "kebero",
-      "seviye": "Çırak",
-      "sira": 4,
-      "baslik": "Sayıyı ikiye böl",
-      "en": "Split the count in two",
-      "alt": "Bir sayıya iki vuruş",
-      "alt_en": "Two strokes in one count",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Ve diye say",
-          "anlatim": "Bir-ve, iki-ve, üç-ve, dört-ve diye say. D'yi sayılarda büyük yüze, T'yi ve'lerde küçük yüze vur. Yavaş başla.",
-          "bak": "T tam iki sayının ortasında mı?",
-          "kontrol": "Kalın sayıda, ince ve'de geliyor.",
-          "kurtarma": "Ve'ler sıkışıyorsa tempoyu düşür.",
-          "ipucu": "Sayı sağda, ve solda.",
-          "hedef": {
-            "desen": "DTDTDTDT",
-            "tempo": 50,
-            "bolum": 2
-          },
-          "en": {
-            "baslik": "Count with and",
-            "anlatim": "Count one-and, two-and, three-and, four-and. Play D on the large head on the numbers and T on the small head on each and. Start slowly.",
-            "bak": "Does T fall exactly between two numbers?",
-            "kurtarma": "If the ands feel squeezed, slow down.",
-            "ipucu": "Numbers right, ands left."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Bazı ve'leri çal",
-          "anlatim": "Bir, iki, üç, dörtte sağ elle D çal. Sol el T'yi yalnız iki ve dörtten sonraki ve'de çalsın. Bir ve üçten sonra ve'ler boş kalsın.",
-          "bak": "Boş ve'lerde sol elin bekliyor mu?",
-          "kontrol": "Bir tek, bir çift ses duyuyorsun ve bu böyle sürüyor.",
-          "kurtarma": "Sol el fazladan vuruyorsa önce yalnız sağ eli çal.",
-          "ipucu": "Tek, çift, tek, çift.",
-          "hedef": {
-            "desen": "D-DTD-DT",
-            "tempo": 50,
-            "bolum": 2
-          },
-          "en": {
-            "baslik": "Play only some ands",
-            "anlatim": "Play D with the right hand on one, two, three and four. The left hand plays T only on the and after two and after four. Leave the ands after one and three empty.",
-            "bak": "Does your left hand wait on the empty ands?",
-            "kurtarma": "If the left hand adds extra strokes, play the right hand alone first.",
-            "ipucu": "Single, double, single, double."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Sol el arada",
-          "anlatim": "Bu kez birde D çal, ikide sus ama ikiden sonraki ve'de T çal. Üçte D, dörtte T çal. Sayının üstünde değil arasında gelen ilk T'ye dikkat et.",
-          "bak": "İkinci sayıda susabildin mi?",
-          "kontrol": "İlk T sayıdan sonra, son T tam sayının üstünde geliyor.",
-          "kurtarma": "Kaçırıyorsan bir-ve-iki-ve sözünü davulsuz söyle, sonra çal.",
-          "ipucu": "İlk T geç, ikinci T tam üstünde.",
-          "hedef": {
-            "desen": "D--TD-T-",
-            "tempo": 50,
-            "bolum": 2
-          },
-          "en": {
-            "baslik": "Left hand in between",
-            "anlatim": "This time play D on one, stay silent on two, but play T on the and after two. Play D on three and T on four. Notice that the first T falls between the numbers.",
-            "bak": "Could you stay silent on count two?",
-            "kurtarma": "If you miss it, say one-and-two-and without the drum, then play.",
-            "ipucu": "First T late, second T right on the count."
-          }
-        }
-      ]
-    },
-    {
-      "id": "kebero-5",
-      "enstruman": "kebero",
-      "seviye": "Çırak",
-      "sira": 5,
-      "baslik": "Altı sayılık yürüyüş",
-      "en": "A walk in six",
-      "alt": "Üçer üçer sayma ve vurgu",
-      "alt_en": "Counting in threes with accents",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Üçlü say",
-          "anlatim": "Bir-iki-üç, dört-beş-altı diye say. Birde ve dörtte D, öteki sayılarda T çal. Yani her kalın sesten sonra iki ince ses gelir.",
-          "bak": "Üçlü salınımı hissediyor musun?",
-          "kontrol": "Kalın, ince, ince sırası bozulmadan dönüyor.",
-          "kurtarma": "Dörde kayıyorsan altıyı yüksek sesle say.",
-          "ipucu": "Bir kalın, iki ince.",
-          "hedef": {
-            "desen": "DTTDTT",
-            "tempo": 40,
-            "bolum": 3
-          },
-          "en": {
-            "baslik": "Count in threes",
-            "anlatim": "Count one-two-three, four-five-six. Play D on one and four and T on the other counts, so two high sounds follow each low one.",
-            "bak": "Do you feel the swing of three?",
-            "kurtarma": "If you slip into four, count to six out loud.",
-            "ipucu": "One low, two high."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "İnceleri seyrelt",
-          "anlatim": "Yine altıya kadar say. Birde D, üçte T, dörtte D, altıda T çal. İki ve beşte sus. Kalıbı iki kez üst üste çal.",
-          "bak": "İki ve beşte ellerin duruyor mu?",
-          "kontrol": "Uzun-kısa, uzun-kısa bir salınım duyuyorsun.",
-          "kurtarma": "Boşlukları kaçırıyorsan önce altı vuruşun hepsini çal, sonra iki ve beşi sil.",
-          "ipucu": "Bir, üç, dört, altı.",
-          "hedef": {
-            "desen": "D-TD-TD-TD-T",
-            "tempo": 40,
-            "bolum": 3
-          },
-          "en": {
-            "baslik": "Thin out the high sounds",
-            "anlatim": "Count to six again. Play D on one, T on three, D on four, T on six. Rest on two and five. Play the pattern twice in a row.",
-            "bak": "Are your hands still on two and five?",
-            "kurtarma": "If you miss the gaps, play all six strokes first, then drop two and five.",
-            "ipucu": "One, three, four, six."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "İki kalın, bir ince",
-          "anlatim": "Birde ve ikide D, üçte sus. Dörtte D, beşte T, altıda sus. Sağ el art arda iki kez vururken kolunu germe.",
-          "bak": "Üç ve altı sessiz mi?",
-          "kontrol": "İki kalın, boşluk, kalın, ince, boşluk sırasını duyuyorsun.",
-          "kurtarma": "Sağ el yetişmiyorsa tempoyu düşür.",
-          "ipucu": "Yorulursan ara ver.",
-          "hedef": {
-            "desen": "DD-DT-DD-DT-",
-            "tempo": 40,
-            "bolum": 3
-          },
-          "en": {
-            "baslik": "Two low, one high",
-            "anlatim": "Play D on one and two and rest on three. Play D on four, T on five and rest on six. Do not stiffen your arm when the right hand strikes twice.",
-            "bak": "Are three and six silent?",
-            "kurtarma": "If the right hand cannot keep up, slow down.",
-            "ipucu": "Take a break if you get tired."
-          }
-        }
-      ]
-    },
-    {
-      "id": "kebero-6",
-      "enstruman": "kebero",
-      "seviye": "Çırak",
-      "sira": 6,
-      "baslik": "Yavaştan canlıya küçük parça",
-      "en": "A small piece",
-      "alt": "Soru, cevap ve bitiş",
-      "alt_en": "Question, answer and ending",
-      "dk": 6,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Soru cümlesi",
-          "anlatim": "Bu kalıplar bu ders için yazılmış alıştırmalardır. Birde D, ikide T, üçte D, dörtte T, sonra bir ve ikide D çal, üç ve dörtte sus. Sondaki boşluk soruyu açık bırakır.",
-          "bak": "Son iki sayı boş mu?",
-          "kontrol": "Altı ses, ardından iki sayılık sessizlik duyuyorsun.",
-          "kurtarma": "Boşluk kısa kalıyorsa üç ve dördü sesli say.",
-          "ipucu": "Sor ve bekle.",
-          "hedef": {
-            "desen": "DTDTDD--",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "The question",
-            "anlatim": "These patterns are exercises written for this lesson. Play D on one, T on two, D on three, T on four, then D on one and two and rest on three and four. The gap leaves the question open.",
-            "bak": "Are the last two counts empty?",
-            "kurtarma": "If the gap gets short, count three and four aloud.",
-            "ipucu": "Ask and wait."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Cevap cümlesi",
-          "anlatim": "Cevapta önce ince sesler konuşsun: bir ve ikide T, üçte D, dörtte sus. Sonra birde T, ikide D, üçte D çal ve dörtte sus.",
-          "bak": "Cevap sorudan farklı duyuluyor mu?",
-          "kontrol": "Cevap ince sesle açılıp kalın sesle kapanıyor.",
-          "kurtarma": "Eller karışıyorsa kalıbı önce dizinde çal.",
-          "ipucu": "İnceyle başla, kalınla bitir.",
-          "hedef": {
-            "desen": "TTD-TDD-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "The answer",
-            "anlatim": "In the answer the high sounds speak first: T on one and two, D on three, rest on four. Then T on one, D on two, D on three and rest on four.",
-            "bak": "Does the answer sound different from the question?",
-            "kurtarma": "If your hands get mixed up, tap the pattern on your knees first.",
-            "ipucu": "Start high, end low."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Birleştir ve kapat",
-          "anlatim": "Önce soruyu, sonra cevabı çal. Ardından dört eşit D ile kapat ve dört sayı sus. Hepsi yirmi dört sayı eder. Hızlanmadan sonuna kadar git.",
-          "bak": "Bitişteki dört vuruş eşit mi?",
-          "kontrol": "Soru, cevap ve bitiş arasında fazladan durak yok.",
-          "kurtarma": "Takıldığın bölümü ayrı çal, sonra baştan al.",
-          "ipucu": "Önce akış, sonra hız.",
-          "hedef": {
-            "desen": "DTDTDD--TTD-TDD-DDDD----",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Join and close",
-            "anlatim": "Play the question, then the answer. Close with four even D strokes and four silent counts. That makes twenty-four counts. Go to the end without speeding up.",
-            "bak": "Are the four closing strokes even?",
-            "kurtarma": "Practise the part where you stumble, then start again.",
-            "ipucu": "Flow first, speed later."
+            "baslik": "In church and at weddings",
+            "anlatim": "The large kebero accompanies the hymns of the Ethiopian Orthodox Church, together with a metal rattle called the sistrum. Smaller ones are played at celebrations such as weddings. Listen to one church recording and one from a wedding.",
+            "bak": "Is the drum equally fast in both?",
+            "kurtarma": "If the church recording is long, skip to where the drum enters.",
+            "ipucu": "Listen to the service quietly and with respect."
           }
         }
       ]

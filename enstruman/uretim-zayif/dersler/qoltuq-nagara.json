@@ -1,0 +1,455 @@
+{
+  "dersler": [
+    {
+      "id": "qoltuq-nagara-1",
+      "enstruman": "qoltuq-nagara",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kolun altında bir davul",
+      "en": "A drum under your arm",
+      "alt": "Davulu yerleştir, kalın sesi bul",
+      "alt_en": "Settle the drum, find the low sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kucağına al, kolunu yasla",
+          "anlatim": "Koltuk nağarası Azerbaycan ve Anadolu'nun el davuludur. Otur, davulu kucağına yan yatır ve bir yanına al. Bir kolunu üstüne yasla. İki elin de aynı deriye uzansın, öbür yüz boş kalır.",
+          "bak": "Davul kolunun altında kaymadan duruyor mu?",
+          "kontrol": "İki elin de aynı deriye rahatça değiyor.",
+          "kurtarma": "Davul kayıyorsa kolunu sıkma, davulu gövdene biraz daha yaklaştır.",
+          "ipucu": "Yaslanan kol tutar, iki el çalar.",
+          "en": {
+            "baslik": "Lap and arm",
+            "anlatim": "The qoltuq nagara is a hand drum of Azerbaijan and Anatolia. Sit down, lay the drum sideways in your lap, off to one side, and rest one arm on top. Both hands reach the same skin; the other head is not played.",
+            "bak": "Does the drum stay put under your arm?",
+            "kurtarma": "If it slips, do not squeeze; bring the drum a little closer to your body.",
+            "ipucu": "The resting arm holds, both hands play."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Orta bölge: kalın ses",
+          "anlatim": "D kalın sestir. Kolu yaslı olmayan eline serbest el diyelim. Bu elin dört parmağıyla, serçeden işarete kadar, derinin orta bölgesine vur. Yalnız birde çal, üç sayı bekle.",
+          "bak": "Dört parmağın deriye birlikte mi değiyor?",
+          "kontrol": "Her birde tok ve kalın bir ses duyuyorsun.",
+          "kurtarma": "Ses tiz çıkıyorsa elini kenardan derinin ortasına doğru kaydır.",
+          "ipucu": "Dört parmak, tek ses.",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Middle zone: low sound",
+            "anlatim": "D is the low sound. Call the hand whose arm is not resting the free hand. With its four fingers, little finger to index, strike the middle zone of the skin. Play only on one and wait three counts.",
+            "bak": "Do your four fingers land together?",
+            "kurtarma": "If it sounds high, move your hand from the edge towards the middle.",
+            "ipucu": "Four fingers, one sound."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bekleyişi kısalt",
+          "anlatim": "Şimdi serbest elle bir ve üçte D çal, iki ve dörtte sus. Elin her vuruştan sonra deriden ayrılsın ki deri titreşebilsin.",
+          "bak": "Vuruşların araları aynı mı?",
+          "kontrol": "Kalın sesler eşit aralıkla geliyor.",
+          "kurtarma": "Hızlanıyorsan iki ve dördü yüksek sesle say.",
+          "ipucu": "Vur, bırak, bekle.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Shorten the wait",
+            "anlatim": "Now play D with the free hand on one and three and rest on two and four. Lift your hand after every stroke so the skin can vibrate.",
+            "bak": "Are the gaps equal?",
+            "kurtarma": "If you speed up, say two and four out loud.",
+            "ipucu": "Strike, release, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qoltuq-nagara-2",
+      "enstruman": "qoltuq-nagara",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kenardaki ince ses",
+      "en": "The high sound at the rim",
+      "alt": "İki elle ince vuruş",
+      "alt_en": "High strokes with both hands",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Serbest el kenarda",
+          "anlatim": "T ince sestir. Serbest elinin dört parmağıyla bu kez derinin kenarına vur. Bir ve üçte T çal, iki ve dörtte sus. Ortadaki sesle farkını dinle.",
+          "bak": "Parmakların kasnağın yanına mı düşüyor?",
+          "kontrol": "Ses önceki derstekinden belirgin biçimde daha ince.",
+          "kurtarma": "İnce çıkmıyorsa parmaklarını kenara biraz daha yaklaştır.",
+          "ipucu": "Kenar ince, orta kalın.",
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Free hand at the rim",
+            "anlatim": "T is the high sound. Strike with the four fingers of your free hand again, but at the edge of the skin. Play T on one and three, rest on two and four. Hear how it differs from the middle.",
+            "bak": "Do your fingers land next to the rim?",
+            "kurtarma": "If it is not high enough, move your fingers closer to the edge.",
+            "ipucu": "Edge high, middle low."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yaslı elin sırası",
+          "anlatim": "Davula yaslı kolunun eli de kenara vurabilir. Kolunu kaldırmadan yalnız elini oynat. Bu elle iki ve dörtte T çal, bir ve üçte sus.",
+          "bak": "Kolun davulun üstünde kalıyor mu?",
+          "kontrol": "İnce sesler yalnız iki ve dörtte geliyor.",
+          "kurtarma": "Davul sallanıyorsa daha hafif vur; bu elin yolu kısadır.",
+          "ipucu": "Kol durur, el oynar.",
+          "hedef": {
+            "desen": "-T-T-T-T",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The resting arm joins in",
+            "anlatim": "The hand of the arm resting on the drum can play the edge too. Keep the arm down and move only the hand. With this hand play T on two and four, rest on one and three.",
+            "bak": "Does your arm stay on the drum?",
+            "kurtarma": "If the drum rocks, play lighter; this hand travels only a short way.",
+            "ipucu": "Arm still, hand moves."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki el konuşsun",
+          "anlatim": "Serbest elle bir ve üçte D, yaslı kolun eliyle iki ve dörtte T çal. Kalın ortadan, ince kenardan gelir. Hiç boş sayı yok.",
+          "bak": "İnce ses kalının hemen ardından düzenli geliyor mu?",
+          "kontrol": "Kalın, ince, kalın, ince sırası bozulmuyor.",
+          "kurtarma": "Karışırsa önce yalnız D vuruşlarını çal, sonra T ekle.",
+          "ipucu": "Orta, kenar, orta, kenar.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Let the hands talk",
+            "anlatim": "Play D with the free hand on one and three, and T with the other hand on two and four. Low comes from the middle, high from the edge. No count is empty.",
+            "bak": "Does the high sound follow the low one evenly?",
+            "kurtarma": "If it gets muddled, play only the D strokes, then add T.",
+            "ipucu": "Middle, edge, middle, edge."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qoltuq-nagara-3",
+      "enstruman": "qoltuq-nagara",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Gür ve yumuşak",
+      "en": "Loud and soft",
+      "alt": "Aynı kenarda iki ayrı renk",
+      "alt_en": "Two colours at the same edge",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki parmakla fısılda",
+          "anlatim": "Kenara yalnız orta ve yüzük parmağınla vurursan daha yumuşak bir T çıkar. Serbest elinle bir, iki ve üçte böyle çal, dörtte sus.",
+          "bak": "Yalnız iki parmağın mı değiyor?",
+          "kontrol": "Ses ince ama dört parmaklı vuruştan daha hafif.",
+          "kurtarma": "Hiç duyulmuyorsa vuruşu değil, parmaklarının düşme yüksekliğini biraz artır.",
+          "ipucu": "İki parmak, yumuşak ses.",
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Whisper with two fingers",
+            "anlatim": "Strike the edge with only your middle and ring fingers and T becomes softer. Play it with the free hand on one, two and three and rest on four.",
+            "bak": "Are only two fingers touching?",
+            "kurtarma": "If you hear nothing, let the fingers fall from slightly higher rather than pushing.",
+            "ipucu": "Two fingers, soft sound."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Önce gür, sonra yumuşak",
+          "anlatim": "Bir ve ikide T'yi dört parmakla gür çal. Üç ve dörtte T'yi iki parmakla yumuşak çal. Hız değişmesin, yalnız sesin gücü değişsin.",
+          "bak": "Yumuşak bölümde yavaşlıyor musun?",
+          "kontrol": "İki gür sesi iki hafif ses izliyor.",
+          "kurtarma": "Fark duyulmuyorsa gür vuruşu büyütme, yumuşağı küçült.",
+          "ipucu": "Aynı hız, ayrı güç.",
+          "hedef": {
+            "desen": "TTTTTTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Loud, then soft",
+            "anlatim": "Play T loudly with four fingers on one and two. Play T softly with two fingers on three and four. Keep the speed; change only the strength.",
+            "bak": "Do you slow down in the soft part?",
+            "kurtarma": "If you hear no contrast, make the soft strokes smaller, not the loud ones bigger.",
+            "ipucu": "Same speed, different strength."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kalın sesin gölgesi",
+          "anlatim": "Birde D çal. İkide sus. Üç ve dörtte iki parmakla yumuşak T çal. İnce sesler kalının arkasından gelen bir gölge gibi olsun.",
+          "bak": "İkinci sayı boş mu?",
+          "kontrol": "Bir kalın ses, bir boşluk, iki hafif ince ses duyuyorsun.",
+          "kurtarma": "Boşluğu atlıyorsan ikide elini dizine koy.",
+          "ipucu": "Kalın, sus, hafif, hafif.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A shadow behind the low sound",
+            "anlatim": "Play D on one. Rest on two. On three and four play soft T strokes with two fingers. Let the high sounds follow like a shadow.",
+            "bak": "Is count two empty?",
+            "kurtarma": "If you skip the gap, put your hand on your knee on two.",
+            "ipucu": "Low, rest, soft, soft."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qoltuq-nagara-4",
+      "enstruman": "qoltuq-nagara",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bir sayıya iki vuruş",
+      "en": "Two strokes to a count",
+      "alt": "Ve'leri doldur",
+      "alt_en": "Filling the ands",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sayılar ve araları",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Bütün sayılarda D, bütün ve'lerde T çal. D serbest elde, T yaslı kolun elinde.",
+          "bak": "Ve'ler iki sayının tam ortasında mı?",
+          "kontrol": "Sesler sekiz eşit parça gibi akıyor.",
+          "kurtarma": "Yetişemiyorsan sayımı yavaşlat, vuruşları küçült.",
+          "ipucu": "Sayıda orta, ve'de kenar.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Counts and in-betweens",
+            "anlatim": "Count one and two and three and four and. Play D on every number and T on every and. D is in the free hand, T in the hand of the resting arm.",
+            "bak": "Do the ands fall exactly halfway?",
+            "kurtarma": "If you cannot keep up, count slower and make the strokes smaller.",
+            "ipucu": "Middle on numbers, edge on ands."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci sayı parlasın",
+          "anlatim": "Birde D, ikide ve ikinin ve'sinde T çal. Üçte D, dörtte ve dördün ve'sinde T çal. Bir ve üçün ve'leri boş kalsın.",
+          "bak": "Çift vuruş hep ince seste mi?",
+          "kontrol": "Bir kalın, iki hızlı ince ses duyuyorsun.",
+          "kurtarma": "İnceler birbirine yapışıyorsa iki elle sırayla çal.",
+          "ipucu": "Kalın, ince ince.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Light up the second count",
+            "anlatim": "Play D on one, then T on two and on the and of two. Play D on three, then T on four and on the and of four. Leave the ands of one and three empty.",
+            "bak": "Is the double stroke always the high one?",
+            "kurtarma": "If the high strokes stick together, share them between your two hands.",
+            "ipucu": "Low, high high."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boşluktan sonra gir",
+          "anlatim": "Birde D çal, birin ve'sinde T çal. İkide sus, ikinin ve'sinde T çal. Üçte D çal, üçün ve'si boş. Dörtte T çal, dördün ve'si boş.",
+          "bak": "İkide gerçekten susuyor musun?",
+          "kontrol": "İkinci T, sayının üstünde değil hemen arkasında duyuluyor.",
+          "kurtarma": "Kaçırıyorsan önce ağzınla kalın ince, sus ince diye söyle.",
+          "ipucu": "Es de çalınır.",
+          "hedef": {
+            "desen": "DT-TD-T-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Come in after a gap",
+            "anlatim": "Play D on one and T on the and of one. Rest on two, then T on the and of two. Play D on three and leave its and empty. Play T on four and leave its and empty.",
+            "bak": "Are you truly silent on two?",
+            "kurtarma": "If you miss it, say low high, rest high aloud before playing.",
+            "ipucu": "The rest is part of the line."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qoltuq-nagara-5",
+      "enstruman": "qoltuq-nagara",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Altı sekizlik",
+      "en": "Six-eight",
+      "alt": "Lezgi dansının ölçüsünde say",
+      "alt_en": "Counting in the metre of the Lezgi dance",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Altıya kadar say",
+          "anlatim": "Nağara, garmonla birlikte Lezgi dansına eşlik eder; bu dansın ölçüsü altı sekizliktir. Bu kalıp bir alıştırmadır: bir ve dörtte D çal, öteki sayılarda sus.",
+          "bak": "İki yarı eşit uzunlukta mı?",
+          "kontrol": "Altı sayıda iki kalın ses duyuyorsun.",
+          "kurtarma": "Dört sayıya kayıyorsan üçe kadar iki kez say.",
+          "ipucu": "Üç ve üç, eder altı.",
+          "hedef": {
+            "desen": "D--D--D--D--",
+            "tempo": 50,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Count to six",
+            "anlatim": "With the garmon accordion, the naghara accompanies the Lezgi dance, whose metre is six-eight. This pattern is an exercise: play D on one and four and rest on the other counts.",
+            "bak": "Are the two halves equally long?",
+            "kurtarma": "If you slip into four, count to three twice.",
+            "ipucu": "Three and three make six."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Araya ince serp",
+          "anlatim": "Birde D, ikide sus, üçte T. Dörtte D, beşte sus, altıda T çal. İnce ses hep bir sonraki kalına götürsün.",
+          "bak": "İki ve beş boş mu?",
+          "kontrol": "Sekerek yürüyen bir salınım duyuyorsun.",
+          "kurtarma": "Salınım kaybolursa hızı düşür, yine altıya kadar say.",
+          "ipucu": "Uzun, kısa, uzun, kısa.",
+          "hedef": {
+            "desen": "D-TD-TD-TD-T",
+            "tempo": 50,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Sprinkle in the high sound",
+            "anlatim": "Play D on one, rest on two, T on three. Play D on four, rest on five, T on six. Let each high sound lead to the next low one.",
+            "bak": "Are two and five empty?",
+            "kurtarma": "If the swing disappears, slow down and keep counting to six.",
+            "ipucu": "Long, short, long, short."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci yarıyı doldur",
+          "anlatim": "Birde D çal, iki ve üçte sus. Dörtte D, beşte ve altıda T çal. İlk yarı rahat, ikinci yarı dolu olsun. Kalıbı iki kez çal.",
+          "bak": "Dolu yarıda hızlanıyor musun?",
+          "kontrol": "Tek ses, boşluk, ardından üç ses duyuyorsun.",
+          "kurtarma": "Hızlanıyorsan ilk yarının boş sayılarını sesli söyle.",
+          "ipucu": "Boş yarı, dolu yarı.",
+          "hedef": {
+            "desen": "D--DTTD--DTT",
+            "tempo": 50,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Fill the second half",
+            "anlatim": "Play D on one, rest on two and three. Play D on four and T on five and six. The first half is open, the second is full. Play it twice.",
+            "bak": "Do you rush in the full half?",
+            "kurtarma": "If you rush, say the empty counts of the first half aloud.",
+            "ipucu": "Open half, full half."
+          }
+        }
+      ]
+    },
+    {
+      "id": "qoltuq-nagara-6",
+      "enstruman": "qoltuq-nagara",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük eşlik",
+      "en": "A small accompaniment",
+      "alt": "Soru, cevap ve kapanış",
+      "alt_en": "Question, answer and close",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soru",
+          "anlatim": "Bu parça bu ders için yazıldı. Altıya say: birde D, üçte T, dörtte D, altıda T. Sonra yine altıya say: birde D, ikide T, üçte T, dörtte D, beş ve altıda sus.",
+          "bak": "Son iki sayı sessiz mi?",
+          "kontrol": "Cümle kalın sesle durup bekliyor.",
+          "kurtarma": "İkinci altılık karışırsa onu tek başına üç kez çal.",
+          "ipucu": "Sor ve sus.",
+          "hedef": {
+            "desen": "D-TD-TDTTD--",
+            "tempo": 50,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Question",
+            "anlatim": "This piece was written for this lesson. Count six: D on one, T on three, D on four, T on six. Count six again: D on one, T on two and three, D on four, rest on five and six.",
+            "bak": "Are the last two counts silent?",
+            "kurtarma": "If the second six is unclear, play it alone three times.",
+            "ipucu": "Ask, then wait."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevap",
+          "anlatim": "Cevap kenardan başlar: bir, iki ve üçte T, dörtte D, beş ve altıda sus. İkinci altılıkta birde D, üçte T, dörtte D çal; iki, beş ve altıda sus.",
+          "bak": "Cevap sorudan ayrı bir renkte mi başlıyor?",
+          "kontrol": "Üç ince sesle açılıyor, kalın sesle bitiyor.",
+          "kurtarma": "Üç T yoruyorsa iki elle sırayla vur.",
+          "ipucu": "Kenardan gir, ortada bitir.",
+          "hedef": {
+            "desen": "TTTD--D-TD--",
+            "tempo": 50,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "The answer starts at the edge: T on one, two and three, D on four, rest on five and six. In the second six play D on one, T on three, D on four; rest on two, five and six.",
+            "bak": "Does the answer open in a different colour?",
+            "kurtarma": "If three T strokes tire you, alternate your hands.",
+            "ipucu": "Enter at the edge, end in the middle."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Hepsi bir arada",
+          "anlatim": "Önce soruyu, ardından cevabı hiç durmadan çal. En sonda birde ve dörtte D çal, kalan sayılarda sus. Elin ya da kolun yorulursa ara ver.",
+          "bak": "Bölümler arasında fazladan bekliyor musun?",
+          "kontrol": "Soru, cevap ve iki tok kapanış vuruşu tek nefeste geçiyor.",
+          "kurtarma": "Takıldığın altılığı ayır, düzelt, yerine koy.",
+          "ipucu": "Dansçı seni dinliyormuş gibi çal.",
+          "hedef": {
+            "desen": "D-TD-TDTTD--TTTD--D-TD--D--D--",
+            "tempo": 50,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "All together",
+            "anlatim": "Play the question and then the answer without stopping. At the very end play D on one and four and rest on the other counts. Take a break if your hand or arm gets tired.",
+            "bak": "Do you wait too long between sections?",
+            "kurtarma": "Take out the six that trips you, fix it and put it back.",
+            "ipucu": "Play as if a dancer were listening."
+          }
+        }
+      ]
+    }
+  ]
+}

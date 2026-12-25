@@ -1,0 +1,466 @@
+{
+ "dersler": [
+  {
+   "id": "shichepshin-1",
+   "enstruman": "shichepshin",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dizde dik dur, yayı ger",
+   "en": "Upright on the knee, tighten the bow",
+   "alt": "Tutuş ve ilk yay çekişi",
+   "alt_en": "The hold and the first bow strokes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dizine dayanan keman",
+     "anlatim": "Şıçepşın, Adıgelerin yaylı çalgısıdır. Adı at, kuyruk ve çalgı sözcüklerinden gelir; telleri at kılındandır. Otur, çalgıyı dik tut ve alt ucunu dizine daya. Çeneye konmaz, bir sütun gibi durur.",
+     "bak": "Çalgının sapı yukarı mı bakıyor?",
+     "kontrol": "Alt uç dizinde, sap dik duruyor.",
+     "kurtarma": "Kayıyorsa ayağını yere tam bas ve dizini sabitle.",
+     "ipucu": "Çenede değil, dizde.",
+     "en": {
+      "baslik": "A fiddle that rests on the knee",
+      "anlatim": "The shichepshin is the bowed instrument of the Adyghe, or Circassians. Its name comes from words for horse, tail and instrument, and its strings are horsehair. Sit, hold it upright and rest its lower end on your knee. It does not go under the chin.",
+      "bak": "Is the neck pointing up?",
+      "kurtarma": "If it slips, put your foot flat and steady your knee.",
+      "ipucu": "On the knee, not under the chin."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Kılları parmakla ger",
+     "anlatim": "Yay hafif eğridir ve kılları gevşektir. Yayı tutarken iki ya da üç parmağını kıllarla ağaç arasına sok. Parmaklarını itince kıllar gerilir. Boşta birkaç kez ger ve bırak. Elin yorulursa dinlen.",
+     "bak": "Parmakların itince kıllar geriliyor mu?",
+     "kontrol": "Kılları parmaklarınla gerip gevşetebiliyorsun.",
+     "kurtarma": "Gerilmiyorsa parmaklarını biraz daha içeri al.",
+     "ipucu": "Yayı vida değil, parmak gerer.",
+     "en": {
+      "baslik": "Tighten the hair with your fingers",
+      "anlatim": "The bow is slightly curved and its hair is loose. As you hold it, put two or three fingers between the hair and the stick. Push with your fingers and the hair tightens. Tighten and release a few times in the air. Rest if your hand gets tired.",
+      "bak": "Does the hair tighten when you push?",
+      "kurtarma": "If not, slide your fingers in a little more.",
+      "ipucu": "Fingers tighten it, not a screw."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir çek, bir sus",
+     "anlatim": "Tek bir teli seç ve yayı enine sür. A yayı bir yöne çekmek, Y öteki yöne itmektir. Birde çek, ikide dur, üçte it, dörtte dur. Bunu iki kez yap. Başka tele değmemeye çalış.",
+     "bak": "Yay teli dikine değil, enine mi geçiyor?",
+     "kontrol": "İki yönde de tek bir telin sesi çıkıyor.",
+     "kurtarma": "Cızırtı varsa kılları biraz daha ger ve hafif bas.",
+     "ipucu": "Çek, dur, it, dur.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Pull, then rest",
+      "anlatim": "Choose one string and draw the bow across it. A means pull the bow one way, Y means push it the other way. Pull on one, stop on two, push on three, stop on four. Do it twice. Try not to touch another string.",
+      "bak": "Is the bow crossing the string rather than sliding along it?",
+      "kurtarma": "If it scratches, tighten the hair a little and press lightly.",
+      "ipucu": "Pull, stop, push, stop."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Durmadan gidip gel",
+     "anlatim": "Aynı telde kal. Birde çek, ikide it, üçte çek, dörtte it. Yön değişirken yayı telden kaldırma. Bunu iki kez çal. Her sayıda yay yaklaşık aynı yolu gitsin.",
+     "bak": "Dönüşlerde yay telde kalıyor mu?",
+     "kontrol": "Sekiz ses arada kopmadan geliyor.",
+     "kurtarma": "Dönüşler sertse yayın yolunu kısalt.",
+     "ipucu": "Yön değişir, ses sürer.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Back and forth without stopping",
+      "anlatim": "Stay on the same string. Pull on one, push on two, pull on three, push on four. Do not lift the bow when you change direction. Play it twice. Let the bow travel about the same distance on every count.",
+      "bak": "Does the bow stay on the string at the turns?",
+      "kurtarma": "If the turns are rough, use less bow.",
+      "ipucu": "The direction changes, the sound goes on."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shichepshin-2",
+   "enstruman": "shichepshin",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kalın tel, ince tel",
+   "en": "Low string, high string",
+   "alt": "İki komşu teli ayırmak",
+   "alt_en": "Telling two neighbouring strings apart",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın telde dört ses",
+     "anlatim": "Çalgının iki ya da üç teli vardır. İki komşu tel seç. Kalın ses verene D diyoruz. Yayını D telinde sür: dört sayı, dört ses. Yön her seste değişsin.",
+     "bak": "Yalnız kalın tel mi ses veriyor?",
+     "kontrol": "Dört eşit kalın ses duyuyorsun.",
+     "kurtarma": "Yan tel de ses veriyorsa yayın açısını biraz değiştir.",
+     "ipucu": "Bir tel, bir açı.",
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Four sounds on the low string",
+      "anlatim": "The instrument has two or three strings. Choose two neighbours. We call the lower-sounding one D in the patterns. Bow on that string: four counts, four sounds. Change direction for each sound.",
+      "bak": "Is only the low string sounding?",
+      "kurtarma": "If the next string sounds too, tilt the bow a little.",
+      "ipucu": "One string, one angle."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkide bir tel değiştir",
+     "anlatim": "T ince sesli teldir. Teller çoğunlukla beşli, bazen dörtlü aralıkla ayarlanır; yani fark kolay duyulur. İki kez kalın, iki kez ince tel çal. Bunu iki tur yap.",
+     "bak": "Tel değişince yayın açısı da değişiyor mu?",
+     "kontrol": "Üçüncü seste ses belirgin biçimde inceliyor.",
+     "kurtarma": "İki tel birlikte çıkarsa geçişte bir an dur.",
+     "ipucu": "Açıyı değiştir, tel değişir.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Change string every two",
+      "anlatim": "T is the higher-sounding string. The strings are usually tuned a fifth apart, sometimes a fourth, so the difference is easy to hear. Play the low string twice, then the high string twice. Do two rounds.",
+      "bak": "Does the bow angle change with the string?",
+      "kurtarma": "If both strings sound at once, pause briefly as you cross.",
+      "ipucu": "Change the angle, change the string."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşlukta hazırlan",
+     "anlatim": "Birde kalın tel, ikide sus, üçte ince tel, dörtte sus. Çizgi sus demektir. Susta yayını öteki telin açısına getir ama ses çıkarma. Bunu iki kez çal.",
+     "bak": "Yay susta yerini alıyor mu?",
+     "kontrol": "Sesler temiz başlıyor, arada sessizlik var.",
+     "kurtarma": "Susta ses çıkıyorsa yayı hafifçe kaldır.",
+     "ipucu": "Sus, hazırlık zamanıdır.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Get ready in the gap",
+      "anlatim": "Low string on one, rest on two, high string on three, rest on four. A dash means rest. During the rest, move the bow to the angle of the other string without making a sound. Play it twice.",
+      "bak": "Is the bow in place during the rest?",
+      "kurtarma": "If you hear something in the rest, lift the bow slightly.",
+      "ipucu": "A rest is time to prepare."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shichepshin-3",
+   "enstruman": "shichepshin",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Kısa yaylar",
+   "en": "Short bows",
+   "alt": "Bir sayıya iki ses sığdır",
+   "alt_en": "Fit two sounds into one count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sekiz kısa ses",
+     "anlatim": "Kalın telde kal. Bir ve, iki ve, üç ve, dört ve diye say; her sözcükte bir ses çal. Yayın ortasında kal ve az yol git. Omzun değil, elin çalışsın.",
+     "bak": "Yay kısa mı gidiyor?",
+     "kontrol": "Sekiz eşit ses duyuyorsun, sayı hızlanmıyor.",
+     "kurtarma": "Geri kalıyorsan yayın yolunu daha da kısalt.",
+     "ipucu": "Az yay, çok ses.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Eight short sounds",
+      "anlatim": "Stay on the low string. Count one and, two and, three and, four and, with one sound on every word. Stay in the middle of the bow and use little of it. Let the hand work, not the shoulder.",
+      "bak": "Is the bow moving only a short way?",
+      "kurtarma": "If you fall behind, use even less bow.",
+      "ipucu": "Less bow, more sounds."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve iki kısa",
+     "anlatim": "Birde kalın telde bir ses çal, sonra yarım sayı bekle. İkide ince telde iki kısa ses çal. Üç bir gibi, dört iki gibidir. Uzun, kısa kısa diye mırıldan.",
+     "bak": "Uzun sesten sonra bekliyor musun?",
+     "kontrol": "Uzun kalın ses ile iki kısa ince ses ayrılıyor.",
+     "kurtarma": "Karışırsa önce yaysız söyle.",
+     "ipucu": "Uzun, kısa kısa.",
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One long, two short",
+      "anlatim": "Play one sound on the low string on count one, then wait half a count. Play two short sounds on the high string on count two. Three is like one, four is like two. Hum long, short short.",
+      "bak": "Are you waiting after the long one?",
+      "kurtarma": "If you get confused, say it first without the bow.",
+      "ipucu": "Long, short short."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç ses ve nefes",
+     "anlatim": "Her sayıda iki yer var. Kalın telde üç kısa ses çal, dördüncü yerde sus. Sonra ince telde üç kısa ses ve yine sus. Susta omuzlarını gevşet.",
+     "bak": "Susta yay duruyor mu?",
+     "kontrol": "Üçer seslik iki küme duyuyorsun.",
+     "kurtarma": "Dördüncü ses kaçıyorsa susta hıh de.",
+     "ipucu": "Üç ses, bir nefes.",
+     "hedef": {
+      "desen": "DDD-TTT-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Three sounds and a breath",
+      "anlatim": "There are two places in each count. Play three short sounds on the low string and rest on the fourth place. Then three short sounds on the high string and rest again. Relax your shoulders in the rest.",
+      "bak": "Does the bow stop in the rest?",
+      "kurtarma": "If a fourth sound slips out, breathe out in the rest.",
+      "ipucu": "Three sounds, one breath."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shichepshin-4",
+   "enstruman": "shichepshin",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "İki tel birden",
+   "en": "Two strings at once",
+   "alt": "Şıçepşının dolgun sesi",
+   "alt_en": "The full sound of the shichepshin",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki teli birlikte sür",
+     "anlatim": "Bir şıçepşın ustası farkı şöyle anlatır: keman çoğunlukla tek telden, bizim çalgı birkaç telden birden ses verir. K iki telin birlikte sesidir. Yayı iki tele birden değdir. Birde ve üçte çal, öteki sayılarda sus.",
+     "bak": "Yay iki tele de değiyor mu?",
+     "kontrol": "İki ses aynı anda duyuluyor.",
+     "kurtarma": "Biri kayboluyorsa yayı o tele doğru hafifçe eğ.",
+     "ipucu": "İki tel, tek yay.",
+     "hedef": {
+      "desen": "K-K-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Bow two strings together",
+      "anlatim": "A shichepshin master explains the difference: a violin mostly sounds one string, ours sounds several at once. K means two strings together. Let the bow touch both. Play on one and three, and rest on the other counts.",
+      "bak": "Is the bow touching both strings?",
+      "kurtarma": "If one disappears, tilt the bow slightly toward it.",
+      "ipucu": "Two strings, one bow."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tekten çifte",
+     "anlatim": "Birde yalnız kalın tel, ikide iki tel birden. Üçte yalnız ince tel, dörtte yine iki tel birden. Bunu iki kez çal. Yayın açısı her sayıda biraz değişir.",
+     "bak": "Tek ses ile çift ses ayrılıyor mu?",
+     "kontrol": "Bir ve üçte tek, iki ve dörtte dolgun ses var.",
+     "kurtarma": "Açıyı bulamazsan her sayıdan sonra dur.",
+     "ipucu": "Tek, çift, tek, çift.",
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "From one to two",
+      "anlatim": "Only the low string on one, both strings on two. Only the high string on three, both again on four. Play it twice. The bow angle changes a little on each count.",
+      "bak": "Can you hear single and double sounds?",
+      "kurtarma": "If you cannot find the angle, stop after each count.",
+      "ipucu": "Single, double, single, double."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dolgun başlangıç",
+     "anlatim": "İki teli birden iki kez çal, sonra kalın telde iki, ince telde iki ses ver. En sonda yine iki teli birden çal ve bir sayı sus. Toplam sekiz sayı var.",
+     "bak": "Baş ve son birbirine benziyor mu?",
+     "kontrol": "Parça dolgun başlıyor ve dolgun bitiyor.",
+     "kurtarma": "Ortası karışırsa yalnız ortadaki dört sesi çalış.",
+     "ipucu": "Dolgun, tek tek, dolgun.",
+     "hedef": {
+      "desen": "KKDDTTK-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A full start",
+      "anlatim": "Play both strings together twice, then two sounds on the low string and two on the high string. At the end play both strings again and rest for one count. That makes eight counts.",
+      "bak": "Do the start and the end match?",
+      "kurtarma": "If the middle gets mixed up, practise only those four sounds.",
+      "ipucu": "Full, single, full."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shichepshin-5",
+   "enstruman": "shichepshin",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Şarkıya eşlik",
+   "en": "Behind the singer",
+   "alt": "Söze yer bırak, üçe kadar say",
+   "alt_en": "Leave room for words, count to three",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Çal ve söyle",
+     "anlatim": "Şıçepşın çoğunlukla şarkıya eşlik eder, çalan kişi çoğu zaman sözü de söyler. Birde iki teli birden çal. İki, üç ve dörtte sus, o boşlukta kısa bir söz söyle. Bunu iki kez yap.",
+     "bak": "Sözün boşluğa sığıyor mu?",
+     "kontrol": "Yay sesi söze yer bırakıyor.",
+     "kurtarma": "Söz uzunsa daha kısa bir sözcük seç.",
+     "ipucu": "Bir ses, bir söz.",
+     "hedef": {
+      "desen": "K---K---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Play and speak",
+      "anlatim": "The shichepshin mostly accompanies singing, and the player is often the singer too. Play both strings together on one. Rest on two, three and four, and say a short phrase in that space. Do it twice.",
+      "bak": "Do your words fit in the gap?",
+      "kurtarma": "If they are too long, choose a shorter phrase.",
+      "ipucu": "One sound, one phrase."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü sayım, dönen yay",
+     "anlatim": "Tek telde kal, üçe kadar say. Yay her sayıda yön değiştirir. A çekmek, Y itmek. İlk üçlü çekerek, ikinci üçlü iterek başlar. Birleri biraz belirgin yap.",
+     "bak": "İkinci üçlü iterek mi başlıyor?",
+     "kontrol": "İki üçlünün başını da duyuyorsun.",
+     "kurtarma": "Yön şaşarsa çek, it, çek, it, çek, it de.",
+     "ipucu": "Üç sayı, dönen baş.",
+     "hedef": {
+      "vurus": "A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Threes with a turning bow",
+      "anlatim": "Stay on one string and count to three. The bow changes direction on every count. A is pull, Y is push. The first group starts with a pull, the second with a push. Make each one a little clearer.",
+      "bak": "Does the second group start with a push?",
+      "kurtarma": "If you lose the direction, say pull, push, pull, push, pull, push.",
+      "ipucu": "Three counts, the start flips."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlü eşlik",
+     "anlatim": "Üçe kadar say. Birde kalın teli, ikide ve üçte ince teli çal. Bunu iki kez yap. Birinci sesi biraz uzun tutmak ister gibi dolgun çal, ötekileri hafif bırak.",
+     "bak": "Ağırlık birde mi?",
+     "kontrol": "Kalın ses her üçlünün başını gösteriyor.",
+     "kurtarma": "Dördüncü sayı ekliyorsan üçten sonra hemen bir de.",
+     "ipucu": "Bir ağır, iki hafif.",
+     "hedef": {
+      "desen": "DTTDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Accompany in threes",
+      "anlatim": "Count to three. Low string on one, high string on two and three. Do it twice. Give the first sound a full tone and keep the others light.",
+      "bak": "Is the weight on one?",
+      "kurtarma": "If you add a fourth count, say one right after three.",
+      "ipucu": "One heavy, two light."
+     }
+    }
+   ]
+  },
+  {
+   "id": "shichepshin-6",
+   "enstruman": "shichepshin",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Konuk odası parçası",
+   "en": "A guest-room piece",
+   "alt": "Soru, cevap ve küçük bir bütün",
+   "alt_en": "Question, answer and a small whole piece",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Her sayıda iki yer var. Soru ince telde: bir uzun, iki kısa ses. Cevap kalın telde: aynı kalıp. Sonra iki sayı boyunca yay durur. Soruyu merakla, cevabı sakin çal.",
+     "bak": "Cevap sorunun ritmini tekrar ediyor mu?",
+     "kontrol": "Aynı kalıbı iki ayrı telde duyuyorsun.",
+     "kurtarma": "Kalıp bozulursa önce tek telde çal.",
+     "ipucu": "Aynı ritim, başka tel.",
+     "hedef": {
+      "desen": "T-TTD-DD----",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "There are two places in each count. The question is on the high string: one long, two short. The answer is on the low string with the same pattern. Then the bow rests for two counts. Play the question curiously and the answer calmly.",
+      "bak": "Does the answer repeat the rhythm of the question?",
+      "kurtarma": "If the pattern breaks, play it on one string first.",
+      "ipucu": "Same rhythm, other string."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Eskiden şıçepşın konuk odalarında çalınırdı. Bu küçük parça bizim alıştırmamız. Her sayıda iki yer var. Uzun, kısa kısa iki kez; üç ince ses ve sus; sonunda iki tel birden ve bekleyiş.",
+     "bak": "Son sesin ardından bekliyor musun?",
+     "kontrol": "Parça dolgun bir sesle kapanıyor.",
+     "kurtarma": "Zorlandığın sayıyı tek başına yinele.",
+     "ipucu": "Sonu acele etme.",
+     "hedef": {
+      "desen": "D-TTD-TTTTT-K---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "The shichepshin used to be played in guest rooms. This small piece is our own exercise, with two places in each count. Long, short short twice; three high sounds and a rest; then both strings together and a wait.",
+      "bak": "Do you wait after the last sound?",
+      "kurtarma": "Repeat the count that gives you trouble on its own.",
+      "ipucu": "Do not rush the end."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Bir dinle, bir çal",
+     "anlatim": "Bir şıçepşın kaydı aç. Sesin parlak değil, örtülü ve yumuşak olduğunu fark et. Sonra kayıttan aklında kalan kısa bir ritmi seç, tek telde kendi hızınla dene.",
+     "bak": "Seçtiğin ritim kısa mı?",
+     "kontrol": "Kayıttan aldığın bir ritmi üç kez çaldın.",
+     "kurtarma": "Ritim zor gelirse önce el çırp.",
+     "ipucu": "Az al, iyi çal.",
+     "en": {
+      "baslik": "Listen, then play",
+      "anlatim": "Play a shichepshin recording. Notice that the sound is veiled and soft rather than bright. Then pick one short rhythm you remember and try it on one string at your own speed.",
+      "bak": "Is the rhythm you picked short?",
+      "kurtarma": "If it is hard, clap it first.",
+      "ipucu": "Take a little, play it well."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "akonting-1",
+   "enstruman": "akonting",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Tırnakla aşağı",
+   "en": "Down with the nail",
+   "alt": "Üç teli tanı, uzun tele vur",
+   "alt_en": "Meet the three strings and strike the long one",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Eli yarım yumruk yap",
+     "anlatim": "Akonting, Jola halkının su kabağı gövdeli, üç telli çalgısıdır. İki uzun, bir kısa teli vardır. Sağ elini yarım yumruk gibi kıvır. İşaret ya da orta parmağının tırnağı uzun tellere, başparmağın kısa tele baksın. Sol elin boynu tutsun.",
+     "bak": "Parmakların gevşek mi kıvrık?",
+     "kontrol": "Tırnağın tele değiyor, avucun kapanıp sıkılmıyor.",
+     "kurtarma": "Elin yumruk olduysa salla, gevşet ve yeniden yarım kapat.",
+     "ipucu": "Yarım yumruk, gevşek bilek.",
+     "en": {
+      "baslik": "Make half a fist",
+      "anlatim": "The akonting is a three-string lute of the Jola people with a gourd body. It has two long strings and one short one. Curl your right hand halfway into a fist. Point the nail of your index or middle finger at the long strings and your thumb at the short one. Hold the neck with your left hand.",
+      "bak": "Are your fingers curled but loose?",
+      "kurtarma": "If your hand became a tight fist, shake it out and half close it again.",
+      "ipucu": "Half a fist, loose wrist."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun tele vur",
+     "anlatim": "D, ezginin çalındığı en uzun teldir. Tırnağınla yukarıdan aşağıya vur. Dört sayıda dört vuruş yap. Bu aşağı vuruşlu çalışın Jola dilindeki adı o'teck'tir, \"vurmak, sıvazlamak\" demektir.",
+     "bak": "Tırnak yalnız aşağı inerken mi vuruyor?",
+     "kontrol": "Dört vuruş da aynı telden geliyor.",
+     "kurtarma": "Öteki tellere takılıyorsa hareketi küçült.",
+     "ipucu": "Çekme, aşağı vur.",
+     "en": {
+      "baslik": "Strike the long string",
+      "anlatim": "D is the longest string, where the tune is played. Strike it downward with your nail. Make four strokes over four counts. In the Jola language this downstroke style is called o'teck, meaning \"to stroke\".",
+      "bak": "Does the nail strike only on the way down?",
+      "kurtarma": "If you catch the other strings, make the movement smaller.",
+      "ipucu": "Do not pluck up, strike down."
+     },
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Telin sesini dinle",
+     "anlatim": "Birde ve üçte D çal, ikide ve dörtte sus. Susta elini telin üstüne geri getir ama değdirme. Bırak, tel kendi kendine sönsün.",
+     "bak": "Elin susta telin üstünde bekliyor mu?",
+     "kontrol": "Her vuruştan sonra tel kısa bir süre tınlıyor.",
+     "kurtarma": "Ses boğuksa sol elinin tele değip değmediğine bak.",
+     "ipucu": "Vur, dön, bekle.",
+     "en": {
+      "baslik": "Listen to the string",
+      "anlatim": "Play D on one and three, and rest on two and four. In the rest, bring your hand back above the string without touching it. Let the string fade by itself.",
+      "bak": "Is your hand waiting above the string?",
+      "kurtarma": "If the sound is muffled, check whether your left hand touches the string.",
+      "ipucu": "Strike, return, wait."
+     },
+     "hedef": {
+      "desen": "D-D-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "akonting-2",
+   "enstruman": "akonting",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Başparmak cevap verir",
+   "en": "The thumb answers",
+   "alt": "Kısa dem teli ve o'teck hareketi",
+   "alt_en": "The short drone string and the o'teck motion",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa teli bul",
+     "anlatim": "T kısa teldir. Onu başparmağın çalar. İkide ve dörtte T çal, birde ve üçte sus. Bu tel hep aynı sesi verir; böyle sürekli dönen sese dem denir.",
+     "bak": "Başparmak yalnız kısa tele mi değiyor?",
+     "kontrol": "İnce ses hep ikide ve dörtte geliyor.",
+     "kurtarma": "Teli kaçırıyorsan başparmağını önce telin üstüne koy, sonra çal.",
+     "ipucu": "İnce ses başparmağın işi.",
+     "en": {
+      "baslik": "Find the short string",
+      "anlatim": "T is the short string, played by your thumb. Play T on two and four, and rest on one and three. This string always gives the same note; a note that keeps returning like this is called a drone.",
+      "bak": "Does the thumb touch only the short string?",
+      "kurtarma": "If you miss it, rest your thumb on the string first and then play.",
+      "ipucu": "The high sound belongs to the thumb."
+     },
+     "hedef": {
+      "desen": "-T-T",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Parmak, başparmak",
+     "anlatim": "Önce tırnakla uzun teli (D), hemen ardından başparmakla kısa teli (T) çal. \"Bir ve\" diye say: sayıda D, \"ve\"de T. Dört ses iki sayıya sığar.",
+     "bak": "Tırnak indiğinde başparmak kısa tele yakın mı?",
+     "kontrol": "Kalın ve ince ses eşit aralıkla yer değiştiriyor.",
+     "kurtarma": "Karışırsa D'den sonra dur, başparmağı tele koy, sonra T'yi çal.",
+     "ipucu": "Aşağı ve bırak.",
+     "en": {
+      "baslik": "Finger, thumb",
+      "anlatim": "Strike the long string with your nail (D), then at once play the short string with your thumb (T). Count \"one and\": D on the number, T on \"and\". Four sounds fit into two counts.",
+      "bak": "Is the thumb near the short string as the nail comes down?",
+      "kurtarma": "If you get tangled, stop after D, rest your thumb on the string, then play T.",
+      "ipucu": "Down and release."
+     },
+     "hedef": {
+      "desen": "DTDT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir uzun, bir çift",
+     "anlatim": "Birinci sayıda yalnız D çal ve bırak tınlasın. İkinci sayıda \"iki ve\" diye D ile T'yi çal. Sonra aynı şeyi yinele: toplam dört sayı.",
+     "bak": "İlk D'den sonra bekledin mi?",
+     "kontrol": "Bir uzun, iki kısa sesten oluşan bir salınım duyuluyor.",
+     "kurtarma": "İlk D'den sonra acele ediyorsan \"bir ve\"yi yüksek sesle söyle.",
+     "ipucu": "Uzun, kısa kısa.",
+     "en": {
+      "baslik": "One long, one pair",
+      "anlatim": "On beat one play only D and let it ring. On beat two play D and T as \"two and\". Then do the same again, four beats in all.",
+      "bak": "Did you wait after the first D?",
+      "kurtarma": "If you rush after the first D, say \"one and\" aloud.",
+      "ipucu": "Long, short short."
+     },
+     "hedef": {
+      "desen": "D-DTD-DT",
+      "tempo": 60,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "akonting-3",
+   "enstruman": "akonting",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Orta tel",
+   "en": "The middle string",
+   "alt": "Üçüncü sesi vuruşa kat",
+   "alt_en": "Add the third sound",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ortadakini ayır",
+     "anlatim": "K ortadaki uzun teldir. Onu da tırnağınla aşağı vurarak çal. Birde D, üçte K çal; ikide ve dörtte sus. Bu tel de bazen dem olarak kullanılır.",
+     "bak": "Tırnak her seferinde tek tele mi değiyor?",
+     "kontrol": "Üçüncü sayıda başka bir ses duyuluyor.",
+     "kurtarma": "İki tel birden çınlıyorsa vuruşu telin hemen üstünden başlat.",
+     "ipucu": "Bir tel, bir ses.",
+     "en": {
+      "baslik": "Pick out the middle",
+      "anlatim": "K is the middle long string. Play it with a downward nail stroke too. Play D on one and K on three; rest on two and four. This string is sometimes used as a drone as well.",
+      "bak": "Does the nail touch one string at a time?",
+      "kurtarma": "If two strings ring together, start the stroke just above the string.",
+      "ipucu": "One string, one sound."
+     },
+     "hedef": {
+      "desen": "D-K-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tel değiştir",
+     "anlatim": "Bir ve ikide D, üç ve dörtte K çal. Bileğin aynı kalsın; yalnız hangi tele indiğin değişsin. Bakmadan bulmaya çalış.",
+     "bak": "Bileğin tel değişince de gevşek mi?",
+     "kontrol": "İki aynı ses, sonra iki başka aynı ses geliyor.",
+     "kurtarma": "Tel ararken gecikiyorsan yalnız ikiden üçe geçişi yinele.",
+     "ipucu": "El aynı, tel başka.",
+     "en": {
+      "baslik": "Change strings",
+      "anlatim": "Play D on one and two, K on three and four. Keep your wrist the same and change only which string you land on. Try to find it without looking.",
+      "bak": "Is your wrist still loose when you change?",
+      "kurtarma": "If searching makes you late, repeat only the move from two to three.",
+      "ipucu": "Same hand, different string."
+     },
+     "hedef": {
+      "desen": "DDKK",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Araya başparmak",
+     "anlatim": "\"Bir ve iki ve\" diye say. Birde D, ikide K; iki \"ve\"de de T çal. Tırnak tel değiştirirken başparmak hep kısa telde kalır.",
+     "bak": "Her \"ve\"de T var mı?",
+     "kontrol": "Kalın sesler değişiyor, araya hep aynı ince ses giriyor.",
+     "kurtarma": "T kayboluyorsa önce D ve T'yi, sonra K ve T'yi ayrı çal.",
+     "ipucu": "Tırnak gezer, başparmak kalır.",
+     "en": {
+      "baslik": "Thumb in between",
+      "anlatim": "Count \"one and two and\". Play D on one, K on two, and T on both \"ands\". The nail changes strings while the thumb always stays on the short one.",
+      "bak": "Is there a T on every \"and\"?",
+      "kurtarma": "If T disappears, play D and T first, then K and T, separately.",
+      "ipucu": "The nail travels, the thumb stays."
+     },
+     "hedef": {
+      "desen": "DTKT",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "akonting-4",
+   "enstruman": "akonting",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Kan, jan, ka",
+   "en": "Kan, jan, ka",
+   "alt": "Akordun adını söyle ve çal",
+   "alt_en": "Say and play the name of the tuning",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Tellerin sözü",
+     "anlatim": "Yaygın akordun adı üç telden gelir: kısa tel kan, orta tel jan, en uzun tel ka. Jan ana sestir, kan dizinin beşinci sesidir ve bir oktav yukarıdan akortlanır. Casamance'ta sık kullanılan akort kısadan uzuna re, sol, fadır. Teli yavaş ger, yüzünü uzak tut.",
+     "bak": "Üç hecenin hangi tele ait olduğunu biliyor musun?",
+     "kontrol": "Kan, jan, ka derken doğru teli gösterebiliyorsun.",
+     "kurtarma": "Şaşırırsan kısa telden başla: kan.",
+     "ipucu": "Kısa, orta, uzun.",
+     "en": {
+      "baslik": "The words of the strings",
+      "anlatim": "A common tuning is named after its three strings: the short one is kan, the middle one jan and the longest ka. Jan is the home note and kan is the fifth note of the scale, tuned an octave higher. In Casamance a common tuning, from short to long, is D, G, F. Tighten strings slowly and keep your face away from them.",
+      "bak": "Do you know which string each syllable belongs to?",
+      "kurtarma": "If you get lost, start with the short string: kan.",
+      "ipucu": "Short, middle, long."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Söyle ve çal",
+     "anlatim": "Birde kan de ve T çal, ikide jan de ve K çal, üçte ka de ve D çal. Dörtte sus. Sözle el aynı anda çıksın.",
+     "bak": "Hece ile tel aynı anda mı?",
+     "kontrol": "Üç ayrı ses, üç heceyle birlikte duyuluyor.",
+     "kurtarma": "Elin geride kalıyorsa önce yalnız heceleri söyleyip telleri göster.",
+     "ipucu": "Ağız söyler, el çalar.",
+     "en": {
+      "baslik": "Say it and play it",
+      "anlatim": "Say kan and play T on one, say jan and play K on two, say ka and play D on three. Rest on four. Let voice and hand arrive together.",
+      "bak": "Do the syllable and string arrive together?",
+      "kurtarma": "If your hand lags, first say the syllables and just point at the strings.",
+      "ipucu": "The mouth speaks, the hand plays."
+     },
+     "hedef": {
+      "desen": "TKD-",
+      "tempo": 60,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sözü çabuklaştır",
+     "anlatim": "Aynı üç sesi \"bir ve iki\" içine sığdır: kan birde, jan \"ve\"de, ka ikide. Üçüncü ve dördüncü sayıda sus, hecelerin yankısını dinle.",
+     "bak": "Ka tam ikiye mi düştü?",
+     "kontrol": "Üç ses art arda geliyor, ardından iki sayı sessizlik var.",
+     "kurtarma": "Sıkışıyorsan önce \"kan-jan ka\" diye söyleyerek ayağını vur.",
+     "ipucu": "İki çabuk, bir duran.",
+     "en": {
+      "baslik": "Speed up the words",
+      "anlatim": "Fit the same three sounds into \"one and two\": kan on one, jan on \"and\", ka on two. Rest on three and four and listen to the echo.",
+      "bak": "Did ka land exactly on two?",
+      "kurtarma": "If it feels rushed, tap your foot and say \"kan-jan ka\" first.",
+      "ipucu": "Two quick, one resting."
+     },
+     "hedef": {
+      "desen": "TKD-----",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "akonting-5",
+   "enstruman": "akonting",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sol el işe girer",
+   "en": "The left hand joins in",
+   "alt": "Uzun teli boyuna bas, yeni bir ses bul",
+   "alt_en": "Press the long string to the neck for a new sound",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bas ve bırak",
+     "anlatim": "Ezgi notaları en uzun telde, boyna basarak çıkar. Bu derste K, sol parmağınla bastığın uzun teldir; D aynı telin boş hâlidir. Birde D, üçte K çal. Hazır işaretli bir yer yok, sesi kulağınla seç.",
+     "bak": "Bastığında tel boyna değiyor mu?",
+     "kontrol": "Basılı ses boş telden ince.",
+     "kurtarma": "Ses boğuksa parmağını biraz kaydır ya da biraz daha sıkı bas.",
+     "ipucu": "Boş, basılı.",
+     "en": {
+      "baslik": "Press and release",
+      "anlatim": "The notes of a tune come from the longest string, pressed to the neck. In this lesson K is that string pressed by a left finger, and D is the same string open. Play D on one and K on three. There is no marked spot here, so choose the sound by ear.",
+      "bak": "Does the string touch the neck when you press?",
+      "kurtarma": "If it is muffled, move your finger a little or press slightly harder.",
+      "ipucu": "Open, pressed."
+     },
+     "hedef": {
+      "desen": "D-K-",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Önce el hazır olsun",
+     "anlatim": "Bir ve ikide boş (D), üç ve dörtte basılı (K) çal. Sol parmağın ikinci vuruştan sonra iner. Sağ el hiçbir şey değişmemiş gibi aynı tele vurmayı sürdürür.",
+     "bak": "Sol parmak vuruştan önce yerinde mi?",
+     "kontrol": "Üçüncü ses temiz, cızırtısız başlıyor.",
+     "kurtarma": "Üçte cızırtı varsa parmağını biraz daha erken indir.",
+     "ipucu": "Önce bas, sonra vur.",
+     "en": {
+      "baslik": "Get the hand ready first",
+      "anlatim": "Play open (D) on one and two, pressed (K) on three and four. The left finger comes down after the second stroke. The right hand keeps striking the same string as if nothing had changed.",
+      "bak": "Is the left finger in place before the stroke?",
+      "kurtarma": "If three buzzes, bring the finger down a little earlier.",
+      "ipucu": "Press first, then strike."
+     },
+     "hedef": {
+      "desen": "DDKK",
+      "tempo": 56,
+      "bolum": 1
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dem sürsün",
+     "anlatim": "Kısa tel (T) ezgi boyunca düzenli çalınır. \"Bir ve iki ve üç ve dört\" diye say. Birde ve ikide D, üçte K, dörtte D çal; ilk üç \"ve\"de T gelsin.",
+     "bak": "Sol parmak basarken başparmak sürüyor mu?",
+     "kontrol": "İnce dem sesi üç kez eşit aralıkla duyuluyor.",
+     "kurtarma": "İki el birbirini şaşırtıyorsa sol parmağı kullanmadan yalnız sağ eli çalış.",
+     "ipucu": "Dem saat gibi işler.",
+     "en": {
+      "baslik": "Keep the drone going",
+      "anlatim": "The short string (T) sounds regularly through the tune. Count \"one and two and three and four\". Play D on one and two, K on three and D on four, with T on the first three \"ands\".",
+      "bak": "Does the thumb continue while the left finger presses?",
+      "kurtarma": "If the hands confuse each other, practise the right hand alone without pressing.",
+      "ipucu": "The drone runs like a clock."
+     },
+     "hedef": {
+      "desen": "DTDTKTD-",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "akonting-6",
+   "enstruman": "akonting",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Dönen küçük ezgi",
+   "en": "A small tune that circles",
+   "alt": "İki sesli ezgiyi kur ve yinele",
+   "alt_en": "Build a two-note tune and repeat it",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru",
+     "anlatim": "Akonting müziği çoğu kez iki üç sesin yinelenmesiyle kurulur. D boş, K basılı uzun tel, T kısa tel. Sorumuz: \"bir ve\"de D T, \"iki ve\"de K T, üçte K, dörtte sus.",
+     "bak": "Soru basılı sesle mi bitti?",
+     "kontrol": "Ezgi yukarıda, bitmemiş gibi kalıyor.",
+     "kurtarma": "Uzun gelirse yalnız ilk iki sayıyı döndür.",
+     "ipucu": "Soru havada kalır.",
+     "en": {
+      "baslik": "The question",
+      "anlatim": "Akonting music is often built by repeating two or three notes. D is the long string open, K the same string pressed, T the short string. Our question: D T on \"one and\", K T on \"two and\", K on three, rest on four.",
+      "bak": "Did the question end on the pressed note?",
+      "kurtarma": "If it is too long, loop only the first two beats.",
+      "ipucu": "The question hangs in the air."
+     },
+     "hedef": {
+      "desen": "DTKTK---",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cevap",
+     "anlatim": "Cevap ters yönden gelir: \"bir ve\"de K T, \"iki ve\"de D T, üçte D, dörtte sus. Boş telde bitince ezgi yerine oturur.",
+     "bak": "Sol parmağın ikide kalktı mı?",
+     "kontrol": "Son ses boş telin sesi ve durmuş gibi duyuluyor.",
+     "kurtarma": "İkide hâlâ basılıysa parmağını ilk T sırasında kaldırmaya çalış.",
+     "ipucu": "Cevap boş telde dinlenir.",
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The answer comes from the other side: K T on \"one and\", D T on \"two and\", D on three, rest on four. Ending on the open string settles the tune.",
+      "bak": "Did your left finger lift on two?",
+      "kurtarma": "If it is still pressed on two, try lifting it during the first T.",
+      "ipucu": "The answer rests on the open string."
+     },
+     "hedef": {
+      "desen": "KTDTD---",
+      "tempo": 56,
+      "bolum": 2
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Birleştir ve döndür",
+     "anlatim": "Soruyu ve cevabı arka arkaya çal, sonra başa dön. Geleneksel ezgi değil, bu ders için yazılmış bir alıştırmadır. Rahatladıkça üstüne kısa bir söz mırıldan; akonting çoğu kez şarkıyla çalınır.",
+     "bak": "Cevaptan soruya geçerken hızın aynı mı?",
+     "kontrol": "Ezgi birkaç tur boyunca aynı yere dönüyor.",
+     "kurtarma": "Tur bozulursa dur, cevabın son D'sinden yeniden gir.",
+     "ipucu": "Kısa ezgi, uzun yolculuk.",
+     "en": {
+      "baslik": "Join and circle",
+      "anlatim": "Play the question and answer one after the other, then go back to the start. It is not a traditional tune but an exercise written for this lesson. When it feels easy, hum a few words over it; the akonting is often played with singing.",
+      "bak": "Is your speed the same going from answer to question?",
+      "kurtarma": "If the round breaks, stop and come in again from the last D of the answer.",
+      "ipucu": "A short tune, a long journey."
+     },
+     "hedef": {
+      "desen": "DTKTK---KTDTD---",
+      "tempo": 56,
+      "bolum": 2
+     }
+    }
+   ]
+  }
+ ]
+}

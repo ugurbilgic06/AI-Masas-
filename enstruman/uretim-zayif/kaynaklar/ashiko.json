@@ -1,85 +1,38 @@
 {
- "ses_araligi": {
-  "id": "ashiko",
-  "alt": null,
-  "ust": null,
-  "dizi": null,
-  "kaynak": []
- },
- "teknik": [
-  {
-   "url": "https://digitalnpq.org/how-to-play-an-ashiko-drum-for-beginners/",
-   "neyi": "digitalnpq.org başlangıç rehberi. Sandalyenin önüne oturma, dizler arası eğik tutuş, derinin göbek hizası, gevşek bilek, ortadan kalın ses, kenardan açık ses, şaplak, kalın ve açık sesi sırayla çalma, kısa çağrı ve yanıt fikri.",
-   "alinti": "Keep the wrist loose and let the hand fall rather than push.",
-   "dil": "en"
+  "ses_araligi": {
+    "id": "ashiko",
+    "alt": null,
+    "ust": null,
+    "dizi": null,
+    "kaynak": []
   },
-  {
-   "url": "https://findingdulcinea.com/best-ashiko-drums/",
-   "neyi": "findingdulcinea.com davul rehberi. Çıplak elle çalma, ortadan kalın ses, kenara yakın ince ses, otururken dizler arasında, ayakta omuz kayışıyla tutuş.",
-   "alinti": "Strike the center of the head with your palm to produce a deep bass tone",
-   "dil": "en"
-  },
-  {
-   "url": "https://en.wikipedia.org/wiki/Ashiko",
-   "neyi": "Vikipedi. Kesik koni biçimi, derinin geniş uçta, dar ucun açık olması, elle çalınması, Yoruba kökeni.",
-   "alinti": "shaped like a tapered cylinder or truncated cone with the head on the wide end, and the narrow end open",
-   "dil": "en"
-  }
- ],
- "nota_kaynagi": [],
- "ezgiler": [
-  {
-   "ders": "ashiko-1",
-   "ezgi": "Koninin başına otur (ritim alıştırması)",
-   "durum": "özgün",
-   "kaynak": "Bu ders için yazıldı."
-  },
-  {
-   "ders": "ashiko-2",
-   "ezgi": "Kenardaki açık ses (ritim alıştırması)",
-   "durum": "özgün",
-   "kaynak": "Bu ders için yazıldı."
-  },
-  {
-   "ders": "ashiko-3",
-   "ezgi": "Boş kalan sayılar (ritim alıştırması)",
-   "durum": "özgün",
-   "kaynak": "Bu ders için yazıldı."
-  },
-  {
-   "ders": "ashiko-4",
-   "ezgi": "Yarım sayılar (ritim alıştırması)",
-   "durum": "özgün",
-   "kaynak": "Bu ders için yazıldı."
-  },
-  {
-   "ders": "ashiko-5",
-   "ezgi": "Şaplak sesi (ritim alıştırması)",
-   "durum": "özgün",
-   "kaynak": "Bu ders için yazıldı."
-  },
-  {
-   "ders": "ashiko-6",
-   "ezgi": "Davul sorar, davul yanıtlar (ritim alıştırması)",
-   "durum": "özgün",
-   "kaynak": "Bu ders için yazıldı."
-  }
- ],
- "emin_olunmayan": [
-  "Tutuş ve vuruş kaynaklarının ikisi de tüketici rehberi; konservatuvar ya da usta kaynağı bulunamadı.",
-  "Bir kaynak iki, öteki üç temel ses sayıyor; üçüncü ses beşinci derse bırakıldı.",
-  "Bütün kalıplar alıştırmadır, geleneksel Yoruba kalıbı değildir."
- ],
- "karar": {
-  "sonuc": "YETERLİ",
-  "tutus_ses": [
-   "https://digitalnpq.org/how-to-play-an-ashiko-drum-for-beginners/",
-   "https://findingdulcinea.com/best-ashiko-drums/"
+  "teknik": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ashiko",
+      "neyi": "Vikipedi. Kesik koni biçimi, derinin geniş uçta, dar ucun açık olması, sert ağaç, dana ve keçi derisi, elle çalınması, iplerle akort, tek kütükten oyma, Yoruba kökeni.",
+      "alinti": "It is played with the hands, and tuned by ropes.",
+      "dil": "en"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/A%E1%B9%A3%C3%ADk%C3%B2",
+      "neyi": "Vikipedi (aşiko müziği). 1930'lardan bir anlatım: beş davulcu, marangoz testeresi ve çiviyle vurulan şişe; türün Yoruba kentlerinde yayılması.",
+      "alinti": "Sometimes a bottle is also used, a nail beating time on it",
+      "dil": "en"
+    }
   ],
-  "olcu": [
-   "https://digitalnpq.org/how-to-play-an-ashiko-drum-for-beginners/"
+  "nota_kaynagi": [],
+  "ezgiler": [],
+  "emin_olunmayan": [
+    "Oturarak dizler arasında tutuş ve kalın, açık, şaplak sesleri yalnız alışveriş rehberi ve satıcı bloglarında bulundu; bunlar kararda kaynak sayılmadığı için derse konmadı.",
+    "Aşiko müziğinde kullanılan davulların tahta çerçeveli olduğu da yazıyor; konik davulla aynı çalgı olup olmadığı belirsiz, ders adın iki kullanımını ayrı anlatıyor."
   ],
-  "gerekce": "Dizler arası tutuş, ortadan kalın ve kenardan ince ses iki ayrı sitede; basit vuruş düzenleri birinde. İki site de alışveriş rehberi türünde, müze ya da okul kaynağı değil."
- },
- "acilamayan": []
+  "karar": {
+    "sonuc": "YETERSİZ",
+    "tutus_ses": [
+      "https://en.wikipedia.org/wiki/Ashiko"
+    ],
+    "olcu": [],
+    "gerekce": "Elle çalındığı yalnız Vikipedi'de okundu. Tutuş, vuruş yeri ve ritim için alışveriş rehberleri dışında kaynak bulunamadı."
+  },
+  "acilamayan": []
 }

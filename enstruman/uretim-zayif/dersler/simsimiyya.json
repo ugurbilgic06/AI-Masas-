@@ -1,0 +1,550 @@
+{
+ "dersler": [
+  {
+   "id": "simsimiyya-1",
+   "enstruman": "simsimiyya",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Kucağa al, tellere vur",
+   "en": "On your lap, strike the strings",
+   "alt": "Otur, çalgıyı yerleştir ve bütün telleri birlikte tınlat",
+   "alt_en": "Sit down, place the lyre and let every string ring",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Uyluğun ucuna koy",
+     "anlatim": "Simsimiyya küçük bir lirdir. Otur, gövdeyi uyluğunun ucuna koy ve karnına yasla. Yan kol, sol ön kolunun iç yüzüne dayansın. Sağ elin mızrap için boş kalsın.",
+     "bak": "Çalgı sağ elin olmadan da duruyor mu?",
+     "kontrol": "Sağ elini çekince çalgı kaymıyor, sol parmakların tellere ulaşıyor.",
+     "kurtarma": "Kayıyorsa gövdeyi karnına biraz daha yaklaştır.",
+     "ipucu": "Uyluk, karın, sol ön kol.",
+     "en": {
+      "baslik": "Set it on your thigh",
+      "anlatim": "The simsimiyya is a small lyre. Sit, rest the body on the end of your thigh and lean it against your belly. Let the side arm rest on the inside of your left forearm. Keep your right hand free for the pick.",
+      "bak": "Does it stay put without your right hand?",
+      "kurtarma": "If it slides, bring the body a little closer to your belly.",
+      "ipucu": "Thigh, belly, left forearm."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Beş tele tek vuruş",
+     "anlatim": "Mızrabı, yani tele vuran küçük parçayı sağ eline al. Beş telin üstünden tek harekette geç. Birde çal, sonraki üç vuruşta sesin sönmesini dinle. X bir vuruş, çizgi sus demektir.",
+     "bak": "Bütün teller aynı harekette mi tınladı?",
+     "kontrol": "Her X'te beş telin birlikte sesini duyuyorsun.",
+     "kurtarma": "Mızrap takılırsa daha az batır, tellerin yüzünden geçir.",
+     "ipucu": "Bir çal, üç dinle.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One stroke, five strings",
+      "anlatim": "Take the pick, the small piece that strikes the strings, in your right hand. Sweep across all five strings in one move. Play on one, then listen to the sound fade for three beats. X means a stroke, a dash means rest.",
+      "bak": "Did all the strings ring in the same move?",
+      "kurtarma": "If the pick catches, let it dip in less and skim the strings.",
+      "ipucu": "Play one, listen for three."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir ve üç",
+     "anlatim": "Şimdi birde ve üçte çal, iki ile dört boş kalsın. Eşit sayarak vur. Bileğini gevşek tut, iki vuruşun gücü birbirine benzesin.",
+     "bak": "Boş vuruşlarda da saymayı sürdürüyor musun?",
+     "kontrol": "Vuruşların bir ve üç dediğin ana denk geliyor.",
+     "kurtarma": "Karışırsa önce tellere değmeden havada yap.",
+     "ipucu": "Bir, sus, üç, sus.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One and three",
+      "anlatim": "Now play on one and three, and leave two and four empty. Count evenly. Keep your wrist loose and make both strokes about equally strong.",
+      "bak": "Do you keep counting through the empty beats?",
+      "kurtarma": "If it gets muddled, make the move in the air first.",
+      "ipucu": "One, rest, three, rest."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört eşit vuruş",
+     "anlatim": "Her sayıda bir kez bütün tellere vur: bir, iki, üç, dört. Bu eser değil, sağ elini ısıtan bir alıştırmadır. Hızlanma, dört vuruş da eşit aralıkla gelsin.",
+     "bak": "Dördüncü vuruştan sonra bir erken mi geliyor?",
+     "kontrol": "İki turu hızlanmadan bitiriyorsun.",
+     "kurtarma": "Hızlanıyorsan sayıları yüksek sesle söyle.",
+     "ipucu": "Eşit dört adım gibi.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four even strokes",
+      "anlatim": "Strike all the strings once on each count: one, two, three, four. This is a warm-up for your right hand, not a piece. Don't speed up, keep the four strokes evenly spaced.",
+      "bak": "Does one arrive early after the fourth stroke?",
+      "kurtarma": "If you speed up, say the numbers aloud.",
+      "ipucu": "Like four even steps."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simsimiyya-2",
+   "enstruman": "simsimiyya",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sol elin sırrı",
+   "en": "The left hand's secret",
+   "alt": "Telleri parmaklarınla sustur, yalnız istediğini serbest bırak",
+   "alt_en": "Quiet the strings with your fingers and free only one",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Parmaklar arkadan örter",
+     "anlatim": "Sol parmaklarını tellerin arka yanına getir ve hepsine hafifçe dokun. Bu dokunuş sesi keser. Udda parmak sesi bulmak için basar. Burada ise istediğin telden parmağını kaldırırsın.",
+     "bak": "Parmakların mızrapla aynı yanda mı, karşı yanda mı?",
+     "kontrol": "Sol parmakların bütün tellere arkadan değiyor.",
+     "kurtarma": "Bir tele yetişemiyorsan elini biraz yukarı ya da aşağı kaydır.",
+     "ipucu": "Dokunan susturur, kalkan çaldırır.",
+     "en": {
+      "baslik": "Fingers cover from behind",
+      "anlatim": "Bring your left fingers to the back of the strings and touch them all lightly. This touch stops the sound. On an oud a finger presses to find a note. Here you lift a finger from the string you want.",
+      "bak": "Are your fingers on the pick's side or the far side?",
+      "kurtarma": "If you can't reach a string, slide your hand up or down a little.",
+      "ipucu": "Touch to silence, lift to sound."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Susmuş teller",
+     "anlatim": "Sol parmakların bütün tellere değsin. Sağ elinle dört kez vur, sonra dört vuruş sus. Uzayan ses yerine kısa, kuru bir tıkırtı çıkmalı. Tellere bastırma, yalnız dokun.",
+     "bak": "Hangi tel hâlâ uzuyor?",
+     "kontrol": "Vuruşlar kısa ve kuru duyuluyor.",
+     "kurtarma": "Uzayan teli bul ve en yakın parmağınla ona da dokun.",
+     "ipucu": "Kuru tık, uzun ses yok.",
+     "hedef": {
+      "vurus": "X X X X - - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Silenced strings",
+      "anlatim": "Touch all the strings with your left fingers. Strike four times with your right hand, then rest for four. You should hear a short dry click instead of a long sound. Don't press, just touch.",
+      "bak": "Which string is still ringing?",
+      "kurtarma": "Find the ringing string and touch it with the nearest finger.",
+      "ipucu": "A dry click, no long sound."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En kalın tel serbest",
+     "anlatim": "En pes tel en üsttedir ve bu akortta Si (B3) verir. Yalnız ona değen parmağını kaldır, sonra bütün tellere vur. Öbürleri susarken Si uzar. Her sesi iki vuruş dinle, dört kez çal.",
+     "bak": "Vuruştan sonra tek bir ses mi kalıyor?",
+     "kontrol": "Kuru tıkırtının içinden tek pes ses uzuyor.",
+     "kurtarma": "İki ses uzuyorsa öbür parmaklarını yeniden yerleştir.",
+     "ipucu": "Üstteki tel, pes ses.",
+     "hedef": {
+      "notalar": "B3 B3 B3 B3",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Free the thickest string",
+      "anlatim": "The lowest string is at the top and gives B3 in this tuning. Lift only the finger touching it, then strike all the strings. The rest stay silent while B rings. Listen to each note for two beats and play it four times.",
+      "bak": "Is only one note left after the stroke?",
+      "kurtarma": "If two notes ring, place your other fingers again.",
+      "ipucu": "Top string, low note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En ince tel serbest",
+     "anlatim": "Üstteki teli yeniden ört ve en alttaki ince teli serbest bırak. Bu akortta sesi Fa diyezdir (F#4). Dört kez vur, her sesi iki vuruş dinle. Sağ elin hiç değişmez, yalnız sol parmak değişir.",
+     "bak": "Bu ses az önceki Si'den ince mi?",
+     "kontrol": "Aynı vuruşla bu kez belirgin biçimde ince bir ses duyuyorsun.",
+     "kurtarma": "Si hâlâ duyuluyorsa üst tele dokunan parmağını denetle.",
+     "ipucu": "Alttaki tel, ince ses.",
+     "hedef": {
+      "notalar": "F#4 F#4 F#4 F#4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Free the thinnest string",
+      "anlatim": "Cover the top string again and free the thin one at the bottom. In this tuning it sounds F#4. Strike four times and listen for two beats each. Your right hand doesn't change, only the left finger does.",
+      "bak": "Is this note higher than the B you just played?",
+      "kurtarma": "If you still hear B, check the finger on the top string.",
+      "ipucu": "Bottom string, high note."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simsimiyya-3",
+   "enstruman": "simsimiyya",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Beş telin merdiveni",
+   "en": "A ladder of five strings",
+   "alt": "Beş açık teli sırayla çal, in ve çık",
+   "alt_en": "Play the five open strings in order, up and down",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Birinci ve ikinci tel",
+     "anlatim": "Telleri üstten alta 1'den 5'e say. 1 Si (B3), 2 Do diyezdir (C#4). Bir parmağını kaldırırken öbürünü indir ve iki teli sırayla çal: 1, 2, 1, 2.",
+     "bak": "İki ses birbirine karışıyor mu?",
+     "kontrol": "Yeni ses başlarken eskisi susuyor.",
+     "kurtarma": "Karışıyorsa önce parmağını indir, sonra vur.",
+     "ipucu": "Biri kalkar, öbürü iner.",
+     "hedef": {
+      "notalar": "B3 C#4 B3 C#4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Strings one and two",
+      "anlatim": "Count the strings 1 to 5 from top to bottom. String 1 is B3, string 2 is C#4. Lift one finger as you lower the other and play them in turn: 1, 2, 1, 2.",
+      "bak": "Do the two notes blur together?",
+      "kurtarma": "If they blur, put the finger down first, then strike.",
+      "ipucu": "One lifts, the other lands."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ortadaki teller",
+     "anlatim": "Üçüncü tel Re diyez (D#4), dördüncü tel Mi (E4) verir. Sırayla çal: 3, 4, 3, 4. Her ses iki vuruş sürsün. Üçle dördün arası, bir ile ikinin arasından daha dardır.",
+     "bak": "İki sesin birbirine ne kadar yakın olduğunu duyuyor musun?",
+     "kontrol": "İki sesi ayrı ayrı duyuyor ve hangisinin ince olduğunu söylüyorsun.",
+     "kurtarma": "Yakınlık şaşırtırsa her sesi iki kez çal.",
+     "ipucu": "Üç ile dört yakın komşudur.",
+     "hedef": {
+      "notalar": "D#4 E4 D#4 E4",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The middle strings",
+      "anlatim": "String three gives D#4 and string four gives E4. Play them in turn: 3, 4, 3, 4. Hold each for two beats. The step from three to four is smaller than the step from one to two.",
+      "bak": "Can you hear how close the two notes are?",
+      "kurtarma": "If the closeness confuses you, play each note twice.",
+      "ipucu": "Three and four are close neighbours."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aşağıdan yukarı",
+     "anlatim": "Şimdi beş sesi sırayla çal: 1, 2, 3, 4, 5. İlk dört ses birer vuruş, son ses dört vuruş sürsün. Elin çalgıda aşağı iner ama ses yükselir.",
+     "bak": "Ses her adımda inceliyor mu?",
+     "kontrol": "Beş ses sırayla ve atlamadan geliyor.",
+     "kurtarma": "Takılırsan yalnız 1, 2, 3 ile başla.",
+     "ipucu": "El iner, ses çıkar.",
+     "hedef": {
+      "notalar": "B3 C#4 D#4 E4 F#4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Low to high",
+      "anlatim": "Now play the five notes in order: 1, 2, 3, 4, 5. The first four last one beat each and the last lasts four. Your hand moves down the instrument while the sound goes up.",
+      "bak": "Does the sound rise at each step?",
+      "kurtarma": "If you get stuck, start with just 1, 2, 3.",
+      "ipucu": "Hand down, sound up."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yukarıdan aşağı",
+     "anlatim": "Aynı yolu geri dön: 5, 4, 3, 2, 1. İlk dört ses birer vuruş, Si dört vuruş sürsün. Son sesin kendiliğinden sönmesini bekle.",
+     "bak": "Son ses dinlenme gibi mi geliyor?",
+     "kontrol": "Beş ses sırayla iniyor, son Si uzun kalıyor.",
+     "kurtarma": "Sırayı kaçırırsan tel sayılarını söyleyerek çal.",
+     "ipucu": "Beşten bire.",
+     "hedef": {
+      "notalar": "F#4 E4 D#4 C#4 B3",
+      "sureler": "1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "High to low",
+      "anlatim": "Go back the same way: 5, 4, 3, 2, 1. The first four last one beat each and B lasts four. Wait for the last note to fade by itself.",
+      "bak": "Does the last note feel like coming to rest?",
+      "kurtarma": "If you lose the order, say the string numbers as you play.",
+      "ipucu": "From five to one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simsimiyya-4",
+   "enstruman": "simsimiyya",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Tek teli çekmek",
+   "en": "Picking one string",
+   "alt": "Bütün tellere vurmak yerine tek tele dokun, telleri kulağınla bul",
+   "alt_en": "Touch one string instead of all, and find strings by ear",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Mızrap tek telde",
+     "anlatim": "Simsimiyya iki yolla çalınır: bütün tellere vurulur ya da teller tek tek çekilir. Bu kez mızrabı yalnız istediğin tele değdir. Sırayla 1, 3, 5, 3 çal, her ses bir vuruş sürsün ve bunu iki kez yap.",
+     "bak": "Kuru tıkırtı kayboldu mu?",
+     "kontrol": "Her vuruşta yalnız bir tel duyuyorsun.",
+     "kurtarma": "Yandaki tele değiyorsan hareketi küçült.",
+     "ipucu": "Küçük hareket, tek tel.",
+     "hedef": {
+      "notalar": "B3 D#4 F#4 D#4 B3 D#4 F#4 D#4",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The pick on one string",
+      "anlatim": "The simsimiyya is played in two ways: striking all the strings or picking them one by one. This time touch only the string you want. Play 1, 3, 5, 3 with one beat each, and do it twice.",
+      "bak": "Is the dry click gone?",
+      "kurtarma": "If you brush the next string, make the move smaller.",
+      "ipucu": "Small move, one string."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa kısa uzun",
+     "anlatim": "Şimdi süreleri karıştır: iki ses birer vuruş, üçüncü ses iki vuruş. Önce 1, 2, 3 tellerini, sonra 3, 4, 5 tellerini bu kalıpla çal. Uzun seste parmağını kaldırılmış tut.",
+     "bak": "Uzun ses iki vuruş boyunca duyuluyor mu?",
+     "kontrol": "Kısa, kısa, uzun kalıbını iki kez aynı biçimde duyuyorsun.",
+     "kurtarma": "Uzun ses erken kesiliyorsa sol parmağın tele dönüyor, bekle.",
+     "ipucu": "Kısa, kısa, uzun.",
+     "hedef": {
+      "notalar": "B3 C#4 D#4 D#4 E4 F#4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Short, short, long",
+      "anlatim": "Now mix the lengths: two notes of one beat, then one of two beats. Play this first on strings 1, 2, 3 and then on 3, 4, 5. Keep the finger lifted during the long note.",
+      "bak": "Does the long note last for two beats?",
+      "kurtarma": "If the long note stops early, your left finger is coming back too soon. Wait.",
+      "ipucu": "Short, short, long."
+     }
+    },
+    {
+     "tur": "bul",
+     "baslik": "Kulağınla bul",
+     "anlatim": "Tellere bakmadan önce sesi iç kulağında duymaya çalış, sonra çal: en pes ses, en ince ses, ortadaki ses, yine en pes ses. Yani 1, 5, 3, 1. Her sesi iki vuruş dinle.",
+     "bak": "Çalmadan önce sesin ince mi pes mi olacağını tahmin ettin mi?",
+     "kontrol": "Çıkan sesler sırayla pes, ince, orta ve pes duyuluyor.",
+     "kurtarma": "Şaşırırsan beş sesi bir kez sırayla çal, sonra yeniden dene.",
+     "ipucu": "Önce duy, sonra çal.",
+     "hedef": {
+      "notalar": "B3 F#4 D#4 B3",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Find it by ear",
+      "anlatim": "Before you look at the strings, try to hear the note in your head, then play: the lowest, the highest, the middle, the lowest again. That is 1, 5, 3, 1. Listen to each for two beats.",
+      "bak": "Did you guess high or low before playing?",
+      "kurtarma": "If you lose track, play all five notes in order once, then try again.",
+      "ipucu": "Hear first, then play."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simsimiyya-5",
+   "enstruman": "simsimiyya",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Süsleyen eller",
+   "en": "Hands that decorate",
+   "alt": "Titreyen mızrapla sesi uzat, sol elle yumuşak ses kat",
+   "alt_en": "Stretch a note with a trembling pick and add soft left-hand notes",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Vuruşu ikiye böl",
+     "anlatim": "Önce sağ elini hazırla. Teller susmuşken bir gidiş bir dönüş yap: A mızrabın bir yöne gidişi, Y geri dönüşüdür. Her simge bir vuruştur. İki yönün sesi birbirine benzesin.",
+     "bak": "Dönüş vuruşu gidişten zayıf mı?",
+     "kontrol": "Gidiş ve dönüş eşit aralıkla geliyor.",
+     "kurtarma": "Dönüşte takılıyorsan mızrabı daha gevşek tut.",
+     "ipucu": "Git, dön, git, dön.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "There and back",
+      "anlatim": "First prepare your right hand. With the strings silenced, go one way and come back: A is the pick moving one way, Y is it coming back. Each sign is one beat. Make both directions sound alike.",
+      "bak": "Is the return weaker than the first move?",
+      "kurtarma": "If it catches on the way back, hold the pick more loosely.",
+      "ipucu": "There, back, there, back."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Titreyen uzun ses",
+     "anlatim": "Aynı gidiş dönüşü çok küçük ve sık yap: tek telde titreyen bir ses olur. Çalanlar ezgiyi böyle süsler. Önce 5. teli dört vuruş, sonra 3. teli dört vuruş titret.",
+     "bak": "Ses kesintisiz bir çizgi gibi mi?",
+     "kontrol": "Dört vuruş boyunca ses sönmeden sürüyor.",
+     "kurtarma": "Kolun kasılırsa dur, elini silkele ve daha yavaş titret.",
+     "ipucu": "Küçük hareket, uzun ses.",
+     "hedef": {
+      "notalar": "F#4 D#4",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A long trembling note",
+      "anlatim": "Make the same there-and-back move very small and quick on one string, and you get a trembling note. Players decorate a tune this way. Tremble on string 5 for four beats, then on string 3 for four.",
+      "bak": "Does it sound like an unbroken line?",
+      "kurtarma": "If your arm tightens, stop, shake it out and tremble more slowly.",
+      "ipucu": "Small move, long note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol elden fısıltı",
+     "anlatim": "Sol elin yalnız susturmaz, bazen bir teli hafifçe çeker ve ezgiye yumuşak bir ses katar. 5. teli mızrapla, 1. teli sol parmağınla çal. Sırayla: 5, 1, 5, 1. Her ses iki vuruş.",
+     "bak": "Sol elin sesi mızraptan daha mı yumuşak?",
+     "kontrol": "Sırayla bir parlak, bir yumuşak ses duyuyorsun.",
+     "kurtarma": "Sol elden ses çıkmıyorsa tele parmak ucunla biraz daha tutunup bırak.",
+     "ipucu": "Mızrap söyler, parmak fısıldar.",
+     "hedef": {
+      "notalar": "F#4 B3 F#4 B3",
+      "sureler": "2 2 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A whisper from the left",
+      "anlatim": "Your left hand does more than silence. Sometimes it gently plucks a string and adds a soft note to the tune. Play string 5 with the pick and string 1 with a left finger: 5, 1, 5, 1. Two beats each.",
+      "bak": "Is the left hand softer than the pick?",
+      "kurtarma": "If the left hand makes no sound, hook the string a little more with your fingertip and let go.",
+      "ipucu": "The pick speaks, the finger whispers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "simsimiyya-6",
+   "enstruman": "simsimiyya",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Liman kahvesinde küçük ezgi",
+   "en": "A little tune at the harbour café",
+   "alt": "Vuruşu, alkışı ve beş teli tek parçada birleştir",
+   "alt_en": "Bring strokes, claps and five strings into one piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Kanal kentlerinin sesi",
+     "anlatim": "Simsimiyya, Süveyş Kanalı kentlerinde kahvelerde çalınır, topluluk ona alkış ve şarkıyla katılır. Port Saidli bir topluluğun kaydını aç ve tellerin altındaki alkışı ara.",
+     "bak": "Alkış her vuruşta mı, bazılarında mı?",
+     "kontrol": "Kayıttaki alkışa kendi elinle katılabiliyorsun.",
+     "kurtarma": "Alkış duyulmuyorsa davula eşlik et.",
+     "ipucu": "Kahve, alkış, teller.",
+     "en": {
+      "baslik": "The sound of the canal cities",
+      "anlatim": "In the cities of the Suez Canal the simsimiyya is played in cafés, and the group joins in with claps and singing. Play a recording by a group from Port Said and look for the claps under the strings.",
+      "bak": "Do the claps fall on every beat or only some?",
+      "kurtarma": "If you can't hear claps, follow the drum.",
+      "ipucu": "Café, claps, strings."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Güçlü açık vuruş",
+     "anlatim": "Süveyş biçemi güçlü ritmiyle bilinir. Bütün telleri açık bırak ve birde, ikide, dörtte çal, üçte sus. Bu kalıp bu ders için yazıldı. Birinci vuruşu ötekilerden biraz güçlü çal.",
+     "bak": "Üçte gerçekten susuyor musun?",
+     "kontrol": "Kalıbı iki kez aynı biçimde çalıyorsun.",
+     "kurtarma": "Üçte istemeden çalıyorsan o anda ayağını yere vur.",
+     "ipucu": "Bir, iki, sus, dört.",
+     "hedef": {
+      "vurus": "X X - X X X - X",
+      "tempo": 80,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Strong open strokes",
+      "anlatim": "The Suez style is known for its strong rhythm. Leave all the strings open and play on one, two and four, resting on three. This pattern was written for this lesson. Make the first stroke a little stronger.",
+      "bak": "Do you really rest on three?",
+      "kurtarma": "If you play on three by accident, tap your foot there instead.",
+      "ipucu": "One, two, rest, four."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Ezginin ilk yarısı bir soru gibi yukarıda kalır: 1, 2, 3, 3, sonra 4, 3 ve uzun 5. İlk altı ses birer vuruş, son ses iki vuruştur. İstersen bütün tellere vurarak, istersen tek tek çal.",
+     "bak": "Son ses havada mı kalıyor?",
+     "kontrol": "Yedi ses sırayla geliyor ve ince seste duruyor.",
+     "kurtarma": "Uzun gelirse önce ilk dört sesi çalış.",
+     "ipucu": "Yukarıda biter.",
+     "hedef": {
+      "notalar": "B3 C#4 D#4 D#4 E4 D#4 F#4",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 70
+     },
+     "en": {
+      "baslik": "The question",
+      "anlatim": "The first half of the tune stays up like a question: 1, 2, 3, 3, then 4, 3 and a long 5. The first six notes last one beat and the last one two. Strike all the strings or pick one by one, as you like.",
+      "bak": "Does the last note hang in the air?",
+      "kurtarma": "If it feels long, practise the first four notes first.",
+      "ipucu": "It ends high."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "İkinci yarı aşağı iner ve biter: 5, 4, 3, 3, sonra 2, 3 ve uzun 1. İlk altı ses birer vuruş, son ses iki vuruştur. Son Si'de bütün parmakların sakin kalsın.",
+     "bak": "Son Si ezgiyi bitiriyor mu?",
+     "kontrol": "Yedi ses sırayla iniyor ve pes seste duruyor.",
+     "kurtarma": "2, 3, 1 geçişi zorsa onu ayrı üç kez çal.",
+     "ipucu": "Aşağıda biter.",
+     "hedef": {
+      "notalar": "F#4 E4 D#4 D#4 C#4 D#4 B3",
+      "sureler": "1 1 1 1 1 1 2",
+      "tempo": 70
+     },
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The second half comes down and closes: 5, 4, 3, 3, then 2, 3 and a long 1. The first six notes last one beat and the last one two. Keep all your fingers calm on the final B.",
+      "bak": "Does the last B finish the tune?",
+      "kurtarma": "If 2, 3, 1 is hard, play just that part three times.",
+      "ipucu": "It ends low."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru ve cevap birlikte",
+     "anlatim": "İki yarıyı ara vermeden arka arkaya çal. Bu küçük ezgi bu ders için yazıldı, geleneksel değildir. Sorunun son sesini biraz titreterek süsle, cevabın son sesini düz bırak.",
+     "bak": "Birinci yarıdan ikinciye durmadan geçebiliyor musun?",
+     "kontrol": "Ezgi baştan sona sürüyor, soru yukarıda, cevap aşağıda bitiyor.",
+     "kurtarma": "Geçişte duruyorsan yalnız uzun F#4'ten sonraki F#4 ve E4'ü çalış.",
+     "ipucu": "Soru yukarı, cevap aşağı.",
+     "hedef": {
+      "notalar": "B3 C#4 D#4 D#4 E4 D#4 F#4 F#4 E4 D#4 D#4 C#4 D#4 B3",
+      "sureler": "1 1 1 1 1 1 2 1 1 1 1 1 1 2",
+      "tempo": 70
+     },
+     "en": {
+      "baslik": "Question and answer together",
+      "anlatim": "Play the two halves one after the other without a break. This little tune was written for this lesson, it is not traditional. Decorate the last note of the question with a small tremble and leave the last note of the answer plain.",
+      "bak": "Can you pass from one half to the other without stopping?",
+      "kurtarma": "If you stop at the join, practise only the long F#4 followed by F#4 and E4.",
+      "ipucu": "Question up, answer down."
+     }
+    }
+   ]
+  }
+ ]
+}

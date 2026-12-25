@@ -1,0 +1,503 @@
+{
+ "dersler": [
+  {
+   "id": "kissar-1",
+   "enstruman": "kissar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Telleri sustur, birini bırak",
+   "en": "Mute the strings, free one",
+   "alt": "Tutuş, beş parmak ve ilk açık ses",
+   "alt_en": "Holding, five fingers and the first open sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dik tut",
+     "anlatim": "Yere otur ve kissarı dik tut. Sol elin çalgıyı taşısın, bir kayış da ona yardım eder. Boyuna göre alt ucu yere, bacağına ya da koluna dayanır. Kissar, Nil boyundaki Nubyalıların beş telli liridir.",
+     "bak": "Çalgı dik duruyor mu?",
+     "kontrol": "Sağ elini çekince çalgı devrilmiyor.",
+     "kurtarma": "Devriliyorsa kayışı kısalt ya da alt ucu bacağına daya.",
+     "ipucu": "Sol el taşır, kayış yardım eder.",
+     "en": {
+      "baslik": "Hold it upright",
+      "anlatim": "Sit on the floor and hold the kissar upright. Your left hand carries it, with a strap to help. Depending on its size, the lower end rests on the floor, your leg or your arm. The kissar is the five-stringed lyre of the Nubians along the Nile.",
+      "bak": "Is the instrument upright?",
+      "kurtarma": "If it tips over, shorten the strap or rest the lower end on your leg.",
+      "ipucu": "The left hand carries, the strap helps."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Her tele bir parmak",
+     "anlatim": "Sol elinin beş parmağını tellerin arkasından getir. Her parmak bir tele dokunsun. Sağ eline penayı al. Kissarda bunun için boynuz parçası kullanılır.",
+     "bak": "Boşta kalan tel var mı?",
+     "kontrol": "Beş parmağın beş telin üstünde duruyor.",
+     "kurtarma": "Parmak yetişmiyorsa elini tellere biraz daha yaklaştır.",
+     "ipucu": "Beş parmak, beş tel.",
+     "en": {
+      "baslik": "One finger per string",
+      "anlatim": "Bring the five fingers of your left hand to the strings from behind. Let each finger touch one string. Take the plectrum in your right hand. Kissar players use a piece of horn for this.",
+      "bak": "Is any string left uncovered?",
+      "kurtarma": "If a finger cannot reach, move your hand a little closer to the strings.",
+      "ipucu": "Five fingers, five strings."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Hepsi kapalı",
+     "anlatim": "Beş parmağın da tellere değsin. Penayı birde bütün tellerin üstünden geçir, ikide bekle, üçte yeniden geçir, dörtte bekle. Tellere parmak değdiği için ses boğuk ve kısa çıkar.",
+     "bak": "Hiçbir tel çınlamıyor mu?",
+     "kontrol": "Kısa ve boğuk iki ses duyuyorsun.",
+     "kurtarma": "Çınlayan tel varsa o parmağı tele tam değdir.",
+     "ipucu": "Dokun, bastırma.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "All muted",
+      "anlatim": "Keep all five fingers on the strings. Sweep the plectrum across all the strings on one, wait on two, sweep again on three, wait on four. Because your fingers touch the strings, the sound is dull and short.",
+      "bak": "Is every string silent after the stroke?",
+      "kurtarma": "If a string rings, let that finger touch it fully.",
+      "ipucu": "Touch, don't squeeze."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Birini bırak",
+     "anlatim": "Şimdi işaret parmağını telinden kaldır, ötekiler kalsın. Birde ve üçte yine bütün telleri tara. Bu kez yalnız bıraktığın tel çınlar. Kissarda istediğin sesi, parmağını kaldırarak seçersin.",
+     "bak": "Yalnız işaret parmağın mı havada?",
+     "kontrol": "Bir tek tel açıkça çınlıyor.",
+     "kurtarma": "Başka tel de çınlıyorsa öteki parmakları yeniden yerleştir.",
+     "ipucu": "Kalkan parmağın teli konuşur.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Free one",
+      "anlatim": "Now lift your index finger off its string and leave the others. Sweep all the strings again on one and three. This time only the string you freed rings. On the kissar you choose a note by lifting a finger.",
+      "bak": "Is only your index finger lifted?",
+      "kurtarma": "If another string rings too, reset the other fingers.",
+      "ipucu": "The lifted finger's string speaks."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kissar-2",
+   "enstruman": "kissar",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Açık ve kapalı",
+   "en": "Open and muted",
+   "alt": "İki ayrı sesle ritim kurmak",
+   "alt_en": "Building rhythm from two sounds",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir açık, bir kapalı",
+     "anlatim": "Bu derste D açık sestir: işaret parmağın havadadır. T kapalı sestir: beş parmak da tellerdedir. Birde açık, ikide sus, üçte kapalı, dörtte sus. Sağ el hep aynı biçimde tarar.",
+     "bak": "Üçte işaret parmağın tele döndü mü?",
+     "kontrol": "Çınlayan sesle boğuk sesi ayırt ediyorsun.",
+     "kurtarma": "Karışırsa vurmadan önce açık ya da kapalı de.",
+     "ipucu": "Sesi sol el değiştirir.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One open, one muted",
+      "anlatim": "In this lesson D is open: your index finger is lifted. T is muted: all five fingers are on the strings. Open on one, rest on two, muted on three, rest on four. The right hand always sweeps the same way.",
+      "bak": "Is your index finger back on its string on three?",
+      "kurtarma": "If you mix them up, say open or muted before each stroke.",
+      "ipucu": "The left hand changes the sound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki açık, iki kapalı",
+     "anlatim": "Susmadan çal: birde ve ikide açık, üçte ve dörtte kapalı. Aynısını bir kez daha çal. Sağ elin temposu değişmesin, yalnız sol işaret parmağın kalkıp insin.",
+     "bak": "Sağ elin hep aynı hızda mı?",
+     "kontrol": "İki çınlayan, iki boğuk ses duyuyorsun.",
+     "kurtarma": "Yetişemiyorsan daha yavaş say.",
+     "ipucu": "İki aç, iki kapat.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two open, two muted",
+      "anlatim": "Play without rests: open on one and two, muted on three and four. Then do it once more. Keep the right hand steady and move only your left index finger up and down.",
+      "bak": "Does your right hand keep the same speed?",
+      "kurtarma": "If you cannot keep up, count more slowly.",
+      "ipucu": "Open two, close two."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kapanış vuruşu",
+     "anlatim": "Üç açık, bir kapalı çal: bir, iki, üç açık, dört kapalı. İki kez yinele. Dörtteki boğuk vuruş, cümlenin sonuna konan nokta gibi duyulsun.",
+     "bak": "Dörtte beş parmağın da tellerde mi?",
+     "kontrol": "Her dörtlü grup boğuk bir sesle bitiyor.",
+     "kurtarma": "Dört de çınlıyorsa parmağını vuruştan biraz önce indir.",
+     "ipucu": "Üç aç, bir kapat.",
+     "hedef": {
+      "desen": "DDDTDDDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The closing stroke",
+      "anlatim": "Play three open and one muted: open on one, two, three, muted on four. Do it twice. Let the dull stroke on four sound like a full stop at the end of a sentence.",
+      "bak": "Are all five fingers on the strings on four?",
+      "kurtarma": "If four still rings, lower your finger just before the stroke.",
+      "ipucu": "Open three, close one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kissar-3",
+   "enstruman": "kissar",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Beş tel, beş ses",
+   "en": "Five strings, five notes",
+   "alt": "Tellerin sırasını kulağınla öğren",
+   "alt_en": "Learn the order of the strings by ear",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Kalını ve inceyi bul",
+     "anlatim": "Parmaklarını tek tek kaldırıp beş teli dinle. En kalın ve en ince sesi bul. Tellerin sırası bölgeden bölgeye değişir, bu yüzden kendi çalgının sırasını kulağınla öğren.",
+     "bak": "En kalın sesi veren parmağı biliyor musun?",
+     "kontrol": "En kalın ve en ince telini gösterebiliyorsun.",
+     "kurtarma": "Emin değilsen iki teli art arda çal ve karşılaştır.",
+     "ipucu": "Önce dinle, sonra çal.",
+     "en": {
+      "baslik": "Find the lowest and highest",
+      "anlatim": "Lift your fingers one at a time and listen to the five strings. Find the lowest and the highest sound. The order of the strings changes from region to region, so learn your own instrument's order by ear.",
+      "bak": "Do you know which finger gives the lowest sound?",
+      "kurtarma": "If you are not sure, play two strings in a row and compare.",
+      "ipucu": "Listen first, then play."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki parmak sırayla",
+     "anlatim": "Birde işaret parmağını, ikide orta parmağını kaldır. Üçte yine işaret, dörtte yine orta. Biri kalkarken öteki telinin üstüne dönsün. Sağ el her sayıda tarar.",
+     "bak": "Her an yalnız bir parmak mı havada?",
+     "kontrol": "İki ses birbirine karışmadan değişiyor.",
+     "kurtarma": "İki tel birden çınlıyorsa inen parmağı önce indir.",
+     "ipucu": "Biri iner, öteki kalkar.",
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two fingers in turn",
+      "anlatim": "Lift your index finger on one and your middle finger on two. Index again on three, middle again on four. As one lifts, the other goes back to its string. The right hand sweeps on every count.",
+      "bak": "Is only one finger lifted at a time?",
+      "kurtarma": "If two strings ring at once, lower the returning finger first.",
+      "ipucu": "One down, the other up."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Baştan serçeye",
+     "anlatim": "Parmaklarını sırayla kaldır: başparmak, işaret, orta, yüzük, serçe. Beş sayıda beş ses çıkar. Altı, yedi ve sekizde sus, elini gevşet. Beş ses, kissarın bütün sesleridir.",
+     "bak": "Yüzük parmağın da kalkıyor mu?",
+     "kontrol": "Beş ayrı ses ve uzun bir sus duyuyorsun.",
+     "kurtarma": "Yüzük zorlanırsa o sayıda tempoyu yavaşlat.",
+     "ipucu": "Beş ses, üç sus.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Thumb to little finger",
+      "anlatim": "Lift your fingers in order: thumb, index, middle, ring, little. Five counts give five sounds. Rest on six, seven and eight and relax your hand. These five are all the notes the kissar has.",
+      "bak": "Does your ring finger lift too?",
+      "kurtarma": "If the ring finger struggles, slow down on that count.",
+      "ipucu": "Five sounds, three rests."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Gidiş ve dönüş",
+     "anlatim": "Şimdi durmadan git ve dön: baş, işaret, orta, yüzük, serçe, yüzük, orta, işaret. Sekiz sayıda sekiz ses eder. Sonunda başparmağa dönmeye hazır ol.",
+     "bak": "Serçeden sonra yüzük mü geliyor?",
+     "kontrol": "Aynı sesler geri dönerken de tanıdık geliyor.",
+     "kurtarma": "Kaybolursan parmak adlarını yüksek sesle söyle.",
+     "ipucu": "Git, dön, yeniden başla.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 55,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "There and back",
+      "anlatim": "Now go and come back without stopping: thumb, index, middle, ring, little, ring, middle, index. That is eight sounds on eight counts. At the end, be ready to return to the thumb.",
+      "bak": "Does the ring finger come after the little finger?",
+      "kurtarma": "If you get lost, say the finger names aloud.",
+      "ipucu": "Go, return, start again."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kissar-4",
+   "enstruman": "kissar",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sayıları ikiye böl",
+   "en": "Split the counts",
+   "alt": "Uzun ve kısa sesler, sessiz parmak değişimi",
+   "alt_en": "Long and short sounds, silent finger changes",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve iki",
+     "anlatim": "Her sayı iki parçadır: bir ve, iki ve. Bir ve iki derken üç vuruş yap, ikinin ve'sinde sus. Üç ve dört derken aynısını yinele. D bir pena vuruşudur, işaret parmağın hep havada kalsın.",
+     "bak": "Üçüncü vuruş uzun mu kalıyor?",
+     "kontrol": "Kısa, kısa, uzun diye iki kez duyuyorsun.",
+     "kurtarma": "Kaçırırsan kısa kısa uzun diye söyle.",
+     "ipucu": "Kısa, kısa, uzun.",
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One and two",
+      "anlatim": "Each count has two halves: one and, two and. Play three strokes on one and two, then rest on the and of two. Repeat the same on three and four. D is one plectrum stroke. Keep your index finger lifted throughout.",
+      "bak": "Is the third stroke long?",
+      "kurtarma": "If you lose it, say short short long.",
+      "ipucu": "Short, short, long."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun başla",
+     "anlatim": "Birde tek vuruş, sonra iki ve derken iki vuruş, üçte tek, dörtte tek. Toplam beş vuruş eder. İlk uzun sesin sönmesini dinlemeden acele etme.",
+     "bak": "Yalnız ikinci sayı mı bölünüyor?",
+     "kontrol": "Uzun, kısa, kısa, uzun, uzun duyuyorsun.",
+     "kurtarma": "Zor gelirse önce elini dizine vurarak dene.",
+     "ipucu": "Bir, iki ve, üç, dört.",
+     "hedef": {
+      "desen": "D-DDD-D-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Start long",
+      "anlatim": "One stroke on one, two strokes on two and, one stroke on three, one on four. That makes five strokes. Don't rush: hear the first long sound fade.",
+      "bak": "Is only the second count split?",
+      "kurtarma": "If it is hard, tap it on your knee first.",
+      "ipucu": "One, two and, three, four."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Susarken değiştir",
+     "anlatim": "Birde ve ikide işaret parmağın havada çal. Üçte sus ve bu arada işareti indirip orta parmağını kaldır. Dörtte yeni teli çal. Parmak değişimi sessizce, boşlukta olsun.",
+     "bak": "Üçte sağ elin bekliyor mu?",
+     "kontrol": "Dörtteki ses öncekilerden farklı.",
+     "kurtarma": "Yetişmiyorsa üçte iki sayı bekle, sonra kısalt.",
+     "ipucu": "Boşlukta hazırlan.",
+     "hedef": {
+      "vurus": "X X - X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Change in the silence",
+      "anlatim": "Play one and two with your index finger lifted. Rest on three, and use the gap to lower the index and lift the middle finger. Play the new string on four. Make the finger change silently, in the gap.",
+      "bak": "Does your right hand wait on three?",
+      "kurtarma": "If there is no time, wait two counts on three and shorten it later.",
+      "ipucu": "Get ready in the gap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kissar-5",
+   "enstruman": "kissar",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Sol el de çalar",
+   "en": "The left hand plays too",
+   "alt": "Penalı ezgi ve hafif eşlik sesi",
+   "alt_en": "A plucked melody and a soft drone",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Hafif bir çekiş",
+     "anlatim": "Penayı beklet. Sol elinin başparmağıyla bir teli hafifçe çek: birde çal, ikide dinle, üçte çal, dörtte dinle. Eski anlatımlara göre sol el bazen böyle yumuşak bir eşlik sesi ekler.",
+     "bak": "Sağ elin tellerden uzak mı?",
+     "kontrol": "Yumuşak ama duyulan iki ses çıkıyor.",
+     "kurtarma": "Ses çıkmıyorsa parmağını telden yana doğru çek.",
+     "ipucu": "Sol el fısıldar.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A gentle pluck",
+      "anlatim": "Let the plectrum wait. Pluck one string gently with your left thumb: play on one, listen on two, play on three, listen on four. Older accounts say the left hand sometimes adds a soft drone like this.",
+      "bak": "Is your right hand clear of the strings?",
+      "kurtarma": "If there is no sound, pull your finger sideways off the string.",
+      "ipucu": "The left hand whispers."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Pena ve parmak",
+     "anlatim": "Bu derste D sağ elin penayla çaldığı ses, T sol elin hafif sesidir. Birde pena, ikide sol el, üçte pena, dörtte sol el. İki kez çal. T, D'den daha yumuşak olsun.",
+     "bak": "Sol elin sesi daha mı hafif?",
+     "kontrol": "Güçlü ve hafif sesler sırayla geliyor.",
+     "kurtarma": "Eşit çıkıyorsa penayı biraz daha belirgin vur.",
+     "ipucu": "Güçlü, hafif, güçlü, hafif.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Plectrum and finger",
+      "anlatim": "In this lesson D is the right hand with the plectrum and T is the soft left hand. Plectrum on one, left hand on two, plectrum on three, left hand on four. Play it twice. Keep T softer than D.",
+      "bak": "Is the left hand softer?",
+      "kurtarma": "If they sound equal, make the plectrum stroke a little clearer.",
+      "ipucu": "Strong, soft, strong, soft."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç pena, bir parmak",
+     "anlatim": "Birde, ikide ve üçte pena çalsın. Dörtte sol el tek başına hafif sesi versin. İki kez yinele. Dörtte sağ elin dinlensin ama saymayı bırakma.",
+     "bak": "Dörtte pena havada mı?",
+     "kontrol": "Her dördüncü ses yumuşuyor.",
+     "kurtarma": "Dörtte pena da çalıyorsa üçten sonra sağ elini geri çek.",
+     "ipucu": "Dört, sol elin.",
+     "hedef": {
+      "desen": "DDDTDDDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three plectrum, one finger",
+      "anlatim": "The plectrum plays on one, two and three. On four the left hand gives the soft sound alone. Repeat twice. Let your right hand rest on four but keep counting.",
+      "bak": "Is the plectrum in the air on four?",
+      "kurtarma": "If the plectrum also plays on four, pull your right hand back after three.",
+      "ipucu": "Four belongs to the left hand."
+     }
+    }
+   ]
+  },
+  {
+   "id": "kissar-6",
+   "enstruman": "kissar",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir kissar parçası",
+   "en": "A little kissar piece",
+   "alt": "Soru, cevap ve ses",
+   "alt_en": "Question, answer and voice",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru",
+     "anlatim": "İşaret parmağın havada olsun. Birde bir vuruş, ikide iki kısa vuruş, üçte bir vuruş yap, dörtte sus. Toplam dört vuruş. D penanın açık sesidir.",
+     "bak": "Dörtte elin duruyor mu?",
+     "kontrol": "Uzun, kısa, kısa, uzun ve boşluk duyuyorsun.",
+     "kurtarma": "Boşluk kaybolursa dördü fısılda.",
+     "ipucu": "Dört vuruş, bir sus.",
+     "hedef": {
+      "desen": "D-DDD---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Question",
+      "anlatim": "Keep your index finger lifted. One stroke on one, two short strokes on two, one stroke on three, rest on four. Four strokes in all. D is the open sound of the plectrum.",
+      "bak": "Is your hand still on four?",
+      "kurtarma": "If the gap disappears, whisper the four.",
+      "ipucu": "Four strokes, one rest."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cevap",
+     "anlatim": "Şimdi işaret parmağını indir, orta parmağını kaldır. Birde iki kısa vuruş, ikide bir, üçte bir vuruş yap, dörtte sus. Aynı sayıda vuruş var ama yerleri değişti.",
+     "bak": "Cevap başka bir telden mi geliyor?",
+     "kontrol": "Kısa, kısa, uzun, uzun ve boşluk duyuyorsun.",
+     "kurtarma": "Soruyla karışırsa ritmi önce el çırparak dene.",
+     "ipucu": "Kısalar başta.",
+     "hedef": {
+      "desen": "DDD-D---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "Now lower your index finger and lift your middle finger. Two short strokes on one, one on two, one on three, rest on four. The number of strokes is the same but their places have changed.",
+      "bak": "Does the answer come from another string?",
+      "kurtarma": "If you mix it up with the question, clap the rhythm first.",
+      "ipucu": "Short ones first."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Arka arkaya",
+     "anlatim": "Soruyu ve cevabı birleştir. Sekiz sayı eder. Dörtteki boşlukta parmağını değiştir: işaret insin, orta kalksın. Sonra istersen cevap için başka bir parmak seç.",
+     "bak": "Parmak değişimi boşlukta mı oluyor?",
+     "kontrol": "İki cümle iki ayrı sesten geliyor.",
+     "kurtarma": "Geç kalıyorsan değişimi üçüncü vuruş biter bitmez yap.",
+     "ipucu": "Sor, değiştir, cevapla.",
+     "hedef": {
+      "desen": "D-DDD---DDD-D---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Back to back",
+      "anlatim": "Join the question and the answer. That makes eight counts. Change fingers in the gap on four: index down, middle up. Later, choose another finger for the answer if you like.",
+      "bak": "Does the finger change happen in the gap?",
+      "kurtarma": "If you are late, change as soon as the stroke on three is done.",
+      "ipucu": "Ask, change, answer."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Şarkına eşlik et",
+     "anlatim": "Kissar tek başına değil, şarkıya ve dansa eşlik için çalınır. Beş sesinden birini seç, onu mırıldan ve parçayı onun altında yavaşça çal. Çalanlar da çalgıyı kendi seslerine göre akort eder.",
+     "bak": "Sesin ile seçtiğin tel uyuşuyor mu?",
+     "kontrol": "Çalarken mırıldanmayı sürdürüyorsun.",
+     "kurtarma": "Ses sana tiz ya da kalın gelirse başka bir tel seç.",
+     "ipucu": "Çalgı sese uyar.",
+     "en": {
+      "baslik": "Accompany your song",
+      "anlatim": "The kissar is played to accompany singing and dancing, not on its own. Choose one of its five notes, hum it and play the piece slowly underneath. Players also tune the instrument to suit their own voice.",
+      "bak": "Does your voice match the string you chose?",
+      "kurtarma": "If the note is too high or low for you, choose another string.",
+      "ipucu": "The instrument follows the voice."
+     }
+    }
+   ]
+  }
+ ]
+}

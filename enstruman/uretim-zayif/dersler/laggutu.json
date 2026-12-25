@@ -1,0 +1,86 @@
+{
+  "dersler": [
+    {
+      "id": "laggutu-1",
+      "enstruman": "laggutu",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Oyulmuş tahta kutu",
+      "en": "A hollowed block of wood",
+      "alt": "Lağğutu ile tanış",
+      "alt_en": "Meet the laggutu",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Güneyden gelen ses",
+          "anlatim": "Lağğutu, Azerbaycan'ın güneyinde Lenkeran, Astara, Masallı ve Celilabad yöresinde duyulan bir vurmalıdır. Derisi yoktur, sesi ağacın kendisi verir. Haritada bu yerleri bul.",
+          "bak": "Hazar kıyısını haritada buldun mu?",
+          "kontrol": "Çalgının geldiği iki yeri söyleyebiliyorsun.",
+          "kurtarma": "Adları karıştırıyorsan yalnız Lenkeran'ı aklında tut.",
+          "ipucu": "Deri yok, tel yok, yalnız ağaç.",
+          "en": {
+            "baslik": "A sound from the south",
+            "anlatim": "The laggutu is a percussion instrument heard in the south of Azerbaijan, around Lankaran, Astara, Masalli and Jalilabad. It has no skin; the wood itself makes the sound. Find these places on a map.",
+            "bak": "Did you find the Caspian coast?",
+            "kurtarma": "If the names blur together, remember just Lankaran.",
+            "ipucu": "No skin, no strings, only wood."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Neden özel tınlar?",
+          "anlatim": "Ceviz, kayısı, dut ya da kayın kütüğü oyulur. Üst taraf alt taraftan daha derin oyulduğu için kendine özgü bir tını doğar. Bir tahta kutuya, bir de dolu tahtaya parmağınla dokun, farkı dinle.",
+          "bak": "Kutu mu daha uzun tınlıyor, dolu tahta mı?",
+          "kontrol": "İçi boş olanın sesi sana daha dolgun geliyor.",
+          "kurtarma": "Kutu bulamazsan boş bir ayakkabı kutusu dene.",
+          "ipucu": "Boşluk sesi büyütür.",
+          "en": {
+            "baslik": "Why it sounds special",
+            "anlatim": "A block of walnut, apricot, mulberry or beech is hollowed out. The upper part is cut deeper than the lower, which gives it its own timbre. Tap a wooden box and then a solid board with a finger and compare.",
+            "bak": "Which rings longer, the box or the solid board?",
+            "kurtarma": "If you have no wooden box, try an empty shoe box.",
+            "ipucu": "Hollow space makes sound bigger."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Masada durur, iki çubuk ister",
+          "anlatim": "Lağğutu elde tutulmaz, bir masa ya da sehpanın üstüne konur. Çalan kişi iki tahta çubukla vurur. Çalgı olmadan yalnız duruşu dene: masanın başına geç, ellerini rahatça öne uzat.",
+          "bak": "Omuzların aşağıda mı?",
+          "kontrol": "İki elin de masanın üstüne rahat uzanıyor.",
+          "kurtarma": "Kolların havada kalıyorsa masaya biraz yaklaş.",
+          "ipucu": "Çalgı durur, eller çalışır.",
+          "en": {
+            "baslik": "It rests on a table and wants two sticks",
+            "anlatim": "The laggutu is not held; it is placed on a table or stand. The player strikes it with two wooden sticks. Try only the posture without an instrument: stand at a table and reach forward comfortably.",
+            "bak": "Are your shoulders down?",
+            "kurtarma": "If your arms hang in the air, move closer to the table.",
+            "ipucu": "The instrument stays, the hands work."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki elin sırası",
+          "anlatim": "Çubuk yerine iki işaret parmağınla masaya sırayla dokun: sağ, sol, sağ, sol. X bir dokunuştur. Bu bir el alıştırmasıdır, lağğutunun geleneksel kalıbı değildir.",
+          "bak": "İki elin sesi birbirine yakın mı?",
+          "kontrol": "Sekiz eşit dokunuş duyuyorsun.",
+          "kurtarma": "Hızlanıyorsan sayıları yüksek sesle söyle.",
+          "ipucu": "Sonra bir kayıt aç, tahta sesini ara.",
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two hands in turn",
+            "anlatim": "Instead of sticks, tap the table with your two index fingers: right, left, right, left. X is one tap. This is a hand exercise, not a traditional laggutu pattern.",
+            "bak": "Do your two hands sound alike?",
+            "kurtarma": "If you speed up, count out loud.",
+            "ipucu": "Then play a recording and listen for the wooden sound."
+          }
+        }
+      ]
+    }
+  ]
+}

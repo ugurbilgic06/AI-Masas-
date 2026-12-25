@@ -13,6 +13,9 @@ Dosyası zaten iki yerde de olan ve denetimden geçen çalgıyı atla. Nitelik a
 - Bağımsızlık: Vikipedi ve onu kopyalayan siteler (wikiwand, alchetron, dbpedia, "from Wikipedia" yazanlar), farklı dildeki Vikipedi sürümleri birlikte TEK kaynaktır. Aynı metnin iki sitedeki kopyası da tektir.
 - Aynı adlı başka çalgıya, akraba çalgıya ait bilgiyi bu çalgıya yazma. Katalog kaydı çalgı değilse, başka bir kaydın aynısıysa ya da belirsizse tanışma dersi yaz ve `emin_olunmayan` içinde söyle.
 
+- Deneyim: getir.py'yi çoğunlukla reddeden siteler (doğrudan WebFetch dene): omeka-s.grinnell.edu, journal.ru.ac.za, core.ac.uk, metmuseum.org, islamansiklopedisi.org.tr, horniman.ac.uk. İkisinde de zor açılan: researchgate, academia.edu, openedition. Almanca Vikipedi'nin "Spielweise" bölümleri çoğu kez en ayrıntılıdır. Kurum PDF'leri bile Vikipedi'yi kopyalayabilir, bağımsızlığa bak. Tulumlu çalgıda ses kesilmez: orada `ritim` X parmak ya da kol değişimi olarak tanımlanır.
+- Akraba bir çalgının tutuşunu kaynak ancak "aynı biçimde tutulur" diyorsa kullan; demiyorsa sayılmaz.
+
 ## 2. Karar
 YETERLİ: tutuş (nasıl tutulur, nereye konur, el ve ağız konumu) VE ses üretimi (neyle, nasıl) iki bağımsız kaynakta okundu; ayrıca en az birinde akort, ses aralığı ya da ritim bilgisi var. Bu üçüncüsü somut olmalı: tel ya da perde sesleri, aralıklar, ses sınırları, ölçü ya da yazılı bir vuruş kalıbı. "Bir yüzü kalın, öbürü ince ses verir" ya da "danslara eşlik eder" yetmez. Biri eksikse YETERSİZ. Sınırdaysa YETERSİZ.
 

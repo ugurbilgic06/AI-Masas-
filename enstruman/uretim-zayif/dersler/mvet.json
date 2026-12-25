@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "mvet-1",
+   "enstruman": "mvet",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bir tel, iki ses",
+   "en": "One string, two sounds",
+   "alt": "Tutuş ve köprünün iki yanı",
+   "alt_en": "The hold and the two sides of the bridge",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kabak gövdene baksın",
+     "anlatim": "Mvet, Orta Afrika'nın uzun saplı, su kabaklı telli çalgısıdır. Otur, çalgıyı gövdenin önünde eğik tut. Ortadaki kabağın açık yüzü göğsüne ya da karnına değsin. Uzun mvetin en uçtaki kabağı yere dayanabilir.",
+     "bak": "Ortadaki kabak gövdene değiyor mu?",
+     "kontrol": "Çalgı sallanmıyor, iki elin de köprünün yanlarına ulaşıyor.",
+     "kurtarma": "Ağır geliyorsa ucunu yere daya, kollarını dinlendir.",
+     "ipucu": "Orta kabak gövdede.",
+     "en": {
+      "baslik": "The gourd faces your body",
+      "anlatim": "The mvet is a Central African string instrument with a long stick and gourds. Sit and hold it slanted in front of you. Let the open side of the middle gourd touch your chest or belly. The end gourd of a long mvet may rest on the ground.",
+      "bak": "Does the middle gourd touch your body?",
+      "kurtarma": "If it feels heavy, rest the end on the ground and relax your arms.",
+      "ipucu": "Middle gourd to the body."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sol yarım",
+     "anlatim": "Ortadaki dik köprü her teli ikiye böler. En kalın teli seç ve sol yarısını sol elinle çek. D bu sestir. Dörde kadar say, her sayıda bir kez çek. Teli koparacak kadar zorlama.",
+     "bak": "Parmağın köprünün solunda mı?",
+     "kontrol": "Dört eşit ses duyuyorsun.",
+     "kurtarma": "Ses boğuksa kabağı gövdenden biraz uzaklaştır.",
+     "ipucu": "Sol el, sol yarım.",
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The left half",
+      "anlatim": "The upright bridge in the middle divides every string in two. Choose the lowest string and pluck its left half with your left hand. D is this sound. Count to four and pluck once on each count. Never pull hard enough to break it.",
+      "bak": "Is your finger to the left of the bridge?",
+      "kurtarma": "If the sound is dull, move the gourd slightly away from your body.",
+      "ipucu": "Left hand, left half."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ yarım",
+     "anlatim": "Şimdi aynı telin sağ yarısını sağ elinle çek. T bu sestir. Bir telin iki yarısı birbirine yakın iki ayrı ses verir. Dörde kadar say ve farkı dinle.",
+     "bak": "Hâlâ aynı teli mi çekiyorsun?",
+     "kontrol": "Dört ses, soldakinden biraz farklı çıkıyor.",
+     "kurtarma": "Fark duyulmuyorsa bir sol, bir sağ çekip karşılaştır.",
+     "ipucu": "Tek tel, iki ses.",
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The right half",
+      "anlatim": "Now pluck the right half of the same string with your right hand. T is this sound. The two halves of one string give two different notes that lie close together. Count to four and listen for the difference.",
+      "bak": "Are you still on the same string?",
+      "kurtarma": "If you hear no difference, pluck left, then right, and compare.",
+      "ipucu": "One string, two sounds."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mvet-2",
+   "enstruman": "mvet",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "İki el, tek ezgi",
+   "en": "Two hands, one melody",
+   "alt": "Köprünün üstünden karşılıklı çalmak",
+   "alt_en": "Playing across the bridge",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sol, sağ, sol, sağ",
+     "anlatim": "Birde sol yarım D, ikide sağ yarım T, üçte D, dörtte T. Ezgi mvette iki elin arasında dolaşır, bu yüzden eller birbirini beklemeyi öğrenmeli.",
+     "bak": "Eller eşit güçte mi?",
+     "kontrol": "İki yakın ses düzenli olarak yer değiştiriyor.",
+     "kurtarma": "Karışırsa sol, sağ diye söyle.",
+     "ipucu": "Köprünün bir o yanı, bir bu yanı.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Left, right, left, right",
+      "anlatim": "Left half D on one, right half T on two, D on three, T on four. On the mvet the melody wanders between the two hands, so they must learn to wait for each other.",
+      "bak": "Are the hands equally strong?",
+      "kurtarma": "If you mix them up, say left, right.",
+      "ipucu": "One side of the bridge, then the other."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İkişer çekiş",
+     "anlatim": "Aynı yarımı iki kez çek, sonra karşıya geç: D D T T. Üçüncü sayıda el değişir. Kalıbı iki kez çal, ikinci çekişi birinciden sert yapma.",
+     "bak": "El üçüncü sayıda mı değişiyor?",
+     "kontrol": "İki sol, iki sağ ses sırayla geliyor.",
+     "kurtarma": "Geç kalıyorsan sağ parmağı önceden tele yaklaştır.",
+     "ipucu": "İki burada, iki orada.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two plucks each",
+      "anlatim": "Pluck the same half twice, then cross over: D D T T. The hand changes on count three. Play the pattern twice and do not make the second pluck harder than the first.",
+      "bak": "Does the hand change on count three?",
+      "kurtarma": "If you are late, bring the right finger near the string early.",
+      "ipucu": "Two here, two there."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tel çınlasın",
+     "anlatim": "Birde D, ikide sus, üçte T, dörtte sus. Çizgi sus demektir. Susta tele dokunma. Çelik telli mvet daha parlak, kendi sapından kesilen telli mvet daha tok ve kısa çınlar.",
+     "bak": "Suslarda parmakların havada mı?",
+     "kontrol": "Her sesin sönüşünü duyuyorsun.",
+     "kurtarma": "Sus kayboluyorsa iki ve dördü fısılda.",
+     "ipucu": "Sus, telin payıdır.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Let the string ring",
+      "anlatim": "D on one, rest on two, T on three, rest on four. A dash means rest. Do not touch the string in the rests. A steel-strung mvet rings brighter; strings cut from its own stalk sound darker and shorter.",
+      "bak": "Are your fingers in the air during the rests?",
+      "kurtarma": "If the rests vanish, whisper two and four.",
+      "ipucu": "The rest belongs to the string."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mvet-3",
+   "enstruman": "mvet",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Koca ve eşleri",
+   "en": "The husband and the wives",
+   "alt": "İkinci bir tel eklemek",
+   "alt_en": "Adding a second string",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İkinci teli tanı",
+     "anlatim": "Geleneksel adlandırmada en kalın tele koca, ötekilere eşleri denir. Bir ince tel seç ve sağ elinle çek. K bu sestir. Dört kez çal ve kalın telden ne kadar ince olduğunu dinle.",
+     "bak": "İnce teli mi çekiyorsun?",
+     "kontrol": "Dört ses, kalın telden belirgin biçimde ince.",
+     "kurtarma": "Yan tele çarpıyorsan parmağını daha dik getir.",
+     "ipucu": "K, ince tel.",
+     "hedef": {
+      "desen": "KKKK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Meet the second string",
+      "anlatim": "In the traditional naming the lowest string is called the husband and the others his wives. Choose a higher string and pluck it with your right hand. K is this sound. Play it four times and hear how much higher it is.",
+      "bak": "Are you plucking the higher string?",
+      "kurtarma": "If you hit a neighbour, bring the finger in more upright.",
+      "ipucu": "K is the higher string."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kalın çağırır, ince gelir",
+     "anlatim": "Sol elinle D, sağ elinle K çal: birde kalın, ikide ince, üçte kalın, dörtte ince. Şimdi iki el iki ayrı telde. Gözünü köprüde tut, iki yanı birden görürsün.",
+     "bak": "İki el ayrı tellerde mi?",
+     "kontrol": "Kalın ve ince sesler sırayla geliyor.",
+     "kurtarma": "Tel şaşarsa önce yalnız sağ eli çalış.",
+     "ipucu": "Göz köprüde.",
+     "hedef": {
+      "desen": "DKDKDKDK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The low calls, the high comes",
+      "anlatim": "Play D with the left hand and K with the right: low on one, high on two, low on three, high on four. Now the hands are on two different strings. Keep your eyes on the bridge and you see both sides.",
+      "bak": "Are the hands on different strings?",
+      "kurtarma": "If you miss the string, practise the right hand alone.",
+      "ipucu": "Eyes on the bridge."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç ses, bir sus",
+     "anlatim": "Birde D, ikide T, üçte K, dörtte sus. D ve T kalın telin iki yarısı, K ince teldir. Sağ el T'den K'ye geçerken tel değiştirir. İki kez çal.",
+     "bak": "Sağ el ikiden üçe geçerken tel değiştiriyor mu?",
+     "kontrol": "Üç ayrı ses ve bir boşluk duyuyorsun.",
+     "kurtarma": "Geçiş zorsa yalnız T K ikilisini yinele.",
+     "ipucu": "Sol, sağ, sağ, sus.",
+     "hedef": {
+      "desen": "DTK-DTK-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three sounds, one rest",
+      "anlatim": "D on one, T on two, K on three, rest on four. D and T are the two halves of the low string, K is the higher string. The right hand changes string from T to K. Play it twice.",
+      "bak": "Does the right hand change string from two to three?",
+      "kurtarma": "If the change is hard, repeat only T and K.",
+      "ipucu": "Left, right, right, rest."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mvet-4",
+   "enstruman": "mvet",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Kabak nefes alır",
+   "en": "The gourd breathes",
+   "alt": "Kabağı açıp kapatarak ses rengini değiştirmek",
+   "alt_en": "Changing the colour by opening and closing the gourd",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Aç ve kapa",
+     "anlatim": "Kollarını küçük bir hareketle öne götür: kabağın ağzı gövdenden ayrılır, yani açılır. Geri çek: gövden kabağı kapatır. Çalmadan birkaç kez dene. Göğsüne bastırma, omzun yorulursa bırak ve dinlen.",
+     "bak": "Kabak ile gövden arasında boşluk açılıp kapanıyor mu?",
+     "kontrol": "Hareket küçük ve yumuşak, çalgı düşmüyor.",
+     "kurtarma": "Çalgı kayıyorsa hareketi yarıya indir.",
+     "ipucu": "Bir parmak boşluk yeter.",
+     "en": {
+      "baslik": "Open and close",
+      "anlatim": "Move your arms forward a little: the mouth of the gourd leaves your body and opens. Pull back: your body closes it. Try it a few times without playing. Do not press on your chest; stop and rest if your shoulders tire.",
+      "bak": "Does the gap between gourd and body open and close?",
+      "kurtarma": "If the instrument slips, halve the movement.",
+      "ipucu": "A finger's width is enough."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kapalı ve açık renk",
+     "anlatim": "Aynı teli her sayıda bir kez çek, X bir çekiştir. Birde ve ikide kabak kapalı, üçte ve dörtte açık olsun. Nota değişmez ama sesin rengi değişir. Bu mvetin kendine özgü oyunudur.",
+     "bak": "Üçte kabak açılıyor mu?",
+     "kontrol": "İki kapalı, iki açık renk duyuyorsun.",
+     "kurtarma": "Fark duymuyorsan hareketi biraz büyüt.",
+     "ipucu": "Aynı tel, iki renk.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Closed and open colour",
+      "anlatim": "Pluck the same string once on each count; X is one pluck. Keep the gourd closed on one and two, open on three and four. The note stays the same but its colour changes. This is a special game of the mvet.",
+      "bak": "Does the gourd open on three?",
+      "kurtarma": "If you hear no difference, make the movement a little bigger.",
+      "ipucu": "Same string, two colours."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tek çekiş, sönen dalga",
+     "anlatim": "Birde çek, ikide, üçte ve dörtte sus. Tel çınlarken kabağı ikide aç, üçte kapa, dörtte aç. Ses sönerken bile hareketinin onu dalgalandırdığını dinle.",
+     "bak": "Suslarda kabak oynamayı sürdürüyor mu?",
+     "kontrol": "Tek çekişin ardından dalgalanan bir ses var.",
+     "kurtarma": "Ses erken sönüyorsa teli biraz daha belirgin çek.",
+     "ipucu": "El susar, kabak konuşur.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One pluck, a fading wave",
+      "anlatim": "Pluck on one and rest on two, three and four. While the string rings, open the gourd on two, close it on three, open it on four. Hear how your movement makes the fading sound waver.",
+      "bak": "Does the gourd keep moving in the rests?",
+      "kurtarma": "If the sound dies early, pluck a little more clearly.",
+      "ipucu": "The hand is silent, the gourd speaks."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mvet-5",
+   "enstruman": "mvet",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Akan eşlik",
+   "en": "A flowing accompaniment",
+   "alt": "Sayıyı ikiye bölmek",
+   "alt_en": "Splitting the count in two",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve iki ve",
+     "anlatim": "Her sayıya iki ses: sayılarda sol el D, ve'lerde sağ el T. Bir ve, iki ve diye say. Kabağı bu alıştırmada kıpırdatma, yalnız ellerin akışına bak.",
+     "bak": "Ve'lerde sağ el mi var?",
+     "kontrol": "Sekiz ses eşit aralıkla geliyor.",
+     "kurtarma": "Dağılırsa yavaşla ama sırayı bozma.",
+     "ipucu": "Sayı solda, ve sağda.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One and two and",
+      "anlatim": "Two sounds in each count: left hand D on the numbers, right hand T on the ands. Say one and, two and. Keep the gourd still in this exercise and watch only the flow of your hands.",
+      "bak": "Is the right hand on the ands?",
+      "kurtarma": "If it falls apart, slow down but keep the order.",
+      "ipucu": "Numbers left, ands right."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İnce tel ikide parlasın",
+     "anlatim": "Birde D, ve'de T. İkide K, ve'de T. Üç ve dörtte aynısı gelir. Sol el yalnız birde ve üçte çalar, sağ el iki tel arasında gidip gelir.",
+     "bak": "Sol el ikide susuyor mu?",
+     "kontrol": "İnce ses her ikinci sayıda öne çıkıyor.",
+     "kurtarma": "Sağ el yetişemiyorsa yalnız T K T çalış.",
+     "ipucu": "Sol bir kez, sağ üç kez.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The high string shines on two",
+      "anlatim": "D on one, T on its and. K on two, T on its and. Three and four repeat it. The left hand plays only on one and three, while the right hand goes back and forth between two strings.",
+      "bak": "Is the left hand silent on two?",
+      "kurtarma": "If the right hand cannot keep up, practise only T K T.",
+      "ipucu": "Left once, right three times."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa kısa",
+     "anlatim": "Birde D çal ve sayı boyunca çınlat. İkide K, ve'de T çal. Üç ve dörtte yinele. Birin ve'sinde susmak ezgiye soluk verir, parmağın yorulduysa orada gevşet.",
+     "bak": "Birin ve'si boş mu?",
+     "kontrol": "Bir uzun, iki kısa ses duyuyorsun.",
+     "kurtarma": "Boşluk doluyorsa bir ve sözünü sesli söyle.",
+     "ipucu": "Uzun, kısa kısa.",
+     "hedef": {
+      "desen": "D-KTD-KT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Long, short short",
+      "anlatim": "Play D on one and let it ring through the count. Play K on two and T on its and. Repeat on three and four. The silent and of one lets the melody breathe; relax a tired finger there.",
+      "bak": "Is the and of one empty?",
+      "kurtarma": "If the gap fills up, say one and aloud.",
+      "ipucu": "Long, short short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mvet-6",
+   "enstruman": "mvet",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Öykünün arkasında",
+   "en": "Behind the story",
+   "alt": "Soru, cevap ve küçük parça",
+   "alt_en": "Question, answer and a small piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Soru: D T K sus. Cevap: K T D sus. Cevap, sorunun tersidir ve kalın telde dinlenir. İki cümleyi birbirine bakan iki kişi gibi düşün.",
+     "bak": "Cevap K ile mi başlıyor?",
+     "kontrol": "İki cümle birbirinin aynadaki görüntüsü gibi.",
+     "kurtarma": "Karışırsa her cümleyi üç kez ayrı çal.",
+     "ipucu": "Cevap aynadan bakar.",
+     "hedef": {
+      "desen": "DTK-KTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "Question: D T K rest. Answer: K T D rest. The answer is the question backwards and rests on the low string. Think of two people facing each other.",
+      "bak": "Does the answer start on K?",
+      "kurtarma": "If you get lost, play each phrase three times alone.",
+      "ipucu": "The answer looks in a mirror."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dönen eşlik",
+     "anlatim": "Mvet, uzun kahramanlık öykülerine eşlik eder; bu öyküleri anlatmak ayrı bir eğitim ister, biz yalnız saygıyla eşlik alıştırırız. D T K T kalıbını dört kez aynı hızda çal.",
+     "bak": "Dört turun hızı aynı mı?",
+     "kontrol": "Kalıp dört kez değişmeden dönüyor.",
+     "kurtarma": "Bir turda şaşırırsan sonraki D'de yeniden gir.",
+     "ipucu": "Eşlik koşmaz, taşır.",
+     "hedef": {
+      "desen": "DTKTDTKTDTKTDTKT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A turning accompaniment",
+      "anlatim": "The mvet accompanies long heroic tales. Telling them takes special training, so with respect we practise only an accompaniment. Play the pattern D T K T four times at one speed.",
+      "bak": "Are all four rounds at the same speed?",
+      "kurtarma": "If you slip, come back in on the next D.",
+      "ipucu": "An accompaniment does not run, it carries."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Bu parçayı ders için yazdık. Dört ölçü: D T D T, K T K sus, D D K T, D sus sus sus. Son ölçüde tek ses var. O çınlarken kabağı yavaşça aç ve kapa.",
+     "bak": "Son ölçüde yalnız bir çekiş mi var?",
+     "kontrol": "Dört ölçüyü durmadan çalıp uzun bir sesle bitiriyorsun.",
+     "kurtarma": "Takılan ölçüyü üç kez yalnız çal.",
+     "ipucu": "Son sesi kabağa bırak.",
+     "hedef": {
+      "desen": "DTDTKTK-DDKTD---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "We wrote this piece for the lesson. Four bars: D T D T, K T K rest, D D K T, D rest rest rest. The last bar has one sound. As it rings, slowly open and close the gourd.",
+      "bak": "Is there only one pluck in the last bar?",
+      "kurtarma": "Play the bar that trips you three times alone.",
+      "ipucu": "Leave the last note to the gourd."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "dersler": [
+  {
+   "id": "ceng-1",
+   "enstruman": "ceng",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Çeng ile tanış",
+   "en": "Meet the çeng",
+   "alt": "Osmanlı’nın unutulan küçük arpı",
+   "alt_en": "The forgotten small harp of the Ottomans",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Direksiz arp",
+     "anlatim": "Çeng, Osmanlı müziğinde 17. yüzyılın sonuna kadar çalınan köşeli bir arptır. Bugünkü arpın önündeki direk çengde yoktur. Eski çengler günümüze kalmadı. Bugünkü örnekler minyatürlere ve eski kitaplara bakılarak yeniden yapıldı.",
+     "bak": "Bir minyatürde çengi bulabildin mi?",
+     "kontrol": "Çengi bugünkü arptan ayıran bir şeyi söylüyorsun.",
+     "kurtarma": "Bulamazsan Osmanlı minyatürü ve çeng sözcükleriyle ara.",
+     "ipucu": "Önü açık, direği yok.",
+     "en": {
+      "baslik": "A harp with no pillar",
+      "anlatim": "The çeng is an angular harp played in Ottoman music until the late 17th century. It has no front pillar like today’s harp. No old çeng has survived. Modern ones were rebuilt by studying miniature paintings and old books.",
+      "bak": "Did you find a çeng in a miniature?",
+      "kurtarma": "If not, search for Ottoman miniature and çeng.",
+      "ipucu": "Open front, no pillar."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sol kola yaslanan çalgı",
+     "anlatim": "Yere ya da sandalyeye otur. Sol kolunun içinde dik duran küçük bir arp olduğunu düşün. Eski yazılara göre çeng dik tutulur ve sol kola alınır. Tellere iki elinle uzanıyormuş gibi yap.",
+     "bak": "Hayalî arp dik mi duruyor?",
+     "kontrol": "Sol kolun arpı sarıyor, iki elin de tellere uzanabiliyor.",
+     "kurtarma": "Kolun yorulursa indir ve yeniden rahatça otur.",
+     "ipucu": "Kol sarar, eller çalar.",
+     "en": {
+      "baslik": "Resting on the left arm",
+      "anlatim": "Sit on the floor or on a chair. Imagine a small harp standing upright inside your left arm. Old writings say the çeng is held upright and taken on the left arm. Pretend to reach for the strings with both hands.",
+      "bak": "Is the imaginary harp upright?",
+      "kurtarma": "If your arm gets tired, lower it and sit comfortably again.",
+      "ipucu": "The arm hugs, the hands play."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Deri ve yirmi dört tel",
+     "anlatim": "Birçok eski anlatımda çengin yirmi dört teli vardır. Teller sekizerli üç gruptur. Ses kutusunun üstü deriyle kaplıdır; çengin kendine özgü rengi en çok buradan gelir. Bir çeng kaydı aç ve bu rengi dinle.",
+     "bak": "Ses bugünkü büyük arptan farklı mı?",
+     "kontrol": "Çengin rengini bugünkü arpla karşılaştırıp bir fark söyledin.",
+     "kurtarma": "Fark duymazsan önce arp, sonra çeng kaydı dinle.",
+     "ipucu": "Deri, sesin rengini verir.",
+     "en": {
+      "baslik": "Skin and twenty-four strings",
+      "anlatim": "Many old descriptions give the çeng twenty-four strings, in three groups of eight. The sound box is covered with skin, and most of its special colour comes from there. Play a çeng recording and listen for that colour.",
+      "bak": "Does it sound different from today’s large harp?",
+      "kurtarma": "If you hear no difference, listen to a harp first, then a çeng.",
+      "ipucu": "The skin colours the sound."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Güçlü sağ, eşlikçi sol",
+     "anlatim": "Eski bir çalgı kitabı çengde sağ elin vuruşunu güçlü, sol elinkini eşlikçi diye anlatır. Dizlerine sırayla vur: bir sağ, iki sol, üç sağ, dört sol. Sağ eli biraz belirgin yap. Solaksan elleri değiştir.",
+     "bak": "Güçlü el her zaman bir ve üçte mi?",
+     "kontrol": "Dört eşit vuruş duyuyorsun, bir ve üç daha belirgin.",
+     "kurtarma": "Eller karışırsa daha yavaş say.",
+     "ipucu": "Biri yürütür, öbürü eşlik eder.",
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Strong right, helping left",
+      "anlatim": "An old instrument book calls the right-hand stroke on the çeng the strong one and the left-hand stroke the helper. Tap your knees in turn: one right, two left, three right, four left. Make the right a little clearer. If you are left-handed, swap hands.",
+      "bak": "Is the strong hand always on one and three?",
+      "kurtarma": "If your hands get mixed up, count more slowly.",
+      "ipucu": "One leads, the other helps."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Neden unutuldu?",
+     "anlatim": "Çengde kanundaki gibi ses değiştiren küçük mandallar yoktu. Makam değişince telleri yeniden ayarlamak gerekirdi. Bu yüzden kullanışsız bulundu ve bırakıldı. Bir kayıtta çalanın sesleri ne kadar değiştirdiğini dinle.",
+     "bak": "Parça boyunca aynı sesler mi dolaşıyor?",
+     "kontrol": "Çengin neden bırakıldığını bir cümleyle anlatıyorsun.",
+     "kurtarma": "Zor gelirse yalnız en kalın sesleri izle.",
+     "ipucu": "Yeni makam, yeniden akort.",
+     "en": {
+      "baslik": "Why was it forgotten?",
+      "anlatim": "The çeng had no small levers to change notes, as the kanun does. When the makam, or mode, changed, the strings had to be retuned. It was found impractical and was given up. In a recording, listen for how much the set of notes changes.",
+      "bak": "Do the same notes keep returning?",
+      "kurtarma": "If that is hard, follow only the lowest sounds.",
+      "ipucu": "New makam, new tuning."
+     }
+    }
+   ]
+  }
+ ]
+}

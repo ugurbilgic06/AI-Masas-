@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "nyatiti-1",
+   "enstruman": "nyatiti",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Alçak otur, liri yatır",
+   "en": "Sit low, lay the lyre down",
+   "alt": "Tutuş ve iki elin telleri",
+   "alt_en": "The hold and each hand's strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tabure ve sol kol",
+     "anlatim": "Nyatiti, Kenya'nın Luo halkının sekiz telli liridir. Alçak bir tabureye otur. Liri yatay koy, teller sana baksın. Sol kolunu üstteki kolun üzerinden geçirip çalgıyı tut. Sağ kolun serbest kalsın.",
+     "bak": "Teller sana mı bakıyor?",
+     "kontrol": "Sol kolun lirin üst kolunu tutuyor, sağ elin tellere rahat uzanıyor.",
+     "kurtarma": "Çalgı kayıyorsa sol kolunu üst kolun üzerine yeniden yerleştir.",
+     "ipucu": "Sol kol hem tutar hem çalar.",
+     "en": {
+      "baslik": "Stool and left arm",
+      "anlatim": "The nyatiti is the eight-string lyre of the Luo people of Kenya. Sit on a low stool. Lay the lyre on its side with the strings facing you. Pass your left arm over the upper arm to hold it. Keep your right arm free.",
+      "bak": "Are the strings facing you?",
+      "kurtarma": "If the lyre slips, settle your left arm over the upper arm again.",
+      "ipucu": "The left arm holds and plays."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sağ el: alttaki dört tel",
+     "anlatim": "Alttaki dört tel sağ elindir. Birini seç. T bu telin sesidir. Dörde kadar say ve her sayıda başparmağınla bir kez çek. Teli kenara doğru zorlama.",
+     "bak": "Hep aynı teli mi çekiyorsun?",
+     "kontrol": "Dört eşit aralıklı, aynı sesi duyuyorsun.",
+     "kurtarma": "Parmak başka tele takılıyorsa eli tellere biraz daha yaklaştır.",
+     "ipucu": "Tek tel, tek parmak.",
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Right hand: the lower four",
+      "anlatim": "The lower four strings belong to the right hand. Choose one of them. T is the sound of that string. Count to four and pluck it once on each count with your thumb. Do not pull the string hard.",
+      "bak": "Are you plucking the same string each time?",
+      "kurtarma": "If your finger catches another string, bring the hand closer.",
+      "ipucu": "One string, one finger."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sol el: üstteki dört tel",
+     "anlatim": "Üstteki dört tel sol elindir. Kolun çalgıyı tutarken parmakların çalar. Birini seç. K bu telin sesidir. Dörde kadar say ve her sayıda bir kez çek.",
+     "bak": "Sol kolun çalarken de liri tutuyor mu?",
+     "kontrol": "Dört eşit ses var ve lir yerinden oynamıyor.",
+     "kurtarma": "Lir sallanıyorsa daha hafif çek.",
+     "ipucu": "Kol durur, parmak çalar.",
+     "hedef": {
+      "desen": "KKKK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Left hand: the upper four",
+      "anlatim": "The upper four strings belong to the left hand. The arm holds the lyre while the fingers play. Choose one string. K is the sound of that string. Count to four and pluck it once on each count.",
+      "bak": "Does your left arm still hold the lyre as you play?",
+      "kurtarma": "If the lyre rocks, pluck more lightly.",
+      "ipucu": "The arm stays, the finger plays."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nyatiti-2",
+   "enstruman": "nyatiti",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Başparmak ve orta parmak",
+   "en": "Thumb and middle finger",
+   "alt": "Parmak sırası ve el değiştirme",
+   "alt_en": "Finger order and changing hands",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İki parmak sırayla",
+     "anlatim": "Yaygın çalışta her elin başparmağı ve orta parmağı kullanılır. Sağ elinle dene: birde başparmak, ikide orta parmak, üçte başparmak, dörtte orta parmak. Her X bir çekiştir.",
+     "bak": "İki parmak gerçekten sırayla mı çekiyor?",
+     "kontrol": "Sekiz çekişin arası eşit, parmaklar değişiyor.",
+     "kurtarma": "Karışırsa çekerken baş, orta, baş, orta de.",
+     "ipucu": "Biri çalarken öteki hazırlanır.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two fingers in turn",
+      "anlatim": "The most common style uses the thumb and middle finger of each hand. Try it with the right hand: thumb on one, middle finger on two, thumb on three, middle finger on four. Each X is one pluck.",
+      "bak": "Do the two fingers really take turns?",
+      "kurtarma": "If you mix them up, say thumb, middle, thumb, middle.",
+      "ipucu": "One plays while the other gets ready."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki sağ, iki sol",
+     "anlatim": "Birde ve ikide sağ elinle alttaki teli çek, bu T. Üçte ve dörtte sol elinle üstteki teli çek, bu K. Aynı sırayı iki kez çal.",
+     "bak": "Üçüncü sayıda el değişiyor mu?",
+     "kontrol": "İki T, iki K duyuyorsun ve arada boşluk yok.",
+     "kurtarma": "El geç kalırsa o parmağı önceden tele koy.",
+     "ipucu": "Sonraki el önceden hazır.",
+     "hedef": {
+      "desen": "TTKKTTKK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two right, two left",
+      "anlatim": "On one and two pluck the lower string with your right hand: that is T. On three and four pluck the upper string with your left hand: that is K. Play the order twice.",
+      "bak": "Does the hand change on count three?",
+      "kurtarma": "If a hand is late, rest its finger on the string early.",
+      "ipucu": "The next hand is ready in advance."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Her sayıda el değişir",
+     "anlatim": "Şimdi eller her sayıda yer değiştirir: birde T, ikide K, üçte T, dörtte K. İki el arasında dönen bu gidiş, nyatiti çalışının belirgin yanıdır.",
+     "bak": "Eller eşit mi konuşuyor?",
+     "kontrol": "T ve K sesleri şaşmadan sırayla geliyor.",
+     "kurtarma": "Bir el baskınsa onu daha hafif çal.",
+     "ipucu": "Sağ, sol, sağ, sol.",
+     "hedef": {
+      "desen": "TKTKTKTK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A new hand on every count",
+      "anlatim": "Now the hands change on every count: T on one, K on two, T on three, K on four. This turning between the two hands is typical of nyatiti playing.",
+      "bak": "Do both hands speak equally?",
+      "kurtarma": "If one hand is louder, play it more lightly.",
+      "ipucu": "Right, left, right, left."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nyatiti-3",
+   "enstruman": "nyatiti",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Ayak da çalar",
+   "en": "The foot plays too",
+   "alt": "Oduong'o adlı ayak halkası",
+   "alt_en": "The oduong'o toe ring",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Halka ve ziller",
+     "anlatim": "Oduong'o, sağ ayağın başparmağına takılan demir halkadır. Gara ise sağ bileğe bağlanan zillerdir. Halka yoksa ayağını yalnız yere vur. Halka sıkıyor ya da ayağın acıyorsa çıkar.",
+     "bak": "Sağ ayağın lirin alt koluna yetişiyor mu?",
+     "kontrol": "Ayağın rahat, vuracağın yer önünde.",
+     "kurtarma": "Ayak uzak kalıyorsa tabureyi biraz öne al.",
+     "ipucu": "Halka sıkmamalı.",
+     "en": {
+      "baslik": "Ring and bells",
+      "anlatim": "The oduong'o is an iron ring worn on the big toe of the right foot. The gara are bells tied to the right leg. With no ring, simply tap the floor. Take the ring off if it pinches or your foot hurts.",
+      "bak": "Can your right foot reach the lower arm of the lyre?",
+      "kurtarma": "If the foot is too far away, move the stool forward.",
+      "ipucu": "The ring must not pinch."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Şaşmayan vuruş",
+     "anlatim": "D ayağının vuruşudur. Halkayı lirin alt koluna hafifçe vur. Dörde kadar iki kez say, her sayıda bir vuruş yap. Ayağın görevi bu vuruşu hiç bozmamaktır. Çalgıya sert vurma.",
+     "bak": "Topuk rahat, yalnız ön ayak mı oynuyor?",
+     "kontrol": "Sekiz vuruş saat gibi eşit geliyor.",
+     "kurtarma": "Hızlanıyorsan yüksek sesle say.",
+     "ipucu": "Küçük hareket, sabit hız.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A beat that never wavers",
+      "anlatim": "D is the beat of your foot. Tap the ring lightly on the lower arm of the lyre. Count to four twice with one tap on each count. The foot's job is to keep this beat steady. Do not hit the lyre hard.",
+      "bak": "Is the heel relaxed while the front of the foot moves?",
+      "kurtarma": "If you speed up, count aloud.",
+      "ipucu": "Small movement, steady speed."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşlukta ayağını tut",
+     "anlatim": "Birde ve üçte ayağınla vur, ikide ve dörtte sus. Çizgi sus demektir. Zil takılıysa susarken de hafif çınlayabilir, sen yalnız sayıyı koru.",
+     "bak": "İkide ayak havada mı duruyor?",
+     "kontrol": "Her vuruşun ardından bir sayılık boşluk var.",
+     "kurtarma": "Fazladan vuruyorsan sus sayılarını fısılda.",
+     "ipucu": "Susarken de say.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Hold the foot in the gaps",
+      "anlatim": "Tap on one and three, rest on two and four. A dash means rest. If you wear bells they may still ring a little in the rests; you just keep the count.",
+      "bak": "Is the foot in the air on two?",
+      "kurtarma": "If you tap by mistake, whisper the resting counts.",
+      "ipucu": "Keep counting in the rests."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nyatiti-4",
+   "enstruman": "nyatiti",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Ayak ve el konuşur",
+   "en": "Foot and hand talk",
+   "alt": "Vuruş ile teli birleştirmek",
+   "alt_en": "Joining the beat and the strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Ayak, sağ el",
+     "anlatim": "D ayak, T sağ eldir. Birde ayak, ikide tel, üçte ayak, dörtte tel. Aynı anda değil, sırayla çalıyorsun. Böylece iki beden parçası birbirini dinlemeyi öğrenir.",
+     "bak": "Ayak vururken el bekliyor mu?",
+     "kontrol": "Vuruş ve tel sesi düzenli sırayla geliyor.",
+     "kurtarma": "Takılırsan önce ayak, el diye söyle.",
+     "ipucu": "Ayak sorar, el yanıtlar.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Foot, right hand",
+      "anlatim": "D is the foot, T is the right hand. Foot on one, string on two, foot on three, string on four. You play in turn, not together. This teaches the two to listen to each other.",
+      "bak": "Does the hand wait while the foot taps?",
+      "kurtarma": "If you get stuck, say foot, hand first.",
+      "ipucu": "The foot asks, the hand answers."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ayak, sağ, ayak, sol",
+     "anlatim": "Şimdi iki el de katılıyor. Birde ayak D, ikide sağ el T, üçte ayak D, dörtte sol el K. Kalıbı iki kez çal. Ayak hep birde ve üçte kalır.",
+     "bak": "Ayak yalnız birde ve üçte mi?",
+     "kontrol": "Dört sayıda üç ayrı ses kaynağı duyuyorsun.",
+     "kurtarma": "Zor gelirse önce elleri çıkarıp yalnız ayağı çal.",
+     "ipucu": "Ayak direk, eller dal.",
+     "hedef": {
+      "desen": "DTDKDTDK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Foot, right, foot, left",
+      "anlatim": "Now both hands join. Foot D on one, right hand T on two, foot D on three, left hand K on four. Play the pattern twice. The foot always stays on one and three.",
+      "bak": "Is the foot only on one and three?",
+      "kurtarma": "If it is hard, drop the hands and tap the foot alone.",
+      "ipucu": "The foot is the trunk, the hands are branches."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ayak birde, eller üç kez",
+     "anlatim": "Ayak yalnız birde vurur. İkide T, üçte K, dörtte T çal. Eller ayaktan üç kat çok çalışır. Hızlanma, dördüncü sayıdan sonra ayağı bekle.",
+     "bak": "Birinci sayıda yalnız ayak mı var?",
+     "kontrol": "Her dört sayıda bir ayak vuruşu geliyor.",
+     "kurtarma": "Ayak kayboluyorsa birleri daha yüksek say.",
+     "ipucu": "Bir ayak, üç tel.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One tap, three plucks",
+      "anlatim": "The foot taps only on one. Play T on two, K on three, T on four. The hands do three times the work of the foot. Do not rush; after count four, wait for the foot.",
+      "bak": "Is there only the foot on count one?",
+      "kurtarma": "If the foot gets lost, count the ones louder.",
+      "ipucu": "One tap, three strings."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nyatiti-5",
+   "enstruman": "nyatiti",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Dönen kalıp",
+   "en": "The turning pattern",
+   "alt": "Sayıyı ikiye bölmek",
+   "alt_en": "Splitting the count in two",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve iki ve",
+     "anlatim": "Her sayıya iki çekiş düşüyor. Bir ve, iki ve diye say. Sayılarda sağ el T, ve'lerde sol el K çalar. Parmağın acırsa dur ve dinlen.",
+     "bak": "Ve derken sol el mi çalıyor?",
+     "kontrol": "Sekiz ses eşit aralıkla akıyor.",
+     "kurtarma": "Dağılırsa hızı düşür, elleri ayırma.",
+     "ipucu": "Sayı sağda, ve solda.",
+     "hedef": {
+      "desen": "TKTKTKTK",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One and two and",
+      "anlatim": "Now there are two plucks in each count. Say one and, two and. The right hand plays T on the numbers, the left hand plays K on the ands. Stop and rest if a finger hurts.",
+      "bak": "Is the left hand on the ands?",
+      "kurtarma": "If it falls apart, slow down but keep both hands.",
+      "ipucu": "Number right, and left."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Ayakla başlayan döngü",
+     "anlatim": "Birde ayak D, birin ve'sinde sağ el T. İkide sol el K, ikinin ve'sinde yine T. Üç ve dörtte aynısı gelir. Kalıp bitince durmadan başa döner.",
+     "bak": "Sonla baş arasında boşluk kalıyor mu?",
+     "kontrol": "Kalıp daire gibi dönüyor, nereden başladığı belli.",
+     "kurtarma": "Dönüşte duraklıyorsan yalnız son sesi ve ilk vuruşu çalış.",
+     "ipucu": "Son ses ilk vuruşa koşar.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A loop led by the foot",
+      "anlatim": "Foot D on one, right hand T on its and. Left hand K on two, right hand T again on its and. Three and four repeat this. When the pattern ends it goes straight back to the start.",
+      "bak": "Is there a gap between end and start?",
+      "kurtarma": "If you pause there, practise only the last sound and the first tap.",
+      "ipucu": "The last sound runs to the first tap."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve kısa",
+     "anlatim": "Birde ayak D vurur ve ve'de susarsın. İkide T, ve'sinde K çalarsın. Üç ve dörtte aynısını yinele. Uzun vuruşun ardından iki kısa ses gelir.",
+     "bak": "İlk ve gerçekten boş mu?",
+     "kontrol": "Bir uzun, iki kısa duyuyorsun, iki kez.",
+     "kurtarma": "Kısalar sıkışırsa bir, iki ve diye say.",
+     "ipucu": "Uzun, kısa kısa.",
+     "hedef": {
+      "desen": "D-TKD-TK",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Long and short",
+      "anlatim": "The foot taps D on one and you rest on its and. Play T on two and K on its and. Repeat on three and four. After the long tap come two short sounds.",
+      "bak": "Is the first and really empty?",
+      "kurtarma": "If the short sounds crowd, count one, two and.",
+      "ipucu": "Long, short short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "nyatiti-6",
+   "enstruman": "nyatiti",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Tek kişilik topluluk",
+   "en": "A one-person band",
+   "alt": "Soru, cevap ve küçük parça",
+   "alt_en": "Question, answer and a small piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Nyatiti çoğu zaman tek başına çalınır, bu yüzden bütün sesler sende. Soru: D T T sus. Cevap: D K K sus. İlk dört sayıda sağ el, son dört sayıda sol el konuşur.",
+     "bak": "Cevapta sol el mi çalıyor?",
+     "kontrol": "İki cümle duyuyorsun, her birinin sonunda sus var.",
+     "kurtarma": "Uzun gelirse soruyu ve cevabı ayrı çalış.",
+     "ipucu": "Sağ sorar, sol yanıtlar.",
+     "hedef": {
+      "desen": "DTT-DKK-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "The nyatiti is usually played alone, so all the sounds are yours. Question: D T T rest. Answer: D K K rest. The right hand speaks in the first four counts, the left hand in the last four.",
+      "bak": "Does the left hand play the answer?",
+      "kurtarma": "If it feels long, practise question and answer apart.",
+      "ipucu": "Right asks, left answers."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Söze yer aç",
+     "anlatim": "Çalan kişi genellikle şarkı da söyler. Bu alıştırma kalıbını iki kez çal: D T K T, sonra D sus sus sus. Suslarda kendi kısa sözünü söyle. Ayağın saymayı sürdürsün.",
+     "bak": "Suslarda sözün bitip D'ye yetişiyor musun?",
+     "kontrol": "Çalgı ve söz birbirinin üstüne binmiyor.",
+     "kurtarma": "Söz uzun geliyorsa tek sözcük seç.",
+     "ipucu": "Önce tel, sonra söz.",
+     "hedef": {
+      "desen": "DTKTD---DTKTD---",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Leave room for words",
+      "anlatim": "The player usually sings too. Play this exercise pattern twice: D T K T, then D rest rest rest. In the rests, speak a short line of your own. Let your foot keep the count.",
+      "bak": "Do your words end in time for D?",
+      "kurtarma": "If the words are too long, pick a single word.",
+      "ipucu": "String first, then words."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Bu küçük parçayı ders için yazdık. Dört ölçü: D T D K, D T D K, D T K T, D K D sus. Son vuruştan sonra tellerin sönmesini dinle.",
+     "bak": "Üçüncü ölçüde ayak yalnız başta mı?",
+     "kontrol": "Dört ölçüyü durmadan çalıp susla bitiriyorsun.",
+     "kurtarma": "Takıldığın ölçüyü üç kez yalnız çal.",
+     "ipucu": "Ayağı izle, eller ona uyar.",
+     "hedef": {
+      "desen": "DTDKDTDKDTKTDKD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "We wrote this small piece for the lesson. Four bars: D T D K, D T D K, D T K T, D K D rest. After the last tap, listen to the strings fade.",
+      "bak": "In bar three, is the foot only at the start?",
+      "kurtarma": "Play the bar that trips you three times alone.",
+      "ipucu": "Follow the foot and the hands will fit."
+     }
+    }
+   ]
+  }
+ ]
+}

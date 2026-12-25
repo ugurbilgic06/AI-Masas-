@@ -1,0 +1,107 @@
+{
+ "dersler": [
+  {
+   "id": "lutar-1",
+   "enstruman": "lutar",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Atlas dağlarının sesi",
+   "en": "The voice of the Atlas mountains",
+   "alt": "Lutarı tanımak ve dinlemek",
+   "alt_en": "Meeting and hearing the lotar",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Sedirden bir gövde",
+     "anlatim": "Lutar, Fas'taki Amazig halkının telli çalgısıdır. Orta Atlas'taki büyük türünün gövdesi tek parça ağaçtan oyulur, sedir çok sevilir. Üstüne keçi derisi gerilir. Uzun yuvarlak sapı gövdenin içine kadar girer.",
+     "bak": "Bir resimde deri kapağı ve yuvarlak sapı buldun mu?",
+     "kontrol": "Gövde, deri ve sapı gösterebiliyorsun.",
+     "kurtarma": "Udla karıştırıyorsan kapağa bak: lutarda tahta değil deri vardır.",
+     "ipucu": "Ağaç gövde, deri kapak.",
+     "en": {
+      "baslik": "A body of cedar",
+      "anlatim": "The lotar is a string instrument of the Amazigh people of Morocco. The body of the large Middle Atlas type is carved from one piece of wood, often cedar. Goatskin is stretched over it. The long round neck runs into the body.",
+      "bak": "Can you find the skin cover and round neck in a picture?",
+      "kurtarma": "If you confuse it with an oud, check the top: the lotar has skin, not wood.",
+      "ipucu": "Wooden body, skin cover."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Dördüncü tel",
+     "anlatim": "Lutarın eskiden üç teli vardı. Orta Atlas'ın ünlü bir şarkıcısı dördüncü teli ekledi, böylece çalgının ses olanağı genişledi. Teller tek tektir, uddaki gibi çift değildir. Bir resimde telleri ve burguları say.",
+     "bak": "Üç mü, dört mü saydın?",
+     "kontrol": "Tel sayısını burgulardan doğrulayabiliyorsun.",
+     "kurtarma": "Teller görünmüyorsa yalnız burguları say.",
+     "ipucu": "Üç eski, bir yeni.",
+     "en": {
+      "baslik": "The fourth string",
+      "anlatim": "The lotar used to have three strings. A famous singer of the Middle Atlas added a fourth, which widened what the instrument could do. The strings are single, not in pairs as on the oud. Count strings and pegs in a picture.",
+      "bak": "Did you count three or four?",
+      "kurtarma": "If the strings are hard to see, count only the pegs.",
+      "ipucu": "Three old, one new."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kısa ve kuru ses",
+     "anlatim": "Yüksek Atlas'taki gezgin Rways müzikçileri lutarı uzun bir mızrapla çalar. Ses kısa ve kesik çıkar. Yanındaki yaylı rebabın sesi ise uzayıp akar. İkisi çoğu zaman aynı ezgiyi birlikte çalar. Bir kayıtta ikisini ayır.",
+     "bak": "Kesik sesi ve akan sesi ayırabildin mi?",
+     "kontrol": "Lutarın kısa seslerini rebabın altında seçebiliyorsun.",
+     "kurtarma": "Zorsa önce yalnız lutar çalan bir kayıt dinle.",
+     "ipucu": "Lutar noktalar, rebab çizer.",
+     "en": {
+      "baslik": "A short, dry sound",
+      "anlatim": "In the High Atlas the travelling Rways musicians play the lotar with a long plectrum. The sound is short and clipped. The bowed rebab beside it flows on. The two often play the same tune together. Tell them apart in a recording.",
+      "bak": "Can you separate the clipped sound from the flowing one?",
+      "kurtarma": "If it is hard, first find a recording of the lotar alone.",
+      "ipucu": "The lotar draws dots, the rebab draws lines."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İkili el çırpma",
+     "anlatim": "Bu müzikte ikili ve üçlü ritimler el çırparak da tutulur. Önce ikili: her X bir çırpış, tire sus. Birde çırp, ikide sus, böyle dört kez. Avuçların acırsa daha hafif çırp. Kalıp bizim alıştırmamızdır.",
+     "bak": "İkilerde ellerin sessiz mi?",
+     "kontrol": "Dört çırpış eşit aralıkla geliyor.",
+     "kurtarma": "Kayıyorsan bir, iki diye yüksek sesle say.",
+     "ipucu": "Çırp, bekle.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 80,
+      "olcu": 2
+     },
+     "en": {
+      "baslik": "Clapping in two",
+      "anlatim": "In this music two-part and three-part rhythms are also clapped by hand. First, in two: each X is a clap, a dash is a rest. Clap on one, rest on two, four times. Clap more softly if your palms hurt. The pattern is our own exercise.",
+      "bak": "Are your hands silent on two?",
+      "kurtarma": "If you drift, count one, two aloud.",
+      "ipucu": "Clap, wait."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü el çırpma",
+     "anlatim": "Şimdi üçlü: birde çırp, ikide ve üçte sus. Dört kez yinele. İkili ile üçlüyü art arda dene, farkı yürüyüş ve salınma gibi duy. Ustalar bu ikisini aynı anda da kullanıp müziğe gerilim katar.",
+     "bak": "Her çırpıştan sonra iki boş sayı var mı?",
+     "kontrol": "Üçlü gidiş ikiliden belirgin biçimde farklı.",
+     "kurtarma": "Erken çırpıyorsan iki, üç sözünü fısılda.",
+     "ipucu": "Çırp, iki, üç.",
+     "hedef": {
+      "vurus": "X - - X - - X - - X - -",
+      "tempo": 90,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Clapping in three",
+      "anlatim": "Now in three: clap on one, rest on two and three. Repeat four times. Try two and three one after the other and feel the difference, like walking and swaying. Skilled players also use both at once to add tension.",
+      "bak": "Are there two empty counts after each clap?",
+      "kurtarma": "If you clap early, whisper two, three.",
+      "ipucu": "Clap, two, three."
+     }
+    }
+   ]
+  }
+ ]
+}

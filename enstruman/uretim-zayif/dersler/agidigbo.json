@@ -5,258 +5,83 @@
       "enstruman": "agidigbo",
       "seviye": "Çırak",
       "sira": 1,
-      "baslik": "Kutuyu kucağına al",
-      "en": "The box on your lap",
-      "alt": "Oturuş, beş dil ve ilk ses",
-      "alt_en": "Seat, five tongues and first sound",
+      "baslik": "Beş metal dilli kutu",
+      "en": "A box with five metal tongues",
+      "alt": "Yorubaların agidigbosunu, iki elin görevini ve konkoloyu tanı",
+      "alt_en": "Meet the Yoruba agidigbo, the job of each hand and konkolo",
       "dk": 5,
       "adimlar": [
         {
-          "tur": "durus",
-          "baslik": "Kucakta büyük kutu",
-          "anlatim": "Agidigbo, Yorubaların tahta kutu üstüne beş metal şerit takılan çalgısıdır. Bu şeritlere dil deriz. Otur ve kutuyu kucağına koy, diller üstte kalsın.",
-          "bak": "Kutu kucağında düz mü duruyor?",
-          "kontrol": "Beş dili de görüyorsun ve ellerin onlara rahat iniyor.",
-          "kurtarma": "Kutu eğiliyorsa ayaklarını yere tam bas.",
-          "ipucu": "Ayakta çalan kutuyu iple boynuna asar, sen otur.",
+          "tur": "serbest",
+          "baslik": "Kucağa sığan kutu",
+          "anlatim": "Agidigbo, Nijerya'daki Yoruba halkının çalgısıdır ve apala müziğinde duyulur. Büyük bir tahta kutunun üstüne genellikle beş metal şerit takılır, bu şeritlere dil denir. Bir fotoğrafta dilleri say.",
+          "bak": "Kaç dil saydın?",
+          "kontrol": "Tahta kutuyu ve metal dilleri fotoğrafta gösterdin.",
+          "kurtarma": "Çok sayıda ince dil görüyorsan başka bir akraba çalgıya bakıyor olabilirsin.",
+          "ipucu": "Büyük kutu, beş dil.",
           "en": {
-            "baslik": "A big box on your lap",
-            "anlatim": "The agidigbo is a Yoruba instrument with five metal strips fixed to a wooden box. We call these strips tongues. Sit down and place the box on your lap with the tongues on top.",
-            "bak": "Is the box level on your lap?",
-            "kurtarma": "If the box tilts, put both feet flat on the floor.",
-            "ipucu": "Standing players hang it from a rope around the neck; you sit."
+            "baslik": "A box for your lap",
+            "anlatim": "The agidigbo belongs to the Yoruba people of Nigeria and is heard in apala music. A large wooden box usually carries five metal strips, which are called tongues. Count the tongues in a photo.",
+            "bak": "How many tongues did you count?",
+            "kurtarma": "If you see many thin tongues, you may be looking at a related instrument.",
+            "ipucu": "Big box, five tongues."
           }
         },
         {
           "tur": "durus",
           "baslik": "İki el, iki görev",
-          "anlatim": "Sol elin iki ritim diline, sağ elin üç ezgi diline bakar. Dilleri çoğunlukla işaret ve orta parmak çalar, başparmak pek kullanılmaz. Ellerini şimdi yerlerine koy, ses çıkarma.",
-          "bak": "Sol elin iki, sağ elin üç dilin yakınında mı?",
-          "kontrol": "Her elin kendi dillerinin üstünde bekliyor.",
-          "kurtarma": "Şaşırırsan önce sol eldeki iki dili say, kalan üçü sağındır.",
-          "ipucu": "Sol ritim, sağ ezgi.",
+          "anlatim": "Çalan çoğunlukla oturur ve kutuyu kucağına koyar, ayaktaysa iple boynuna asar. Sol el ritim için iki dile, sağ el ezgi için üç dile bakar. Kucağına bir kutu koy, sol elinden iki, sağ elinden üç parmağını üstüne yerleştir.",
+          "bak": "Kutunun üstünde toplam beş parmak mı var?",
+          "kontrol": "Sol iki, sağ üç parmak yerinde duruyor.",
+          "kurtarma": "Kutu kayıyorsa ayaklarını yere tam bas.",
+          "ipucu": "Solda ritim, sağda ezgi.",
           "en": {
             "baslik": "Two hands, two jobs",
-            "anlatim": "The left hand looks after two rhythm tongues, the right hand three melody tongues. Mostly the index and middle fingers play; thumbs are seldom used. Put your hands in place without making a sound.",
-            "bak": "Is your left hand near two tongues and your right near three?",
-            "kurtarma": "If you are unsure, count the two on the left first; the other three belong to the right.",
-            "ipucu": "Left for rhythm, right for melody."
+            "anlatim": "The player usually sits with the box on the lap, or hangs it from the neck by a rope when standing. The left hand looks after two tongues for rhythm, the right after three for melody. Put a box on your lap and place two left fingers and three right fingers on it.",
+            "bak": "Are there five fingers on the box in all?",
+            "kurtarma": "If the box slides, put both feet flat on the floor.",
+            "ipucu": "Rhythm on the left, melody on the right."
           }
         },
         {
-          "tur": "vurmali",
-          "baslik": "Sol elle ilk ses",
-          "anlatim": "D sol eldeki iki dilden kalın olanıdır. İşaret parmağınla dili çek ve bırak. Birde çal, iki, üç, dörtte sesin sönmesini dinle. Parmağın acırsa bırak ve dinlen.",
-          "bak": "Dili çekince serbestçe titriyor mu?",
-          "kontrol": "Birde kalın bir ses başlıyor, sonra yavaşça sönüyor.",
-          "kurtarma": "Ses hemen kesiliyorsa parmağını dilde bekletme.",
-          "ipucu": "Çek ve bırak.",
-          "hedef": {
-            "desen": "D---D---",
-            "tempo": 60,
-            "bolum": 1
-          },
+          "tur": "serbest",
+          "baslik": "Çekilen dil, vurulan tahta",
+          "anlatim": "Diller çoğunlukla işaret ve orta parmakla çekilir. Başparmak ya da kalın bir yüzük kutuya vurup tahta sesi ekler. Bir kayıt aç, önce çınlayan dilleri, sonra tok tahta vuruşlarını ara.",
+          "bak": "Tahta sesi dillerin arasına mı düşüyor?",
+          "kontrol": "Çınlayan sesle tok sesi birbirinden ayırdın.",
+          "kurtarma": "Davullar örtüyorsa agidigbonun tek başına girdiği yeri dinle.",
+          "ipucu": "Dil çınlar, tahta tıklar.",
           "en": {
-            "baslik": "First sound, left hand",
-            "anlatim": "D is the lower of the two tongues under your left hand. Pluck it with your index finger and let go. Play on one and listen to it fade through two, three and four. If your finger hurts, stop and rest.",
-            "bak": "Does the tongue vibrate freely after you pluck?",
-            "kurtarma": "If the sound stops at once, do not leave your finger on the tongue.",
-            "ipucu": "Pluck and release."
+            "baslik": "Plucked tongue, tapped wood",
+            "anlatim": "The tongues are mostly plucked with the index and middle fingers. The thumb or a thick ring taps the box and adds a wooden sound. Play a recording and look first for the ringing tongues, then for the dull taps on wood.",
+            "bak": "Do the wooden taps fall between the tongues?",
+            "kurtarma": "If drums cover it, listen where the agidigbo enters alone.",
+            "ipucu": "The tongue rings, the wood clicks."
           }
         },
         {
-          "tur": "vurmali",
-          "baslik": "İkinci ritim dili",
-          "anlatim": "T sol eldeki ince ses veren dildir. Onu orta parmağınla çek. Bir ve üçte çal, iki ve dörtte bekle.",
-          "bak": "Bu ses D'den daha ince mi?",
-          "kontrol": "İki vuruş arasında bir sayılık boşluk var.",
-          "kurtarma": "Yan dile de değiyorsan parmağını biraz daha dik tut.",
-          "ipucu": "Kalın D, ince T.",
-          "hedef": {
-            "desen": "T-T-T-T-",
-            "tempo": 60,
-            "bolum": 1
-          },
+          "tur": "serbest",
+          "baslik": "Üç ton, üç dil",
+          "anlatim": "Yoruba dilinde alçak, orta ve yüksek üç ton vardır, sözün anlamı bunlara bağlıdır. Sağ eldeki üç dil bu tonları karşılar, böylece çalgı söz taklit edebilir. Bir heceyi alçak, orta ve yüksek sesle söyle.",
+          "bak": "Üç söyleyişin birbirinden ayrı mı?",
+          "kontrol": "Aynı heceyi üç ayrı yükseklikte duydun.",
+          "kurtarma": "Ayrım azsa ilkini çok kalın, sonuncuyu çok ince söyle.",
+          "ipucu": "Alçak, orta, yüksek.",
           "en": {
-            "baslik": "The second rhythm tongue",
-            "anlatim": "T is the higher-sounding tongue under your left hand. Pluck it with your middle finger. Play on one and three and wait on two and four.",
-            "bak": "Does it sound higher than D?",
-            "kurtarma": "If you brush the tongue beside it, hold your finger a little more upright.",
-            "ipucu": "Low D, high T."
-          }
-        }
-      ]
-    },
-    {
-      "id": "agidigbo-2",
-      "enstruman": "agidigbo",
-      "seviye": "Çırak",
-      "sira": 2,
-      "baslik": "Sol elin yürüyüşü",
-      "en": "The left hand walks",
-      "alt": "İki ritim dilini sırayla çal",
-      "alt_en": "Alternate the two rhythm tongues",
-      "dk": 4,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "İki parmak sırayla",
-          "anlatim": "D'yi işaret, T'yi orta parmağınla çal: bir D, iki T, üç D, dört T. Bir parmak çalarken öbürü dilinin üstünde beklesin.",
-          "bak": "İki parmak aynı güçte mi çekiyor?",
-          "kontrol": "Kalın ve ince ses eşit aralıkla yer değiştiriyor.",
-          "kurtarma": "Orta parmak geç kalıyorsa hızını düşür.",
-          "ipucu": "İşaret, orta, işaret, orta.",
-          "hedef": {
-            "desen": "DTDTDTDT",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Two fingers in turn",
-            "anlatim": "Play D with your index and T with your middle finger: one D, two T, three D, four T. While one finger plays, the other waits over its tongue.",
-            "bak": "Do both fingers pluck with the same strength?",
-            "kurtarma": "If the middle finger is late, slow down.",
-            "ipucu": "Index, middle, index, middle."
+            "baslik": "Three tones, three tongues",
+            "anlatim": "Yoruba has three tones, low, mid and high, and the meaning of a word depends on them. The three tongues of the right hand match these tones, so the instrument can imitate speech. Say one syllable low, then mid, then high.",
+            "bak": "Do your three versions differ?",
+            "kurtarma": "If they are close, make the first very low and the last very high.",
+            "ipucu": "Low, mid, high."
           }
         },
-        {
-          "tur": "vurmali",
-          "baslik": "Kalın dil iki kez",
-          "anlatim": "Bir ve ikide D, üçte T çal, dörtte sus. Aynı dili üst üste çalarken önceki sesi parmağınla kesmemeye çalış.",
-          "bak": "İkinci D temiz çıkıyor mu?",
-          "kontrol": "İki kalın sesi bir ince ses ve boşluk izliyor.",
-          "kurtarma": "D cızırdıyorsa dilin titremesi azalınca yeniden çek.",
-          "ipucu": "Kalın, kalın, ince, sus.",
-          "hedef": {
-            "desen": "DDT-DDT-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Low tongue twice",
-            "anlatim": "Play D on one and two, T on three and rest on four. When you repeat a tongue, try not to cut off its first sound.",
-            "bak": "Does the second D come out clean?",
-            "kurtarma": "If D buzzes, wait until the tongue vibrates less before plucking again.",
-            "ipucu": "Low, low, high, rest."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "İnceyle başla",
-          "anlatim": "Birde T çal, ikide sus, üç ve dörtte D çal. Kalıp bu kez ince sesle açılıyor. Dört sayıyı iki kez döndür.",
-          "bak": "İkide sessiz kaldın mı?",
-          "kontrol": "İnce ses tek başına, kalınlar yan yana duyuluyor.",
-          "kurtarma": "Birde D çalıyorsan başlamadan orta parmağını hazırla.",
-          "ipucu": "Tek ince, çift kalın.",
-          "hedef": {
-            "desen": "T-DDT-DD",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Start high",
-            "anlatim": "Play T on one, rest on two, play D on three and four. This time the pattern opens with the high sound. Go round the four counts twice.",
-            "bak": "Were you silent on two?",
-            "kurtarma": "If you play D on one, prepare your middle finger before you start.",
-            "ipucu": "One high, two low."
-          }
-        }
-      ]
-    },
-    {
-      "id": "agidigbo-3",
-      "enstruman": "agidigbo",
-      "seviye": "Çırak",
-      "sira": 3,
-      "baslik": "Üç ezgi dili",
-      "en": "Three melody tongues",
-      "alt": "Sağ elle kalın, orta, ince",
-      "alt_en": "Low, middle, high with the right hand",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Sağ elin merdiveni",
-          "anlatim": "Bu derste harfler sağ elin dilleridir: D kalın, K orta, T ince. Kalın dil solda, ince dil en sağdadır. Birde D, ikide K, üçte T çal, dörtte sus.",
-          "bak": "Ses her adımda yükseliyor mu?",
-          "kontrol": "Üç ses basamak gibi yukarı çıkıyor.",
-          "kurtarma": "Sıra karışırsa parmağınla dilleri soldan sağa göster.",
-          "ipucu": "Soldan sağa yüksel.",
-          "hedef": {
-            "desen": "DKT-DKT-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "The right hand's steps",
-            "anlatim": "In this lesson the letters mean the right hand's tongues: D low, K middle, T high. The low tongue is on the left, the high one furthest right. Play D on one, K on two, T on three, rest on four.",
-            "bak": "Does the sound rise at each step?",
-            "kurtarma": "If the order gets mixed up, point to the tongues from left to right.",
-            "ipucu": "Left to right goes up."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Geri in",
-          "anlatim": "Şimdi birde T, ikide K, üçte D çal, dörtte sus. Sağdan sola gidince ses alçalır. Ortadaki dili atlamamaya dikkat et.",
-          "bak": "Üç ses de ayrı duyuluyor mu?",
-          "kontrol": "Ses inceden kalına iniyor.",
-          "kurtarma": "Orta ses kayboluyorsa yalnız T ve K'yi birkaç kez çal.",
-          "ipucu": "Sağdan sola in.",
-          "hedef": {
-            "desen": "TKD-TKD-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Come back down",
-            "anlatim": "Now play T on one, K on two, D on three and rest on four. Moving right to left lowers the pitch. Take care not to skip the middle tongue.",
-            "bak": "Can you hear three separate sounds?",
-            "kurtarma": "If the middle sound disappears, practise only T and K a few times.",
-            "ipucu": "Right to left goes down."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Ortadan başla",
-          "anlatim": "Birde K, ikide T, üçte K, dörtte D çal. Sonra birde K, ikide D çal, üç ve dörtte sus. Orta dil hep dönüş yerin olsun.",
-          "bak": "Orta dili bakmadan bulabiliyor musun?",
-          "kontrol": "Ezgi ortadan çıkıp kalın sesle bitiyor.",
-          "kurtarma": "Takılırsan ilk dört sesi tek başına çal.",
-          "ipucu": "Orta dil evindir.",
-          "hedef": {
-            "desen": "KTKDKD--",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Begin in the middle",
-            "anlatim": "Play K on one, T on two, K on three, D on four. Then K on one, D on two and rest on three and four. Let the middle tongue be the place you return to.",
-            "bak": "Can you find the middle tongue without looking?",
-            "kurtarma": "If you get stuck, play the first four sounds alone.",
-            "ipucu": "The middle tongue is home."
-          }
-        }
-      ]
-    },
-    {
-      "id": "agidigbo-4",
-      "enstruman": "agidigbo",
-      "seviye": "Çırak",
-      "sira": 4,
-      "baslik": "Kon-ko-lo",
-      "en": "Kon-ko-lo",
-      "alt": "Uzun ve kısa heceleri çal",
-      "alt_en": "Play long and short syllables",
-      "dk": 5,
-      "adimlar": [
         {
           "tur": "ritim",
-          "baslik": "Önce söyle, sonra tıkla",
-          "anlatim": "Konkolo, Yoruba müziğinde heceyle söylenen bir ritimdir: kon uzun, ko ve lo kısadır. Biz uzunu iki, kısayı bir sayı sayalım. Birde kon, üçte ko, dörtte lo de ve parmağını kutunun üstüne vur.",
-          "bak": "Kon, ötekilerden uzun mu?",
-          "kontrol": "Bir vuruş, bir boşluk, iki vuruş duyuyorsun.",
-          "kurtarma": "Heceler eşitlenirse kon'u uzatarak söyle.",
+          "baslik": "Kon-ko-lo",
+          "anlatim": "Konkolo, Yoruba müziğinde heceyle söylenen bir ritimdir: kon uzun, ko ve lo kısadır. Uzunu iki sayı tutmak bizim seçimimiz. Birde kon, üçte ko, dörtte lo diyerek çırp, ikide sus.",
+          "bak": "Kon ötekilerden uzun sürüyor mu?",
+          "kontrol": "Bir çırpış, bir boşluk, iki çırpış sırası dönüyor.",
+          "kurtarma": "Heceler eşitleniyorsa kon'u uzatarak söyle.",
           "ipucu": "Kooon, ko, lo.",
           "hedef": {
             "vurus": "X - X X X - X X",
@@ -264,200 +89,11 @@
             "olcu": 4
           },
           "en": {
-            "baslik": "Say it, then tap it",
-            "anlatim": "Konkolo is a Yoruba rhythm spoken in syllables: kon is long, ko and lo are short. We count two for a long and one for a short. Say kon on one, ko on three, lo on four and tap the top of the box.",
-            "bak": "Is kon longer than the others?",
-            "kurtarma": "If the syllables become equal, stretch out kon.",
+            "baslik": "Kon-ko-lo",
+            "anlatim": "Konkolo is a rhythm that Yoruba musicians say in syllables: kon is long, ko and lo are short. Holding the long one for two counts is our choice. Clap and say kon on one, ko on three, lo on four, and rest on two.",
+            "bak": "Does kon last longer than the others?",
+            "kurtarma": "If the syllables become equal, stretch out the kon.",
             "ipucu": "Kooon, ko, lo."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Üç vuruşlu konkolo",
-          "anlatim": "Aynı ritmi sol elin ince dili T ile çal: birde kon, üçte ko, dörtte lo. İkide sus. İçinden heceleri söylemeyi sürdür.",
-          "bak": "Dörtten bire dönerken durmuyor musun?",
-          "kontrol": "Üç vuruş, söylediğin hecelerle örtüşüyor.",
-          "kurtarma": "Parmak heceden kopuyorsa yeniden sesli söyle.",
-          "ipucu": "Hece parmağı götürür.",
-          "hedef": {
-            "desen": "T-TTT-TT",
-            "tempo": 80,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Three-stroke konkolo",
-            "anlatim": "Play the same rhythm on T, the left hand's high tongue: kon on one, ko on three, lo on four. Rest on two. Keep saying the syllables inside.",
-            "bak": "Do you go from four to one without stopping?",
-            "kurtarma": "If your finger loses the syllables, say them aloud again.",
-            "ipucu": "The syllables lead the finger."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Beş vuruşlu konkolo",
-          "anlatim": "Beş vuruşlu biçimi kon-kon-kon-ko-lo'dur. Sekiz sayıda çalalım: bir, üç ve beşte kon, yedide ko, sekizde lo. Hepsini T ile çal. Uzunları iki sayı saymak bizim alıştırma seçimimizdir.",
-          "bak": "Üç uzun heceyi eşit tuttun mu?",
-          "kontrol": "Üç aralıklı ses, ardından iki yakın ses geliyor.",
-          "kurtarma": "Kaçıncı kon'da olduğunu unutursan parmakla say.",
-          "ipucu": "Üç uzun, iki kısa.",
-          "hedef": {
-            "desen": "T-T-T-TT",
-            "tempo": 80,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Five-stroke konkolo",
-            "anlatim": "The five-stroke form is kon-kon-kon-ko-lo. Play it over eight counts: kon on one, three and five, ko on seven, lo on eight. Use T throughout. Counting the longs as two is our choice for practice.",
-            "bak": "Did you keep the three long syllables even?",
-            "kurtarma": "If you lose track of which kon you are on, count on your fingers.",
-            "ipucu": "Three long, two short."
-          }
-        }
-      ]
-    },
-    {
-      "id": "agidigbo-5",
-      "enstruman": "agidigbo",
-      "seviye": "Çırak",
-      "sira": 5,
-      "baslik": "İki el buluşuyor",
-      "en": "The hands meet",
-      "alt": "Ritim dili, ezgi dili ve kutu sesi",
-      "alt_en": "Rhythm tongue, melody tongue, box sound",
-      "dk": 5,
-      "adimlar": [
-        {
-          "tur": "vurmali",
-          "baslik": "Sol bir, sağ üç",
-          "anlatim": "Bu derste D sol elin kalın dili, T sağ elin ince dilidir. Birde sol elle D, üçte sağ elle T çal, iki ve dörtte sus. İki el birbirini beklesin.",
-          "bak": "Sağ elin sola bakmadan giriyor mu?",
-          "kontrol": "Kalın ve ince ses ayrı ellerden, sakin sırayla geliyor.",
-          "kurtarma": "Eller karışırsa önce dizinde aynı sırayı vur.",
-          "ipucu": "Sol, bekle, sağ, bekle.",
-          "hedef": {
-            "desen": "D-T-D-T-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Left on one, right on three",
-            "anlatim": "In this lesson D is the left hand's low tongue and T the right hand's high tongue. Play D with the left on one, T with the right on three, rest on two and four. Let the hands wait for each other.",
-            "bak": "Does the right hand come in without hurrying?",
-            "kurtarma": "If your hands get mixed up, tap the order on your knees first.",
-            "ipucu": "Left, wait, right, wait."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Kutuya dokun",
-          "anlatim": "Çalıcılar başparmakla kutunun üstüne de vurur. K bu tahta sesi olsun. Birde D, ikide K, üçte T, dörtte K çal. Tahtaya yumuşak vur, çalgıyı zorlama.",
-          "bak": "Tahta ses dillerin sesinden ayrılıyor mu?",
-          "kontrol": "İki dil sesi arasında kısa, tok bir tık duyuyorsun.",
-          "kurtarma": "Başparmak yetişmiyorsa yalnız dörtteki K'yi çal.",
-          "ipucu": "Dil, tahta, dil, tahta.",
-          "hedef": {
-            "desen": "DKTKDKTK",
-            "tempo": 55,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Touch the box",
-            "anlatim": "Players also tap the top of the box with the thumb. Let K be that wooden sound. Play D on one, K on two, T on three, K on four. Tap the wood softly and do not strain the instrument.",
-            "bak": "Does the wooden sound stand apart from the tongues?",
-            "kurtarma": "If the thumb cannot keep up, play only the K on four.",
-            "ipucu": "Tongue, wood, tongue, wood."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Sağ el iki kez",
-          "anlatim": "Birde D, üç ve dörtte T çal, ikide sus. Sonra birde D, ikide K, üçte T çal, dörtte sus. Sağ el önce iki, sonra bir ses veriyor.",
-          "bak": "İki dörtlüğün farkını duydun mu?",
-          "kontrol": "İkinci dörtlükte tahta sesi ekleniyor.",
-          "kurtarma": "Zor geliyorsa iki dörtlüğü ayrı ayrı döndür.",
-          "ipucu": "Önce iki ince, sonra tahta.",
-          "hedef": {
-            "desen": "D-TTDKT-",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Right hand twice",
-            "anlatim": "Play D on one and T on three and four, resting on two. Then D on one, K on two, T on three, rest on four. The right hand gives two sounds, then one.",
-            "bak": "Did you hear how the two groups of four differ?",
-            "kurtarma": "If it is hard, loop each group of four alone.",
-            "ipucu": "Two high first, then wood."
-          }
-        }
-      ]
-    },
-    {
-      "id": "agidigbo-6",
-      "enstruman": "agidigbo",
-      "seviye": "Çırak",
-      "sira": 6,
-      "baslik": "Üç sesle konuş",
-      "en": "Speak with three tones",
-      "alt": "Yoruba'nın alçak, orta, yüksek tonları",
-      "alt_en": "Low, middle and high tones of Yoruba",
-      "dk": 6,
-      "adimlar": [
-        {
-          "tur": "serbest",
-          "baslik": "Üç tonu mırılda",
-          "anlatim": "Yoruba dilinde alçak, orta ve yüksek üç ton vardır. Sağ elin üç dili de bu üç tonu karşılar. Dilleri sırayla çal ve her sesi mırıldanarak bul.",
-          "bak": "Sesin dille birlikte yükselip alçalıyor mu?",
-          "kontrol": "Üç dilin sesini ağzınla da taklit ettin.",
-          "kurtarma": "Bulamazsan yalnız en kalın dille başla.",
-          "ipucu": "Önce dinle, sonra mırılda.",
-          "en": {
-            "baslik": "Hum the three tones",
-            "anlatim": "Yoruba has three tones: low, middle and high. The right hand's three tongues match these three tones. Play the tongues one by one and find each sound by humming.",
-            "bak": "Does your voice rise and fall with the tongues?",
-            "kurtarma": "If you cannot find them, start with the lowest tongue only.",
-            "ipucu": "Listen first, then hum."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Seslen ve bekle",
-          "anlatim": "Harfler yine sağ elin: D kalın, K orta, T ince. Kendi kısa çağrımız: bir ve ikide K, üçte T, dörtte K çal, sonra birde D çal ve üç sayı bekle. Bu bir Yoruba sözü değil, alıştırmadır.",
-          "bak": "Çağrı kalın sesle kapanıyor mu?",
-          "kontrol": "Dört ses, bir kalın ses ve uzun bir bekleyiş duyuyorsun.",
-          "kurtarma": "Bekleyişte acele edersen iki, üç, dört diye say.",
-          "ipucu": "Seslen, sonra sus.",
-          "hedef": {
-            "desen": "KKTKD---",
-            "tempo": 60,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Call and wait",
-            "anlatim": "The letters are the right hand's again: D low, K middle, T high. Our own short call: K on one and two, T on three, K on four, then D on one and three counts of waiting. It is an exercise, not a Yoruba phrase.",
-            "bak": "Does the call close on the low sound?",
-            "kurtarma": "If you rush the wait, count two, three, four.",
-            "ipucu": "Call, then be silent."
-          }
-        },
-        {
-          "tur": "vurmali",
-          "baslik": "Konkolo ile bitir",
-          "anlatim": "Bu parça bu ders için yazıldı. Önce D ile konkolo: birde kon, üçte ko, dörtte lo. Aynısını K ile, sonra T ile çal. Son dörtlükte birde K, üçte D çal, iki ve dörtte sus.",
-          "bak": "Ritim aynı kalırken ses yükseliyor mu?",
-          "kontrol": "Kalıp kalın, orta, ince dolaşıp kalın sesle bitiyor.",
-          "kurtarma": "Dil değiştirirken takılırsan her dörtlüğü ayrı döndür.",
-          "ipucu": "Ritim aynı, dil başka.",
-          "hedef": {
-            "desen": "D-DDK-KKT-TTK-D-",
-            "tempo": 75,
-            "bolum": 1
-          },
-          "en": {
-            "baslik": "Finish with konkolo",
-            "anlatim": "This piece was written for this lesson. First konkolo on D: kon on one, ko on three, lo on four. Play the same on K, then on T. In the last four counts play K on one and D on three, resting on two and four.",
-            "bak": "Does the pitch rise while the rhythm stays the same?",
-            "kurtarma": "If you stumble when changing tongues, loop each group of four.",
-            "ipucu": "Same rhythm, new tongue."
           }
         }
       ]

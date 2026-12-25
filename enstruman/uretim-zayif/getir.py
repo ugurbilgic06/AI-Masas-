@@ -51,6 +51,10 @@ def sayfa(url):
     else:
         return (f"okunamayan tür {tur}", "")
     m = re.sub(r"\s+", " ", m).strip()
+    if len(m) < 4000 and re.search(r"anubis|just a moment|captcha|verify(ing)? (that )?you are|not a (ro)?bot|enable javascript and cookies", m, re.I):
+        s = ("robot engeli sayfası, kaynak sayılmaz", "")
+        t.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
+        return s
     s = ("tamam", m) if len(m) > 200 else ("sayfa boş (betik ya da engel sayfası olabilir)", m)
     t.write_text(json.dumps(s, ensure_ascii=False), encoding="utf-8")
     return s
@@ -101,3 +105,5 @@ if __name__ == "__main__":
     else:
         b = int(a[a.index("--bas") + 1]) if "--bas" in a else 0
         print(m[b:b + 8000])
+        if len(m) > b + 8000:
+            print(f"[DEVAMI VAR: --bas {b + 8000} ya da --ara]")

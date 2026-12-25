@@ -1,0 +1,540 @@
+{
+ "dersler": [
+  {
+   "id": "ennanga-1",
+   "enstruman": "ennanga",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Arpı kucağına al",
+   "en": "Take the harp on your lap",
+   "alt": "Oturuş, iki elin yeri ve ilk tel",
+   "alt_en": "Sitting, hand positions and the first string",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Gövde kucakta",
+     "anlatim": "Otur ve ennanganın gövdesini kucağına koy. Boynu senden uzağa, yukarı doğru eğik uzansın. Ennanga, Uganda'daki Buganda sarayında çalınan sekiz telli bir arptır.",
+     "bak": "Boyun senden uzağa mı bakıyor?",
+     "kontrol": "Gövde kucağında sallanmadan duruyor.",
+     "kurtarma": "Gövde kayıyorsa biraz geriye otur ve yeniden yerleştir.",
+     "ipucu": "Gövde sende, boyun ileride.",
+     "en": {
+      "baslik": "Body on your lap",
+      "anlatim": "Sit down and put the body of the ennanga on your lap. Let the neck point away from you, slanting upward. The ennanga is an eight-stringed harp once played at the royal court of Buganda, in Uganda.",
+      "bak": "Does the neck point away from you?",
+      "kurtarma": "If the body slips, sit back a little and place it again.",
+      "ipucu": "Body with you, neck out in front."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Bir el sağda, bir el solda",
+     "anlatim": "Ellerini tellerin iki yanına getir: biri sağdan, biri soldan. Her elin yalnız başparmağı ve işaret parmağı çalar. Pena kullanılmaz. Parmakların şimdilik tellere değmeden dursun.",
+     "bak": "Teller iki elinin arasında mı?",
+     "kontrol": "Her elinde iki parmak çalmaya hazır.",
+     "kurtarma": "Bileklerin gerilirse ellerini indir, gevşet ve yeniden getir.",
+     "ipucu": "Dört parmak çalar.",
+     "en": {
+      "baslik": "One hand on each side",
+      "anlatim": "Bring your hands to the two sides of the strings, one from the right and one from the left. Only the thumb and index finger of each hand play. No pick is used. For now, keep your fingers off the strings.",
+      "bak": "Are the strings between your hands?",
+      "kurtarma": "If your wrists feel tense, lower your hands, relax and bring them back.",
+      "ipucu": "Four fingers do the playing."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İlk ses",
+     "anlatim": "Sağ işaret parmağınla bir teli hafifçe çek ve bırak. Birde çal, ikide dinle, üçte çal, dörtte dinle. Tel sen çekmeyince de bir süre çınlar.",
+     "bak": "İkide parmağın telden uzak mı?",
+     "kontrol": "İki kez aynı sesi duyuyorsun.",
+     "kurtarma": "Ses hemen kesiliyorsa çektikten sonra parmağını telden uzaklaştır.",
+     "ipucu": "Çek, bırak, dinle.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "First sound",
+      "anlatim": "Pluck one string lightly with your right index finger and let go. Play on one, listen on two, play on three, listen on four. The string keeps ringing for a while after you pluck it.",
+      "bak": "Is your finger clear of the string on two?",
+      "kurtarma": "If the sound stops at once, move your finger away after plucking.",
+      "ipucu": "Pluck, let go, listen."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç ses, bir sus",
+     "anlatim": "Aynı teli birde, ikide ve üçte çek. Dörtte sus. Üç sesin de aynı güçte çıkmasına çalış. Ennanganın sesi yumuşaktır, teli zorlamana gerek yok.",
+     "bak": "Dörtte elin duruyor mu?",
+     "kontrol": "Üç eşit ses ve bir boşluk duyuyorsun.",
+     "kurtarma": "Boşluk kayboluyorsa dördü fısıldayarak say.",
+     "ipucu": "Bir, iki, üç, sus.",
+     "hedef": {
+      "vurus": "X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three sounds, one rest",
+      "anlatim": "Pluck the same string on one, two and three. Rest on four. Try to make all three sounds equally strong. The ennanga has a soft voice, so there is no need to force the string.",
+      "bak": "Is your hand still on four?",
+      "kurtarma": "If the gap disappears, whisper the four.",
+      "ipucu": "One, two, three, rest."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ennanga-2",
+   "enstruman": "ennanga",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sağ elin görevi",
+   "en": "The right hand's job",
+   "alt": "İki parmakla iki tel",
+   "alt_en": "Two strings with two fingers",
+   "dk": 3,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İşaret ve başparmak",
+     "anlatim": "Sağ işaret parmağına bir tel, sağ başparmağına başka bir tel seç. Birde işaret, ikide başparmak, üçte işaret, dörtte başparmak çalsın.",
+     "bak": "Her parmak kendi telinde mi?",
+     "kontrol": "İki farklı ses sırayla geliyor.",
+     "kurtarma": "Teller karışırsa birbirinden daha uzak iki tel seç.",
+     "ipucu": "İşaret, baş, işaret, baş.",
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Index and thumb",
+      "anlatim": "Choose one string for your right index finger and another for your right thumb. Play index on one, thumb on two, index on three, thumb on four.",
+      "bak": "Does each finger stay on its own string?",
+      "kurtarma": "If you mix up the strings, choose two that are further apart.",
+      "ipucu": "Index, thumb, index, thumb."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçte bekle",
+     "anlatim": "Birde işaret parmağın, ikide başparmağın çalsın. Üçte sus. Dörtte işaret parmağın yeniden çalsın. Susarken önceki telin sönüşünü dinle.",
+     "bak": "Üçte iki parmağın da havada mı?",
+     "kontrol": "Üçte yeni bir ses duymuyorsun.",
+     "kurtarma": "Üçte çalıyorsan önce yalnız bir, iki, sus diye söyle.",
+     "ipucu": "İki ses, sus, bir ses.",
+     "hedef": {
+      "vurus": "X X - X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Wait on three",
+      "anlatim": "Play your index finger on one and your thumb on two. Rest on three. Play the index finger again on four. During the rest, listen to the last string fade.",
+      "bak": "Are both fingers off the strings on three?",
+      "kurtarma": "If you play on three, first just say one, two, rest aloud.",
+      "ipucu": "Two sounds, rest, one sound."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Okunaga",
+     "anlatim": "Sağ elin bölümüne okunaga denir. Luganda dilinde vurmaya başlamak demektir. İşaret, baş, işaret çal ve dörtte sus. Bunu iki kez, hiç hızlanmadan çal. Bu kalıp bizim alıştırmamızdır.",
+     "bak": "İkinci tur birinciyle aynı hızda mı?",
+     "kontrol": "Üçlü grup iki kez aynı biçimde geliyor.",
+     "kurtarma": "Hızlanıyorsan ayağınla her sayıya hafifçe vur.",
+     "ipucu": "Başlatan el sağ eldir.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Okunaga",
+      "anlatim": "The right hand's part is called okunaga. In the Luganda language it means to start striking. Play index, thumb, index and rest on four. Do it twice without speeding up. This pattern is our own exercise.",
+      "bak": "Is the second round as slow as the first?",
+      "kurtarma": "If you speed up, tap your foot lightly on every count.",
+      "ipucu": "The right hand starts."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ennanga-3",
+   "enstruman": "ennanga",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Sol el araya girer",
+   "en": "The left hand slips in between",
+   "alt": "İki elin sesleri iç içe",
+   "alt_en": "Interlocking the two hands",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Sol el tek başına",
+     "anlatim": "Şimdi yalnız sol elini kullan. Sol işaret parmağınla bir tel seç. Birde çek, ikide dinle, üçte çek, dörtte dinle. Sağ elin beklesin.",
+     "bak": "Sağ elin tellerden uzak mı?",
+     "kontrol": "Sol elin sesi sağ elinki kadar açık.",
+     "kurtarma": "Ses zayıfsa teli parmağının ucuyla çek.",
+     "ipucu": "Sıra sol elde.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Left hand alone",
+      "anlatim": "Now use only your left hand. Choose one string for your left index finger. Pluck on one, listen on two, pluck on three, listen on four. Let the right hand wait.",
+      "bak": "Is your right hand clear of the strings?",
+      "kurtarma": "If the sound is weak, pluck with the tip of your finger.",
+      "ipucu": "The left hand's turn."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıların üstü",
+     "anlatim": "Burada D sağ elin, T sol elin sesidir, çizgi sustur. Her sayı iki parçaya bölünür: bir ve, iki ve. Sağ elinle yalnız sayıların üstünde çal. Ve derken sus.",
+     "bak": "Ve derken sağ elin bekliyor mu?",
+     "kontrol": "Dört sayıda dört sağ el sesi duyuyorsun.",
+     "kurtarma": "Kaçırırsan bir ve, iki ve diye sesli say.",
+     "ipucu": "Sağ el sayının üstünde.",
+     "hedef": {
+      "desen": "D-D-D-D-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "On the counts",
+      "anlatim": "Here D is the right hand, T is the left hand and a dash is a rest. Each count splits in two: one and, two and. Play with your right hand only on the counts. Rest on every and.",
+      "bak": "Does your right hand wait on the and?",
+      "kurtarma": "If you lose your place, count one and, two and aloud.",
+      "ipucu": "Right hand on the count."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sayıların arası",
+     "anlatim": "Şimdi yalnız sol el çalsın. Sayıyı söylerken sus, ve derken çek. Sol elin bölümüne okwawula denir. Bölmek ya da ayırmak demektir.",
+     "bak": "Sesler sayının tam ortasına mı düşüyor?",
+     "kontrol": "Dört sesin hepsi ve derken çıkıyor.",
+     "kurtarma": "Sayıya kayıyorsan sayıyı sağ elinle dizine vur.",
+     "ipucu": "Sol el aralarda.",
+     "hedef": {
+      "desen": "-T-T-T-T",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Between the counts",
+      "anlatim": "Now let only the left hand play. Stay silent on the number and pluck on the and. The left hand's part is called okwawula. It means to divide or to differentiate.",
+      "bak": "Do the sounds fall right between the counts?",
+      "kurtarma": "If you drift onto the count, tap the counts on your knee with your right hand.",
+      "ipucu": "Left hand in the gaps."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "İki el iç içe",
+     "anlatim": "İki bölümü birleştir: sayıda sağ, ve derken sol. İki el birbirinin boşluğunu doldurur ve sesler iki kat sıklaşır. Eller aynı anda değil, sırayla çalar.",
+     "bak": "Sağ ve sol hiç üst üste binmiyor mu?",
+     "kontrol": "Aralıksız sekiz eşit ses duyuyorsun.",
+     "kurtarma": "Dağılırsan önce yalnız sağ eli başlat, sonra solu ekle.",
+     "ipucu": "Sağ, sol, sağ, sol.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two hands interlocked",
+      "anlatim": "Put the two parts together: right on the count, left on the and. Each hand fills the other's gaps, so the sounds come twice as fast. The hands take turns, they do not play together.",
+      "bak": "Do right and left never overlap?",
+      "kurtarma": "If it falls apart, start the right hand alone, then add the left.",
+      "ipucu": "Right, left, right, left."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ennanga-4",
+   "enstruman": "ennanga",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Vızıltı ve üçlü sayım",
+   "en": "The buzz and counting in three",
+   "alt": "Çubukları ayarla, üçe kadar say",
+   "alt_en": "Set the sticks, count to three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Vızıltı çubukları",
+     "anlatim": "Burguların altında, boyna sarılı halkalarda küçük çubuklar vardır. Çalmadan önce her çubuğu telinin çok yakınına getir. Tel titreşince çubuğa değer ve vızıldar. Ses güçlenir ve uzar.",
+     "bak": "Çubuk tele çok yakın mı?",
+     "kontrol": "Teli çekince hafif bir vızıltı duyuyorsun.",
+     "kurtarma": "Ses boğuluyorsa çubuğu telden bir kıl kadar uzaklaştır.",
+     "ipucu": "Yakın olsun, bastırmasın.",
+     "en": {
+      "baslik": "The buzzing sticks",
+      "anlatim": "Below the pegs, small sticks sit in rings tied around the neck. Before playing, bring each stick very close to its string. When the string vibrates it touches the stick and buzzes. The sound gets louder and lasts longer.",
+      "bak": "Is the stick very close to the string?",
+      "kurtarma": "If the sound is choked, move the stick a hair away.",
+      "ipucu": "Close, but not pressing."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçe kadar say",
+     "anlatim": "Bu kez dört değil, üç say. Sağ elinle altı ses çal: bir, iki, üç, bir, iki, üç. Her birde teli biraz daha belirgin çek.",
+     "bak": "Birler ötekilerden belirgin mi?",
+     "kontrol": "İki tane üçlü grup duyuyorsun.",
+     "kurtarma": "Dörde kayıyorsan her üçten sonra yeniden bir de.",
+     "ipucu": "Bir güçlü, iki, üç.",
+     "hedef": {
+      "vurus": "X X X X X X",
+      "tempo": 70,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Count to three",
+      "anlatim": "This time count three, not four. Play six sounds with your right hand: one, two, three, one, two, three. Pluck each one a little more clearly.",
+      "bak": "Do the ones stand out?",
+      "kurtarma": "If you slip into four, say one again after every three.",
+      "ipucu": "Strong one, two, three."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlüde iki el",
+     "anlatim": "Üç sayıyı iki ele böl: sayıda sağ, ve derken sol. Bunu iki kez çal. Yazılı bir ennanga çözümlemesi de iki elin bölümünü üçlü ölçülerle gösterir. Buradaki kalıp alıştırmadır.",
+     "bak": "Her grupta altı ses var mı?",
+     "kontrol": "Üç sağ, üç sol ses sırayla geliyor, sonra yineleniyor.",
+     "kurtarma": "Karışırsa bir ve, iki ve, üç ve diye yavaşça say.",
+     "ipucu": "Üç sayı, altı ses.",
+     "hedef": {
+      "desen": "DTDTDTDTDTDT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two hands in three",
+      "anlatim": "Split the three counts between your hands: right on the count, left on the and. Do it twice. A written analysis of ennanga music also shows both hands' parts in triple time. The pattern here is an exercise.",
+      "bak": "Are there six sounds in each group?",
+      "kurtarma": "If it gets muddled, slowly count one and, two and, three and.",
+      "ipucu": "Three counts, six sounds."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Birin ardında boşluk",
+     "anlatim": "Birde yalnız sağ el çalsın ve sol el sussun. İkide ve üçte iki el yeniden sırayla çalsın. Bunu iki kez yap. Boşluk, üçlü grubun başını duyurur.",
+     "bak": "Birden sonra sol elin bekliyor mu?",
+     "kontrol": "Her grubun başında kısa bir boşluk var.",
+     "kurtarma": "Boşluk doluyorsa birde sol elini kaldır.",
+     "ipucu": "Bir boş, iki dolu, üç dolu.",
+     "hedef": {
+      "desen": "D-DTDTD-DTDT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A gap after one",
+      "anlatim": "On one let only the right hand play and keep the left silent. On two and three the hands take turns again. Do this twice. The gap lets you hear where each group of three begins.",
+      "bak": "Does your left hand wait after one?",
+      "kurtarma": "If the gap fills up, lift your left hand on one.",
+      "ipucu": "One open, two full, three full."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ennanga-5",
+   "enstruman": "ennanga",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Oktav çiftleri",
+   "en": "Octave pairs",
+   "alt": "Aynı sesin kalını ve incesi",
+   "alt_en": "The low and high of the same note",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Çiftleri kulağınla bul",
+     "anlatim": "Oktav, aynı sesin kalını ve incesidir. Ennangada bir oktav beş basamağa bölünür. Telleri kalından inceye say: 1 ile 6, 2 ile 7, 3 ile 8 birer çifttir. Her çifti art arda çal ve benzerliği dinle.",
+     "bak": "Çiftin iki sesi birbirine benziyor mu?",
+     "kontrol": "Üç çiftin üçünü de gösterebiliyorsun.",
+     "kurtarma": "Benzemiyorsa akort kaymış olabilir. Burguyu çok az çevir, çünkü fazla gerilen tel kopabilir.",
+     "ipucu": "Beş tel ileri say.",
+     "en": {
+      "baslik": "Find the pairs by ear",
+      "anlatim": "An octave is the low and high version of the same note. On the ennanga an octave is split into five steps. Count strings from low to high: 1 and 6, 2 and 7, 3 and 8 are pairs. Play each pair in turn and listen for the likeness.",
+      "bak": "Do the two sounds of a pair seem alike?",
+      "kurtarma": "If not, the tuning may have slipped. Turn the peg only a little, because an overtightened string can snap.",
+      "ipucu": "Count five strings on."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki parmak birlikte",
+     "anlatim": "Sağ elinin iki parmağını 1. ve 6. tele koy. Birde ikisini aynı anda çek, ikide dinle, üçte yeniden çek, dörtte dinle. Birlikte çalınan iki ses kulağa tek ses gibi gelsin.",
+     "bak": "İki parmak tam aynı anda mı çekiyor?",
+     "kontrol": "İki tel birlikte başlıyor ve kaynaşıyor.",
+     "kurtarma": "Biri geç kalıyorsa parmakları tele birlikte değdir, sonra çek.",
+     "ipucu": "Birlikte değ, birlikte çek.",
+     "hedef": {
+      "vurus": "X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two fingers together",
+      "anlatim": "Put two fingers of your right hand on strings 1 and 6. Pluck both at once on one, listen on two, pluck again on three, listen on four. Let the two sounds feel like one.",
+      "bak": "Do both fingers pluck at the same moment?",
+      "kurtarma": "If one is late, touch both strings together first, then pluck.",
+      "ipucu": "Touch together, pluck together."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç çift sırayla",
+     "anlatim": "Birde 1 ile 6, ikide 2 ile 7, üçte 3 ile 8 numaralı telleri birlikte çek. Dörtte sus. Eli her sayıda yalnız bir tel kaydırman yeter.",
+     "bak": "Elin her sayıda bir tel mi ilerliyor?",
+     "kontrol": "Üç çift giderek inceliyor.",
+     "kurtarma": "Teli kaçırırsan önce sesi çıkarmadan yalnız yerleri dolaş.",
+     "ipucu": "Bir tel, bir tel daha.",
+     "hedef": {
+      "vurus": "X X X -",
+      "tempo": 55,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three pairs in a row",
+      "anlatim": "Pluck strings 1 and 6 together on one, 2 and 7 on two, 3 and 8 on three. Rest on four. You only need to move your hand by one string each time.",
+      "bak": "Does your hand move one string per count?",
+      "kurtarma": "If you miss a string, first walk through the positions silently.",
+      "ipucu": "One string, then one more."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir tek, bir çift",
+     "anlatim": "Birde yalnız 6. teli, ikide 1 ile 6'yı birlikte çek. Üçte yine tek, dörtte yine çift çal. Ennanga çalanlar oktav çiftlerini tek seslerin arasına böyle serpiştirir. Sıralama bizim alıştırmamızdır.",
+     "bak": "İki ve dört daha dolgun mu?",
+     "kontrol": "Tek ses ile çift sesi ayırt ediyorsun.",
+     "kurtarma": "Çift ses zayıfsa başparmağını biraz daha belirgin çek.",
+     "ipucu": "Tek, çift, tek, çift.",
+     "hedef": {
+      "vurus": "X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One single, one double",
+      "anlatim": "Pluck only string 6 on one, then 1 and 6 together on two. Play single again on three and double on four. Ennanga players scatter octave pairs among single notes like this. The order here is our exercise.",
+      "bak": "Do two and four sound fuller?",
+      "kurtarma": "If the double is weak, pluck a little more clearly with the thumb.",
+      "ipucu": "Single, double, single, double."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ennanga-6",
+   "enstruman": "ennanga",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Soru, cevap ve ses",
+   "en": "Question, answer and voice",
+   "alt": "İki elle küçük bir parça",
+   "alt_en": "A short piece for both hands",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru",
+     "anlatim": "Birde ve ikide sağ sol, sağ sol çal. Üçte yalnız sağ el çalsın. Dörtte sus. Cümle havada kalsın, bir soru gibi bitsin. D sağ el, T sol eldir.",
+     "bak": "Dörtte iki elin de duruyor mu?",
+     "kontrol": "Beş ses ve ardından bir boşluk duyuyorsun.",
+     "kurtarma": "Uzun gelirse önce yalnız ilk iki sayıyı çal.",
+     "ipucu": "Beş ses, sonra sus.",
+     "hedef": {
+      "desen": "DTDTD---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Question",
+      "anlatim": "Play right left, right left on one and two. On three only the right hand plays. Rest on four. Let the phrase hang in the air like a question. D is right, T is left.",
+      "bak": "Are both hands still on four?",
+      "kurtarma": "If it is too long, play only the first two counts at first.",
+      "ipucu": "Five sounds, then rest."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Cevap",
+     "anlatim": "Bu kez birde sus, ilk sesi sol el ve derken versin. İkide ve üçte sağ sol, sağ sol çal. Dörtte sağ elle bitir. Cevap, sorudan farklı bir elle başlar.",
+     "bak": "İlk ses sol elden mi geliyor?",
+     "kontrol": "Cümle sağ elin tek sesiyle kapanıyor.",
+     "kurtarma": "Giriş zorsa birde sağ elini dizine vur.",
+     "ipucu": "Sol başlatır, sağ bitirir.",
+     "hedef": {
+      "desen": "-TDTDTD-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Answer",
+      "anlatim": "This time rest on one and let the left hand give the first sound on the and. On two and three play right left, right left. Finish with the right hand on four. The answer starts with the other hand.",
+      "bak": "Does the first sound come from the left hand?",
+      "kurtarma": "If the entry is hard, tap your knee with your right hand on one.",
+      "ipucu": "Left begins, right ends."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Soruyu ve cevabı arka arkaya çal. Toplam sekiz sayı eder. Dörtteki boşluğu koru, cevap beşin ardında sol elle girsin. Tel seçimi senin, ama her el kendi telinde kalsın.",
+     "bak": "Ortadaki boşluk duyuluyor mu?",
+     "kontrol": "İki cümleyi birbirinden ayırt ediyorsun.",
+     "kurtarma": "Kopuyorsa iki cümle arasında bir nefes bekle.",
+     "ipucu": "Sor, sus, cevapla.",
+     "hedef": {
+      "desen": "DTDTD----TDTDTD-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "Play the question and the answer one after the other. Together they make eight counts. Keep the gap on four and let the answer enter with the left hand after five. Choose any strings, but keep each hand on its own.",
+      "bak": "Can you hear the gap in the middle?",
+      "kurtarma": "If it breaks down, wait one breath between the phrases.",
+      "ipucu": "Ask, rest, answer."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Sesini ekle",
+     "anlatim": "Saraydaki ennanga çalan kişi kendi sözlerini söyler, olup biteni anlatırdı. Soru ve cevabı yavaşça çalarken gününden kısa bir cümle mırıldan. Çalış yumuşak kalsın, sesin öne çıksın.",
+     "bak": "Sözlerin tellerin üstünde anlaşılıyor mu?",
+     "kontrol": "En az bir cümleyi durmadan çalıp söylüyorsun.",
+     "kurtarma": "İkisi birden zorsa önce yalnız sağ elle çal ve mırıldan.",
+     "ipucu": "Arp eşlik eder, ses anlatır.",
+     "en": {
+      "baslik": "Add your voice",
+      "anlatim": "The court ennanga player sang his own words and told what was going on. Play the question and answer slowly while humming one short sentence about your day. Keep the playing soft and let your voice lead.",
+      "bak": "Can your words be understood over the strings?",
+      "kurtarma": "If both at once is hard, play with the right hand only and hum.",
+      "ipucu": "The harp supports, the voice tells."
+     }
+    }
+   ]
+  }
+ ]
+}

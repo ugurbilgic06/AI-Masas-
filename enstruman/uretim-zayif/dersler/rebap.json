@@ -1,0 +1,335 @@
+{
+ "dersler": [
+  {
+   "id": "rebap-1",
+   "enstruman": "rebap",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Dik dur, yayı çek",
+   "en": "Stand it up, draw the bow",
+   "alt": "Rebabı kucağına dik koy ve ilk sesi çıkar",
+   "alt_en": "Hold the rebab upright on your lap and make a first sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kucakta dik",
+     "anlatim": "Rebap, yayla çalınan küçük gövdeli, uzun saplı bir çalgıdır. Otur ve onu dik tut. Alttaki çubuğu kucağına, uzunsa yere daya. Derili yüz karşıya baksın. Bir elin sapta, öbür elin yayda olacak.",
+     "bak": "Çalgı öne arkaya sallanıyor mu?",
+     "kontrol": "Sap yukarı bakıyor ve bir elinle dengede tutuyorsun.",
+     "kurtarma": "Kayarsa oturduğun yerde öne gel ve alt çubuğu yeniden yerleştir.",
+     "ipucu": "Sap yukarı, deri karşıya.",
+     "en": {
+      "baslik": "Upright on the lap",
+      "anlatim": "The rebab is a bowed instrument with a small body and a long neck. Sit and hold it upright. Rest the spike on your lap, or on the floor if it is long. The skin side faces away from you. One hand is on the neck, the other on the bow.",
+      "bak": "Does it wobble back and forth?",
+      "kurtarma": "If it slips, sit further forward and place the spike again.",
+      "ipucu": "Neck up, skin outward."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İlk uzun çekiş",
+     "anlatim": "Yayı telin üstüne yatık koy ve yavaşça bir yana çek. A yayın bir yöne gidişi, Y geri dönüşüdür. Her çekişten sonra bir vuruş sus. Bastırma, yayın kendi ağırlığı yeter.",
+     "bak": "Ses başta mı, ortada mı daha dolgun?",
+     "kontrol": "Her çekişte kesilmeyen tek bir ses duyuyorsun.",
+     "kurtarma": "Gıcırdarsa daha az bastır, ses hiç çıkmazsa biraz daha dokun.",
+     "ipucu": "Yavaş çek, bastırma.",
+     "hedef": {
+      "vurus": "A - Y - A - Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The first long stroke",
+      "anlatim": "Lay the bow across the string and draw it slowly to one side. A is the bow moving one way, Y is it coming back. Rest for one beat after each stroke. Don't press, the weight of the bow is enough.",
+      "bak": "Is the sound fuller at the start or in the middle?",
+      "kurtarma": "If it squeaks, press less. If there is no sound, touch a little more.",
+      "ipucu": "Draw slowly, don't press."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Durmadan git gel",
+     "anlatim": "Şimdi arada susma. Yay bir uca varınca hemen dön: git, dön, git, dön. Her yön bir vuruş sürsün. Dönüş anını olabildiğince yumuşak geçir.",
+     "bak": "Dönüşte sesin kesildiğini duyuyor musun?",
+     "kontrol": "Sekiz çekiş boyunca vuruş düzenli kalıyor.",
+     "kurtarma": "Kesinti büyükse yayın daha kısa bir bölümünü kullan.",
+     "ipucu": "Git, dön, ara verme.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Back and forth without a stop",
+      "anlatim": "Now leave out the rests. When the bow reaches one end, turn at once: there, back, there, back. Each direction lasts one beat. Make the turn as soft as you can.",
+      "bak": "Do you hear the sound break at the turn?",
+      "kurtarma": "If the gap is big, use a shorter part of the bow.",
+      "ipucu": "There, back, no gap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rebap-2",
+   "enstruman": "rebap",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Yayla soluk al",
+   "en": "Breathing with the bow",
+   "alt": "Sus, kısa çekiş ve vurguyla kalıplar kur",
+   "alt_en": "Build patterns with rests, short strokes and accents",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üç çek, bir sus",
+     "anlatim": "Üç vuruş çek, dördüncüde yayı telde bırak ve sus. İkinci ölçü ters yönden başlar: önce A Y A, sonra Y A Y. Sus vuruşunda yay kıpırdamasın.",
+     "bak": "Dördüncü vuruş gerçekten sessiz mi?",
+     "kontrol": "Suslar çekişlerle eşit uzunlukta.",
+     "kurtarma": "Yay kayıp ses çıkarırsa bileğini gevşetip telde dinlendir.",
+     "ipucu": "Üç ses, bir sessizlik.",
+     "hedef": {
+      "vurus": "A Y A - Y A Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three strokes, one rest",
+      "anlatim": "Draw for three beats, then leave the bow on the string and rest on the fourth. The second bar starts the other way: first A Y A, then Y A Y. Keep the bow still on the rest.",
+      "bak": "Is the fourth beat really silent?",
+      "kurtarma": "If the bow slides and sounds, relax your wrist and let it rest on the string.",
+      "ipucu": "Three sounds, one silence."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Birinciye ağırlık",
+     "anlatim": "Dörtlü sayarken yalnız birinci vuruşu biraz daha hızlı bir yayla çal, öbür üçü sakin kalsın. Vurgu bastırarak değil, yayı hızlandırarak gelsin.",
+     "bak": "Dinleyen biri ölçünün başını duyabilir mi?",
+     "kontrol": "Her dört vuruşta bir belirgin bir başlangıç duyuyorsun.",
+     "kurtarma": "Hepsi aynı güçteyse öbür üçünü iyice kısalt.",
+     "ipucu": "Bir güçlü, üç sakin.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Weight on one",
+      "anlatim": "Count in four and play only the first beat with a slightly faster bow, keeping the other three calm. Make the accent with bow speed, not with pressure.",
+      "bak": "Could a listener hear where the bar begins?",
+      "kurtarma": "If all are equally strong, make the other three much smaller.",
+      "ipucu": "One strong, three calm."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü salınım",
+     "anlatim": "Bu kez üçe kadar say. Yönler kendiliğinden yer değiştirir: ilk ölçü A ile, ikinci ölçü Y ile başlar. Her birinci vuruşu hafifçe belirt. Bu bir alıştırmadır.",
+     "bak": "İkinci ölçüye geri dönüş yayıyla girdiğini fark ettin mi?",
+     "kontrol": "Üçlü sayımı bozmadan dört ölçü çalıyorsun.",
+     "kurtarma": "Yönler karışırsa yalnız say, yayı havada oynat.",
+     "ipucu": "Bir iki üç, yön değişir.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y A Y A Y",
+      "tempo": 72,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "A swing of three",
+      "anlatim": "This time count to three. The directions swap by themselves: the first bar starts with A, the second with Y. Mark each first beat lightly. This is an exercise.",
+      "bak": "Did you notice that the second bar begins on the back stroke?",
+      "kurtarma": "If the directions get mixed up, just count and move the bow in the air.",
+      "ipucu": "One two three, the bow flips."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rebap-3",
+   "enstruman": "rebap",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üç telin adı",
+   "en": "Three strings, three names",
+   "alt": "Yegâh, dügâh ve nevâ tellerinde dolaş",
+   "alt_en": "Move between the yegâh, dügâh and nevâ strings",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "Pes, orta, ince",
+     "anlatim": "Türk müziğinde üç telli rebabın telleri yegâh, dügâh ve nevâ perdelerine akort edilir. Yegâh en pes, nevâ en ince teldir. Her teli tek bir uzun yayla dinle. Rebabın bir ya da iki telliyse yalnız var olanları çal.",
+     "bak": "Hangi tel gövdeyi en çok titretiyor?",
+     "kontrol": "Telleri pesten inceye doğru sıralayabiliyorsun.",
+     "kurtarma": "Akort kaymışsa burguyu azar azar çevir, fazla gerilen tel kopar.",
+     "ipucu": "Yegâh, dügâh, nevâ.",
+     "en": {
+      "baslik": "Low, middle, high",
+      "anlatim": "In Turkish music the strings of a three-string rebab are tuned to the notes yegâh, dügâh and nevâ. Yegâh is the lowest and nevâ the highest. Listen to each with one long bow. If yours has one or two strings, play only the ones you have.",
+      "bak": "Which string makes the body tremble most?",
+      "kurtarma": "If the tuning has slipped, turn the peg little by little, because an overtight string can snap.",
+      "ipucu": "Yegâh, dügâh, nevâ."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki telde gidip gel",
+     "anlatim": "Yegâh telinde dört çekiş, sonra dügâh telinde dört çekiş yap. Tel değiştirirken yayın eğimini az değiştir, çalgıyı dik tut. Her çekiş bir vuruştur.",
+     "bak": "Geçişte iki tel birden çalıyor mu?",
+     "kontrol": "İlk dört ses pes, sonraki dört ses daha ince geliyor.",
+     "kurtarma": "İki tel birden duyulursa eğimi biraz daha değiştir.",
+     "ipucu": "Dört pes, dört orta.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Between two strings",
+      "anlatim": "Play four strokes on the yegâh string, then four on dügâh. To change strings, tilt the bow a little and keep the instrument upright. Each stroke is one beat.",
+      "bak": "Do two strings sound at once as you cross?",
+      "kurtarma": "If two strings sound together, tilt the bow a little more.",
+      "ipucu": "Four low, four middle."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç basamak",
+     "anlatim": "Her telde iki çekiş yap ve iki vuruş sus: önce yegâh, sonra dügâh, sonra nevâ. Sus anında yayı yeni telin üstüne hazırla.",
+     "bak": "Yay yeni tele sesten önce varıyor mu?",
+     "kontrol": "Üç çift ses sırayla yükseliyor.",
+     "kurtarma": "Yetişemezsen susu uzat, sonra yeniden kısalt.",
+     "ipucu": "İki çek, iki hazırlan.",
+     "hedef": {
+      "vurus": "A Y - - A Y - - A Y - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three steps",
+      "anlatim": "Play two strokes on each string and rest for two beats: first yegâh, then dügâh, then nevâ. During the rest, place the bow on the next string.",
+      "bak": "Does the bow reach the new string before the sound?",
+      "kurtarma": "If you can't make it in time, lengthen the rest, then shorten it again.",
+      "ipucu": "Two strokes, two to prepare."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Nevâ telinde üç çekişle sor, bir vuruş sus. Yegâh telinde üç çekişle cevap ver, yine sus. Bu küçük konuşma bu ders için yazıldı. Cevabı sorudan biraz yumuşak çal.",
+     "bak": "Soru ile cevap ayrı kişiler gibi mi?",
+     "kontrol": "İnce bir soru ve pes bir cevap duyuyorsun.",
+     "kurtarma": "Geçiş uzaksa cevabı dügâh telinde ver.",
+     "ipucu": "İnce sorar, pes cevap verir.",
+     "hedef": {
+      "vurus": "A Y A - Y A Y -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "Ask with three strokes on the nevâ string and rest for one beat. Answer with three strokes on yegâh and rest again. This little talk was written for this lesson. Play the answer a bit softer than the question.",
+      "bak": "Do they sound like two different people?",
+      "kurtarma": "If the jump is too far, answer on the dügâh string.",
+      "ipucu": "High asks, low answers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "rebap-4",
+   "enstruman": "rebap",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Parmak tele dokunur",
+   "en": "A finger meets the string",
+   "alt": "Klavyesiz sapta yeni ses bul ve kısa bir parça çal",
+   "alt_en": "Find new notes on a neck with no fingerboard and play a short piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Boşlukta duran tel",
+     "anlatim": "Rebabın sapında tellerin altında tuş tahtası yoktur. Teli sapa bastırmazsın, parmağın ya da tırnağın tele değer ve tel orada kısalır. Tek parmağını telin üst bölümüne hafifçe dokundur, yay çekmeden bekle.",
+     "bak": "Tel sapa değiyor mu?",
+     "kontrol": "Parmağın tele değiyor, ama tel sapa yapışmıyor.",
+     "kurtarma": "Parmağın acırsa dokunuşu hafiflet ve ara ver.",
+     "ipucu": "Dokun, sapa bastırma.",
+     "en": {
+      "baslik": "A string in the air",
+      "anlatim": "The neck of the rebab has no fingerboard under the strings. You don't push the string down to the neck. Your finger or nail meets the string and makes it shorter there. Touch the upper part with one finger and wait, without bowing.",
+      "bak": "Is the string touching the neck?",
+      "kurtarma": "If your finger hurts, touch more lightly and take a break.",
+      "ipucu": "Touch it, don't push to the neck."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Boş, parmaklı",
+     "anlatim": "İki çekişi boş telde, iki çekişi parmağın telde iken yap. Parmak değince ses incelir. Parmağın yerini kulağınla küçük küçük değiştir ve hoşuna giden sesi bul.",
+     "bak": "Parmak kalkınca eski ses geri geliyor mu?",
+     "kontrol": "Boş ses ile ince ses arasındaki farkı duyuyorsun.",
+     "kurtarma": "Ses boğuksa parmağını tele biraz daha kararlı değdir.",
+     "ipucu": "İki boş, iki parmaklı.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Open, then stopped",
+      "anlatim": "Play two strokes on the open string and two with your finger on it. The sound gets higher when the finger touches. Move the finger by tiny amounts, listening, until you find a note you like.",
+      "bak": "Does the first note return when you lift the finger?",
+      "kurtarma": "If the note is muffled, touch the string a little more firmly.",
+      "ipucu": "Two open, two stopped."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kayan ses",
+     "anlatim": "Rebabın sesi insan sesine benzetilir. Parmağını tele değdir, dört çekiş boyunca yavaşça gövdeye doğru kaydır, sonra dört çekişte geri getir. Ses bir iç çekiş gibi yükselip insin.",
+     "bak": "Ses basamak mı yapıyor, kayıyor mu?",
+     "kontrol": "Ses kesilmeden inceliyor ve geri pesleşiyor.",
+     "kurtarma": "Takılıyorsa daha kısa bir yol kaydır.",
+     "ipucu": "Bir iç çekiş gibi.",
+     "hedef": {
+      "vurus": "A Y A Y A Y A Y",
+      "tempo": 54,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A sliding voice",
+      "anlatim": "The sound of the rebab is often compared to a human voice. Touch the string, slide slowly toward the body over four strokes, then slide back over four. Let the sound rise and fall like a sigh.",
+      "bak": "Does the sound go in steps or glide?",
+      "kurtarma": "If it catches, slide a shorter distance.",
+      "ipucu": "Like a sigh."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa bir şiir eşliği",
+     "anlatim": "Rebap, halk şairlerine ve şarkıcılara eşlik eder. Boş telde üç çek bir sus, parmaklı seste üç çek bir sus, sonra dört vuruş kaydır ve boş telde bitir. Kalıp bu ders için yazıldı. Suslarda bir dize söyle.",
+     "bak": "Suslarda sözün sığıyor mu?",
+     "kontrol": "Parçayı baştan sona durmadan çalıyorsun.",
+     "kurtarma": "Söz sığmıyorsa tek bir sözcük söyle.",
+     "ipucu": "Çal, söyle, kaydır, bitir.",
+     "hedef": {
+      "vurus": "A Y A - Y A Y - A Y A Y A - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Backing a short poem",
+      "anlatim": "The rebab accompanies folk poets and singers. Play three and rest on the open string, three and rest on the stopped note, then slide for four beats and finish open. The pattern was written for this lesson. Speak a line in the rests.",
+      "bak": "Do your words fit into the rests?",
+      "kurtarma": "If a line doesn't fit, say a single word.",
+      "ipucu": "Play, speak, slide, end."
+     }
+    }
+   ]
+  }
+ ]
+}

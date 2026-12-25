@@ -1,445 +1,466 @@
 {
- "dersler": [
-  {
-   "id": "engalabi-1",
-   "enstruman": "engalabi",
-   "seviye": "Çırak",
-   "sira": 1,
-   "baslik": "Uzun davulu yerleştir",
-   "en": "Settle the long drum",
-   "alt": "Davulu tanı, tut ve ilk vuruşu yap",
-   "alt_en": "Meet the drum, hold it and play your first strokes",
-   "dk": 4,
-   "adimlar": [
+  "dersler": [
     {
-     "tur": "durus",
-     "baslik": "Uzun ve ince gövde",
-     "anlatim": "Engalabi, Uganda'nın uzun ve ince davuludur. Boyu yaklaşık 90 ile 120 santimetre arasındadır, tek ucu deriyle kaplıdır. Çalmadan önce derili ucu ve açık ucu bul. Çubuk gerekmez, bu davul yalnız elle çalınır.",
-     "bak": "Derili uç hangisi?",
-     "kontrol": "Derili ucu elinle gösterebiliyorsun, elinde çubuk yok.",
-     "kurtarma": "İki ucu karıştırırsan elini üstünde gezdir: deri olan uç esner.",
-     "ipucu": "Uzun gövde, tek deri, iki el.",
-     "en": {
-      "baslik": "A long, slim body",
-      "anlatim": "The engalabi is a long, slim drum from Uganda. It is about 90 to 120 centimetres long, with skin on one end only. Find the skin end before you play. You need no sticks: this drum is played only with the hands.",
-      "bak": "Which end has the skin?",
-      "kurtarma": "If you mix them up, run a hand over both: the skin end gives a little.",
-      "ipucu": "Long body, one skin, two hands."
-     }
+      "id": "engalabi-1",
+      "enstruman": "engalabi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Uzun davulu yerleştir",
+      "en": "Settle the long drum",
+      "alt": "Davulu tanı, tut ve ilk vuruşu yap",
+      "alt_en": "Meet the drum, hold it and play your first strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Uzun ve ince gövde",
+          "anlatim": "Engalabi, Uganda'nın uzun ve ince davuludur. Boyu yaklaşık 90 ile 120 santimetre arasındadır, tek ucu deriyle kaplıdır. Çalmadan önce derili ucu ve açık ucu bul. Çubuk gerekmez, bu davul yalnız elle çalınır.",
+          "bak": "Derili uç hangisi?",
+          "kontrol": "Derili ucu elinle gösterebiliyorsun, elinde çubuk yok.",
+          "kurtarma": "İki ucu karıştırırsan elini üstünde gezdir: deri olan uç esner.",
+          "ipucu": "Uzun gövde, tek deri, iki el.",
+          "en": {
+            "baslik": "A long, slim body",
+            "anlatim": "The engalabi is a long, slim drum from Uganda. It is about 90 to 120 centimetres long, with skin on one end only. Find the skin end before you play. You need no sticks: this drum is played only with the hands.",
+            "bak": "Which end has the skin?",
+            "kurtarma": "If you mix them up, run a hand over both: the skin end gives a little.",
+            "ipucu": "Long body, one skin, two hands."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Dizlerin arasına al",
+          "anlatim": "Davulu eğik biçimde dizlerinin arasına yerleştir, deri sana yakın olsun. İki elin de deriye rahatça ulaşmalı. Uzun gövde devrilebilir, bu yüzden alt ucunu yere dayadığından emin ol. Belin ağrırsa bırak ve dinlen.",
+          "bak": "Ellerini çekince davul yerinde duruyor mu?",
+          "kontrol": "İki elin de uzanmadan deriye değiyor.",
+          "kurtarma": "Davul kayıyorsa dizlerini biraz yaklaştır.",
+          "ipucu": "Eğik dursun, dizler tutsun.",
+          "en": {
+            "baslik": "Between your knees",
+            "anlatim": "Set the drum at a slant between your knees with the skin close to you. Both hands should reach the skin easily. The long body can tip over, so make sure the lower end rests on the floor. If your back hurts, stop and rest.",
+            "bak": "Does the drum stay put when you lift your hands?",
+            "kurtarma": "If it slides, bring your knees a little closer.",
+            "ipucu": "Keep it slanted, let the knees hold."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İlk dört vuruş",
+          "anlatim": "D harfi deriye elinle yaptığın tek vuruştur. Dörde kadar yavaşça say ve her sayıda sağ elinle hafifçe vur. Elin vurduktan sonra deride kalmasın, hemen kalksın.",
+          "bak": "Elin deriden hemen kalkıyor mu?",
+          "kontrol": "Dört ses eşit aralıkla geliyor.",
+          "kurtarma": "Ses boğuksa elini daha çabuk kaldır.",
+          "ipucu": "Vur ve kaldır.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Your first four strokes",
+            "anlatim": "The letter D is one stroke on the skin with your hand. Count slowly to four and tap lightly with your right hand on each number. Do not leave the hand on the skin: lift it at once.",
+            "bak": "Does your hand leave the skin right away?",
+            "kurtarma": "If it sounds muffled, lift your hand sooner.",
+            "ipucu": "Strike and lift."
+          }
+        }
+      ]
     },
     {
-     "tur": "durus",
-     "baslik": "Dizlerin arasına al",
-     "anlatim": "Davulu eğik biçimde dizlerinin arasına yerleştir, deri sana yakın olsun. İki elin de deriye rahatça ulaşmalı. Uzun gövde devrilebilir, bu yüzden alt ucunu yere dayadığından emin ol. Belin ağrırsa bırak ve dinlen.",
-     "bak": "Ellerini çekince davul yerinde duruyor mu?",
-     "kontrol": "İki elin de uzanmadan deriye değiyor.",
-     "kurtarma": "Davul kayıyorsa dizlerini biraz yaklaştır.",
-     "ipucu": "Eğik dursun, dizler tutsun.",
-     "en": {
-      "baslik": "Between your knees",
-      "anlatim": "Set the drum at a slant between your knees with the skin close to you. Both hands should reach the skin easily. The long body can tip over, so make sure the lower end rests on the floor. If your back hurts, stop and rest.",
-      "bak": "Does the drum stay put when you lift your hands?",
-      "kurtarma": "If it slides, bring your knees a little closer.",
-      "ipucu": "Keep it slanted, let the knees hold."
-     }
+      "id": "engalabi-2",
+      "enstruman": "engalabi",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sağ el ve sol el",
+      "en": "Right hand and left hand",
+      "alt": "İki eli sırayla kullan",
+      "alt_en": "Share the strokes between two hands",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sağ, bir sol",
+          "anlatim": "Engalabide iki el birlikte iş görür. Sekize kadar say: bir sağ, iki sol, sonra hep böyle sırayla. İki elin sesi birbirine benzesin.",
+          "bak": "Sol el sağ kadar rahat mı?",
+          "kontrol": "Gözünü kapatınca hangi elin vurduğunu ayırmak zor.",
+          "kurtarma": "Sol el zayıfsa sağ eli yumuşat, solu zorlama.",
+          "ipucu": "Sağ, sol, sağ, sol.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One right, one left",
+            "anlatim": "On the engalabi the two hands work together. Count to eight: right on one, left on two, and keep taking turns. Try to make both hands sound alike.",
+            "bak": "Is the left as relaxed as the right?",
+            "kurtarma": "If the left is weak, soften the right instead of forcing the left.",
+            "ipucu": "Right, left, right, left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki sağ, iki sol",
+          "anlatim": "Hız aynı kalsın, eller ikişer vursun: bir ve ikide sağ, üç ve dörtte sol. Dinleyen biri elin değiştiğini fark etmemeli.",
+          "bak": "Üçte el değişirken ses gecikiyor mu?",
+          "kontrol": "El değişse de aralıklar aynı kalıyor.",
+          "kurtarma": "Gecikiyorsan sol eli ikide hazır beklet.",
+          "ipucu": "Sıradaki el önceden hazır.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two rights, two lefts",
+            "anlatim": "Keep the speed and play two strokes with each hand: right on one and two, left on three and four. Someone listening should not notice the switch.",
+            "bak": "Is the sound late when you switch on three?",
+            "kurtarma": "If it is late, have the left hand ready during two.",
+            "ipucu": "The next hand waits, ready."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Araya sessizlik koy",
+          "anlatim": "Bu kez birde sağ, üçte sol vursun. İki ve dört sessizdir. Sessiz sayılarda elini havada tut, saymayı sürdür.",
+          "bak": "İki ve dörtte iki elin de havada mı?",
+          "kontrol": "Vuruşlar arasında boş birer sayı duyuyorsun.",
+          "kurtarma": "Boşluk kısalıyorsa ikiyi ve dördü fısılda.",
+          "ipucu": "Çizgi gördüğün yerde sus.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Put silence in between",
+            "anlatim": "Now play right on one and left on three. Two and four are silent. Keep your hands in the air on the silent counts and go on counting.",
+            "bak": "Are both hands up on two and four?",
+            "kurtarma": "If the gap shrinks, whisper two and four.",
+            "ipucu": "A dash means rest."
+          }
+        }
+      ]
     },
     {
-     "tur": "vurmali",
-     "baslik": "İlk dört vuruş",
-     "anlatim": "D harfi deriye elinle yaptığın tek vuruştur. Dörde kadar yavaşça say ve her sayıda sağ elinle hafifçe vur. Elin vurduktan sonra deride kalmasın, hemen kalksın.",
-     "bak": "Elin deriden hemen kalkıyor mu?",
-     "kontrol": "Dört ses eşit aralıkla geliyor.",
-     "kurtarma": "Ses boğuksa elini daha çabuk kaldır.",
-     "ipucu": "Vur ve kaldır.",
-     "hedef": {
-      "desen": "DDDD",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Your first four strokes",
-      "anlatim": "The letter D is one stroke on the skin with your hand. Count slowly to four and tap lightly with your right hand on each number. Do not leave the hand on the skin: lift it at once.",
-      "bak": "Does your hand leave the skin right away?",
-      "kurtarma": "If it sounds muffled, lift your hand sooner.",
-      "ipucu": "Strike and lift."
-     }
+      "id": "engalabi-3",
+      "enstruman": "engalabi",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Boşluğun yeri değişir",
+      "en": "The gap moves",
+      "alt": "Susu ölçünün farklı yerlerine taşı",
+      "alt_en": "Move the rest around the bar",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Dörtte sus",
+          "anlatim": "Bir, iki, üçte vur, dörtte sus. Elleri sırayla kullan: sağ, sol, sağ. İki tur çal ve ikinci tura tam birde gir.",
+          "bak": "İkinci tur zamanında başlıyor mu?",
+          "kontrol": "Her üç vuruştan sonra bir sayılık boşluk var.",
+          "kurtarma": "Tur erken başlıyorsa dörtte başınla selam ver.",
+          "ipucu": "Üç vuruş, bir nefes.",
+          "hedef": {
+            "desen": "DDD-DDD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Rest on four",
+            "anlatim": "Play on one, two and three, rest on four. Take turns: right, left, right. Play two rounds and come in exactly on one the second time.",
+            "bak": "Does the second round start on time?",
+            "kurtarma": "If you start early, nod your head on four.",
+            "ipucu": "Three strokes, one breath."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçte sus",
+          "anlatim": "Şimdi boşluk üçe geçti: bir, iki ve dörtte vur. Dördün hemen ardından yeni turun biri gelir, bu yüzden iki vuruş yan yana duyulur.",
+          "bak": "Dört ile bir peş peşe geliyor mu?",
+          "kontrol": "Boşluk hep üçüncü sayıda kalıyor.",
+          "kurtarma": "Karışıyorsa önce sayıları söyle, üçü sessiz geç.",
+          "ipucu": "Bir, iki, sus, dört.",
+          "hedef": {
+            "desen": "DD-DDD-D",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "The gap moves to three: play on one, two and four. Right after four comes the next one, so you hear two strokes side by side.",
+            "bak": "Do four and one follow each other?",
+            "kurtarma": "If you get mixed up, say the numbers first and leave three silent.",
+            "ipucu": "One, two, rest, four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birde sus",
+          "anlatim": "En zoru bu: birde sus, iki, üç, dörtte vur. Biri içinden kuvvetle duy ama çalma. İki tur boyunca aynı kal.",
+          "bak": "İlk sayıda ellerin gerçekten duruyor mu?",
+          "kontrol": "Her tur sessizlikle başlıyor.",
+          "kurtarma": "Birde vuruyorsan o sayıda ayağını yere bas.",
+          "ipucu": "Ayak biri tutar, eller bekler.",
+          "hedef": {
+            "desen": "-DDD-DDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Rest on one",
+            "anlatim": "This is the hardest: rest on one, play on two, three and four. Feel the one strongly inside, but do not play it. Stay the same for two rounds.",
+            "bak": "Do your hands really stop on the first count?",
+            "kurtarma": "If you strike on one, tap your foot there instead.",
+            "ipucu": "The foot keeps one, the hands wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "engalabi-4",
+      "enstruman": "engalabi",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sayıyı ikiye böl",
+      "en": "Split the beat in two",
+      "alt": "Bir sayıya iki vuruş sığdır",
+      "alt_en": "Fit two strokes into one count",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Aralardaki ve",
+          "anlatim": "Bir ve iki ve üç ve dört ve diye say. Hem sayıda hem ve sözünde vur: sağ el sayılarda, sol el ve sözlerinde. Sekiz vuruş eşit olsun.",
+          "bak": "Sol el tam ve derken mi iniyor?",
+          "kontrol": "Sekiz vuruş arasında uzun bir boşluk yok.",
+          "kurtarma": "Sıkışıyorsan tempoyu düşür, saymayı bırakma.",
+          "ipucu": "Sağ sayıda, sol ve sözünde.",
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The and in between",
+            "anlatim": "Count one and two and three and four and. Strike on every number and on every and: right hand on numbers, left hand on ands. Make the eight strokes even.",
+            "bak": "Does the left land exactly on the and?",
+            "kurtarma": "If it feels rushed, slow down but keep counting.",
+            "ipucu": "Right on numbers, left on ands."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun, kısa kısa",
+          "anlatim": "Birde ve üçte tek vuruş yap. İkide ve dörtte iki vuruş yap: iki ve, dört ve. Ağzınla dan, daka, dan, daka diyerek başla.",
+          "bak": "Tek vuruşlardan sonra beklediğini duyuyor musun?",
+          "kontrol": "Bir uzun, iki kısa vuruş sırayla geliyor.",
+          "kurtarma": "Kısalar taşarsa önce yalnız ağzınla söyle.",
+          "ipucu": "Dan, daka.",
+          "hedef": {
+            "desen": "D-DDD-DD",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Long, short short",
+            "anlatim": "Play one stroke on one and three. Play two strokes on two and four: two and, four and. Begin by saying dan, daka, dan, daka.",
+            "bak": "Can you hear the wait after each single stroke?",
+            "kurtarma": "If the short ones spill over, say it with your mouth first.",
+            "ipucu": "Dan, daka."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa kısa öne geçti",
+          "anlatim": "Şimdi ters çevir: birde ve üçte iki kısa vuruş, ikide ve dörtte tek vuruş. Daka, dan, daka, dan. Tempo önceki adımla aynı kalsın.",
+          "bak": "Çift vuruşa sağ elle mi başlıyorsun?",
+          "kontrol": "Her tur iki kısa vuruşla açılıyor.",
+          "kurtarma": "Eski kalıba dönüyorsan dur ve bir ölçü yalnız söyle.",
+          "ipucu": "Daka, dan.",
+          "hedef": {
+            "desen": "DDD-DDD-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The short ones go first",
+            "anlatim": "Turn it around: two short strokes on one and three, a single stroke on two and four. Daka, dan, daka, dan. Keep the tempo of the last step.",
+            "bak": "Do you start each pair with the right hand?",
+            "kurtarma": "If you slip back, stop and say one bar aloud.",
+            "ipucu": "Daka, dan."
+          }
+        }
+      ]
+    },
+    {
+      "id": "engalabi-5",
+      "enstruman": "engalabi",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Vuruşların arasına gir",
+      "en": "Slip between the beats",
+      "alt": "Araya düşen vuruşu ve baakisimba kalıbını dene",
+      "alt_en": "Try strokes in the gaps and the baakisimba pattern",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kayan ritmi dinle",
+          "anlatim": "Uganda'nın saray dansı baakisimbada ana ezgiyi embuutu adlı davul başlatır, engalabi ise vuruşları kaydırarak ritmi canlandırır. Bir baakisimba kaydı bul, ayağınla ana vuruşu tut ve araya giren davulu ara.",
+          "bak": "Ayağının inmediği yerde vuruş duyuyor musun?",
+          "kontrol": "Ayak vuruşlarının arasına düşen en az bir ses buldun.",
+          "kurtarma": "Kaybolursan yalnız ayağını sürdür, sesler yerini bulur.",
+          "ipucu": "Ayak ana vuruş, davul arası.",
+          "en": {
+            "baslik": "Hear the shifted beat",
+            "anlatim": "In baakisimba, a court dance of Uganda, a drum called the embuutu starts the main melody, while the engalabi livens the rhythm by shifting strokes. Find a baakisimba recording, tap the main beat with your foot and look for the drum in between.",
+            "bak": "Do you hear strokes where your foot is up?",
+            "kurtarma": "If you get lost, just keep the foot going and the sounds will settle.",
+            "ipucu": "Foot on the beat, drum between."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yalnız ve sözünde",
+          "anlatim": "Ayağın sayılarda yere bassın, ellerin yalnız ve sözünde vursun. Bir ve iki ve üç ve dört ve: sayılarda davul susar.",
+          "bak": "Ayak ve el sırayla mı iniyor?",
+          "kontrol": "Ayakla el hiç aynı anda inmiyor.",
+          "kurtarma": "Birleşiyorlarsa ayak, el, ayak, el diye söyle.",
+          "ipucu": "Ayak iner, el yanıtlar.",
+          "hedef": {
+            "desen": "-D-D-D-D",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Only on the and",
+            "anlatim": "Let your foot tap the numbers while your hands play only on the ands. One and two and three and four and: the drum is silent on the numbers.",
+            "bak": "Do foot and hand take turns?",
+            "kurtarma": "If they land together, say foot, hand, foot, hand.",
+            "ipucu": "The foot falls, the hand replies."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sayıyı üçe böl",
+          "anlatim": "Her sayıyı bir-ki-üç diye üç eşit parçaya böl. Yalnız ilk parçada sol elinle vur, öbür ikisini içinden say. Dört sayıda dört vuruş yaparsın, ama üçlü salınımı sen duyarsın.",
+          "bak": "Üç parça eşit uzunlukta mı?",
+          "kontrol": "Vuruşların arasına iki küçük sayı sığıyor.",
+          "kurtarma": "İkiye kayıyorsan a-ra-ba gibi üç heceli bir söz söyle.",
+          "ipucu": "Dışından bir, içinden üç.",
+          "hedef": {
+            "desen": "D--D--D--D--",
+            "tempo": 60,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Split the count in three",
+            "anlatim": "Divide each count into three equal parts and say one-two-three. Strike only on the first part with your left hand and count the other two silently. Four counts hold four strokes, but you will feel the swing in three.",
+            "bak": "Are the three parts equally long?",
+            "kurtarma": "If you drift into two, say a word with three syllables.",
+            "ipucu": "One outside, three inside."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Baakisimbada engalabi",
+          "anlatim": "Üçe bölmeyi sürdür: ilk parçada sol, üçüncü parçada sağ el vursun, ortası boş kalsın. Bir araştırmacının baakisimba dansı için yazdığı temel engalabi kalıbı budur. Topluluk birde ve üçte el çırpar.",
+          "bak": "Sağ elin vuruşu bir sonraki sola yakın mı?",
+          "kontrol": "Uzun, kısa, uzun, kısa diye sallanan bir akış duyuyorsun.",
+          "kurtarma": "Düzleşiyorsa ortadaki parçayı fısılda.",
+          "ipucu": "Sol uzun, sağ kısa.",
+          "hedef": {
+            "desen": "D-DD-DD-DD-D",
+            "tempo": 60,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "The engalabi in baakisimba",
+            "anlatim": "Keep dividing by three: strike left on the first part and right on the third, and leave the middle empty. This is the basic engalabi pattern a researcher wrote down for the baakisimba dance. The group claps on one and three.",
+            "bak": "Does the right stroke sit close to the next left?",
+            "kurtarma": "If it turns straight, whisper the middle part.",
+            "ipucu": "Long left, short right."
+          }
+        }
+      ]
+    },
+    {
+      "id": "engalabi-6",
+      "enstruman": "engalabi",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve yanıt",
+      "en": "Question and answer",
+      "alt": "İki kısa cümleyi birleştirip küçük bir parça çal",
+      "alt_en": "Join two short phrases into a little piece",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu öğren",
+          "anlatim": "Soru cümlesi düzdür: birde, ikide, üçte, üçün ardındaki ve sözünde ve dörtte vur. Toplam beş vuruş var. Son vuruştan sonra elini kaldır.",
+          "bak": "Üçte iki vuruş yaptın mı?",
+          "kontrol": "Beş vuruş sayıyorsun ve sonuncusu dörtte.",
+          "kurtarma": "Fazla vuruyorsan önce dan, dan, daka, dan de.",
+          "ipucu": "Dan, dan, daka, dan.",
+          "hedef": {
+            "desen": "D-D-DDD-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Learn the question",
+            "anlatim": "The question is straight: strike on one, two, three, the and after three, and four. That makes five strokes. Lift your hand after the last one.",
+            "bak": "Did you play two strokes on three?",
+            "kurtarma": "If you add extra ones, say dan, dan, daka, dan first.",
+            "ipucu": "Dan, dan, daka, dan."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yanıtı öğren",
+          "anlatim": "Yanıt kayarak başlar: birin ve ikinin ardındaki ve sözlerinde vur. Sonra üçte, üçün ardındaki ve sözünde ve dörtte vur. Yine beş vuruş eder.",
+          "bak": "İlk vuruş birden sonra mı geliyor?",
+          "kontrol": "Yanıt kısa bir sessizlikle açılıyor.",
+          "kurtarma": "Birde vuruyorsan o sayıda yalnız ayağını indir.",
+          "ipucu": "Bekle, vur, bekle, vur, daka, dan.",
+          "hedef": {
+            "desen": "-D-DDDD-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Learn the answer",
+            "anlatim": "The answer starts shifted: strike on the ands after one and two. Then strike on three, the and after three, and four. Again that is five strokes.",
+            "bak": "Does the first stroke come after one?",
+            "kurtarma": "If you strike on one, drop only your foot there.",
+            "ipucu": "Wait, hit, wait, hit, daka, dan."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkisini birleştir",
+          "anlatim": "Önce soruyu, durmadan ardından yanıtı çal. Sekiz sayılık küçük parçan hazır. İki kez dön. Bu parça alıştırma için yazıldı.",
+          "bak": "Yanıta geçerken sayman sürüyor mu?",
+          "kontrol": "Düz başlayan cümleyi kaymış başlayan cümle izliyor.",
+          "kurtarma": "Geçişte takılıyorsan yalnız dört ve bir arasını yinele.",
+          "ipucu": "Düz sor, kaydırarak yanıtla.",
+          "hedef": {
+            "desen": "D-D-DDD--D-DDDD-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Join the two",
+            "anlatim": "Play the question and go straight into the answer. Your little eight-count piece is ready. Go round twice. It was written for practice.",
+            "bak": "Do you keep counting into the answer?",
+            "kurtarma": "If you trip at the join, repeat just from four to one.",
+            "ipucu": "Ask straight, answer shifted."
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "engalabi-2",
-   "enstruman": "engalabi",
-   "seviye": "Çırak",
-   "sira": 2,
-   "baslik": "Sağ el ve sol el",
-   "en": "Right hand and left hand",
-   "alt": "İki eli sırayla kullan",
-   "alt_en": "Share the strokes between two hands",
-   "dk": 3,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Bir sağ, bir sol",
-     "anlatim": "Engalabide iki el birlikte iş görür. Sekize kadar say: bir sağ, iki sol, sonra hep böyle sırayla. İki elin sesi birbirine benzesin.",
-     "bak": "Sol el sağ kadar rahat mı?",
-     "kontrol": "Gözünü kapatınca hangi elin vurduğunu ayırmak zor.",
-     "kurtarma": "Sol el zayıfsa sağ eli yumuşat, solu zorlama.",
-     "ipucu": "Sağ, sol, sağ, sol.",
-     "hedef": {
-      "desen": "DDDDDDDD",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "One right, one left",
-      "anlatim": "On the engalabi the two hands work together. Count to eight: right on one, left on two, and keep taking turns. Try to make both hands sound alike.",
-      "bak": "Is the left as relaxed as the right?",
-      "kurtarma": "If the left is weak, soften the right instead of forcing the left.",
-      "ipucu": "Right, left, right, left."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "İki sağ, iki sol",
-     "anlatim": "Hız aynı kalsın, eller ikişer vursun: bir ve ikide sağ, üç ve dörtte sol. Dinleyen biri elin değiştiğini fark etmemeli.",
-     "bak": "Üçte el değişirken ses gecikiyor mu?",
-     "kontrol": "El değişse de aralıklar aynı kalıyor.",
-     "kurtarma": "Gecikiyorsan sol eli ikide hazır beklet.",
-     "ipucu": "Sıradaki el önceden hazır.",
-     "hedef": {
-      "desen": "DDDD",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Two rights, two lefts",
-      "anlatim": "Keep the speed and play two strokes with each hand: right on one and two, left on three and four. Someone listening should not notice the switch.",
-      "bak": "Is the sound late when you switch on three?",
-      "kurtarma": "If it is late, have the left hand ready during two.",
-      "ipucu": "The next hand waits, ready."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Araya sessizlik koy",
-     "anlatim": "Bu kez birde sağ, üçte sol vursun. İki ve dört sessizdir. Sessiz sayılarda elini havada tut, saymayı sürdür.",
-     "bak": "İki ve dörtte iki elin de havada mı?",
-     "kontrol": "Vuruşlar arasında boş birer sayı duyuyorsun.",
-     "kurtarma": "Boşluk kısalıyorsa ikiyi ve dördü fısılda.",
-     "ipucu": "Çizgi gördüğün yerde sus.",
-     "hedef": {
-      "desen": "D-D-D-D-",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Put silence in between",
-      "anlatim": "Now play right on one and left on three. Two and four are silent. Keep your hands in the air on the silent counts and go on counting.",
-      "bak": "Are both hands up on two and four?",
-      "kurtarma": "If the gap shrinks, whisper two and four.",
-      "ipucu": "A dash means rest."
-     }
-    }
-   ]
-  },
-  {
-   "id": "engalabi-3",
-   "enstruman": "engalabi",
-   "seviye": "Çırak",
-   "sira": 3,
-   "baslik": "Boşluğun yeri değişir",
-   "en": "The gap moves",
-   "alt": "Susu ölçünün farklı yerlerine taşı",
-   "alt_en": "Move the rest around the bar",
-   "dk": 3,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Dörtte sus",
-     "anlatim": "Bir, iki, üçte vur, dörtte sus. Elleri sırayla kullan: sağ, sol, sağ. İki tur çal ve ikinci tura tam birde gir.",
-     "bak": "İkinci tur zamanında başlıyor mu?",
-     "kontrol": "Her üç vuruştan sonra bir sayılık boşluk var.",
-     "kurtarma": "Tur erken başlıyorsa dörtte başınla selam ver.",
-     "ipucu": "Üç vuruş, bir nefes.",
-     "hedef": {
-      "desen": "DDD-DDD-",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Rest on four",
-      "anlatim": "Play on one, two and three, rest on four. Take turns: right, left, right. Play two rounds and come in exactly on one the second time.",
-      "bak": "Does the second round start on time?",
-      "kurtarma": "If you start early, nod your head on four.",
-      "ipucu": "Three strokes, one breath."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Üçte sus",
-     "anlatim": "Şimdi boşluk üçe geçti: bir, iki ve dörtte vur. Dördün hemen ardından yeni turun biri gelir, bu yüzden iki vuruş yan yana duyulur.",
-     "bak": "Dört ile bir peş peşe geliyor mu?",
-     "kontrol": "Boşluk hep üçüncü sayıda kalıyor.",
-     "kurtarma": "Karışıyorsa önce sayıları söyle, üçü sessiz geç.",
-     "ipucu": "Bir, iki, sus, dört.",
-     "hedef": {
-      "desen": "DD-DDD-D",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Rest on three",
-      "anlatim": "The gap moves to three: play on one, two and four. Right after four comes the next one, so you hear two strokes side by side.",
-      "bak": "Do four and one follow each other?",
-      "kurtarma": "If you get mixed up, say the numbers first and leave three silent.",
-      "ipucu": "One, two, rest, four."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Birde sus",
-     "anlatim": "En zoru bu: birde sus, iki, üç, dörtte vur. Biri içinden kuvvetle duy ama çalma. İki tur boyunca aynı kal.",
-     "bak": "İlk sayıda ellerin gerçekten duruyor mu?",
-     "kontrol": "Her tur sessizlikle başlıyor.",
-     "kurtarma": "Birde vuruyorsan o sayıda ayağını yere bas.",
-     "ipucu": "Ayak biri tutar, eller bekler.",
-     "hedef": {
-      "desen": "-DDD-DDD",
-      "tempo": 60,
-      "bolum": 1
-     },
-     "en": {
-      "baslik": "Rest on one",
-      "anlatim": "This is the hardest: rest on one, play on two, three and four. Feel the one strongly inside, but do not play it. Stay the same for two rounds.",
-      "bak": "Do your hands really stop on the first count?",
-      "kurtarma": "If you strike on one, tap your foot there instead.",
-      "ipucu": "The foot keeps one, the hands wait."
-     }
-    }
-   ]
-  },
-  {
-   "id": "engalabi-4",
-   "enstruman": "engalabi",
-   "seviye": "Çırak",
-   "sira": 4,
-   "baslik": "Sayıyı ikiye böl",
-   "en": "Split the beat in two",
-   "alt": "Bir sayıya iki vuruş sığdır",
-   "alt_en": "Fit two strokes into one count",
-   "dk": 3,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Aralardaki ve",
-     "anlatim": "Bir ve iki ve üç ve dört ve diye say. Hem sayıda hem ve sözünde vur: sağ el sayılarda, sol el ve sözlerinde. Sekiz vuruş eşit olsun.",
-     "bak": "Sol el tam ve derken mi iniyor?",
-     "kontrol": "Sekiz vuruş arasında uzun bir boşluk yok.",
-     "kurtarma": "Sıkışıyorsan tempoyu düşür, saymayı bırakma.",
-     "ipucu": "Sağ sayıda, sol ve sözünde.",
-     "hedef": {
-      "desen": "DDDDDDDD",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "The and in between",
-      "anlatim": "Count one and two and three and four and. Strike on every number and on every and: right hand on numbers, left hand on ands. Make the eight strokes even.",
-      "bak": "Does the left land exactly on the and?",
-      "kurtarma": "If it feels rushed, slow down but keep counting.",
-      "ipucu": "Right on numbers, left on ands."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Uzun, kısa kısa",
-     "anlatim": "Birde ve üçte tek vuruş yap. İkide ve dörtte iki vuruş yap: iki ve, dört ve. Ağzınla dan, daka, dan, daka diyerek başla.",
-     "bak": "Tek vuruşlardan sonra beklediğini duyuyor musun?",
-     "kontrol": "Bir uzun, iki kısa vuruş sırayla geliyor.",
-     "kurtarma": "Kısalar taşarsa önce yalnız ağzınla söyle.",
-     "ipucu": "Dan, daka.",
-     "hedef": {
-      "desen": "D-DDD-DD",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Long, short short",
-      "anlatim": "Play one stroke on one and three. Play two strokes on two and four: two and, four and. Begin by saying dan, daka, dan, daka.",
-      "bak": "Can you hear the wait after each single stroke?",
-      "kurtarma": "If the short ones spill over, say it with your mouth first.",
-      "ipucu": "Dan, daka."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Kısa kısa öne geçti",
-     "anlatim": "Şimdi ters çevir: birde ve üçte iki kısa vuruş, ikide ve dörtte tek vuruş. Daka, dan, daka, dan. Tempo önceki adımla aynı kalsın.",
-     "bak": "Çift vuruşa sağ elle mi başlıyorsun?",
-     "kontrol": "Her tur iki kısa vuruşla açılıyor.",
-     "kurtarma": "Eski kalıba dönüyorsan dur ve bir ölçü yalnız söyle.",
-     "ipucu": "Daka, dan.",
-     "hedef": {
-      "desen": "DDD-DDD-",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "The short ones go first",
-      "anlatim": "Turn it around: two short strokes on one and three, a single stroke on two and four. Daka, dan, daka, dan. Keep the tempo of the last step.",
-      "bak": "Do you start each pair with the right hand?",
-      "kurtarma": "If you slip back, stop and say one bar aloud.",
-      "ipucu": "Daka, dan."
-     }
-    }
-   ]
-  },
-  {
-   "id": "engalabi-5",
-   "enstruman": "engalabi",
-   "seviye": "Çırak",
-   "sira": 5,
-   "baslik": "Vuruşların arasına gir",
-   "en": "Slip between the beats",
-   "alt": "Engalabinin işi olan kaydırmayı dene",
-   "alt_en": "Try syncopation, the engalabi's job",
-   "dk": 4,
-   "adimlar": [
-    {
-     "tur": "serbest",
-     "baslik": "Kayan ritmi dinle",
-     "anlatim": "Uganda'nın saray dansı baakisimbada ana ezgiyi embuutu adlı davul başlatır, engalabi ise vuruşları kaydırarak ritmi canlandırır. Bir baakisimba kaydı bul, ayağınla ana vuruşu tut ve araya giren davulu ara.",
-     "bak": "Ayağının inmediği yerde vuruş duyuyor musun?",
-     "kontrol": "Ayak vuruşlarının arasına düşen en az bir ses buldun.",
-     "kurtarma": "Kaybolursan yalnız ayağını sürdür, sesler yerini bulur.",
-     "ipucu": "Ayak ana vuruş, davul arası.",
-     "en": {
-      "baslik": "Hear the shifted beat",
-      "anlatim": "In baakisimba, a court dance of Uganda, a drum called the embuutu starts the main melody, while the engalabi livens the rhythm by shifting strokes. Find a baakisimba recording, tap the main beat with your foot and look for the drum in between.",
-      "bak": "Do you hear strokes where your foot is up?",
-      "kurtarma": "If you get lost, just keep the foot going and the sounds will settle.",
-      "ipucu": "Foot on the beat, drum between."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Yalnız ve sözünde",
-     "anlatim": "Ayağın sayılarda yere bassın, ellerin yalnız ve sözünde vursun. Bir ve iki ve üç ve dört ve: sayılarda davul susar.",
-     "bak": "Ayak ve el sırayla mı iniyor?",
-     "kontrol": "Ayakla el hiç aynı anda inmiyor.",
-     "kurtarma": "Birleşiyorlarsa ayak, el, ayak, el diye söyle.",
-     "ipucu": "Ayak iner, el yanıtlar.",
-     "hedef": {
-      "desen": "-D-D-D-D",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Only on the and",
-      "anlatim": "Let your foot tap the numbers while your hands play only on the ands. One and two and three and four and: the drum is silent on the numbers.",
-      "bak": "Do foot and hand take turns?",
-      "kurtarma": "If they land together, say foot, hand, foot, hand.",
-      "ipucu": "The foot falls, the hand replies."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Bir düz, bir kaymış",
-     "anlatim": "Birde vur, sonra ikinin ardındaki ve sözünde vur. Üçte vur, sonra dördün ardındaki ve sözünde vur. Bu bizim alıştırma kalıbımızdır, geleneksel kalıp değildir.",
-     "bak": "İki ve dört sayılarında sessiz kalıyor musun?",
-     "kontrol": "Bir düz vuruşu bir gecikmiş vuruş izliyor.",
-     "kurtarma": "Zorlanırsan ikiyi ve dördü ayağınla belirginleştir.",
-     "ipucu": "Bir, iki VE, üç, dört VE.",
-     "hedef": {
-      "desen": "D--DD--D",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "One straight, one shifted",
-      "anlatim": "Strike on one, then on the and after two. Strike on three, then on the and after four. This is our own exercise, not a traditional pattern.",
-      "bak": "Are you silent on the numbers two and four?",
-      "kurtarma": "If it is hard, make two and four clear with your foot.",
-      "ipucu": "One, two AND, three, four AND."
-     }
-    }
-   ]
-  },
-  {
-   "id": "engalabi-6",
-   "enstruman": "engalabi",
-   "seviye": "Çırak",
-   "sira": 6,
-   "baslik": "Soru ve yanıt",
-   "en": "Question and answer",
-   "alt": "İki kısa cümleyi birleştirip küçük bir parça çal",
-   "alt_en": "Join two short phrases into a little piece",
-   "dk": 4,
-   "adimlar": [
-    {
-     "tur": "vurmali",
-     "baslik": "Soruyu öğren",
-     "anlatim": "Soru cümlesi düzdür: birde, ikide, üçte, üçün ardındaki ve sözünde ve dörtte vur. Toplam beş vuruş var. Son vuruştan sonra elini kaldır.",
-     "bak": "Üçte iki vuruş yaptın mı?",
-     "kontrol": "Beş vuruş sayıyorsun ve sonuncusu dörtte.",
-     "kurtarma": "Fazla vuruyorsan önce dan, dan, daka, dan de.",
-     "ipucu": "Dan, dan, daka, dan.",
-     "hedef": {
-      "desen": "D-D-DDD-",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Learn the question",
-      "anlatim": "The question is straight: strike on one, two, three, the and after three, and four. That makes five strokes. Lift your hand after the last one.",
-      "bak": "Did you play two strokes on three?",
-      "kurtarma": "If you add extra ones, say dan, dan, daka, dan first.",
-      "ipucu": "Dan, dan, daka, dan."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "Yanıtı öğren",
-     "anlatim": "Yanıt kayarak başlar: birin ve ikinin ardındaki ve sözlerinde vur. Sonra üçte, üçün ardındaki ve sözünde ve dörtte vur. Yine beş vuruş eder.",
-     "bak": "İlk vuruş birden sonra mı geliyor?",
-     "kontrol": "Yanıt kısa bir sessizlikle açılıyor.",
-     "kurtarma": "Birde vuruyorsan o sayıda yalnız ayağını indir.",
-     "ipucu": "Bekle, vur, bekle, vur, daka, dan.",
-     "hedef": {
-      "desen": "-D-DDDD-",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Learn the answer",
-      "anlatim": "The answer starts shifted: strike on the ands after one and two. Then strike on three, the and after three, and four. Again that is five strokes.",
-      "bak": "Does the first stroke come after one?",
-      "kurtarma": "If you strike on one, drop only your foot there.",
-      "ipucu": "Wait, hit, wait, hit, daka, dan."
-     }
-    },
-    {
-     "tur": "vurmali",
-     "baslik": "İkisini birleştir",
-     "anlatim": "Önce soruyu, durmadan ardından yanıtı çal. Sekiz sayılık küçük parçan hazır. İki kez dön. Bu parça alıştırma için yazıldı.",
-     "bak": "Yanıta geçerken sayman sürüyor mu?",
-     "kontrol": "Düz başlayan cümleyi kaymış başlayan cümle izliyor.",
-     "kurtarma": "Geçişte takılıyorsan yalnız dört ve bir arasını yinele.",
-     "ipucu": "Düz sor, kaydırarak yanıtla.",
-     "hedef": {
-      "desen": "D-D-DDD--D-DDDD-",
-      "tempo": 50,
-      "bolum": 2
-     },
-     "en": {
-      "baslik": "Join the two",
-      "anlatim": "Play the question and go straight into the answer. Your little eight-count piece is ready. Go round twice. It was written for practice.",
-      "bak": "Do you keep counting into the answer?",
-      "kurtarma": "If you trip at the join, repeat just from four to one.",
-      "ipucu": "Ask straight, answer shifted."
-     }
-    }
-   ]
-  }
- ]
+  ]
 }

@@ -1,0 +1,374 @@
+{
+  "dersler": [
+    {
+      "id": "arghul-1",
+      "enstruman": "arghul",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İki boru, tek ağız",
+      "en": "Two pipes, one mouth",
+      "alt": "Tutuş ve ilk nefesler",
+      "alt_en": "Grip and first breaths",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Altı deliği kapat",
+          "anlatim": "Arghul yan yana bağlı iki kamış borudur. Kısa boruda altı delik var, uzun boruda yok. Sağ elinin üç parmağıyla üstteki üç deliği, sol elinle alttaki üç deliği kapat.",
+          "bak": "Altı deliğin hepsi parmak altında mı?",
+          "kontrol": "Parmaklarını kaldırınca derinde altı yuvarlak iz görüyorsun.",
+          "kurtarma": "İz yarımsa o parmağı deliğin ortasına kaydır.",
+          "ipucu": "Sağ el üstte, sol el altta.",
+          "en": {
+            "baslik": "Cover the six holes",
+            "anlatim": "The arghul is two cane pipes tied side by side. The short pipe has six holes, the long one has none. Cover the three upper holes with three fingers of your right hand and the three lower holes with your left.",
+            "bak": "Are all six holes under a finger?",
+            "kurtarma": "If a mark is only half there, slide that finger to the middle of the hole.",
+            "ipucu": "Right hand on top, left hand below."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki kamışı birden üfle",
+          "anlatim": "İki kamış ucunu birlikte, bütünüyle ağzına al. X nefesle başlattığın sestir. Birde başlat, dörde kadar sürdür. Arada nefes al. Başın dönerse bırak ve dinlen.",
+          "bak": "İki borudan da ses geliyor mu?",
+          "kontrol": "Bir borudan değil, iki borudan ses duyuyorsun.",
+          "kurtarma": "Bir boru susuyorsa iki ucu ağzında yan yana hizala.",
+          "ipucu": "Dudağın kamışa değil, arkasına kapanır.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Blow both reeds at once",
+            "anlatim": "Take both reed tips together, completely inside your mouth. X is a sound you start with your breath. Start on one and hold through four. Breathe in between. If you feel dizzy, stop and rest.",
+            "bak": "Are both pipes sounding?",
+            "kurtarma": "If one pipe is silent, line the two tips up side by side in your mouth.",
+            "ipucu": "Your lips close behind the reeds, not on them."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa kes, yeniden başlat",
+          "anlatim": "Şimdi sesi ikiye indir. Birde ve üçte nefesle başlat, iki ve dörtte sus. Altı delik hep kapalı kalsın. Uçları dişinle ısırma, kamış incedir.",
+          "bak": "Her ses aynı anda iki boruda mı başlıyor?",
+          "kontrol": "Dört ayrı ses ve aralarında temiz sessizlik var.",
+          "kurtarma": "Ses geç geliyorsa biraz daha kararlı üfle.",
+          "ipucu": "Nefes başlatır, nefes keser.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Stop short, start again",
+            "anlatim": "Now shorten the sound. Start with your breath on one and three, be silent on two and four. Keep all six holes covered. Do not bite the tips, the cane is thin.",
+            "bak": "Does every sound start in both pipes at once?",
+            "kurtarma": "If the sound comes late, blow a little more firmly.",
+            "ipucu": "Breath starts it, breath stops it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arghul-2",
+      "enstruman": "arghul",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Duran ses, gezen ses",
+      "en": "The sound that stays, the sound that moves",
+      "alt": "Dem borusu ve melodi borusu",
+      "alt_en": "Drone pipe and melody pipe",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "En alt deliği aç",
+          "anlatim": "İlk dört sayıda bütün delikler kapalı çal. İkinci dört sayıda en alttaki deliğin parmağını kaldır. Yalnız kısa borunun sesi değişir; uzun boru hep aynı sesi verir.",
+          "bak": "İki sesten hangisinin yerinde kaldığını ayırabiliyor musun?",
+          "kontrol": "Bir ses değişirken öbürü aynı kalıyor.",
+          "kurtarma": "Kalkan parmak dışındakiler oynuyorsa önce sessizce dene.",
+          "ipucu": "Uzun boru zemindir.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Open the lowest hole",
+            "anlatim": "Play the first four counts with all holes covered. For the second four, lift the finger from the lowest hole. Only the short pipe changes; the long pipe keeps one sound.",
+            "bak": "Can you tell which of the two sounds stays put?",
+            "kurtarma": "If other fingers move too, try it silently first.",
+            "ipucu": "The long pipe is the ground."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Nefesi kesmeden parmak değiştir",
+          "anlatim": "Birde sesi başlat ve sekize kadar üfle. Üçte en alt parmağı kaldır, beşte kapat, yedide yine kaldır. Nefesin tek parça kalsın. Yetmezse altıda bırak.",
+          "bak": "Parmak oynarken uzun borunun sesi kesiliyor mu?",
+          "kontrol": "Tek nefeste melodi üç kez değişiyor.",
+          "kurtarma": "Ses titriyorsa parmağı daha az kaldır.",
+          "ipucu": "Parmak oynar, nefes oynamaz.",
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 80,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Change fingers without stopping the breath",
+            "anlatim": "Start the sound on one and blow through eight. Lift the lowest finger on three, cover on five, lift again on seven. Keep the breath in one piece. If you run out, let go at six.",
+            "bak": "Does the long pipe stop when your finger moves?",
+            "kurtarma": "If the sound shakes, lift the finger less.",
+            "ipucu": "The finger moves, the breath does not."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki parmakla gez",
+          "anlatim": "Dört eşit ses çal. Birde hepsi kapalı, ikide en alt delik açık, üçte alttaki iki delik açık, dörtte yine yalnız en alt delik açık. Sonra başa dön.",
+          "bak": "Dört ses sırayla değişiyor mu?",
+          "kontrol": "Melodi bir yere gidip aynı yoldan dönüyor.",
+          "kurtarma": "Karışıyorsan önce yalnız parmakları say: sıfır, bir, iki, bir.",
+          "ipucu": "Sıfır, bir, iki, bir.",
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Wander with two fingers",
+            "anlatim": "Play four even sounds. One: all covered. Two: lowest hole open. Three: two lowest holes open. Four: only the lowest open again. Then go round once more.",
+            "bak": "Do the sounds change step by step?",
+            "kurtarma": "If you get lost, count only the open holes: none, one, two, one.",
+            "ipucu": "None, one, two, one."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arghul-3",
+      "enstruman": "arghul",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yanaktaki hava",
+      "en": "Air in your cheeks",
+      "alt": "Kesintisiz sese ilk adım",
+      "alt_en": "A first step toward unbroken sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Çalgısız dene",
+          "anlatim": "Arghul ustaları sesi hiç kesmeden üfler; buna döngüsel nefes denir. Çalgıyı bırak. Yanaklarını havayla doldur, ağzın kapalıyken burnundan küçük bir nefes al. Başın dönerse dur ve dinlen.",
+          "bak": "Burnundan nefes alırken yanakların dolu kalıyor mu?",
+          "kontrol": "Yanakların şişkenken burnundan nefes alabiliyorsun.",
+          "kurtarma": "Hava burnundan kaçıyorsa yanaklarını daha az doldur.",
+          "ipucu": "Yanak küçük bir hava torbasıdır.",
+          "en": {
+            "baslik": "Try it without the instrument",
+            "anlatim": "Arghul masters blow without ever breaking the sound; this is called circular breathing. Put the instrument down. Fill your cheeks with air and, mouth closed, take a small breath through your nose. If you feel dizzy, stop and rest.",
+            "bak": "Do your cheeks stay full while you breathe in through the nose?",
+            "kurtarma": "If air escapes through your nose, fill your cheeks less.",
+            "ipucu": "The cheek is a small air bag."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yanakla uzat",
+          "anlatim": "Birde sesi başlat, altıya kadar üfle. Beş ve altıda yanaklarını yavaşça sıkıp havayı kamışa it. Yedi ve sekizde bırak, nefes al. Bir turdan sonra dinlen.",
+          "bak": "Beşte ses incelip sönmeden sürüyor mu?",
+          "kontrol": "Yanaklarını sıkınca ses biraz daha sürüyor.",
+          "kurtarma": "Ses hemen sönüyorsa yanaklarını baştan dolu tut.",
+          "ipucu": "Son iki sayı yanaktan gelir.",
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 70,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Stretch it with your cheeks",
+            "anlatim": "Start on one and blow through six. On five and six, slowly squeeze your cheeks to push air into the reeds. Let go on seven and eight and breathe. Rest after each round.",
+            "bak": "Does the sound carry on at five without fading out?",
+            "kurtarma": "If it dies at once, keep your cheeks full from the start.",
+            "ipucu": "The last two counts come from the cheeks."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun ve kısa sesleri karıştır",
+          "anlatim": "Birde uzun bir ses başlat, dörde kadar sürsün. Beş ve yedide birer kısa ses çal; altı ve sekizde sus. Uzun seste yanaklarını dolu tut, kısalarda gevşet.",
+          "bak": "Uzun ses dördüncü sayının sonuna varıyor mu?",
+          "kontrol": "Bir uzun, iki kısa ses duyuyorsun.",
+          "kurtarma": "Nefesin yetmezse uzun sesi üçte bitir.",
+          "ipucu": "Uzun, kısa, kısa.",
+          "hedef": {
+            "vurus": "X - - - X - X -",
+            "tempo": 72,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Mix long and short sounds",
+            "anlatim": "Start a long sound on one and hold it to four. Play one short sound on five and one on seven; be silent on six and eight. Keep your cheeks full on the long sound and relax them on the short ones.",
+            "bak": "Does the long sound reach the end of count four?",
+            "kurtarma": "If you run short of breath, end the long sound on three.",
+            "ipucu": "Long, short, short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arghul-4",
+      "enstruman": "arghul",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Zemini uzat",
+      "en": "Lengthen the ground",
+      "alt": "Ek parçalarla dem sesini değiştirmek",
+      "alt_en": "Changing the drone with extra pieces",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Eksiz çal",
+          "anlatim": "Uzun borunun ucuna takılıp çıkan parçalar vardır. Önce hepsini çıkar. Bir ve üçte ses başlat, beşte bir ses daha başlat ve sekize kadar sürdür. Dem sesini aklında tut.",
+          "bak": "Uzun borunun sesini tek başına mırıldanabilir misin?",
+          "kontrol": "Zemin sesini mırıldanabiliyorsun.",
+          "kurtarma": "Ayırt edemiyorsan melodi deliklerinin hepsini kapalı tut.",
+          "ipucu": "Önce zemini ezberle.",
+          "hedef": {
+            "vurus": "X - X - X - - -",
+            "tempo": 70,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Play without an extension",
+            "anlatim": "The long pipe has pieces that fit on its end and come off. First remove them all. Start a sound on one and on three, then one more on five and hold it to eight. Remember the drone sound.",
+            "bak": "Can you hum the long pipe's sound on its own?",
+            "kurtarma": "If you cannot pick it out, keep all melody holes covered.",
+            "ipucu": "First memorize the ground."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Parçayı tak, farkı duy",
+          "anlatim": "Uzun borunun ucuna bir parça tak ve aynı üç sesi biraz daha ağır çal. Melodi parmakların hiç değişmesin. Bu kez uzun borunun sesi başka bir yerde durur.",
+          "bak": "Değişen yalnız zemin sesi mi?",
+          "kontrol": "Mırıldandığın eski ses artık boruyla aynı değil.",
+          "kurtarma": "Ses hışırdıyorsa parça gevşektir, yavaşça yerine otur.",
+          "ipucu": "Boru uzar, zemin değişir.",
+          "hedef": {
+            "vurus": "X - X - X - - -",
+            "tempo": 60,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Fit a piece, hear the change",
+            "anlatim": "Fit one piece to the end of the long pipe and play the same three sounds a little slower. Do not change the melody fingers. This time the long pipe sits on a different sound.",
+            "bak": "Is the drone the only thing that changed?",
+            "kurtarma": "If it hisses, the piece is loose; seat it gently.",
+            "ipucu": "Longer pipe, new ground."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yeni zeminde gez",
+          "anlatim": "Birde hepsi kapalı, ikide en alt delik açık çal, üç ve dörtte sus. Beş, altı ve yedide kapalı, açık, kapalı çal, sekizde sus. Aynı parmaklar yeni zeminde başka duyulur.",
+          "bak": "Suslarda iki boru da susuyor mu?",
+          "kontrol": "İki seslik ve üç seslik iki küçük söz duyuyorsun.",
+          "kurtarma": "Sus kaybolursa o sayıda nefesini tamamen kes.",
+          "ipucu": "İki ses, ara, üç ses.",
+          "hedef": {
+            "vurus": "X X - - X X X -",
+            "tempo": 66,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Wander over the new ground",
+            "anlatim": "Play all covered on one, lowest hole open on two, rest on three and four. On five, six and seven play covered, open, covered, and rest on eight. The same fingers feel different over the new ground.",
+            "bak": "Do both pipes fall silent in the rests?",
+            "kurtarma": "If the rest disappears, cut your breath completely there.",
+            "ipucu": "Two sounds, gap, three sounds."
+          }
+        }
+      ]
+    },
+    {
+      "id": "arghul-5",
+      "enstruman": "arghul",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dansa çağrı",
+      "en": "A call to dance",
+      "alt": "Malfuf vuruşu ve küçük bir solo",
+      "alt_en": "The malfuf beat and a short solo",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Malfuf vuruşunu üfle",
+          "anlatim": "Malfuf, Arap danslarında çalınan sekiz sayılık bir ritimdir. Vuruşlar bir, dört ve yedidedir. Sayarken 123, 123, 12 de ve her birde nefesle ses başlat. Delikler kapalı kalsın.",
+          "bak": "Son bölüm öncekilerden kısa mı?",
+          "kontrol": "İki uzun, bir kısa aralık duyuyorsun.",
+          "kurtarma": "Kaçırırsan önce el çırparak say.",
+          "ipucu": "Üç, üç, iki.",
+          "hedef": {
+            "vurus": "X - - X - - X - X - - X - - X -",
+            "tempo": 120,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Blow the malfuf beat",
+            "anlatim": "Malfuf is an eight-count rhythm used in Arab dance. The strokes fall on one, four and seven. Count 123, 123, 12 and start a sound with your breath on every one. Keep the holes covered.",
+            "bak": "Is the last group shorter than the others?",
+            "kurtarma": "If you miss it, clap and count first.",
+            "ipucu": "Three, three, two."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ritme melodi ekle",
+          "anlatim": "Aynı malfuf vuruşlarını sürdür. Birdeki ses kapalı, dörtteki ses en alt delik açık, yedideki ses yine kapalı olsun. Dört kez dön. Yorulursan ara ver.",
+          "bak": "Parmağın tam dörtte mi kalkıyor?",
+          "kontrol": "Ortadaki ses her turda farklı duyuluyor.",
+          "kurtarma": "Parmak geç kalıyorsa hızı düşür.",
+          "ipucu": "Kapalı, açık, kapalı.",
+          "hedef": {
+            "vurus": "X - - X - - X - X - - X - - X - X - - X - - X - X - - X - - X -",
+            "tempo": 108,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Add a melody to the beat",
+            "anlatim": "Keep the same malfuf strokes. Play the one covered, the four with the lowest hole open, and the seven covered again. Go round four times. Take a break if you tire.",
+            "bak": "Does your finger lift exactly on four?",
+            "kurtarma": "If the finger is late, slow down.",
+            "ipucu": "Covered, open, covered."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kendi açılışını yap",
+          "anlatim": "Filistin'de dabke dansı çoğu kez arghul ya da mijwiz solosuyla açılır. Sekiz sayı tek uzun ses üfle, nefes al, sonra iki tur malfuf çal. Parmakları sen seç. Bu bir alıştırmadır.",
+          "bak": "Uzun sesten ritme geçiş belli oluyor mu?",
+          "kontrol": "Durgun bir başlangıç, ardından dans vuruşu duyuyorsun.",
+          "kurtarma": "Uzun ses bitmeden nefesin kalmazsa altıda bırak.",
+          "ipucu": "Önce bekleyiş, sonra dans.",
+          "hedef": {
+            "vurus": "X - - - - - - - X - - X - - X - X - - X - - X -",
+            "tempo": 112,
+            "olcu": 8
+          },
+          "en": {
+            "baslik": "Make your own opening",
+            "anlatim": "In Palestine the dabke dance often opens with an arghul or mijwiz solo. Blow one long sound for eight counts, breathe, then play two rounds of malfuf. Choose the fingers yourself. This is an exercise.",
+            "bak": "Is the change from long sound to rhythm clear?",
+            "kurtarma": "If your breath runs out early, let go at six.",
+            "ipucu": "First the wait, then the dance."
+          }
+        }
+      ]
+    }
+  ]
+}

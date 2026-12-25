@@ -1,0 +1,455 @@
+{
+  "dersler": [
+    {
+      "id": "kudum-1",
+      "enstruman": "kudum",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Düm sağda, tek solda",
+      "en": "Düm on the right, tek on the left",
+      "alt": "Yerleşim ve iki temel ses",
+      "alt_en": "Setting up and the two basic sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çifti önüne koy",
+          "anlatim": "Kudüm, bakır kâselere deri gerilen iki küçük davuldur. Otur ve ikisini simit denen halkaların üstüne koy. Kalın sesli olan sağında, ince sesli olan solunda dursun. Her eline zahme denen bir çubuk al.",
+          "bak": "Kalın sesli davul sağ elinin önünde mi?",
+          "kontrol": "Kudümler halkada sallanmadan duruyor, iki çubuk da elinde.",
+          "kurtarma": "Sallanıyorsa halkayı düzelt. Sesler ters taraftaysa davulların yerini değiştir.",
+          "ipucu": "Sağ kalın, sol ince.",
+          "en": {
+            "baslik": "Place the pair in front of you",
+            "anlatim": "The kudüm is a pair of small drums with skin stretched over copper bowls. Sit down and set both on their padded rings, called simit. Put the low drum on your right and the high one on your left. Hold one stick, called a zahme, in each hand.",
+            "bak": "Is the low drum in front of your right hand?",
+            "kurtarma": "If they wobble, adjust the ring. If the sounds are reversed, swap the drums.",
+            "ipucu": "Low right, high left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ el: düm",
+          "anlatim": "Sağdaki kalın sesin adı düm'dür. Kalıpta D ile yazılır. Sağ çubuğu çok yükseğe kaldırmadan indir ve hemen geri çek. Dörde kadar say, her sayıda bir düm çal.",
+          "bak": "Çubuk derinin üstünde kalmadan geri kalkıyor mu?",
+          "kontrol": "Dört kalın ses eşit aralıkla duyuluyor.",
+          "kurtarma": "Ses boğuksa çubuğu deriye bastırma, sekip kalksın.",
+          "ipucu": "Alçaktan vur, bırak kalksın.",
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Right hand: düm",
+            "anlatim": "The low sound on the right is called düm. D stands for it in the pattern. Bring the right stick down without lifting it very high and let it come straight back. Count to four and play one düm on each count.",
+            "bak": "Does the stick bounce back off the skin?",
+            "kurtarma": "If it sounds choked, do not press the stick into the skin. Let it bounce.",
+            "ipucu": "Strike from low down, let it rise."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol el: tek",
+          "anlatim": "Soldaki ince sesin adı tek'tir. Kalıpta T ile yazılır. Bu kez yalnız sol çubukla çal: birde ve ikide tek, üçte sus, dörtte tek. Çizgi sus demektir.",
+          "bak": "Sağ elin beklerken gevşek mi?",
+          "kontrol": "Üçüncü sayıda sessizlik var, sayman sürüyor.",
+          "kurtarma": "Susta kayboluyorsan üç sayısını fısılda.",
+          "ipucu": "Tek, tek, sus, tek.",
+          "hedef": {
+            "desen": "TT-T",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Left hand: tek",
+            "anlatim": "The high sound on the left is called tek. T stands for it in the pattern. Use only the left stick this time: tek on one and two, rest on three, tek on four. A dash means rest.",
+            "bak": "Is your right hand relaxed while it waits?",
+            "kurtarma": "If you get lost in the rest, whisper the number three.",
+            "ipucu": "Tek, tek, rest, tek."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kudum-2",
+      "enstruman": "kudum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Nim sofyan ve semai",
+      "en": "Nim sofyan and semai",
+      "alt": "İki ve üç zamanlı usuller",
+      "alt_en": "Usuls in two and three",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki zamanlı: nim sofyan",
+          "anlatim": "Usul, ezginin altında dönüp duran vuruş kalıbıdır. En kısalarından nim sofyan iki zamanlıdır: birde düm, ikide tek. Dört kez arka arkaya çal ve ağzınla da düm tek de.",
+          "bak": "Ağzın ile elin aynı heceyi mi söylüyor?",
+          "kontrol": "Sağ ve sol el sırayla, aynı hızda vuruyor.",
+          "kurtarma": "Eller karışıyorsa önce yalnız heceleri söyle.",
+          "ipucu": "Düm, tek.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "In two: nim sofyan",
+            "anlatim": "An usul is a stroke pattern that circles under a melody. Nim sofyan, one of the shortest, has two beats: düm on one, tek on two. Play it four times in a row and say düm tek aloud too.",
+            "bak": "Are your mouth and hands on the same syllable?",
+            "kurtarma": "If the hands get mixed up, say the syllables first without playing.",
+            "ipucu": "Düm, tek."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç zamanlı: semai",
+          "anlatim": "Semai üç zamanlıdır: birde düm, ikide tek, üçte yine tek. İki teki de sol elin çalar. Usulü dört kez döndür. Her yeni turun başında sağ elin gelir.",
+          "bak": "Tekler eşit güçte mi?",
+          "kontrol": "Bir kalın sesten sonra iki ince ses geliyor.",
+          "kurtarma": "İkinci tek geç kalıyorsa sol çubuğu daha alçaktan indir.",
+          "ipucu": "Düm, tek, tek.",
+          "hedef": {
+            "desen": "DTTDTTDTTDTT",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "In three: semai",
+            "anlatim": "Semai has three beats: düm on one, tek on two and tek again on three. Your left hand plays both teks. Go round four times. The right hand returns at the start of each round.",
+            "bak": "Are both teks equally strong?",
+            "kurtarma": "If the second tek is late, start the left stick from lower down.",
+            "ipucu": "Düm, tek, tek."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkiden üçe geç",
+          "anlatim": "Önce iki kez nim sofyan, sonra iki kez semai çal. Vuruşların hızı aynı kalır, yalnız düm'lerin arası açılır. Bu geçişi usulleri ayırt etmek için biz yazdık.",
+          "bak": "Geçişte hızın değişti mi?",
+          "kontrol": "Düm'ler önce iki, sonra üç vuruşta bir geliyor.",
+          "kurtarma": "Şaşırırsan bir iki, bir iki, bir iki üç, bir iki üç diye say.",
+          "ipucu": "İki, iki, üç, üç.",
+          "hedef": {
+            "desen": "DTDTDTTDTT",
+            "tempo": 70,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "From two to three",
+            "anlatim": "Play nim sofyan twice, then semai twice. The speed of the strokes stays the same; only the düms move further apart. We wrote this switch to help you tell the usuls apart.",
+            "bak": "Did your speed change at the switch?",
+            "kurtarma": "If you get lost, count one two, one two, one two three, one two three.",
+            "ipucu": "Two, two, three, three."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kudum-3",
+      "enstruman": "kudum",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sofyan: uzun düm",
+      "en": "Sofyan: the long düm",
+      "alt": "Dört zamanda üç vuruş",
+      "alt_en": "Three strokes in four beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üç vuruş, dört zaman",
+          "anlatim": "Sofyan dört zamanlıdır ama üç vuruşu vardır. Düm iki zaman sürer, sonra tek ve kâ birer zaman. Kâ hafif bir ince vuruştur, onu da sol elle çal ve T ile göster.",
+          "bak": "İkinci sayıda sağ elin susuyor mu?",
+          "kontrol": "Düm'ün ardından bir sayılık boşluk duyuluyor.",
+          "kurtarma": "Boşluğu dolduruyorsan iki sayısını yüksek sesle söyle.",
+          "ipucu": "Dü-üm, tek, kâ.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Three strokes, four beats",
+            "anlatim": "Sofyan has four beats but only three strokes. Düm lasts two beats, then tek and kâ last one beat each. Kâ is a light high stroke. Play it with the left hand too; it is also written as T.",
+            "bak": "Is your right hand silent on count two?",
+            "kurtarma": "If you fill the gap, say the number two aloud.",
+            "ipucu": "Dü-üm, tek, kâ."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki nim sofyandan bir sofyan",
+          "anlatim": "Sofyanın iki nim sofyandan doğduğu anlatılır. Önce iki nim sofyan çal: düm tek düm tek. Hemen ardından bir sofyan çal. İkinci sayıdaki ve üçüncü sayıdaki farkı dinle.",
+          "bak": "Üçüncü sayıda önce düm, sonra tek mi geldi?",
+          "kontrol": "İkisi de dört sayıda bitiyor.",
+          "kurtarma": "Karışırsa iki kalıbı arada durarak çal.",
+          "ipucu": "Aynı uzunluk, başka örgü.",
+          "hedef": {
+            "desen": "DTDTD-TT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One sofyan from two nim sofyans",
+            "anlatim": "Sofyan is said to come from joining two nim sofyans. First play two nim sofyans: düm tek düm tek. Follow at once with one sofyan. Listen for what changes on counts two and three.",
+            "bak": "Was count three a düm first and then a tek?",
+            "kurtarma": "If they blur, pause between the two patterns.",
+            "ipucu": "Same length, different weave."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İlahi hızında dört tur",
+          "anlatim": "Sofyan şarkılarda ve ilahilerde çok kullanılır. Usulü dört kez hiç durmadan döndür. Dördüncü turun sonunda birde tek bir düm çal ve ellerini kaldır.",
+          "bak": "Turlar arasında bekliyor musun?",
+          "kontrol": "On yedinci sayıdaki son düm tek başına duyuluyor.",
+          "kurtarma": "Dört tur uzunsa iki turla başla.",
+          "ipucu": "Dört tur, bir kapanış.",
+          "hedef": {
+            "desen": "D-TTD-TTD-TTD-TTD---",
+            "tempo": 72,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four rounds at song speed",
+            "anlatim": "Sofyan is very common in songs and in hymns called ilahi. Go round four times without stopping. After the fourth round play a single düm on one and lift your hands.",
+            "bak": "Are you pausing between rounds?",
+            "kurtarma": "If four rounds feel long, begin with two.",
+            "ipucu": "Four rounds, one ending."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kudum-4",
+      "enstruman": "kudum",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yürük semai",
+      "en": "Yürük semai",
+      "alt": "Altı zamanlı akan usul",
+      "alt_en": "A flowing usul in six",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk yarı: üç vuruş",
+          "anlatim": "Yürük semai altı zamanlıdır. İlk yarısı semai gibidir: düm, tek, tek. Bu üç zamanı iki kez çal. Vuruşlar öncekinden hızlı olduğu için çubukları derinin yakınında tut.",
+          "bak": "Bileklerin gevşek mi?",
+          "kontrol": "Altı vuruş takılmadan akıyor.",
+          "kurtarma": "Yetişemiyorsan yavaş çal, hızı sonra artır.",
+          "ipucu": "Hız artınca hareket küçülür.",
+          "hedef": {
+            "desen": "DTTDTT",
+            "tempo": 120,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "First half: three strokes",
+            "anlatim": "Yürük semai has six beats. Its first half is like semai: düm, tek, tek. Play these three beats twice. The strokes are quicker than before, so keep the sticks close to the skin.",
+            "bak": "Are your wrists loose?",
+            "kurtarma": "If you cannot keep up, play slowly and speed up later.",
+            "ipucu": "Faster means smaller."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkinci yarı: uzayan tek",
+          "anlatim": "İkinci yarıda düm bir zaman, tek iki zaman sürer. Yani dörtte düm, beşte tek, altıda sus. Bu yarıyı tek başına dört kez çal.",
+          "bak": "Tek'ten sonra gerçekten bekliyor musun?",
+          "kontrol": "Her üç sayının sonunda kısa bir boşluk var.",
+          "kurtarma": "Boşluğu yutuyorsan düm, te-ek diye söyle.",
+          "ipucu": "Düm, te-ek.",
+          "hedef": {
+            "desen": "DT-DT-DT-DT-",
+            "tempo": 120,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Second half: a longer tek",
+            "anlatim": "In the second half düm lasts one beat and tek lasts two. So düm falls on four, tek on five, and six is silent. Play this half by itself four times.",
+            "bak": "Do you really wait after the tek?",
+            "kurtarma": "If you swallow the gap, say düm, te-ek.",
+            "ipucu": "Düm, te-ek."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki yarıyı birleştir",
+          "anlatim": "Şimdi bütün usul: düm tek tek, düm te-ek. Üç kez döndür. İlk yarı dolu, ikinci yarı sonu açık duyulur. Yeni turun başını sağ elinden tanırsın.",
+          "bak": "Bir turda iki düm sayabiliyor musun?",
+          "kontrol": "Boşluk yalnız altıncı sayıda, tur sonunda.",
+          "kurtarma": "Yarıları karıştırırsan araya bir nefes koy, sonra kaldır.",
+          "ipucu": "Düm tek tek, düm te-ek.",
+          "hedef": {
+            "desen": "DTTDT-DTTDT-DTTDT-",
+            "tempo": 120,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Join the two halves",
+            "anlatim": "Now the whole usul: düm tek tek, düm te-ek. Go round three times. The first half sounds full and the second has an open end. Your right hand tells you where a new round begins.",
+            "bak": "Can you count two düms in one round?",
+            "kurtarma": "If you mix the halves, put a breath between them, then remove it.",
+            "ipucu": "Düm tek tek, düm te-ek."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kudum-5",
+      "enstruman": "kudum",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Düyek",
+      "en": "Düyek",
+      "alt": "Sekiz zamanda kaydırılmış tek",
+      "alt_en": "A displaced tek in eight beats",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk dört: ortadaki uzun",
+          "anlatim": "Düyek sekiz zamanlıdır. İlk dördünde düm bir, tek iki, ikinci tek bir zaman sürer. Birde düm, ikide tek, üçte sus, dörtte tek. Bu yarıyı iki kez çal.",
+          "bak": "Üçüncü sayıda iki elin de susuyor mu?",
+          "kontrol": "İkinci tek, dörtte tek başına duyuluyor.",
+          "kurtarma": "Üçte vuruyorsan o sayıda çubuklarını havada tut.",
+          "ipucu": "Düm, te-ek, tek.",
+          "hedef": {
+            "desen": "DT-TDT-T",
+            "tempo": 100,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "First four: long in the middle",
+            "anlatim": "Düyek has eight beats. In the first four, düm lasts one, tek two and the second tek one. Düm on one, tek on two, rest on three, tek on four. Play this half twice.",
+            "bak": "Are both hands silent on three?",
+            "kurtarma": "If you strike on three, hold the sticks in the air on that count.",
+            "ipucu": "Düm, te-ek, tek."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Son dört: geniş adımlar",
+          "anlatim": "İkinci yarı daha geniştir: düm iki zaman, tek iki zaman. Beşte düm, altıda sus, yedide tek, sekizde sus. Yalnız bu yarıyı iki kez çal.",
+          "bak": "İki vuruş arası eşit mi?",
+          "kontrol": "Bir kalın, bir ince ses rahat aralıklarla geliyor.",
+          "kurtarma": "Acele ediyorsan susları da say.",
+          "ipucu": "Dü-üm, te-ek.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 100,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Last four: wide steps",
+            "anlatim": "The second half is broader: düm for two beats, tek for two. Düm on five, rest on six, tek on seven, rest on eight. Play only this half, twice.",
+            "bak": "Are the two strokes evenly spaced?",
+            "kurtarma": "If you rush, count the rests as well.",
+            "ipucu": "Dü-üm, te-ek."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Düyek baştan sona",
+          "anlatim": "İki yarıyı birleştir: düm, te-ek, tek, dü-üm, te-ek. Usulü üç kez döndür. Sıkışık ilk yarı ile geniş ikinci yarının farkını duy. Kolların yorulursa ara ver, dinlen.",
+          "bak": "Dördüncü sayıdaki tek ile beşteki düm bitişik mi?",
+          "kontrol": "Her turda iki düm ve üç tek duyuluyor.",
+          "kurtarma": "Takıldığın yer dört ile beş arasıysa yalnız o iki vuruşu yinele.",
+          "ipucu": "Sıkışık başla, geniş bitir.",
+          "hedef": {
+            "desen": "DT-TD-T-DT-TD-T-DT-TD-T-",
+            "tempo": 100,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Düyek from start to end",
+            "anlatim": "Join the halves: düm, te-ek, tek, dü-üm, te-ek. Go round three times. Hear the busy first half against the broad second half. Take a rest if your arms get tired.",
+            "bak": "Do the tek on four and the düm on five come right together?",
+            "kurtarma": "If you trip between four and five, repeat just those two strokes.",
+            "ipucu": "Start busy, end broad."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kudum-6",
+      "enstruman": "kudum",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Yedi zaman ve küçük geçit",
+      "en": "Seven beats and a small parade",
+      "alt": "Devr-i hindi, sonra üç usul bir arada",
+      "alt_en": "Devr-i hindi, then three usuls together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üç artı dört",
+          "anlatim": "Devr-i hindi yedi zamanlıdır. Üç zamanlık semaiyi tanıyorsun: düm tek tek. Ardına düyekin geniş yarısını ekle: dü-üm, te-ek. İki kez çal ve yediye kadar say.",
+          "bak": "Dördüncü sayıda düm geldi mi?",
+          "kontrol": "Kalıp yedi sayıda bir başa dönüyor.",
+          "kurtarma": "Sekize kadar sayıyorsan son sustan hemen sonra düm çal.",
+          "ipucu": "Üç dolu, dört geniş.",
+          "hedef": {
+            "desen": "DTTD-T-DTTD-T-",
+            "tempo": 100,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Three plus four",
+            "anlatim": "Devr-i hindi has seven beats. You know the three beats of semai: düm tek tek. Add the broad half of düyek: dü-üm, te-ek. Play it twice, counting to seven.",
+            "bak": "Did a düm fall on count four?",
+            "kurtarma": "If you count to eight, play düm right after the last rest.",
+            "ipucu": "Three full, four wide."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Akıcı dört tur",
+          "anlatim": "Devr-i hindiyi dört tur, bu kez biraz hızlı döndür. Sayılar yerine heceleri söyle: düm tek tek dü-üm te-ek. Yedili kalıp hafifçe öne eğilerek yürüyormuş gibi duyulabilir.",
+          "bak": "Heceler ellerinle birlikte mi?",
+          "kontrol": "Dört tur boyunca iki düm'ün arası hep üç ve dört sayı.",
+          "kurtarma": "Hız kaçıyorsa hecelere dön, sonra elleri ekle.",
+          "ipucu": "Hece söyle, el izlesin.",
+          "hedef": {
+            "desen": "DTTD-T-DTTD-T-DTTD-T-DTTD-T-",
+            "tempo": 116,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Four flowing rounds",
+            "anlatim": "Go round devr-i hindi four times, a little faster. Say the syllables instead of numbers: düm tek tek dü-üm te-ek. The seven-beat pattern may feel like walking with a slight forward lean.",
+            "bak": "Are the syllables together with your hands?",
+            "kurtarma": "If the speed runs away, return to syllables, then add the hands.",
+            "ipucu": "Say it and let the hands follow."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç usulden bir geçit",
+          "anlatim": "Küçük bir geçit: iki sofyan, bir düyek, iki semai ve tek bir kapanış düm'ü. Bu sıralamayı ders için biz yazdık. Vuruş hızı hiç değişmesin, yalnız örgü değişsin.",
+          "bak": "Hangi usulde olduğunu söyleyebiliyor musun?",
+          "kontrol": "Son düm'den önce iki kez düm tek tek duyuluyor.",
+          "kurtarma": "Geçişler zorsa her usulü önce ayrı çal.",
+          "ipucu": "Sofyan, düyek, semai, düm.",
+          "hedef": {
+            "desen": "D-TTD-TTDT-TD-T-DTTDTTD-",
+            "tempo": 96,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A parade of three usuls",
+            "anlatim": "A small parade: two sofyans, one düyek, two semais and a single closing düm. We wrote this order for the lesson. Keep the speed of the beats the same; only the weave changes.",
+            "bak": "Can you name the usul you are in?",
+            "kurtarma": "If the changes are hard, play each usul on its own first.",
+            "ipucu": "Sofyan, düyek, semai, düm."
+          }
+        }
+      ]
+    }
+  ]
+}

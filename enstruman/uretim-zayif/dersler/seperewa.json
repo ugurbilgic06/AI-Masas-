@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "seperewa-1",
+   "enstruman": "seperewa",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Küçük olan konuşur",
+   "en": "The little one speaks",
+   "alt": "Tutuş ve iki tel takımı",
+   "alt_en": "The hold and the two sets of strings",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Kucakta, sapı yukarı",
+     "anlatim": "Seperewa, Gana'nın Akan halkının arp gibi çalınan telli çalgısıdır. Otur, tahta kutuyu kucağına koy, sapı dik yukarı baksın. Teller sağda ve solda iki takımdır. İki elini iki yana getir.",
+     "bak": "Sap dik duruyor mu?",
+     "kontrol": "Kutu kucağında sabit, iki elin tellere rahat ulaşıyor.",
+     "kurtarma": "Kutu kayıyorsa gövdene biraz yaklaştır.",
+     "ipucu": "Kutu kucakta, sap yukarıda.",
+     "en": {
+      "baslik": "On the lap, neck up",
+      "anlatim": "The seperewa is a plucked harp-like instrument of the Akan people of Ghana. Sit down, rest the wooden box on your lap and let the neck point straight up. The strings form two sets, right and left. Bring a hand to each side.",
+      "bak": "Is the neck upright?",
+      "kurtarma": "If the box slides, bring it closer to your body.",
+      "ipucu": "Box on the lap, neck up."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sağda ilk tel: do",
+     "anlatim": "Sağ takımın ilk teli dizinin ilk sesidir, ona do diyelim. D bu teldir. Sağ başparmağınla dörde kadar her sayıda bir kez çek. Teli çektikten sonra çınlamaya bırak.",
+     "bak": "Başparmak telden hemen ayrılıyor mu?",
+     "kontrol": "Dört eşit do sesi duyuyorsun.",
+     "kurtarma": "Ses boğuksa parmağın telde kalıyordur, daha çabuk çek.",
+     "ipucu": "Çek ve bırak.",
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "First string on the right: do",
+      "anlatim": "The first string of the right set is the first note of the scale; call it do. D is this string. Pluck it with your right thumb once on each count up to four. After plucking, let the string ring.",
+      "bak": "Does the thumb leave the string at once?",
+      "kurtarma": "If it sounds dull, your finger stays on the string; leave faster.",
+      "ipucu": "Pluck and let go."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Solda ilk tel: re",
+     "anlatim": "Sol takımın ilk teli dizinin ikinci sesi re'dir. T bu teldir. Sol başparmağınla dörde kadar her sayıda bir kez çek. Do'dan bir basamak incedir. Kutu yerinde kalsın.",
+     "bak": "Sol elin tek başına çalıyor mu?",
+     "kontrol": "Dört ses de sağdakinden biraz daha ince.",
+     "kurtarma": "Aynı ses geliyorsa yanlış takımdasın, sola bak.",
+     "ipucu": "Sağda do, solda re.",
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "First string on the left: re",
+      "anlatim": "The first string of the left set is the second note of the scale, re. T is this string. Pluck it with your left thumb once on each count up to four. It is one step above do. Keep the box still.",
+      "bak": "Is the left hand playing alone?",
+      "kurtarma": "If the sound is the same, you are on the wrong set; look left.",
+      "ipucu": "Do on the right, re on the left."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seperewa-2",
+   "enstruman": "seperewa",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sağdan sola basamak",
+   "en": "Stepping from right to left",
+   "alt": "İki elin sırayla çalması",
+   "alt_en": "The two hands in turn",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Do re do re",
+     "anlatim": "Sağ başparmak D, sol başparmak T çalar. Birde do, ikide re, üçte do, dörtte re. Dizi burada bir sağdan bir soldan ilerler, bu yüzden ellerin de sırayla çalışır.",
+     "bak": "Her sayıda el değişiyor mu?",
+     "kontrol": "İki komşu ses sallanır gibi gidip geliyor.",
+     "kurtarma": "Karışırsa sağ, sol, sağ, sol de.",
+     "ipucu": "Sağ, sol, sağ, sol.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Do re do re",
+      "anlatim": "The right thumb plays D, the left thumb plays T. Do on one, re on two, do on three, re on four. The scale here moves once on the right, once on the left, so your hands also take turns.",
+      "bak": "Does the hand change on every count?",
+      "kurtarma": "If you mix them up, say right, left, right, left.",
+      "ipucu": "Right, left, right, left."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sağda ikinci tel: mi",
+     "anlatim": "Sağ takımın ikinci teli mi sesidir. K bu teldir. Birde do, ikide mi, üçte do, dörtte mi çal. İkisi de sağdadır, bu yüzden başparmakla ya da işaret parmağıyla çekebilirsin.",
+     "bak": "İki tel de sağ takımda mı?",
+     "kontrol": "Do ile mi arasında bir sıçrama duyuyorsun.",
+     "kurtarma": "Mi'yi bulamıyorsan do'nun yanındaki tele git.",
+     "ipucu": "Aynı yanda bir ses atlanır.",
+     "hedef": {
+      "desen": "DKDKDKDK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Second string on the right: mi",
+      "anlatim": "The second string of the right set is mi. K is this string. Play do on one, mi on two, do on three, mi on four. Both are on the right, so you can use your thumb or forefinger.",
+      "bak": "Are both strings in the right set?",
+      "kurtarma": "If you cannot find mi, go to the string beside do.",
+      "ipucu": "On one side, one note is skipped."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Do, re, mi, sus",
+     "anlatim": "Birde do, ikide re, üçte mi, dörtte sus. Yani sağ, sol, sağ. Çizgi sus demektir. Sus sırasında tellerin birlikte çınlamasını dinle.",
+     "bak": "Üçüncü ses yeniden sağda mı?",
+     "kontrol": "Üç basamak yükseliyor, ardından boşluk geliyor.",
+     "kurtarma": "Zor gelirse önce do re, sonra re mi çalış.",
+     "ipucu": "Do sağ, re sol, mi sağ.",
+     "hedef": {
+      "desen": "DTK-DTK-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Do, re, mi, rest",
+      "anlatim": "Do on one, re on two, mi on three, rest on four. That is right, left, right. A dash means rest. In the rest, listen to the strings ringing together.",
+      "bak": "Is the third note on the right again?",
+      "kurtarma": "If it is hard, practise do re first, then re mi.",
+      "ipucu": "Do right, re left, mi right."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seperewa-3",
+   "enstruman": "seperewa",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "İnen ezgi",
+   "en": "The melody comes down",
+   "alt": "Aşağı yürümek ve suslar",
+   "alt_en": "Walking down, and rests",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Mi, re, do",
+     "anlatim": "Bu kez yukarıdan başla: birde mi, ikide re, üçte do, dörtte sus. Sağ, sol, sağ sırası değişmez ama sağ elin parmağı mi'den başlar.",
+     "bak": "İlk ses mi mi?",
+     "kontrol": "Üç ses aşağı iniyor ve do'da dinleniyor.",
+     "kurtarma": "Do ile başlıyorsan parmağını önce mi'ye koy.",
+     "ipucu": "Yukarıdan eve doğru.",
+     "hedef": {
+      "desen": "KTD-KTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Mi, re, do",
+      "anlatim": "This time start from the top: mi on one, re on two, do on three, rest on four. The order right, left, right stays the same, but the right hand begins on mi.",
+      "bak": "Is the first note mi?",
+      "kurtarma": "If you start on do, place your finger on mi first.",
+      "ipucu": "From the top towards home."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çık ve in",
+     "anlatim": "Do, re, mi, re: dört sayıda bir tepe çiz. Kalıbı iki kez çal. Tepe noktası üçüncü sayıdaki mi'dir. Sonra ikinci tura hiç beklemeden gir.",
+     "bak": "Re iki kez mi geliyor?",
+     "kontrol": "Ses çıkıp iniyor, sonra yeniden başlıyor.",
+     "kurtarma": "Dönüşte takılırsan yalnız mi re do çalış.",
+     "ipucu": "Küçük bir tepe.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Up and down",
+      "anlatim": "Do, re, mi, re: draw a hill in four counts. Play the pattern twice. The top is mi on count three. Then go into the second round without waiting.",
+      "bak": "Does re come twice?",
+      "kurtarma": "If you trip on the way down, practise only mi re do.",
+      "ipucu": "A small hill."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Boşluklu ezgi",
+     "anlatim": "Do çal, sus, mi çal, sus. Sonra re, re, do, sus. İlk yarıda ses seyrek, ikinci yarıda sık gelir. Susları atlama, onlar da ezginin parçasıdır.",
+     "bak": "İki ve dörtte elin boşta mı?",
+     "kontrol": "Seyrek ve sık iki yarı ayırt ediliyor.",
+     "kurtarma": "Susu atlıyorsan o sayıda dizine hafifçe dokun.",
+     "ipucu": "Boşluk da müziktir.",
+     "hedef": {
+      "desen": "D-K-TTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A melody with gaps",
+      "anlatim": "Play do, rest, mi, rest. Then re, re, do, rest. The first half is sparse, the second half is busier. Do not skip the rests; they belong to the melody.",
+      "bak": "Are your hands idle on two and four?",
+      "kurtarma": "If you skip a rest, tap your knee lightly on that count.",
+      "ipucu": "Gaps are music too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seperewa-4",
+   "enstruman": "seperewa",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Akan teller",
+   "en": "Flowing strings",
+   "alt": "Sayıyı ikiye bölmek",
+   "alt_en": "Splitting the count in two",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve iki ve",
+     "anlatim": "Her sayıya iki ses düşüyor. Sayılarda sağ do, ve'lerde sol re çal. Bir ve, iki ve, üç ve, dört ve diye say. Parmakların yorulursa dur ve dinlen.",
+     "bak": "Ve'lerde sol el mi var?",
+     "kontrol": "Sekiz ses eşit aralıkla akıyor.",
+     "kurtarma": "Dağılırsa daha yavaş say.",
+     "ipucu": "Sayı sağda, ve solda.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One and two and",
+      "anlatim": "Two notes fall in each count. Play do on the right for the numbers and re on the left for the ands. Say one and, two and, three and, four and. Stop and rest if your fingers tire.",
+      "bak": "Is the left hand on the ands?",
+      "kurtarma": "If it falls apart, count more slowly.",
+      "ipucu": "Numbers right, ands left."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Hızlı tepe",
+     "anlatim": "Do re mi re tepesini şimdi iki sayıda çal: birde do, ve'de re, ikide mi, ve'de re. Üç ve dörtte yinele. Öğrendiğin kalıp aynı, yalnız iki kat hızlı.",
+     "bak": "Mi tam ikinci sayıda mı?",
+     "kontrol": "İki tepe dört sayıya sığıyor.",
+     "kurtarma": "Sığmıyorsa önce tek tepeyi çal ve bekle.",
+     "ipucu": "Aynı yol, küçük adım.",
+     "hedef": {
+      "desen": "DTKTDTKT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "The quick hill",
+      "anlatim": "Play the do re mi re hill in two counts now: do on one, re on its and, mi on two, re on its and. Repeat on three and four. It is the pattern you know, twice as fast.",
+      "bak": "Is mi exactly on count two?",
+      "kurtarma": "If it does not fit, play one hill and wait.",
+      "ipucu": "Same road, smaller steps."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun do, kısa ikili",
+     "anlatim": "Birde do çal ve sayı bitene dek bekle. İkide mi, ve'de re çal. Üçte yine uzun do, dörtte mi re. Uzun ses altta durur, kısalar üstte koşar.",
+     "bak": "Birin ve'sinde sessiz misin?",
+     "kontrol": "Bir uzun, iki kısa sıralaması iki kez geliyor.",
+     "kurtarma": "Kısalar erken geliyorsa ve sözünü duymayı bekle.",
+     "ipucu": "Uzun, kısa kısa.",
+     "hedef": {
+      "desen": "D-KTD-KT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Long do, short pair",
+      "anlatim": "Play do on one and wait until the count ends. Play mi on two and re on its and. Long do again on three, mi re on four. The long note stays below while the short ones run above.",
+      "bak": "Are you silent on the and of one?",
+      "kurtarma": "If the short notes come early, wait for the word and.",
+      "ipucu": "Long, short short."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seperewa-5",
+   "enstruman": "seperewa",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Tek yanda arpej",
+   "en": "An arpeggio on one side",
+   "alt": "Odonson tarzındaki kırık akor fikri",
+   "alt_en": "The broken-chord idea of the odonson style",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Do, mi, sol",
+     "anlatim": "Yalnız bu derste T, sağ takımın üçüncü telidir: sol. D do, K mi olarak kalır. Birde do, ikide mi, üçte sol, dörtte sus çal. Bir akorun seslerini tek tek çalmaya arpej denir.",
+     "bak": "Üç tel de sağ takımda mı?",
+     "kontrol": "Üç ses atlayarak yükseliyor.",
+     "kurtarma": "Sol teli bulamıyorsan mi'nin yanındakine git.",
+     "ipucu": "Do, mi, sol.",
+     "hedef": {
+      "desen": "DKT-DKT-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Do, mi, sol",
+      "anlatim": "In this lesson only, T is the third string of the right set: sol. D stays do and K stays mi. Do on one, mi on two, sol on three, rest on four. Playing a chord one note at a time is called an arpeggio.",
+      "bak": "Are all three strings in the right set?",
+      "kurtarma": "If you cannot find sol, go to the string beside mi.",
+      "ipucu": "Do, mi, sol."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dalga gibi arpej",
+     "anlatim": "Akan müziğinin odonson tarzı arpejleri ve yalın akorları sever. Kendi alıştırmamız şöyle: do, mi, sol, mi. İki kez çal, dönüşte durma.",
+     "bak": "Sol üçüncü sayıda mı?",
+     "kontrol": "Sesler dalga gibi çıkıp iniyor.",
+     "kurtarma": "Dalga kırılıyorsa hızı düşür.",
+     "ipucu": "Çık, tepe, in.",
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A wave-like arpeggio",
+      "anlatim": "The odonson style of Akan music loves arpeggios and simple chords. Our own exercise goes do, mi, sol, mi. Play it twice and do not stop at the turn.",
+      "bak": "Is sol on count three?",
+      "kurtarma": "If the wave breaks, slow down.",
+      "ipucu": "Up, top, down."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Altta do kalsın",
+     "anlatim": "Do her sayıda gelir, ve'lerde mi ile sol değişir: do mi, do sol, do mi, do sol. Do'yu başparmağınla, ötekileri işaret parmağınla dene.",
+     "bak": "Do her sayının başında mı?",
+     "kontrol": "Alttaki do şaşmıyor, üstteki ses değişiyor.",
+     "kurtarma": "Zorsa önce yalnız do'yu dört kez çal.",
+     "ipucu": "Başparmak temel, işaret parmağı süs.",
+     "hedef": {
+      "desen": "DKDTDKDT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Keep do underneath",
+      "anlatim": "Do comes on every count, while mi and sol alternate on the ands: do mi, do sol, do mi, do sol. Try the thumb for do and the forefinger for the others.",
+      "bak": "Is do at the start of every count?",
+      "kurtarma": "If it is hard, first play do alone four times.",
+      "ipucu": "Thumb is the base, forefinger the decoration."
+     }
+    }
+   ]
+  },
+  {
+   "id": "seperewa-6",
+   "enstruman": "seperewa",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Telle konuş",
+   "en": "Speak with strings",
+   "alt": "Adın ritmi, soru ve cevap, küçük parça",
+   "alt_en": "The rhythm of the name, question, answer, a small piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Çalgının adını çal",
+     "anlatim": "Adı şöyle açıklanır: se konuşmak, pere dokunmak ya da çekmek, wa küçük demektir. Se, pe, re, wa diye dört hece söyle ve her hecede do'yu bir kez çek. Her X bir çekiştir.",
+     "bak": "Her heceye bir ses düşüyor mu?",
+     "kontrol": "Sözün ve telin birlikte ilerliyor, iki tur.",
+     "kurtarma": "Hece kaçıyorsa önce yalnız söyle.",
+     "ipucu": "Bir hece, bir tel.",
+     "hedef": {
+      "vurus": "X X X X X X X X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Play the instrument's name",
+      "anlatim": "The name is explained like this: se means speak, pere means touch or pluck, wa means small. Say four syllables, se, pe, re, wa, and pluck do once on each. Each X is one pluck.",
+      "bak": "Is there one note for each syllable?",
+      "kurtarma": "If a syllable slips, just say it first.",
+      "ipucu": "One syllable, one string."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Yine ilk harflere döndük: D do, T re, K mi. Soru: do re mi sus. Cevap: re re do sus. Soru yukarıda kalır, cevap do'ya iner. Bir insan konuşuyormuş gibi çal.",
+     "bak": "Cevap do ile mi bitiyor?",
+     "kontrol": "İki kısa cümle duyuyorsun, ikincisi dinleniyor.",
+     "kurtarma": "Karışırsa önce cümleyi hecelerle söyle.",
+     "ipucu": "Soru yukarı, cevap aşağı.",
+     "hedef": {
+      "desen": "DTK-TTD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "We are back to the first letters: D do, T re, K mi. Question: do re mi rest. Answer: re re do rest. The question stays up, the answer comes down to do. Play it as if someone were speaking.",
+      "bak": "Does the answer end on do?",
+      "kurtarma": "If you get lost, sing the phrase first.",
+      "ipucu": "Question up, answer down."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Bu parçayı ders için yazdık. Dört ölçü: do re mi re, do re mi sus, mi mi re re, do sus do sus. Harfler: D do, T re, K mi. Bitince üstüne kendi sözünü söylemeyi dene.",
+     "bak": "Üçüncü ölçü mi ile mi başlıyor?",
+     "kontrol": "Dört ölçüyü durmadan çalıp do ile bitiriyorsun.",
+     "kurtarma": "Takılan ölçüyü üç kez yalnız çal.",
+     "ipucu": "Önce çal, sonra sözünü ekle.",
+     "hedef": {
+      "desen": "DTKTDTK-KKTTD-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "We wrote this piece for the lesson. Four bars: do re mi re, do re mi rest, mi mi re re, do rest do rest. Letters: D do, T re, K mi. When you finish, try speaking your own words over it.",
+      "bak": "Does bar three start on mi?",
+      "kurtarma": "Play the bar that trips you three times alone.",
+      "ipucu": "Play first, then add your words."
+     }
+    }
+   ]
+  }
+ ]
+}

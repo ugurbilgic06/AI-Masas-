@@ -1,0 +1,471 @@
+{
+ "dersler": [
+  {
+   "id": "choghur-1",
+   "enstruman": "choghur",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Askıyı tak, telleri bul",
+   "en": "Strap on, find the strings",
+   "alt": "Âşık çöğürünün tutuşu ve iki tel grubu",
+   "alt_en": "Holding the ashiq’s choghur and its two string groups",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sazı göğsüne kaldır",
+     "anlatim": "Burada Azerbaycan ve İran âşıklarının dokuz telli çöğürünü çalıyoruz. Türkiye’de çöğür başka sazlara da denir. Askıyı boynundan geçir, sazı göğsüne kaldır. Âşıklar çoğu zaman ayakta çalar. Ağır gelirse otur ve dinlen.",
+     "bak": "Askı sazın yükünü taşıyor mu?",
+     "kontrol": "Saz göğsünde duruyor, askı boynunda.",
+     "kurtarma": "Saz aşağı kayıyorsa askıyı kısalt.",
+     "ipucu": "Yükü askı taşır.",
+     "en": {
+      "baslik": "Lift the saz to your chest",
+      "anlatim": "Here we play the nine-string choghur of the ashiqs, the bards of Azerbaijan and Iran. In Türkiye the name is used for other instruments too. Put the strap around your neck and lift the instrument to your chest. Ashiqs mostly play standing. If it feels heavy, sit and rest.",
+      "bak": "Is the strap carrying the weight?",
+      "kurtarma": "If it slides down, shorten the strap.",
+      "ipucu": "Let the strap do the carrying."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Alttaki üç tel",
+     "anlatim": "Mızrabı sağ eline al, sol elinle sapı tut ama tellere basma. Yere yakın üç tel ezgi telleridir. T bu ince gruptur. Dörde kadar say, her sayıda üçüne birden hafifçe vur. Çelik teller gergindir, yüzünü yaklaştırma.",
+     "bak": "Yalnız alttaki üç tel mi çınlıyor?",
+     "kontrol": "Dört eşit ince ses duyuyorsun.",
+     "kurtarma": "Başka teller de çınlıyorsa mızrabı daha küçük oynat.",
+     "ipucu": "Küçük vuruş, üç tel.",
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The three lower strings",
+      "anlatim": "Take the pick in your right hand. Hold the neck with your left hand without pressing the strings. The three strings nearest the floor carry the melody. T means this higher group. Count to four and lightly strike all three on each count. Steel strings are tight, so keep your face away.",
+      "bak": "Are only the lower three ringing?",
+      "kurtarma": "If other strings ring too, make the pick stroke smaller.",
+      "ipucu": "Small stroke, three strings."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üstteki teller",
+     "anlatim": "Şimdi yüzüne yakın olan üst tellere vur. Altı teldir, bazı sazlarda beş. D bu kalın gruptur. Dörde kadar say, her sayıda bir vuruşla hepsini çınlat. Ses alt gruptan biraz daha kalın olmalı.",
+     "bak": "Mızrap üst tellerin hepsinden geçiyor mu?",
+     "kontrol": "Dört dolgun ve kalın ses duyuyorsun.",
+     "kurtarma": "Ses eksikse mızrabı üst tellerin tümünden geçir.",
+     "ipucu": "Üstte çok tel, dolgun ses.",
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "The upper strings",
+      "anlatim": "Now strike the upper strings, the ones nearer your face. There are six, or five on some instruments. D means this lower-sounding group. Count to four and make them all ring with one stroke per count. They should sound a little lower than the other group.",
+      "bak": "Does the pick pass over all the upper strings?",
+      "kurtarma": "If the sound is thin, carry the pick across every upper string.",
+      "ipucu": "More strings, fuller sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choghur-2",
+   "enstruman": "choghur",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Bir ses arayla iki grup",
+   "en": "Two groups, one step apart",
+   "alt": "Re ve Do gruplarını kulakla ayır",
+   "alt_en": "Tell the D and C groups apart by ear",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İki kalın, iki ince",
+     "anlatim": "Hemedan akordunda alttaki üç tel Re, üstteki altı tel Do sesindedir. Yani arada yalnız bir tam ses vardır. İki kez üst gruba (D), iki kez alt gruba (T) vur. Bunu iki kez çal.",
+     "bak": "Üçüncü vuruşta ses bir basamak inceliyor mu?",
+     "kontrol": "İki kalın, iki ince ses birbirinden ayrılıyor.",
+     "kurtarma": "Aynı gelirse Do, Do, Re, Re diye söyleyerek vur.",
+     "ipucu": "Fark küçüktür, dikkatle dinle.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two low, two high",
+      "anlatim": "In the Hamadan tuning the three lower strings are D and the six upper strings are C. They are just one whole step apart. Strike the upper group twice (D in the pattern), then the lower group twice (T in the pattern). Play this two times.",
+      "bak": "Does the sound go up a step on stroke three?",
+      "kurtarma": "If they sound the same, sing C, C, D, D as you strike.",
+      "ipucu": "The gap is small, so listen closely."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Sırayla değiştir",
+     "anlatim": "Birde üst gruba, ikide alt gruba vur. Üçte yine üst, dörtte yine alt. Kalıbı iki kez çal. Mızrap gruplar arasında kısa yoldan gitsin, elin sazdan uzaklaşmasın.",
+     "bak": "El sazın yakınında mı kalıyor?",
+     "kontrol": "Kalın ve ince sesler sırayla geliyor.",
+     "kurtarma": "Takılırsan sayıyı yavaşlat.",
+     "ipucu": "Kısa yol, rahat el.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Take turns",
+      "anlatim": "Strike the upper group on one and the lower group on two. Upper again on three, lower again on four. Play the pattern twice. Let the pick take the short way between the groups and keep your hand near the instrument.",
+      "bak": "Is your hand staying close?",
+      "kurtarma": "If you stumble, count more slowly.",
+      "ipucu": "Short path, relaxed hand."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Çınlamayı dinle",
+     "anlatim": "Birde üst gruba vur, ikide sus. Üçte alt gruba vur, dörtte sus. Çizgi sus demektir. Suslarda telleri elinle kapatma, sesin nasıl söndüğünü dinle ve saymayı sürdür.",
+     "bak": "İki ve dörtte mızrap bekliyor mu?",
+     "kontrol": "Her sesten sonra bir sayılık boşluk var.",
+     "kurtarma": "Susa vuruyorsan o sayıyı fısılda.",
+     "ipucu": "Boşluk da sayılır.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Listen to the ringing",
+      "anlatim": "Strike the upper group on one and rest on two. Strike the lower group on three and rest on four. A dash means rest. Do not stop the strings with your hand. Hear how the sound fades and keep counting.",
+      "bak": "Is the pick waiting on two and four?",
+      "kurtarma": "If you strike in a rest, whisper that number.",
+      "ipucu": "A gap is counted too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choghur-3",
+   "enstruman": "choghur",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Bir sayıya iki vuruş",
+   "en": "Two strokes in one count",
+   "alt": "Mızrabı hızlandır, sayıyı koru",
+   "alt_en": "Move the pick faster, keep the count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve, iki ve",
+     "anlatim": "Alttaki üç telde kal. Bir ve, iki ve, üç ve, dört ve diye say. Her sözcükte bir kez vur. Sayılar hızlanmaz, yalnız araya birer vuruş girer.",
+     "bak": "Sayılar eşit aralıkla mı geliyor?",
+     "kontrol": "Sekiz eşit vuruş duyuyorsun.",
+     "kurtarma": "Hızlanıyorsan ayağınla yalnız sayıları vur.",
+     "ipucu": "Sayı aynı, vuruş iki kat.",
+     "hedef": {
+      "desen": "TTTTTTTT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One and, two and",
+      "anlatim": "Stay on the three lower strings. Count one and, two and, three and, four and. Strike once on every word. The numbers do not get faster, there is just an extra stroke in between.",
+      "bak": "Are the numbers evenly spaced?",
+      "kurtarma": "If you speed up, tap only the numbers with your foot.",
+      "ipucu": "Same count, twice the strokes."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa kısa",
+     "anlatim": "Birde üst gruba bir kez vur ve bırak çınlasın. İkide alt gruba iki kez vur: iki ve. Üç bir gibi, dört iki gibidir. Uzun, kısa kısa diye söyleyerek çal.",
+     "bak": "Birden sonra gerçekten bekliyor musun?",
+     "kontrol": "Bir uzun ses, ardından iki kısa ses duyuluyor.",
+     "kurtarma": "Kısa sesler sıkışırsa önce kalıbı ağzınla söyle.",
+     "ipucu": "Uzun, kısa kısa.",
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Long, short short",
+      "anlatim": "On one, strike the upper group once and let it ring. On two, strike the lower group twice: two and. Three is like one, and four is like two. Say long, short short as you play.",
+      "bak": "Are you really waiting after one?",
+      "kurtarma": "If the short ones feel rushed, say the pattern first.",
+      "ipucu": "Long, short short."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Başa ağırlık ver",
+     "anlatim": "Her sayıda iki vuruş var. Birinci sayının ilk vuruşu üst gruba, kalan yedi vuruş alt gruba. İlk vuruşu biraz daha belirgin yap. Kalıbı iki kez çalınca başı kolayca duyarsın.",
+     "bak": "İlk vuruş ötekilerden ayrılıyor mu?",
+     "kontrol": "Her turun başını gözün kapalıyken de duyuyorsun.",
+     "kurtarma": "Baş kaybolursa öteki vuruşları hafiflet.",
+     "ipucu": "Bir dolgun, yedi hafif.",
+     "hedef": {
+      "desen": "DTTTTTTTDTTTTTTT",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Give weight to the start",
+      "anlatim": "There are two strokes on each count. The first stroke of count one goes to the upper group and the other seven go to the lower group. Make the first one a little clearer. Play it twice and the start is easy to hear.",
+      "bak": "Does the first stroke stand out?",
+      "kurtarma": "If the start gets lost, lighten the other strokes.",
+      "ipucu": "One full, seven light."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choghur-4",
+   "enstruman": "choghur",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Göğse parmak vuruşu",
+   "en": "Finger tap on the soundboard",
+   "alt": "Sazdan davul sesi de çıkar",
+   "alt_en": "A drum sound from the same instrument",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Tahtaya dokun",
+     "anlatim": "Bazı çöğür çalanlar sağ elin üçüncü ya da dördüncü parmağının ucuyla sazın ön tahtasına vurur. K bu tok sestir. Birde ve üçte parmak ucunla hafifçe vur, ikide ve dörtte sus.",
+     "bak": "Vuruş kısa ve hafif mi?",
+     "kontrol": "İki tok ses ve aralarında boşluk duyuyorsun.",
+     "kurtarma": "Ses çıkmıyorsa parmağını değdirip hemen kaldır.",
+     "ipucu": "Hafif vur, tahtayı koru.",
+     "hedef": {
+      "desen": "K-K-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Touch the wood",
+      "anlatim": "Some choghur players tap the front board with the tip of the third or fourth finger of the right hand. K means this dry sound. Tap lightly with your fingertip on one and three, and rest on two and four.",
+      "bak": "Is the tap short and light?",
+      "kurtarma": "If there is no sound, touch and lift the finger at once.",
+      "ipucu": "Tap gently, protect the wood."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tel ve tahta",
+     "anlatim": "Birde alttaki üç tele mızrapla vur, ikide parmağınla tahtaya vur. Aynısını üç ve dörtte yinele. Mızrabı bırakma, yalnız boştaki parmağını uzat.",
+     "bak": "Mızrap parmakların arasında kalıyor mu?",
+     "kontrol": "Tel sesiyle tahta sesi sırayla geliyor.",
+     "kurtarma": "Mızrap düşüyorsa hareketi küçült.",
+     "ipucu": "Mızrap durur, parmak uzanır.",
+     "hedef": {
+      "desen": "TKTKTKTK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "String and wood",
+      "anlatim": "Strike the three lower strings with the pick on one, then tap the wood with your finger on two. Repeat on three and four. Keep hold of the pick and just reach out with the free finger.",
+      "bak": "Is the pick still between your fingers?",
+      "kurtarma": "If the pick slips, make the movement smaller.",
+      "ipucu": "The pick stays, the finger reaches."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç ses bir arada",
+     "anlatim": "Şimdi üç sesin var. Birde üst teller, ikide tahta, üçte alt teller, dörtte yine tahta. Kalıbı iki kez çal. Ağzınla kalın, tok, ince, tok de.",
+     "bak": "Tahta vuruşu hep ikide ve dörtte mi?",
+     "kontrol": "Üç ayrı ses sırasıyla duyuluyor.",
+     "kurtarma": "Karışırsa önce mızrapsız, yalnız sözle söyle.",
+     "ipucu": "Kalın, tok, ince, tok.",
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three sounds together",
+      "anlatim": "Now you have three sounds. Upper strings on one, wood on two, lower strings on three, wood again on four. Play it twice. Say low, tap, high, tap.",
+      "bak": "Is the tap always on two and four?",
+      "kurtarma": "If you mix it up, say it first without playing.",
+      "ipucu": "Low, tap, high, tap."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choghur-5",
+   "enstruman": "choghur",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Üçerli vuruşlar",
+   "en": "Strokes in threes",
+   "alt": "Çöğür mızrabının üçlü düzeni",
+   "alt_en": "The choghur pick in groups of three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Üçe kadar say",
+     "anlatim": "Çöğürün temel mızrap kalıpları üç vuruşluktur. Burada kendi alıştırmamızla üçlüyü tanıyoruz. Üçe kadar say: birde üst gruba, ikide ve üçte alt gruba vur. Bunu iki kez çal.",
+     "bak": "Kalın ses hep bire mi geliyor?",
+     "kontrol": "Bir kalın, iki ince ses yineleniyor.",
+     "kurtarma": "Dörde kaçıyorsan üçten sonra hemen bir de.",
+     "ipucu": "Bir, iki, üç, yeniden bir.",
+     "hedef": {
+      "desen": "DTTDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Count to three",
+      "anlatim": "The basic pick patterns of the choghur have three strokes. Here we get to know the group of three with our own exercise. Count to three: upper group on one, lower group on two and three. Play it twice.",
+      "bak": "Does the low sound always fall on one?",
+      "kurtarma": "If you drift into four, say one right after three.",
+      "ipucu": "One, two, three, one again."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıya üç vuruş",
+     "anlatim": "Alttaki üç telde kal. Her sayının içine üç eşit vuruş sığdır. A-ra-ba diye söyle, her hecede bir kez vur. İki sayı boyunca toplam altı vuruş çal.",
+     "bak": "Üç hece eşit uzunlukta mı?",
+     "kontrol": "Her sayıda üç eşit ses duyuyorsun.",
+     "kurtarma": "Sıkışıyorsa önce yalnız hecele ve el çırp.",
+     "ipucu": "A-ra-ba, a-ra-ba.",
+     "hedef": {
+      "desen": "TTTTTT",
+      "tempo": 50,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Three strokes in one count",
+      "anlatim": "Stay on the three lower strings. Fit three even strokes into each count. Say me-lo-dy and strike once on each syllable. Play for two counts, six strokes in all.",
+      "bak": "Are the three syllables equal?",
+      "kurtarma": "If it feels crowded, say the syllables and clap first.",
+      "ipucu": "Me-lo-dy, me-lo-dy."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üçlü ve bekleyiş",
+     "anlatim": "Birinci sayıda alt gruba üç eşit vuruş yap. İkinci sayıda üst gruba bir kez vur ve sayı bitene dek çınlat. Bunu iki kez çal. Koş ve dur gibi düşün.",
+     "bak": "İkinci sayıda bekleyebiliyor musun?",
+     "kontrol": "Üç kısa ses ve bir uzun ses ayrılıyor.",
+     "kurtarma": "Beklemeden geçiyorsan uzun sesi mırıldan.",
+     "ipucu": "Koş, sonra dur.",
+     "hedef": {
+      "desen": "TTTD--TTTD--",
+      "tempo": 50,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Triplet and wait",
+      "anlatim": "On count one, play three even strokes on the lower group. On count two, strike the upper group once and let it ring to the end of the count. Play it twice. Think of running, then stopping.",
+      "bak": "Can you wait on count two?",
+      "kurtarma": "If you rush on, hum the long sound.",
+      "ipucu": "Run, then stop."
+     }
+    }
+   ]
+  },
+  {
+   "id": "choghur-6",
+   "enstruman": "choghur",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Söz ve saz",
+   "en": "Words and strings",
+   "alt": "Âşık gibi dizeye eşlik et",
+   "alt_en": "Accompany a line of verse like an ashiq",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Sekiz hecelik dize",
+     "anlatim": "Âşık şiirlerinde sekiz heceli dizeler vardır. Bir dizenin her hecesine bir vuruş düşsün. İlk dört heceyi üst grupta, son dört heceyi alt grupta çal. Bu bizim alıştırmamız, geleneksel bir ezgi değil.",
+     "bak": "Hece bitince vuruş da bitiyor mu?",
+     "kontrol": "Sekiz vuruş sekiz heceyle birlikte bitiyor.",
+     "kurtarma": "Uymuyorsa heceleri önce parmakla say.",
+     "ipucu": "Bir hece, bir vuruş.",
+     "hedef": {
+      "desen": "DDDDTTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "An eight-syllable line",
+      "anlatim": "Ashiq poetry has lines of eight syllables. Give each syllable of a line one stroke. Play the first four on the upper group and the last four on the lower group. This is our exercise, not a traditional tune.",
+      "bak": "Do the strokes end with the syllables?",
+      "kurtarma": "If they do not match, count the syllables on your fingers first.",
+      "ipucu": "One syllable, one stroke."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "Alt grupta üç vuruş yap ve dörtte sus. Bu soru olsun. Sonra üst grupta üç vuruş yap ve yine sus. Bu cevap olsun. İnce soruyu, kalın cevabı ayrı iki kişi gibi düşün.",
+     "bak": "Susta gerçekten sessiz misin?",
+     "kontrol": "Soru ve cevap arasında açık bir boşluk var.",
+     "kurtarma": "Boşluk kayboluyorsa dörtte derin bir nefes al.",
+     "ipucu": "Üç vuruş, bir nefes.",
+     "hedef": {
+      "desen": "TTT-DDD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "Play three strokes on the lower group and rest on four. That is the question. Then play three on the upper group and rest again. That is the answer. Think of the high question and low answer as two people.",
+      "bak": "Are you really silent in the rest?",
+      "kurtarma": "If the gap disappears, take a breath on four.",
+      "ipucu": "Three strokes, one breath."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük âşık girişi",
+     "anlatim": "Öğrendiklerini birleştir, her sayıda iki yer var. Önce uzun, kısa kısa kalıbı iki kez gelir. Sonra tel, tahta, tel, tahta çalınır. En sonda üst gruba bir kez vur ve üç yer boyunca çınlat.",
+     "bak": "Son sesi sonuna kadar dinliyor musun?",
+     "kontrol": "Parça tek bir uzun kalın sesle bitiyor.",
+     "kurtarma": "Takıldığın sayıyı tek başına üç kez çal.",
+     "ipucu": "Son vuruşta acele etme.",
+     "hedef": {
+      "desen": "D-TTD-TTTKTKD---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A little ashiq opening",
+      "anlatim": "Put together what you know, with two places in each count. First, long, short short comes twice. Then play string, wood, string, wood. At the end, strike the upper group once and let it ring for three more places.",
+      "bak": "Do you listen until the last sound ends?",
+      "kurtarma": "Play the count that trips you up three times on its own.",
+      "ipucu": "Do not rush the last stroke."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kendi dizene çal",
+     "anlatim": "Kendin kısa bir dize uydur ya da bildiğin bir mâniyi söyle. Sözü söylerken üst telleri yavaşça çınlat, söz bitince alt tellerde kısa bir cevap ver. Âşık da sözü ve sazı böyle birlikte taşır.",
+     "bak": "Söz anlaşılır kalıyor mu?",
+     "kontrol": "Bir dizeyi sazı bırakmadan söyledin.",
+     "kurtarma": "Zor gelirse önce söyle, sonra çal.",
+     "ipucu": "Söz önde, saz arkada.",
+     "en": {
+      "baslik": "Play for your own line",
+      "anlatim": "Make up a short line or say a rhyme you know. Let the upper strings ring slowly while you speak, then give a short answer on the lower strings. An ashiq carries words and strings together like this.",
+      "bak": "Can the words still be understood?",
+      "kurtarma": "If it is hard, speak first and then play.",
+      "ipucu": "Words in front, strings behind."
+     }
+    }
+   ]
+  }
+ ]
+}
