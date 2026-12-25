@@ -1,0 +1,405 @@
+{
+  "dersler": [
+    {
+      "id": "buk-1",
+      "enstruman": "buk",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Buk ile ilk ses",
+      "en": "Your first sound on the buk",
+      "alt": "Pungmul buk, sol ayak desteği ve tek baget",
+      "alt_en": "Pungmul buk, left foot support and one stick",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Davulu tanı",
+          "anlatim": "Samulnoride kullanılan, iki derisi zikzak bağlarla gerili pungmul buk ile başlayalım. Çalmadan önce iki deriye ve bağlara bak. Bu davulda belli bir notaya akort aramıyoruz.",
+          "bak": "Deride sarkma ya da bağlarda gevşeklik var mı?",
+          "kurtarma": "Belirgin gevşeklik varsa çalma. Kamaları oynatmadan bir ustaya danış.",
+          "ipucu": "Önce deriler ve bağlar.",
+          "kontrol": "Deriler gergin görünüyor, bağlar yerinde.",
+          "en": {
+            "baslik": "Meet the drum",
+            "anlatim": "Start with the pungmul buk used in samulnori. Zigzag cords hold its two heads under tension. Check both heads and the cords before playing. We have no target tuning note for this drum.",
+            "bak": "Is either head sagging or any cord loose?",
+            "kurtarma": "If anything looks slack, stop. Leave the wedges alone and ask a drum maker for help.",
+            "ipucu": "Check heads and cords first."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sol ayakla destekle",
+          "anlatim": "Yere otur. Davulu önüne al ve yuvarlanmasın diye sol ayağınla destekle. Buk-chae denen bageti sağ elinde hafifçe tut.",
+          "bak": "Sol ayak davula destek oluyor mu?",
+          "kurtarma": "Davul kayarsa bageti bırakıp önce sol ayağınla desteği yeniden kur.",
+          "ipucu": "Sol ayak destek, sağ el baget.",
+          "kontrol": "Davul sabit, baget sağ elde.",
+          "en": {
+            "baslik": "Brace with your left foot",
+            "anlatim": "Sit on the floor. Set the drum in front of you and brace it with your left foot to keep it from rolling. Hold the stick, called a buk-chae, lightly in your right hand.",
+            "bak": "Is your left foot supporting the drum?",
+            "kurtarma": "If the drum slips, put the stick down and brace it again with your left foot.",
+            "ipucu": "Left foot braces, right hand holds the stick."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek sesi dinle",
+          "anlatim": "Sağ elindeki bagetle deriye bir kez hafifçe vur. Sesin sönmesini dinle. Kulağın rahatsız olursa dur.",
+          "bak": "Baget deriye bir kez mi değiyor?",
+          "kurtarma": "İkinci bir tık duyarsan daha hafif vur ve bageti deriden uzaklaştır.",
+          "ipucu": "Bir kez vur, dinle.",
+          "kontrol": "Tek bir vuruş duyuluyor, ardından ses sönüyor.",
+          "en": {
+            "baslik": "Listen to one sound",
+            "anlatim": "Tap the head gently once with the stick in your right hand. Listen as the sound fades. Stop if it hurts your ears.",
+            "bak": "Does the stick touch the head just once?",
+            "kurtarma": "If you hear another click, tap more softly and move the stick away from the head.",
+            "ipucu": "Tap once and listen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "buk-2",
+      "enstruman": "buk",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört eşit sayım",
+      "en": "Four even counts",
+      "alt": "Her sayıya tek vuruş yerleştir",
+      "alt_en": "Play one stroke on each count",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce sesinle say",
+          "anlatim": "Bageti dinlendir. Bir, iki, üç, dört diye yavaşça say. Hiç beklemeden aynı hızda başa dön.",
+          "bak": "Dörtten sonra fazladan bekliyor musun?",
+          "kurtarma": "Bir sayıyı uzatıyorsan her sayının yerine kısa bir ta söyle.",
+          "ipucu": "Sayılar eşit aralıklı.",
+          "kontrol": "Sayılar eşit aralıklarla duyuluyor.",
+          "en": {
+            "baslik": "Count aloud first",
+            "anlatim": "Rest the stick. Count one, two, three, four slowly. Start again straight away at the same speed.",
+            "bak": "Is there an extra pause after four?",
+            "kurtarma": "If a number takes too long to say, use a short ta for each count.",
+            "ipucu": "Space the counts evenly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "D işaretini çal",
+          "anlatim": "Burada D, sağ elindeki bagetle deriye tek vuruş demek. Her tıkta bir D çal. Dördüncü tıkta vurup bitir.",
+          "bak": "Her tıkla birlikte bir vuruş geliyor mu?",
+          "kurtarma": "Öne geçiyorsan bir tur sadece tıkları dinle, sonra yeniden çal.",
+          "ipucu": "Her tıkta bir D.",
+          "kontrol": "Tık ve davul sesi birlikte duyuluyor.",
+          "en": {
+            "baslik": "Play the D symbol",
+            "anlatim": "Here D means one stroke on the head with the stick in your right hand. Play one D per click. Finish with the stroke on click four.",
+            "bak": "Does each stroke land with a click?",
+            "kurtarma": "If you get ahead, listen to the clicks for one round and try again.",
+            "ipucu": "One D per click."
+          },
+          "hedef": {
+            "desen": "DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Başa durmadan dön",
+          "anlatim": "Dörde kadar iki kez say. Her sayıda vur. Ekrandaki boşluk sadece iki grubu ayırıyor.",
+          "bak": "İkinci grubun başında hız değişiyor mu?",
+          "kurtarma": "Geçişte takılırsan önce üç, dört, bir, iki diye sayarak çal.",
+          "ipucu": "Dörtten hemen sonra bir.",
+          "kontrol": "İki grup arasında fazladan boşluk duyulmuyor.",
+          "en": {
+            "baslik": "Keep going across the break",
+            "anlatim": "Count to four twice. Strike on every count. The space on screen just separates the groups.",
+            "bak": "Does the speed change as the second group starts?",
+            "kurtarma": "If the transition trips you up, play while counting three, four, one, two first.",
+            "ipucu": "One follows four in time."
+          },
+          "hedef": {
+            "desen": "DDDD DDDD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "buk-3",
+      "enstruman": "buk",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Susu say",
+      "en": "Count the rests",
+      "alt": "Vurmadığın sırada da tempoyu koru",
+      "alt_en": "Keep time between strokes",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir ve üç",
+          "anlatim": "Her kısa çizgi bir tık sürer. Bir ve üçte deriye vur. İki ve dörtte saymaya devam et ama vurma.",
+          "bak": "İki ve dörtte baget deriden uzakta mı?",
+          "kurtarma": "Boşlukta da vuruyorsan önce vur, bekle, vur, bekle de.",
+          "ipucu": "Çizgide yeni vuruş yok.",
+          "kontrol": "Vuruşların arasında yalnız tık ve önceki sesin kuyruğu duyuluyor.",
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "Each dash lasts one click. Strike the head on one and three. Keep counting on two and four without striking.",
+            "bak": "Is the stick clear of the head on two and four?",
+            "kurtarma": "If you play through a rest, say hit, wait, hit, wait first.",
+            "ipucu": "No new stroke on a dash."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki vuruş, iki sus",
+          "anlatim": "Bir ve ikide vur. Üç ve dördü sesli sayarak bekle.",
+          "bak": "İkinci vuruştan sonra sayış sürüyor mu?",
+          "kurtarma": "Erken bitiriyorsan dört sayıyı da sesli söyle.",
+          "ipucu": "Üçü ve dördü de say.",
+          "kontrol": "Son iki sayıda yeni davul sesi yok.",
+          "en": {
+            "baslik": "Two strokes, two rests",
+            "anlatim": "Strike on one and two. Wait while counting three and four aloud.",
+            "bak": "Does the count continue after the second stroke?",
+            "kurtarma": "If you finish early, say all four counts aloud.",
+            "ipucu": "Count three and four too."
+          },
+          "hedef": {
+            "desen": "DD--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kalıbı bağla",
+          "anlatim": "İlk grupta bir ve üçte çal. İkinci grupta bir ve ikide çal. Son iki tık boyunca bekle.",
+          "bak": "İkinci grupta vuruşlar yaklaşıyor mu?",
+          "kurtarma": "İkinci grubu karıştırırsan önce yalnız D D sus sus diye oku.",
+          "ipucu": "Önce aralıklı, sonra yan yana.",
+          "kontrol": "Önce aralıklı, sonra peş peşe iki vuruş duyuluyor.",
+          "en": {
+            "baslik": "Join the patterns",
+            "anlatim": "Play on one and three in the first group. Play on one and two in the second. Wait through the last two clicks.",
+            "bak": "Do the strokes come closer together in the second group?",
+            "kurtarma": "If the second group is tricky, say D D rest rest on its own first.",
+            "ipucu": "Spaced first, then together."
+          },
+          "hedef": {
+            "desen": "D-D- DD--",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "buk-4",
+      "enstruman": "buk",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bagetin yanı ve ucu",
+      "en": "Side and tip of the stick",
+      "alt": "Aynı deriden iki farklı tını al",
+      "alt_en": "Get two tone colours from one head",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Temas yerini değiştir",
+          "anlatim": "Sağ elindeki bageti deriye yatık tutup yanıyla hafifçe vur. Bekle. Şimdi aynı deriye yalnız bagetin ucuyla vur.",
+          "bak": "İkinci vuruşta yalnız uç mu değiyor?",
+          "kurtarma": "Farkı duymuyorsan vurmadan önce yanı ve ucu sırayla deriye değdirip bak.",
+          "ipucu": "Önce yan, sonra uç.",
+          "kontrol": "Önce bagetin yanı, sonra ucu deriye değiyor.",
+          "en": {
+            "baslik": "Change the contact point",
+            "anlatim": "Hold the stick in your right hand nearly parallel to the head and tap lightly with its side. Wait. Now tap the same head with just the tip.",
+            "bak": "Does only the tip touch on the second stroke?",
+            "kurtarma": "If the sounds seem alike, touch the side and then the tip to the head and look before playing again.",
+            "ipucu": "Side first, then tip."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tınıları karşılaştır",
+          "anlatim": "Yan ve uç vuruşunu art arda çal. İkisini de hafif tut. Durup hangi sesin daha keskin geldiğini kendine söyle.",
+          "bak": "İki ses de hafif mi?",
+          "kurtarma": "Biri çok yüksekse yalnız onu hafifletip çifti tekrarla.",
+          "ipucu": "İki hafif ses, iki tını.",
+          "kontrol": "Vuruşlar benzer gürlükte, tınıları farklı duyuluyor.",
+          "en": {
+            "baslik": "Compare the tones",
+            "anlatim": "Play a side stroke followed by a tip stroke. Keep both soft. Pause and tell yourself which sounded sharper.",
+            "bak": "Are both sounds soft?",
+            "kurtarma": "If one is too loud, soften just that stroke and repeat the pair.",
+            "ipucu": "Two soft sounds, two tones."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Yan, uç, sus, sus",
+          "anlatim": "Dörde kadar say. Birde yanla, ikide uçla vur. Üç ve dörtte dinle. Aynı sırayı tekrarla.",
+          "bak": "Her tur aynı tınıyla mı başlıyor?",
+          "kurtarma": "Sıra tersine dönerse suslarda bageti yan vuruşa hazırla.",
+          "ipucu": "Her tura yanla başla.",
+          "kontrol": "Her turda aynı iki tını aynı sırayla duyuluyor.",
+          "en": {
+            "baslik": "Side, tip, rest, rest",
+            "anlatim": "Count to four. Play the side on one and the tip on two. Listen on three and four. Repeat in the same order.",
+            "bak": "Does each round start with the same tone?",
+            "kurtarma": "If the order flips, prepare the side stroke during the rests.",
+            "ipucu": "Start each round with the side."
+          }
+        }
+      ]
+    },
+    {
+      "id": "buk-5",
+      "enstruman": "buk",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Hızlı çift vuruş",
+      "en": "A quick double stroke",
+      "alt": "Kısa ve hafif bir sesten daha belirgin bir sese geç",
+      "alt_en": "Go from a short, soft stroke to a more distinct one",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Çifti söyle",
+          "anlatim": "Önce davulsuz çalış. Kısa ve hafif bir ta söyle. Hemen ardından biraz daha güçlü ve uzun bir taa söyle.",
+          "bak": "İlk hece kısa mı?",
+          "kurtarma": "İkisi de sert çıkarsa ilk heceyi fısılda.",
+          "ipucu": "Kısa ta, uzun taa.",
+          "kontrol": "İki hece birbirine yakın, ikincisi daha belirgin.",
+          "en": {
+            "baslik": "Say the pair",
+            "anlatim": "Start without the drum. Say a short, soft ta. Follow it immediately with a slightly stronger, longer taa.",
+            "bak": "Is the first syllable short?",
+            "kurtarma": "If both sound forceful, whisper the first syllable.",
+            "ipucu": "Short ta, longer taa."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tek bagetle iki ses",
+          "anlatim": "Sağ elindeki bagetle deriye çok hafif ve kısa vur. Hemen ardından biraz daha güçlü vur ve ikinci sesi çınlamaya bırak. Elin yorulursa ara ver.",
+          "bak": "İkinci sesin çınlaması duyuluyor mu?",
+          "kurtarma": "Sesler birleşirse arayı biraz aç. İki sesi duyunca arayı yeniden kısalt.",
+          "ipucu": "İlkini hafif tut.",
+          "kontrol": "İki ayrı vuruş duyuluyor, ikincisi daha güçlü ve uzun.",
+          "en": {
+            "baslik": "Two sounds with one stick",
+            "anlatim": "With the stick in your right hand, give the head a very soft, short tap. Immediately play a slightly stronger stroke and let it ring. Rest if your hand gets tired.",
+            "bak": "Can you hear the second sound ring out?",
+            "kurtarma": "If the sounds merge, space them out a little. Bring them closer once you hear both.",
+            "ipucu": "Keep the first stroke soft."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çiftler arasında bekle",
+          "anlatim": "Birde hızlı çifti çal. İkiyi sayarken bekle. Üçte aynı çifti çal, dörtte bekle.",
+          "bak": "İki ve dörtte yeni vuruş var mı?",
+          "kurtarma": "Çift ikinci sayıya taşıyorsa daha yavaş say.",
+          "ipucu": "Çifti tek sayıma sığdır.",
+          "kontrol": "Her kısa çiftin ardından belirgin bir boşluk duyuluyor.",
+          "en": {
+            "baslik": "Pause between pairs",
+            "anlatim": "Play the quick pair on one. Wait as you count two. Play the same pair on three and wait on four.",
+            "bak": "Is there a new stroke on two or four?",
+            "kurtarma": "If the pair spills into count two, count more slowly.",
+            "ipucu": "Fit the pair into one count."
+          }
+        }
+      ]
+    },
+    {
+      "id": "buk-6",
+      "enstruman": "buk",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Buk ile soru ve cevap",
+      "en": "Call and response on the buk",
+      "alt": "İki kısa kalıbı birleştir ve çift vuruşla bitir",
+      "alt_en": "Join two short patterns and finish with a double stroke",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "Sağ elindeki bagetle birde vur. İkide bekle. Üç ve dörtte birer kez vur.",
+          "bak": "Sus ikinci sayıya mı denk geliyor?",
+          "kurtarma": "Sondaki iki vuruş hızlanırsa her birini ayrı bir tıkla çal.",
+          "ipucu": "Bir, sus, üç, dört.",
+          "kontrol": "Tek sesten sonra bir boşluk ve iki eşit vuruş duyuluyor.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "With the stick in your right hand, strike on one. Wait on two. Play one stroke each on three and four.",
+            "bak": "Does the rest fall on count two?",
+            "kurtarma": "If the last two strokes rush, match each to a separate click.",
+            "ipucu": "One, rest, three, four."
+          },
+          "hedef": {
+            "desen": "D-DD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı ekle",
+          "anlatim": "Soruyu çal. Sonraki dört sayıda bir ve ikide vur, üçte bekle, dörtte vur.",
+          "bak": "Cevapta sus üçüncü sayıda mı?",
+          "kurtarma": "Suslar karışırsa önce cevabı tek başına vur, vur, sus, vur diye söyle.",
+          "ipucu": "Soruda ikide, cevapta üçte bekle.",
+          "kontrol": "İlk grupta ikinci, sonraki grupta üçüncü tıkta davul vuruşu yok.",
+          "en": {
+            "baslik": "Add the response",
+            "anlatim": "Play the call. Over the next four counts, strike on one and two, wait on three and strike on four.",
+            "bak": "Is the rest on three in the response?",
+            "kurtarma": "If the rests get mixed up, say the response alone first. Hit, hit, rest, hit.",
+            "ipucu": "Rest on two in the call and three in the response."
+          },
+          "hedef": {
+            "desen": "D-DD DD-D",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Son sesi çiftle",
+          "anlatim": "Kendi hızında çal. İlk dört sayıda bir, üç ve dörtte vur. Sonraki dört sayıda bir ve ikide vur, üçte bekle. Cevapta dört derken hızlı çifti çal ve sesi dinle.",
+          "bak": "Hızlı çift yalnız cevabın sonunda mı geliyor?",
+          "kurtarma": "Bitiş zor gelirse yalnız cevabı çalış. Vur, vur, sus, ta-taa diye say.",
+          "ipucu": "Yalnız cevabın son vuruşunu çiftle.",
+          "kontrol": "Soru tek vuruşla, cevap hafif başlayıp güçlenen bir çiftle bitiyor.",
+          "en": {
+            "baslik": "Double the final stroke",
+            "anlatim": "Play at your own pace. Strike on one, three and four in the first group. In the next group, strike on one and two, then wait on three. Play the quick pair on four in the response and listen as it fades.",
+            "bak": "Does the quick pair come only at the end of the response?",
+            "kurtarma": "If the ending is tricky, practise just the response. Count hit, hit, rest, ta-taa.",
+            "ipucu": "Double only the last stroke of the response."
+          }
+        }
+      ]
+    }
+  ]
+}
