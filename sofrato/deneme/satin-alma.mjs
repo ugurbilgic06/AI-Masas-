@@ -1,7 +1,7 @@
 // Satın alma akışları (yerel düzen, sahte mağaza eklentisi ve sahte RevenueCat): plan, tek seferlik ek dakika, vazgeçme, hata,
-// geri yükleme, pişirme sonunda alıp kaldığı yerden sürdürme ve abonelik ekranından geri dönüş.
+// geri yükleme, pişirme sonunda alıp kaldığı yerden sürdürme, abonelik ekranından geri dönüş ve ücretsiz denemenin günlük sınırı.
 // Önce: sofrato/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node sofrato/deneme/satin-alma.mjs [--dil=en]
-// Denemede satış açılır ve ucretsiz_sn 10 olur; sonda ikisi de varsayılana döner.
+// Denemede satış açılır, ucretsiz_sn ve günlük sınırlar değişir; sonda hepsi varsayılana döner.
 import { createRequire } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
@@ -222,11 +222,73 @@ try {
     await cek(page, "son-abone-kota", true);
     await ctx.close();
   }
+
+  // 4) Ücretsiz denemenin günlük sınırı (bütün denemeler ya da bu ağ) dolmuşken: ana sayfa söyler, pişirme sonunda ve Şefe
+  //    sor'da planlar görünür, alınca kaldığı yerden sürer. Parası ödenmiş süre de kapalıysa planlar görünmez.
+  const GENIS = { gunluk_tavan_sn: "1000000", ip_gunluk_sn: "1000000", odemeli_tavan_sn: "180000", sef_dk: "45", ucretsiz_sn: "600" };
+  const sefiCagir = async (page) => {
+    await page.evaluate((id) => { const s = window.__sofrato; s.git("tarif", s.tarifBul(id)); }, TARIF);
+    await page.locator("button.pisir").click();
+    await page.locator(".alt-eylem .ana-dugme").click();
+    await page.waitForFunction(() => window.__sofrato.ui.ekran === "son", null, { timeout: 20000 });
+  };
+  for (const [ad, sinir] of [["ağ sınırı", { ip_gunluk_sn: "0" }], ["günlük sınır", { gunluk_tavan_sn: "0" }]]) {
+    await ayar({ ...GENIS, ...sinir });
+    const cihaz = "satis-" + randomUUID();
+    const { ctx, page } = await yeniSayfa(cihaz, { son: true });
+    not(`${ad}: ana sayfa söyler`, await page.locator(".mutfak .servis").isVisible(), await page.locator(".mutfak .servis").innerText().catch(() => ""));
+    await sefiCagir(page);
+    await teklif(page).locator("label.plan").first().waitFor();
+    not(`${ad}: pişirme sonunda neden ve üç plan`, (await teklif(page).locator("label.plan").count()) === 3 && !!(await page.locator(".son .aciklama").first().innerText()), await page.locator(".son .aciklama").first().innerText());
+    await cek(page, ad === "ağ sınırı" ? "son-ag-siniri" : "son-gunluk-sinir", true);
+    await page.locator(".digeri").first().click();
+    await teklif(page).locator(".hap").waitFor();
+    await teklif(page).locator("label.plan").first().waitFor();
+    await teklif(page).locator(".satin-al").click();
+    await page.waitForFunction(() => (window.__sofrato.durum.paket_sn ?? 0) >= 600, null, { timeout: 20000 });
+    await teklif(page).waitFor({ state: "detached" });
+    await page.locator(".alt-alan button.dugme").first().click();
+    await page.locator(".alt-eylem .ana-dugme").click();
+    await page.waitForFunction(() => window.__sofrato.ders.etkin?.hal === "canli", null, { timeout: 20000 });
+    const il = await page.evaluate((id) => JSON.parse(JSON.stringify(window.__sofrato.kayit.ilerleme[id])), TARIF);
+    not(`${ad}: alınca şef kaldığı adımdan bağlanır`, il.tamam.length === 2 && il.adim === 2, JSON.stringify({ adim: il.adim, tamam: il.tamam }));
+    await ctx.close();
+  }
+  {
+    await ayar({ ...GENIS, ip_gunluk_sn: "0" });
+    const { ctx, page } = await yeniSayfa("satis-" + randomUUID());
+    const eylem = page.locator(".sor .bitis-eylemleri .dugme");
+    await page.evaluate(() => window.__sofrato.sorBaslat());
+    await eylem.waitFor({ timeout: 20000 });
+    await cek(page, "sor-ag-siniri");
+    await eylem.click();
+    await teklif(page).nth(1).locator("label.plan").first().waitFor();
+    await teklif(page).nth(1).locator(".satin-al").click();
+    await page.waitForFunction(() => (window.__sofrato.durum.paket_sn ?? 0) >= 600, null, { timeout: 20000 });
+    await page.locator(".geri").click();
+    await eylem.waitFor();
+    not("Şefe sor: süre alıp dönünce yeniden sorulur", (await durum(page)).ekran === "sor", (await page.locator(".sor .bitis").innerText()) + " | " + (await eylem.innerText()));
+    await cek(page, "sor-dakika-geldi");
+    await eylem.click();
+    await page.waitForFunction(() => window.__sofrato.sohbet.etkin?.hal === "canli", null, { timeout: 20000 });
+    await ctx.close();
+  }
+  {
+    await ayar({ ...GENIS, ip_gunluk_sn: "0", odemeli_tavan_sn: "0" });
+    const { ctx, page } = await yeniSayfa("satis-" + randomUUID(), { son: true });
+    await sefiCagir(page);
+    const son = await page.locator(".alt-alan button.dugme").first().innerText();
+    await page.evaluate(() => window.__sofrato.sorBaslat());
+    const eylem = page.locator(".sor .bitis-eylemleri .dugme");
+    await eylem.waitFor({ timeout: 20000 });
+    not("parası ödenmiş süre de kapalı: planlar görünmez", (await teklif(page).count()) === 0 && !/Süre ekle|Add/.test(await eylem.innerText()), `${son} | ${await eylem.innerText()}`);
+    await ctx.close();
+  }
 } catch (e) {
   not("deneme hatasız bitti", false, String((e && e.stack) || e));
 } finally {
   writeFileSync(RC, JSON.stringify(eski));
-  await ayar({ satis_acik: "0", ucretsiz_sn: "600", sef_dk: "45", bassef_dk: "65" }).catch(() => {});
+  await ayar({ satis_acik: "0", ucretsiz_sn: "600", sef_dk: "45", bassef_dk: "65", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
   await tarayici.close();
 }
 const kalan = sonuc.filter((x) => !x.ok).length;

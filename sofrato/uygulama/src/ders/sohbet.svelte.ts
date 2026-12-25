@@ -18,7 +18,7 @@ export type SohbetAlt = "dinliyor" | "dusunuyor" | "konusuyor";
 export type SohbetSonu =
   | { tur: "ac"; id: string }
   | { tur: "yeni"; baslik: string; alt: string }
-  | { tur: "kapat"; kod: string; neden: string | null };
+  | { tur: "kapat"; kod: string; neden: string | null; odemeli?: boolean };
 
 export type SohbetBaglami = {
   cihaz: string;
@@ -39,7 +39,7 @@ const SESSIZ_MS = 75_000;
 const VEDA_EN_GEC_MS = 7_000;
 const EN_COK_DENEME = 2;
 
-type Olay = { type: string; delta?: string; d?: string; kalan_sn?: number; ad?: string; idler?: string[]; id?: string; baslik?: string; alt?: string; not?: string; satir?: string; kod?: string; neden?: string | null };
+type Olay = { type: string; delta?: string; d?: string; kalan_sn?: number; ad?: string; idler?: string[]; id?: string; baslik?: string; alt?: string; not?: string; satir?: string; kod?: string; neden?: string | null; odemeli?: boolean };
 
 export class Sohbet {
   hal = $state<SohbetHal>("baglaniyor");
@@ -224,7 +224,7 @@ export class Sohbet {
           this.deneme = 0;
           window.setTimeout(() => this.baglan(true), 300);
         } else if (this.kapanis) this.bitir(this.kapanis);
-        else this.bitir({ tur: "kapat", kod: x.kod || "durdu", neden: x.neden ? t(x.neden) : null });
+        else this.bitir({ tur: "kapat", kod: x.kod || "durdu", neden: x.neden ? t(x.neden) : null, odemeli: x.odemeli });
         break;
     }
   }

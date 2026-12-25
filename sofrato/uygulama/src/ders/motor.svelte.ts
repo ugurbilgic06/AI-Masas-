@@ -46,6 +46,8 @@ export type Sonuc = {
   /** Son karenin JPEG'i (data: adresi); yalnız telefonda saklanır. */
   kare: string | null;
   sonNot: string | null;
+  /** Ücretsiz deneme günlük sınıra takıldı ama şef parası ödenmiş süreye açık (sunucu söyler). */
+  odemeli?: boolean;
 };
 
 export type DersBaglami = {
@@ -128,6 +130,7 @@ type Olay = {
   bekle?: boolean;
   satir?: string;
   not?: string;
+  odemeli?: boolean;
 };
 
 /** Konuşma izi kayda en çok bu aralıkla yazılır (bitişte hemen). */
@@ -911,7 +914,7 @@ export class Ders {
       return;
     }
     if (kod === "istemci_bitirdi" || kod === "istemci_kapatti") return;
-    this.bitir(x.neden ? t(x.neden) : t("Pişirme bitti."), kod);
+    this.bitir(x.neden ? t(x.neden) : t("Pişirme bitti."), kod, Date.now(), !!x.odemeli);
   }
 
   /** Bağlantı kapanmadan sustu (dk dakika): yeniden bağlanan şef ilk sözü kendisi söyler. */
@@ -994,8 +997,8 @@ export class Ders {
     this.sesBekcisi();
   }
 
-  /** son: pişirmenin durduğu an (uygulamadan çıkıldıysa çıkış anı). */
-  bitir(neden: string | null, kod: string, son = Date.now()) {
+  /** son: pişirmenin durduğu an (uygulamadan çıkıldıysa çıkış anı). odemeli: şef parası ödenmiş süreye açık (Sonuc). */
+  bitir(neden: string | null, kod: string, son = Date.now(), odemeli = false) {
     if (this.bitirildi) return;
     this.bitirildi = true;
     const kare = this.baslaT ? this.kamera.kare(720, 0.72) : null;
@@ -1027,6 +1030,7 @@ export class Ders {
       tarifBitti,
       kare: kare ? `data:image/jpeg;base64,${kare}` : null,
       sonNot: this.sonNot,
+      odemeli,
     });
   }
 }

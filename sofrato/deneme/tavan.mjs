@@ -33,6 +33,8 @@ function sayaclar() {
   return JSON.parse(cikti.slice(cikti.indexOf("[")))[0].results[0];
 }
 
+/** Son ret yanıtındaki odemeli alanı: uygulama planları yalnız true iken gösterir. */
+let odemeli;
 // Şefle pişirmeye girmeyi dener: "hazir" ya da ret kodu. sureMs verilirse o kadar açık kalır.
 function gir(cihaz, sureMs = 0, platform = "deneme") {
   return new Promise((coz) => {
@@ -44,6 +46,7 @@ function gir(cihaz, sureMs = 0, platform = "deneme") {
       try { x = JSON.parse(m.data); } catch {}
       if (cevap || (x.type !== "sofrato.hazir" && x.type !== "sofrato.durdu")) return;
       cevap = x.type === "sofrato.hazir" ? "hazir" : x.kod;
+      if (x.type === "sofrato.durdu") odemeli = x.odemeli;
       setTimeout(() => ws.close(1000, "bitti"), cevap === "hazir" ? sureMs : 0);
     };
     ws.onclose = () => { clearTimeout(sinir); setTimeout(() => coz(cevap || "yanıt yok"), 1200); };
@@ -71,8 +74,11 @@ try {
 
   // 1) Ağın ücretsiz süresi doldu: ücretsiz deneme durur, ek dakikası olan ve abone girer
   await ayar({ ip_gunluk_sn: "0" });
-  const ag = { ucretsiz: await gir(yeni("yeni")), paketli: await gir(paketli), abone: await gir(abone) };
-  not("ağ dolu: ücretsiz deneme durur", ag.ucretsiz === "ip_tavan", ag.ucretsiz);
+  const agYeni = yeni("yeni");
+  const agd = [await durum(agYeni), await durum(paketli), await durum(abone)].map((x) => x.ag_dolu);
+  not("ağ dolu: ana sayfaya yalnız ücretsizde bildirilir", agd.join() === "true,false,false", agd.join());
+  const ag = { ucretsiz: await gir(agYeni), paketli: await gir(paketli), abone: await gir(abone) };
+  not("ağ dolu: ücretsiz deneme durur, ödeyene açık olduğu yazar", ag.ucretsiz === "ip_tavan" && odemeli === true, `${ag.ucretsiz}, ödemeli ${odemeli}`);
   not("ağ dolu: ek dakikası olan girer", ag.paketli === "hazir", ag.paketli);
   not("ağ dolu: abone girer", ag.abone === "hazir", ag.abone);
 
@@ -82,7 +88,7 @@ try {
   const [d1, d2, d3] = [await durum(bos), await durum(paketli), await durum(abone)];
   not("gün dolu: şef yalnız ücretsize kapalı görünür", d1.servis === false && d1.servis_neden === "yogun" && d2.servis === true && d3.servis === true, `ücretsiz ${d1.servis}, paketli ${d2.servis}, abone ${d3.servis}`);
   const gunDolu = { ucretsiz: await gir(bos), paketli: await gir(paketli), abone: await gir(abone) };
-  not("gün dolu: ücretsiz deneme durur", gunDolu.ucretsiz === "gunluk_tavan", gunDolu.ucretsiz);
+  not("gün dolu: ücretsiz deneme durur, ödeyene açık olduğu yazar", gunDolu.ucretsiz === "gunluk_tavan" && odemeli === true && d1.ag_dolu === false, `${gunDolu.ucretsiz}, ödemeli ${odemeli}`);
   not("gün dolu: ek dakikası olan ve abone girer", gunDolu.paketli === "hazir" && gunDolu.abone === "hazir", `${gunDolu.paketli}, ${gunDolu.abone}`);
 
   // 3) Sayaçlar: abonelik ve ek dakika yalnız günün toplamına, ücretsiz süre ağ ve ücretsiz toplamına da yazılır
@@ -103,6 +109,14 @@ try {
   await ayar({ odemeli_tavan_sn: "0" });
   const guvenlik = { paketli: await gir(paketli), abone: await gir(abone), ucretsiz: await gir(yeni("yeni")) };
   not("güvenlik tavanı ücretliyi durdurur, ücretsizi etkilemez", guvenlik.paketli === "gunluk_tavan" && guvenlik.abone === "gunluk_tavan" && guvenlik.ucretsiz === "hazir", JSON.stringify(guvenlik));
+
+  odemeli = undefined;
+  await gir(abone);
+  const ikisi = [odemeli];
+  await ayar({ gunluk_tavan_sn: "0" });
+  await gir(yeni("yeni"));
+  ikisi.push(odemeli);
+  not("güvenlik tavanı da dolu: ret yanıtı ödeyene kapalı der", ikisi.join() === "false,false", ikisi.join());
 
   // 5) Şefin bütçesi azaldı (anahtarda 5 dolardan az kaldı): ücretsiz kullanım durur, parası ödenmiş dakika sürer
   const GECMIS = "2020-01-01T00:00:00Z";
@@ -126,7 +140,11 @@ try {
   const bd = [await durum(b0), await durum(paketli), await durum(abone)];
   not("bütçe az: şef yalnız ücretsize kapalı görünür", bd[0].servis === false && bd[0].servis_neden === "yogun" && bd[1].servis === true && bd[2].servis === true, bd.map((x) => x.servis).join(", "));
   const az = { ucretsiz: await gir(b0), paketli: await gir(paketli), abone: await gir(abone) };
-  not("bütçe az: ücretsiz deneme durur, ek dakikası olan ve abone girer", az.ucretsiz === "gunluk_tavan" && az.paketli === "hazir" && az.abone === "hazir", JSON.stringify(az));
+  not("bütçe az: ücretsiz deneme durur, ek dakikası olan ve abone girer", az.ucretsiz === "gunluk_tavan" && odemeli === true && az.paketli === "hazir" && az.abone === "hazir", JSON.stringify({ ...az, odemeli }));
+  await olc(0.4);
+  await gir(yeni("yeni"));
+  not("bütçe bitmek üzere: ret yanıtı ödeyene kapalı der", odemeli === false, String(odemeli));
+  await olc(3.2);
   const i0 = await istekler(b0), i1 = await istekler(abone);
   not("bütçe az: ücretsizin tarif okuma ve dolap istekleri modele gitmez", i0.every((x) => x === "429 yogun"), i0.join(", "));
   not("bütçe az: abonenin istekleri sürer", i1.every((x) => !x.startsWith("429")), i1.join(", "));
@@ -142,7 +160,10 @@ try {
   await ayar({ magaza_android: "0", inceleme_bitis: GECMIS, satis_acik: "0" });
   const satisKapali = await gir(yeni("yeni"));
   not("satış kapalıyken pay ayrılmaz: deneyenler girer", satisKapali === "hazir", satisKapali);
-  await ayar({ satis_acik: "1", butce_pay_usd: "0" });
+  await ayar({ ip_gunluk_sn: "0" });
+  const kapaliRet = await gir(yeni("yeni"));
+  not("satış kapalıyken ret yanıtı plan göstertmez", kapaliRet === "ip_tavan" && odemeli === false, `${kapaliRet}, ödemeli ${odemeli}`);
+  await ayar({ satis_acik: "1", butce_pay_usd: "0", ip_gunluk_sn: "100000" });
   const kapaliPay = await gir(yeni("yeni"));
   not("pay 0 iken bütçe kimseyi durdurmaz", kapaliPay === "hazir", kapaliPay);
   await ayar({ butce_pay_usd: "5" });

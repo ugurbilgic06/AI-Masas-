@@ -1267,6 +1267,12 @@ async function durum(req, env, url, ctx) {
   // Süresi yeni geçmiş abonelik: yenilenme bildirimi kaçtıysa plan arka planda RevenueCat'ten tazelenir.
   if (plan_gecti && !yokla) ctx.waitUntil(rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))));
   const ayar = await merkez(env).hakAyarlari(platform);
+  // Ağın bugünkü ücretsiz süresi doldu mu: uygulama şef çağrılmadan, ana sayfada söyler (sınır oturumAc'takiyle aynı).
+  d.ag_dolu = false;
+  if (d.plan === "ucretsiz" && !(d.paket_sn > 0) && d.kalan_sn >= 15) {
+    const ag = await env.DB.prepare("SELECT sn FROM ip_gun WHERE ip = ? AND gun = ?").bind(await ipKimligi(req, env), gun()).first();
+    d.ag_dolu = (ag?.sn || 0) >= ayar.ip_gunluk_sn;
+  }
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   const sepet = (await merkez(env).instacart().catch(() => null)) ? ["instacart"] : [];
   return json({ ok: true, surum: SURUM, ...d, desen, dolap: { acik: !!ayar.dolap_acik }, sepet });
@@ -2891,7 +2897,22 @@ export class Merkez extends DurableObject {
     const dolu = odemeli ? g.toplam >= a.odemeli_tavan_sn : g.ucretsiz >= a.gunluk_tavan_sn || (await this.butceAz(platform));
     return dolu ? { servis: false, servis_neden: "yogun" } : { servis: true, servis_neden: null };
   }
+  /** Parasını ödeyen şu an pişirebilir mi: satış açık, güvenlik tavanı dolmamış, şefin bütçesi bitmemiş (eski ölçüme bakılmaz). */
+  async odemeliAcik() {
+    const [a, g, b] = await Promise.all([this.ayarlar(), this.gunSuresi(), this.butce()]);
+    const bitti = typeof b?.kalan_usd === "number" && Date.now() - b.olcum_ts < 3600e3 && b.kalan_usd < 1;
+    return !!a.satis_acik && g.toplam < a.odemeli_tavan_sn && !bitti;
+  }
+  /**
+   * Oturumu açar. Ücretsiz sınıra takılan istek "tavan" ile döner: yanıtındaki odemeli alanı, uygulamanın planları gösterip
+   * göstermeyeceğini söyler. Alanı bilmeyen eski uygulama eskisi gibi yalnız nedeni yazar.
+   */
   async oturumBasla(cihaz, ip, oturum, platform) {
+    const r = await this.oturumAc(cihaz, ip, oturum, platform);
+    if (r.ok || !["gunluk_tavan", "ip_tavan"].includes(r.kod)) return r;
+    return { ok: true, tavan: { kod: r.kod, neden: r.neden, odemeli: await this.odemeliAcik() } };
+  }
+  async oturumAc(cihaz, ip, oturum, platform) {
     const a = await this.hakAyarlari(platform);
     const anahtar = await this.anahtar();
     if (!anahtar) return { ok: false, kod: "anahtar_yok", neden: "Canlı şef henüz açılmadı. Biraz sonra tekrar dene." };
@@ -3059,6 +3080,11 @@ export class Oturum extends DurableObject {
     if (!izin.ok) {
       gonder({ type: "sofrato.durdu", kod: izin.kod, neden: izin.neden });
       try { sunucu.close(4001, izin.kod); } catch {}
+      return;
+    }
+    if (izin.tavan) {
+      gonder({ type: "sofrato.durdu", ...izin.tavan });
+      try { sunucu.close(4001, izin.tavan.kod); } catch {}
       return;
     }
     const ayar = izin.ayar;

@@ -8,7 +8,7 @@
   import SefYuzu from "../tasarim/bilesenler/SefYuzu.svelte";
   import TarifGorsel from "../tasarim/bilesenler/TarifGorsel.svelte";
   import { oneriyiAc, sohbet, sohbetiKapat, sorBaslat } from "../cekirdek/sohbet.svelte";
-  import { git, hareketAcik, kayit, sureAlinabilir, tarifBul } from "../cekirdek/uygulama.svelte";
+  import { durum, git, hareketAcik, kayit, odenmisSureVar, sureAlinabilir, tarifBul } from "../cekirdek/uygulama.svelte";
   import { sefBul } from "../icerik/sefler";
   import type { Tarif } from "../icerik/tipler";
 
@@ -52,8 +52,10 @@
         return son.neden ?? t("Sohbet bitti. İstediğinde yeniden sorabilirsin.");
     }
   });
-  const kota = $derived(sohbet.son?.kod === "kota");
-  const sureEkle = $derived(kota && sureAlinabilir());
+  // Abonelik ekranından plan ya da ek dakika alıp dönen kaldığı yerden yeniden sorar.
+  const sureGeldi = $derived(sohbet.son?.kod === "kota" ? (durum.kalan_sn ?? 0) >= 15 : !!sohbet.son?.odemeli && odenmisSureVar());
+  const kota = $derived(sohbet.son?.kod === "kota" && !sureGeldi);
+  const sureEkle = $derived((kota || (!!sohbet.son?.odemeli && !sureGeldi)) && sureAlinabilir());
 
   let altyaziAlani = $state<HTMLDivElement>();
 
@@ -101,8 +103,8 @@
           </div>
         {:else if bitti}
           <div class="bitis" role="status">
-            <p class="bitis-basligi">{kota ? t("Canlı şef süren bitti") : t("Sohbet bitti")}</p>
-            <p class="ikincil">{sonMetni}</p>
+            <p class="bitis-basligi">{sureGeldi ? t("Dakikaların hazır.") : kota ? t("Canlı şef süren bitti") : t("Sohbet bitti")}</p>
+            {#if !sureGeldi}<p class="ikincil">{sonMetni}</p>{/if}
           </div>
         {:else}
           <div class={["durum", { dinliyor, kapali: mikrofonKapali && !kapaniyor }]} role="status" aria-live="polite">

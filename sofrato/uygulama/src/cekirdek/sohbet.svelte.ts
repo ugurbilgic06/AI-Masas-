@@ -11,8 +11,8 @@ export const sohbet = $state({
   etkin: null as Sohbet | null,
   /** Şef yeni tarif yazıyor: yemeğin adı. */
   yaziyor: null as string | null,
-  /** Sohbet bitti ve ekranda kalındı: neden (boş olabilir). */
-  son: null as { kod: string; neden: string | null } | null,
+  /** Sohbet bitti ve ekranda kalındı: neden (boş olabilir). odemeli: günlük sınır yalnız ücretsiz denemede doldu. */
+  son: null as { kod: string; neden: string | null; odemeli?: boolean } | null,
   /** Şefin son önerileri: sohbet bitince de ekranda kalır, dokununca tarif açılır. */
   oneriler: [] as string[],
 });
@@ -48,7 +48,8 @@ async function sohbetBitti(s: Sohbet, sonu: SohbetSonu, sureSn: number) {
   if (sohbet.etkin === s) sohbet.etkin = null;
   if (s.oneriler.length) sohbet.oneriler = [...s.oneriler];
   // Sunucunun kesin süresi birazdan gelir; o zamana dek eski süre görünmesin.
-  if (durum.kalan_sn != null && sureSn > 0) durum.kalan_sn = Math.max(0, durum.kalan_sn - sureSn);
+  if (sonu.tur === "kapat" && sonu.kod === "kota") durum.kalan_sn = 0;
+  else if (durum.kalan_sn != null && sureSn > 0) durum.kalan_sn = Math.max(0, durum.kalan_sn - sureSn);
   window.setTimeout(() => void durumYenile(), 1500);
   if (sonu.tur === "ac") {
     const p = tarifBul(sonu.id);
@@ -70,7 +71,7 @@ async function sohbetBitti(s: Sohbet, sonu: SohbetSonu, sureSn: number) {
     sohbet.son = { kod: "tarif", neden: r.neden ?? null };
     return;
   }
-  sohbet.son = { kod: sonu.kod, neden: sonu.neden };
+  sohbet.son = { kod: sonu.kod, neden: sonu.neden, odemeli: sonu.odemeli };
 }
 
 /** Önerilen bir tarife dokunuldu: sohbet sürüyorsa kapanır, tarif açılır. */

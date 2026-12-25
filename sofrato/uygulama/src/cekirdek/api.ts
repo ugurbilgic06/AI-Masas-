@@ -14,6 +14,8 @@ export type Durum = {
   servis: boolean;
   /** Canlı şef kapalıysa nedeni: "kurulum" (sunucu henüz bağlanmadı) ya da "yogun" (günlük tavan doldu). */
   servis_neden?: "kurulum" | "yogun" | null;
+  /** Bu ağın bugünkü ücretsiz süresi doldu mu (abonede ve ek dakikası olanda hep false). */
+  ag_dolu?: boolean;
   plan?: string;
   donem?: string;
   satis?: boolean;

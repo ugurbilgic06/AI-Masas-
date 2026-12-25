@@ -77,6 +77,8 @@ function ilerlemeAl(id: string): Ilerleme {
 }
 
 export const aboneMi = () => !!durum.plan && durum.plan !== "ucretsiz";
+/** Parası ödenmiş süresi var mı (abonelik ya da ek dakika): ücretsiz denemenin günlük sınırları ona uygulanmaz. */
+export const odenmisSureVar = () => (durum.kalan_sn ?? 0) >= 15 && (aboneMi() || (durum.paket_sn ?? 0) > 0);
 export const satisMumkun = () => !!(durum.satis && magaza.magazaVar() && durum.rc?.[PLATFORM as "ios" | "android"]);
 /** Ek dakika paketi satılabilir mi: satış açık ve sunucu ürün listesini gönderiyor. */
 export const ekSatisMumkun = () => satisMumkun() && Object.keys(durum.paketler ?? {}).length > 0;
@@ -93,7 +95,8 @@ export const planAdi = (p?: string) => (p === "bassef" ? t("Baş Şef") : p === 
 
 /** Canlı şef kapalıysa kullanıcıya gösterilecek cümle; açıksa (ya da durum henüz gelmediyse) null. */
 export function servisMesaji(): string | null {
-  if (!ui.yuklendi || durum.servis) return null;
+  if (!ui.yuklendi) return null;
+  if (durum.servis) return durum.ag_dolu ? t("Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.") : null;
   if (durum.servis_neden === "yogun") return t("Canlı şef bugün çok yoğun. Yarın yine buradayız.");
   if (durum.servis_neden === "kurulum") return t("Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.");
   return t("Canlı şef şu an kapalı. Biraz sonra tekrar dene.");
@@ -165,7 +168,7 @@ let tarifDonusu: Ekran | null = null;
 const DONULEN = new Set<Ekran>(["sofra", "okul"]);
 /** Abonelik ekranından geri tuşu, açıldığı ekrana döner. */
 let abonelikDonusu: Ekran = "mutfak";
-const ABONELIK_ACAN = new Set<Ekran>(["mutfak", "hesap", "desen", "son"]);
+const ABONELIK_ACAN = new Set<Ekran>(["mutfak", "hesap", "desen", "son", "sor"]);
 
 /** donus verilirse tariften geri tuşu o ekrana döner (ör. ders sonundan açılan sıradaki ders → Şef okulu). */
 export function git(ekran: Ekran, tarif: Tarif | null = ui.tarif, donus?: Ekran | null) {
@@ -400,6 +403,8 @@ export async function baslat() {
     if (!gizliydi) ders.etkin?.gorunurluk(false);
     // Gece açık kalıp ertesi gün dönülen uygulama da o günün açılışı sayılır (günde en çok bir kez).
     if (!document.hidden) void acilisBildir();
+    // Arada başka bir ağa geçilmiş olabilir.
+    if (!document.hidden && durum.ag_dolu) void durumYenile();
   });
   void acilisBildir();
   const [k] = await Promise.all([katalogGetir(dil()), durumYenile(), davetYenile()]);
