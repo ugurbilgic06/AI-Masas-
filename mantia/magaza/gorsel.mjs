@@ -1,9 +1,9 @@
 // Mantia mağaza görselleri (İngilizce): App Store 6,7" (1290×2796), Google Play telefon (1080×2160) ve Play öne çıkan
 // görsel (1024×500). Ekranlar yerel deneme düzeninden, 3x ölçekte:
-//   EKRAN_OLCEK=3 node mantia/deneme/ekran.mjs oku,bugun,harita,portre,gokyuzu,uyum,canli /tmp/mantia-magaza/ekran
+//   EKRAN_GORUNUM=acik EKRAN_OLCEK=3 node mantia/deneme/ekran.mjs oku,bugun,harita,portre,gokyuzu,uyum,canli /tmp/mantia-magaza/ekran
 // Okuma ekranlarındaki fincan ve avuç, sahte kamera akışına konan yapay zekâ üretimi fotoğraflardır (görsellerde not düşülür);
 // rehberin sözleri gerçek modelin aynı fotoğraflara ve kartlara yazdığı okumadır (deneme/girdi/okumalar.en.json).
-// Çalıştırma: node mantia/magaza/gorsel.mjs [ekran klasörü]
+// Çalıştırma: node mantia/magaza/gorsel.mjs [ekran klasörü] [çıktı klasörü=gorseller-en]
 import { createRequire } from "node:module";
 import { mkdirSync, mkdtempSync, writeFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,7 +15,7 @@ try { ({ chromium } = require("playwright")); } catch { ({ chromium } = await im
 
 const BURASI = dirname(fileURLToPath(import.meta.url));
 const EKRAN = process.argv[2] || "/tmp/mantia-magaza/ekran";
-const CIKTI = join(BURASI, "gorseller-en");
+const CIKTI = process.argv[3] || join(BURASI, "gorseller-en");
 const YAZI = join(BURASI, "../uygulama/node_modules/@fontsource-variable");
 mkdirSync(CIKTI, { recursive: true });
 const GECICI = mkdtempSync(join(tmpdir(), "mantia-magaza-"));
@@ -41,16 +41,18 @@ const BOYUTLAR = [
   { ad: "apple", W: 1290, H: 2796 },
   { ad: "play", W: 1080, H: 2160 },
 ];
-// Uygulamanın koyu teması (tasarim/temel.css): gece laciverti, krem mürekkep, altın vurgu.
-const R = { kagit: "#101421", derin: "#0b0e18", murekkep: "#f6f0e5", ikincil: "#bdc2d1", cizgi: "#343d52", vurgu: "#e1bd80", marka: "#e7c387" };
-const yazilar = `<link rel="stylesheet" href="${pathToFileURL(join(YAZI, "fraunces/index.css")).href}">
-<link rel="stylesheet" href="${pathToFileURL(join(YAZI, "figtree/index.css")).href}">`;
-// Arka planda soluk yıldızlar (her karede aynı, sabit tohumla).
-function yildizlar(W, H, n) {
-  let t = 7;
-  const r = () => ((t = (t * 16807) % 2147483647) / 2147483647);
-  return Array.from({ length: n }, () => `<circle cx="${(r() * W).toFixed(0)}" cy="${(r() * H * 0.42).toFixed(0)}" r="${(0.6 + r() * 1.8).toFixed(1)}" fill="${R.murekkep}" opacity="${(0.12 + r() * 0.4).toFixed(2)}"/>`).join("");
-}
+// Uygulamanın gündüz masası (tasarim/temel.css): çağla rengi örtü, dokuma şerit, mürekkep yazı, nar kırmızısı.
+const R = { ortu: "#cfdad6", iplik: "rgb(127 159 160 / 24%)", serit: "#7f9fae", kagit: "#fbfaf5", murekkep: "#1d2a2b", ikincil: "#435452", vurgu: "#a3262a" };
+const yazilar = `<link rel="stylesheet" href="${pathToFileURL(join(YAZI, "bricolage-grotesque/standard.css")).href}">`;
+const YAZI_TIPI = '"Bricolage Grotesque Variable", sans-serif';
+/** Örtünün iplik dokusu ve şeridi; en: iplik aralığı, y: şeridin yeri (px). */
+const ortu = (en, y) => {
+  const ip = Math.max(1, Math.round(en * 0.35));
+  const [ince, ara, kalin] = [en, en * 2, en * 5];
+  const s1 = y + ince + ara, s2 = s1 + kalin, s3 = s2 + ara;
+  return `linear-gradient(transparent ${y}px, ${R.serit} ${y}px ${y + ince}px, transparent ${y + ince}px ${s1}px, ${R.serit} ${s1}px ${s2}px, transparent ${s2}px ${s3}px, ${R.serit} ${s3}px ${s3 + ince}px, transparent ${s3 + ince}px),
+    repeating-linear-gradient(0deg, ${R.iplik} 0 ${ip}px, transparent ${ip}px ${en}px), repeating-linear-gradient(90deg, ${R.iplik} 0 ${ip}px, transparent ${ip}px ${en}px), ${R.ortu}`;
+};
 
 function sayfa(k, W, H) {
   const s = W / 1290;
@@ -59,28 +61,21 @@ function sayfa(k, W, H) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">${yazilar}
 <style>
   html, body { margin: 0; width: ${W}px; height: ${H}px; overflow: hidden; }
-  body { background: radial-gradient(ellipse 90% 55% at 50% 0%, #1d2540 0%, ${R.kagit} 62%, ${R.derin} 100%); color: ${R.murekkep};
-    font-family: "Figtree Variable", sans-serif; display: flex; flex-direction: column; box-sizing: border-box;
-    padding: ${px(kisa ? 100 : 140)} ${px(96)} ${px(kisa ? 60 : 76)}; position: relative; }
-  svg.gok { position: absolute; inset: 0; z-index: 0; }
-  body > *:not(svg) { position: relative; z-index: 1; }
-  .ust { display: flex; align-items: center; justify-content: space-between; }
-  .etiket { font-weight: 650; font-size: ${px(30)}; letter-spacing: .14em; text-transform: uppercase; color: ${R.vurgu};
-    display: flex; align-items: center; gap: ${px(18)}; }
-  .etiket::before { content: ""; width: ${px(44)}; height: ${px(3)}; background: ${R.vurgu}; }
-  .marka { font-family: "Fraunces Variable", serif; font-size: ${px(40)}; font-weight: 560; color: ${R.marka}; letter-spacing: .01em; }
-  h1 { font-family: "Fraunces Variable", serif; font-size: ${px(kisa ? 112 : 124)}; line-height: 1.0; font-weight: 520;
-    letter-spacing: -.012em; margin: ${px(30)} 0 ${px(26)}; text-wrap: balance; min-height: 2em; font-variation-settings: "opsz" 144; }
-  .alt { font-size: ${px(42)}; line-height: 1.3; color: ${R.ikincil}; font-weight: 420; margin: 0; min-height: 2.6em; text-wrap: pretty; }
+  body { background: ${ortu(9, Math.round(H * 0.72))}; color: ${R.murekkep};
+    font-family: ${YAZI_TIPI}; display: flex; flex-direction: column; box-sizing: border-box;
+    padding: ${px(kisa ? 100 : 140)} ${px(96)} ${px(kisa ? 60 : 76)}; }
+  .ust { display: flex; align-items: baseline; justify-content: space-between; font-weight: 640; font-size: ${px(40)}; color: ${R.ikincil}; }
+  .marka { color: ${R.vurgu}; font-weight: 700; font-size: ${px(46)}; letter-spacing: -.01em; }
+  h1 { font-size: ${px(kisa ? 122 : 136)}; line-height: .98; font-weight: 680; font-stretch: 86%;
+    letter-spacing: -.026em; margin: ${px(30)} 0 ${px(26)}; text-wrap: balance; min-height: 1.96em; }
+  .alt { font-size: ${px(43)}; line-height: 1.3; color: ${R.ikincil}; font-weight: 500; margin: 0; min-height: 2.6em; text-wrap: pretty; }
   .sahne { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; margin-top: ${px(kisa ? 44 : 60)}; }
-  .telefon { height: 100%; aspect-ratio: 1170 / 2532; box-sizing: border-box; border: ${px(12)} solid #2b3349;
-    border-radius: ${px(86)}; overflow: hidden; background: ${R.derin};
-    box-shadow: 0 ${px(30)} ${px(90)} rgb(0 0 0 / 55%), 0 0 0 ${px(2)} rgb(225 189 128 / 35%); }
+  .telefon { height: 100%; aspect-ratio: 1170 / 2532; box-sizing: border-box; border: ${px(12)} solid ${R.murekkep};
+    border-radius: ${px(86)}; overflow: hidden; background: ${R.murekkep}; box-shadow: 0 ${px(22)} ${px(50)} rgb(29 42 43 / 30%); }
   .telefon img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: ${px(74)}; }
-  .not { font-size: ${px(25)}; color: ${R.ikincil}; opacity: .8; letter-spacing: .01em; text-align: center; margin-top: ${px(26)}; }
+  .not { font-size: ${px(27)}; font-weight: 520; color: ${R.murekkep}; text-align: center; margin-top: ${px(26)}; }
 </style></head><body>
-  <svg class="gok" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${yildizlar(W, H, 70)}</svg>
-  <div class="ust"><div class="etiket">${k.etiket}</div><div class="marka">Mantia</div></div>
+  <div class="ust"><div>${k.etiket}</div><div class="marka">Mantia</div></div>
   <h1>${k.baslik}</h1>
   <p class="alt">${k.alt}</p>
   <div class="sahne"><div class="telefon"><img src="${pathToFileURL(k.resim).href}" alt=""></div></div>
@@ -93,21 +88,17 @@ function tanitim() {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">${yazilar}
 <style>
   html, body { margin: 0; width: 1024px; height: 500px; overflow: hidden; }
-  body { background: radial-gradient(ellipse 80% 90% at 20% 30%, #1d2540 0%, ${R.kagit} 60%, ${R.derin} 100%); color: ${R.murekkep};
-    font-family: "Figtree Variable", sans-serif; position: relative; }
-  svg.gok { position: absolute; inset: 0; }
-  .sol { position: absolute; left: 64px; top: 92px; width: 470px; }
-  .etiket { font-weight: 650; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; color: ${R.vurgu}; display: flex; align-items: center; gap: 12px; }
-  .etiket::before { content: ""; width: 28px; height: 2px; background: ${R.vurgu}; }
-  h1 { font-family: "Fraunces Variable", serif; font-size: 92px; line-height: .95; font-weight: 520; margin: 16px 0 14px; color: ${R.marka}; font-variation-settings: "opsz" 144; }
-  .alt { font-size: 26px; line-height: 1.28; color: ${R.ikincil}; margin: 0; }
+  body { background: ${ortu(5, 430)}; color: ${R.murekkep}; font-family: ${YAZI_TIPI}; position: relative; }
+  .sol { position: absolute; left: 64px; top: 88px; width: 480px; }
+  .etiket { font-weight: 640; font-size: 23px; color: ${R.ikincil}; }
+  h1 { font-size: 112px; line-height: .95; font-weight: 700; font-stretch: 88%; letter-spacing: -.03em; margin: 12px 0 16px -4px; color: ${R.vurgu}; }
+  .alt { font-size: 28px; line-height: 1.28; font-weight: 520; margin: 0; }
   .deste { position: absolute; right: 246px; top: 66px; width: 0; }
-  .deste img { position: absolute; left: -112px; width: 224px; height: 367px; border-radius: 16px; border: 2px solid ${R.vurgu};
-    box-shadow: 0 20px 46px rgb(0 0 0 / 55%), 0 0 34px rgb(225 189 128 / 22%); transform-origin: 50% 128%; }
+  .deste img { position: absolute; left: -112px; width: 224px; height: 367px; border-radius: 8px;
+    box-shadow: 0 10px 22px rgb(29 42 43 / 30%); transform-origin: 50% 128%; }
   .deste img:nth-child(1) { transform: rotate(-15deg); }
   .deste img:nth-child(2) { transform: rotate(15deg); }
 </style></head><body>
-  <svg class="gok" width="1024" height="500" viewBox="0 0 1024 500">${yildizlar(1024, 1100, 40)}</svg>
   <div class="sol"><div class="etiket">Live astrology &amp; readings</div><h1>Mantia</h1>
   <p class="alt">Show your cup, cards or coins.<br>Your AI guide talks it through.</p></div>
   <div class="deste">${["moon", "sun", "star"].map((k) => `<img src="${pathToFileURL(join(DESTE, `${k}.webp`)).href}" alt="">`).join("")}</div>
