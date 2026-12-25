@@ -3,7 +3,7 @@
   // Hesap: kalan süre, abonelik, ders ayarları, yardım ve yasal, verileri silme.
   import Yaprak from "../tasarim/bilesenler/Yaprak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
-  import { abonelikYonet, aboneMi, davet, davetDk, durum, ekDkKalan, ekSatisMumkun, geri, git, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
+  import { abonelikYonet, aboneMi, davet, davetDk, durum, ekDkKalan, ekSatisMumkun, geri, git, hafizayiSil, hatirlatmaAc, hatirlatmaKapat, hatirlatmaMumkun, kaydet, kayit, onayGeriAl, onayVar, panelAc, planAdi, satisMumkun, verileriSil } from "../cekirdek/uygulama.svelte";
   import { hafizaVarMi } from "../cekirdek/hafiza";
   import { SURUM, yasalAdres } from "../cekirdek/ortam";
   import { disAc } from "../cekirdek/platform";
@@ -148,6 +148,9 @@
   <button class="satir" onclick={() => disAc(yasalAdres("kosullar"))}><span class="dolgu">{t("Kullanım koşulları")}</span><Simge ad="disari" boyut={18} /></button>
   <button class="satir" onclick={() => disAc(yasalAdres("destek"))}><span class="dolgu">{t("Destek ve iletişim")}</span><Simge ad="disari" boyut={18} /></button>
   <button class="satir" onclick={() => panelAc("bildir")}><span class="dolgu">{t("Uygunsuz yanıt ya da sorun bildir")}</span><Simge ad="sag" boyut={18} /></button>
+  {#if onayVar()}
+    <button class="satir" onclick={onayGeriAl}><span class="dolgu">{t("Yapay zekâ onayını geri al")}<small>{t("Görüntün, sesin ve fotoğrafların artık gönderilmez. Canlı dersi ya da fotoğraf okumayı yeniden açarsan onayın yine sorulur.")}</small></span></button>
+  {/if}
   <button class="satir tehlike" onclick={sil}>
     <span class="dolgu">{silOnay ? t("Emin misin? Tekrar dokun, her şey silinir") : t("Verilerimi sil")}</span>
   </button>

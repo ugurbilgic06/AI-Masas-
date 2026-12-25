@@ -782,9 +782,20 @@ export async function abonelikYonet() {
 }
 
 // ---------- veriler ----------
+/** Canlı ders ve fotoğraf onaylarını geri alır: bir sonraki derste ya da okumada yeniden sorulur. */
+export const onayVar = () => !!kayit.onay || !!kayit.desen_onay;
+export function onayGeriAl() {
+  delete kayit.onay;
+  delete kayit.desen_onay;
+  delete kayit.desen_onay_surum;
+  kaydet();
+  bildir(t("Onayın geri alındı."));
+}
+
+/** Telefondakini her durumda siler; sunucuya ulaşılamazsa bunu söyler (cihaz kimliği durur, yeniden denenebilir). */
 export async function verileriSil() {
   const desenVardi = desenler().length > 0;
-  await sunucudaSil(kayit.cihaz);
+  const sunucuTamam = await sunucudaSil(kayit.cihaz);
   const yeni = yereliSil(kayit.cihaz);
   delete kayit.onay;
   delete kayit.son_proje;
@@ -794,8 +805,10 @@ export async function verileriSil() {
   delete kayit.desen_onay_surum;
   void hatirlatmaIptal();
   delete kayit.kaydedilen;
+  delete kayit.kalip;
   Object.assign(kayit, yeni);
   ders.sonuc = null;
   anaSayfa();
+  if (!sunucuTamam) return bildir(t("Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene."));
   bildir(desenVardi ? t("Ders geçmişin, ilerlemen, desenlerin ve fotoğrafların silindi.") : t("Ders geçmişin, ilerlemen ve fotoğrafların silindi."));
 }

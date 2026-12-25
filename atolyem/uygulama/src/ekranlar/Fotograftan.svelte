@@ -340,7 +340,7 @@
   {:else}
     <p class="giris-yazi">
       {mod === "piksel"
-        ? t("Evcil hayvanının, sevdiğin bir karakterin ya da bir çiçeğin fotoğrafını seç. Telefonun onu ütü boncuğu desenine çevirir, hocan sıra sıra dizdirir.")
+        ? t("Evcil hayvanının, kendi çizdiğin bir resmin ya da bir çiçeğin fotoğrafını seç. Telefonun onu ütü boncuğu desenine çevirir, hocan sıra sıra dizdirir.")
         : t("Beğendiğin bitmiş bir işin fotoğrafını çek ya da seç. Sosyal medyada gördüğün bir işin ekran görüntüsünü de seçebilirsin. Hocan adımları çıkarır, sonra seninle yapar.")}
     </p>
 
