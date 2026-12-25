@@ -1,0 +1,311 @@
+{
+  "dersler": [
+    {
+      "id": "regal-1",
+      "enstruman": "regal",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Masada iki kişilik org",
+      "en": "A tabletop organ for two",
+      "alt": "Biri çalar, biri körük basar",
+      "alt_en": "One plays, one works the bellows",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yerleri paylaşın",
+          "anlatim": "Regal küçük bir orgdur, masanın üstünde çalınır. Sen klavyenin önüne geç. Körükler arkadadır, onları bir arkadaşın çalıştırır. Müzedeki eski çalgılara izinsiz dokunma, bir kopya ya da başka bir klavye kullan.",
+          "bak": "Arkadaşın iki körüğe de ulaşıyor mu?",
+          "kontrol": "Sen önde, arkadaşın arkada yerinde.",
+          "kurtarma": "Masa sallanıyorsa başlamadan sağlam bir yere geçin.",
+          "ipucu": "Önde tuş, arkada körük.",
+          "en": {
+            "baslik": "Share the places",
+            "anlatim": "A regal is a small organ played on a table. You take the keyboard side. The bellows are at the back and a friend works them. Do not touch old museum instruments without permission; use a copy or another keyboard.",
+            "bak": "Can your friend reach both bellows?",
+            "kurtarma": "If the table wobbles, move to a steady place first.",
+            "ipucu": "Keys in front, bellows behind."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Körük sırası",
+          "anlatim": "Bu adım körük basan kişinin. İki körük nöbetleşe kaldırılır ki hava kesilmesin. Birde bir körüğü, üçte ötekini kaldır. Ağırlığıyla inerken hava verir.",
+          "bak": "Biri inerken öteki kalkmış oluyor mu?",
+          "kontrol": "Kaldırışlar birde ve üçte, eşit aralıkla geliyor.",
+          "kurtarma": "İkisi birden inerse sayıyı yavaşlat.",
+          "ipucu": "Bir, dinlen, öteki, dinlen.",
+          "en": {
+            "baslik": "Taking turns with the bellows",
+            "anlatim": "This step is for the bellows person. The two bellows are lifted in turn so the air does not stop. Lift one on one and the other on three. Each gives air as it sinks under its weight.",
+            "bak": "Is one lifted while the other sinks?",
+            "kurtarma": "If both sink together, count more slowly.",
+            "ipucu": "One, rest, the other, rest."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 50,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk genizden ses",
+          "anlatim": "Arkadaşın havayı verirken orta Do'ya bas, iki sayı tut, iki sayı bırak. Bunu iki kez yap. Pirinç diller titreşir, ses gür ve genizden gelir.",
+          "bak": "Tuşu bırakınca ses hemen bitti mi?",
+          "kontrol": "Vızıltılı, düz bir ses iki kez duyuluyor.",
+          "kurtarma": "Ses titriyorsa körük basan kişi daha düzenli kaldırsın.",
+          "ipucu": "İki tut, iki sus.",
+          "en": {
+            "baslik": "The first nasal note",
+            "anlatim": "While your friend supplies the air, press middle C, hold it for two counts and release for two. Do this twice. Brass reeds vibrate and the sound is loud and nasal.",
+            "bak": "Did the sound end as soon as you let go?",
+            "kurtarma": "If the sound shakes, the bellows person should lift more evenly.",
+            "ipucu": "Hold two, rest two.",
+            "yer": "Middle C"
+          },
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "Orta Do"
+          }
+        }
+      ]
+    },
+    {
+      "id": "regal-2",
+      "enstruman": "regal",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Beş ses, düz hava",
+      "en": "Five notes, steady air",
+      "alt": "Do'dan Sol'e bağlı çıkış",
+      "alt_en": "A connected climb from C to G",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Ses sönmez",
+          "anlatim": "Tele vuran çalgıların tersine, regalde ses hava geldikçe sürer. Do'yu dört sayı, Re'yi dört sayı tut. Sonunda da baştaki kadar dolgun olmalı.",
+          "bak": "Dördüncü sayıda ses zayıfladı mı?",
+          "kontrol": "İki uzun ses düz bir çizgi gibi.",
+          "kurtarma": "Zayıflıyorsa körükler nöbeti geç değiştiriyor.",
+          "ipucu": "Hava varsa ses var.",
+          "en": {
+            "baslik": "The sound does not fade",
+            "anlatim": "Unlike instruments with struck strings, a regal sounds as long as air arrives. Hold C for four counts and D for four. The end should be as full as the start.",
+            "bak": "Did the sound weaken on count four?",
+            "kurtarma": "If so, the bellows are changing over too late.",
+            "ipucu": "Air means sound."
+          },
+          "hedef": {
+            "notalar": "C4 D4",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beş tuşta yürü",
+          "anlatim": "Sağ elinin beş parmağını Do, Re, Mi, Fa, Sol üstüne koy. Birer sayı çıkıp Sol'ü dört sayı tut. Parmağını tam yeni ses başlarken kaldır.",
+          "bak": "Sesler arasında ne boşluk ne çakışma var mı?",
+          "kontrol": "Beş ses birbirine değerek çıkıyor.",
+          "kurtarma": "İki ses birlikte vızıldıyorsa eskiyi daha erken bırak.",
+          "ipucu": "Değsin ama karışmasın.",
+          "en": {
+            "baslik": "Walk over five keys",
+            "anlatim": "Place the five fingers of your right hand over C, D, E, F, G. Climb one count each and hold G for four. Lift a finger just as the new note starts.",
+            "bak": "Are there no gaps and no overlaps?",
+            "kurtarma": "If two notes buzz together, release the old one earlier.",
+            "ipucu": "Touch, but do not mix."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnişte ayrık sesler",
+          "anlatim": "Şimdi seslerin arasına küçük susuşlar koy: Sol çal, sus, Mi çal, sus, Do iki sayı, sonra iki sayı sus. Her sesin nasıl başladığına kulak ver.",
+          "bak": "Her susuş gerçekten sessiz mi?",
+          "kontrol": "Üç ses kesik kesik iniyor.",
+          "kurtarma": "Parmağın tuşta kalıyorsa sayarken 'kaldır' de.",
+          "ipucu": "Çal, kaldır, çal, kaldır.",
+          "en": {
+            "baslik": "Separate notes coming down",
+            "anlatim": "Now put small rests between notes: play G, rest, play E, rest, hold C for two, then rest for two. Listen to how each note begins.",
+            "bak": "Is each rest really silent?",
+            "kurtarma": "If your finger stays down, say 'lift' as you count.",
+            "ipucu": "Play, lift, play, lift."
+          },
+          "hedef": {
+            "notalar": "G4 - E4 - C4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "regal-3",
+      "enstruman": "regal",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Dans adımı",
+      "en": "A dance step",
+      "alt": "Üçlü sayı ve kısa sesler",
+      "alt_en": "Counting in three and short notes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Uzun kısa",
+          "anlatim": "Regal dans müziğinde de sevilirdi. Üçerli say: ilk ses iki, ikinci ses bir sayı. Do Re, Mi Re diye iki ölçü çal. Bu kalıp bizim alıştırmamız.",
+          "bak": "Her ölçünün ilk sesi uzun mu?",
+          "kontrol": "Sallanan bir uzun kısa duyuluyor.",
+          "kurtarma": "İki sesi eşit çalıyorsan 'uu-zun kısa' diye say.",
+          "ipucu": "Uzun iki, kısa bir.",
+          "en": {
+            "baslik": "Long short",
+            "anlatim": "The regal was also popular for dance music. Count in threes: the first note lasts two counts, the second one. Play two bars: C D, E D. This pattern is our own exercise.",
+            "bak": "Is the first note of each bar long?",
+            "kurtarma": "If both notes come out equal, say 'lo-ong short'.",
+            "ipucu": "Long two, short one."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4",
+            "sureler": "2 1 2 1",
+            "tempo": 80
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç eşit adım",
+          "anlatim": "Karşılığı üç eşit sesten oluşsun: Fa, Mi, Re birer sayı, sonra Do üç sayı. Kısa sesleri de tam tuşun dibine kadar bas.",
+          "bak": "Do üç sayı sürdü mü?",
+          "kontrol": "Üç kısa adım, bir uzun duruş var.",
+          "kurtarma": "Kısa sesler yutuluyorsa daha yavaş çal.",
+          "ipucu": "Üç adım, dur.",
+          "en": {
+            "baslik": "Three even steps",
+            "anlatim": "Let the reply have three equal notes: F, E, D one count each, then C for three. Press even the short notes all the way down.",
+            "bak": "Did C last three counts?",
+            "kurtarma": "If short notes get swallowed, play more slowly.",
+            "ipucu": "Three steps, stop."
+          },
+          "hedef": {
+            "notalar": "F4 E4 D4 C4",
+            "sureler": "1 1 1 3",
+            "tempo": 80
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dansı birleştir",
+          "anlatim": "İki parçayı art arda çal: Do Re, Mi Re uzun kısa; sonra Fa Mi Re eşit, Do üç sayı. Körük basan arkadaşın da senin birlerini dinleyerek kaldırsın.",
+          "bak": "İkiniz aynı 'bir'de misiniz?",
+          "kontrol": "Dört ölçülük küçük bir dans duyuluyor.",
+          "kurtarma": "Kopuyorsanız önce birlikte yalnız sayın.",
+          "ipucu": "Dört ölçü, tek akış.",
+          "en": {
+            "baslik": "Join the dance",
+            "anlatim": "Play both parts in a row: C D, E D long short; then F E D even and C for three. Your bellows friend should lift while listening for your count of one.",
+            "bak": "Are you both on the same 'one'?",
+            "kurtarma": "If you drift apart, first just count together.",
+            "ipucu": "Four bars, one flow."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 F4 E4 D4 C4",
+            "sureler": "2 1 2 1 1 1 1 3",
+            "tempo": 80
+          }
+        }
+      ]
+    },
+    {
+      "id": "regal-4",
+      "enstruman": "regal",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki elle konuşma",
+      "en": "A talk between two hands",
+      "alt": "Kalın soru, ince cevap",
+      "alt_en": "Low question, higher answer",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sol elin yeri",
+          "anlatim": "Orta Do'nun bir oktav altındaki Do'yu bul: yine ikili kısa tuş grubunun solunda. Sol elinle Do, Re, Mi birer sayı, Do üç sayı çal.",
+          "bak": "Doğru Do'ya, bir gruptan sonrakine mi indin?",
+          "kontrol": "Aynı ezgi daha kalın ve hırıltılı.",
+          "kurtarma": "Emin değilsen orta Do ile sırayla çalıp karşılaştır.",
+          "ipucu": "Bir oktav aşağı.",
+          "en": {
+            "baslik": "Where the left hand goes",
+            "anlatim": "Find the C one octave below middle C: again just left of a pair of short keys. With your left hand play C, D, E one count each, then C for three.",
+            "bak": "Did you land on the right C, one octave down?",
+            "kurtarma": "If unsure, alternate with middle C and compare.",
+            "ipucu": "One octave down.",
+            "yer": "Left hand"
+          },
+          "hedef": {
+            "notalar": "C3 D3 E3 C3",
+            "sureler": "1 1 1 3",
+            "tempo": 60,
+            "yer": "Sol el"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yankı",
+          "anlatim": "Sağ elin aynı ezgiyi bir oktav yukarıda yinelesin. Önce sol el: Do Re Mi Do, sonra sağ el: Do Re Mi Do. Süreler az önceki gibi: üç kısa, bir uzun.",
+          "bak": "Sağ el gecikmeden girdi mi?",
+          "kontrol": "Kalın cümleyi incesi izliyor.",
+          "kurtarma": "Sağ elini baştan tuşların üstünde beklet.",
+          "ipucu": "Sol söyler, sağ yineler.",
+          "en": {
+            "baslik": "Echo",
+            "anlatim": "Let your right hand repeat the tune an octave higher. First left: C D E C, then right: C D E C. The lengths are as before: three short, one long.",
+            "bak": "Did the right hand enter on time?",
+            "kurtarma": "Keep the right hand waiting over its keys.",
+            "ipucu": "Left says it, right repeats it.",
+            "yer": "Four notes left hand, four right hand"
+          },
+          "hedef": {
+            "notalar": "C3 D3 E3 C3 C4 D4 E4 C4",
+            "sureler": "1 1 1 3 1 1 1 3",
+            "tempo": 60,
+            "yer": "Dört ses sol el, dört ses sağ el"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kapanış",
+          "anlatim": "Bu ders için yazılmış son cümle: sağ el Mi Fa Sol birer sayı, Mi üç sayı; sol el kalın Sol iki, Re bir, kalın Do üç sayı. Son sesi körükle birlikte bitirin.",
+          "bak": "Kalın Do'da ikiniz birlikte durdunuz mu?",
+          "kontrol": "Parça kalın bir sesle kapanıyor.",
+          "kurtarma": "El değişimini tek başına üç kez yineleyin.",
+          "ipucu": "İnceden kalına, birlikte dur.",
+          "en": {
+            "baslik": "The close",
+            "anlatim": "A last phrase written for this lesson: right hand E F G one count each, E for three; left hand low G for two, D for one, low C for three. End the last note together with the bellows.",
+            "bak": "Did you both stop together on low C?",
+            "kurtarma": "Repeat only the change of hands three times.",
+            "ipucu": "From high to low, stop together.",
+            "yer": "Four notes right hand, three left hand"
+          },
+          "hedef": {
+            "notalar": "E4 F4 G4 E4 G3 D3 C3",
+            "sureler": "1 1 1 3 2 1 3",
+            "tempo": 60,
+            "yer": "Dört ses sağ el, üç ses sol el"
+          }
+        }
+      ]
+    }
+  ]
+}

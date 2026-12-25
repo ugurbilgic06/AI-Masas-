@@ -1,0 +1,494 @@
+{
+ "dersler": [
+  {
+   "id": "telenka-1",
+   "enstruman": "telenka",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Bir boru, bir nefes",
+   "en": "One tube, one breath",
+   "alt": "Eğik tutuş ve ilk ses",
+   "alt_en": "Slanted hold and first sound",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yana eğik tut",
+     "anlatim": "Telenka, Hutsul çobanlarının iki ucu açık borusudur; Romanya’da adı tilinka. Sol elinle üst kısmından tut. Boruyu dudaklarından yana ve aşağı, yaklaşık 45 derece eğ. Sağ işaret parmağın alt deliğe yetişsin.",
+     "bak": "Boru düz aşağı mı iniyor, yana mı eğiliyor?",
+     "kontrol": "Sol elim tutuyor, sağ işaret parmağım alt ucu kapatabiliyor.",
+     "kurtarma": "Alt uca yetişemiyorsan bu boru sana uzundur, daha kısasını seç.",
+     "ipucu": "Sol el üstte, sağ parmak altta.",
+     "en": {
+      "baslik": "Hold it at a slant",
+      "anlatim": "The telenka is a tube open at both ends, played by Hutsul shepherds. In Romania it is called tilinca. Hold the upper part with your left hand. Slant it down and to the side of your lips at about 45 degrees. Your right index finger should reach the bottom hole.",
+      "bak": "Does the tube point straight down or lean to the side?",
+      "kurtarma": "If you cannot reach the bottom end, this tube is too long for you. Choose a shorter one.",
+      "ipucu": "Left hand above, right finger below."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kenara üfle",
+     "anlatim": "Üst kenara dudaklarının arasından ince bir hava yolla. Tıkaçlı türde hava yolu hazırdır, tıkaçsız türde sesi dudağın kurar. Birde ve ikide üfle, üçte ve dörtte dinlen. X üfleme demek. Başın dönerse bırak ve dinlen.",
+     "bak": "Hışırtının içinde bir ıslık sesi beliriyor mu?",
+     "kontrol": "En az bir kez hışırtıdan net bir ses doğdu.",
+     "kurtarma": "Ses çıkmıyorsa boruyu biraz çevir, açıyı azar azar değiştir.",
+     "ipucu": "Önce hışırtı, sonra ses.",
+     "hedef": {
+      "vurus": "X X - -",
+      "tempo": 50,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Blow at the rim",
+      "anlatim": "Send a thin stream of air from your lips to the upper edge. The type with a plug has a ready-made air channel, while the open type needs your lips to shape the sound. Blow on one and two, rest on three and four. X means blow. If you feel dizzy, stop and rest.",
+      "bak": "Does a whistle appear inside the hiss?",
+      "kurtarma": "If nothing sounds, turn the tube a little and change the angle bit by bit.",
+      "ipucu": "First the hiss, then the note."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İlk Do",
+     "anlatim": "Bu derslerde Do sesli boru kullanıyoruz. Alt uç açık, nefes yumuşak olsun. Akort cihazında C5 ara. Bulunca dört sayı uzat.",
+     "bak": "Ses dört sayı boyunca titremeden duruyor mu?",
+     "kontrol": "Uzun ve tek bir Do duyuyorum.",
+     "kurtarma": "Ses Sol’e atlarsa nefesini yumuşat. Boru Do sesli değilse harfler farklı çıkar, sıra aynı kalır.",
+     "ipucu": "Yumuşak nefes kalın sesi tutar.",
+     "hedef": {
+      "notalar": "C5",
+      "sureler": "4",
+      "tempo": 60,
+      "yer": "o (o = alt uç açık)"
+     },
+     "en": {
+      "baslik": "The first C",
+      "anlatim": "These lessons use a tube in C. Keep the bottom end open and your breath soft. Look for C5 on a tuner and hold it for four beats once you find it.",
+      "bak": "Does the note stay steady for four beats?",
+      "kurtarma": "If it jumps to G, soften your breath. If your tube is not in C, the letters will differ but the order stays the same.",
+      "ipucu": "Soft breath keeps the low note.",
+      "yer": "o (o = bottom open)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "telenka-2",
+   "enstruman": "telenka",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Parmak araya girer",
+   "en": "The finger steps in",
+   "alt": "Açık Do, kapalı Mi, açık Sol",
+   "alt_en": "Open C, closed E, open G",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do’dan Sol’e atla",
+     "anlatim": "Alt uç açık. Do çal, nefesini güçlendir, Sol gelsin. İki sesin arası geniştir. Do ve Sol’ü ikişer sayı uzat.",
+     "bak": "İki sesin arasındaki geniş boşluğu duyuyor musun?",
+     "kontrol": "Yalnız nefesle Do’dan Sol’e çıktım.",
+     "kurtarma": "Sol yerine daha ince bir Do gelirse nefes fazla güçlüdür.",
+     "ipucu": "Açık uç, geniş atlayış.",
+     "hedef": {
+      "notalar": "C5 G5",
+      "sureler": "2 2",
+      "tempo": 60,
+      "yer": "o o"
+     },
+     "en": {
+      "baslik": "Leap from C to G",
+      "anlatim": "Bottom end open. Play C, blow harder and let G arrive. The two notes are far apart. Hold C and G for two beats each.",
+      "bak": "Can you hear the wide gap between them?",
+      "kurtarma": "If you get a higher C instead of G, your breath is too strong.",
+      "ipucu": "Open end, wide leap.",
+      "yer": "o o"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aradaki Mi",
+     "anlatim": "Boşluğu parmağınla doldur. Sağ işaret parmağınla alt ucu kapat, Do’dan biraz güçlü üfle: Mi çıkar. Mi’yi iki sayı uzat, iki sayı dinlen, bir daha çal.",
+     "bak": "Kapalı uçta ses temiz mi?",
+     "kontrol": "Kapalı uçla Do’dan ince, Sol’den kalın bir ses buluyorum.",
+     "kurtarma": "Hırıltı varsa parmağını delikte yeniden yerleştir.",
+     "ipucu": "Kapalı uç yeni ses demektir.",
+     "hedef": {
+      "notalar": "E5 - E5 -",
+      "sureler": "2 2 2 2",
+      "tempo": 60,
+      "yer": "x, x (x = alt uç kapalı)"
+     },
+     "en": {
+      "baslik": "E in between",
+      "anlatim": "Fill the gap with your finger. Close the bottom end with your right index finger and blow a little harder than for C, and E comes out. Hold E for two beats, rest for two, then play it again.",
+      "bak": "Is the note clean with the end closed?",
+      "kurtarma": "If it rasps, place your finger on the hole again.",
+      "ipucu": "A closed end means a new note.",
+      "yer": "x, x (x = bottom closed)"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç seslik kapı",
+     "anlatim": "Do açık, Mi kapalı, Sol açık. Çık ve aynı yoldan Do’ya dön. Son Do iki sayı sürsün.",
+     "bak": "Parmağın yalnız Mi’de mi kapanıyor?",
+     "kontrol": "Ses basamakla çıkıyor ve başladığı Do’ya dönüyor.",
+     "kurtarma": "Mi’den Sol’e geçemiyorsan parmağını kaldırırken nefesi de arttır.",
+     "ipucu": "Aç, kapat, aç.",
+     "hedef": {
+      "notalar": "C5 E5 G5 E5 C5",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "o x o x o"
+     },
+     "en": {
+      "baslik": "A gate of three notes",
+      "anlatim": "C open, E closed, G open. Go up and return to C the same way. Let the last C last two beats.",
+      "bak": "Does your finger close only for E?",
+      "kurtarma": "If you cannot get from E to G, add breath as you lift the finger.",
+      "ipucu": "Open, close, open.",
+      "yer": "o x o x o"
+     }
+    }
+   ]
+  },
+  {
+   "id": "telenka-3",
+   "enstruman": "telenka",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Hüzünlü ses",
+   "en": "The wistful note",
+   "alt": "Si bemol ve ince Do",
+   "alt_en": "B flat and high C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Si bemolü tanı",
+     "anlatim": "Sol’den sonra alt ucu kapat ve nefesini güçlendir. Çıkan ses Si bemol, piyanodakinden biraz farklı duyulabilir. Sol, Si bemol, Sol çal, son Sol iki sayı.",
+     "bak": "Kapalı ses Sol’den ince mi?",
+     "kontrol": "Sol ile Si bemol arasında gidip dönüyorum.",
+     "kurtarma": "Mi duyarsan nefes yeterince güçlenmemiş demektir.",
+     "ipucu": "Doğal ses, kendine özgü renk.",
+     "hedef": {
+      "notalar": "G5 Bb5 G5",
+      "sureler": "1 1 2",
+      "tempo": 60,
+      "yer": "o x o"
+     },
+     "en": {
+      "baslik": "Meet B flat",
+      "anlatim": "After G, close the bottom end and blow harder. The note is B flat, and it may sound slightly different from the one on a piano. Play G, B flat, G and hold the last G for two beats.",
+      "bak": "Is the closed note higher than G?",
+      "kurtarma": "If you hear E, your breath did not grow enough.",
+      "ipucu": "A natural note with its own colour.",
+      "yer": "o x o"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do’dan Do’ya",
+     "anlatim": "Beş sesle bir oktav çık: Do, Mi, Sol, Si bemol, ince Do. Uç sırası açık, kapalı, açık, kapalı, açık. İnce Do’yu iki sayı tut.",
+     "bak": "İlk ve son ses birbirine benziyor mu?",
+     "kontrol": "Kalın Do’dan ince Do’ya beş basamakta çıktım.",
+     "kurtarma": "Son ses gelmezse yalnız Si bemol ve ince Do’yu tekrar et.",
+     "ipucu": "Bir oktav, beş ses.",
+     "hedef": {
+      "notalar": "C5 E5 G5 Bb5 C6",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "o x o x o"
+     },
+     "en": {
+      "baslik": "From C to C",
+      "anlatim": "Climb an octave in five notes: C, E, G, B flat, high C. The end goes open, closed, open, closed, open. Hold the high C for two beats.",
+      "bak": "Do the first and last notes resemble each other?",
+      "kurtarma": "If the last one does not come, repeat only B flat and high C.",
+      "ipucu": "One octave, five notes.",
+      "yer": "o x o x o"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kısa uzun dalga",
+     "anlatim": "Aşağı inerken uzunlukları değiştir. İnce Do bir buçuk, Si bemol yarım, Sol iki sayı. Sonra Sol bir buçuk, Mi yarım, Do iki sayı.",
+     "bak": "Kısa sesler uzun seslere yaslanıyor mu?",
+     "kontrol": "Uzun kısa uzun dalgasını iki kez duyuyorum.",
+     "kurtarma": "Karışırsa önce ellerini çırparak say.",
+     "ipucu": "Uzun, kısa, dur.",
+     "hedef": {
+      "notalar": "C6 Bb5 G5 G5 E5 C5",
+      "sureler": "1.5 0.5 2 1.5 0.5 2",
+      "tempo": 60,
+      "yer": "o x o, o x o"
+     },
+     "en": {
+      "baslik": "A long and short wave",
+      "anlatim": "Change the lengths on the way down. High C lasts one and a half beats, B flat a half, G two. Then G one and a half, E a half, C two.",
+      "bak": "Do the short notes lean on the long ones?",
+      "kurtarma": "If it gets confusing, clap and count first.",
+      "ipucu": "Long, short, stay.",
+      "yer": "o x o, o x o"
+     }
+    }
+   ]
+  },
+  {
+   "id": "telenka-4",
+   "enstruman": "telenka",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Yukarıdaki basamaklar",
+   "en": "The steps up high",
+   "alt": "Do, Re, Mi yan yana",
+   "alt_en": "C, D, E side by side",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Kapalı Re",
+     "anlatim": "İnce Do’nun üstünde sesler birbirine yaklaşır. Açık Do’yu çal, alt ucu kapatıp nefesini çok az güçlendir: Re gelir. Do, Re, Do, Re çal.",
+     "bak": "Do ile Re arası, Do ile Mi arasından dar mı?",
+     "kontrol": "Yan yana iki ses arasında yürüyorum.",
+     "kurtarma": "Si bemole düşersen nefesin zayıflamıştır.",
+     "ipucu": "Küçük adım, küçük nefes farkı.",
+     "hedef": {
+      "notalar": "C6 D6 C6 D6",
+      "sureler": "1 1 1 1",
+      "tempo": 60,
+      "yer": "o x o x"
+     },
+     "en": {
+      "baslik": "Closed D",
+      "anlatim": "Above high C the notes move closer together. Play open C, close the end and blow just slightly harder, and D arrives. Play C, D, C, D.",
+      "bak": "Is the step from C to D narrower than from C to E?",
+      "kurtarma": "If you fall to B flat, your breath has weakened.",
+      "ipucu": "Small step, small change of breath.",
+      "yer": "o x o x"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Mi’ye uzan",
+     "anlatim": "Re’den parmağını kaldır ve nefesini koru: açık Mi duyarsın. Do, Re, Mi çık, Re ve Do ile in. Ses tiz gelirse kısa çal, kulağını dinlendir.",
+     "bak": "Kapalı tek ses Re mi?",
+     "kontrol": "Üç ses yan yana, düzgün bir yokuş gibi.",
+     "kurtarma": "Mi yerine Sol çıkarsa nefesi yumuşat.",
+     "ipucu": "Do açık, Re kapalı, Mi açık.",
+     "hedef": {
+      "notalar": "C6 D6 E6 D6 C6",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "o x o x o"
+     },
+     "en": {
+      "baslik": "Reach for E",
+      "anlatim": "Lift your finger from D and keep your breath, and you hear open E. Go up C, D, E and come down D, C. If it feels shrill, play short notes and rest your ears.",
+      "bak": "Is D the only closed note?",
+      "kurtarma": "If G comes out instead of E, soften your breath.",
+      "ipucu": "C open, D closed, E open.",
+      "yer": "o x o x o"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Alt ve üst bölge",
+     "anlatim": "Önce üstte Mi, Re, Do çal, sonra altta Sol, Mi, Do ile in. Do’dan Sol’e inerken nefesini belirgin biçimde yumuşat.",
+     "bak": "Alt bölgede sesler arası genişliyor mu?",
+     "kontrol": "Üstte küçük, altta büyük adımlar duyuyorum.",
+     "kurtarma": "Sol gelmezse kısa bir nefes al ve yumuşak başla.",
+     "ipucu": "Üstte yürü, altta zıpla.",
+     "hedef": {
+      "notalar": "E6 D6 C6 G5 E5 C5",
+      "sureler": "1 1 1 1 1 2",
+      "tempo": 60,
+      "yer": "o x o o x o"
+     },
+     "en": {
+      "baslik": "High and low regions",
+      "anlatim": "Play E, D, C up high, then go down through G, E, C below. Soften your breath clearly when you drop from C to G.",
+      "bak": "Do the gaps widen in the low region?",
+      "kurtarma": "If G does not come, take a short breath and start softly.",
+      "ipucu": "Walk above, leap below.",
+      "yer": "o x o o x o"
+     }
+    }
+   ]
+  },
+  {
+   "id": "telenka-5",
+   "enstruman": "telenka",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Mırıldanan boru",
+   "en": "The humming tube",
+   "alt": "Kendi sesinle eşlik",
+   "alt_en": "Accompany yourself with your voice",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Uzun nefes düzeni",
+     "anlatim": "Rahat bir ses seç. Birde başlat ve üç vuruş boyunca her sayıda hafifçe tazele, dörtte burnundan nefes al. Üç X üç taze ses, çizgi nefes demek. Dört kez tekrarla, sonra dinlen.",
+     "bak": "Nefes alma yerin hep aynı sayıda mı?",
+     "kontrol": "Üç ses ve bir nefes düzenli dönüyor.",
+     "kurtarma": "Nefesin yetmiyorsa daha yumuşak üfle.",
+     "ipucu": "Nefes de ritmin parçası.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A pattern for long breaths",
+      "anlatim": "Pick a comfortable note. Start on one and refresh it lightly on each of three beats, then breathe through your nose on four. Three X marks mean three fresh notes and the dash means breathe. Repeat four times, then rest.",
+      "bak": "Do you always breathe on the same beat?",
+      "kurtarma": "If you run out of air, blow more softly.",
+      "ipucu": "Breathing is part of the rhythm."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Çalarken mırıldan",
+     "anlatim": "Hutsul çalıcılar bazen boruyu üflerken boğazlarından da ses çıkarır. Önce borusuz, ağzın kapalı “mmm” de. Sonra üflerken aynı mırıltıyı ekle. Boğazını sıkma, rahatsız olursan bırak.",
+     "bak": "Boru sesiyle birlikte kendi sesini de duyuyor musun?",
+     "kontrol": "Kısa bir an iki sesi birden duydum.",
+     "kurtarma": "Boru susarsa mırıltıyı kıs, nefesi koru.",
+     "ipucu": "İki ses, tek nefes.",
+     "en": {
+      "baslik": "Hum while you play",
+      "anlatim": "Hutsul players sometimes sound their voice while blowing the tube. First say “mmm” with your mouth closed, without the tube. Then add the same hum while you blow. Do not tighten your throat, and stop if it feels uncomfortable.",
+      "bak": "Can you hear your voice together with the tube?",
+      "kurtarma": "If the tube goes silent, make the hum quieter and keep the breath going.",
+      "ipucu": "Two sounds, one breath."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Eşlikli iki ses",
+     "anlatim": "Açık Sol’ü üç sayı uzat, bir sayı nefes al. Kapalı Mi’yi üç sayı uzat, yine nefes al. İlk turda yalnız çal, ikinci turda istersen mırıltıyı ekle.",
+     "bak": "Uzun seslerin sonu da başı kadar dolgun mu?",
+     "kontrol": "İki uzun sesi nefesim bitmeden tamamlıyorum.",
+     "kurtarma": "Üç sayı uzun gelirse iki sayıya indir.",
+     "ipucu": "Önce sade, sonra mırıltılı.",
+     "hedef": {
+      "notalar": "G5 - E5 -",
+      "sureler": "3 1 3 1",
+      "tempo": 60,
+      "yer": "o, x"
+     },
+     "en": {
+      "baslik": "Two notes with a drone",
+      "anlatim": "Hold open G for three beats and breathe for one. Hold closed E for three beats and breathe again. Play it plain first. On the second round add the hum if you like.",
+      "bak": "Is the end of each long note as full as the start?",
+      "kurtarma": "If three beats are too long, cut them to two.",
+      "ipucu": "Plain first, then humming.",
+      "yer": "o, x"
+     }
+    }
+   ]
+  },
+  {
+   "id": "telenka-6",
+   "enstruman": "telenka",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Yayladan bir cümle",
+   "en": "A phrase from the high pasture",
+   "alt": "Serbest çalış ve özgün parça",
+   "alt_en": "Free playing and an original piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Çağrı",
+     "anlatim": "Bu, ders için yazılmış bir alıştırmadır, eski bir ezgi değildir. Açık Sol’den ince Do’ya sıçra, Re ve Mi’ye çık, Do’da iki sayı kal.",
+     "bak": "Sol’den Do’ya geçerken parmağın açık kalıyor mu?",
+     "kontrol": "Cümle bir çağrı gibi yukarı açılıyor.",
+     "kurtarma": "Si bemol karışırsa alt ucu kapatmadığından emin ol.",
+     "ipucu": "Tek kapalı ses Re.",
+     "hedef": {
+      "notalar": "G5 C6 D6 E6 C6",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60,
+      "yer": "o o x o o"
+     },
+     "en": {
+      "baslik": "The call",
+      "anlatim": "This is an exercise written for the lesson, not an old tune. Leap from open G to high C, climb to D and E, and stay on C for two beats.",
+      "bak": "Does your finger stay off the hole from G to C?",
+      "kurtarma": "If B flat slips in, make sure you are not closing the bottom end.",
+      "ipucu": "D is the only closed note.",
+      "yer": "o o x o o"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yankı",
+     "anlatim": "Çağrıya aşağıdan cevap ver: Si bemol, Sol, Mi ve üç sayılık Do. Si bemol ile Mi kapalı uçla çalınır. Her seste nefesini biraz azalt.",
+     "bak": "Cevap çağrıdan daha sakin mi?",
+     "kontrol": "Ses basamak basamak inip Do’da duruyor.",
+     "kurtarma": "Do yerine Sol’de kalırsan son anda nefesi iyice yumuşat.",
+     "ipucu": "Kapat, aç, kapat, aç.",
+     "hedef": {
+      "notalar": "Bb5 G5 E5 C5",
+      "sureler": "1 1 1 3",
+      "tempo": 60,
+      "yer": "x o x o"
+     },
+     "en": {
+      "baslik": "The echo",
+      "anlatim": "Answer the call from below: B flat, G, E and a three-beat C. B flat and E use the closed end. Reduce your breath a little on each note.",
+      "bak": "Is the answer calmer than the call?",
+      "kurtarma": "If you stay on G instead of C, soften your breath a lot at the end.",
+      "ipucu": "Close, open, close, open.",
+      "yer": "x o x o"
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Sayısız çal",
+     "anlatim": "Romanya’da çobanlar doina denen serbest ritimli, doğaçlama ezgiler çalar. Sen de saymadan, bildiğin seslerle dolaş. Bir sesi istediğin kadar uzat, sonra sus ve dinle. Yorulunca ara ver.",
+     "bak": "Suslara da yer bıraktın mı?",
+     "kontrol": "Kendi seçtiğim seslerle, saymadan kısa bir ezgi çaldım.",
+     "kurtarma": "Ne çalacağını bilemezsen Do, Re, Mi arasında gez.",
+     "ipucu": "Acele yok, sayı yok.",
+     "en": {
+      "baslik": "Play without counting",
+      "anlatim": "In Romania shepherds play improvised tunes in free rhythm, called doina. Wander through the notes you know without counting. Hold any note as long as you like, then stop and listen. Take a break when you get tired.",
+      "bak": "Did you leave room for silence too?",
+      "kurtarma": "If you do not know what to play, stay around C, D and E.",
+      "ipucu": "No hurry, no counting."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Çağrı ve yankı",
+     "anlatim": "Son olarak iki cümleyi peş peşe çal. Aradaki iki sayılık susta nefes al. İlk çalışta düz, ikincide çağrıyı güçlü, yankıyı yumuşak düşün.",
+     "bak": "Sus iki sayı sürüyor mu?",
+     "kontrol": "Çağrı ve yankı tek bir küçük parça oluyor.",
+     "kurtarma": "Yorulursan araya daha uzun bir dinlenme koy.",
+     "ipucu": "Çağır, bekle, cevapla.",
+     "hedef": {
+      "notalar": "G5 C6 D6 E6 C6 - Bb5 G5 E5 C5",
+      "sureler": "1 1 1 1 2 2 1 1 1 3",
+      "tempo": 60,
+      "yer": "o o x o o, x o x o"
+     },
+     "en": {
+      "baslik": "Call and echo",
+      "anlatim": "Finally play both phrases in a row. Breathe in the two-beat rest between them. Play it plainly first. The second time think of a strong call and a soft echo.",
+      "bak": "Does the rest last two beats?",
+      "kurtarma": "If you get tired, put a longer pause between the phrases.",
+      "ipucu": "Call, wait, answer.",
+      "yer": "o o x o o, x o x o"
+     }
+    }
+   ]
+  }
+ ]
+}

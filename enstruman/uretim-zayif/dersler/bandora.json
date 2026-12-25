@@ -1,0 +1,86 @@
+{
+  "dersler": [
+    {
+      "id": "bandora-1",
+      "enstruman": "bandora",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bandora: dalgalı gövdeli bas",
+      "en": "The bandora: a bass with wavy sides",
+      "alt": "Shakespeare çağının metal telli çalgısını tanı",
+      "alt_en": "Meet a wire-strung instrument from Shakespeare's time",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Deniz kabuğu gibi bir gövde",
+          "anlatim": "Bandora 1560'larda Londra'da, çalgı yapımcısı John Rose'un atölyesinde doğdu. Gövdesinin kenarı düz değil, deniz kabuğu gibi dalgalıdır. Eski bir resmini bul ve kenarını parmağınla izle.",
+          "bak": "Kenarda kaç girinti sayabildin?",
+          "kontrol": "Bandorayı dalgalı kenarından tanıyorsun.",
+          "kurtarma": "Lavtayla karışırsa kenara bak: lavtada bu dalgalar yoktur.",
+          "ipucu": "Dalgalı kenar, bandora.",
+          "en": {
+            "baslik": "A body like a seashell",
+            "anlatim": "The bandora was born in London in the 1560s, in the workshop of the instrument maker John Rose. Its sides are not straight but wavy, like a seashell. Find an old picture and trace the edge with your finger.",
+            "bak": "How many dips could you count along the edge?",
+            "kurtarma": "If you mix it up with a lute, look at the edge: a lute has no such waves.",
+            "ipucu": "Wavy edge, bandora."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bağırsak değil metal",
+          "anlatim": "Lavtanın telleri bağırsaktandı. Bandoranınkiler metaldir: ince sesler demir, kalın sesler pirinç. Teller çoğu kez ikişer ikişer durur; altı ya da yedi çift vardır. Bir bandora kaydı aç, tınıyı dinle.",
+          "bak": "Metal telin çınlamasını duydun mu?",
+          "kontrol": "Bandora ile lavtanın tel farkını söyleyebiliyorsun.",
+          "kurtarma": "Fark belirsizse arka arkaya bir lavta, bir bandora kaydı dinle.",
+          "ipucu": "Lavta bağırsak, bandora metal.",
+          "en": {
+            "baslik": "Metal, not gut",
+            "anlatim": "Lute strings were made of gut. The bandora's are metal: iron for the higher sounds, brass for the lower ones. They mostly come in pairs, six or seven pairs in all. Play a bandora recording and listen to the tone.",
+            "bak": "Did you hear the ring of metal strings?",
+            "kurtarma": "If the difference is unclear, play a lute recording and a bandora recording back to back.",
+            "ipucu": "Gut on the lute, metal on the bandora."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Vurma, sıyır",
+          "anlatim": "1596 tarihli bir kitap, bandoranın küçük kardeşi orfaryon için uyarır: metal tele lavtadaki gibi sert vurma, parmağını yumuşakça sıyır; yoksa teller birbirine çarpar. Bir kumaşı parmak ucunla dene: birde ve üçte sıyır, ikide ve dörtte sus.",
+          "bak": "Parmağın kumaşa takılmadan kayıyor mu?",
+          "kontrol": "İki yumuşak hışırtı arasında birer vuruş sessizlik var.",
+          "kurtarma": "Takılıyorsa parmağını daha az bastır.",
+          "ipucu": "Çekme, okşa.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Brush, do not strike",
+            "anlatim": "A book from 1596 warns players of the orpharion, the bandora's smaller relative: do not strike wire strings sharply as on a lute, draw the fingers gently, or the strings clash. Try it on cloth with a fingertip: brush on one and three, rest on two and four.",
+            "bak": "Does your finger glide without catching?",
+            "kurtarma": "If it catches, press more lightly.",
+            "ipucu": "Stroke, do not snatch."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Topluluğun altını dinle",
+          "anlatim": "İngiltere'de bandora; keman, flüt, lavta, sittern ve bas viyolle birlikte çalardı. Görevi hem bas sesleri vermek hem akor basmaktı. Bir 'broken consort' kaydı aç; önce ezgiyi, sonra en alttaki çekilen telleri bul.",
+          "bak": "Bas viyolün uzun sesinden ayrı, çekilip sönen bas sesi duydun mu?",
+          "kontrol": "Yayla uzayan bas ile çekilen bası ayırt ediyorsun.",
+          "kurtarma": "Bulamazsan yalnız bandoranın çaldığı bir kayıtla başla, sonra topluluğa dön.",
+          "ipucu": "Altta çınlayıp sönen ses.",
+          "en": {
+            "baslik": "Listen underneath the group",
+            "anlatim": "In England the bandora played with violin, flute, lute, cittern and bass viol. Its job was to give both bass notes and chords. Play a 'broken consort' recording; find the tune first, then the plucked strings at the very bottom.",
+            "bak": "Did you hear a plucked bass that fades, apart from the bass viol's long sound?",
+            "kurtarma": "If you cannot find it, start with a solo bandora recording, then go back to the group.",
+            "ipucu": "The low sound that rings and fades."
+          }
+        }
+      ]
+    }
+  ]
+}

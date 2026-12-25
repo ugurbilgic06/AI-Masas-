@@ -1,0 +1,487 @@
+{
+ "dersler": [
+  {
+   "id": "xeremia-1",
+   "enstruman": "xeremia",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Sarró'yu kucağına al",
+   "en": "Take the sarró in your arm",
+   "alt": "Tulumun tutuşu ve ilk kesintisiz ses",
+   "alt_en": "Holding the bag and a first unbroken sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dirsekle ön kol arası",
+     "anlatim": "Xeremia, Mallorca adasının tulumudur. Hava torbasına sarró denir. Onu ön kolunla dirseğinin arasına al, gövdene yasla. İki elin boş kalsın, çünkü ikisi de ezgi borusu grall için gerekecek. Üfleme borusu bufador ağzına uzansın.",
+     "bak": "Torba el yardımı olmadan duruyor mu?",
+     "kontrol": "İki elini de grall'a götürünce torba yerinde kalıyor.",
+     "kurtarma": "Kayıyorsa torbayı dirseğine doğru biraz daha içeri al.",
+     "ipucu": "Kol tutar, eller serbest.",
+     "en": {
+      "baslik": "Between elbow and forearm",
+      "anlatim": "The xeremia is the bagpipe of the island of Mallorca. Its air bag is called the sarró. Take it between your forearm and elbow and rest it against your body. Keep both hands free, because the melody pipe, the grall, needs both. The blowpipe, the bufador, should reach your mouth.",
+      "bak": "Does the bag stay put without your hands?",
+      "kurtarma": "If it slides, draw it a little further in toward your elbow.",
+      "ipucu": "The arm holds, the hands are free."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sekiz delik, iki el",
+     "anlatim": "Grall'da yedi delik önde, biri arkadadır. Sağ elin serçe, yüzük, orta ve işaret parmağı öndeki dört deliği örter. Sol elin yüzük, orta ve işaret parmağı öndeki üç deliği, başparmağı da arkadakini kapatır. Üflemeden yerleştir.",
+     "bak": "Sol başparmağın arkadaki deliği bulabildi mi?",
+     "kontrol": "Sekiz delik de kapalı, parmakların yumuşak duruyor.",
+     "kurtarma": "Kaçıran deliği görmek için grall'ı hafifçe kendine çevir.",
+     "ipucu": "Sağ dört, sol üç ve başparmak.",
+     "en": {
+      "baslik": "Eight holes, two hands",
+      "anlatim": "The grall has seven holes in front and one behind. The right little, ring, middle and index fingers cover four of the front holes. The left ring, middle and index cover the other three, and the left thumb closes the one behind. Place them without blowing.",
+      "bak": "Did your left thumb find the hole at the back?",
+      "kurtarma": "To spot a leaking hole, turn the grall slightly toward you.",
+      "ipucu": "Right four, left three and thumb."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Nefes arasını kolla doldur",
+     "anlatim": "Bir yetişkinle dene. Bufador'dan üfleyip sarró'yu doldur, sonra ön kolunla sürekli bas. Çizelgede X yeni bir üfleyişin başıdır, - sırasında kolun havayı sürdürür. Bufador'daki kapakçık havayı geri kaçırmaz. Başın dönerse bırak ve dinlen.",
+     "bak": "Ses üfleyişler arasında da akıyor mu?",
+     "kontrol": "On altı vuruş boyunca ses hiç kesilmiyor.",
+     "kurtarma": "Ses çöküyorsa üfleyişin sonunda kolunu daha erken bastır.",
+     "ipucu": "Hava az girince kol çok basar.",
+     "hedef": {
+      "vurus": "X - - - X - - - X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Fill the gaps with your arm",
+      "anlatim": "Try this with an adult. Blow through the bufador to fill the sarró, then press steadily with your forearm. In the chart X is the start of a new breath, and during - your arm keeps the air moving. A valve in the bufador stops air escaping. If you feel dizzy, stop and rest.",
+      "bak": "Does the sound keep flowing between breaths?",
+      "kurtarma": "If it sags, press a little earlier as your breath ends.",
+      "ipucu": "Less air in, more arm."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Daha seyrek üfle",
+     "anlatim": "Öğretici metinler, torbanın havasına hükmetmenin ezgi çalmaktan zor olduğunu söyler. Bu yüzden acele etme. Şimdi altı vuruşta bir üfle: X'te başla, kalan vuruşlarda yalnız ön kolun çalışsın.",
+     "bak": "Kolun son vuruşa kadar eşit basabiliyor mu?",
+     "kontrol": "Üç üfleyişle on sekiz vuruş boyunca ses sürüyor.",
+     "kurtarma": "Hava yetmiyorsa dört vuruşluk düzene dön.",
+     "ipucu": "Önce hava, sonra ezgi.",
+     "hedef": {
+      "vurus": "X - - - - - X - - - - - X - - - - -",
+      "tempo": 60,
+      "olcu": 6
+     },
+     "en": {
+      "baslik": "Blow less often",
+      "anlatim": "People who describe the xeremia say that mastering the air in the bag is harder than playing tunes. So take your time. Now blow once every six beats: start at X and let only your forearm work on the remaining beats.",
+      "bak": "Can your arm press evenly to the last beat?",
+      "kurtarma": "If you run out of air, return to the four-beat pattern.",
+      "ipucu": "Air first, tune later."
+     }
+    }
+   ]
+  },
+  {
+   "id": "xeremia-2",
+   "enstruman": "xeremia",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Trompa'nın değişmez Do'su",
+   "en": "The trompa's constant C",
+   "alt": "Dip sesi duymak ve ezgi Do'suyla birleştirmek",
+   "alt_en": "Hearing the drone and joining it with C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "İki Do, iki kat",
+     "anlatim": "En uzun dip borusunun adı trompa'dır ve ezgi borusunun bir oktav altını verir. Bu ders Do akortlu xeremia içindir. Do'nun parmağını çalgının çizelgesinden ya da öğretmeninden öğren, sonra iki kez dörder vuruş çal. Trompa'yı altta ara.",
+     "bak": "Kendi Do'nun altında daha kalın bir Do duyuyor musun?",
+     "kontrol": "Ezgi sesi ile dip ses birbirine karışıp tek ses gibi oluyor.",
+     "kurtarma": "Dalga gibi titreme varsa kol basıncını sabitle.",
+     "ipucu": "Altta bir Do daha var.",
+     "hedef": {
+      "notalar": "C4 C4",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Two Cs, two floors",
+      "anlatim": "The longest drone is called the trompa and sounds an octave below the melody pipe. This lesson is for a xeremia in C. Learn the fingering for C from your instrument's chart or your teacher, then play it twice for four beats. Listen for the trompa underneath.",
+      "bak": "Can you hear a deeper C under your own?",
+      "kurtarma": "If you hear a wavering beat, steady your arm.",
+      "ipucu": "There is another C below."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'dan Re'ye git, gel",
+     "anlatim": "Do iki vuruş, Re iki vuruş, üç kez. Do dip sesle kaynaşır, Re ise ondan ayrılıp gerilim yaratır. Bu ayrılıp kavuşmayı kulağınla izle, sonunda Do'yu dört vuruş tut.",
+     "bak": "Re'de gerginlik, Do'da rahatlama duyuyor musun?",
+     "kontrol": "Do'ya her dönüşte ses yeniden yerine oturuyor.",
+     "kurtarma": "Fark edemiyorsan Re'yi dört vuruşa uzat.",
+     "ipucu": "Do ev, Re kapı önü.",
+     "hedef": {
+      "notalar": "C4 D4 C4 D4 C4 D4 C4",
+      "sureler": "2 2 2 2 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Out to D and back",
+      "anlatim": "C for two beats, D for two beats, three times. C melts into the drone, while D pulls away from it and adds tension. Follow this parting and meeting with your ear, and hold C for four beats at the end.",
+      "bak": "Do you hear tension on D and rest on C?",
+      "kurtarma": "If you cannot tell, stretch D to four beats.",
+      "ipucu": "C is home, D is the doorstep."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Kaç boru gerçekten ötüyor?",
+     "anlatim": "Xeremia'da çoğu zaman yalnız trompa ses verir. Yanındaki iki küçük boru fillols adını alır ve sadece süs olabilir. Hepsi çalışırsa kalından inceye Do, Sol, Do duyulur. Kendi çalgında ya da bir kayıtta kaç dip ses olduğunu say.",
+     "bak": "Tek bir dip ses mi, yoksa Do ile Sol birlikte mi?",
+     "kontrol": "Dinlediğin çalgıda kaç borunun öttüğünü söyleyebiliyorsun.",
+     "kurtarma": "Emin değilsen yalnız en kalın sesi mırıldan, üstünde başka uzun ses ara.",
+     "ipucu": "Fillols bazen yalnız süstür.",
+     "en": {
+      "baslik": "How many pipes really sound?",
+      "anlatim": "On a xeremia often only the trompa sounds. The two small pipes beside it are called fillols and may be mere decoration. When all of them work you hear C, G, C from low to high. Count the steady notes on your own instrument or on a recording.",
+      "bak": "Is it one steady note, or C and G together?",
+      "kurtarma": "If unsure, hum the deepest note and look for another long one above it.",
+      "ipucu": "Fillols are sometimes only for show."
+     }
+    }
+   ]
+  },
+  {
+   "id": "xeremia-3",
+   "enstruman": "xeremia",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Dilsiz ezgi: hepsi bağlı",
+   "en": "No tongue: everything joined",
+   "alt": "Sesler arasında boşluk bırakmayan çalgı",
+   "alt_en": "An instrument that leaves no gaps",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Üç basamaklı kayış",
+     "anlatim": "Hava torbadan aktığı için xeremia yalnız bağlı sesler verebilir; dilinle ses ayıramazsın. Do, Re, Mi, Re, Do seslerini birer vuruş, son Do'yu iki vuruş çal. Parmakların bir anda insin, bir anda kalksın.",
+     "bak": "İki ses arasında istemediğin üçüncü bir ses var mı?",
+     "kontrol": "Üç ses tek bir çizgi gibi birbirine bağlanıyor.",
+     "kurtarma": "Ara ses çıkıyorsa yalnız Re Mi geçişini yavaşça yinele.",
+     "ipucu": "Ses kesilmez, yalnız değişir.",
+     "hedef": {
+      "notalar": "C4 D4 E4 D4 C4",
+      "sureler": "1 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A three-step slide",
+      "anlatim": "Because the air flows from the bag, the xeremia can only play joined notes; you cannot separate them with your tongue. Play C, D, E, D, C for one beat each and the last C for two. Let your fingers land and lift all at once.",
+      "bak": "Is there an unwanted third note between two notes?",
+      "kurtarma": "If there is, repeat only D to E slowly.",
+      "ipucu": "The sound never stops, it only changes."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Uzun ve kısa ile konuş",
+     "anlatim": "Susamayan bir çalgıda vurguyu süre verir. Mi iki vuruş, Re bir, Do bir: uzun ses kendini belli eder. Kalıbı iki kez çal, sonra Re'de iki, Do'da iki vuruşla bitir.",
+     "bak": "Uzun Mi öne çıkıyor mu?",
+     "kontrol": "Dinleyen biri cümlenin başını kolayca buluyor.",
+     "kurtarma": "Hepsi aynı geliyorsa uzun sesi içinden iki diye say.",
+     "ipucu": "Uzun ses vurgudur.",
+     "hedef": {
+      "notalar": "E4 D4 C4 E4 D4 C4 D4 C4",
+      "sureler": "2 1 1 2 1 1 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Speak with long and short",
+      "anlatim": "On an instrument that cannot fall silent, length makes the accent. E for two beats, D for one, C for one: the long note stands out. Play the pattern twice, then finish with D for two and C for two.",
+      "bak": "Does the long E stand out?",
+      "kurtarma": "If all sound alike, count two inside on the long one.",
+      "ipucu": "A long note is an accent."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do'nun altındaki komşu",
+     "anlatim": "Grall'ın en pes sesi Do'nun hemen altındaki Si'dir. Do, Si, Do: Si kısa bir uğrak gibi kalsın. Do iki vuruş, Si bir, Do bir; bunu iki kez çal, sonunda Do'yu dört vuruş uzat.",
+     "bak": "Si, Do'ya geri dönmek ister gibi mi?",
+     "kontrol": "Si'den Do'ya dönünce dip sesle yeniden kaynaşıyorsun.",
+     "kurtarma": "Si çıkmıyorsa sekiz deliğin de tam örtüldüğüne bak.",
+     "ipucu": "Si uğrak, Do ev.",
+     "hedef": {
+      "notalar": "C4 B3 C4 C4 B3 C4 C4",
+      "sureler": "2 1 1 2 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The neighbour below C",
+      "anlatim": "The lowest note of the grall is B, just under C. Play C, B, C and let B feel like a brief stop. C for two beats, B for one, C for one; do it twice, then hold C for four.",
+      "bak": "Does B seem to want to return to C?",
+      "kurtarma": "If B will not speak, check that all eight holes are fully covered.",
+      "ipucu": "B is a stop, C is home."
+     }
+    }
+   ]
+  },
+  {
+   "id": "xeremia-4",
+   "enstruman": "xeremia",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol'e kadar yürüyüş",
+   "en": "A walk up to G",
+   "alt": "Beş ses ve dip sese uyan iki durak",
+   "alt_en": "Five notes and two resting places over the drone",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Mi, Fa, Sol'ü tanı",
+     "anlatim": "Fa ve Sol'ün parmağını çizelgenden bul. Mi iki, Fa iki, Sol dört vuruş çal; sonra Fa iki, Mi iki vuruşla dön. Yeni seslerde kolunu daha sert basma, basınç aynı kalsın.",
+     "bak": "Sol'de kolun fazladan sıkıyor mu?",
+     "kontrol": "Üç ses de aynı güçte çıkıyor.",
+     "kurtarma": "Ses incelip çatlıyorsa basıncı azalt.",
+     "ipucu": "Parmak değişir, kol değişmez.",
+     "hedef": {
+      "notalar": "E4 F4 G4 F4 E4",
+      "sureler": "2 2 4 2 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Meet E, F and G",
+      "anlatim": "Find the fingerings for F and G on your chart. Play E for two, F for two and G for four beats, then return with F for two and E for two. Do not press harder on the new notes; the pressure stays the same.",
+      "bak": "Is your arm squeezing more on G?",
+      "kurtarma": "If the note thins or cracks, ease the pressure.",
+      "ipucu": "Fingers change, the arm does not."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Beş basamak yukarı aşağı",
+     "anlatim": "Do'dan Sol'e birer vuruşla çık, Sol'de iki vuruş dur, birer vuruşla in ve Do'yu iki vuruş tut. Sol, dip Do ile yumuşak bir uyum kurar. Durduğunda bu uyumu dinle.",
+     "bak": "Sol'de dururken iki ses birlikte rahat mı?",
+     "kontrol": "Yolda takılmadan Sol'e varıp Do'ya dönüyorsun.",
+     "kurtarma": "Takılırsan önce Do Re Mi, sonra Mi Fa Sol çalış.",
+     "ipucu": "İki durak: Sol ve Do.",
+     "hedef": {
+      "notalar": "C4 D4 E4 F4 G4 F4 E4 D4 C4",
+      "sureler": "1 1 1 1 2 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Five steps up and down",
+      "anlatim": "Climb from C to G one beat each, rest on G for two beats, come down one beat each and hold C for two. G makes a smooth match with the drone C. Listen to it while you rest there.",
+      "bak": "Do the two sounds sit easily together on G?",
+      "kurtarma": "If you stumble, practise C D E first, then E F G.",
+      "ipucu": "Two resting places: G and C."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Basamak atla",
+     "anlatim": "Şimdi atlayarak yürü: Do, Mi, Sol ikişer vuruş, sonra Fa ve Re birer, Do iki vuruş. Atlarken birden çok parmak aynı anda oynar, bu yüzden araya kolayca yabancı ses kaçar. Yavaş başla.",
+     "bak": "Mi'den Sol'e geçerken temiz bir sıçrama duyuyor musun?",
+     "kontrol": "Atlamalarda araya başka ses girmiyor.",
+     "kurtarma": "Parmakları önce hava vermeden birlikte kaldırmayı dene.",
+     "ipucu": "Parmaklar tek beden.",
+     "hedef": {
+      "notalar": "C4 E4 G4 F4 D4 C4",
+      "sureler": "2 2 2 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Skip a step",
+      "anlatim": "Now walk in skips: C, E, G for two beats each, then F and D for one each, and C for two. In a skip several fingers move at once, so a stray note slips in easily. Start slowly.",
+      "bak": "Do you hear a clean leap from E to G?",
+      "kurtarma": "First practise lifting the fingers together without air.",
+      "ipucu": "Fingers move as one body."
+     }
+    }
+   ]
+  },
+  {
+   "id": "xeremia-5",
+   "enstruman": "xeremia",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yanındaki tamborino",
+   "en": "The tamborino beside you",
+   "alt": "İki kişilik takımın ritmi",
+   "alt_en": "The beat of a two-player team",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Tek elle davul",
+     "anlatim": "Mallorca'da xeremia'ya bir arkadaş eşlik eder: sol eliyle flabiol denen küçük flütü, sağ eliyle tamborino davulunu çalar. Ritmi davul taşır. Masada tek elinle dene: D bir vuruş, - sus. Bu kalıp bizim alıştırmamız.",
+     "bak": "Suslar vuruşlar kadar uzun mu?",
+     "kontrol": "İki vuruş, bir sus, bir vuruş düzeni şaşmadan dönüyor.",
+     "kurtarma": "Kaçırıyorsan yüksek sesle bir, iki, sus, dört de.",
+     "ipucu": "Sağ el davul, sol el flüt.",
+     "hedef": {
+      "desen": "DD-DDD-D",
+      "tempo": 80,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A drum for one hand",
+      "anlatim": "In Mallorca the xeremia has a companion who plays a small flute called the flabiol with the left hand and the tamborino drum with the right. The drum carries the beat. Try it on a table with one hand: D is a stroke, - is a rest. This pattern is our own exercise.",
+      "bak": "Are the rests as long as the strokes?",
+      "kurtarma": "If you lose it, say one, two, rest, four aloud.",
+      "ipucu": "Right hand drum, left hand flute."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Vuruşu ikiye böl",
+     "anlatim": "Şimdi her vuruşa iki yer düşüyor: bir ve, iki ve. Kalıp şu: bir, iki ve, üç, dört. Yani D yalnız ikide çiftlenir. İki kez üst üste çal, ayağın eşit saysın.",
+     "bak": "Çift vuruş ikinci sayıda mı geliyor?",
+     "kontrol": "Ayağın eşit vururken elin yalnız ikide hızlanıyor.",
+     "kurtarma": "Zorsa önce yalnız bir, iki ve kısmını yinele.",
+     "ipucu": "Bir, iki ve, üç, dört.",
+     "hedef": {
+      "desen": "D-DDD-D-D-DDD-D-",
+      "tempo": 70,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Split the beat in two",
+      "anlatim": "Now each beat has two places: one and, two and. The pattern is one, two and, three, four. So D doubles only on two. Play it twice in a row while your foot counts evenly.",
+      "bak": "Does the double stroke fall on beat two?",
+      "kurtarma": "If it is hard, first repeat only one, two and.",
+      "ipucu": "One, two and, three, four."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Davulun kalıbını ezgiye ver",
+     "anlatim": "Aynı kalıbı grall ile çal: Do bir vuruş, Re ve Mi yarımşar, Re bir, Do bir. İkinci kez Mi'den başla: Mi bir, Fa ve Mi yarımşar, Re bir, Do bir. Ayağın davulun yerini tutsun.",
+     "bak": "Yarım vuruşlar ikinci sayıya mı düşüyor?",
+     "kontrol": "Ezgide az önceki davul kalıbını tanıyorsun.",
+     "kurtarma": "Yarım vuruşlar acele geliyorsa kalıbı önce heceleyerek söyle.",
+     "ipucu": "Kısa sesler ikide.",
+     "hedef": {
+      "notalar": "C4 D4 E4 D4 C4 E4 F4 E4 D4 C4",
+      "sureler": "1 0.5 0.5 1 1 1 0.5 0.5 1 1",
+      "tempo": 70
+     },
+     "en": {
+      "baslik": "Give the drum pattern to the tune",
+      "anlatim": "Play the same pattern on the grall: C for one beat, D and E half a beat each, D one, C one. The second time start from E: E one, F and E half each, D one, C one. Let your foot stand in for the drum.",
+      "bak": "Do the half beats fall on count two?",
+      "kurtarma": "If they rush, first speak the pattern in syllables.",
+      "ipucu": "Short notes on two."
+     }
+    }
+   ]
+  },
+  {
+   "id": "xeremia-6",
+   "enstruman": "xeremia",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Köy şenliği için küçük parça",
+   "en": "A small piece for a village feast",
+   "alt": "Oktavı tamamla, soru ve cevapla çal",
+   "alt_en": "Complete the octave and play question and answer",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Üst Do'ya çık",
+     "anlatim": "Grall'ın kolay sesleri pes Si'den tiz Do'ya uzanır. Sol'den başla: Sol, La, Si birer vuruş, tiz Do üç vuruş. Aynı yoldan birer vuruşla in ve Sol'ü üç vuruş tut. Daha tizi için torbayı zorlamak gerekir, ona girme.",
+     "bak": "Tiz Do için fazladan bastın mı?",
+     "kontrol": "Tiz Do öbür sesler kadar rahat çıkıyor.",
+     "kurtarma": "Çatlıyorsa Si'de dur, basıncı eşitle, sonra yine çık.",
+     "ipucu": "Tiz Do son durak.",
+     "hedef": {
+      "notalar": "G4 A4 B4 C5 B4 A4 G4",
+      "sureler": "1 1 1 3 1 1 3",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Climb to the upper C",
+      "anlatim": "The easy notes of the grall run from low B to high C. Start on G: G, A, B one beat each, high C for three. Come back the same way one beat each and hold G for three. Going higher means forcing the bag, so leave that alone.",
+      "bak": "Did you press harder for the high C?",
+      "kurtarma": "If it cracks, stop on B, even out the pressure and climb again.",
+      "ipucu": "High C is the last stop."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Soru",
+     "anlatim": "Bu parça bu ders için yazıldı. Soru cümlesi: Do bir, Mi bir, Sol iki vuruş; La ve Sol yarımşar, Fa bir, Sol iki vuruş. Sol'de asılı kal, trompa altta beklesin.",
+     "bak": "Cümle bitmemiş gibi duyuluyor mu?",
+     "kontrol": "Son Sol'den sonra kulağın devamını istiyor.",
+     "kurtarma": "La Sol yarımları dolaşırsa o iki sesi ayrıca yinele.",
+     "ipucu": "Soru Sol'de durur.",
+     "hedef": {
+      "notalar": "C4 E4 G4 A4 G4 F4 G4",
+      "sureler": "1 1 2 0.5 0.5 1 2",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "The question",
+      "anlatim": "This piece was written for this lesson. The question goes: C one, E one, G two beats; A and G half each, F one, G two. Stay hanging on G while the trompa waits below.",
+      "bak": "Does the phrase sound unfinished?",
+      "kurtarma": "If the A and G halves tangle, repeat just those two.",
+      "ipucu": "The question stops on G."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Cevap",
+     "anlatim": "Cevap eve iner: Sol bir, Fa bir, Mi iki vuruş; Re ve Mi yarımşar, Re bir, Do iki vuruş. Son Do'da ezgi ile trompa buluşur. Bitirirken kolunu yavaşça gevşet.",
+     "bak": "Son Do dip sese karışıyor mu?",
+     "kontrol": "Cümle Do'da tamamlanmış duyuluyor.",
+     "kurtarma": "Mi'den sonra şaşırıyorsan ikinci yarıyı tek başına çal.",
+     "ipucu": "Cevap Do'da biter.",
+     "hedef": {
+      "notalar": "G4 F4 E4 D4 E4 D4 C4",
+      "sureler": "1 1 2 0.5 0.5 1 2",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "The answer walks home: G one, F one, E two beats; D and E half each, D one, C two. On the last C the tune and the trompa meet. Ease your arm slowly as you finish.",
+      "bak": "Does the last C melt into the drone?",
+      "kurtarma": "If you get lost after E, play the second half alone.",
+      "ipucu": "The answer ends on C."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Parçayı bütün çal",
+     "anlatim": "Soruyu ve cevabı durmadan bağla. Xeremia'nın sesi parlak ve keskindir: odada kısa çalış, kulağın yorulursa ara ver. Bir arkadaşın varsa beşinci dersteki davul kalıbını masada vursun.",
+     "bak": "İki cümle arasında ses hiç kesilmedi mi?",
+     "kontrol": "Parça baştan sona aynı hızda ve kesintisiz akıyor.",
+     "kurtarma": "Arkadaşınla ayrı düşerseniz önce yalnız ayakla birlikte sayın.",
+     "ipucu": "Soru, cevap, tek nefes torbası.",
+     "hedef": {
+      "notalar": "C4 E4 G4 A4 G4 F4 G4 G4 F4 E4 D4 E4 D4 C4",
+      "sureler": "1 1 2 0.5 0.5 1 2 1 1 2 0.5 0.5 1 2",
+      "tempo": 80
+     },
+     "en": {
+      "baslik": "Play it whole",
+      "anlatim": "Join the question and the answer without a stop. The xeremia is bright and piercing: keep it short indoors and rest when your ears tire. If a friend is with you, let them tap the drum pattern from lesson five on a table.",
+      "bak": "Did the sound carry on between the two phrases?",
+      "kurtarma": "If you drift apart, first count together with your feet only.",
+      "ipucu": "Question, answer, one bag of air."
+     }
+    }
+   ]
+  }
+ ]
+}

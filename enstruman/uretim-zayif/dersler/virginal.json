@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "virginal-1",
+      "enstruman": "virginal",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tel çeken kutu",
+      "en": "The box that plucks",
+      "alt": "Yerleşim, ilk ses ve susturma",
+      "alt_en": "Setting up, first note, stopping it",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Masanın üstündeki klavye",
+          "anlatim": "Virginal, klavsen ailesinden kutu biçimli bir çalgıdır. Ayaksızsa sağlam bir masaya koy. Klavyesinin önüne geç. Klavye yüksekte kalıyorsa ayakta da çalabilirsin, eski resimlerde ikisi de görülür.",
+          "bak": "Ellerin tuşlara rahat uzanıyor mu?",
+          "kontrol": "Çalgı sallanmıyor, tuşlar önünde.",
+          "kurtarma": "Dirseklerin ellerinden aşağıda kalıp seni yoruyorsa ayakta dene.",
+          "ipucu": "Oturarak ya da ayakta, rahat olan.",
+          "en": {
+            "baslik": "A keyboard on a table",
+            "anlatim": "The virginal is a box-shaped member of the harpsichord family. If it has no legs, set it on a sturdy table. Face the keyboard. If the keys sit high you can play standing; old paintings show both.",
+            "bak": "Do your hands reach the keys comfortably?",
+            "kurtarma": "If your elbows hang below your hands and it tires you, try standing.",
+            "ipucu": "Seated or standing, whichever is comfortable."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bas, dinle, bırak",
+          "anlatim": "Orta do (C4) tuşuna bas ve dört vuruş tut. İçeride küçük bir mızrap teli çeker. Tuşu bırakınca bir keçe telin üstüne iner ve ses susar. Bunu iki kez yap.",
+          "bak": "Tuşu dört vuruş basılı tuttun mu?",
+          "kontrol": "Basarken çekilen tel, bırakırken sessizlik duyuluyor.",
+          "kurtarma": "Ses hemen kesiliyorsa parmağın tuşu erken bırakıyordur.",
+          "ipucu": "Basınca çeker, bırakınca susar.",
+          "en": {
+            "baslik": "Press, listen, release",
+            "anlatim": "Press middle C (C4) and hold it for four beats. Inside, a small plectrum plucks the string. When you release the key a damper comes down on the string and the sound stops. Do this twice.",
+            "bak": "Did you hold the key for four beats?",
+            "kurtarma": "If the sound dies at once, your finger is leaving the key too early.",
+            "ipucu": "Press to pluck, release to silence."
+          },
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çek ve sustur",
+          "anlatim": "X, bir tuşa kısa basış demektir. Çizgi sus demektir. Aynı tuşta sekize kadar say: tek sayılarda bas, çift sayılarda bırak ve sus.",
+          "bak": "Çift sayılarda parmak kalkık mı?",
+          "kontrol": "Dört ses ve aralarında dört sessizlik var.",
+          "kurtarma": "Sessizlik kaybolursa tuşu tam bırak.",
+          "ipucu": "Bas, bırak, bas, bırak.",
+          "en": {
+            "baslik": "Pluck and damp",
+            "anlatim": "X means a short press of one key. A dash means rest. Count to eight on the same key: press on odd numbers, release and rest on even ones.",
+            "bak": "Is the finger up on even numbers?",
+            "kurtarma": "If the silence disappears, release the key fully.",
+            "ipucu": "Press, release, press, release."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "virginal-2",
+      "enstruman": "virginal",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Güç değil, zaman",
+      "en": "Timing, not force",
+      "alt": "Sert basmak sesi pek büyütmez",
+      "alt_en": "Striking hard barely makes it louder",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sert ve yumuşak dene",
+          "anlatim": "Aynı tuşa önce hafif, sonra biraz daha kararlı bas. Virginal, piyano gibi basışa göre gürleşen bir çalgı değildir. İki sesi karşılaştır ve farkın ne kadar az olduğunu dinle.",
+          "bak": "İki basışta da aynı tuş mu?",
+          "kontrol": "İki ses birbirine çok yakın güçte.",
+          "kurtarma": "Fark duymuyorsan şaşma, bu çalgının huyu böyle.",
+          "ipucu": "Hafif bas, dikkatle dinle.",
+          "en": {
+            "baslik": "Try firm and soft",
+            "anlatim": "Press the same key gently, then a little more firmly. Unlike a piano, the virginal does not grow louder with your touch. Compare the two notes and hear how small the difference is.",
+            "bak": "Did you use the same key both times?",
+            "kurtarma": "If you hear no difference, that is normal for this instrument.",
+            "ipucu": "Press lightly, listen closely."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Eşit adımlar",
+          "anlatim": "Do, re, mi, re, do (C4 D4 E4 D4 C4) çal. İlk dört ses birer, son do iki vuruş, sonra iki vuruş sus. Anlatım burada güçten değil, eşit zamandan gelir.",
+          "bak": "Bütün sesler eşit aralıklı mı?",
+          "kontrol": "Beş ses düzenli, sonda sessizlik var.",
+          "kurtarma": "Hızlanıyorsan önce yalnız sayıları söyle.",
+          "ipucu": "Eşit yürü, sonra dur.",
+          "en": {
+            "baslik": "Even steps",
+            "anlatim": "Play C, D, E, D, C (C4 D4 E4 D4 C4). The first four last one beat, the last C two, then rest two. Here expression comes from even timing, not from force.",
+            "bak": "Are all notes evenly spaced?",
+            "kurtarma": "If you speed up, say the numbers alone first.",
+            "ipucu": "Walk evenly, then stop."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aynı tuşu yeniden çek",
+          "anlatim": "Mi, mi, mi, fa, sol çal. İlk iki mi birer, sonraki sesler ikişer vuruş. Mızrabın teli yeniden çekebilmesi için aynı tuşu her seferinde tam bırak.",
+          "bak": "Üç mi de ayrı ayrı duyuluyor mu?",
+          "kontrol": "Üç ayrı mi, ardından iki yeni ses var.",
+          "kurtarma": "İkinci mi çıkmıyorsa tuşu daha yukarı bırak.",
+          "ipucu": "Önce tam bırak, sonra yine bas.",
+          "en": {
+            "baslik": "Pluck the same key again",
+            "anlatim": "Play E, E, E, F, G. The first two E notes last one beat, the rest two. Release the same key fully each time so the plectrum can pluck the string again.",
+            "bak": "Can you hear three separate E notes?",
+            "kurtarma": "If the second E does not speak, let the key rise further.",
+            "ipucu": "Release fully, then press again."
+          },
+          "hedef": {
+            "notalar": "E4 E4 E4 F4 G4",
+            "sureler": "1 1 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "virginal-3",
+      "enstruman": "virginal",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sağ elde beş ses",
+      "en": "Five notes in the right hand",
+      "alt": "Yukarı, aşağı ve atlayarak",
+      "alt_en": "Up, down and by leaps",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Beş basamak çık",
+          "anlatim": "Sağ elinle do'dan sol'e çık: C4 D4 E4 F4 G4. İlk dört ses birer, sol iki vuruş, sonra iki vuruş sus.",
+          "bak": "Her basamakta tek tuş mu basılı?",
+          "kontrol": "Beş ses basamak basamak yükseliyor.",
+          "kurtarma": "Atladığın ses olursa üç sesle yeniden başla.",
+          "ipucu": "Tuş tuş yukarı.",
+          "en": {
+            "baslik": "Climb five steps",
+            "anlatim": "With the right hand go from C to G: C4 D4 E4 F4 G4. The first four last one beat, G two, then rest two.",
+            "bak": "Is only one key down at each step?",
+            "kurtarma": "If you skip a note, start again with three.",
+            "ipucu": "Key by key, upward."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beş basamak in",
+          "anlatim": "Aynı yolu geri dön: G4 F4 E4 D4 C4. Son do iki vuruş sürsün, sonra iki vuruş sus. Çıkışla aynı hızda in.",
+          "bak": "İniş çıkıştan hızlı mı oldu?",
+          "kontrol": "İniş ve çıkış aynı hızda.",
+          "kurtarma": "Hızlanıyorsan son iki sesi ayrıca çalış.",
+          "ipucu": "Çıktığın hızla in.",
+          "en": {
+            "baslik": "Come down five steps",
+            "anlatim": "Return the same way: G4 F4 E4 D4 C4. Hold the last C for two beats, then rest two. Go down at the same speed as you went up.",
+            "bak": "Was the descent faster than the climb?",
+            "kurtarma": "If you rush, practise the last two notes separately.",
+            "ipucu": "Down at the speed you went up."
+          },
+          "hedef": {
+            "notalar": "G4 F4 E4 D4 C4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Birer atlayarak",
+          "anlatim": "Do, mi, sol, mi, do çal. Sol ve son do iki vuruş, ötekiler bir vuruş. Sonda bir vuruş sus. Aradaki re ve fa tuşlarına dokunma.",
+          "bak": "Sol sesi öbürlerinden uzun mu?",
+          "kontrol": "Üç farklı ses açık açık ayrılıyor.",
+          "kurtarma": "Yanlış tuş olursa yerini önce sessiz göster.",
+          "ipucu": "Birini atla, birine bas.",
+          "en": {
+            "baslik": "Skipping one each time",
+            "anlatim": "Play C, E, G, E, C. G and the last C last two beats, the others one. Rest one beat at the end. Leave the D and F keys alone.",
+            "bak": "Is G longer than the notes around it?",
+            "kurtarma": "If you hit a wrong key, show its place silently first.",
+            "ipucu": "Skip one, press one."
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 E4 C4 -",
+            "sureler": "1 1 2 1 2 1",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "virginal-4",
+      "enstruman": "virginal",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Sol el ve kalın teller",
+      "en": "The left hand and the low strings",
+      "alt": "Sakin baslar",
+      "alt_en": "Unhurried bass notes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sol elle kalın sesler",
+          "anlatim": "Sol elinle do, re, mi, re, do (C3 D3 E3 D3 C3) çal. İlk dört ses ikişer, son do dört vuruş, sonra dört vuruş sus.",
+          "bak": "Sol elin rahat mı, omzun gevşek mi?",
+          "kontrol": "Kalın sesler aynı uzunlukta sıralanıyor.",
+          "kurtarma": "Zor gelirse yalnız do ve re ile başla.",
+          "ipucu": "Kalın sese zaman ver.",
+          "en": {
+            "baslik": "Low notes with the left hand",
+            "anlatim": "With the left hand play C, D, E, D, C (C3 D3 E3 D3 C3). The first four last two beats, the last C four, then rest four.",
+            "bak": "Is your left hand easy and your shoulder loose?",
+            "kurtarma": "If it is hard, start with only C and D.",
+            "ipucu": "Give the low notes time."
+          },
+          "hedef": {
+            "notalar": "C3 D3 E3 D3 C3 -",
+            "sureler": "2 2 2 2 4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki ses arasında salın",
+          "anlatim": "Do ve sol (C3 G3) arasında gidip gel. Her ses iki vuruş. Klavyesi sağda olan muselar türünde kalın teller peş peşe zor çalar, onun için aynı sesi yinelemek yerine değiştir.",
+          "bak": "Aynı tuşa üst üste basmıyorsun, değil mi?",
+          "kontrol": "İki kalın ses sırayla geliyor.",
+          "kurtarma": "Ses boğuksa tuşu bırakmadan yenisine geçiyor olabilirsin.",
+          "ipucu": "Bir o, bir öteki.",
+          "en": {
+            "baslik": "Swing between two notes",
+            "anlatim": "Go back and forth between C and G (C3 G3), two beats each. On the muselar type, with its keyboard to the right, low strings repeat poorly, so change notes instead of repeating one.",
+            "bak": "You are not pressing the same key twice in a row, are you?",
+            "kurtarma": "If it sounds muddy, you may be keeping the old key down.",
+            "ipucu": "One, then the other."
+          },
+          "hedef": {
+            "notalar": "C3 G3 C3 G3",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç vuruşlu bas",
+          "anlatim": "Sol elinle tek bir kalın tuş seç. Üçe kadar iki kez say: her birde bas, iki ve üçte sus. Mekanik tıkırtı duyarsan şaşırma, muselarda sol elin düzeneği ses tahtasının ortasındadır.",
+          "bak": "Yalnız birlerde mi basıyorsun?",
+          "kontrol": "Altı vuruşta iki ses var.",
+          "kurtarma": "Birinci vuruş kayarsa ayağınla say.",
+          "ipucu": "Bir çal, iki üç bekle.",
+          "en": {
+            "baslik": "A bass in three",
+            "anlatim": "Choose one low key for the left hand. Count to three twice: press on each one, rest on two and three. Do not be surprised by a click; on a muselar the left-hand action sits in the middle of the soundboard.",
+            "bak": "Do you press only on the ones?",
+            "kurtarma": "If beat one drifts, tap the count with your foot.",
+            "ipucu": "Play one, wait two three."
+          },
+          "hedef": {
+            "vurus": "X - - X - -",
+            "tempo": 60,
+            "olcu": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "virginal-5",
+      "enstruman": "virginal",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Kısa oktavın sırrı",
+      "en": "The secret of the short octave",
+      "alt": "En kalın tuşlar başka ses verir",
+      "alt_en": "The lowest keys sound other notes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "En soldaki tuşları incele",
+          "anlatim": "Birçok virginalde en kalın oktav kısadır. En soldaki mi tuşu aslında do (C2) verir. Fa diyez tuşu re (D2), sol diyez tuşu mi (E2) verir. Böylece çalgı büyümeden pes sesler eklenir.",
+          "bak": "En soldaki tuş mi tuşuna mı benziyor?",
+          "kontrol": "Kendi çalgında kısa oktav olup olmadığını biliyorsun.",
+          "kurtarma": "Sesler tuşların adıyla aynıysa çalgında kısa oktav yok, yine de çalabilirsin.",
+          "ipucu": "Göz mi der, kulak do duyar.",
+          "en": {
+            "baslik": "Look at the lowest keys",
+            "anlatim": "Many virginals have a short bottom octave. The lowest E key actually sounds C (C2). The F sharp key gives D (D2) and the G sharp key gives E (E2). This adds low notes without a bigger instrument.",
+            "bak": "Does the lowest key look like an E?",
+            "kurtarma": "If the notes match the key names, you have no short octave, and you can still play this.",
+            "ipucu": "The eye says E, the ear hears C."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En pes do ile tanış",
+          "anlatim": "En pes do'yu (C2), sonra bir oktav yukarıdaki do'yu (C3) çal. Bunu iki kez yap, her ses dört vuruş. Kısa oktavda C2 en soldaki mi tuşundadır.",
+          "bak": "İki ses birbirinin kalını ve incesi gibi mi?",
+          "kontrol": "Aynı sesin iki boyu sırayla duyuluyor.",
+          "kurtarma": "Benzemiyorsa yanlış tuştasın, bir yandakini dene.",
+          "ipucu": "Aynı ad, iki ayrı boy.",
+          "en": {
+            "baslik": "Meet the lowest C",
+            "anlatim": "Play the lowest C (C2), then the C one octave above it (C3). Do it twice, four beats each. With a short octave, C2 is on the lowest E key.",
+            "bak": "Do they sound like a low and a high form of one note?",
+            "kurtarma": "If they do not match, you are on the wrong key, try its neighbour.",
+            "ipucu": "One name, two sizes."
+          },
+          "hedef": {
+            "notalar": "C2 C3 C2 C3",
+            "sureler": "4 4 4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa oktavda yürü",
+          "anlatim": "Do, re, mi, fa (C2 D2 E2 F2) seslerini ara. Her ses dört vuruş. Kısa oktavda sıra şöyledir: mi tuşu, fa diyez tuşu, sol diyez tuşu, fa tuşu. Kulağınla denetle.",
+          "bak": "Sesler basamak basamak yükseliyor mu?",
+          "kontrol": "Elin zikzak gitse de ses düz çıkıyor.",
+          "kurtarma": "Karışırsa ilk iki sesi yinele, sonra ekle.",
+          "ipucu": "El dolanır, ses düz yürür.",
+          "en": {
+            "baslik": "Walk the short octave",
+            "anlatim": "Find C, D, E, F (C2 D2 E2 F2), four beats each. With a short octave the order is: E key, F sharp key, G sharp key, F key. Check with your ear.",
+            "bak": "Do the notes rise step by step?",
+            "kurtarma": "If you get lost, repeat the first two, then add the rest.",
+            "ipucu": "The hand wanders, the scale goes straight."
+          },
+          "hedef": {
+            "notalar": "C2 D2 E2 F2",
+            "sureler": "4 4 4 4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "virginal-6",
+      "enstruman": "virginal",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Sade ezgi, sade bas",
+      "en": "Simple tune, simple bass",
+      "alt": "Soru, cevap ve bitiş",
+      "alt_en": "Question, answer and ending",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sağ el sorar",
+          "anlatim": "Sol, mi, fa, re, mi (G4 E4 F4 D4 E4) çal. İlk dört ses birer, son mi iki vuruş, sonra iki vuruş sus. Sonu havada kalsın, bir soru gibi.",
+          "bak": "Son sesten sonra iki vuruş bekledin mi?",
+          "kontrol": "Cümle bitmemiş gibi duyuluyor.",
+          "kurtarma": "Karışırsa ikişer sesle çalış: sol mi, fa re.",
+          "ipucu": "Sor ve bekle.",
+          "en": {
+            "baslik": "The right hand asks",
+            "anlatim": "Play G, E, F, D, E (G4 E4 F4 D4 E4). The first four last one beat, the last E two, then rest two. Let it hang in the air like a question.",
+            "bak": "Did you wait two beats after the last note?",
+            "kurtarma": "If it gets tangled, practise in pairs: G E, F D.",
+            "ipucu": "Ask and wait."
+          },
+          "hedef": {
+            "notalar": "G4 E4 F4 D4 E4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sağ el cevaplar",
+          "anlatim": "Aynı başla, bu kez do ile bitir: G4 E4 F4 D4 C4. Süreler aynı. Do'ya varınca cümle yerine oturur.",
+          "bak": "Yalnız son ses mi değişti?",
+          "kontrol": "Bu kez cümle bitmiş gibi duyuluyor.",
+          "kurtarma": "Yine mi'ye gidiyorsan son iki sesi ayrı çalış.",
+          "ipucu": "Aynı yol, başka kapı.",
+          "en": {
+            "baslik": "The right hand answers",
+            "anlatim": "Begin the same way but end on C: G4 E4 F4 D4 C4. The lengths stay the same. When you reach C the phrase settles.",
+            "bak": "Did only the last note change?",
+            "kurtarma": "If you keep going to E, practise the last two notes alone.",
+            "ipucu": "Same road, different door."
+          },
+          "hedef": {
+            "notalar": "G4 E4 F4 D4 C4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Altına bas koy",
+          "anlatim": "Sol elinle do dört, sol iki, do iki vuruş çal (C3 G3 C3). Bu sekiz vuruş, sağ elin bir cümlesiyle aynı uzunluktadır. Rahatlayınca iki eli birlikte dene.",
+          "bak": "Bas sekiz vuruşta mı bitiyor?",
+          "kontrol": "Kalın sesler ezginin altında sakin duruyor.",
+          "kurtarma": "İki el birlikte zorsa önce yalnız sesleri say.",
+          "ipucu": "Az nota, sağlam temel.",
+          "en": {
+            "baslik": "Put a bass under it",
+            "anlatim": "With the left hand play C for four beats, G for two, C for two (C3 G3 C3). These eight beats match one right-hand phrase. When it feels easy, try both hands together.",
+            "bak": "Does the bass end on beat eight?",
+            "kurtarma": "If both hands are too much, just count the beats first.",
+            "ipucu": "Few notes, firm ground."
+          },
+          "hedef": {
+            "notalar": "C3 G3 C3",
+            "sureler": "4 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

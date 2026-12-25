@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "viola-organista-1",
+      "enstruman": "viola-organista",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tekeri döndür, sesi uzat",
+      "en": "Turn the wheels, hold the sound",
+      "alt": "Pedal, tuş ve ilk uzun ses",
+      "alt_en": "Pedal, key and first long note",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Klavye ve pedal",
+          "anlatim": "Viola organista, tuşlarla çalınan yaylı bir çalgıdır. Klavyenin önüne geç, ayağını alttaki pedala koy. Pedal içerideki tekerleri döndürür. Tuşa basınca tel dönen tekere değer ve ses verir.",
+          "bak": "Ayağın pedalda, ellerin tuşların üstünde mi?",
+          "kontrol": "Pedalı çevirince tekerlerin döndüğünü görüyorsun.",
+          "kurtarma": "Tekerler dönmüyorsa tuşa basmadan önce yalnız pedalı dene.",
+          "ipucu": "Önce teker, sonra tuş.",
+          "en": {
+            "baslik": "Keyboard and pedal",
+            "anlatim": "The viola organista is a bowed string instrument played from keys. Face the keyboard and put your foot on the pedal below. The pedal turns the wheels inside. Pressing a key brings a string against a turning wheel, and it sounds.",
+            "bak": "Is your foot on the pedal and are your hands over the keys?",
+            "kurtarma": "If the wheels do not turn, try the pedal alone before pressing a key.",
+            "ipucu": "Wheel first, then key."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört vuruşluk iki ses",
+          "anlatim": "Pedalı çevirmeyi sürdür. Orta do (C4) tuşuna bas ve dörde kadar sayarken basılı tut. Bırak, sonra aynı sesi bir kez daha dört vuruş tut.",
+          "bak": "Ayağın durmadan mı çalışıyor?",
+          "kontrol": "Tuş basılı kaldıkça ses sürüyor.",
+          "kurtarma": "Ses kesilirse tekerlerin hâlâ döndüğüne bak.",
+          "ipucu": "Tuş basılı, teker dönüyor: ses sürer.",
+          "en": {
+            "baslik": "Two notes of four beats",
+            "anlatim": "Keep working the pedal. Press middle C (C4) and hold it while you count to four. Let go, then hold the same note for four beats once more.",
+            "bak": "Does your foot keep moving?",
+            "kurtarma": "If the sound stops, check that the wheels are still turning.",
+            "ipucu": "Key down, wheel turning: the sound goes on."
+          },
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ses ve sessizlik",
+          "anlatim": "Do sesini iki vuruş tut, tuşu bırak ve iki vuruş sus. Bunu bir kez daha yap. Susarken pedalı durdurma, yalnız parmağını kaldır.",
+          "bak": "Sus sırasında pedal dönüyor mu?",
+          "kontrol": "Tuşu bırakınca ses bitiyor, basınca yeniden başlıyor.",
+          "kurtarma": "Ayağın parmağınla birlikte duruyorsa önce ayağını tek başına çalıştır.",
+          "ipucu": "Ayak sürer, parmak dinlenir.",
+          "en": {
+            "baslik": "Sound and silence",
+            "anlatim": "Hold C for two beats, release the key and rest for two beats. Do it once more. Do not stop the pedal during the rest, only lift your finger.",
+            "bak": "Is the pedal still going during the rest?",
+            "kurtarma": "If your foot stops along with your finger, practise the foot alone first.",
+            "ipucu": "The foot goes on, the finger rests."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-organista-2",
+      "enstruman": "viola-organista",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Kısa ve uzun sesler",
+      "en": "Short and long notes",
+      "alt": "Tuşu ne kadar tutarsan ses o kadar uzar",
+      "alt_en": "The note lasts as long as you hold the key",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Bas ve bırak",
+          "anlatim": "X, tek bir tuşa kısa bir basış demektir. Çizgi sus demektir. Bir ve üçte bas, iki ve dörtte sus. Pedal hep dönsün.",
+          "bak": "İki ve dörtte tuş serbest mi?",
+          "kontrol": "İki kısa ses arasında birer vuruş sessizlik var.",
+          "kurtarma": "Ses taşıyorsa tuşu daha erken bırak.",
+          "ipucu": "Bir bas, iki bırak.",
+          "en": {
+            "baslik": "Press and release",
+            "anlatim": "X means one short press of a single key. A dash means rest. Press on one and three, rest on two and four. Keep the pedal turning.",
+            "bak": "Is the key free on two and four?",
+            "kurtarma": "If the sound spills over, release the key earlier.",
+            "ipucu": "Press on one, release on two."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir, bir, iki, dört",
+          "anlatim": "Re (D4) tuşunda dört ses çal. İlk iki ses birer vuruş, üçüncü iki vuruş, sonuncu dört vuruş sürsün. Aralarda tuşu kısa bir an bırak.",
+          "bak": "Sesler giderek uzuyor mu?",
+          "kontrol": "Son ses ilk sesten dört kat uzun.",
+          "kurtarma": "Uzun sesi erken bırakıyorsan yüksek sesle say.",
+          "ipucu": "Kısa, kısa, uzun, daha uzun.",
+          "en": {
+            "baslik": "One, one, two, four",
+            "anlatim": "Play four notes on D (D4). The first two last one beat each, the third lasts two beats, the last lasts four. Release the key for a brief moment in between.",
+            "bak": "Do the notes get longer?",
+            "kurtarma": "If you let go of the long note too soon, count aloud.",
+            "ipucu": "Short, short, long, longer."
+          },
+          "hedef": {
+            "notalar": "D4 D4 D4 D4",
+            "sureler": "1 1 2 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yan tuşa geç",
+          "anlatim": "Do, re, mi, re (C4 D4 E4 D4) çal. Her ses iki vuruş sürsün. Yeni tuşa basarken eskisini bırak. Pedalın hızını değiştirme.",
+          "bak": "Aynı anda tek tuş mu basılı?",
+          "kontrol": "Dört ses arka arkaya, boşluksuz duyuluyor.",
+          "kurtarma": "İki ses üst üste binerse eski parmağı biraz önce kaldır.",
+          "ipucu": "Biri inerken öbürü kalkar.",
+          "en": {
+            "baslik": "Move to the next key",
+            "anlatim": "Play C, D, E, D (C4 D4 E4 D4). Let each note last two beats. Release the old key as you press the new one. Do not change the pedal speed.",
+            "bak": "Is only one key down at a time?",
+            "kurtarma": "If two notes overlap, lift the old finger slightly earlier.",
+            "ipucu": "One goes down as the other comes up."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-organista-3",
+      "enstruman": "viola-organista",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Bağlı beş ses",
+      "en": "Five joined notes",
+      "alt": "Yayı kesmeden yukarı ve aşağı",
+      "alt_en": "Up and down without breaking the bow",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yukarı çık",
+          "anlatim": "Do'dan sol'e beş ses çık: C4 D4 E4 F4 G4. Her ses iki vuruş. Tekerler hiç durmadığı için sesleri uzun bir yay çekişi gibi birbirine bağla.",
+          "bak": "Pedal beş ses boyunca aynı hızda mı?",
+          "kontrol": "Beş ses kopmadan yükseliyor.",
+          "kurtarma": "Kopuyorsa iki sesle başla, sonra ötekileri ekle.",
+          "ipucu": "Uzun bir çizgi çizer gibi.",
+          "en": {
+            "baslik": "Climb",
+            "anlatim": "Go up five notes from C to G: C4 D4 E4 F4 G4, two beats each. The wheels never stop, so join the notes like one long bow stroke.",
+            "bak": "Is the pedal steady through all five notes?",
+            "kurtarma": "If the line breaks, start with two notes and add the others.",
+            "ipucu": "As if drawing one long line."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4",
+            "sureler": "2 2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aşağı in",
+          "anlatim": "Şimdi aynı beş sesi geri in: G4 F4 E4 D4 C4. İlk dört ses birer vuruş, son do dört vuruş. Son seste acele etme.",
+          "bak": "Son tuş dört vuruş basılı mı?",
+          "kontrol": "İniş eşit, son ses uzun.",
+          "kurtarma": "İnerken hızlanıyorsan sesleri yüksek sesle say.",
+          "ipucu": "Dört adım, sonra dur.",
+          "en": {
+            "baslik": "Come down",
+            "anlatim": "Now come back down the same five notes: G4 F4 E4 D4 C4. The first four last one beat each, the final C lasts four. Do not rush the last note.",
+            "bak": "Is the last key held for four beats?",
+            "kurtarma": "If you speed up going down, count aloud.",
+            "ipucu": "Four steps, then stay."
+          },
+          "hedef": {
+            "notalar": "G4 F4 E4 D4 C4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Geniş atlama",
+          "anlatim": "Do, sol, do (C4 G4 C4) çal. Her ses dört vuruş. Aradaki sesleri atla. Bu kez kulağın iki sesin uzaklığını duysun.",
+          "bak": "Aradaki tuşlara değmeden mi geçtin?",
+          "kontrol": "Üç uzun ses, ortadaki daha ince.",
+          "kurtarma": "Yanlış tuşa gidersen önce sessizce yerini göster, sonra bas.",
+          "ipucu": "Önce bak, sonra bas.",
+          "en": {
+            "baslik": "A wide leap",
+            "anlatim": "Play C, G, C (C4 G4 C4), four beats each. Skip the notes between. This time let your ear notice the distance between the two notes.",
+            "bak": "Did you pass without touching the keys between?",
+            "kurtarma": "If you hit a wrong key, point to the right one silently first.",
+            "ipucu": "Look first, then press."
+          },
+          "hedef": {
+            "notalar": "C4 G4 C4",
+            "sureler": "4 4 4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-organista-4",
+      "enstruman": "viola-organista",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tekerin hızı",
+      "en": "The speed of the wheels",
+      "alt": "Ayakla ses gücünü değiştir",
+      "alt_en": "Change loudness with your foot",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yavaş ve hızlı teker",
+          "anlatim": "Bir tuşu basılı tut. Önce pedalı yavaş, sonra biraz hızlı çevir. Teker hızı değişince ses gücü de bir ölçüde değişir. Farkı dinle, büyük bir fark bekleme.",
+          "bak": "Parmağın aynı kalırken yalnız ayağın mı değişti?",
+          "kontrol": "Aynı seste hafif bir güç farkı duyuyorsun.",
+          "kurtarma": "Fark duymuyorsan iki hızı daha belirgin ayır.",
+          "ipucu": "Yayın hızı ayağındadır.",
+          "en": {
+            "baslik": "Slow and fast wheels",
+            "anlatim": "Hold one key down. Work the pedal slowly at first, then a little faster. As wheel speed changes, loudness changes to a limited degree. Listen for it, but do not expect a huge contrast.",
+            "bak": "Did only your foot change while your finger stayed the same?",
+            "kurtarma": "If you hear no difference, make the two speeds more distinct.",
+            "ipucu": "The bow speed is in your foot."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sakin ses, dolu ses",
+          "anlatim": "Sol (G4) sesini dört vuruş çal, pedal sakin dönsün. İkinci sol'de pedalı biraz hızlandır ve yine dört vuruş tut. Parmağının basışı aynı kalsın.",
+          "bak": "İki sesin uzunluğu eşit mi?",
+          "kontrol": "İki ses aynı uzunlukta, güçleri biraz farklı.",
+          "kurtarma": "Ses titriyorsa pedalı daha düzgün çevir.",
+          "ipucu": "Hız değişir, sayı değişmez.",
+          "en": {
+            "baslik": "Calm note, full note",
+            "anlatim": "Play G (G4) for four beats with calm wheels. On the second G speed the pedal up slightly and hold four beats again. Keep the finger pressure the same.",
+            "bak": "Are both notes the same length?",
+            "kurtarma": "If the sound wobbles, work the pedal more evenly.",
+            "ipucu": "The speed changes, the count does not."
+          },
+          "hedef": {
+            "notalar": "G4 G4",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tepede büyüyen çizgi",
+          "anlatim": "Do, mi, sol, mi, do çal. En ince ses olan sol dört vuruş, ötekiler iki vuruş. Sol'e gelirken pedalı biraz hızlandır, inerken sakinleştir.",
+          "bak": "En uzun ses ortada mı?",
+          "kontrol": "Çizgi ortada biraz büyüyor, sonunda sakinleşiyor.",
+          "kurtarma": "Hem ayak hem parmak zorsa önce hep aynı hızla çal.",
+          "ipucu": "Büyü, sonra dinlen.",
+          "en": {
+            "baslik": "A line that grows",
+            "anlatim": "Play C, E, G, E, C. The highest note, G, lasts four beats, the others two. Speed the pedal up slightly toward G and calm it on the way down.",
+            "bak": "Is the longest note in the middle?",
+            "kurtarma": "If foot and fingers together are hard, first play at one steady speed.",
+            "ipucu": "Grow, then settle."
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 E4 C4",
+            "sureler": "2 2 4 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-organista-5",
+      "enstruman": "viola-organista",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Parmağın ağırlığı",
+      "en": "The weight of the finger",
+      "alt": "Basışla titreyen ve oynayan ses",
+      "alt_en": "Pressure that bends the note",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Bas ve dinle",
+          "anlatim": "Bu dersteki davranış, teli baskıyla daha çok gerilen modern yapımlarda olur. Tuşu basılı tut, sonra parmağınla biraz daha bas. Hem sesin gücü hem yüksekliği biraz değişebilir.",
+          "bak": "Tuşa vurmadan, yavaşça mı bastın?",
+          "kontrol": "Baskı artınca sesin oynadığını duyuyorsun ya da çalgında bunun olmadığını anlıyorsun.",
+          "kurtarma": "Değişmiyorsa çalgının düzeneği baskıyı sınırlıyor olabilir, zorlama.",
+          "ipucu": "Az baskı bile duyulur.",
+          "en": {
+            "baslik": "Press and listen",
+            "anlatim": "This works on modern builds where extra pressure tightens the string further. Hold a key, then press a little more. Both loudness and pitch may shift slightly.",
+            "bak": "Did you press slowly, without striking the key?",
+            "kurtarma": "If nothing changes, the mechanism may limit the pressure, so do not force it.",
+            "ipucu": "Even a little pressure can be heard."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Düz ses, titreşimli ses",
+          "anlatim": "La (A4) sesini dört vuruş dümdüz tut. İkinci la'da parmağının baskısını azıcık artırıp azaltarak sesi hafifçe titret. Buna vibrato denir.",
+          "bak": "İkinci seste parmağın tuştan kalkmadan mı oynuyor?",
+          "kontrol": "İlk ses düz, ikincisi hafifçe dalgalı.",
+          "kurtarma": "Dalga çok büyükse baskı değişimini küçült.",
+          "ipucu": "Önce düz, sonra dalgalı.",
+          "en": {
+            "baslik": "Plain note, vibrato note",
+            "anlatim": "Hold A (A4) perfectly plain for four beats. On the second A, slightly increase and ease the finger pressure so the note trembles. This is called vibrato.",
+            "bak": "Does the finger stay on the key during the second note?",
+            "kurtarma": "If the wave is too wide, make the pressure change smaller.",
+            "ipucu": "Plain first, then waving."
+          },
+          "hedef": {
+            "notalar": "A4 A4",
+            "sureler": "4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Eşit baskı",
+          "anlatim": "Mi, fa, sol, fa, mi çal. İlk dört ses birer, son mi dört vuruş. Bu kez amaç tersi: her tuşa aynı baskıyla bas ki sesler kaymasın.",
+          "bak": "Bütün parmaklar aynı ağırlıkta mı?",
+          "kontrol": "Hiçbir ses ötekinden daha tiz ya da pes kaymıyor.",
+          "kurtarma": "Bir ses kayıyorsa o parmağı hafiflet.",
+          "ipucu": "Eşit parmak, temiz ses.",
+          "en": {
+            "baslik": "Even pressure",
+            "anlatim": "Play E, F, G, F, E. The first four last one beat, the final E lasts four. This time do the opposite: press every key equally so no note slides.",
+            "bak": "Do all fingers have the same weight?",
+            "kurtarma": "If one note slides, lighten that finger.",
+            "ipucu": "Even fingers, clean pitch."
+          },
+          "hedef": {
+            "notalar": "E4 F4 G4 F4 E4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "viola-organista-6",
+      "enstruman": "viola-organista",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kalın yavaş, ince çevik",
+      "en": "Slow lows, nimble highs",
+      "alt": "Bölgeleri tanı ve küçük bir parça çal",
+      "alt_en": "Know the registers and play a small piece",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kalın teller ağırdan",
+          "anlatim": "Do, sol, do (C3 G2 C3) çal. Her ses dört vuruş. En kalın oktavda hızlı geçişler zordur, onun için pes seslere zaman tanı.",
+          "bak": "Yeni sese geçmeden önce ses oturdu mu?",
+          "kontrol": "Üç kalın ses sakin ve dolu.",
+          "kurtarma": "Ses geç geliyorsa daha yavaş say.",
+          "ipucu": "Kalın tel acele etmez.",
+          "en": {
+            "baslik": "Low strings take time",
+            "anlatim": "Play C, G, C (C3 G2 C3), four beats each. Fast passages are difficult in the lowest octave, so give the low notes time.",
+            "bak": "Did the note settle before you moved on?",
+            "kurtarma": "If the sound arrives late, count more slowly.",
+            "ipucu": "Low strings do not hurry."
+          },
+          "hedef": {
+            "notalar": "C3 G2 C3",
+            "sureler": "4 4 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnce sesler çevik",
+          "anlatim": "Do, re, mi, re, do (C5 D5 E5 D5 C5) çal. İlk dört ses birer, son do iki vuruş, sonra iki vuruş sus. Üst oktavlarda daha akıcı çalabilirsin.",
+          "bak": "Parmaklar tuşlara yakın mı?",
+          "kontrol": "Beş ses hafif ve eşit akıyor.",
+          "kurtarma": "Sesler karışırsa önce yarı hızda çal.",
+          "ipucu": "Hafif parmak, düzenli ayak.",
+          "en": {
+            "baslik": "Nimble high notes",
+            "anlatim": "Play C, D, E, D, C (C5 D5 E5 D5 C5). The first four last one beat, the last C two, then rest two. The upper octaves allow more fluent playing.",
+            "bak": "Are your fingers close to the keys?",
+            "kurtarma": "If the notes blur, play at half speed first.",
+            "ipucu": "Light fingers, steady foot."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 D5 C5 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 80
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük parça",
+          "anlatim": "Bu alıştırma yedi sestir: do mi sol, mi fa re do. Sol iki, son do dört vuruş, ötekiler birer vuruş. Sonda bir vuruş sus. Pedal baştan sona dönsün.",
+          "bak": "Uzun sesler sol ve son do mu?",
+          "kontrol": "Parça durmadan akıyor ve uzun bir do ile bitiyor.",
+          "kurtarma": "Takılırsan ilk üç sesi ayrı, son dört sesi ayrı çalış.",
+          "ipucu": "İki küçük cümle, tek nefes.",
+          "en": {
+            "baslik": "A small piece",
+            "anlatim": "This exercise has seven notes: C E G, E F D C. G lasts two beats, the last C four, the others one each. Rest one beat at the end. Keep the pedal going throughout.",
+            "bak": "Are the long notes G and the last C?",
+            "kurtarma": "If you get stuck, practise the first three notes and the last four separately.",
+            "ipucu": "Two small phrases, one flow."
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 E4 F4 D4 C4 -",
+            "sureler": "1 1 2 1 1 1 4 1",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "dersler": [
+    {
+      "id": "gittern-1",
+      "enstruman": "gittern",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Gitterni tut, tüyü kur",
+      "en": "Hold the gittern, set the quill",
+      "alt": "Orta Çağ’ın küçük lavtası ve ilk ses",
+      "alt_en": "The small lute of the Middle Ages and a first note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Küçük ve yuvarlak",
+          "anlatim": "Gittern, sırtı yuvarlak, armut biçimli küçük bir çalgıdır. Otur ya da ayakta dur. Çalgıyı önünde yatay tut. Sol başparmağın sapı arkadan kavrayıp ağırlığını taşısın.",
+          "bak": "Sap sol elinde güvenle duruyor mu?",
+          "kontrol": "Çalgı yatay duruyor, sol el onu taşıyor.",
+          "kurtarma": "Yuvarlak sırt kayıyorsa otur ve yeniden yerleştir.",
+          "ipucu": "Yatay gövde, sapta başparmak.",
+          "en": {
+            "baslik": "Small and round",
+            "anlatim": "The gittern is a small pear-shaped instrument with a round back. Sit or stand. Hold it horizontally in front of you. Let your left thumb hook around the neck and carry its weight.",
+            "bak": "Does the neck feel safe in your left hand?",
+            "kurtarma": "If the round back slips, sit down and settle it again.",
+            "ipucu": "Body level, thumb on the neck."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Tüyü tut",
+          "anlatim": "Eski resimlerde çoğu çalıcı kuş tüyünden bir pena tutar. Penayı işaret ve orta parmağının arasına koy, başparmağınla bastır. Kolun çalgının altından değil, üstünden tellere uzansın.",
+          "bak": "Pena elinde dönmeden duruyor mu?",
+          "kontrol": "Pena iki parmak ve başparmak arasında sabit.",
+          "kurtarma": "Dönüyorsa ucunu daha kısa bırak.",
+          "ipucu": "İki parmak arasında, başparmak üstte.",
+          "en": {
+            "baslik": "Hold the quill",
+            "anlatim": "In old pictures most players hold a pick made from a quill. Put the pick between your index and middle fingers and press it with your thumb. Let your arm reach the strings from over the instrument, not from beneath.",
+            "bak": "Does the pick stay still without turning?",
+            "kurtarma": "If it turns, leave less of the tip showing.",
+            "ipucu": "Between two fingers, thumb on top."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "En ince tel",
+          "anlatim": "Bu derslerde dört telli gittern kullanıyoruz. En ince tel Do’dur. Çift telliyse iki teli birlikte çal. Birde vur, ikide dinle. Dört kez yap.",
+          "bak": "Ses kısa mı uzun mu sürüyor?",
+          "kontrol": "Dört ayrı Do duyuluyor.",
+          "kurtarma": "Pena takılırsa ucunu tele daha az daldır.",
+          "ipucu": "Birde vur, ikide dinle.",
+          "en": {
+            "baslik": "The thinnest string",
+            "anlatim": "These lessons use a four-course gittern. The thinnest course is C. If it is a pair, play both strings together. Strike on one, listen on two. Do it four times.",
+            "bak": "Is the sound short or long?",
+            "kurtarma": "If the pick catches, dip its tip less.",
+            "ipucu": "Strike on one, listen on two.",
+            "yer": "Course 1 open"
+          },
+          "hedef": {
+            "notalar": "C5 C5 C5 C5",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "1. sıra boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gittern-2",
+      "enstruman": "gittern",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört tel, eşit basamak",
+      "en": "Four strings, equal steps",
+      "alt": "14. yüzyıldan kalma dörtlü akort",
+      "alt_en": "A tuning in fourths from the 14th century",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Eski bir akort",
+          "anlatim": "14. yüzyıldan bir el yazması gitternin akordunu verir. Kalından inceye La, Re, Sol, Do. Komşu tellerin arası hep aynıdır; buna dörtlü denir. Burguyu azar azar çevir, yüzünü telden uzak tut.",
+          "bak": "Komşu iki telin arası her yerde aynı mı duyuluyor?",
+          "kontrol": "Dört tel kalından inceye sırayla inceliyor.",
+          "kurtarma": "Emin olamazsan akort için bir bilenden yardım al.",
+          "ipucu": "La Re Sol Do.",
+          "en": {
+            "baslik": "An old tuning",
+            "anlatim": "A 14th-century manuscript gives a tuning for the gittern. From thick to thin: A, D, G, C. The distance between neighbours is always the same; it is called a fourth. Turn the peg little by little and keep your face away from the string.",
+            "bak": "Does the gap between neighbours sound the same everywhere?",
+            "kurtarma": "If unsure, ask someone who knows how to help you tune.",
+            "ipucu": "A D G C."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalından inceye",
+          "anlatim": "Dört teli sırayla çal: La, Re, Sol, Do. Her ses bir sayı. Dört sayı bitince hiç durmadan bir daha çal.",
+          "bak": "Pena her seferinde yalnız bir sıraya mı değdi?",
+          "kontrol": "Dört ses eşit basamaklarla iki kez çıkıyor.",
+          "kurtarma": "İki sıraya birden çarpıyorsan yavaşla.",
+          "ipucu": "Merdiven gibi çık.",
+          "en": {
+            "baslik": "From thick to thin",
+            "anlatim": "Play the four courses in order: A, D, G, C. One count each. After four counts, play them again without stopping.",
+            "bak": "Did the pick touch only one course each time?",
+            "kurtarma": "If you hit two courses, slow down.",
+            "ipucu": "Climb like stairs.",
+            "yer": "Courses 4, 3, 2, 1 open, twice"
+          },
+          "hedef": {
+            "notalar": "A3 D4 G4 C5 A3 D4 G4 C5",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60,
+            "yer": "4, 3, 2, 1. sıra boş, iki kez"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnceden kalına dön",
+          "anlatim": "Çık ve geri in: La, Re, Sol, Do, Sol, Re. Sonunda kalın La iki sayı sürsün. Do’da dönerken elini durdurma.",
+          "bak": "Tepede dönüş akıcı mı?",
+          "kontrol": "Ses çıkıyor, tepede dönüyor, uzun La’da bitiyor.",
+          "kurtarma": "Dönüş takılırsa yalnız Sol, Do, Sol çal.",
+          "ipucu": "Tepede bekleme yok.",
+          "en": {
+            "baslik": "Turn back down",
+            "anlatim": "Go up and come back: A, D, G, C, G, D. Then let low A last two counts. Do not stop the hand when turning at C.",
+            "bak": "Is the turn at the top smooth?",
+            "kurtarma": "If the turn sticks, play only G, C, G.",
+            "ipucu": "No waiting at the top.",
+            "yer": "Courses 4 3 2 1 2 3 4 open"
+          },
+          "hedef": {
+            "notalar": "A3 D4 G4 C5 G4 D4 A3",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 63,
+            "yer": "4 3 2 1 2 3 4. sıra boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Atlayarak çal",
+          "anlatim": "Şimdi bir sıra atla. La, Sol, Re, Do diye çal ve aynısını yinele. Pena atladığın telin üstünden sessizce geçsin.",
+          "bak": "Aradaki tel sessiz kaldı mı?",
+          "kontrol": "Kalın ve ince sesler sıçrayarak geliyor.",
+          "kurtarma": "Yanlış tel çalıyorsa önce havada dene.",
+          "ipucu": "Üstünden geç, değme.",
+          "en": {
+            "baslik": "Skip a string",
+            "anlatim": "Now skip a course. Play A, G, D, C and repeat it. Let the pick pass silently over the string you skip.",
+            "bak": "Did the string in between stay silent?",
+            "kurtarma": "If you hit the wrong string, first try it in the air.",
+            "ipucu": "Pass over, do not touch.",
+            "yer": "Courses 4 2 3 1 open, twice"
+          },
+          "hedef": {
+            "notalar": "A3 G4 D4 C5 A3 G4 D4 C5",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 56,
+            "yer": "4 2 3 1. sıra boş, iki kez"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gittern-3",
+      "enstruman": "gittern",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Uzun ve kısa",
+      "en": "Long and short",
+      "alt": "Üç sayılık yürüyüş ve suslar",
+      "alt_en": "Three-count steps and rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı ve yukarı",
+          "anlatim": "Bu alıştırmada A aşağı, Y yukarı vuruştur. İnce telde bir aşağı, iki yukarı diye git gel. Sekiz sayı sürdür. İki yönün sesi birbirine benzesin.",
+          "bak": "Yukarı vuruş aşağı kadar net mi?",
+          "kontrol": "Sekiz eşit vuruş duyuluyor.",
+          "kurtarma": "Yukarı zayıfsa penanın açısını biraz düzelt.",
+          "ipucu": "Git, gel, eşit.",
+          "en": {
+            "baslik": "Down and up",
+            "anlatim": "In this exercise A is a down stroke and Y is an up stroke. On the thin course go down on one, up on two. Keep going for eight counts. Make both directions sound alike.",
+            "bak": "Is the up stroke as clear as the down stroke?",
+            "kurtarma": "If the up stroke is weak, adjust the angle of the pick.",
+            "ipucu": "There and back, even."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki artı bir",
+          "anlatim": "Üçe kadar say. Re iki sayı, Sol bir sayı sürsün. Sonra Do iki, Sol bir sayı. Uzun ve kısa sesler sallanan bir yürüyüş verir. Baştan bir daha çal.",
+          "bak": "Uzun ses tam iki sayı sürdü mü?",
+          "kontrol": "Uzun kısa, uzun kısa diye duyuluyor.",
+          "kurtarma": "Kısa ses erken geliyorsa “bir iki üç” diye yüksek sesle say.",
+          "ipucu": "Uzun, kısa.",
+          "en": {
+            "baslik": "Two plus one",
+            "anlatim": "Count to three. Hold D for two counts, G for one. Then C for two, G for one. Long and short notes make a swaying step. Play it once more.",
+            "bak": "Did the long note last two full counts?",
+            "kurtarma": "If the short note comes early, count “one two three” aloud.",
+            "ipucu": "Long, short.",
+            "yer": "Courses 3 2 1 2 open, twice"
+          },
+          "hedef": {
+            "notalar": "D4 G4 C5 G4 D4 G4 C5 G4",
+            "sureler": "2 1 2 1 2 1 2 1",
+            "tempo": 84,
+            "yer": "3 2 1 2. sıra boş, iki kez"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Susun yeri",
+          "anlatim": "La, Re, Sol çal ve dördüncü sayıda sus. Sonra Do, Sol, Re çal ve yine sus. Sus başlarken elinle telleri hafifçe kapat; sessizlik de müziğin parçasıdır.",
+          "bak": "Dördüncü sayı gerçekten sessiz mi?",
+          "kontrol": "Üç ses, bir sessizlik, üç ses, bir sessizlik var.",
+          "kurtarma": "Tel çınlıyorsa avucunu tellere hafifçe değdir.",
+          "ipucu": "Üç çal, bir sus.",
+          "en": {
+            "baslik": "A place for silence",
+            "anlatim": "Play A, D, G and rest on count four. Then play C, G, D and rest again. When the rest begins, gently cover the strings with your hand; silence is part of the music.",
+            "bak": "Is count four really silent?",
+            "kurtarma": "If a string keeps ringing, rest your palm on the strings lightly.",
+            "ipucu": "Play three, rest one.",
+            "yer": "4 3 2, rest, 1 2 3, rest"
+          },
+          "hedef": {
+            "notalar": "A3 D4 G4 - C5 G4 D4 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 66,
+            "yer": "4 3 2, sus, 1 2 3, sus"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gittern-4",
+      "enstruman": "gittern",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yanındaki tel eşlik etsin",
+      "en": "Let the next string join in",
+      "alt": "Tek tel ve çift sıra vuruşu",
+      "alt_en": "Striking one course and two",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sıra, iki sıra",
+          "anlatim": "D yalnız bir tel sırası, T ise onunla yanındaki boş sırayı birlikte çalmaktır. Birde D, ikide T, üçte D, dörtte T çal. Bunu en ince iki sırada dene.",
+          "bak": "T vuruşunda iki farklı ses duyuyor musun?",
+          "kontrol": "Tek ses ve çift ses dönüşümlü geliyor.",
+          "kurtarma": "T’de tek ses çıkıyorsa penayı daha uzun yürüt.",
+          "ipucu": "Bir sıra, sonra iki sıra.",
+          "en": {
+            "baslik": "One course, two courses",
+            "anlatim": "D means one course only; T means that course and the open one beside it together. Play D on one, T on two, D on three, T on four. Try it on the two thinnest courses.",
+            "bak": "Do you hear two different notes on T?",
+            "kurtarma": "If T gives one note, let the pick travel further.",
+            "ipucu": "One course, then two."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vurguyu eşlik yapsın",
+          "anlatim": "Üçerli say. Birde T çal, ikide ve üçte D çal. Çift ses her üçlünün başını belli eder. Dört üçlü boyunca sürdür.",
+          "bak": "Üçlülerin başı kulağa daha dolu mu geliyor?",
+          "kontrol": "Bir dolu, iki ince vuruş dört kez dönüyor.",
+          "kurtarma": "Vurgu kayarsa yalnız birdeki T’yi çal, ötekileri say.",
+          "ipucu": "Dolu, ince, ince.",
+          "en": {
+            "baslik": "Let the pair give the accent",
+            "anlatim": "Count in threes. Play T on one and D on two and three. The double sound marks the start of each group. Keep going for four groups.",
+            "bak": "Does the start of each group sound fuller?",
+            "kurtarma": "If the accent drifts, play only T on one and count the others.",
+            "ipucu": "Full, thin, thin."
+          },
+          "hedef": {
+            "desen": "TDDTDDTDDTDD",
+            "tempo": 80,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Başta ve sonda birleş",
+          "anlatim": "Sekiz sayılık cümlede birde ve yedide T çal, sekizde sus. Aradaki beş vuruşu D ile yap. Bu eşlik yolu bugünkü bir çalıcının önerisidir; Orta Çağ’da böyle yapıldığının kanıtı yok.",
+          "bak": "Başı ve sonu dolu duydun mu?",
+          "kontrol": "Cümle dolu başlıyor, dolu bitiyor, sonra sessizlik var.",
+          "kurtarma": "Sayı şaşarsa sekize kadar yüksek sesle say.",
+          "ipucu": "Başta iki, sonda iki.",
+          "en": {
+            "baslik": "Join at start and end",
+            "anlatim": "In an eight-count phrase play T on one and seven, and rest on eight. Play D for the five strokes between. This way of accompanying is a modern player’s suggestion; there is no proof it was done in the Middle Ages.",
+            "bak": "Did you hear a full start and a full end?",
+            "kurtarma": "If you lose count, count to eight aloud.",
+            "ipucu": "Two at the start, two at the end."
+          },
+          "hedef": {
+            "desen": "TDDDDDT-",
+            "tempo": 69,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sol el basıyor",
+          "anlatim": "K, sol parmakla basılan ince teldir; D aynı telin boş sesidir. Perdenin hemen yanına bas. Birde ve ikide D, üçte ve dörtte K çal. Dört parmağından hangisi rahatsa onu kullan.",
+          "bak": "Basılı ses boş telden ince mi?",
+          "kontrol": "İki pes, iki ince ses duyuluyor.",
+          "kurtarma": "Basılı ses boğuksa perdeye biraz daha yaklaş.",
+          "ipucu": "Boş boş, bas bas.",
+          "en": {
+            "baslik": "The left hand presses",
+            "anlatim": "K is the thin course pressed by a left finger; D is the same course open. Press right beside a fret. Play D on one and two, K on three and four. Use whichever of the four fingers feels easy.",
+            "bak": "Is the pressed note higher than the open one?",
+            "kurtarma": "If the pressed note is dull, move closer to the fret.",
+            "ipucu": "Open open, press press."
+          },
+          "hedef": {
+            "desen": "DDKK",
+            "tempo": 56,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "gittern-5",
+      "enstruman": "gittern",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dört telli küçük parça",
+      "en": "A small piece on four strings",
+      "alt": "Soru, cevap ve kapanış",
+      "alt_en": "Question, answer and ending",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Gittern için yazılmış eski bir nota bugüne kalmadı. Bu yüzden kendi parçamızı çalıyoruz. Soru şöyle: Re, Sol, Do iki sayı, sonra Sol. Cümle ince tarafta asılı kalsın.",
+          "bak": "Cümle bitmemiş gibi mi duruyor?",
+          "kontrol": "Dört ses geliyor ve bir yanıt bekliyor.",
+          "kurtarma": "Süre karışırsa Do’da “iki” diye söyle.",
+          "ipucu": "Asılı bırak.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "No old music written for the gittern has survived. So we play a piece of our own. The question goes: D, G, C for two counts, then G. Leave the phrase hanging on the high side.",
+            "bak": "Does the phrase feel unfinished?",
+            "kurtarma": "If the lengths slip, say “two” on C.",
+            "ipucu": "Leave it hanging.",
+            "yer": "Courses 3 2 1 2 open"
+          },
+          "hedef": {
+            "notalar": "D4 G4 C5 G4",
+            "sureler": "1 1 2 1",
+            "tempo": 69,
+            "yer": "3 2 1 2. sıra boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap",
+          "anlatim": "Cevap aşağı iner: Do, Sol, Re birer sayı, La üç sayı. La en kalın teldir; uzun çınlasın.",
+          "bak": "La’ya gelince cümle kapanıyor mu?",
+          "kontrol": "Üç ses iniyor, uzun bir kalın ses kapatıyor.",
+          "kurtarma": "La zayıfsa penayı o tele daha derin değil, daha geniş sür.",
+          "ipucu": "İn ve dinlen.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "The answer goes down: C, G, D for one count each, A for three. A is the thickest course; let it ring.",
+            "bak": "Does the phrase close when you reach A?",
+            "kurtarma": "If A is weak, use a wider stroke, not a deeper one.",
+            "ipucu": "Go down and rest.",
+            "yer": "Courses 1 2 3 4 open"
+          },
+          "hedef": {
+            "notalar": "C5 G4 D4 A3",
+            "sureler": "1 1 1 3",
+            "tempo": 69,
+            "yer": "1 2 3 4. sıra boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona",
+          "anlatim": "Soruyu çal, bir sayı sus, cevabı çal. Sonunda uzun La’dan sonra Re’yi üç sayı çınlat. Eskiden gittern şarkıya ve dansa eşlik ederdi; parçayı bir kez yürüyerek de say.",
+          "bak": "Sus tam bir sayı mı sürdü?",
+          "kontrol": "Parça soru, sessizlik, cevap ve kapanış olarak duyuluyor.",
+          "kurtarma": "Bir yerde duruyorsan soruyu ve cevabı ayrı çalış.",
+          "ipucu": "Sor, sus, yanıtla, kapat.",
+          "en": {
+            "baslik": "From start to end",
+            "anlatim": "Play the question, rest one count, play the answer. After the long A, let D ring for three counts. The gittern used to accompany songs and dancing; count the piece once while walking too.",
+            "bak": "Did the rest last exactly one count?",
+            "kurtarma": "If you stop somewhere, practise question and answer apart.",
+            "ipucu": "Ask, rest, answer, close.",
+            "yer": "3 2 1 2, rest, 1 2 3 4, 3 open"
+          },
+          "hedef": {
+            "notalar": "D4 G4 C5 G4 - C5 G4 D4 A3 D4",
+            "sureler": "1 1 2 1 1 1 1 1 3 3",
+            "tempo": 72,
+            "yer": "3 2 1 2, sus, 1 2 3 4, 3. sıra boş"
+          }
+        }
+      ]
+    }
+  ]
+}

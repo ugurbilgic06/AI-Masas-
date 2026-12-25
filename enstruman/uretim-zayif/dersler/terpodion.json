@@ -1,0 +1,86 @@
+{
+  "dersler": [
+    {
+      "id": "terpodion-1",
+      "enstruman": "terpodion",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Sürtünmeyle çalan klavye",
+      "en": "A keyboard that sounds by rubbing",
+      "alt": "Dönen silindirli unutulmuş çalgı",
+      "alt_en": "A forgotten instrument with a turning cylinder",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Cam yerine tahta silindir",
+          "anlatim": "Terpodion'u 1816'da Buschmann adlı bir Alman yapımcı buldu. İçinde tahta bir silindir döner. Tuşa basınca bir çubuk ona yaslanır ve sürtünmeyle titrer. Islak parmağı bardak kenarında gezdirmek de böyle ses çıkarır.",
+          "bak": "Sesin vurmadan nasıl başladığını düşündün mü?",
+          "kontrol": "Vuran bir şey olmadan ses çıkabileceğini anlatabiliyorsun.",
+          "kurtarma": "Bardakla deneyeceksen sağlam ve kenarı çatlaksız bir bardak seç, hafif bas.",
+          "ipucu": "Vurma yok, sürtme var.",
+          "en": {
+            "baslik": "A wooden cylinder instead of glass",
+            "anlatim": "A German maker named Buschmann invented the terpodion in 1816. A wooden cylinder turns inside. Pressing a key leans a rod against it, and rubbing makes it vibrate. A wet finger circling the rim of a glass also sounds by rubbing.",
+            "bak": "Did you think about how a sound can start without a strike?",
+            "kurtarma": "If you try it, use a sturdy glass with no chips and press lightly.",
+            "ipucu": "No striking, only rubbing."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ayak döndürür",
+          "anlatim": "Silindiri çalanın ayakları pedalla döndürür. Oturduğun yerde sağ ve sol ayağını nöbetleşe yere vur: her sayıda bir vuruş, hiç durmadan sekiz sayı. Ayak durursa silindir de durur, düzeni bozma.",
+          "bak": "Sekiz vuruşun arası eşit mi?",
+          "kontrol": "Adımların saat gibi eşit geliyor.",
+          "kurtarma": "Hızlanıyorsan yüksek sesle say.",
+          "ipucu": "Ayak durmaz, el bekler.",
+          "en": {
+            "baslik": "The feet turn it",
+            "anlatim": "The player's feet turn the cylinder with pedals. Sitting down, tap your right and left foot in turn: one tap per count, eight counts without a break. If the feet stop, so does the cylinder, so stay even.",
+            "bak": "Are the eight taps evenly spaced?",
+            "kurtarma": "If you speed up, count aloud.",
+            "ipucu": "Feet never stop, the hand waits."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Parmağın kuvveti",
+          "anlatim": "Burada tuşa ne kadar bastırırsan ses o kadar gürleşir. Avucunu masaya koy, yavaşça bastır, sonra hafiflet. Tek bir uzun sesin böyle büyüyüp küçüldüğünü hayal et ve onu sesinle mırıldan.",
+          "bak": "Mırıltın elinle birlikte mi büyüyor?",
+          "kontrol": "Tek nefeste büyüyen ve küçülen bir ses çıkardın.",
+          "kurtarma": "Nefesin yetmezse daha kısa tut.",
+          "ipucu": "Bas büyüsün, gevşet küçülsün.",
+          "en": {
+            "baslik": "The force of the finger",
+            "anlatim": "Here, the more you press a key, the louder the sound. Put your palm on a table, press slowly, then ease off. Imagine one long note growing and shrinking that way and hum it.",
+            "bak": "Does your hum grow together with your hand?",
+            "kurtarma": "If you run out of breath, make it shorter.",
+            "ipucu": "Press to grow, ease to shrink."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Müzede bir ses",
+          "anlatim": "Bu çalgıdan yalnız 25 kadar yapıldı. Bugün Leipzig, Viyana, Londra gibi kentlerin müzelerinde örnekleri var. Dış görünüşü bir masa piyanosuna benzetilirdi. Adıyla bir kayıt ara ve seslerin nasıl başladığını dinle.",
+          "bak": "Sesler birden mi başlıyor, yavaşça mı beliriyor?",
+          "kontrol": "Duyduğunu bir cümleyle anlatabiliyorsun.",
+          "kurtarma": "Kayıt bulamazsan akrabası cam armonikayı dinle; sesi aynı değildir ama ilke benzerdir.",
+          "ipucu": "Az bulunur, dikkatle dinle.",
+          "en": {
+            "baslik": "A sound in the museum",
+            "anlatim": "Only about 25 of these were built. Museums in cities such as Leipzig, Vienna and London hold examples. Its shape was compared to a square piano. Search for a recording by name and listen to how the notes begin.",
+            "bak": "Do the notes start suddenly or appear slowly?",
+            "kurtarma": "If you find none, listen to its relative, the glass armonica; the sound differs but the principle is similar.",
+            "ipucu": "Rare, so listen closely."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,477 @@
+{
+  "dersler": [
+    {
+      "id": "toy-piano-1",
+      "enstruman": "toy-piano",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Metal çubuklu küçük piyano",
+      "en": "A small piano with metal rods",
+      "alt": "Alçak tabure ve ilk Do",
+      "alt_en": "A low stool and the first C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Küçük piyanoya otur",
+          "anlatim": "Bu derslerde 37 tuşlu oyuncak piyano kullanıyoruz. Çalgı alçaktır. Alçak bir tabureye otur, iki elini tuşların üstüne getir. Sahnede çalan bir piyanist yaklaşık 20 santimlik tabure kullanıyor.",
+          "bak": "Ellerin tuşlara rahatça ulaşıyor mu?",
+          "kontrol": "Öne kapanmadan tuşlara dokunabiliyorsun.",
+          "kurtarma": "Çok eğiliyorsan tabureyi ya da çalgının yerini değiştir.",
+          "ipucu": "Alçak çalgı, alçak tabure.",
+          "en": {
+            "baslik": "Sit at the small piano",
+            "anlatim": "These lessons use a toy piano with 37 keys. The instrument is low. Sit on a low stool and bring both hands over the keys. One concert player uses a stool about eight inches (20 cm) high.",
+            "bak": "Do your hands reach the keys easily?",
+            "kurtarma": "If you have to bend a lot, change the stool or move the instrument.",
+            "ipucu": "Low instrument, low stool."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do'yu bul",
+          "anlatim": "İkili siyah tuş grubunun hemen solundaki beyaz tuş Do'dur. Soldan ikinci Do'yu bul. İşaret parmağınla bas, iki sayı bekle. Bunu iki kez yap.",
+          "bak": "Sağında iki siyah tuş var mı?",
+          "kontrol": "Aynı ses iki kez duyuluyor.",
+          "kurtarma": "Üçlü siyah grubun yanındaysan ikili gruba geç.",
+          "ipucu": "İkili grubun solu Do.",
+          "en": {
+            "baslik": "Find C",
+            "anlatim": "The white key just left of a group of two black keys is C. Find the second C from the left. Press it with your index finger and wait two counts. Do this twice.",
+            "bak": "Are there two black keys to its right?",
+            "kurtarma": "If you are next to a group of three black keys, move to a group of two.",
+            "ipucu": "C is left of the pair.",
+            "yer": "Second C from the left, twice"
+          },
+          "hedef": {
+            "notalar": "C5 C5",
+            "sureler": "2 2",
+            "tempo": 60,
+            "yer": "Soldan ikinci Do, iki kez"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç ayrı Do",
+          "anlatim": "Klavyede üç Do vardır. Soldakinden başla, sağa doğru üçünü de çal. İlk ikisi ikişer sayı, sonuncusu dört sayı sürsün.",
+          "bak": "Her seferinde ikili grubun soluna mı bastın?",
+          "kontrol": "Üç ses giderek inceliyor.",
+          "kurtarma": "Kaybolursan elini kaldır, siyah tuş gruplarını say.",
+          "ipucu": "Aynı ad, üç yükseklik.",
+          "en": {
+            "baslik": "Three different Cs",
+            "anlatim": "The keyboard has three Cs. Start with the left one and play all three moving right. Give the first two two counts each and the last one four counts.",
+            "bak": "Did you press left of a pair of black keys each time?",
+            "kurtarma": "If you get lost, lift your hand and count the black key groups.",
+            "ipucu": "Same name, three heights.",
+            "yer": "The three Cs, left to right"
+          },
+          "hedef": {
+            "notalar": "C4 C5 C6",
+            "sureler": "2 2 4",
+            "tempo": 60,
+            "yer": "Soldan sağa üç Do"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toy-piano-2",
+      "enstruman": "toy-piano",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Çekicin sınırı",
+      "en": "Where the hammer reaches",
+      "alt": "Hafif basış ve parmak ucu denetimi",
+      "alt_en": "Light pressing and fingertip control",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sessiz basışı bul",
+          "anlatim": "Tuş, küçük plastik bir çekici metal çubuğa vurdurur. Do'ya öyle hafif bas ki çekiç çubuğa ulaşmasın. Yalnız tuşun tıkırtısını duy.",
+          "bak": "Çubuk çınlamadan tuş inebiliyor mu?",
+          "kontrol": "Tıkırtı var, çınlama yok.",
+          "kurtarma": "Ses çıkıyorsa daha az kuvvetle dene.",
+          "ipucu": "Önce sessiz sınırı öğren.",
+          "en": {
+            "baslik": "Find the silent press",
+            "anlatim": "A key makes a small plastic hammer hit a metal rod. Press C so lightly that the hammer does not reach the rod. Hear only the clack of the key.",
+            "bak": "Can the key go down without the rod ringing?",
+            "kurtarma": "If it sounds, try with less force.",
+            "ipucu": "Learn the silent limit first."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sınırın hemen üstü",
+          "anlatim": "Şimdi az daha kuvvet ver: çubuk en hafif biçimde çınlasın. Orta yerdeki Do'yu dört kez, birer sayı çal. Dördü de aynı hafiflikte olsun.",
+          "bak": "Dört basıştan her biri ses verdi mi?",
+          "kontrol": "Dört yumuşak ses duyuluyor.",
+          "kurtarma": "Biri boş geçtiyse kuvveti çok az artır.",
+          "ipucu": "Kuvveti parmak ucunda ayarla.",
+          "en": {
+            "baslik": "Just above the limit",
+            "anlatim": "Now add a little force so the rod rings as softly as possible. Play the middle C four times, one count each. Keep all four equally light.",
+            "bak": "Did every press make a sound?",
+            "kurtarma": "If one was silent, add just a little force.",
+            "ipucu": "Set the force at your fingertip."
+          },
+          "hedef": {
+            "notalar": "C5 C5 C5 C5",
+            "sureler": "1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Hafif ve kuvvetli",
+          "anlatim": "Aynı Do'yu iki kez hafif, iki kez kuvvetli çal. Her ses bir sayı. Kuvvetliyken de parmağını savurma, tuşa yakından bas.",
+          "bak": "Üçüncü ses ikinciden belirgin mi?",
+          "kontrol": "İlk iki ses hafif, son iki ses kuvvetli.",
+          "kurtarma": "Fark duyulmuyorsa ilk ikisini daha da hafiflet.",
+          "ipucu": "İki hafif, iki kuvvetli.",
+          "en": {
+            "baslik": "Soft and strong",
+            "anlatim": "Play the same C twice softly and twice strongly, one count each. Even when strong, do not swing the finger; press from close to the key.",
+            "bak": "Does the third sound stand out from the second?",
+            "kurtarma": "If you hear no difference, make the first two even lighter.",
+            "ipucu": "Two soft, two strong."
+          },
+          "hedef": {
+            "notalar": "C5 C5 C5 C5",
+            "sureler": "1 1 1 1",
+            "tempo": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "toy-piano-3",
+      "enstruman": "toy-piano",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Çınlama kendi söner",
+      "en": "The ring fades by itself",
+      "alt": "Susturucusu olmayan seslerle dinleme",
+      "alt_en": "Listening with no dampers",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Parmağını kaldır, dinle",
+          "anlatim": "Bu çalgıda sesi kesen susturucu yoktur. Do'ya bir sayı bas, sonra parmağını kaldır ve üç sayı dinle. Aynısını Sol ile yap.",
+          "bak": "Parmağın kalkınca çınlama sürüyor mu?",
+          "kontrol": "Tuş kalktıktan sonra da metal ses duyuluyor.",
+          "kurtarma": "Duyamıyorsan odayı sessizleştir ve kulağını yaklaştır.",
+          "ipucu": "Bir çal, üç dinle.",
+          "en": {
+            "baslik": "Lift and listen",
+            "anlatim": "This instrument has no dampers to cut the sound. Press C for one count, lift your finger and listen for three. Do the same with G.",
+            "bak": "Does the ring go on after you lift?",
+            "kurtarma": "If you cannot hear it, make the room quieter and lean closer.",
+            "ipucu": "Play one, listen three."
+          },
+          "hedef": {
+            "notalar": "C5 - G5 -",
+            "sureler": "1 3 1 3",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üst üste binen sesler",
+          "anlatim": "Do, Mi, Sol çal: her biri bir sayı. Sonra bir sayı bekle. Sesler sönmeden yenisi geldiği için üçü birbirine karışır. Bunu iki kez yap.",
+          "bak": "Bekleyişte üç sesi birlikte duyuyor musun?",
+          "kontrol": "Üç ses tek bir çınlamada birleşiyor.",
+          "kurtarma": "Karışmıyorsa aradaki boşlukları kapat.",
+          "ipucu": "Sesler kendiliğinden birleşir.",
+          "en": {
+            "baslik": "Overlapping sounds",
+            "anlatim": "Play C, E, G for one count each. Then wait one count. Each new note comes before the last one fades, so they blend. Do it twice.",
+            "bak": "Do you hear all three during the wait?",
+            "kurtarma": "If they do not blend, close the gaps between them.",
+            "ipucu": "The notes join by themselves."
+          },
+          "hedef": {
+            "notalar": "C5 E5 G5 - C5 E5 G5 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Berrak kalsın",
+          "anlatim": "Yan yana sesler de karışır. Do, Re, Do çal, her birine iki sayı ver. Yeni sese geçmeden önce eskisinin biraz sönmesini bekle.",
+          "bak": "Üç sesi ayrı ayrı seçebiliyor musun?",
+          "kontrol": "Sesler bulanıklaşmadan ayrılıyor.",
+          "kurtarma": "Bulanıksa daha hafif bas ya da daha yavaş say.",
+          "ipucu": "Yakın sesler zaman ister.",
+          "en": {
+            "baslik": "Keep it clear",
+            "anlatim": "Neighboring notes blend too. Play C, D, C with two counts each. Let the old note fade a little before moving to the new one.",
+            "bak": "Can you pick out each of the three?",
+            "kurtarma": "If it is blurred, press lighter or count more slowly.",
+            "ipucu": "Close notes need time."
+          },
+          "hedef": {
+            "notalar": "C5 D5 C5",
+            "sureler": "2 2 2",
+            "tempo": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "toy-piano-4",
+      "enstruman": "toy-piano",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Beş tuşluk yol",
+      "en": "A path of five keys",
+      "alt": "Do'dan Sol'e çıkış ve iniş",
+      "alt_en": "Up from C to G and back",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Beş beyaz tuş",
+          "anlatim": "Beş parmağını Do, Re, Mi, Fa, Sol tuşlarının üstüne koy. Do'dan başlayıp sırayla çık. İlk dört ses birer, Sol iki sayı.",
+          "bak": "Her parmak kendi tuşunda mı?",
+          "kontrol": "Beş ses sırayla inceliyor.",
+          "kurtarma": "Parmak atlıyorsan daha yavaş, sesin adını söyleyerek çal.",
+          "ipucu": "Beş parmak, beş tuş.",
+          "en": {
+            "baslik": "Five white keys",
+            "anlatim": "Place your five fingers over C, D, E, F, G. Start on C and climb in order. The first four notes get one count each and G gets two.",
+            "bak": "Is each finger on its own key?",
+            "kurtarma": "If you skip a finger, go slower and say the note names.",
+            "ipucu": "Five fingers, five keys."
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 F5 G5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Geri in",
+          "anlatim": "Sol'den başla: Sol, Fa, Mi, Re birer sayı, Do iki sayı. İnerken sesleri çıkıştakiyle aynı hafiflikte tut.",
+          "bak": "Do'ya eşit adımlarla vardın mı?",
+          "kontrol": "Beş ses sırayla kalınlaşıyor.",
+          "kurtarma": "Hızlanıyorsan ayağınla yavaşça say.",
+          "ipucu": "İnişte acele etme.",
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "Start on G: G, F, E, D one count each, then C for two. Keep the same lightness as on the way up.",
+            "bak": "Did you reach C in even steps?",
+            "kurtarma": "If you speed up, tap your foot slowly.",
+            "ipucu": "Do not rush on the way down."
+          },
+          "hedef": {
+            "notalar": "G5 F5 E5 D5 C5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Atlayarak",
+          "anlatim": "Şimdi bir tuş atla: Do, Mi, Re, Fa birer sayı, sonra Mi iki, Do iki sayı. Parmakların yerinden ayrılmasın.",
+          "bak": "Atladığın tuşlar sessiz kaldı mı?",
+          "kontrol": "Ezgi bir ileri bir geri gidiyor.",
+          "kurtarma": "İki tuşa birden basıyorsan parmak ucunla dar bas.",
+          "ipucu": "El yerinde, parmak seçer.",
+          "en": {
+            "baslik": "Skipping keys",
+            "anlatim": "Now skip a key: C, E, D, F one count each, then E for two and C for two. Keep your fingers over their places.",
+            "bak": "Did the skipped keys stay silent?",
+            "kurtarma": "If you hit two keys, press with a narrower fingertip.",
+            "ipucu": "The hand stays, the finger chooses."
+          },
+          "hedef": {
+            "notalar": "C5 E5 D5 F5 E5 C5",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "toy-piano-5",
+      "enstruman": "toy-piano",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dokuz beyaz tuş",
+      "en": "Nine white keys",
+      "alt": "Mi'den bir üst Fa'ya kadar",
+      "alt_en": "From E to the F above the octave",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Dokuz tuşluk alan",
+          "anlatim": "John Cage 1948'de oyuncak piyano için bir süit yazdı. Süit yalnız dokuz komşu beyaz tuş kullanır: Mi'den üstteki Fa'ya. Bu alanın iki ucunu dene: Mi, üstteki Mi ve Fa, ikişer sayı.",
+          "bak": "İki Mi'yi de buldun mu?",
+          "kontrol": "İkinci ses birincinin incesi, sonuncusu az daha ince.",
+          "kurtarma": "Mi, ikili siyah grubun hemen sağındadır.",
+          "ipucu": "Dokuz tuş yeter.",
+          "en": {
+            "baslik": "A nine-key field",
+            "anlatim": "In 1948 John Cage wrote a suite for toy piano. It uses only nine neighboring white keys, from E up to the F above the next E. Try the edges: E, the higher E and F, two counts each.",
+            "bak": "Did you find both Es?",
+            "kurtarma": "E is just right of the pair of black keys.",
+            "ipucu": "Nine keys are enough."
+          },
+          "hedef": {
+            "notalar": "E4 E5 F5",
+            "sureler": "2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yarım sayılar",
+          "anlatim": "Bir sayıya iki ses sığdır. Bizim alıştırmamız: Mi Fa hızlı, Sol bir sayı, La Si hızlı, Do bir sayı. 'Bir ve, iki, üç ve, dört' diye say.",
+          "bak": "'Ve' derken de bir ses çaldın mı?",
+          "kontrol": "İki kısa bir uzun kalıbı iki kez duyuluyor.",
+          "kurtarma": "Önce kalıbı tek tuşta çal, sonra tuşları değiştir.",
+          "ipucu": "Kısa kısa uzun.",
+          "en": {
+            "baslik": "Half counts",
+            "anlatim": "Fit two notes into one count. Our exercise: E F quick, G one count, A B quick, C one count. Count 'one and, two, three and, four'.",
+            "bak": "Did you play on the 'and' too?",
+            "kurtarma": "Try the pattern on a single key first, then change keys.",
+            "ipucu": "Short short long."
+          },
+          "hedef": {
+            "notalar": "E4 F4 G4 A4 B4 C5",
+            "sureler": "0.5 0.5 1 0.5 0.5 1",
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki el sırayla",
+          "anlatim": "Sol elin Mi ve Sol'de, sağ elin üstteki Do ve Mi'de dursun. Sol el Mi Sol, sağ el Do Mi, birer sayı. Sonra sağ el Do iki, sol el Sol iki sayı çalsın.",
+          "bak": "Bir el çalarken öteki yerinde bekliyor mu?",
+          "kontrol": "Ezgi bir elden ötekine kopmadan geçiyor.",
+          "kurtarma": "Önce elleri ayrı ayrı çal.",
+          "ipucu": "Alt iki ses sol elde.",
+          "en": {
+            "baslik": "Hands take turns",
+            "anlatim": "Keep your left hand on E and G and your right on the higher C and E. Left plays E G, right plays C E, one count each. Then right plays C for two and left plays G for two.",
+            "bak": "Does one hand wait in place while the other plays?",
+            "kurtarma": "Practice each hand alone first.",
+            "ipucu": "The two lower notes are for the left.",
+            "yer": "Left, left, right, right, right, left hand"
+          },
+          "hedef": {
+            "notalar": "E4 G4 C5 E5 C5 G4",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60,
+            "yer": "Sol, sol, sağ, sağ, sağ, sol el"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toy-piano-6",
+      "enstruman": "toy-piano",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük soru, küçük cevap",
+      "en": "Small question, small answer",
+      "alt": "Hafif ve kuvvetliyle kısa bir parça",
+      "alt_en": "A short piece with soft and strong",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Parçanın ilk yarısı hafif: Do, Mi, Sol, Mi birer sayı, sonra Re dört sayı. Re'de cümle havada kalır, çınlamayı dinle.",
+          "bak": "Re'yi dört sayı bekledin mi?",
+          "kontrol": "Cümle bitmemiş gibi duruyor.",
+          "kurtarma": "Dört sayıyı atlıyorsan yüksek sesle say.",
+          "ipucu": "Hafif sor.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "The first half is soft: C, E, G, E one count each, then D for four. The phrase hangs on D, so listen to the ring.",
+            "bak": "Did you wait four counts on D?",
+            "kurtarma": "If you cut it short, count aloud.",
+            "ipucu": "Ask softly."
+          },
+          "hedef": {
+            "notalar": "C5 E5 G5 E5 D5",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap",
+          "anlatim": "İkinci yarı biraz daha kuvvetli: Re, Fa, Mi, Re birer sayı, sonra Do dört sayı. Do'da parça yerine oturur.",
+          "bak": "Do'ya varınca bitiş hissi oldu mu?",
+          "kontrol": "Cevap sorudan daha dolgun.",
+          "kurtarma": "Yanlış tuşa kayıyorsan yalnız son iki sesi yinele.",
+          "ipucu": "Dolgun cevapla.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "The second half is a little stronger: D, F, E, D one count each, then C for four. On C the piece settles.",
+            "bak": "Did C feel like an ending?",
+            "kurtarma": "If you slip to a wrong key, repeat only the last two notes.",
+            "ipucu": "Answer more fully."
+          },
+          "hedef": {
+            "notalar": "D5 F5 E5 D5 C5",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Baştan sona",
+          "anlatim": "Soruyu ve cevabı durmadan art arda çal. İlk beş ses hafif, son beş ses kuvvetli olsun. Bu parça bu ders için yazıldı.",
+          "bak": "Re'nin dört sayısından sonra gecikmeden sürdürdün mü?",
+          "kontrol": "İki cümle tek parça gibi akıyor.",
+          "kurtarma": "Takıldığın yerde dur, o ölçüyü üç kez çal, sonra birleştir.",
+          "ipucu": "Hafif sor, dolgun cevapla.",
+          "en": {
+            "baslik": "From start to end",
+            "anlatim": "Play the question and the answer without stopping. Keep the first five notes soft and the last five strong. This piece was written for this lesson.",
+            "bak": "Did you go on in time after the four counts of D?",
+            "kurtarma": "Stop where you stumble, play that bar three times, then join them.",
+            "ipucu": "Ask softly, answer fully."
+          },
+          "hedef": {
+            "notalar": "C5 E5 G5 E5 D5 D5 F5 E5 D5 C5",
+            "sureler": "1 1 1 1 4 1 1 1 1 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir oktav yukarıda",
+          "anlatim": "Aynı parçanın sorusunu bir üstteki Do'dan başlayarak çal: Do, Mi, Re birer sayı, sonra Do üç sayı. En ince çubukların sesini öncekiyle karşılaştır.",
+          "bak": "Yine ikili siyah grubun solundan mı başladın?",
+          "kontrol": "Ses öncekinden daha ince ve parlak.",
+          "kurtarma": "Yer dar gelirse yalnız işaret parmağını kullan.",
+          "ipucu": "Aynı yol, ince çubuklar.",
+          "en": {
+            "baslik": "One octave higher",
+            "anlatim": "Start from the next C up and play a shorter question: C, E, D one count each, then C for three. Compare these high rods with the earlier sound.",
+            "bak": "Did you start left of a pair of black keys again?",
+            "kurtarma": "If space is tight, use only your index finger.",
+            "ipucu": "Same path, higher rods."
+          },
+          "hedef": {
+            "notalar": "C6 E6 D6 C6",
+            "sureler": "1 1 1 3",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

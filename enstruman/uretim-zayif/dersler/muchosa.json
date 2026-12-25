@@ -1,0 +1,471 @@
+{
+ "dersler": [
+  {
+   "id": "muchosa-1",
+   "enstruman": "muchosa",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Omuzda duran dem",
+   "en": "The drone on the shoulder",
+   "alt": "Tutuş, torba ve ilk ses",
+   "alt_en": "Hold, bag and first sound",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Torbayı ve boruları yerleştir",
+     "anlatim": "Muchosa, Belçika'nın Hainaut bölgesinin tulumudur. Torbayı sol ön kolunun altına al. Büyük dem borusu omzuna yaslansın. Ezgi borusu ile küçük dem borusu önünde yan yana durur. Üfleme borusunu ağzına getir.",
+     "bak": "Üç ses borusunu gösterebiliyor musun?",
+     "kontrol": "Büyük dem omuzda, ezgi borusu iki elinin önünde.",
+     "kurtarma": "Dem kayıyorsa önce torbayı kolunun altında oturt.",
+     "ipucu": "Kol altında torba, omuzda dem.",
+     "en": {
+      "baslik": "Settle the bag and pipes",
+      "anlatim": "The muchosa is the bagpipe of Hainaut in Belgium. Tuck the bag under your left forearm. The large drone rests on your shoulder. The melody pipe and the small drone sit side by side in front of you. Bring the blowpipe to your mouth.",
+      "bak": "Can you point to the three sounding pipes?",
+      "kurtarma": "If the drone slides, settle the bag under your arm first.",
+      "ipucu": "Bag under the arm, drone on the shoulder."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sekiz delik",
+     "anlatim": "Ezgi borusunun önünde yedi, arkasında bir delik var. Arkadaki küçük delik başparmağındır, en yukarıdadır. Önde üstteki elin üç, alttaki elin dört parmağı çalışır; en alttaki delik serçenindir ve yanındaki deliğe çok yakındır.",
+     "bak": "Serçen kendi deliğini buldu mu?",
+     "kontrol": "Sekiz delik de kapalı.",
+     "kurtarma": "Serçe yetişmiyorsa alttaki elini biraz aşağı kaydır.",
+     "ipucu": "Üç, dört ve bir başparmak.",
+     "en": {
+      "baslik": "Eight holes",
+      "anlatim": "The melody pipe has seven holes in front and one behind. The small one at the back is for the thumb and sits highest. In front, three fingers of the upper hand and four of the lower hand work; the lowest hole belongs to the little finger and lies very close to its neighbour.",
+      "bak": "Has the little finger found its hole?",
+      "kurtarma": "If it does not reach, slide the lower hand down a little.",
+      "ipucu": "Three, four and a thumb."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Nefesi torbaya ver",
+     "anlatim": "Burada X üfleme anıdır. Birde torbaya üfle, iki, üç ve dörtte üfleme: kolunla hafifçe bastır, ses sürsün. Beşte yeniden üfle. Torba nefesini saklar, acele etme. Başın dönerse bırak ve dinlen.",
+     "bak": "Üflemediğin sayılarda ses kesiliyor mu?",
+     "kontrol": "Ses sekiz sayı boyunca sürüyor.",
+     "kurtarma": "Sönüyorsa iki sayıda bir üfle.",
+     "ipucu": "Bir üfle, üç bastır.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Give your breath to the bag",
+      "anlatim": "Here X is the moment you blow. Blow into the bag on one; on two, three and four do not blow, just press gently with the arm so the sound goes on. Blow again on five. The bag stores your breath, so do not hurry. If you feel dizzy, stop and rest.",
+      "bak": "Does the sound break while you are not blowing?",
+      "kurtarma": "If it fades, blow every two counts.",
+      "ipucu": "One to blow, three to press."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "En kalın ses",
+     "anlatim": "Sekiz delik kapalıyken ezgi borusu en kalın sesini verir. Birde başlat ve sekizin sonuna kadar tut; dokuzda bir kez daha. Bu ses, asıl ana sesin hemen altındadır ve oraya dönmek ister.",
+     "bak": "Bu ses sana bitmiş mi, bekliyor mu geliyor?",
+     "kontrol": "Uzun ve düz bir kalın ses duyuyorsun.",
+     "kurtarma": "Ses tizleşiyorsa kolun fazla bastırıyordur.",
+     "ipucu": "Hepsi kapalı: bekleyen ses.",
+     "hedef": {
+      "vurus": "X - - - - - - - X - - - - - - -",
+      "tempo": 60,
+      "olcu": 8
+     },
+     "en": {
+      "baslik": "The lowest note",
+      "anlatim": "With all eight holes covered the melody pipe gives its lowest note. Start it on one and hold it to the end of eight, then once more from nine. This note lies just below the home note and wants to go there.",
+      "bak": "Does it sound finished or waiting?",
+      "kurtarma": "If it rises, your arm is pressing too hard.",
+      "ipucu": "All closed: the waiting note."
+     }
+    }
+   ]
+  },
+  {
+   "id": "muchosa-2",
+   "enstruman": "muchosa",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Ana ses ve iki dem",
+   "en": "Home note and two drones",
+   "alt": "Serçe parmağıyla ilk ezgi adımı",
+   "alt_en": "The first step with the little finger",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Serçe kalkınca",
+     "anlatim": "Ses hep sürer; X parmağın oynadığı andır. Birde hepsi kapalı. Üçte alttaki elin serçesini kaldır: ana ses. Beşte kapat, yedide yine kaldır. Kapalı ses sorar, ana ses yerine oturur.",
+     "bak": "Ana seste dem ile kaynaşma duyuyor musun?",
+     "kontrol": "İki komşu ses dört kez yer değiştiriyor.",
+     "kurtarma": "Serçe tembelse parmağını üflemeden on kez kaldır.",
+     "ipucu": "Kapat, sor; kaldır, otur.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "When the little finger lifts",
+      "anlatim": "The sound never stops; X is the moment a finger moves. All closed on one. On three lift the lower little finger: the home note. Close on five, lift again on seven. The closed note asks, the home note settles.",
+      "bak": "Do you hear the home note blend with the drones?",
+      "kurtarma": "If the little finger is lazy, lift it ten times without blowing.",
+      "ipucu": "Close to ask, lift to settle."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki oktav, aynı ses",
+     "anlatim": "Küçük dem ana sesin bir oktav, büyük dem iki oktav altını verir. Serçeni birde kaldır, dörde kadar tut ve önce küçük demi dinle. Beşte kapat, yedide kaldır, sekizde büyük demi dinle.",
+     "bak": "Üç borudan aynı adlı üç ses çıkıyor mu?",
+     "kontrol": "Ana ses, demlerin incesi gibi duyuluyor.",
+     "kurtarma": "Ayırt edemezsen bir an yalnız demlere kulak ver.",
+     "ipucu": "Bir ses, üç yükseklik.",
+     "hedef": {
+      "vurus": "X - - - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two octaves, one note",
+      "anlatim": "The small drone sounds one octave below the home note, the large one two octaves below. Lift the little finger on one, hold to four and listen for the small drone. Close on five, lift on seven and on eight listen for the large one.",
+      "bak": "Do three pipes give the same note at three heights?",
+      "kurtarma": "If you cannot tell them apart, listen to the drones alone for a moment.",
+      "ipucu": "One note, three heights."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kısa kapanışlar",
+     "anlatim": "Ana sesi yinelemek için araya çok kısa bir kapanış koy. Birde, ikide ve üçte serçe kalksın, her birinden önce bir an kapansın. Dörtte ana ses uzasın. İkinci ölçü de aynı.",
+     "bak": "Kapanış, sesin kendisinden kısa mı?",
+     "kontrol": "Üç ayrı ana ses, sonra bir uzama var.",
+     "kurtarma": "Kapanış uzuyorsa parmağını sıçrat, bastırma.",
+     "ipucu": "Dokun ve kalk.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Quick closings",
+      "anlatim": "To repeat the home note, put a very short closing in between. The little finger is up on one, two and three, dipping for an instant before each. Let the home note last on four. The second bar is the same.",
+      "bak": "Is the dip shorter than the note?",
+      "kurtarma": "If it drags, bounce the finger instead of pressing.",
+      "ipucu": "Touch and lift."
+     }
+    }
+   ]
+  },
+  {
+   "id": "muchosa-3",
+   "enstruman": "muchosa",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Alttan açılan delikler",
+   "en": "Holes opening from below",
+   "alt": "Alttaki elin dört sesi",
+   "alt_en": "Four notes of the lower hand",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Açık düzen",
+     "anlatim": "Bu derste açık düzen kullanıyoruz: kalkan parmaklar açık kalır. Birde serçe, ikide yüzük, üçte orta parmak kalksın, dörtte ses sürsün. Beşte orta, altıda yüzük insin; yedi ve sekizde ana ses kalsın.",
+     "bak": "Kalkan parmaklar açık mı kalıyor?",
+     "kontrol": "Üç ses çıkıyor ve aynı yoldan iniyor.",
+     "kurtarma": "Karışırsa her sesi iki sayı tut.",
+     "ipucu": "Alttan aç, üstten kapat.",
+     "hedef": {
+      "vurus": "X X X - X X - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Open fingering",
+      "anlatim": "In this lesson we use open fingering: lifted fingers stay up. Little finger up on one, ring on two, middle on three, and the note lasts on four. Middle down on five, ring down on six; the home note stays for seven and eight.",
+      "bak": "Do lifted fingers stay up?",
+      "kurtarma": "If it gets muddled, hold each note for two counts.",
+      "ipucu": "Open from below, close from above."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört parmak birden",
+     "anlatim": "Alttaki elin işaret parmağı da katılsın. Birde serçe, ikide yüzük, üçte orta, dörtte işaret kalksın. Beşte dört parmağın üçü birden insin, yalnız serçe açık: ana ses. Sekize kadar tut.",
+     "bak": "Üç parmak aynı anda mı iniyor?",
+     "kontrol": "Merdiven çıkıp ana sese atlıyorsun.",
+     "kurtarma": "İnişte kırıntı ses varsa üç parmağı sessizce birlikte indir.",
+     "ipucu": "Dört adım yukarı, tek adım eve.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 63,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "All four fingers",
+      "anlatim": "Add the lower index. Little finger up on one, ring on two, middle on three, index on four. On five three of the four fingers land together, only the little finger stays up: the home note. Hold it to eight.",
+      "bak": "Do the three fingers land together?",
+      "kurtarma": "If scraps of sound slip in, drop the three together silently first.",
+      "ipucu": "Four steps up, one step home."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Atlayarak çal",
+     "anlatim": "Birde ana ses. İkide üstüne iki parmak birden aç: yüzük ve orta. Üçte ana sese dön, dörtte işarete kadar hepsini aç. Beşte ana ses, altıda en kalın ses, yedide yine ana ses, sekizde sürsün.",
+     "bak": "En kalın sesi nerede duydun?",
+     "kontrol": "Ana ses her seferinde geri geliyor.",
+     "kurtarma": "Önce bir, iki, üç; sonra beş, altı, yedi çalış.",
+     "ipucu": "Çık ve hep ana sese dön.",
+     "hedef": {
+      "vurus": "X X X X X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Playing in leaps",
+      "anlatim": "Home note on one. On two open two more fingers together: ring and middle. Back home on three, open everything up to the index on four. Home on five, the lowest note on six, home again on seven, lasting on eight.",
+      "bak": "Where did you hear the lowest note?",
+      "kurtarma": "Practise one, two, three first; then five, six, seven.",
+      "ipucu": "Go up and always come home."
+     }
+    }
+   ]
+  },
+  {
+   "id": "muchosa-4",
+   "enstruman": "muchosa",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Üstteki el ve başparmak",
+   "en": "Upper hand and thumb",
+   "alt": "Bir oktavı tamamla",
+   "alt_en": "Completing an octave",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üç parmak daha",
+     "anlatim": "Alttaki elin dört parmağı açık. Birde üstteki elin yüzüğü, üçte ortası, beşte işareti kalksın; yedide işaret geri insin. Arkadaki başparmak deliği hâlâ kapalı.",
+     "bak": "Arkadaki delik kapalı mı?",
+     "kontrol": "Üç ince ses, sonra bir geri adım var.",
+     "kurtarma": "Boru sallanıyorsa daha yavaş kaldır.",
+     "ipucu": "Yüzük, orta, işaret.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three more fingers",
+      "anlatim": "The four lower fingers are open. Upper ring finger up on one, middle on three, index on five; on seven the index comes back down. The thumb hole at the back stays closed.",
+      "bak": "Is the thumb still in its place?",
+      "kurtarma": "If the pipe wobbles, lift more slowly.",
+      "ipucu": "Ring, middle, index."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Başparmak açılıyor",
+     "anlatim": "Arkadaki küçük delik en yukarıdadır. Birde üst işareti kaldır, üçte başparmağı aç, dörde kadar tut. Beşte başparmağı kapat, altıda işareti indir, yedi ve sekizde ses sürsün. En üstteki ses ana sesin incesi gibi gelir.",
+     "bak": "En ince ses demlerle uyuyor mu?",
+     "kontrol": "Bir ince ses parlıyor, iki adımda geri iniliyor.",
+     "kurtarma": "İnce ses titrerse kol baskını düz tut.",
+     "ipucu": "Arkası açılınca en ince ses.",
+     "hedef": {
+      "vurus": "X - X - X X - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The thumb opens",
+      "anlatim": "The small hole at the back is the highest. Upper index up on one, thumb open on three, hold to four. Close the thumb on five, lower the index on six, let it last for seven and eight. The top note sounds like a higher home note.",
+      "bak": "Does the highest note agree with the drones?",
+      "kurtarma": "If it trembles, keep the arm pressure even.",
+      "ipucu": "Open the back for the highest note."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uçtan uca",
+     "anlatim": "Hepsi kapalıyken başla ve her sayıda bir parmak kaldır: serçe, yüzük, orta, işaret, sonra üstteki yüzük, orta, işaret. Böylece birden sekize sekiz ses çıkar. Dokuzda başparmağı da aç ve on ikiye kadar tut.",
+     "bak": "Dokuz sesi sayabildin mi?",
+     "kontrol": "Kalından inceye dokuz ses, sonuncusu uzun.",
+     "kurtarma": "İki parça hâlinde çalış: önce alt el, sonra üst el.",
+     "ipucu": "Her sayıya bir parmak.",
+     "hedef": {
+      "vurus": "X X X X X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "End to end",
+      "anlatim": "Start with everything closed and lift one finger per count: little, ring, middle, index, then upper ring, middle, index. That makes eight notes from one to eight. On nine open the thumb as well and hold to twelve.",
+      "bak": "Could you count nine notes?",
+      "kurtarma": "Work in two parts: lower hand first, then upper.",
+      "ipucu": "One finger per count."
+     }
+    }
+   ]
+  },
+  {
+   "id": "muchosa-5",
+   "enstruman": "muchosa",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Ayakla sayılan ritim",
+   "en": "Rhythm counted with the foot",
+   "alt": "Uzun-kısa ve üçlü sayış",
+   "alt_en": "Long-short and counting in three",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üçlü sayış",
+     "anlatim": "Üç sayılık ölçüler çal. Birde ana ses, ikide bir üst ses, üçte ana ses. Dörtte ana sesten iki üst ses, beşte sürsün, altıda bir alt basamak. Yedide ana ses, dokuza kadar uzasın. Ayağın yalnız bir, dört ve yedide vursun.",
+     "bak": "Ayağın üç sayıda bir mi vuruyor?",
+     "kontrol": "Üç eşit ölçü duyuyorsun, sonu uzun.",
+     "kurtarma": "Önce yalnız ayağını ve sayıyı çalış.",
+     "ipucu": "BİR iki üç.",
+     "hedef": {
+      "vurus": "X X X X - X X - -",
+      "tempo": 84,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Counting in three",
+      "anlatim": "Play bars of three. Home note on one, the note above on two, home on three. On four go two notes above home, let it last on five, one step down on six. Home on seven, lasting to nine. Tap your foot only on one, four and seven.",
+      "bak": "Does your foot tap every three counts?",
+      "kurtarma": "Practise foot and counting on their own first.",
+      "ipucu": "ONE two three."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun, kısa",
+     "anlatim": "Burada D parmağın oynadığı andır ve her sayı üçe bölünür: uzun iki, kısa bir parça. Uzunda serçe açık, kısada kapalı. Dört sayı böyle salla. Başta yavaş ol, sallantı kendiliğinden gelir.",
+     "bak": "Uzun ses kısanın iki katı mı?",
+     "kontrol": "Dört kez uzun-kısa, salıncak gibi.",
+     "kurtarma": "Dilinle \"daa-da\" diyerek say.",
+     "ipucu": "Daa-da, daa-da.",
+     "hedef": {
+      "desen": "D-DD-DD-DD-D",
+      "tempo": 56,
+      "bolum": 3
+     },
+     "en": {
+      "baslik": "Long, short",
+      "anlatim": "Here D is the moment a finger moves and each count splits in three: long takes two parts, short takes one. Little finger open on the long, closed on the short. Swing like this for four counts. Start slowly and the swing will come.",
+      "bak": "Is the long twice the short?",
+      "kurtarma": "Count by saying \"daa-da\".",
+      "ipucu": "Daa-da, daa-da."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Boşluksuz nefes",
+     "anlatim": "Aynı uzun ana sesi on iki sayı tut, ama nefesini ezgiden ayır: üfleme anını ölçü başına değil, ikinci sayıya koy. X üfleme anlarıdır: iki, altı ve on. Ses, sen üflerken de değişmesin. Yorulursan dinlen.",
+     "bak": "Dinleyen, ne zaman üflediğini anlayabilir mi?",
+     "kontrol": "On iki sayı boyunca düz bir ana ses var.",
+     "kurtarma": "Üflerken ses yükseliyorsa kolunu o an gevşet.",
+     "ipucu": "Üflerken kol gevşer.",
+     "hedef": {
+      "vurus": "- X - - - X - - - X - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Breath without a seam",
+      "anlatim": "Hold one long home note for twelve counts, but separate your breath from the tune: blow on the second count of the bar, not the first. X marks the breaths: two, six and ten. The note should not change while you blow. Rest when tired.",
+      "bak": "Could a listener tell when you blow?",
+      "kurtarma": "If the pitch rises as you blow, ease the arm at that moment.",
+      "ipucu": "Ease the arm as you blow."
+     }
+    }
+   ]
+  },
+  {
+   "id": "muchosa-6",
+   "enstruman": "muchosa",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Köy şenliği için küçük hava",
+   "en": "A little air for a village feast",
+   "alt": "Bölüm bölüm bir parça",
+   "alt_en": "A piece, section by section",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İlk cümle",
+     "anlatim": "Muchosa çalanlar düğünlerde ve koyun kırkma şenliklerinde çalardı. Bu parça ders için yazıldı. Birde ana ses, ikide yüzüğü, üçte orta parmağı aç. Dörtte orta parmağı kapat. Beşte ana ses, yedide en kalın ses, sekizde sürsün.",
+     "bak": "Cümle yarım kalmış gibi mi bitiyor?",
+     "kontrol": "Küçük bir tepe, sonra bekleyen kalın ses.",
+     "kurtarma": "Beş ile yediyi ayrıca çalış.",
+     "ipucu": "Çık, dön, bekle.",
+     "hedef": {
+      "vurus": "X X X X X - X -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "First phrase",
+      "anlatim": "Muchosa players performed at weddings and sheep-shearing feasts. This piece was written for the lesson. Home note on one, open the ring finger on two, the middle on three. Close the middle on four. Home on five, the lowest note on seven, lasting on eight.",
+      "bak": "Does the phrase end as if unfinished?",
+      "kurtarma": "Practise five and seven on their own.",
+      "ipucu": "Up, back, wait."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İkinci cümle",
+     "anlatim": "Birde ana sesten dört parmak yukarı: alttaki elin hepsi açık. İkide işareti, üçte ortayı, dörtte yüzüğü kapat. Beşte en kalın sese dokun, altıda ana sese dön ve sekize kadar tut.",
+     "bak": "Son ses eve gelmiş gibi mi?",
+     "kontrol": "Merdiven iniyor, küçük bir eğilme, sonra ana ses.",
+     "kurtarma": "Dört parmağı birden kaldırmayı sessiz dene.",
+     "ipucu": "İn, eğil, otur.",
+     "hedef": {
+      "vurus": "X X X X X X - -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Second phrase",
+      "anlatim": "On one jump up with the whole lower hand open. Close the index on two, the middle on three, the ring finger on four. Touch the lowest note on five, return home on six and hold to eight.",
+      "bak": "Does the last note feel like home?",
+      "kurtarma": "Try lifting all four fingers together silently.",
+      "ipucu": "Come down, dip, settle."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Şenlik havası",
+     "anlatim": "İki cümleyi arka arkaya çal: önce soru, sonra yanıt. Nefesini sürdür, ayağın her sayıda hafifçe vursun. Bir kez yavaş, bir kez biraz canlı dene. Demler altta hiç kesilmesin. Başın dönerse bırak ve dinlen.",
+     "bak": "Demler baştan sona düz mü?",
+     "kontrol": "On altı sayılık hava kesintisiz akıyor.",
+     "kurtarma": "Kopuyorsa cümleleri ayrı ayrı iki kez çal.",
+     "ipucu": "Soru, yanıt, düz dem.",
+     "hedef": {
+      "vurus": "X X X X X - X - X X X X X X - -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The feast air",
+      "anlatim": "Play the two phrases one after the other: first the question, then the answer. Keep the breath going and tap your foot lightly on each count. Try it once slowly, once a little livelier. The drones must never break. If you feel dizzy, stop and rest.",
+      "bak": "Are the drones steady from start to finish?",
+      "kurtarma": "If it breaks down, play each phrase twice on its own.",
+      "ipucu": "Question, answer, steady drone."
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,471 @@
+{
+ "dersler": [
+  {
+   "id": "launeddas-1",
+   "enstruman": "launeddas",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Üç kamış, tek nefes",
+   "en": "Three pipes, one breath",
+   "alt": "Tutuş, dem sesi ve nefes deposu",
+   "alt_en": "Hold, drone and the store of air",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Üç boruyu iki ele paylaştır",
+     "anlatim": "Launeddas, Sardinya'nın üç borulu çalgısıdır. En uzun boru olan tumbu deliksizdir ve mancosa ile iple bağlıdır: ikisini sol elinle tut. Kısa mancosedda serbesttir: onu sağ eline al. Üç borunun da üst ucunda kendi kamışı vardır.",
+     "bak": "Hangi elde iki boru var?",
+     "kontrol": "Solda bağlı iki boru, sağda tek kısa boru duruyor.",
+     "kurtarma": "Karıştırdıysan ipe bak: bağlı olanlar sola.",
+     "ipucu": "İkisi solda, biri sağda.",
+     "en": {
+      "baslik": "Share three pipes between two hands",
+      "anlatim": "The launeddas is Sardinia's three-pipe instrument. The longest pipe, the tumbu, has no holes and is tied to the mancosa: hold both in the left hand. The short mancosedda is free: take it in the right. Each pipe has its own reed at the top.",
+      "bak": "Which hand holds two pipes?",
+      "kurtarma": "If in doubt, look for the string: the tied pair goes left.",
+      "ipucu": "Two on the left, one on the right."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Dört delik, dört düz parmak",
+     "anlatim": "Her ezgi borusunda dört parmak deliği var: üstten alta işaret, orta, yüzük ve serçe. Beşinci ve en alttaki deliğe dokunma. Parmaklarını düz ve gevşek tut; delikleri parmağının ilk ya da ikinci boğumuyla ört.",
+     "bak": "En alttaki delik açık mı kaldı?",
+     "kontrol": "İki elde de dört delik örtülü, en alttaki açık.",
+     "kurtarma": "Parmakların kasılıyorsa boruyu bırak, elini gevşet, yeniden koy.",
+     "ipucu": "Düz parmak, dört delik.",
+     "en": {
+      "baslik": "Four holes, four flat fingers",
+      "anlatim": "Each melody pipe has four finger holes: index, middle, ring and little finger from the top down. Leave the fifth and lowest hole alone. Keep your fingers flat and relaxed and cover the holes with the first or second finger segment.",
+      "bak": "Did the lowest hole stay open?",
+      "kurtarma": "If your fingers cramp, put the pipe down, loosen the hand and try again.",
+      "ipucu": "Flat fingers, four holes."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İlk düz ses",
+     "anlatim": "Bu adımda X nefesin başlangıcıdır. Sekiz delik kapalı. Birde üçüne birden üfle, dört sayı sürdür. Beşte, altıda, yedide ve sekizde sus ve dinlen. Sonra bir kez daha. Başın dönerse bırak ve dinlen.",
+     "bak": "Dört sayı boyunca ses düz mü?",
+     "kontrol": "İki düz ses, aralarında dörder sayı sessizlik var.",
+     "kurtarma": "Dört sayı uzunsa ikide bitir.",
+     "ipucu": "Dört sayı ses, dört sayı dinlenme.",
+     "hedef": {
+      "vurus": "X - - - - - - - X - - - - - - -",
+      "tempo": 60,
+      "olcu": 8
+     },
+     "en": {
+      "baslik": "The first steady sound",
+      "anlatim": "Here X is the start of a breath. All eight holes are covered. On one, blow into all three pipes and keep going for four counts. Be silent and rest from five to eight. Then do it once more. If you feel dizzy, stop and rest.",
+      "bak": "Is the sound even for all four counts?",
+      "kurtarma": "If four counts are too long, stop after two.",
+      "ipucu": "Four counts of sound, four of rest."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yanaktaki depo, çalgısız",
+     "anlatim": "Usta çalan kişi yanağında hava saklar; burnundan nefes alırken onu üfler, ses hiç kesilmez. Çalgısız dene: X'te yanaklarındaki havayı küçük bir \"pf\" ile bırak, çizgide burnundan al. Bunu dört kez yap. Başın dönerse hemen bırak ve dinlen.",
+     "bak": "Pf derken göğsün boş durabiliyor mu?",
+     "kontrol": "Yanağın boşalırken burnundan hava alabiliyorsun.",
+     "kurtarma": "İkisi birlikte olmuyorsa önce yalnız yanağını şişirip boşalt.",
+     "ipucu": "Yanak verir, burun alır.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 50,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The store in your cheeks, no instrument",
+      "anlatim": "A skilled player keeps air in the cheeks and blows it out while breathing in through the nose, so the sound never stops. Try it without the instrument: on X let the cheek air go with a small \"pf\", on the dash breathe in by the nose. Do it four times. If you feel dizzy, stop at once and rest.",
+      "bak": "Can your chest stay still on the pf?",
+      "kurtarma": "If the two will not go together, first just fill and empty the cheeks.",
+      "ipucu": "Cheeks give, nose takes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "launeddas-2",
+   "enstruman": "launeddas",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Sesin arasındaki gizli ses",
+   "en": "The hidden note in between",
+   "alt": "Sağ elde tek delik ve kesik çalma",
+   "alt_en": "One hole and detached playing in the right hand",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İşaret parmağını kaldır",
+     "anlatim": "Artık ses hiç susmaz; X parmağın kalktığı andır, çizgide parmak iner. Yalnız sağ işaret parmağını kaldır. Bir, üç, beş ve yedide kalksın; iki, dört, altı ve sekizde deliği kapatsın.",
+     "bak": "Öbür üç parmak yerinde mi?",
+     "kontrol": "Dört kez ince bir ses parlayıp sönüyor.",
+     "kurtarma": "Ses temiz değilse kapalı kalan üç deliği yokla.",
+     "ipucu": "Kalk, in, kalk, in.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Lift the index finger",
+      "anlatim": "From now on the sound never stops; X is the moment a finger lifts, on the dash it comes down. Lift only the right index finger. Up on one, three, five and seven; closed on two, four, six and eight.",
+      "bak": "Are the other three fingers in place?",
+      "kurtarma": "If the note is not clean, check the three holes that stay covered.",
+      "ipucu": "Up, down, up, down."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sus gibi duyulan ses",
+     "anlatim": "Dört delik kapanınca en alttaki delik çalar; adı arrefinu. Daha kısıktır ve dem sesine karışır, kulağa sus gibi gelir. İşaret parmağını birde ve ikide birer an kaldır, üçte ve dörtte kapalı kal. İkinci ölçü de aynı.",
+     "bak": "Kapalı anlarda sessizlik mi duyuyorsun?",
+     "kontrol": "İki kısa ses, ardından boşluk gibi bir an var.",
+     "kurtarma": "Boşluk oluşmuyorsa parmağını daha çabuk indir.",
+     "ipucu": "Kapat, dem örtsün.",
+     "hedef": {
+      "vurus": "X X - - X X - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A note that sounds like a rest",
+      "anlatim": "When all four holes are closed, the lowest hole sounds; it is called the arrefinu. It is quieter and melts into the drone, so the ear takes it for a rest. Lift the index briefly on one and on two, stay closed on three and four. The second bar is the same.",
+      "bak": "Do the closed moments feel silent?",
+      "kurtarma": "If no gap appears, bring the finger down sooner.",
+      "ipucu": "Close, and the drone covers it."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Dört kısa, bir uzun",
+     "anlatim": "İşaret parmağın bir, iki, üç ve dörtte kısa kısa kalksın; her seferinde hemen insin. Beşte kaldır ve sekizin sonuna kadar açık tut. Kısa sesleri nefesle değil, yalnız parmakla ayır.",
+     "bak": "Nefesin hiç kesilmiyor, değil mi?",
+     "kontrol": "Dört kısa sesin ardından uzun bir ses geliyor.",
+     "kurtarma": "Nefesinle vuruyorsan önce uzun sesi düz tutmayı çalış.",
+     "ipucu": "Nefes düz, parmak kısa.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Four short, one long",
+      "anlatim": "Lift the index briefly on one, two, three and four, dropping it straight back each time. Lift it on five and leave it open to the end of eight. Separate the short notes with the finger only, never with the breath.",
+      "bak": "Is your breath unbroken?",
+      "kurtarma": "If you pulse with the breath, first practise holding the long note steady.",
+      "ipucu": "Steady breath, short finger."
+     }
+    }
+   ]
+  },
+  {
+   "id": "launeddas-3",
+   "enstruman": "launeddas",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Bir elde dört basamak",
+   "en": "Four steps in one hand",
+   "alt": "Serçeden işarete çıkan sesler",
+   "alt_en": "Notes climbing from little finger to index",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "En kalından başla",
+     "anlatim": "Kural: her seferinde tek delik açık. Birde serçe, üçte yüzük, beşte orta, yedide işaret parmağı kalksın; aralarda hepsi kapansın. Ses her basamakta incelir. Si bemol tonlu örnek bir çalgıda bunlar Si bemol, Do, Re ve Mi bemol'dür.",
+     "bak": "Aynı anda iki delik açılıyor mu?",
+     "kontrol": "Dört ses sırayla inceliyor.",
+     "kurtarma": "Serçe zorsa onu iki kez, ötekileri birer kez çalış.",
+     "ipucu": "Serçe kalın, işaret ince.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Start from the lowest",
+      "anlatim": "The rule: only one hole open at a time. Little finger on one, ring on three, middle on five, index on seven, everything closed in between. Each step sounds higher. On one example instrument in B flat they are B flat, C, D and E flat.",
+      "bak": "Are two holes ever open together?",
+      "kurtarma": "If the little finger struggles, give it two turns and the others one.",
+      "ipucu": "Little finger low, index high."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İnen merdiven",
+     "anlatim": "Şimdi yukarıdan aşağı: birde işaret, ikide orta, üçte yüzük, dörtte serçe. Her sesten hemen sonra delik kapansın. Beşte serçeyi bir kez daha kaldır ve yedinin sonuna kadar tut, sekizde kapat.",
+     "bak": "Parmak sırasını bakmadan biliyor musun?",
+     "kontrol": "Dört kısa ses iniyor, en kalını uzuyor.",
+     "kurtarma": "Sırayı önce üflemeden, yüksek sesle sayarak yap.",
+     "ipucu": "İşaret, orta, yüzük, serçe.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The stairs down",
+      "anlatim": "Now from the top: index on one, middle on two, ring on three, little finger on four. Close the hole right after each note. On five lift the little finger again and hold it through seven, then close on eight.",
+      "bak": "Do you know the finger order without looking?",
+      "kurtarma": "First do it without blowing, saying the fingers aloud.",
+      "ipucu": "Index, middle, ring, little."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Zıplayan parmaklar",
+     "anlatim": "Komşu olmayan parmaklarla çalış: birde işaret, ikide yüzük, üçte orta, dörtte serçe. Beşte işaret, altıda yüzük. Yedi ve sekizde hepsi kapalı, dem duyulsun. Parmağını çok yükseğe değil, birkaç milimetre kaldır.",
+     "bak": "Parmakların borudan uzaklaşıyor mu?",
+     "kontrol": "Altı ses ve sonunda dem sesine karışan bir boşluk var.",
+     "kurtarma": "Hız yerine küçük harekete bak, yavaşla.",
+     "ipucu": "Birkaç milimetre yeter.",
+     "hedef": {
+      "vurus": "X X X X X X - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Leaping fingers",
+      "anlatim": "Use fingers that are not neighbours: index on one, ring on two, middle on three, little finger on four. Index on five, ring on six. All closed on seven and eight so the drone comes through. Lift each finger only a few millimetres.",
+      "bak": "Do your fingers fly away from the pipe?",
+      "kurtarma": "Think small movement, not speed, and slow down.",
+      "ipucu": "A few millimetres are enough."
+     }
+    }
+   ]
+  },
+  {
+   "id": "launeddas-4",
+   "enstruman": "launeddas",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol elin tekrarı",
+   "en": "The left hand repeats",
+   "alt": "Bağlı borudaki eşlik deseni",
+   "alt_en": "The accompaniment on the tied pipe",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Sol serçe uyanıyor",
+     "anlatim": "Sağ elin dört deliği kapalı kalsın. Sol elde yalnız serçe parmağını birde, ikide ve dörtte kaldır; üçte kapalı bekle. İkinci ölçü de aynı. Mancosa daha uzun boru olduğu için sesler sağ eldekinden kalın gelir.",
+     "bak": "Sağ elin kıpırdamadan duruyor mu?",
+     "kontrol": "İki ses, boşluk, bir ses: desen iki kez duyuluyor.",
+     "kurtarma": "Sağ elin oynuyorsa önce yalnız sol eli üflemeden yap.",
+     "ipucu": "Bir iki, boş, dört.",
+     "hedef": {
+      "vurus": "X X - X X X - X",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The left little finger wakes up",
+      "anlatim": "Keep the right hand's four holes covered. In the left hand lift only the little finger on one, two and four; wait closed on three. The second bar is the same. The mancosa is the longer melody pipe, so it sounds lower than the right hand.",
+      "bak": "Is the right hand perfectly still?",
+      "kurtarma": "If it twitches, first do the left hand alone without blowing.",
+      "ipucu": "One two, empty, four."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Elin altındaki döngü",
+     "anlatim": "Dansta sol el kısa bir deseni durmadan yineler; Sardinya'da buna sutu 'e manu, \"elin altı\" denir. Buradaki desen alıştırma için yazıldı: birde serçe, ikide yüzük, üçte serçe, dörtte kapalı. Ara vermeden dört kez dön.",
+     "bak": "Dördüncü tur birincisiyle aynı mı?",
+     "kontrol": "Aynı üçlü desen, arasında birer boşlukla dört kez geliyor.",
+     "kurtarma": "Kaybolursan sayıyı sesli söyle: bir, iki, üç, boş.",
+     "ipucu": "Aynı döngü, aynı hız.",
+     "hedef": {
+      "vurus": "X X X - X X X - X X X - X X X -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The loop under the hand",
+      "anlatim": "In dances the left hand repeats a short pattern without stopping; Sardinians call it sutu 'e manu, \"under the hand\". This pattern is written for practice: little finger on one, ring on two, little finger on three, closed on four. Go round four times without a break.",
+      "bak": "Is the fourth round like the first?",
+      "kurtarma": "If you get lost, count aloud: one, two, three, empty.",
+      "ipucu": "Same loop, same speed."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Sol el söyler, sağ el yanıtlar",
+     "anlatim": "Birde ve ikide sol serçe kalksın, üç ve dörtte iki el de kapalı. Beşte ve altıda sağ işaret kalksın, yedi ve sekizde yine kapalı. Kalın sesle soru, ince sesle yanıt duy.",
+     "bak": "Bir el çalarken öbürü kapalı mı?",
+     "kontrol": "İki kalın, boşluk, iki ince, boşluk duyuyorsun.",
+     "kurtarma": "Eller karışıyorsa ölçüleri ayrı ayrı çalış.",
+     "ipucu": "Sol sorar, sağ yanıtlar.",
+     "hedef": {
+      "vurus": "X X - - X X - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The left asks, the right answers",
+      "anlatim": "Lift the left little finger on one and two, both hands closed on three and four. Lift the right index on five and six, closed again on seven and eight. Hear a low question and a high answer.",
+      "bak": "Is one hand closed while the other plays?",
+      "kurtarma": "If they get tangled, practise the bars separately.",
+      "ipucu": "Left asks, right answers."
+     }
+    }
+   ]
+  },
+  {
+   "id": "launeddas-5",
+   "enstruman": "launeddas",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Açık kalan parmak",
+   "en": "The finger that stays open",
+   "alt": "Boşluğun rengini değiştirmek",
+   "alt_en": "Changing the colour of the gap",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Serçe hep yukarıda",
+     "anlatim": "Sağ serçeni baştan sona kaldırılmış tut. İşaret parmağın bir, üç, beş ve yedide kalkıp insin. Araya artık gizli ses değil, serçenin sesi girer. Çalanlar bunu ezgiye yabancı, ayrı bir ses gibi duyurur.",
+     "bak": "Serçen yanlışlıkla iniyor mu?",
+     "kontrol": "İnce sesin altında sürekli bir ikinci ses duyuluyor.",
+     "kurtarma": "Serçe yoruluyorsa ölçü sonunda indir ve elini gevşet.",
+     "ipucu": "Serçe açık, işaret oynar.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Little finger always up",
+      "anlatim": "Keep the right little finger lifted from start to finish. The index goes up and down on one, three, five and seven. Now the gap is filled by the little finger's note instead of the hidden one. Players make it sound like a separate, extra voice.",
+      "bak": "Does the little finger drop by mistake?",
+      "kurtarma": "If it tires, lower it at the end of the bar and loosen the hand.",
+      "ipucu": "Little finger open, index moves."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç parmak, bir direk",
+     "anlatim": "Serçe yine açık dursun. Birde işaret, ikide orta, üçte yüzük kalksın; dörtte üçü de kapansın. Aynısını beşten sekize yinele. Her parmak inerken arkasında serçenin sesi kalır.",
+     "bak": "İşaret, orta, yüzük sırası bozuluyor mu?",
+     "kontrol": "İnen üç ses iki kez, altta hep aynı ses duyuluyor.",
+     "kurtarma": "Önce üç parmağı serçe kapalıyken dene, sonra serçeyi aç.",
+     "ipucu": "Üçü iner, biri bekler.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three fingers, one post",
+      "anlatim": "Leave the little finger open again. Index up on one, middle on two, ring on three; close all three on four. Repeat from five to eight. As each finger lands, the little finger's note is left behind.",
+      "bak": "Does the order of index, middle, ring hold?",
+      "kurtarma": "Try the three fingers with the little finger closed first, then open it.",
+      "ipucu": "Three move, one waits."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki rengi karşılaştır",
+     "anlatim": "İlk ölçüde serçe kapalı: işaret parmağın bir, iki ve üçte kalksın, dörtte sus gibi boşluk olsun. İkinci ölçüde serçeni kaldır, aynı üç vuruşu yap. Bu iki ölçüyü yavaş çal ve aradaki farkı dinle.",
+     "bak": "Hangi ölçüde boşluk doluyor?",
+     "kontrol": "İlk ölçü kesik, ikinci ölçü dolu duyuluyor.",
+     "kurtarma": "Fark duymuyorsan serçe deliğinin gerçekten açıldığına bak.",
+     "ipucu": "Önce boş, sonra dolu.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 54,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Compare two colours",
+      "anlatim": "First bar, little finger closed: lift the index on one, two and three, with a rest-like gap on four. Second bar, raise the little finger and play the same three beats. Take the two bars slowly and listen for the difference.",
+      "bak": "In which bar is the gap filled?",
+      "kurtarma": "If you hear no difference, check that the little finger hole is really open.",
+      "ipucu": "First empty, then full."
+     }
+    }
+   ]
+  },
+  {
+   "id": "launeddas-6",
+   "enstruman": "launeddas",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Küçük bir noda",
+   "en": "A small noda",
+   "alt": "Kesik ve bağlı çalınan aynı cümle",
+   "alt_en": "One phrase, detached and then joined",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Cümleyi kur",
+     "anlatim": "Launeddas müziği noda denen kısa cümlelerden örülür. Bu noda ders için yazıldı. Sağ elde birde serçe, ikide yüzük, üçte orta, dörtte yine yüzük. Beşte serçe kalksın ve yedinin sonuna kadar kalsın, sekizde kapat.",
+     "bak": "Cümle başladığı seste mi bitiyor?",
+     "kontrol": "Çıkan, dönen ve ilk seste duran bir cümle duyuyorsun.",
+     "kurtarma": "Dördüncü sayıda şaşırıyorsan üç ile dördü ayrı çalış.",
+     "ipucu": "Serçe, yüzük, orta, yüzük, serçe.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Build the phrase",
+      "anlatim": "Launeddas music is woven from short phrases called nodas. This one was written for the lesson. Right hand: little finger on one, ring on two, middle on three, ring again on four. Lift the little finger on five, keep it to the end of seven, close on eight.",
+      "bak": "Does the phrase end on its first note?",
+      "kurtarma": "If beat four trips you, practise three and four alone.",
+      "ipucu": "Little, ring, middle, ring, little."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Önce kesik, sonra bağlı",
+     "anlatim": "Aynı cümleyi iki kez çal. Birincide her sesten sonra deliği kapat; araya boşluk girsin. İkincide parmağını, sıradaki kalkarken indir; sesler birbirine değsin. Aynı nodayı böyle iki türlü çalmak gelenekte de vardır.",
+     "bak": "İki çalış birbirinden ayrılıyor mu?",
+     "kontrol": "İlki tane tane, ikincisi akar gibi.",
+     "kurtarma": "Bağlı çalışta boşluk kalıyorsa parmağını daha geç indir.",
+     "ipucu": "Bir kez kesik, bir kez bağlı.",
+     "hedef": {
+      "vurus": "X X X X X - - - X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "First detached, then joined",
+      "anlatim": "Play the same phrase twice. The first time close the hole after every note so a gap appears. The second time lower each finger just as the next one lifts, so the notes touch. Playing one noda in these two ways is part of the tradition.",
+      "bak": "Do the two versions sound different?",
+      "kurtarma": "If gaps remain in the joined one, lower the finger later.",
+      "ipucu": "Once detached, once joined."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Üç ses bir arada",
+     "anlatim": "Dem hep sürer. Sol serçen bir, üç, beş ve yedide kalksın, aralarda insin. Aynı sayılarda sağ elde sırayla serçe, yüzük, orta, yüzük kalksın. Dokuzda iki serçe birlikte kalkıp on ikinin sonuna kadar kalsın. Nefesin yetmezse durup dinlen.",
+     "bak": "Dem, sol ve sağ eli ayrı ayrı duyuyor musun?",
+     "kontrol": "İki el aynı anda kalkıyor, dem altta kesilmiyor.",
+     "kurtarma": "Önce iki eli üflemeden birlikte say, sonra sesli çal.",
+     "ipucu": "Bir dem, iki el.",
+     "hedef": {
+      "vurus": "X - X - X - X - X - - -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three voices together",
+      "anlatim": "The drone never stops. Lift the left little finger on one, three, five and seven, lowering it in between. On the same beats the right hand lifts little, ring, middle, ring in turn. On nine both little fingers lift and stay to the end of twelve. If you run out of breath, stop and rest.",
+      "bak": "Can you hear drone, left and right separately?",
+      "kurtarma": "Count both hands together without blowing first, then play.",
+      "ipucu": "One drone, two hands."
+     }
+    }
+   ]
+  }
+ ]
+}

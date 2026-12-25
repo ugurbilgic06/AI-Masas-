@@ -1,0 +1,464 @@
+{
+  "dersler": [
+    {
+      "id": "spinet-1",
+      "enstruman": "spinet",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Teli çeken klavye",
+      "en": "A keyboard that plucks",
+      "alt": "Oturuş ve tırnağın tele değdiği an",
+      "alt_en": "Posture and the moment of the pluck",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dirsek tuş hizasında",
+          "anlatim": "Spinet klavsenin küçük bir türüdür. 1798 dolaylarında Londra'da basılan bir spinet kitabı şöyle der: dirsekler tuşlarla aynı hizada, üst kollar gövdeye yakın olsun. Otur ve ellerini tuşların üstüne getir.",
+          "bak": "Dirseğin klavyeden aşağıda kalmıyor mu?",
+          "kontrol": "Kolların yanında, ellerin tuşların üstünde.",
+          "kurtarma": "Dirseğin alçaksa oturduğun yeri yükselt.",
+          "ipucu": "Dirsek tuşla bir hizada.",
+          "en": {
+            "baslik": "Elbows level with the keys",
+            "anlatim": "A spinet is a small type of harpsichord. A spinet tutor printed in London around 1798 says to keep the elbows level with the keys and the upper arms close to the body. Sit down and bring your hands over the keys.",
+            "bak": "Are your elbows no lower than the keyboard?",
+            "kurtarma": "If your elbows are low, raise your seat.",
+            "ipucu": "Elbow level with the key."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Çekiliş anını hisset",
+          "anlatim": "Orta yerde bir tuşa çok yavaş bas. Tuşun ucundaki küçük parça yükselir, üstündeki tüy sapı tele dayanır ve teli çeker. Direncin bittiği anı parmağında ara.",
+          "bak": "Ses tam direnç bitince mi geldi?",
+          "kontrol": "Parmağın çekilişi sesle aynı anda duyuyor.",
+          "kurtarma": "Hissetmiyorsan daha da yavaş bas.",
+          "ipucu": "Diren, çek, bitti.",
+          "en": {
+            "baslik": "Feel the pluck",
+            "anlatim": "Press a key in the middle very slowly. A small piece at the end of the key rises, its quill meets the string and plucks it. Search with your finger for the moment the resistance ends.",
+            "bak": "Did the sound come just as the resistance ended?",
+            "kurtarma": "If you do not feel it, press even more slowly.",
+            "ipucu": "Resist, pluck, done."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kararlı Do",
+          "anlatim": "Orta Do'yu bul: klavyenin ortasında, ikili kısa tuş grubunun hemen solunda. Şimdi kararlı bas. Parmağın tuşa yakın başlasın. İki sayılık dört Do çal.",
+          "bak": "Parmağın yukarıdan düşmeden mi bastı?",
+          "kontrol": "Dört Do da net başlıyor.",
+          "kurtarma": "Ses çatallıysa daha kararlı ve yakından bas.",
+          "ipucu": "Yakın başla, kararlı bas.",
+          "en": {
+            "baslik": "A decided C",
+            "anlatim": "Find middle C: in the middle of the keyboard, just left of a pair of short keys. Now press with decision. Start with your finger close to the key. Play four Cs of two counts each.",
+            "bak": "Did you press without dropping the finger from above?",
+            "kurtarma": "If the start is uneven, press more firmly from close by.",
+            "ipucu": "Start close, press firmly.",
+            "yer": "Middle C"
+          },
+          "hedef": {
+            "notalar": "C4 C4 C4 C4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "Orta Do"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spinet-2",
+      "enstruman": "spinet",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sesi sen bitirirsin",
+      "en": "You end the note",
+      "alt": "Tuşu bırakınca kesilen ses",
+      "alt_en": "The sound stops when you release",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bırakışı dinle",
+          "anlatim": "Tuş basılı kaldıkça tel çınlar. Bırakınca küçük bir kumaş parçası teli susturur. Do'yu üç sayı tut, bir sayı bırak. Sonra Sol ile aynısını yap.",
+          "bak": "Sus sayısı gerçekten sessiz mi?",
+          "kontrol": "İki uzun ses, iki temiz kesiliş var.",
+          "kurtarma": "Kesiliş tıkırtılıysa tuşu daha yavaş kaldır.",
+          "ipucu": "Üç tut, bir sus.",
+          "en": {
+            "baslik": "Listen to the release",
+            "anlatim": "The string rings while the key stays down. When you let go, a small piece of cloth silences it. Hold C for three counts and release for one. Then do the same with G.",
+            "bak": "Is the rest count really silent?",
+            "kurtarma": "If the ending clatters, raise the key more slowly.",
+            "ipucu": "Hold three, rest one."
+          },
+          "hedef": {
+            "notalar": "C4 - G4 -",
+            "sureler": "3 1 3 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kısa ve uzun",
+          "anlatim": "Aynı tuşta uzunlukla oyna. Do bir sayı, bir sus; Do bir sayı, bir sus; sonra Do dört sayı. Gürlük aynı kalır, değişen yalnız ne zaman bıraktığındır.",
+          "bak": "Son Do ötekilerden çok daha uzun mu?",
+          "kontrol": "İki kısa, bir uzun Do duyuluyor.",
+          "kurtarma": "Kısaları tuşta unutuyorsan 'kaldır' diye say.",
+          "ipucu": "Bırakış da müziktir.",
+          "en": {
+            "baslik": "Short and long",
+            "anlatim": "Play with length on one key. C one count, rest one; C one count, rest one; then C for four. The loudness stays the same; only the moment of release changes.",
+            "bak": "Is the last C much longer than the others?",
+            "kurtarma": "If you forget to lift, say 'lift' as you count.",
+            "ipucu": "Releasing is music too."
+          },
+          "hedef": {
+            "notalar": "C4 - C4 - C4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bağlı beş ses",
+          "anlatim": "Eski kitap der ki: bastığın parmağı, sıradaki parmak hazır olana dek kaldırma. Do, Re, Mi, Fa birer sayı, Sol dört sayı. Sesler zincir gibi bağlansın.",
+          "bak": "Yeni ses gelmeden eskisi susmadı mı?",
+          "kontrol": "Beş ses arada boşluk olmadan çıkıyor.",
+          "kurtarma": "Kopuyorsa yalnız iki komşu sesle çalış.",
+          "ipucu": "Yeni hazır, eski kalkar.",
+          "en": {
+            "baslik": "Five joined notes",
+            "anlatim": "The old tutor says: do not move the finger that is down until the next one is ready. C, D, E, F one count each, G for four. Link the notes like a chain.",
+            "bak": "Did the old note last until the new one came?",
+            "kurtarma": "If it breaks, practice with just two neighbors.",
+            "ipucu": "New one ready, old one lifts."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4",
+            "sureler": "1 1 1 1 4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "spinet-3",
+      "enstruman": "spinet",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Az ayrık, eski usul",
+      "en": "Slightly apart, the old way",
+      "alt": "Bağlı ile kesik arasındaki dokunuş",
+      "alt_en": "A touch between joined and short",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Minicik boşluk",
+          "anlatim": "Eski klavye kitaplarında olağan dokunuş ne tam bağlı ne kesiktir: parmak, yeni sesten hemen önce kalkar. Do, Re, Mi, Re birer sayı, sonra Do iki, sus iki sayı. Aralar kıl payı olsun.",
+          "bak": "Sesler ayrık ama kopuk değil mi?",
+          "kontrol": "Her sesin başı ayrı seçiliyor.",
+          "kurtarma": "Boşluk büyüyorsa parmağını daha geç kaldır.",
+          "ipucu": "Kıl payı ara.",
+          "en": {
+            "baslik": "A tiny gap",
+            "anlatim": "In old keyboard books the usual touch is neither fully joined nor short: the finger lifts just before the next note. C, D, E, D one count each, then C two and rest two. Keep the gaps hair-thin.",
+            "bak": "Are the notes apart but not chopped?",
+            "kurtarma": "If the gap grows, lift later.",
+            "ipucu": "A hair of space."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 D4 C4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 66
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İkişer ikişer",
+          "anlatim": "Şimdi sesleri çift çift düşün: Do Re, Mi Fa, Sol Fa, Mi Re, sonra Do iki sayı. Çiftin içinde bağlı çal, çiftler arasında azıcık ayır.",
+          "bak": "Dört çifti sayabildin mi?",
+          "kontrol": "Ezgi ikili adımlarla ilerliyor.",
+          "kurtarma": "Çiftleri önce tek tek çal, sonra sırala.",
+          "ipucu": "Bağla, ayır, bağla, ayır.",
+          "en": {
+            "baslik": "Two by two",
+            "anlatim": "Now think of the notes in pairs: C D, E F, G F, E D, then C for two. Join the notes inside a pair and leave a little space between pairs.",
+            "bak": "Could you count four pairs?",
+            "kurtarma": "Play the pairs one at a time first, then in a row.",
+            "ipucu": "Join, part, join, part."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4 F4 E4 D4 C4",
+            "sureler": "1 1 1 1 1 1 1 1 2",
+            "tempo": 72
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç dokunuş yan yana",
+          "anlatim": "Do Mi Sol üçlüsünü üç kez çal, her ses bir sayı: önce bağlı, sonra kıl payı ayrık, sonra kısacık. Her üçlüden sonra bir sayı sus.",
+          "bak": "Üç tur birbirinden farklı mı?",
+          "kontrol": "Aynı sesler üç ayrı karakterde geliyor.",
+          "kurtarma": "Fark azsa birinciyi daha bağlı, sonuncuyu daha kısa yap.",
+          "ipucu": "Bağlı, ayrık, kısa.",
+          "en": {
+            "baslik": "Three touches side by side",
+            "anlatim": "Play C E G three times, one count per note: first joined, then slightly apart, then very short. Rest one count after each group.",
+            "bak": "Do the three rounds differ?",
+            "kurtarma": "If not, join the first more and shorten the last more.",
+            "ipucu": "Joined, apart, short."
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 - C4 E4 G4 - C4 E4 G4 -",
+            "sureler": "1 1 1 1 1 1 1 1 1 1 1 1",
+            "tempo": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "spinet-4",
+      "enstruman": "spinet",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Gürlük yerine zaman",
+      "en": "Time instead of loudness",
+      "alt": "Kuvvetle değil, uzunlukla vurgu",
+      "alt_en": "Accent by length, not by force",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Kuvveti dene",
+          "anlatim": "Do'yu önce hafif, sonra kuvvetli bas, ikişer sayı, iki kez. Bu çalgıda parmağın kuvveti sesin gürlüğünü değiştirmez. Kulağınla kendin doğrula.",
+          "bak": "İki basış arasında gürlük farkı yok gibi mi?",
+          "kontrol": "Sesler aynı gürlükte.",
+          "kurtarma": "Kuvvetli basınca tahta sesi artıyorsa yumuşat.",
+          "ipucu": "Kuvvet boşa gider.",
+          "en": {
+            "baslik": "Test your force",
+            "anlatim": "Press C gently, then strongly, two counts each, twice. On this instrument the force of your finger does not change the loudness. Check it with your own ear.",
+            "bak": "Is there hardly any difference in loudness?",
+            "kurtarma": "If pressing hard only adds key noise, ease off.",
+            "ipucu": "Force is wasted."
+          },
+          "hedef": {
+            "notalar": "C4 C4 C4 C4",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun olan öne çıkar",
+          "anlatim": "Vurguyu uzunlukla yap. Üçerli say: Do iki sayı, Re bir; Mi iki, Fa bir; Sol üç sayı. Uzun sesler kendiliğinden önemli duyulur.",
+          "bak": "Uzun sesler hep birde mi başladı?",
+          "kontrol": "Ezgi uzun, kısa diye salınıyor.",
+          "kurtarma": "Önce tek tuşta uzun kısa çal.",
+          "ipucu": "Uzun iki, kısa bir.",
+          "en": {
+            "baslik": "The long one stands out",
+            "anlatim": "Make an accent with length. Count in threes: C two counts, D one; E two, F one; G three. The long notes sound important by themselves.",
+            "bak": "Did the long notes always start on one?",
+            "kurtarma": "Play long short on a single key first.",
+            "ipucu": "Long two, short one."
+          },
+          "hedef": {
+            "notalar": "C4 D4 E4 F4 G4",
+            "sureler": "2 1 2 1 3",
+            "tempo": 84
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Önünde küçük sessizlik",
+          "anlatim": "Önemli bir sesten önce kısa bir sus koy. Mi, Fa, Sol birer sayı, bir sus, sonra üstteki Do dört sayı. Sessizlik, ardından gelen sesi büyütür.",
+          "bak": "Susta parmağın gerçekten kalktı mı?",
+          "kontrol": "Son Do beklenmiş gibi duyuluyor.",
+          "kurtarma": "Do'yu kaçırmamak için susarken elini oraya taşı.",
+          "ipucu": "Sus, sonra söyle.",
+          "en": {
+            "baslik": "A small silence before",
+            "anlatim": "Put a short rest before an important note. E, F, G one count each, a one-count rest, then the higher C for four. The silence makes the next note seem bigger.",
+            "bak": "Did your finger really lift in the rest?",
+            "kurtarma": "Use the rest to move your hand to C.",
+            "ipucu": "Pause, then speak."
+          },
+          "hedef": {
+            "notalar": "E4 F4 G4 - C5",
+            "sureler": "1 1 1 1 4",
+            "tempo": 66
+          }
+        }
+      ]
+    },
+    {
+      "id": "spinet-5",
+      "enstruman": "spinet",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Sol el de katılır",
+      "en": "The left hand joins",
+      "alt": "Kalın teller ve yankı",
+      "alt_en": "Lower strings and an echo",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir oktav aşağı",
+          "anlatim": "Sol elinle orta Do'nun altındaki Do'yu bul, yine ikili kısa grubun solunda. Do, Re, Mi, Fa birer sayı, Sol iki sayı. Kalın tellerin rengini dinle.",
+          "bak": "Beş parmak sırayla mı bastı?",
+          "kontrol": "Ezgi daha koyu renkte çıkıyor.",
+          "kurtarma": "Sol el geride kalıyorsa yalnız ilk üç sesi çal.",
+          "ipucu": "Sol el küçük parmakla başlar.",
+          "en": {
+            "baslik": "One octave down",
+            "anlatim": "With your left hand find the C below middle C, again left of a pair of short keys. C, D, E, F one count each, G for two. Listen to the color of the lower strings.",
+            "bak": "Did the five fingers press in order?",
+            "kurtarma": "If the left hand lags, play only the first three notes.",
+            "ipucu": "The left hand starts with the little finger.",
+            "yer": "Left hand"
+          },
+          "hedef": {
+            "notalar": "C3 D3 E3 F3 G3",
+            "sureler": "1 1 1 1 2",
+            "tempo": 60,
+            "yer": "Sol el"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Eller nöbetleşe",
+          "anlatim": "Sol el kalın Do iki sayı, sağ el Mi Sol birer sayı. Sonra sol el kalın Sol iki sayı, sağ el Re Sol birer sayı. En sonda sol el kalın Do'yu dört sayı tutsun.",
+          "bak": "Bir el susarken öteki mi çalıyor?",
+          "kontrol": "Kalın bir ses, iki ince ses sırası var.",
+          "kurtarma": "Önce yalnız sol elin üç sesini çal.",
+          "ipucu": "Sol iki, sağ bir bir.",
+          "en": {
+            "baslik": "Hands in turn",
+            "anlatim": "Left hand low C two counts, right hand E G one each. Then left hand low G two counts, right hand D G one each. At the end the left hand holds low C for four.",
+            "bak": "Does one hand play while the other rests?",
+            "kurtarma": "Play the three left-hand notes alone first.",
+            "ipucu": "Left two, right one one.",
+            "yer": "Low notes left hand, the rest right hand"
+          },
+          "hedef": {
+            "notalar": "C3 E4 G4 G3 D4 G4 C3",
+            "sureler": "2 1 1 2 1 1 4",
+            "tempo": 66,
+            "yer": "Kalın sesler sol el, ötekiler sağ el"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yankı oyunu",
+          "anlatim": "Sağ el Sol, Mi, Do birer sayı çalıp bir sayı sussun. Sol el aynı üç sesi bir oktav aşağıda yinelesin ve sussun. Bu çalgı gürlükle yankı yapamaz, sen yükseklikle yap.",
+          "bak": "İki cümlenin süreleri eş mi?",
+          "kontrol": "Aynı ezgi önce ince, sonra kalın geliyor.",
+          "kurtarma": "Sol elini susarken tuşlara hazırla.",
+          "ipucu": "İnce söyler, kalın yineler.",
+          "en": {
+            "baslik": "An echo game",
+            "anlatim": "The right hand plays G, E, C one count each and rests one. The left hand repeats the same three notes an octave lower and rests. This instrument cannot echo by loudness, so do it by height.",
+            "bak": "Are the two phrases equal in length?",
+            "kurtarma": "Prepare your left hand during the rest.",
+            "ipucu": "High says it, low repeats it.",
+            "yer": "Three notes right hand, three left hand"
+          },
+          "hedef": {
+            "notalar": "G4 E4 C4 - G3 E3 C3 -",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 72,
+            "yer": "Üç ses sağ el, üç ses sol el"
+          }
+        }
+      ]
+    },
+    {
+      "id": "spinet-6",
+      "enstruman": "spinet",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Spinet için küçük parça",
+      "en": "A small piece for spinet",
+      "alt": "Uzunluk, sus ve iki el bir arada",
+      "alt_en": "Length, rests and two hands together",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Açılış",
+          "anlatim": "Üçerli say. Sağ el: Do iki, Mi bir; Sol iki, Mi bir; Fa, Mi, Re birer; Do üç sayı. Uzunları öne çıkar, eşit üç sesi hafif ayır.",
+          "bak": "Dört ölçüyü sayabildin mi?",
+          "kontrol": "Salınan iki ölçü, yürüyen bir ölçü, bir duruş var.",
+          "kurtarma": "Üçüncü ölçüyü tek başına üç kez çal.",
+          "ipucu": "Uzun kısa, uzun kısa, üç adım, dur.",
+          "en": {
+            "baslik": "Opening",
+            "anlatim": "Count in threes. Right hand: C two, E one; G two, E one; F, E, D one each; C three. Bring out the long notes and part the three even ones slightly.",
+            "bak": "Could you count four bars?",
+            "kurtarma": "Play the third bar alone three times.",
+            "ipucu": "Long short, long short, three steps, stop.",
+            "yer": "Right hand"
+          },
+          "hedef": {
+            "notalar": "C4 E4 G4 E4 F4 E4 D4 C4",
+            "sureler": "2 1 2 1 1 1 1 3",
+            "tempo": 84,
+            "yer": "Sağ el"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Orta bölüm",
+          "anlatim": "Sol el kalın Sol bir, sağ el Si ve Re birer sayı. Sol el kalın Do bir, sağ el Mi ve Do birer sayı. Sonra sağ el Re iki sayı, bir sayı sus.",
+          "bak": "Ölçü başları kalın sesle mi geliyor?",
+          "kontrol": "Kalın bir sesin üstünde iki ince ses dönüyor.",
+          "kurtarma": "Kalın sesi çalınca parmağını hemen kaldır, elin serbest kalsın.",
+          "ipucu": "Kalın bir, ince iki.",
+          "en": {
+            "baslik": "Middle section",
+            "anlatim": "Left hand low G one count, right hand B and D one each. Left hand low C one, right hand E and C one each. Then right hand D for two and a one-count rest.",
+            "bak": "Do the bars start with a low note?",
+            "kurtarma": "Lift right after the low note so the hand is free.",
+            "ipucu": "One low, two high.",
+            "yer": "First notes of bars left hand, the rest right hand"
+          },
+          "hedef": {
+            "notalar": "G3 B3 D4 C3 E4 C4 D4 -",
+            "sureler": "1 1 1 1 1 1 2 1",
+            "tempo": 84,
+            "yer": "Ölçü başları sol el, ötekiler sağ el"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kapanış",
+          "anlatim": "Açılışa dönüp kısalt: Sol iki, Mi bir; Fa, Mi, Re birer; Do üç sayı; en sonda sol el kalın Do üç sayı. Son tuşu yavaş bırak ki kesiliş yumuşak olsun. Parça bu ders için yazıldı.",
+          "bak": "Son bırakış tıkırtısız mı?",
+          "kontrol": "Parça kalın Do'da sakince bitiyor.",
+          "kurtarma": "Son iki Do'yu birkaç kez ayrı çal.",
+          "ipucu": "Yavaş kaldır, sessizce bitir.",
+          "en": {
+            "baslik": "Closing",
+            "anlatim": "Return to the opening, shorter: G two, E one; F, E, D one each; C three; then the left hand plays low C for three. Release the last key slowly for a soft ending. This piece was written for this lesson.",
+            "bak": "Was the last release free of clatter?",
+            "kurtarma": "Play the last two Cs separately a few times.",
+            "ipucu": "Lift slowly, end quietly.",
+            "yer": "Last note left hand, the rest right hand"
+          },
+          "hedef": {
+            "notalar": "G4 E4 F4 E4 D4 C4 C3",
+            "sureler": "2 1 1 1 1 3 3",
+            "tempo": 84,
+            "yer": "Son ses sol el, ötekiler sağ el"
+          }
+        }
+      ]
+    }
+  ]
+}

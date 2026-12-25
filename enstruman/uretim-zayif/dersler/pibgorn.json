@@ -1,0 +1,450 @@
+{
+ "dersler": [
+  {
+   "id": "pibgorn-1",
+   "enstruman": "pibgorn",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "İki boynuz arasında bir boru",
+   "en": "A pipe between two horns",
+   "alt": "Tutuş, nefes ve kapalı Re",
+   "alt_en": "Hold, breath and the closed D",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Delikleri ört",
+     "anlatim": "Pibgorn, Galler'in iki ucu boynuzlu kamışlı çalgısıdır. Önde altı, arkada yukarıda bir delik var. Üstteki elinin başparmağı arkayı, üç parmağı üstteki delikleri örtsün. Alttaki elinin üç parmağı kalan üç deliğe gelsin.",
+     "bak": "Arkadaki delik de kapalı mı?",
+     "kontrol": "Yedi deliğin hepsi parmak altında.",
+     "kurtarma": "Sızıntı varsa parmak ucunu değil, ucun altındaki yumuşak yeri koy.",
+     "ipucu": "Altı önde, biri arkada.",
+     "en": {
+      "baslik": "Cover the holes",
+      "anlatim": "The pibgorn is a Welsh reed instrument with a horn at each end. It has six holes in front and one high up at the back. Let the thumb of your upper hand cover the back and its three fingers the top holes. Three fingers of the lower hand take the other three.",
+      "bak": "Is the back hole covered too?",
+      "kurtarma": "If air leaks, use the soft pad below the fingertip, not the tip.",
+      "ipucu": "Six in front, one behind."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Kamış boynuzun içinde",
+     "anlatim": "Üst boynuz ağızlık gibidir: içine üflersin, kamış onun içinde titreşir. Dudağın kamışa değmez. Alt uçtaki kıvrık boynuz sesi büyütür. Boynuzu dudaklarınla sar, dişlerine vurdurma.",
+     "bak": "Dudağın boynuzun kenarını iyice kapatıyor mu?",
+     "kontrol": "Üflediğinde yandan hava kaçmıyor.",
+     "kurtarma": "Kaçıyorsa boynuzu biraz çevirip yeniden yerleştir.",
+     "ipucu": "Üst boynuza üfle, alttaki büyütsün.",
+     "en": {
+      "baslik": "The reed is inside the horn",
+      "anlatim": "The upper horn is the mouthpiece: you blow into it and the reed vibrates inside. Your lips never touch the reed. The curved horn at the bottom makes the sound bigger. Seal your lips around the horn and do not knock it on your teeth.",
+      "bak": "Do your lips close off the rim?",
+      "kurtarma": "If air escapes, turn the horn slightly and settle it again.",
+      "ipucu": "Blow into the top horn, the bottom one amplifies."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Uzun Re",
+     "anlatim": "Re tonlu bir pibgorn'da bütün delikler kapalıyken Re duyulur. X nefesle başlayan sestir, çizgide ses uzar. Birde üfle, dörde kadar tut, sonra nefes alıp beşte yeniden başla. Başın dönerse bırak ve dinlen.",
+     "bak": "Ses dört sayı boyunca aynı yükseklikte mi?",
+     "kontrol": "İki uzun Re de dalgalanmadan sürüyor.",
+     "kurtarma": "Ses kayıyorsa nefesin değişiyordur; daha düz üfle.",
+     "ipucu": "Düz nefes, düz ses.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A long D",
+      "anlatim": "On a pibgorn in D, all holes covered gives D. X is a note started with the breath, on the dashes it goes on. Blow on one, hold to four, then breathe and start again on five. If you feel dizzy, stop and rest.",
+      "bak": "Does the pitch stay the same for four counts?",
+      "kurtarma": "If it drifts, your breath is changing; blow more evenly.",
+      "ipucu": "Even breath, even note."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pibgorn-2",
+   "enstruman": "pibgorn",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Alttaki elin merdiveni",
+   "en": "The lower hand's stairs",
+   "alt": "Re, Mi, Fa diyez ve Sol",
+   "alt_en": "D, E, F sharp and G",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Bir parmak kalkar: Mi",
+     "anlatim": "Pibgorn'da parmaklar düdükteki gibi alttan açılır. Birde kapalı Re çal. Üçte en alttaki parmağını kaldır: Mi. Beşte kapat, yedide yeniden kaldır. Çizgilerde ses sürsün, nefes kesilmesin.",
+     "bak": "Yalnız en alttaki delik mi açılıyor?",
+     "kontrol": "Re ile Mi dört kez yer değiştiriyor.",
+     "kurtarma": "Mi boğuksa üstteki delikler tam örtülü mü diye bak.",
+     "ipucu": "Kapalı Re, bir açık Mi.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One finger lifts: E",
+      "anlatim": "On the pibgorn the holes open from the bottom, as on a whistle. Play closed D on one. On three lift your lowest finger: E. Close on five, lift again on seven. Let the sound last through the dashes without breaking the breath.",
+      "bak": "Is only the lowest hole opening?",
+      "kurtarma": "If E is muffled, check that the holes above are fully covered.",
+      "ipucu": "Closed D, one open E."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki parmak: Fa diyez",
+     "anlatim": "Birde Re, ikide Mi. Üçte alttan ikinci parmağı da kaldır: Fa diyez. Dörtte ses uzasın. Beşte Mi, altıda Re gelir, yedi ve sekizde Re sürer. İki parmak sırayla kalkar, sırayla iner.",
+     "bak": "İnerken parmaklar aynı sırayla mı dönüyor?",
+     "kontrol": "Üç ses çıkıyor, sonra Re'ye iniyor.",
+     "kurtarma": "Takılıyorsan parmakları önce üflemeden oynat.",
+     "ipucu": "Bir, iki, geri.",
+     "hedef": {
+      "vurus": "X X X - X X - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two fingers: F sharp",
+      "anlatim": "D on one, E on two. On three lift the second finger from the bottom as well: F sharp. Let it last on four. E comes on five, D on six, and D stays for seven and eight. The two fingers lift in turn and land in turn.",
+      "bak": "Do the fingers come back in order?",
+      "kurtarma": "If you stumble, move the fingers first without blowing.",
+      "ipucu": "One, two, and back."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Alttaki el boşalıyor: Sol",
+     "anlatim": "Alttaki elin üç parmağı da kalkınca Sol çıkar; üstteki el kapalı kalır. Birde Re, ikide Mi, üçte Fa diyez, dörtte Sol. Beşte Sol'ü bir kez daha başlat ve sekize kadar tut.",
+     "bak": "Çalgı artık üstteki elinde güvende mi?",
+     "kontrol": "Dört basamak çıkıp uzun bir Sol'de duruyorsun.",
+     "kurtarma": "Çalgı sallanıyorsa Fa diyez'de dur, Sol'ü sonra ekle.",
+     "ipucu": "Alttaki el açık: Sol.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The lower hand is empty: G",
+      "anlatim": "When all three lower fingers are up you get G; the upper hand stays closed. D on one, E on two, F sharp on three, G on four. Start G once more on five and hold it to eight.",
+      "bak": "Is the instrument still steady?",
+      "kurtarma": "If it wobbles, stop at F sharp and add G later.",
+      "ipucu": "Lower hand open: G."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pibgorn-3",
+   "enstruman": "pibgorn",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Üstteki el katılıyor",
+   "en": "The upper hand joins in",
+   "alt": "La, Si ve Do diyez",
+   "alt_en": "A, B and C sharp",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Sol'den La'ya",
+     "anlatim": "Alttaki elin açık kalsın. Birde Sol. Üçte üstteki elin yüzük parmağını kaldır: La. Beşte Sol, yedide La. Üstteki elinin başparmağı arka delikten ayrılmasın.",
+     "bak": "Başparmağın yerinde mi?",
+     "kontrol": "Sol ve La sırayla, aynı güçte duyuluyor.",
+     "kurtarma": "La çatlarsa arka deliğin kapalı olduğunu yokla.",
+     "ipucu": "Yüzük kalkar: La.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 63,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "From G to A",
+      "anlatim": "Leave the lower hand open. G on one. On three lift the ring finger of the upper hand: A. G on five, A on seven. The upper thumb must not leave the back hole.",
+      "bak": "Is your thumb in place?",
+      "kurtarma": "If A cracks, check that the back hole is closed.",
+      "ipucu": "Ring finger up: A."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Si ve Do diyez",
+     "anlatim": "Birde Sol, ikide La. Üçte orta parmak da kalksın: Si. Dörtte işaret parmağı da kalksın: Do diyez. Şimdi yalnız başparmak kapalı. Beşte Si, altıda La, yedide Sol, sekizde ses uzasın.",
+     "bak": "Do diyez'de çalgıyı ne taşıyor?",
+     "kontrol": "Dört ses çıkıyor, üç ses iniyor.",
+     "kurtarma": "Çalgı kayıyorsa Do diyez'i atla, Si'de dön.",
+     "ipucu": "Orta: Si. İşaret: Do diyez.",
+     "hedef": {
+      "vurus": "X X X X X X X -",
+      "tempo": 63,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "B and C sharp",
+      "anlatim": "G on one, A on two. On three lift the middle finger too: B. On four lift the index as well: C sharp. Only the thumb is closed now. B on five, A on six, G on seven, and let it last on eight.",
+      "bak": "What is carrying the instrument on C sharp?",
+      "kurtarma": "If it slips, skip C sharp and turn round at B.",
+      "ipucu": "Middle: B. Index: C sharp."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yedi basamak",
+     "anlatim": "Alttan başla: Re, Mi, Fa diyez, Sol, La, Si, Do diyez birer sayı. Sekizde sus ve nefes al. Sonra dokuzda Do diyez'le başlayıp aynı yoldan in; on beşte Re gelir, on altıda sus.",
+     "bak": "Her sayıda tek parmak mı oynuyor?",
+     "kontrol": "Yedi ses çıkıyor, bir nefes, yedi ses iniyor.",
+     "kurtarma": "Uzun gelirse Sol'de dur, geri dön.",
+     "ipucu": "Her sayıya bir parmak.",
+     "hedef": {
+      "vurus": "X X X X X X X - X X X X X X X -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Seven steps",
+      "anlatim": "Start at the bottom: D, E, F sharp, G, A, B, C sharp, one count each. Rest and breathe on eight. Then begin on nine with C sharp and go down the same way; D comes on fifteen, rest on sixteen.",
+      "bak": "Does just one finger move per count?",
+      "kurtarma": "If it is too long, stop at G and turn back.",
+      "ipucu": "One finger per count."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pibgorn-4",
+   "enstruman": "pibgorn",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Başparmağın sesi",
+   "en": "The thumb's note",
+   "alt": "İnce Re ve sekizli",
+   "alt_en": "High D and the octave",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "İnce Re'yi ara",
+     "anlatim": "İnce Re için başparmak ve üst işaret parmağı açık, öbür beş delik kapalı olsun. Birde başla, dörde kadar tut, beşte yeniden dene. Çalgılar birbirinin aynı değildir: olmazsa üst orta parmağı da aç.",
+     "bak": "Hangi parmak düzeni daha temiz?",
+     "kontrol": "Kendi çalgında ince Re'yi veren düzeni buldun.",
+     "kurtarma": "Ses çıkmıyorsa önce kapalı Re çal, sonra yeniden dene.",
+     "ipucu": "Başparmak açık, alt parmaklar kapalı.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Look for high D",
+      "anlatim": "For high D open the thumb and the upper index and keep the other five holes closed. Start on one, hold to four, try again on five. No two instruments are alike: if it fails, open the upper middle finger too.",
+      "bak": "Which fingering is cleaner?",
+      "kurtarma": "If nothing sounds, play the closed D first, then try again.",
+      "ipucu": "Thumb open, lower fingers closed."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki Re",
+     "anlatim": "Kalın Re'de yedi delik kapalıdır, ince Re'de başparmak ve işaret parmağı kalkar. Birde kalın, üçte ince, beşte kalın, yedide ince Re çal. İki ses birbirinin incesi ve kalını gibi duyulmalı.",
+     "bak": "İki Re akraba gibi mi duyuluyor?",
+     "kontrol": "Kalın ve ince Re dört kez yer değiştiriyor.",
+     "kurtarma": "İnce Re kalırsa nefesini değiştirmeden parmaklara bak.",
+     "ipucu": "İki parmak, bir oktav.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 58,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two Ds",
+      "anlatim": "For low D all seven holes are closed; for high D the thumb and index lift. Play low on one, high on three, low on five, high on seven. The two should sound like the same note, one above the other.",
+      "bak": "Do the two Ds sound related?",
+      "kurtarma": "If high D fails, keep the breath as it is and look at the fingers.",
+      "ipucu": "Two fingers, one octave."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Tepeden iniş",
+     "anlatim": "Birde ince Re, ikide Si, üçte La, dörtte Sol. Beşte La, altıda Si, yedide ince Re, sekizde uzasın. İnce Re'den Si'ye geçerken kapalı delikler açılır, açık olanlar kapanır.",
+     "bak": "Bütün parmaklar birlikte mi değişiyor?",
+     "kontrol": "İnce Re'den inip yine ona dönüyorsun.",
+     "kurtarma": "Yalnız ince Re ile Si'yi dört kez sırayla çal.",
+     "ipucu": "Açık kapanır, kapalı açılır.",
+     "hedef": {
+      "vurus": "X X X X X X X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Down from the top",
+      "anlatim": "High D on one, B on two, A on three, G on four. A on five, B on six, high D on seven, lasting through eight. From high D to B every closed hole opens and every open one closes.",
+      "bak": "Do all the fingers change together?",
+      "kurtarma": "Alternate just high D and B four times.",
+      "ipucu": "Open closes, closed opens."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pibgorn-5",
+   "enstruman": "pibgorn",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Titreyen ses",
+   "en": "A trembling note",
+   "alt": "Alt deliklerle süs ve yarım sayı",
+   "alt_en": "Ornament with the lower holes, and half counts",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Aynı sesten üç tane",
+     "anlatim": "Sol'de kal, parmakların hiç oynamasın. Birde, ikide ve üçte nefesle ayrı ayrı başlat, dörtte sus. İkinci ölçüde de üç Sol, bir sus. Nefesi göğsünden kısa bir \"ha\" der gibi ver.",
+     "bak": "Üç başlangıç da duyuluyor mu?",
+     "kontrol": "İki kez üçer Sol ve birer sus var.",
+     "kurtarma": "Sesler yapışıyorsa aralarını biraz aç.",
+     "ipucu": "Parmak durur, nefes vurur.",
+     "hedef": {
+      "vurus": "X X X - X X X -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Three of the same",
+      "anlatim": "Stay on G and keep the fingers still. Start the note separately with the breath on one, two and three, rest on four. Three Gs and a rest again in the second bar. Give the breath from your chest like a short \"ha\".",
+      "bak": "Can you hear three beginnings?",
+      "kurtarma": "If the notes stick together, leave a little more room between them.",
+      "ipucu": "Fingers rest, breath beats."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Alttaki parmaklar titresin",
+     "anlatim": "Bu, çalanların sevdiği bir süstür. La'yı birde başlat, dörde kadar tut; bu sırada alttaki elin parmaklarını deliklerine hızlıca indirip kaldır. Beşte aynı La'yı süssüz çal ve karşılaştır.",
+     "bak": "Ses yükseklik mi değiştiriyor, titriyor mu?",
+     "kontrol": "İlk La dalgalı, ikincisi düz duyuluyor.",
+     "kurtarma": "La bozuluyorsa yalnız en alttaki parmağı kullan.",
+     "ipucu": "Üst el tutar, alt el titretir.",
+     "hedef": {
+      "vurus": "X - - - X - - -",
+      "tempo": 56,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Let the lower fingers tremble",
+      "anlatim": "Players love this ornament. Start A on one and hold it to four while the fingers of the lower hand quickly tap their holes. On five play the same A plain and compare.",
+      "bak": "Does the pitch jump or shimmer?",
+      "kurtarma": "If A breaks up, use only the lowest finger.",
+      "ipucu": "Upper hand holds, lower hand shimmers."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir sayıya iki ses",
+     "anlatim": "Burada D, nefesle başlattığın kısa bir La'dır; her sayı ikiye bölünür. Bir, bir-ve, iki, üç, üç-ve ve dört'te çal: kısa-kısa-uzun, kısa-kısa-uzun. Ayağınla yalnız sayıları vur. Yorulursan dinlen.",
+     "bak": "Ayağın düzenli dört vuruş yapıyor mu?",
+     "kontrol": "İki kez kısa-kısa-uzun duyuyorsun.",
+     "kurtarma": "Önce el çırparak kalıbı öğren.",
+     "ipucu": "Bir-ve iki, üç-ve dört.",
+     "hedef": {
+      "desen": "DDD-DDD-",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Two notes in one count",
+      "anlatim": "Here D is a short A started with the breath; each count splits in two. Play on one, one-and, two, three, three-and and four: short-short-long, short-short-long. Tap only the counts with your foot. Rest when tired.",
+      "bak": "Is your foot tapping four even beats?",
+      "kurtarma": "Learn the pattern by clapping first.",
+      "ipucu": "One-and two, three-and four."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pibgorn-6",
+   "enstruman": "pibgorn",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Sığırtmacın küçük havası",
+   "en": "The cowherd's little air",
+   "alt": "Derslerdeki seslerle bir parça",
+   "alt_en": "A piece from the notes you know",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Çağrı",
+     "anlatim": "18. yüzyıldan bir mektup, inekleri toplarken boynuzlu borularını çalan genç çiftçileri anlatır. Bu hava onların ezgisi değil, ders için yazıldı. Birde Re, ikide Fa diyez, üçte Sol, dörtte La; beşte La yeniden başlar, sekize kadar uzar.",
+     "bak": "Çağrı La'da asılı kalıyor mu?",
+     "kontrol": "Dört kısa ses ve uzun bir La var.",
+     "kurtarma": "Re'den Fa diyez'e iki parmağı birlikte kaldır.",
+     "ipucu": "Re, Fa diyez, Sol, La.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The call",
+      "anlatim": "An 18th-century letter describes young farmhands piping on their horn pipes as they gathered the cows. This air is not their tune; it was written for the lesson. D on one, F sharp on two, G on three, A on four; A starts again on five and lasts to eight.",
+      "bak": "Does the call hang on A?",
+      "kurtarma": "From D to F sharp lift two fingers together.",
+      "ipucu": "D, F sharp, G, A."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Yanıt",
+     "anlatim": "Birde Si, ikide La, üçte Sol, dörtte Mi. Beşte Re başlar ve sekize kadar uzar. Sol'den Mi'ye alttaki elin üst iki parmağı birlikte iner. Yanıt, çağrının sorduğunu eve getirir.",
+     "bak": "Son Re dinlenmiş gibi mi?",
+     "kontrol": "Beş ses iniyor, Re'de duruyor.",
+     "kurtarma": "Sol ile Mi'yi ayrıca sekiz kez değiştir.",
+     "ipucu": "Si, La, Sol, Mi, Re.",
+     "hedef": {
+      "vurus": "X X X X X - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The answer",
+      "anlatim": "B on one, A on two, G on three, E on four. D starts on five and lasts to eight. From G to E the upper two fingers of the lower hand land together. The answer brings the call home.",
+      "bak": "Does the final D feel at rest?",
+      "kurtarma": "Swap G and E eight times on their own.",
+      "ipucu": "B, A, G, E, D."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çağrı ve yanıt",
+     "anlatim": "Şimdi ikisini arka arkaya çal: ilk sekiz sayı çağrı, ikinci sekiz sayı yanıt. Uzun La'nın son sayısında çabuk bir nefes al. İstersen son Re'den önce küçük bir titretme ekle. Başın dönerse dur ve dinlen.",
+     "bak": "Nefes ezgiyi bölüyor mu?",
+     "kontrol": "İki cümle bir bütün gibi, sonda Re.",
+     "kurtarma": "Nefes yetmiyorsa uzun La'yı üç sayı tut.",
+     "ipucu": "Çağır, nefes al, yanıtla.",
+     "hedef": {
+      "vurus": "X X X X X - - - X X X X X - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Call and answer",
+      "anlatim": "Now play them back to back: the call for eight counts, the answer for eight. Snatch a breath on the last count of the long A. Add a little shimmer before the last D if you like. If you feel dizzy, stop and rest.",
+      "bak": "Does the breath break the tune?",
+      "kurtarma": "If you run short, hold the long A for only three counts.",
+      "ipucu": "Call, breathe, answer."
+     }
+    }
+   ]
+  }
+ ]
+}

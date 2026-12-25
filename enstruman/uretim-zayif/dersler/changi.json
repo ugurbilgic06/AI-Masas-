@@ -1,0 +1,452 @@
+{
+  "dersler": [
+    {
+      "id": "changi-1",
+      "enstruman": "changi",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Dizindeki küçük arp",
+      "en": "The little harp on your knees",
+      "alt": "Çangiyi yerleştir, en pes teli çek",
+      "alt_en": "Settle the changi and pluck the lowest string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Dizlerine dik koy",
+          "anlatim": "Çangi, Gürcistan'ın Svaneti dağlarından gelen köşeli bir arptır. Otur ve onu dizlerinin üstüne dik koy. Kısa teller senden uzağa, uzun teller sana baksın. Çalgın yoksa ritimleri masaya vur, notaları söyle.",
+          "bak": "Uzun teller sana yakın mı?",
+          "kontrol": "Çalgı dizlerinde dik duruyor ve bütün tellere uzanabiliyorsun.",
+          "kurtarma": "Kısa teller sana bakıyorsa çalgıyı çevir.",
+          "ipucu": "Uzun yakında, kısa uzakta.",
+          "en": {
+            "baslik": "Stand it on your knees",
+            "anlatim": "The changi is an angular harp from the Svaneti mountains of Georgia. Sit down and stand it upright on your knees. The short strings point away from you, the long ones face you. No instrument? Tap the rhythms on a table and sing the notes.",
+            "bak": "Are the long strings close to you?",
+            "kurtarma": "If the short strings face you, turn the instrument round.",
+            "ipucu": "Long near, short far."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun teli çek",
+          "anlatim": "Çangi parmakla çekilerek çalınır. En uzun teli yavaşça çek ve bırak. X bir çekiştir. Birde ve üçte çek, ikide ve dörtte telin çınlamasını dinle.",
+          "bak": "Tel çekişten sonra serbestçe titriyor mu?",
+          "kontrol": "İki çekişin arasında tel çınlamayı sürdürüyor.",
+          "kurtarma": "Ses hemen kesiliyorsa parmağını telin üstünde bırakma.",
+          "ipucu": "Çek ve bırak.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Pluck the long string",
+            "anlatim": "The changi is played by plucking with the fingers. Pluck the longest string gently and let go. X is one pluck. Pluck on one and three, listen to the ring on two and four.",
+            "bak": "Does the string move freely after the pluck?",
+            "kurtarma": "If the sound dies at once, do not leave your finger on the string.",
+            "ipucu": "Pluck and let go."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk iki ses",
+          "anlatim": "Altı telli çangide en uzun tel Fa, yanındaki Sol sesini verir. Fa, Fa, Sol, Sol çal; sonra Fa'yı iki vuruş, bir daha iki vuruş uzat. Her ses için yalnız kendi telini çek.",
+          "bak": "Sol, Fa'dan biraz daha ince mi?",
+          "kontrol": "İki komşu telin farkını duyuyorsun.",
+          "kurtarma": "Yan tel de ses veriyorsa parmağını daha az daldır.",
+          "ipucu": "Fa, Fa, Sol, Sol.",
+          "hedef": {
+            "notalar": "F3 F3 G3 G3 F3 F3",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60,
+            "yer": "En uzun iki tel"
+          },
+          "en": {
+            "baslik": "The first two notes",
+            "anlatim": "On a six-string changi the longest string gives F and its neighbor gives G. Play F, F, G, G; then hold F for two beats, and again for two. Pluck only the string you need for each note.",
+            "bak": "Is G a little higher than F?",
+            "kurtarma": "If the next string sounds too, dip your finger in less.",
+            "ipucu": "F, F, G, G.",
+            "yer": "The two longest strings"
+          }
+        }
+      ]
+    },
+    {
+      "id": "changi-2",
+      "enstruman": "changi",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Üç uzun tel",
+      "en": "Three long strings",
+      "alt": "Fa, Sol, La ile yürü",
+      "alt_en": "Walk with F, G and A",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "La'yı ekle",
+          "anlatim": "Üçüncü tel La sesidir. Teller senden uzaklaştıkça kısalır ve ses incelir. Fa, Sol, La diye çık; La'yı iki vuruş çınlat. Sonra La, Sol, Fa diye in ve Fa'yı uzat.",
+          "bak": "Çıkarken elin senden uzağa mı gidiyor?",
+          "kontrol": "Ses üç basamak çıkıp üç basamak iniyor.",
+          "kurtarma": "Teli kaçırırsan önce çalmadan parmağınla sırayı göster.",
+          "ipucu": "Uzağa git, ses incelsin.",
+          "hedef": {
+            "notalar": "F3 G3 A3 A3 G3 F3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Add A",
+            "anlatim": "The third string is A. As the strings move away from you they get shorter and higher. Climb F, G, A and let A ring for two beats. Then come down A, G, F and hold F.",
+            "bak": "Does your hand move away from you as you climb?",
+            "kurtarma": "If you miss a string, first point along the row without playing.",
+            "ipucu": "Move away, sound rises."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanından atla",
+          "anlatim": "Şimdi ortadaki teli geçiyoruz. Fa'dan La'ya atla, sonra Sol'e dön. Sıra: Fa, La, Sol, Fa; ardından Fa, La, Fa. Son Fa iki vuruştur.",
+          "bak": "Atlarken Sol teli sessiz kaldı mı?",
+          "kontrol": "Fa ile La arasında istenmeyen bir ses yok.",
+          "kurtarma": "Sol teli ötüyorsa parmağını tellerin üstünden kaldırarak taşı.",
+          "ipucu": "Üstünden atla.",
+          "hedef": {
+            "notalar": "F3 A3 G3 F3 F3 A3 F3",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Skip over",
+            "anlatim": "Now we pass the middle string. Jump from F to A, then come back to G. Order: F, A, G, F; then F, A, F. The last F lasts two beats.",
+            "bak": "Did the G string stay silent during the jump?",
+            "kurtarma": "If G sounds, lift your finger clear of the strings as you move.",
+            "ipucu": "Jump right over."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sus da müziktir",
+          "anlatim": "Bir ses seç, örneğin Sol. Birde ve ikide çek, üçte sus, dörtte yine çek. Suslarda teli elinle durdurma, bırak çınlasın.",
+          "bak": "Üçte parmağın havada mı?",
+          "kontrol": "Üçüncü vuruşta yeni bir çekiş duymuyorsun.",
+          "kurtarma": "Üçte de çekiyorsan yüksek sesle 'çek, çek, bekle, çek' de.",
+          "ipucu": "Çek, çek, bekle, çek.",
+          "hedef": {
+            "vurus": "X X - X X X - X",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Rests are music too",
+            "anlatim": "Choose one note, G for example. Pluck on one and two, rest on three, pluck again on four. Do not stop the string by hand in the rests, let it ring.",
+            "bak": "Is your finger in the air on three?",
+            "kurtarma": "If you also pluck on three, say aloud 'pluck, pluck, wait, pluck'.",
+            "ipucu": "Pluck, pluck, wait, pluck."
+          }
+        }
+      ]
+    },
+    {
+      "id": "changi-3",
+      "enstruman": "changi",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Kısa teller",
+      "en": "The short strings",
+      "alt": "Si, Do, Re ve altı telin hepsi",
+      "alt_en": "B, C, D and all six strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Uzaktaki üç tel",
+          "anlatim": "Senden uzaktaki üç kısa tel sırayla Si, Do ve Re'dir. En kısa tel, en ince sesi verir. Si, Do, Re diye çık, Re'yi iki vuruş çınlat; sonra Re, Do, Si diye in.",
+          "bak": "En uzaktaki tel en ince ses mi?",
+          "kontrol": "Üç ince sesi sırayla duyuyorsun.",
+          "kurtarma": "Uzanmak zorsa önce yalnız Re'yi, sonra üçünü çal.",
+          "ipucu": "Si, Do, Re.",
+          "hedef": {
+            "notalar": "B3 C4 D4 D4 C4 B3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "The three far strings",
+            "anlatim": "The three short strings farthest from you are B, C and D in order. The shortest string gives the highest sound. Climb B, C, D and let D ring for two beats; then come down D, C, B.",
+            "bak": "Is the farthest string the highest?",
+            "kurtarma": "If the reach is hard, play only D first, then all three.",
+            "ipucu": "B, C, D."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Altı basamak yukarı",
+          "anlatim": "Bütün telleri sırayla çal: Fa, Sol, La, Si, Do, Re. İlk beş ses birer vuruş, Re üç vuruş sürer. Acele etme, her tel eşit aralıkla gelsin.",
+          "bak": "Hiç tel atlamadan sona vardın mı?",
+          "kontrol": "Altı ses basamak basamak inceliyor.",
+          "kurtarma": "Şaşırırsan üç tel çal, dur, sonra üç tel daha çal.",
+          "ipucu": "Altı tel, altı basamak.",
+          "hedef": {
+            "notalar": "F3 G3 A3 B3 C4 D4",
+            "sureler": "1 1 1 1 1 3",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Six steps up",
+            "anlatim": "Play every string in order: F, G, A, B, C, D. The first five last one beat each, D lasts three. Do not rush, let each string come evenly.",
+            "bak": "Did you reach the end without skipping a string?",
+            "kurtarma": "If you get lost, play three strings, stop, then play three more.",
+            "ipucu": "Six strings, six steps."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yukarıdan geri dön",
+          "anlatim": "Şimdi en kısa telden başla ve kendine doğru gel: Re, Do, Si, La, Sol, Fa. Son Fa üç vuruş çınlasın.",
+          "bak": "Elin sana doğru yaklaşıyor mu?",
+          "kontrol": "Ses basamak basamak kalınlaşıp Fa'da duruyor.",
+          "kurtarma": "İnişte hızlanıyorsan her telde sayıyı yüksek sesle söyle.",
+          "ipucu": "Uzaktan yakına, inceden kalına.",
+          "hedef": {
+            "notalar": "D4 C4 B3 A3 G3 F3",
+            "sureler": "1 1 1 1 1 3",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Come back down",
+            "anlatim": "Now start from the shortest string and come toward yourself: D, C, B, A, G, F. Let the last F ring for three beats.",
+            "bak": "Is your hand coming closer to you?",
+            "kurtarma": "If you speed up on the way down, count aloud on each string.",
+            "ipucu": "Far to near, high to low."
+          }
+        }
+      ]
+    },
+    {
+      "id": "changi-4",
+      "enstruman": "changi",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Teller birlikte",
+      "en": "Strings together",
+      "alt": "Üç teli aynı anda çek",
+      "alt_en": "Pluck three strings at once",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Tek ve üçlü",
+          "anlatim": "Çangide aynı anda en çok üç tel çekilir. D: en uzun tek tel. T: aynı anda çekilen üç kısa tel. Birde D, üçte T; ikide ve dörtte dinle.",
+          "bak": "Üç tel tam aynı anda mı başlıyor?",
+          "kontrol": "Bir pes ses ve ona cevap veren toplu bir ses duyuyorsun.",
+          "kurtarma": "Teller art arda geliyorsa önce iki telle dene.",
+          "ipucu": "Bir tel, üç tel.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One and three",
+            "anlatim": "On the changi up to three strings are plucked at once. D: the longest string alone. T: three short strings plucked together. D on one, T on three; listen on two and four.",
+            "bak": "Do the three strings start exactly together?",
+            "kurtarma": "If they come one after another, try with two strings first.",
+            "ipucu": "One string, three strings."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir pes, iki toplu",
+          "anlatim": "Bu bir alıştırma. Birde D ile pes teli çek; ikide ve üçte T ile üç teli birlikte çek; dörtte sus. Elin yorulursa bırak ve dinlen.",
+          "bak": "Dörtte tellerin sönüşünü dinliyor musun?",
+          "kontrol": "Bir, iki toplu ses ve bir boşluk sırayla geliyor.",
+          "kurtarma": "Zor geliyorsa T yerine tek kısa tel çek.",
+          "ipucu": "Pes, toplu, toplu, sus.",
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One low, two together",
+            "anlatim": "This is an exercise. On one pluck the low string D; on two and three pluck three strings together, T; rest on four. If your hand tires, put it down and rest.",
+            "bak": "Do you listen to the strings fade on four?",
+            "kurtarma": "If it is hard, pluck one short string instead of T.",
+            "ipucu": "Low, together, together, rest."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Topluluğu aç",
+          "anlatim": "Üç sesi bu kez tek tek dinle: Fa, La, Do. Çık ve in: Fa, La, Do, La; sonra Fa, La ve iki vuruşluk Fa. Bu üç tel arasında hep bir tel atlıyorsun.",
+          "bak": "Aradaki telleri geçebildin mi?",
+          "kontrol": "Bir atlayarak giden üç ayrı ses duyuyorsun.",
+          "kurtarma": "Karışırsa yalnız Fa ile La arasında gidip gel.",
+          "ipucu": "Fa, atla, La, atla, Do.",
+          "hedef": {
+            "notalar": "F3 A3 C4 A3 F3 A3 F3",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Open the group",
+            "anlatim": "This time hear three notes one by one: F, A, C. Go up and down: F, A, C, A; then F, A and a two-beat F. Between these strings you always skip one.",
+            "bak": "Did you pass the strings in between?",
+            "kurtarma": "If it gets muddled, go back and forth between F and A only.",
+            "ipucu": "F, skip, A, skip, C."
+          }
+        }
+      ]
+    },
+    {
+      "id": "changi-5",
+      "enstruman": "changi",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Şarkının altında",
+      "en": "Under the song",
+      "alt": "Söylerken eşlik et",
+      "alt_en": "Accompany while you sing",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kim söylüyor, kim eşlik ediyor?",
+          "anlatim": "Çangi şarkılara ve halka danslarına eşlik eder. Bazen yaylı çuniri de katılır; o zaman çuniri çoğu kez şarkıcıyı izler, çangi akorları çalar. Bir Svan kaydı aç ve çekilen telleri bul.",
+          "bak": "Yayın uzun sesi ile çekilen telin sönen sesini ayırdın mı?",
+          "kontrol": "Kayıtta çangiyi parmağınla işaret edebiliyorsun.",
+          "kurtarma": "Bulamazsan önce yalnız çangi çalınan bir kayıt dinle.",
+          "ipucu": "Çuniri uzar, çangi çınlar.",
+          "en": {
+            "baslik": "Who sings, who accompanies?",
+            "anlatim": "The changi accompanies songs and round dances. Sometimes the bowed chuniri joins in; then the chuniri often follows the singer and the changi plays chords. Play a Svan recording and find the plucked strings.",
+            "bak": "Could you tell the long bowed sound from the fading plucked one?",
+            "kurtarma": "If you cannot find it, listen to a solo changi recording first.",
+            "ipucu": "Chuniri lasts, changi rings."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Ses tut, tel çek",
+          "anlatim": "Rahat bir sesle 'la' de ve uzat. Altından çal: birde ve ikide D ile en uzun tel, üçte T ile üç kısa tel birlikte, dörtte sus. Nefesin bitince dur, yeniden başla.",
+          "bak": "Çalarken sesin titremeden sürüyor mu?",
+          "kontrol": "Kendi sesin ve çangi aynı anda duyuluyor.",
+          "kurtarma": "Zorsa önce yalnız çal, sonra sesini ekle.",
+          "ipucu": "Sen uzat, tel saysın.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Hold a note, pluck the strings",
+            "anlatim": "Sing 'la' in a comfortable voice and hold it. Play underneath: D, the longest string, on one and two; T, three short strings together, on three; rest on four. When you run out of breath, stop and start again.",
+            "bak": "Does your voice stay steady while you play?",
+            "kurtarma": "If it is hard, play alone first, then add your voice.",
+            "ipucu": "You hold, the strings count."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Söyle ve çal",
+          "anlatim": "Şimdi aynı ezgiyi hem söyle hem çal: Sol, La, Si, La; sonra Sol, La ve iki vuruşluk Sol. Bizim yazdığımız dar aralıklı bir alıştırmadır.",
+          "bak": "Sesin tellerle aynı yerde mi iniyor?",
+          "kontrol": "Kendi sesinle telin sesi birbirine karışıyor.",
+          "kurtarma": "Sana pes ya da ince gelirse yalnız mırıldan.",
+          "ipucu": "Sol, La, Si, La, Sol.",
+          "hedef": {
+            "notalar": "G3 A3 B3 A3 G3 A3 G3",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 66
+          },
+          "en": {
+            "baslik": "Sing and play",
+            "anlatim": "Now sing and play the same tune: G, A, B, A; then G, A and a two-beat G. It is a narrow exercise we wrote.",
+            "bak": "Does your voice come down where the strings do?",
+            "kurtarma": "If it is too low or high for you, just hum.",
+            "ipucu": "G, A, B, A, G."
+          }
+        }
+      ]
+    },
+    {
+      "id": "changi-6",
+      "enstruman": "changi",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük Svaneti gecesi",
+      "en": "A small Svaneti evening",
+      "alt": "Soru, cevap ve kendi küçük parçan",
+      "alt_en": "Question, answer and your own small piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru ve cevap",
+          "anlatim": "İlk yarı soru gibi yukarıda kalır: La, Si, Do, iki vuruşluk Re ve üç vuruşluk Do. İkinci yarı cevap verip iner: Si, La, Sol ve beş vuruşluk Fa. Alıştırmayı biz yazdık.",
+          "bak": "Cevap Fa'da dinleniyor mu?",
+          "kontrol": "İlk yarı açık, ikinci yarı bitmiş gibi duyuluyor.",
+          "kurtarma": "Uzunsa önce yalnız cevabı çal.",
+          "ipucu": "Soru yukarıda, cevap aşağıda.",
+          "hedef": {
+            "notalar": "A3 B3 C4 D4 C4 B3 A3 G3 F3",
+            "sureler": "1 1 1 2 3 1 1 1 5",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Question and answer",
+            "anlatim": "The first half stays up like a question: A, B, C, a two-beat D and a three-beat C. The second half answers and comes down: B, A, G and a five-beat F. We wrote this exercise.",
+            "bak": "Does the answer come to rest on F?",
+            "kurtarma": "If it is long, play only the answer first.",
+            "ipucu": "Question up, answer down."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Vuruşu ikiye böl",
+          "anlatim": "Yarım vuruşluk sesler iki kat sık gelir. Fa bir vuruş; Sol ve La yarımşar; Si bir vuruş; La bir vuruş. Sonra Sol, La yarımşar, Sol bir vuruş, Fa iki vuruş.",
+          "bak": "Yarımlar eşit aralıklı mı?",
+          "kontrol": "Uzun, kısa kısa, uzun, uzun diye duyuluyor.",
+          "kurtarma": "Takılırsan yarımları da birer vuruş çal, sonra hızlandır.",
+          "ipucu": "Bir, iki ve, üç, dört.",
+          "hedef": {
+            "notalar": "F3 G3 A3 B3 A3 G3 A3 G3 F3",
+            "sureler": "1 0.5 0.5 1 1 0.5 0.5 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Split the beat",
+            "anlatim": "Half-beat notes come twice as often. F one beat; G and A half each; B one beat; A one beat. Then G and A half each, G one beat, F two beats.",
+            "bak": "Are the half beats evenly spaced?",
+            "kurtarma": "If you stumble, play the halves as full beats, then speed up.",
+            "ipucu": "One, two and, three, four."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yaşlı adamın arpı",
+          "anlatim": "Svaneti'de çangi hüzün çalgısı sayılır; ilk çangiyi oğlunu yitiren yaşlı bir adamın yaptığı anlatılır. Bu yavaş parçayı biz yazdık: Re, Do, Si, La ikişer vuruş; Sol, La birer; son Fa dört vuruş.",
+          "bak": "Her sesin sönüşünü bekledin mi?",
+          "kontrol": "Parça ağır ağır iniyor ve Fa'da bitiyor.",
+          "kurtarma": "Acele ediyorsan her sesten sonra bir nefes al.",
+          "ipucu": "Yavaş in, uzun bitir.",
+          "hedef": {
+            "notalar": "D4 C4 B3 A3 G3 A3 F3",
+            "sureler": "2 2 2 2 1 1 4",
+            "tempo": 54
+          },
+          "en": {
+            "baslik": "The old man's harp",
+            "anlatim": "In Svaneti the changi counts as an instrument of sorrow; a legend says the first one was made by an old man who had lost his son. We wrote this slow piece: D, C, B, A two beats each; G, A one each; a last F of four beats.",
+            "bak": "Did you wait for each note to fade?",
+            "kurtarma": "If you rush, take a breath after each note.",
+            "ipucu": "Come down slowly, end long."
+          }
+        }
+      ]
+    }
+  ]
+}

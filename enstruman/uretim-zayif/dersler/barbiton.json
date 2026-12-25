@@ -1,0 +1,374 @@
+{
+  "dersler": [
+    {
+      "id": "barbiton-1",
+      "enstruman": "barbiton",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Uzun kollu lir",
+      "en": "The long-armed lyre",
+      "alt": "Barbitonu yasla, askıyı tak, ilk süpürme",
+      "alt_en": "Rest the barbiton, fix the sling, make a first sweep",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol yanına yasla",
+          "anlatim": "Barbiton, eski Yunan'ın uzun telli, pes sesli liridir. Kopya bir barbitonu gövdenin sol yanına yasla, üstünü biraz kendinden uzağa eğ. Askıyı sol bileğinden ve çalgının uzak kolundan geçir. Çalgın yoksa ritimleri dizine vurarak çalış.",
+          "bak": "Çalgı askıyla sol yanında duruyor mu?",
+          "kontrol": "Sağ elini çektiğinde çalgı yerinde kalıyor.",
+          "kurtarma": "Kayıyorsa askıyı kısalt ve çalgıyı karnına doğru bastır.",
+          "ipucu": "Solda çalgı, bilekte askı.",
+          "en": {
+            "baslik": "Rest it on your left side",
+            "anlatim": "The barbiton is the long-stringed, low-voiced lyre of ancient Greece. Rest a replica against the left side of your body and tilt its top a little away from you. Pass the sling round your left wrist and the far arm of the instrument. No instrument? Tap the rhythms on your knee.",
+            "bak": "Does the sling hold the instrument at your left side?",
+            "kurtarma": "If it slips, shorten the sling and press the instrument toward your belly.",
+            "ipucu": "Instrument on the left, sling on the wrist."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dışa doğru süpür",
+          "anlatim": "Sağ eline mızrabı al. Eski ustalar mızrabı bütün tellerin üstünden süpürürdü; el, vazo resimlerinde tellerin ötesinde biter. X bir süpürmedir. Birde süpür, ikide, üçte, dörtte dinle.",
+          "bak": "Elin son teli geçip ileride mi duruyor?",
+          "kontrol": "Tek süpürmeden sonra teller birlikte çınlıyor.",
+          "kurtarma": "Mızrap takılıyorsa ucunu tellere daha az daldır.",
+          "ipucu": "Süpür ve geç.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Sweep outward",
+            "anlatim": "Take the plectrum in your right hand. Players of old swept it across all the strings; in vase paintings the hand ends beyond them. X is one sweep. Sweep on one, listen on two, three and four.",
+            "bak": "Does your hand stop past the last string?",
+            "kurtarma": "If the plectrum catches, let less of its tip dip between the strings.",
+            "ipucu": "Sweep and pass through."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç süpürme, bir nefes",
+          "anlatim": "Bu bir alıştırma. Birde, ikide ve üçte süpür, dörtte dur. Her süpürmeden sonra elini tellere değmeden başa getir. Bilek yorulursa bırak ve dinlen.",
+          "bak": "Dönüşte tellere değiyor musun?",
+          "kontrol": "Üç eşit çınlama ve ardından bir boşluk duyuyorsun.",
+          "kurtarma": "Yetişemiyorsan süpürmeyi küçült.",
+          "ipucu": "Süpür, süpür, süpür, dur.",
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Three sweeps, one breath",
+            "anlatim": "This is an exercise. Sweep on one, two and three, stop on four. After each sweep bring your hand back without touching the strings. If your wrist tires, put it down and rest.",
+            "bak": "Do you touch the strings on the way back?",
+            "kurtarma": "If you cannot keep up, make the sweep smaller.",
+            "ipucu": "Sweep, sweep, sweep, stop."
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbiton-2",
+      "enstruman": "barbiton",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Çınlat ve sustur",
+      "en": "Ring and mute",
+      "alt": "Sol el telleri uzun ya da kısa yapar",
+      "alt_en": "The left hand makes the strings long or short",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Açık ses, boğuk ses",
+          "anlatim": "Araştırmacıların çoğuna göre sol el telleri susturmaya da yarardı. D: sol el uzakta, süpür. T: sol parmakların tellere değerken süpür. Birde D, üçte T çal; ikide ve dörtte bekle.",
+          "bak": "T sesi D'den daha donuk mu?",
+          "kontrol": "Biri çınlayan, biri boğuk iki ayrı ses duyuyorsun.",
+          "kurtarma": "T de çınlıyorsa daha çok parmağını tellere değdir.",
+          "ipucu": "Uzakta çınlar, değince boğulur.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Open sound, dull sound",
+            "anlatim": "Most scholars think the left hand also served to damp the strings. D: left hand away, sweep. T: sweep while your left fingers touch the strings. Play D on one and T on three; wait on two and four.",
+            "bak": "Is T duller than D?",
+            "kurtarma": "If T still rings, let more fingers touch the strings.",
+            "ipucu": "Away it rings, touched it dulls."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sesi elinle kes",
+          "anlatim": "Birde süpür ve ikide de çınlat. Üçe gelince sol parmaklarını tellere değdir, ses kesilsin; dörtte de sessiz kal. X yalnız süpürmeyi gösterir.",
+          "bak": "Ses tam üçte mi bitiyor?",
+          "kontrol": "İki vuruş ses, iki vuruş sessizlik sırayla geliyor.",
+          "kurtarma": "Ses sürüyorsa parmaklarını tellerin ortasına yakın koy.",
+          "ipucu": "Bir iki çınla, üç dört sus.",
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Stop the sound by hand",
+            "anlatim": "Sweep on one and let it ring through two. On three, touch the strings with your left fingers so the sound ends; stay silent on four as well. X shows only the sweep.",
+            "bak": "Does the sound end right on three?",
+            "kurtarma": "If it goes on, touch the strings nearer their middle.",
+            "ipucu": "Ring one two, hush three four."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çınla, boğul, boğul",
+          "anlatim": "Alıştırma: birde D ile çınlat, ikide ve üçte T ile boğuk çal, dörtte sus. Sol elin yalnız ikide gelir, üçte de kalır. Vurgu hep birdedir.",
+          "bak": "Sol elin birde tellerden uzak mı?",
+          "kontrol": "Bir parlak sesin ardından iki boğuk ses geliyor.",
+          "kurtarma": "Karışıyorsa önce sol eli tek başına say: uzak, değ, değ, uzak.",
+          "ipucu": "Parlak, donuk, donuk, sus.",
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 66,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Ring, dull, dull",
+            "anlatim": "Exercise: let D ring on one, play dull T strokes on two and three, rest on four. The left hand arrives only on two and stays for three. The accent is always on one.",
+            "bak": "Is your left hand clear of the strings on one?",
+            "kurtarma": "If it gets muddled, count the left hand alone first: away, touch, touch, away.",
+            "ipucu": "Bright, dull, dull, rest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbiton-3",
+      "enstruman": "barbiton",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Parmakla tek tel",
+      "en": "One string with a finger",
+      "alt": "Sol el çeker: yakın tel pes, uzak tel ince",
+      "alt_en": "The left hand plucks: near string low, far string high",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yakındaki pes, uzaktaki ince",
+          "anlatim": "Barbitonda çoğu kez yedi tel vardır; beş ya da altı telli resimler de görülür. Sana en yakın tel en pes, en uzak tel en ince sesi verir. Sol parmağınla yakından uzağa her teli bir kez çek.",
+          "bak": "Ses her telde biraz daha inceliyor mu?",
+          "kontrol": "Yakın ve uzak telin farkını gözün kapalı duyuyorsun.",
+          "kurtarma": "Sıra bozuksa çalgının akordu kaymıştır; yapımcısına sor.",
+          "ipucu": "Yakın pes, uzak ince.",
+          "en": {
+            "baslik": "Near is low, far is high",
+            "anlatim": "A barbiton usually has seven strings; some pictures show five or six. The string nearest you gives the lowest sound, the farthest gives the highest. With a left finger pluck each string once from near to far.",
+            "bak": "Does the sound rise a little on each string?",
+            "kurtarma": "If the order is broken, the tuning has slipped; ask the maker.",
+            "ipucu": "Near low, far high."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Her vuruşta bir çekiş",
+          "anlatim": "Mızrabı beklet. Sol elinle en yakın teli çek: birde, ikide, üçte ve dörtte. X tek çekiştir. Askı bileğini tuttuğu için kolun değil, parmağın çalışsın.",
+          "bak": "Yalnız bir tel mi ses veriyor?",
+          "kontrol": "Dört eşit ve pes ses arka arkaya geliyor.",
+          "kurtarma": "Yandaki tel de ötüyorsa parmağını daha az daldır.",
+          "ipucu": "Kol durur, parmak çeker.",
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "One pluck per beat",
+            "anlatim": "Leave the plectrum aside. With your left hand pluck the nearest string on one, two, three and four. X is one pluck. The sling holds your wrist, so let the finger work, not the arm.",
+            "bak": "Is only one string sounding?",
+            "kurtarma": "If its neighbor sounds too, dip your finger in less.",
+            "ipucu": "Arm still, finger plucks."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Pes ve ince konuşur",
+          "anlatim": "D en yakın pes tel, T en uzak ince tel olsun. Birde ve ikide D, üçte T çek; dörtte dinle. Pes tel için başparmağını, ince tel için küçük parmağını dene.",
+          "bak": "İki tel arasında elin askıda rahat mı?",
+          "kontrol": "İki pes, bir ince ses ve bir boşluk duyuyorsun.",
+          "kurtarma": "Uzak tele yetişemiyorsan bir berideki teli çek.",
+          "ipucu": "Pes, pes, ince, dinle.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Low and high talk",
+            "anlatim": "Let D be the nearest, low string and T the farthest, high string. Pluck D on one and two, T on three; listen on four. Try your thumb for the low string and your little finger for the high one.",
+            "bak": "Is your hand comfortable in the sling between the two strings?",
+            "kurtarma": "If you cannot reach the far string, pluck the one just before it.",
+            "ipucu": "Low, low, high, listen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbiton-4",
+      "enstruman": "barbiton",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Vur ve çek",
+      "en": "Strike and pluck",
+      "alt": "Mızrabın parlak sesi, parmağın yumuşak sesi",
+      "alt_en": "The plectrum's bright sound, the finger's soft one",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki el sırayla",
+          "anlatim": "Yunanlar mızrapla vurmaya ve parmakla çekmeye ayrı adlar verirdi. D: sağ elle süpür. T: sol parmakla en yakın teli çek. Birde D, üçte T; ikide ve dörtte bekle.",
+          "bak": "Hangi ses daha parlak, hangisi daha yumuşak?",
+          "kontrol": "Süpürme parlak, çekiş yumuşak duyuluyor.",
+          "kurtarma": "Çekiş duyulmuyorsa süpürmenin sönmesini bekle.",
+          "ipucu": "Sağ süpürür, sol çeker.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Hands take turns",
+            "anlatim": "The Greeks had separate words for striking with the plectrum and plucking with the finger. D: sweep with the right hand. T: pluck the nearest string with a left finger. D on one, T on three; wait on two and four.",
+            "bak": "Which sound is brighter, which is softer?",
+            "kurtarma": "If the pluck is lost, wait for the sweep to fade.",
+            "ipucu": "Right sweeps, left plucks."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir süpürme, üç çekiş",
+          "anlatim": "Alıştırma: birde D ile süpür; ikide, üçte ve dörtte T ile çek. Üç çekişte üç ayrı tel kullan: yakındakinden başla, uzağa doğru yürü.",
+          "bak": "Çekişlerde ses inceliyor mu?",
+          "kontrol": "Bir geniş ses ve ona cevap veren üç ince adım duyuyorsun.",
+          "kurtarma": "Tel atlıyorsan süpürmeyi çıkarıp yalnız üç çekişi dene.",
+          "ipucu": "Süpür, bir, iki, üç.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One sweep, three plucks",
+            "anlatim": "Exercise: sweep D on one; pluck T on two, three and four. Use three different strings for the plucks: start near you and walk outward.",
+            "bak": "Does the sound rise through the plucks?",
+            "kurtarma": "If you skip strings, drop the sweep and try the three plucks alone.",
+            "ipucu": "Sweep, one, two, three."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Vuruşu ikiye böl",
+          "anlatim": "Şimdi her vuruşta iki eşit yer var: bir ve, iki ve. Birde süpür. İkide iki hızlı çekiş yap: iki, ve. Üçte ve dörtte aynısını tekrarla. Rahat çalabildiğin hızda kal.",
+          "bak": "İki hızlı çekiş eşit aralıklı mı?",
+          "kontrol": "Uzun bir ses ve iki kısa ses düzenle dönüyor.",
+          "kurtarma": "Aksıyorsa yüksek sesle say: bir, iki ve.",
+          "ipucu": "Uzun, kısa kısa.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 54,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Split the beat in two",
+            "anlatim": "Now every beat has two equal places: one and, two and. Sweep on one. On two make two quick plucks: two, and. Do the same on three and four. Stay at a speed that feels easy.",
+            "bak": "Are the two quick plucks evenly spaced?",
+            "kurtarma": "If it limps, count aloud: one, two and.",
+            "ipucu": "Long, short short."
+          }
+        }
+      ]
+    },
+    {
+      "id": "barbiton-5",
+      "enstruman": "barbiton",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Şarkının boşluğu",
+      "en": "The gap in the song",
+      "alt": "Söylerken çek, susunca süpür",
+      "alt_en": "Pluck while you sing, sweep when you pause",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sesin altında parmak",
+          "anlatim": "Bir tarihçi şöyle düşünür: parmaklar şarkıyla birlikte ezgiyi çeker, mızrap şarkıcı susunca çalar. Birde, ikide, üçte T çekerken alçak sesle 'la' de; dörtte sus ve D süpür.",
+          "bak": "Süpürme tam sustuğun yere mi geliyor?",
+          "kontrol": "Sesin ve süpürme üst üste binmiyor.",
+          "kurtarma": "Karışıyorsa önce çalmadan söyle, dörtte elini kaldır.",
+          "ipucu": "Söyle, söyle, söyle, süpür.",
+          "hedef": {
+            "desen": "TTTDTTTD",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Fingers under the voice",
+            "anlatim": "One historian reasons that the fingers plucked the tune along with the singing, and the plectrum came in when the singer paused. On one, two and three pluck T and softly sing 'la'; on four stop singing and sweep D.",
+            "bak": "Does the sweep land where you go silent?",
+            "kurtarma": "If it blurs, sing without playing and raise your hand on four.",
+            "ipucu": "Sing, sing, sing, sweep."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Komedideki mızrap sesi",
+          "anlatim": "Aristofanes'in bir oyununda bir oyuncu, lirin akrabası kitaranın sesini ağzıyla taklit eder: 'flatto tratto flatto trat'. Yedi hecenin her birinde bir kez süpür, sekizincide sus. Süreleri biz eşit seçtik.",
+          "bak": "Yedi heceye yedi süpürme düştü mü?",
+          "kontrol": "Söylediğin her hecede bir süpürme duyuluyor.",
+          "kurtarma": "Hızlı geliyorsa heceleri önce dizine vur.",
+          "ipucu": "Flat-to-trat-to-flat-to-trat.",
+          "hedef": {
+            "vurus": "X X X X X X X -",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A plectrum in a comedy",
+            "anlatim": "In a play by Aristophanes a character mimics with his mouth the sound of the kithara, a relative of the lyre: 'phlatto thratto phlatto thrat'. Sweep once on each of the seven syllables and rest on the eighth. The equal lengths are our choice.",
+            "bak": "Did seven sweeps fall on seven syllables?",
+            "kurtarma": "If it feels fast, tap the syllables on your knee first.",
+            "ipucu": "Phlat-to-thrat-to-phlat-to-thrat."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük şölen parçası",
+          "anlatim": "Barbiton içkili şölenlerde söylenen şarkılara eşlik ederdi. Bizim yazdığımız parça: önce süpür ve üç vuruş çınlat, sonra üç kez çek ve sus. İkinci yarıda üç kez çek, dörtte süpür; sonra bir süpürme daha yap ve çınlat.",
+          "bak": "Son süpürmeden sonra telleri bırakıyor musun?",
+          "kontrol": "Parça bir süpürmeyle açılıp bir süpürmeyle bitiyor.",
+          "kurtarma": "Uzun gelirse dörder vuruşluk parçalara böl.",
+          "ipucu": "Aç, çek, çek ve süpür, kapat.",
+          "hedef": {
+            "desen": "D---TTT-TTTDD---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A small banquet piece",
+            "anlatim": "The barbiton accompanied songs at drinking parties. Our own piece: sweep and let it ring for three more beats, then pluck three times and rest. In the second half pluck three times and sweep on four; then sweep once more and let it ring.",
+            "bak": "Do you leave the strings alone after the last sweep?",
+            "kurtarma": "If it is long, cut it into groups of four beats.",
+            "ipucu": "Open, pluck, pluck and sweep, close."
+          }
+        }
+      ]
+    }
+  ]
+}

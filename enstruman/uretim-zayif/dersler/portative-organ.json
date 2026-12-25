@@ -1,0 +1,369 @@
+{
+  "dersler": [
+    {
+      "id": "portative-organ-1",
+      "enstruman": "portative-organ",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kucakta küçük org",
+      "en": "A small organ on your lap",
+      "alt": "Yan duran klavye, solda körük",
+      "alt_en": "Keyboard at the side, bellows on the left",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Orgu kucağına al",
+          "anlatim": "Otur, portatifi kucağına yerleştir. Klavye karşında değil, sana dik açıyla durur. Sağ elin tuşlara, sol elin körüğe gider. Körük, borulara hava veren parçadır.",
+          "bak": "Sağ elin tuşta, sol elin körükte mi?",
+          "kontrol": "Org dizinde kıpırdamadan duruyor.",
+          "kurtarma": "Kayıyorsa çalma, önce yeniden yerleştir.",
+          "ipucu": "Sağ tuş, sol körük.",
+          "en": {
+            "baslik": "Take the organ on your lap",
+            "anlatim": "Sit and set the portative on your lap. The keyboard is not in front of you but at a right angle to you. Your right hand goes to the keys and your left to the bellows, which feed air to the pipes.",
+            "bak": "Is your right hand on the keys and your left on the bellows?",
+            "kurtarma": "If it slides, do not play; settle it again first.",
+            "ipucu": "Right for keys, left for bellows."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk ses",
+          "anlatim": "Sol elinle körüğü yavaş ve sürekli bas. Sağ elinle bir tuşa birde bas, ikide bırak. Üçte yeniden bas, dörtte bırak. X basış, çizgi bırakıştır.",
+          "bak": "Tuşu bırakınca körük hâlâ hareket ediyor mu?",
+          "kontrol": "İki ayrı ses arasında bir sessizlik var.",
+          "kurtarma": "Ses çıkmıyorsa körüğün boşalmış olabilir, doldurup yeniden dene.",
+          "ipucu": "Bas, bırak, bas, bırak.",
+          "en": {
+            "baslik": "First sound",
+            "anlatim": "Press the bellows slowly and steadily with your left hand. With your right, press one key on one and release on two. Press again on three and release on four. X is a press, a dash is a release.",
+            "bak": "Is the bellows still moving when you let go of the key?",
+            "kurtarma": "If there is no sound, the bellows may be empty; fill it and try again.",
+            "ipucu": "Press, release, press, release."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tuş açar, körük üfler",
+          "anlatim": "Körüğü basmadan bir tuşu tut: ses gelmez. Şimdi körükle birlikte dene. Birde bas, ikide ve üçte bırak, dörtte yeniden bas. Ses için iki elin de gerekir.",
+          "bak": "Körük durunca ses de duruyor mu?",
+          "kontrol": "Ses yalnız iki el birlikte çalışınca duyuluyor.",
+          "kurtarma": "Ellerin karışıyorsa önce yalnız körüğü çalıştır.",
+          "ipucu": "İki el, bir ses.",
+          "en": {
+            "baslik": "The key opens, the bellows blow",
+            "anlatim": "Hold a key without pressing the bellows: no sound comes. Now try with the bellows. Press on one, release on two and three, press again on four. You need both hands for a sound.",
+            "bak": "Does the sound stop when the bellows stop?",
+            "kurtarma": "If your hands get mixed up, work the bellows alone first.",
+            "ipucu": "Two hands, one sound."
+          },
+          "hedef": {
+            "vurus": "X - - X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "portative-organ-2",
+      "enstruman": "portative-organ",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Körük nefes alır",
+      "en": "The bellows take a breath",
+      "alt": "Bir cümle, bir körük dolusu hava",
+      "alt_en": "One phrase, one fill of air",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Havanı tart",
+          "anlatim": "Tek körüklü orgda hava bitince körüğü doldurman gerekir ve ses kesilir. Bir tuşu tut, körüğü çok yavaş bas ve ses bitene dek kaça saydığını öğren.",
+          "bak": "Ses kaçıncı sayıda bitti?",
+          "kontrol": "Kendi sayını biliyorsun.",
+          "kurtarma": "Ses hemen bitiyorsa körüğe daha az kuvvet ver.",
+          "ipucu": "Körük senin akciğerin gibidir.",
+          "en": {
+            "baslik": "Measure your air",
+            "anlatim": "On an organ with one bellows, the sound breaks off while you refill it. Hold a key, press the bellows very slowly and learn how far you can count before the sound ends.",
+            "bak": "On which count did the sound end?",
+            "kurtarma": "If it ends at once, press the bellows with less force.",
+            "ipucu": "The bellows are like your lungs."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üç ses, bir nefes",
+          "anlatim": "Birde, ikide ve üçte aynı tuşa kısa kısa bas. Dörtte sus ve körüğü doldur. Bunu iki kez yap. Şarkıcı da cümle arasında böyle nefes alır.",
+          "bak": "Körüğü yalnız dörtte mi doldurdun?",
+          "kontrol": "Üç ses, sonra kısa bir nefes boşluğu duyuluyor.",
+          "kurtarma": "Hava yetmiyorsa daha hızlı say ya da daha yavaş bas.",
+          "ipucu": "Üç çal, bir doldur.",
+          "en": {
+            "baslik": "Three notes, one breath",
+            "anlatim": "Press the same key briefly on one, two and three. Rest on four and refill the bellows. Do it twice. A singer breathes between phrases in the same way.",
+            "bak": "Did you refill only on four?",
+            "kurtarma": "If air runs out, count faster or press more slowly.",
+            "ipucu": "Play three, fill one."
+          },
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun cümle",
+          "anlatim": "Şimdi yedi sese bir nefes yetsin: birden yediye kadar her sayıda bas, sekizde doldur. Körüğü ilk sesten son sese eşit hızla indir.",
+          "bak": "Yedinci ses birinci kadar dolgun mu?",
+          "kontrol": "Yedi ses kesilmeden geliyor.",
+          "kurtarma": "Sona hava kalmıyorsa başta daha tutumlu bas.",
+          "ipucu": "Havayı sona sakla.",
+          "en": {
+            "baslik": "A long phrase",
+            "anlatim": "Now make one breath last for seven notes: press on every count from one to seven and refill on eight. Lower the bellows at an even speed from first note to last.",
+            "bak": "Is the seventh note as full as the first?",
+            "kurtarma": "If no air is left at the end, use less at the start.",
+            "ipucu": "Save air for the end."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "portative-organ-3",
+      "enstruman": "portative-organ",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Körükle ses biçimle",
+      "en": "Shape the sound with the bellows",
+      "alt": "Basınç, gürlük ve ses yüksekliği",
+      "alt_en": "Pressure, loudness and pitch",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Basıncı değiştir",
+          "anlatim": "Bir tuşu tut. Körüğe önce hafif, sonra biraz daha kuvvetli bas. Kuvvet artınca ses hem gürleşir hem az incelir. İkisi birbirinden ayrılmaz.",
+          "bak": "İncelmeyi duydun mu?",
+          "kontrol": "Aynı tuşta ses azıcık yukarı kayıyor.",
+          "kurtarma": "Fark duymuyorsan basıncı daha yavaş artır.",
+          "ipucu": "Kuvvet hem gürlüğü hem yüksekliği oynatır.",
+          "en": {
+            "baslik": "Change the pressure",
+            "anlatim": "Hold one key. Press the bellows lightly, then a little harder. With more force the sound gets louder and also slightly higher. The two cannot be separated.",
+            "bak": "Did you hear it rise?",
+            "kurtarma": "If you hear no change, raise the pressure more slowly.",
+            "ipucu": "Force moves both loudness and pitch."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Düz çizgi",
+          "anlatim": "Aynı tuşa dört kez bas, bu kez körüğün basıncı hiç değişmesin. Dört ses de aynı gürlükte ve aynı yükseklikte olmalı. Her sayıda bir ses çal.",
+          "bak": "Dördüncü ses birinciyle aynı yükseklikte mi?",
+          "kontrol": "Dört eş ses duyuluyor.",
+          "kurtarma": "Ses dalgalanıyorsa yalnız sol elini düşün.",
+          "ipucu": "Sol el sakin kalsın.",
+          "en": {
+            "baslik": "A straight line",
+            "anlatim": "Press the same key four times, this time with no change in bellows pressure. All four notes should be equally loud and equally high. Play one note per count.",
+            "bak": "Is the fourth note as high as the first?",
+            "kurtarma": "If the sound wavers, think only about your left hand.",
+            "ipucu": "Keep the left hand calm."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dolgun ilk ses",
+          "anlatim": "Üçerli say: bir, iki, üç. Her sayıda bas. Birinci seste körüğe az daha kuvvet ver, ikinci ve üçüncüde hafifle. Bunu iki kez yap.",
+          "bak": "Her üçlünün başı belli oluyor mu?",
+          "kontrol": "Bir dolgun, iki hafif ses sırayla geliyor.",
+          "kurtarma": "Kuvveti abartma, ses fazla incelir.",
+          "ipucu": "BİR, iki, üç.",
+          "en": {
+            "baslik": "A full first note",
+            "anlatim": "Count in threes: one, two, three. Press on every count. Give the bellows a little more force on the first note and ease off on the second and third. Do it twice.",
+            "bak": "Can you hear where each group starts?",
+            "kurtarma": "Do not overdo it or the pitch rises too much.",
+            "ipucu": "ONE, two, three."
+          },
+          "hedef": {
+            "vurus": "X X X X X X",
+            "tempo": 72,
+            "olcu": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "portative-organ-4",
+      "enstruman": "portative-organ",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "İki parmakla ezgi",
+      "en": "Melody with two fingers",
+      "alt": "Komşu iki tuş arasında gidip gelme",
+      "alt_en": "Moving between two neighboring keys",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki tuş, iki parmak",
+          "anlatim": "Geleneksel olarak ezgi iki parmakla çalınırdı. İki parmağını yan yana iki tuşa koy. D kalın tuş, T ince tuş, çizgi sustur. Birde kalını, üçte inceyi çal.",
+          "bak": "Bir parmak basarken öteki kalkıyor mu?",
+          "kontrol": "İki farklı ses sırayla duyuluyor.",
+          "kurtarma": "Hangi tuşun kalın olduğunu önce tek tek dinleyerek bul.",
+          "ipucu": "Kalın, sus, ince, sus.",
+          "en": {
+            "baslik": "Two keys, two fingers",
+            "anlatim": "Melodies were traditionally played with two fingers. Put two fingers on two neighboring keys. D is the lower key, T the higher key and a dash is a rest. Play the lower on one and the higher on three.",
+            "bak": "Does one finger lift as the other presses?",
+            "kurtarma": "Listen to each key alone first to learn which is lower.",
+            "ipucu": "Low, rest, high, rest."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Durmadan yürü",
+          "anlatim": "Şimdi boşluk yok: kalın, ince, kalın, ince. Sonra kalın, kalın, ince ve bir sus. Susta körüğü doldur. Her harf bir sayıdır.",
+          "bak": "Susa kadar havan yetti mi?",
+          "kontrol": "Yedi ses ve bir nefes boşluğu var.",
+          "kurtarma": "Hava bitiyorsa kalıbı ikiye böl, ortada da doldur.",
+          "ipucu": "Yedi ses, bir nefes.",
+          "en": {
+            "baslik": "Keep walking",
+            "anlatim": "No gaps now: low, high, low, high. Then low, low, high and a rest. Refill the bellows on the rest. Each letter is one count.",
+            "bak": "Did your air last until the rest?",
+            "kurtarma": "If it runs out, split the pattern and refill in the middle too.",
+            "ipucu": "Seven notes, one breath."
+          },
+          "hedef": {
+            "desen": "DTDTDDT-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir sayıda iki ses",
+          "anlatim": "Her sayıya iki simge düşer. 'Bir ve' derken kalın ince, 'iki ve' derken kalın sus çal. Aynısını üçte ve dörtte yinele. Körük yine düz insin.",
+          "bak": "Hızlanınca körüğü de hızlandırmadın mı?",
+          "kontrol": "Üç ses ve küçük bir boşluk iki kez geliyor.",
+          "kurtarma": "Parmaklar yetişmiyorsa çok daha yavaş say.",
+          "ipucu": "Parmak hızlı, körük yavaş.",
+          "en": {
+            "baslik": "Two notes per count",
+            "anlatim": "Each count holds two symbols. Play low high on 'one and', then low rest on 'two and'. Repeat the same on three and four. Keep the bellows moving evenly.",
+            "bak": "Did you avoid speeding up the bellows?",
+            "kurtarma": "If your fingers cannot keep up, count much more slowly.",
+            "ipucu": "Fast fingers, slow bellows."
+          },
+          "hedef": {
+            "desen": "DTD-DTD-",
+            "tempo": 50,
+            "bolum": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "portative-organ-5",
+      "enstruman": "portative-organ",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Nefesli küçük parça",
+      "en": "A small piece with breaths",
+      "alt": "Soru, cevap ve uzun son ses",
+      "alt_en": "Question, answer and a long last note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soru cümlesi",
+          "anlatim": "Kalın, ince, kalın, ince çal ve bir sayı sus. Sonra ince, ince ve yine sus. Körüğü yalnız susarken doldur. D kalın, T ince tuştur.",
+          "bak": "İki susta da körük doldu mu?",
+          "kontrol": "Uzun bir parça, sonra iki sesli kısa bir parça duyuluyor.",
+          "kurtarma": "İlk dört sesi tek başına yinele.",
+          "ipucu": "Dört ses, nefes, iki ses, nefes.",
+          "en": {
+            "baslik": "The question",
+            "anlatim": "Play low, high, low, high and rest one count. Then play high, high and rest again. Refill the bellows only during the rests. D is the lower key, T the higher.",
+            "bak": "Did the bellows fill on both rests?",
+            "kurtarma": "Repeat the first four notes by themselves.",
+            "ipucu": "Four notes, breath, two notes, breath."
+          },
+          "hedef": {
+            "desen": "DTDT-TT-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevap cümlesi",
+          "anlatim": "Cevap ters yönden gelir: ince, kalın, ince, kalın, sus. Sonra kalın, kalın, sus. İlk sese biraz daha dolgun hava ver.",
+          "bak": "Cevap kalın seste mi bitti?",
+          "kontrol": "Cümle kalın sesle yerine oturuyor.",
+          "kurtarma": "Yönü karıştırıyorsan harfleri yüksek sesle söyle.",
+          "ipucu": "İnceden başla, kalında bitir.",
+          "en": {
+            "baslik": "The answer",
+            "anlatim": "The answer comes the other way: high, low, high, low, rest. Then low, low, rest. Give the first note slightly fuller air.",
+            "bak": "Did the answer end on the low note?",
+            "kurtarma": "If you mix up the direction, say the letters aloud.",
+            "ipucu": "Start high, end low."
+          },
+          "hedef": {
+            "desen": "TDTD-DD-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun son ses",
+          "anlatim": "Körüğü doldur. Kalın tuşa birde bas ve sekize kadar basılı tut. Çizgiler burada susmak değil, tutmaktır. Portatif bazen böyle uzun dem sesi (değişmeden süren ses) verirdi.",
+          "bak": "Ses sekize kadar düz kaldı mı?",
+          "kontrol": "Tek ses titremeden sürüyor.",
+          "kurtarma": "Yetmiyorsa altıya kadar tut, sonra uzat.",
+          "ipucu": "Tek bas, uzun tut.",
+          "en": {
+            "baslik": "A long last note",
+            "anlatim": "Fill the bellows. Press the low key on one and hold it through eight. Here the dashes mean hold, not rest. The portative was sometimes used for such drones, notes that go on unchanged.",
+            "bak": "Did the note stay even through eight?",
+            "kurtarma": "If the air does not last, hold to six and build up.",
+            "ipucu": "Press once, hold long."
+          },
+          "hedef": {
+            "vurus": "X - - - - - - -",
+            "tempo": 72,
+            "olcu": 4
+          }
+        }
+      ]
+    }
+  ]
+}

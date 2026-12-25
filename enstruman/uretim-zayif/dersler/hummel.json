@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "hummel-1",
+      "enstruman": "hummel",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Uğultuyu uyandır",
+      "en": "Wake the hum",
+      "alt": "Masada tek vuruşla bütün teller",
+      "alt_en": "All the strings in one stroke on a table",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Masa da çalgının parçası",
+          "anlatim": "Hommeli boş bir masaya yatır. Masa ikinci bir ses kutusu gibi çalışır. İstersen otur, istersen ayakta dur. Yakınındaki teller ezgi telidir, uzaktakiler eşlik telidir.",
+          "bak": "Çalgı masaya tam oturuyor mu?",
+          "kontrol": "Çalgı kaymıyor, teller önünde uzanıyor.",
+          "kurtarma": "Sallanıyorsa başka bir masa dene.",
+          "ipucu": "Yatır, yerleş, bak.",
+          "en": {
+            "baslik": "The table is part of it",
+            "anlatim": "Lay the hommel on an empty table. The table works like a second sound box. Sit or stand, as you like. The strings near you are melody strings, the far ones are drones.",
+            "bak": "Is the instrument resting fully on the table?",
+            "kurtarma": "If it rocks, try another table.",
+            "ipucu": "Lay it down, settle, look."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Büyük vuruş",
+          "anlatim": "Sağ eline bir pena al. Eskiden bunun için çoğu kez kaz tüyü kullanılırdı. Penayı bütün tellerin üstünden tek yönde geçir. Her sayıda bir kez, toplam sekiz vuruş. Sol elin dinlensin.",
+          "bak": "Uzaktaki eşlik telleri de ses verdi mi?",
+          "kontrol": "Sekiz dolu vuruş, altında kesilmeyen bir uğultu var.",
+          "kurtarma": "Pena takılıyorsa daha az batır.",
+          "ipucu": "Hafif pena, geniş yol.",
+          "en": {
+            "baslik": "The big stroke",
+            "anlatim": "Take a pick in your right hand. In the past a goose quill was often used. Pass it over all the strings in one direction. Once on each count, eight strokes in all. Let the left hand rest.",
+            "bak": "Did the far drone strings sound too?",
+            "kurtarma": "If the pick catches, dig in less.",
+            "ipucu": "Light pick, wide path."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uğultuyu dinle",
+          "anlatim": "Hommel adı yaban arısı demektir. Birde vur, iki, üç ve dörtte dokunma. Uğultunun nasıl uzayıp söndüğünü dinle. İki kez yap.",
+          "bak": "Ses dörde kadar yaşıyor mu?",
+          "kontrol": "Bir vuruşun ardından uzun bir vızıltı kalıyor.",
+          "kurtarma": "Çabuk sönüyorsa kolunun tellere değmediğine bak.",
+          "ipucu": "Vur ve dinle.",
+          "en": {
+            "baslik": "Listen to the hum",
+            "anlatim": "The name hommel means bumblebee. Strike on one and leave the strings alone on two, three and four. Hear how the hum stretches and fades. Do it twice.",
+            "bak": "Does the sound live until four?",
+            "kurtarma": "If it fades fast, check that your arm is not touching the strings.",
+            "ipucu": "Strike and listen."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "hummel-2",
+      "enstruman": "hummel",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Değnek konuşuyor",
+      "en": "The stick speaks",
+      "alt": "Sol elde küçük bir ağaç parçası",
+      "alt_en": "A small piece of wood in the left hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Değneği yerleştir",
+          "anlatim": "Sol eline beş ile yedi santim boyunda, sert ağaçtan küçük bir değnek al. Oturuyorsan işaret parmağını, ayaktaysan başparmağını üstüne koy. Değnek yalnız ezgi tellerine değsin.",
+          "bak": "Değnek eşlik tellerinden uzak mı?",
+          "kontrol": "Değnek ezgi tellerinin üstünde düz duruyor.",
+          "kurtarma": "Uzun geliyorsa ucunu kendine doğru çek.",
+          "ipucu": "Parmak üstte, değnek düz.",
+          "en": {
+            "baslik": "Place the stick",
+            "anlatim": "Take a small hardwood stick, five to seven centimetres long, in your left hand. Sitting, lay your index finger on it; standing, use your thumb. The stick touches only the melody strings.",
+            "bak": "Is the stick clear of the drones?",
+            "kurtarma": "If it reaches too far, pull its end towards you.",
+            "ipucu": "Finger on top, stick level."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boş ve birinci perde",
+          "anlatim": "Birde değneği kaldırıp boş çal. İkide değneği birinci perdenin hemen soluna bas ve vur. Üçte yine boş, dörtte yine birinci perde. Basma ile vuruş aynı anda olsun.",
+          "bak": "İkinci ses birinciden ince mi?",
+          "kontrol": "Alçak ve biraz yüksek ses sırayla geliyor, uğultu değişmiyor.",
+          "kurtarma": "Tel cızırdıyorsa değneği perdeye yaklaştır.",
+          "ipucu": "Bas ve vur, aynı anda.",
+          "en": {
+            "baslik": "Open and first fret",
+            "anlatim": "On one, lift the stick and play open. On two, press the stick just left of the first fret and strike. On three open again, on four the first fret again. Press and strike at the same moment.",
+            "bak": "Is the second sound higher than the first?",
+            "kurtarma": "If it buzzes, move the stick closer to the fret.",
+            "ipucu": "Press and strike together."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 54,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bas, bekle, kaldır",
+          "anlatim": "Birde birinci perdeye basıp vur, ikide basılı tut. Üçte ikinci perdeye basıp vur, dörtte yine tut. Tutarken değneği gevşetirsen ses ölür. Kalıbı iki kez çal.",
+          "bak": "Basılı ses ikinci sayıda da sürüyor mu?",
+          "kontrol": "Her perdede iki sayılık bir ses var.",
+          "kurtarma": "Ses kesiliyorsa kaldırmayı bir sonraki sayıya sakla.",
+          "ipucu": "Tut ki yaşasın.",
+          "en": {
+            "baslik": "Press, wait, lift",
+            "anlatim": "On one, press the first fret and strike; on two keep holding. On three, press the second fret and strike; on four hold again. If you loosen the stick the sound dies. Play the pattern twice.",
+            "bak": "Does the pressed sound last through the second count?",
+            "kurtarma": "If it stops, save the lift for the next count.",
+            "ipucu": "Hold to keep it alive."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "hummel-3",
+      "enstruman": "hummel",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Evin yolu",
+      "en": "The way home",
+      "alt": "Boş telden üçüncü perdeye",
+      "alt_en": "From the open string to the third fret",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Üçüncü perde evdir",
+          "anlatim": "Bu perde düzeninde boş tel, ezginin ana sesinden dört basamak aşağıdadır. Sırayla boş, bir, iki, üç çal. Üçüncü perdeye varınca uğultuyla uyuşan ana sesi duyarsın. İki kez çık.",
+          "bak": "Üçüncü perdede bir rahatlama duyuyor musun?",
+          "kontrol": "Dört ses çıkıyor, sonuncusu yerine oturuyor.",
+          "kurtarma": "Uyuşmuyorsa eşlik tellerinin akordunu denetle.",
+          "ipucu": "Üç basamak, sonra ev.",
+          "en": {
+            "baslik": "The third fret is home",
+            "anlatim": "In this fret layout the open string lies four scale steps below the home note of the tune. Play open, one, two, three. At the third fret you hear the home note that agrees with the hum. Climb twice.",
+            "bak": "Do you feel a rest at the third fret?",
+            "kurtarma": "If it does not agree, check the tuning of the drones.",
+            "ipucu": "Three steps, then home."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aşağıdan başlayan ezgi",
+          "anlatim": "Hollanda yöresinde birçok ezgi bu alçak boş sesle başlar. Dörde say: birde boş tel, ikide üçüncü perde, üçte de tut, dörtte sus. Alçak sesten eve atlamayı iki kez çal.",
+          "bak": "Atlama tek hamlede oldu mu?",
+          "kontrol": "Kısa bir alçak ses, ardından uzun ana ses duyuluyor.",
+          "kurtarma": "Perdeyi kaçırıyorsan çalmadan önce değnekle yerini bul.",
+          "ipucu": "Alçaktan sıçra, evde kal.",
+          "en": {
+            "baslik": "A tune from below",
+            "anlatim": "In the Dutch region many tunes start on this low open note. Count four: open string on one, third fret on two, hold on three, rest on four. Play the leap home twice.",
+            "bak": "Was the leap one single move?",
+            "kurtarma": "If you miss the fret, find its place with the stick first.",
+            "ipucu": "Leap from below, stay home."
+          },
+          "hedef": {
+            "vurus": "X X - - X X - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Evin çevresinde dolaş",
+          "anlatim": "Alıştırma: üç, dört, beş, dört, üç, iki, üç perdelerini çal, sekizinci sayıda sus. Değnek küçük adımlarla kayar. Yedinci sayıda evdesin.",
+          "bak": "Yedinci sayıda ana sesi tanıdın mı?",
+          "kontrol": "Ezgi evden çıkıp yukarı ve aşağı gezerek dönüyor.",
+          "kurtarma": "Karışırsa perde sayılarını sesli söyle.",
+          "ipucu": "Çık, dolaş, dön.",
+          "en": {
+            "baslik": "Walk around home",
+            "anlatim": "Exercise: play frets three, four, five, four, three, two, three and rest on the eighth count. The stick moves in small steps. On count seven you are home.",
+            "bak": "Did you recognise the home note on count seven?",
+            "kurtarma": "If you get lost, say the fret numbers aloud.",
+            "ipucu": "Go out, wander, return."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "hummel-4",
+      "enstruman": "hummel",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Eşlik nerede vursun?",
+      "en": "Where should the drones fall?",
+      "alt": "İki eski çalış biçimi",
+      "alt_en": "Two older ways of playing",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Hep birlikte",
+          "anlatim": "D, bütün tellere uzanan büyük vuruştur. Bazı çalıcılar eşlik tellerini ezgiyle birlikte sürekli çalar. Sen de dört sayının dördünde D vur. Değnek üçüncü perdede dursun.",
+          "bak": "Her vuruş aynı doluluğa sahip mi?",
+          "kontrol": "Sürekli, kalın bir ses duvarı duyuluyor.",
+          "kurtarma": "Yoruluyorsan penayı daha gevşek tut.",
+          "ipucu": "Hepsi, hep.",
+          "en": {
+            "baslik": "All together",
+            "anlatim": "D is the big stroke that reaches every string. Some players sound the drones all the time with the melody. Do the same: strike D on all four counts. Keep the stick on the third fret.",
+            "bak": "Is every stroke equally full?",
+            "kurtarma": "If you tire, hold the pick more loosely.",
+            "ipucu": "All of them, always."
+          },
+          "hedef": {
+            "desen": "DDDDDDDD",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yalnız başta",
+          "anlatim": "T, yalnız ezgi tellerine değen küçük vuruştur. Başka çalıcılar eşliği çoğunlukla birinci sayıda çalar. Birde D, iki, üç ve dörtte T vur. Değnek yine üçüncü perdede.",
+          "bak": "Birinci sayı ötekilerden dolgun mu?",
+          "kontrol": "Her ölçü dolgun başlıyor, sonra inceliyor.",
+          "kurtarma": "T vuruşu eşliğe kaçıyorsa penayı erken kaldır.",
+          "ipucu": "Dolu bir, ince üç.",
+          "en": {
+            "baslik": "Only at the start",
+            "anlatim": "T is the small stroke that touches only the melody strings. Other players sound the drones mainly on the first count. Strike D on one and T on two, three and four. The stick stays on the third fret.",
+            "bak": "Is count one fuller than the rest?",
+            "kurtarma": "If T spills onto the drones, lift the pick sooner.",
+            "ipucu": "One full, three thin."
+          },
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 72,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkisini yan yana koy",
+          "anlatim": "İlk dört sayıda D, D, D, D; sonraki dört sayıda D, T, T, T çal. Aynı ezginin iki ayrı havası olabileceğini böyle duyarsın. Bütünü iki kez çal.",
+          "bak": "İkinci yarıda ses hafifledi mi?",
+          "kontrol": "Yoğun bir ölçüyü hafif bir ölçü izliyor.",
+          "kurtarma": "Geçişte duruyorsan yavaşla.",
+          "ipucu": "Yoğun, sonra hafif.",
+          "en": {
+            "baslik": "Side by side",
+            "anlatim": "Play D, D, D, D for four counts, then D, T, T, T for the next four. This shows how one tune can have two moods. Play the whole thing twice.",
+            "bak": "Did the second half become lighter?",
+            "kurtarma": "If you stop at the change, slow down.",
+            "ipucu": "Dense, then light."
+          },
+          "hedef": {
+            "desen": "DDDDDTTTDDDDDTTT",
+            "tempo": 72,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "hummel-5",
+      "enstruman": "hummel",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Tek vuruş, çok ses",
+      "en": "One stroke, many notes",
+      "alt": "Değneği çınlayan telde kaydır",
+      "alt_en": "Slide the stick on a ringing string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Uzun kayış",
+          "anlatim": "Birde üçüncü perdeye basıp vur. Tel çınlarken değneği kaldırmadan beşinci perdeye kaydır; iki, üç ve dörtte yeniden vurma. Sesin kendiliğinden yükseldiğini duyarsın. İki kez yap.",
+          "bak": "Kayarken yeni vuruş yapmadan ses değişti mi?",
+          "kontrol": "Tek vuruştan yükselen bir ses çıkıyor.",
+          "kurtarma": "Ses ölüyorsa değneğin baskısını koru.",
+          "ipucu": "Vur, bastır, kaydır.",
+          "en": {
+            "baslik": "The long slide",
+            "anlatim": "On one, press the third fret and strike. While the string rings, slide the stick to the fifth fret without lifting; do not strike on two, three or four. The sound rises by itself. Do it twice.",
+            "bak": "Did the sound change without a new stroke?",
+            "kurtarma": "If it dies, keep the pressure on the stick.",
+            "ipucu": "Strike, press, slide."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Küçük süs",
+          "anlatim": "Hızlı geçiş ve süsler tek vuruşla yapılır. Birde ikinci perdede vur ve hemen üçe kay; ikide bekle. Üçte üçüncü perdede yeniden vur, dörtte bekle. İki kez çal.",
+          "bak": "Süs ana sesten kısa mı?",
+          "kontrol": "Ana ses küçük bir kıvrımla geliyor.",
+          "kurtarma": "Kıvrım uzuyorsa değneği üçe daha yakın başlat.",
+          "ipucu": "Kısa kıvrım, uzun ses.",
+          "en": {
+            "baslik": "A small ornament",
+            "anlatim": "Fast passages and ornaments use a single stroke. On one, strike at the second fret and slide at once to the third; wait on two. On three, strike again at the third fret, wait on four. Play it twice.",
+            "bak": "Is the ornament shorter than the main note?",
+            "kurtarma": "If it drags, start the stick closer to the third fret.",
+            "ipucu": "Short curl, long note."
+          },
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Çabuk iniş",
+          "anlatim": "Birde beşinci perdede vur ve tek kayışta üçe in, ikide dinle. Üçte ikinci perdede, dörtte üçüncü perdede vur. Böylece kayan ve vurulan sesleri ayırırsın. İki kez çal.",
+          "bak": "Kayan ses ile vurulan sesin farkını duydun mu?",
+          "kontrol": "Yumuşak bir iniş, ardından iki belirgin ses var.",
+          "kurtarma": "Parmak yoruluyorsa ara ver, değneği gevşet.",
+          "ipucu": "Kay, sonra söyle.",
+          "en": {
+            "baslik": "A quick descent",
+            "anlatim": "On one, strike at the fifth fret and glide down to the third in one move; listen on two. On three strike at the second fret, on four at the third. This separates sliding from striking. Play it twice.",
+            "bak": "Did you hear the slide and the strokes as different?",
+            "kurtarma": "If your finger tires, pause and loosen the stick.",
+            "ipucu": "Glide, then speak."
+          },
+          "hedef": {
+            "vurus": "X - X X X - X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "hummel-6",
+      "enstruman": "hummel",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Evde dans",
+      "en": "A dance at home",
+      "alt": "Vals ve polka için iki küçük parça",
+      "alt_en": "Two small pieces for waltz and polka",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Üçlü dans",
+          "anlatim": "Vals bu çalgının sevilen türlerindendir. D bütün teller, T ezgi telleri. Birde D, ikide ve üçte T vur. Her üçlüde değneği değiştir: üç, dört, iki, üç. Dört üçlü çalarsın.",
+          "bak": "Her üçlünün başında perde değişti mi?",
+          "kontrol": "Dört üçlü dönerek akıyor ve evde bitiyor.",
+          "kurtarma": "Zorsa değneği hep üçte tut.",
+          "ipucu": "Başta değiş, sonra dön.",
+          "en": {
+            "baslik": "A dance in three",
+            "anlatim": "The waltz is one of the favourite types on this instrument. D is all strings, T the melody strings. Strike D on one, T on two and three. Change fret with each group: three, four, two, three. Four groups in all.",
+            "bak": "Did the fret change at the start of each group?",
+            "kurtarma": "If it is hard, keep the stick on three.",
+            "ipucu": "Change first, then turn."
+          },
+          "hedef": {
+            "desen": "DTTDTTDTTDTT",
+            "tempo": 88,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İkili dans",
+          "anlatim": "Polka ikili sayılır. Birde D, ikide T vur. Eski çalıcılar zor ritimleri çoğu kez düzleştirirdi; sen de bütün sesleri eşit tut. Değnek sırası: üç, beş, dört, üç. Her perdede bir D ve bir T çal.",
+          "bak": "Sesler birbirine eşit mi?",
+          "kontrol": "Dört çift vuruş yürüyüş gibi ilerliyor.",
+          "kurtarma": "Hızlanıyorsan ayağınla say.",
+          "ipucu": "Dolu, ince, eşit.",
+          "en": {
+            "baslik": "A dance in two",
+            "anlatim": "The polka is counted in two. Strike D on one and T on two. Older players often smoothed out hard rhythms, so keep all notes even. Stick order: three, five, four, three. One D and one T on each fret.",
+            "bak": "Are the notes even?",
+            "kurtarma": "If you rush, count with your foot.",
+            "ipucu": "Full, thin, even."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 88,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Şarkıya eşlik",
+          "anlatim": "Hommel evde şarkıya eşlik ederdi. Üçlü sayımla bildiğin yavaş bir valsi mırıldan. İlk iki üçlüde D, T, T çal. Üçüncüde de D, T, T; dördüncüde yalnız birde D vur ve çınlat.",
+          "bak": "Son vuruş uğuldayarak kaldı mı?",
+          "kontrol": "Üç dolu üçlü, sonra uzun bir kapanış var.",
+          "kurtarma": "Mırıldanmak zorsa önce yalnız say.",
+          "ipucu": "Söyle, vur, çınlat.",
+          "en": {
+            "baslik": "Accompany a song",
+            "anlatim": "At home the hommel accompanied songs. Hum a slow waltz you know, counting in three. Play D, T, T in the first two groups. D, T, T again in the third; in the fourth strike only D on one and let it ring.",
+            "bak": "Did the last stroke keep humming?",
+            "kurtarma": "If humming is hard, only count at first.",
+            "ipucu": "Sing, strike, ring."
+          },
+          "hedef": {
+            "desen": "DTTDTTDTTD--",
+            "tempo": 80,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

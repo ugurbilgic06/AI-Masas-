@@ -1,0 +1,102 @@
+{
+  "dersler": [
+    {
+      "id": "water-organ-1",
+      "enstruman": "water-organ",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Suyun taşıdığı ses",
+      "en": "Sound carried by water",
+      "alt": "Antik çağın tuşlu orgunu tanı",
+      "alt_en": "Meet the keyed organ of antiquity",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İlk tuşlu çalgı",
+          "anlatim": "Su orgunun eski adı hydraulis'tir. MÖ 3. yüzyılda İskenderiyeli mühendis Ktesibios'a mal edilir. Tuşlarla çalınan bilinen en eski çalgıdır ve bugünkü borulu orgun atasıdır.",
+          "bak": "Ktesibios'un şehrini söyleyebilir misin?",
+          "kontrol": "Çalgının nereden çıktığını kendi sözünle anlatıyorsun.",
+          "kurtarma": "Adı karışırsa parçala: hydra-u-lis.",
+          "ipucu": "Tuşlu çalgıların atası.",
+          "en": {
+            "baslik": "The first keyed instrument",
+            "anlatim": "The ancient name of the water organ is hydraulis. It is credited to the engineer Ctesibius of Alexandria in the 3rd century BC. It is the oldest known keyboard instrument and the ancestor of today's pipe organ.",
+            "bak": "Can you name the city of Ctesibius?",
+            "kurtarma": "If the name is tricky, split it up: hy-drau-lis.",
+            "ipucu": "The ancestor of keyed instruments."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Suyun görevi",
+          "anlatim": "Su borulara girmez. Pompalar havayı su dolu bir kabın içindeki altı açık hazneye iter. Su, haznedeki havayı aşağıdan bastırıp basıncı düzgün tutar. Bu hava borulara gidince ses doğar.",
+          "bak": "Sesi çıkaran su mu, hava mı?",
+          "kontrol": "Suyun yalnız basıncı dengelediğini söyleyebiliyorsun.",
+          "kurtarma": "Şöyle düşün: pompa üfler, su dengeler, boru öter.",
+          "ipucu": "Hava öter, su dengeler.",
+          "en": {
+            "baslik": "What the water does",
+            "anlatim": "No water enters the pipes. Pumps push air into a chamber, open at the bottom, that sits in a tank of water. The water presses on the air from below and keeps the pressure even. That air makes the pipes sound.",
+            "bak": "Is it water or air that makes the sound?",
+            "kurtarma": "Think of it this way: the pump blows, the water balances, the pipe sings.",
+            "ipucu": "Air sings, water steadies."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Parmakla açılan borular",
+          "anlatim": "Tuşa parmakla basınca bir sürgü açılır ve hava boruya girer. Parmak kalkınca yay tuşu geri getirir. Budapeşte'deki Aquincum Müzesi'nde 228 yılından bir org kalıntısı durur: 13'erli dört sırada 52 boru.",
+          "bak": "Dört kere on üç kaç eder?",
+          "kontrol": "Tuş, sürgü ve boru sırasını anlatabiliyorsun.",
+          "kurtarma": "Sırayı parmağınla havada göster: tuş, sürgü, boru.",
+          "ipucu": "Tuş kapıyı açar.",
+          "en": {
+            "baslik": "Pipes opened by a finger",
+            "anlatim": "Pressing a key with a finger opens a slider and lets air into the pipe. When the finger lifts, a spring returns the key. The Aquincum Museum in Budapest keeps the remains of an organ from AD 228: 52 pipes in four rows of 13.",
+            "bak": "What is four times thirteen?",
+            "kurtarma": "Trace the order in the air with your finger: key, slider, pipe.",
+            "ipucu": "The key opens the door."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Pompa gibi düzenli",
+          "anlatim": "Bu, el çırpma alıştırmasıdır, eski bir kalıp değildir. X'te hafifçe çırp, çizgide sus: birde ve üçte çırp, iki ve dörtte bekle. Orgun havası da pompayla gelirdi.",
+          "bak": "Çırpışlar eşit aralıklı mı?",
+          "kontrol": "İki çırpış ve iki sessizlik düzenli geliyor.",
+          "kurtarma": "Hızlanırsan sayıları fısıldayarak söyle.",
+          "ipucu": "Düzenli el, düzenli hava.",
+          "en": {
+            "baslik": "Steady as a pump",
+            "anlatim": "This is a clapping exercise, not an ancient pattern. Clap softly on X and rest on the dash: clap on one and three, wait on two and four. The organ's air came from pumps too.",
+            "bak": "Are the claps evenly spaced?",
+            "kurtarma": "If you speed up, whisper the numbers.",
+            "ipucu": "Steady hands, steady air."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Bir kaydı dinle",
+          "anlatim": "Bir hydraulis yeniden yapımının kaydını bul. Boruların düz, kesintisiz sesine kulak ver. Eski kaynaklar onun kimi zaman çok tatlı, kimi zaman ağır tınladığını yazar. Sence hangisi?",
+          "bak": "Ses uzarken gücü değişiyor mu?",
+          "kontrol": "Sesi anlatan iki sözcük buldun.",
+          "kurtarma": "Karar veremiyorsan bir flüt sesiyle karşılaştır.",
+          "ipucu": "Uzun sesin düzlüğünü dinle.",
+          "en": {
+            "baslik": "Listen to a recording",
+            "anlatim": "Find a recording of a reconstructed hydraulis. Listen to the plain, unbroken sound of the pipes. Ancient writers call it sometimes very sweet, sometimes heavy. Which do you hear?",
+            "bak": "Does the loudness change as a note goes on?",
+            "kurtarma": "If you cannot decide, compare it with a flute.",
+            "ipucu": "Notice how level the long note is."
+          }
+        }
+      ]
+    }
+  ]
+}

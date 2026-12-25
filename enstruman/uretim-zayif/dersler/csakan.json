@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "csakan-1",
+      "enstruman": "csakan",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bastondaki flüt",
+      "en": "The flute in the walking stick",
+      "alt": "Tutuş, dil ve ilk sesler",
+      "alt_en": "Hold, tongue and first sounds",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yedi parmak, bir başparmak",
+          "anlatim": "Csakan, 1800'lerin başında Viyana ve Macaristan'da moda olan bir blokflüttür, bastonun içine de yapılırdı. Önde yedi, arkada bir delik vardır. Arkadaki deliği üstteki elin başparmağı kapatır.",
+          "bak": "Üstteki elin başparmağı arkada mı?",
+          "kontrol": "Parmakların önde, başparmağın arkada yerini buldu.",
+          "kurtarma": "Karışırsa önce yalnız arkadaki deliği bul, sonra öndekilere geç.",
+          "ipucu": "Önde yedi, arkada bir.",
+          "en": {
+            "baslik": "Seven fingers, one thumb",
+            "anlatim": "The csakan is a recorder that was fashionable in Vienna and Hungary in the early 1800s; it was even built into walking sticks. It has seven holes in front and one behind. The thumb of the upper hand covers the back hole.",
+            "bak": "Is the thumb of your upper hand at the back?",
+            "kurtarma": "If you get confused, find the back hole first, then the front ones.",
+            "ipucu": "Seven in front, one behind."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dille başlayan ses: du",
+          "anlatim": "Rahat bulduğun bir sesi tut. X, dilinle du der gibi başlattığın tek sestir, çizgi sus demektir. Birde ve üçte çal, iki ve dörtte sus. Başın dönerse bırak ve dinlen.",
+          "bak": "Dilin her seste bir kez mi değiyor?",
+          "kontrol": "İki temiz başlangıç duyuluyor.",
+          "kurtarma": "Ses patlıyorsa daha hafif üfle.",
+          "ipucu": "Üfleyerek du de.",
+          "en": {
+            "baslik": "Starting with the tongue: du",
+            "anlatim": "Hold any note that comes easily. X is one note started with the tongue as if saying du, and a dash means rest. Play on one and three, rest on two and four. If you feel dizzy, stop and rest.",
+            "bak": "Does the tongue touch once per note?",
+            "kurtarma": "If the note bursts, blow more lightly.",
+            "ipucu": "Say du while blowing."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçer üçer",
+          "anlatim": "Aynı sesle iki kez üç du çal. Sekize kadar say: dört ve sekizde sus. Nefesin üç ses boyunca aksın, yalnız dilin sesi bölsün.",
+          "bak": "Dört ve sekiz sessiz mi?",
+          "kontrol": "Üç ses, sus, üç ses, sus duyuluyor.",
+          "kurtarma": "Nefes de kesiliyorsa önce tek uzun ses üfle, sonra dili ekle.",
+          "ipucu": "Nefes akar, dil böler.",
+          "en": {
+            "baslik": "Three at a time",
+            "anlatim": "On the same note play three du twice. Count to eight and rest on four and eight. Let the breath flow through the three notes; only the tongue divides them.",
+            "bak": "Are four and eight silent?",
+            "kurtarma": "If the breath stops too, blow one long note first, then add the tongue.",
+            "ipucu": "Breath flows, tongue divides."
+          },
+          "hedef": {
+            "vurus": "X X X - X X X -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "csakan-2",
+      "enstruman": "csakan",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "En kalın ses ve komşusu",
+      "en": "The lowest note and its neighbour",
+      "alt": "Bütün delikler kapalı",
+      "alt_en": "All holes closed",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yazıda do, kulakta la bemol",
+          "anlatim": "Bütün delikleri kapat ve yumuşak üfle: en kalın ses. Notada do yazar, ama csakan aktaran çalgıdır, duyulan ses la bemoldür (Ab4). Dört vuruş çal, iki vuruş sus, yinele.",
+          "bak": "Yedi parmak ve başparmak kapalı mı?",
+          "kontrol": "En kalın ses titremeden uzuyor.",
+          "kurtarma": "Ses inceye kaçarsa nefesi azalt ve delikleri denetle.",
+          "ipucu": "Hepsi kapalı, nefes hafif.",
+          "en": {
+            "baslik": "Written C, sounding A flat",
+            "anlatim": "Close every hole and blow gently: the lowest note. The page says C, but the csakan is a transposing instrument and the sound is A flat (Ab4). Play four beats, rest two, repeat.",
+            "bak": "Are all seven fingers and the thumb closed?",
+            "kurtarma": "If the note jumps up, use less breath and check the holes.",
+            "ipucu": "All closed, light breath."
+          },
+          "hedef": {
+            "notalar": "Ab4 - Ab4 -",
+            "sureler": "4 2 4 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bir basamak yukarı",
+          "anlatim": "Duyulan la bemol, si bemol, la bemol (Ab4 Bb4 Ab4) çal. Yazıda bunlar do, re, do'dur. Si bemolün parmağını kendi csakanının parmak tablosundan al. Her ses iki vuruş, sonda iki vuruş sus.",
+          "bak": "Si bemol için tabloya baktın mı?",
+          "kontrol": "Ses bir basamak çıkıp geri iniyor.",
+          "kurtarma": "Kalın sese dönemiyorsan parmakları tek tek yerine koy.",
+          "ipucu": "Yazıda do re do.",
+          "en": {
+            "baslik": "One step up",
+            "anlatim": "Play sounding A flat, B flat, A flat (Ab4 Bb4 Ab4). On the page these are C, D, C. Take the B flat fingering from your own csakan's chart. Two beats each, then rest two.",
+            "bak": "Did you check the chart for B flat?",
+            "kurtarma": "If you cannot get back to the low note, replace the fingers one by one.",
+            "ipucu": "On the page: C D C."
+          },
+          "hedef": {
+            "notalar": "Ab4 Bb4 Ab4 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Üç ses",
+          "anlatim": "La bemol, si bemol, do (Ab4 Bb4 C5) çık ve geri in. Do iki vuruş, ötekiler bir vuruş, sonda iki vuruş sus. Yazıda do re mi re do görürsün.",
+          "bak": "En uzun ses ortadaki mi?",
+          "kontrol": "Beş ses küçük bir tepe çiziyor.",
+          "kurtarma": "Zorsa yalnız son iki sesi yinele.",
+          "ipucu": "Çık, dur, in.",
+          "en": {
+            "baslik": "Three notes",
+            "anlatim": "Climb A flat, B flat, C (Ab4 Bb4 C5) and come back. C lasts two beats, the others one, then rest two. On the page you see C D E D C.",
+            "bak": "Is the middle note the longest?",
+            "kurtarma": "If it is hard, repeat only the last two notes.",
+            "ipucu": "Up, stay, down."
+          },
+          "hedef": {
+            "notalar": "Ab4 Bb4 C5 Bb4 Ab4 -",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "csakan-3",
+      "enstruman": "csakan",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Gerçek legato",
+      "en": "True legato",
+      "alt": "Bu çalgının en önemli becerisi",
+      "alt_en": "The most important skill here",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Tek du, üç ses",
+          "anlatim": "Üç sesi tek bir du ile bağla. Dilin yalnız la bemolde değsin, sonra nefes kesilmeden parmakların değişsin. Eski csakan öğretmenleri için güzel sesin en önemli öğesi buydu.",
+          "bak": "Dilin yalnız bir kez mi değdi?",
+          "kontrol": "Üç ses tek bir çizgi gibi akıyor.",
+          "kurtarma": "Araya boşluk girerse iki sesle dene.",
+          "ipucu": "Bir dil, tek nefes, üç ses.",
+          "en": {
+            "baslik": "One du, three notes",
+            "anlatim": "Join three notes with a single du. Let the tongue touch only on A flat, then change fingers without stopping the breath. For old csakan teachers this was the key to a beautiful sound.",
+            "bak": "Did the tongue touch only once?",
+            "kurtarma": "If a gap creeps in, try it with two notes.",
+            "ipucu": "One tongue, one breath, three notes."
+          },
+          "hedef": {
+            "notalar": "Ab4 Bb4 C5 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İn ve çık, bağlı",
+          "anlatim": "Do'dan başla: C5 Bb4 Ab4 Bb4 C5. İlk dört ses birer, son do iki vuruş, sonra iki vuruş sus. Hepsini tek nefeste ve bağlı çal.",
+          "bak": "Parmaklar yumuşak mı iniyor?",
+          "kontrol": "Çizgi kopmadan inip çıkıyor.",
+          "kurtarma": "Parmak sesi duyuyorsan deliklere daha hafif dokun.",
+          "ipucu": "Kaygan bir eğri gibi.",
+          "en": {
+            "baslik": "Down and up, joined",
+            "anlatim": "Start on C: C5 Bb4 Ab4 Bb4 C5. The first four last one beat, the last C two, then rest two. Play it all joined, in one breath.",
+            "bak": "Do the fingers land softly?",
+            "kurtarma": "If you hear finger noise, touch the holes more lightly.",
+            "ipucu": "Like a smooth curve."
+          },
+          "hedef": {
+            "notalar": "C5 Bb4 Ab4 Bb4 C5 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Şimdi hepsi ayrı",
+          "anlatim": "Benzer sesleri bu kez her birine du diyerek çal: Ab4 Bb4 C5 Bb4 Ab4. İlk dört ses birer, son ses iki vuruş, sonra iki vuruş sus. Bağlı ile ayrı çalışın farkını dinle.",
+          "bak": "Beş du saydın mı?",
+          "kontrol": "Beş ses birbirinden ayrı duyuluyor.",
+          "kurtarma": "Kekeleyen dil için tempoyu yavaşlat.",
+          "ipucu": "Her sese bir du.",
+          "en": {
+            "baslik": "Now all separate",
+            "anlatim": "Play similar notes, this time saying du on each: Ab4 Bb4 C5 Bb4 Ab4. The first four last one beat, the last two, then rest two. Hear how separate differs from joined.",
+            "bak": "Did you count five du?",
+            "kurtarma": "If the tongue stumbles, slow down.",
+            "ipucu": "One du per note."
+          },
+          "hedef": {
+            "notalar": "Ab4 Bb4 C5 Bb4 Ab4 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "csakan-4",
+      "enstruman": "csakan",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Beş sese genişle",
+      "en": "Grow to five notes",
+      "alt": "Re bemol ve mi bemol",
+      "alt_en": "D flat and E flat",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Yarım basamak",
+          "anlatim": "Do, re bemol, do (C5 Db5 C5) çal. Bu iki ses birbirine çok yakındır. Yazıda mi, fa, mi görürsün. Parmaklar için tablona bak. Her ses iki vuruş, sonda iki vuruş sus.",
+          "bak": "İkinci ses yalnız azıcık mı inceliyor?",
+          "kontrol": "Dar bir adım çıkıp iniyorsun.",
+          "kurtarma": "Adım geniş geliyorsa parmak tablosunu yeniden denetle.",
+          "ipucu": "Dar adım, dikkatli kulak.",
+          "en": {
+            "baslik": "A half step",
+            "anlatim": "Play C, D flat, C (C5 Db5 C5). These two notes are very close. On the page you see E, F, E. Check your chart for the fingers. Two beats each, then rest two.",
+            "bak": "Does the second note rise only a little?",
+            "kurtarma": "If the step sounds wide, check the fingering chart again.",
+            "ipucu": "Narrow step, careful ear."
+          },
+          "hedef": {
+            "notalar": "C5 Db5 C5 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Beş basamak",
+          "anlatim": "La bemolden mi bemole çık: Ab4 Bb4 C5 Db5 Eb5. İlk dört ses birer, mi bemol iki vuruş, sonra iki vuruş sus. Önce her sese du de, sonra bağlı dene.",
+          "bak": "Beş ses de aynı uzaklıkta değil, duyuyor musun?",
+          "kontrol": "Beş ses basamak basamak yükseliyor.",
+          "kurtarma": "Takıldığın iki sesi seçip birkaç kez yinele.",
+          "ipucu": "Yazıda do re mi fa sol.",
+          "en": {
+            "baslik": "Five steps",
+            "anlatim": "Climb from A flat to E flat: Ab4 Bb4 C5 Db5 Eb5. The first four last one beat, E flat two, then rest two. Say du on each note first, then try it joined.",
+            "bak": "Can you hear that the steps are not all equal?",
+            "kurtarma": "Pick the two notes that trip you and repeat them.",
+            "ipucu": "On the page: C D E F G."
+          },
+          "hedef": {
+            "notalar": "Ab4 Bb4 C5 Db5 Eb5 -",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Atlayarak",
+          "anlatim": "Mi bemol, do, la bemol, do, mi bemol çal. La bemol iki vuruş, ötekiler bir vuruş, sonda iki vuruş sus. Kalın sese inerken nefesini yumuşat.",
+          "bak": "En kalın ses en uzun ses mi?",
+          "kontrol": "Üç sesten oluşan geniş bir V duyuluyor.",
+          "kurtarma": "La bemol çatlıyorsa delikleri ve nefesi denetle.",
+          "ipucu": "İnerken yumuşa.",
+          "en": {
+            "baslik": "By leaps",
+            "anlatim": "Play E flat, C, A flat, C, E flat. A flat lasts two beats, the others one, then rest two. Soften your breath as you drop to the low note.",
+            "bak": "Is the lowest note the longest?",
+            "kurtarma": "If A flat cracks, check the holes and your breath.",
+            "ipucu": "Soften on the way down."
+          },
+          "hedef": {
+            "notalar": "Eb5 C5 Ab4 C5 Eb5 -",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "csakan-5",
+      "enstruman": "csakan",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Başparmakla oktav",
+      "en": "The octave with the thumb",
+      "alt": "Aynı ses, bir kat ince",
+      "alt_en": "The same note, one octave higher",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Aralık bırakan başparmak",
+          "anlatim": "Orta bir ses tut ve arkadaki deliği başparmağınla azıcık arala. Ses bir oktav yukarı sıçrar. Kimi csakanda bu deliğin içinde işi kolaylaştıran dar bir halka vardır.",
+          "bak": "Delik tam açılmadan yalnız aralandı mı?",
+          "kontrol": "Ses birden ince eşine sıçrıyor.",
+          "kurtarma": "Ses tıslarsa aralığı küçült.",
+          "ipucu": "Kocaman değil, incecik aralık.",
+          "en": {
+            "baslik": "The thumb leaves a gap",
+            "anlatim": "Hold a middle note and open the back hole just slightly with your thumb. The note leaps up an octave. Some csakans have a narrow ring inside this hole to make it easier.",
+            "bak": "Is the hole just cracked open, not fully open?",
+            "kurtarma": "If it hisses, make the gap smaller.",
+            "ipucu": "Not wide, just a sliver."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do ve ince do",
+          "anlatim": "Do (C5) çal, iki vuruş sus. Aynı parmaklarla başparmağını arala: ince do (C6). Yine iki vuruş sus. Parmakların tablodakinden farklıysa tablona uy.",
+          "bak": "İki sesin adı aynı, boyu farklı mı?",
+          "kontrol": "İkinci ses ilkinin ince eşi.",
+          "kurtarma": "İnce ses çıkmıyorsa aralığı biraz değiştir, daha çok zorlama.",
+          "ipucu": "Kapalı kalın, aralık ince.",
+          "en": {
+            "baslik": "C and high C",
+            "anlatim": "Play C (C5) and rest two beats. With the same fingers open the thumb a crack: high C (C6). Rest two again. If your chart shows different fingers, follow the chart.",
+            "bak": "Same name, different height?",
+            "kurtarma": "If the high note will not come, adjust the gap a little and do not force the breath.",
+            "ipucu": "Closed is low, cracked is high."
+          },
+          "hedef": {
+            "notalar": "C5 - C6 -",
+            "sureler": "2 2 2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalından inceye",
+          "anlatim": "Do, si bemol, do çal, iki vuruş sus, sonra ince do'yu iki vuruş tut, yine iki vuruş sus. Başın dönerse bırak ve dinlen.",
+          "bak": "Sus sırasında başparmağını hazırladın mı?",
+          "kontrol": "Üç kalın sesin ardından bir ince ses parlıyor.",
+          "kurtarma": "Geç kalıyorsan sus süresini uzat.",
+          "ipucu": "Susta hazırlan.",
+          "en": {
+            "baslik": "From low to high",
+            "anlatim": "Play C, B flat, C, rest two beats, then hold high C for two and rest two again. If you feel dizzy, stop and rest.",
+            "bak": "Did you prepare the thumb during the rest?",
+            "kurtarma": "If you are late, make the rest longer.",
+            "ipucu": "Get ready in the rest."
+          },
+          "hedef": {
+            "notalar": "C5 Bb4 C5 - C6 -",
+            "sureler": "1 1 2 2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "csakan-6",
+      "enstruman": "csakan",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük bir Viyana valsi",
+      "en": "A tiny Viennese waltz",
+      "alt": "Üç vuruş, iki cümle",
+      "alt_en": "Three beats, two phrases",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Valsin adımı",
+          "anlatim": "Csakan için pek çok vals basılmıştı. Üçe kadar iki kez say. İlk ölçüde yalnız birde, ikinci ölçüde bir ve üçte du çal. Öteki sayılarda sus.",
+          "bak": "Toplam üç ses mi çaldın?",
+          "kontrol": "Üçerli sayım hiç bozulmuyor.",
+          "kurtarma": "Şaşırırsan önce bir iki üç diye yürüyerek say.",
+          "ipucu": "Bir güçlü, iki üç hafif.",
+          "en": {
+            "baslik": "The waltz step",
+            "anlatim": "Many waltzes were printed for the csakan. Count to three twice. In the first bar play du only on one, in the second bar on one and three. Rest on the other counts.",
+            "bak": "Did you play three notes in all?",
+            "kurtarma": "If you get lost, walk while counting one two three.",
+            "ipucu": "One is strong, two three are light."
+          },
+          "hedef": {
+            "vurus": "X - - X - X",
+            "tempo": 90,
+            "olcu": 3
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İlk cümle",
+          "anlatim": "La bemol, do, mi bemol birer vuruş, sonra bir mi bemol daha iki vuruş, ardından bir vuruş sus. Bu iki ölçü eder. İkinci mi bemolü dilinle ayır.",
+          "bak": "Toplam altı vuruş saydın mı?",
+          "kontrol": "Cümle yukarı çıkıp orada bekliyor.",
+          "kurtarma": "Hızlı gelirse yarı tempoda çal.",
+          "ipucu": "Üç adım çık, bekle.",
+          "en": {
+            "baslik": "The first phrase",
+            "anlatim": "A flat, C, E flat for one beat each, then one more E flat for two beats and a one-beat rest. That makes two bars. Separate the second E flat with your tongue.",
+            "bak": "Did you count six beats?",
+            "kurtarma": "If it feels fast, play at half tempo.",
+            "ipucu": "Three steps up, wait."
+          },
+          "hedef": {
+            "notalar": "Ab4 C5 Eb5 Eb5 -",
+            "sureler": "1 1 1 2 1",
+            "tempo": 90
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Bütün vals",
+          "anlatim": "İlk cümleyi çal, sonra in: re bemol, do, si bemol birer vuruş, la bemol iki vuruş, bir vuruş sus. Dört ölçü, on iki vuruş. Bu ders için yazılmış bir alıştırmadır.",
+          "bak": "Son ses la bemol mü?",
+          "kontrol": "Dört ölçülük ezgi evine dönüyor.",
+          "kurtarma": "İki cümleyi ayrı ayrı oturt, sonra birleştir.",
+          "ipucu": "Çık, bekle, in, dinlen.",
+          "en": {
+            "baslik": "The whole waltz",
+            "anlatim": "Play the first phrase, then come down: D flat, C, B flat one beat each, A flat two beats, one beat rest. Four bars, twelve beats. It is an exercise written for this lesson.",
+            "bak": "Is A flat the last note?",
+            "kurtarma": "Settle each phrase on its own, then join them.",
+            "ipucu": "Up, wait, down, rest."
+          },
+          "hedef": {
+            "notalar": "Ab4 C5 Eb5 Eb5 - Db5 C5 Bb4 Ab4 -",
+            "sureler": "1 1 1 2 1 1 1 1 2 1",
+            "tempo": 90
+          }
+        }
+      ]
+    }
+  ]
+}

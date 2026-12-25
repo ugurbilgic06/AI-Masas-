@@ -1,0 +1,528 @@
+{
+  "dersler": [
+    {
+      "id": "epinette-des-vosges-1",
+      "enstruman": "epinette-des-vosges",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Masaya koy ve dinle",
+      "en": "Put it on the table and listen",
+      "alt": "Yerleşme ve ilk itişler",
+      "alt_en": "Setting up and the first pushes",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Yerini bul",
+          "anlatim": "Çalgıyı önündeki masaya biraz çapraz koy. Baş kısmı solunda ve senden uzakta, köprü karnına yakın dursun. Ezgi telleri senin tarafında olsun. Sağ önkolun tellerin uzantısına gelsin.",
+          "bak": "Ezgi telleri sana en yakın teller mi?",
+          "kontrol": "Çalgı masada çapraz ve sabit duruyor.",
+          "kurtarma": "Kayıyorsa altına kaymaz bir bez koy.",
+          "ipucu": "Baş uzakta, köprü yakında.",
+          "en": {
+            "baslik": "Find its place",
+            "anlatim": "Lay the instrument on a table in front of you at a slight angle. The head is on your left and away from you, the bridge near your belly. The melody strings are on your side. Your right forearm lines up with the strings.",
+            "bak": "Are the melody strings the ones nearest to you?",
+            "kurtarma": "If it slides, put a non-slip cloth underneath.",
+            "ipucu": "Head far, bridge near."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Tellerin işi",
+          "anlatim": "Bu dersler beş telli tür içindir. Sana yakın iki tel ezgi telidir, ikisi de Sol verir. Öteki üçü eşlik telidir: Sol, Mi ve kalın Do. Akortta burguyu azar azar çevir, yüzünü tellerden uzak tut.",
+          "bak": "İki ezgi teli tek ses gibi mi?",
+          "kontrol": "Önce iki ezgi telini, sonra üç eşlik telini ayrı duyuyorsun.",
+          "kurtarma": "Sesler tutmuyorsa akort için bilen birinden yardım al.",
+          "ipucu": "İki ezgi, üç eşlik.",
+          "en": {
+            "baslik": "What the strings do",
+            "anlatim": "These lessons are for the five-string type. The two strings near you are the melody strings, both tuned to G. The other three are drones: G, E and low C. Turn the pegs little by little and keep your face away from the strings.",
+            "bak": "Do the two melody strings sound as one?",
+            "kurtarma": "If they do not match, ask someone who knows how to help you tune.",
+            "ipucu": "Two for melody, three for drone."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İtiş",
+          "anlatim": "Yumuşak bir pena al. Tellerin orta bölümüne yakın yerde bütün telleri senden dışarı doğru süpür. Buna itiş diyelim; burada A harfi itiştir. Dört sayıda dört itiş yap, bir daha yinele.",
+          "bak": "Pena bütün tellerden hafifçe geçti mi?",
+          "kontrol": "Sekiz eşit süpürüş duyuluyor.",
+          "kurtarma": "Ses sertse köprüden uzaklaş ve daha hafif dokun.",
+          "ipucu": "Kolun tümüyle, hafifçe.",
+          "en": {
+            "baslik": "The push",
+            "anlatim": "Take a soft pick. Near the middle of the strings, sweep all of them away from you. Call this a push; here the letter A means push. Make four pushes in four counts, then repeat.",
+            "bak": "Did the pick pass lightly over all the strings?",
+            "kurtarma": "If it sounds harsh, move away from the bridge and touch more lightly.",
+            "ipucu": "Whole forearm, light touch."
+          },
+          "hedef": {
+            "vurus": "A A A A A A A A",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yalnız ezgi telleri",
+          "anlatim": "Şimdi yalnız sana yakın iki teli it. Sol el basmasın; duyduğun ses Sol’dür. Dört kez çal, her ses iki sayı sürsün.",
+          "bak": "Eşlik telleri sessiz kaldı mı?",
+          "kontrol": "Dört uzun Sol duyuluyor.",
+          "kurtarma": "Pena öteki tellere kaçarsa hareketi küçült.",
+          "ipucu": "Küçük hareket, iki tel.",
+          "en": {
+            "baslik": "Only the melody strings",
+            "anlatim": "Now push only the two strings near you. Do not press with the left hand; the note you hear is G. Play four times, two counts each.",
+            "bak": "Did the drones stay silent?",
+            "kurtarma": "If the pick reaches the other strings, make the movement smaller.",
+            "ipucu": "Small move, two strings.",
+            "yer": "Melody strings open (0)"
+          },
+          "hedef": {
+            "notalar": "G4 G4 G4 G4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "Ezgi telleri boş (0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "epinette-des-vosges-2",
+      "enstruman": "epinette-des-vosges",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İt ve çek",
+      "en": "Push and pull",
+      "alt": "Gidiş gelişle iki kat ses",
+      "alt_en": "Twice the notes with back and forth",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Çekişi ekle",
+          "anlatim": "A itiş, Y ise penayı kendine doğru çekiştir. Bir it, iki çek, üç it, dört çek. Çekerken yalnız ezgi tellerine değmeye çalış. İtişler daha belirgin çıksın.",
+          "bak": "İtiş çekişten daha dolu mu geliyor?",
+          "kontrol": "Dolu ve hafif sesler dönüşümlü duyuluyor.",
+          "kurtarma": "Çekişte pena takılırsa ucunu daha az daldır.",
+          "ipucu": "İtiş dolu, çekiş hafif.",
+          "en": {
+            "baslik": "Add the pull",
+            "anlatim": "A is a push and Y is a pull of the pick toward you. Push on one, pull on two, push on three, pull on four. On the pull, try to touch only the melody strings. Let the pushes stand out.",
+            "bak": "Does the push sound fuller than the pull?",
+            "kurtarma": "If the pick catches on the pull, dip the tip less.",
+            "ipucu": "Push full, pull light."
+          },
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Havada say",
+          "anlatim": "Uzun seste kolunu durdurma. Birde it, ikide aynı hareketi telin üstünden havada yap. Üçte it, dörtte yine havada geç. Böylece kolun saat gibi işler.",
+          "bak": "Kolun sessiz sayılarda da hareket etti mi?",
+          "kontrol": "İki sayıda bir ses çıkıyor, kol hiç durmuyor.",
+          "kurtarma": "Kol duruyorsa sayıları yüksek sesle söyle.",
+          "ipucu": "Ses yokken de kol yürür.",
+          "en": {
+            "baslik": "Count in the air",
+            "anlatim": "Do not stop your arm on a long note. Push on one; on two make the same move in the air above the strings. Push on three and pass through the air again on four. Your arm works like a clock.",
+            "bak": "Did your arm keep moving on the silent counts?",
+            "kurtarma": "If the arm stops, say the counts aloud.",
+            "ipucu": "The arm walks even in silence."
+          },
+          "hedef": {
+            "vurus": "A - A - A - A -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Uzun ve kısa",
+          "anlatim": "Alıştırma kalıbı: birde it ve ikide havada geç. Üçte it, dörtte çek. Uzun, kısa, kısa diye duyulur. İki kez arka arkaya çal.",
+          "bak": "“Uzun kısa kısa” sözünü vuruşlarında duyuyor musun?",
+          "kontrol": "Her ölçüde bir uzun, iki kısa ses var.",
+          "kurtarma": "Karışırsa önce kalıbı ağzınla söyle.",
+          "ipucu": "Uzun, kısa kısa.",
+          "en": {
+            "baslik": "Long and short",
+            "anlatim": "A practice pattern: push on one and pass through the air on two. Push on three, pull on four. It sounds like long, short, short. Play it twice in a row.",
+            "bak": "Can you hear “long short short” in your strokes?",
+            "kurtarma": "If it gets muddled, say the pattern first.",
+            "ipucu": "Long, short short."
+          },
+          "hedef": {
+            "vurus": "A - A Y A - A Y",
+            "tempo": 69,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "epinette-des-vosges-3",
+      "enstruman": "epinette-des-vosges",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol el yürüyor",
+      "en": "The left hand walks",
+      "alt": "Boş telden üçüncü aralığa: Sol La Si Do",
+      "alt_en": "From open to space three: G A B C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İlk aralık: La",
+          "anlatim": "Aralık, iki metal perde arasındaki yerdir. Parmağınla iki ezgi teline birinci aralıkta bas; ortasıyla sonraki perde arasına koy. Boş tel Sol, birinci aralık La’dır. İkişer sayı çal.",
+          "bak": "La temiz mi çınlıyor?",
+          "kontrol": "Sol ve ondan bir basamak ince La dönüşümlü geliyor.",
+          "kurtarma": "Cızırdıyorsa parmağını sonraki perdeye yaklaştır.",
+          "ipucu": "Sıfır Sol, bir La.",
+          "en": {
+            "baslik": "First space: A",
+            "anlatim": "A space is the gap between two metal frets. Press both melody strings in the first space, between its middle and the next fret. The open string is G, the first space is A. Play two counts each.",
+            "bak": "Does A ring clearly?",
+            "kurtarma": "If it buzzes, move the finger toward the next fret.",
+            "ipucu": "Zero is G, one is A.",
+            "yer": "Spaces 0 1 0 1"
+          },
+          "hedef": {
+            "notalar": "G4 A4 G4 A4",
+            "sureler": "2 2 2 2",
+            "tempo": 60,
+            "yer": "Aralık 0 1 0 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’ya kadar",
+          "anlatim": "Sol, La, Si, Do diye çık: boş, bir, iki, üç. Elini bir top tutar gibi yuvarla. Her sese ayrı parmak kullanmayı dene. Son Do iki sayı sürsün.",
+          "bak": "Do’ya varınca ezgi eve gelmiş gibi mi?",
+          "kontrol": "Dört ses basamak basamak inceliyor.",
+          "kurtarma": "Parmaklar karışırsa sesleri tek tek bul, sonra bağla.",
+          "ipucu": "Üçüncü aralık evdir: Do.",
+          "en": {
+            "baslik": "Up to C",
+            "anlatim": "Go up G, A, B, C: open, one, two, three. Round your hand as if holding a ball. Try a different finger for each note. Hold the last C for two counts.",
+            "bak": "When you reach C, does it feel like home?",
+            "kurtarma": "If the fingers get mixed up, find the notes one by one, then join them.",
+            "ipucu": "Space three is home: C.",
+            "yer": "Spaces 0 1 2 3"
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 C5",
+            "sureler": "1 1 1 2",
+            "tempo": 60,
+            "yer": "Aralık 0 1 2 3"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çık ve geri in",
+          "anlatim": "Do’dan başla ve in: Do, Si, La, Sol. Sonra La, Si çık ve iki sayılık Do ile bitir. Sesler eşit aralıkla gelsin.",
+          "bak": "İnişte de her ses temiz mi?",
+          "kontrol": "Ezgi Do’dan iniyor ve Do’ya dönüyor.",
+          "kurtarma": "Bir ses kayboluyorsa parmağı erken kaldırıyorsun.",
+          "ipucu": "Do’dan ayrıl, Do’ya dön.",
+          "en": {
+            "baslik": "Down and back up",
+            "anlatim": "Start on C and go down: C, B, A, G. Then climb A, B and finish on a two-count C. Keep the notes even.",
+            "bak": "Is every note clear on the way down too?",
+            "kurtarma": "If a note vanishes, you are lifting the finger too early.",
+            "ipucu": "Leave C, return to C.",
+            "yer": "Spaces 3 2 1 0 1 2 3"
+          },
+          "hedef": {
+            "notalar": "C5 B4 A4 G4 A4 B4 C5",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 63,
+            "yer": "Aralık 3 2 1 0 1 2 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "epinette-des-vosges-4",
+      "enstruman": "epinette-des-vosges",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Vals vuruşu",
+      "en": "The waltz stroke",
+      "alt": "Basları yalnız birinci vuruşa bırak",
+      "alt_en": "Save the drones for beat one",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki ayrı itiş",
+          "anlatim": "Bu derste D, eşlik tellerine kadar uzanan büyük itiştir. T, yalnız ezgi tellerini iten küçük itiştir. Birde D, ikide T, üçte D, dörtte T çal.",
+          "bak": "Büyük itişte kalın sesleri duyuyor musun?",
+          "kontrol": "Kalın sesli ve ince sesli itişler dönüşümlü geliyor.",
+          "kurtarma": "Fark azsa T’de penayı ikinci telden sonra havaya kaldır.",
+          "ipucu": "Büyük, küçük.",
+          "en": {
+            "baslik": "Two kinds of push",
+            "anlatim": "In this lesson D is a big push that reaches the drones. T is a small push on the melody strings only. Play D on one, T on two, D on three, T on four.",
+            "bak": "Do you hear the low notes on the big push?",
+            "kurtarma": "If they sound alike, lift the pick after the second string on T.",
+            "ipucu": "Big, small."
+          },
+          "hedef": {
+            "desen": "DTDT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir iki üç",
+          "anlatim": "Vals üçerli sayılır. Birde D, ikide T, üçte T çal. Üç itiş de senden dışarı gider. Bu, üç vuruşlu ezgilerde en yaygın vuruştur. Dört kez yinele.",
+          "bak": "Birinci vuruş kendini belli ediyor mu?",
+          "kontrol": "Bir kalın, iki ince ses dört kez dönüyor.",
+          "kurtarma": "Sayı kayarsa “bir” derken sesini yükselt.",
+          "ipucu": "Kalın ince ince.",
+          "en": {
+            "baslik": "One two three",
+            "anlatim": "A waltz is counted in threes. Play D on one, T on two, T on three. All three strokes go away from you. This is the most common stroke for tunes in three. Repeat four times.",
+            "bak": "Does beat one stand out?",
+            "kurtarma": "If the count drifts, stress the word “one” with your voice.",
+            "ipucu": "Low high high."
+          },
+          "hedef": {
+            "desen": "DTTDTTDTTDTT",
+            "tempo": 80,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun nota gelince",
+          "anlatim": "Birinci üçlüyü D, T, T çal. İkinci üçlüde yalnız birde D çal; ikide ve üçte kolun havada geçsin. Aynı altılıyı bir daha yinele.",
+          "bak": "Boş sayılarda baslar çınlamayı sürdürüyor mu?",
+          "kontrol": "Bir dolu, bir uzun ölçü dönüşümlü duyuluyor.",
+          "kurtarma": "Kolun durursa boş sayıları da yüksek sesle say.",
+          "ipucu": "Havada da üç say.",
+          "en": {
+            "baslik": "When a long note comes",
+            "anlatim": "Play the first group of three as D, T, T. In the second group play only D on one; let the arm pass in the air on two and three. Repeat the same six counts.",
+            "bak": "Do the drones keep ringing on the empty counts?",
+            "kurtarma": "If your arm stops, count the empty beats aloud too.",
+            "ipucu": "Count three in the air too."
+          },
+          "hedef": {
+            "desen": "DTTD--DTTD--",
+            "tempo": 80,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "epinette-des-vosges-5",
+      "enstruman": "epinette-des-vosges",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Çubukla çalmak",
+      "en": "Playing with the stick",
+      "alt": "Noteur denen küçük çubuk ve kayan ses",
+      "alt_en": "The small stick called noteur and the sliding sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çubuğu tut",
+          "anlatim": "Eskiden sol elde bir kamış tutulurdu; adı noteur’dür. Kalemden biraz kalın, sert bir çubuk olur. Otururken ucuna işaret parmağınla bas. Çubuk yalnız iki ezgi telini tutsun, eşlik tellerine değmesin.",
+          "bak": "Çubuğun ucu eşlik tellerinden uzak mı?",
+          "kontrol": "Çubuk yalnız iki ezgi telinin üstünde duruyor.",
+          "kurtarma": "Uç değiyorsa çubuğu daha kısa tut.",
+          "ipucu": "İki tel, bir çubuk.",
+          "en": {
+            "baslik": "Hold the stick",
+            "anlatim": "In the old style the left hand holds a piece of reed called a noteur. It is a hard stick a little thicker than a pencil. When sitting, press its end with your index finger. It should hold only the two melody strings and not touch the drones.",
+            "bak": "Is the tip clear of the drones?",
+            "kurtarma": "If the tip touches them, hold the stick shorter.",
+            "ipucu": "Two strings, one stick."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kaydırarak çık",
+          "anlatim": "Çubuğu kaldırmadan kaydır: birinci aralık La, ikinci Si, üçüncü Do. Her perdeden geçerken küçük bir hışırtı duyulur; bu çubuğun kendi sesidir. Do iki sayı sürsün.",
+          "bak": "Çubuk tellerden hiç ayrılmadı mı?",
+          "kontrol": "La, Si, Do aradaki kayma sesiyle birlikte geliyor.",
+          "kurtarma": "Ses kesiliyorsa çubuğu bastırmayı sürdür.",
+          "ipucu": "Kaldırma, kaydır.",
+          "en": {
+            "baslik": "Slide up",
+            "anlatim": "Slide the stick without lifting: space one is A, two is B, three is C. You hear a small hiss as it crosses each fret; that is the stick’s own sound. Hold C for two counts.",
+            "bak": "Did the stick stay on the strings?",
+            "kurtarma": "If the sound cuts off, keep pressing the stick.",
+            "ipucu": "Do not lift, slide.",
+            "yer": "Spaces 1 2 3, with the stick"
+          },
+          "hedef": {
+            "notalar": "A4 B4 C5",
+            "sureler": "1 1 2",
+            "tempo": 60,
+            "yer": "Aralık 1 2 3, çubukla"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re ve Mi",
+          "anlatim": "İki yeni ses: dördüncü aralık Re, beşinci aralık Mi. Do, Re, Mi çık, Re, Do diye in. Çubuk hep tellerin üstünde kalsın. Son Do iki sayıdır.",
+          "bak": "Re ve Mi’yi gözünle değil sayarak bulabildin mi?",
+          "kontrol": "Ezgi üç basamak çıkıp Do’ya dönüyor.",
+          "kurtarma": "Yer kaçarsa üçten başlayıp beşe kadar aralık say.",
+          "ipucu": "Üç Do, dört Re, beş Mi.",
+          "en": {
+            "baslik": "D and E",
+            "anlatim": "Two new notes: space four is D, space five is E. Climb C, D, E and come down D, C. Keep the stick on the strings. The last C is two counts.",
+            "bak": "Could you find D and E by counting?",
+            "kurtarma": "If you lose the place, count the spaces from three to five.",
+            "ipucu": "Three C, four D, five E.",
+            "yer": "Spaces 3 4 5 4 3"
+          },
+          "hedef": {
+            "notalar": "C5 D5 E5 D5 C5",
+            "sureler": "1 1 1 1 2",
+            "tempo": 63,
+            "yer": "Aralık 3 4 5 4 3"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzaktan atlama",
+          "anlatim": "Şimdi üç, beş, dört, bir sırasını çal: Do, Mi, Re, La. Sonra Si ve iki sayılık Do ile bitir. Uzak iki ses arasında çubuk hızla kayar; bu alıştırmanın amacı odur.",
+          "bak": "Uzak sese zamanında yetiştin mi?",
+          "kontrol": "Mi’den Re’ye, sonra La’ya inişte sayım bozulmuyor.",
+          "kurtarma": "Geç kalıyorsan tempoyu yavaşlat.",
+          "ipucu": "Gözün varacağın aralıkta olsun.",
+          "en": {
+            "baslik": "Jumping far",
+            "anlatim": "Now play spaces three, five, four, one: C, E, D, A. Then finish with B and a two-count C. The stick must slide fast between distant notes; that is the aim here.",
+            "bak": "Did you reach the far note in time?",
+            "kurtarma": "If you arrive late, slow the tempo.",
+            "ipucu": "Look at the space you are going to.",
+            "yer": "Spaces 3 5 4 1 2 3"
+          },
+          "hedef": {
+            "notalar": "C5 E5 D5 A4 B4 C5",
+            "sureler": "1 1 1 1 1 2",
+            "tempo": 56,
+            "yer": "Aralık 3 5 4 1 2 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "epinette-des-vosges-6",
+      "enstruman": "epinette-des-vosges",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Au clair de la lune",
+      "en": "Au clair de la lune",
+      "alt": "18. yüzyıldan bir Fransız şarkısı",
+      "alt_en": "A French song from the 18th century",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Birinci cümle",
+          "anlatim": "Bu şarkının yazanı bilinmiyor. Do, Do, Do, Re çal; Mi ve Re ikişer sayı sürsün. Sonra Do, Mi, Re, Re ve dört sayılık Do gelir. İstersen parmakla, istersen çubukla çal.",
+          "bak": "İki uzun sesi tam iki sayı tuttun mu?",
+          "kontrol": "Tanıdık ezgi Do’da duruyor.",
+          "kurtarma": "Süreler karışırsa önce notaları söyleyerek alkışla.",
+          "ipucu": "Do evdir, orada bekle.",
+          "en": {
+            "baslik": "First phrase",
+            "anlatim": "The author of this song is unknown. Play C, C, C, D; hold E and D for two counts each. Then come C, E, D, D and a four-count C. Use fingers or the stick, as you like.",
+            "bak": "Did you hold the two long notes for two full counts?",
+            "kurtarma": "If the lengths get mixed up, sing the notes and clap first.",
+            "ipucu": "C is home, wait there.",
+            "yer": "Spaces 3 3 3 4 5 4 3 5 4 4 3"
+          },
+          "hedef": {
+            "notalar": "C5 C5 C5 D5 E5 D5 C5 E5 D5 D5 C5",
+            "sureler": "1 1 1 1 2 2 1 1 1 1 4",
+            "tempo": 80,
+            "yer": "Aralık 3 3 3 4 5 4 3 5 4 4 3"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Orta cümle",
+          "anlatim": "Dört Re çal, sonra iki uzun La’ya in. Re, Do, Si, La diye yürü ve dört sayılık boş Sol’de dur. Boş telde parmak ya da çubuk kalkar.",
+          "bak": "Sol’e gelince elini telden çektin mi?",
+          "kontrol": "Ezgi Re’den iniyor ve boş Sol’de bekliyor.",
+          "kurtarma": "Re’den La’ya atlama zorsa yalnız o iki sesi yinele.",
+          "ipucu": "Dört, bir; sonra dört üç iki bir sıfır.",
+          "en": {
+            "baslik": "Middle phrase",
+            "anlatim": "Play four Ds, then drop to two long As. Walk D, C, B, A and stop on a four-count open G. On the open string the finger or stick lifts.",
+            "bak": "Did you take your hand off the string for G?",
+            "kurtarma": "If the jump from D to A is hard, repeat only those two notes.",
+            "ipucu": "Four, one; then four three two one zero.",
+            "yer": "Spaces 4 4 4 4 1 1 4 3 2 1 0"
+          },
+          "hedef": {
+            "notalar": "D5 D5 D5 D5 A4 A4 D5 C5 B4 A4 G4",
+            "sureler": "1 1 1 1 2 2 1 1 1 1 4",
+            "tempo": 80,
+            "yer": "Aralık 4 4 4 4 1 1 4 3 2 1 0"
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Eşliği ayarla",
+          "anlatim": "Ezgiyi çalarken her ölçünün başında baslara uzan. D eşlik tellerine uzanan itiş, T yalnız ezgi telleri. Dört sayıda D, T, T, T çal. Boş tellerle dört ölçü sürdür.",
+          "bak": "Baslar ezgiyi örtmeden destekliyor mu?",
+          "kontrol": "Her dört sayının başında kalın bir ses var.",
+          "kurtarma": "Bas çok baskınsa D’de de hafif dokun.",
+          "ipucu": "Bas ölçünün kapısıdır.",
+          "en": {
+            "baslik": "Set the drone",
+            "anlatim": "While playing a tune, reach for the drones at the start of each bar. D is a push that reaches the drones, T is the melody strings only. Play D, T, T, T in four counts. Keep it up for four bars on open strings.",
+            "bak": "Do the drones support without covering?",
+            "kurtarma": "If the bass is too strong, touch lightly on D as well.",
+            "ipucu": "The drone opens the bar."
+          },
+          "hedef": {
+            "desen": "DTTTDTTTDTTTDTTT",
+            "tempo": 80,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Şarkıyı bitir",
+          "anlatim": "Birinci cümle, orta cümle ve yeniden birinci cümle diye sırala. Her ölçünün başında eşlik tellerine de uzan. Aşağıda orta cümlenin sonu ile son cümle var; geçişi çalış.",
+          "bak": "Boş Sol’den Do’ya dönerken sayım sürdü mü?",
+          "kontrol": "Şarkı duraksamadan başladığı Do’da bitiyor.",
+          "kurtarma": "Geçiş aksarsa Sol’ün dört sayısını yüksek sesle say.",
+          "ipucu": "Baş, orta, yine baş.",
+          "en": {
+            "baslik": "Finish the song",
+            "anlatim": "Put it in order: first phrase, middle phrase, first phrase again. Reach for the drones at the start of each bar. Below are the end of the middle phrase and the last phrase; practise the join.",
+            "bak": "Did the count continue from open G back to C?",
+            "kurtarma": "If the join stumbles, count the four beats of G aloud.",
+            "ipucu": "Start, middle, start again.",
+            "yer": "Spaces 4 3 2 1 0, then 3 3 3 4 5 4 3 5 4 4 3"
+          },
+          "hedef": {
+            "notalar": "D5 C5 B4 A4 G4 C5 C5 C5 D5 E5 D5 C5 E5 D5 D5 C5",
+            "sureler": "1 1 1 1 4 1 1 1 1 2 2 1 1 1 1 4",
+            "tempo": 80,
+            "yer": "Aralık 4 3 2 1 0, sonra 3 3 3 4 5 4 3 5 4 4 3"
+          }
+        }
+      ]
+    }
+  ]
+}

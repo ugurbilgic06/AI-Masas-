@@ -1,0 +1,490 @@
+{
+ "dersler": [
+  {
+   "id": "torupill-1",
+   "enstruman": "torupill",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Mideye benzeyen tulum",
+   "en": "A bag shaped like a stomach",
+   "alt": "Tutuş, üfleme ve kol",
+   "alt_en": "Hold, blowing and the arm",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Tulumu göğsüne al",
+     "anlatim": "Estonya gaydasının tulumu eskiden çoğunlukla fok midesinden yapılırdı. Onu iki kolunla göğsüne yasla ya da kolunun altına al, ikisi de geleneksel. Oturabilir ya da ayakta durabilirsin. Uzun dem borusu yana, yatay uzansın.",
+     "bak": "Dem borusu yere değmeden duruyor mu?",
+     "kontrol": "Tulum göğsünde ya da kolunun altında, iki elin boruya uzanıyor.",
+     "kurtarma": "Dem borusu sarkıyorsa onu kuşağına ya da koluna geçen bir ip halkasıyla as.",
+     "ipucu": "Göğüste ya da kolun altında.",
+     "en": {
+      "baslik": "Take the bag to your chest",
+      "anlatim": "The bag of the Estonian bagpipe used to be made mostly from a seal's stomach. Rest it against your chest with both arms or tuck it under your arm; both are traditional. You may sit or stand. Let the long drone lie sideways and level.",
+      "bak": "Is the drone clear of the floor?",
+      "kurtarma": "If the drone hangs down, hold it up with a loop of cord from your belt or arm.",
+      "ipucu": "On the chest or under the arm."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Ağızlık dişlerinin arasında",
+     "anlatim": "Üfleme borusunun üst ucu ovaldir, dişlerinle hafifçe tutabilirsin. Yalnız dışarı üfle, tulumdaki havayı asla içine çekme: içeride bakteri ve küf olabilir. Nefesi burnundan ya da ağzını borudan ayırarak al. Başın dönerse bırak ve dinlen.",
+     "bak": "Nefes alırken ağzın borudan ayrı mı?",
+     "kontrol": "Tulum doluyor, sen temiz havayı dışarıdan alıyorsun.",
+     "kurtarma": "Hava geri kaçıyorsa borunun içindeki kapakçığı ustana göster.",
+     "ipucu": "İçine üfle, içinden çekme.",
+     "en": {
+      "baslik": "Mouthpiece between your teeth",
+      "anlatim": "The top of the blowpipe is oval, so you can hold it lightly with your teeth. Only blow out and never breathe in air from the bag: there may be bacteria and mould inside. Breathe through your nose or with your mouth off the pipe. If you feel dizzy, stop and rest.",
+      "bak": "Is your mouth off the pipe when you breathe in?",
+      "kurtarma": "If air leaks back, have a maker look at the valve in the pipe.",
+      "ipucu": "Blow in, never suck out."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kolun havayı yollar",
+     "anlatim": "Havayı borulara kolunun baskısı gönderir. Tulumu doldur, sonra X'te kolunla basmaya başla ve tirelerde aynı baskıyı sürdür. İkinci dört sayıda yeniden doldur. Ses kısık ya da boğuksa sorun değil, burada kolunu tanıyorsun.",
+     "bak": "Baskı dört sayı boyunca aynı mı?",
+     "kontrol": "Doldurma ve basma birbirini düzenli izliyor.",
+     "kurtarma": "Kolun titriyorsa baskıyı iki sayıya indir.",
+     "ipucu": "Ağız doldurur, kol çalar.",
+     "hedef": {
+      "vurus": "X - - - - - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Your arm sends the air",
+      "anlatim": "The pressure of your arm sends air into the pipes. Fill the bag, start pressing with your arm on X and keep the same pressure through the dashes. Refill during the second group of four. Do not mind a weak or choked sound; here you are getting to know your arm.",
+      "bak": "Is the pressure the same for all four counts?",
+      "kurtarma": "If your arm trembles, cut the pressure to two counts.",
+      "ipucu": "Mouth fills, arm plays."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol'ü düz tut",
+     "anlatim": "Bugünkü torupillerin çoğu Sol majördür. Sol'ün parmağını çalgınla gelen tablodan bul ve iki uzun Sol tut. Aşırı sıkarsan ses tizleşir, sonra kamış kapanıp susar. Az sıkarsan ses çöker. Ortayı ara.",
+     "bak": "Uzun ses boyunca yükseklik oynuyor mu?",
+     "kontrol": "Sol, dem sesinin üstünde dümdüz duruyor.",
+     "kurtarma": "Ses susarsa baskıyı azalt, kamış yeniden açılsın.",
+     "ipucu": "Çok sıkma, az da bırakma.",
+     "hedef": {
+      "notalar": "G4 G4",
+      "sureler": "8 8",
+      "tempo": 66,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "Hold G level",
+      "anlatim": "Most torupills today are in G major. Find the fingering for G on the chart that came with your pipe and hold two long Gs. Squeeze too hard and the note goes sharp, then the reed closes and falls silent. Too little and it sags. Look for the middle.",
+      "bak": "Does the pitch move during the long note?",
+      "kurtarma": "If it falls silent, ease off so the reed can open again.",
+      "ipucu": "Not too hard, not too soft.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "torupill-2",
+   "enstruman": "torupill",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kapalı ve açık parmak",
+   "en": "Closed and open fingers",
+   "alt": "Sol, La, Si ve iki çalış biçimi",
+   "alt_en": "G, A, B and two ways of fingering",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Tek parmak kalkar, geri iner",
+     "anlatim": "Eski çalanların bir kısmı deliklerin çoğunu hep kapalı tutar, her ses için yalnız gereken parmağı kaldırırdı. Bu, sesi çıtır ve kabarcıklı yapar. Üflemeden dene: X'te bir parmağını kaldır, tirede yerine koy.",
+     "bak": "Öbür parmaklar deliklerinde kaldı mı?",
+     "kontrol": "Bir parmak oynuyor, elin geri kalanı sakin.",
+     "kurtarma": "Komşu parmak da kalkıyorsa hızını yarıya indir.",
+     "ipucu": "Kaldır, hemen eve dön.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "One finger up and back",
+      "anlatim": "Some of the old players kept most holes covered all the time and lifted only the finger each note needed. This makes the sound crisp and bubbling. Try it without blowing: lift one finger on X and put it back on the dash.",
+      "bak": "Did the other fingers stay on their holes?",
+      "kurtarma": "If the neighbouring finger lifts too, halve your speed.",
+      "ipucu": "Lift, then straight home."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol'den La'ya",
+     "anlatim": "Şimdi sesle: Sol, La, Sol, La, uzun Sol. Gaydada ses kesilmez, o yüzden notaların arasında boşluk olmaz. Geçişin temizliği yalnız parmağının hızına bağlıdır.",
+     "bak": "Geçişte üçüncü bir ses duyuluyor mu?",
+     "kontrol": "İki ses arada leke bırakmadan yer değiştiriyor.",
+     "kurtarma": "Leke varsa parmağı daha kararlı ve tek hamlede oynat.",
+     "ipucu": "Hava sürer, parmak seçer.",
+     "hedef": {
+      "notalar": "G4 A4 G4 A4 G4",
+      "sureler": "2 2 2 2 4",
+      "tempo": 72,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "From G to A",
+      "anlatim": "Now with sound: G, A, G, A, long G. A bagpipe's sound does not stop, so there are no gaps between notes. How clean the change is depends only on the speed of your finger.",
+      "bak": "Do you hear a third note in the change?",
+      "kurtarma": "If there is a smudge, move the finger more firmly in one go.",
+      "ipucu": "Air goes on, fingers choose.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Si'yi ekle, açık çal",
+     "anlatim": "Öbür eski yol açık parmaktır: çıkarken parmaklar sırayla kalkar ve üsttekiler açıkken alttakiler kapanmaz. Sesler böylece daha ayrı duyulur. Sol, La, Si, La, Sol diye yürü.",
+     "bak": "Parmakların aşağıdan yukarı sırayla mı kalkıyor?",
+     "kontrol": "Üç basamaklı küçük bir merdiven çıkıp iniyor.",
+     "kurtarma": "İnerken karışıyorsa önce yalnız Si, La, Sol çal.",
+     "ipucu": "Açık parmak, duru ses.",
+     "hedef": {
+      "notalar": "G4 A4 B4 A4 G4",
+      "sureler": "1 1 2 1 3",
+      "tempo": 72,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "Add B, play open",
+      "anlatim": "The other old way is open fingering: going up, the fingers lift in turn, and lower holes are not covered while an upper one is open. The notes then stand apart more clearly. Walk G, A, B, A, G.",
+      "bak": "Do your fingers lift in order from the bottom up?",
+      "kurtarma": "If the way down is muddled, play only B, A, G first.",
+      "ipucu": "Open fingers, clear notes.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "torupill-3",
+   "enstruman": "torupill",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Altı seslik dünya",
+   "en": "A world of six notes",
+   "alt": "Do, Re, Mi ve üçlü sıçrama",
+   "alt_en": "C, D, E and leaping by thirds",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Do ve Re'ye çık",
+     "anlatim": "Eski torupill ezgilerinin çoğu dizinin ilk altı sesiyle, bir de ana sesin hemen altındakiyle yetinir. Si'den Do'ya, oradan Re'ye çık ve geri in. Kolunun baskısı ince seslerde de aynı kalsın.",
+     "bak": "Re'de ses zorlanmadan çıkıyor mu?",
+     "kontrol": "Üç yeni basamak eşit güçte duyuluyor.",
+     "kurtarma": "İnce ses ötmüyorsa önce tulumun dolu olduğuna bak.",
+     "ipucu": "Yukarı çıkarken kol sabit.",
+     "hedef": {
+      "notalar": "B4 C5 D5 C5 B4",
+      "sureler": "1 1 2 1 3",
+      "tempo": 69,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "Up to C and D",
+      "anlatim": "Most old torupill tunes make do with the first six notes of the scale plus the one just below the home note. Climb from B to C and D, then come back. Keep your arm pressure the same on the high notes.",
+      "bak": "Does D come without a struggle?",
+      "kurtarma": "If a high note will not speak, check first that the bag is full.",
+      "ipucu": "Arm steady on the way up.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Mi ile altı ses tamam",
+     "anlatim": "Sol'den Mi'ye altı sesi sırayla çal, tepede iki sayı kal, sonra aynı yoldan in ve Sol'de dinlen. Bu dizide yarım sesler yoktur: geleneksel sap yalnız bu basamakları verir.",
+     "bak": "Tepedeki Mi iki sayı sürdü mü?",
+     "kontrol": "Altı basamak çıkıyor, beş basamak iniyorsun.",
+     "kurtarma": "Hava biterse Mi'de değil, Sol'de doldur.",
+     "ipucu": "Altı ses, bir gidiş geliş.",
+     "hedef": {
+      "notalar": "G4 A4 B4 C5 D5 E5 D5 C5 B4 A4 G4",
+      "sureler": "1 1 1 1 1 2 1 1 1 1 3",
+      "tempo": 76,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "E completes the six",
+      "anlatim": "Play the six notes from G to E in order, stay two beats at the top, then return the same way and rest on G. There are no extra semitones here: the traditional chanter gives only these steps.",
+      "bak": "Did the top E last two beats?",
+      "kurtarma": "If you run out of air, refill on G and not on E.",
+      "ipucu": "Six notes, there and back.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sol, Si, Re sıçrayışı",
+     "anlatim": "Estonya gayda ezgilerinde üçlü sıçramalar sık duyulur. Sol, Si, Re diye atla, aynı yoldan dön. Atlarken aradaki sesler duyulmasın. Bu ezgi bir alıştırmadır.",
+     "bak": "La ve Do araya karışıyor mu?",
+     "kontrol": "Üç ses dem sesinin üstünde kaynaşıyor.",
+     "kurtarma": "Önce sessizce parmak değiştir, sonra tulumu bas.",
+     "ipucu": "Bir atla, bir çal.",
+     "hedef": {
+      "notalar": "G4 B4 D5 B4 G4 B4 G4",
+      "sureler": "1 1 1 1 1 1 3",
+      "tempo": 76,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "The G, B, D leap",
+      "anlatim": "Leaps by thirds are often heard in Estonian bagpipe tunes. Jump G, B, D and come back the same way. The notes in between should not be heard. This tune is an exercise.",
+      "bak": "Do A and C slip in?",
+      "kurtarma": "Change fingers silently first, then press the bag.",
+      "ipucu": "Skip one, play one.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "torupill-4",
+   "enstruman": "torupill",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Ana sesin altındaki oda",
+   "en": "The room below the home note",
+   "alt": "Fa diyez ve kalın Re",
+   "alt_en": "F sharp and low D",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Fa diyez kapıyı açar",
+     "anlatim": "Sol'ün hemen altında Fa diyez vardır. Kulak onu duyunca eve, Sol'e dönmek ister. La, Sol, Fa diyez, sonra uzun Sol çal ve bu çekimi dinle.",
+     "bak": "Fa diyezde durunca ezgi yarım kalmış gibi mi?",
+     "kontrol": "Son Sol, eve varmış gibi geliyor.",
+     "kurtarma": "Fa diyez Fa gibi kalınsa baskını biraz artırıp dinle.",
+     "ipucu": "Fa diyez iter, Sol karşılar.",
+     "hedef": {
+      "notalar": "A4 G4 F#4 G4",
+      "sureler": "1 1 1 3",
+      "tempo": 72,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "F sharp opens the door",
+      "anlatim": "Just below G lies F sharp. When the ear hears it, it wants to go home to G. Play A, G, F sharp, then a long G, and listen for that pull.",
+      "bak": "Does the tune feel unfinished if you stop on F sharp?",
+      "kurtarma": "If F sharp sounds as low as F, press a little more and listen.",
+      "ipucu": "F sharp pushes, G welcomes.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Kalın Re'ye atla",
+     "anlatim": "Geleneksel dizide Fa diyezin altındaki ses kalın Re'dir; aradaki Mi yoktur. Senin sapında kalın Re varsa dene: Sol, Re, Sol, Re, uzun Sol. Yoksa bu adımda Re yerine Fa diyez çal.",
+     "bak": "Kalın Re sapında var mı, tabloya baktın mı?",
+     "kontrol": "Büyük bir iniş ve aynı yere dönüş duyuluyor.",
+     "kurtarma": "Re çıkmıyorsa bir delik sızdırıyordur, parmaklarını tek tek yokla.",
+     "ipucu": "Mi yok, doğrudan Re.",
+     "hedef": {
+      "notalar": "G4 D4 G4 D4 G4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 69,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "Leap to low D",
+      "anlatim": "In the traditional scale the note below F sharp is low D; the E between them is missing. If your chanter has low D, try G, D, G, D, long G. If not, play F sharp in place of D in this step.",
+      "bak": "Have you checked the chart to see if your chanter has low D?",
+      "kurtarma": "If D will not sound, a hole is leaking. Check your fingers one by one.",
+      "ipucu": "No E, straight to D.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İki yandan eve dönüş",
+     "anlatim": "Bu alıştırma eve önce üstten, sonra alttan gelir: Si La Sol, sonra La Fa diyez Sol. İki küçük cümle aynı seste biter. Arada durma, çünkü ses de durmaz.",
+     "bak": "İki cümlenin aynı yerde bittiğini duydun mu?",
+     "kontrol": "Bir kez yukarıdan, bir kez aşağıdan Sol'e varıyorsun.",
+     "kurtarma": "Önce yalnız ikinci cümleyi dört kez çal.",
+     "ipucu": "Üstten gel, alttan gel.",
+     "hedef": {
+      "notalar": "B4 A4 G4 A4 F#4 G4",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 76,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "Home from both sides",
+      "anlatim": "This exercise comes home first from above and then from below: B A G, then A F sharp G. The two short phrases end on the same note. Do not pause between them, because the sound does not pause either.",
+      "bak": "Did you hear both phrases end in the same place?",
+      "kurtarma": "Play only the second phrase four times first.",
+      "ipucu": "From above, from below.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "torupill-5",
+   "enstruman": "torupill",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Süs sesler",
+   "en": "Little ornaments",
+   "alt": "Çarpma, çift ses ve ayrık dem",
+   "alt_en": "Grace notes, repeated notes and a tuned drone",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Dem borusunu dinle ve ayarla",
+     "anlatim": "Dem borusu durmadan tek bir ses verir, çoğunlukla ana sesi ya da onun beşlisini. İki parçasının birleştiği yerden uzatırsan kalınlaşır, kısaltırsan incelir. Sol çalarken ikisini dinle, dalgalanma azalana kadar az az oynat.",
+     "bak": "Sol ile dem sesi birlikte sakin mi duruyor?",
+     "kontrol": "İki ses tek bir ses gibi kaynaşıyor.",
+     "kurtarma": "Karıştıysa boruyu başladığın yere getir ve yeniden küçük adımla dene.",
+     "ipucu": "Uzat kalın, kısalt ince.",
+     "en": {
+      "baslik": "Listen to the drone and tune it",
+      "anlatim": "The drone gives one note without stopping, mostly the home note or its fifth. Pull it longer where its two parts join and it goes lower; shorten it and it goes higher. Play G, listen to both and move it bit by bit until the wavering calms.",
+      "bak": "Do G and the drone sit quietly together?",
+      "kurtarma": "If you get lost, put the pipe back where it began and try smaller steps.",
+      "ipucu": "Longer is lower, shorter is higher."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Çarpma",
+     "anlatim": "Torupill çalanlar ezgiyi sık sık öndeki kısacık seslerle süsler. Uzun bir Sol tut. Her X'te La'nın parmağını bir an oynatıp geri koy; tirelerde yalnız Sol sürsün. Bu düzen bir alıştırmadır.",
+     "bak": "La, ayrı bir nota değil de bir kıvılcım gibi mi?",
+     "kontrol": "Uzun Sol'ün üstünde düzenli kısa pırıltılar var.",
+     "kurtarma": "La uzun çıkıyorsa yalnız ilk X'i çalış.",
+     "ipucu": "Değ ve kaç.",
+     "hedef": {
+      "vurus": "X - - X X - X -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "The grace note",
+      "anlatim": "Torupill players often decorate a tune with tiny notes in front. Hold a long G. On each X flick the finger for A for an instant and put it back; on the dashes only G goes on. This pattern is an exercise.",
+      "bak": "Is A a spark and not a note of its own?",
+      "kurtarma": "If A comes out long, practise only the first X.",
+      "ipucu": "Touch and go."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı sesi iki kez söyle",
+     "anlatim": "Ses kesilmediği için yan yana iki Si tek uzun Si gibi duyulur. İkinciye başlarken araya kısacık bir çarpma koy, böylece ayrılır. Si Si, La La, Sol diye çal. Notada çarpma yazmaz, sen eklersin.",
+     "bak": "İkinci Si'nin başladığını duyuyor musun?",
+     "kontrol": "İki çift ve bir uzun ses, beş ayrı nota olarak geliyor.",
+     "kurtarma": "Önce dört tane Si çal, her birini çarpmayla başlat.",
+     "ipucu": "İkinciye bir kıvılcım.",
+     "hedef": {
+      "notalar": "B4 B4 A4 A4 G4",
+      "sureler": "1 1 1 1 4",
+      "tempo": 66,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "Say the same note twice",
+      "anlatim": "Because the sound never stops, two Bs in a row sound like one long B. Put a tiny grace note at the start of the second one and it separates. Play B B, A A, G. The grace notes are not written; you add them.",
+      "bak": "Can you hear the second B begin?",
+      "kurtarma": "Play four Bs first and start each one with a grace note.",
+      "ipucu": "A spark for the second one.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    }
+   ]
+  },
+  {
+   "id": "torupill-6",
+   "enstruman": "torupill",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "1777'den bir Estonya dansı",
+   "en": "An Estonian dance from 1777",
+   "alt": "Üçlü sayı ve geleneksel ezgi",
+   "alt_en": "Three-time and a traditional tune",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "ritim",
+     "baslik": "Üç vuruşun ayağı",
+     "anlatim": "Pek çok torupill ezgisi üç vuruşludur ve gayda dansın önünde yürürdü. Çalmadan önce ayağını kur: X'te yere vur, tirelerde bekle. Dört kez bir-iki-üç say.",
+     "bak": "Ağırlık her seferinde 'bir'de mi?",
+     "kontrol": "Dört eşit üçlü, her birinin başında bir vuruş.",
+     "kurtarma": "Kayboluyorsan yüksek sesle bir-iki-üç de.",
+     "ipucu": "Bir'de bas, iki-üçte bekle.",
+     "hedef": {
+      "vurus": "X - - X - - X - - X - -",
+      "tempo": 96,
+      "olcu": 3
+     },
+     "en": {
+      "baslik": "Feet in three",
+      "anlatim": "Many torupill tunes have three beats, and the piper used to walk at the head of the dance. Set your foot before you play: tap on X and wait on the dashes. Count one-two-three four times.",
+      "bak": "Is the weight on 'one' each time?",
+      "kurtarma": "If you get lost, say one-two-three aloud.",
+      "ipucu": "Step on one, wait on two-three."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dönen küçük figür",
+     "anlatim": "Bu ezgi 1777'de basılan bir kitapta 'gaydada Estonya dansı' diye yer alır. Orada Re majördür, burada sapına uysun diye Sol'e taşındı. Figür: bir tam Si, sonra yarımlarla Do, Si, Do, La, en sonda Si ve Sol.",
+     "bak": "Dört yarım ses eşit mi?",
+     "kontrol": "Si'nin çevresinde dönen ve Sol'e inen bir figür.",
+     "kurtarma": "Yarımları önce birer sayı gibi, ağır çal.",
+     "ipucu": "Si'nin çevresinde dön, Sol'e in.",
+     "hedef": {
+      "notalar": "B4 C5 B4 C5 A4 B4 G4",
+      "sureler": "1 0.5 0.5 0.5 0.5 1 2",
+      "tempo": 72,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "The little turning figure",
+      "anlatim": "This tune stands in a book printed in 1777 as an Estonian dance on the bagpipe. There it is in D major; here it is moved to G to fit your chanter. The figure: one full B, then halves C, B, C, A, and at the end B and G.",
+      "bak": "Are the four half beats even?",
+      "kurtarma": "Play the halves slowly first, as if they were full beats.",
+      "ipucu": "Turn around B, drop to G.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Dansın ikinci yarısı",
+     "anlatim": "Kitaptaki ikinci bölümü bütün çal. Ezgi 'üç'te bir Si ile başlar, figür iki kez gelir. İlk figürden sonra Si, Sol ve yeniden Si vardır. Yan yana iki Si'yi çarpmayla ayır. Yorulursan bırak ve dinlen.",
+     "bak": "İlk Si'den hemen sonra güçlü 'bir' geliyor mu?",
+     "kontrol": "Aynı figür iki kez, sonunda Sol'de iniş.",
+     "kurtarma": "İki figürü ayrı ayrı çal, sonra ortadaki Si-Sol-Si ile bağla.",
+     "ipucu": "Üç'te başla, bir'de bas.",
+     "hedef": {
+      "notalar": "B4 B4 C5 B4 C5 A4 B4 G4 B4 B4 C5 B4 C5 A4 B4 G4",
+      "sureler": "1 1 0.5 0.5 0.5 0.5 1 1 1 1 0.5 0.5 0.5 0.5 1 1",
+      "tempo": 80,
+      "yer": "Parmaklar: çalgınla gelen tablo"
+     },
+     "en": {
+      "baslik": "The second half of the dance",
+      "anlatim": "Play the whole second section from the book. It starts with a B on 'three', and the figure comes twice. After the first figure come B, G and B again. Separate two Bs in a row with a grace note. If you tire, stop and rest.",
+      "bak": "Does a strong 'one' come right after the first B?",
+      "kurtarma": "Play the two figures apart, then join them with the B-G-B in the middle.",
+      "ipucu": "Start on three, step on one.",
+      "yer": "Fingers: the chart that came with your pipe"
+     }
+    }
+   ]
+  }
+ ]
+}

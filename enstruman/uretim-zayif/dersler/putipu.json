@@ -7,289 +7,93 @@
    "sira": 1,
    "baslik": "Islak elin homurtusu",
    "en": "The growl of a wet hand",
-   "alt": "Tutuş, ıslak el ve ilk sesler",
-   "alt_en": "Hold, wet hand and first sounds",
-   "dk": 5,
-   "adimlar": [
-    {
-     "tur": "durus",
-     "baslik": "Göğüs hizasında tut",
-     "anlatim": "Putipù, Güney İtalya'nın sürtmeli davuludur: üstü deri ya da kalın bezle kapalı bir kutu ve ortasına bağlı uzun bir kamış. Kutuyu bir elinle göğüs hizasında tut, kamış yukarı baksın.",
-     "bak": "Kamış zarın ortasından dik çıkıyor mu?",
-     "kontrol": "Bir elin kutuda, öteki elin boş.",
-     "kurtarma": "Kutu kayıyorsa onu gövdene yasla.",
-     "ipucu": "Bir el taşır, öteki el sürter.",
-     "en": {
-      "baslik": "Hold it at chest height",
-      "anlatim": "The putipù is the friction drum of southern Italy: a box closed on top with skin or thick cloth and a long cane tied to its centre. Hold the box at chest height with one hand, with the cane pointing up.",
-      "bak": "Does the cane stand straight up from the centre?",
-      "kurtarma": "If the box slips, rest it against your body.",
-      "ipucu": "One hand carries, the other rubs."
-     }
-    },
-    {
-     "tur": "durus",
-     "baslik": "Eli ıslat, avucunu koru",
-     "anlatim": "Boş elini ve zarı suyla ıslat. Sonra kamışı gevşekçe kavra. Kamışın boğumları avucunu sıyırabilir; bunu önlemek için elin yerine ıslak bir bez kullan. Avucun ısınır ya da acırsa hemen dur.",
-     "bak": "Yakınında bir kap su var mı?",
-     "kontrol": "Elin ya da bezin ıslak, kamışta rahatça kayıyor.",
-     "kurtarma": "Takılıyorsa yeniden ıslat ve daha gevşek tut.",
-     "ipucu": "Su çalgının yarısıdır.",
-     "en": {
-      "baslik": "Wet the hand, protect the palm",
-      "anlatim": "Wet your free hand and the membrane. Then close the hand loosely round the cane. The joints of the cane can graze your palm; to prevent this, use a wet cloth instead of your bare hand. Stop at once if your palm gets hot or sore.",
-      "bak": "Is there a bowl of water nearby?",
-      "kurtarma": "If it catches, wet it again and hold more loosely.",
-      "ipucu": "Water is half the instrument."
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Aşağı çek, bekle",
-     "anlatim": "A, elin kamışta yukarıdan aşağı kayması demektir. Birde ve üçte aşağı kaydır, ikide ve dörtte bekle ve elini yukarı al. Kamışın titreşimi zara geçer, kutu onu büyütür.",
-     "bak": "İki ve dörtte el sessizce dönüyor mu?",
-     "kontrol": "Her kayışta kalın, homurtulu bir ses duyuyorsun.",
-     "kurtarma": "Ses yoksa elini ıslat ve avucunu biraz daha kapat.",
-     "ipucu": "Aşağı ses, yukarı dönüş.",
-     "en": {
-      "baslik": "Pull down, wait",
-      "anlatim": "A means the hand sliding down the cane. Slide down on one and three; wait and bring the hand back up on two and four. The cane's vibration passes to the membrane and the box makes it louder.",
-      "bak": "Does the hand return silently on two and four?",
-      "kurtarma": "If there is no sound, wet the hand and close it a little more.",
-      "ipucu": "Down for sound, up to return."
-     },
-     "hedef": {
-      "vurus": "A - A -",
-      "tempo": 60,
-      "olcu": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "putipu-2",
-   "enstruman": "putipu",
-   "seviye": "Çırak",
-   "sira": 2,
-   "baslik": "İki yönde ses",
-   "en": "Sound both ways",
-   "alt": "Aşağı ve yukarı kayışı bağlamak",
-   "alt_en": "Linking the down and up slides",
+   "alt": "Güney İtalya'nın sürtmeli davulunu tanı",
+   "alt_en": "Meet the friction drum of southern Italy",
    "dk": 4,
    "adimlar": [
     {
+     "tur": "serbest",
+     "baslik": "Kutu, zar ve kamış",
+     "anlatim": "Putipù, Güney İtalya'nın sürtmeli davuludur. Tahta, teneke ya da toprak bir kutunun ağzına deri ya da kalın bez gerilir, ortasına uzun bir kamış bağlanır. Puglia'da cupa cupa, Molise'de bufù denir. Bir resimde üç parçayı bul.",
+     "bak": "Kamış zarın ortasında mı?",
+     "kontrol": "Kutuyu, zarı ve kamışı gösterebiliyorsun.",
+     "kurtarma": "Resim çıkmazsa \"caccavella\" diye ara.",
+     "ipucu": "Kutu, zar, kamış.",
+     "en": {
+      "baslik": "Box, skin and cane",
+      "anlatim": "The putipù is the friction drum of southern Italy. Skin or thick cloth is stretched over a box of wood, tin or clay, and a long cane is tied to its centre. In Puglia it is called cupa cupa, in Molise bufù. Find the three parts in a picture.",
+      "bak": "Is the cane at the centre of the skin?",
+      "kurtarma": "If no picture comes up, search for \"caccavella\".",
+      "ipucu": "Box, skin, cane."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Bir el taşır, bir el sürter",
+     "anlatim": "Bir müze kaydına göre çalan, kutuyu bir eliyle göğüs hizasında tutar, ıslattığı öteki elini kamışa sürter. Bir kutuyu göğsünün önünde tut ve boş elini havada aşağı yukarı kaydır.",
+     "bak": "Kutu göğüs hizasında mı?",
+     "kontrol": "Bir elin taşıyor, öteki elin serbestçe kayıyor.",
+     "kurtarma": "Kolun yorulursa kutuyu indir ve dinlen.",
+     "ipucu": "İki elin iki ayrı işi var.",
+     "en": {
+      "baslik": "One hand carries, one rubs",
+      "anlatim": "According to a museum record, the player holds the box at chest level with one hand and rubs the cane with the other, which has been wetted. Hold a box in front of your chest and slide your free hand up and down in the air.",
+      "bak": "Is the box at chest height?",
+      "kurtarma": "If your arm gets tired, lower the box and rest.",
+      "ipucu": "Two hands, two different jobs."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Su neden gerekli?",
+     "anlatim": "Kamışın boğumları avucu sıyırabilir, bu yüzden bazıları ıslak bez kullanır. Eskiden çalanlar avuçlarını soğutmak için sık sık dururmuş. Islak parmağını bir bardağın yüzünde hafifçe kaydır ve sürtünmenin sesini dinle.",
+     "bak": "Parmağın kururken ses değişiyor mu?",
+     "kontrol": "Sürtünmenin çıkardığı sesi duyuyorsun.",
+     "kurtarma": "Ses yoksa parmağını yeniden ıslat.",
+     "ipucu": "Vurma yok, sürtme var.",
+     "en": {
+      "baslik": "Why the water?",
+      "anlatim": "The joints of the cane can graze the palm, so some players use a wet cloth. In the old days players often had to stop to cool their palms. Slide a wet finger lightly over the side of a glass and listen to the sound of rubbing.",
+      "bak": "Does the sound change as your finger dries?",
+      "kurtarma": "If there is no sound, wet your finger again.",
+      "ipucu": "No striking, only rubbing."
+     }
+    },
+    {
      "tur": "ritim",
      "baslik": "Aşağı ve yukarı",
-     "anlatim": "Y, elin aşağıdan yukarı kayması demektir. Birde aşağı, ikide yukarı, üçte aşağı, dörtte yukarı kaydır. Artık iki yönde de kamışa sürtüyorsun.",
-     "bak": "İki yönde de ses çıkıyor mu?",
-     "kontrol": "Dört ses kesintisiz sıralanıyor.",
-     "kurtarma": "Yukarı kayış sessizse eli dönüşte açma.",
-     "ipucu": "Hiç bırakmadan aşağı, yukarı.",
-     "en": {
-      "baslik": "Down and up",
-      "anlatim": "Y means the hand sliding up the cane. Slide down on one, up on two, down on three, up on four. Now you are rubbing the cane in both directions.",
-      "bak": "Is there sound both ways?",
-      "kurtarma": "If the up slide is silent, do not open the hand as you return.",
-      "ipucu": "Down and up without letting go."
-     },
+     "anlatim": "Putipùda el kamışta aşağı ve yukarı ritimle kayar. Boş avucunu düz bir masada hafifçe sürt: A sana doğru, Y senden uzağa. Birde A, ikide Y, üçte A, dörtte Y. Bu kalıp bu ders için yazıldı.",
+     "bak": "İki yön de eşit sürüyor mu?",
+     "kontrol": "Dört sürtme sesi eşit aralıkla geliyor.",
+     "kurtarma": "Avucun ısınırsa dur, bir bezle dene.",
+     "ipucu": "İki yön, tek akış.",
      "hedef": {
       "vurus": "A Y A Y",
       "tempo": 60,
       "olcu": 4
+     },
+     "en": {
+      "baslik": "Down and up",
+      "anlatim": "On the putipù the hand slides down and up the cane in rhythm. Rub your bare palm lightly on a smooth table: A towards you, Y away from you. A on one, Y on two, A on three, Y on four. This pattern was written for this lesson.",
+      "bak": "Do both directions last equally long?",
+      "kurtarma": "If your palm gets warm, stop and try with a cloth.",
+      "ipucu": "Two directions, one flow."
      }
     },
     {
-     "tur": "ritim",
-     "baslik": "Uzun ve kısa kayış",
-     "anlatim": "Kısa ses için elini az, uzun ses için çok kaydır. Birde uzunca aşağı kay ve ikide bekle; üçte kısa aşağı, dörtte kısa yukarı. Kalıbı iki kez çal.",
-     "bak": "Birdeki kayış ötekilerden uzun mu?",
-     "kontrol": "Bir geniş, iki kısa homurtu duyuluyor.",
-     "kurtarma": "Fark yoksa kısalarda yalnız dört parmak boyu kay.",
-     "ipucu": "Uzun yol, sonra iki kısa adım.",
+     "tur": "serbest",
+     "baslik": "Kayıtta homurtuyu bul",
+     "anlatim": "Kamışın titreşimi zara geçer, kutudaki hava onu büyütür; ses kalın ve homurtuludur. Halk topluluklarında ritimli bas görevi görür. Bir Napoli tarantellası kaydı aç ve en alttaki homurtuyu ara.",
+     "bak": "Homurtu dansla birlikte mi gidiyor?",
+     "kontrol": "Homurtuyu öteki çalgılardan ayırıyorsun.",
+     "kurtarma": "Seçemiyorsan yalnız \"putipù\" çalınan bir kayıt ara.",
+     "ipucu": "En alttaki sese kulak ver.",
      "en": {
-      "baslik": "Long slide, short slide",
-      "anlatim": "For a short sound slide the hand a little way, for a long one slide it far. Slide down long on one and wait on two; on three a short slide down, on four a short slide up. Play the pattern twice.",
-      "bak": "Is the slide on one longer than the others?",
-      "kurtarma": "If there is no difference, move only four finger-widths on the short ones.",
-      "ipucu": "A long road, then two short steps."
-     },
-     "hedef": {
-      "vurus": "A - A Y A - A Y",
-      "tempo": 60,
-      "olcu": 4
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Ortada soluk al",
-     "anlatim": "Birde aşağı, ikide yukarı, üçte aşağı kay, dörtte dur. İki kez çal. Eskiden halk çalgıcıları avuçlarını soğutmak için sık sık ara verirdi; sen de susları dinlenmeye kullan.",
-     "bak": "Dörtte elin gerçekten duruyor mu?",
-     "kontrol": "Üç ses ve bir sessizlik iki kez geliyor.",
-     "kurtarma": "Sus kayboluyorsa dörtte kamışı bırak.",
-     "ipucu": "Sus, avucun dinlendiği yerdir.",
-     "en": {
-      "baslik": "Breathe in the middle",
-      "anlatim": "Slide down on one, up on two, down on three and stop on four. Play it twice. In the old days folk players often had to pause to cool their palms; use the rests to relax too.",
-      "bak": "Does your hand really stop on four?",
-      "kurtarma": "If the rest vanishes, let go of the cane on four.",
-      "ipucu": "The rest is where the palm recovers."
-     },
-     "hedef": {
-      "vurus": "A Y A - A Y A -",
-      "tempo": 65,
-      "olcu": 4
-     }
-    }
-   ]
-  },
-  {
-   "id": "putipu-3",
-   "enstruman": "putipu",
-   "seviye": "Çırak",
-   "sira": 3,
-   "baslik": "Tarantella'nın altı sayısı",
-   "en": "The six counts of the tarantella",
-   "alt": "Vurgular birde ve dörtte",
-   "alt_en": "Accents on one and four",
-   "dk": 4,
-   "adimlar": [
-    {
-     "tur": "ritim",
-     "baslik": "Yalnız iki vurgu",
-     "anlatim": "Napoli yöresindeki putipùnun akrabası caccavella, tarantella dansına ritim tutar. Sorrento tarantellası altı sayılıdır, güçlü yerler bir ve dörttür. Altıya kadar say; yalnız birde ve dörtte aşağı kay.",
-     "bak": "İki sesin arasında ikişer sayı var mı?",
-     "kontrol": "Sallanan iki kalın ses duyuluyor.",
-     "kurtarma": "Sayı kaçarsa 'BİR-iki-üç, DÖRT-beş-altı' de.",
-     "ipucu": "Güçlü yer: bir ve dört.",
-     "en": {
-      "baslik": "Just the two accents",
-      "anlatim": "The caccavella, the putipù's relative from the Naples area, keeps rhythm for the tarantella. The Sorrento tarantella counts in six, with strong places on one and four. Count to six and slide down only on one and four.",
-      "bak": "Are there two counts between the sounds?",
-      "kurtarma": "If you lose count, say 'ONE-two-three, FOUR-five-six'.",
-      "ipucu": "Strong places: one and four."
-     },
-     "hedef": {
-      "vurus": "A - - A - -",
-      "tempo": 110,
-      "olcu": 6
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Bir aşağı, dört yukarı",
-     "anlatim": "Aynı altı sayıda vurguları iki yöne paylaştır: birde aşağı, dörtte yukarı kay. İki tur çal. El arada kamışın ucunda bekler, geri dönmek için acele etmez.",
-     "bak": "Beklerken elin kamışta duruyor mu?",
-     "kontrol": "Aşağı ve yukarı sesler eşit aralıkla sıralanıyor.",
-     "kurtarma": "Yukarı ses zayıfsa dörtte avucunu biraz kapat.",
-     "ipucu": "Bir iner, dört çıkar.",
-     "en": {
-      "baslik": "One goes down, four goes up",
-      "anlatim": "In the same six counts, share the accents between the two directions: slide down on one, up on four. Play two rounds. In between, the hand waits at the end of the cane and need not hurry back.",
-      "bak": "Does your hand stay on the cane while waiting?",
-      "kurtarma": "If the up sound is weak, close your palm a little on four.",
-      "ipucu": "One falls, four rises."
-     },
-     "hedef": {
-      "vurus": "A - - Y - - A - - Y - -",
-      "tempo": 120,
-      "olcu": 6
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Sallanan altı",
-     "anlatim": "Vurgulara birer küçük ses ekle: birde aşağı, üçte yukarı, dörtte aşağı, altıda yukarı. İki ve beş boş kalır. Birdeki ve dörttekini daha belirgin yap. İki tur çal; bu bir alıştırmadır.",
-     "bak": "İki ve beş boş mu?",
-     "kontrol": "Topallayan değil, sallanan bir yürüyüş duyuluyor.",
-     "kurtarma": "Karışırsa yalnız bir ve dörde dön, sonra küçük sesleri ekle.",
-     "ipucu": "Büyük, küçük; büyük, küçük.",
-     "en": {
-      "baslik": "The rocking six",
-      "anlatim": "Add a small sound to each accent: down on one, up on three, down on four, up on six. Two and five stay empty. Make one and four clearer. Play two rounds; this is an exercise.",
-      "bak": "Are two and five empty?",
-      "kurtarma": "If it tangles, go back to one and four, then add the small sounds.",
-      "ipucu": "Big, small; big, small."
-     },
-     "hedef": {
-      "vurus": "A - Y A - Y A - Y A - Y",
-      "tempo": 120,
-      "olcu": 6
-     }
-    }
-   ]
-  },
-  {
-   "id": "putipu-4",
-   "enstruman": "putipu",
-   "seviye": "Çırak",
-   "sira": 4,
-   "baslik": "Bir dans turu",
-   "en": "A turn of the dance",
-   "alt": "Vurgu, sallanma ve bitiş",
-   "alt_en": "Accents, rocking and an ending",
-   "dk": 5,
-   "adimlar": [
-    {
-     "tur": "ritim",
-     "baslik": "Soru ve cevap",
-     "anlatim": "Soru: yalnız birde ve dörtte aşağı kay. Cevap: bir aşağı, üç yukarı, dört aşağı, altı yukarı. Soru sade, cevap kıpır kıpır olsun, hız ise değişmesin.",
-     "bak": "Cevaba geçerken hız aynı mı?",
-     "kontrol": "Sade bir tur, ardından dolu bir tur duyuluyor.",
-     "kurtarma": "Cevapta hızlanıyorsan yüksek sesle altıya kadar say.",
-     "ipucu": "Sade sor, dolu cevapla.",
-     "en": {
-      "baslik": "Question and answer",
-      "anlatim": "The question: slide down only on one and four. The answer: down on one, up on three, down on four, up on six. Keep the question plain and the answer lively, but do not change the speed.",
-      "bak": "Is the speed the same going into the answer?",
-      "kurtarma": "If you rush the answer, count to six aloud.",
-      "ipucu": "Ask plainly, answer fully."
-     },
-     "hedef": {
-      "vurus": "A - - A - - A - Y A - Y",
-      "tempo": 120,
-      "olcu": 6
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Temiz bitiş",
-     "anlatim": "İlk altı sayıda vurguları sallanan biçimde çal: bir aşağı, üç yukarı, dört aşağı, altı yukarı. İkinci altıda birde uzun bir kez aşağı kay ve sonuna kadar sus.",
-     "bak": "Son sesten sonra elin durdu mu?",
-     "kontrol": "Kıpırtılı turun ardından tek geniş bir ses kalıyor.",
-     "kurtarma": "Alışkanlıkla sürdürüyorsan son seste kamışı bırak.",
-     "ipucu": "Son ses uzun, sonrası sessiz.",
-     "en": {
-      "baslik": "A clean ending",
-      "anlatim": "Play the first six counts in the rocking way: down on one, up on three, down on four, up on six. In the second six, make one long slide down on one and stay silent to the end.",
-      "bak": "Did your hand stop after the last sound?",
-      "kurtarma": "If you keep going out of habit, let go of the cane on the last sound.",
-      "ipucu": "The last sound is long, then silence."
-     },
-     "hedef": {
-      "vurus": "A - Y A - Y A - - - - -",
-      "tempo": 120,
-      "olcu": 6
-     }
-    },
-    {
-     "tur": "ritim",
-     "baslik": "Turu tamamla",
-     "anlatim": "Üç turu bağla: birincide bir ve dörtte aşağı, ikincide sallanan altı, üçüncüde birde tek uzun ses. Başlamadan elini yeniden ıslat. Avucun acırsa ara ver ya da ıslak beze geç.",
-     "bak": "Üç turu da tanıyor musun?",
-     "kontrol": "Sade, dolu ve uzun sesli üç bölüm sırayla duyuluyor.",
-     "kurtarma": "Bir tur bozulursa onu tek başına çal, sonra ekle.",
-     "ipucu": "Sade, dolu, bitti.",
-     "en": {
-      "baslik": "Complete the turn",
-      "anlatim": "Join three rounds: down on one and four in the first, the rocking six in the second, one long sound on one in the third. Wet your hand again before you start. If your palm hurts, rest or switch to a wet cloth.",
-      "bak": "Can you recognise all three rounds?",
-      "kurtarma": "If one round breaks, play it alone, then add it back.",
-      "ipucu": "Plain, full, finished."
-     },
-     "hedef": {
-      "vurus": "A - - A - - A - Y A - Y A - - - - -",
-      "tempo": 120,
-      "olcu": 6
+      "baslik": "Find the growl in a recording",
+      "anlatim": "The vibration of the cane passes to the skin and the air in the box makes it louder; the sound is deep and growling. In folk bands it serves as a rhythmic bass. Open a recording of a Neapolitan tarantella and look for the growl at the bottom.",
+      "bak": "Does the growl move with the dance?",
+      "kurtarma": "If you cannot pick it out, look for a recording of a putipù alone.",
+      "ipucu": "Listen for the lowest sound."
      }
     }
    ]

@@ -1,0 +1,447 @@
+{
+  "dersler": [
+    {
+      "id": "citole-1",
+      "enstruman": "citole",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Başparmak deliği",
+      "en": "The thumb-hole",
+      "alt": "Sitolü tut, ilk teli çek",
+      "alt_en": "Hold the citole and pluck the first string",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki noktada tut",
+          "anlatim": "Sitol bir Orta Çağ çalgısıdır. Sapının arkasında bir delik vardır: sol başparmağını oradan geçir. Mızraplı kolunun ön kısmını gövdenin ucundaki çıkıntıya hafifçe yasla. Askı gerekmez. Çalgın yoksa ritimleri masada çalış.",
+          "bak": "Çalgı iki elinin arasında dengede mi?",
+          "kontrol": "Otururken de ayaktayken de çalgı oynamadan duruyor.",
+          "kurtarma": "Başparmağın sıkışıyorsa çalgıyı bırak ve delikten yeniden geçir.",
+          "ipucu": "Delikte başparmak, uçta kol.",
+          "en": {
+            "baslik": "Hold it at two points",
+            "anlatim": "The citole is a medieval instrument. There is a hole behind its neck: put your left thumb through it. Lean your plucking forearm gently on the piece that sticks out at the tail. No strap needed. No instrument? Tap the rhythms on a table.",
+            "bak": "Is the instrument balanced between your two hands?",
+            "kurtarma": "If your thumb feels squeezed, put the instrument down and pass it through again.",
+            "ipucu": "Thumb in the hole, arm on the tail."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Mızrabı kavra",
+          "anlatim": "Orta Çağ resimlerinde en sık görülen tutuş şudur: mızrap işaret parmağıyla orta parmağın arasında durur, başparmak onu sabitler. Kuş tüyü yoksa gitar mızrabı da olur. Elin tellerle aynı yöne baksın.",
+          "bak": "Mızrap sallanınca yerinde kalıyor mu?",
+          "kontrol": "Elini gevşek tutarken mızrap düşmüyor.",
+          "kurtarma": "Düşüyorsa başparmağını mızrabın üstüne biraz daha koy.",
+          "ipucu": "İki parmak arası, başparmak üstte.",
+          "en": {
+            "baslik": "Grip the plectrum",
+            "anlatim": "The hold seen most often in medieval pictures: the plectrum sits between forefinger and second finger and the thumb keeps it in place. No quill? A guitar pick will do. Let your hand run along the strings.",
+            "bak": "Does the plectrum stay put when you shake your hand a little?",
+            "kurtarma": "If it falls, lay your thumb over it a bit more.",
+            "ipucu": "Between two fingers, thumb on top."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek tele dokun",
+          "anlatim": "En pes teli mızrapla çek. X bir çekiştir. Birde ve üçte çek, ikide ve dörtte dinle. Sitolün sesi parlak ve belirgindir, ama uzun çınlamaz.",
+          "bak": "Yalnız bir tel mi ses veriyor?",
+          "kontrol": "Her çekiş açık başlıyor ve kısa sürede sönüyor.",
+          "kurtarma": "İki tel birden ötüyorsa mızrabı daha az kaydır.",
+          "ipucu": "Çek, dinle.",
+          "hedef": {
+            "vurus": "X - X - X - X -",
+            "tempo": 60,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Touch one string",
+            "anlatim": "Pluck the lowest string with the plectrum. X is one pluck. Pluck on one and three, listen on two and four. The citole's sound is very present but does not ring on for long.",
+            "bak": "Is only one string sounding?",
+            "kurtarma": "If two strings sound, move the plectrum a shorter way.",
+            "ipucu": "Pluck, listen."
+          }
+        }
+      ]
+    },
+    {
+      "id": "citole-2",
+      "enstruman": "citole",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört açık tel",
+      "en": "Four open strings",
+      "alt": "Do, Re, Sol ve ince Do",
+      "alt_en": "C, D, G and high C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Komşu iki ses",
+          "anlatim": "1361'den önce Paris'te yazılmış bir el yazması sitolün akordunu verir: Do, Re, Sol, ince Do. İlk iki tel komşu seslerdir. Do, Do, Re, Re çal; sonra Do iki, Do iki vuruş.",
+          "bak": "Re, Do'dan biraz ince mi?",
+          "kontrol": "İki pes telin farkını duyuyorsun.",
+          "kurtarma": "Ayıramıyorsan her teli dört kez çal.",
+          "ipucu": "Do, Do, Re, Re.",
+          "hedef": {
+            "notalar": "C4 C4 D4 D4 C4 C4",
+            "sureler": "1 1 1 1 2 2",
+            "tempo": 60,
+            "yer": "Açık teller"
+          },
+          "en": {
+            "baslik": "Two neighbors",
+            "anlatim": "A manuscript written in Paris before 1361 gives a tuning for the citole: C, D, G, high C. The first two strings are neighboring notes. Play C, C, D, D; then C for two beats and again for two.",
+            "bak": "Is D a little higher than C?",
+            "kurtarma": "If you cannot tell them apart, play each string four times.",
+            "ipucu": "C, C, D, D.",
+            "yer": "Open strings"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Büyük adım: Sol",
+          "anlatim": "Üçüncü tel Sol'dür; Re'den Sol'e sesin daha çok yükselir. Do, Re, Sol, Sol; sonra Sol, Re ve iki vuruşluk Do. Mızrabını atladığın yere bakmadan götürmeye çalış.",
+          "bak": "Re'den Sol'e daha büyük sıçrama duydun mu?",
+          "kontrol": "Küçük adımla büyük adımı ayırt ediyorsun.",
+          "kurtarma": "Sol yerine başka tel ötüyorsa bakarak çal.",
+          "ipucu": "Küçük adım, büyük adım.",
+          "hedef": {
+            "notalar": "C4 D4 G4 G4 G4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "A bigger step: G",
+            "anlatim": "The third string is G; from D to G the sound rises further. Play C, D, G, G; then G, D and a two-beat C. Try to move the plectrum without looking.",
+            "bak": "Did you hear a bigger jump from D to G?",
+            "kurtarma": "If another string sounds instead of G, look as you play.",
+            "ipucu": "Small step, big step."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do'dan Do'ya",
+          "anlatim": "Dördüncü tel yine Do'dur, ama incesidir. Pesten inceye çık: Do, Re, Sol, ince Do. Sonra geri in. Her ses bir vuruş. Bilek ve omuzun sertleşirse dur, dinlen.",
+          "bak": "İki Do'nun benzerliğini duydun mu?",
+          "kontrol": "Dört ses çıkıyor, aynı dört ses geri iniyor.",
+          "kurtarma": "İnişte şaşırırsan yalnız çıkışı çal.",
+          "ipucu": "Pes Do'dan ince Do'ya.",
+          "hedef": {
+            "notalar": "C4 D4 G4 C5 C5 G4 D4 C4",
+            "sureler": "1 1 1 1 1 1 1 1",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "From C to C",
+            "anlatim": "The fourth string is C again, but the high one. Climb: C, D, G, high C. Then come back down. One beat each. If your wrist or shoulder stiffens, stop and rest.",
+            "bak": "Did you hear how alike the two Cs are?",
+            "kurtarma": "If you get lost coming down, play only the climb.",
+            "ipucu": "From low C to high C."
+          }
+        }
+      ]
+    },
+    {
+      "id": "citole-3",
+      "enstruman": "citole",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Mızrap ve parmak ucu",
+      "en": "Plectrum and fingertip",
+      "alt": "Aynı telden iki ayrı renk",
+      "alt_en": "Two colors from one string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Parlak ve yumuşak",
+          "anlatim": "Sitol parmak ucuyla da çalınabilir. D: mızrapla çek. T: aynı teli boş bir parmağının ucuyla çek. Birde D, üçte T; ikide ve dörtte dinle.",
+          "bak": "Hangisi daha yumuşak?",
+          "kontrol": "Mızrap parlak, parmak ucu yumuşak duyuluyor.",
+          "kurtarma": "Mızrap engel oluyorsa D ve T'yi ayrı ayrı çalış.",
+          "ipucu": "Mızrap, parmak.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Bright and soft",
+            "anlatim": "The citole can also be played with the fingertips. D: pluck with the plectrum. T: pluck the same string with the tip of a free finger. D on one, T on three; listen on two and four.",
+            "bak": "Which is softer?",
+            "kurtarma": "If the plectrum gets in the way, practice D and T separately.",
+            "ipucu": "Plectrum, finger."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç renkli vuruş",
+          "anlatim": "Alıştırma: birde D mızrap, ikide T parmak ucu, üçte yine T, dörtte sus. D'yi Do telinde, T'leri Sol telinde çal ki iki el işi ayrılsın.",
+          "bak": "Dörtte elin duruyor mu?",
+          "kontrol": "Bir parlak pes, iki yumuşak ince ses geliyor.",
+          "kurtarma": "Karışırsa hepsini tek telde çal.",
+          "ipucu": "Parlak, yumuşak, yumuşak, sus.",
+          "hedef": {
+            "desen": "DTT-DTT-",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One bright, two soft",
+            "anlatim": "Exercise: plectrum D on one, fingertip T on two, T again on three, rest on four. Play D on the low C string and the Ts on the G string so the two jobs stay apart.",
+            "bak": "Does your hand stop on four?",
+            "kurtarma": "If it gets muddled, play everything on one string.",
+            "ipucu": "Bright, soft, soft, rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boş tel, basılı tel",
+          "anlatim": "D: Sol telini boş çek. T: sol elinin bir parmak ucuyla bir perdeye bas ve çek; ses incelir. Birde ve ikide D, üçte ve dörtte T. Parmağın acırsa ara ver.",
+          "bak": "T sesi D'den ince mi?",
+          "kontrol": "Aynı telden iki yükseklik çıkıyor.",
+          "kurtarma": "Cızırdıyorsa parmağını biraz oynatıp yeniden bas.",
+          "ipucu": "Boş, boş, basılı, basılı.",
+          "hedef": {
+            "desen": "DDTTDDTT",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Open string, pressed string",
+            "anlatim": "D: pluck the G string open. T: press a fret with one left fingertip and pluck; the sound rises. D on one and two, T on three and four. Take a break if your fingertip hurts.",
+            "bak": "Is T higher than D?",
+            "kurtarma": "If it buzzes, shift your finger slightly and press again.",
+            "ipucu": "Open, open, pressed, pressed."
+          }
+        }
+      ]
+    },
+    {
+      "id": "citole-4",
+      "enstruman": "citole",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yanındaki tel",
+      "en": "The string next door",
+      "alt": "Ezgiye açık bir tel ekle",
+      "alt_en": "Add an open string to the tune",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bir tel, iki tel",
+          "anlatim": "Bugünkü bir çalıcının önerisi: ezgiyi çalarken yandaki açık teli de katmak. D: Sol teli tek başına. T: Sol ve yanındaki ince Do birlikte. Birde D, üçte T; ötekilerde dinle.",
+          "bak": "T'de yalnız iki tel mi ötüyor?",
+          "kontrol": "Tek ses ile çift sesi ayırıyorsun.",
+          "kurtarma": "Üç tel ötüyorsa mızrabı daha kısa sürükle.",
+          "ipucu": "Tek, çift.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 56,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One string, two strings",
+            "anlatim": "A present-day player suggests adding the open string next to the tune. D: the G string alone. T: G and the high C beside it together. D on one, T on three; listen in between.",
+            "bak": "Are only two strings sounding on T?",
+            "kurtarma": "If three strings sound, shorten the stroke.",
+            "ipucu": "Single, double."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çift sesle yürü",
+          "anlatim": "Alıştırma: birde T, ikide D, üçte D, dörtte T. T yine Sol ile ince Do, D yalnız Sol olsun. Vurgu çift seste kalsın, ortadakiler hafif geçsin.",
+          "bak": "Çift sesler daha dolgun mu?",
+          "kontrol": "Dolu, ince, ince, dolu diye duyuyorsun.",
+          "kurtarma": "Zorsa bütün sesleri D yap, sonra T'leri ekle.",
+          "ipucu": "Dolu, boş, boş, dolu.",
+          "hedef": {
+            "desen": "TDDTTDDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Walk with double notes",
+            "anlatim": "Exercise: T on one, D on two, D on three, T on four. T is again G with high C, D is G alone. Keep the weight on the double notes and pass lightly over the middle.",
+            "bak": "Do the double notes sound fuller?",
+            "kurtarma": "If it is hard, make everything D, then add the Ts.",
+            "ipucu": "Full, thin, thin, full."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Atlayan teller",
+          "anlatim": "Şimdi komşu olmayan tellere geç: Do, Sol, Re, ince Do; sonra Sol, Re ve iki vuruşluk Do. Mızrabı aradaki telin üstünden kaldırarak taşı.",
+          "bak": "Aradaki teller sessiz mi?",
+          "kontrol": "Her ses tek başına ve temiz geliyor.",
+          "kurtarma": "Araya ses karışıyorsa her sesten sonra dur.",
+          "ipucu": "Kaldır, taşı, çek.",
+          "hedef": {
+            "notalar": "C4 G4 D4 C5 G4 D4 C4",
+            "sureler": "1 1 1 1 1 1 2",
+            "tempo": 60
+          },
+          "en": {
+            "baslik": "Leaping strings",
+            "anlatim": "Now move between strings that are not neighbors: C, G, D, high C; then G, D and a two-beat C. Lift the plectrum over the string in between.",
+            "bak": "Are the strings in between silent?",
+            "kurtarma": "If stray sounds creep in, pause after each note.",
+            "ipucu": "Lift, carry, pluck."
+          }
+        }
+      ]
+    },
+    {
+      "id": "citole-5",
+      "enstruman": "citole",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Meyhanede dans",
+      "en": "Dance at the tavern",
+      "alt": "Üçlü sayım ve yarım vuruş",
+      "alt_en": "Counting in three and half beats",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Neden bu kadar sesli?",
+          "anlatim": "Bir Orta Çağ şiiri, sitolün meyhaneyi ve dansı sevdiğini söyler. Gövdesi ve yüksek köprüsü gür ses için kurulmuştu. Bir sitol kaydı aç, sonra bir lavta kaydı aç ve ikisini karşılaştır.",
+          "bak": "Hangisi gürültüde daha iyi duyulurdu?",
+          "kontrol": "Sitolün keskin başlangıcını lavtadan ayırıyorsun.",
+          "kurtarma": "Kayıt bulamazsan 'citole' ve 'estampie' sözcükleriyle ara.",
+          "ipucu": "Lavta şarkı söyler, sitol seslenir.",
+          "en": {
+            "baslik": "Why so loud?",
+            "anlatim": "A medieval poem says the citole loves the tavern and dancing. Its body and high bridge were built for volume. Play a citole recording, then a lute recording, and compare the two.",
+            "bak": "Which one would you hear better in a noisy room?",
+            "kurtarma": "If you cannot find one, search for 'citole' and 'estampie'.",
+            "ipucu": "The lute sings, the citole calls out."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Üçe kadar say",
+          "anlatim": "Bu dans alıştırmasında sayı üçte biter: bir, iki, üç. Birde ve üçte çek, ikide sus. İkinci ölçüde üç vuruşun üçünde de çek. Birler biraz daha güçlü olsun.",
+          "bak": "Birlerde ayağın yere iniyor mu?",
+          "kontrol": "Üçlü sayım dönüp duruyor.",
+          "kurtarma": "Dörde kayıyorsan yüksek sesle üçe kadar say.",
+          "ipucu": "Bir, bekle, üç; bir, iki, üç.",
+          "hedef": {
+            "vurus": "X - X X X X X - X X X X",
+            "tempo": 84,
+            "olcu": 3
+          },
+          "en": {
+            "baslik": "Count to three",
+            "anlatim": "In this dance exercise the count ends on three: one, two, three. Pluck on one and three, rest on two. In the second bar pluck on all three beats. Make the ones a little stronger.",
+            "bak": "Does your foot come down on the ones?",
+            "kurtarma": "If you slip into four, count to three aloud.",
+            "ipucu": "One, wait, three; one, two, three."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yarım vuruşla dön",
+          "anlatim": "Üçlü sayım sürüyor. Do bir, Sol bir, Sol bir. Sonra Re ve Sol yarımşar, Re bir, Do bir. Baştan bir kez daha. Alıştırmayı biz yazdık.",
+          "bak": "Yarımlar tek vuruşa sığıyor mu?",
+          "kontrol": "İki kısa ses, diğerlerinden iki kat hızlı geçiyor.",
+          "kurtarma": "Takılırsan yarımların yerine tek Re çal.",
+          "ipucu": "Do, Sol, Sol; re-sol, Re, Do.",
+          "hedef": {
+            "notalar": "C4 G4 G4 D4 G4 D4 C4 C4 G4 G4 D4 G4 D4 C4",
+            "sureler": "1 1 1 0.5 0.5 1 1 1 1 1 0.5 0.5 1 1",
+            "tempo": 76
+          },
+          "en": {
+            "baslik": "Turn with half beats",
+            "anlatim": "Still counting in three. C one, G one, G one. Then D and G half each, D one, C one. Once more from the start. We wrote this exercise.",
+            "bak": "Do the halves fit into one beat?",
+            "kurtarma": "If you stumble, play a single D in place of the halves.",
+            "ipucu": "C, G, G; d-g, D, C."
+          }
+        }
+      ]
+    },
+    {
+      "id": "citole-6",
+      "enstruman": "citole",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kendi küçük dansın",
+      "en": "Your own small dance",
+      "alt": "Soru, cevap ve bitiş",
+      "alt_en": "Question, answer and ending",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru yukarı bakar",
+          "anlatim": "Do, Re, Sol birer vuruş; ince Do üç vuruş. Üçlü sayımla iki ölçü. Sonda ses yukarıda kaldığı için soru gibi duyulur. İki kez çal.",
+          "bak": "Son ses havada mı kalıyor?",
+          "kontrol": "Bitmemiş bir cümle duyuyorsun.",
+          "kurtarma": "Üç vuruşu kısa kesiyorsan bir, iki, üç diye say.",
+          "ipucu": "Do, Re, Sol, Dooo?",
+          "hedef": {
+            "notalar": "C4 D4 G4 C5 C4 D4 G4 C5",
+            "sureler": "1 1 1 3 1 1 1 3",
+            "tempo": 80
+          },
+          "en": {
+            "baslik": "The question looks up",
+            "anlatim": "C, D, G one beat each; high C three beats. Two bars in three. Because the sound stays up at the end, it feels like a question. Play it twice.",
+            "bak": "Does the last note hang in the air?",
+            "kurtarma": "If you cut the three beats short, count one, two, three.",
+            "ipucu": "C, D, G, Ceee?"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap yere iner",
+          "anlatim": "İnce Do, Sol, Re birer vuruş; pes Do üç vuruş. Sonra Sol, Re, Re birer; pes Do yine üç vuruş. Son sesi sönene kadar dinle.",
+          "bak": "Cevap pes Do'da rahatlıyor mu?",
+          "kontrol": "Cümle bitmiş gibi duyuluyor.",
+          "kurtarma": "İniş karışırsa önce yalnız ilk iki ölçüyü çal.",
+          "ipucu": "İn, in, in, dinlen.",
+          "hedef": {
+            "notalar": "C5 G4 D4 C4 G4 D4 D4 C4",
+            "sureler": "1 1 1 3 1 1 1 3",
+            "tempo": 80
+          },
+          "en": {
+            "baslik": "The answer comes down",
+            "anlatim": "High C, G, D one beat each; low C three beats. Then G, D, D one each; low C three beats again. Listen until the last note fades.",
+            "bak": "Does the answer relax on low C?",
+            "kurtarma": "If the way down gets muddled, play only the first two bars.",
+            "ipucu": "Down, down, down, rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çift sesli bitiş",
+          "anlatim": "Son iki ölçü çift ses ister. D: tek Sol. T: Sol ve ince Do birlikte. Üçlü sayımla T, D, D çal; sonra bir T çek ve iki vuruş çınlat. Hepsini bir kez daha çal.",
+          "bak": "Son çift ses boşlukta sönüyor mu?",
+          "kontrol": "Dans dolgun bir sesle kapanıyor.",
+          "kurtarma": "Mızrap fazla tele değiyorsa bitişi tek Sol ile yap.",
+          "ipucu": "Dolu, tek, tek, dolu ve sus.",
+          "hedef": {
+            "desen": "TDDT--TDDT--",
+            "tempo": 80,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "End on a double note",
+            "anlatim": "The last two bars want double notes. D: G alone. T: G and high C together. Counting in three, play T, D, D; then one T and let it ring for two beats. Play it all once more.",
+            "bak": "Does the last double note fade into silence?",
+            "kurtarma": "If the plectrum hits too many strings, end on G alone.",
+            "ipucu": "Full, single, single, full and rest."
+          }
+        }
+      ]
+    }
+  ]
+}

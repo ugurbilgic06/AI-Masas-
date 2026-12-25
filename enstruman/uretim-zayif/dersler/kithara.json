@@ -1,0 +1,390 @@
+{
+  "dersler": [
+    {
+      "id": "kithara-1",
+      "enstruman": "kithara",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Askıya al ve tara",
+      "en": "Sling it and strum",
+      "alt": "Dik duran çalgı, sağ elde pena",
+      "alt_en": "An upright instrument, a pick in the right hand",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol yanına daya",
+          "anlatim": "Kitharayı bedeninin sol yanında, dike yakın tut ve üstünü biraz kendine eğ. Askıyı sol bileğinden geçir; çalgıyı askı ve gövden taşısın. Kithara büyüktür: yorulursan otur ve ara ver.",
+          "bak": "Sol parmakların serbestçe oynuyor mu?",
+          "kontrol": "Çalgı dik duruyor, sol elin tellerin önünde boşta.",
+          "kurtarma": "Sol elin çalgıyı sıkıyorsa askıyı kısalt.",
+          "ipucu": "Askı taşır, parmak çalar.",
+          "en": {
+            "baslik": "Lean it on your left",
+            "anlatim": "Hold the kithara almost upright on the left side of your body and tilt the top slightly towards you. Pass the sling round your left wrist; the sling and your body carry it. A kithara is large: if you tire, sit and rest.",
+            "bak": "Can your left fingers move freely?",
+            "kurtarma": "If your left hand is gripping, shorten the sling.",
+            "ipucu": "The sling carries, the fingers play."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İlk tarama",
+          "anlatim": "Penayı sağ eline al. Dirseğin bedeninden açık, avucun içe dönük olsun. Birde bütün telleri tek hareketle tara, iki, üç ve dörtte çınlat. İki kez yap. Çok sert vurma, teller gergindir.",
+          "bak": "Bütün teller aynı süpürüşte duyuldu mu?",
+          "kontrol": "Geniş, dalga gibi bir ses gelip sönüyor.",
+          "kurtarma": "Pena takılırsa ucunu daha az daldır.",
+          "ipucu": "Açık dirsek, tek süpürüş.",
+          "en": {
+            "baslik": "The first sweep",
+            "anlatim": "Take the pick in your right hand. Keep the elbow away from your body and the palm turned in. On one, sweep all the strings in one move; let them ring on two, three and four. Do it twice. Do not hit hard, the strings are tight.",
+            "bak": "Did all the strings sound in one sweep?",
+            "kurtarma": "If the pick catches, dip its tip in less.",
+            "ipucu": "Open elbow, one sweep."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - -",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tara ve kapat",
+          "anlatim": "Birde tara. Üçte sol parmaklarını bütün tellere hafifçe değdirip sesi kes; bu bir vuruş değildir. Dörtte sus. Sonra yeniden başla ve toplam dört kez yap.",
+          "bak": "Ses üçte gerçekten durdu mu?",
+          "kontrol": "İki sayılık ses, iki sayılık sessizlik var.",
+          "kurtarma": "Uğultu kalıyorsa başparmağını da kullan.",
+          "ipucu": "Tara, bekle, dokun.",
+          "en": {
+            "baslik": "Sweep and close",
+            "anlatim": "Sweep on one. On three, touch all the strings lightly with your left fingers to stop the sound; that is not a stroke. Stay silent on four. Start again and do it four times in all.",
+            "bak": "Did the sound really stop on three?",
+            "kurtarma": "If a hum remains, use your thumb too.",
+            "ipucu": "Sweep, wait, touch."
+          },
+          "hedef": {
+            "vurus": "X - - - X - - - X - - - X - - -",
+            "tempo": 66,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kithara-2",
+      "enstruman": "kithara",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sol el seçer",
+      "en": "The left hand chooses",
+      "alt": "İstenmeyen telleri susturmak",
+      "alt_en": "Silencing the strings you do not want",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kapalı teller",
+          "anlatim": "Sol parmaklarını düz tut ve tellere hafifçe yasla. Beş parmak altı teli kapatabilir, başparmak iki tele uzanır. Bir teli açık bırak. Kapalı teller boğuk, açık tel berrak duyulacak.",
+          "bak": "Yalnız bir tel mi açık?",
+          "kontrol": "Parmaklar tellere değiyor ama itmiyor.",
+          "kurtarma": "El yorulursa indir, salla, yeniden dene.",
+          "ipucu": "Dokun, itme.",
+          "en": {
+            "baslik": "Closed strings",
+            "anlatim": "Keep your left fingers straight and rest them lightly on the strings. Five fingers can cover six strings, with the thumb reaching over two. Leave one string open. The covered ones will sound dull, the open one clear.",
+            "bak": "Is only one string open?",
+            "kurtarma": "If the hand tires, lower it, shake it and try again.",
+            "ipucu": "Touch, do not push."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boğuk ve berrak",
+          "anlatim": "D, bütün teller kapalıyken yapılan boğuk taramadır. T, bir tel açıkken yapılan taramadır. Birde D, ikide D, üçte T çal, dörtte açık teli dinle. İki kez yinele.",
+          "bak": "T vuruşunda tek bir ses öne çıktı mı?",
+          "kontrol": "İki tok vuruştan sonra bir ses çınlıyor.",
+          "kurtarma": "Hiçbiri çınlamıyorsa açık telden parmağını iyice uzaklaştır.",
+          "ipucu": "Tok, tok, çın.",
+          "en": {
+            "baslik": "Dull and clear",
+            "anlatim": "D is a dull sweep with every string covered. T is a sweep with one string open. Play D on one, D on two, T on three and listen to the open string on four. Repeat twice.",
+            "bak": "Did one note stand out on T?",
+            "kurtarma": "If nothing rings, move your finger well away from the open string.",
+            "ipucu": "Thud, thud, ring."
+          },
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 63,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Açılan parmak",
+          "anlatim": "Sekiz sayıda her sayıda tara. İlk iki sayıda en ince tel açık kalsın. Üç ve dörtte onu kapat, yanındakini aç. Beş ve altıda bir sonrakine geç, yedi ve sekizde ilk tele dön.",
+          "bak": "Öne çıkan ses iki sayıda bir değişti mi?",
+          "kontrol": "Boğuk taramaların içinden kısa bir ezgi seçiliyor.",
+          "kurtarma": "Geçiş zorsa her tel için dört sayı kal.",
+          "ipucu": "Birini kapat, birini aç.",
+          "en": {
+            "baslik": "The opening finger",
+            "anlatim": "Sweep on every count for eight counts. For the first two, leave the thinnest string open. On three and four, close it and open its neighbour. On five and six move to the next one, on seven and eight return to the first.",
+            "bak": "Did the leading note change every two counts?",
+            "kurtarma": "If the change is hard, stay four counts on each string.",
+            "ipucu": "Close one, open one."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        }
+      ]
+    },
+    {
+      "id": "kithara-3",
+      "enstruman": "kithara",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Pena ile parmak",
+      "en": "Pick and finger",
+      "alt": "İki elin iki ayrı rengi",
+      "alt_en": "Two colours from two hands",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Yumuşak çekiş",
+          "anlatim": "T burada sol elin tek parmakla bir teli çekmesidir. Penayı dinlendir. İşaret parmağınla sana yakın bir teli birde ve üçte çek, iki ve dörtte dinle. İki kez çal.",
+          "bak": "Ses taramadan daha yumuşak mı?",
+          "kontrol": "Dört yuvarlak, yumuşak ses duyuluyor.",
+          "kurtarma": "Ses cılızsa parmağını telin ortasına yaklaştır.",
+          "ipucu": "Düz parmak, yumuşak ses.",
+          "en": {
+            "baslik": "A soft pluck",
+            "anlatim": "Here T is one left-hand finger plucking one string. Let the pick rest. With the index finger, pluck a string near you on one and three, and listen on two and four. Play it twice.",
+            "bak": "Is it softer than the sweep?",
+            "kurtarma": "If it is thin, move towards the middle of the string.",
+            "ipucu": "Straight finger, soft sound."
+          },
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Parlak ve yumuşak",
+          "anlatim": "D sağ elin pena taraması, T sol elin tek tel çekişi. Birde D, ikide T, üçte D, dörtte T çal. Eski yazarlar iki yolun da ses rengi için kullanıldığını anlatır.",
+          "bak": "İki sesin rengini ayırabiliyor musun?",
+          "kontrol": "Parlak tarama ile yumuşak tek ses yer değiştiriyor.",
+          "kurtarma": "Çekiş kayboluyorsa taramayı hafiflet.",
+          "ipucu": "Parlak, yumuşak.",
+          "en": {
+            "baslik": "Bright and soft",
+            "anlatim": "D is the right hand sweeping with the pick, T the left hand plucking one string. Play D on one, T on two, D on three, T on four. Older writers describe both ways being used for tone colour.",
+            "bak": "Can you tell the two colours apart?",
+            "kurtarma": "If the pluck gets lost, sweep more lightly.",
+            "ipucu": "Bright, soft."
+          },
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir parlak, üç yumuşak",
+          "anlatim": "Birde D tara. İki, üç ve dörtte T: işaret, orta ve yüzük parmağınla yan yana üç teli sırayla çek. İki kez yinele. Çekilen üç ses eşit aralıkla gelsin.",
+          "bak": "Üç çekiş birbirine eşit miydi?",
+          "kontrol": "Geniş bir ses, ardından üç küçük damla duyuluyor.",
+          "kurtarma": "Yüzük parmağı zayıfsa onu tek başına çalış.",
+          "ipucu": "Dalga, damla damla.",
+          "en": {
+            "baslik": "One bright, three soft",
+            "anlatim": "Sweep D on one. On two, three and four play T: pluck three neighbouring strings in turn with index, middle and ring fingers. Repeat twice. Keep the three plucks evenly spaced.",
+            "bak": "Were the three plucks even?",
+            "kurtarma": "If the ring finger is weak, practise it alone.",
+            "ipucu": "A wave, then drops."
+          },
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kithara-4",
+      "enstruman": "kithara",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yedi telin sırası",
+      "en": "The order of seven strings",
+      "alt": "Bir akort ve telden tele yürüyüş",
+      "alt_en": "One tuning and a walk across the strings",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yedi teli akortla",
+          "anlatim": "Korunmuş bir ilahiden çıkarılan akort inceden kalına şöyledir: Mi, Re, Do, La, Sol, Mi, Re. Sana en yakın tel en incesi, birinci teldir. Gerçek antik yükseklik bilinmez. Teli yavaş ger, yüzünü uzak tut.",
+          "bak": "Yakından uzağa ses kalınlaşıyor mu?",
+          "kontrol": "Yedi tel basamaklarla pesleşiyor.",
+          "kurtarma": "Çalgın başka akortluysa yapımcısının önerdiği gerginliği aşma.",
+          "ipucu": "Yakın ince, uzak kalın.",
+          "en": {
+            "baslik": "Tune the seven strings",
+            "anlatim": "A tuning worked out from a surviving hymn runs from high to low: E, D, C, A, G, E, D. The string nearest you is the highest, string one. The true ancient pitch is unknown. Tighten slowly and keep your face away.",
+            "bak": "Do the strings get lower as they move away?",
+            "kurtarma": "If yours is tuned differently, do not exceed the tension its maker advises.",
+            "ipucu": "Near is high, far is low."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört parmak, dört tel",
+          "anlatim": "Birinci telden dördüncü tele sırayla çek: bir, iki, üç, dört. Sol elinin başparmağı ve üç parmağı birer teli alsın, küçük parmak dinlensin. Hepsi birer sayı. İki kez çal.",
+          "bak": "Küçük parmağın boşta mı?",
+          "kontrol": "Dört ses inceden kalına iniyor.",
+          "kurtarma": "Teller karışırsa önce parmakları tellere yerleştir, sonra çek.",
+          "ipucu": "Her parmağa bir tel.",
+          "en": {
+            "baslik": "Four fingers, four strings",
+            "anlatim": "Pluck from string one to string four: one, two, three, four. The thumb and three fingers of your left hand take one string each; the little finger rests. One count each. Play it twice.",
+            "bak": "Is your little finger free?",
+            "kurtarma": "If the strings blur, place the fingers first, then pluck.",
+            "ipucu": "One string per finger."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X X",
+            "tempo": 60,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İn ve dön",
+          "anlatim": "Alıştırma: bir, iki, üç, dört, üç, iki, bir numaralı telleri çek, sekizde sus. Bu antik bir ezgi değil, parmakların için küçük bir yoldur. Son sesi çınlat.",
+          "bak": "Yedinci sayıda ilk tele döndün mü?",
+          "kontrol": "Ses inip aynı yoldan geri çıkıyor.",
+          "kurtarma": "Şaşırırsan tel sayılarını sesli söyle.",
+          "ipucu": "İn, dön, dinle.",
+          "en": {
+            "baslik": "Down and back",
+            "anlatim": "Exercise: pluck strings one, two, three, four, three, two, one and rest on eight. This is not an ancient tune, only a small path for your fingers. Let the last note ring.",
+            "bak": "Were you back on string one at count seven?",
+            "kurtarma": "If you get lost, say the string numbers aloud.",
+            "ipucu": "Down, back, listen."
+          },
+          "hedef": {
+            "vurus": "X X X X X X X -",
+            "tempo": 63,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yolu taramayla kapat",
+          "anlatim": "T sol elin tek tel çekişi, D bütün telleri taramadır. Bir, iki, üçte T ile birinci, ikinci ve üçüncü teli çek; dörtte D ile tara. İkinci dörtte aynı telleri üç, iki, bir diye çek, yine D ile bitir.",
+          "bak": "Her dört sayının sonunda tarama geldi mi?",
+          "kontrol": "Üç tek ses ve bir dalga, iki kez duyuluyor.",
+          "kurtarma": "Taramaya geç kalırsan penayı tellerin yanında hazır tut.",
+          "ipucu": "Üç damla, bir dalga.",
+          "en": {
+            "baslik": "Close the path with a sweep",
+            "anlatim": "T is one left-hand pluck, D a sweep of all strings. On one, two, three pluck strings one, two and three as T; on four sweep D. In the second four pluck the same strings three, two, one and end with D again.",
+            "bak": "Did a sweep end each group of four?",
+            "kurtarma": "If the sweep is late, keep the pick ready beside the strings.",
+            "ipucu": "Three drops, one wave."
+          },
+          "hedef": {
+            "desen": "TTTDTTTD",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "kithara-5",
+      "enstruman": "kithara",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Söz susunca vur",
+      "en": "Strike when the voice stops",
+      "alt": "Kithara şarkıya nasıl yanıt verir?",
+      "alt_en": "How the kithara answers a song",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Boşluğu bul",
+          "anlatim": "Kithara çalıp söyleyenlerin çalgısıydı. Eski bir metin, ses susunca vurmaya hazır penayı anlatır. Bir, iki ve üçte kısa bir söz söyle; dörtte bütün telleri tara. Dört kez yap.",
+          "bak": "Tarama sözün bittiği yere mi düştü?",
+          "kontrol": "Üç sayı söz, ardından tek bir tarama duyuluyor.",
+          "kurtarma": "Söz uzunsa daha kısa bir söz seç.",
+          "ipucu": "Söz, sonra tel.",
+          "en": {
+            "baslik": "Find the gap",
+            "anlatim": "The kithara belonged to people who sang and played. An old text describes a pick ready to strike when the voice pauses. Say a short phrase on one, two and three; sweep all the strings on four. Do it four times.",
+            "bak": "Did the sweep fall where the words ended?",
+            "kurtarma": "If the phrase is too long, choose a shorter one.",
+            "ipucu": "Words, then strings."
+          },
+          "hedef": {
+            "vurus": "- - - X - - - X - - - X - - - X",
+            "tempo": 66,
+            "olcu": 4
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sesine tel ekle",
+          "anlatim": "T sol elin çekişi, D taramadır. Birde T ile birinci teli çek ve o sesi mırıldan, ikide sürdür. Üçte D ile tara, dörtte sus. Sonraki dörtte aynısını ikinci telle yap.",
+          "bak": "Sesin çekilen tele yaklaştı mı?",
+          "kontrol": "Tel ve sesin birlikte başlıyor, tarama yanıtlıyor.",
+          "kurtarma": "Tel sana inceyse aynı sesi daha kalından mırıldan.",
+          "ipucu": "Çek, söyle, tara.",
+          "en": {
+            "baslik": "Join your voice",
+            "anlatim": "T is a left-hand pluck, D a sweep. On one, pluck string one as T and hum that note; keep humming on two. Sweep D on three, rest on four. In the next four do the same with string two.",
+            "bak": "Did your voice come close to the plucked string?",
+            "kurtarma": "If it is too high for you, hum the same note lower.",
+            "ipucu": "Pluck, sing, sweep."
+          },
+          "hedef": {
+            "desen": "T-D-T-D-",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Küçük gösteri",
+          "anlatim": "Bu dersler için yazılmış kapanış: ilk dörtte T, T, T, D çal; teller bir, iki, üç, sonra tarama. İkinci dörtte de aynısını yap. Üçüncü dörtte D, D, D çal ve dörtte sol elinle bütün telleri sustur.",
+          "bak": "Son sessizlik hep birlikte mi geldi?",
+          "kontrol": "İki yumuşak cümle, üç geniş tarama ve net bir sus var.",
+          "kurtarma": "Bölümler karışırsa her dört sayıyı ayrı çalış.",
+          "ipucu": "Anlat, anlat, bitir.",
+          "en": {
+            "baslik": "A small performance",
+            "anlatim": "A closing piece written for these lessons: in the first four play T, T, T, D: strings one, two, three, then a sweep. Do the same in the second four. In the third four play D, D, D and on four silence all strings with your left hand.",
+            "bak": "Did the final silence come all at once?",
+            "kurtarma": "If the sections blur, practise each four counts alone.",
+            "ipucu": "Tell, tell, finish."
+          },
+          "hedef": {
+            "desen": "TTTDTTTDDDD-",
+            "tempo": 66,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

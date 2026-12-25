@@ -1,0 +1,455 @@
+{
+ "dersler": [
+  {
+   "id": "celesta-1",
+   "enstruman": "celesta",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Çelik plakalara ilk dokunuş",
+   "en": "First touch on steel bars",
+   "alt": "Oturuş, orta Do ve bir oktav tiz ses",
+   "alt_en": "Sitting, middle C and a sound one octave up",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Piyanodaki gibi otur",
+     "anlatim": "Çelesta temelde piyano gibi çalınır. Oturağı dirseklerin klavyeyle neredeyse aynı hizada olacak biçimde ayarla. Sırtın dik, omuzların gevşek, tabanların yerde olsun. Ellerini, avucunda bir yumurta varmış gibi yuvarla.",
+     "bak": "Dirseğin tuşlarla yaklaşık aynı yükseklikte mi?",
+     "kontrol": "Omuzların inik, parmakların yuvarlak duruyor.",
+     "kurtarma": "Bileğin aşağı sarkıyorsa oturağı yükselt.",
+     "ipucu": "Avucunda bir yumurta var.",
+     "en": {
+      "baslik": "Sit as at a piano",
+      "anlatim": "The celesta is basically played like a piano. Set the bench so your elbows are almost level with the keyboard. Keep your back straight, shoulders loose and feet flat on the floor. Round your hands as if holding an egg in each palm.",
+      "bak": "Is your elbow about as high as the keys?",
+      "kurtarma": "If your wrist sags, raise the bench.",
+      "ipucu": "There is an egg in your palm."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Ortadaki Do'yu uyandır",
+     "anlatim": "Sağ başparmağını orta Do'ya koy; yerinden emin değilsen birine sor. Tuş, keçe başlı bir çekici çelik plakaya vurdurur. Do'yu dörder vuruştan iki kez çal ve tuşu basılı tut. Duyduğun ses yazılı notadan bir oktav tizdir.",
+     "bak": "Ses piyanodakinden daha ince ve çan gibi mi?",
+     "kontrol": "İki vuruşta da tek, yumuşak bir çan sesi var.",
+     "kurtarma": "Ses çıkmadıysa tuşa biraz daha kararlı in.",
+     "ipucu": "Yazılan Do, duyulan üst Do.",
+     "hedef": {
+      "notalar": "C5 C5",
+      "sureler": "4 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Wake middle C",
+      "anlatim": "Put your right thumb on middle C; ask someone if you are unsure where it is. The key makes a felt-tipped hammer strike a steel bar. Play C twice for four beats each, keeping the key down. What you hear is one octave higher than the written note.",
+      "bak": "Is it higher and more bell-like than a piano?",
+      "kurtarma": "If nothing sounded, go down a little more firmly.",
+      "ipucu": "Written C, heard an octave up."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yan yana üç çan",
+     "anlatim": "Başparmak Do'da kalsın, işaret parmağı Re'ye, orta parmak Mi'ye gelsin. Do, Re, Mi, Re birer vuruş, Do iki vuruş; iki kez çal. Bir tuş kalkarken öteki insin.",
+     "bak": "Her sesten sonra parmağın yuvarlak mı kalıyor?",
+     "kontrol": "Üç ses sırayla, birbirine çarpmadan çıkıyor.",
+     "kurtarma": "Sesler üst üste biniyorsa önceki tuşu tam bırak.",
+     "ipucu": "Bir kalkar, biri iner.",
+     "hedef": {
+      "notalar": "C5 D5 E5 D5 C5 C5 D5 E5 D5 C5",
+      "sureler": "1 1 1 1 2 1 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Three bells side by side",
+      "anlatim": "Keep the thumb on C, index on D and middle finger on E. Play C, D, E, D for one beat each and C for two; do it twice. Let one key rise as the next goes down.",
+      "bak": "Does your finger stay rounded after each note?",
+      "kurtarma": "If notes overlap, release the previous key fully.",
+      "ipucu": "One up, one down."
+     }
+    }
+   ]
+  },
+  {
+   "id": "celesta-2",
+   "enstruman": "celesta",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Pedal: çanı serbest bırak",
+   "en": "The pedal lets the bell ring",
+   "alt": "Kısa, uzun ve çınlayan sesler",
+   "alt_en": "Short, long and ringing notes",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Pedalsız kısa sesler",
+     "anlatim": "Ayağın pedaldan uzak olsun. Tuşu bırakınca susturucu sesi hızla söndürür. Do, Mi, Sol, Mi seslerini birer vuruş çal, iki kez. Her tuşu bir sonrakinden önce bırak ve sesin nasıl toplandığını dinle.",
+     "bak": "Sesler arasında küçük bir hava var mı?",
+     "kontrol": "Her ses kendi vuruşunda bitiyor.",
+     "kurtarma": "Çınlama sürüyorsa pedalın basılı olup olmadığına bak.",
+     "ipucu": "Pedal yoksa ses toplanır.",
+     "hedef": {
+      "notalar": "C5 E5 G5 E5 C5 E5 G5 E5",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Short notes without pedal",
+      "anlatim": "Keep your foot off the pedal. When you let go of a key, the damper quickly quiets the sound. Play C, E, G, E for one beat each, twice. Release each key before the next and hear the sound tidy itself away.",
+      "bak": "Is there a little air between the notes?",
+      "kurtarma": "If it keeps ringing, check whether the pedal is down.",
+      "ipucu": "No pedal, tidy sound."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Aynı sesler, basılı pedal",
+     "anlatim": "Şimdi sağ ayağınla susturucu pedalına bas ve basılı tut. Do, Mi, Sol birer vuruş, üst Do beş vuruş. Parmağını kaldırsan bile sesler birbirinin üstüne yayılır. Beşinci vuruş bitince pedalı bırak.",
+     "bak": "Dört ses birden çınlıyor mu?",
+     "kontrol": "Pedalı bıraktığın an bütün sesler sönüyor.",
+     "kurtarma": "Üst Do uzaksa serçe parmağını kullan, elini esnetme, kaydır.",
+     "ipucu": "Bas, yayılsın, bırak.",
+     "hedef": {
+      "notalar": "C5 E5 G5 C6",
+      "sureler": "1 1 1 5",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Same notes with the pedal down",
+      "anlatim": "Now press the damper pedal with your right foot and hold it. C, E, G for one beat each, the upper C for five. The notes spread over one another even if you lift your fingers. Release the pedal when the fifth beat ends.",
+      "bak": "Are all four notes ringing together?",
+      "kurtarma": "If the upper C is far, use the little finger and shift, do not strain.",
+      "ipucu": "Press, let it spread, release."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Ayağın kendi ritmi",
+     "anlatim": "Yalnız ayağın çalışsın. X'te pedala bas, sonraki iki vuruş basılı tut, dördüncü vuruşta sessizce kaldır. Topuğun yerde kalsın. Sonra elinle bir Do ekleyip pedalın etkisini duy.",
+     "bak": "Pedal inip kalkarken gürültü çıkıyor mu?",
+     "kontrol": "Dört tur boyunca ayağın aynı vuruşta iniyor.",
+     "kurtarma": "Ayağın geç kalıyorsa bir sayısını yüksek sesle söyle.",
+     "ipucu": "Bir bas, iki üç tut, dört kaldır.",
+     "hedef": {
+      "vurus": "X - - - X - - - X - - - X - - -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A rhythm for your foot",
+      "anlatim": "Let only your foot work. Press the pedal at X, keep it down for the next two beats and lift it silently on the fourth. Keep your heel on the floor. Then add one C with your hand to hear what the pedal does.",
+      "bak": "Does the pedal make noise going down or up?",
+      "kurtarma": "If your foot is late, say one aloud.",
+      "ipucu": "One press, two three hold, four lift."
+     }
+    }
+   ]
+  },
+  {
+   "id": "celesta-3",
+   "enstruman": "celesta",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Beş parmak, fısıltı gibi",
+   "en": "Five fingers in a whisper",
+   "alt": "Do'dan Sol'e yürüyüş ve hafif dokunuş",
+   "alt_en": "A walk from C to G with a light touch",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Beş tuşluk ev",
+     "anlatim": "Her parmağa bir beyaz tuş ver: başparmak Do, sonra Re, Mi, Fa, serçe Sol. Birer vuruşla çık, Sol'de iki vuruş dur, birer vuruşla in, Do'da iki vuruş bitir. Çelesta'nın sesi zaten küçüktür, bağırtmaya çalışma.",
+     "bak": "Serçe parmağın öbürleri kadar duyuluyor mu?",
+     "kontrol": "Beş ses aynı güçte iniyor ve çıkıyor.",
+     "kurtarma": "Sol zayıfsa bileğini serçeye doğru hafifçe kaydır.",
+     "ipucu": "Her parmağın bir tuşu var.",
+     "hedef": {
+      "notalar": "C5 D5 E5 F5 G5 F5 E5 D5 C5",
+      "sureler": "1 1 1 1 2 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A house of five keys",
+      "anlatim": "Give each finger one white key: thumb C, then D, E, F, and the little finger G. Climb one beat each, rest on G for two, come down one beat each and end on C for two. The celesta has a small voice, so do not force it.",
+      "bak": "Is your little finger as clear as the others?",
+      "kurtarma": "If G is weak, shift the wrist slightly toward it.",
+      "ipucu": "Every finger has its key."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yarım vuruşluk pırıltı",
+     "anlatim": "Do Re Mi Fa seslerini yarımşar vuruş, Sol'ü iki vuruş çal. Sonra Sol Fa Mi Re yarımşar, Do iki vuruş. Parmakların tuşlara yakın kalsın. Çelesta'nın dar bir güç aralığı vardır; pırıltı sertlikten değil eşitlikten gelir.",
+     "bak": "Yarım vuruşlar arasında aksayan var mı?",
+     "kontrol": "Dört kısa ses bir nefeste gibi akıyor.",
+     "kurtarma": "Dördüncü ses gecikiyorsa hızı düşür, sonra yine dene.",
+     "ipucu": "Yakın parmak, eşit pırıltı.",
+     "hedef": {
+      "notalar": "C5 D5 E5 F5 G5 G5 F5 E5 D5 C5",
+      "sureler": "0.5 0.5 0.5 0.5 2 0.5 0.5 0.5 0.5 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A half-beat sparkle",
+      "anlatim": "Play C D E F for half a beat each and G for two beats. Then G F E D half a beat each and C for two. Keep your fingers close to the keys. The celesta has a narrow range of loudness; its sparkle comes from evenness, not force.",
+      "bak": "Does any half beat limp?",
+      "kurtarma": "If the fourth note is late, slow down and try again.",
+      "ipucu": "Close fingers, even sparkle."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Sessizliği de çal",
+     "anlatim": "Do Mi Sol birer vuruş, bir vuruş sus; Fa Re Do birer vuruş, bir vuruş sus. Pedala basma ki sus gerçekten boş kalsın. Susarken elini havaya fırlatma, tuşların üstünde beklesin.",
+     "bak": "Suslarda önceki sesin izi kaldı mı?",
+     "kontrol": "Dördüncü ve sekizinci vuruşlar bomboş.",
+     "kurtarma": "Ses uzuyorsa son tuşu susa girmeden bırak.",
+     "ipucu": "Sus da bir notadır.",
+     "hedef": {
+      "notalar": "C5 E5 G5 - F5 D5 C5 -",
+      "sureler": "1 1 1 1 1 1 1 1",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Play the silence too",
+      "anlatim": "C E G for one beat each, then a beat of rest; F D C for one beat each, then a beat of rest. Leave the pedal alone so the rest is truly empty. Do not throw your hand up; let it wait above the keys.",
+      "bak": "Is anything left ringing in the rests?",
+      "kurtarma": "If a note hangs on, release the last key before the rest.",
+      "ipucu": "A rest is a note too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "celesta-4",
+   "enstruman": "celesta",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sol el zemini serer",
+   "en": "The left hand lays the floor",
+   "alt": "Alt oktav, uzun sesler ve iki elin nöbeti",
+   "alt_en": "The lower octave, long notes and two hands in turn",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Bir oktav aşağıda",
+     "anlatim": "Sol serçeni orta Do'nun bir oktav altındaki Do'ya, sol başparmağını Sol'e koy. Do iki, Sol iki vuruş; iki kez çal, sonra Do'yu dört vuruş tut. Orkestra çalgılarında bu bölge daha boğuk, üstler daha parlaktır.",
+     "bak": "Bu bölge sağ elinkinden daha koyu mu?",
+     "kontrol": "İki ses dengeli, bileğin yatay.",
+     "kurtarma": "Serçe bastırınca elin devriliyorsa daha yavaş çal.",
+     "ipucu": "Sol serçe Do, sol başparmak Sol.",
+     "hedef": {
+      "notalar": "C4 G4 C4 G4 C4",
+      "sureler": "2 2 2 2 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "One octave lower",
+      "anlatim": "Put your left little finger on the C an octave below middle C and your left thumb on G. C for two beats, G for two; do it twice, then hold C for four. On this instrument the low area is more muffled and the upper one brighter.",
+      "bak": "Is it darker than the right hand's area?",
+      "kurtarma": "If your hand tips over on the little finger, go slower.",
+      "ipucu": "Left little finger C, left thumb G."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Eller nöbetleşe",
+     "anlatim": "Sol el bir vuruş Do, sağ el birer vuruş Mi, Sol, Mi çalar. Sonra sol el bir vuruş Sol, sağ el birer vuruş Fa, Re, Fa. En sonda sol el Do'yu dört vuruş tutar. İki el tek bir çalgı gibi aksın.",
+     "bak": "Sol elden sağ ele geçişte boşluk var mı?",
+     "kontrol": "Sekiz vuruşluk akış elden ele aksamadan geçiyor.",
+     "kurtarma": "Karışırsa önce yalnız sol elin iki sesini yerlerinde çal.",
+     "ipucu": "Bir sol, üç sağ.",
+     "hedef": {
+      "notalar": "C4 E5 G5 E5 G4 F5 D5 F5 C4",
+      "sureler": "1 1 1 1 1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "Hands take turns",
+      "anlatim": "The left hand plays C for one beat, the right plays E, G, E for one beat each. Then left G for one beat, right F, D, F. At the end the left hand holds C for four. Let two hands flow like one instrument.",
+      "bak": "Is there a gap when the left hands over to the right?",
+      "kurtarma": "If you get mixed up, first play only the two left-hand notes in place.",
+      "ipucu": "One left, three right."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Pedalla kırık akor",
+     "anlatim": "Aynı fikri pedalla dene. Pedala bas; sol el Do ve Sol, sağ el Mi ve üst Do birer vuruş, sonra dört vuruş dinle. Pedalı kaldır, bir kez daha çal. Akor bir çiçek gibi açılmalı.",
+     "bak": "Dört ses birikince bulanık mı, berrak mı?",
+     "kontrol": "İkinci çalışta birincinin sesi kalmamış oluyor.",
+     "kurtarma": "Bulanıksa pedalı iki çalış arasında tam kaldır.",
+     "ipucu": "Topla, açılsın, temizle.",
+     "hedef": {
+      "notalar": "C4 G4 E5 C6 - C4 G4 E5 C6 -",
+      "sureler": "1 1 1 1 4 1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A broken chord with pedal",
+      "anlatim": "Try the same idea with the pedal. Press it; left hand C and G, right hand E and upper C, one beat each, then listen for four beats. Lift the pedal and play once more. The chord should open like a flower.",
+      "bak": "When four notes gather, is it blurry or clear?",
+      "kurtarma": "If blurry, lift the pedal fully between the two tries.",
+      "ipucu": "Gather, bloom, clear."
+     }
+    }
+   ]
+  },
+  {
+   "id": "celesta-5",
+   "enstruman": "celesta",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Yukarıdaki parlak bölge",
+   "en": "The bright region above",
+   "alt": "Üst oktavda inişler ve kısa çınlayışlar",
+   "alt_en": "Descents and short rings in the upper octave",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Yıldızlı iniş",
+     "anlatim": "Sağ elini bir oktav yukarı taşı. Üst bölge en parlak yerdir, ama sesi çabuk söner. Sol, Fa, Mi, Re birer vuruş, Do dört vuruş; iki kez çal. Aynı inişi önceki oktavla karşılaştır.",
+     "bak": "Üstteki Do alttakinden daha mı çabuk sönüyor?",
+     "kontrol": "İniş camdan damlalar gibi ayrı ayrı duyuluyor.",
+     "kurtarma": "Yerini şaşırırsan önce yalnız Do'yu iki oktavda çal.",
+     "ipucu": "Yukarısı parlak ama kısa.",
+     "hedef": {
+      "notalar": "G6 F6 E6 D6 C6 G6 F6 E6 D6 C6",
+      "sureler": "1 1 1 1 4 1 1 1 1 4",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "A starry descent",
+      "anlatim": "Move your right hand up one octave. The upper region is the brightest, but it fades quickly. G, F, E, D for one beat each, C for four; play it twice. Compare the same descent in the octave below.",
+      "bak": "Does the upper C fade sooner than the lower?",
+      "kurtarma": "If you lose your place, play only C in both octaves first.",
+      "ipucu": "Up high: bright but brief."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Yankı oyunu",
+     "anlatim": "Kısa bir sözü önce yukarıda, sonra bir oktav aşağıda söyle. Üstte Mi yarım, Fa yarım, Sol bir vuruş; altta aynısı. Ardından üstte Mi, Re birer, altta Do iki vuruş. Alttaki yankı daha hafif olsun.",
+     "bak": "Yankı ilk sözden daha yumuşak mı?",
+     "kontrol": "Aynı söz iki ayrı yerden geliyor gibi.",
+     "kurtarma": "Elin geç yetişiyorsa taşımayı sessizce birkaç kez yap.",
+     "ipucu": "Önce yukarısı, sonra yankısı.",
+     "hedef": {
+      "notalar": "E6 F6 G6 E5 F5 G5 E6 D6 C5",
+      "sureler": "0.5 0.5 1 0.5 0.5 1 1 1 2",
+      "tempo": 60
+     },
+     "en": {
+      "baslik": "The echo game",
+      "anlatim": "Say a short phrase high up, then an octave lower. Above: E half, F half, G one beat; below: the same. Then E and D one beat each above and C for two below. Make the lower echo gentler.",
+      "bak": "Is the echo softer than the first phrase?",
+      "kurtarma": "If your hand arrives late, practise the move silently a few times.",
+      "ipucu": "High first, then its echo."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Eşit çekiç, eşit pırıltı",
+     "anlatim": "Tek bir üst Do seç ve yalnız dokunuşu çalış. X'te bas, - sırasında bekle. İkinci yarıda vuruşlar sıklaşır. Bazı çelestalar tuşa kararlı basılmazsa hiç ses vermez, onun için her basış aynı kararlılıkta olsun.",
+     "bak": "Her X'te gerçekten ses çıktı mı?",
+     "kontrol": "Sık vuruşlar seyreklerle aynı güçte duyuluyor.",
+     "kurtarma": "Ses kaçıyorsa yavaşla ve tuşa biraz daha kararlı bas.",
+     "ipucu": "Her basış aynı kararlılıkta.",
+     "hedef": {
+      "vurus": "X - X - X - X - X X X X X X X -",
+      "tempo": 72,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Even hammer, even sparkle",
+      "anlatim": "Choose one upper C and work only on the touch. Press at X, wait during -. The strokes get closer in the second half. Some celestas make no sound unless the key is pressed firmly, so make every press equally firm.",
+      "bak": "Did every X really sound?",
+      "kurtarma": "If a note goes missing, slow down and press a little more firmly.",
+      "ipucu": "Every press equally firm."
+     }
+    }
+   ]
+  },
+  {
+   "id": "celesta-6",
+   "enstruman": "celesta",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Kar küresi",
+   "en": "Snow globe",
+   "alt": "Ders için yazılmış küçük bir parça",
+   "alt_en": "A small piece written for this lesson",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "nota",
+     "baslik": "Birinci cümle: kar yağıyor",
+     "anlatim": "Parça bu ders için yazıldı. Sağ el: Sol bir, Mi bir, üst Do iki vuruş; La bir, Fa bir, Sol iki vuruş. Pedala ilk seste bas, La gelince tazele: kaldır ve yeniden bas.",
+     "bak": "La'da pedal tazelenince ses temizleniyor mu?",
+     "kontrol": "İki küçük söz birbirine bulaşmadan çınlıyor.",
+     "kurtarma": "Pedal kafanı karıştırırsa önce pedalsız çal.",
+     "ipucu": "Yeni söz, yeni pedal.",
+     "hedef": {
+      "notalar": "G5 E5 C6 A5 F5 G5",
+      "sureler": "1 1 2 1 1 2",
+      "tempo": 76
+     },
+     "en": {
+      "baslik": "First phrase: snow falls",
+      "anlatim": "This piece was written for this lesson. Right hand: G one, E one, upper C two beats; A one, F one, G two. Press the pedal on the first note and refresh it at A: lift and press again.",
+      "bak": "Does the sound clear when you refresh at A?",
+      "kurtarma": "If the pedal confuses you, play without it first.",
+      "ipucu": "New phrase, new pedal."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "İkinci cümle: kar diniyor",
+     "anlatim": "Fa bir, Re bir, La iki vuruş; Sol yarım, Fa yarım, Mi yarım, Re yarım, Do iki vuruş. Son dört kısa ses yere inen taneler gibi yumuşak olsun. Pedalı son Do'da bir kez tazele.",
+     "bak": "Kısa sesler hızlanmadan mı iniyor?",
+     "kontrol": "Cümle Do'da sakin biçimde bitiyor.",
+     "kurtarma": "Kısa sesler koşuyorsa onları birer vuruşla çalış.",
+     "ipucu": "Taneler acele etmez.",
+     "hedef": {
+      "notalar": "F5 D5 A5 G5 F5 E5 D5 C5",
+      "sureler": "1 1 2 0.5 0.5 0.5 0.5 2",
+      "tempo": 76
+     },
+     "en": {
+      "baslik": "Second phrase: snow settles",
+      "anlatim": "F one, D one, A two beats; G half, F half, E half, D half, C two beats. Let the four short notes be soft, like flakes reaching the ground. Refresh the pedal once on the last C.",
+      "bak": "Do the short notes fall without rushing?",
+      "kurtarma": "If they run, practise them one beat each.",
+      "ipucu": "Flakes never hurry."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Küreyi çevir",
+     "anlatim": "İki cümleyi birleştir ve sona sol elin pes Do'sunu dört vuruş ekle. Çelesta küçük sesli bir çalgıdır; çevrendekilerin susup dinleyeceği kadar hafif başla. Bittiğinde pedalı hemen bırakma, sesin sönmesini bekle.",
+     "bak": "Son ses sönene kadar bekledin mi?",
+     "kontrol": "Parça baştan sona aynı hızda, yumuşak biçimde bitiyor.",
+     "kurtarma": "İki cümlenin birleştiği yerde Sol'den Fa'ya geçişi ayrıca çalış.",
+     "ipucu": "Son sesi kar örter.",
+     "hedef": {
+      "notalar": "G5 E5 C6 A5 F5 G5 F5 D5 A5 G5 F5 E5 D5 C5 C4",
+      "sureler": "1 1 2 1 1 2 1 1 2 0.5 0.5 0.5 0.5 2 4",
+      "tempo": 76
+     },
+     "en": {
+      "baslik": "Turn the globe",
+      "anlatim": "Join both phrases and add the left hand's low C for four beats at the end. The celesta has a small voice; start softly enough that people hush to listen. When you finish, do not release the pedal at once, wait for the sound to fade.",
+      "bak": "Did you wait until the last sound faded?",
+      "kurtarma": "Practise the join from G to F by itself.",
+      "ipucu": "Snow covers the last note."
+     }
+    }
+   ]
+  }
+ ]
+}
