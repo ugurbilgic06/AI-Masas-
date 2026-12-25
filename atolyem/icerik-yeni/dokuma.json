@@ -1,0 +1,959 @@
+{
+ "surum": 1,
+ "not": "Dokuma atölyesine yeni dersler (taslak). Kimlikler ve adım sırası dokuma.en.json ile aynıdır; biri değişirse öteki de değişir. Hiçbir ders gerçek malzemeyle denenmedi.",
+ "projeler": [
+  {
+   "id": "dokuma-ilk-mukavva",
+   "baslik": "Mukavva tezgâhta ilk düz dokuma",
+   "alt": "Kutu mukavvasından tezgâh yap, 10 × 14 cm'lik saçaklı ilk bezini doku",
+   "seviye": "Başlangıç",
+   "sure_dk": 120,
+   "renk": "#C98A5E",
+   "kategori": [
+    "temel"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu kutu mukavvası: 1 parça 20 × 25 cm (tezgâh), 2 parça 2 × 20 cm (destek şeridi)",
+    "Çözgü için 2 mm kalın pamuk ip: 12 m",
+    "Atkı için 5 mm şişe göre kalın yün ip: 12 m, tek renk",
+    "Yün iğnesi (ucu küt, gözü geniş, 6-7 cm)",
+    "Makas",
+    "30 cm cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Eski bir metal çatal (sıraları sıkıştırmak için)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Mukavvayı kes",
+     "anlatim": "Mukavvanın kesik kenarına bak, içindeki dalgalı kanalları göreceksin. Cetvelle 20 × 25 cm'lik bir dikdörtgen çiz; kanallar 25 cm'lik kenar boyunca uzansın, böylece tezgâh bükülmez. Yanına 2 × 20 cm'lik iki şerit çiz. Üçünü de makasla kes. Makası gövdenden uzağa sür, tutan elinin parmaklarını kesim yolundan çek.",
+     "kontrol": "Büyük parçanın 25 cm'lik kenarını cetvelle göstermesini iste. Oluklar kısa kenara paralel gidiyorsa tezgâh ortadan katlanır; parçayı ters yönde yeniden kesmesini söyle.",
+     "hedef": "20 × 25 cm tezgâh, 2 şerit"
+    },
+    {
+     "baslik": "Yarıkları aç",
+     "anlatim": "Tezgâhı dik tut; 20 cm'lik kenarlar üstte ve altta olsun. Üst kenarın 1 cm altına düz bir çizgi çek. Üst kenarda soldan 5 cm'yi işaretle, sonra 15 cm'ye kadar her 0,5 cm'ye bir işaret koy. Toplam 21 işaret olur. Her işaretten çizgiye kadar makasla tek bir kesik at, parça çıkarma. Aynısını alt kenarda da yap.",
+     "kontrol": "Üst ve alt yarıkları yakından göstersin, birlikte sayın. Alttakiler üsttekilerin tam altında değilse o kenarı bantla kapatıp yeniden işaretlemesini söyle.",
+     "hedef": "Üstte 21, altta 21 yarık"
+    },
+    {
+     "baslik": "Çözgüyü sar",
+     "anlatim": "Çözgü, tezgâhta dik duran gergin iplerdir. Pamuk ipin ucunda 12 cm bırakıp arkaya bantla. İpi soldaki ilk üst yarıktan öne geçir, dümdüz indirip ilk alt yarığa sok. Arkadan yukarı çık ve ikinci üst yarıktan öne geç. Böyle sararak 21. alt yarığa kadar git. Arkada 12 cm bırakıp kes ve bantla. İp gergin olsun ama mukavva kıvrılmasın.",
+     "kontrol": "Önden 21 dik tel saydır, sonra tezgâhı yandan göstermesini iste. Mukavva yay gibi büküldüyse sondan başa doğru her turu biraz gevşetmesini söyle.",
+     "hedef": "Çözgü 21 tel"
+    },
+    {
+     "baslik": "Destek şeritlerini yerleştir",
+     "anlatim": "İlk şeridi tellerin arasından dokur gibi geçir: ilk telin altından, ikincinin üstünden, böyle sona kadar. Aşağı itip alt yarıklara daya; bu şerit ilk sıraların aşağı kaymasını önler. İkinci şeridi bütün tellerin altından kaydır ve üst yarıkların hemen altına koy. Teller tezgâhtan biraz yükselir, iğne rahat geçer. Dokumaya alt şeridin üst kenarından başlayacaksın.",
+     "kontrol": "Alt şeridi yakından göstersin, teller şeridin bir önünden bir arkasından geçmeli. Şerit eğik duruyorsa iki ucundan aşağı bastırıp alt yarıklara dayamasını söyle."
+    },
+    {
+     "baslik": "İlk iki sırayı geçir",
+     "anlatim": "Atkı, tellerin arasından enine geçen iptir. Yün ipten 1,5 m kes, iğneye tak. Sağdan başla: ilk telin üstünden, ikincinin altından geç ve sona kadar bir üst bir alt git. İpi çek, sağda 10 cm uç bırak. Dönüşte tersini yap: biraz önce üstünden geçtiğin telin şimdi altından geç. İğneyi yavaş çek, ucunu yüzünden uzak tut.",
+     "kontrol": "İki sırayı yakından göstermesini iste; alt alta gelen geçişler dama tahtası gibi olmalı. Yan yana iki tel birden atlandıysa hangisi olduğunu gösterip yalnız o sırayı söktür.",
+     "hedef": "1 üst, 1 alt"
+    },
+    {
+     "baslik": "Yay bırakarak 3 cm doku",
+     "anlatim": "Her sırada ipi dümdüz çekme. Önce kenar teline değecek kadar çek, sonra ortasını parmağınla yukarı iterek 2 cm yüksekliğinde bir tepe yap. Çatalın dişleriyle tepeyi alttaki sıraya doğru indir. Bu fazlalık atkının tellerin çevresinden dolanmasına yeter ve kenarların içeri çekilmesini önler. 3 cm olana kadar gidip gel.",
+     "kontrol": "Eni cetvelle en altta ve en üstte ölçtür, ikisi de 10 cm dolayında olmalı. Üst taraf daraldıysa tepeyi daha yüksek bırakmasını iste.",
+     "hedef": "En 10 cm, boy 3 cm"
+    },
+    {
+     "baslik": "Biten ipe yenisini ekle",
+     "anlatim": "İğnedeki ip 10 cm'ye inince sıranın neresindeysen orada dur ve ucu arkaya sal. Yeni 1,5 m'lik ip tak. Eski ipin son geçtiği 4 telden, aynı üst ve alt düzeniyle bir kez daha geç; iki ip burada yan yana yatar. Sonra sıraya kaldığın yerden devam et. Yeni ipin 5 cm'lik ucu da arkada kalsın. Düğüm atma.",
+     "kontrol": "Ek yerini gösterirken iki ipin aynı tellerin üstünde yattığına bak. Yeni ip ters düzende girdiyse 4 telde geri çıkarıp eskisini izlemesini söyle."
+    },
+    {
+     "baslik": "14 cm'ye kadar dokumayı sürdür",
+     "anlatim": "Aynı düzenle dokumaya devam et. Her 3 cm'de bir durup eni ölç. İpin inceliğine göre toplam 56 sıra dolayında 14 cm'ye ulaşırsın. Son sırayı kenarda bitir, 10 cm uç bırakıp ipi kes. Üst sıraları çatalla son bir kez, hafifçe sıkıştır.",
+     "kontrol": "Cetveli dokumanın yanına dik koydurup boyu okutun. Sıralar ortada çukur, kenarda yüksek duruyorsa çatalı kenarlara daha çok vurmasını söyle.",
+     "hedef": "10 × 14 cm dokuma"
+    },
+    {
+     "baslik": "Tezgâhtan çıkar ve düğümle",
+     "anlatim": "Tezgâhı ters çevir, bantları sök. Arkadaki telleri tam ortadan makasla kes. Destek şeritlerini çek, dokumayı düz bir masaya yatır. Bir uçta yan yana iki teli birlikte tut, bir halka yapıp uçlarını içinden geçir ve düğümü dokumanın kenarına kadar iterek sık. Böyle 9 çift bağla, kalan son 3 teli tek düğümde topla. Öbür ucu da aynı yap.",
+     "kontrol": "Her uçta 10 düğüm saydır. Düğümle dokuma arasında boşluk varsa düğümü gevşetip iğnenin ucuyla kenara doğru kaydırmasını göster.",
+     "hedef": "Her uçta 10 düğüm"
+    },
+    {
+     "baslik": "Uçları gizle, saçağı kes",
+     "anlatim": "Dokumanın arkasını çevir. Sarkan her yün ucunu iğneye tak, yanındaki bir telin üstünde uzanan ilmeklerin içinden 3 cm boyunca geçir ve kalanını dipten kes. Pamuk saçakları masaya yatır, parmaklarınla ayırıp düzelt. Cetveli düğümlerden 3 cm uzağa koyup iki uçta saçakları aynı boyda kes.",
+     "kontrol": "Önce arka, sonra ön yüzü göstersin. Önden gizlenmiş uç görünüyorsa o ucu çekip bir yan telin arkasından yeniden geçirmesini söyle.",
+     "hedef": "3 cm saçak"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-cizgili-kenar",
+   "baslik": "Düz kenarlı çizgili alıştırma",
+   "alt": "Kenarı içeri çekmeden üç renkle kalın ve ince çizgi: 12 × 15 cm",
+   "seviye": "Başlangıç",
+   "sure_dk": 150,
+   "renk": "#4F7C8A",
+   "kategori": [
+    "temel"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu mukavva: 20 × 30 cm, kanalları uzun kenar boyunca",
+    "İnce karton (kutu kapağı gibi): 6,5 × 18 cm, taban şeridi",
+    "Çözgü için 2 mm pamuk ip: 9 m",
+    "Orta kalın yün ip (5 mm şişe göre): lacivert 8 m, krem 5 m, turuncu 4 m",
+    "Küt uçlu yün iğnesi, 6-7 cm",
+    "Makas",
+    "30 cm cetvel",
+    "Kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tezgâhı ve kenar çizgilerini hazırla",
+     "anlatim": "Mukavvanın iki kısa kenarından 1 cm içeriye birer çizgi çek. Kısa kenarda soldan 4 cm'den 16 cm'ye kadar her 0,5 cm'yi işaretle: 25 işaret. Makasla her işaretten çizgiye kadar kes, parmaklarını makasın ağzından uzak tut. Sonra 4 cm ve 16 cm hizasında yukarıdan aşağıya iki dik çizgi çiz. Dokumanın kenarları bu iki çizginin üstünde kalacak.",
+     "kontrol": "Tezgâhı tam karşıdan göstersin; iki dik çizginin arasını cetvelle ölçtür. Çizgiler eğikse altta ve üstte 4 cm'yi yeniden işaretleyip birleştirmesini söyle.",
+     "hedef": "25 yarık, çizgi arası 12 cm"
+    },
+    {
+     "baslik": "Çözgüyü yalnız öne ger",
+     "anlatim": "Çözgü, tezgâhtaki dik iplerdir. Pamuk ipin 15 cm'lik ucunu arkaya bantla, sol üst yarıktan öne çıkar. Aşağı inip ilk alt yarığa gir. Arkada yalnız yandaki yarığa geç, öne çık ve yukarı çık. Üstte de yandaki yarığa geçip in. İp önde uzun teller, arkada 0,5 cm'lik kısa geçişler yapar. 25 tel bitince 15 cm uç bırak ve bantla.",
+     "kontrol": "Arkayı göstersin: uzun ip olmamalı, yalnız kısa geçişler görünmeli. Uzun ip varsa o yarığa kadar çözüp yandaki yarıktan dönmesini söyle.",
+     "hedef": "Çözgü 25 tel"
+    },
+    {
+     "baslik": "Lacivertle 3 cm doku",
+     "anlatim": "Karton taban şeridini bir telin altından, bir telin üstünden geçirip alt yarıklara daya; sıralar aşağı kaymaz. Atkı, enine geçen iptir. Lacivertten 1,5 m kes. Şeridin üst kenarından, soldan başla: ilk telin üstünden, ikincinin altından geçerek sona git, dönüşte düzeni ters çevir. Solda 10 cm uç kalsın. Her sırada ipin ortasını 2 cm yukarı kaldırıp çatalla indir. İp biterse yenisini, eskisinin geçtiği son 4 telden aynı düzende geçir. 3 cm olunca sıranın solda bitmesine dikkat et.",
+     "kontrol": "Kenar tellerinin kurşun kalem çizgisinin üstünde durup durmadığına bak. Teller içeri kaydıysa son sıraları söktürüp ipin ortasını daha yüksek kaldırmasını iste.",
+     "hedef": "3 cm lacivert, 12 sıra dolayı"
+    },
+    {
+     "baslik": "Kenar dönüşünü düzelt",
+     "anlatim": "Şimdi üç kenar kuralını dene. Bir: dönüşte ipi kenar telinin yanında iki parmağınla tut, sonra çek; tel yerinden oynamasın. İki: ip kenarda halka da yapmasın, tele yalnız değsin. Üç: her 4 sırada bir cetveli dayayıp 12 cm'yi ölç. Lacivertin son iki sırasını söküp bu kurallarla yeniden doku.",
+     "kontrol": "Kenarı yakından göstermesini iste. Yanda sarkan halkalar varsa iğneyle fazlalığı sıranın içine doğru çekip ortada dağıtmasını söyle.",
+     "hedef": "En her yerde 12 cm"
+    },
+    {
+     "baslik": "Kreme geç",
+     "anlatim": "Lacivert sıra solda bitince 10 cm uç bırakıp kes, ucu arkaya at. Krem ipi iğneye tak, 10 cm'lik ucu solda arkada kalsın. Lacivertin son sırasının tersinden başla: o sıra ilk telin altından geçtiyse krem üstünden geçer. İki ucu düğümleme, sonda gizleyeceksin. Kremle de 3 cm doku ve yine solda bitir. Bu kez kremi kesme.",
+     "kontrol": "Renk sınırına yakından bak: çizgi düz, üst alt düzeni bozulmamış olmalı. İki renk aynı düzende üst üste geldiyse krem sırayı çıkarıp ters başlamasını söyle.",
+     "hedef": "3 cm krem"
+    },
+    {
+     "baslik": "İkişer sıralık ince çizgiler",
+     "anlatim": "Yeni bir lacivert ipi soldan, son krem sıranın tersinden başlat, 2 sıra doku ve sola dön. Laciverti bırak, solda bekleyen kremi al. Kremi lacivertin üstünden geçirerek kaldır ki iki ip kenarda birbirine dolansın. 2 sıra krem doku. Böyle sırayla 3 lacivert ve 3 krem ince çizgi yap; toplam 12 sıra olur. İpleri kesme, kenarda taşı; taşınan ip kenarı büzmeyecek kadar gevşek olsun.",
+     "kontrol": "İnce çizgileri saysın: 3 koyu, 3 açık. Sol kenar içeri büzüldüyse taşınan ipi iğneyle gevşetmesini söyle.",
+     "hedef": "6 ince çizgi, 12 sıra"
+    },
+    {
+     "baslik": "Turuncu ve son lacivert bölüm",
+     "anlatim": "Lacivert ve krem uçları 10 cm bırakıp kes. Turuncuyla soldan başlayıp 3 cm doku, solda bitir ve kes. Son olarak yeniden lacivertle 3 cm doku. Her renge, alttaki sıranın tersinden başla. Beş bölümün her biri 3 cm olduğundan toplam boy 15 cm olmalı. Son sırayı kenarda bitirip 10 cm uç bırak.",
+     "kontrol": "Cetveli dik koydurup toplam boyu okutun, ardından eni üç yerde ölçtür. Bölümlerden biri kısaysa o bölümün üstüne 2 sıra daha eklemesini iste.",
+     "hedef": "12 × 15 cm, 5 bölüm"
+    },
+    {
+     "baslik": "Tezgâhtan al, uçları bağla",
+     "anlatim": "Karton şeridi çek, bantları sök. Yarıklarda dolanan kısa ip geçişlerini tam dönüş yerinden makasla tek tek kes, teller 6,5 cm dolayında kalır. Bir uçta yan yana 2 teli birlikte tut, bir halka yapıp ikisini içinden geçir, düğümü dokumanın dibine it ve sık. 11 çift bağla, kalan son 3 teli tek düğümde topla; her uçta 12 düğüm olur. Saçağı düğümden 2,5 cm sonra düz kes.",
+     "kontrol": "Düğümleri göstersin; son düğümde 3, ötekilerde 2 tel olmalı. Düğüm dokumayı büzüyorsa gevşetip telleri birbirinden ayırarak yeniden sıkmasını söyle.",
+     "hedef": "Her uçta 12 düğüm"
+    },
+    {
+     "baslik": "Renk uçlarını arkada gizle",
+     "anlatim": "Dokumayı ters çevir. Her yün ucunu iğneye tak ve kendi renginin bulunduğu bölümde, bir çözgü telinin arkasındaki ilmeklerden 3 cm yukarı ya da aşağı geçir. Yalnız arkadaki ipliği yakala, öne çıkma. Kalanı dipten kes. İnce çizgilerin yanındaki taşınmış ipleri kesme.",
+     "kontrol": "Ön yüzü ışığa doğru göstersin, sonra çizgi sınırlarına bakın. Laciverdin ucu krem bölümde görünüyorsa çıkarıp lacivert bölümün içine geçirmesini iste."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-rya-sacak-pano",
+   "baslik": "Kademeli rya saçaklı duvar panosu",
+   "alt": "Dört renk uzun saçak, koyudan açığa; çubukta asılı 19 cm enli pano",
+   "seviye": "Başlangıç",
+   "sure_dk": 210,
+   "renk": "#D9A06B",
+   "kategori": [
+    "duvar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu mukavva: 29 × 35 cm (tezgâh) ve 8 × 12 cm (saçak sarma kartı)",
+    "İnce karton: 7 × 25 cm, taban şeridi",
+    "Çözgü için 2-3 mm pamuk ip: 16 m",
+    "Asmak için aynı pamuk ip: 50 cm",
+    "Zemin için kalın yün ip (6 mm şişe göre), krem: 15 m",
+    "Saçak için kalın yün ip, 4 ton (kahve, kiremit, şeftali, açık bej): her birinden 6 m",
+    "Ahşap çubuk: 28 cm uzun, 1 cm çaplı",
+    "Küt uçlu yün iğnesi",
+    "Keskin makas",
+    "30 cm cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal"
+   ],
+   "adimlar": [
+    {
+     "baslik": "20 yarıklı tezgâhı kes",
+     "anlatim": "Büyük mukavvada kanallar 35 cm'lik kenara paralel olmalı. Üstteki ve alttaki 29 cm'lik kenarların 1 cm içine çizgi çek. İkisinde de soldan 5 cm'den başla, 24 cm'ye kadar her 1 cm'yi işaretle. İşaretlerden çizgiye kadar makasla birer yarık aç. Keserken mukavvayı masanın dışına taşır, elini makasın önünden çek.",
+     "kontrol": "Yarıkları birlikte saydır, sol ve sağ boşluğu cetvelle göstersin; ikisi de 5 cm olmalı. Yarık çizgiyi geçip uzadıysa dibine bant yapıştırıp 1 cm'de durdurmasını söyle.",
+     "hedef": "Üstte ve altta 20 yarık"
+    },
+    {
+     "baslik": "Pamuk ipi çepeçevre sar",
+     "anlatim": "Pamuk ipin ucunu 15 cm bırakıp arkaya bantla. Birinci üst yarıktan öne al, birinci alt yarığa indir, arkadan dolaştırıp ikinci üst yarığa çıkar. 20 tel olana kadar tezgâhın çevresinde dön. Bu dik tellere çözgü denir. Son ucu da 15 cm bırakıp bantla. Tele parmağınla dokununca hafif esnesin, mukavva düz kalsın.",
+     "kontrol": "Telleri önden göstersin, hepsi dik ve paralel mi? Çapraz giden tel varsa ip bir yarık atlamıştır; oraya kadar açıp sırayı izlemesini söyle.",
+     "hedef": "Çözgü 20 tel, en 19 cm"
+    },
+    {
+     "baslik": "Saçak iplerini kes",
+     "anlatim": "8 cm enli küçük kartın çevresine kahverengi ipi, üst üste bindirmeden 30 kez sar. Kartın yalnız bir kenarından makasla bütün sarımları kes. Elinde 16 cm'lik 30 ip olur. Bunları üçer üçer ayır: 10 demet. Kiremit, şeftali ve bej için aynısını yap. Renkleri karıştırmadan dört öbek hâlinde diz.",
+     "kontrol": "Bir demeti cetvelin yanına koydur, boyu 16 cm olmalı. İpler yarı boyda çıktıysa kart iki kenardan kesilmiştir; yeniden sarıp tek kenardan kesmesini söyle.",
+     "hedef": "Her renkten 10 demet"
+    },
+    {
+     "baslik": "3 cm düz zemin doku",
+     "anlatim": "Karton şeridi teller arasından bir alt bir üst geçirip alt yarıklara daya; dokuma onun üstüne oturur. Krem yünden 2 m kes, iğneye tak ve şeridin üst kenarından başla. Bir telin üstünden, sonrakinin altından geçerek karşıya git; dönüşte üstleri alt, altları üst yap. Her sırada ipin ortasını kavis gibi gevşek bırakıp çatalla indir. İp bitince ucunu arkaya sarkıt, yeni ipi son 3 telde üst üste getirerek devam et. 3 cm'de dur.",
+     "kontrol": "Dokumanın enini ölçtür, 19 cm olmalı. Zemin kum saati gibi daralıyorsa kavisi büyütmesini, ipi kenarda asılmamasını söyle.",
+     "hedef": "3 cm krem zemin"
+    },
+    {
+     "baslik": "İlk rya düğümünü at",
+     "anlatim": "Rya düğümü iki tele bağlanan saçaktır. Bir kahverengi demeti 1. ve 2. telin üstüne enine yatır, ortası iki telin arasına gelsin. Sol ucu 1. telin, sağ ucu 2. telin dışından arkaya dolaştır. İki ucu da iki telin arasından, yatan ipin altından öne çıkar. Uçları kendine doğru aşağı çek, düğümü zemine otur. Düğüm sıkışınca saçak aşağı sarkar.",
+     "kontrol": "Düğüme yakından bak: üstte yatay bir ip köprüsü, altından çıkan iki uç görünmeli. Köprü yoksa uçlar dıştan değil içten dolaşmıştır; söküp dıştan içe dolaştırmasını göster.",
+     "hedef": "1 düğüm = 2 tel, 3 ip"
+    },
+    {
+     "baslik": "Kahverengi sırayı tamamla",
+     "anlatim": "3. ve 4. tele ikinci demeti bağla, böyle çift çift giderek sağ kenara ulaş. 20 telde 10 düğüm olur. Her düğümün uçlarını eşitle, sonra bütün sırayı parmaklarınla aşağı bastır. Üstüne krem ipin kaldığı düzenle 4 sıra düz doku ve çatalla iyice sıkıştır. Bu sıralar düğümleri kilitler. Saçakları öne doğru aşağıda tut, araya girmesin.",
+     "kontrol": "10 düğüm ve üstünde 4 düz sıra göstersin. Saçak ipleri dokumanın içinde kaldıysa iğnenin ucuyla öne çekmesini, dokurken saçağı bantla aşağı tutturmasını söyle.",
+     "hedef": "10 düğüm, üstüne 4 sıra"
+    },
+    {
+     "baslik": "Üç rengi daha ekle",
+     "anlatim": "Aynı işi sırayla kiremit, şeftali ve bejle yap: 10 düğüm, ardından 4 sıra krem. Yalnız bejden sonra 4 sıra yerine 5 cm düz krem zemin doku. Her yeni saçak alttakinin düğümlerini örter. Bittiğinde dokuma 15 cm dolayında yükselmiş, 40 düğüm atılmış olur. Son krem ucu 10 cm bırak.",
+     "kontrol": "Tezgâhı karşıdan göstersin: koyu renk altta, açık renk üstte. Düğüm sıraları arasında krem şerit açıkta görünüyorsa çatalla sıraları aşağı itmesini söyle.",
+     "hedef": "4 saçak sırası, 40 düğüm"
+    },
+    {
+     "baslik": "Üst telleri çubuğa bağla",
+     "anlatim": "Karton şeridi ve bantları çıkar, arkadaki telleri ortadan kes. Dokumayı yatır. Çubuğu üst kenara daya. Yan yana iki telden birini çubuğun önünden, öbürünü arkasından geçir ve üstte iki kez üst üste düğümle. 10 çifti de böyle bağla; dokuma çubuğa değsin. Uçları arkada 3 cm bırakıp kes. Asma ipinin iki ucunu çubuğun iki başına ikişer düğümle bağla.",
+     "kontrol": "Panoyu çubuğundan kaldırıp karşıdan göstersin. Bir yanı aşağıda duruyorsa o yandaki düğümleri çözüp çubuğa yaklaştırarak yeniden bağlamasını söyle.",
+     "hedef": "Çubukta 10 düğüm"
+    },
+    {
+     "baslik": "Altı bağla, saçağı düzelt",
+     "anlatim": "Alttaki telleri ikişer ikişer, düğüm dokumanın dibine gelecek biçimde bağla ve 3 cm bırakıp kes; kahverengi saçak bunları örter. Krem uçları arkada bir telin ilmeklerinden 3 cm geçirip kes. Panoyu as, saçakları parmaklarınla ayır. Makası yatay tutup yalnız öbürlerinden uzun kalan uçları kes, her seferinde 0,5 cm al. Kesilen kısa ipleri çocuk ve evcil hayvandan uzağa topla.",
+     "kontrol": "Panonun tamamını iki adım geriden göstersin. Alt saçak eğri görünüyorsa cetveli yatay tutup en kısa ucu ölçü almasını, ötekileri ona yaklaştırmasını söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-sumak-basak",
+   "baslik": "Sumak örgülü başak panosu",
+   "alt": "Sumak sarımıyla saç örgüsü gibi üç kabartma şerit, çubuğa kendi halkalarından asılır",
+   "seviye": "Orta",
+   "sure_dk": 240,
+   "renk": "#8A9A5B",
+   "kategori": [
+    "duvar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu mukavva: 20 × 30 cm, kanalları uzun kenar boyunca",
+    "İnce karton: 6 × 18 cm, taban şeridi",
+    "2 mm pamuk ip (çözgü): 10 m",
+    "Zemin için orta kalın yün ip (4,5-5 mm şişe göre), zeytin yeşili: 16 m",
+    "Sumak için çok kalın yün ip (8 mm şişe göre), krem: 6 m, 2 m'lik 3 parça",
+    "Ahşap çubuk: 20 cm uzun, 8 mm çaplı",
+    "Küt uçlu yün iğnesi, gözüne kalın ip sığan",
+    "Makas",
+    "Cetvel, kurşun kalem",
+    "Kâğıt bant",
+    "Çatal"
+   ],
+   "adimlar": [
+    {
+     "baslik": "28 yarıklı tezgâhı hazırla",
+     "anlatim": "Mukavvanın 20 cm'lik iki kenarına 1 cm derinlik çizgisi çek. Soldan 3 cm'den başlayıp 16,5 cm'ye kadar yarımşar santim aralıkla 28 işaret koy. Altta da aynısını yap. Makasla işaretleri çizgiye kadar kes; parmakların makasın ağzından uzakta kalsın.",
+     "kontrol": "Üstte ve altta 28 yarık sayılsın. Sayı tek çıktıysa sona bir yarık daha açmasını söyle; bu işte çift sayı şart.",
+     "hedef": "Üstte ve altta 28 yarık"
+    },
+    {
+     "baslik": "Çözgüyü alttan başlat",
+     "anlatim": "Çözgü, dik gerili iplerdir. Pamuk ipin 15 cm'lik ucunu arkada alt kenara bantla, sol alt yarıktan öne çık ve ilk üst yarığa git. Arkada yandaki yarığa geç, öne çıkıp in. Altta da yandaki yarığa geçip yukarı çık. 28. tel altta biter; 15 cm bırakıp bantla. Böylece üst kenarda, ikişer teli birleştiren 14 halka oluşur. Çubuk sonra bu halkalardan geçecek.",
+     "kontrol": "Üst kenarı arkadan göstersin, 14 kısa geçiş saydır. İpin iki ucu da altta değilse sarmaya üstten başlanmıştır; söküp alttan başlamasını söyle.",
+     "hedef": "28 tel, üstte 14 halka"
+    },
+    {
+     "baslik": "3 cm yeşil zemin doku",
+     "anlatim": "Karton şeridi bir telin altından bir telin üstünden geçir, alt yarıklara daya. Yeşil ipten 1,5 m kes. Şeridin hemen üstünde soldan gir: bir telin üstü, bir telin altı. Dönüşte düzeni ters çevir. Her sırayı kemer gibi bol bırakıp çatalla indir. Yeni ip eklerken eskisiyle 4 telde üst üste getir. 3 cm olunca solda dur. İpi kesme, iğneden çıkarıp kenarda beklet.",
+     "kontrol": "Eni ölçtür: 13,5 cm dolayı olmalı. Daralma varsa son sıraları açtırıp daha bol kemer bırakmasını iste. Son sıranın sola ulaştığını da göstersin.",
+     "hedef": "En 13,5 cm, boy 3 cm"
+    },
+    {
+     "baslik": "Sumak sarımını öğren",
+     "anlatim": "Sumak, ipi tellerin arasından geçirmek yerine tele sarmaktır. 2 m kremi iğneye tak, 10 cm ucu solda arkada bırak, 1. telin solundan öne çık. 1. ve 2. telin üstünden sağa geç, 2. telin altından sola dön ve 1 ile 2'nin arasından öne çık. Sonra 2 ve 3'ün üstünden git, 3'ün altından dön. İğne her dönüşte önceki sarımın üst yanından çıksın. İpi yumuşakça çek.",
+     "kontrol": "İlk 4 sarımı yakından göstersin; hepsi aynı yöne yatık küçük eğik ilmekler olmalı. Biri ters yatıyorsa iğne önceki sarımın altından çıkmıştır; onu açıp üstten çıkarmasını söyle.",
+     "hedef": "2 tel ileri, 1 tel geri"
+    },
+    {
+     "baslik": "Sağa kadar git, geri dön",
+     "anlatim": "Aynı hareketle 28. tele ulaş, bu sırada 27 sarım yaparsın. Köşede 28. teli bir kez çepeçevre sar. Şimdi sola doğru aynı şeyi aynala: 27 ve 26'nın üstünden sola geç, 26'nın altından sağa dön, araya çıkıp sürdür. İğne yine önceki sarımın üst yanından çıksın. Bu sıra ters yöne yatar, iki sıra birlikte saç örgüsü gibi durur. Solda ucu arkaya geçir.",
+     "kontrol": "Şeride karşıdan bak: üst ve alt sıra V biçiminde buluşmalı. İki sıra aynı yöne yatıyorsa dönüşte iğne yanlış yandan çıkmıştır; yalnız ikinci sırayı açtır.",
+     "hedef": "2 sıra sumak = 1 örgü"
+    },
+    {
+     "baslik": "Örgüyü sabitle",
+     "anlatim": "Kremin iki ucunu arkada bırak. Yeşil ipi yeniden iğneye tak. Sumaktan önceki son yeşil sıranın tersinden başlayıp soldan doku. İlk 2 sırayı parmağınla örgünün dibine it, çatalı kremin üstüne sertçe vurma; kabartma ezilir. 3 cm yeşil doku ve yine solda bitir.",
+     "kontrol": "Örgünün üstünde boşluk kalıp kalmadığını göstersin. Yeşil sıra örgüden uzakta duruyorsa iğnenin yanıyla telden tele aşağı itmesini söyle.",
+     "hedef": "3 cm yeşil"
+    },
+    {
+     "baslik": "İki örgü daha yap",
+     "anlatim": "İkinci 2 m'lik kremle bir örgü daha, 3 cm yeşil, üçüncü kremle son örgü ve yine 3 cm yeşil doku. Dört yeşil bölüm toplam 12 cm eder, örgülerle boy 16-17 cm'ye çıkar. Üst yarıklara 5 cm dolayında çıplak tel kalmalı. Son yeşil ucu 10 cm bırak.",
+     "kontrol": "Üç örgünün aralığını cetvelle ölçtür. Bir bölüm ötekilerden belirgin darsa o bölümü bir iki sıra yeşille tamamlamasını iste.",
+     "hedef": "3 örgü, 4 yeşil bölüm"
+    },
+    {
+     "baslik": "Halkaları çubuğa geçir",
+     "anlatim": "Karton şeridi çek, bantları sök. Üst kenardaki mukavva dişleri hafifçe arkaya bükerek 14 halkayı tek tek çıkar, kesme. Çubuğu halkaların içinden soldan sağa geçir. Alttaki halkaları de dişlerden çıkar ve her birini tam ortasından makasla kes. Dokumayı iki elinle tutup çubuğa doğru yavaşça kaydır; üstteki boş tel 2 cm'ye insin.",
+     "kontrol": "Çubuktaki halkaları saydır: 14. Bir halka boşta kaldıysa çubuğu oraya kadar geri çekip yeniden geçirmesini söyle.",
+     "hedef": "Çubukta 14 halka"
+    },
+    {
+     "baslik": "Alt kenarı bağla ve as",
+     "anlatim": "Alttaki telleri ikişer ikişer al, bir halkadan geçir ve düğümü dokumanın dibine sıkıştır: 14 düğüm. Yün uçları arkada kendi renginin içinde 3 cm geçirip kes. Alt saçağı 5 cm'de düzelt. 40 cm pamuk ip kes, iki ucunu çubuğun başlarına ikişer düğümle bağla ve panoyu as. Artan uzun ipleri çocukların erişemeyeceği yere kaldır.",
+     "kontrol": "Panoyu asılı göstersin. Alt kenar dalgalıysa sıkı düğümleri gevşetip hepsini aynı hizaya, dokumanın dibine getirmesini söyle.",
+     "hedef": "14 düğüm, 5 cm saçak"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-basamakli-elmas",
+   "baslik": "Basamaklı elmas kilim panosu",
+   "alt": "Yarıklı kilim tekniğiyle üç renkli, 16 cm enli geometrik pano",
+   "seviye": "İleri",
+   "sure_dk": 300,
+   "renk": "#2F4A6D",
+   "kategori": [
+    "duvar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu mukavva: 26 × 35 cm, kanalları uzun kenar boyunca",
+    "İnce karton: 7 × 20 cm, taban şeridi",
+    "1,5-2 mm pamuk ip (çözgü): 26 m",
+    "Orta kalın yün ip (4,5-5 mm şişe göre): kum rengi 16 m, kiremit 6 m, lacivert 8 m",
+    "Ahşap çubuk: 22 cm uzun, 1 cm çaplı",
+    "Küt uçlu yün iğnesi: 3 adet, her renge bir tane",
+    "Makas",
+    "30 cm cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal",
+    "Asmak için pamuk ip: 45 cm"
+   ],
+   "adimlar": [
+    {
+     "baslik": "33 yarığı aç, telleri numarala",
+     "anlatim": "Mukavvanın üst ve alt 26 cm'lik kenarına 1 cm derinlik çizgisi çek. İkisinde de soldan 5 cm ile 21 cm arasını 0,5 cm'de bir işaretle: 33 işaret. Makasla çizgiye kadar kes, tutan elini makasın ağzından uzak tut. Alt yarıkların dibine, soldan sağa yalnız tek sayıları küçük küçük yaz: 1, 3, 5... 33. Desen bu numaralarla ilerleyecek.",
+     "kontrol": "Numaraları yakından okutun; son yarık 33 olmalı. Son numara 33 değilse bir işaret atlanmıştır, cetvelle 0,5 cm aralıkları baştan yoklatın.",
+     "hedef": "33 yarık, son numara 33"
+    },
+    {
+     "baslik": "Çözgüyü ve tabanı kur",
+     "anlatim": "Çözgü, dik gerili tellerdir. İpin 15 cm'lik ucunu arkaya bantla. Üst yarıktan öne, dümdüz alt yarığa, arkadan bir sonraki üst yarığa: tezgâhın çevresinde böyle 33 tur sar ve ucu bantla. Karton şeridi ilk telin altından, ikincinin üstünden geçirerek tellerin arasına sok, alt yarıklara daya. Dokuma bu şeridin üstüne oturacak.",
+     "kontrol": "Tellerin gerginliğini sordur: parmakla itince hepsi yaklaşık aynı esnemeli. Bazıları gevşekse o turdan sona doğru ipi elle çekerek boşluğu almasını söyle.",
+     "hedef": "Çözgü 33 tel, en 16 cm"
+    },
+    {
+     "baslik": "Kum rengi taban bandı",
+     "anlatim": "Atkı enine geçen iptir. Kum renginden 2 m kes, iğneye tak. Soldan başla: 1. telin üstünden, 2. telin altından geçerek 33'e git. Dönüşte üstünden geçtiğin tellerin altından geç. İpi her sırada kemer gibi bol bırak, çatalla sertçe indir; dik teller görünmez olana kadar sıkıştır. 3 cm dolunca solda dur. İp biterse yeniyi 4 telde eskiyle üst üste getir.",
+     "kontrol": "Yüzeyde beyaz pamuk noktaları görünüyor mu diye yakına getirsin. Tel görünüyorsa atkıyı daha bol bırakıp daha sık çatallamasını iste. Eni de ölçtür: 16 cm.",
+     "hedef": "3 cm taban, solda bitiyor"
+    },
+    {
+     "baslik": "Birinci basamak: üç ayrı renk",
+     "anlatim": "Şimdi her renk kendi alanında gidip gelir. Kum 1-14. teller, lacivert 15-19. teller, kiremit 20-33. teller. Kumla soldan, lacivertle 15'ten, kiremitle sağdan, 33'ten başla. Her renk ilk telinin üstünden girsin, dönüşte düzen ters dönsün. Kendi alanında 4 sıra doku ve başladığın kenara gel. Kum 14'te, lacivert 19'da, kiremit 20'de döner; renkler birbirine dolanmaz.",
+     "kontrol": "14 ile 15 ve 19 ile 20 arasında ince birer yarık görünmeli. İki renk aynı tele sarıldıysa numarayı okutup fazla gideni bir tel geri çektir.",
+     "hedef": "Lacivert 15-19, 4 sıra"
+    },
+    {
+     "baslik": "Elması basamak basamak genişlet",
+     "anlatim": "Her basamakta elmas iki yana 2'şer tel büyür, zeminler 2'şer tel küçülür. Her basamak 4 sıradır. Lacivertin sırası: 13-21, 11-23, 9-25, 7-27, 5-29. Kum lacivertin solunda kalan telleri, kiremit sağında kalanları dokur. Lacivert ipi yeni başlangıç teline arkadan götür. Her basamağı üç renkte de bitirmeden üstüne çıkma. En geniş yerde iki yanda 4'er tel kalır.",
+     "kontrol": "Her basamaktan sonra lacivertin ilk ve son tel numarasını okut. İki yan eşit değilse yalnız o basamağı açıp doğru numaradan başlatmasını söyle.",
+     "hedef": "Son genişlik 25 tel: 5-29"
+    },
+    {
+     "baslik": "Elması daralt",
+     "anlatim": "Şimdi sırayı tersine izle: 7-27, 9-25, 11-23, 13-21, 15-19. Her biri yine 4 sıra. Lacivert ipi içerideki yeni teline arkadan taşı, kum ve kiremit boşalan 2'şer teli kapsın. Bittiğinde elmas 11 basamak ve 44 sıradan oluşur. Lacivert ve kiremit uçlarını 10 cm bırakıp kes. Üç renk aynı yükseklikte bitmeli.",
+     "kontrol": "Elmasın altıyla üstünü karşılaştır: ikisi de 5 telle bitmeli. Üst yarı basık duruyorsa bazı basamaklar fazla sıkışmıştır; çatalı yumuşatıp sonraki sıralarda dengelemesini söyle.",
+     "hedef": "11 basamak, 44 sıra"
+    },
+    {
+     "baslik": "Üst bandı doku",
+     "anlatim": "Kum ipi solda bekliyor. Son sıranın tersinden başlayıp bu kez 1'den 33'e kadar bütün tellerden geç. İlk iki sırayı üç rengin üstüne oturt, aralarda boşluk kalmasın. 3 cm doku, 10 cm uç bırak. Yarıklar yalnız 4 sıra yüksek olduğundan dikmen gerekmez; kilimin deseni böyle küçük yarıklarla ayrılır.",
+     "kontrol": "Üst bandın kiremit bölümle birleştiği yere bakın. Orada tel atlandıysa ilk sırayı açıp 20. telden sonrasını tek tek üst alt diye saydır.",
+     "hedef": "3 cm üst bant"
+    },
+    {
+     "baslik": "Arka uçları temizle",
+     "anlatim": "Karton şeridi çek, bantları sök. Tezgâhın arkasındaki 33 teli ortadan makasla kes ve dokumayı ters yatır. Her renk ucunu kendi renginin ilmekleri içinden, bir tel boyunca 3 cm geçir, sonra dipten kes. Basamaktan basamağa geçen lacivert ip parçaları arkada kalabilir, onları kesme.",
+     "kontrol": "Önce arka yüzü, sonra önü göstersin. Lacivert uç kumun altından seçiliyorsa çıkarıp lacivert alanın içine yönlendirmesini iste."
+    },
+    {
+     "baslik": "Çubuğa bağla ve as",
+     "anlatim": "Çubuğu üst kenara koy. Yan yana iki telin birini önden, birini arkadan geçir, üstte iki kez düğümle. 15 çift ve son 3 telden bir grup, toplam 16 düğüm olur. Üst uçları 2 cm bırakıp kes. Alt telleri de aynı gruplarla tek düğümde topla, düğümü dokumaya yasla ve saçağı 6 cm'de düz kes. 45 cm'lik ipi çubuğun iki başına ikişer düğümle bağla.",
+     "kontrol": "Asılı panoyu karşıdan göstersin; elmasın sivri uçları aynı dikey çizgide durmalı. Desen yana kaymışsa çubuktaki düğümleri aralıklarını eşitleyerek yeniden sıktır.",
+     "hedef": "Üstte 16, altta 16 düğüm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-bulut-pano",
+   "baslik": "Kabarık bulut panosu",
+   "alt": "Resim çerçevesinde yumuşak yün şeritler ve halka ilmekli dokuma, 23 cm en",
+   "seviye": "Orta",
+   "sure_dk": 240,
+   "renk": "#BFD0D9",
+   "kategori": [
+    "duvar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Camı ve arkalığı çıkarılmış düz ahşap çerçeve: dıştan 30 × 40 cm, çıtası 2 cm enli ve 2 cm kalın",
+    "2-3 mm pamuk ip: çözgü için 22 m, asmak için 50 cm",
+    "Zemin için kalın yün ip (6 mm şişe göre), açık mavi: 18 m",
+    "Halkalar için çok kalın yün ip (8-10 mm şişe göre), kırık beyaz: 3 m",
+    "Eğrilmemiş yumuşak yün şerit (keçe yünü), beyaz: 2-3 cm kalın, 1,4 m",
+    "Ahşap çubuk: 30 cm uzun, 1 cm çaplı",
+    "Kalın karton: 4 × 26 cm, taban şeridi",
+    "Küt uçlu, geniş gözlü yün iğnesi",
+    "Makas",
+    "30 cm cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Çerçeveyi işaretle",
+     "anlatim": "Çerçeveyi dik koy, 30 cm'lik kenarlar altta ve üstte olsun. Kenarında cam kırığı ya da çivi kalmadığını gözünle kontrol et. Üst ve alt çıtanın ön yüzünü kâğıt bantla kapla. Bandın üstünde soldan 3,5 cm'yi işaretle, sonra 26,5 cm'ye kadar her 1 cm'ye çizgi koy: 24 çizgi. Üst ve alt çizgiler aynı hizada olmalı.",
+     "kontrol": "Üst ve alt bandı göstersin, 24 çizgi saysın. Çerçevede cam ya da çıkık çivi görünüyorsa başlamadan durdur, onu bir yetişkinin eldivenle temizlemesini söyle.",
+     "hedef": "Üstte 24, altta 24 çizgi"
+    },
+    {
+     "baslik": "Çözgüyü çerçeveye sar",
+     "anlatim": "Pamuk ipi alt çıtanın arkasına, ilk çizgide iki düğümle bağla. Önden yukarı çık, üst çıtanın üstünden aş, arkadan in, alt çıtanın altından öne dön. Her turda bir sonraki çizgiye geç. Önde 24 tel olunca ipi alt çıtaya düğümle. Öndeki bu dik teller çözgündür. Alt ve üst çıtada tellerin üstünden bir kat daha bant geçir, kaymasınlar.",
+     "kontrol": "Yalnız öndeki telleri saydır. Teller çizgilerin arasına kaydıysa üst bandı kaldırıp her birini kendi çizgisine yerleştirtin. Çerçevenin köşesi açılıyorsa ip fazla gergindir, gevşetsin.",
+     "hedef": "Önde 24 tel, en 23 cm"
+    },
+    {
+     "baslik": "4 cm mavi zemin",
+     "anlatim": "Karton şeridi yalnız öndeki tellerin arasından bir alt, bir üst geçir, alt çıtaya kadar indir. Mavi ipten 2 m kes. Şeridin üstünde sağdan başla, bir üst bir alt karşıya geç, dönüşte ters düzende gel. Her sırada ipin ortasını 3 cm yukarı kaldırıp çatalla bastır. 4 cm olana kadar doku. Yeni ipi, bitenin son 3 telinde üst üste getirerek ekle.",
+     "kontrol": "Yandan baksın: arkadaki teller dokumaya karışmamalı. Arka tel yakalandıysa o sırayı çıkarıp iğneyi iki kat telin arasında tutmasını söyle.",
+     "hedef": "4 cm mavi, en 23 cm"
+    },
+    {
+     "baslik": "İlk bulut şeridini yerleştir",
+     "anlatim": "Yün şeritten 35 cm'lik parça ayır: iki elini 20 cm açık tut ve yavaşça çek, lifler kendiliğinden ayrılır; makasla kesme. Parçayı parmaklarınla sağdan geçir: 2 telin üstünden, 2 telin altından. Uçta 3 cm'yi arkaya kıvır. Üstte kalan her yeri parmağınla hafifçe yukarı çekip kabart. İkinci parçayı ters düzende, 2 altından 2 üstünden, hemen üstüne koy.",
+     "kontrol": "Kabarık tepeler iki sırada şaşırtmalı durmalı. Hepsi üst üste geldiyse ikinci şerit aynı düzenle girmiştir; çıkarıp bir çift tel kaydırarak yeniden geçirsin.",
+     "hedef": "2 sıra kabarık yün"
+    },
+    {
+     "baslik": "Bulutu 6 sırayla kilitle",
+     "anlatim": "Mavi iple yine bir üst bir alt 6 sıra doku. İlk sırada yünün arkasında kalan telleri tek tek bul, atlama. İlk 2 sırayı parmağınla yerine it; çatalı yünün üstüne bastırma, yoksa tepeler yassılır. Sonraki 4 sırayı çatalla sıkıştırabilirsin. Yün şeridin uçları arkada kalsın.",
+     "kontrol": "Şeridi iki parmakla hafifçe çekmesini iste, yerinden çıkmamalı. Kayıyorsa üstündeki mavi sıralar gevşektir; onları aşağı itip 2 sıra daha eklesin.",
+     "hedef": "Üstüne 6 sıra mavi"
+    },
+    {
+     "baslik": "Çubukla halka ilmek çek",
+     "anlatim": "Beyaz kalın ipten 1 m kes, bir üst bir alt geçir, ama gerdirme. Sağ uçta 5 cm bırak. Sağdan başlayarak, ipin telin üstünden geçtiği her yerde onu parmağınla kendine çek ve oluşan halkayı çubuğa tak. 24 telde 12 halka olur. Serbest uç soldan geldikçe ip uzar. Çubuk dururken üstüne 2 sıra mavi doku, bastır, sonra çubuğu yana doğru çekip çıkar.",
+     "kontrol": "Halkaların boyunu karşıdan göstersin. Biri küçüldüyse çubuk çıkmadan o halkayı iğneyle büyütüp komşularıyla eşitlemesini söyle; çubuk çıkınca halkaya asılmasın.",
+     "hedef": "12 halka, üstüne 2 sıra"
+    },
+    {
+     "baslik": "Halka sırasını iki kez daha yap",
+     "anlatim": "Aynı işi iki kez daha yap: 1 m beyaz ip, 12 halka, 2 sıra mavi. Üç sırada toplam 36 halka olur. Ardından 6 sıra mavi doku. Kalan yün şeritten 35 cm'lik iki parçayla, 4. adımdaki gibi ikinci bulutu yap. Üstünü 4 cm mavi zeminle kapat, 10 cm uç bırak.",
+     "kontrol": "Baştan sona dokuları saysın: bulut, üç halka sırası, bulut. Halkalar birbirine karışıyorsa parmakla aşağı tarayıp sonraki mavi sıraları daha sıkı bastırsın.",
+     "hedef": "36 halka, 2 bulut"
+    },
+    {
+     "baslik": "Çerçeveden al, uçları bağla",
+     "anlatim": "Karton şeridi çek. Çerçeveyi ters çevir, arkadaki telleri ortadan makasla kes, bantları sök. Dokumayı yüzü yukarı yatır. Halkalarda kullandığın çubuğu üst kenara koy; her tel çiftinin birini önden, birini arkadan aşırıp iki kez düğümle. 12 düğüm olur. Altta da çiftleri tek düğümle bağla, 8 cm saçak bırakıp düz kes.",
+     "kontrol": "Çubuktaki düğümleri saydırıp dokumayı kaldırtın. Kenarlardan biri sarkıyorsa o düğümleri kısaltarak çubuğa yaklaştırsın.",
+     "hedef": "Üstte ve altta 12 düğüm"
+    },
+    {
+     "baslik": "Arkayı topla ve as",
+     "anlatim": "Arkada kalan mavi ve beyaz ip uçlarını iğneyle, bir telin ilmekleri içinden 3 cm geçirip kes. Yün şeridin 3 cm'lik uçlarını en yakın mavi sıranın altına iğnenin ucuyla sok. Kısa pamuk ipi çubuğun iki başına bağla. Asınca bulutları parmak ucunla bir kez daha kabart. Kopan yün tutamlarını yerden topla, bebekten ve evcil hayvandan uzak tut.",
+     "kontrol": "Panoyu önce yandan göstersin ki kabartma görünsün. Bulutun bir yeri çökmüşse arkadan değil önden, iki parmakla yavaşça yukarı çekmesini söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-gunes-yuvarlak",
+   "baslik": "Yuvarlak tezgâhta güneş panosu",
+   "alt": "Tezgâhı içinde kalan, mukavva ışınlı, 22 cm çaplı sarmal dokuma",
+   "seviye": "Orta",
+   "sure_dk": 180,
+   "renk": "#E2A63B",
+   "kategori": [
+    "duvar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Tek oluklu sert mukavva: 25 × 25 cm",
+    "Kâğıt: 25 × 25 cm (merkezi bulmak için)",
+    "22 cm çaplı tabak",
+    "Ahşap ya da plastik halka: dıştan 3 cm çaplı",
+    "2 mm pamuk ip: çözgü için 3 m, asmak için 15 cm",
+    "Orta kalın yün ip (4 mm şişe göre), açık sarı: 4 m",
+    "Çok kalın yün ip (8 mm şişe göre): hardal 5 m, turuncu 5 m",
+    "Sarı akrilik boya: 10 ml, 2 cm enli düz fırça, su kabı",
+    "Mezura, cetvel ve kurşun kalem",
+    "Makas",
+    "Kâğıt bant",
+    "Küt uçlu, geniş gözlü yün iğnesi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Daireyi kes, merkezi bul",
+     "anlatim": "Tabağı kâğıda ters koy, çevresini çiz ve kâğıdı kes; parmaklarını makasın ağzından uzak tut. Kâğıt daireyi ikiye, sonra bir daha ikiye katla; açınca katların kesiştiği yer merkezdir. Kâğıdı mukavvaya koy, çevresini çiz, merkezi kalemle bastırarak geçir. Mukavva daireyi de kes. Mezurayı dairenin kesik kenarına dola ve her 3 cm'ye bir işaret koy. Çevre 69 cm dolayındadır, 23 işaret çıkar. Son aralık birkaç milimetre farklı olabilir.",
+     "kontrol": "İşaretleri birlikte say, 23 olmalı. Sayı 22 ya da 24 çıktıysa son birkaç işareti silip kalan boşluğu eşit bölerek 23'e tamamlamasını söyle; tek sayı olmazsa sarmal dokuma tutmaz.",
+     "hedef": "23 işaret, 3 cm ara"
+    },
+    {
+     "baslik": "Işınları kes",
+     "anlatim": "Merkezden her işarete doğru cetvel koy ve merkezden 9 cm uzağa birer nokta çiz; bunlar vadilerin dibi. Yan yana iki işaretin tam ortası da ışının sivri ucudur. Her uçtan iki yandaki noktaya düz çizgi çek. Uçların arasındaki V parçaları makasla kes. Makası gövdenden uzağa tut, parçayı döndür. 23 sivri ışın çıkar.",
+     "kontrol": "Kesilen parçayı düz tutup göstersin. Bir vadi 2 cm'den belirgin derinse ışın zayıflar; dibine arkadan bant yapıştırıp aynı derinliğe getirmesini söyle.",
+     "hedef": "23 ışın, 2 cm derin"
+    },
+    {
+     "baslik": "Işınları boya",
+     "anlatim": "Masaya kâğıt artığını ser. Fırçayı az boyayla yükle; ışınların ön yüzünü ve 1 cm içerisini sarıya boya. Mukavvayı ıslatacak kadar su ekleme, kıvrılır. Kesik kenarlara da fırçanın ucunu değdir. Fırçayı hemen su kabında yıka. Boya elini bulaştırmayana kadar, yaklaşık 1 saat, düz bir yerde beklet.",
+     "kontrol": "Işınların kesik kenarlarını yandan göstermesini iste, boyanın kuruyup kurumadığını sor. Mukavva kıvrıldıysa kuruduktan sonra bir kitabın altında yarım saat düzleştirmesini söyle.",
+     "hedef": "1 saat kuruma"
+    },
+    {
+     "baslik": "Halkayı ve çözgüyü bağla",
+     "anlatim": "Halkayı merkeze koy, iki küçük bantla sabitle. Pamuk ipi halkaya iki düğümle bağla. Dışarı gidip bir vadiye otur, ışının arkasından dolan, yandaki vadiden öne çık, halkanın içinden geçip yeniden dışarı git. Böyle sürdür. 11 kez halkadan dönünce 22 tel olur; 23. teli son vadiye götür, ucu arkaya bantla. Merkezden yayılan bu teller çözgündür. İp gergin, mukavva düz kalsın.",
+     "kontrol": "Telleri vadilerden sayarak 23'e ulaşın. Boş vadi varsa ip iki ışın birden atlamıştır; oraya kadar açıp yandaki vadiden dönmesini söyle. Mukavva çanaklaştıysa ipi gevşetsin.",
+     "hedef": "Çözgü 23 tel"
+    },
+    {
+     "baslik": "Merkezi açık sarıyla doku",
+     "anlatim": "Sarı ipten 2 m kes, iğneye tak, ucunu halkanın yanında bir tele iki kez düğümle. Bir telin üstünden, sonrakinin altından geçerek hep aynı yöne dön. Tel sayısı tek olduğu için ikinci turda üstler alta kendiliğinden döner. İlk 3 turda iğneyle ipi halkaya doğru iyice it. Halkanın bantlarını 3. turdan sonra çek. Sarı alan halkadan dışa 2,5 cm olana kadar sür.",
+     "kontrol": "Turların birbirine şaşırtmalı oturup oturmadığına yakından bak. Aynı tel iki turda da üstte kaldıysa bir tel atlanmıştır; yeri gösterip o tura kadar açtır.",
+     "hedef": "Halkadan dışa 2,5 cm sarı"
+    },
+    {
+     "baslik": "Hardala geç",
+     "anlatim": "Sarının ucunu 5 cm bırakıp son telin arkasına al. Hardal ipten 2,5 m'lik parça tak, sarının bittiği telden, düzeni bozmadan sürdür. İp kalınlaştığı için her turda onu çekiştirme; tellerin üstünde yuvarlak bir yay gibi yat. Parmaklarınla merkeze doğru it. 2,5 cm genişlikte hardal halka doku; ip yetmezse kalan 2,5 m'yi son 3 telde üst üste getirerek ekle.",
+     "kontrol": "Yüzey düz mü diye yandan göstersin. Ortası kubbe gibi kabarıyorsa ip sıkıdır; son turu açıp daha bol yatırmasını iste.",
+     "hedef": "2,5 cm hardal"
+    },
+    {
+     "baslik": "Turuncuyla ışınlara ulaş",
+     "anlatim": "Hardalın ucunu arkaya al, 2,5 m turuncuyla aynı biçimde sür; biterse kalan 2,5 m'yi ekle. Vadilere yaklaştıkça iğne sıkışır; iğneyi yan yatırıp telin altından kaydır. Teller vadinin dibine kadar örtülünce dur; bu yer merkezden 9 cm uzaktadır. Son ucu 10 cm bırak, bir önceki turun altından 3 cm geçirip kes.",
+     "kontrol": "Işınların dibinde çıplak pamuk tel kalıp kalmadığına baksın. Açıklık varsa yarım tur daha eklemesini, kenarı parmakla ışınlara doğru yaymasını söyle.",
+     "hedef": "Merkezden kenara 9 cm"
+    },
+    {
+     "baslik": "Uçları sakla, askı yap",
+     "anlatim": "Öndeki kısa uçları iğneyle dokumanın altına, mukavvaya değecek biçimde 3 cm sok ve kalanını kes. 15 cm pamuk ipi ikiye katla, uçlarını düğümle. Panoyu ters çevir, en üstte olacak ışının altına ipi koy: düğümlü ucu merkeze baksın, ilmeği kenardan taşmasın. Üstünden üç parça bandı çapraz yapıştır ve tırnağınla bastır.",
+     "kontrol": "Panoyu askısından tutup bir dakika bekletsin. Bant kalkıyorsa daha uzun iki parçayla, düğümün iki yanından yeniden yapıştırmasını söyle.",
+     "hedef": "Askı arkada, 3 bantla"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-hasir-bardak-alti",
+   "baslik": "Hasır örgülü iki bardak altı",
+   "alt": "Pamuk ipten, saçaksız dört kenarlı, renkleri birbirinin tersi iki kare",
+   "seviye": "Başlangıç",
+   "sure_dk": 150,
+   "renk": "#7FA08C",
+   "kategori": [
+    "minik"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu mukavva: 14 × 12 cm, kanalları 12 cm'lik kenar boyunca",
+    "2 mm bükümlü pamuk ip, ada çayı yeşili: 11 m",
+    "2 mm bükümlü pamuk ip, krem: 11 m",
+    "Geniş gözlü, küt uçlu yün iğnesi (iki kat ip geçmeli)",
+    "Makas",
+    "Cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Küçük tezgâhı kes",
+     "anlatim": "Mukavvayı 14 cm'lik kenarlar üstte ve altta olacak şekilde koy. Bu iki kenarın 1 cm içine çizgi çek; çizgiler arası 10 cm kalır. İkisinde de soldan 2 cm'den başlayıp 11,5 cm'ye kadar yarım santimde bir işaret koy: 20 işaret. Makasla çizgiye kadar kes. Parça küçük, onu masaya bastırarak tut ve parmaklarını kesim yerinden çek.",
+     "kontrol": "Cetveli iki çizginin arasına koydur, 10 cm okunmalı. Aralık kısaysa bardak altı da kısa çıkar; yeni bir mukavvayla yeniden çizmesini iste.",
+     "hedef": "20 yarık, 10 cm aralık"
+    },
+    {
+     "baslik": "Yeşil çözgüyü ger",
+     "anlatim": "Dik gerilen iplere çözgü denir. Yeşil ipten 3 m kes. 15 cm'lik ucu arkaya bantla, sol alt yarıktan öne çık, düz yukarı çık. Üst yarığa gir, arkada yandaki yarığa geçip öne dön ve aşağı in. Altta da yandaki yarıktan dön. 20 tel olunca ip altta biter; ucu bantla. İpi dümdüz dursun diye ger, ama kartı bükme. Arkada uzun ip kalmaz.",
+     "kontrol": "Kartın iki yüzünü de göstersin: önde 20 uzun tel, arkada yalnız kısa adımlar. İp arkadan boydan boya geçtiyse kenarlar kapanmaz, sökülüp yandaki yarıktan dönülmeli.",
+     "hedef": "Çözgü 20 tel = 10 çift"
+    },
+    {
+     "baslik": "Çift kat ipi hazırla",
+     "anlatim": "Krem ipten 4 m'lik iki parça kes. Birini ortadan ikiye katla; 2 m uzunluğunda iki kat ip olur. İki kesik ucu birlikte iğnenin gözünden geçir, 10 cm çek. Dokurken iki katı yan yana, bükülmeden yatıracaksın. Hasır örgüde teller de ip de ikişer ikişer çalışır; yüzeyde küçük kareler oluşur.",
+     "kontrol": "İpin iki katının eşit boyda olduğunu ucunu kaldırarak göstersin. Katlar birbirine dolandıysa iğneyi sarkıtıp ipin kendi kendine dönerek açılmasını beklet.",
+     "hedef": "2 m boyunda, çift kat"
+    },
+    {
+     "baslik": "İlk sırayı dibe oturt",
+     "anlatim": "Sağ alttan başla. İlk 2 telin üstünden, sonraki 2 telin altından geç, böyle 10 çifti bitir. Sağda, katlı ucun ilmeğini 8 cm dışarıda bırak. İpi alt yarıkların dibine kadar it; altta boşluk kalmasın. Dönüşte tersini yap: altından geçtiğin son çiftin şimdi üstünden geç. İki kat birbirinin üstüne binerse iğnenin yanıyla düzelt.",
+     "kontrol": "İlk sırada çiftleri birlikte sayın: üst, alt, üst, alt. Bir çift ikiye bölündüyse iğne yanlış aralıktan girmiştir; o noktaya kadar geri çıksın.",
+     "hedef": "2 üst, 2 alt"
+    },
+    {
+     "baslik": "Ortaya kadar doku",
+     "anlatim": "Gidip gelmeyi sürdür. Her sırada ipi 1 cm'lik alçak bir kemer yapıp çatalla indir. Kenarda dönerken ipi çok çekme, dış çift yerinden oynamasın. İp 10 cm kalınca ucu arkada bırak, ikinci 4 m'lik parçayı da ikiye katlayıp aynı aralıktan, son 2 çiftte üst üste gelecek şekilde sok. Kareler köşe köşe dizilmeye başlar.",
+     "kontrol": "Eni iki yerden ölçtür, 9,5 cm dolayı kalmalı. Kareler yatık dikdörtgene dönüyorsa çatalı çok sert vuruyordur; daha hafif bastırsın.",
+     "hedef": "En 9,5 cm"
+    },
+    {
+     "baslik": "Üst kenarı sıkıca doldur",
+     "anlatim": "Son 2 cm'de yer daralır. İğneyi yan yatır, her çifti iğnenin ucuyla biraz kaldırıp geç. Sıraları çatalla aşağı it ve bir sıra daha sığıyor mu diye bak. Üst yarıklara değene kadar doldur; toplamda 20-25 sıra olur. Son ucu 10 cm bırakıp kes. Üst kenar ne kadar dolarsa kare o kadar düzgün durur.",
+     "kontrol": "Üst kenarı yakından göstersin. Yarıklarla son sıra arasında 3 mm'den geniş boşluk varsa sıraları aşağı itip bir sıra daha geçirmesini söyle.",
+     "hedef": "10 cm dolu, boşluk yok"
+    },
+    {
+     "baslik": "Tezgâhtan sıyır",
+     "anlatim": "Bantları sök. Mukavvanın dişlerini hafifçe arkaya bük, ip halkalarını tek tek dişlerden kaldır. Üstte ve altta hiçbir teli kesme; halkalar atkının dibinde kapanır, saçak kalmaz. Kareyi masaya koy, sıraları parmaklarınla iki uca doğru eşit yay ki küçük halkalar kaybolsun. Mukavvayı atma, ikinci bardak altında kullanacaksın.",
+     "kontrol": "Dört kenarı sırayla göstersin. Bir uçta halkalar sarkıyorsa sıraları o uca doğru iğneyle azar azar kaydırtın.",
+     "hedef": "9,5 × 10 cm kare"
+    },
+    {
+     "baslik": "Uçları gizle",
+     "anlatim": "Arkaya çevir. İki yeşil ucu ve krem uçları sırayla iğneye tak; katlı ucun ilmeğini önce ortadan kes. Her ucu kendi yanındaki çiftin altından, 3 cm boyunca iki üç kareden geçir, sonra ters yöne 1 cm dön. Kalanı dipten kes. Kareyi elinle bastır, düz dursun.",
+     "kontrol": "Kareyi masaya koyup kenardan göstersin. Bir köşesi kalkıyorsa oradaki uç fazla çekilmiştir; ucu biraz geri salıp yeniden kessin."
+    },
+    {
+     "baslik": "Renkleri ters çevirip ikinciyi yap",
+     "anlatim": "Dişleri düzelt, zayıflayan olursa arkasına bant yapıştır. Bu kez çözgüyü 3 m kremle ger, atkıyı 4 m'lik iki yeşil parçayla, çift kat doku. Aynı sırayı izle: dibe oturt, ortayı doku, üstü doldur, sıyır, uçları gizle. İkisini üst üste koyup boylarını karşılaştır.",
+     "kontrol": "İki kareyi yan yana, aynı ışıkta göstersin. İkincisi belirgin küçükse kemerler alçak kalmıştır; kenarlarından nazikçe çekip masada elle yaymasını söyle.",
+     "hedef": "2 bardak altı"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-dimi-ayrac",
+   "baslik": "Çapraz çizgili dimi kitap ayracı",
+   "alt": "İnce pamuk ipten 16 cm'lik ayraç, dört sıralık dimi düzeniyle",
+   "seviye": "Orta",
+   "sure_dk": 180,
+   "renk": "#6C4A6E",
+   "kategori": [
+    "minik"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu mukavva: 8 × 26 cm, kanalları uzun kenar boyunca",
+    "İnce karton: 3 × 8 cm, taban şeridi",
+    "İnce pamuk örgü ipi (2-2,5 mm tığa göre), mürdüm: 10 m, çözgü",
+    "Aynı kalınlıkta pamuk ip, açık pembe: 6 m, atkı",
+    "İnce, küt uçlu yün iğnesi",
+    "Makas",
+    "Cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal",
+    "Küçük bir kâğıt (sıra düzenini yazmak için)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "8 yarıklı kartı hazırla",
+     "anlatim": "Mukavvanın 8 cm'lik üst ve alt kenarına 1 cm derinlik çizgisi çek. İkisinde de soldan 2 cm ile 5,5 cm arasını 0,5 cm'de bir işaretle: 8 işaret. Makasla çizgiye kadar kes, parmak uçlarını makasın ağzından uzak tut. Bu tezgâhta her yarığa iki tel gireceği için teller sık durur ve ayraç ince, sıkı bir dokuya kavuşur.",
+     "kontrol": "Üst ve alt kenarı göstersin, 8'er yarık saysın. Yarıklar alt alta gelmiyorsa ayraç yamuk olur; yeni bir mukavva parçasında alt kenarı yeniden işaretletip kestir.",
+     "hedef": "Üstte 8, altta 8 yarık"
+    },
+    {
+     "baslik": "Her yarığa iki tel sar",
+     "anlatim": "Çözgü, dikine gerilen ip demek. Mürdüm ipin 15 cm'lik ucunu arkaya bantla. İlk üst yarıktan öne geç, aşağı inip ilk alt yarıktan arkaya, oradan yukarı çıkıp yine ilk üst yarığa gel. Aynı yarıktan ikinci teli de indir, sonra yandaki yarığa geç. 8 yarıkta 16 tel olur. Ucu 15 cm bırakıp arkaya bantla. Telleri iğneyle yana iterek aralarını eşitle.",
+     "kontrol": "16 teli kalem ucuyla tek tek saydır. Bir yarıkta üç tel varsa bir tur fazladır; sondan oraya kadar açıp yeniden sardır.",
+     "hedef": "Çözgü 16 tel"
+    },
+    {
+     "baslik": "Dört sıralık düzeni yaz",
+     "anlatim": "Dimi, geçişlerin her sırada bir tel kaydığı ve çapraz çizgi veren dokumadır. Kâğıda yaz. 1. sıra: 2 alt, 2 üst, sona kadar. 2. sıra: 1 alt, sonra 2 üst 2 alt yinele, 1 alt ile bitir. 3. sıra: 2 üst, 2 alt, sona kadar. 4. sıra: 1 üst, sonra 2 alt 2 üst yinele, 1 üst ile bitir. 1 ve 3'ü sağdan sola, 2 ve 4'ü soldan sağa dokuyacaksın.",
+     "kontrol": "Yazdığı dört satırı kameraya göstersin ve birini yüksek sesle okusun. Her satır 16 tel etmeli; toplam tutmuyorsa satırın başındaki tekli teli unutup unutmadığına baktır.",
+     "hedef": "4 sıra = 1 tekrar"
+    },
+    {
+     "baslik": "İlk tekrarı doku",
+     "anlatim": "Karton şeridi bir alt bir üst geçirip alt yarıklara daya. Pembe ipten 1,5 m kes, iğneye tak. Şeridin üstünden, sağdan başla, sağda 10 cm uç bırak. Kâğıttaki 1. sırayı oku ve doku. Sonra 2, 3 ve 4'ü yap. Her sırada parmağını kâğıttaki satıra koy. İpi az bir kavisle bırak, çatalla hafifçe indir. Sıkıştırırken sıraları bastırıp ezme; çapraz çizgi yaklaşık 45 derece dursun.",
+     "kontrol": "Dört sırayı yakından göstersin: her sıranın pembe geçişleri alttakinden bir tel yana kaymış olmalı. Kayma ters yöne dönüyorsa iki sıra yer değişmiştir, o ikisini söktür.",
+     "hedef": "1 tekrar, 4 sıra"
+    },
+    {
+     "baslik": "Kenarları denetleyerek sür",
+     "anlatim": "Tekrarı 1. sıradan başlatarak devam et. Sağdan ilk sıraya girerken ip, dış telin altından geçer; 4. sıranın sonunda üstünden geçmişti. Bu yüzden kenar teli kendiliğinden sarılır, ayrıca bir şey yapman gerekmez. Durmak zorundaysan bir tekrarın sonunda dur ve kâğıda çentik at. Yeni ipi eskinin son 4 telinde aynı geçişlerle üst üste getir.",
+     "kontrol": "Sağ ve sol kenarı yandan göstersin. Dış tel boşta, dokumadan ayrı duruyorsa bir sıra ters taraftan başlatılmıştır; kâğıttaki yönü okutup oradan düzelttir.",
+     "hedef": "En 4 cm dolayı"
+    },
+    {
+     "baslik": "16 cm'ye ulaş",
+     "anlatim": "Dimi çizgileri kesintisiz yukarı tırmanmalı. İnce ipte 1 cm'de 4 sıra dolayı girer; 16 cm için yaklaşık 64 sıra, yani 16 tekrar yaparsın. Sıran daha sık ya da seyrek olabilir, sen cetvele göre dur. Tekrarın 4. sırasıyla bitir, ucu 10 cm bırakıp kes.",
+     "kontrol": "Boyu cetvelle okut ve çizgileri uzaktan göstersin. Bir yerde zikzak kırılması varsa orada tekrar şaşmıştır; küçük kusur sayıp bırakabilir ya da oraya kadar sökebilir.",
+     "hedef": "16 cm, 16 tekrar dolayı"
+    },
+    {
+     "baslik": "Tezgâhtan kes ve grupla",
+     "anlatim": "Karton şeridi çek, bantları sök. Arkadaki telleri tam ortadan makasla kes. Ayracı düz yatır. Her uçta 16 teli dörder dörder ayır. Bir dörtlüyü halka yapıp içinden geçir, düğümü iğnenin ucuyla dokumanın dibine kadar it ve sık. Her uçta 4 düğüm olur. Düğümler ayracın eninden taşmasın diye hepsini aynı hizaya getir.",
+     "kontrol": "İki uçta 4'er düğüm göstersin. Düğüm gevşek kaldıysa dört teli tek tek çekerek sıktır; hepsine birden asılınca düğüm yamulur.",
+     "hedef": "Her uçta 4 düğüm"
+    },
+    {
+     "baslik": "Uçları gizle, düzleştir",
+     "anlatim": "Pembe ip uçlarını arkada, çapraz çizgiler boyunca 3 cm geçirip kes. Saçakları iki uçta 3 cm'de düz kes. Ayracı temiz bir kâğıdın arasına koyup kalın bir kitabın altında bir gece beklet; kenarları düzleşir. Böylece saçaklarla birlikte boyu yaklaşık 22 cm olur.",
+     "kontrol": "Ayracı bir kitabın arasına koyup göstersin. Ucu kıvrılıyorsa düğümlerden biri dokumayı çekiyordur; o düğümü biraz geri kaydırmasını iste.",
+     "hedef": "3 cm saçak, boy 22 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-dugmeli-kartlik",
+   "baslik": "Kapaklı ve düğmeli kartlık",
+   "alt": "Tek parça dokunup zarf gibi katlanan, yanları elde dikilen kılıf",
+   "seviye": "Orta",
+   "sure_dk": 270,
+   "renk": "#3E7C74",
+   "kategori": [
+    "aksesuar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Çift oluklu mukavva: 16 × 20 cm, kanalları 20 cm'lik kenar boyunca",
+    "2 mm pamuk ip (çözgü): 6 m",
+    "Orta kalın yün ip (4,5-5 mm şişe göre): petrol yeşili 14 m, hardal 6 m",
+    "Küt uçlu yün iğnesi",
+    "İnce dikiş iğnesi ve 50 cm hardal dikiş ipliği",
+    "2 delikli düğme: 2 cm çaplı, 1 adet",
+    "Makas",
+    "Cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal",
+    "Denemek için bir plastik kart (8,5 × 5,4 cm)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tezgâha kat yerlerini çiz",
+     "anlatim": "Mukavvanın 16 cm'lik üst ve alt kenarının 1 cm içine çizgi çek; aralarında 18 cm kalır. Soldan 2,5 cm'den 13 cm'ye kadar yarım santimde bir işaretle: 22 işaret. Makasla çizgiye kadar kes; elini makasın ağzının önünde tutma. Alttaki çizgiden yukarıya 7 cm ve 14 cm'ye enine birer çizgi daha çek. Bunlar kat yerleri: 7 cm ön cep, 7 cm arka, 4 cm kapak.",
+     "kontrol": "Üç bölümü cetvelle göstersin: 7 cm, 7 cm ve 4 cm. Ölçü yukarıdan başlatıldıysa kapak yanlış uçta kalır; çizgileri alttan yeniden ölçtür.",
+     "hedef": "22 yarık, bölümler 7 + 7 + 4 cm"
+    },
+    {
+     "baslik": "Dar aralıklı çözgüyü ger",
+     "anlatim": "Pamuk ipin 15 cm'lik ucunu alt kenarda arkaya bantla, sol alt yarıktan öne çık. Yukarı çık, yarığa gir, arkada yandaki yarığa geçip aşağı in. Altta da bir yandaki yarıktan dön. 22 dik tel, yani çözgü tamamlanınca ip altta biter; 15 cm bırakıp bantla. Teller tezgâhın yalnız ön yüzünde durur, arka boş kalır. Bu sayede dokumanın iki ucunda da saçak olmaz.",
+     "kontrol": "Arka yüzde yalnız kısa geçişler görmelisin. Teller elle basınca dokumaya kadar çöküyorsa gevşektir; bir uçtan başlayıp ipi sırayla çektirerek boşluğu sonda toplat.",
+     "hedef": "Çözgü 22 tel, en 10,5 cm"
+    },
+    {
+     "baslik": "Ön cebi doku",
+     "anlatim": "Yeşil ipten 2 m kes. Sağ alttan başla, bir telin üstünden, sonrakinin altından geç; dönüşte düzeni ters çevir. Atkı denen bu ipi alt yarıkların dibine kadar it. Her sırada ortasını 2 cm yukarı kaldır, sonra çatalla sertçe indir. Kartlık sıkı olmalı: pamuk teller yüzeyde görünmesin. 7 cm çizgisine kadar sür. Yeni ip gerekince son 4 telde üst üste getir.",
+     "kontrol": "Dokumayı ışığa tutup göstersin. Aralardan ışık geçiyorsa sıralar seyrektir; çatalla aşağı indirip açılan yere yeni sıralar eklesin.",
+     "hedef": "7 cm yeşil, en 10,5 cm"
+    },
+    {
+     "baslik": "Arkayı ve kapağı doku",
+     "anlatim": "Hiç ara vermeden 14 cm çizgisine kadar yeşille sürdür. Orada yeşili 10 cm bırakıp kes, uç arkada kalsın. Hardala geç; ilk hardal sıra, son yeşil sıranın tersi olsun. Üst yarıklara değene kadar 4 cm doku. Son 2 cm'de iğneyi yan yatır, telleri ucuyla tek tek kaldırarak geç. Üst kenarda boşluk bırakma, son ucu 20 cm uzun kes.",
+     "kontrol": "Renk sınırı 14 cm çizgisinin üstünde mi baksın. Üst uçta yarıkla sıra arasında boşluk kaldıysa sıraları indirip bir iki sıra daha sığdırsın.",
+     "hedef": "14 cm yeşil + 4 cm hardal"
+    },
+    {
+     "baslik": "Çıkar ve uçları gizle",
+     "anlatim": "Bantları sök, dişleri arkaya büküp halkaları tek tek kaldır. Telleri kesme. Dokumayı masada iki uca doğru sıvazla, kenardaki halkalar atkıya gömülsün. Pamuk uçları ve ara yün uçlarını arka yüzde 3 cm gizleyip kes. Yalnız 20 cm'lik hardal ucu bırak, düğme halkası ondan yapılacak. Hangi yüz daha düzgünse o dış yüz olsun.",
+     "kontrol": "Parçanın boyunu ölçtür, 17-18 cm dolayı çıkmalı. Kısaldıysa kat yerlerini cetvele değil renk sınırına göre belirlemesini söyle.",
+     "hedef": "10,5 × 18 cm dolayı parça"
+    },
+    {
+     "baslik": "Katla ve yanları dik",
+     "anlatim": "Dış yüzü masaya bakacak şekilde koy. Yeşil ucu yukarı, hardal sınırının hemen altına kadar katla; cep yaklaşık 7 cm derin olur. Yeşil ipten 40 cm'lik iki parça kes. Bir yanda, kat yerinden başla: iki kenarın dış ilmeklerini birlikte iğnele, ipi kenarın çevresinden dolaştır ve 1 cm ileriden yeniden gir. 7 kez dik, ağızda iki kez üst üste sağlamlaştır. Öbür yanı da böyle yap.",
+     "kontrol": "Dikişi yandan göstersin, aralar eşit olmalı. Kenar büzüldüyse ip fazla çekilmiştir; iğneyle ilmekleri sırayla gevşetip parçayı düz yatırsın.",
+     "hedef": "Her yanda 7 dikiş"
+    },
+    {
+     "baslik": "Kartı dene, halkayı yap",
+     "anlatim": "Kartı enine cebe koy, rahat girip çıkmalı. Hardal ucu iğneyle kapağın üst kenarı içinden yürütüp tam ortasından çıkar. 1 cm yana gir ve çık, böylece bir halka oluşur. Halka düzleştirilince 2,5 cm uzansın, düğme içinden zorlanarak geçsin. İpi aynı yoldan bir kez daha geçirip halkayı iki kat yap. Ucu arkada 3 cm gizle.",
+     "kontrol": "Düğmeyi dikmeden önce halkadan geçirip göstersin. Kendi kendine düşüyorsa halka büyüktür; ipi geri çekip 2 cm'ye indirsin. Kart sıkışıyorsa yan dikişleri kenara yaklaştırsın.",
+     "hedef": "2,5 cm halka, iki kat"
+    },
+    {
+     "baslik": "Düğmeyi yerine dik",
+     "anlatim": "Kapağı ön cebin üstüne kapat. Halka düzken ortasına denk gelen yeri, yaklaşık 5,5 cm aşağıda, kalemle küçük bir noktayla işaretle. Kapağı aç. İnce iğneye dikiş ipliğini tak, ucunu düğümle. Cebin içine cetveli sok ki iğne arka kata geçmesin ve parmağına batmasın. Düğmeyi iki delikten 6 kez dik, ipliği altında üç kez dolayıp arkada düğümle. Düğmeyi ve iğneyi küçük çocuklardan uzak tut.",
+     "kontrol": "Kapağı kapatıp düğmeyi iliklesin. Kapak yana çekiliyorsa düğme ortada değildir; söküp noktayı kapak kapalıyken yeniden koymasını söyle. Cebin hâlâ açıldığını da göstersin.",
+     "hedef": "Düğme halkanın ortasında"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-pipet-bileklik",
+   "baslik": "Pipet tezgâhta dokuma bileklik",
+   "alt": "Beş pipet parçasıyla elde dokunan, örgü bağcıklı 15 cm'lik bant",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#D46A4C",
+   "kategori": [
+    "aksesuar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Sert plastik ya da kalın kâğıt pipet: 3 adet, 20 cm uzun, 6 mm çaplı",
+    "2 mm pamuk ip (çözgü): 3 m",
+    "Orta kalın yün ip (4,5-5 mm şişe göre), renk geçişli: 6 m",
+    "Küt uçlu, pipetin içinden geçebilen ince yün iğnesi: 6 cm",
+    "Makas",
+    "Cetvel ve mezura",
+    "Kâğıt bant"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Pipetleri ve telleri kes",
+     "anlatim": "Bileğini mezurayla ölç. Bu ölçüler 16 cm bilek içindir; dokuma bilekten 1 cm kısa, yani 15 cm olacak. Pipetleri ortadan kes, 10 cm'lik 6 parça çıkar; 5'ini kullan, biri yedek. Kesilen pipet ucu fırlayabilir, onu elinle ört ve makası parmaklarından uzak tut. Pamuk ipten 60 cm'lik 5 parça kes.",
+     "kontrol": "Beş pipeti yan yana dizip göstersin, boyları eşit olmalı. Ucu ezilip kapanan pipet varsa parmakla sıkıp yuvarlatmasını, olmazsa yedeği almasını söyle.",
+     "hedef": "5 pipet 10 cm, 5 tel 60 cm"
+    },
+    {
+     "baslik": "İpleri pipetten geçir",
+     "anlatim": "Pamuk ipi iğneye tak, pipeti dik tut ve iğneyi içinden aşağı bırak; ağırlığıyla düşer, ipi çeker. İğneyi ya da pipeti ağzına alma, ipi emerek çekme. Üstte 3 cm ip bırak, bunu pipetin dışına kıvır ve bantla sar. Beş pipette de aynısını yap. Her pipetin altından 47 cm ip sarkar. Bu sarkan ipler bilekliğin çözgüsü, yani taşıyıcı telleridir.",
+     "kontrol": "Pipetlerin bantlı ucunu yakından göstersin, sonra alttaki ipe hafifçe assın. İp kayıyorsa bandı bir tur daha sarıp pipete iyice bastırmasını söyle.",
+     "hedef": "Üstte 3 cm, altta 47 cm"
+    },
+    {
+     "baslik": "Pipetleri elinde diz",
+     "anlatim": "Beş pipeti, bantlı uçları yukarı gelecek şekilde yan yana diz, yelpaze gibi düz tut. Zayıf elinin başparmağı önde, öbür parmakların arkada olsun. Alttan sarkan ipleri düzleştir, en uçlarını tek bir gevşek düğümde topla; dokuma oradan kayıp çıkmaz. Yün ipin 10 cm'lik ucunu başparmağının altına sıkıştır.",
+     "kontrol": "Eli ve pipetleri önden göstersin; pipetler üst üste binmemeli. Dağılıyorsa bantlı uçların arkasına enine bir bant yapıştırıp onları birbirine tuttursun.",
+     "hedef": "5 pipet yan yana, düz"
+    },
+    {
+     "baslik": "İlk sıraları ör gibi geçir",
+     "anlatim": "İğne kullanmadan, yün ipi ilk pipetin üstünden, ikincinin altından, üçüncünün üstünden, dördüncünün altından, beşincinin üstünden geçir. Geri dönerken tersini yap: beşincinin altı, dördüncünün üstü. Bu sıraları pipetlerin ortasına yakın kur. 6 sıra sonunda pipetler kendi başına durur. İpi yalnız değecek kadar sar; pipeti sıkarsan dokuma aşağı kaymaz.",
+     "kontrol": "Altı sırayı yakından göstersin, renkler tuğla gibi şaşırtmalı görünmeli. Pipetler demet gibi toplanıyorsa ip çok sıkıdır; sıraları gevşetip pipetleri yeniden yan yana yaysın.",
+     "hedef": "6 sıra, pipetler düz"
+    },
+    {
+     "baslik": "Doku ve aşağı it",
+     "anlatim": "5 cm doldurunca dur. Dokumanın üst sırasını tutma; parmaklarınla bütün bandı pipetlerin alt ucuna doğru, azar azar kaydır. İlk sıralar pipetten çıkıp sarkan iplerin üstüne geçer. Pipetlerin üzerinde her zaman en az 2 cm dokuma kalsın, yoksa sıralar dağılır. Boşalan pipetlerde dokumayı sürdür, dolunca yine it.",
+     "kontrol": "Aşağı kayan bölümü ve pipette kalan 2 cm'yi göstersin. Dokuma kaymıyorsa sıkıdır; pipetleri tek tek kendi ekseninde çevirerek gevşetmesini söyle.",
+     "hedef": "Pipette hep 2 cm kalsın"
+    },
+    {
+     "baslik": "15 cm'yi tamamla",
+     "anlatim": "Renk geçişli ip kendi çizgilerini yapar, ayrıca renk değiştirmene gerek yok. İtilen bölümü gerdirmeden masaya yatır, pipetteki bölümle birlikte ölç. 15 cm olunca son sırayı kenarda bitir. Yünü 15 cm bırakıp kes, ucu bittiği kenardaki son iki pipetin çevresine birer kez dola ki açılmasın.",
+     "kontrol": "Bandı bileğinin üstüne koyup göstersin; iki uç arasında 1 cm kadar açıklık olmalı. Uçlar üst üste geliyorsa birkaç sıra söksün, çok açıksa sürdürsün.",
+     "hedef": "15 cm dokuma"
+    },
+    {
+     "baslik": "Pipetleri çıkar, uçları sabitle",
+     "anlatim": "Bütün dokumayı pipetlerden ipin üstüne kaydır. Pipetlerin bantlarını sök ve onları yukarı çekip al. Alttaki gevşek düğümü aç. Bandı iplerin ortasına getir; iki yanda 22 cm dolayı ip kalsın. Bir uçta 5 ipi birlikte bir halkadan geçir, düğümü ilk sıraya kadar it ve sık. Öbür uçta, bandı 15 cm'de tutarak aynısını yap.",
+     "kontrol": "İki uçtaki ipleri cetvelle karşılaştırsın. Bir düğümle dokuma arasında boşluk varsa ilk sıraları düğüme doğru kaydırıp düğümü yeniden sıksın.",
+     "hedef": "Her yanda 22 cm ip"
+    },
+    {
+     "baslik": "Bağcıkları ör ve bağla",
+     "anlatim": "Yün uçları iğneyle bandın içinde 3 cm gizleyip kes. Bir yandaki 5 ipi 2, 2 ve 1 olarak üç kola ayır. Sağ kolu ortanın üstüne, sonra sol kolu ortanın üstüne getirerek 13 cm saç örgüsü yap; ucunu düğümle, 2 cm bırakıp kes. Öbür yanı da ör. Bileğe sar, fiyonku başka birine bağlat, tek elle zordur; altına bir parmak girsin. Uykuda ve küçük çocukta takılı bırakma.",
+     "kontrol": "Bileği göstersin, bant dönmeden otursun. İz yapacak kadar sıkıysa fiyonku gevşetmesini, örgü açılıyorsa uç düğümünü örgünün hemen dibine almasını söyle.",
+     "hedef": "İki yanda 13 cm örgü"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dokuma-penye-vazo-alti",
+   "baslik": "Eski tişörtten vazo altlığı",
+   "alt": "Penye şeritlerle dokunan kalın, yumuşak, 23 × 22 cm'lik altlık",
+   "seviye": "Başlangıç",
+   "sure_dk": 150,
+   "renk": "#5B7DA6",
+   "kategori": [
+    "minik"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Yıkanmış, dikişsiz gövdeli eski pamuk tişört: 2 adet (mavi ve beyaz), gövdesi en az 50 cm enli",
+    "Çift oluklu mukavva: 29 × 30 cm, kanalları 30 cm'lik kenar boyunca",
+    "İnce karton: 3 × 27 cm, taban şeridi",
+    "2 mm pamuk ip: 20 m (çözgü 16 m, kenar sıraları 4 m)",
+    "Küt uçlu yün iğnesi (pamuk ip sıraları için)",
+    "Kumaş makası",
+    "Cetvel ve kurşun kalem",
+    "Kâğıt bant",
+    "Metal çatal"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Tişörtü şerit şerit kes",
+     "anlatim": "Mavi tişörtü masaya düz yay. Etek dikişini kes, at. Alttan başlayarak kol altına doğru, yan kenardan yan kenara 2 cm enli 5 şerit çiz. İki katı birlikte makasla kes; parmaklarını kesim çizgisinin gerisinde tut. Her şerit bir halka olur, halkayı bir yerinden kesip aç: yaklaşık 100 cm uzunluğunda şerit çıkar. Beyazdan da 5 şerit kes. Şeridi iki ucundan çekince kenarları içe kıvrılır.",
+     "kontrol": "Bir renkten 5 şeridi yan yana göstersin, birinin enini ölçsün. Şerit 1,5 cm'den darsa çekince kopabilir; onu ayırıp yenisini kestir.",
+     "hedef": "5 mavi, 5 beyaz, 2 cm enli"
+    },
+    {
+     "baslik": "Geniş aralıklı tezgâhı kur",
+     "anlatim": "Mukavvanın 29 cm'lik üst ve alt kenarına 1 cm derinlik çizgisi çek. Soldan 3 cm'den 26 cm'ye kadar her 1 cm'yi işaretle: 24 işaret. İşaretlerden çizgiye makasla gir. Pamuk ipin 15 cm'lik ucunu arkaya bantla ve ipi yarıklardan geçirerek tezgâhın önünden arkasından 24 kez dolaştır; ucu bantla. Öndeki dik teller çözgündür. Kalın şerit gireceği için aralar 1 cm bırakıldı.",
+     "kontrol": "24 dik teli saydırıp yandan göstermesini iste. Mukavva öne bükülüyorsa her tur biraz fazla çekilmiştir; sondan başlayarak ipi gevşetsin.",
+     "hedef": "Çözgü 24 tel, en 23 cm"
+    },
+    {
+     "baslik": "Pamuk iple kenarı kilitle",
+     "anlatim": "İnce karton şeridi bir alt bir üst geçirip alt yarıklara daya. Kalan pamuk ipten 2 m kes, iğneye tak. Soldan başla: ilk telin üstünden, ikincinin altından; dönüşte tersini yap. 4 sıra doku ve çatalla iyice indir. Bu dört ince sıra, kaygan penyenin kenardan kaçmasını önler. Uçları 10 cm bırak.",
+     "kontrol": "İnce sıraların düz ve sık durduğunu yakından göstersin. Karton eğikse sıralar da eğik gider; kartonu yarıklara bastırıp sıraları çatalla hizalasın.",
+     "hedef": "4 ince sıra"
+    },
+    {
+     "baslik": "Penyeyi parmakla doku",
+     "anlatim": "Mavi şeridi eline al, iğneye gerek yok. Soldan, son ince sıranın tersinden başla; ucu 5 cm dışarıda kalsın. İlk telin üstünden geç, ikincinin altından parmağınla it, sona kadar böyle git. Şeridi çekip uzatma, kıvrılmış hâliyle yumuşak bırak. Her sıra ortada 3 cm yüksek bir tepe yapsın, sonra parmaklarınla ve çatalla aşağı indir. Dönüşte kenar teline değsin, onu çekmesin.",
+     "kontrol": "İki üç sıradan sonra eni ölçtür: 23 cm kalmalı. Kenar içeri giriyorsa penye esneyerek çekiyordur; tepeyi yükseltip şeridi gerdirmeden yatırsın.",
+     "hedef": "En 23 cm"
+    },
+    {
+     "baslik": "Şeritleri düğümsüz ekle",
+     "anlatim": "Şerit 10 cm kalınca yenisini ekle. Eski şeridin ucuna ve yeninin bir ucuna, uçtan 1 cm içeride 1 cm'lik boyuna birer yarık kes. Yeni ucu eski ucun üstüne koy, yarıklar üst üste gelsin. Yeni şeridin öbür ucunu alttan iki yarığın içinden yukarı geçir ve sonuna kadar çek. İki şerit yassı bir bağla birleşir. Yarığı enine kesme, yırtılır.",
+     "kontrol": "Bağı iki yandan hafifçe çekip göstersin. Topak büyükse yeni şerit bükülerek geçmiştir; bağı açıp şeridi düz geçirtsin. Yarık uca kadar yırtıldıysa 1 cm geriden yenisini açsın.",
+     "hedef": "Yarık 1 cm, uçtan 1 cm içeride"
+    },
+    {
+     "baslik": "Renkleri sırayla yerleştir",
+     "anlatim": "Bir mavi, bir beyaz şerit ekleyerek sürdür. Her şerit yaklaşık 3 sıra dokur; renkler sıra ortasında değişir ve altlık kendiliğinden dalgalı çizgiler alır. Bağ yeri kalın durursa iğnenin ucuyla arka yüze it. Alttaki pamuk sıralar dâhil 21 cm olunca dur; üst kenarın pamuk sıraları 1 cm daha ekler. Bu boy için 20 sıra dolayı ve 7-8 şerit yeter, kalanları yedektir.",
+     "kontrol": "Boyu üç yerde ölçtür: solda, ortada, sağda. Ortası alçaksa orada tepeler fazla bastırılmıştır; ortadaki sıraları parmakla biraz yukarı kaldırtıp eşitlet.",
+     "hedef": "Boy 21 cm"
+    },
+    {
+     "baslik": "Üst kenarı kilitle ve çıkar",
+     "anlatim": "Son penye ucunu 5 cm bırakıp kes. 2 m pamuk iple, alttaki gibi 4 ince sıra doku ve çatalla sıkıştır. Karton şeridi çek, bantları sök. Arkadaki telleri ortadan makasla kes. Altlığı masaya yatır. Telleri ikişer ikişer al, bir halkadan geçir ve düğümü ince sıralara daya. Her uçta 12 düğüm yap, saçağı 3 cm'de kes.",
+     "kontrol": "Her uçta 12 düğümü saydır. İnce sıralar düğümle penye arasında gevşediyse önce onları çatalla itip düğümü sonra sıktırmasını söyle.",
+     "hedef": "Her uçta 12 düğüm"
+    },
+    {
+     "baslik": "Penye uçlarını sakla",
+     "anlatim": "Altlığı ters çevir. Penye uçlarını parmağınla en yakın iki sıranın altından geçir, 1 cm'den uzun kalan kısmı kes. Pamuk ip uçlarını iğneyle 3 cm gizle. Altlığı düz çevirip avucunla bastır. Boş vazoyu ortasına koy ve sallanıp sallanmadığına bak; sonra suyunu ve çiçeğini ekle.",
+     "kontrol": "Boş vazoya hafifçe dokunup göstersin. Vazo oynuyorsa altında kalın bir bağ vardır; vazoyu kaldırıp bağı kenara doğru yaydırsın. Sallanan altlığa dolu vazo koydurma."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  }
+ ]
+}

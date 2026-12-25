@@ -123,7 +123,7 @@ def olculer(s, en):
     b = METRIK_EN if en else METRIK_TR
     son = r"(?![a-z²])" if en else r"(?![a-zçğıöşü²])(?!'?[a-z]{9,})"
     k = set()
-    metin = s if en else re.sub(r"(cm|mm|kg|ml|°c|dakika|saat|saniye|gün|hafta|damla|ilmek|sıra)('?[a-zçğıöşü]+)", r"\1 ", s)
+    metin = s if en else re.sub(r"\b(cm|mm|kg|ml|°c|dakika|saat|saniye|gün|hafta|damla|ilmek|sıra)('?[a-zçğıöşü]+)", r"\1 ", s)
     if not en:
         metin = re.sub(r"\b(m|g|l)'[a-zçğıöşü]+", r"\1 ", metin)
     for m in re.finditer(rf"((?:{SAYI}\s*(?:[-×x]|ile|ya da|or|to|by|and|,)?\s*)*{SAYI})[\s-]*({b}){son}", metin):
@@ -206,7 +206,7 @@ def dersi_denetle(w, t, e, kategoriler, hesap):
             if not 45 <= len(a["kontrol"]) <= 480: hata(yy, f"{i}. adım kontrolü {len(a['kontrol'])}")
             if "hedef" in a and not 2 <= len(a["hedef"]) <= 75: hata(yy, f"{i}. adım hedefi {len(a['hedef'])}")
             kosul = r"\w(sa|se)\b" if dil == "TR" else r"\bif\b|\bunless\b|\bwhere\b"
-            if not re.search(kosul, kucuk(a["kontrol"])): hata(yy, f"{i}. adım kontrolünde hata düzeltmesi yok")
+            if not re.search(kosul, kucuk(a["kontrol"]) if dil == "TR" else a["kontrol"].lower()): hata(yy, f"{i}. adım kontrolünde hata düzeltmesi yok")
         metin = " ".join([d["baslik"], d["alt"], *d["malzemeler"], *(" ".join(a.values()) for a in d["adimlar"])])
         for r, ne in YASAK + (YASAK_TR if dil == "TR" else YASAK_EN):
             m = re.search(r, metin if "ığş" in r else (kucuk(metin) if dil == "TR" else metin.lower()))

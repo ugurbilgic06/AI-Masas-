@@ -1,0 +1,1985 @@
+{
+ "surum": 1,
+ "not": "Dikiş ve terzilik atölyesine yeni dersler (taslak). Kimlikler ve adım sırası dikis.en.json ile aynıdır; biri değişirse öteki de değişir. Hiçbir ders gerçek malzemeyle denenmedi.",
+ "projeler": [
+  {
+   "id": "dikis-makine-ilk-ornek",
+   "baslik": "Makinede ilk dikişler örnek kumaşı",
+   "alt": "Düz çizgi, geri dikiş, köşe ve yuvarlak: makineyi tanıtan tek parça alıştırma",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#3F6E9A",
+   "kategori": [
+    "makine"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Açık renk düz pamuklu kumaş, patiska gibi (2 parça, her biri 30 × 25 cm)",
+    "Deneme için aynı kumaştan artık (2 parça, her biri 10 × 15 cm)",
+    "Koyu renk polyester dikiş ipliği (1 makara)",
+    "Düz dikiş ayağı takılı dikiş makinesi, 80 numara evrensel iğne, 1 boş masura",
+    "Terzi tebeşiri ya da yıkanınca çıkan kumaş kalemi",
+    "30 cm cetvel",
+    "Ağzı yaklaşık 8 cm çapında bir bardak",
+    "Kumaş makası",
+    "Toplu iğne (5 adet)",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kumaşı kes, beş çizgi çiz",
+     "anlatim": "İki parçayı 30 × 25 cm kes; keserken öbür elinin parmaklarını makasın ağzından uzak tut. Birini 30 cm'lik kenarı üstte kalacak biçimde ser. Üst kenardan 3, 5, 7, 9, 11 cm aşağıya birer yatay çizgi çiz. Her çizgi yan kenarlardan 2 cm içeride başlayıp bitsin, yani 26 cm uzun olsun.",
+     "kontrol": "Kumaşı kameraya düz tutmasını iste ve beş çizgiyi say. Çizgiler birbirine yaklaşıyorsa cetveli iki yandan da ölçüp yeniden çizmesini söyle.",
+     "hedef": "5 çizgi, araları 2 cm"
+    },
+    {
+     "baslik": "Kareleri ve daireyi çiz",
+     "anlatim": "Sol altta, sol kenardan 2 cm, üst kenardan 13 cm uzakta başlayan 10 × 10 cm bir kare çiz. İçine, her kenarından 2 cm içeride ikinci bir kare çiz; bu 6 × 6 cm olur. Bardağı sağdaki boşluğun ortasına ters kapat ve çevresinden dolaşıp bir daire çiz. Çizili parçayı öbür parçanın üstüne koy, dört köşeden ve ortadan 5 toplu iğneyle tuttur.",
+     "kontrol": "İki kare iç içe ve ortalı mı, daire kareye değmeden duruyor mu, bak. Daire kumaş kenarına 2 cm'den yakınsa bardağı ortaya kaydırıp yeniden çizdir.",
+     "hedef": "10 cm ve 6 cm kare, 8 cm daire"
+    },
+    {
+     "baslik": "Masurayı sar",
+     "anlatim": "Masura, alt ipliği taşıyan küçük makaradır. İplik makarasını makinenin üstündeki çubuğa tak. İpin ucunu üstteki sarma kılavuzundan geçir, masuranın deliğinden içeriden dışarı çıkar ve masurayı sarma miline oturtup kenara it. Makineyi aç, ucu elinde tutup pedala hafif bas. Birkaç tur sonra dur, ucu kes, masura dolana kadar sar. Dönen mile parmaklarını yaklaştırma.",
+     "kontrol": "Dolu masurayı yandan göstermesini iste; iplik düz ve sıkı katmanlar hâlinde olmalı. Bir yana yığılmış ya da gevşekse ipi boşaltıp sarma kılavuzundan yeniden geçirmesini söyle.",
+     "hedef": "1 dolu masura"
+    },
+    {
+     "baslik": "Üst ve alt ipliği tak",
+     "anlatim": "Makineyi düğmesinden kapat. Baskı ayağını kolundan kaldır. İpi makaradan üst kılavuza, sağ kanaldan aşağı, sol kanaldan yukarı götür; yukarıdaki oynayan kancaya geçir, aşağı indir ve iğne deliğinden önden arkaya sok. Masurayı makinenin kılavuz kitabındaki yönde yuvasına koy, ipini yarıktan çek. İki ipten de 10 cm dışarıda bırak ve ayağın altından arkaya yatır.",
+     "kontrol": "İplik yolunu yukarıdan aşağı yakın çekimle gez: oynayan kancadan geçiyor mu? Kanca boşsa baskı ayağı yukarıdayken ipi baştan takmasını söyle; çoğu düğümlenme buradan çıkar.",
+     "hedef": "İki iplikten 10 cm uç"
+    },
+    {
+     "baslik": "Artık kumaşta dene",
+     "anlatim": "Makineyi aç, düz dikişi ve dikiş uzunluğu 2,5'i seç. İki artık parçayı üst üste ayağın altına koy, ayağı indir. Sağdaki tekerleği kendine doğru bir tur çevirip iğneyi kumaşa batır. İki ip ucunu arkada tut, pedala yavaşça bas ve 10 cm dik. Ellerin kumaşı çekmesin, iki yanından yalnız yön versin. Parmakların iğneden en az 3 cm uzakta dursun.",
+     "kontrol": "Artığın iki yüzünü de göstermesini iste. Altta ip yumağı oluştuysa üst ipi, üstte halkalar çıktıysa masurayı yeniden taktır; ikisi de düzelene kadar asıl parçaya geçmesin.",
+     "hedef": "10 cm düzgün deneme dikişi"
+    },
+    {
+     "baslik": "İlk iki çizgiyi dik",
+     "anlatim": "Örnek kumaşı, en üstteki çizginin başı iğnenin tam altına gelecek biçimde yerleştir ve ayağı indir. Gözün iğnede değil, ayağın önündeki çizgide olsun. Yavaşça sonuna kadar dik. Tekerleği çevirip iğneyi en yukarı al, ayağı kaldır, kumaşı arkaya çek ve ipleri kes. İkinci çizgiyi de böyle dik. Yolda toplu iğne varsa ayağa gelmeden dur ve çıkar.",
+     "kontrol": "Dikişin tebeşir çizgisini ne kadar izlediğine bak. Dalgalanıyorsa kumaşı itip çekiyordur; ellerini gevşetip ayağın ucunu çizgiyle hizalamasını ve daha yavaş basmasını öner.",
+     "hedef": "2 düz çizgi"
+    },
+    {
+     "baslik": "Geri dikişle ucu sağlamla",
+     "anlatim": "Geri dikiş, dikişin ucu sökülmesin diye aynı yerin üstünden geriye gidip gelmektir. Üçüncü çizginin başında 3-4 dikiş ileri dik, geri düğmesine basılı tutup 3-4 dikiş geri gel, düğmeyi bırakıp sona kadar git. Sonda da aynı hareketi yap. Kalan iki çizgiyi de böyle bitir. Sonra ilk çizginin ve üçüncünün ucundaki iplikleri hafifçe çekip farkı gör.",
+     "kontrol": "Son üç çizginin iki ucunda dikiş koyulaşmış görünmeli. Geri dikiş yana kaymışsa düğmeye basmadan önce tam durmasını, sonra yavaş geri gelmesini söyle.",
+     "hedef": "3 çizgi, her ucunda 3-4 geri dikiş"
+    },
+    {
+     "baslik": "Kareleri dönerek dik",
+     "anlatim": "Büyük karenin bir köşesinden geri dikişle başla. Köşeye birkaç dikiş kala pedalı bırak, kalanını tekerleği elle kendine çevirerek tamamla. İğne tam köşede kumaşa batmış dursun. Ayağı kaldır, kumaşı iğnenin çevresinde çeyrek tur döndür, ayağı indir ve devam et. Başladığın yerde geri dikişle bitir. Küçük kareyi de aynı biçimde dik. Kumaşı döndürürken ayağın pedalda olmasın.",
+     "kontrol": "Sekiz köşenin sivriliğine bak. Köşe yuvarlaksa iğne yukarıdayken dönmüştür; dönmeden önce tekerlekle iğneyi kumaşa indirmesini hatırlat.",
+     "hedef": "2 kare, 8 sivri köşe"
+    },
+    {
+     "baslik": "Daireyi dik",
+     "anlatim": "Dikiş uzunluğunu 2'ye düşür; kısa dikiş yuvarlağı daha düzgün izler. Dairenin üstünde herhangi bir yerden başla. Çok yavaş dik, kumaşı iki elinle sürekli ve azar azar çevir. Çizgiden ayrılacak gibi olunca iğne batıkken dur, ayağı kaldır, kumaşı birazcık döndür, ayağı indir. Başa varınca ilk dikişlerin üstünden 1 cm geç ve ipi kes.",
+     "kontrol": "Daire yakın çekimde akıcı bir eğri mi? Köşeli duruyorsa seyrek ve büyük dönüşler yapmıştır; 3-4 dikişte bir, küçük küçük döndürmesini söyle.",
+     "hedef": "Dikiş uzunluğu 2, bindirme 1 cm"
+    },
+    {
+     "baslik": "Çerçeveyi kenardan ölçerek dik",
+     "anlatim": "Bu kez çizgi yok. Uzunluğu yeniden 2,5 yap. Kumaşın kenarını iğne plakasındaki 1 cm çizgisine daya ve gözünü o çizgide tut. Dört kenarı da kenardan 1 cm içeriden dik, köşelerde iğne batıkken dön. Sarkan iplikleri kes. Kumaşı pamuk ayarında ütüle; sıcak tabana dokunma, bitince ütüyü dik bırakıp fişten çek.",
+     "kontrol": "Cetveli çerçeveye tutmasını iste; dikiş kenardan her yerde 1 cm içeride olmalı. Bir yer daralıyorsa iğneye değil plakadaki çizgiye bakarak yeni bir artıkta denemesini öner.",
+     "hedef": "28 × 23 cm çerçeve"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-zikzak-ilik-ornek",
+   "baslik": "Zikzak ve ilik örnek şeridi",
+   "alt": "Zikzak ayarlarını, kenar temizlemeyi ve düğme iliğini öğreten, sonunda düğmelenen şerit",
+   "seviye": "Orta",
+   "sure_dk": 90,
+   "renk": "#C9883B",
+   "kategori": [
+    "makine"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Düz renk orta kalınlıkta pamuklu kumaş (32 × 20 cm)",
+    "Ütüyle yapışan ince tela (32 × 10 cm); tela, kumaşı diri tutan destek katıdır",
+    "Kumaşla zıt renkte polyester dikiş ipliği (1 makara)",
+    "Zikzak yapabilen dikiş makinesi, zikzak ayağı, 80 numara iğne, masura",
+    "Yassı, iki ya da dört delikli düğme (1 adet, 15 mm çap, 3 mm kalınlık)",
+    "El dikişi iğnesi",
+    "Dikiş sökücü",
+    "Toplu iğne (6 adet)",
+    "Cetvel ve terzi tebeşiri",
+    "Kumaş makası",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Telayı yapıştır, kumaşı katla",
+     "anlatim": "Parmaklarını makastan uzak tutarak kumaşı 32 × 20 cm, telayı 32 × 10 cm kes. Kumaşı tersi yukarı ser. Telanın pütürlü, yapışkanlı yüzünü alta getirip kumaşın üst yarısına koy. Ütüyü pamuk ayarında, buharsız, kaydırmadan her noktaya 10 saniye bastır; sıcak yüzeye elini değdirme. 5 dakika soğut. Kumaşı tela içeride kalacak biçimde uzunlamasına katla: 32 × 10 cm iki katlı şerit.",
+     "kontrol": "Telanın köşesini hafifçe kaldırmayı denemesini iste. Ayrılıyorsa ütüyü o noktaya bir kez daha bastırıp soğumasını beklet. Pütürlü yüz ütüye baktıysa tabana yapışır, işe başlamadan yönünü sor.",
+     "hedef": "32 × 10 cm, iki kat"
+    },
+    {
+     "baslik": "Zikzak çizgilerini çiz",
+     "anlatim": "Şeridi katlı kenarı üstte olacak biçimde ser, açık kenarı 6 toplu iğneyle tuttur. Katlı kenardan 1,5 cm, 3 cm ve 4,5 cm aşağıya birer yatay çizgi çiz. Çizgiler yan kenarlardan 2 cm içeride başlayıp bitsin; her biri 28 cm olur.",
+     "kontrol": "Üç çizginin de katlı kenara paralel olduğunu gör. Kat altta kaldıysa kumaşı çevirtip ölçüyü kattan yeniden aldır; açık kenar alt tarafta durmalı.",
+     "hedef": "3 çizgi, 28 cm"
+    },
+    {
+     "baslik": "Üç zikzak ayarını dene",
+     "anlatim": "Makineyi kapat, iplikleri ve zikzak ayağını tak; bu ayağın deliği enine geniştir, dar delikli ayakta iğne metale çarpıp kırılır. Makineyi aç, zikzağı seç. Çizgi 1: en 2, uzunluk 2,5. Çizgi 2: en 3, uzunluk 1,5. Çizgi 3: en 4, uzunluk 0,5. Her ayarda önce tekerleği elle bir tur çevirip iğnenin ayağa değmediğini gör. Çizgiyi ayağın ortasında tutarak dik. Parmakların iğneden uzak dursun.",
+     "kontrol": "Üç çizgiyi yan yana göster dedir: ilki seyrek, sonuncusu dolgun bir bant gibi görünmeli. Üçüncüde kumaş ilerlemeyip yığılıyorsa uzunluğu 0,5'ten biraz büyütmesini söyle.",
+     "hedef": "3 ayar: seyrek, orta, dolgun"
+    },
+    {
+     "baslik": "Açık kenarları zikzakla temizle",
+     "anlatim": "Kenar temizlemek, kesik kenarı ip atmasın diye sarmaktır. En 4, uzunluk 2 ayarla. Açık uzun kenarı ayağın ortasına getir: iğnenin sol vuruşu kumaşa, sağ vuruşu kumaşın hemen dışına düşsün. Uzun kenarı ve iki kısa kenarı böyle dik. Toplu iğneleri ayak gelmeden çıkar.",
+     "kontrol": "Kenarı yakın çekimde incele, iplik kenarın üstünden aşıyor mu? Dikiş içeride kaldıysa kumaşı biraz sola aldır; kenar rulo gibi kıvrılıyorsa eni 3'e indirmesini öner.",
+     "hedef": "3 kenar sarılı"
+    },
+    {
+     "baslik": "İlik yerlerini ölç ve çiz",
+     "anlatim": "İlik boyu, düğmenin çapı ile kalınlığının toplamıdır: 15 + 3 = 18 mm. Şeridin sol kenarından 4, 8, 12 cm uzakta, katlı kenardan 6 cm aşağıda başlayan 18 mm boyunda üç dikey çizgi çiz. Her çizginin iki ucuna kısa birer yatay çentik koy; ilik bu iki çentik arasında kalacak.",
+     "kontrol": "Düğmeyi bir çizginin üstüne koydur, çizginin iki ucu düğmeden az taşmalı. Düğme çizgiyi tamamen örtüyorsa çapı ve kalınlığı cetvelle yeniden ölçtür.",
+     "hedef": "3 çizgi, 18 mm"
+    },
+    {
+     "baslik": "İlk iliğin iki kenarını dik",
+     "anlatim": "En 1,5, uzunluk 0,5 ayarla. Üst çentikten başla: iğnenin sağ vuruşu dikey çizginin hemen soluna düşsün ama çizgiye değmesin. Alt çentiğe kadar yavaşça dik, ipleri kes. Sonra çizginin sağ yanını dik; bu kez iğnenin sol vuruşu çizginin hemen sağına düşsün. İki dolgun sütunun arasında tebeşir çizgisi ince bir yol gibi görünmeli.",
+     "kontrol": "İki sütun arasında 1 mm kadar boş yol kalmış mı? Yol kapandıysa kesince dikiş de kesilir; bu iliği bırakıp ikinci çizgide sütunları birbirinden biraz ayırmasını söyle.",
+     "hedef": "2 sütun, arada 1 mm yol"
+    },
+    {
+     "baslik": "Uçları kapat, iliği tekrarla",
+     "anlatim": "En 4, uzunluk 0 yap; kumaş artık ilerlemez, iğne aynı yerde sağa sola gider. İki sütunu ortalayıp üst uçta 6 dikiş, alt uçta 6 dikiş at. Bunlara punteriz denir, iliğin yırtılmasını önler. İplik uçlarını el iğnesiyle tersine geçirip iki kez düğümle. Aynı sırayla 2. ve 3. iliği de yap, sütunlar için ayarı yeniden 1,5 ve 0,5'e al.",
+     "kontrol": "Her iliğin iki ucunda sütunları birbirine bağlayan kısa bir çubuk olmalı. Çubuk yalnız bir sütunu tutuyorsa kumaşı ortalatıp üstüne 6 dikiş daha attır.",
+     "hedef": "3 ilik, her uçta 6 dikiş"
+    },
+    {
+     "baslik": "İlikleri aç",
+     "anlatim": "Dikiş sökücü, ucunda küçük, keskin bir ağız olan alettir; ucunu kendinden uzağa çevir, tutan elinin parmaklarını yolunda bırakma. İliğin alt punterizinin hemen önüne enine bir toplu iğne batır; bu iğne durdurucudur. Sökücüyü üst punterizin altından ortadaki yola sok ve iğneye kadar iterek kes. Üç iliği de böyle aç, düğmeyi her birinden geçir.",
+     "kontrol": "Kesilen yolu iki yana açıp göstersin; sütunların iplikleri sağlam mı? Tek bir ip kesildiyse o yerden zikzakla bir kez daha geçir. Düğme zor geçiyorsa kesik punterize kadar uzanmıyordur.",
+     "hedef": "3 açık ilik"
+    },
+    {
+     "baslik": "Düğmeyi dik ve şeridi ilikle",
+     "anlatim": "El iğnesine 50 cm iplik geçir, uçları birlikte düğümle. Düğmeyi şeridin ön yüzünde, sağ kenardan 3 cm, katlı kenardan 7 cm uzağa koy. Alttan çıkıp deliklerden 4 kez geçerek dik; iğnenin ucu parmağına gelmesin. İpi düğmenin altından çıkar, dibine 3 kez sar, arkada düğümle ve kes. Şeridi halka yap, ilikli ucu üste getirip düğmele. Düğmeyi küçük çocukların erişemeyeceği yerde tut.",
+     "kontrol": "Halkayı iliklenmiş hâlde göstersin. Kumaş düğmenin çevresinde büzülüyorsa düğme fazla sıkı dikilmiştir; söküp altında 2-3 mm ip boşluğu bırakarak yeniden dikmesini söyle.",
+     "hedef": "4 geçiş, dibine 3 sarım"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-astarsiz-bez-canta",
+   "baslik": "İçi de temiz astarsız bez çanta",
+   "alt": "38 × 40 cm omuz çantası; kesik kenarları içine saklayan çift dikişle astar gerekmez",
+   "seviye": "Başlangıç",
+   "sure_dk": 120,
+   "renk": "#D9CBB0",
+   "kategori": [
+    "makine",
+    "aksesuar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Orta kalınlıkta ham bez ya da kanvas (65 × 90 cm, önceden yıkanıp ütülenmiş)",
+    "Kumaş renginde polyester dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 90 numara iğne, dolu masura",
+    "Kumaş makası",
+    "Uzun cetvel ya da mezura",
+    "Terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Köşe çıkarmak için ucu küt bir çubuk, örneğin tahta kaşık sapı",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Üç parçayı çiz ve kes",
+     "anlatim": "Kumaşı 90 cm'lik kenarı dik duracak biçimde ser. Sola 41 × 88 cm gövdeyi, sağına 10 × 70 cm iki sap şeridini yan yana çiz. Gövde tek parçadır; ortadan katlanınca alt kenar kat olacak, dikiş istemez. Makası masaya yaslayarak uzun kesimlerle kes, kumaşı tutan elini ağzın önüne koyma.",
+     "kontrol": "Gövdeyi enine ikiye katlatıp kenarların örtüştüğünü gör. Bir yan uzunsa köşe dik çizilmemiştir; kısa kenara göre düzeltip kesmesini söyle. İki sapın boyunu üst üste koydurup karşılaştır.",
+     "hedef": "Gövde 41 × 88 cm, 2 sap 10 × 70 cm"
+    },
+    {
+     "baslik": "Sapları katla ve dik",
+     "anlatim": "Şeridi uzunlamasına, tersi içeride, ikiye katla, ütüle ve aç. İki uzun kenarı ortadaki kat izine katla, sonra ortadan yeniden katla: dört katlı, 2,5 cm enli bir şerit olur. Ütüye elini değdirme, ara verince dik bırak. Makine kapalıyken iplikleri tak, düz dikiş ve uzunluk 3 seç. Şeridin iki uzun kenarını da kenardan 3 mm içeriden dik; parmakların iğneden uzak dursun. İkinci sapı da yap.",
+     "kontrol": "Şeritlerin yanından kesik kenar görünmemeli. Bir yerde iç kat dışarı kaçmışsa orayı söküp kenarı ortadaki ize kadar yeniden katlatıp ütület. Eni cetvelle okutmayı unutma.",
+     "hedef": "2 sap, 2,5 × 70 cm"
+    },
+    {
+     "baslik": "Yanlara ilk dikişi at",
+     "anlatim": "Dikiş payı, dikişle kesik kenar arasındaki mesafedir. Gövdeyi enine katla, bu kez kumaşın tersi içeride, yüzü dışarıda kalsın: 41 × 44 cm. İki yanı iğnele. Yanları kenardan yalnız 0,5 cm içeriden dik, başta ve sonda 3-4 dikiş geri gelip sağlamla. Toplu iğneleri ayak ulaşmadan çıkar.",
+     "kontrol": "Kumaşın güzel yüzünün dışarıda olduğundan emin ol; alışılmışın tersi olduğu için en çok burada şaşırılır. Yüzü içeride diktiyse iki dikişi söktürüp çevirt.",
+     "hedef": "0,5 cm pay, yüz dışarıda"
+    },
+    {
+     "baslik": "Payı kırp, tersyüz et",
+     "anlatim": "Yan paylardaki tüylenen iplikleri kırp, payı 3 mm'ye indir; makas dikişe değmesin. Çantayı tersyüz et, şimdi kumaşın yüzü içeride. Alt köşeleri küt çubukla yavaşça dışarı it. Yan dikişi parmaklarının arasında yuvarlayarak tam kenara getir ve ütüle.",
+     "kontrol": "Yan kenarda dikişin tam katın ucunda olduğuna bak. İçeride bir oluk kalmışsa orayı parmakla açtırıp yeniden ütület, yoksa ikinci dikiş eğri düşer.",
+     "hedef": "3 mm pay"
+    },
+    {
+     "baslik": "Payı içine hapset",
+     "anlatim": "İki yanı iğnele. Şimdi kenardan 1 cm içeriden, üstten alt kata kadar dik; başta ve sonda geri dikiş yap. İlk dikişin kesik kenarları bu iki dikişin arasında kaldı. Bu yönteme Fransız dikişi denir. Çantanın eni 41 cm'den 38 cm'ye indi: her yanda 0,5 cm ve 1 cm gitti.",
+     "kontrol": "Çantanın dışına, yan dikiş boyunca baktır; aradan iplik tüyü çıkıyorsa ilk pay geniş kalmıştır. O tüyleri kestir ya da 2 mm daha içeriden bir dikiş geçir.",
+     "hedef": "Bitmiş en 38 cm"
+    },
+    {
+     "baslik": "Ağzı iki kez kıvır",
+     "anlatim": "Çanta hâlâ ters, yani tersi dışarıda. Ağız kenarını dışa, sana doğru 1 cm kıvırıp ütüle. Sonra 3 cm daha kıvırıp ütüle; kesik kenar içeride kaldı. Yan dikiş payını bir yana yatır ki kat düz dursun. Ütünün buharından parmaklarını koru.",
+     "kontrol": "Kıvrımı cetvelle dört yerde ölçtür, hepsi 3 cm olmalı. Yan dikişte kalınlık yüzünden daralıyorsa orayı parmakla bastırıp ütüyü biraz uzun tutmasını söyle.",
+     "hedef": "1 cm + 3 cm kıvrım"
+    },
+    {
+     "baslik": "Sapları kıvrıma yerleştir",
+     "anlatim": "Çantanın bir yüzünde, iki yan dikişten 10 cm içeriye birer işaret koy. Bir sapın iki ucunu bu işaretlerin iç yanına getir, 3 cm'lik kıvrımın altına kata kadar sok; sap aşağı sarksın. Sapın bükülmediğine bak. Sonra sapı yukarı katla, kıvrımın üstünden ağzın dışına taşsın ve iğnele. İki ucun arası 13 cm kalır. Çantayı çevir, öbür sapı tam karşısına yerleştir.",
+     "kontrol": "İki sapı havaya kaldırıp göstersin, uçları karşılıklı ve bükümsüz mü? Bir sap sekiz gibi dönmüşse tek ucunu çıkarıp yarım tur çevirerek yeniden sokmasını iste.",
+     "hedef": "Yandan 10 cm, iki uç arası 13 cm"
+    },
+    {
+     "baslik": "Ağzı ve sapları dik",
+     "anlatim": "Çantanın ağzını, altta tek yüz kalacak biçimde ayağın altına geçir; karşı yüzü birlikte dikme. Kıvrımın alt kenarından 3 mm içeriden çepeçevre dik. Sonra ağzın üst kenarından 5 mm aşağıdan ikinci bir tur dik; saplar iki turda da yakalansın. Kalın yerlerde pedala az bas ya da tekerleği elle çevir, kumaşı çekersen iğne kırılabilir.",
+     "kontrol": "Çantanın içinde ve dışında iki paralel tur görünmeli. Sapların birini çektir: oynuyorsa alt tur ucu kaçırmıştır, o noktadan iki kez daha geçmesini söyle.",
+     "hedef": "2 tur dikiş"
+    },
+    {
+     "baslik": "Çevir ve ütüle",
+     "anlatim": "Çantayı düz çevir, alt köşeleri küt çubukla çıkar. Bütün ip uçlarını kes. Yan dikişleri ve ağzı son kez ütüle, sıcak ütüyü çantanın içinde bırakma. İçine 2-3 kitap koyup saplarından tut ve dikişlerin ses çıkarmadan taşıdığına bak.",
+     "kontrol": "Çantayı dolu hâlde önden göstersin, ağız düz bir çizgi mi? Bir yana sarkıyorsa sapların yandan uzaklığını ölçtür; fark 1 cm'den büyükse o ucu söküp kaydırmak gerekir.",
+     "hedef": "38 × 40 cm çanta"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-iki-yuzlu-canta",
+   "baslik": "İki yüzü de kullanılan astarlı çanta",
+   "alt": "34 × 38 cm el çantası; tersyüz edince başka renk bir çantaya dönüşür",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#2F6B5E",
+   "kategori": [
+    "makine",
+    "aksesuar",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Dış kumaş: düz renk pamuklu gabardin (75 × 65 cm)",
+    "Astar: desenli pamuklu poplin (75 × 45 cm)",
+    "İki kumaşa da yakışan polyester dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 90 numara iğne, dolu masura",
+    "Kumaş makası",
+    "Mezura ve terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Ucu küt çubuk (tahta kaşık sapı olur)",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Altı parçayı kes",
+     "anlatim": "İki kumaşı da ütüle; ütünün tabanına değme, bitince dik bırak. Dış kumaşa yan yana iki tane 36 × 40 cm gövde, altlarına iki tane 55 × 12 cm sap çiz. Astara yalnız iki tane 36 × 40 cm gövde çiz. Hepsinin içinde 1 cm dikiş payı var. Çizgiden kes, makası tuttuğun elin öbür elinden uzağa ilerlesin.",
+     "kontrol": "Parçaları renge göre iki öbek yaptır: dışta 2 gövde ve 2 sap, astarda 2 gövde. Dört gövde üst üste konunca kenarlar tutmuyorsa büyük olanı küçüğe göre kırptır.",
+     "hedef": "4 gövde 36 × 40 cm, 2 sap 55 × 12 cm"
+    },
+    {
+     "baslik": "Sapları hazırla",
+     "anlatim": "Bir sapı tersi içeride kalacak biçimde boyuna ortadan katla, ütüyle iz yap, aç. Uzun kenarları bu ize getir, sonra baştan kapat. Eni 3 cm olan, dört katlı bir şerit çıkar. Makineyi kapalıyken ipliklendir. Düz dikişte uzunluğu 3 yapıp bir artıkta dene. Şeridin iki uzun kenarını 3 mm içeriden dik, ellerini iğnenin yanlarında tut, önünde değil. Öbür sapa da aynısını uygula.",
+     "kontrol": "Sapın iki kenarında birer dikiş var mı, eni baştan sona 3 cm mi? Bir uçta genişliyorsa kenar ize kadar gelmemiştir; ütülerken izden taşmamasını hatırlat.",
+     "hedef": "2 sap, 3 × 55 cm"
+    },
+    {
+     "baslik": "Dış çantayı dik",
+     "anlatim": "İki dış gövdeyi güzel yüzleri birbirine bakacak biçimde üst üste koy; 36 cm'lik kenarlar üstte ve altta olsun. Üst kenar açık kalacak. Yanı, altı, öbür yanı iğnele. Uzunluğu 2,5'e al, üstten başlayıp üç kenarı 1 cm payla tek seferde dik. Alt köşelerde iğne batıkken ayağı kaldırıp dön. Başta ve sonda geri dikişle sağlamla.",
+     "kontrol": "Torbanın ağzının açık kaldığını elini sokarak göstermesini iste. Dört kenarı da kapattıysa bir 36 cm'lik kenarı söktür. Köşelerde dikiş kenara kaçmışsa bir kez daha geçir.",
+     "hedef": "3 kenar, 1 cm pay"
+    },
+    {
+     "baslik": "Astarı boşluk bırakarak dik",
+     "anlatim": "Astar gövdelerini de yüz yüze koy. Alt kenarın ortasına, aralarında 12 cm olan iki işaret koy; burası çevirme boşluğu, dikilmeyecek. Bir yandan başla, köşeden dön, ilk işarette geri dikiş yapıp ipi kes. Öbür işaretten geri dikişle yeniden başla, kalan yolu tamamla. Pay yine 1 cm.",
+     "kontrol": "Boşluğa dört parmağını sokup göstersin. Boşluğu unuttuysa alt kenarın ortasından 12 cm'lik dikişi söktür; bu olmazsa çanta en sonda yüzüne çevrilemez.",
+     "hedef": "Altta 12 cm boşluk"
+    },
+    {
+     "baslik": "Köşeleri kırp, dışı çevir",
+     "anlatim": "İki torbanın da alt köşelerini dikişe 3 mm kala çapraz kes; parmakların makasın ucunda olmasın. Yan payları açıp ütüle. Yalnız dış çantayı yüzüne çevir, köşelerini küt çubukla çıkar. Astar tersi dışarıda kalsın.",
+     "kontrol": "Önünde biri yüzü, biri tersi dışarıda iki torba olmalı. İkisi de çevrildiyse astarı geri tersyüz ettir. Kesik köşede dikiş görünmeyecek kadar kısaldıysa oraya yeni bir dikiş attır.",
+     "hedef": "Dış yüzünde, astar tersinde"
+    },
+    {
+     "baslik": "Sapları dış çantaya tuttur",
+     "anlatim": "Dış çantanın ağzında, yan dikişlerden 9 cm içeriye işaret koy. Bir sapın iki ucunu işaretlerin iç yanına, uçları ağız kenarıyla aynı hizada, sapın kendisi aşağı sarkacak biçimde iğnele. İki uç arasında 10 cm boşluk olur. Uçları kenardan 0,5 cm içeriden dik; altta yalnız çantanın o yüzü bulunsun. Öbür yüze ikinci sapı tuttur.",
+     "kontrol": "Saplar çantanın dibine doğru mu sarkıyor? Yukarı bakıyorsa bitince astarla dış arasında kaybolur, çevirtip yeniden tuttur. Bükülme olup olmadığını da sapı düzleyerek göstersin.",
+     "hedef": "Yandan 9 cm, iki uç arası 10 cm"
+    },
+    {
+     "baslik": "İki çantayı ağızdan birleştir",
+     "anlatim": "Yüzü dışarıda olan dış çantayı, tersi dışarıda olan astarın içine sok. Artık iki güzel yüz birbirine bakıyor, saplar ikisinin arasında saklı. Önce yan dikişleri çakıştırıp iğnele, sonra aradaki kenarları. Ağzı çepeçevre 1 cm payla dik. Sapların geldiği dört yerde ikinci kez geç.",
+     "kontrol": "Astarın dışından bakınca yalnız ters yüz görünmeli, sap ucu dışarı çıkmamalı. Bir kumaşta bolluk toplandıysa iğneleri söktürüp fazlayı küçük paylarla çevreye dağıttır.",
+     "hedef": "Ağız çevresinde 1 cm pay"
+    },
+    {
+     "baslik": "Boşluktan çevir ve kapat",
+     "anlatim": "Astarın altındaki boşluktan önce sapları, sonra dış çantanın tamamını yavaşça çek. İki torba uç uca, güzel yüzleri dışarıda çıkar. Boşluğun kenarlarını 1 cm içeri kıvır, ütüle, iğnele ve kenardan 2 mm içeriden dik. Ütüde parmaklarını buhardan koru.",
+     "kontrol": "Boşluğun kapandığı yeri yakın çekimde iki yandan göstersin. Bir kat dikişe yakalanmadıysa oradan kumaş ayrılır; o kısmı yeniden kıvırıp dikmesini iste.",
+     "hedef": "Boşluk 2 mm'den dikili"
+    },
+    {
+     "baslik": "Astarı yerleştir, ağzı dik",
+     "anlatim": "Astarı dış çantanın içine it, alt köşeleri köşelere oturt. Ağız dikişini parmaklarının arasında yuvarla, iki renk tam kenarda buluşsun, sonra ütüle. Ağzı kenardan 4 mm içeriden, çepeçevre bir kez daha dik. Çantayı tersyüz edip öbür rengiyle de dene; saplar iki kullanımda da yukarı kalkar.",
+     "kontrol": "Ağız kenarında dışarıdan astar rengi görünmemeli. Bir şerit taşıyorsa dikişi kenara yuvarlayıp yeniden ütületmeden üst dikişe geçirme. Son olarak iki rengi de kameraya göstersin.",
+     "hedef": "34 × 38 cm, iki renkli çanta"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-duz-tabanli-canta",
+   "baslik": "Düz tabanlı büyük alışveriş çantası",
+   "alt": "36 × 36 cm, 14 cm derinliğinde; tabanı renkli, kolonları tabandan başlayan kanvas çanta",
+   "seviye": "Orta",
+   "sure_dk": 165,
+   "renk": "#B4553C",
+   "kategori": [
+    "makine",
+    "aksesuar"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Krem kanvas, üst gövde için (55 × 70 cm)",
+    "Kiremit rengi kanvas, taban için (55 × 35 cm)",
+    "Pamuklu kolon, yani kalın dokuma sap şeridi (250 cm, 3 cm enli)",
+    "Krem, sağlam polyester dikiş ipliği",
+    "Zikzak da yapan dikiş makinesi, düz dikiş ayağı, zikzak ayağı, 100 numara kot iğnesi, masura",
+    "Kumaş makası",
+    "Uzun cetvel ve terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Parçaları kes",
+     "anlatim": "Krem kanvastan iki tane 52 × 33 cm üst gövde kes. Kiremit kanvastan bir tane 52 × 32 cm taban kes; taban altta katlanıp iki yüzden de 8 cm yukarı çıkacak. Kolonu iki tane 120 cm'lik parçaya böl. Kanvas serttir: makası sonuna kadar kapatmadan uzun hamlelerle ilerle, öbür elini kesim yolundan çek.",
+     "kontrol": "Üç kanvas parçanın 52 cm'lik kenarlarını yan yana tutturup karşılaştır. Biri kısa çıkarsa dikişte kayar; hepsini en kısasına eşitlemesini söyle.",
+     "hedef": "2 üst 52 × 33 cm, 1 taban 52 × 32 cm"
+    },
+    {
+     "baslik": "Kolonun yerini çiz",
+     "anlatim": "Krem parçaların yüzüne, sol ve sağ kenardan 14 cm içeriye, yukarıdan aşağı birer çizgi çiz; kolonun dış kenarı bu çizgide duracak. Üst kesik kenardan 10 cm aşağıya da kısa bir yatay çizgi koy. Kolon bu çizginin üstünde şimdilik dikilmeyecek, çünkü ağız orada kıvrılacak.",
+     "kontrol": "Her krem parçada iki uzun dikey ve kısa yatay işaretler görünmeli. İşaret ters yüze çizildiyse kolon içeride kalır; kumaşın güzel yüzünü sorup çizgiyi oraya aldır.",
+     "hedef": "Yandan 14 cm, üstten 10 cm"
+    },
+    {
+     "baslik": "Kolonları üst gövdeye dik",
+     "anlatim": "Kolonun bir ucunu krem parçanın alt kenarıyla aynı hizaya getir, sol çizgi boyunca yukarı iğnele. Kolonu üstte halka yapıp bükmeden sağ çizgiden aşağı indir, öbür ucu da alt kenara hizala. Makine kapalıyken kot iğnesini ve ipliği tak, uzunluğu 3 yap. Alttan 10 cm çizgisine kadar kolonun bir kenarından çık, enine dön, öbür kenarından in. Parmaklarını iğneden uzak tut. İkinci krem parçayı da hazırla.",
+     "kontrol": "Kolonun iki kenarında dikiş olmalı ve dikiş yatay çizgide durmalı. Halka bükülmüşse bir bacağı söktürüp düzelt. Kolon çizgiden kayıyorsa daha sık iğnelemesini öner.",
+     "hedef": "Her yüzde 2 bacak, 23 cm dikili"
+    },
+    {
+     "baslik": "Tabanı iki yana ekle",
+     "anlatim": "Tabanın 52 cm'lik bir kenarını, bir krem parçanın alt kenarıyla yüz yüze iğnele; kolon uçları araya girer. 1 cm payla dik, kolonların üstünden iki kez geç. Tabanın öbür uzun kenarına ikinci krem parçayı aynı biçimde ekle. Ağızlar iki dış uçta kalmalı.",
+     "kontrol": "Parçayı yere sersin: krem, kiremit, krem sırası ve iki uçta kolon halkaları görünmeli. Bir krem parça baş aşağı duruyorsa ağız tabana dikilmiştir, sökülmesi gerekir.",
+     "hedef": "52 × 94 cm tek parça"
+    },
+    {
+     "baslik": "Payları yatır, üstten dik",
+     "anlatim": "Tersinden iki payı da tabana doğru ütüyle yatır; sıcak yüzeye değme, ütüyü kullanmadığında dik bırak. Yüzüne çevir. Taban renginin üstünde, dikişten 3 mm uzakta boydan boya ikinci bir dikiş geç. Bu dikiş payı alttan yakalar ve taşıma yükünü paylaşır.",
+     "kontrol": "Tersinden bakınca payın dikişle yakalandığını gör. Pay krem yana kaçmışsa o bölüm sökülüp yeniden yatırılsın. Yüzde ikinci çizgi dalgalıysa ayağın kenarını dikişe dayamasını öner.",
+     "hedef": "3 mm'den üst dikiş"
+    },
+    {
+     "baslik": "Yanları dik, kenarları temizle",
+     "anlatim": "Parçayı yüzü içeride, tabanın tam ortasından katla; krem ve kiremit çizgileri yanlarda çakışsın. İki yanı iğnele, kolon halkalarını içeri topla. Yanları 1 cm payla üstten kata kadar dik, başta ve sonda geri dikiş yap. Makineyi kapatıp zikzak ayağını tak; en 4, uzunluk 2 ile iki payı birlikte sar.",
+     "kontrol": "Yan dikişte renk geçişlerinin iki yüzde aynı yükseklikte olduğuna bak. Fark 3 mm'yi geçiyorsa o bölgeden 10 cm söküp önce renk çizgisini iğneletmek işi düzeltir.",
+     "hedef": "2 yan, 1 cm pay"
+    },
+    {
+     "baslik": "Tabana derinlik ver",
+     "anlatim": "Çanta hâlâ ters. Bir alt köşeyi tutup yan dikişi, alttaki kat izinin üstüne getir; köşe sivri bir üçgen olur. Yan dikiş üçgenin ortasından geçsin. Uçtan dikiş boyunca 7 cm ölç, oradan yan dikişe dik bir çizgi çiz: boyu 14 cm çıkmalı. Düz dikişle çizgiden iki kez geç. 1 cm pay bırakıp ucu kes, kenarı zikzakla sar. Öbür köşeyi de yap.",
+     "kontrol": "Kesmeden önce çizginin boyunu cetvelle göstersin. 14 cm değilse üçgen eğri katlanmıştır; yan dikişi kat iziyle yeniden çakıştırıp çizdir. İki köşenin çizgisi eşit olmalı.",
+     "hedef": "Uçtan 7 cm, çizgi 14 cm"
+    },
+    {
+     "baslik": "Ağzı kıvırıp dik",
+     "anlatim": "Çantayı yüzüne çevir. Kolon halkalarını aşağı sarkıt ki ağzın yoluna girmesin. Ağız kenarını içeri 1 cm, sonra 3 cm daha kıvırıp ütüle ve iğnele. Kıvrımın alt kenarına 3 mm uzaktan çepeçevre dik. Yan dikişlerde dört beş kat kanvas vardır; burada pedalı bırakıp tekerleği elle çevir.",
+     "kontrol": "Çantanın içinden kıvrımın her yerde yakalandığını göstersin. Dikiş kıvrımın dışına düştüyse o bölümü içeriden bakarak yeniden dikmesi en kolayıdır.",
+     "hedef": "3 cm ağız kıvrımı"
+    },
+    {
+     "baslik": "Kolonları ağza sabitle",
+     "anlatim": "Kolonları yukarı kaldır, serbest kalan 6 cm'lik parçayı düz yatır ve iğnele. Eski dikişin bittiği yerden başla, kenardan yukarı çık, ağız kenarına 5 mm kala enine geç, öbür kenardan in ve altta enine dön: bir dikdörtgen. İçine bir köşeden öbürüne çapraz iki dikiş at. Dört bacağı da böyle sabitle. İpleri kes, çantayı düz bir yere oturt.",
+     "kontrol": "Her bacakta çarpılı bir dikdörtgen say, dört tane olmalı. Çanta otururken yalpalıyorsa köşe çizgileri eşit değildir. İki kolonu birlikte kaldırtıp ağzın düz kaldığını gör.",
+     "hedef": "4 çarpılı dikdörtgen"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-firin-tutacagi",
+   "baslik": "Kapitone fırın tutacağı",
+   "alt": "20 × 20 cm, kareli dikişli, askılı kalın tutacak; yalnız pamuklu ve ısı yansıtan dolguyla",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#C2703D",
+   "kategori": [
+    "makine",
+    "ev-tekstili",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "%100 pamuklu, sık dokuma kumaş (50 × 55 cm)",
+    "%100 pamuk dolgu elyafı, yaprak hâlinde (2 kat, her biri 24 × 24 cm)",
+    "Mutfak tutacağı için üretilmiş, ısı yansıtan yaprak dolgu (1 kat, 24 × 24 cm)",
+    "%100 pamuk dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 90 numara iğne, masura",
+    "Kumaş makası",
+    "Cetvel ve terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Malzemeyi denetle ve kes",
+     "anlatim": "Kumaşın, elyafın ve ipliğin etiketinde %100 pamuk yazdığını gör; polyester sıcak kapta eriyip ele yapışabilir. Isı yansıtan dolgu, tutacak için satılan cinsten olsun. Kumaştan iki tane 24 × 24 cm kare, iki tane 20 × 9 cm ve iki tane 24 × 9 cm kenar şeridi, bir tane 12 × 8 cm askı parçası kes. Dolguları 24 × 24 cm kes. Kalın dolguda makası zorlama, parmaklarını ağızdan çek.",
+     "kontrol": "Dolgu ve iplik etiketlerini kameraya okutmasını iste. Polyester yazıyorsa ya da ne olduğu bilinmiyorsa durdur, bu işte kullanılmasın. Sonra yedi kumaş parçasını saydır.",
+     "hedef": "2 kare, 4 şerit, 1 askı, 3 dolgu"
+    },
+    {
+     "baslik": "Beş katı üst üste diz",
+     "anlatim": "Bir kumaş kareyi yüzü altta ser. Üstüne sırayla bir pamuk elyaf, ısı yansıtan dolgu, ikinci pamuk elyaf koy. Isı yansıtan katın hangi yüzü sıcağa bakacak, paketinde yazar. En üste ikinci kumaş kareyi yüzü yukarı koy. Ortadan kenarlara doğru elinle düzle, 9 noktadan toplu iğneyle bütün katları tuttur.",
+     "kontrol": "Yan kenarı yakın çekimde göstersin ve katları say: beş olmalı. Kumaşın tersi dışarı bakıyorsa iğneleri çıkarıp o kareyi çevirtsin.",
+     "hedef": "5 kat: kumaş, 3 dolgu, kumaş"
+    },
+    {
+     "baslik": "Kapitone çizgilerini çiz",
+     "anlatim": "Kapitone, katları kaymasın diye baştan başa dikişle birbirine tutturmaktır. Üst kumaşa sol kenardan 4, 8, 12, 16, 20 cm uzakta beş dikey çizgi çiz. Aynı ölçülerle üst kenardan beş yatay çizgi daha çiz. Böylece 4 cm'lik karelerden bir ağ oluşur.",
+     "kontrol": "Beş dikey, beş yatay çizgi say. Kareler gözle görülür biçimde baklavaya dönmüşse ikinci takım birinciye dik değildir; yatayları silip kenardan yeniden ölçtür.",
+     "hedef": "10 çizgi, 4 cm ara"
+    },
+    {
+     "baslik": "Çizgileri dik",
+     "anlatim": "Makine kapalıyken pamuk ipliği üste ve masuraya tak, dikiş uzunluğunu 3,5 yap. Önce ortadaki dikey çizgiyi, sonra ondan dışarı doğru ötekileri dik. Yatayları da ortadan başlayarak bitir. Kalın katı iki elinle hafifçe düzleyip yavaş ilerle, parmakların iğneden 3 cm uzakta olsun. Yaklaşan toplu iğneyi durup çıkar.",
+     "kontrol": "Arka yüzü de göstersin: kumaşta kırışık birikmiş mi? Kırışık varsa çizgiler kenardan ortaya dikilmiştir ya da iğne azdır; o tek çizgiyi söküp katı düzleyerek yeniden geçmesini söyle.",
+     "hedef": "Dikiş uzunluğu 3,5"
+    },
+    {
+     "baslik": "20 cm kareye kırp",
+     "anlatim": "Dikişler kareyi biraz çeker, bu yüzden pay bırakmıştık. Ortadaki iki çizginin kesiştiği noktadan sola, sağa, yukarı ve aşağı 10 cm ölç, 20 × 20 cm bir kare çiz. Beş katı birlikte, makası dik tutarak çizgiden kes. Eline sığmayan kalınlıkta küçük hamlelerle kes, öbür elini kesimin gerisinde tut.",
+     "kontrol": "Dört kenarı ve iki köşegeni ölçtür; köşegenler birbirine eşitse kare düzgündür. Fark 5 mm'den fazlaysa uzun köşegenin uçlarından ince bir dilim aldır.",
+     "hedef": "20 × 20 cm"
+    },
+    {
+     "baslik": "Şeritleri ve askıyı ütüle",
+     "anlatim": "Dört kenar şeridini, yüzü dışarıda kalacak biçimde boyuna ortadan katla ve ütüle: 4,5 cm enli olurlar. Ütü sıcakken tabanına dokunma, dik bırak. Askı parçasının 12 cm'lik kenarlarını ortaya katla, sonra baştan kapat: 2 × 12 cm bir şerit. İki uzun kenarını 2 mm içeriden dik.",
+     "kontrol": "Şeritlerin katlı ve kesik kenarını ayrı ayrı göstersin. Şeridin tersi dışarı bakıyorsa açıp öbür yöne katlat. Askıda içe katlanan kenar dışarı çıktıysa yeniden ütület.",
+     "hedef": "Şerit 4,5 cm, askı 2 × 12 cm"
+    },
+    {
+     "baslik": "İki yan kenarı kapla",
+     "anlatim": "20 cm'lik şeritlerden birini tutacağın ön yüzünde sol kenara koy; şeridin kesik kenarları tutacağın kenarıyla aynı hizada, katı ortaya baksın. 1 cm payla dik. Şeridi kenarın üstünden arkaya sar, katı arkadaki dikiş izini en az 5 mm geçsin, iğnele. Ön yüzden, şeridin hemen dibinden dik; dikiş arkadaki katı yakalar. Sağ kenara da aynısını yap.",
+     "kontrol": "Arkada katlı kenarın baştan sona yakalandığına bak. Kaçan bir bölüm varsa şeridi arkada biraz daha aşağı çektirip oradan bir kez daha geçir.",
+     "hedef": "2 yan kenar, 1 cm pay"
+    },
+    {
+     "baslik": "Üst kenar ve askı",
+     "anlatim": "Askıyı ortadan katla; tutacağın arkasında, üst sol köşeden 2 cm içeriye, kesik uçları üst kenarla hizalı koy ve 0,5 cm'den dik. 24 cm'lik şeridi ön yüzde üst kenara, iki yandan 2'şer cm taşacak biçimde yerleştir, 1 cm payla dik. Taşan uçları önce arkaya katla, sonra şeridi arkaya sar. Askıyı yukarı kaldırıp şeridin üstüne iğnele. Ön yüzden şeridin dibinden dik, askı da yakalansın. Alt kenarı askısız kapla.",
+     "kontrol": "Köşelerde kesik uç görünmemeli, askı yukarı bakmalı. Köşeden tüy çıkıyorsa taşan uç içeri katlanmadan sarılmıştır; son birkaç dikişi söküp ucu içeri sokturmak yeter.",
+     "hedef": "4 kenar kaplı, 1 askı"
+    },
+    {
+     "baslik": "Denetle ve doğru kullan",
+     "anlatim": "İçinde unutulmuş toplu iğne kalmadığını elinle dikkatle yoklayarak ve ışığa tutarak denetle, 20 iğneyi say. İlk denemeyi ılık bir kapla yap. Tutacağı yalnız kuru kullan; ıslak kumaş ısıyı hemen eline geçirir. Ateşin üstüne yaklaştırma, ısıtma aletinin içine koyma, kabı uzun süre elinde tutma. Yıprandığında ya da yandığında yenisini dik.",
+     "kontrol": "Tutacağın önünü, arkasını ve askısını göstersin, 20 toplu iğneyi saydır. Bir iğne eksikse bulunana kadar kullanılmasın. Isının elini rahatsız edip etmediğini sor; ediyorsa kabı bırakıp iki tutacağı üst üste kullanmasını söyle.",
+     "hedef": "20 iğne sayıldı"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-amerikan-servis",
+   "baslik": "Cepli Amerikan servis, iki kişilik",
+   "alt": "45 × 32 cm, astarlı iki servis; sağında çatal, kaşık ve peçete için cep",
+   "seviye": "Başlangıç",
+   "sure_dk": 120,
+   "renk": "#6C8A6A",
+   "kategori": [
+    "makine",
+    "ev-tekstili",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Ön yüz için düz renk keten ya da pamuklu (100 × 40 cm, yıkanıp ütülenmiş)",
+    "Arka yüz ve cepler için ince çizgili pamuklu (100 × 60 cm, yıkanıp ütülenmiş)",
+    "Ön kumaşın renginde polyester dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 80 numara iğne, dolu masura",
+    "Kumaş makası",
+    "Uzun cetvel ve terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Ucu küt çubuk ya da tahta kaşık sapı",
+    "Ütü ve ütü masası",
+    "Denemek için bir çatal, bir kaşık ve bir peçete"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ön, arka ve cepleri kes",
+     "anlatim": "Düz kumaştan iki tane 47 × 34 cm ön yüz çiz. Çizgiliden iki tane 47 × 34 cm arka yüz ve iki tane 16 × 20 cm cep çiz; cepte çizgiler 20 cm'lik kenara paralel gitsin. Bütün ölçülerde 1 cm dikiş payı var. Çizgiden kes, makas açıkken parmaklarını ağzına uzatma.",
+     "kontrol": "Bir ön ile bir arkayı üst üste koydurup dört köşeye bak. Taşan kenar varsa o fazlayı kestir. Cepte çizgiler enine duruyorsa parça yan kesilmiştir, kalan kumaştan yenisini aldır.",
+     "hedef": "2 ön, 2 arka, 2 cep"
+    },
+    {
+     "baslik": "Cep ağzını dik",
+     "anlatim": "Cebin 16 cm'lik bir kenarını tersine 1 cm kıvırıp ütüle, sonra 2 cm daha kıvırıp ütüle. Ütünün altına parmak sokma, işin bitince dik koy. Makineyi kapalıyken ipliklendir, düz dikiş ve 2,5 uzunluk seç, önce bir artıkta dene. Kıvrımın alt kenarından 2 mm içeriden dik; elin iğnenin yanında kalsın. Öbür cebe de aynısını yap.",
+     "kontrol": "Kıvrımı ters yüzden göstersin, dikiş kenarı yakalıyor mu? Yakalamadığı yer varsa kumaşı tersinden bakarak dikmesi kolay olur. Cep boyu bu adımda 17 cm kalmalı.",
+     "hedef": "2 cm cep ağzı"
+    },
+    {
+     "baslik": "Cebin yanlarını kıvır",
+     "anlatim": "İki yan kenarı tersine 1 cm kıvırıp ütüle. Cep şimdi 14 cm enli, 17 cm boylu. Alt kenarı kıvırma; o kesik kenar servisin alt dikişinde saklanacak. Köşelerde kıvrımın dışarı taşmamasına bak, taşıyorsa ütülemeden önce içeri it.",
+     "kontrol": "Cebin enini hem üstte hem altta ölçtür. Altta geniş, üstte dar çıkıyorsa kıvrım eğridir; ütü izini düzleyip cetvelle yeniden kıvırsın.",
+     "hedef": "14 × 17 cm cep"
+    },
+    {
+     "baslik": "Cebi ön yüze dik",
+     "anlatim": "Ön parçayı yüzü yukarı, 47 cm'lik kenarı önüne gelecek biçimde koy. Cebi yüzü yukarı, sağ kesik kenardan 4 cm içeriye, alt kesik kenarları aynı hizada yerleştir ve iğnele. Sağ yandan başlayıp aşağı, sonra sol yanı dik; kenardan 2 mm içeride kal. Alt kenarı ayrıca 0,5 cm'den tuttur. Ağzın iki ucunda üç kez gidip gel, en çok zorlanan yer orasıdır.",
+     "kontrol": "Cebe elini sokup göstersin, ağız üstte ve açık olmalı. Üst kenarı da diktiyse yalnız orayı söktür. Cep yana yatık duruyorsa sağ kenarla arasını iki yerde ölçtürüp düzelt.",
+     "hedef": "Sağdan 4 cm, alt kenarla hizalı"
+    },
+    {
+     "baslik": "Ön ile arkayı birleştir",
+     "anlatim": "Arka yüzü, cepli ön yüzün üstüne güzel yüzler birbirine bakacak biçimde koy ve çevresini iğnele. Sol kenarın ortasına 10 cm aralıklı iki işaret yap; aradan çevireceksin, dikme. İlk işaretten geri dikişle başla, dört kenarı 1 cm payla dolaş, ikinci işarette geri dikişle bitir. Köşede iğne kumaştayken ayağı kaldırıp dön.",
+     "kontrol": "Boşluğun solda, yani cepsiz tarafta kaldığını gör. Cebin üstüne denk geldiyse o yanı kapatıp öbür yanda açtır. Köşeler yuvarlaksa sivriltmek için bir kez daha dönerek dikmesini söyle.",
+     "hedef": "Solda 10 cm boşluk"
+    },
+    {
+     "baslik": "Köşeleri incelt ve çevir",
+     "anlatim": "Dört köşeyi dikişe 3 mm kala çapraz kırp. Makasın ucuyla dikişi zedelememek için kesmeden önce nereye varacağına bak. Elini boşluktan sokup karşı köşeyi tut, dışarı çek; kalanı arkasından gelir. Köşeleri küt çubukla azar azar it. Sivri bir şey kullanma, kumaşı deler.",
+     "kontrol": "Servisi düz sermesini iste, dört köşe de dik görünmeli. Bir köşe küt kaldıysa içinde kumaş birikmiştir; tersine alıp payı biraz daha inceltsin.",
+     "hedef": "4 dik köşe"
+    },
+    {
+     "baslik": "Ütüle ve çevreyi dik",
+     "anlatim": "Kenar dikişlerini parmakla yuvarlayıp tam kenara getir, ütüle. Boşluğun paylarını 1 cm içeri kıvır, ütüle ve iğnele. Şimdi bütün çevreyi kenardan 5 mm içeriden dik; bu dikiş boşluğu da kapatır. Cebin alt kenarına gelince yavaşla, orada kumaş dört kattan kalındır. Bittiğinde ipleri dibinden kes.",
+     "kontrol": "Boşluğun olduğu yeri iki yüzden yakın çekimde göstersin. Arka kat dikişe girmediyse o bölümü yeniden iğneletip üstünden geçir. Çevre dikişi cep ağzını kapatıyorsa söktür.",
+     "hedef": "Kenardan 5 mm üst dikiş"
+    },
+    {
+     "baslik": "İkinciyi yap, ikisini eşle",
+     "anlatim": "İkinci servisi de aynı sırayla bitir: cep ağzı, cep yanları, cebi dikme, birleştirme, çevirme, çevre dikişi. Sonra iki servisi üst üste koyup karşılaştır. Cebe katlanmış peçeteyi, çatalı ve kaşığı koy. Yıkarken etiketteki en düşük dereceyi seç, nemliyken ütülersen köşeler düz kalır.",
+     "kontrol": "İki servisi yan yana, cepleri dolu göstersin. Cepler farklı yükseklikteyse alt kenar hizası kaymıştır; kullanıma engel değil, ama düzeltmek isterse cep dikişini söküp yeniden hizalatabilirsin.",
+     "hedef": "2 servis, 45 × 32 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-kisa-perde",
+   "baslik": "Mutfak penceresine kısa perde",
+   "alt": "Kendi pencerene göre ölçtüğün, çubuk tüneli dikili, üstü fırfırlı yarım perde",
+   "seviye": "Başlangıç",
+   "sure_dk": 100,
+   "renk": "#A9B8C6",
+   "kategori": [
+    "makine",
+    "ev-tekstili"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Işık geçiren ince pamuklu ya da keten (160 × 80 cm, önceden yıkanıp ütülenmiş; 100 cm çubuk ve 60 cm perde boyu için)",
+    "Yaylı perde çubuğu (100 cm, en çok 1,5 cm çapında)",
+    "Kumaş renginde polyester dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 80 numara iğne, dolu masura",
+    "Kumaş makası",
+    "Çelik şerit metre ya da mezura",
+    "Uzun cetvel, terzi tebeşiri, not için kâğıt ve kalem",
+    "Toplu iğne (30 adet)",
+    "Ütü ve ütü masası",
+    "Pencereye uzanmak için sağlam bir basamak"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Çubuğu tak, pencereyi ölç",
+     "anlatim": "Yaylı çubuğu çevirerek uzat ve pencere boşluğunun iki yan duvarı arasına, camın yarısı yüksekliğine sıkıştır. Ayağını oynamayan bir basamağa bas. Çubuğun boyunu ölç: örnekte 100 cm. Perdenin alt ucunun nereye geleceğine karar ver ve çubuğun 3 cm üstünden oraya kadar ölç: örnekte 60 cm. Perde alev, ısıtıcı ya da pişirme yüzeyine değmeyecek bir pencere seç.",
+     "kontrol": "Metreyi çubuğun ve pencerenin yanında tutup göstersin. Ölçüyü çubuğun altından aldıysa üstteki 3 cm'i eklet. Pencerenin yakınında alev ya da ısıtıcı varsa başka pencere seçmesini iste.",
+     "hedef": "Örnek: çubuk 100 cm, perde boyu 60 cm"
+    },
+    {
+     "baslik": "Kesim ölçünü hesapla",
+     "anlatim": "Büzgü için kumaş çubuktan bir buçuk kat geniş olur. Kesim eni: çubuk boyu × 1,5, artı yan kıvrımlar için 6 cm. Örnekte 150 + 6 = 156 cm. Kesim boyu: perde boyu artı 14 cm; bunun 8 cm'i üst tünele, 6 cm'i alt kıvrıma gider. Örnekte 60 + 14 = 74 cm. Kendi sayılarını kâğıda yaz.",
+     "kontrol": "Kâğıttaki hesabı kameraya tutsun, sen de aynı sayılarla yeniden yap. Sonuç tutmuyorsa büyük olasılıkla 14 cm ya da 6 cm unutulmuştur. Kumaş küçükse büzgüyü 1,5 yerine 1,3 kat al.",
+     "hedef": "Örnek kesim: 156 × 74 cm"
+    },
+    {
+     "baslik": "Kumaşı düz kes",
+     "anlatim": "Kumaşı büyük bir masaya ya da temiz zemine ser. Bir köşeden başlayarak cetvelle dik açılı dikdörtgeni çiz: örnekte 156 cm en, 74 cm boy. Kesmeden önce iki köşegeni ölç, eşitse köşeler diktir. Uzun hamlelerle kes, kumaşı tutan elin makasın arkasında kalsın.",
+     "kontrol": "İki köşegenin ölçüsünü sesli okutmasını iste. Arada 1 cm'den fazla fark varsa kumaş kaymıştır; kesmeden önce düzletip çizdir, yoksa perde asılınca yamuk durur.",
+     "hedef": "İki köşegen eşit"
+    },
+    {
+     "baslik": "Yan kenarları kıvır ve dik",
+     "anlatim": "Kısa kenarlar perdenin yanlarıdır. Her birini tersine 1 cm, sonra 2 cm daha kıvır ve ütüle; ütüyü ince kumaşta düşük ayarla başlat, parmaklarını buhardan uzak tut. İğnele. Makine kapalıyken iplikleri tak, 2,5 uzunlukla bir artıkta dene. Kıvrımın iç kenarından 2 mm içeriden dik, parmakların iğneye yaklaşmasın.",
+     "kontrol": "İnce kumaş büzülüyor mu diye dikişe yakından bak. Büzülüyorsa üst iplik gerginliğini bir kademe azaltıp artıkta denesin. Kıvrımın içinden kesik kenar görünmemeli.",
+     "hedef": "Her yanda 1 cm + 2 cm"
+    },
+    {
+     "baslik": "Üst kenarı katla",
+     "anlatim": "Üst kenarı tersine 1 cm kıvırıp ütüle. Sonra 7 cm daha kıvırıp ütüle ve 10 cm arayla iğnele. Bu 7 cm'in üstteki 3 cm'i çubuğun üstünde duran fırfır, alttaki 4 cm'i çubuğun geçeceği tünel olacak. Katlı üst kenardan 3 cm aşağıya, boydan boya bir tebeşir çizgisi çiz.",
+     "kontrol": "Kıvrımın derinliğini iki uçta ve ortada ölçtür. 7 cm'den dar yer varsa çubuk sıkışır, orayı açıp yeniden ütület. Yan kıvrımlar üst üste düz binmeli.",
+     "hedef": "7 cm kıvrım, 3 cm çizgi"
+    },
+    {
+     "baslik": "Tüneli iki sıra dikişle kur",
+     "anlatim": "İlk olarak kıvrımın alt kenarını, kenardan 2 mm içeriden baştan sona dik. Sonra 3 cm'deki tebeşir çizgisini dik. İki dikişin arası yaklaşık 4 cm'lik bir tünel, üstü serbest fırfırdır. Tünelin iki yan ucunu dikme; çubuk oradan girecek. Her dikişin başında ve sonunda geri dikiş yap.",
+     "kontrol": "Perdenin yan ucunu kameraya çevirtip tünelin ağzını göster dedir. Ağız kapanmışsa yalnız o birkaç dikişi söktür. İki sıra birbirine yaklaşıyorsa darlık yerini çubukla denetsin.",
+     "hedef": "Yaklaşık 4 cm tünel"
+    },
+    {
+     "baslik": "Asıp alt boyu işaretle",
+     "anlatim": "Çubuğu al, tünelden yavaşça geçir; ucu dikişe takılırsa zorlama, geri çekip çevir. Perdeyi yerine as ve büzgüyü eşit dağıt. Basamaktan inerken perdeye tutunma. Alt ucun gelmesini istediğin yeri iki yanda ve ortada toplu iğneyle işaretle. Sonra çubuğu çıkar. Kesim doğruysa iğneler alt kesik kenardan 6 cm yukarıda olur.",
+     "kontrol": "Asılı perdeyi bütünüyle göstersin, üç iğne aynı hizada mı? Bir yan aşağıdaysa önce çubuğun yatay olduğuna baktır; çubuk eğikse kumaşı değil çubuğu düzelt.",
+     "hedef": "3 işaret, alttan 6 cm"
+    },
+    {
+     "baslik": "Alt kıvrımı dik ve as",
+     "anlatim": "Alt kenarı tersine 1 cm, sonra 5 cm daha kıvır; katın iğne işaretlerinden geçtiğini gör. Ütüle, iğnele, kıvrımın üst kenarından 2 mm içeriden dik. Derin alt kıvrım perdenin düz inmesini sağlar. İp uçlarını kes, işaret iğnelerini çıkar ve 30 iğnenin hepsini say. Perdeyi çubuğa geçirip yerine as.",
+     "kontrol": "Pencereyi karşıdan göstersin: alt kenar pencereye paralel, fırfır dik duruyor mu? Alt kenar dalgalıysa kıvrım dikilirken çekilmiştir; ütüyle buhar verip düzleyebilir, geçmezse yeniden dikilir.",
+     "hedef": "5 cm alt kıvrım"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-dugmeli-kirlent",
+   "baslik": "Arkadan düğmeli kırlent kılıfı",
+   "alt": "40 × 40 cm yastık için, arkası üç düğmeyle açılan, yıkanabilir kılıf",
+   "seviye": "Orta",
+   "sure_dk": 130,
+   "renk": "#8C4B5A",
+   "kategori": [
+    "makine",
+    "ev-tekstili",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Orta kalınlıkta düz renk pamuklu (90 × 60 cm, önceden yıkanmış)",
+    "40 × 40 cm iç yastık",
+    "3 yassı düğme (20 mm çap, 3 mm kalınlık)",
+    "Ütüyle yapışan ince tela (iki şerit, her biri 42 × 4 cm)",
+    "Kumaş renginde polyester dikiş ipliği",
+    "İlik programlı dikiş makinesi, düz dikiş, zikzak ve ilik ayakları, 80 numara iğne, masura",
+    "El dikişi iğnesi ve dikiş sökücü",
+    "Kumaş makası",
+    "Cetvel ve terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Ucu küt çubuk",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ön ve iki arka parçayı kes",
+     "anlatim": "Kumaştan bir tane 42 × 42 cm ön, iki tane 42 × 28 cm arka parça kes. İki arka parça ortada üst üste bineceği için toplamları önden uzundur. Dikiş payı her kenarda 1 cm. Keserken kumaşı kaldırma, makasın alt ağzı masada kaysın; öbür elinin parmaklarını çizginin üstünden çek.",
+     "kontrol": "İki arka parçayı üst üste koydurup 42 cm'lik kenarların eşit olduğuna bak. Biri 28 cm'den kısaysa düğme kapağı dar kalır, o parçayı yeniden kestirmek gerekir.",
+     "hedef": "Ön 42 × 42 cm, 2 arka 42 × 28 cm"
+    },
+    {
+     "baslik": "Düğme bantlarını hazırla",
+     "anlatim": "Her arka parçanın bir 42 cm'lik kenarına, ters yüzde, kenardan 1 cm içeriye 4 cm enli tela şeridini koy; pütürlü yüz kumaşa baksın. Buharsız ütüyü kaydırmadan 10 saniye bastır, tabana elini değdirme. 5 dakika soğuyunca kenarı 1 cm, sonra 4 cm daha kıvır ve ütüle; tela içeride kalır. Makineyi kapalıyken ipliklendir, kıvrımın iç kenarından 2 mm içeriden düz dik.",
+     "kontrol": "İki parçada da 4 cm enli, diri bir bant görünmeli. Bant dalgalıysa tela kaymıştır ya da ütü sürüklenmiştir. Parçanın boyu bu adımda 23 cm'ye inmiş mi, cetvelle göstersin.",
+     "hedef": "2 bant, 4 cm; parça boyu 23 cm"
+    },
+    {
+     "baslik": "İlik yerlerini işaretle",
+     "anlatim": "Bir arka parça üstte duracak ve ilikler ona açılacak. Bandın yüzünde sol kenardan 11, 21, 31 cm uzağa birer işaret koy. Her işarette bandın ortasına, bandın uzun kenarına dik duran 23 mm'lik bir çizgi çiz: düğmenin 20 mm çapı artı 3 mm kalınlığı. Bandın iki kenarında yaklaşık 8 mm boş kalır.",
+     "kontrol": "Çizgiler bandın enine doğru uzanmalı, boyuna değil. Boyuna çizildiyse kılıf gerilince düğme kendiliğinden kayıp açılır; silip dik yönde yeniden çizdir.",
+     "hedef": "11, 21, 31 cm; ilik 23 mm"
+    },
+    {
+     "baslik": "Önce artıkta bir ilik dene",
+     "anlatim": "Makineyi kapatıp ilik ayağını tak. Kılavuz kitabında otomatik ilik yazıyorsa düğmeyi ayağın arkasındaki yuvaya koy, yanındaki kolu aşağı indir. Dört aşamalıysa her kenar için düğmeyi sırayla çevir. Katlanmış, telalı bir artıkta iliği dik; parmakların ayağın ve iğnenin uzağında dursun. Dikiş sökücüyü kendinden uzağa tutup ortasını aç ve düğmeyi geçir.",
+     "kontrol": "Deneme iliğinden düğmenin geçişini izlet. Zorlanıyorsa ilik boyunu 2 mm uzattır, kendiliğinden düşüyorsa kısalttır. İki dolgun kenar birbirine değiyorsa kesmeden önce sıklığı azalttır.",
+     "hedef": "1 deneme iliği"
+    },
+    {
+     "baslik": "Üç iliği dik ve aç",
+     "anlatim": "Ayağın orta çizgisini işaretli çizgiyle hizala ve üç iliği sırayla dik. Her birinin bitiş ucuna enine bir toplu iğne batır, sökücünün kaçmasını durdurur. Sökücüyü öbür uçtan sok, elini yolundan çekerek iğneye kadar it. Ortada kalan tüyleri kırp.",
+     "kontrol": "Üç ilik aynı hizada ve aynı boyda mı, bantla birlikte göstersin. Bir ilik kayık çıktıysa açmadan söktürüp yeniden diktir; açıldıysa düğmeyi ona göre kaydırmak yeter.",
+     "hedef": "3 açık ilik"
+    },
+    {
+     "baslik": "Düğmeleri dik",
+     "anlatim": "İlikli bandı, öbür arka parçanın bandının tam üstüne bindir, ikisinin de yüzü yukarı baksın. Her iliğin ortasından toplu iğne batırıp alttaki bandı işaretle. Bantları ayır. El iğnesine çift kat iplik tak, uçlarını düğümle. Her düğmeyi işarete koy, deliklerden 4-5 kez geç, sonra ipi düğmenin altında 3 kez dolayıp arkada düğümle. İğneyi iterken parmağını ucunun önüne koyma.",
+     "kontrol": "Üç düğmeyi ilikletip bandın düz durduğuna bak. Kumaş iki düğme arasında kabarıyorsa düğme yerleri kaymıştır; kabaran taraftaki düğmeyi iliğin ortasına denk getirterek yeniden diktir.",
+     "hedef": "3 düğme, bant ortasında"
+    },
+    {
+     "baslik": "Kılıfı birleştir",
+     "anlatim": "Arkayı ilikle; 42 × 42 cm bir kare oldu. Bindirmenin iki yan ucunu 0,5 cm'den dikip tuttur. Ortadaki düğmeyi çöz ki sonunda elin girebilsin. Ön parçayı yüzü yukarı ser, arkayı yüzü aşağı üstüne koy ve iğnele. Düz dikiş ayağını makine kapalıyken tak. Dört kenarı 1 cm payla dik, köşelerde iğne batıkken dön, bindirme üstünde iki kez geç.",
+     "kontrol": "Kapalı karenin içinde düğmelerin saklı kaldığını, dışarıda yalnız ters yüz olduğunu gör. Arka parça yandan taşıyorsa bindirme eksik kalmıştır; dikmeden önce bantları tam üst üste getirsin.",
+     "hedef": "42 cm kareden 40 cm kılıf"
+    },
+    {
+     "baslik": "Temizle, çevir, ilikle",
+     "anlatim": "Köşeleri dikişe 3 mm kala çapraz kırp. Zikzak ayağını tak, dört kenarın payını en 4, uzunluk 2 zikzakla birlikte sar. Ortadaki açıklıktan elini sok, öbür iki düğmeyi de içeriden çöz ve kılıfı yüzüne çevir. Köşeleri küt çubukla çıkar, ütüle. İç yastığı köşe köşe yerleştir, üç düğmeyi ilikle. Düğmeleri küçük çocukların koparamayacağı kadar sağlam tut, gevşeyeni hemen dik.",
+     "kontrol": "Kırlentin önünü ve arkasını göstersin. Köşeler boş kalıyorsa iç yastığın köşesini parmakla iyice yerine oturtsun. Düğme arası açılıp yastık görünüyorsa gergin düğmeyi 3-4 mm kaydırmak işe yarar.",
+     "hedef": "40 × 40 cm, 3 düğmeli kırlent"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-dokuz-kare-yama",
+   "baslik": "Dokuz kareli yama orta örtüsü",
+   "alt": "İki renk dokuz kareden 36 × 36 cm, ince dolgulu masa ortası; yama işine ilk adım",
+   "seviye": "Orta",
+   "sure_dk": 140,
+   "renk": "#4A6FA5",
+   "kategori": [
+    "makine",
+    "ev-tekstili",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Lacivert pamuklu, 5 kare için (45 × 30 cm)",
+    "Krem desenli pamuklu, 4 kare için (30 × 30 cm)",
+    "Arka yüz için krem pamuklu (40 × 40 cm)",
+    "İnce pamuk yaprak dolgu (40 × 40 cm)",
+    "Kare şablonu için karton (15 × 15 cm)",
+    "Krem polyester ya da pamuk dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 80 numara iğne, dolu masura",
+    "Kumaş makası ve kartonu kesmek için ayrı bir makas",
+    "Cetvel ve terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Ucu küt çubuk",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Karton kareyi hazırla",
+     "anlatim": "Kartona cetvelle 14 × 14 cm bir kare çiz, köşegenlerinin eşit olduğuna bak ve eski makasla kes. Kumaş makasını kartonda kullanma, körelir. Makasta öbür elinin parmaklarını kesim yolundan uzak tut. Bu kare bitince 12 cm görünecek, çünkü her kenarında 1 cm dikiş payı var. Yama işinde bütün kareler aynı boyda olmalı, bu yüzden tek şablon kullanıyoruz.",
+     "kontrol": "Kartonun iki köşegenini cetvelle ölçüp göstersin. Fark 2 mm'yi aşıyorsa yeni bir kare çizdir; buradaki küçük yanlış dokuz kez tekrarlanır.",
+     "hedef": "14 × 14 cm şablon"
+    },
+    {
+     "baslik": "Dokuz kareyi kes",
+     "anlatim": "Kumaşları ütüle; ütüyü bırakırken dik koy, tabanına dokunma. Şablonu lacivertin tersine koy, kumaşın dokuma ipleri kare kenarına paralel gelsin. Çevresini tebeşirle çiz: bir sırada 3, altında 2 kare. Krem kumaşa 2'şerli iki sıra hâlinde 4 kare çiz. Hepsini çizginin tam üstünden kes.",
+     "kontrol": "Kareleri renk renk istifletip kenarlara bak. Bir kare çıkıntı yapıyorsa şablonu üstüne koyup fazlayı aldır. Kare baklava gibi esniyorsa verev kesilmiştir, yenisini kestir.",
+     "hedef": "5 lacivert, 4 krem kare"
+    },
+    {
+     "baslik": "Kareleri sırala",
+     "anlatim": "Kareleri masaya üç sıra, üç sütun diz. Üst sıra lacivert, krem, lacivert. Orta sıra krem, lacivert, krem. Alt sıra yine lacivert, krem, lacivert. Köşeler ve orta lacivert oldu. Her sıranın en soldaki karesine tebeşirle 1, 2, 3 yaz ki dikerken karışmasın.",
+     "kontrol": "Tepeden bütün düzeni göstersin; dama tahtası gibi, aynı renk yalnız çapraz komşu olmalı. Yan yana iki aynı renk varsa orta sırayı kontrol ettir.",
+     "hedef": "3 × 3 düzen"
+    },
+    {
+     "baslik": "Üç sırayı dik",
+     "anlatim": "Makineyi kapalıyken ipliklendir, uzunluğu 2,5 yap, artıkta dene. Birinci sıranın ilk iki karesini yüz yüze koy, birbirine değen kenarlarını 1 cm payla dik. Aç, üçüncü kareyi ortadakinin boş kenarına aynı biçimde ekle. Parmaklarını iğneden uzak tut, kumaşı çekme. İkinci ve üçüncü sırayı da dik. Elinde 38 × 14 cm üç şerit olur.",
+     "kontrol": "Bir şeridin boyunu cetvelle ölçtür: 38 cm. Birkaç milimetre kısa çıkıyorsa paylar 1 cm'den geniştir; plakadaki 1 cm çizgisini göstertip kalan şeritlerde ona uydur.",
+     "hedef": "3 şerit, 38 × 14 cm"
+    },
+    {
+     "baslik": "Payları laciverte yatır",
+     "anlatim": "Her şeridin tersinde bütün dikiş paylarını lacivert kareye doğru ütüyle yatır. Böylece birinci ve üçüncü sırada paylar dışa, ikinci sırada ortaya bakar. Sıralar üst üste gelince kabartılar birbirine geçer ve köşeler kolay çakışır. Ütüyü sürüklemek yerine kaldırıp bastır, yoksa kareler esner.",
+     "kontrol": "Şeritlerin tersini göstersin ve payların yönünü izle. Biri krem tarafa yatmışsa o dikişi yeniden ütület. Yüzde dikiş yerinde küçük bir kat kalmışsa parmakla açıp bastırsın.",
+     "hedef": "Bütün paylar laciverte doğru"
+    },
+    {
+     "baslik": "Sıraları birleştir",
+     "anlatim": "Birinci ve ikinci şeridi yüz yüze koy. Önce iki dikiş yerini parmakla yokla; ters yöne yatan paylar birbirine kilitlenince tam o noktalara iğne batır. Sonra uçları iğnele. 1 cm payla dik, iğneleri ayak gelmeden çıkar. Üçüncü şeridi ikinciye ekle. İki uzun payı aşağı doğru ütüle.",
+     "kontrol": "Dört karenin buluştuğu dört noktaya yakından bak. Kayma 2 mm'den azsa bırak, daha fazlaysa o noktadan 3 cm söktürüp iğneleterek yeniden diktir.",
+     "hedef": "38 × 38 cm yama yüzü"
+    },
+    {
+     "baslik": "Üç katı diz ve çevreyi dik",
+     "anlatim": "Arka kumaşı ve dolguyu 38 × 38 cm kes. Altta dolgu, üstünde arka kumaş yüzü yukarı, en üstte yama yüzü aşağı bakacak biçimde diz ve iğnele. Bir kenarın ortasında 12 cm boşluk işaretle. Boşluğun bir ucundan geri dikişle başla, çevreyi 1 cm payla dolaş, öbür ucunda bitir. Köşelerde iğne batıkken kumaşı çevir.",
+     "kontrol": "Dikmeden önce kenardan katları saydır: en altta dolgu olmalı. Dolgu iki kumaşın arasında kaldıysa çevrilince dışarı çıkar, sırayı düzeltsin. Dikişten sonra 12 cm boşluğu göstersin.",
+     "hedef": "3 kat, 12 cm boşluk"
+    },
+    {
+     "baslik": "Çevir ve boşluğu kapat",
+     "anlatim": "Köşeleri dikişe 3 mm kala çapraz kes. Dikiş payındaki dolguyu, dikişe değmeden 3 mm'ye kadar kırp, kenar incelsin. Elini arka kumaş ile yamanın arasına sok ve işi yüzüne çevir; dolgu içeride kalır. Köşeleri küt çubukla çıkar. Boşluğun paylarını içeri kıvırıp iğnele. Bütün çevreyi kenardan 3 mm içeriden dik, boşluk da kapansın.",
+     "kontrol": "İki yüzü de göstersin, dolgu hiçbir yerden görünmemeli. Yanlış aralıktan çevirdiyse geri aldırıp iki kumaşın arasını buldur. Kenar bir yerde kat kalmışsa ütüyle düzletmeden diktirme.",
+     "hedef": "36 × 36 cm, 3 mm çevre dikişi"
+    },
+    {
+     "baslik": "Yama çizgilerini kapitone dik",
+     "anlatim": "Kapitone, üç katı birbirine tutturan dikiştir. Dört uzun yama dikişini, ikisi boyuna ikisi enine, ortadan dışarı doğru iğnele. Dikiş uzunluğunu 3 yap ve yüzden, tam iki rengin birleştiği oluğun içinden baştan sona dik. Ellerini iki yana koyup katları düz tut. İpleri kes, örtüyü ütüle; sıcakken elini tabana yaklaştırma.",
+     "kontrol": "Arka yüzde dört çizgi, dokuz eşit göz oluşturmalı. Arkada pile olduysa o çizginin yarısını söktürüp kumaşı düzleyerek, daha sık iğneyle yeniden dikmesini söyle.",
+     "hedef": "4 çizgi, dikiş uzunluğu 3"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-rulo-kalemlik",
+   "baslik": "On iki gözlü rulo kalemlik",
+   "alt": "Serince 38 × 22 cm; her kaleme ayrı göz, sarıp şeritle bağlanan kumaş kalemlik",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#D39B2A",
+   "kategori": [
+    "makine",
+    "aksesuar",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Dış yüz için orta kalınlıkta pamuklu (45 × 30 cm)",
+    "Astar ve cep için pamuklu poplin (45 × 50 cm)",
+    "Pamuklu şerit (80 cm, 1 cm enli)",
+    "Cepten farklı renkte polyester dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 80 numara iğne, dolu masura",
+    "Kumaş makası",
+    "Cetvel ve yıkanınca çıkan kumaş kalemi",
+    "Toplu iğne (20 adet)",
+    "Ucu küt çubuk",
+    "Ütü ve ütü masası",
+    "Denemek için 12 kalem (en çok 17,5 cm boyunda)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Üç dikdörtgeni kes",
+     "anlatim": "Dış kumaştan 40 × 24 cm bir parça, poplinden yine 40 × 24 cm iki parça kes; biri astar, biri cep. Ölçülerin içinde her kenar için 1 cm dikiş payı var. Makası tutmayan elini kesim çizgisinin en az bir karış gerisinde bırak, kumaşı oradan düzle.",
+     "kontrol": "Üç parçayı üst üste, kısa kenarları aynı yönde koydursun. Biri dar geliyorsa kalem gözleri de daralır; o parçayı yeniden kestirmek sonradan söktürmekten kolaydır.",
+     "hedef": "3 parça, 40 × 24 cm"
+    },
+    {
+     "baslik": "Cebi katla, ağzını dik",
+     "anlatim": "Cep parçasını yüzü dışarıda kalacak biçimde boyuna katla: 40 × 12 cm olur. Katı ütüyle keskinleştir, parmaklarını buhardan uzak tut. Katlı kenar cebin ağzıdır, o yüzden kıvırmaya gerek yok. Makine kapalıyken iplikleri tak, bir artıkta 2,5 uzunluğu dene. Katlı kenardan 4 mm içeriden boydan boya dik, ellerin iğnenin iki yanında kalsın.",
+     "kontrol": "Dikişin katlı kenarda olduğunu gör. Kesik kenarların bulunduğu tarafa dikildiyse zarar vermez, ama ağız dikişini katlı kenara ayrıca attır.",
+     "hedef": "40 × 12 cm, iki katlı cep"
+    },
+    {
+     "baslik": "Göz çizgilerini çiz",
+     "anlatim": "Astarı yüzü yukarı ser. Cebi üstüne koy: kesik kenarları astarın alt kenarıyla aynı hizada, katlı ağzı yukarıda. İğnele. Sol kesik kenardan 2 cm içeriye, cep boyunca ilk dikey çizgiyi çiz. Sonra her 3 cm'de bir çizgi daha çiz; son çizgi 38 cm'ye, yani sağ kenardan 2 cm içeriye düşer. Toplam 13 çizgi, aralarında 12 göz.",
+     "kontrol": "Çizgileri birlikte say: 13. Son çizgi sağ kenara 2 cm'den farklı uzaklıktaysa aralıklar birikerek kaymıştır; cetveli yerinden oynatmadan 2, 5, 8 diye işaretletip yeniden çizdir.",
+     "hedef": "13 çizgi, 3 cm ara"
+    },
+    {
+     "baslik": "On üç çizgiyi dik",
+     "anlatim": "Ortadaki çizgiden başla, sırayla iki yana ilerle; kumaş böyle kaymaz. Her dikişe cebin alt kenarından gir, yukarı çık ve katlı ağzı bir dikiş geç. Orada geri düğmesiyle kısa bir geri dikiş yapıp sağlamla, kalem en çok burayı zorlar. İplikleri dibinden kes. Yoldaki toplu iğneyi durup çıkar.",
+     "kontrol": "Bir kalemi üç ayrı göze sokmasını iste. Kalem girmiyorsa iki çizgi yaklaşmıştır; dar gözün bir dikişini söktürüp çizginin üstünden diktir. Ağızdaki sağlamlamalar yakın çekimde görünmeli.",
+     "hedef": "12 eşit göz"
+    },
+    {
+     "baslik": "Bağlama şeridini tuttur",
+     "anlatim": "Şeridi ortadan ikiye katla, her kolu 40 cm olur. Dış parçayı yüzü yukarı ser. Şeridin kat yerini sağ kısa kenarın ortasına, kesik kenarla aynı hizaya koy; kollar kumaşın ortasına doğru uzansın. Kattan 0,5 cm içeriden üç kez gidip gelerek dik. Kolları toplayıp ortada tek iğneyle tuttur, çevre dikişine girmesinler.",
+     "kontrol": "Şeridin kolları içeri bakmalı. Dışarı sarkıyorsa kalemlik bitince kolların başı içeride kalır; söküp yönünü değiştirt. Toplanan kolların kenardan en az 3 cm uzakta durduğunu gör.",
+     "hedef": "2 kol, her biri 40 cm"
+    },
+    {
+     "baslik": "Dışı ve astarı birleştir",
+     "anlatim": "Astarı, cebi içeri bakacak biçimde dış parçanın üstüne koy; iki yüz karşılıklı. Şerit yukarı aşağı ortada kalacağı için parçanın yönü önemli değil. Çevreyi iğnele. Cebin olmadığı uzun kenarın, yani üst kenarın ortasında 10 cm boşluk bırak. Geri dikişle başlayıp çevreyi 1 cm payla dik, köşelerde iğne batıkken dön, boşluğun öbür ucunda geri dikişle bitir.",
+     "kontrol": "Boşluk cebin karşısındaki kenarda mı? Cep tarafında kaldıysa orayı kapatıp üst kenarda 10 cm söktür. Şerit kollarından biri dikişe girmişse o bölümü açıp kurtarsın.",
+     "hedef": "Üst kenarda 10 cm boşluk"
+    },
+    {
+     "baslik": "Çevir, ütüle, çevreyi dik",
+     "anlatim": "Köşeleri dikişe 3 mm kala çapraz kırp ve işi boşluktan yüzüne çevir. İçerideki iğneyi çıkar, şerit serbest kalsın. Köşeleri küt çubukla dışarı it. Kenarları ütüle, boşluğun payını 1 cm içeri kıvırıp iğnele. Bütün çevreyi kenardan 3 mm içeriden dik; şeridin dikişe girmemesi için onu yana çek.",
+     "kontrol": "İki yüzü ve dört köşeyi göstersin. Boşluk bölgesinde kumaş ayrılıyorsa kat dikişe yakalanmamıştır, orayı yeniden iğneletip diktir. Kalemi uçtaki göze de sokturup daralmadığını gör.",
+     "hedef": "38 × 22 cm, 3 mm çevre dikişi"
+    },
+    {
+     "baslik": "Kalemleri diz ve sar",
+     "anlatim": "Kalem çizgilerini nemli bir parmakla ya da yıkayarak çıkar. 12 kalemi gözlere uçları yukarı bakacak biçimde koy. Üstte boş kalan 4 cm'lik kısmı kalemlerin üstüne katla, kaymalarını önler. Şeridin olmadığı uçtan başlayıp sıkıca sar. Kolları ruloya ters yönlerde bir kez dolayıp fiyonk bağla. Sivri kalemleri küçük çocuktan uzakta sakla.",
+     "kontrol": "Bağlı ruloyu yatay ve dik tutturup kalem kaymadığını izle. Kalem dışarı çıkıyorsa üst parça katlanmamıştır ya da kalem 17,5 cm'den uzundur. Şerit fiyonga yetmiyorsa ruloyu daha sıkı sarsın.",
+     "hedef": "12 kalem, tek fiyonk"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-kumas-sepet",
+   "baslik": "Ağzı kıvrık kumaş saklama sepeti",
+   "alt": "14 × 14 cm tabanlı, 15 cm yüksekliğinde; tela sayesinde kendi başına dik duran sepet",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#7A8F9C",
+   "kategori": [
+    "makine",
+    "ev-tekstili",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Dış yüz için kanvas ya da kalın pamuklu (65 × 30 cm)",
+    "Astar için desenli pamuklu (65 × 30 cm)",
+    "Ütüyle yapışan sert tela (60 × 30 cm)",
+    "Dış kumaşın renginde polyester dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 90 numara iğne, dolu masura",
+    "Kumaş makası",
+    "Cetvel ve terzi tebeşiri",
+    "Toplu iğne (20 adet)",
+    "Ütü bezi olarak ince pamuklu bir parça (30 × 30 cm)",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Altı parçayı kes",
+     "anlatim": "Dış kumaştan iki tane, astardan iki tane 30 × 29 cm parça kes. 30 cm'lik kenar en, 29 cm'lik kenar yüksekliktir. Sert teladan iki tane 28 × 27 cm kes; dikiş paylarına girmesin diye her yandan 1 cm küçüktür. Tela kalındır, makası bastırıp zorlamadan kısa hamlelerle kes ve öbür elini geride tut.",
+     "kontrol": "Telayı dış parçanın ortasına koydurup dört kenarda 1 cm kumaş kaldığını gör. Tela kenara kadar uzanıyorsa dikiş kalınlaşır, fazlasını kestir. En ile yükseklik karışmasın diye alt kenara tebeşirle T yazsın.",
+     "hedef": "4 kumaş 30 × 29 cm, 2 tela 28 × 27 cm"
+    },
+    {
+     "baslik": "Telayı dış parçalara yapıştır",
+     "anlatim": "Dış parçayı tersi yukarı ser, telayı pütürlü yüzü kumaşa bakacak biçimde ortala. Üstüne nemlendirilmiş ince pamuklu bezi koy. Ütüyü pamuk ayarında aynı noktada 15 saniye bastır, kaldır, yanına geç; sürükleme. Buhar parmaklarını yakabilir, bezi kenarından tut. İkinci parçayı da yap ve 10 dakika düz yatırarak soğut.",
+     "kontrol": "Soğuduktan sonra telanın bir köşesini çekerek denesin. Kalkıyorsa o köşeye 15 saniye daha bastırsın. Kumaşın yüzünde kabarcık görünüyorsa o noktaya yüzden, bezle ütü yapmak genellikle düzeltir.",
+     "hedef": "2 telalı dış parça"
+    },
+    {
+     "baslik": "Alt köşelerden kare çıkar",
+     "anlatim": "Dört kumaş parçanın her birinde, alttaki iki köşeye 7 × 7 cm birer kare çiz; ölçüyü kumaşın kesik kenarından al. Kareleri makasla kesip çıkar. Parça şimdi ters duran geniş bir T gibi, altı dar, üstü geniş görünür: alt kenar 16 cm, yan kenarlar 22 cm kaldı. Bu eksikler sepetin düz tabanını oluşturacak.",
+     "kontrol": "Bir parçayı kameraya tutsun: iki eksik köşe de altta olmalı. Kareler üst köşelerden çıkarıldıysa parça baş aşağı çevrilebilir, desen yönü önemli değilse sorun olmaz. Alt kenarı 16 cm okutmayı atlama.",
+     "hedef": "8 kare, 7 × 7 cm; alt kenar 16 cm"
+    },
+    {
+     "baslik": "Dış sepetin yanlarını, altını dik",
+     "anlatim": "İki dış parçayı güzel yüzleri içeride üst üste koy. Yalnız 22 cm'lik iki yan kenarı ve 16 cm'lik alt kenarı iğnele; kare oyukların kenarları açık kalsın. Makine kapalıyken iğneyi ve ipliği tak, uzunluğu 2,5 yap. Üç kenarı ayrı ayrı 1 cm payla dik, her birinin başında ve sonunda geri dikiş yap. Parmakların ayaktan uzakta dursun. Payları iki yana açıp ütüle.",
+     "kontrol": "Üç ayrı dikiş ve iki açık oyuk görünmeli. Oyuk kenarı da dikildiyse söktür, yoksa taban açılmaz. Üst kenarın açık olduğunu elini sokarak göstersin.",
+     "hedef": "2 yan ve alt dikili, oyuklar açık"
+    },
+    {
+     "baslik": "Tabanın köşelerini kapat",
+     "anlatim": "Bir oyuğa iki yandan parmaklarını sok ve aç. Yan dikişi alt dikişin tam üstüne getir; oyuğun kenarları birleşip yaklaşık 12 cm'lik düz bir çizgi olur. İki dikişi birbirine iğnele, sonra uçları. Çizgi boyunca 1 cm payla, bir uçtan öbür uca dik ve ikinci kez üstünden geç. Öbür oyukta aynısını tekrarla: taban kare olur.",
+     "kontrol": "Yan ve alt dikişin karşı karşıya geldiğini yakın çekimde gör. Kaymışsa sepet burulur, iğnelemeyi baştan yaptır. Dikişten sonra sepeti masaya koydurup tabanın düz oturduğuna bak.",
+     "hedef": "14 × 14 cm taban"
+    },
+    {
+     "baslik": "Astarı boşluklu dik",
+     "anlatim": "Astar parçalarını da yüz yüze koy, iki yanını 1 cm payla dik. 16 cm'lik alt kenarın her iki ucundan yalnız 4 cm dik; ortada 8 cm açık kalsın, sepeti buradan çevireceksin. Boşluğun iki ucunda geri dikiş yap. Sonra iki oyuğu, dış sepette yaptığın gibi dikişleri çakıştırarak kapat.",
+     "kontrol": "Elini astarın dibindeki boşluktan geçirip göstersin. 8 cm'den dar geliyorsa telalı sepet zor çıkar; bir iki dikiş söktürüp genişlet. Boşluk yoksa ortadan açtır.",
+     "hedef": "Dipte 8 cm boşluk"
+    },
+    {
+     "baslik": "İki sepeti ağızdan birleştir",
+     "anlatim": "Dış sepeti yüzüne çevir. Astarı tersi dışarıda bırak ve dış sepeti içine sok; iki güzel yüz karşı karşıya gelir. Yan dikişleri çakıştırıp iğnele, kalan kenarı düzle. Ağzı çepeçevre 1 cm payla dik. Tela serttir, sepeti ayağın altında yavaşça döndür ve bir kat dışında hiçbir şeyin alta girmediğine bak.",
+     "kontrol": "Dışarıda astarın tersi, içeride dış sepetin tersi görünmeli. Astarın güzel yüzü dışarıdaysa sepet yanlış yerleşmiştir, dikmeden önce çevirt. Yan dikişler 3 mm'den fazla kaymasın.",
+     "hedef": "Ağızda 1 cm pay"
+    },
+    {
+     "baslik": "Çevir, dibi kapat, ağzı dik",
+     "anlatim": "Dış sepeti astarın dibindeki boşluktan yavaş yavaş çek; tela buruşursa sonra ütüyle düzelir. Boşluğun paylarını içeri kıvır, kenardan 2 mm'den dik. Astarı sepetin içine oturt. Ağız kenarını parmakla yuvarlayıp ütüle, ince bezi araya koy ve sıcak tabana dokunma. Ağzı kenardan 5 mm içeriden çepeçevre dik.",
+     "kontrol": "Ağızda iki kumaşın tam kenarda buluştuğunu gör. Astar dışarı taşıyorsa yeniden yuvarlatıp ütület. Dipteki dikiş içeriden görünür, düz olması yeter; açık kalan yer varsa orayı kapattır.",
+     "hedef": "5 mm ağız dikişi"
+    },
+    {
+     "baslik": "Biçim ver ve kıvır",
+     "anlatim": "Sepeti masaya oturt, tabanın dört yanını parmaklarınla bastırıp köşelerini belirginleştir. Dört dikey köşeyi de tabandan ağza kadar iki parmağın arasında sık. Ağzı dışa 5 cm kıvır; astarın deseni dışarıda bir kuşak gibi görünür. Yükseklik 20 cm'den 15 cm'ye iner. İçine hafif eşya koy: ip yumağı, çorap, oyuncak.",
+     "kontrol": "Sepeti karşıdan ve tepeden göstersin; dik duruyor, tabanı oynamıyor mu? Yan yatıyorsa köşeleri bir kez daha sıktır, kıvrımı her yerde 5 cm'ye eşitlet.",
+     "hedef": "14 × 14 × 15 cm sepet"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-flama-susu",
+   "baslik": "Sekiz üçgenli kumaş flama",
+   "alt": "250 cm uzunluğunda, iki yüzü de düzgün, yıkanıp yeniden asılan bayram ve oda süsü",
+   "seviye": "Başlangıç",
+   "sure_dk": 120,
+   "renk": "#D9776B",
+   "kategori": [
+    "makine",
+    "ev-tekstili",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Dört farklı renk ya da desende pamuklu kumaş (her birinden 50 × 25 cm)",
+    "Katlanmış satılan pamuklu biye, yani kenar şeridi (250 cm, katlı eni 2 cm)",
+    "Şablon için karton (20 × 22 cm)",
+    "Biye renginde polyester dikiş ipliği",
+    "Dikiş makinesi, düz dikiş ayağı, 80 numara iğne, dolu masura",
+    "Kumaş makası ve karton için ayrı bir makas",
+    "Cetvel ve terzi tebeşiri",
+    "Mezura",
+    "Toplu iğne (30 adet)",
+    "Ucu küt çubuk",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Üçgen şablonu çiz",
+     "anlatim": "Kartona 18 cm uzunluğunda yatay bir çizgi çiz ve ortasını, yani 9 cm'yi işaretle. O noktadan çizgiye dik, 20 cm aşağı in ve bir nokta koy. Bu noktayı çizginin iki ucuna birleştir. Üçgeni karton makasıyla kes; keserken kartonu tutan parmaklarını çizginin gerisinde tut. Dikiş payı şablonun içindedir.",
+     "kontrol": "İki uzun kenarın boyunu ölçtür, birbirine eşit olmalı. Eşit değilse tepe noktası ortadan kaymıştır; 9 cm işaretinden dik inmesini cetvelin köşesiyle yeniden yaptır.",
+     "hedef": "18 cm taban, 20 cm boy"
+    },
+    {
+     "baslik": "On altı üçgeni kes",
+     "anlatim": "Kumaşları ütüle, sıcak tabana değme ve ütüyü dik bırak. Her kumaşın tersine, 50 cm'lik kenar boyunca yan yana 4 üçgen çiz: birincisi düz, ikincisi baş aşağı, sırayla. Böyle dizilince dördü 45 cm'ye sığar. Çizgiden kes. Dört kumaştan toplam 16 üçgen çıkar, her flama için aynı renkten 2 tane.",
+     "kontrol": "Üçgenleri renk renk ikişer eşletsin, sekiz çift olmalı. Bir renkten üç üçgen çıktıysa ters düz sıralama yapılmamıştır; artan kumaşta yer yoksa iki yüzü farklı renkte bir flama da olur.",
+     "hedef": "16 üçgen, 8 çift"
+    },
+    {
+     "baslik": "Uzun kenarları dik",
+     "anlatim": "Bir çifti yüzleri içeride üst üste koy, iki uzun kenarını iğnele. 18 cm'lik üst kenar açık kalacak. Makineyi kapalıyken ipliklendir, uzunluğu 2,5 yap, artıkta dene. Üstten başla, 1 cm payla uca doğru in. İğnenin önündeki karşı kenara 1 cm kalınca dur; burası sivri uçtan yaklaşık 2,5 cm yukarıdadır. İğne batıkken ayağı kaldırıp kumaşı çevir, öbür kenardan yukarı çık. Parmakların iğneye yaklaşmasın. Sekiz çifti de dik.",
+     "kontrol": "Bir flamanın ucunu yakından göstersin, dikiş V biçiminde dönmüş olmalı. Uç yuvarlaksa bir dikiş daha sivri geçirt. Üst kenar da kapandıysa yalnız orayı söktür.",
+     "hedef": "8 flama, 1 cm pay"
+    },
+    {
+     "baslik": "Uçları incelt, çevir, ütüle",
+     "anlatim": "Her flamada ucun altındaki kumaşı dikişe 3 mm kala düz kes. Sonra ucun iki yanındaki payı da eğik kırp ki sivri uçta kumaş yığılmasın. Yüzüne çevir. Küt çubukla ucu nazikçe it, sivri aletle zorlama. Kenarları parmakla yuvarlayıp ütüle. Üstte yanlardan taşan üçgen kulakçıkları üst kenarla aynı hizadan kes.",
+     "kontrol": "Uçları yan yana dizdirip bak. Biri küt kaldıysa içeride fazla kumaş vardır, geri çevirip biraz daha kırptır. Uçtan iplik çıktıysa dikişe kadar kesilmiştir; tersinden ikinci bir dikiş geçirsin.",
+     "hedef": "8 sivri uçlu flama"
+    },
+    {
+     "baslik": "Biyeyi işaretle",
+     "anlatim": "Biyeyi masaya uzat, katlı kenarı yukarı, açık kenarı aşağı gelsin. Mezurayla sol uçtan 43 cm ölç, tebeşirle ilk flamanın başını işaretle. Flamanın eni üstte yaklaşık 16 cm, aralık 5 cm: demek ki sonraki başlar 21 cm arayla gelir. Sekizinci başlangıç 190 cm'ye, bitişi 206 cm'ye düşer. İki uçta bağlamak için yaklaşık 43-44 cm kalır.",
+     "kontrol": "Başlangıç işaretlerini saydır, sekiz tane olmalı. Son işaret 190 cm'de değilse aralıklardan biri yanlış ölçülmüştür; mezurayı baştan kaydırmadan 43, 64, 85 diye yeniden okut.",
+     "hedef": "8 işaret, 21 cm arayla"
+    },
+    {
+     "baslik": "Flamaları biyeye yerleştir",
+     "anlatim": "Biyenin iki dudağını parmakla arala. İlk flamanın kesik üst kenarını araya, dibindeki kata değene kadar sok; sol köşesi 43 cm işaretine gelsin. Üç iğneyle, hem ön hem arka dudağı yakalayarak tuttur. Renkleri sırayla değiştirerek sekizini de yerleştir. Flamaların hepsi aynı yöne, aşağı sarksın.",
+     "kontrol": "Arka yüzü çevirtip biyenin flamayı orada da örttüğünü gör. Kesik kenar görünüyorsa flama yeterince içeri girmemiştir, dibe kadar ittir. Renk sırası bozuksa dikmeden önce tek tek yer değiştirt.",
+     "hedef": "8 flama iğneli"
+    },
+    {
+     "baslik": "Biyeyi baştan sona dik",
+     "anlatim": "Biyenin iki ucunu 1 cm içeri kıvırıp iğnele. Uzunluğu 3 yap. Bir uçtan başla, biyenin açık kenarına 3 mm uzaktan, boş kalan bölümler dahil baştan sona dik. Yavaş git; her toplu iğneye varmadan dur ve çıkar. Uzun kısmı kucağına topla ki ağırlığı işi çekmesin. İki uçta geri dikiş yap.",
+     "kontrol": "Arka yüzü baştan sona kameranın önünden geçirsin. Dikiş arka dudağı kaçırdıysa o bölümü yeniden iğneletip aynı çizgiden bir kez daha geçir. Flamalar eğik duruyorsa biye dikilirken çekilmiştir.",
+     "hedef": "Açık kenardan 3 mm dikiş"
+    },
+    {
+     "baslik": "Denetle ve as",
+     "anlatim": "30 toplu iğnenin hepsini say, kumaşta kalan olmasın. İplik uçlarını kes, flamaları son kez ütüle. Sağlam iki kancaya ya da perde çubuğuna uçlarından fiyonkla bağla, ortası hafifçe sarksın. Uzun şerit boyna dolanabilir: bebek yatağının üstüne ve küçük çocuğun erişebileceği yere asma. Mum, lamba ve ısıtıcının yakınından uzak tut.",
+     "kontrol": "Asılı hâlini uzaktan bütünüyle göstersin, ulaşılamayacak yükseklikte mi? Bir yatağın ya da ısıtıcının üstündeyse yerini değiştirt. Flamalar dönüyorsa şerit gevşektir, uçları biraz gerdirip yeniden bağlasın.",
+     "hedef": "30 iğne sayıldı, flama asıldı"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-kot-diz-yamasi",
+   "baslik": "Kot dizine içten yama",
+   "alt": "Dizdeki deliği içten kotla besle, üstünü açık renkli sıralı dikişlerle sağlamlaştır",
+   "seviye": "Başlangıç",
+   "sure_dk": 120,
+   "renk": "#3F5F86",
+   "kategori": [
+    "onarim",
+    "el-dikisi"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Dizi delinmiş yıkanmış kot pantolon (delik en çok 4 × 4 cm)",
+    "Yama için eski kot parçası, 12 × 12 cm",
+    "Kırık beyaz pamuklu nakış ipi, 3 m",
+    "Koyu mavi dikiş ipliği",
+    "Göz deliği geniş, sivri uçlu nakış iğnesi",
+    "İnce el dikiş iğnesi",
+    "Toplu iğne, 8 adet",
+    "Kalın karton, 15 × 30 cm (paçanın içine girecek)",
+    "Makas",
+    "Cetvel",
+    "Beyaz terzi tebeşiri",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Deliğin çevresini temizle",
+     "anlatim": "Pantolonu masaya yay. Deliğin kenarından sarkan uzun iplikleri makasla kes, ama deliği büyütme. Kumaşı ışığa tut: deliğin yanında incelip ışık geçiren yerler de yamanın altında kalmalı. Delik ile ince yerlerin toplamı 4 × 4 cm'yi geçmesin. Makası parmaklarından uzağa doğru kapat.",
+     "kontrol": "Deliği cetvelle birlikte göstermesini iste; eni ve boyu 4 cm'yi geçiyor mu bak. Kenarı düzelteyim derken sağlam kumaş kesiyorsa durdur, yalnız sarkan ipliği almasını söyle.",
+     "hedef": "Delik en çok 4 × 4 cm"
+    },
+    {
+     "baslik": "Yamayı kes",
+     "anlatim": "Kot parçasının tersine cetvel ve tebeşirle 12 × 12 cm kare çiz, kes. Kenarları kumaşın dokuma çizgilerine paralel olsun; çapraz kesilen yama esner. Böylece 4 cm'lik deliğin her yanında 4 cm sağlam pay kalır.",
+     "kontrol": "Kareyi cetvelin yanında görmek iste, dört kenar da 12 cm olmalı. Yama verev kesildiyse, yani çekince lastik gibi uzuyorsa, dokuma çizgisine göre yeniden kestir.",
+     "hedef": "12 × 12 cm yama"
+    },
+    {
+     "baslik": "Yamayı içeriden yerleştir",
+     "anlatim": "Pantolonu ters çevir. Yamayı ön yüzü aşağı bakacak biçimde deliğin üstüne ortala; delikten yamanın ön yüzü görünecek. Dört köşeden ve dört kenar ortasından iğnele, iğneleri kumaşa yatık geçir ve uçlarını elinden uzağa çevir. Pantolonu düz çevir ve kartonu paçanın içine, dizin altına kaydır. Karton arka katı ayırır, iki kat birbirine dikilmez.",
+     "kontrol": "Düz yüzden bak: delikten yamanın ön yüzü mü görünüyor, karton paçanın içinde mi? Diz katlı ya da kabarıksa iğneleri söküp kumaşı eliyle düzleyerek yeniden iğnelemesini söyle."
+    },
+    {
+     "baslik": "Dikiş çizgilerini çiz",
+     "anlatim": "Pantolonun ön yüzünde, deliği ortalayan 10 × 10 cm kare çiz. Karenin içine 1 cm arayla yatay çizgiler çek; üst ve alt kenar da sayılır, toplam 11 çizgi olur. Yama karenin dışına her yanda 1 cm taşar.",
+     "kontrol": "Çizgileri saydır, 11 tane ve birbirine paralel olmalı. Kare yamanın dışına kaçtıysa elle yoklatıp yamanın kenarını buldur ve kareyi kaydırarak yeniden çizdir.",
+     "hedef": "1 cm arayla 11 çizgi"
+    },
+    {
+     "baslik": "İlk sırayı dik",
+     "anlatim": "Nakış ipinden 60 cm kes, geniş gözlü iğneye tek kat tak, ucunu düğümle. En üst çizginin sağ ucunda alttan yukarı çık; düğüm yamanın arkasında kalır. Düz dikiş yap: iğneyi 4 mm ileride batır, 4 mm daha ileride çıkar. Çizgi bitince ipi hafif çek, kumaş düz kalsın. İğne kalın kottan zor geçerse zorlayıp parmağını batırma, uç göründüğünde ucundan çekerek al.",
+     "kontrol": "Dikişle boşluk aşağı yukarı aynı boyda mı, kumaş düz mü? Sıra büzüldüyse ipi iğnenin ucuyla azıcık geri çekip kumaşı iki yandan germesini söyle.",
+     "hedef": "4 mm dikiş, 4 mm boşluk"
+    },
+    {
+     "baslik": "Bütün sıraları tamamla",
+     "anlatim": "Sıra bitince iğneyi arkaya geçir, bir alttaki çizginin başından çık ve ters yöne dik. Deliğin üstünden geçerken yalnız yamayı dik. İpin 10 cm kalınca arkaya geç, aynı yerde 3 küçük dikiş at, kes ve yeni 60 cm iple sürdür. 11 çizginin hepsini dik. Arada elini paçaya sokup kartonun yerinde olduğunu yokla.",
+     "kontrol": "Çizgilerin hepsinin dikildiğini saydır ve paçanın içini göstermesini iste. Dikiş arka kata geçtiyse yalnız o sırayı söktür, kartonu düzelttirip yeniden diktir."
+    },
+    {
+     "baslik": "Delik kenarını sar",
+     "anlatim": "İnce iğneye 50 cm mavi ipliği tek kat tak, ucunu düğümle. Deliğin kenarında yamadan yukarı çık, kot kenarının 3 mm içinden aşağı batır. 3 mm yana kayıp yine yamadan çık. Bu eğik küçük dikişlerle deliğin çevresini dolan; iplik kot kenarının üstünden aşarak onu yamaya bastırır. Sonda arkada 3 küçük dikişle bitir.",
+     "kontrol": "Yakın çekimde deliğin kenarı yamaya yatmış mı bak. Dikişler seyrek kalıp arada saçak çıkıyorsa o boşluklara birer dikiş daha attır.",
+     "hedef": "3 mm arayla sarma"
+    },
+    {
+     "baslik": "Yama kenarını tuttur ve ütüle",
+     "anlatim": "Kartonu ve toplu iğneleri çıkar, iğneleri say: 8 olmalı. Pantolonu ters çevir. Yamanın dış kenarını aynı mavi iplikle, 5 mm arayla eğik dikişlerle pantolona tuttur; yalnız bir iki iplik al ki ön yüzde az görünsün. Tebeşiri eliyle çırpar gibi silkele. Yamayı pamuk ayarında ütüle; ütünün tabanına ve buharına elini yaklaştırma, işin bitince dik bırak ve fişini çek.",
+     "kontrol": "Yama kenarında ayak parmağının takılacağı açıklık var mı diye iç yüzü göstermesini iste; varsa orayı diktir. Çıkan toplu iğneleri saydır, 8'den azsa pantolon giyilmeden kalanı buldur.",
+     "hedef": "8 toplu iğne geri sayıldı"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-kose-yirtik",
+   "baslik": "Gömlekte köşeli yırtık onarımı",
+   "alt": "Bir yere takılıp L biçiminde yırtılan kumaşı içten telayla tut, elde örerek kapat",
+   "seviye": "Orta",
+   "sure_dk": 60,
+   "renk": "#7FA3B8",
+   "kategori": [
+    "onarim",
+    "el-dikisi"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "L biçiminde yırtılmış, yıkanmış pamuklu gömlek (yırtığın her kolu en çok 3 cm)",
+    "İnce, dokuma, ütüyle yapışan tela, 7 × 7 cm (kumaş rengine yakın)",
+    "Kumaşla aynı renk ince dikiş ipliği",
+    "İnce ve kısa el dikiş iğnesi",
+    "Küçük sivri uçlu makas",
+    "Cetvel",
+    "Kurşun kalem",
+    "İnce pamuklu ütü bezi, 30 × 30 cm",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Yırtığı düzle",
+     "anlatim": "Gömleği tersi yukarı bakacak biçimde ütü masasına yay. Yırtık bir kapak gibi açılır; kapağı yerine yatır ve kenarları uç uca getir. Üst üste bindirme. Yalnız yırtığın dışına sarkan uzun iplikleri küçük makasla, parmaklarını uçtan uzak tutarak kes.",
+     "kontrol": "L biçiminin iki kolunu ters yüzden göstermesini iste, kenarlar uç uca değmeli. Kenarlar üst üste bindiyse kapağı iğnenin yanıyla iterek geri yatırmasını söyle, yoksa kumaş büzülür."
+    },
+    {
+     "baslik": "Telayı kes",
+     "anlatim": "Tela, bir yüzü ısınınca yapışan ince destek kumaşıdır; yapışkan yüzü parlak ya da pürtüklüdür. Cetvel ve kurşun kalemle 7 × 7 cm kare çiz, kes. 3 cm'lik yırtığın her yanında 2 cm pay kalır. Dört köşeyi makasla hafif yuvarla; sivri köşe yıkamada kalkar.",
+     "kontrol": "Hangi yüzün yapışkan olduğunu parmağıyla yoklatıp sor. Köşeler sivri kaldıysa para kenarı kadar yuvarlat.",
+     "hedef": "7 × 7 cm, köşeleri yuvarlak"
+    },
+    {
+     "baslik": "Telayı yapıştır",
+     "anlatim": "Kenarların uç uca durduğuna yeniden bak. Telayı yapışkan yüzü aşağı, yırtığı ortalayarak koy, üstüne ütü bezini ser. Ütüyü buharsız, pamuk ayarının altındaki orta ısıya getir. 10 saniye bastır, kaldır, yana geçip yine 10 saniye bastır; sürükleme, kapak kayar. Ütünün tabanına ve sıcak telaya elini değdirme. Ütüyü dik bırak, parçayı 5 dakika soğut.",
+     "kontrol": "Soğuyunca telanın köşesini tırnağıyla yoklatmasını iste. Köşe kalkıyorsa bezin üstünden 10 saniye daha bastırt; ütüyü ileri geri gezdiriyorsa hemen uyar.",
+     "hedef": "10 saniye bas, kaldır, 5 dakika soğut"
+    },
+    {
+     "baslik": "İpliği düğümsüz başlat",
+     "anlatim": "40 cm ipliği iğneye tek kat tak. Gömleği ön yüzü yukarı çevir. Tersten, yırtığın bir ucundan 5 mm önce telanın içinden 2 minik dikiş yap ve ön yüze çık; bu dikişler düğümün yerini tutar, ön yüzde kabarıklık bırakmaz. İğneyle çalışırken alttaki parmağını iğne yolundan kaçır.",
+     "kontrol": "İpliği hafifçe çektir, yerinden oynamamalı. Kayıp çıkıyorsa aynı yere bir minik dikiş daha attır. Ön yüzde düğüm yumrusu varsa ipliği çıkarıp tersten yeniden başlat."
+    },
+    {
+     "baslik": "İlk kolu ör",
+     "anlatim": "Yırtığa dik yönde çalış. Yırtığın 5 mm bir yanından çık, üstünden geçip 5 mm öbür yanından bat. 2 mm yana kay ve bu kez öbür yandan geri dön. Dikişler yırtığa dik, birbirine paralel dursun. İpliği yalnız yatana kadar çek. 3 cm'lik kol için yaklaşık 15 dikiş gerekir.",
+     "kontrol": "Yakın çekim iste: dikişler yırtığın iki yanına da eşit uzuyor mu? Yırtık boyunca sırt gibi bir kabartı oluştuysa iplik fazla çekilmiştir; son dikişleri gevşettir.",
+     "hedef": "5 mm iki yana, 2 mm arayla"
+    },
+    {
+     "baslik": "Köşeyi yelpaze gibi dön",
+     "anlatim": "L'nin köşesi en zayıf noktadır. Köşeye gelince dikişleri yelpaze gibi aç: iç köşede aynı noktaya yakın bat, dış yanda 2 mm arayla kay. 5 dikişle dön. İç köşede tam aynı deliğe girme, her seferinde 1 mm yanına bat; aynı delik kumaşı yırtar.",
+     "kontrol": "Köşenin dışında açık kalan yer var mı, dikişler bir yelpaze gibi yayılıyor mu? İç köşede tek bir büyük delik oluşuyorsa batış noktalarını azıcık dağıtmasını söyle.",
+     "hedef": "Köşede 5 dikiş"
+    },
+    {
+     "baslik": "İkinci kolu bitir",
+     "anlatim": "İkinci kolu da aynı biçimde, 2 mm arayla yaklaşık 15 dikişle ör ve yırtığın ucunu 5 mm geç. İpliği tersine geçir, telanın içinden 2 minik dikiş yap ve kes. İpliğin yarı yolda 8 cm'ye inerse aynı biçimde bitir, yeni 40 cm iplikle başla.",
+     "kontrol": "Yırtığın iki ucunun da dikişin içinde kaldığını gösterttir. Dikiş yırtığın tam ucunda durduysa 5 mm daha sürdürmesini söyle, yoksa yırtık oradan yürür."
+    },
+    {
+     "baslik": "Ütüyle yatır",
+     "anlatim": "Gömleği tersine çevir, ütü bezini ser ve onarımı orta ısıda 10 saniye bastırarak yatır. Buhardan ve sıcak tabandan elini uzak tut, bitince ütünün fişini çek. İlk yıkamada gömleği ters çevir ve düşük devirde yıka.",
+     "kontrol": "Ön yüzden bir kol boyu uzaktan göstermesini iste: yüzey düz mü? Kenarda tek tek saçak kaldıysa dikişe değmeden dibinden kesmesini öner."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-fermuar-surgusu",
+   "baslik": "Mont fermuarının sürgüsünü değiştir",
+   "alt": "Dişleri sağlam ama kapanmayan mont fermuarını sökmeden, yalnız sürgüsünü yenile",
+   "seviye": "Orta",
+   "sure_dk": 45,
+   "renk": "#5C6B73",
+   "kategori": [
+    "onarim"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Altı ayrılan fermuarlı mont (dişlerin hepsi sağlam, bozuk olan yalnız sürgü)",
+    "Eski sürgüyle aynı numara ve aynı diş türünde, ayrılan fermuar için yeni sürgü, 1 adet",
+    "Metal fermuar üst durdurucusu, 2 adet (biri yedek)",
+    "Küçük yan keski",
+    "İnce uçlu pense",
+    "Koruyucu gözlük",
+    "Cetvel",
+    "Kuru kalıp sabun ya da beyaz mum parçası",
+    "Küçük kapaklı kutu (sökülen parçalar için)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Arızanın sürgüde olduğunu doğrula",
+     "anlatim": "Montu masaya düz ser, fermuarı aç. İki yandaki dişleri tepeden dibe parmağınla yokla: eksik, kırık ya da eğik diş olmamalı. Alttaki kutu ile pim de yerinde sağlam dursun. Sürgü yürüyor ama arkasında dişler açılıyorsa sorun sürgüdedir. Dişlerin bittiği yerle yaka dikişi arasında en az 1,5 cm dişsiz şerit ara; sürgü oradan çıkacak.",
+     "kontrol": "İki sıra dişi ve alt kutuyu yakından gezdirmesini iste. Diş eksikse ya da üstte 1,5 cm dişsiz şerit yoksa burada durdur; o mont için fermuarın bütünüyle değişmesi gerekir, bir terziye gitmesini söyle.",
+     "hedef": "Dişler tam, üstte 1,5 cm boş şerit"
+    },
+    {
+     "baslik": "Doğru sürgüyü seç",
+     "anlatim": "Eski sürgünün arkasındaki numarayı oku; montlarda çoğu kez 5, 8 ya da 10'dur. Numara silinmişse kapalı dişlerin enini cetvelle ölç: yaklaşık 5 mm ise 5, 8 mm ise 8 numaradır. Diş türü de aynı olmalı: iri tek tek plastik diş, metal diş ya da sarmal naylon diş. Yeni ve eski sürgüyü yan yana koyup karşılaştır.",
+     "kontrol": "İki sürgünün arkasını yan yana göstermesini iste, numara ve biçim eşleşmeli. Numara aynı ama diş türü farklıysa taktırma, sürgü ya takılır ya da dişleri tutmaz.",
+     "hedef": "Aynı numara, aynı diş türü"
+    },
+    {
+     "baslik": "Üst durdurucuyu kes",
+     "anlatim": "Sürgü, altında kutu olan yandadır. O yanın en üstünde, dişlerin bittiği yerde küçük bir durdurucu vardır. Koruyucu gözlüğünü tak. Yan keskinin ucuyla yalnız durdurucuyu, kumaş şeride değmeden sıkıp kes. Fırlayan parçaya karşı öbür elini üstüne siper et, parmağını ağızlardan uzak tut. Parçaları hemen kutuya koy; küçük çocuk yutabilir.",
+     "kontrol": "Kesmeden önce keskinin nereyi tuttuğunu gösterttir. Ağız kumaş şeridi de sıkıyorsa keskiyi dışarı kaydırt. Gözlük takılı değilse kestirme."
+    },
+    {
+     "baslik": "Eski sürgüyü çıkar",
+     "anlatim": "Dişli şeridi bir elinle aşağıdan gergin tut. Eski sürgüyü yavaşça yukarı it, son dişi geçince şeritten sıyrılıp çıkar. Takılırsa zorlama; dişlere kuru sabun sür ve yeniden dene. Eski sürgüyü kutuya koy.",
+     "kontrol": "Sürgü çıkınca şeridin üst ucunu göstersin: son dişler yerinde mi? Sürgü yarı yolda sıkıştıysa çekiştirmek yerine sürgüyü bir iki diş geri indirip sabunla yeniden denemesini söyle."
+    },
+    {
+     "baslik": "Yeni sürgünün yönünü bul",
+     "anlatim": "Sürgünün bir ucunda iki ayrı ağız, öbür ucunda tek geniş ağız vardır. İki ağızlı uç yukarıya, yakaya bakacak. Çekme kolu montun dışına bakacak. Sürgüyü takmadan önce şeridin yanına bu durumda koy: kutulu şerit, iki ağızdan kendi yanındakine denk gelir.",
+     "kontrol": "Sürgüyü şeridin yanında tutup göstersin; iki ağızlı uç yakaya, kol dışarı bakmalı. Ters duruyorsa takmadan çevirt, çünkü ters takılan sürgü fermuarı kapatmaz.",
+     "hedef": "İki ağız yukarı, kol dışarıda"
+    },
+    {
+     "baslik": "Sürgüyü dişlere geçir",
+     "anlatim": "Şeridin üst ucunu sürgünün altındaki tek geniş ağızdan sok, üstte kendi yanındaki ağızdan çıkar. İlk dişler kanala girince şeridin ucunu yukarı gergin tut ve sürgüyü aşağı çek. Kumaş şerit yandaki ince yarıktan geçer. Kutuya kadar indir. Takılıyorsa ilk dişi pensenin ucuyla düzelt, dişi sıkma.",
+     "kontrol": "Sürgü rahatça kutuya kadar indi mi, dişler kanalın içinde mi? Sürgü yamuk oturduysa yukarı çıkarıp ilk dişten yeniden girmesini söyle."
+    },
+    {
+     "baslik": "Fermuarı dene",
+     "anlatim": "Öbür yandaki pimi sürgünün içinden kutunun dibine kadar it. Bir elinle kutuyu tut, öbürüyle sürgüyü yavaşça 5 cm yukarı çek. Arkasında dişler kapanıyorsa göğüs hizasına kadar çıkar, sonra indir. Bunu 5 kez yinele. Sert yürüyorsa dişlere iki yandan kuru sabun sür.",
+     "kontrol": "Kapanan bölümü iki yana hafifçe çektir, dişler açılmamalı. Açılıyorsa pimin kutunun dibine oturup oturmadığına baktır; oturmuşsa sürgünün numarası yanlıştır.",
+     "hedef": "5 kez sorunsuz aç kapat"
+    },
+    {
+     "baslik": "Yeni durdurucuyu sık",
+     "anlatim": "Fermuarı aç, sürgü alta insin. Metal durdurucunun iki kolunu, kestiğin durdurucunun yerinde, son dişin hemen üstünde şeridin kenarına geçir. Parmaklarını pensenin ağzından uzak tutup iki kolu birbirine doğru sık; kollar şeride gömülsün, metal ezilip kesilmesin. Sürgüyü yukarı çekip orada durduğunu gör.",
+     "kontrol": "Durdurucu son dişe bitişik mi, sürgü üstünden aşmadan duruyor mu? Parmakla oynatınca kayıyorsa pense ile bir kez daha sıktır. Kol kumaşı deldiyse yedek durdurucuyu taktır."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-bel-daraltma",
+   "baslik": "Kumaş pantolonun belini daralt",
+   "alt": "Arka orta dikişinden 4 cm daraltma; kumaş kesilmez, istersen sonra yeniden bollaştırırsın",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#4A4E69",
+   "kategori": [
+    "onarim",
+    "makine",
+    "giyim"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Beli bol, bel kemeri arka ortada dikişli kumaş pantolon (kemeri tek parça olan ve kot olmaz)",
+    "Pantolonla aynı renk dikiş ipliği",
+    "Teyel için zıt renk iplik",
+    "Dikiş makinesi ve 90/14 numara makine iğnesi",
+    "El dikiş iğnesi",
+    "Dikiş sökücü",
+    "Toplu iğne, 10 adet",
+    "Küçük makas",
+    "Mezura",
+    "Cetvel, 30 cm",
+    "Terzi tebeşiri",
+    "Nemli pamuklu ütü bezi",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Fazlalığı üstünde ölç",
+     "anlatim": "Pantolonu düz yüzüyle giy, düğmesini ilikle. Arkada belin ortasındaki bolluğu iki parmağınla kıstır, başkası oradan bir toplu iğne taksın; yalnızsan kıstırdığın yeri tebeşirle işaretle. Rahat nefes alıp oturabilmelisin. Çıkarıp kıvrımın ucundan iğneye kadar ölç. Örnekte 2 cm: kumaş çift kat olduğu için bel 2 × 2 = 4 cm daralır. 84 cm'lik bel 80 cm olur.",
+     "kontrol": "Kıstırılan yeri mezurayla göstermesini iste. Tek yanda 2,5 cm'den çok çıkıyorsa arka cepler birbirine fazla yaklaşır; işi durdurup terziye gitmesini öner.",
+     "hedef": "Kıstırma 2 cm, toplam 4 cm"
+    },
+    {
+     "baslik": "Beli aç",
+     "anlatim": "Pantolonu ters çevir. Arka ortada kemer köprüsü varsa sökücüyle dikişlerini kes, köprüyü sakla. Kemerin iç astarını arka ortada tutan küçük dikişleri sök ve astarı yukarı kaldır. Şimdi ağdan kemere, kemerden astara giden tek bir uzun dikiş görürsün. Sökücünün ucunu kendinden ve parmaklarından uzağa it. Bu uzun dikişi sökme.",
+     "kontrol": "Arka ortadaki uzun dikişi baştan sona göstermesini iste. Kemer astarı hâlâ aşağıda dikiliyse yeni dikiş onu kıvrık yakalar; tutturma dikişlerini bulup söktür."
+    },
+    {
+     "baslik": "Yeni çizgiyi çiz",
+     "anlatim": "Kumaşın ön yüzleri birbirine bakacak biçimde arka dikişi masaya düz yatır. Eski dikişten içeriye, pantolonun gövdesine doğru 2 cm ölç ve kemer ile astar boyunca düz çiz. Kemerin alt kenarından 18 cm aşağıda eski dikişin üstüne bir nokta koy. Kemerin altındaki 2 cm işaretini bu noktaya çok hafif bir eğriyle bağla; son 3 cm eski dikişe yavaşça karışsın.",
+     "kontrol": "Cetveli kemerde ve 9 cm aşağıda dikişe dik koydur; aralık aşağı doğru düzenli azalmalı. Çizgi alt noktaya açıyla giriyorsa orada kumaş sivri çıkar, eğriyi uzattır.",
+     "hedef": "Üstte 2 cm, 18 cm aşağıda 0"
+    },
+    {
+     "baslik": "Teyelle ve dene",
+     "anlatim": "İki katta kemerin alt ve üst çizgilerini tam üst üste getirip iğnele. Zıt renk iplikle yeni çizginin üstünden 1 cm'lik uzun dikişlerle teyelle: bu, sonra sökülecek geçici dikiştir. Toplu iğneleri çıkar. Astarı içeri katla, pantolonu giy, düğmeyi ilikle; otur, eğil, yürü.",
+     "kontrol": "Arkadan görünümü ve kendisinin otururken nasıl hissettiğini sor. Kalçanın üstünde yatay kırışıklık varsa fazla alınmıştır; teyeli söküp 2 cm yerine 1,5 cm ile yeniden denet.",
+     "hedef": "Otururken rahat bel"
+    },
+    {
+     "baslik": "Makinede dik",
+     "anlatim": "Makineyi kapat, 90/14 iğneyi ve ipliği tak, sonra aç. Düz dikiş, uzunluk 2,5. Alt noktanın 2 cm altından, eski dikişin üstünden başla, üç dikiş geri dik. Teyelin hemen yanından astarın ucuna kadar git ve yine geri dik. Kemerin kalın yerinde çok yavaşla; parmakların iğneden en az 3 cm uzakta olsun, dikişi elle çekme. Aynı çizgiden ikinci kez geç.",
+     "kontrol": "Dikiş eski dikişle akıcı birleşiyor mu ve kemer çizgileri iki yanda denk mi? Kemer 2 mm'den çok kaydıysa yalnız o bölümü söküp iğneleyerek yeniden diktir.",
+     "hedef": "Çift geçiş, iki uçta geri dikiş"
+    },
+    {
+     "baslik": "Eski dikişi sök ve payı aç",
+     "anlatim": "Teyeli çek. Yeni dikişin dışında kalan eski dikişi sökücüyle aç; yeni dikişe dokunma. Fazla kumaşı kesme, ileride bollaştırmak için kalsın. Payı iki yana aç, nemli bezi üstüne ser ve ütüyü yün ayarında 5 saniye bastırıp kaldır. Buhara ve sıcak tabana elini yaklaştırma. Ütüyü dik bırak.",
+     "kontrol": "Pay iki yana açılıp yatmış mı, ön yüzde dikiş düz iniyor mu? Alt uçta kabarıklık varsa orada 1 cm eski dikiş kalmış olabilir, baktırıp söktür."
+    },
+    {
+     "baslik": "Kemeri kapat",
+     "anlatim": "Kemer astarını yerine, içeri katla. Pantolon rengi ipliği el iğnesine tek kat tak ve ucunu düğümle. Astarın alt kenarını alttaki dikiş payına 5 mm'lik küçük dikişlerle tuttur; iğne ön yüze çıkmasın. Payın kemer içindeki uçlarını da ikişer dikişle yatır.",
+     "kontrol": "Ön yüzü çevirtip bak, hiçbir el dikişi görünmemeli. Ön yüzde nokta gibi iplik varsa o dikişi söktürüp yalnız dikiş payını yakalamasını söyle."
+    },
+    {
+     "baslik": "Köprüyü geri dik",
+     "anlatim": "Kemer köprüsünü yeni arka dikişin üstüne ortala, üst ve alt ucunu eski kıvrımından içeri katla. Makine bu kalınlıkta zorlanır; el iğnesiyle her ucu 6 küçük geri iğneyle dik: 2 mm ileri çık, 2 mm geri bat. Köprü yoksa bu işi atla. İplik uçlarını küçük makasla kes. Toplu iğneleri say, 10'u da dışarıda olmalı. Belini mezurayla ölç.",
+     "kontrol": "Köprüyü hafifçe çektir, oynamamalı. Bel ölçüsünü sordur; 80 cm'den 1 cm'den çok sapıyorsa dikişin teyel çizgisinden kayıp kaymadığına baktır.",
+     "hedef": "84 cm bel 80 cm oldu"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-lastik-degistirme",
+   "baslik": "Gevşemiş bel lastiğini değiştir",
+   "alt": "Pijama ya da eteğin tünelinden eski lastiği çıkar, beline göre yenisini tak",
+   "seviye": "Başlangıç",
+   "sure_dk": 45,
+   "renk": "#B56576",
+   "kategori": [
+    "onarim",
+    "el-dikisi",
+    "giyim"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Lastiği gevşemiş, bel tüneli olan pijama altı ya da etek (lastik tünelin içinde serbest dönüyor olmalı)",
+    "Yeni örme düz lastik, eskisiyle aynı ende, 80 cm (örnek 80 cm bel ve 2,5 cm enli lastik için)",
+    "Büyük çengelli iğne, 2 adet",
+    "Dikiş sökücü",
+    "Giysiyle aynı renk dikiş ipliği",
+    "El dikiş iğnesi",
+    "Toplu iğne, 4 adet",
+    "Makas",
+    "Mezura",
+    "Kurşun kalem"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Lastiğin türünü anla",
+     "anlatim": "Giysiyi ters çevir ve bel kısmını iki elinle aç. Lastiği kumaşın üstünden parmaklarınla kaydır. Kayıyorsa tünelin içinde serbesttir, bu ders işine yarar. Belin ortasından geçen dikiş lastiği de deliyorsa lastik kumaşa dikilidir; o giyside bu yöntem olmaz. Lastiği yandan yokla ve enini ölç: örnekte 2,5 cm.",
+     "kontrol": "Beli kameraya yakın tutup çektirerek göstersin, üstünden dikiş geçiyor mu bak. Lastik kumaşa dikiliyse başlatma, tünelli başka bir giysi seçtir.",
+     "hedef": "Serbest lastik, en 2,5 cm"
+    },
+    {
+     "baslik": "Küçük bir ağız aç",
+     "anlatim": "Tünelin alt dikişinde, arka orta dikişine yakın bir yer seç. Sökücünün sivri ucunu bir dikişin altına sok, parmaklarından uzağa iterek kes. Alt kenarda 5 cm'lik bir ağız aç. Ağzın iki ucunda sökülen ipliği düğümle ki dikiş ilerlemesin. Kopuk iplikleri topla.",
+     "kontrol": "Açılan ağzı mezurayla göstermesini iste, 5 cm yeter. Kumaşta küçük bir delik açıldıysa sökücüyü bıraktır, deliği çevresinden birkaç küçük dikişle kapattır.",
+     "hedef": "5 cm ağız"
+    },
+    {
+     "baslik": "Yeni lastiği ölç ve kes",
+     "anlatim": "Belini, giysinin duracağı yerden mezurayla ölç; mezura ne sıksın ne sarksın. Bel ölçünü 0,9 ile çarp, bindirme için 2 cm ekle. 80 cm bel için 80 × 0,9 = 72, 72 + 2 = 74 cm lastik kes. İki uçtan 1 cm içeriye kurşun kalemle çizgi çek. Lastiği beline sarıp çizgileri buluştur: rahat dursun, iz bırakacak kadar sıkmasın.",
+     "kontrol": "Lastiği belinde nasıl hissettiğini sor. Sıkıyorsa kesmeden önceki hesabı 2 cm uzun tutarak yeni parça kestir; bolsa 2 cm kısaltıp çizgiyi yeniden çektir.",
+     "hedef": "80 cm bel için 74 cm lastik"
+    },
+    {
+     "baslik": "Eskiyi kılavuz yap",
+     "anlatim": "Eski lastiği ağızdan dışarı çek ve makasla tek yerinden kes; öbür elinin parmaklarını ağızdan çek. İki uç çıkar. Bir ucunu ağzın yanına, giysinin kumaşına bir çengelli iğneyle tuttur. Yeni lastiğin bir ucunu eskinin serbest ucuna 2 cm bindir ve öbür çengelli iğneyle birleştir, iğneyi kapat. Yeni lastiğin öbür ucunu 4 toplu iğneyle ağzın yanına, kumaşa tuttur; içeri kaçmasın.",
+     "kontrol": "Çengelli iğnelerin kapalı olduğunu ve yeni lastiğin boştaki ucunun kumaşa tutturulduğunu göstersin. Uç serbestse durdurup iğnelet, yoksa tünele kaçar."
+    },
+    {
+     "baslik": "Yeni lastiği tünelden çek",
+     "anlatim": "Kumaşa tutturduğun eski uçtaki çengelli iğneyi aç ve o ucu yavaşça çek. Eski lastik çıkarken yenisi arkasından tünele girer. Dikiş yerlerinde takılırsa kumaşı geriye doğru sıyır, sonra yeniden çek. Yeni uç ağızdan çıkınca dur. Birleştirme iğnesini aç, eski lastiği ayır. Yeni lastiği tünel boyunca elinle yoklayıp bükülmüşse düzelt.",
+     "kontrol": "Beli çepeçevre yoklatıp lastiğin yassı durduğunu sordur. Bir yerde ip gibi yuvarlak bir sertlik varsa lastik dönmüştür; bir ucundan tutup geri döndürt."
+    },
+    {
+     "baslik": "Uçları birleştir",
+     "anlatim": "Lastiğin iki ucunu ağızdan 10 cm dışarı çek, toplu iğneleri çıkar. Uçları 2 cm üst üste bindir; bir ucun kesik kenarı, öbür ucun 2 cm içerisine gelsin. İğneye çift kat iplik tak, ucunu düğümle. Bindirmenin çevresini 3 mm'lik geri iğneyle kare biçiminde dik: bir adım ileride çık, bir adım geri bat. Sonra karenin içine çapraz iki sıra at. İğneyi iterken parmağını lastiğin arkasına koyma.",
+     "kontrol": "Birleşme yerini iki elle kuvvetle çektir, dikiş açılmamalı. Uçlar uç uca dikildiyse sağlam olmaz; söktürüp 2 cm bindirerek yeniden diktir.",
+     "hedef": "2 cm bindirme, çapraz kare dikiş"
+    },
+    {
+     "baslik": "Bolluğu dağıt ve ağzı kapat",
+     "anlatim": "Beli iki yandan iyice çek; birleşen uç tünele girer. Büzgüyü elinle çepeçevre eşit dağıt. Ağzın kenarını eski kıvrımından katla. İğneye tek kat iplik tak; ağzı 3 mm'lik geri iğneyle, eski dikişin üstünden 1 cm önce başlayıp 1 cm geçerek dik. Lastiği dikme, onu yukarı itip iğneyi yalnız kumaştan geçir. Toplu ve çengelli iğneleri say: 4 ve 2.",
+     "kontrol": "Beli çekip bıraktır, lastik ağzın olduğu yerde de serbest kaymalı. Orada takılıp büzülüyorsa dikiş lastiği yakalamıştır; o 5 cm'yi söktürüp yeniden diktir.",
+     "hedef": "4 toplu, 2 çengelli iğne geri sayıldı"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-el-ornekleyici",
+   "baslik": "Altı temel el dikişi örnekleyicisi",
+   "alt": "Teyel, düz dikiş, geri iğne, sarma, kıvırma ve gizli dikişi tek parça kumaşta öğren",
+   "seviye": "Başlangıç",
+   "sure_dk": 120,
+   "renk": "#D9A05B",
+   "kategori": [
+    "el-dikisi"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Düz açık renk pamuklu dokuma kumaş, 22 × 28 cm (örnek parça)",
+    "Aynı kumaştan 2 parça, 12 × 8 cm (gizli dikiş için)",
+    "Lacivert dikiş ipliği",
+    "Orta boy el dikiş iğnesi",
+    "Yüksük (dikiş dikerken orta parmağa takılan koruyucu)",
+    "Toplu iğne, 6 adet",
+    "Makas",
+    "Cetvel, 30 cm",
+    "Kurşun kalem",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kumaşı kes ve çizgileri çek",
+     "anlatim": "Cetvelle 22 × 28 cm'lik parçayı çiz, makası elinden uzağa kapatarak kes. Kısa kenarı üste al. Üst kenardan 5 cm, 8 cm ve 11 cm aşağıya kurşun kalemle hafif, yatay üç çizgi çek. Her çizginin iki ucunda 2 cm boşluk bırak; dikilecek boy 18 cm olur. Alt kenar kıvırma için boş kalır. 12 × 8 cm'lik iki parçayı da kes.",
+     "kontrol": "Üç çizgiyi cetvelin yanında görmek iste, aralar 3 cm olmalı. Çizgiler eğri çıktıysa kenardan iki ayrı yerden ölçüp noktaları birleştirmesini söyle.",
+     "hedef": "5 cm, 8 cm ve 11 cm'de üç çizgi"
+    },
+    {
+     "baslik": "İğneyi hazırla",
+     "anlatim": "50 cm iplik kes, ucunu eğik kes ki göze kolay girsin. İpliği gözden geçir, 10 cm sarkıt; tek katla dikeceksin. Uzun ucu düğümle: ipliği işaret parmağına bir kez dola, başparmağınla yuvarlayarak kaydır ve oluşan halkayı çekip sık. Yüksüğü iğneyi iten elinin orta parmağına tak. İğneyi masaya bırakacağında kumaşa sapla, kaybolmasın.",
+     "kontrol": "Düğümü ve sarkan kısa ucu yakından göstersin. Düğüm kumaştan geçip kaçıyorsa aynı yere bir düğüm daha attır. İplik kol boyundan uzunsa kısalttır, dolaşır.",
+     "hedef": "50 cm, tek kat, ucu düğümlü"
+    },
+    {
+     "baslik": "1. çizgi: teyel",
+     "anlatim": "Teyel, parçaları geçici tutan uzun dikiştir. Üst çizginin sağ ucunda tersten yüze çık; solaksan soldan başla. 1 cm ileride bat, 1 cm daha ileride çık. Çizgi sonuna kadar sürdür. Sonda düğüm atma, 3 cm iplik bırakıp kes; teyel kolay sökülmelidir.",
+     "kontrol": "Dikişlerin boyu cetvelle yaklaşık 1 cm mi, kumaş büzülmeden yatıyor mu? Kumaş toplandıysa ipliği germeden, avucuyla kumaşı düzleyerek sürdürmesini söyle.",
+     "hedef": "1 cm dikiş, 1 cm boşluk"
+    },
+    {
+     "baslik": "2. çizgi: düz dikiş",
+     "anlatim": "Düz dikiş teyelin küçüğüdür; büzgü ve yama için kullanılır. 8 cm'deki çizgide tersten çık. 3 mm ileri bat, 3 mm ileri çık. Elin alışınca iğneye bir kerede üç dikiş doldurup sonra çek. Bitince tersine geç, aynı yerde 2 minik dikiş yap, ikincinin halkasından iğneyi geçirip çek ve ipliği kes.",
+     "kontrol": "Kumaşın iki yüzünü de göstersin; düz dikişte ön ve arka hemen hemen aynı görünür. Arkada dikişler çok kısaysa iğneyi yatık değil, biraz daha dik batırmasını söyle.",
+     "hedef": "3 mm dikiş, 3 mm boşluk"
+    },
+    {
+     "baslik": "3. çizgi: geri iğne",
+     "anlatim": "Geri iğne elde yapılan en sağlam düz dikiştir. 11 cm'deki çizgide, sağ uçtan 3 mm içeride tersten çık. Geriye, çizginin başına bat; iğneyi alttan 6 mm ileri götürüp çık. Şimdi 3 mm geri, bir önceki dikişin bittiği deliğe bat. Hep bir geri, iki ileri gidersin. Ön yüzde aralıksız bir çizgi oluşur. 2 minik dikişle bitir.",
+     "kontrol": "Ön yüzde boşluksuz çizgi, arkada üst üste binen uzun dikişler görmelisin. Arada boşluk kalıyorsa iğneyi önceki dikişin tam deliğine batırmasını hatırlat.",
+     "hedef": "3 mm geri, 6 mm ileri"
+    },
+    {
+     "baslik": "Üst kenar: sarma dikişi",
+     "anlatim": "Sarma dikişi kesik kenarın saçaklanmasını azaltır. Örnek parçanın üst kısa kenarında, kenarın 4 mm altında tersten yüze çık. İpliği kenarın üstünden aşırıp arkaya götür ve 4 mm ileride yine arkadan öne çık. İplik kenarı eğik sarar. Kenar düz kalacak kadar çek.",
+     "kontrol": "Eğik iplikler eşit aralıklı mı? Kenar rulo gibi kıvrıldıysa iplik fazla çekilmiştir, son birkaç dikişi iğne ucuyla gevşettir.",
+     "hedef": "4 mm derinlik, 4 mm aralık"
+    },
+    {
+     "baslik": "Alt kenar: kıvırma dikişi",
+     "anlatim": "Parçayı tersine çevir. Alt kenarı 1 cm, sonra 2 cm katla, ütüyle bastır ve 6 iğneyle tuttur. Ütünün tabanından ve buharından elini uzak tut, işin bitince fişini çek. İpliği katın içinden başlat. Kat kenarının hemen dışında kumaştan yalnız 1-2 iplik al, sonra iğneyi katın kenarından 6 mm ileri kaydırıp çık. Böyle sürdür; 22 cm'yi bitir ve iğneleri çıkar.",
+     "kontrol": "Ön yüze baktır: yalnız çok küçük noktalar görünmeli. Ön yüzde uzun dikişler varsa kumaştan fazla iplik almıştır, iğnenin ucuyla daha az yakalamasını söyle.",
+     "hedef": "1 + 2 cm kat, 6 mm aralık"
+    },
+    {
+     "baslik": "İki parçada gizli dikiş",
+     "anlatim": "12 × 8 cm'lik iki parçanın 12 cm'lik birer kenarını tersine 1 cm katla ve ütüle. Katlı kenarları masada, ön yüzler yukarı, uç uca getir. İpliği bir katın içinden çıkar. Tam karşıdaki katın içine gir, katın içinden 4 mm ilerle, çık. Yeniden karşıya geç. İplikler merdiven basamağı gibi durur. Her 5 basamakta bir ipliği çek, basamaklar gömülür. 2 minik dikişle bitir.",
+     "kontrol": "İpliği çekmeden önce basamakları görmek iste, katlara dik durmalı. Basamaklar eğikse dikiş dışarıdan belli olur; karşı kata tam hizasından girmesini söyle.",
+     "hedef": "4 mm basamak, 12 cm kapalı"
+    },
+    {
+     "baslik": "Karşılaştır ve sakla",
+     "anlatim": "Altı dikişi yan yana koy. Kalem çizgisinin bir yanına küçük harflerle adlarını yaz: teyel, düz, geri, sarma, kıvırma, gizli. 6 toplu iğneyi ve dikiş iğnesini say, kutularına kaldır. En zor gelen dikişi 11 cm'deki çizginin 3 cm altında bir kez daha dene.",
+     "kontrol": "Hangi dikişin zor geldiğini sor ve ikinci denemeyi ilkiyle yan yana göstermesini iste. Dikiş boyu hâlâ dalgalıysa kalemle 3 mm'lik noktalar koyup onlara basarak dikmesini öner."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-pijama-sortu",
+   "baslik": "Beli lastikli pijama şortu",
+   "alt": "Tek kalıp, iki parça: yan dikişsiz, kalça ölçüsünden çizilen bol ev şortu",
+   "seviye": "Başlangıç",
+   "sure_dk": 240,
+   "renk": "#8FB9AA",
+   "kategori": [
+    "giyim",
+    "makine"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Yıkanıp ütülenmiş pamuklu dokuma kumaş, 110 cm en, 130 cm boy (kalçası 120 cm'ye kadar olanlar için)",
+    "Örme düz lastik, 3 cm en, 80 cm (beli 85 cm'ye kadar olanlar için)",
+    "Kalıp için paket kâğıdı, 45 × 60 cm",
+    "14 cm çapında tabak",
+    "Kumaşla aynı renk dikiş ipliği",
+    "Dikiş makinesi ve 80/12 numara makine iğnesi",
+    "El dikiş iğnesi",
+    "Toplu iğne, 15 adet",
+    "Büyük çengelli iğne",
+    "Makas",
+    "Cetvel, 50 cm",
+    "Mezura",
+    "Kurşun kalem",
+    "Terzi tebeşiri",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ölçünü al, sayıları yaz",
+     "anlatim": "Mezurayla kalçanın en geniş yerini ve belini ölç. Sandalyeye dik otur; yandan belden oturağa kadar ölç, bu ağ yüksekliğidir. Örnek: kalça 100, bel 80, ağ 28 cm. Yarım kalıp eni = kalça ÷ 4 + 13,5 = 38,5 cm; içinde bolluk ve dikiş payı var. Ağ çizgisi = ağ + 3 bolluk + 4,5 bel kıvrımı = 35,5 cm. İç bacak 18 cm ve paça kıvrımı 3 cm ekle: kalıp boyu 56,5 cm.",
+     "kontrol": "Mezurayı kalçada yere paralel tuttuğunu yandan göstermesini iste, sonra sayıları okut. Yarım kalıp eni 45 cm'yi geçiyorsa bu kâğıt ve kumaş yetmez, daha geniş malzeme almasını söyle.",
+     "hedef": "Örnek kalıp 38,5 × 56,5 cm"
+    },
+    {
+     "baslik": "Yarım kalıbı çiz",
+     "anlatim": "Kâğıda 38,5 × 56,5 cm dikdörtgen çiz. Sol uzun kenara KAT yaz. Sağ uzun kenarda, üstten 35,5 cm aşağıya bir nokta koy ve sola yatay çizgi çek: ağ çizgisi. Üst kenarda sağ köşeden 7 cm içeri işaretle, oradan ağ çizgisine kadar dik in. Tabağı bu dik çizgiye ve ağ çizgisine değecek biçimde koy; yarısı sağ kenarın dışında kalır. İkisinin arasındaki kavsi tabaktan çiz: J harfi gibi bir ağ kavsi olur.",
+     "kontrol": "Kalıbın tamamını üstten göstersin: kavis dik çizgiden yumuşak ayrılıp sağ kenardaki noktada bitmeli. Tabak dik çizginin soluna geçtiyse kaydırıp yeniden çizdir.",
+     "hedef": "7 cm içeride dik çizgi, J kavis"
+    },
+    {
+     "baslik": "İki parçayı kes",
+     "anlatim": "Kalıbı kes. Kumaşı boyuna ikiye katla, ön yüz içeride, kat kenarı solda: katlı en 55 cm olur. Kalıbın KAT kenarını kumaşın katına tam oturt, iğnele, çevresini tebeşirle çiz ve kes; dikiş payı kalıbın içinde. Kalıbı aşağı kaydırıp ikinci parçayı kes. Makasın alt ağzı masada kalsın, öbür elinin parmaklarını kesim çizgisinden çek. Her parça açılınca 77 cm enindedir.",
+     "kontrol": "İki parçayı açıp üst üste koydur, aynı olmalı ve her birinde iki J kavis bulunmalı. Kat yanlışlıkla kesildiyse parça ikiye ayrılır; kalan kumaştan yeni parça kestir.",
+     "hedef": "77 cm enli 2 parça"
+    },
+    {
+     "baslik": "Makineyi kur, J kavisleri dik",
+     "anlatim": "Makine kapalıyken iğneyi, ipliği ve masurayı tak. Bir artıkta düz dikiş, uzunluk 2,5 dene; parmakların iğneden 3 cm uzakta dursun. İki parçayı ön yüzleri birbirine bakacak biçimde üst üste koy. İki yandaki J kavisi iğnele ve 1,5 cm payla dik, uçlarda geri dikiş yap. Kaviste yavaşla, kumaşı azar azar çevir. Her kavisten ikinci kez geç; burası en çok zorlanan yerdir.",
+     "kontrol": "İki kısa J kavisin dikili, iç bacak kenarlarının hâlâ açık olduğunu gösterttir. Uzun düz kenarlar dikildiyse etek gibi bir boru olur; orayı söktür.",
+     "hedef": "İki J kavis, 1,5 cm pay, çift dikiş"
+    },
+    {
+     "baslik": "Ağ paylarını temizle",
+     "anlatim": "Kavisli bölümde, dikiş payına 2 cm arayla küçük çentikler at; dikişe 3 mm kala dur. Makinede zikzak dikişi seç: en 4, uzunluk 2. İki kat payı birlikte zikzakla, kesik kenar saçaklanmasın. Parçayı iki J dikişi önde ve arkada, tam ortada duracak biçimde aç. Şimdi şortun önü, arkası ve iki paçası belli olur.",
+     "kontrol": "Çentiklerin dikişe değmediğine yakından bak. Bir çentik dikişi kestiyse o yeri 5 mm daha içeriden, iki yana 2 cm taşırarak yeniden diktir."
+    },
+    {
+     "baslik": "İç bacağı tek seferde dik",
+     "anlatim": "Şort hâlâ tersine duruyor. Ön ve arka J dikişlerini ağda üst üste getir, paylarını ters yönlere yatır ve iğnele. İç bacak kenarlarını iki paçaya doğru iğnele. Bir paçanın ucundan başla, 1,5 cm payla ağa çık, dikişlerin üstünden geç ve öbür paçanın ucuna in. İğnelere gelmeden çıkar. Payı zikzakla.",
+     "kontrol": "Ağda dört dikişin tek noktada buluştuğunu göstersin. Dikişler 3 mm'den çok kaydıysa ağın iki yanında 5 cm söktürüp iğneleyerek yeniden diktir."
+    },
+    {
+     "baslik": "Bel tünelini yap",
+     "anlatim": "Üst kenarı tersine 1 cm katla, ütüle; sonra 3,5 cm daha katla, ütüle ve iğnele. Ütü tabanına ve buhara elini yaklaştırma, ütüyü her seferinde dik bırak. Arka orta dikişten başla, iç kat kenarının 2 mm içinden çepeçevre dik. Son 5 cm'yi açık bırak, iki uçta geri dikiş yap.",
+     "kontrol": "Tünelin enini mezurayla ölçtür; 3 cm lastiğin geçmesi için en az 3,2 cm olmalı. Daralan yer varsa oradaki dikişi söküp katın kenarına daha yakın diktir.",
+     "hedef": "3,5 cm kat, 5 cm açıklık"
+    },
+    {
+     "baslik": "Lastiği geçir",
+     "anlatim": "Lastik boyu = bel × 0,9 + 2 cm bindirme. 80 cm bel için 74 cm kes. Bir ucuna çengelli iğneyi tak ve kapat, öbür ucunu toplu iğneyle açıklığın yanına tuttur. Çengelli iğneyi tünelden iterek dolaştır. Uçları 2 cm bindir, makinede zikzakla üç kez üstünden geç. Beli çekip lastiği içeri al, açıklığı dik.",
+     "kontrol": "Beli iki elle gerdir, lastik yassı mı ve kalçadan geçecek kadar açılıyor mu? Lastik içeride döndüyse açıklığı kapatmadan elle düzelttir.",
+     "hedef": "80 cm bel için 74 cm lastik"
+    },
+    {
+     "baslik": "Paçaları kıvır ve dene",
+     "anlatim": "Her paçayı tersine 1 cm, sonra 2 cm katla, ütüle, iç kat kenarından dik. Toplu iğneleri say, 15'i de dışarıda olmalı. Şortu düz çevir ve giy; otur, çömel. Ön ile arka aynı kalıptandır, lastiğin birleştiği yere el iğnesiyle küçük bir iplik işareti dikip orayı arka yap. Ütünün fişini çek.",
+     "kontrol": "Yandan duruşunu göstersin, iki paça aynı boyda mı? Oturunca bel arkada çok iniyorsa bir sonraki şortta ağ yüksekliğine 2 cm daha eklemesini not ettir.",
+     "hedef": "Dikilmiş iç bacak yaklaşık 16,5 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-kayik-yaka-ust",
+   "baslik": "İki dikdörtgenden bol üst",
+   "alt": "Kol ve yaka kalıbı olmadan, düz dikişlerle kayık yakalı yazlık bluz",
+   "seviye": "Başlangıç",
+   "sure_dk": 180,
+   "renk": "#C8553D",
+   "kategori": [
+    "giyim",
+    "makine"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Yıkanıp ütülenmiş ince, dökümlü dokuma kumaş (viskon ya da ince pamuk), 140 cm en, 80 cm boy (göğsü 110 cm'ye kadar olanlar için)",
+    "Kumaşla aynı renk dikiş ipliği",
+    "Dikiş makinesi ve 70/10 numara makine iğnesi",
+    "El dikiş iğnesi",
+    "Toplu iğne, 16 adet",
+    "Makas",
+    "Mezura",
+    "Uzun cetvel, 50 cm",
+    "Terzi tebeşiri",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ölçülerini kumaş ölçüsüne çevir",
+     "anlatim": "Mezurayla göğsünün en geniş yerini ve başının çevresini ölç. Omuz başından istediğin etek ucuna kadar da ölç. Örnek: göğüs 96, baş 56, boy 60 cm. Parça eni = göğüs ÷ 2 + 10 bolluk + 3 dikiş payı = 61 cm. Parça boyu = 60 + 2 omuz payı + 3 etek kıvrımı = 65 cm. Yaka açıklığı = baş ÷ 2 + 2 = 30 cm. Sayıları bir artığa tebeşirle yaz.",
+     "kontrol": "Sayıları okut ve toplamı birlikte yap. Parça eni 70 cm'yi geçiyorsa 140 cm kumaşta iki parça yan yana çıkmaz; parçaları alt alta kesmek için iki kat boy kumaş gerekir.",
+     "hedef": "Örnek parça 61 × 65 cm"
+    },
+    {
+     "baslik": "İki dikdörtgeni kes",
+     "anlatim": "Kumaşı tek kat, tersi yukarı ser. Kenar çizgisi kumaşın sağlam fabrika kenarına paralel olsun. 61 cm en, 65 cm boy iki dikdörtgeni yan yana çiz: 122 cm yer kaplar. Köşeleri cetvelin dik ucuyla denetle. Makası parmaklarından uzakta tutup uzun, düz kesişlerle kes. Dört kenarın da tersinden bir köşeye tebeşirle küçük Ü yaz: üst burasıdır.",
+     "kontrol": "Parçaları üst üste koydur, kenarlar tutmalı. İnce kumaş kayıp yamulduysa üstteki parçayı kılavuz alıp alttakinin taşan yerini kestir.",
+     "hedef": "61 × 65 cm, 2 parça"
+    },
+    {
+     "baslik": "Kenarları zikzakla",
+     "anlatim": "Makineyi kapalıyken kur: 70/10 iğne, iplik, masura. Zikzak dikişi seç: en 4, uzunluk 2. Önce artıkta dene; parmakların iğneden 3 cm uzakta olsun. Her parçanın üst kenarını ve iki yan kenarını tek kat zikzakla. İğne sağa düşerken kumaşın hemen dışına bassın, kenarı sarsın. Alt kenar sonra kıvrılacak, onu bırak.",
+     "kontrol": "Zikzakın kesik kenarı sardığını yakından görmek iste. Kenar tünel gibi içe büzülüyorsa dikiş enini 4'ten 3'e indirip yeniden denet.",
+     "hedef": "Üst ve yan kenarlar zikzaklı"
+    },
+    {
+     "baslik": "Omuzları dik, yakayı açık bırak",
+     "anlatim": "Parçaları ön yüzleri birbirine bakacak biçimde koy. Üst kenarın ortasını bul, iki yana 15 cm ölçüp işaretle: arada 30 cm yaka kalır. Her yanda dış uçtan işarete kadar 15,5 cm'yi, üst kenardan 2 cm payla düz dikişle dik; uzunluk 2,5. Yaka işaretinde 3 kez ileri geri giderek sağlamlaştır. Ortadaki 30 cm'yi dikme.",
+     "kontrol": "Başını açıklıktan geçirmesini iste. Zorlanıyorsa iki yandan 1 cm söktür ve dikiş ucunu yeniden sağlamlaştır; açıklık omuzdan düşüyorsa iki yandan 1 cm diktir.",
+     "hedef": "Ortada 30 cm yaka açıklığı"
+    },
+    {
+     "baslik": "Yakayı ütüle ve çevresini dik",
+     "anlatim": "Omuz paylarını iki yana aç ve ütüle. Yakada da 2 cm'lik payı aynı çizgide tersine katlayıp ütüle; omuzdan yakaya tek düz çizgi oluşur. İnce kumaşta ütüyü orta ısıda tut, elini tabandan ve buhardan uzak tut. Düz yüzden, yaka kenarının 1,5 cm dışından önü ve arkayı çepeçevre dik; omuz dikişinde iğne aşağıdayken kumaşı çevir.",
+     "kontrol": "Yaka kenarı düz mü, pay altta her yerde dikişe yakalanmış mı? Yaka dalgalandıysa kumaş çekilerek dikilmiştir; ütüyle düzelmezse söküp elini bırakarak diktir.",
+     "hedef": "Kenardan 1,5 cm üst dikiş"
+    },
+    {
+     "baslik": "Yan dikişleri dik",
+     "anlatim": "Ön yüzler yine birbirine baksın. Omuz dikişinden aşağıya 24 cm ölç, iki yanda işaretle: kol buradan geçecek. İşaretten etek ucuna kadar yan kenarları 1,5 cm payla dik. İşarette 3 kez ileri geri git. Kolun geniş ise 24 yerine kol çevresinin yarısı + 6 cm'yi kullan. Payları iki yana açıp ütüle.",
+     "kontrol": "İki yandaki kol açıklığını üst üste koydurup boylarını karşılaştır. Biri uzunsa kısa olanı söktürme; uzun olan yanda dikişi yukarı doğru sürdürterek eşitle.",
+     "hedef": "Omuzdan 24 cm kol açıklığı"
+    },
+    {
+     "baslik": "Kol açıklığını temizle",
+     "anlatim": "Kol açıklığında 1,5 cm'lik pay, yan dikişin devamı gibi tersine katlıdır; ütüyle bastır ve iğnele. Düz yüzden kenarın 1 cm içinden dik: bir önden çık, omuz dikişini aş, arkadan in. Alt noktada iğneyi kumaşta bırak, ayağı kaldır, kumaşı çevir ve yan dikişin üstünden üç dikişle karşıya geç. Başladığın yerde geri dikişle bitir.",
+     "kontrol": "Koltuk altındaki dönüş noktasını yakından göstersin. Orada delik ya da pot varsa el iğnesiyle tersten 4 küçük dikiş atıp kapatmasını söyle.",
+     "hedef": "Kenardan 1 cm üst dikiş"
+    },
+    {
+     "baslik": "Etek ucunu kıvır",
+     "anlatim": "Alt kenarı tersine 1 cm katla ve ütüle, sonra 2 cm daha katla, ütüle, iğnele. Yan dikişten başla ve iç kat kenarının 2 mm içinden çepeçevre dik. İğnelere gelmeden çıkar. İplik uçlarını kes. Toplu iğneleri say, 16'sı da kutuda olmalı; ütünün fişini çek. Üstü giy ve kollarını kaldır.",
+     "kontrol": "Eteğin önde ve arkada aynı boyda durduğuna yandan bak. Kenar burulduysa iki kat kaymıştır; burulan yerde 10 cm söktürüp ütüleyerek yeniden diktir.",
+     "hedef": "Omuzdan 60 cm bitmiş boy"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-acik-hirka",
+   "baslik": "Dikdörtgen kalıplı açık hırka",
+   "alt": "Omuz dikişi olmayan gövde, iki düz kol ve çepeçevre pervazla düğmesiz ince hırka",
+   "seviye": "Orta",
+   "sure_dk": 330,
+   "renk": "#6D597A",
+   "kategori": [
+    "giyim",
+    "makine"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Yıkanıp ütülenmiş ince viskon ya da pamuklu dokuma kumaş, 140 cm en, 160 cm boy (göğsü 110 cm'ye kadar olanlar için)",
+    "Kumaşla aynı renk dikiş ipliği",
+    "Dikiş makinesi ve 70/10 numara makine iğnesi",
+    "El dikiş iğnesi",
+    "Toplu iğne, 25 adet",
+    "Makas",
+    "Mezura",
+    "Uzun cetvel, 50 cm",
+    "Terzi tebeşiri",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ölçünü hesapla, kumaşa çiz",
+     "anlatim": "Göğsünü ölç. Gövde eni = göğüs ÷ 2 + 12 bolluk + 3 pay; 96 cm göğüste 63 cm. Gövde boyu = 2 × (70 cm hırka boyu + 3 kıvrım) = 146 cm. Kumaşı tek kat, tersi yukarı ser. Fabrika kenarı boyunca 63 × 146 cm gövdeyi çiz. Yanına alt alta iki kol çiz: her biri 47 cm en, 30 cm boy. Kalan yere boyuna iki pervaz şeridi çiz: 10 × 90 cm.",
+     "kontrol": "Kesmeden önce bütün çizimi üstten göstersin: bir gövde, iki kol, iki şerit. Enler toplamı 140 cm'yi aşıyorsa gövde enini yeniden hesaplat; göğüs 110 cm'nin üstündeyse daha çok kumaş gerekir.",
+     "hedef": "63 + 47 + 20 = 130 cm en"
+    },
+    {
+     "baslik": "Parçaları kes, önü aç",
+     "anlatim": "Beş parçayı kes; öbür elinin parmakları makas ağzından uzak dursun. Gövdeyi ön yüz içeride, enine ikiye katla: kat omuz çizgisidir, her kat 73 cm. Kat çizgisinin ortasını işaretle, iki yana 8 cm koy. Yalnız üst katta, etekten kata kadar tam ortadan düz kes: burası öndür. Ortada, kattan 25 cm aşağıya nokta koy; 8 cm işaretlerini bu noktaya düz çizgiyle bağla. Çizgilerden ve aradaki kat boyunca keserek iki üçgeni çıkar.",
+     "kontrol": "Alt katın, yani arkanın kesilmediğini kaldırıp göstersin. Arka da kesildiyse ortasını 1 cm payla dikip arka dikişli bir model olarak sürdürmesini öner.",
+     "hedef": "Önde 25 cm V açıklık"
+    },
+    {
+     "baslik": "Arka yakayı oy ve koru",
+     "anlatim": "Gövdeyi aç. Arka tarafta, kat çizgisinin ortasından 2 cm aşağıya nokta koy; iki 8 cm işaretini bu noktadan geçen yayvan bir eğriyle bağla ve kes. Makine kapalıyken 70/10 iğneyi, ipliği, masurayı tak. Düz dikiş, uzunluk 2,5: arka yakayı ve iki V kenarını, kenardan 5 mm içeriden tek kat dik. Bu dikiş verev kenarın esnemesini önler. Parmaklarını iğneden 3 cm uzakta tut, kumaşı çekme.",
+     "kontrol": "Yaka kenarının masada düz yattığına bak. Kenar dalgalıysa dikerken esnetilmiştir; ütüyü bastırıp kaldırarak toplatmasını, olmazsa söküp yeniden dikmesini söyle.",
+     "hedef": "2 cm derin arka yaka"
+    },
+    {
+     "baslik": "Kolları gövdeye tak",
+     "anlatim": "Kolun 47 cm'lik kenarının ortasını işaretle. Gövdeyi ön yüzü yukarı aç. Kolun ortasını gövdenin yan kenarındaki omuz katına getir, ön yüzler birbirine baksın; kol omuzun iki yanına 23,5 cm uzanır. İğnele, 1,5 cm payla dik. Öbür kolu da tak. İki kat payı birlikte zikzakla, sonra ütüyle kola doğru yatır. Ütünün tabanından ve buharından elini uzak tut.",
+     "kontrol": "Parçayı açınca kocaman bir T görünmeli, kol dikişleri ön yüzde temiz durmalı. Kolun ortası omuz katından 1 cm'den çok kaydıysa söktürüp ortadan başlayarak iğnelet.",
+     "hedef": "Kol omuzun iki yanında 23,5 cm"
+    },
+    {
+     "baslik": "Kol altını ve yanı dik",
+     "anlatim": "Gövdeyi omuz katından, ön yüz içeride katla. Koltuk altındaki dikişleri üst üste getir, önce orayı iğnele. Kol ucundan koltuk altına, köşeyi dönüp etek ucuna kadar 1,5 cm payla tek seferde dik. Köşede iğne kumaştayken ayağı kaldır, dön, indir. Köşeden bir kez daha geç. Köşenin payına dikişe 3 mm kala çapraz bir çentik at. Payları zikzakla.",
+     "kontrol": "Düz çevirip koltuk altını göstersin, köşe düzgün yatmalı. Orada çekme kırışığı varsa çentik kısa kalmıştır; dikişe değmeden biraz derinleştirmesini söyle."
+    },
+    {
+     "baslik": "Kol ağzını ve eteği kıvır",
+     "anlatim": "Kol ağızlarını tersine 1 cm, sonra 2 cm katla, ütüle, iç kat kenarından dik. Hırkanın alt kenarını da bir ön kenardan öbür ön kenara kadar aynı biçimde 1 + 2 cm katlayıp dik. İğnelere gelmeden çıkar. Etek kıvrılınca omuzdan boy 70 cm olur. Ön kenarlar hâlâ kesik durur, onları pervaz saracak.",
+     "kontrol": "İki ön kenarı yan yana getirtip boylarını karşılaştır. Biri uzunsa farkı pervazdan önce, etek kıvrımını o uçta söküp yeniden katlayarak düzelttir.",
+     "hedef": "Bitmiş boy 70 cm"
+    },
+    {
+     "baslik": "Pervaz şeridini hazırla ve dik",
+     "anlatim": "İki şeridi 10 cm'lik uçlarından, 1 cm payla birleştir: boy 178 cm. Payı aç, ütüle. Bir uzun kenarı tersine 1 cm katlayıp ütüle. Şeridin ek dikişini arka yaka ortasına, ön yüzler birbirine bakacak biçimde koy; katlanmamış kenar hırka kenarıyla denk gelsin. Ortadan iki eteğe doğru iğnele, 1 cm payla dik. Uçlarda eteği 1 cm geçecek kadar şerit bırak, fazlasını kes.",
+     "kontrol": "Pervazın V köşelerinde gerilmeden döndüğünü göstersin. Kumaşta küçük pot varsa orada 5 cm söktür, hırkanın kenarını düzleyip şeridi germeden iğnelet.",
+     "hedef": "178 cm şerit, 1 cm pay"
+    },
+    {
+     "baslik": "Pervazı katla ve kapat",
+     "anlatim": "Etek ucunda şeridi boyuna, ön yüz içeride ikiye katla; ütülü kenar dikiş çizgisine değsin. Ucu tam etek hizasında enine dik, köşeyi düz çevir. Öbür ucu da öyle yap. Şimdi şeridi kenarın üstünden tersine çevir, ütülü kenar dikişin üstünü örtsün ve iğnele: bitmiş en 4 cm. El iğnesiyle, 5 mm arayla kat kenarından geçip alttaki dikişi yakalayarak elde tuttur.",
+     "kontrol": "Pervaz enini üç yerden ölçtür, hep 4 cm olmalı. Bir yerde daralıyorsa iğneleri çıkarıp ütülü kenarı dikiş çizgisine yeniden oturtmasını söyle.",
+     "hedef": "4 cm pervaz, 5 mm el dikişi"
+    },
+    {
+     "baslik": "Son ütü ve deneme",
+     "anlatim": "İplik uçlarını kes. Pervazı ve dikişleri orta ısıda ütüle, ütüyü dik bırakıp fişini çek. Toplu iğneleri say, 25'i de çıkmış olmalı. Hırkayı giy, kollarını öne uzat ve çapraz kavuştur. Ön kenarlar kapanmak için değil, açık durmak içindir; aradaki boşluk olağandır.",
+     "kontrol": "Önden ve arkadan göstersin: iki pervaz aynı hizada mı bitiyor? Arka yaka enseden uzak duruyorsa pervazın arka ortasını içten 3 cm boyunca küçük dikişlerle hafif toplatmasını öner.",
+     "hedef": "25 iğne geri sayıldı"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-rulo-kenar-fular",
+   "baslik": "Elde rulo kenarlı küçük fular",
+   "alt": "Kenarı ince bir rulo gibi kendi içine kıvıran dikişle, makinesiz boyun fuları",
+   "seviye": "Orta",
+   "sure_dk": 240,
+   "renk": "#E08E79",
+   "kategori": [
+    "el-dikisi",
+    "aksesuar",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Yıkanıp ütülenmiş ince pamuklu vual ya da batist (ince, sık dokunmuş kumaş), 60 × 60 cm",
+    "Kumaşla aynı renk ince dikiş ipliği",
+    "İnce ve kısa el dikiş iğnesi",
+    "Keskin makas",
+    "Cetvel, 50 cm",
+    "Köşe için düzgün dik açılı bir kitap ya da karton",
+    "Sivri uçlu açık renk boya kalemi ya da terzi tebeşir kalemi",
+    "Toplu iğne, 4 adet",
+    "Küçük bir yastık (dikerken dizine koymak için)",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kareyi düz kes",
+     "anlatim": "Kumaşı masaya yay, kırışıksa önce orta ısıda ütüle; elini ütünün tabanından uzak tut ve ütüyü dik bırak. Cetvelle 56 × 56 cm kare çiz. Her köşeye kitabın köşesini oturtup dik açıyı denetle; kenarlar dokuma ipliklerine paralel olsun. Tek kat, uzun kesişlerle kes, parmaklarını ağızdan uzak tut. Kesik kenardaki saçakları kopar.",
+     "kontrol": "Kareyi çapraz katlatıp göstersin, kenarlar tam üst üste gelmeli. Bir köşe taşıyorsa yalnız taşan ince şeridi kestir; bütün kenarı yeniden kesmek kareyi küçültür.",
+     "hedef": "56 × 56 cm"
+    },
+    {
+     "baslik": "Kıvrım çizgisini çiz",
+     "anlatim": "Kumaşı tersi yukarı çevir. Dört kenarda da kenardan 5 mm içeriye cetvelle ince, soluk bir çizgi çek. Kalemi bastırma; ince kumaşta çizgi öbür yüze geçebilir, önce kestiğin artıkta dene. Bu çizgi kumaşı nereden katlayacağını gösterir.",
+     "kontrol": "Çizgiyi cetvelle birlikte yakından göstermesini iste, 5 mm olmalı. Çizgi 8 mm'ye kaçıyorsa rulo kalın olur; yanlış kenarda çizgiyi yeniden çektir.",
+     "hedef": "Kenardan 5 mm çizgi"
+    },
+    {
+     "baslik": "Dikişi artıkta öğren",
+     "anlatim": "Artık bir parçada 5 mm'lik katı parmağınla tersine katla. 45 cm ipliği tek kat tak, ucunu düğümle ve düğümü katın içine sakla. Katın üst kenarının içinden 4 mm ilerle, çık. Tam altında, kesik kenarın hemen dışındaki tek kat kumaştan 1-2 iplik al. Yine katın içine gir, 4 mm ilerle. 6 kez yinele: iplik arada küçük zikzak basamaklar gibi görünür. İğne ucunu öbür elinin parmağına doğru değil, yana doğru it.",
+     "kontrol": "İplik çekilmeden önce zikzakı yakından göstersin: bir üstte katta, bir altta tek katta. Alttaki batış kesik kenarın içine geliyorsa rulo kapanmaz, kenarın hemen dışına batırmasını söyle.",
+     "hedef": "4 mm ilerle, 1-2 iplik al"
+    },
+    {
+     "baslik": "İpliği çek, ruloyu gör",
+     "anlatim": "6 basamaktan sonra ipliği dikiş yönünde yavaşça çek. Kesik kenar içe döner ve kat ince bir rulo olur; dikiş gizlenir. Ruloyu iki parmağınla düzleyip büzülmeyi aç. Artıkta 10 cm düzgün rulo yapana kadar dene. İplik koparsa daha yavaş çek, rulo açılırsa basamakları sıklaştır.",
+     "kontrol": "Artıktaki 10 cm'yi yakından görmek iste: kesik kenar içeride mi, dikiş görünmüyor mu? Kenar kırış kırış ise iplik fazla çekilmiştir, ruloyu iki ucundan germesini söyle.",
+     "hedef": "Artıkta 10 cm düzgün rulo"
+    },
+    {
+     "baslik": "İlk kenarı dik",
+     "anlatim": "Fuların bir kenarında, köşeden 3 cm sonra başla; köşe sona kalsın. Dikilecek kenarın ucunu bir toplu iğneyle dizindeki yastığa tuttur: gergin kenar daha kolay dikilir. 6 basamak dik, çek, düzle. İplik 8 cm kalınca rulonun içinde 2 minik dikiş yap, kes; yeni ipliğin düğümünü rulonun içine sakla.",
+     "kontrol": "Dikilen yeri ön yüzden göstersin, yalnız iğne ucu kadar noktalar görünmeli. Rulo yer yer kalınlaşıyorsa çizgiden katlamıyordur, 5 mm çizgisini yeniden izletip sürdür."
+    },
+    {
+     "baslik": "Köşeyi sivri dön",
+     "anlatim": "Köşeye 2 cm kala dur. Köşenin ucundan çapraz, 3 mm'lik küçük bir üçgen kes ki kat kalın olmasın. İlk kenarın rulosunu köşenin sonuna kadar dik ve ipliği çek. Sonra ikinci kenarı 5 mm çizgisinden katla; ilk rulonun ucu bunun içinde kalır. Köşede üst üste 2 minik dikiş yap ve ikinci kenara geç.",
+     "kontrol": "Köşeyi iki yüzden de yakından göstersin, saçak çıkmamalı. Köşe topak gibi duruyorsa son 1 cm'yi söküp uçtan bir iki iplik daha kırptırarak yeniden kıvırt.",
+     "hedef": "3 mm'lik köşe kırpması"
+    },
+    {
+     "baslik": "Dört kenarı tamamla",
+     "anlatim": "Öbür kenarları ve köşeleri aynı biçimde dik. Toplam 224 cm kenar var; bunu tek oturuşta bitirmek zorunda değilsin, 45 dakikada bir elini dinlendir. Ara verirken iğneyi kumaşta bırakma, iğneliğe ya da kutusuna koy. Başladığın 3 cm'ye gelince son köşeyi de dön, eski rulonun üstünden 1 cm geç ve 2 minik dikişle bitir.",
+     "kontrol": "Fuları dört yanından sırayla göstersin. Açık kalmış ya da kesik kenarı dışarıda bir yer varsa orayı işaretletip yalnız o bölümü yeniden dikmesini söyle.",
+     "hedef": "4 kenar, toplam 224 cm"
+    },
+    {
+     "baslik": "Yıka ve ruloyu ezmeden ütüle",
+     "anlatim": "Kalem çizgisi kaldıysa fuları elde ılık suyla yıka, sıkmadan havluya bastır ve düz serip kurut. Toplu iğneleri say: 4. Ortayı orta ısıda ütüle; ruloya gelince dur, onu ezme, yuvarlak kalsın. Ütünün buharına elini tutma, bitince fişini çek. Bitmiş fular yaklaşık 54 × 54 cm olur; köşeden köşeye katlayıp boynuna bağla.",
+     "kontrol": "Kenarın yuvarlak kaldığını yandan göstersin. Rulo ütüyle yassılmışsa kenarı hafif nemletip parmak arasında yuvarlatmasını öner.",
+     "hedef": "Yaklaşık 54 × 54 cm fular"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-gomlekten-yastik",
+   "baslik": "Eski gömlekten düğmeli yastık",
+   "alt": "Gömleğin kendi düğme sırası yastığın ağzı olur; fermuar da ilik de gerekmez",
+   "seviye": "Başlangıç",
+   "sure_dk": 90,
+   "renk": "#5B8E7D",
+   "kategori": [
+    "makine",
+    "ev-tekstili",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Yıkanmış büyük boy pamuklu gömlek (düğmeli önü ilikliyken düz yerde en az 50 cm en, 60 cm boy)",
+    "İç yastık, 40 × 40 cm",
+    "Gömlekle uyumlu dikiş ipliği",
+    "Dikiş makinesi ve 80/12 numara makine iğnesi",
+    "El dikiş iğnesi",
+    "Dikiş sökücü",
+    "Toplu iğne, 16 adet",
+    "Makas",
+    "Kalıp için karton ya da paket kâğıdı, 45 × 45 cm",
+    "Cetvel, 50 cm",
+    "Terzi tebeşiri",
+    "Küt uçlu bir çubuk ya da kapağı takılı kalem (köşe için)",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Gömleği seç ve hazırla",
+     "anlatim": "Gömleği ilikle, düz ser. Kol altları ile yaka arasında yıpranmamış, 43 × 43 cm'lik bir alan ara. Göğüs cebi bu alanın içinde kalabilir ya da sökülebilir; cebin yarısı kenara gelmesin. Cebi sökeceksen sökücünün ucunu parmaklarından uzağa it. Gömleği orta ısıda ütüle; ütünün tabanına dokunma, işin bitince dik bırak. Gevşek düğme varsa şimdi el iğnesiyle sağlamlaştır.",
+     "kontrol": "Gömleğin önünü bütün düğmeleri ilikli göstersin. Alan 43 cm'den darsa bu boy yastık çıkmaz; daha büyük bir gömlek seçmesini ya da yastığı küçültmesini öner.",
+     "hedef": "43 × 43 cm sağlam alan"
+    },
+    {
+     "baslik": "Kare kalıbı yap",
+     "anlatim": "Kartona 43 × 43 cm kare çiz: 40 cm yastık ve her kenarda 1,5 cm dikiş payı. Kes. Kalıbın tam ortasına, 21,5 cm'den, boydan boya bir çizgi çek. Bu çizgi düğme sırasının üstüne gelecek. Kesilen kılıf gevşek değil, yastığı dolgun gösterecek kadar tam olur.",
+     "kontrol": "Kalıbın iki köşegenini ölçtür, ikisi eşit çıkmalı. Eşit değilse köşeler dik değildir; kareyi cetvelin dik ucuyla yeniden çizdir.",
+     "hedef": "43 cm kare, ortası 21,5 cm"
+    },
+    {
+     "baslik": "Ön ve arka parçayı kes",
+     "anlatim": "Gömlek ilikli kalsın. Kalıbı öne koy, orta çizgisini düğmelerin üstüne getir. Yukarı aşağı kaydır: üst ve alt kesim çizgisi en yakın düğmeden en az 3 cm uzakta olsun. Çevresini çiz. Gömleğin arkasını altından ayır ki birlikte kesilmesin; ön parçayı ilikli hâlde kes. Sonra sırttan bir kare kes. Parmaklarını makas ağzından çek.",
+     "kontrol": "Üst ve alt kenara en yakın düğmeleri cetvelle göstersin. Aralık 3 cm'den azsa kesmeden önce kalıbı kaydırt; düğmeye çarpan makine iğnesi kırılır.",
+     "hedef": "43 × 43 cm ön ve arka"
+    },
+    {
+     "baslik": "Düğme şeridinin uçlarını tuttur",
+     "anlatim": "Makine kapalıyken 80/12 iğneyi, ipliği ve masurayı tak. Düz dikiş, uzunluk 2,5. Ön parçada düğme şeridinin iki katını üst üste düzle. Üst ve alt uçta, kesik kenardan 1 cm içeriden, yalnız şeridin eni boyunca yatay dik. Böylece iki yarı kaymaz. Parmakların iğneden 3 cm uzakta olsun.",
+     "kontrol": "Şeridin iki ucu da dikili mi, şerit düz mü? Üst kat alttakinden kaydıysa ilk önce söküp düğmeleri yeniden ilikleterek düzlet, sonra diktir."
+    },
+    {
+     "baslik": "Önü ve arkayı birleştir",
+     "anlatim": "Ortadaki 3 düğmeyi şimdi aç; kılıf buradan çevrilecek. Ön ve arka parçayı ön yüzleri birbirine bakacak biçimde koy, her kenara 4 iğne tak. Bir kenarın ortasından başla, 1,5 cm payla dört kenarı da dik. Köşede iğneyi kumaşta bırak, ayağı kaldır, dön, indir. Düğme şeridinde yavaşla, orada kat çoktur. Başta ve sonda geri dikiş yap.",
+     "kontrol": "Dört kenarın da dikildiğini ve ortadaki düğmelerin açık olduğunu göstersin. Düğmeler kapalı kaldıysa kılıf çevrilmez; elini içeri sokup açmasını, olmazsa bir kenardan 10 cm sökmesini söyle.",
+     "hedef": "1,5 cm pay, 3 düğme açık"
+    },
+    {
+     "baslik": "Payları temizle ve köşeleri kırp",
+     "anlatim": "Toplu iğneleri say, 16'sı da çıkmış olmalı. Dört köşede payı çapraz kes, dikişe 3 mm kala dur. Zikzak dikişi seç: en 4, uzunluk 2. İki kat payı birlikte zikzakla ki yıkamada saçaklanmasın. Köşelerde zikzakı köşenin dışında bitir, yeni kenarda yeniden başlat.",
+     "kontrol": "Köşelerden birini yakından göstersin, kesik dikişe değmemeli. Değdiyse o köşeyi 3 mm içeriden, iki yana 2 cm taşırarak yeniden diktir."
+    },
+    {
+     "baslik": "Çevir, ütüle, doldur",
+     "anlatim": "Kılıfı açık düğmelerden düz çevir. Köşeleri küt çubukla içeriden hafifçe it; sivri bir şey kumaşı deler. Kenarları ütüle, ütünün fişini çek. İç yastığı ikiye katlayıp düğme aralığından sok, köşelerini kılıfın köşelerine yerleştir. Düğmeleri ilikle.",
+     "kontrol": "Yastığı ön yüzünden göstersin: düğme sırası ortada ve düz mü? Köşeler boş duruyorsa iç yastığın köşesini dışarıdan tutup yerine çektirmesini söyle.",
+     "hedef": "40 × 40 cm düğmeli yastık"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "dikis-lastikli-sac-bandi",
+   "baslik": "Arkası lastikli kumaş saç bandı",
+   "alt": "Küçük bir kumaş parçasından, bütün kesik kenarları içeride kalan 8 cm enli bant",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#B84A62",
+   "kategori": [
+    "makine",
+    "aksesuar",
+    "hediye"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "İnce pamuklu dokuma kumaş, 50 × 30 cm (eski bir bluz da olur)",
+    "Örme düz lastik, 2 cm en, 14 cm boy",
+    "Kumaşla aynı renk dikiş ipliği",
+    "Dikiş makinesi ve 80/12 numara makine iğnesi",
+    "Orta boy çengelli iğne",
+    "Toplu iğne, 10 adet",
+    "Makas",
+    "Mezura",
+    "Cetvel, 50 cm",
+    "Terzi tebeşiri",
+    "Ütü ve ütü masası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Başını ölç, parçaları kes",
+     "anlatim": "Mezurayı alnının üstünden, kulak arkasından enseye dolayıp başını ölç. Ön parça boyu = baş − 14; 56 cm baş için 42 cm. Kumaşın tersine iki dikdörtgen çiz: ön parça 42 × 18 cm, lastik kılıfı 24 × 8 cm. Kes, parmaklarını makas ağzından uzak tut. Lastik 14 cm kalır; başı 54 ile 58 cm arasında olan herkes için aynı boy iş görür.",
+     "kontrol": "İki kumaş parçasını ve lastiği yan yana, mezurayla göstersin. Ön parça 50 cm'den uzun çıkıyorsa mezura yanlış okunmuştur, başını yeniden ölçtür.",
+     "hedef": "42 × 18 cm ve 24 × 8 cm"
+    },
+    {
+     "baslik": "İki boruyu dik",
+     "anlatim": "Makine kapalıyken 80/12 iğneyi, ipliği ve masurayı tak. Düz dikiş, uzunluk 2,5. Her parçayı boyuna ikiye katla, ön yüz içeride kalsın; uzun açık kenarı iğnele. Kenardan 1 cm içeriden dik, kısa uçları açık bırak. Parmakların iğneden 3 cm uzakta olsun. Başta ve sonda geri dikiş yap. Ön parça 8 cm, kılıf 3 cm enli birer boru olur.",
+     "kontrol": "Boruların iki ucunun açık olduğunu gösterttir ve enlerini ölçtür. Kılıf 2,5 cm'den dar çıktıysa lastik içinde kıvrılır; dikişi söktürüp 1 cm payla yeniden diktir.",
+     "hedef": "8 cm ve 3 cm enli iki boru"
+    },
+    {
+     "baslik": "Boruları düz çevir",
+     "anlatim": "Çengelli iğneyi borunun bir ucuna, tek kata tak ve kapat. İğneyi borunun içine sok, dışarıdan parmaklarınla iterek öbür uçtan çıkar; kumaş kendi içinden dönerek düz yüzüne gelir. Kılıfta kumaşı azar azar ilerlet. İki boruyu da dikiş çizgisi arka yüzün ortasına gelecek biçimde yassılt ve ütüle. Ütünün tabanından ve buharından elini uzak tut.",
+     "kontrol": "Boruların dikişi bir yüzün tam ortasında mı, öbür yüz dikişsiz mi? Dikiş kenarda kaldıysa boruyu parmaklarıyla döndürüp yeniden ütületmesini söyle."
+    },
+    {
+     "baslik": "Lastiği kılıfa tak",
+     "anlatim": "Lastiğin bir ucunu kılıfın bir ucuyla denk getir, kenardan 5 mm içeriden iki kez dikerek tuttur. Öbür uca çengelli iğneyi tak, kapat ve kılıfın içinden geçir. Lastik kılıftan 10 cm kısadır, kılıf büzülür. Lastiğin ucunu kılıfın öbür ucuyla denk getir, iğnele, çengelli iğneyi çıkar ve orayı da 5 mm içeriden iki kez dik.",
+     "kontrol": "Kılıfı iki ucundan çektirip bıraktır, lastik düz açılıp toplanmalı. Lastik içeride burulduysa bir ucu söktürüp düzelttir; uç içeri kaçtıysa çengelli iğneyle yeniden geçirt.",
+     "hedef": "24 cm kılıfta 14 cm lastik"
+    },
+    {
+     "baslik": "Birinci ucu sar",
+     "anlatim": "Ön boruyu dikişsiz yüzü yukarı masaya koy. Kılıfın bir ucunu, dikişsiz yüzü aşağı bakacak biçimde, ön borunun bir ucunun ortasına yatır; kesik kenarlar denk gelsin, kılıfın gerisi ön borunun üstüne uzansın. Ön borunun iki yanını kılıfın üstüne katla: önce soldan, sonra sağdan, dürüm gibi. Kılıf bütünüyle örtülür. 3 iğneyle tuttur ve kesik kenardan 1 cm içeriden üç kez üst üste dik.",
+     "kontrol": "Dikmeden önce ucu tam karşıdan göstersin: kılıf ortada, ön parça onu iki yandan sarmış olmalı. Kılıf bir yana kaymışsa iğneleri çıkarıp yeniden ortalat."
+    },
+    {
+     "baslik": "Çevir ve öbür ucu sar",
+     "anlatim": "Ön parçanın katlı ucunu kılıfın üstünden geriye çevir. Kesik kenarlar içeride kalır, uçta düzgün pileler oluşur. Kılıfın bükülmediğine bak: iki parçanın dikişli yüzleri aynı yana baksın. Kılıfın serbest ucunu, ön borunun öbür ucuna aynı biçimde, dikişsiz yüzler karşı karşıya yatır, sar, 3 iğneyle tuttur. 1 cm içeriden üç kez dik ve çevir.",
+     "kontrol": "İkinci ucu dikmeden önce bandı halka gibi tutup göstersin. Lastikli bölümde bir dönme varsa iğneleri söktürüp o ucu yarım tur geri çevirt.",
+     "hedef": "Halka biçiminde, bükümsüz bant"
+    },
+    {
+     "baslik": "Son düzeltme ve deneme",
+     "anlatim": "İplik uçlarını kes. Toplu iğneleri say: 10; çengelli iğneyi de kutusuna koy. Ön parçayı ütüle, lastiğin üstüne ütü bastırma; ütüyü bitince fişten çek. Bandı boynuna geçir, sonra alnının üstünden geriye, saç dibine kaydır. Lastik ensede, saçın altında kalır. Küçük çocuk uyurken takmasın.",
+     "kontrol": "Bandın başında nasıl hissettirdiğini sor: kaymamalı, şakakları sıkmamalı. Kayıyorsa bir ucu söküp kılıfı ve lastiği birlikte 1 cm kısalttır; sıkıyorsa ön parçayı bir sonrakinde 2 cm uzun kestir.",
+     "hedef": "Gevşekken çevresi 52 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  }
+ ]
+}

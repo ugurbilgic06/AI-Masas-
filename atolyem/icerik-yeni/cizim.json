@@ -1,0 +1,951 @@
+{
+ "surum": 1,
+ "not": "Çizim atölyesine yeni dersler (taslak). Kimlikler ve adım sırası cizim.en.json ile aynıdır; biri değişirse öteki de değişir. Hiçbir ders gerçek malzemeyle denenmedi.",
+ "projeler": [
+  {
+   "id": "cizim-ton-kure",
+   "baslik": "Beş tonla gölgeli küre",
+   "alt": "Düz bir daireyi beş gri tonla masada duran bir topa çeviren ilk karakalem dersi",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#7A7F87",
+   "kategori": [
+    "temel"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "2 yaprak A4 çizim kâğıdı (21 × 29,7 cm): biri çizim, biri elin altına koymak için",
+    "HB, 2B ve 4B kurşun kalem",
+    "Kalemtıraş",
+    "Pergel (HB uçlu ya da kalem takılan)",
+    "30 cm cetvel",
+    "Hamur silgi (yoğrulup sivriltilen yumuşak silgi)",
+    "Kâğıt kalem (kâğıttan sarılmış dağıtma çubuğu)",
+    "Nemli bez"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Beş kutuyu çiz",
+     "anlatim": "Kâğıdı dik tut. Bu derste \"soldan\" kâğıdın sol kenarından, \"alttan\" alt kenarından ölçmek demek. Kalemleri aç, parmaklarını kalemtıraşın keskin ağzına değdirme. HB ile hafifçe, alttan 23,7 cm yukarıya yatay bir çizgi çiz. 3 cm üstüne ikinci bir yatay çizgi çiz. İki çizgiyi soldan 3 cm'de başlat, 15 cm uzat. İçini 3 cm'de bir dik çizgiyle böl. Yan yana 5 kare kutun olur.",
+     "kontrol": "Kâğıdı düz tutup cetveli kutuların altına koymasını iste. 5 kutu da 3 cm genişlikte mi, iki yanda 3 cm boşluk var mı? Kutular giderek daralıyorsa her ölçüyü ilk çizgiden, 3-6-9-12 diye almasını söyle.",
+     "hedef": "3 × 3 cm 5 kutu"
+    },
+    {
+     "baslik": "Kutuları açıktan koyuya doldur",
+     "anlatim": "Birinci kutuyu boş bırak. İkinciyi HB'yi yan yatırıp hiç bastırmadan, sık ve yan yana çizgilerle doldur. Üçüncüye HB ile iki kat sür, ikinci katın çizgileri birinciyi çapraz kessin. Dördüncüyü 2B ile iki kat, beşinciyi 4B ile üç kat doldur. Karartmak için kalemi bastırma, kat ekle. İkinci kâğıdı elinin altına koy ki elin grafiti sürtmesin.",
+     "kontrol": "Gözlerini kısıp kutulara bakmasını, sonra kamerayı üstten tutmasını iste. Her kutu solundakinden belirgin koyu mu? 3 ile 4 birbirine karışıyorsa dördüncüye bir kat daha 2B sürmesini söyle.",
+     "hedef": "1 boş, 5 en koyu"
+    },
+    {
+     "baslik": "Daireyi ve ışık noktasını koy",
+     "anlatim": "Soldan 10,5 cm, alttan 12 cm'ye bir nokta koy. Bu kürenin merkezi. Pergeli 4 cm aç, sivri ucu parmağından uzak tutarak noktaya bas ve hafif bir daire çiz. Merkezden 1,4 cm sola, oradan 1,4 cm yukarı git ve ikinci noktayı koy. Işık sol üstten geliyor, en parlak yer bu nokta. Alttan 11 cm'den masanın arka kenarı için yatay bir çizgi çiz, dairenin içinden geçirme.",
+     "kontrol": "Dairenin genişliğini cetvelle göstermesini iste: 8 cm olmalı. Işık noktası merkezin sol üstünde mi? Nokta sağdaysa silip yönü düzeltmesini söyle, bütün gölgeler buna göre kurulacak.",
+     "hedef": "Daire 8 cm, ışık sol üstte"
+    },
+    {
+     "baslik": "Ton sınırlarını ayır",
+     "anlatim": "Pergelin sivri ucunu bu kez ışık noktasına koy. Yalnız dairenin içinde kalan dört hafif yay çiz: 0,5 cm, 2 cm, 3,5 cm ve 5,2 cm açıklıkla. 0,5 cm'lik tam bir küçük daire olur, 2 cm'lik sol üstte kürenin kenarına değer, ötekiler sağ altta hilal gibi bölgeler bırakır. Çizgileri hamur silgiyle hafifçe tamponla, zor görünecek kadar soldur.",
+     "kontrol": "Yakın çekimle dört yayı saymasını iste. Yayların aynı yöne, sağ alta doğru açıldığına bakın. Yaylar kürenin merkezine göre halka halka duruyorsa pergeli ışık noktasına koymamıştır; yayları silip yeniden çizmesini söyle.",
+     "hedef": "Sağ alta açılan 4 yay"
+    },
+    {
+     "baslik": "Küreyi tonla",
+     "anlatim": "0,5 cm'lik daireyi boş bırak. Onu saran bölgeyi HB ile 2. kutunun tonuna getir. Sonraki bölgeyi 3. kutunun, 3,5 ile 5,2 cm arasındaki hilali 2B ile 4. kutunun tonuna getir. En dıştaki ince hilali 3. tonda bırak: masadan geri yansıyan ışık orayı biraz aydınlatır. Kalemi kürenin yuvarlağını izleyen kısa, eğri çizgilerle gezdir.",
+     "kontrol": "Kürenin yanına ton kutularını da kadraja almasını iste. En koyu hilal kenarda değil, kenardan biraz içeride mi? Sağ alt kenar en koyu yer olduysa hamur silgiyle o ince şeridi tamponlayıp açmasını söyle."
+    },
+    {
+     "baslik": "Sınırları yumuşat",
+     "anlatim": "Kâğıt kalemi yan yatır. Açık bölgeden koyuya doğru, küçük dairelerle bölgelerin birleştiği yerlerin üstünden geç. Önce açık, sonra koyu yerde çalış ki açık bölge kirlenmesin. Parmakla dağıtma, parmağın yağı leke bırakır. Solan koyu hilale bir kat daha 2B sür. Hamur silgiyi sivriltip parlak noktaya bir kez bastır ve kaldır.",
+     "kontrol": "Kürenin yarısını yakından göstermesini iste; bölgeler arasında keskin çizgi kalmış mı? Bütün küre tek griye döndüyse parlak noktayı silgiyle açmasını, koyu hilali yeniden 2B ile güçlendirmesini söyle."
+    },
+    {
+     "baslik": "Düşen gölgeyi çiz",
+     "anlatim": "Kürenin en alt noktası alttan 8 cm'dedir. Bu yükseklikte soldan 14,5 cm'ye gölgenin merkezini koy. 4 cm soluna ve sağına, 1 cm üstüne ve altına birer işaret koy. Merkezden 2,4 cm yana gidip 0,8 cm yukarı ve aşağı dört işaret daha ekle. İşaretleri eğri bir çizgiyle birleştir, kürenin içine giren parçayı sil. Gölgeyi 4B ile küreye değdiği yerde 5. tona getir, sağ uca doğru açarak bitir.",
+     "kontrol": "Gölge kürenin tam altından başlayıp sağa mı uzanıyor? Küre havada duruyor gibiyse aradaki beyaz boşluğu 4B ile kapatmasını söyle. Gölgenin genişliğini cetvelle birlikte ölçün, 8 cm olmalı.",
+     "hedef": "8 × 2 cm yatık gölge"
+    },
+    {
+     "baslik": "Kenarları temizle",
+     "anlatim": "Çevredeki parmak izlerini hamur silgiyle tamponlayarak al. Kürenin ışıklı sol üst kenarındaki çizgiyi silgiyle soldur, sağ alt kenar belirgin kalsın. Kâğıttaki grafit tozunu üfleme, hamur silgiyle topla. Masadaki tozu ve kalem kırıntılarını nemli bezle sil, bezi çizime değdirme.",
+     "kontrol": "Çizimi iki metre uzağa koyup göstermesini iste: daire mi, top mu görünüyor? Hâlâ düz duruyorsa en açık ve en koyu yer birbirine yakın kalmıştır; gölgeye bir kat 4B eklemesini söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-kulplu-kupa",
+   "baslik": "Dolu kahve kupası",
+   "alt": "Ağzı ve tabanı ölçülü elipslerle kurulan, kulplu ve gölgeli bir karakalem kupa",
+   "seviye": "Başlangıç",
+   "sure_dk": 80,
+   "renk": "#8C7B6B",
+   "kategori": [
+    "temel"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 çizim kâğıdı (21 × 29,7 cm)",
+    "Temiz karalama kâğıdı (el altına, A5 yeter)",
+    "HB, 2B ve 4B kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Yumuşak silgi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ekseni ve iki yatayı çiz",
+     "anlatim": "Kâğıdı dik koy. Yükseklikleri hep kâğıdın alt kenarından, yana ölçüleri sol kenarından al. HB'yi aç, parmağını kalemtıraşın keskin ağzından uzak tut. Soldan 9,5 cm'ye alttan üste hafif, dik bir çizgi çiz: kupanın ekseni. Eksenin üstünde alttan 20 cm ve 10 cm'yi işaretle. 20 cm'dekinden iki yana ayrı ayrı 5 cm, 10 cm'dekinden iki yana ayrı ayrı 4 cm uzanan yatay çizgiler çiz.",
+     "kontrol": "Kâğıdı düz göstermesini iste. Üst yatay 10 cm, alt yatay 8 cm mi ve eksen ikisini de ortadan mı kesiyor? Yataylar eğikse iki uçlarını da alt kenardan ölçüp düzeltmesini söyle.",
+     "hedef": "Üst 10 cm, alt 8 cm"
+    },
+    {
+     "baslik": "Ağzın elipsini kur",
+     "anlatim": "Elips, yandan bakınca basık görünen dairedir. Üst yatayla eksenin kesiştiği yerden 1,5 cm yukarı ve 1,5 cm aşağı birer işaret koy. Aynı yerden 3 cm sağa git, 1,2 cm yukarı ve 1,2 cm aşağı işaretle; solda da yap. Yatayın iki ucuyla birlikte 8 işaretin oldu. Kâğıdı çevire çevire, bileğini değil kolunu oynatarak işaretleri tek yumuşak eğriyle birleştir.",
+     "kontrol": "Elipsi yakından göstermesini iste. Sağ ve sol uçlar yuvarlak mı dönüyor? Uçlar badem gibi sivrildiyse oradaki eğriyi daha dik döndürerek yeniden çizmesini söyle.",
+     "hedef": "10 × 3 cm elips"
+    },
+    {
+     "baslik": "Tabanı ve yanları bağla",
+     "anlatim": "Tabanın yalnız ön yarısı görünür. Alt yatayın ortasından 1,4 cm aşağıya bir işaret koy. Ortadan 2,4 cm sağa ve sola gidip 1,1 cm aşağıya birer işaret daha koy. Yatayın sol ucundan başlayıp işaretlerden geçerek sağ ucuna varan bir eğri çiz. Şimdi cetvelle üst yatayın sol ucunu alt yatayın sol ucuna, sağ ucunu da sağ ucuna bağla.",
+     "kontrol": "Kupanın tabanı ağzı gibi aşağı doğru kavisli mi? Tabanı düz çizgiyle kapattıysa ona alt yatayı değil, 1,4 cm aşağıdan geçen eğriyi kullanmasını söyle. İki yan çizgi aşağıda eşit mi daralıyor?",
+     "hedef": "Alttan 8,6 cm'de biten taban"
+    },
+    {
+     "baslik": "Kulbu ekle",
+     "anlatim": "Sağ yan çizgide alttan 17,5 cm ve 12,5 cm'yi işaretle: kulbun dışı buralara değer. Soldan 17,5 cm, alttan 15 cm'ye bir nokta koy, kulbun en dış yeri. Üç işareti ters C biçiminde birleştir. İç kenar için sağ yan çizgide 16,5 cm ve 13,5 cm'yi, dışarıda soldan 16,5 cm, alttan 15 cm'yi işaretleyip ikinci C'yi çiz. Kulp her yerde yaklaşık 1 cm kalınlıkta olsun.",
+     "kontrol": "Kulbun iki ucunun da yan çizgiye değdiğini göstermesini iste. Kulbun içinden boşluk görünüyor mu? İki C birbirine yapıştıysa içtekini küçültüp arada 1 cm bırakmasını söyle.",
+     "hedef": "Kulp kalınlığı 1 cm"
+    },
+    {
+     "baslik": "Ağız kalınlığı ve kahve",
+     "anlatim": "Ağız elipsinin 0,3 cm içine ikinci bir elips çiz; aradaki ince halka kupanın kenarı. İç elipsin arka çizgisinin ortasından 0,8 cm aşağıya bir işaret koy. Buradan geçen, arka kenara paralel bir eğriyi iç elipsin iki yanına kadar uzat. Eğrinin altı kahve, üstü kupanın iç duvarı. Ekseni, yatayları ve ağzın altında kalan bütün yardımcı çizgileri sil.",
+     "kontrol": "Yardımcı çizgiler silinmiş mi, kenar halkası iki yanda da görünüyor mu? Kahve çizgisi düz bir çubuk gibi duruyorsa ağzın arka kenarıyla aynı kavisi vermesini söyle.",
+     "hedef": "0,3 cm kenar halkası"
+    },
+    {
+     "baslik": "Gövdeyi dik şeritlere ayır",
+     "anlatim": "Işık soldan geliyor. Gövdede çok hafif dört dik çizgi çiz: soldan 6 cm, 8 cm, 11 cm ve 13 cm. Karalama kâğıdını elinin altına koy. En soldaki şeridi HB ile açık gri yap. 6 ile 8 cm arasını boş bırak, orası parlama. 8 ile 11 cm arasını HB ile iki kat, 11 ile 13 cm arasını 2B ile iki kat doldur. En sağda kalan dar şeridi HB ile tek kat bırak. Çizgileri yukarıdan aşağı çek.",
+     "kontrol": "Şeritleri soldan sağa sesli saymasını iste: açık, boş, orta, koyu, açık. Parlak şerit kirlendiyse silginin köşesiyle yukarıdan aşağı tek çekişte açmasını söyle.",
+     "hedef": "5 dik şerit"
+    },
+    {
+     "baslik": "Geçişleri yumuşat, kahveyi karart",
+     "anlatim": "Şeritlerin birleştiği yerlere HB ile hafif bir kat daha sür, çizgiler iki şeridin de içine 0,5 cm girsin. Kahveyi 4B ile koyu doldur, sol yanında 1 cm'lik ince bir parlama bırak. Kahvenin üstündeki iç duvarı solda koyu, sağda açık yap: ışık soldan girip sağ iç duvara vurur. Kulbun alt ve iç kenarına 2B sür, üst dışını açık bırak.",
+     "kontrol": "İç duvarın solunun koyu, sağının açık olduğuna birlikte bakın. Gövdeyle aynı yönde gölgelediyse iç duvarın tersine çalıştığını anlat ve sağı silgiyle açtır. Şerit sınırları hâlâ çizgi gibi mi?"
+    },
+    {
+     "baslik": "Gölgeyi masaya düşür",
+     "anlatim": "Tabanın sağ ucundan başla. Soldan 19,5 cm, alttan 9 cm'ye bir nokta koy, gölgenin ucu. Üstten bu noktaya hafif kavisli bir çizgi çek, sonra alttan dönüp tabanın en alt noktasına bağla. İçini 2B ile doldur, tabana değen 0,3 cm'lik kısmı 4B ile en koyu yap. Uca doğru açarak bitir. Işıklı sol kenarın dış çizgisini silgiyle incelt.",
+     "kontrol": "Çizimi bir metre uzaktan göstermesini iste. Kupa masaya oturuyor mu? Tabanla gölge arasında beyaz ince bir çizgi kaldıysa 4B ile kapatmasını söyle.",
+     "hedef": "Gölge ucu soldan 19,5 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-tek-kacis-oda",
+   "baslik": "Tek kaçış noktalı oda",
+   "alt": "Bütün derinlik çizgileri tek noktada buluşan, kapılı, pencereli ve sandıklı bir oda",
+   "seviye": "Orta",
+   "sure_dk": 110,
+   "renk": "#6E7F8D",
+   "kategori": [
+    "temel"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 çizim kâğıdı (21 × 29,7 cm)",
+    "HB ve 2B kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Gönye (dik açılı üçgen cetvel)",
+    "Yumuşak silgi",
+    "Temiz karalama kâğıdı (el altına, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Çerçeveyi çiz",
+     "anlatim": "Kâğıdı yatay koy. HB'yi aç, parmaklarını kalemtıraşın keskin ağzına değdirme. Kâğıdın sol kenarından 2,8 cm, alt kenarından 2,5 cm içeride bir köşe işaretle. Buradan sağa 24 cm, yukarı 16 cm ölç ve gönyeyle köşeleri dik bir dikdörtgen çiz. Bundan sonra bütün ölçüleri kâğıttan değil, bu çerçevenin sol ve alt kenarından alacaksın.",
+     "kontrol": "Kâğıdı üstten, cetvel yanındayken göstermesini iste. Çerçeve 24 × 16 cm mi? İki köşegenini cetvelle ölçtür, fark 0,2 cm'yi geçiyorsa köşe dik değildir; gönyeyi alt kenara oturtup yan kenarı yeniden çizmesini söyle.",
+     "hedef": "24 × 16 cm çerçeve"
+    },
+    {
+     "baslik": "Kaçış noktasını ve arka duvarı koy",
+     "anlatim": "Çerçevenin solundan 12 cm, altından 8 cm'ye belirgin bir nokta koy. Kaçış noktası bu: senden uzağa giden bütün çizgiler burada buluşur. Yüksekliği de göz hizandır. Cetvelle çerçevenin dört köşesinden bu noktaya hafif çizgiler çek. Arka duvar için soldan 7,5 cm ve 16,5 cm'ye dik, alttan 5 cm ve 11 cm'ye yatay çizgi çiz. Köşeleri tam çaprazların üstüne düşer; çizgileri köşede kes, dışarı uzatma.",
+     "kontrol": "Arka duvarın dört köşesini tek tek yaklaştırmasını iste; her köşe çapraz çizginin üstünde mi? Bir köşe kaçıyorsa önce kaçış noktasını yeniden ölçtür, yanlış çoğunlukla oradadır.",
+     "hedef": "Arka duvar 9 × 6 cm"
+    },
+    {
+     "baslik": "Odanın köşe çizgilerini belirginleştir",
+     "anlatim": "Çapraz çizgilerin yalnız çerçeve köşesinden arka duvarın köşesine kadar olan dört parçasını bastırarak çiz. Bunlar yer, tavan ve yan duvarların birleştiği köşelerdir. Çaprazların arka duvarın içinde kalan parçalarını sil, kaçış noktası kalsın. Artık altta yer, üstte tavan, solda ve sağda birer duvar, ortada arka duvar var.",
+     "kontrol": "Beş yüzeyi parmağıyla sırayla göstermesini iste: yer, tavan, sol duvar, sağ duvar, arka duvar. Kaçış noktasını da sildiyse çerçeveden 12 cm ve 8 cm ölçüp geri koymasını söyle.",
+     "hedef": "5 ayrı yüzey"
+    },
+    {
+     "baslik": "Yer tahtalarını döşe",
+     "anlatim": "Çerçevenin alt kenarını soldan başlayarak 3 cm'de bir işaretle; köşeler arasında 7 işaret olur. Cetvelin bir yanını işarete, öbür yanını kaçış noktasına daya. Çizgiyi yalnız çerçevenin altından arka duvarın alt kenarına kadar çek, duvarın üstüne çıkarma. 7 işaret için de yap. Kesişen tahtaların uçları için arada birkaç kısa yatay çizgi ekle, hepsi alt kenara paralel olsun.",
+     "kontrol": "Tahtalar geriye gittikçe daralıyor mu? Ortadaki çizgi tam dik durmalı. Çizgiler birbirine paralel gidiyorsa cetveli kaçış noktasına dayamamıştır; bir çizgiyi yanında baştan çizdir.",
+     "hedef": "8 tahta, 7 çizgi"
+    },
+    {
+     "baslik": "Sol duvara kapı aç",
+     "anlatim": "Çerçevenin sol kenarında alttan 13 cm'yi işaretle ve buradan kaçış noktasına çok hafif bir çizgi çek: kapının üst kenarı bu çizgide. Çerçevenin solundan 3 cm ve 5,5 cm'ye gönyeyle birer dik çizgi çiz. Dikler, sol duvarın yerle birleştiği çizgide başlasın, üstteki hafif çizgide bitsin. Kapı çevresini koyulaştır, artan hafif çizgiyi sil. Kapıya küçük bir kol çiz.",
+     "kontrol": "Kapının sol kenarı sağ kenarından uzun mu? Üst kenarı aşağı doğru, kaçış noktasına inmeli. Üst kenarı yatay çizdiyse cetveli kaçış noktasına dayayıp düzeltmesini söyle.",
+     "hedef": "Kapı 3 ile 5,5 cm arasında"
+    },
+    {
+     "baslik": "Sağ duvara pencere aç",
+     "anlatim": "Çerçevenin sağ kenarında alttan 6 cm ve 13 cm'yi işaretle, ikisinden de kaçış noktasına hafif çizgi çek. Çerçevenin solundan 18,5 cm ve 21,5 cm'ye, bu iki çizginin arasına dik çizgiler çiz. Pencere hazır. Göz hizası 8 cm olduğu için alt kenarı yukarı, üst kenarı aşağı doğru gider. Ortasına bir dik çizgi ekle, pencere iki kanatlı olsun. Artan çizgileri sil.",
+     "kontrol": "Pencerenin üst ve alt kenarı sola gittikçe birbirine yaklaşıyor mu? Birbirine paralelse iki kenarı da kaçış noktasına göre yeniden çizdir. Diklerin çerçevenin kenarına paralel olduğuna gönyeyle baktır.",
+     "hedef": "Pencere 18,5 ile 21,5 cm arasında"
+    },
+    {
+     "baslik": "Odaya bir sandık koy",
+     "anlatim": "Önce ön yüz: çerçevenin solundan 9 cm ile 15 cm, altından 1,5 cm ile 3,5 cm arasına bir dikdörtgen çiz. Üstteki iki köşeden kaçış noktasına hafif çizgi çek. Alttan 4,5 cm'ye, bu iki çizginin arasına yatay bir çizgi koy: kapağın arka kenarı. Sandığın çevresini koyulaştır. İçinden geçen tahta çizgilerini ve artan yardımcı çizgileri sil. Arka duvara, alttan 7,5 cm'den başlayan 4 × 2,5 cm'lik bir tablo ekle.",
+     "kontrol": "Sandığın ön yüzü düz bir dikdörtgen, kapağı arkaya daralan bir yamuk mu? Kapağın arka kenarı önden uzunsa çizgileri ters yöne çekmiştir, kaçış noktasını parmağıyla bulmasını iste.",
+     "hedef": "Sandığın önü 6 × 2 cm"
+    },
+    {
+     "baslik": "Yüzeylere ton ver",
+     "anlatim": "Işık sağdaki pencereden giriyor. Karalama kâğıdını elinin altına koy. Sağ duvarı 2B ile iki kat tara, pencerenin içini boş bırak. Arka duvarı ve tavanı HB ile bir kat, sol duvarı çok hafif tek kat tara. Bir yüzeyde bütün çizgiler aynı yöne gitsin. Sandığın önünü 2B ile koyult, kapağını açık bırak, sol altına kısa bir gölge ekle. Kaçış noktasını sil.",
+     "kontrol": "Uzaktan bakınca yan duvarlarla arka duvar birbirinden ton olarak ayrılıyor mu? Hepsi aynı griyse sağ duvara bir kat daha 2B sürmesini söyle. Pencerenin beyaz kaldığını yakın çekimle göstersin."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-yuz-onden",
+   "baslik": "Önden yüz ve oranları",
+   "alt": "Göz, burun ve ağzın yerini cetvelle bularak kurulan 16 cm boyunda bir portre",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#B08D79",
+   "kategori": [
+    "portre"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 çizim kâğıdı (21 × 29,7 cm)",
+    "HB, 2B ve 4B kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Yumuşak silgi",
+    "Hamur silgi",
+    "Kâğıt kalem (dağıtma çubuğu)",
+    "Temiz karalama kâğıdı (el altına, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Yedi yatay çizgiyi koy",
+     "anlatim": "Kâğıdı dik tut, HB'yi aç, parmaklarını kalemtıraşın keskin ağzına değdirme. Soldan 10,5 cm'ye hafif, dik bir orta çizgi çiz. Kâğıdın alt kenarından ölçerek çok hafif yataylar çiz ve kenara adını yaz: çene 9 cm, ağız 12,1 cm, burun altı 13,6 cm, göz 17 cm, kaş 18,2 cm, saç başlangıcı 22,8 cm, tepe 25 cm. Göz çizgisi başın tam ortasındadır, çünkü tepeyle çenenin ikisine de 8 cm uzaktır.",
+     "kontrol": "Cetveli çenede sıfıra koyup göstermesini iste: göz 8 cm'de, tepe 16 cm'de mi? Göz çizgisi yukarı kaydıysa, ki en sık yanlış budur, 17 cm'yi alt kenardan yeniden ölçtür.",
+     "hedef": "Baş boyu 16 cm · Göz 8 cm"
+    },
+    {
+     "baslik": "Başın dış çizgisini çiz",
+     "anlatim": "Orta çizgiden iki yana eşit ölç ve işaretle: göz çizgisinde 5,5 cm, saç başlangıcında 3,8 cm, ağız çizgisinde 4 cm, çenede 1,5 cm. Tepe noktasından başla. Saç, göz ve ağız işaretlerinden geçen yumuşak bir eğriyle çeneye in. Çenede iki işaretin arası neredeyse düz olsun. Önce bir yanı, sonra öbür yanı çiz. Çizgi hafif kalsın.",
+     "kontrol": "Kâğıdı baş aşağı çevirip göstermesini iste, eğrilik böyle kolay seçilir. İki yan birbirinin aynası mı? Bir yanak şişkinse o yükseklikte orta çizgiden iki yanı ölçüp düzeltmesini söyle.",
+     "hedef": "En geniş yer 11 cm"
+    },
+    {
+     "baslik": "Gözleri yerleştir",
+     "anlatim": "Göz çizgisini baştan başa 2,2 cm'lik 5 eşit parçaya böl. Gözler 2. ve 4. parçaya oturur, ortadaki parça burun payıdır. Her gözde çizginin 0,4 cm üstüne ve 0,4 cm altına değen badem biçimi çiz. Tam ortalarına 1 cm çapında birer yuvarlak iris koy; bademden taşan incecik üst ve alt parçayı sil, orası kapakların altında kalır. İrisin içine 0,4 cm'lik gözbebeği, badem çizginin 0,3 cm üstüne de kapak kıvrımını çiz.",
+     "kontrol": "İki göz arasına bir göz daha sığıyor mu, cetvelle 2,2 cm ölçtür. Bakış şaşkın görünüyorsa irisin üstü açıkta kalmıştır; üst kapağı biraz indirmesini söyle. İrisler aynı yükseklikte mi?",
+     "hedef": "Göz 2,2 cm, ara 2,2 cm"
+    },
+    {
+     "baslik": "Kaş ve burun",
+     "anlatim": "Kaşı 18,2 cm çizgisine oturt. Her kaş, gözün iç köşesinin üstünden başlasın, dış köşeyi 0,3 cm geçsin, kalınlığı 0,4 cm olsun. Burnun altında orta çizgiye 1,2 cm genişlikte yuvarlak bir uç çiz, altı 13,6 cm çizgisine değsin. İki yanına küçük kanatlar ekle; kanatların dışı gözlerin iç köşelerinin tam altına insin. Aralarına iki küçük, yatık burun deliği çiz. Burnun yanlarına uzun çizgi çekme.",
+     "kontrol": "Cetveli gözün iç köşesinden dik indirmesini iste; burun kanadına mı değiyor? Burun daha genişse kanatları içeri aldır. İki burun deliği aynı hizada mı, bir de ona bakın.",
+     "hedef": "Burun eni 2,2 cm"
+    },
+    {
+     "baslik": "Ağzı ve kulakları çiz",
+     "anlatim": "Ağız çizgisinde orta çizgiden iki yana 2 cm işaretle. Dudakların birleştiği çizgiyi, ortası hafifçe inen yayvan bir M gibi çiz. Üst dudağın tepesi bunun 0,5 cm üstünde, alt dudağın dibi 0,7 cm altında olsun. Kulakları başın iki yanına, kaş çizgisiyle burun altı çizgisi arasına, dışa 0,8 cm taşan yarım kalp gibi çiz. Boyun için orta çizgiden 3 cm sağa ve sola, çeneden alttan 5 cm'ye kadar iki dik çizgi indir.",
+     "kontrol": "Kulakların üstü kaşla, altı burunla aynı hizada mı? Kulaklar yukarıda kaldıysa iki yatay çizgiyi cetvelle dışarı uzatıp yerini buldur. Boyun başa göre çöp gibi inceyse 6 cm'yi yeniden ölçsün.",
+     "hedef": "Ağız 4 cm, boyun 6 cm"
+    },
+    {
+     "baslik": "Saça hacim ver",
+     "anlatim": "Saç kafatasına yapışmaz. Baş çizgisinin 0,8 cm dışından, bir kulağın üstünden tepeye ve öbür kulağın üstüne saçın dış çizgisini çiz. Alında saçı 22,8 cm çizgisinden başlat, şakaklarda kaş hizasına kadar indir. Sonra yardımcı yatayları, 5 parçanın izlerini, adları ve orta çizgiyi yumuşak silgiyle sil. Yüzün çizgilerini HB ile bir kez temizce geç.",
+     "kontrol": "Yüzün içinde yardımcı çizgi kalmış mı, yakından göstersin. Saç bir başlık gibi incecikse dış çizgiyi 0,8 cm dışarı almasını söyle. Tepe artık alttan yaklaşık 25,8 cm'de olmalı.",
+     "hedef": "Saç payı 0,8 cm"
+    },
+    {
+     "baslik": "Yüzü gölgele",
+     "anlatim": "Işık sol üstten geliyor. Karalama kâğıdını elinin altına koy. HB'yi yan yatırıp şu yerleri tek kat gölgele: göz çukurları, burnun sağ yanı ve altı, üst dudak, alt dudağın altı, sağ yanağın kenarı, çenenin altındaki boyun. İkinci kat yalnız sağ yanak kenarına ve boyna gelsin. Kâğıt kalemle küçük dairelerle yumuşat. Hamur silgiyi sivriltip burun ucuna, alt dudağa ve sol elmacığa birer kez bastırarak ışık aç.",
+     "kontrol": "Bütün gölgeler sağda ve altta mı? Sol yanak da karardıysa hamur silgiyle açtır. Burnu iki yanından çizgiyle çevirdiyse sol çizgiyi silip burnu yalnız sağ gölgeyle göstermesini söyle."
+    },
+    {
+     "baslik": "Gözleri ve saçı koyulaştır",
+     "anlatim": "Gözbebeklerini 4B ile koyu doldur, sol üstlerinde kum tanesi kadar beyaz bir ışık bırak. İrisin kenarını 2B ile çevir, içini HB ile açık bırak. Üst kapak çizgisini alt kapaktan koyu yap. Dudakların birleştiği çizginin ortasını ve uçlarını 2B ile bastır. Saçı 2B ile uzadığı yönde, kökten uca uzun çekişlerle doldur, tepede açık bir şerit bırak. Aralara birkaç 4B tutam ekle.",
+     "kontrol": "Çizimi bir metreden göstermesini iste. İki gözün ışığı da aynı yanda mı? Değilse yanlış olanı 4B ile kapatıp hamur silgiyle sol üstte yeniden açtır. En koyu yerler gözbebeği ve saç araları olmalı."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-gercekci-goz",
+   "baslik": "Yakından gerçekçi göz",
+   "alt": "12 cm eninde, parlayan irisi, kirpikleri ve kaşıyla ayrıntılı bir karakalem göz",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#5B6E68",
+   "kategori": [
+    "portre"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 çizim kâğıdı (21 × 29,7 cm)",
+    "HB, 2B ve 4B kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Pergel (HB uçlu ya da kalem takılan)",
+    "Yumuşak silgi",
+    "Hamur silgi",
+    "Kâğıt kalem (dağıtma çubuğu)",
+    "Temiz karalama kâğıdı (el altına ve kirpik denemesine, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Köşeleri ve kapak noktalarını koy",
+     "anlatim": "Kâğıdı yatay koy, yana ölçüleri sol kenardan, yükseklikleri alt kenardan al. HB'yi aç, parmağını kalemtıraşın keskin ağzından uzak tut. Dört hafif nokta koy. İç köşe: soldan 8,8 cm, alttan 10 cm. Dış köşe: soldan 20,8 cm, alttan 10,4 cm. Üst kapağın tepesi: soldan 13,8 cm, alttan 12,8 cm. Alt kapağın dibi: soldan 16 cm, alttan 8,4 cm. Göz bademdir ama simetrik değildir; tepe içe, dip dışa yakındır.",
+     "kontrol": "Dört noktayı cetvelle birlikte üstten göstermesini iste. İç köşe solda ve dış köşe ondan biraz yüksek mi? Dış köşe aşağıda kaldıysa 10,4 cm'yi yeniden ölçsün, yoksa bakış üzgün çıkar.",
+     "hedef": "Göz eni 12 cm"
+    },
+    {
+     "baslik": "İrisi pergelle çiz",
+     "anlatim": "Soldan 14,8 cm, alttan 10,8 cm'ye irisin merkezini koy. Pergeli 2,5 cm aç, sivri ucunu parmağından uzak tutup merkeze bas ve hafif bir daire çiz. Aynı merkezden 1 cm açıklıkla gözbebeğini çiz. Gözbebeğinin sol üst kenarına, yarısı dışarıda kalan 0,8 × 0,8 cm'lik hafif köşeleri yuvarlak bir kare çiz: pencerenin yansıması. Burası sonuna dek bembeyaz kalacak.",
+     "kontrol": "İki dairenin merkezinin aynı olduğunu, yansımanın sol üstte durduğunu göstermesini iste. İris yumurta gibi olduysa pergelin vidası gevşektir; sıkıp yeniden çizmesini söyle.",
+     "hedef": "İris 5 cm, gözbebeği 2 cm"
+    },
+    {
+     "baslik": "Kapakları birleştir",
+     "anlatim": "İç köşeden üst tepeye dik yüksel, oradan dış köşeye uzun ve yayvan in. Alt kapağı iç köşeden dibe yavaş indir, sonra dış köşeye kaldır. Üst kapak irisin tepesinden yaklaşık 0,5 cm örter; irisin dışarıda kalan parçasını sil. Alt kapağın 0,3 cm altına ona paralel bir çizgi çiz: kapağın ıslak kenarı. Üst kapağın 1 cm üstüne kapak kıvrımını, iç köşeye de 0,8 cm'lik küçük pınarı çiz.",
+     "kontrol": "İrisin tepesi kapağın altında mı kalıyor? Bütün daire görünüyorsa göz korkmuş durur; üst kapağı indirip fazlasını sildirsin. Alt kapağın kenar kalınlığı bir uçtan öbürüne görünmeli.",
+     "hedef": "Üst kapak irisi 0,5 cm örter"
+    },
+    {
+     "baslik": "Gözbebeği ve irisi tonla",
+     "anlatim": "Karalama kâğıdını elinin altına koy. Gözbebeğini 4B ile üç kat, yansımaya girmeden doldur. İrisin dış kenarına 2B ile 0,3 cm'lik koyu, yumuşak bir halka yap. Sonra bisiklet teli gibi çalış: HB ile gözbebeğinden dışa ve halkadan içe doğru, boyları farklı ince çizgiler çek. Üst kapağın hemen altındaki 0,7 cm'lik kısmı 2B ile koyulaştır, çünkü kapağın gölgesi oraya düşer.",
+     "kontrol": "Yakın çekim iste: çizgiler gözbebeğinden dışa ışın gibi mi açılıyor? Daire daire karaladıysa hamur silgiyle hafifletip yönü düzeltmesini söyle. Yansımanın içi hâlâ temiz mi?"
+    },
+    {
+     "baslik": "Göz akını yuvarla",
+     "anlatim": "Göz akı düz beyaz değildir, göz bir küredir. HB'yi yan yatırıp iki köşeye doğru çok hafif gölge ver, irisin iki yanında 1 cm'lik kısmı beyaz bırak. Üst kapağın altına 0,5 cm'lik daha koyu bir gölge şeridi çek. Kâğıt kalemle yumuşat. Pınarı HB ile açık gri yap, içinde minik beyaz bir nokta bırak. Alt kapağın ıslak kenarını boş bırak. İrisin alt kısmında hamur silgiyle birkaç ışın aç.",
+     "kontrol": "Gözü uzaktan göstermesini iste, top gibi yuvarlak mı? Göz akı kâğıt gibi düz kaldıysa köşelere ve üst kapağın altına bir kat HB eklemesini söyle. Alt kapak kenarı temiz bir ışık çizgisi gibi durmalı."
+    },
+    {
+     "baslik": "Kapağı ve çevreyi gölgele",
+     "anlatim": "Üst kapak çizgisini 4B ile kalınlaştır, kıvrımı 2B ile koyulaştır. Kıvrımdan yukarı 2 cm boyunca HB ile açılan bir ton sür. İki çizginin arasındaki kapak ortasını açık bırak, o kısım öne çıkar. İç köşenin soluna, burun yanına doğru 2 cm'lik yumuşak bir gölge ver. Alt kapağın 1 cm altına çok hafif bir ton koy. Hepsini kâğıt kalemle dağıt.",
+     "kontrol": "Kapağın ortası çevresinden açık mı? Kıvrım tek sert çizgi gibi duruyorsa üst yanını HB ile iki kat açarak yukarı dağıttır. Gölgede parmak izi görürseniz hamur silgiyle tamponlasın."
+    },
+    {
+     "baslik": "Kirpikleri çek",
+     "anlatim": "2B'nin ucunu iyice sivrilt. Önce karalama kâğıdında dene: kökte bastır, uca giderken eli kaldır, çizgi sivrilerek bitsin ve kıvrılsın. Üst kirpikler önce biraz aşağı, sonra yukarı döner, boyları 1,5 cm kadar. Kökler kapak çizgisinden çıksın. İçte sola, ortada yukarı, dışta sağa yatsınlar, ikişer üçer uçları buluşsun. Alt kirpikler 0,7 cm, seyrek ve ıslak kenarın alt çizgisinden başlasın.",
+     "kontrol": "Kirpikler yelpaze gibi yön değiştiriyor mu? Hepsi tarak dişi gibi aynı boy ve yöndeyse aralara kısa ve eğik olanlardan ekletsin. Alt kirpiklerin göz akından değil, kenarın dışından çıktığını yakından gösterin.",
+     "hedef": "Üst 1,5 cm, alt 0,7 cm"
+    },
+    {
+     "baslik": "Kaşı ekle ve temizle",
+     "anlatim": "Kaş için üç hafif nokta koy: soldan 8 cm, alttan 15,5 cm; soldan 17 cm, alttan 17,5 cm; soldan 22 cm, alttan 15,5 cm. Bunları kaşın alt çizgisi gibi bir yayla bağla. İçte 1,5 cm kalın, dışta sivri olacak biçimde HB ile kısa kıllar çek: içte yukarı, ortadan sonra dışa yatık. Aralarına 2B kıllar ekle, yayı sil. Yansımayı hamur silgiyle bir kez daha beyazlat, kenar kirlerini al.",
+     "kontrol": "Kaşın tek tek kıllardan oluştuğunu yakından göstermesini iste. Düz boya gibi dolduysa sivri hamur silgiyle birkaç kıl aralığı açtır. Son olarak yansımanın çizimdeki en beyaz yer olduğuna bakın.",
+     "hedef": "Kaş 14 cm uzunluğunda"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-acik-el",
+   "baslik": "Masadaki açık el",
+   "alt": "Kendi eline bakarak, eklemleri ölçülü noktalarla kurulan 18 cm boyunda el çizimi",
+   "seviye": "İleri",
+   "sure_dk": 130,
+   "renk": "#A98467",
+   "kategori": [
+    "portre"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 çizim kâğıdı (21 × 29,7 cm)",
+    "HB ve 2B kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Yumuşak silgi",
+    "Hamur silgi",
+    "Temiz karalama kâğıdı (el altına, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Bileği ve boğumları yerleştir",
+     "anlatim": "Kâğıdı dik koy, HB'yi aç, parmağını kalemtıraşın keskin ağzına değdirme. Yana ölçüler sol, yükseklikler alt kenardan. Solaksan yana ölçülerin hepsini sağ kenardan al; bütün adımlarda sağ ile sol yer değiştirir. Bilek: alttan 5 cm'ye, soldan 6 cm ile 12 cm arasına yatay çizgi. Dört boğum noktası koy. Serçe: soldan 6 cm, alttan 12,6 cm. Yüzük: 8 cm, 13,6 cm. Orta: 10 cm, 14 cm. İşaret: 12 cm, 13,7 cm. Noktaları bir yayla bağla.",
+     "kontrol": "Dört nokta kemer gibi mi diziliyor, en yükseği ortadaki mi? Noktalar düz bir çizgideyse serçenin 12,6 cm'sini yeniden ölçtür. Hangi elini çizdiğini sor: sağ elle çizen, sol elinin sırtına bakacak.",
+     "hedef": "Boğumlar 2 cm arayla"
+    },
+    {
+     "baslik": "Parmak çizgilerini çek",
+     "anlatim": "Parmak uçları için dört nokta daha koy. Serçe: soldan 4,5 cm, alttan 19 cm. Yüzük: 7,5 cm, 22 cm. Orta: 10 cm, 23 cm. İşaret: 12,8 cm, 21,8 cm. Her ucu cetvelle kendi boğumuna bağla. Orta parmağın çizgisi 9 cm, yani elin tam yarısıdır. Kendi elini kâğıdın yanına, sırtı yukarı, parmakları aralık koy ve sıralamayı karşılaştır.",
+     "kontrol": "Elini ve çizimi yan yana göstermesini iste. Orta en uzun, serçenin ucu yüzüğün üst eklemi dolayında mı? Kendi elinde işaret yüzükten uzunsa sorun değil, ölçü ortalama bir ele göre; çizimi değiştirmesine gerek yok.",
+     "hedef": "Orta parmak 9 cm"
+    },
+    {
+     "baslik": "Eklemleri işaretle",
+     "anlatim": "Her parmak çizgisini cetvelle ölç, tam ortasına bir nokta koy: ilk eklem. Üst yarının da ortasına bir nokta koy: ikinci eklem. Orta parmakta bunlar boğumdan 4,5 cm ve 6,75 cm uzaktadır. Her noktaya küçük bir yuvarlak çiz, ilk eklemde 1,7 cm, ikincide 1,5 cm çapında. Parmak ucuna 1,4 cm'lik bir yuvarlak koy; tepesi uç noktasına değsin.",
+     "kontrol": "Komşu parmakların eklemlerini birleştiren hayali çizgi de kemer yapıyor mu? Eklemler dümdüz yan yanaysa her parmağın kendi ortasını ölçmemiştir; birini senin yanında ölçsün.",
+     "hedef": "Parmak başına 2 eklem"
+    },
+    {
+     "baslik": "Başparmağı ekle",
+     "anlatim": "Başparmak bilekten, öbürlerinden ayrı bir yöne çıkar. Dört nokta koy ve sırayla birleştir. Kök: soldan 12 cm, alttan 6,5 cm. Alt eklem: 14,8 cm, 10 cm. Üst eklem: 16,4 cm, 13 cm. Uç: 17,5 cm, 15,6 cm. Alt ekleme 2,4 cm, üst ekleme 2 cm, uca 1,6 cm çapında birer yuvarlak çiz. Uçtaki yuvarlağın tepesi uç noktasına değsin.",
+     "kontrol": "Başparmağın ucu, işaret parmağının ilk eklemini geçmemeli. Geçiyorsa son iki noktayı yeniden ölçtür. Başparmak öbür parmaklara paralel duruyorsa sağa yatırmasını söyle.",
+     "hedef": "Uç alttan 15,6 cm'de"
+    },
+    {
+     "baslik": "Dış çizgiyi giydir",
+     "anlatim": "Yuvarlakların iki yanına değen çizgilerle parmakları giydir. Eklemlerde çizgi hafif dışa, aralarında hafif içe gitsin. Parmak diplerini boğumlardan 1,5 cm yukarıda küçük U'larla birleştir: deri orada ayrılır. Avucun solunu bilekten serçenin dibine, soldan 5 cm'ye kadar açılan bir eğriyle çiz. İşaretle başparmak arasına, en alt yeri soldan 14 cm, alttan 11 cm'de olan geniş bir kavis koy. Başparmağın dış yanını, yuvarlakların sağından geçip bileğin sağ ucuna inen bir eğriyle kapat.",
+     "kontrol": "Parmakların dibindeki U'lar boğum yayının üstünde mi? Parmaklar boğum noktasından ayrılıyorsa pençe gibi uzun görünür; U'ları 1,5 cm yukarı aldır. Kenarlarda boru gibi düz kalan parmağı eklemde biraz genişlettir.",
+     "hedef": "Parmak araları 1,5 cm yukarıda"
+    },
+    {
+     "baslik": "İskeleti sil, tırnakları koy",
+     "anlatim": "İçerideki çizgileri ve yuvarlakları yumuşak silgiyle sil, yalnız dış çizgi kalsın. Boğumların yerini çok hafif noktalarla koru. Dört parmağa uçtan 0,2 cm aşağıda başlayan, 1 cm eninde, 1,1 cm boyunda tırnaklar çiz; dibi yuvarlak olsun. Serçeninkini 0,8 cm eninde yap. Başparmak yan durur, tırnağını 1,2 cm eninde ve parmağın yönünde eğik çiz. Bileği alttan 2 cm'ye kadar uzat.",
+     "kontrol": "Tırnakların iki yanında deri payı var mı, yakından göstersin. Tırnak parmağın bütün enini kaplıyorsa daraltmasını söyle. Her tırnak kendi parmağının yönüne bakmalı.",
+     "hedef": "Tırnak eni 1 cm"
+    },
+    {
+     "baslik": "Kırışık ve kirişleri çiz",
+     "anlatim": "Kendi elinin sırtına bak. İlk eklemlerin üstüne iki üç kısa, kavisli kırışık çiz; ortadaki en belirgini olsun, kenara değmesin. İkinci eklemlere birer ikişer incecik çizgi koy. Boğumların her birine yarım ay gibi yumuşak bir çukur ver. Boğumlardan bileğe doğru 4 cm uzunlukta, birbirine yaklaşan dört hafif kiriş çizgisi çek. HB'yi hiç bastırma.",
+     "kontrol": "Kırışıklar kavisli ve kısa mı? Parmağı baştan başa kesen düz çizgiler varsa uçlarını silgiyle kısalttır. Kendi elini yanına koyup en belirgin iki kırışığı karşılaştırmasını iste.",
+     "hedef": "Kiriş çizgisi 4 cm"
+    },
+    {
+     "baslik": "Gölgele ve masaya oturt",
+     "anlatim": "Işık soldan geliyor. Karalama kâğıdını elinin altına koy. Her parmağın sağ üçte birini, başparmağın altını ve bileğin sağını HB ile iki kat tara. Çizgiler parmağın çevresini dolanır gibi kavisli olsun. Parmak aralarına ve elin sağ kenarının dibine 2B ile 0,5 cm'lik düşen gölge ekle. Boğumların, tırnakların sol yanını hamur silgiyle aç. Işıklı sol çizgileri incelt, gölgeli sağ çizgileri 2B ile bir kez geç.",
+     "kontrol": "El kâğıda yapışık değil, masada duruyor gibi mi? Düşen gölge elden kopuk kaldıysa aradaki beyazı 2B ile kapattır. Bütün parmaklarda gölgenin aynı yanda, sağda olduğunu birlikte sayın."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-zeytin-dali",
+   "baslik": "Mürekkepli zeytin dalı",
+   "alt": "Dokuz yapraklı, üç zeytinli bir dalı ince kalemle çizip tarama ve noktayla gölgeleme",
+   "seviye": "Başlangıç",
+   "sure_dk": 80,
+   "renk": "#7D8B5A",
+   "kategori": [
+    "doga"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 düz çizim kâğıdı (21 × 29,7 cm)",
+    "0,3 mm ve 0,5 mm uçlu siyah, suya dayanıklı çizim kalemi",
+    "HB kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Yumuşak silgi",
+    "Temiz karalama kâğıdı (el altına ve deneme için, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Dalı ve dört düğümü işaretle",
+     "anlatim": "Kâğıdı dik koy, HB'yi aç, parmaklarını kalemtıraşın keskin ağzından uzak tut. Yana ölçüler sol kenardan, yükseklikler alt kenardan. Soldan 6 cm, alttan 5 cm'ye bir nokta; soldan 14 cm, alttan 23 cm'ye ikinci nokta koy, cetvelle hafifçe birleştir: dalın çizgisi. Çizgi üstünde alttan 8 cm, 12 cm, 16 cm ve 20 cm'yi işaretle. Buralar yaprakların çıktığı düğümler, soldan 7,3 cm, 9,1 cm, 10,9 cm ve 12,7 cm'ye denk gelir.",
+     "kontrol": "Kâğıdı cetvelle birlikte üstten göstermesini iste. Dört düğüm sağa eğik çizginin üstünde, aynı aralıkla mı duruyor? Düğüm çizgiden kaçtıysa alttan ölçüsünü yeniden alsın.",
+     "hedef": "4 düğüm, 4 cm yükseklik arası"
+    },
+    {
+     "baslik": "Yaprak eksenlerini çiz",
+     "anlatim": "Her düğümden bir sola, bir sağa hafif çizgi çıkar. 1. düğüm: solda 2 cm sola ve 5,5 cm yukarı, sağda 5,5 cm sağa ve 2 cm yukarı. 2. düğüm: aynısını 2 cm ve 5 cm ile yap. 3. düğüm: 1,5 cm ve 4,5 cm ile. 4. düğüm: 1,5 cm ve 3,5 cm ile. Soldakiler hep dik, sağdakiler hep yatık durur. Son olarak dalın ucundan 1,5 cm sağa ve 4 cm yukarı bir çizgi daha çek.",
+     "kontrol": "Eksenleri birlikte sayın, 9 tane olmalı. Uçtaki çizgiler alttakilerden kısa mı? Soldaki yapraklar yatık çıktıysa iki ölçünün yerini karıştırmıştır: solda büyük sayı yukarı, sağda büyük sayı yana gider.",
+     "hedef": "9 yaprak ekseni"
+    },
+    {
+     "baslik": "Yaprakları ve zeytinleri kur",
+     "anlatim": "Her eksenin çevresine, ortası 1,2 cm genişlikte, iki ucu sivri ince bir yaprak çiz. Yan yapraklar düğüme 0,3 cm'lik kısacık bir sapla bağlansın. Zeytinler 2, 3 ve 4. düğümde, sağ yaprağın altında. Düğümden 2 cm sağa ve 1 cm aşağı git, zeytinin ortası orası. Çevresine 2,2 cm eninde, 1,5 cm boyunda yatık bir oval çiz. Ovali kısa, kavisli bir sapla düğüme bağla.",
+     "kontrol": "Zeytinler iki sağ yaprağın arasındaki boşluğa oturmuş mu? Bir zeytin yaprağa çarpıyorsa ovali 0,2 cm küçültmesini söyle. Yaprakların en geniş yeri ortada mı, cetvelle birini ölçtür.",
+     "hedef": "3 zeytin, 9 yaprak"
+    },
+    {
+     "baslik": "Dış çizgileri mürekkeple geç",
+     "anlatim": "Kalemi önce karalama kâğıdında dene. 0,5 mm'lik kalemle önce zeytinleri, sonra yaprakları geç. Çizgiyi düğümden yaprak ucuna, tek yavaş çekişte götür, elini kâğıttan kaldırmadan önce dur. Dalı iki çizgiyle, altta 0,4 cm, uçta 0,2 cm kalınlıkta çiz; yaprak saplarının girdiği yerde çizgiyi kes. Sol üstten başla ki elin ıslak mürekkebe değmesin. Kullanmadığın kalemin kapağını kapat.",
+     "kontrol": "Yaprak uçlarını yakından göstermesini iste, çizgiler sivri uçta buluşuyor mu? Titrek çıktıysa kolunu masaya yaslayıp parmaklarını değil bütün elini kaydırarak çekmesini söyle. Dal alttan uca inceliyor mu?",
+     "hedef": "Dal 0,4 cm'den 0,2 cm'ye"
+    },
+    {
+     "baslik": "Kurşun kalemi sil",
+     "anlatim": "Mürekkebin kuruması için 5 dakika bekle, parmağını çizime değil karalama kâğıdındaki denemene değdirip bak. Leke çıkmıyorsa bir elinle kâğıdı tut, silgiyi tek yönde, dalın ucuna doğru hafifçe sür. Bütün eksenleri ve düğüm işaretlerini al. Kırıntıları elinle ovma, kâğıdı eğip silkele.",
+     "kontrol": "5 dakika bekleyip beklemediğini ve denemenin leke yapıp yapmadığını sor. Mürekkep dağıldıysa durup 10 dakika daha beklesin, dağılan yeri sonra gölgenin içine saklarsınız. Kurşun kalem izi kalmış mı, yakından bakın.",
+     "hedef": "5 dakika kuruma"
+    },
+    {
+     "baslik": "Damar ve yaprak gölgesi",
+     "anlatim": "0,3 mm'lik kaleme geç. Her yaprağın ortasına sapından ucuna 0,3 cm kalana kadar ince bir orta damar çiz. Damarın sağında ya da altında kalan yarıyı tara: damardan kenara doğru eğik, birbirine paralel, yaklaşık 0,1 cm aralıklı kısa çizgiler. Öteki yarıyı boş bırak. Zeytin yaprağının yan damarları belirsizdir, onları çizme.",
+     "kontrol": "Her yaprağın bir yarısı açık, bir yarısı koyu mu? Tarama çizgileri birbirine değip leke yaptıysa aralığı açmasını, sonraki yaprakta kalemi daha hafif tutmasını söyle.",
+     "hedef": "Çizgi arası 0,1 cm"
+    },
+    {
+     "baslik": "Zeytinleri noktayla yuvarla",
+     "anlatim": "0,3 mm'lik kalemi dik tut ve zeytinleri yalnız noktayla gölgele. Sol üstte 0,5 cm'lik bir alanı boş bırak, ışık orası. Sağ alttan başla, noktaları orada neredeyse birbirine değecek kadar sık koy, ışığa doğru seyrelt. Acele edince noktalar virgüle döner, kalemi her seferinde kaldır. Her zeytine sap çukuru için küçük bir kavis ekle.",
+     "kontrol": "Zeytini yakın çekimde göstermesini iste. Noktalar koyudan açığa kademeli mi seyreliyor? Arada halka gibi bir sınır oluştuysa sınırın açık yanına seyrek noktalar ekletsin.",
+     "hedef": "0,5 cm boş ışık alanı"
+    },
+    {
+     "baslik": "Dalı bitir, gölgeyi güçlendir",
+     "anlatim": "Dalın alt kenarı boyunca kısa, eğik taramalar yap; düğümlerin altına bir iki küçük halka çizgi koy. 0,5 mm'lik kalemle zeytinlerin ve yaprakların yalnız sağ alt dış çizgisini ikinci kez geç, sol üst çizgiler ince kalsın. Bir yaprağın zeytinin üstüne düştüğü yerde zeytine birkaç nokta daha ekle. Kalemlerin kapaklarını kapat, çizimi 10 dakika düz bırak.",
+     "kontrol": "Çizimi bir metreden göstersin. Işık bütün dalda aynı yandan mı geliyor? Dış çizgiler her yerde aynı kalınlıktaysa sağ altları bir kez daha geçmesini söyle.",
+     "hedef": "10 dakika düz bekleme"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-dalda-serce",
+   "baslik": "Dala konmuş serçe",
+   "alt": "Bir daire ve bir ovalle kurulan, tüyleri yönüne göre işlenen karakalem küçük kuş",
+   "seviye": "Orta",
+   "sure_dk": 125,
+   "renk": "#8A6F55",
+   "kategori": [
+    "doga"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 çizim kâğıdı (21 × 29,7 cm)",
+    "HB, 2B ve 4B kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Pergel (HB uçlu ya da kalem takılan)",
+    "Yumuşak silgi",
+    "Hamur silgi",
+    "Temiz karalama kâğıdı (el altına, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Baş dairesi ve gövde noktaları",
+     "anlatim": "Kâğıdı yatay koy. HB'yi aç, parmaklarını kalemtıraşın keskin ağzına değdirme. Soldan 10 cm, alttan 14 cm'ye başın merkezini koy. Pergeli 2 cm aç, sivri ucunu parmağından uzak tutarak hafif bir daire çiz. Gövde için dört nokta koy. Göğüs ucu: soldan 9,5 cm, alttan 11,5 cm. Kuyruk dibi: 18 cm, 8 cm. Sırt: 14,8 cm, 12,6 cm. Karın: 12,6 cm, 7 cm.",
+     "kontrol": "Beş noktayı parmağıyla tek tek göstermesini iste: baş, göğüs, sırt, kuyruk dibi, karın. Karın noktası sırtın sağına düştüyse sol ölçüleri karışmıştır; ikisini yeniden ölçsün.",
+     "hedef": "Baş çapı 4 cm"
+    },
+    {
+     "baslik": "Gövdeyi yumurta gibi çiz",
+     "anlatim": "Dört noktayı yatık bir yumurta biçiminde birleştir. Göğüs ucunda dolgun, kuyruk dibinde biraz sivri olsun; yumurta başın dairesiyle altta kesişir. Başın sağından sırta hafif çukur bir ense çizgisi çek. Başın sol altından göğse dolgun bir gerdan çizgisi indir. Kuşun boynu görünmez, baş gövdeye gömülü durur. Dairenin gövde içinde kalan parçasını sil.",
+     "kontrol": "Baş ile gövde tek bir siluet gibi mi? Arada ince bir boyun oluştuysa ense ve gerdan çizgilerini dışa doldurmasını söyle. Yumurta sağa doğru aşağı eğik durmalı.",
+     "hedef": "Gövde yaklaşık 9 cm uzunlukta"
+    },
+    {
+     "baslik": "Gaga, göz ve kuyruk",
+     "anlatim": "Gaga için başın sol kenarında alttan 14,3 cm ve 13,5 cm'yi işaretle. İkisini soldan 6,9 cm, alttan 13,8 cm'deki uca bağla, ağız çizgisini ortaya çek. Göz: soldan 9,2 cm, alttan 14,4 cm'ye 0,5 cm çapında bir yuvarlak. Kuyruğu kuyruk dibinden soldan 23,5 cm, alttan 6 cm'ye uzat. Dipte 1,2 cm, uçta 1,6 cm genişlikte iki kenar çiz, ucunu hafif çentikli kapat.",
+     "kontrol": "Göz gaganın ağız çizgisinin biraz üstünde ve başın ön yarısında mı? Göz başın ortasındaysa kuş oyuncak gibi durur, yerini yeniden ölçtür. Gaga dibi kalın, ucu sivri olmalı.",
+     "hedef": "Göz 0,5 cm, gaga 1,1 cm"
+    },
+    {
+     "baslik": "Kanadı yerleştir",
+     "anlatim": "Omuz: soldan 11,5 cm, alttan 11 cm. Kanat ucu: soldan 19 cm, alttan 7,6 cm. Üst kenarı soldan 15,8 cm, alttan 10,6 cm'den; alt kenarı soldan 14,6 cm, alttan 8 cm'den geçirip uzun bir damla biçimi çiz. Omuzdan 2 cm sağa ve 4 cm sağa, kanadı enine kesen iki kavisli çizgi koy: küçük tüylerin sıraları. Kalan bölüme kanat ucuna doğru 6 uzun tüy çizgisi çek.",
+     "kontrol": "Uzun tüyler birbirinin altından çıkıp uca doğru toplanıyor mu? Hepsi yelpaze gibi açıldıysa uçlarını kanat ucuna yöneltsin. Kanat ucunun kuyruk dibini biraz geçtiğini cetvelle doğrulayın.",
+     "hedef": "6 uzun tüy"
+    },
+    {
+     "baslik": "Dalı ve ayakları çiz",
+     "anlatim": "Alttan 5 cm ve 3,8 cm'ye, soldan 3 cm'den 27 cm'ye uzanan iki hafif çizgi çiz; sonra üstünden hafif dalgalı, bir iki budaklı geç. Soldan 13,5 cm ve 15 cm'de karından dala iki ince bacak indir, her biri 0,3 cm kalın. Her ayakta öne sarılan üç parmak çiz, her parmak dalın üst kenarını aşsın ve 0,8 cm aşağı insin. Uçlarına küçük tırnak koy. Parmakların altındaki dal çizgisini sil.",
+     "kontrol": "Kuş dalı kavrıyor mu, yoksa üstünde mi yüzüyor? Parmaklar dalın üst çizgisinde kaldıysa öne doğru 0,8 cm indirmesini söyle. Bacaklar karnın ortasına yakın mı çıkıyor?",
+     "hedef": "Ayak başına 3 ön parmak"
+    },
+    {
+     "baslik": "Tüyleri yönünde işle",
+     "anlatim": "Pergel çizgilerini yumuşat, karalama kâğıdını elinin altına koy. HB ile gagadan kuyruğa doğru, birbirinin üstüne binen 0,4 cm'lik kısa çizgiler çek: başta çok kısa, göğüste kavisli, sırtta daha uzun. Karnı ve göğsün önünü neredeyse boş bırak. Tepeyi 2B ile koyulaştır, yanağı açık bırak. Gözün arkasına 1 cm'lik koyu bir şerit, gaganın altına 1,5 cm inen koyu bir önlük lekesi yap.",
+     "kontrol": "Tüy çizgileri hep gagadan kuyruğa mı akıyor? Çapraz ya da ters yönde bir öbek varsa hamur silgiyle açıp yönü düzelttir. Yanağın açık, tepenin koyu kaldığını yakından göstersin.",
+     "hedef": "Tüy çizgisi 0,4 cm"
+    },
+    {
+     "baslik": "Göz, kanat ve kuyruğu koyulaştır",
+     "anlatim": "Gözü 4B ile doldur, sol üstünde kum tanesi kadar beyaz bırak; çevresinde ince açık bir halka kalsın. Uzun kanat tüylerinin içini 2B ile doldur, her tüyün alt kenarında 0,1 cm açık çizgi bırak. İki tüy sırasının uçlarını açık tut ki kanatta iki ışıklı çizgi görünsün. Kuyruğu 2B ile uzunlamasına tara. Gaganın alt yarısını üstünden koyu yap.",
+     "kontrol": "Gözün parlaması yerinde mi, tek nokta mı? Kapandıysa sivri hamur silgiyle açtır. Kanat tek koyu leke olduysa tüy kenarlarını silginin köşesiyle çizgi çizgi açmasını söyle."
+    },
+    {
+     "baslik": "Gölge ve dal dokusu",
+     "anlatim": "Işık sol üstten geliyor. Karnın altına, kanadın hemen altına ve kuyruğun altına 2B ile bir kat gölge ekle. Dalın alt yarısını 2B ile, uzunlamasına kırık çizgilerle tara. Kuşun altındaki dala 4 cm uzunlukta koyu bir gölge koy, parmakların çevresini 4B ile belirginleştir. Göğsün ışıklı sol çizgisini hamur silgiyle soldur ki tüy yumuşak dursun.",
+     "kontrol": "Çizimi bir metreden göstermesini iste; önce baş ve göz mü dikkat çekiyor? Dal kuştan daha koyu duruyorsa hamur silgiyle tamponlayıp geri plana almasını söyle.",
+     "hedef": "Daldaki gölge 4 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-soganli-lale",
+   "baslik": "Soğanıyla lale çizimi",
+   "alt": "Kökten çiçeğe bütün bitkiyi tek kâğıtta gösteren, botanik kitabı havasında karakalem lale",
+   "seviye": "Orta",
+   "sure_dk": 110,
+   "renk": "#9A5B6A",
+   "kategori": [
+    "doga"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 çizim kâğıdı (21 × 29,7 cm)",
+    "HB, 2B ve 4B kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Yumuşak silgi",
+    "Hamur silgi",
+    "Temiz karalama kâğıdı (el altına, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ekseni ve yükseklikleri koy",
+     "anlatim": "Kâğıdı dik koy, HB'yi aç, parmaklarını kalemtıraşın keskin ağzından uzak tut. Soldan 10,5 cm'ye hafif, dik bir çizgi çiz: bitkinin ekseni. Eksende kâğıdın alt kenarından ölçerek işaretle: kök ucu 1,8 cm, soğan dibi 3,5 cm, soğan tepesi 8 cm, çiçek dibi 19 cm, orta yaprağın ucu 25 cm. Yanlarına küçük harflerle adlarını yaz, sonda silinecekler.",
+     "kontrol": "Cetveli eksene dayayıp beş işareti sırayla göstermesini iste. Çiçekle soğan arasında 11 cm var mı? Eksen eğikse üstte ve altta soldan 10,5 cm'yi yeniden ölçtür.",
+     "hedef": "5 yükseklik işareti"
+    },
+    {
+     "baslik": "Çiçeğin kadehini kur",
+     "anlatim": "Alttan 21,5 cm'de eksenin iki yanına 2,5 cm işaretle: çiçeğin en geniş yeri 5 cm. Önce öndeki yaprak: çiçek dibinden çıkar, alttan 22 cm'de 3 cm genişler, 25 cm'de yumuşak bir uçla kapanır. Sağdaki yan yaprağın ucunu soldan 12,5 cm, alttan 25,3 cm'ye, soldakini soldan 8,5 cm, alttan 25,3 cm'ye koy. Dış kenarları 21,5 cm'deki işaretlerden geçsin. Ön yaprakla yanların arasından iki arka yaprağın 0,8 cm'lik uçlarını göster.",
+     "kontrol": "Çiçek kadeh gibi mi, dibi yuvarlak mı? Alt kısım huni gibi sivri inmişse 21,5 cm'nin altını dolgunlaştırmasını söyle. Beş yaprak ucu saysın: bir ön, iki yan, iki arka.",
+     "hedef": "Çiçek 5 cm eninde"
+    },
+    {
+     "baslik": "Sapı ve soğanı çiz",
+     "anlatim": "Çiçek dibinden soğan tepesine, eksenin iki yanında 0,7 cm kalınlıkta sap çiz; ortasında 0,3 cm sağa hafifçe eğilsin. Soğan: alttan 5,2 cm'de eksenin iki yanına 2 cm işaretle. Tepede sapı saran sivri omuzlardan başla, bu işaretlerden geç, dipte 1,5 cm'lik düz bir tabanla bitir. Tabandan 7 ile 9 arası ince kök sarkıt, uçları farklı boyda ama hiçbiri alttan 1,8 cm'nin altına inmesin.",
+     "kontrol": "Soğan armut gibi, alt yarısı geniş mi? Top gibi yuvarlaksa tepedeki omuzları inceltip sapa bağlatmasını söyle. Kökler düz çizgi değil, dalgalı ve aralıklı olmalı.",
+     "hedef": "Soğan 4 × 4,5 cm"
+    },
+    {
+     "baslik": "İki yaprağı ekle",
+     "anlatim": "İki yaprak da sapın dibinden, alttan 8,5 cm'den çıkar. Solun ortasını soldan 6,5 cm, alttan 12,5 cm'ye, ucunu soldan 4,5 cm, alttan 18 cm'ye koy. Sağın ortası soldan 14,5 cm, alttan 11,5 cm; ucu soldan 16 cm, alttan 16 cm. Noktalardan birer kavisli orta çizgi geçir. Ortalarında iki yana 1,2 cm açılıp uçta sivrilen kenarlar çiz. Dipte yaprak sapı elbise yakası gibi sarsın.",
+     "kontrol": "Yapraklar sapın dibinden mi çıkıyor? Ortasından çıkıyorlarsa alttan 8,5 cm'yi yeniden buldur. En geniş yeri cetvelle ölçün, 2,4 cm olmalı, uçlar yuvarlak değil sivri bitmeli.",
+     "hedef": "Yaprak eni 2,4 cm"
+    },
+    {
+     "baslik": "Yardımcıları sil, çizgiyi temizle",
+     "anlatim": "Ekseni, işaretleri ve adları yumuşak silgiyle al. Bitkinin dış çizgisini HB ile yeniden, tek tek geç. Önde olan yerde çizgiyi biraz bastır: ön taç yaprağı, yaprakların sapı saran dibi. Arkada kalan yerde hafiflet: arka yaprak uçları, kökler. Üst üste binen iki parçanın çizgisi aynı anda görünmesin, arkadakini sil.",
+     "kontrol": "Çiçeği yakından göstermesini iste. Bir yaprağın çizgisi öbürünün içinden geçiyorsa arkada kalanı sildir. Öndeki çizgilerin arkadakilerden koyu olduğuna birlikte bakın."
+    },
+    {
+     "baslik": "Çiçeği yönlü çizgiyle gölgele",
+     "anlatim": "Işık sol üstten geliyor, karalama kâğıdını elinin altına koy. Taç yapraklarında HB ile dipten uca giden, yaprağın kavisini izleyen ince çizgiler çek. Çizgiler dipte ve uçta başlasın, ortaya varmadan bitsin; ortada parlak bir alan kalsın. Sağ yan yaprağı ve arka uçları 2B ile bir kat daha koyulaştır. Ön yaprağın iki yanına, altta kalan yapraklara 0,3 cm'lik gölge düşür.",
+     "kontrol": "Ön yaprak ötekilerden açık ve önde mi duruyor? Hepsi aynı griyse arka uçlara 2B eklettir. Çizgiler enine gidiyorsa hamur silgiyle açıp dipten uca çekmesini söyle.",
+     "hedef": "Gölge payı 0,3 cm"
+    },
+    {
+     "baslik": "Yaprak damarları ve sap",
+     "anlatim": "Lale yaprağının damarları paraleldir, ağ yapmaz. Dipten uca, kenarın kavisini izleyen, 0,2 cm aralıklı ince çizgiler çiz ve uçta topla. Orta çizginin sağında kalan yarıyı HB ile bir kat, dibe yakın 3 cm'yi 2B ile bir kat koyulaştır. Sapın sağ üçte birini dikine tara. Çiçeğin sapa değdiği yerin hemen altına 1 cm'lik koyu bir gölge koy.",
+     "kontrol": "Damarlar birbirine paralel gidip uçta buluşuyor mu? Çınar yaprağı gibi yana dallanan damar çizdiyse onları silip uzunlamasına çektir. Yaprağın bir yarısı açık kalmalı.",
+     "hedef": "Damar arası 0,2 cm"
+    },
+    {
+     "baslik": "Soğanın kabuğu ve son dokunuş",
+     "anlatim": "Soğanın kabuğu için tepeden tabana kavisli, aralıkları düzensiz çizgiler çek. Bir yerde kabuk yırtılmış gibi küçük bir üçgen açıklık bırak, altındaki açık renk katman görünsün. Sağ yarısını 2B ile iki kat gölgele, taban çizgisini ve kök diplerini 4B ile koyulaştır. Sol üstte dikine bir parlama aç. Çevredeki izleri hamur silgiyle al. Bitki boşlukta durur, zemine gölge çizme.",
+     "kontrol": "Soğan yuvarlak, kabuğu kâğıt gibi ince görünüyor mu? Çizgiler düz inmişse soğan yassı durur; kenara yakın olanları kavislendirsin. Kökten çiçeğe bütün bitkiyi tek kadrajda göstermesini iste."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-kuru-boya-elma",
+   "baslik": "Katman katman kırmızı elma",
+   "alt": "Sarıdan bordoya ince katmanlarla derinleşen, parlak noktası kâğıtta bırakılan bir elma",
+   "seviye": "Başlangıç",
+   "sure_dk": 100,
+   "renk": "#B9342E",
+   "kategori": [
+    "kuru-boya"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4, hafif dokulu, 160-200 g/m² çizim kâğıdı (21 × 29,7 cm)",
+    "8 kuru boya: açık sarı, açık yeşil, turuncu, kırmızı, bordo, kahverengi, lacivert, beyaz",
+    "HB kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Hamur silgi",
+    "Temiz karalama kâğıdı (el altına ve renk denemesine, A5 yeter)",
+    "Nemli bez"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Elmanın noktalarını koy",
+     "anlatim": "Kâğıdı dik koy, HB'yi aç, parmaklarını kalemtıraşın keskin ağzına değdirme. Soldan 10,5 cm'ye hafif, dik bir eksen çiz. Yükseklikleri alttan ölç. 13,5 cm'de eksenin iki yanına 5 cm: en geniş yer. 17 cm'de iki yana 2,5 cm: omuzlar. Eksende 16 cm: sap çukuru. 10 cm'de iki yana 4 cm: bel. 8 cm'de iki yana 2 cm: taban. Eksende 8,3 cm: tabanın küçük girintisi.",
+     "kontrol": "Kâğıdı cetvelle göstermesini iste. İki yandaki noktalar eksene eşit uzaklıkta mı? Omuzlar çukurdan aşağıda kaldıysa 16 cm ile 17 cm'yi karıştırmıştır, yeniden ölçsün.",
+     "hedef": "En 10 cm, boy 9 cm"
+    },
+    {
+     "baslik": "Dış çizgiyi ve sapı çiz",
+     "anlatim": "Çukurdan başla, omuza yükselip en geniş noktaya, belden tabana yumuşak bir eğriyle in; öbür yanı da çiz. Çukurun önüne, 16 cm'nin biraz altına, ortası aşağı sarkan 2,5 cm'lik yayvan bir kavis koy. Sapı çukurdan soldan 11,3 cm, alttan 18,7 cm'ye 0,3 cm kalınlıkta çıkar. Parlama için soldan 8 cm, alttan 14,8 cm'ye 1,5 × 1 cm'lik oval çiz. Bütün çizgileri hamur silgiyle tamponla, zar zor görünsünler: grafit açık boyayı kirletir.",
+     "kontrol": "Çizgiler gerçekten soluk mu, yakından göstersin. Koyu kaldıysa sürtmeden, hamur silgiyi bastırıp kaldırarak açmasını söyle. Parlama ovali sol üstte olmalı.",
+     "hedef": "Parlama 1,5 × 1 cm"
+    },
+    {
+     "baslik": "İlk kat: sarı ve yeşil",
+     "anlatim": "Renkleri önce karalama kâğıdında dene, sonra o kâğıdı elinin altına koy. Açık sarıyı yan yatırıp hiç bastırmadan, küçük dairelerle parlama dışında elmanın tamamına sür. Sap çukurunun çevresine 1,5 cm genişlikte açık yeşil kat. Kâğıdın minik beyaz çukurları görünsün, onları sonraki katlar dolduracak. Boya tozunu üfleme, kâğıdı eğip silkele.",
+     "kontrol": "Boya eşit ve ince mi, kâğıdın dokusu görünüyor mu? Parlayan, mumsu bir yüzey oluştuysa fazla bastırmıştır; üst katlar tutmaz, kalemi ucundan daha uzaktan tutmasını söyle. Oval boş kalmış mı?",
+     "hedef": "1 ince kat"
+    },
+    {
+     "baslik": "İkinci kat: turuncu",
+     "anlatim": "Turuncuyu iki yan kenardan içe doğru sür. Çizgilerin elmanın kavisini izlesin: çukurdan tabana inen, ortada dışa bombe yapan yaylar. Parlamanın çevresinde 1 cm, çukurun çevresindeki yeşilde de 1 cm sarı-yeşil alan bırak. Sağ yarıya ikinci bir turuncu kat ver, çünkü ışık sol üstten geliyor. Basıncı yine hafif tut.",
+     "kontrol": "Yaylar elmanın biçimini sarıyor mu? Çizgiler dümdüz aşağı iniyorsa kenara yakın olanları dışbükey çekmesini söyle. Parlamanın çevresinde sarı bir hale kaldığını gösterin.",
+     "hedef": "Sarı pay 1 cm"
+    },
+    {
+     "baslik": "Üçüncü kat: kırmızı",
+     "anlatim": "Kırmızının ucunu sivrilt. Aynı kavisli çizgilerle iki kat sür: birincisi her yerde, ikincisi sağ yarıda ve tabanda. Çukura doğru kırmızı çizgileri birbirinden ayır, aralarından sarı ve yeşil görünsün; elmanın çizgili kabuğu böyle çıkar. Parlamanın kenarında kırmızıyı seyrelt. Sağ kenarda 0,4 cm'lik şeritte tek kat bırak, yansıyan ışık orada kalacak.",
+     "kontrol": "Elma tek düz kırmızı mı, yoksa çukura doğru sarı çizgiler seçiliyor mu? Kapandıysa hamur silgiyi bastırıp kaldırarak biraz boya almasını, sonra sarıyla geçmesini söyle.",
+     "hedef": "Yansıyan ışık 0,4 cm"
+    },
+    {
+     "baslik": "Gölge: bordo ve lacivert",
+     "anlatim": "Gölgeyi siyahla değil, bordoyla yap. Sağ yarıda, açık şeridin hemen içinde 2 cm genişlikte bir hilale iki kat bordo sür. Tabanın 1 cm'lik kısmını ve çukurun sağ yanını da koyulaştır. En koyu iki yere, tabana ve hilalin ortasına, çok hafif bir kat lacivert koy, üstünden kırmızıyla geç. Sapı kahverengiyle boya, sağ kenarına ince bir lacivert çizgi çek.",
+     "kontrol": "Gözlerini kısıp bakmasını iste: elma yuvarlak mı? Hilal kenara kadar gittiyse sağdaki ince açık şeridi silgiyle geri açtır. Lacivert ayrı bir leke gibi duruyorsa üstüne kırmızı sürsün.",
+     "hedef": "Koyu hilal 2 cm"
+    },
+    {
+     "baslik": "Parlat",
+     "anlatim": "Parlatma, boya katlarını kuvvetle ezip kâğıdın beyaz çukurlarını kapatmaktır; en sona kalır, çünkü sonrasında kâğıt boya tutmaz. Beyazı parlamanın kenarından dışa 1 cm sür ki geçiş yumuşasın. Sonra kırmızıyı bu kez bastırarak, küçük dairelerle bütün kırmızı alandan geçir. Koyu hilali bordoyla ez. Kalemin ucu körelince aç, yoksa kâğıdı çizer.",
+     "kontrol": "Yüzey pürüzsüz mü, beyaz nokta azalmış mı, yakın çekim iste. Beyaz kalem kırmızıya bulanıp pembe leke yaptıysa ucunu karalama kâğıdında temizletip lekeyi kırmızıyla kapattır.",
+     "hedef": "Beyazla 1 cm geçiş"
+    },
+    {
+     "baslik": "Gölgeyi ve kenarları bitir",
+     "anlatim": "Yer gölgesinin merkezi: soldan 14,5 cm, alttan 8 cm. İki yana 4,5 cm, yukarı ve aşağı 0,9 cm işaretleyip yatık bir oval çiz; elmanın içine gireni çizme. Lacivertle bir kat, elmaya değen yerde üç kat sür. Yakınına biraz bordo kat, elmanın rengi yere yansır. Sağ uca doğru aç. Parmak izlerini hamur silgiyle, masadaki boya tozunu nemli bezle al.",
+     "kontrol": "Elmanın altında en koyu yer değme noktası mı? Gölge her yerde aynı koyuluktaysa değdiği yere bir kat daha lacivert sürmesini, uzak ucu silgiyle açmasını öner. Bitmiş elmayı bir metreden göstersin.",
+     "hedef": "Gölge 9 cm eninde"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-mavi-kelebek",
+   "baslik": "Kuru boya mavi kelebek",
+   "alt": "İki kanadı ölçüyle eşlenen, turkuazdan laciverte geçişli ve koyu kenarlı kelebek",
+   "seviye": "Orta",
+   "sure_dk": 150,
+   "renk": "#2F6FB0",
+   "kategori": [
+    "kuru-boya",
+    "doga"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4, hafif dokulu, 160-200 g/m² çizim kâğıdı (21 × 29,7 cm)",
+    "7 kuru boya: turkuaz, açık mavi, lacivert, mor, siyah, kahverengi, beyaz",
+    "HB kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Yumuşak silgi",
+    "Hamur silgi",
+    "Temiz karalama kâğıdı (el altına ve renk denemesine, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Ekseni ve gövdeyi çiz",
+     "anlatim": "Kâğıdı yatay koy, HB'yi aç, parmaklarını kalemtıraşın keskin ağzından uzak tut. Soldan 14,8 cm'ye hafif, dik bir eksen çiz. Yükseklikleri alttan ölç. Göğüs: 11 cm ile 14 cm arasında, 1,4 cm eninde bir oval. Karın: 6,5 cm ile 11 cm arasında, 1 cm eninde, ucu sivrilen uzun bir oval. Baş: göğsün üstüne oturan 1 cm'lik bir yuvarlak. Gövde eksenin iki yanına eşit dağılsın.",
+     "kontrol": "Gövdeyi cetvelle birlikte göstermesini iste; baş dahil boyu 8,5 cm olmalı. Eksen gövdenin ortasından geçmiyorsa ovalleri kenarlarından ölçüp kaydırmasını söyle.",
+     "hedef": "Gövde 8,5 cm"
+    },
+    {
+     "baslik": "Kanat noktalarını iki yana ölç",
+     "anlatim": "Her noktayı eksenden önce sağa, sonra aynı uzaklıkta sola koy; yükseklik ikisinde de aynıdır. Üst kanadın ucu: 10 cm yana, alttan 18 cm. Üst kanadın alt köşesi: 8,5 cm yana, alttan 11,8 cm. Alt kanadın yan köşesi: 7,5 cm yana, alttan 8,5 cm. Alt kanadın dibi: 5 cm yana, alttan 4,5 cm. Karşılıklı noktaları cetvelle birleştirip bak, çizgiler kâğıdın alt kenarına paralel olmalı.",
+     "kontrol": "Sekiz noktayı saydır ve kâğıdı düz göstermesini iste. Bir çift eğik duruyorsa o iki noktanın yüksekliğini alttan yeniden ölçtür. En dıştaki iki uç arası 20 cm mi?",
+     "hedef": "4 çift nokta"
+    },
+    {
+     "baslik": "Kanatları çiz",
+     "anlatim": "Üst kanat göğsün üst yanında, alttan 13,5 cm'de başlar. Uca hafif bombeli çık, uçta yuvarlan, alt köşeye biraz içe çökük in, sonra göğse alttan 11,5 cm'de dön. Alt kanat oradan başlar, yan köşeye ve dibe dolgun bir eğriyle gider, karna alttan 8 cm'de döner. Önce sağı bitir. Solu çizerken her 2 cm'de bir eksenden uzaklığı cetvelle sağa bakarak eşle.",
+     "kontrol": "Kâğıdı baş aşağı tutup göstermesini iste. İki yandan biri daha şişman görünüyorsa o yükseklikte eksenden iki uzaklığı ölçtür. Üst kanatla alt kanat göğüste ayrı ayrı mı birleşiyor?",
+     "hedef": "Kanat açıklığı 20 cm"
+    },
+    {
+     "baslik": "Damar, kenar payı ve benekler",
+     "anlatim": "Kanatların dış kenarından 1 cm içeride, kenara paralel hafif bir çizgi çiz: koyu kenarın sınırı. Göğüsten bu çizgiye üst kanatta 4, alt kanatta 3 damar çek, dışa doğru açılsınlar. Kenar payının içine 0,4 cm'lik yuvarlak benekler koy: her üst kanada 5, her alt kanada 4. Baştan iki yana 3 cm açılan, alttan 18,5 cm'ye çıkan, uçları topuzlu iki ince duyarga ekle. Çizgileri hamur silgiyle soldur.",
+     "kontrol": "Damarların hepsi göğse doğru toplanıyor mu? Ortadan başlayan bir damar varsa göğse uzattır. Benekleri birlikte sayın: her yanda 9, toplam 18.",
+     "hedef": "18 benek, 14 damar"
+    },
+    {
+     "baslik": "Açık katları sür",
+     "anlatim": "Renkleri karalama kâğıdında dene, kâğıdı elinin altına koy. Turkuazı hiç bastırmadan, göğüsten kenar payına giden çizgilerle bütün mavi alana sür; benekler ve kenar payı boş kalsın. Üstüne açık maviyi iki kat, damar aralarının ortasını daha açık bırakarak sür. İki kanadı aynı anda ilerlet: sağda bir bölme, hemen solda karşılığı. Boya tozunu üfleme, kâğıdı eğip silkele.",
+     "kontrol": "İki kanat aynı koyulukta mı? Biri öne geçtiyse ötekine bir kat açık mavi eklettir. Çizgiler göğüsten dışa gitmeli; enine sürdüyse sonraki katı doğru yönde vermesini söyle.",
+     "hedef": "1 kat turkuaz, 2 kat mavi"
+    },
+    {
+     "baslik": "Laciverti ve moru ekle",
+     "anlatim": "Lacivertle göğüsten dışa 3 cm uzunlukta, sivrilerek biten çizgiler çek. Kenar payının içinden mavi alana doğru da 1 cm'lik kısa çizgiler sür; koyu yerler iki uçta, parlak yer ortada kalsın. Damarları sivri lacivertle geç, sağ yanlarına çok ince bir gölge koy. Alt kanatların göğse yakın 2 cm'lik bölümüne bir kat mor ekle, üstünden açık maviyle geç.",
+     "kontrol": "Kanadın ortası uçlarından açık mı? Lacivert ortaya kadar gittiyse hamur silgiyi bastırıp kaldırarak açtır. Mor ayrı bir leke gibi kaldıysa üstüne bir kat daha açık mavi sürdürsün.",
+     "hedef": "Göğüste 3 cm koyu çizgi"
+    },
+    {
+     "baslik": "Koyu kenarı doldur",
+     "anlatim": "Kenar payını önce lacivertle bir kat, sonra siyahla iki kat doldur. Beneklerin çevresini sivri siyahla küçük dairelerle dön, içlerine girme. Siyahın mavi alana bakan sınırını düz bırakma: damar yerlerinde 0,3 cm içeri giren minik dişler yap. Siyah kalem kolay dağılır, elini hep karalama kâğıdının üstünde tut ve soldan sağa ilerle. Solaksan sağdan sola ilerle.",
+     "kontrol": "18 benek hâlâ açık mı, yakından saydır. Kapanan varsa sivri hamur silgiyle boyasını aldırıp beyaz kalemle geçmesini söyle. Kenarda parlayan boş kâğıt noktaları kalmış mı?",
+     "hedef": "Dişler 0,3 cm"
+    },
+    {
+     "baslik": "Gövdeyi bitir, kanadı parlat",
+     "anlatim": "Gövdeyi kahverengiyle boya. Sağ yanına siyah ekle, sol yanını açık bırak, karına 5 kavisli kısa halka çiz. Göğse siyah ve kahverengi minik tüy çizgileri koy. Duyargaları siyahla tek çekişte geç. Beyaz kalemi kanadın açık orta bölümlerine bastırarak, göğüsten dışa sür; katlar kaynaşır ve kanat ipek gibi durur. Kalan kurşun izlerini yumuşak silgiyle al.",
+     "kontrol": "Çizimi bir metreden göstermesini iste; iki yan ayna gibi mi? Beyaz kalem siyahı mavi alana taşıdıysa ucunu karalama kâğıdında temizletip o yeri açık maviyle kapattır.",
+     "hedef": "Karında 5 halka"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-on-iki-mandala",
+   "baslik": "On iki dilimli mandala",
+   "alt": "Beş halka ve on iki dilimlik ızgarayla kurulan, 18 cm çapında siyah mürekkepli desen",
+   "seviye": "Orta",
+   "sure_dk": 130,
+   "renk": "#4A4E69",
+   "kategori": [
+    "desen"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 düz çizim kâğıdı (21 × 29,7 cm)",
+    "0,3 mm ve 0,8 mm uçlu siyah, suya dayanıklı çizim kalemi",
+    "HB kurşun kalem",
+    "Kalemtıraş",
+    "Pergel (HB uçlu ya da kalem takılan)",
+    "30 cm cetvel",
+    "Açıölçer",
+    "Yumuşak silgi",
+    "Temiz karalama kâğıdı (el altına ve deneme için, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Beş halkayı çiz",
+     "anlatim": "Kâğıdı dik koy, HB'yi aç, parmaklarını kalemtıraşın keskin ağzına değdirme. Soldan 10,5 cm, alttan 14,8 cm'ye merkez noktasını koy. Pergelin sivri ucunu elinden uzak tutarak merkeze bas ve beş hafif daire çiz; pergeli sırayla 1,5 cm, 3 cm, 5 cm, 7 cm ve 9 cm aç. Sivri uç hep aynı deliğe girsin, derine bastırma ki delik büyümesin.",
+     "kontrol": "Halkaları birlikte sayın ve en dıştakinin çapını cetvelle ölçtür, 18 cm olmalı. Halkaların arası bir yanda dar, öbür yanda genişse merkez deliği kaymıştır; silip aynı noktadan yeniden çizsin.",
+     "hedef": "5 halka, dış çap 18 cm"
+    },
+    {
+     "baslik": "On iki dilime böl",
+     "anlatim": "Merkezden geçen yatay bir çizgi çiz, iki yanda dış halkaya değsin. Açıölçerin merkezini noktaya, sıfırını bu çizgiye oturt. Üst yarıda her 30 derecede bir işaret koy: 30, 60, 90, 120, 150. Cetveli her işaretten ve merkezden geçirip karşı yana kadar tam çizgi çek. Yatayla birlikte 6 uzun çizgin, yani 12 eşit dilimin olur.",
+     "kontrol": "Dilimleri saat kadranı gibi saydır, 12 olmalı. Bir dilim belirgin genişse o çizgi merkezden geçmemiştir; cetveli noktaya oturtup yeniden çektir.",
+     "hedef": "12 dilim, her biri 30 derece"
+    },
+    {
+     "baslik": "İç iki halkayı kur",
+     "anlatim": "Desenleri önce hep kurşun kalemle çiz. Merkeze yarıçapı 0,5 cm bir daire koy. Bu daireden birinci halkaya, her dilim çizgisinin üstüne 1 cm boyunda, 0,5 cm eninde sivri uçlu minik bir yaprak çiz. İkinci halkada, yani 1,5 ile 3 cm arasında yaprakları kaydır: bu kez çizgilerin arasına gelsinler. Boyları 1,5 cm, enleri 0,9 cm olsun.",
+     "kontrol": "İkinci halkanın yaprakları birincilerin arasına mı düşüyor? Hepsi aynı çizgideyse ikinci sırayı silip iki çizginin ortasından başlatsın. Kâğıdı düz göstermesini iste, 12 artı 12 yaprak sayın.",
+     "hedef": "24 yaprak"
+    },
+    {
+     "baslik": "Orta halkayı doldur",
+     "anlatim": "3 ile 5 cm arasında yapraklar yeniden dilim çizgilerinin üstüne gelir. Boyları 2 cm, enleri ortada 1,4 cm. Kâğıdı her yaprakta biraz çevir, hep sana doğru çiz, elin aynı hareketi yapsın. Her yaprağın içine, kenarından 0,3 cm içeride ikinci bir yaprak çiz. İki yaprak arasında kalan her üçgen boşluğa, 5 cm'lik halkaya yakın, 0,3 cm'lik bir nokta koy.",
+     "kontrol": "Yaprakların boyu ve eni birbirine benziyor mu, birini cetvelle ölçtür. Yapraklar yana yattıysa orta çizgiyi yaprağın ucundan geçirmesini söyle. İçteki yapraklar kenara yapışmamalı.",
+     "hedef": "12 çift yaprak, 2 cm"
+    },
+    {
+     "baslik": "Kemerleri çiz",
+     "anlatim": "5 ile 7 cm arasında, bir dilim çizgisinden komşu çizgiye uzanan 12 kemer çiz. Ayakları 5 cm'lik halkaya bassın, tepesi iki çizginin ortasında 6,8 cm'ye kadar çıksın. Her kemerin 0,4 cm içine ikinci bir kemer koy. İçteki kemerin altına yan yana üç nokta, komşu iki kemerin arasındaki sivri boşluğa da küçük bir damla çiz, sivri ucu içe baksın.",
+     "kontrol": "Kemerlerin ayakları komşu kemerle aynı noktada mı buluşuyor? Arada boşluk kaldıysa ayakları dilim çizgisine uzattır. Tepeler halkanın hemen altında, aynı yükseklikte durmalı.",
+     "hedef": "12 çift kemer"
+    },
+    {
+     "baslik": "Dış halkayı tamamla",
+     "anlatim": "7 ile 9 cm arasında, dilim çizgilerinin üstüne 12 büyük, sivri yaprak oturt. Tabanı 2,4 cm, boyu 2 cm olsun; ucu dış halkaya değsin. İçine orta çizgi ve iki yanına üçer eğik damar çiz. Komşu yaprakların arasına, merkezden 7,8 cm uzağa 0,8 cm çapında bir daire koy. Daireyi yaprak uçlarına değdirme, çevresinde boşluk kalsın.",
+     "kontrol": "Yaprak uçları dış halkaya değiyor ve sayıları 12 mi? Daireler yaprağa çarpıyorsa çapı 0,6 cm'ye indirtmek yeterli. Mandalanın dış çizgisi yıldız gibi eşit dişli görünmeli.",
+     "hedef": "12 dış yaprak, 12 daire"
+    },
+    {
+     "baslik": "Merkezden dışa mürekkeple",
+     "anlatim": "Kalemleri karalama kâğıdında dene, kâğıdı elinin altına koy. 0,3 mm'lik kalemle merkezden başlayıp dışa doğru bütün desenleri geç. Bir halkayı bitirince 2 dakika bekle, sonra kâğıdı çevirerek ilerle. Halkaları ve dilim çizgilerini mürekkeple geçme, onlar silinecek; yalnız 3 cm ve 7 cm halkalarını, desenin üstüne gelmediği yerlerde çiz. Kalemi bırakınca kapağını kapat.",
+     "kontrol": "Mürekkepli çizgilere elinin değip değmediğini sor, kâğıdı yakından göstersin. Leke olduysa o yeri siyah dolguya çevirmeyi öner. Dilim çizgilerini de mürekkeple geçmeye başladıysa hemen durdur.",
+     "hedef": "Halka arası 2 dakika"
+    },
+    {
+     "baslik": "Sil, siyahları doldur",
+     "anlatim": "10 dakika bekle. Bir elinle kâğıdı tut, bütün kurşun çizgileri merkezden dışa doğru sil. 0,8 mm'lik kalemle siyah alanları doldur: merkez daire, ikinci halkanın yaprakları, iki kemer çizgisinin arası, dıştaki 12 daire. Dış yaprakların çevresini ikinci kez geçip kalınlaştır. Aynı deseni hep 12 kez üst üste yap, sonra ötekine geç. Kapakları kapat, 10 dakika düz bırak.",
+     "kontrol": "Kâğıdı yavaşça çevirerek göstermesini iste; siyahlar her dilimde aynı yerde mi? Bir dilimde eksik varsa onu doldurtun. 30 dakikadan uzun çalıştıysa elini ve gözünü dinlendirmesini hatırlat.",
+     "hedef": "Her desen 12 kez"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "cizim-dokuz-desen",
+   "baslik": "Dokuz karede çizgi desenleri",
+   "alt": "Her karesi basit bir hareketin tekrarıyla dolan, siyah beyaz bir desen levhası",
+   "seviye": "Başlangıç",
+   "sure_dk": 130,
+   "renk": "#3C3F45",
+   "kategori": [
+    "desen"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "1 yaprak A4 düz çizim kâğıdı (21 × 29,7 cm)",
+    "0,3 mm ve 0,8 mm uçlu siyah, suya dayanıklı çizim kalemi",
+    "HB kurşun kalem",
+    "Kalemtıraş",
+    "30 cm cetvel",
+    "Gönye (dik açılı üçgen cetvel)",
+    "Yumuşak silgi",
+    "Temiz karalama kâğıdı (el altına ve deneme için, A5 yeter)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Dokuz kareyi yerleştir",
+     "anlatim": "Kâğıdı dik koy, HB'yi aç, parmaklarını kalemtıraşın keskin ağzından uzak tut. Sol kenardan 2 cm, 7 cm, 8 cm, 13 cm, 14 cm ve 19 cm'ye, gönyeyi alt kenara dayayarak hafif dik çizgiler çiz. Alt kenardan 6 cm, 11 cm, 12 cm, 17 cm, 18 cm ve 23 cm'ye yatay çizgiler çiz. Aralarında 1 cm boşluk olan 5 × 5 cm 9 kare çıkar. Kareleri soldan sağa, yukarıdan aşağı 1'den 9'a say.",
+     "kontrol": "Üstten göstermesini iste; kareler ve aralar eşit mi? Bir kareyi köşeden köşeye iki yönde ölçtür. Fark 0,2 cm'yi geçiyorsa dikler eğik çizilmiştir, gönyeyle yeniletsin.",
+     "hedef": "5 × 5 cm 9 kare"
+    },
+    {
+     "baslik": "Kareleri çerçevele ve ızgarala",
+     "anlatim": "0,8 mm'lik kalemi karalama kâğıdında dene, sonra yalnız 9 karenin kenarlarını cetvelle geç. Mürekkep cetvelin altına sızmasın diye cetveli her çizgide dik kaldır, kaydırma. Kalemin kapağını kapat, 5 dakika bekle. Sonra kurşun kalemle 5 ve 8 dışındaki karelerin içine 1 cm'de bir, 4 dik ve 4 yatay hafif çizgi çiz. Karalama kâğıdını elinin altına al.",
+     "kontrol": "Bir karede kaç küçük kutu saydığını sor, 25 olmalı. Mürekkep cetvelin kenarında bulaştıysa cetveli sildirip kuruması için daha uzun beklemesini söyle. 5 ile 8 boş mu kalmış?",
+     "hedef": "Karede 25 küçük kutu"
+    },
+    {
+     "baslik": "1 dama, 2 dalga",
+     "anlatim": "1. kare: sol üst kutuyu 0,8 mm'lik kalemle siyaha boya, bir kutu atla, böyle sürdür. Alt sırada bir kutu kaydır ki siyahlar köşe köşe değsin. Toplam 13 siyah kutu olur. 2. kare: 4 yatay kurşun çizginin her birini 0,3 mm'lik kalemle dalgaya çevir. Her kutuda dalga bir kez 0,3 cm yukarı, sonraki kutuda bir kez aşağı gitsin; dört çizgide de ilk kutu yukarı olsun. Her dalganın altına 0,2 cm arayla iki eşini daha çiz.",
+     "kontrol": "Damada iki siyah yan yana mı gelmiş? Geldiyse o sıradan sonrası kaymıştır; siyahı geri almak olmaz, yanındaki kutuları çizgili doldurup desene çevirmesini öner. Dalgalar birbirine değmeden aynı ritimde mi gidiyor?",
+     "hedef": "13 siyah kutu"
+    },
+    {
+     "baslik": "3 balık pulu, 4 hasır",
+     "anlatim": "3. kare: en üst sırada her kutuya, üst iki köşesinden başlayıp alt kenarına değen bir U çiz. İkinci sırada U'ları yarım kutu, yani 0,5 cm sağa kaydır; kenarlarda yarım U kalır. Sıraları böyle dönüşümlü sürdür. 4. kare: ilk kutuya 0,2 cm aralıkla 4 yatay çizgi, yanındakine 4 dik çizgi çiz. Alt sırada diziyi kaydırarak sürdür, 25 kutu dolunca hasır örgüsü çıkar. İkisinde de 0,3 mm'lik kalemi kullan.",
+     "kontrol": "Pulların ikinci sırası birincinin aralarına mı oturuyor? Üst üste biniyorsa sonraki sırayı yarım kutu kaydırarak başlatmasını söyle. Hasırda yan yana iki kutunun çizgi yönü farklı olmalı.",
+     "hedef": "0,5 cm kaydırma"
+    },
+    {
+     "baslik": "5 iç içe kare, 6 tuğla",
+     "anlatim": "5. kare: kenarlardan 0,5 cm içeride cetvelle bir kare çiz, onun da 0,5 cm içine bir kare daha. Çerçeveyle birlikte 5 cm, 4 cm, 3 cm, 2 cm ve 1 cm'lik 5 karen olur. En dıştaki aralığı siyaha boya, sonrakini boş bırak, dönüşümlü git. 6. kare: yatay kurşun çizgileri mürekkeple geç. 1, 3 ve 5. sıralarda soldan 2 cm ve 4 cm'ye, ötekilerde 1 cm ve 3 cm'ye dik çizgi koy. Birkaç tuğlayı noktalarla gölgele.",
+     "kontrol": "İç içe karelerin aralıkları her yanda eşit mi? Bir yan darsa sonraki kareyi içtekine göre değil, dış çerçeveden ölçmesini söyle. Tuğlalarda dik çizgiler alt alta gelmemeli.",
+     "hedef": "İç içe 5 kare"
+    },
+    {
+     "baslik": "7 zikzak, 8 ışın",
+     "anlatim": "7. kare: her sırada sol alt köşeden başla, bir kutuda köşeden köşeye çık, sonrakinde in. Bitince her zikzağın 0,2 cm altına paralelini çiz, çerçeveden taşırma, iki çizginin arasını siyaha boya. 8. kare: köşegenleri kurşun kalemle çizip ortayı bul. Dört kenarı 1 cm'de bir işaretle; köşelerle birlikte 20 işaret olur. Her işareti cetvelle merkeze bağla, 20 üçgenden birini siyaha boya, birini boş bırak.",
+     "kontrol": "Işın karesinde siyah üçgenleri saydır, 10 olmalı. İki siyah yan yana kaldıysa bir işaret atlanmıştır; eksik ışını bulup çizsin. Merkezde mürekkep göllendiyse son çizgileri ortaya 0,3 cm kala bitirsin.",
+     "hedef": "20 ışın, 10 siyah üçgen"
+    },
+    {
+     "baslik": "9 yaprak, sonra temizlik",
+     "anlatim": "9. kare: ilk kutuya sol alt köşeden sağ üst köşeye iki kavisli çizgiyle bir yaprak çiz. Yandaki kutuda yaprağı ters köşeye yatır, dönüşümlü sürdür. 25 yaprak bitince dörderli çiçekler görünür. Yaprakların ortasına ince birer damar koy. 10 dakika bekle, parmağını karalama kâğıdındaki mürekkebe değdir, leke yapmıyorsa bütün kurşun çizgileri tek yönde sil.",
+     "kontrol": "Dört yaprağın ucu bir köşede buluşup çiçek yapıyor mu? Hepsi aynı yöne yatıksa sırada bir atlayarak yönü değiştirmeyi göster. Silmeden önce 10 dakika bekleyip beklemediğini sor.",
+     "hedef": "25 yaprak"
+    },
+    {
+     "baslik": "Derinlik ver",
+     "anlatim": "HB'yi yan yatır. 3. karede her U'nun üst köşelerine, hasırda her kutunun çizgi uçlarına, 6. karede tuğlaların alt kenarına hafif gri sür. Parmağınla dağıtma. Karelerin sağ ve alt dış kenarına 0,2 cm genişlikte gri bir gölge şeridi çek, kareler kâğıttan yükselmiş gibi durur. 0,8 mm'lik kalemle çerçeveleri son kez geç, kapakları kapat. Levhayı 10 dakika düz bırak.",
+     "kontrol": "Gölge bütün karelerde aynı iki kenarda, sağda ve altta mı? Sola da sürdüyse silgiyle aldır. Levhanın tamamını üstten göstersin; en çok hangi deseni sevdiğini sorup onu ayrı bir kâğıtta büyütmesini öner.",
+     "hedef": "Gölge şeridi 0,2 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  }
+ ]
+}
