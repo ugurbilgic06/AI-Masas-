@@ -26,4 +26,6 @@ test("vazgeçme ve mağaza hatası ayrılır", async () => {
   expect(await satinAl(paket)).toBe("vazgecti");
   magaza(() => Promise.reject({ code: "10" }));
   expect(await satinAl(paket)).toBe("hata");
+  magaza(() => Promise.reject({ code: "20" }));
+  expect(await satinAl(paket)).toBe("bekliyor");
 });

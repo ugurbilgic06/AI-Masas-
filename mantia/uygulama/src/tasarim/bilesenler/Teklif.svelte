@@ -47,7 +47,8 @@
     if (s === "tamam") {
       mesaj = dakikaMi ? t("Payment received. Adding your minutes…") : t("Payment received. Turning on your plan…");
       await planBekle((m) => (mesaj = m), dakikaMi);
-    } else if (s === "hata") mesaj = t("The purchase didn't go through. Please try again in a moment.");
+    } else if (s === "bekliyor") mesaj = t("Your payment is waiting for approval. Nothing more to do here; it turns on once it's approved.");
+    else if (s === "hata") mesaj = t("The purchase didn't go through. Please try again in a moment.");
     mesgul = false;
   }
 
@@ -80,6 +81,12 @@
   }
 </script>
 
+{#snippet ileti()}
+  {#if mesaj}
+    <p class="durum" role="status" aria-live="polite" {@attach (el) => el.scrollIntoView({ block: "nearest" })}>{mesaj}</p>
+  {/if}
+{/snippet}
+
 <section class="teklif" aria-labelledby={`${grup}-baslik`}>
   <h3 class="h2" id={`${grup}-baslik`}>{baslik}</h3>
   {#if aciklama}
@@ -91,6 +98,7 @@
   {:else if !paketler.length}
     <p class="durum" role="status">{t("Couldn't load the options. Check your connection and try again.")}</p>
     <button class="dugme ikincil tekrar" onclick={yukle}>{t("Try again")}</button>
+    {@render ileti()}
   {:else}
     {#if ikiDonem}
       <div class="donem" role="radiogroup" aria-label={t("Billing period")} {@attach sigdir("span")}>
@@ -125,6 +133,8 @@
       {/each}
     </div>
 
+    <!-- Sonuç düğmenin üstünde: altında kalırsa ekranın dışına düşer. -->
+    {@render ileti()}
     <button class="dugme satin-al" disabled={!secilen || mesgul} onclick={al} aria-busy={mesgul}>
       {#if secilen}
         {const b = $derived(bilgi(secilen))}
@@ -136,10 +146,6 @@
     {#if !dakikaMi}
       <p class="iptal">{t("Renews automatically. Cancel anytime in two taps from your store settings.")}</p>
     {/if}
-  {/if}
-
-  {#if mesaj}
-    <p class="durum" role="status" aria-live="polite">{mesaj}</p>
   {/if}
 
   <div class="ince-satir">

@@ -21,14 +21,17 @@ type Purchases = {
 const rc = () => eklenti<Purchases>("Purchases");
 let hazir: Promise<boolean> | null = null;
 
+/** Mağaza hiç yanıt vermezse (ağ yok, mağaza hesabı kapalı) plan ekranı sonsuza dek beklemesin. */
+const MAGAZA_MS = 15_000;
+const sureli = <T>(p: Promise<T>): Promise<T> => Promise.race([p, new Promise<never>((_, hata) => setTimeout(() => hata(new Error("mağaza yanıt vermedi")), MAGAZA_MS))]);
+
 export const magazaVar = () => PLATFORM !== "web" && !!rc();
 
 export function hazirla(anahtar: string | undefined, cihaz: string): Promise<boolean> {
   const r = rc();
   if (!r || !anahtar) return Promise.resolve(false);
   if (!hazir) {
-    hazir = r
-      .configure({ apiKey: anahtar, appUserID: cihaz })
+    hazir = sureli(r.configure({ apiKey: anahtar, appUserID: cihaz }))
       .then(() => true)
       .catch(() => {
         hazir = null;
@@ -58,7 +61,7 @@ export async function paketler(planlar?: Planlar, teklif: "abonelik" | "dakika" 
   const r = rc();
   if (!r || !(await hazir)) return [];
   try {
-    const o = await r.getOfferings();
+    const o = await sureli(r.getOfferings());
     const liste = teklif === "dakika" ? (o.all?.dakika?.availablePackages ?? []) : (o.current?.availablePackages ?? []);
     return liste
       .filter((p) => (paketBilgi(p, planlar).tur === "dakika") === (teklif === "dakika"))
@@ -72,13 +75,15 @@ export async function paketler(planlar?: Planlar, teklif: "abonelik" | "dakika" 
  * Paket telefona düz bir kopya olarak gider. iPhone'da Capacitor veriyi web görünümünün postMessage'ına verir; o, ekranın
  * durumundan gelen sarılı (Proxy) nesneyi reddeder, hata yalnız konsola düşer ve alım hiç başlamadan düğme beklemede kalır.
  */
-export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "hata"> {
+export async function satinAl(p: Paket): Promise<"tamam" | "vazgecti" | "bekliyor" | "hata"> {
   try {
     await rc()!.purchasePackage({ aPackage: JSON.parse(JSON.stringify(p)) as Paket });
     return "tamam";
   } catch (e) {
     const h = e as { userCancelled?: boolean; code?: string };
-    return h?.userCancelled || h?.code === "1" ? "vazgecti" : "hata";
+    if (h?.userCancelled || h?.code === "1") return "vazgecti";
+    // 20: onay bekleyen ödeme (aile onayı, nakit ödeme). "Yeniden deneyin" demek ikinci alıma götürür.
+    return h?.code === "20" ? "bekliyor" : "hata";
   }
 }
 
