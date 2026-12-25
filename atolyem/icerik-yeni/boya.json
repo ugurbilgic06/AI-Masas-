@@ -49,7 +49,7 @@
     },
     {
      "baslik": "Beş tonu hazırla",
-     "anlatim": "Paletin 5 gözüne birer çay kaşığı su koy. Yuvarlak fırçayla ilk göze lacivert ez, mürekkep gibi koyu olsun. İlk gözden ikinciye 6 dolu fırça, üçüncüye 3 dolu fırça, dördüncüye 1 dolu fırça boya taşı. Beşinciye dördüncüden 2 dolu fırça al. Her gözü karıştırmadan önce fırçayı yıka ve kurula. Fırçayı ağzına götürme, boya suyunu içecek bardağından uzakta tut.",
+     "anlatim": "Paletin 5 gözüne birer çay kaşığı su koy. Yuvarlak fırçayla ilk göze lacivert ez, mürekkep gibi koyu olsun. İlk gözden ikinciye 6 dolu fırça, üçüncüye 3 dolu fırça, dördüncüye 1 dolu fırça boya taşı. Beşinciye dördüncüden 4 dolu fırça al. Her gözü karıştırmadan önce fırçayı yıka ve kurula. Fırçayı ağzına götürme, boya suyunu içecek bardağından uzakta tut.",
      "kontrol": "Paleti yukarıdan göstersin: soldan sağa her göz öncekinden açık mı? İki göz aynı görünüyorsa sağdakine yarım çay kaşığı su eklemesini söyle.",
      "hedef": "Koyudan açığa 5 göz"
     },
@@ -144,7 +144,7 @@
     },
     {
      "baslik": "Sapları çek",
-     "anlatim": "2 numara fırçaya zeytin yeşili al. Orta dalda en alt kümenin altından başla, kalem çizgisinin üstünden aşağıya tek seferde in. Bağ noktasını geçip çizginin sonuna kadar git. Öbür iki sapı da çek. Sonra kümeler arasındaki beyaz boşluklara kısa yeşil çizgiler koy, başakları sapa bağla.",
+     "anlatim": "2 numara fırçaya zeytin yeşili al. Orta dalda en alt kümenin altından başla, kalem çizgisinin üstünden aşağıya in. Bağ noktasına 3 mm kala fırçayı kaldır, noktanın 3 mm altından başlayıp çizginin sonuna kadar git. Aradaki beyaz yer kurdelenin; suluboya pembe yeşili örtmez. Öbür iki sapı da böyle çek. Sonra kümeler arasındaki beyaz boşluklara kısa yeşil çizgiler koy, başakları sapa bağla.",
      "kontrol": "Saplar 1-2 mm inceliğinde mi? Çizgi titrekse bileğini masaya dayayıp fırçayı parmağıyla değil koluyla çekmesini söyle.",
      "hedef": "3 ince sap"
     },
@@ -162,7 +162,7 @@
     },
     {
      "baslik": "Kurdeleyi bağla",
-     "anlatim": "2 numara fırçaya koyu kıvamda pembe al. Bağ noktasının üstüne, üç sapı saran 1 cm eninde, 5 mm boyunda bir bant boya. Bandın sağından aşağıya iki kıvrımlı kuyruk çek; biri 2 cm, biri 2,5 cm olsun. 15 dakika bekle. Bandı kendi üstüne geri katlayıp yavaşça sök; beyaz çerçeve çıkar.",
+     "anlatim": "2 numara fırçaya koyu kıvamda pembe al. Bağ noktasında boş bıraktığın yere, üç sapı saran 1 cm eninde, 5 mm boyunda bir bant boya. Bandın sağ ucundan, saplara değmeden sağa ve aşağıya iki kıvrımlı kuyruk çek; biri 2 cm, biri 2,5 cm olsun. 15 dakika bekle. Bandı kendi üstüne geri katlayıp yavaşça sök; beyaz çerçeve çıkar.",
      "kontrol": "Demetin tamamı görünüyor mu, kurdele üç sapı da kapsıyor mu? Pembe yeşille karıştıysa boyanın kurumasını bekleyip ikinci kat pembe sürmesini söyle.",
      "hedef": "1 cm kurdele, 1 cm beyaz çerçeve"
     }
@@ -366,8 +366,8 @@
    "adimlar": [
     {
      "baslik": "Çiçeğin yerini çiz",
-     "anlatim": "Kâğıdı altlığa dikine bantla, bandın 1 cm'si kâğıtta kalsın. İçeride 18 cm eninde, 23 cm boyunda alan olur. Soldan 9 cm, alttan 14 cm'ye bir merkez noktası koy. Kâseyi ters çevir, merkez tam ortasına gelecek biçimde yerleştir ve çevresini çok hafif çiz. Çember soldan 4 cm, alttan 9 cm uzakta durmalı.",
-     "kontrol": "Çemberin iki yanında eşit boşluk var mı? Kaydıysa kâsenin kenarını dört yönde merkezden 5 cm ölçerek yeniden yerleştirmesini söyle.",
+     "anlatim": "Kâğıdı altlığa dikine bantla, bandın 1 cm'si kâğıtta kalsın. İçeride 18 cm eninde, 23 cm boyunda alan olur. Soldan 9 cm, alttan 14 cm'ye bir merkez noktası koy. Merkezin üstüne, altına, sağına ve soluna 5 cm ölçüp birer işaret koy. Kâseyi ters çevir, ağzını bu dört işarete denk getir ve çevresini çok hafif çiz. Çember soldan 4 cm, alttan 9 cm uzakta durmalı.",
+     "kontrol": "Çemberin iki yanında eşit boşluk var mı? Kaydıysa dört işaretin 5 cm'sini cetvelle yoklayıp kâseyi yeniden yerleştirmesini söyle.",
      "hedef": "10 cm çapında çember"
     },
     {
@@ -577,7 +577,7 @@
     },
     {
      "baslik": "Ortaları ve tomurcukları koy",
-     "anlatim": "Çiçekler 10 dakika kurusun. Beyaz ve pembe çiçeklerin ortasına 5 mm'lik sarı daire koy. Sarı çiçeklerin ortasına koyu yeşil daire koy. Sonra 1 numara fırçayla boş yerlere 15 minik beyaz ya da pembe nokta serpiştir; her birinden aşağıya 1 cm'lik ince bir sap indir. Noktalar çiçeklerden 5 mm uzakta kalsın.",
+     "anlatim": "Çiçekler 10 dakika kurusun. Beyaz ve pembe çiçeklerin ortasına 5 mm'lik sarı daire koy. Sarı çiçeklerin ortasına koyu yeşil daire koy. Sonra 1 numara fırçayla boş yerlere 15 minik beyaz ya da pembe nokta serpiştir; her birinden aşağıya açık yeşille 1 cm'lik ince bir sap indir. Noktalar çiçeklerden 5 mm uzakta kalsın.",
      "kontrol": "Koyu zemin hâlâ nefes alıyor mu? Boş yer kalmadıysa eklemeyi bırakıp birkaç tomurcuğu zemin rengiyle kapatmasını söyle.",
      "hedef": "5 orta, 15 tomurcuk"
     },
@@ -614,7 +614,8 @@
     "1 kap su",
     "Kâğıt havlu",
     "Masayı korumak için gazete kâğıdı",
-    "Renk denemek için bir parça beyaz kâğıt (10 × 15 cm)"
+    "Renk denemek için bir parça beyaz kâğıt (10 × 15 cm)",
+    "Karışımlar kurumasın diye paleti örtmek için streç film (30 × 30 cm)"
    ],
    "adimlar": [
     {
@@ -643,19 +644,19 @@
     },
     {
      "baslik": "Turuncuları karıştır",
-     "anlatim": "Önce ortadaki 3. dilim: fındık kadar sarıya mercimek kadar macenta koy, spatulayla karıştır. Portakal rengi olana dek macentayı mercimek mercimek ekle. Koyu renk açığı çabuk bastırır, onun için hep koyuyu açığa kat. Bu turuncunun yarısını ayır, içine bir o kadar sarı kat: 2. dilim. Kalan yarıya bir o kadar macenta kat: 4. dilim. Kâğıtta dene, sonra dilimleri boya.",
+     "anlatim": "Önce ortadaki 3. dilim: fındık kadar sarıya mercimek kadar macenta koy, spatulayla karıştır. Portakal rengi olana dek macentayı mercimek mercimek ekle. Koyu renk açığı çabuk bastırır, onun için hep koyuyu açığa kat. Turuncuyu üçe böl. İlk parça olduğu gibi kalsın: 3. dilim. İkinciye bir o kadar sarı kat: 2. dilim. Üçüncüye bir o kadar macenta kat: 4. dilim. Kâğıtta dene, dilimleri boya. Artan karışımları streç filmle ört; ikinci katta gerekecek.",
      "kontrol": "1'den 5'e doğru sarı adım adım kırmızılaşıyor mu? 2 ile 3 ayırt edilmiyorsa 2'ye biraz daha sarı katmasını söyle.",
      "hedef": "2, 3 ve 4 dolu"
     },
     {
      "baslik": "Morları karıştır",
-     "anlatim": "Fırçayı ve spatulayı temizle. Fındık kadar macentaya azar azar camgöbeği kat, düz bir mor bul: 7. dilim. Yarısını ayırıp bir o kadar macenta ekle: 6. dilim kızıl mor olur. Öbür yarıya bir o kadar camgöbeği ekle: 8. dilim mavi olur. Koyu karışımlar tüpte siyah gibi görünür; gerçek rengi görmek için kâğıda incecik sür.",
+     "anlatim": "Fırçayı ve spatulayı temizle. Fındık kadar macentaya azar azar camgöbeği kat, düz bir mor bul ve üçe böl. İlk parça olduğu gibi 7. dilime. İkinciye bir o kadar macenta ekle: 6. dilim kızıl mor olur. Üçüncüye bir o kadar camgöbeği ekle: 8. dilim mavi olur. Koyu karışımlar palette siyah gibi görünür; gerçek rengi görmek için kâğıda incecik sür. Dilimleri boya, artanı filmle ört.",
      "kontrol": "5'ten 9'a renk pembeden maviye mi gidiyor? 7. dilim siyaha yakınsa kat kalındır; biraz suyla inceltip daha ince sürmesini söyle.",
      "hedef": "6, 7 ve 8 dolu"
     },
     {
      "baslik": "Yeşilleri karıştır",
-     "anlatim": "Fındık kadar sarıya nokta nokta camgöbeği kat, çimen yeşilini bul: 11. dilim. Yarısını ayır, bir o kadar sarı kat: 12. dilim fıstık yeşili olur. Kalana bir o kadar camgöbeği kat: 10. dilim mavi yeşil olur. Üç dilimi boya. Karışımların artanını palette bırak, bir sonraki adımda kullanacaksın.",
+     "anlatim": "Fındık kadar sarıya nokta nokta camgöbeği kat, çimen yeşilini bul ve üçe böl. İlk parça olduğu gibi 11. dilime. İkinciye bir o kadar sarı kat: 12. dilim fıstık yeşili olur. Üçüncüye bir o kadar camgöbeği kat: 10. dilim mavi yeşil olur. Üç dilimi boya. Karışımların artanını filmle örtüp palette bırak, bir sonraki adımda ve ikinci katta kullanacaksın.",
      "kontrol": "9'dan 1'e renk maviden sarıya açılıyor mu? Yeşil birden koyulaştıysa camgöbeği fazla gelmiştir; yeni bir sarıya bu karışımdan azıcık katmasını söyle.",
      "hedef": "10, 11 ve 12 dolu"
     },
@@ -667,7 +668,7 @@
     },
     {
      "baslik": "İkinci katı sür",
-     "anlatim": "30 dakika kurut. Karton görünen dilimlere aynı renkten ikinci ince katı sür; önce tek sayılı, 10 dakika sonra çift sayılı dilimleri boyarsan kenarlar karışmaz. Bir 30 dakika daha bekle, dışarıda kalan kalem izlerini sil. Fırçayı akrilik kurumadan ılık su ve sabunla yıka; kuruyan boya fırçadan çıkmaz.",
+     "anlatim": "Paletin üstünü filmle ört, resmi 30 dakika kurut. Karton görünen dilimlere aynı renkten ikinci ince katı sür; önce tek sayılı, 10 dakika sonra çift sayılı dilimleri boyarsan kenarlar karışmaz. Bir 30 dakika daha bekle, dışarıda kalan kalem izlerini sil. Fırçayı akrilik kurumadan ılık su ve sabunla yıka; kuruyan boya fırçadan çıkmaz.",
      "kontrol": "Çemberin tamamını gün ışığında göstersin; on iki renk ayrı ayrı seçiliyor mu? Bir kenar taştıysa komşu rengin kendisiyle ince fırçadan düzeltmesini söyle.",
      "hedef": "12 dilim, 2 ince kat"
     }
@@ -746,7 +747,7 @@
     },
     {
      "baslik": "Yaprakları yere dök",
-     "anlatim": "Süngerlerde kalan bordo, turuncu ve sarıyla gövdenin dibine yatık bir yaprak örtüsü tamponla. Genişliği 20 cm, yüksekliği 3-4 cm olsun; ortası sık, uçları seyrek. Gövdenin sağına sulandırılmış kahverengiyle yatay bir gölge çek, 8 cm uzansın. 2 numara fırçayla havaya 6 küçük düşen yaprak koy; her biri 5 mm'lik eğik bir damla.",
+     "anlatim": "Palette bordo, turuncu ve sarı kuruduysa her birinden nohut kadar yeniden hazırla; sertleşen süngeri suda yumuşatıp sık. Üç renkle gövdenin dibine yatık bir yaprak örtüsü tamponla. Genişliği 20 cm, yüksekliği 3-4 cm olsun; ortası sık, uçları seyrek. Gövdenin sağına sulandırılmış kahverengiyle yatay bir gölge çek, 8 cm uzansın. 2 numara fırçayla havaya 6 küçük düşen yaprak koy; her biri 5 mm'lik eğik bir damla.",
      "kontrol": "Yerdeki renkler taçtakilerle aynı mı? Örtü gövdeden kopuk duruyorsa dibin önüne de birkaç dokunuş koymasını söyle.",
      "hedef": "20 cm yaprak örtüsü, 6 düşen yaprak"
     },
@@ -846,9 +847,9 @@
   {
    "id": "boya-dokulu-kemer",
    "baslik": "Dokulu kemer tuval",
-   "alt": "Karton tarakla macuna çekilen iç içe kemerler; macun 48 saat kurur, sonra kuru fırçayla ışıklanır",
+   "alt": "Karton tarakla macuna çekilen iç içe kemerler; macun 48 saat kurur, sonra boyanıp ışıklanır",
    "seviye": "Orta",
-   "sure_dk": 110,
+   "sure_dk": 130,
    "renk": "#C98263",
    "kategori": [
     "akrilik"
@@ -858,7 +859,7 @@
    "malzemeler": [
     "1 astarlı tuval (30 × 40 cm)",
     "Akrilik doku macunu, beyaz (250 ml)",
-    "Akrilik boya: krem, terrakota ve beyaz (birer küçük tüp)",
+    "Akrilik boya: terrakota (75 ml), krem ve beyaz (birer küçük tüp)",
     "1 yaprak ince karton (30 × 40 cm)",
     "Tarak için 1 mm kalınlığında sert karton (10 × 8 cm)",
     "Kolay sökülen kâğıt bant (2 cm eninde)",
@@ -900,7 +901,7 @@
     },
     {
      "baslik": "Macunu renklendir ve yay",
-     "anlatim": "Macunu kaba boşalt, 1 yemek kaşığı terrakota boya ekle ve spatulayla tek renk olana dek karıştır. Tuvalin altına, çıtaların arasındaki boşluğa havlu koy; yüzey esnemesin. Spatulayla macunu kemerin içine yay, kenarlarda şablonun üstüne biraz taşır. Kalınlık her yerde 3 mm olsun. Kürdanın ucundan 3 mm'yi kalemle işaretle ve batırarak ölç.",
+     "anlatim": "Macunu kaba boşalt, 1 yemek kaşığı terrakota boya ekle ve spatulayla tek renk olana dek karıştır. Beyaz macun açık somon rengi olur; asıl terrakotayı kuruyunca süreceksin. Tuvalin altına, çıtaların arasındaki boşluğa havlu koy; yüzey esnemesin. Spatulayla macunu kemerin içine yay, kenarlarda şablonun üstüne biraz taşır. Kalınlık her yerde 3 mm olsun. Kürdanın ucundan 3 mm'yi kalemle işaretle ve batırarak ölç.",
      "kontrol": "Yüzey düz ve boşluksuz mu? Kürdan bir yerde 3 mm'yi aşıyorsa fazlasını spatulayla almasını söyle; kalın macun kururken çatlar.",
      "hedef": "Her yerde 3 mm"
     },
@@ -912,20 +913,27 @@
     },
     {
      "baslik": "Şablonu hemen kaldır",
-     "anlatim": "Macun ıslakken dört bandı sök. Şablonu iki alt köşesinden tut, yana kaydırmadan düz yukarı kaldır. Kenarda oluşan çapakları ıslak spatulanın ucuyla içe doğru hafifçe bastır. Krem zemine bulaşan macunu nemli kâğıt havluyla al. Tuvali düz, güneşsiz ve havadar bir yerde 48 saat kurut; üstünü örtme, sıcak hava tutma.",
+     "anlatim": "Macun ıslakken dört bandı sök. Şablonu iki uzun kenarının ortasından, iki elinle gergin tut ve yana kaydırmadan düz yukarı kaldır. Kenarda oluşan çapakları ıslak spatulanın ucuyla içe doğru hafifçe bastır. Krem zemine bulaşan macunu nemli kâğıt havluyla al. Tuvali düz, güneşsiz ve havadar bir yerde 48 saat kurut; üstünü örtme, sıcak hava tutma.",
      "kontrol": "Kemerin çevresi temiz mi? Şablonla birlikte macun kalktıysa kopan yere biraz macun koyup spatulayla kenar çizgisini düzeltmesini söyle.",
      "hedef": "48 saat kuruma"
     },
     {
-     "baslik": "Tepelere ışık ver",
-     "anlatim": "Macunun en kalın yerine parmağınla bas; serin ya da yumuşak geliyorsa bir gün daha bekle. Kuruysa kuru fırça yap: susuz yassı fırçaya az beyaz al, kâğıt havluya sürerek neredeyse bitir. Fırçayı yatık tutup kemerlerin tepelerine, izlere dik yönde hafifçe değdirerek geçir. Beyaz yalnız çıkıntılarda kalır. 30 dakika kurut.",
-     "kontrol": "Olukların içi hâlâ terrakota mı? Beyaz oluklara dolduysa fırçada boya fazladır; nemli kâğıt havluyla hemen silip fırçayı daha çok boşaltmasını söyle.",
-     "hedef": "Beyaz tepeler, koyu oluklar"
+     "baslik": "Artan macunu hemen temizle",
+     "anlatim": "Tuval kurumaya başlarken aletleri bekletme. Kapta ve spatulada kalan macunu kurumadan kâğıt havluyla sıyırıp çöpe at; lavaboya dökersen borunun içinde sertleşir. Sonra kabı, kaşığı ve spatulayı suyla yıka. Karton tarağı ve şablonu da çöpe at.",
+     "kontrol": "Boş kabı ve spatulayı göstersin; kenarda macun kaldı mı? Sertleşmeye başladıysa üstüne ıslak kâğıt havlu koyup 5 dakika bekletmesini, sonra sıyırmasını söyle.",
+     "hedef": "Temiz kap, kaşık ve spatula"
     },
     {
-     "baslik": "Artanı doğru temizle",
-     "anlatim": "Kapta ve spatulada kalan macunu kâğıt havluyla sıyırıp çöpe at; lavaboya dökersen borunun içinde sertleşir. Sonra aletleri suyla yıka. Tuvali asarken yanlarından tut, macuna bastırma. Kir tutarsa kuru ve yumuşak bir fırçayla tozunu al, ıslak bezle ovma.",
-     "kontrol": "Bitmiş tuvali yandan ışıkta göstersin; kemerlerin gölgesi görünüyor mu? İnce bir çatlak varsa içine parmak ucuyla macun doldurup kuruyunca boyamasını söyle."
+     "baslik": "Kemeri terrakotaya boya",
+     "anlatim": "48 saat dolunca macunun en kalın yerine parmağınla bas; serin ya da yumuşak geliyorsa bir gün daha bekle. Kuruysa yassı fırçayla bütün kemeri terrakota boya. Fırçayı izler boyunca çek ki boya olukların dibine insin. Kenarda fırçanın dar yanını kullan; krem zemine taşan boyayı hemen nemli kâğıt havluyla sil. 1 saat kurut, fırçayı yıka ve tam kurumasını bekle.",
+     "kontrol": "Olukların dibinde açık somon nokta kaldı mı? Kaldıysa fırçanın ucuyla oraya biraz boya dürtmesini, göllenen boyayı boş fırçayla almasını söyle.",
+     "hedef": "Tek renk kemer, 1 saat kuruma"
+    },
+    {
+     "baslik": "Tepelere ışık ver",
+     "anlatim": "Kuru fırça yap: susuz yassı fırçaya az beyaz al, kâğıt havluya sürerek neredeyse bitir. Fırçayı yatık tutup kemerlerin tepelerine, izlere dik yönde hafifçe değdirerek geçir. Beyaz yalnız çıkıntılarda kalır. 30 dakika kurut. Tuvali asarken yanlarından tut, macuna bastırma. Kir tutarsa kuru ve yumuşak bir fırçayla tozunu al, ıslak bezle ovma.",
+     "kontrol": "Olukların içi hâlâ terrakota mı? Beyaz oluklara dolduysa fırçada boya fazladır; nemli kâğıt havluyla hemen silip fırçayı daha çok boşaltmasını söyle.",
+     "hedef": "Beyaz tepeler, koyu oluklar"
     }
    ],
    "eklendi": "2026-12-25"
@@ -971,7 +979,7 @@
     },
     {
      "baslik": "Papatyaları yerleştir",
-     "anlatim": "Kurumuş zemine kalemle merkez noktaları koy; hepsini soldan ve alttan ölç. Üç büyük: 7 cm sağda 7 cm yukarıda; 16 cm sağda 5 cm yukarıda; 24 cm sağda 8 cm yukarıda. Dört orta boy: 4 cm sağda 14 cm yukarıda; 11 cm sağda 13 cm yukarıda; 18 cm sağda 13 cm yukarıda; 25 cm sağda 15 cm yukarıda. Büyükler 6 cm, orta boylar 4 cm çapında olacak.",
+     "anlatim": "Kurumuş zemine kalemle merkez noktaları koy; koyu yeşilde görünmüyorsa üstlerine nokta kadar beyaz boya değdir. Hepsini soldan ve alttan ölç. Üç büyük: 7 cm sağda 7 cm yukarıda; 16 cm sağda 5 cm yukarıda; 24 cm sağda 8 cm yukarıda. Dört orta boy: 4 cm sağda 14 cm yukarıda; 11 cm sağda 13 cm yukarıda; 18 cm sağda 13 cm yukarıda; 25 cm sağda 15 cm yukarıda. Büyükler 6 cm, orta boylar 4 cm çapında olacak.",
      "kontrol": "Üç nokta önde, dört nokta arkada mı? İki nokta 5 cm'den yakınsa çiçekler üst üste biner; ölçüleri yeniden almasını iste.",
      "hedef": "3 büyük, 4 orta merkez"
     },
@@ -1039,7 +1047,8 @@
     "Geniş palet ya da eski tabak",
     "1 kap su",
     "Kâğıt havlu",
-    "Gazete kâğıdı"
+    "Gazete kâğıdı",
+    "Karışımlar kurumasın diye paleti örtmek için streç film (30 × 30 cm)"
    ],
    "adimlar": [
     {
@@ -1062,13 +1071,13 @@
     },
     {
      "baslik": "Masayı boya",
-     "anlatim": "Beyaza az kahverengi ve çok az sarı katıp sıcak bir krem yap. Masa çizgisinin altını yatay hareketlerle kapla; armudun içine taşma. Masanın ön kenarına yaklaştıkça karışıma biraz daha kahverengi ekle. Fon ile masanın birleştiği çizgiyi kuru, temiz fırçayla bir kez okşa; çok keskin kalmasın. 15 dakika kurut.",
+     "anlatim": "Beyaza az kahverengi ve çok az sarı katıp sıcak bir krem yap. Masa çizgisinin altını yatay hareketlerle kapla; armudun içine taşma. Masanın ön kenarına yaklaştıkça karışıma biraz daha kahverengi ekle. Fon ile masanın birleştiği çizgiyi kuru, temiz fırçayla bir kez okşa; çok keskin kalmasın. Artan kremi streç filmle ört, gölgede kullanacaksın. 15 dakika kurut.",
      "kontrol": "Masa çizgisi armudun iki yanında aynı yükseklikte mi? Kaydıysa cetvelle alttan 13 cm'yi iki yanda ölçüp krem ya da gri maviyle düzeltmesini söyle.",
      "hedef": "Krem masa, 15 dakika"
     },
     {
      "baslik": "Dört ton hazırla",
-     "anlatim": "Palette dört ayrı armut rengi karıştır. Orta: ceviz kadar sarıya mercimek kadar mavi. Açık: ortadan bir parça al, iki katı sarı ve az beyaz kat. Koyu: ortadan bir parça al, mercimek kadar mavi ve kırmızı kat; siyah kullanma. En açık: beyaza çok az sarı. Dördünü yan yana dizip gözünü kısarak bak, basamak gibi koyulaşmalı.",
+     "anlatim": "Palette dört ayrı armut rengi karıştır. Orta: ceviz kadar sarıya mercimek kadar mavi. Açık: ortadan bir parça al, iki katı sarı ve az beyaz kat. Koyu: ortadan bir parça al, mercimek kadar mavi ve kırmızı kat; siyah kullanma. En açık: beyaza çok az sarı. Dördünü yan yana dizip gözünü kısarak bak, basamak gibi koyulaşmalı. Boya sürmediğin her arada paleti streç filmle ört.",
      "kontrol": "Paleti göstersin; dört ton ayrı basamaklar mı? Orta ile koyu yakınsa koyuya bir mercimek kırmızı daha katmasını söyle.",
      "hedef": "Açıktan koyuya 4 ton"
     },
@@ -1080,7 +1089,7 @@
     },
     {
      "baslik": "Geçişleri yumuşat",
-     "anlatim": "Akrilik çabuk kurur, onun için küçük bölgeyle çalış. Koyu ile ortanın sınırına her iki renkten birer dokunuş taze boya koy, nemli ve temiz fırçayla sınırda kısa zikzak yap. Fırçayı havluya sil, bir kez daha geç. Açık ile orta arasında da aynısını yap. Sağ en dış kenarda 3 mm kadar orta ton bırak; masadan yansıyan ışıktır. 10 dakika kurut.",
+     "anlatim": "Akrilik çabuk kurur, onun için küçük bölgeyle çalış. Koyu ile ortanın sınırına her iki renkten birer dokunuş taze boya koy, nemli ve temiz fırçayla sınırda kısa zikzak yap. Fırçayı havluya sil, bir kez daha geç. Açık ile orta arasında da aynısını yap. Sağ en dış kenara 3 mm eninde orta ton çek; masadan yansıyan ışıktır. 10 dakika kurut.",
      "kontrol": "Renkler birbirine yavaşça mı dönüyor? Çamurlu bir leke olduysa fazla karıştırılmıştır; kurutup üstüne temiz orta ton sürdür.",
      "hedef": "Yumuşak 2 geçiş"
     },
@@ -1116,7 +1125,7 @@
     "Yumuşak oyma linolü (10 × 7 cm, 3-6 mm kalın)",
     "Linol keski takımı: ince V uç ve geniş U uç",
     "3 yaprak A4 beyaz kâğıt (200 gram), kartlar için",
-    "3 yaprak ince A4 kâğıt: çizim, prova ve kart ölçü kâğıdı için",
+    "3 yaprak ince A4 kâğıt: biri çizim, ikisi prova için",
     "Su bazlı linol baskı mürekkebi, lacivert (20 ml)",
     "Mürekkep merdanesi (5-6 cm geniş)",
     "Mürekkebi yaymak için düz fayans ya da akrilik levha (en az 15 × 15 cm)",
@@ -1137,7 +1146,7 @@
     },
     {
      "baslik": "Göz, solungaç ve pulları ekle",
-     "anlatim": "Soldan 2 cm'ye, orta çizginin biraz üstüne 5 mm çapında bir göz çiz. Soldan 3 cm'ye yukarıdan aşağı kıvrılan bir solungaç yayı koy. Gövdenin kalanına, aralarında en az 4 mm bırakarak 10-12 küçük U çiz, bunlar pul olacak. Kuyruğa 3 kısa çizgi ekle. Bütün çizgilerin üstünden 2B kalemle bastırarak bir kez daha geç.",
+     "anlatim": "Soldan 2 cm'ye, orta çizginin biraz üstüne 5 mm çapında bir göz çiz. Soldan 3 cm'ye yukarıdan aşağı kıvrılan bir solungaç yayı koy. Gövdenin kalanına, aralarında en az 4 mm bırakarak 10-12 küçük U çiz, bunlar pul olacak. Kuyruğa 3 kısa çizgi ekle. Balığın içinden geçen orta çizgiyi silgiyle al, yoksa o da linole geçer. Kalan bütün çizgilerin üstünden 2B kalemle bastırarak bir kez daha geç.",
      "kontrol": "Kalem izinin koyu ve parlak durduğuna bak. Pullar birbirine değiyorsa aradaki linol oyarken kopar; birkaçını sildirip arayı açtır.",
      "hedef": "1 göz, 1 solungaç, 10-12 pul, 3 kuyruk çizgisi"
     },
@@ -1293,13 +1302,13 @@
     "Düz tabak (boya paleti olarak, sonra yemekte kullanılmayacak)",
     "Cetvel",
     "Kurşun kalem ve silgi",
-    "4 küçük ağırlık (temiz taş ya da kavanoz)",
+    "4 küçük ağırlık (temiz taş ya da minik kavanoz, en çok 6 cm geniş)",
     "Su kabı"
    ],
    "adimlar": [
     {
      "baslik": "Kâğıda işaret koy",
-     "anlatim": "Kâğıdı kısa kenarı önüne gelecek biçimde düz masaya ser, 4 köşesine ağırlık koy. Kısa kenarda soldan 5 cm'ye ilk işareti koy, sonra 10 cm aralıkla 4 işaret daha ekle. Uzun kenarda alttan 5 cm'den başla, 10 cm aralıkla 6 işaret daha koy. Karşı kenarları da böyle işaretle. Cetveli karşılıklı işaretlere daya ve sıralarla sütunların kesiştiği her yere kurşun kalemle küçük, silik bir nokta koy. Her nokta bir karpuzun ortası olacak.",
+     "anlatim": "Kâğıdı kısa kenarı önüne gelecek biçimde düz masaya ser. Uzun kenarların üstüne, her köşeden 10 cm içeriye birer ağırlık koy; orası iki sıranın arasına denk gelir, baskıyı engellemez. Kısa kenarda soldan 5 cm'ye ilk işareti koy, sonra 10 cm aralıkla 4 işaret daha ekle. Uzun kenarda alttan 5 cm'den başla, 10 cm aralıkla 6 işaret daha koy. Karşı kenarları da böyle işaretle. Cetveli karşılıklı işaretlere daya ve sıralarla sütunların kesiştiği her yere kurşun kalemle küçük, silik bir nokta koy. Her nokta bir karpuzun ortası olacak.",
      "kontrol": "Kâğıdı yukarıdan göstersin, noktaları birlikte sayın. Sıralar yamuk görünüyorsa ölçüyü her sırada kâğıdın kenarından yeniden aldır, önceki noktadan değil.",
      "hedef": "5 sütun × 7 sıra = 35 nokta"
     },
@@ -1329,7 +1338,7 @@
     {
      "baslik": "Karpuzları sırayla bas",
      "anlatim": "En üst sıradan başla, aşağı doğru in ki kolun yaş boyaya değmesin. Kalıbın ortasını noktaya getir. İlkinde düz kenar üstte, yanındakinde altta olsun; sıra boyunca böyle değiştir. Alt sıraya öbür yönle başla. Her baskıdan önce iki rengi yeniden sür. 10 baskıda bir kalıbı havluyla silip kurula.",
-     "kontrol": "Her sıranın sonunda baktır: yeşil ile kırmızı ayrı duruyor mu? Renkler çamurlaştıysa kalıbı silme zamanı gelmiştir. Patates yumuşayıp ezildiyse bıçakla yüzünden ince dilim alsın ya da öbür çeyreğe geçsin.",
+     "kontrol": "Her sıranın sonunda baktır: yeşil ile kırmızı ayrı duruyor mu? Renkler çamurlaştıysa kalıbı silme zamanı gelmiştir. Patates yumuşayıp ezildiyse öbür çeyreğe geçsin, onun da yüzünü önce havluyla kurutsun.",
      "hedef": "35 karpuz, yönleri birer atlamalı"
     },
     {
@@ -1383,14 +1392,14 @@
     },
     {
      "baslik": "Sapı, yaprağı ve gölgeyi ekle",
-     "anlatim": "Orta çizginin üstüne, üstten 4,5 cm ile 8 cm arasında 6 mm genişte bir sap çiz. Sapın sağında 5 mm boşluk bırak; oradan sağ yukarı uzanan 5 cm boyunda, 2 cm eninde badem biçimli yaprak çiz. Gölge için pergeli 5,5 cm aç, sivri ucu alttaki noktanın 1,5 cm soluna koy ve büyük dairenin içinden geçen yayı çiz. Sağda ince bir hilal kalır, onu hafifçe tara.",
+     "anlatim": "Orta çizginin üstüne, üstten 4,5 cm ile 8 cm arasında 6 mm genişte bir sap çiz. Sapın orta hizasında, sağında 5 mm boşluk bırak; oradan sağ yukarı uzanan 5 cm boyunda, 2 cm eninde badem biçimli yaprak çiz. Gölge için pergeli 5,5 cm aç, sivri ucu alttaki noktanın 1,5 cm soluna koy ve büyük dairenin içinden geçen yayı çiz. Sağda ince bir hilal kalır, onu hafifçe tara.",
      "kontrol": "Yaprakla sap arasında boşluk görünüyor mu bak. Birbirine değiyorsa şablonda tek büyük delik olur ve sap kaybolur; yaprağı sağa kaydırtıp yeniden çizdir.",
      "hedef": "Sap 3,5 cm, yaprak 5 cm, hilal en çok 1,5 cm"
     },
     {
      "baslik": "İki asetata aktar",
      "anlatim": "Çizimi masaya bantla. İlk asetatı kenarları çizimin kenarlarına tam gelecek biçimde üstüne koy, bantla. Asetat kalemiyle yalnız armutun dış hattını çiz ve bir köşeye 1 yaz. Asetatı kaldır. İkincisini aynı yere koy; sapı, yaprağı ve hilali çiz, köşeye 2 yaz. İkisinde de üst kenara küçük bir ok koy.",
-     "kontrol": "İki asetatı üst üste tutturup göster dedir: hilal armutun sağ iç kenarına oturmalı. Kayma varsa asetatın köşeleri kâğıtla eşitlenmemiştir, bezle sildirip yeniden çizdir."
+     "kontrol": "İki asetatı üst üste tutturup göster dedir: hilal armutun sağ iç kenarına oturmalı. Kayma varsa asetatın köşeleri kâğıtla eşitlenmemiştir, kalem bezle çıkmaz, yanlış çizgiyi karalatıp doğrusunu yanına çizdir."
     },
     {
      "baslik": "Şablonları kes",
@@ -1524,7 +1533,7 @@
    "malzemeler": [
     "2 beyaz pamuklu peçete (her biri 40 × 40 cm, %100 pamuk)",
     "Soğuk suda çalışan, pamuk için toz kumaş boyası, lacivert (1 paket, en az 250 g kumaş için)",
-    "Paket istiyorsa tuz ya da soda (paketteki miktarda)",
+    "Paket istiyorsa tuz ya da çamaşır sodası (paketteki miktarda, yemek sodası olmaz)",
     "4 kare kontrplak ya da sert ahşap (7 × 7 cm, 1 cm kalın, kenarları pürüzsüz)",
     "2 küçük işkence (ağzı en az 5 cm açılan)",
     "Plastik kova (8-10 litre, artık mutfakta kullanılmayacak)",
@@ -1545,13 +1554,13 @@
     },
     {
      "baslik": "Akordeon şerit katla",
-     "anlatim": "Peçeteyi düz ser. Alt ve üst kenarda soldan 10 cm, 20 cm ve 30 cm'yi kumaş kalemiyle işaretle. Sol kenarı 10 cm işaretinden sağa, kumaşın üstüne katla. Bu katlı parçayı 20 cm işaretinden tutup kumaşın altına katla. Son olarak hepsini 30 cm işaretinden yine üste katla: bir üst, bir alt, bir üst. Yandan bakınca kat kat açılan bir yelpaze gibi olmalı, bir rulo gibi değil.",
+     "anlatim": "Peçeteyi düz ser. Alt ve üst kenarda soldan 10 cm, 20 cm ve 30 cm'yi kumaş kalemiyle işaretle. Yıkamada çektiyse kenarı ölç, 4 eşit parçaya böl ve oraları işaretle. Sol kenarı 10 cm işaretinden sağa, kumaşın üstüne katla. Bu katlı parçayı 20 cm işaretinden tutup kumaşın altına katla. Son olarak hepsini 30 cm işaretinden yine üste katla: bir üst, bir alt, bir üst. Yandan bakınca kat kat açılan bir yelpaze gibi olmalı, bir rulo gibi değil.",
      "kontrol": "Şeridin kısa ucunu kameraya tutsun: zikzak görünmeli. Katlar birbirinin içine sarılmışsa ortadakiler boya almaz; açtırıp bir üste, bir alta diye sesli sayarak yeniden katlat.",
      "hedef": "10 × 40 cm şerit, 4 kat"
     },
     {
      "baslik": "Şeridi kareye katla",
-     "anlatim": "Şeridi önüne boylamasına koy. Alttan 10 cm, 20 cm ve 30 cm'yi işaretle. Alt ucu ilk işaretten üste, sonra katlı parçayı ikinci işaretten alta, en son üçüncü işaretten yine üste katla. Küçük, kalın bir kare paket olur. Köşeleri eşitle, avucunla sıkıca bastır. İkinci peçeteyi de aynı biçimde katla.",
+     "anlatim": "Şeridi önüne boylamasına koy. Alttan 10 cm, 20 cm ve 30 cm'yi işaretle; peçete çektiyse burada da dört eşit parçaya böl. Alt ucu ilk işaretten üste, sonra katlı parçayı ikinci işaretten alta, en son üçüncü işaretten yine üste katla. Küçük, kalın bir kare paket olur. Köşeleri eşitle, avucunla sıkıca bastır. İkinci peçeteyi de aynı biçimde katla.",
      "kontrol": "Paketin dört yanından bakın, köşeler üst üste mi? Bir köşe 5 mm'den çok taşıyorsa beyaz kareler orada yamulur, son iki katı açtırıp düzelttir.",
      "hedef": "2 paket, 10 × 10 cm, 16 kat"
     },
@@ -1648,7 +1657,7 @@
     },
     {
      "baslik": "Kırmızıyı boya",
-     "anlatim": "Kırmızı kalemle önce çekirdeklerin çevresinden dolan, sonra kalan yeri doldur. Kalem çizgisinin 1 mm içinde kal. Öbür elini ayakkabının içine sokup bezi alttan destekle. Sağ elini kullanıyorsan soldan sağa ilerle ki elin yaş mürekkebe sürtmesin; solaksan tersini yap. Yeni kata geçmeden 10 dakika bekle.",
+     "anlatim": "Kırmızı kalemle önce çekirdeklerin çevresinden dolan, sonra kalan yeri doldur. Kalem çizgisinin 1 mm içinde kal. Yaprakçıkların içine kırmızı sürme, yeşil orada kahverengiye döner. Öbür elinle ayakkabıyı topuğundan tut; içindeki kâğıt bezi alttan destekler. Sağ elini kullanıyorsan soldan sağa ilerle ki elin yaş mürekkebe sürtmesin; solaksan tersini yap. Yeni kata geçmeden 10 dakika bekle.",
      "kontrol": "Beyaz çekirdekler hâlâ seçiliyor mu? Biri kapandıysa kazımaya çalışmasın, sonradan siyahla küçük bir nokta yapsın. Dokunun çukurları beyaz kaldıysa ikinci kat istiyordur.",
      "hedef": "6 kırmızı çilek"
     },
@@ -1853,7 +1862,7 @@
     "Düz fırça (4 cm), beyaz ve vernik için",
     "Düz yumuşak fırça (2,5 cm), yeşil için",
     "Su bazlı mat ahşap verniği (75 ml)",
-    "Karıştırma kabı ve ölçü kaşığı (yalnız boya için)",
+    "Karıştırma kabı ve 5 ml'lik ölçü kaşığı (yalnız boya için)",
     "Cetvel",
     "Kurşun kalem",
     "Deneme için bir parça beyaz karton",
@@ -1880,7 +1889,7 @@
     },
     {
      "baslik": "Saydam yeşili hazırla",
-     "anlatim": "Kaba 1 ölçü kaşığı yeşil, 2 ölçü kaşığı medyum koy ve kabarcık yapmadan karıştır; toplam 3 kaşık. Medyum boyayı sulandırmadan cam gibi saydam yapar. Beyaz kartona bir şerit sür, 20 dakika kurut, üstünden dik bir şerit daha geçir. Kesişim, tek kattan belirgin koyu olmalı. Kabın üstünü kapat, sonraki şeritlere aynı karışım gerek.",
+     "anlatim": "Kaba 1 ölçü kaşığı yeşil, 2 ölçü kaşığı medyum koy ve kabarcık yapmadan karıştır; toplam 3 kaşık. Medyum boyayı sulandırmadan cam gibi saydam yapar. Beyaz kartona bir şerit sür, 20 dakika kurut, üstünden dik bir şerit daha geçir. Kesişim, tek kattan belirgin koyu olmalı. Kabın ağzını nemli bezle ört ki karışım kurumasın, sonraki şeritlere de aynısı gerek.",
      "kontrol": "Kartonu gün ışığında göstersin. Kesişim ayrılmıyorsa karışım fazla örtücüdür, yarım kaşık medyum eklesin. Tek kat neredeyse görünmüyorsa yarım kaşık yeşil katsın.",
      "hedef": "1 ölçü yeşil, 2 ölçü medyum"
     },
@@ -1909,7 +1918,7 @@
     },
     {
      "baslik": "Tepsiyi kullanmaya hazırla",
-     "anlatim": "Tam sertleşme süresini vernik etiketinden oku, o güne kadar üstüne bir şey koyma. Sonrasında bardak ve tabak taşımak için kullan. Yiyeceği doğrudan boyalı yüzeye koyma, sıcak kap bırakma. Nemli bezle sil, suda bekletme. Bitmiş tepsinin altına da bak, damlayıp kurumuş vernik varsa zımparayla al, tozu nemli bezle sil.",
+     "anlatim": "Tam sertleşme süresini vernik etiketinden oku, o güne kadar üstüne bir şey koyma. Sonrasında bardak ve tabak taşımak için kullan. Yiyeceği doğrudan boyalı yüzeye koyma, sıcak kap bırakma. Nemli bezle sil, suda bekletme. Bitmiş tepsinin altına da bak, damlayıp kurumuş vernik varsa toz maskeni takıp zımparayla al, tozu nemli bezle sil.",
      "kontrol": "Etiketteki süreyi okumasını iste ve ekrana yaz. Yüzey hâlâ yapış yapışsa bardak koydurma, iz bırakır. Kapanışta tepsiyi eğik ışıkta, bütün kareler görünecek biçimde göstersin."
     }
    ],
@@ -1967,7 +1976,7 @@
     },
     {
      "baslik": "Gri maviyi iki kat boya",
-     "anlatim": "Palete gri mavi koy, su katma. Fırçayı mumlu yerlerin üstünden bir kez, hafifçe geçir; ileri geri ovarsan mum boyaya karışır. Bütün ön yüzü ve kenarları ört. 1 saat kurut, aynı biçimde ikinci katı sür. Sonra 2 saat kurut ki zımpara boyayı topaklamasın.",
+     "anlatim": "Palete gri mavi koy, su katma. Fırçayı mumlu yerlerin üstünden bir kez, hafifçe geçir; ileri geri ovarsan mum boyaya karışır. Bütün ön yüzü ve kenarları ört. 1 saat kurut, aynı biçimde ikinci katı sür. Her kattan sonra fırçayı yıka, kurula. Sonra 2 saat kurut ki zımpara boyayı topaklamasın.",
      "kontrol": "Mumlu yerlerde boyanın büzülüp boncuklanması doğaldır, düzeltmeye uğraşmasın. Kahve bütün yüzeyden görünüyorsa ikinci kat gerçekten sürüldü mü diye sor.",
      "hedef": "2 kat, sonra 2 saat kuruma"
     },
@@ -2026,7 +2035,7 @@
     },
     {
      "baslik": "Zemin renklerini sür",
-     "anlatim": "Düz fırçayla kapağın üstünü ve yanlarını kırık beyaza, kutunun dış yüzlerini kobalt mavisine boya. Kapak dudağını ve içini boyama, boyalı yüzler birbirine yapışır. 30 dakika kurut, her ikisine de ikinci katı sür. Renk değiştirirken fırçayı yıka, havluda kurula. Sonra 1 saat, kapak ayrı durarak kurut.",
+     "anlatim": "Düz fırçayla kapağın üstünü ve yanlarını kırık beyaza, kutunun dört yan yüzünü kobalt mavisine boya. Kutunun altını boyama, gazeteye yapışır. Kapak dudağını ve içini boyama, boyalı yüzler birbirine yapışır. 30 dakika kurut, her ikisine de ikinci katı sür. Renk değiştirirken fırçayı yıka, havluda kurula. Sonra 1 saat, kapak ayrı durarak kurut.",
      "kontrol": "Kapağın üstü ışıkta düzgün mü bakın, desen oraya gelecek. Fırça çizgileri kabarık duruyorsa kuruyunca maskeyle çok hafif zımparalatıp bir ince kat daha sürdür.",
      "hedef": "Kapak 2 kat beyaz, gövde 2 kat mavi"
     },
@@ -2061,13 +2070,13 @@
     },
     {
      "baslik": "Verniği sür, kapağı ayrı kurut",
-     "anlatim": "Pencereyi aç. Temiz düz fırçayla kapağa ve gövdeye ince bir kat vernik sür. Desenin üstünde oyalanma, tek geçişle ilerle. 2 saat ya da etikette yazan süre sonra ikinci katı sür. Kapağı kutuya takmadan 24 saat ayrı kurut; erken kapatırsan yapışır. Fırçayı hemen yıka.",
+     "anlatim": "Pencereyi aç. Temiz düz fırçayla kapağa ve gövdenin yanlarına ince bir kat vernik sür. Desenin üstünde oyalanma, tek geçişle ilerle. 2 saat ya da etikette yazan süre sonra ikinci katı sür. Kapağı kutuya takmadan 24 saat ayrı kurut; erken kapatırsan yapışır. Fırçayı hemen yıka.",
      "kontrol": "Boyanın verniğe karışıp karışmadığını fırçanın ucundan göstersin. Mavi geliyorsa desen tam kurumamıştır, durdur. Kapak ile kutunun ayrı durduğunu da gör.",
      "hedef": "2 kat vernik, 24 saat ayrı"
     },
     {
      "baslik": "Kapat ve hediyeye hazırla",
-     "anlatim": "Kapağı yavaşça tak, zorlanıyorsa dudağı zımparayla bir kez geç ve tozunu nemli bezle sil. İçine takı, mektup ya da düğme koyabilirsin. İçini boyamadın ama yine de paketsiz yiyecek koyma. Nemli bezle sil, suyun altına tutma.",
+     "anlatim": "Kapağı yavaşça tak, zorlanıyorsa toz maskeni takıp dudağı zımparayla bir kez geç ve tozunu nemli bezle sil. İçine takı, mektup ya da düğme koyabilirsin. İçini boyamadın ama yine de paketsiz yiyecek koyma. Nemli bezle sil, suyun altına tutma.",
      "kontrol": "Kutuyu açıp kapatırken göstersin. Takılıyorsa hangi yanda takıldığını buldurup yalnız orayı inceltsin. Son olarak kapağı tepeden göstersin ve en beğendiği yaprağı sor."
     }
    ],
