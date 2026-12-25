@@ -7,6 +7,7 @@
   import { kucuk, t } from "../dil/dil";
   import { ondalik } from "../dil/sayi";
   import { cumledeGun, saatDakika, tarih } from "../dil/tarih";
+  import { OZELLIKLER } from "../cekirdek/ozellikler";
   import { ilkBuyuk } from "../cekirdek/yardimci";
   import { benimHaritam, git, hazirlikAc, isaretAdi, kaydirmaYeri, kayit, ucretliKapali } from "../cekirdek/uygulama.svelte";
   import { buyukUclu, yerelDogum } from "../gok/kisi";
@@ -404,6 +405,13 @@
           <span class="dolgu"><b>{t("Talk it through with {0}", rehber.ad)}</b><small>{t("A live voice reading of your chart. Ask about love, work or what's ahead this year.")}</small></span>
           <Simge ad="sag" boyut={18} />
         </button>
+        {#if OZELLIKLER.onundekiYil}
+          <button class="cagri yuzey" onclick={() => git("yil")}>
+            <Simge ad="takvim" boyut={24} />
+            <span class="dolgu"><b>{t("Your year ahead")}</b><small>{t("Transits and eclipses on your chart, month by month.")}</small></span>
+            <Simge ad="sag" boyut={18} />
+          </button>
+        {/if}
         <button class="cagri yuzey" onclick={() => git("gokyuzu")}>
           <Simge ad="gokyuzu" boyut={24} />
           <span class="dolgu"><b>{t("The sky the night you were born")}</b><small>{t("Your personal star map, ready to share.")}</small></span>

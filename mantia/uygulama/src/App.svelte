@@ -12,6 +12,7 @@
   import Bugun from "./ekranlar/Bugun.svelte";
   import Harita from "./ekranlar/Harita.svelte";
   import Gokyuzu from "./ekranlar/Gokyuzu.svelte";
+  import Yil from "./ekranlar/Yil.svelte";
   import Defter from "./ekranlar/Defter.svelte";
   import Kayit from "./ekranlar/Kayit.svelte";
   import Uyum from "./ekranlar/Uyum.svelte";
@@ -110,6 +111,8 @@
     <Harita />
   {:else if ekran === "gokyuzu"}
     <Gokyuzu />
+  {:else if ekran === "yil"}
+    <Yil />
   {:else if ekran === "defter"}
     <Defter />
   {:else if ekran === "kayit"}

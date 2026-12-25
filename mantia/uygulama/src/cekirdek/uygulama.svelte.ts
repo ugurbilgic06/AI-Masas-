@@ -26,7 +26,7 @@ import { dil, kucuk, t } from "../dil/dil";
 
 export type Ekran =
   | "oku" | "bugun" | "harita" | "defter" | "sen"
-  | "kurulum" | "hazirlik" | "okuma" | "son" | "abonelik" | "gokyuzu" | "uyum" | "kisi" | "kayit";
+  | "kurulum" | "hazirlik" | "okuma" | "son" | "abonelik" | "gokyuzu" | "yil" | "uyum" | "kisi" | "kayit";
 export type Panel = "bildir" | "rehberSec" | "dakika" | "dil" | "inceleme" | null;
 /** Alt menünün sekmeleri, soldan sağa. */
 export const SEKMELER = ["oku", "bugun", "harita", "defter", "sen"] as const;
@@ -174,7 +174,7 @@ export function geri() {
   if (ui.ekran === "okuma" && okuma.etkin) return okuma.etkin.bitir(null, "kullanici");
   if (ui.ekran === "abonelik") return donusYap();
   if (ui.ekran === "hazirlik" || ui.ekran === "son") return git("oku");
-  if (ui.ekran === "gokyuzu") return git("harita");
+  if (ui.ekran === "gokyuzu" || ui.ekran === "yil") return git("harita");
   if (ui.ekran === "uyum" || ui.ekran === "kisi") return git("sen");
   if (ui.ekran === "kayit") return git("defter");
   if (ui.ekran === "kurulum") return profilVar() || kayit.dogumSonra ? donusYap() : kucult();
