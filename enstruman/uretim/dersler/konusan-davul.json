@@ -1,0 +1,414 @@
+{
+  "dersler": [
+    {
+      "id": "konusan-davul-1",
+      "enstruman": "konusan-davul",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Davulu tanı",
+      "en": "Meet your drum",
+      "alt": "Ganganın derisini, iplerini ve askısını kontrol et.",
+      "alt_en": "Check the head, cords and strap of your gangan.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Deri ve ipler",
+          "anlatim": "Yoruba konuşan davullarından orta boy ganganla başlayalım. Vurmadan önce iki deriye ve aralarındaki iplere bak. Deriler düzgün ve gergin, ipler eşit gerginlikte olsun.",
+          "bak": "Deride kırışıklık ya da sarkan bir ip var mı?",
+          "kontrol": "Deriler düz görünüyor ve ipler sarkmıyor.",
+          "kurtarma": "Deri gevşekse ya da bir ip kopmuşsa çalmadan önce davulu bir ustaya göster.",
+          "ipucu": "Önce iki deri, sonra ipler.",
+          "en": {
+            "baslik": "Head and cords",
+            "anlatim": "Start with a medium gangan, a Yoruba talking drum. Before striking, check both heads and the cords between them. Look for smooth, taut heads and even cord tension.",
+            "ipucu": "Check both heads, then the cords.",
+            "bak": "Do you see a wrinkle in either head or a sagging cord?",
+            "kurtarma": "If a head is loose or a cord is broken, have a drum maker check it before playing."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Askıyı yerleştir",
+          "anlatim": "Ayakta dur. Tokmağı sağ elde tutacaksan askıyı sol omzuna geçir. Davulu sol koltuğunun altına al. Çalacağın deri öne baksın. Solaksan sağ ve solu değiştir.",
+          "bak": "Üst kolun iplerin üzerinde mi?",
+          "kontrol": "Davul koltuk altında duruyor ve ön deri ileri bakıyor.",
+          "kurtarma": "Davul kayıyorsa askıyı omzuna yeniden oturtup gövdeyi kolunun altına yaklaştır.",
+          "ipucu": "Askı ve davul aynı tarafta.",
+          "en": {
+            "baslik": "Fit the strap",
+            "anlatim": "Stand up. If you play with the beater in your right hand, slip the strap over your left shoulder. Tuck the drum under your left arm with the playing head facing forward. Reverse sides if you play left-handed.",
+            "ipucu": "Keep strap and drum on the same side.",
+            "bak": "Does your upper arm rest on the cords?",
+            "kurtarma": "If the drum slips, reseat the strap on your shoulder and bring the drum snugly under your arm."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ortayı bul",
+          "anlatim": "Boştaki eline eğri tokmağı al. Elini sıkmadan tokmağı sağlam tut. Elin davulun altında kalsın. Vurmadan, kıvrık ucu ön derinin ortasına yaklaştır.",
+          "bak": "Tokmağın ucu derinin ortasına uzanıyor mu?",
+          "kontrol": "El davulun altında, tokmağın ucu derinin ortasına dönük.",
+          "kurtarma": "Uç kenarda kalıyorsa elini aşağıda tutup tokmağın kıvrımını yukarı çevir.",
+          "ipucu": "El aşağıda, uç ortada.",
+          "en": {
+            "baslik": "Find the center",
+            "anlatim": "Take the curved beater in your free hand. Hold it securely with a relaxed grip. Keep your hand below the drum. Bring the curved tip close to the center of the front head without striking.",
+            "ipucu": "Hand low, tip centered.",
+            "bak": "Does the tip reach the center of the head?",
+            "kurtarma": "If the tip points at the rim, keep your hand low and turn the curve upward."
+          }
+        }
+      ]
+    },
+    {
+      "id": "konusan-davul-2",
+      "enstruman": "konusan-davul",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İlk kalın ses",
+      "en": "Your first low tone",
+      "alt": "İpleri sıkmadan hafif ve düzenli vur.",
+      "alt_en": "Play light, even strokes without squeezing the cords.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Tek sesi dinle",
+          "anlatim": "Askıyı takıp davulu kolunun altına al. İpleri sıkmadan ön derinin ortasına tokmakla hafifçe vur. Ses bitene kadar dinle. Bu, bugünkü kalın sesin.",
+          "bak": "Tek bir ses duyuluyor mu?",
+          "kontrol": "Tek vuruş duyuluyor ve ses kendiliğinden sönüyor.",
+          "kurtarma": "Kenar sesi duyarsan dur. Tokmağın ucunu ortaya yöneltip yeniden dene.",
+          "ipucu": "Hafif vur ve dinle.",
+          "en": {
+            "baslik": "Listen to one tone",
+            "anlatim": "Put on the strap and tuck the drum under your arm. Without squeezing the cords, tap the center of the front head lightly with the beater. Listen until the sound fades. This is your low tone for today.",
+            "ipucu": "Tap lightly and listen.",
+            "bak": "Do you hear a single tone?",
+            "kurtarma": "If you hear the rim, pause. Aim the tip at the center and try again."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir vur, bir bekle",
+          "anlatim": "Eşit aralıklarla bir, iki, üç, dört say. Birde ve üçte kalın ses çal. İkide ve dörtte saymayı sürdür ama vurma.",
+          "bak": "İki ve dört derken tokmak deriden uzak mı?",
+          "kontrol": "Kalın vuruşların arasında bir sayım boş kalıyor.",
+          "kurtarma": "Erken vuruyorsan önce davulsuz olarak vur, bekle, vur, bekle diye say.",
+          "ipucu": "Bir ve üçte vur.",
+          "en": {
+            "baslik": "Play a beat, wait a beat",
+            "anlatim": "Count one, two, three, four evenly. Play a low tone on one and three. Keep counting on two and four without striking.",
+            "ipucu": "Play on one and three.",
+            "bak": "Is the beater off the head on two and four?",
+            "kurtarma": "If you come in early, first say play, wait, play, wait without the drum."
+          },
+          "hedef": {
+            "vurus": "X - X -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört eşit adım",
+          "anlatim": "Aynı hızda yeniden dörde kadar say. Bu kez her sayıda bir kez hafifçe vur. Kolun iplerin üzerinde rahat dursun.",
+          "bak": "Sesler aynı kalınlıkta mı?",
+          "kontrol": "Vuruşlar eşit aralıklarla geliyor ve ses incelmiyor.",
+          "kurtarma": "Ses giderek inceliyorsa üst kolunun baskısını azaltıp baştan say.",
+          "ipucu": "Her sayıya bir vuruş.",
+          "en": {
+            "baslik": "Four even steps",
+            "anlatim": "Count to four again at the same speed. This time tap lightly once on each count. Rest your arm gently on the cords.",
+            "ipucu": "One tap per count.",
+            "bak": "Do the tones stay at the same low pitch?",
+            "kurtarma": "If the pitch creeps up, ease your upper arm pressure and count from the start."
+          },
+          "hedef": {
+            "vurus": "X X X X",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "konusan-davul-3",
+      "enstruman": "konusan-davul",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Davulun iki sesi",
+      "en": "Two tones on one drum",
+      "alt": "Kol baskısıyla sesi incelt, sonra kalın sese dön.",
+      "alt_en": "Raise the pitch with arm pressure, then return to the low tone.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "İnce sesi bul",
+          "anlatim": "Önce ipleri sıkmadan ortaya hafifçe vur. Sonra üst kolunla ipleri gövdene doğru hafifçe sıkarken aynı yere aynı güçle vur. Kolun yorulursa ara ver.",
+          "bak": "İkinci vuruş daha ince mi?",
+          "kontrol": "Önce kalın, ardından daha ince bir ses duyuluyor.",
+          "kurtarma": "Fark azsa tokmağı aynı hafiflikte kullanıp kol baskısını rahat ettiğin kadar artır.",
+          "ipucu": "Tokmak aynı, baskı değişiyor.",
+          "en": {
+            "baslik": "Find the high tone",
+            "anlatim": "First tap the center lightly without squeezing. Then gently squeeze the cords toward your body with your upper arm as you tap the same spot with the same force. Rest if your arm tires.",
+            "ipucu": "Same tap, different pressure.",
+            "bak": "Is the second tap higher in pitch?",
+            "kurtarma": "If the difference is small, keep the tap light and increase arm pressure a little within your comfort range."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Kalına dön",
+          "anlatim": "İpleri hafifçe sıkarak ince bir ses çal. Davulu kolunun altında tutarken baskıyı bırak. Şimdi ortaya bir kez daha vur.",
+          "bak": "Baskıyı bırakınca ses kalınlaşıyor mu?",
+          "kontrol": "İnce sesin ardından kalın ses geri geliyor.",
+          "kurtarma": "Ses ince kalırsa davulun ağırlığını askıya verip üst kolunu gevşet.",
+          "ipucu": "Sık, vur, gevşet, vur.",
+          "en": {
+            "baslik": "Return to the low tone",
+            "anlatim": "Play a high tone with a gentle squeeze. Release the pressure while keeping the drum under your arm. Tap the center once more.",
+            "ipucu": "Squeeze, tap, release, tap.",
+            "bak": "Does the pitch drop when you release the pressure?",
+            "kurtarma": "If the pitch stays high, let the strap take the weight and relax your upper arm."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalın, ince, kalın",
+          "anlatim": "Birde kalın çal. İkide ipleri sıkıp ince çal. Üçte baskıyı bırakıp kalın çal. Dörtte dinlen.",
+          "bak": "Ortadaki ses iki yanındakinden ince mi?",
+          "kontrol": "Ses yükselip geri iniyor, dörtte yeni vuruş yok.",
+          "kurtarma": "Üçte ses ince kalıyorsa daha yavaş say ve ikiden hemen sonra kolunu gevşet.",
+          "ipucu": "Yalnız ikide sık.",
+          "en": {
+            "baslik": "Low, high, low",
+            "anlatim": "Play low on one. Squeeze and play high on two. Release and play low on three. Rest on four.",
+            "ipucu": "Squeeze only on two.",
+            "bak": "Is the middle tone higher than the tones on either side?",
+            "kurtarma": "If three stays high, count more slowly and relax your arm just after two."
+          },
+          "hedef": {
+            "vurus": "X X X -",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "konusan-davul-4",
+      "enstruman": "konusan-davul",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Susarken de say",
+      "en": "Keep counting through rests",
+      "alt": "Boş sayıda bir sonraki sese hazırlan.",
+      "alt_en": "Prepare the next tone during a rest.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Üçte sus",
+          "anlatim": "İpleri sıkmadan dörde kadar say. Birde ve ikide vur. Üçü sesli söyle ama vurma. Dörtte yeniden vur.",
+          "bak": "Üç derken yeni bir vuruş geliyor mu?",
+          "kontrol": "İki yakın vuruşun ardından bir boşluk ve tek vuruş duyuluyor.",
+          "kurtarma": "Dört erken geliyorsa önce yalnızca üç, dört sayıp dörtte vur.",
+          "ipucu": "Üçü söyle, dördü çal.",
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "Count to four without squeezing the cords. Tap on one and two. Say three aloud without playing. Tap again on four.",
+            "ipucu": "Say three, play four.",
+            "bak": "Is there a new tap on three?",
+            "kurtarma": "If four comes early, count just three, four and tap on four."
+          },
+          "hedef": {
+            "vurus": "X X - X",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dörtte ince çal",
+          "anlatim": "Bir ve ikide kalın çal. Üçte vurmadan ipleri hafifçe sık. Dörtte bu baskıyla ince çal ve kolunu gevşet.",
+          "bak": "Dörtteki ses baştaki iki sesten ince mi?",
+          "kontrol": "Boşluktan sonra ince bir vuruş duyuluyor.",
+          "kurtarma": "Dörtte ses kalınsa üçü söylerken baskıyı hazırla ve vuruşa kadar koru.",
+          "ipucu": "Üçte hazırla, dörtte vur.",
+          "en": {
+            "baslik": "Play high on four",
+            "anlatim": "Play low on one and two. On three, gently squeeze the cords without striking. Keep that pressure for a high tap on four, then relax your arm.",
+            "ipucu": "Prepare on three, tap on four.",
+            "bak": "Is the tone on four higher than the first two?",
+            "kurtarma": "If four sounds low, prepare the squeeze as you say three and hold it through the tap."
+          },
+          "hedef": {
+            "vurus": "X X - X",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki turu bağla",
+          "anlatim": "Kalın, kalın, sus, ince kalıbını ara vermeden iki kez çal. Her turda dörde kadar say. İnceden sonra hemen baskıyı bırak.",
+          "bak": "İlk turun dördünden ikinci turun birine geçiş düzenli mi?",
+          "kontrol": "İnce vuruştan sonraki ilk sayıda kalın ses geliyor.",
+          "kurtarma": "Araya boşluk girerse yalnızca dört, bir sayarak ince ve kalın çal.",
+          "ipucu": "Dörtten bire durmadan geç.",
+          "en": {
+            "baslik": "Join two rounds",
+            "anlatim": "Play low, low, rest, high twice without pausing between rounds. Count to four each time. Release the pressure immediately after each high tone.",
+            "ipucu": "Go straight from four to one.",
+            "bak": "Is the pulse steady from four in the first round to one in the next?",
+            "kurtarma": "If a gap slips in, count just four, one and play high then low."
+          },
+          "hedef": {
+            "vurus": "X X - X X X - X",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "konusan-davul-5",
+      "enstruman": "konusan-davul",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki heceli bir soru",
+      "en": "A two-syllable question",
+      "alt": "Sesindeki iniş ve çıkışı davula aktar.",
+      "alt_en": "Echo the rise and fall of your voice on the drum.",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce söyle",
+          "anlatim": "Tokmağı beklet. “Ta ta?” derken ilk heceyi kalın, ikinciyi ince söyle. Sonra “ta ta” diyerek inceden kalına in. Bunlar kendi alıştırma hecelerimiz.",
+          "bak": "Soruda sesin çıkıp cevapta iniyor mu?",
+          "kontrol": "Ses önce yukarı, sonra aşağı gidiyor.",
+          "kurtarma": "İki hece aynı çıkıyorsa aralarını açıp birini daha ince söyle.",
+          "ipucu": "Soru çıkar, cevap iner.",
+          "en": {
+            "baslik": "Say it first",
+            "anlatim": "Keep the beater still. Say “ta ta?” with a low first syllable and a high second one. Then say “ta ta” going from high to low. These are our own practice syllables.",
+            "ipucu": "Question up, answer down.",
+            "bak": "Does your voice rise in the question and fall in the answer?",
+            "kurtarma": "If the syllables sound alike, space them out and sing one higher."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Soruyu çal",
+          "anlatim": "Yükselen “ta ta?” sesini hatırla. Birde ipler rahatken vur, ikide sıkarak vur. Üç ve dörtte kolunu gevşetip vurmadan say.",
+          "bak": "İkinci ses soru gibi yükseliyor mu?",
+          "kontrol": "Kalından inceye çıkışın ardından iki sayım boyunca yeni vuruş duyulmuyor.",
+          "kurtarma": "Yalnızca gürlük artıyorsa iki vuruşu da hafif tut ve ikide kolunla sık.",
+          "ipucu": "Kalın, ince, sus, sus.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "Recall the rising “ta ta?” Tap on one with the cords relaxed and on two with a squeeze. Relax your arm and count three and four without playing.",
+            "ipucu": "Low, high, rest, rest.",
+            "bak": "Does the second tone rise like a question?",
+            "kurtarma": "If only the volume increases, keep both taps light and squeeze with your arm on two."
+          },
+          "hedef": {
+            "vurus": "X X - -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevabı çal",
+          "anlatim": "Şimdi inen “ta ta” sesini taklit et. Birde sıkarak ince çal. İkide baskıyı bırakıp kalın çal. Üç ve dörtte bekle.",
+          "bak": "Cevabın ikinci sesi daha kalın mı?",
+          "kontrol": "İnce ses kalına iniyor, ardından iki sayım boş kalıyor.",
+          "kurtarma": "İki ses de kalınsa saymaya başlamadan önce ipleri hafifçe sık.",
+          "ipucu": "İnce, kalın, sus, sus.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Now copy the falling “ta ta.” Squeeze for a high tone on one. Release for a low tone on two. Wait on three and four.",
+            "ipucu": "High, low, rest, rest.",
+            "bak": "Is the second tone of the answer lower?",
+            "kurtarma": "If both tones are low, squeeze the cords gently before you start counting."
+          },
+          "hedef": {
+            "vurus": "X X - -",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "konusan-davul-6",
+      "enstruman": "konusan-davul",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir davul sohbeti",
+      "en": "A short drum conversation",
+      "alt": "Soruyu ve cevabı birleştir, sonra cevabı değiştir.",
+      "alt_en": "Join the question and answer, then change the answer.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Sor ve cevapla",
+          "anlatim": "İki kez dörde kadar say. İlk turda kalın, ince, sus, sus çal. İkinci turda ince, kalın, sus, sus çal. Suslarda da aynı hızda say.",
+          "bak": "Soru ve cevap arasında iki boş sayım var mı?",
+          "kontrol": "Yükselen soruyu bir boşluk ve alçalan cevap izliyor.",
+          "kurtarma": "Cevap erken geliyorsa üç ve dördü sesli say. Yeni turun ilk sayısında ince çal.",
+          "ipucu": "İki vuruş, iki boş sayım.",
+          "en": {
+            "baslik": "Ask and answer",
+            "anlatim": "Count to four twice. Play low, high, rest, rest in the first round. Play high, low, rest, rest in the second. Keep the same pulse through the rests.",
+            "ipucu": "Two taps, two empty counts.",
+            "bak": "Are there two empty counts between question and answer?",
+            "kurtarma": "If the answer comes early, count three and four aloud. Play high on the next one."
+          },
+          "hedef": {
+            "vurus": "X X - - X X - -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevabı uzat",
+          "anlatim": "Yalnız yeni cevabı çalış. Birde ince çal. İkide vurmadan baskıyı bırak. Üç ve dörtte birer kalın ses çal.",
+          "bak": "Sondaki iki kalın ses art arda mı geliyor?",
+          "kontrol": "İnce vuruşla kalın çiftin arasında bir sayım boş kalıyor.",
+          "kurtarma": "İkide de vuruyorsan o sayıda yalnızca kolunu gevşet ve tokmağı beklet.",
+          "ipucu": "İnce, sus, kalın, kalın.",
+          "en": {
+            "baslik": "Extend the answer",
+            "anlatim": "Practice just the new answer. Play high on one. Release without tapping on two. Play a low tone on each of beats three and four.",
+            "ipucu": "High, rest, low, low.",
+            "bak": "Do the final two low tones come on consecutive beats?",
+            "kurtarma": "If you tap on two, just relax your arm on that count and keep the beater still."
+          },
+          "hedef": {
+            "vurus": "X - X X",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yeni cevabı ekle",
+          "anlatim": "İlk dört sayıda soruyu çal. Kalın, ince, sus, sus. Sonraki dört sayıda yeni cevabı ver. İnce, sus, kalın, kalın. Bitirince kolunu gevşet.",
+          "bak": "Sorudan sonra iki, cevabın içinde bir boş sayım duyuyor musun?",
+          "kontrol": "Soru yükseliyor, cevap art arda iki kalın vuruşla bitiyor.",
+          "kurtarma": "Suslar karışırsa önce kalıbı sesli oku. Her “sus” için bir sayı ayırıp yeniden çal.",
+          "ipucu": "Sorudan sonra iki sayım, cevapta bir sayım bekle.",
+          "en": {
+            "baslik": "Add the new answer",
+            "anlatim": "Play the question over four counts. Low, high, rest, rest. Give the new answer over the next four. High, rest, low, low. Relax your arm when you finish.",
+            "ipucu": "Wait two counts after the question and one within the answer.",
+            "bak": "Do you hear two empty counts after the question and one inside the answer?",
+            "kurtarma": "If the rests get mixed up, read the pattern aloud first. Give each rest one count and play again."
+          },
+          "hedef": {
+            "vurus": "X X - - X - X X",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

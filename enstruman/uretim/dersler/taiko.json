@@ -1,0 +1,487 @@
+{
+  "dersler": [
+    {
+      "id": "taiko-1",
+      "enstruman": "taiko",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Taikonun başına geç",
+      "en": "Step up to the taiko",
+      "alt": "Duruş, baget tutuşu ve ilk ses",
+      "alt_en": "Stance, grip and your first sound",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "kontrol": "Davul oynamıyor, deride yırtık görünmüyor.",
+          "en": {
+            "baslik": "Check the drum",
+            "anlatim": "We start with a medium-sized nagadō-daiko with a tacked head. The top head is parallel to the floor. This setup is called beta uchi. The tacked head needs no tuning adjustment from you. Check for tears and make sure the drum sits securely on its stand. Never lift the heavy drum alone.",
+            "bak": "Is the head intact and the drum stable?",
+            "kurtarma": "If you see damage or wobbling, get help before playing.",
+            "ipucu": "Check the head and stand first."
+          },
+          "baslik": "Davulu kontrol et",
+          "anlatim": "Orta boy, çivili bir nagadō-daiko ile başlıyoruz. Üst deri yere paralel. Bu düzene beta uchi denir. Deri çivili olduğu için akort ayarı yapmazsın. Deride yırtık var mı, davul sehpada sabit mi bak. Ağır davulu tek başına kaldırma.",
+          "bak": "Deri sağlam mı, davul dengede mi?",
+          "kurtarma": "Hasar ya da sallanma varsa çalmadan önce yardım iste.",
+          "ipucu": "Önce deriye ve sehpaya bak."
+        },
+        {
+          "tur": "durus",
+          "kontrol": "İki ayak yerde, dizler hafif bükülü.",
+          "en": {
+            "baslik": "Find your balance",
+            "anlatim": "Face the drum. Set your feet apart and parallel with toes forward. Bend your knees slightly. Widen your stance comfortably until your hips are level with the head.",
+            "bak": "Are your hips facing the drum and your knees slightly bent?",
+            "kurtarma": "If you squat, rise a little and widen your stance. If this feels strained, ask for help with stand height.",
+            "ipucu": "Keep your knees soft."
+          },
+          "baslik": "Dengeni bul",
+          "anlatim": "Davula dön. Ayaklarını birbirine paralel tut, ayak parmakların ileri baksın. Dizlerini hafifçe bük. Kalçan üst deri hizasına gelene kadar ayaklarını rahatça aç.",
+          "bak": "Kalçan davula dönük mü, dizlerin hafif bükülü mü?",
+          "kurtarma": "Çömeliyorsan biraz doğrul ve ayaklarını biraz daha aç. Zorlanırsan sehpa yüksekliği için yardım iste.",
+          "ipucu": "Dizlerini kilitleme."
+        },
+        {
+          "tur": "durus",
+          "kontrol": "Baget uçları derinin ortasında havada duruyor.",
+          "en": {
+            "baslik": "Make a V with the sticks",
+            "anlatim": "Take a stick in each hand. A taiko stick is called a bachi. Curl all fingers loosely around it. Guide it with your ring and little fingers. Bring the tips close together above the center of the head.",
+            "bak": "Do the sticks form a V without the tips touching?",
+            "kurtarma": "If you lean forward, take a small step closer. Rest if your hands tire.",
+            "ipucu": "Aim the point of the V at the center."
+          },
+          "baslik": "Bagetlerle V yap",
+          "anlatim": "Her eline bir baget al. Taiko bagetine bachi denir. Tüm parmaklarını gevşekçe sar. Yüzük ve serçe parmaklarınla bageti kontrol et. Uçları derinin merkezi üzerinde birbirine yaklaştır.",
+          "bak": "Uçlar birbirine değmeden V oluşturuyor mu?",
+          "kurtarma": "Öne eğiliyorsan davula küçük bir adım yaklaş. Ellerin yorulursa ara ver.",
+          "ipucu": "V’nin ucu ortada."
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Tek ses duyuluyor, baget deride kalmıyor.",
+          "en": {
+            "baslik": "Listen to one stroke",
+            "anlatim": "Pattern D---. D is a clear center stroke. A dash is one count of rest. Put in musician’s earplugs. Lift the right stick a little and tap the center gently on one. Catch the stick just above the head as it rebounds. Listen to the sound fade as you count two, three, four.",
+            "bak": "Does the stick leave the head?",
+            "kurtarma": "If you hear a second tap, close your fingers slightly on the rebound, then relax.",
+            "ipucu": "Strike, let it bounce, catch it."
+          },
+          "baslik": "Tek vuruşu dinle",
+          "anlatim": "Desen D---. D belirgin merkez vuruşu, kısa çizgi bir sayı beklemek demek. Müzisyen kulak tıkaçlarını tak. Sağ bageti biraz kaldırıp birde derinin ortasına hafifçe vur. Baget geri sekince derinin hemen üstünde durdur. İki, üç, dört diye sayarken sesin sönmesini dinle.",
+          "bak": "Baget deriden ayrılıyor mu?",
+          "kurtarma": "İkinci bir tık duyarsan sekme anında parmaklarını biraz kapat, sonra gevşet.",
+          "ipucu": "Vur, sekmesini bekle, yakala.",
+          "hedef": {
+            "desen": "D---",
+            "bolum": 2,
+            "tempo": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "taiko-2",
+      "enstruman": "taiko",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Sağdan sola",
+      "en": "From right to left",
+      "alt": "Don ve kon ile el değiştir",
+      "alt_en": "Switch hands with don and kon",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "kontrol": "Sağ el başlıyor, sol el onu izliyor.",
+          "en": {
+            "baslik": "A syllable for each hand",
+            "anlatim": "Pattern DD. D is a clear center stroke. In these lessons, we call a clear right-hand center stroke don and a left one kon. First make air strokes, right on don and left on kon. Then tap the center gently in the same order.",
+            "bak": "Does the right hand come down on don?",
+            "kurtarma": "If the hands get mixed up, say don alone and lower the right stick. Then add the left.",
+            "ipucu": "Don right, kon left."
+          },
+          "baslik": "İki ele iki hece",
+          "anlatim": "Desen DD. D belirgin merkez vuruşu demek. Bu derslerde sağ elle derinin ortasına yaptığın belirgin vuruşa don, solunkine kon diyeceğiz. Önce don derken sağ bageti, kon derken sol bageti havada indir. Sonra aynı sırayla ortaya hafifçe vur.",
+          "bak": "Don ile sağ el mi iniyor?",
+          "kurtarma": "Eller karışırsa yalnız don de ve sağ bageti indir. Ardından solu ekle.",
+          "ipucu": "Don sağ, kon sol.",
+          "hedef": {
+            "desen": "DD",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "İki vuruşun arasında bir sayı boş kalıyor.",
+          "en": {
+            "baslik": "Leave a count between hits",
+            "anlatim": "Pattern D-D-. D is a clear center stroke. A dash is one count of rest. Count evenly to four. Strike right on one, wait on two, strike left on three and wait on four.",
+            "bak": "Are both sticks off the head on two and four?",
+            "kurtarma": "If the left comes in early, say two aloud and wait for three.",
+            "ipucu": "Right, wait, left, wait."
+          },
+          "baslik": "Araya bir sayı koy",
+          "anlatim": "Desen D-D-. D belirgin merkez vuruşu, kısa çizgi bir sayı beklemek demek. Eşit aralıklarla dörde say. Birde sağla vur, ikide bekle, üçte solla vur, dörtte bekle.",
+          "bak": "İki ve dörtte bagetler havada mı?",
+          "kurtarma": "Sol el erken gelirse ikiyi sesli söyle ve üçe kadar bekle.",
+          "ipucu": "Sağ, bekle, sol, bekle.",
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Dört vuruş eşit aralıklarla duyuluyor.",
+          "en": {
+            "baslik": "One sound per count",
+            "anlatim": "Pattern DDDD. D is a clear center stroke. Now strike the center on each of four counts. Right, left, right, left. Listen to the sound of each hand.",
+            "bak": "Do both hands reach the same spot in turn?",
+            "kurtarma": "If the left sounds thin, move the left tip closer to the center.",
+            "ipucu": "Same spot, even spacing."
+          },
+          "baslik": "Her sayıda bir ses",
+          "anlatim": "Desen DDDD. D belirgin merkez vuruşu demek. Şimdi dört sayının her birinde ortaya vur. Sağ, sol, sağ, sol. İki elden çıkan sesleri dinle.",
+          "bak": "İki el aynı noktaya sırayla geliyor mu?",
+          "kurtarma": "Sol ses ince kalırsa sol bagetin ucunu merkeze yaklaştır.",
+          "ipucu": "Aynı nokta, aynı aralık.",
+          "hedef": {
+            "desen": "DDDD",
+            "bolum": 2,
+            "tempo": 54
+          }
+        }
+      ]
+    },
+    {
+      "id": "taiko-3",
+      "enstruman": "taiko",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sessiz sayılar",
+      "en": "Silent counts",
+      "alt": "Susarken de saymaya devam et",
+      "alt_en": "Keep counting through rests",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "kontrol": "Hecelerden sayılara geçerken hız değişmiyor.",
+          "en": {
+            "baslik": "Say it first",
+            "anlatim": "Pattern DD--. D is a clear center stroke. A dash is one count of rest. First count one, two, three, four evenly. Then say don, kon, three, four at the same speed. Say it again and tap the center with the right stick on don and the left on kon. Just count on three and four.",
+            "bak": "Do three and four last equally long?",
+            "kurtarma": "If three and four rush by, start the count again more slowly.",
+            "ipucu": "Count the silence too."
+          },
+          "baslik": "Önce söyle",
+          "anlatim": "Desen DD--. D belirgin merkez vuruşu, kısa çizgi bir sayı beklemek demek. Önce bir, iki, üç, dört diye eşit say. Sonra aynı hızda don, kon, üç, dört de. Bu kez söylerken don ile sağ, kon ile sol bageti ortaya indir. Üç ve dörtte yalnız say.",
+          "bak": "Üç ve dört aynı uzunlukta mı?",
+          "kurtarma": "Üç ve dört sıkışırsa dört sayıyı baştan daha yavaş söyle.",
+          "ipucu": "Boşluğu da say.",
+          "hedef": {
+            "desen": "DD--",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "İki vuruşluk grupların arasında iki sessiz sayı var.",
+          "en": {
+            "baslik": "Play two, wait two",
+            "anlatim": "Pattern DD--DD--. D is a clear center stroke. A dash is one count of rest. Strike the center with the right on one and left on two. Count three and four aloud without striking. Repeat the four counts once.",
+            "bak": "Is the right hand ready when four ends?",
+            "kurtarma": "If you restart early, keep the sticks up as you say four.",
+            "ipucu": "Don, kon, three, four."
+          },
+          "baslik": "İki vur, iki bekle",
+          "anlatim": "Desen DD--DD--. D belirgin merkez vuruşu, kısa çizgi bir sayı beklemek demek. Birde sağ elle, ikide sol elle ortaya vur. Üç ve dörtte sesli say, vurma. Aynı dört sayıyı bir kez daha çal.",
+          "bak": "Dört bitince sağ el hazır mı?",
+          "kurtarma": "Erken başlıyorsan dört derken bagetleri havada tut.",
+          "ipucu": "Don, kon, üç, dört.",
+          "hedef": {
+            "desen": "DD--DD--",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Dört ve sonraki bir duyuluyor, ikide yeni vuruş yok.",
+          "en": {
+            "baslik": "Rest on beat two",
+            "anlatim": "Pattern D-DDD-DD. D is a clear center stroke. A dash is one count of rest. Strike right on one. Rest on two. Strike left on three and right on four. Repeat the sequence. The right hand plays twice in a row from four to one.",
+            "bak": "Is count two silent on the second round too?",
+            "kurtarma": "If the transition trips you up, play four and one with the right, then rest on two.",
+            "ipucu": "Right, rest, left, right."
+          },
+          "baslik": "İkide boşluk bırak",
+          "anlatim": "Desen D-DDD-DD. D belirgin merkez vuruşu, kısa çizgi bir sayı beklemek demek. Birde sağla vur. İkide bekle. Üçte solla, dörtte sağla vur. Aynı sırayı tekrar et. Dörtten bire geçerken sağ el art arda iki kez çalar.",
+          "bak": "İkinci turda da iki sessiz mi?",
+          "kurtarma": "Geçişte takılırsan sağ elle dört, bir çal ve ikide bekle.",
+          "ipucu": "Sağ, bekle, sol, sağ.",
+          "hedef": {
+            "desen": "D-DDD-DD",
+            "bolum": 2,
+            "tempo": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "taiko-4",
+      "enstruman": "taiko",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bir ses öne çıksın",
+      "en": "Let one sound stand out",
+      "alt": "Don ile yumuşak tsu vuruşunu ayır",
+      "alt_en": "Contrast don with a soft tsu",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "kontrol": "Hafif bir ses duyuluyor, baget elden kaymıyor.",
+          "en": {
+            "baslik": "A gentle tsu",
+            "anlatim": "Pattern T-T-. T is a soft center stroke. A dash is one count of rest. Loosen your grip a little as you lift the right stick. Keep your fingers around it. On one, let the tip fall gently onto the center. We call this soft sound tsu. Rest on two, play another tsu with your right hand on three and rest on four.",
+            "bak": "Can the stick move freely in your hand?",
+            "kurtarma": "If the sound is harsh, lift less and avoid pushing the tip down.",
+            "ipucu": "Let the tip fall under its own weight."
+          },
+          "baslik": "Hafif bir tsu",
+          "anlatim": "Desen T-T-. T yumuşak merkez vuruşu, kısa çizgi bir sayı beklemek demek. Sağ bageti kaldırırken tutuşunu biraz gevşet. Parmakların bageti sarmaya devam etsin. Birde ucun derinin ortasına hafifçe düşmesine izin ver. Bu yumuşak sese tsu diyeceğiz. İkide bekle, üçte sağ elle bir tsu daha çal, dörtte bekle.",
+          "bak": "Baget elinde rahatça hareket ediyor mu?",
+          "kurtarma": "Ses sertse bageti daha az kaldır ve ucu aşağı itme.",
+          "ipucu": "Ucu kendi ağırlığıyla düşsün.",
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "İlk ses ikinciden daha belirgin.",
+          "en": {
+            "baslik": "Two volumes in one hand",
+            "anlatim": "Pattern DT--. D is a clear center stroke. T is a soft center stroke. A dash is one count of rest. With your right hand play a clear don on one and a soft tsu on two. Listen on three and four.",
+            "bak": "Is the second sound softer?",
+            "kurtarma": "If they sound alike, make the tsu motion smaller without making don louder.",
+            "ipucu": "Don, tsu, wait, wait."
+          },
+          "baslik": "Aynı elde iki gürlük",
+          "anlatim": "Desen DT--. D belirgin merkez vuruşu, T yumuşak merkez vuruşu, kısa çizgi bir sayı beklemek demek. Sağ elle birde belirgin bir don, ikide hafif bir tsu çal. Üç ve dörtte dinle.",
+          "bak": "İkinci ses daha hafif mi?",
+          "kurtarma": "Fark duyulmuyorsa donu güçlendirmeden tsu için daha küçük bir hareket yap.",
+          "ipucu": "Don, tsu, bekle, bekle.",
+          "hedef": {
+            "desen": "DT--",
+            "bolum": 2,
+            "tempo": 54
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Birdeki vurgu duyuluyor, aralıklar eşit kalıyor.",
+          "en": {
+            "baslik": "Accent beat one",
+            "anlatim": "Pattern DTTTDTTT. D is a clear center stroke. T is a soft center stroke. Play right, left, right, left twice. In each round play don on one and soft tsu strokes on the other three counts. Keep the pace steady.",
+            "bak": "Can you hear the start of each round clearly?",
+            "kurtarma": "If the soft strokes speed up, first say don, tsu, tsu, tsu evenly.",
+            "ipucu": "Accent only one."
+          },
+          "baslik": "İlk sayıyı vurgula",
+          "anlatim": "Desen DTTTDTTT. D belirgin merkez vuruşu, T yumuşak merkez vuruşu demek. Sağ, sol, sağ, sol diye iki tur çal. Her turda birde don, kalan üç sayıda hafif tsu çal. Hızı koru.",
+          "bak": "Her turun başı kulağa belirgin geliyor mu?",
+          "kurtarma": "Hafif sesler hızlanırsa önce don, tsu, tsu, tsu diye eşit söyle.",
+          "ipucu": "Vurgu yalnız birde.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "bolum": 2,
+            "tempo": 54
+          }
+        }
+      ]
+    },
+    {
+      "id": "taiko-5",
+      "enstruman": "taiko",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Merkez ve kenar",
+      "en": "Center and rim",
+      "alt": "Tok sesi kısa kenar sesinden ayır",
+      "alt_en": "Hear the difference between a deep stroke and a short rim tap",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "kontrol": "Sağ baget kenarı gösteriyor.",
+          "en": {
+            "baslik": "Find the rim",
+            "anlatim": "Pattern K---. K is a gentle rim tap. A dash is one count of rest. If rim strokes are prohibited or you are unsure, mime each K in the air. Find the circular rim at the edge of the top head. If rim playing is allowed on your drum, tap the rim gently with the right stick on one. We call this ka. Count two, three, four without striking again.",
+            "bak": "Does the right stick aim at the rim away from the center?",
+            "kurtarma": "If unsure of the location, point to the center and then the rim before playing.",
+            "ipucu": "Ka is right hand on the rim."
+          },
+          "baslik": "Kenarın yerini bul",
+          "anlatim": "Desen K---. K hafif kenar vuruşu, kısa çizgi bir sayı beklemek demek. Kenar vuruşuna izin yoksa veya emin değilsen K hareketini havada yap. Üst derinin bittiği yuvarlak kenarı bul. Davulunda kenar vuruşuna izin varsa birde sağ bagetle kenara hafifçe dokun. Bu sese ka diyeceğiz. İki, üç, dört diye sayarken yeniden vurma.",
+          "bak": "Sağ baget merkezin dışında, kenara mı yöneliyor?",
+          "kurtarma": "Yerini karıştırırsan vurmadan önce uçla ortayı, sonra kenarı göster.",
+          "ipucu": "Ka sağ elle kenarda.",
+          "hedef": {
+            "desen": "K---",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Baget birde ortaya, üçte kenara gidiyor.",
+          "en": {
+            "baslik": "Compare the sounds",
+            "anlatim": "Pattern D-K-. D is a clear center stroke. K is a gentle rim tap. A dash is one count of rest. If rim strokes are prohibited or you are unsure, mime each K in the air. With the right hand tap the center on one and the rim on three. Rest on two and four. Which sound fades sooner?",
+            "bak": "Is ka shorter than don?",
+            "kurtarma": "If they sound alike, move the first hit to the very center. Keep the rim tap light.",
+            "ipucu": "Listen to the center, then the rim."
+          },
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Desen D-K-. D belirgin merkez vuruşu, K hafif kenar vuruşu, kısa çizgi bir sayı beklemek demek. Kenar vuruşuna izin yoksa veya emin değilsen K hareketini havada yap. Sağ elle birde ortaya, üçte kenara hafifçe vur. İki ve dörtte bekle. Hangi ses daha kısa sürüyor?",
+          "bak": "Ka sesi dondan daha kısa mı?",
+          "kurtarma": "Sesler benziyorsa ilk vuruşu tam ortaya taşı. Kenara daha sert vurma.",
+          "ipucu": "Ortayı dinle, kenarı dinle.",
+          "hedef": {
+            "desen": "D-K-",
+            "bolum": 2,
+            "tempo": 50
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "İki kenar hareketini bir merkez vuruşu izliyor.",
+          "en": {
+            "baslik": "Ka, ra, don",
+            "anlatim": "Pattern KKD-. D is a clear center stroke. K is a gentle rim tap. A dash is one count of rest. If rim strokes are prohibited or you are unsure, mime each K in the air. Say ra when you tap the rim with the left hand. Now play right rim on one, left rim on two and right center on three. Rest on four.",
+            "bak": "Does the right stick return to the center on three?",
+            "kurtarma": "If the right stays at the rim, slowly practice moving from left rim to right center first.",
+            "ipucu": "Ka right, ra left, don right."
+          },
+          "baslik": "Ka, ra, don",
+          "anlatim": "Desen KKD-. D belirgin merkez vuruşu, K hafif kenar vuruşu, kısa çizgi bir sayı beklemek demek. Kenar vuruşuna izin yoksa veya emin değilsen K hareketini havada yap. Sol elle kenara vurduğunda ra de. Şimdi birde sağ kenar, ikide sol kenar, üçte sağ merkez çal. Dörtte bekle.",
+          "bak": "Üçte sağ baget merkeze dönüyor mu?",
+          "kurtarma": "Sağ el kenarda kalıyorsa önce sol kenar ve sağ merkez geçişini yavaşça çalış.",
+          "ipucu": "Ka sağ, ra sol, don sağ.",
+          "hedef": {
+            "desen": "KKD-",
+            "bolum": 2,
+            "tempo": 50
+          }
+        }
+      ]
+    },
+    {
+      "id": "taiko-6",
+      "enstruman": "taiko",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "İki kısa ritmi sekiz sayıda birleştir",
+      "alt_en": "Join two short rhythms over eight counts",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "kontrol": "Üçte vuruş yok, dörtte sağ baget kenara gidiyor.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Pattern DD-K. D is a clear center stroke. K is a gentle rim tap. A dash is one count of rest. If rim strokes are prohibited or you are unsure, mime each K in the air. First say don, kon, three, ka. Then strike the center with the right on one and left on two. Rest on three and gently tap the rim with the right on four.",
+            "bak": "Is there one empty count before ka?",
+            "kurtarma": "If ka comes early, hold the right stick over the rim while counting three aloud.",
+            "ipucu": "Don, kon, three, ka."
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "Desen DD-K. D belirgin merkez vuruşu, K hafif kenar vuruşu, kısa çizgi bir sayı beklemek demek. Kenar vuruşuna izin yoksa veya emin değilsen K hareketini havada yap. Önce don, kon, üç, ka de. Sonra birde sağla ve ikide solla ortaya vur. Üçte bekle, dörtte sağla kenara hafifçe dokun.",
+          "bak": "Ka öncesinde bir sayı boş mu?",
+          "kurtarma": "Ka erken gelirse üçü sesli sayarken sağ bageti kenarın üzerinde beklet.",
+          "ipucu": "Don, kon, üç, ka.",
+          "hedef": {
+            "desen": "DD-K",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Sol baget birde kenara, üçte ortaya iniyor.",
+          "en": {
+            "baslik": "Start the response on the left",
+            "anlatim": "Pattern KDD-. D is a clear center stroke. K is a gentle rim tap. A dash is one count of rest. If rim strokes are prohibited or you are unsure, mime each K in the air. This time tap the rim gently with the left on one. Strike the center with the right on two and left on three. Rest on four.",
+            "bak": "Does the left hand move from rim to center?",
+            "kurtarma": "If you start with the right, first use only your left to point to the rim on one and the center on three.",
+            "ipucu": "Ra, don, kon, four."
+          },
+          "baslik": "Cevaba sol elle başla",
+          "anlatim": "Desen KDD-. D belirgin merkez vuruşu, K hafif kenar vuruşu, kısa çizgi bir sayı beklemek demek. Kenar vuruşuna izin yoksa veya emin değilsen K hareketini havada yap. Bu kez birde sol elle kenara hafifçe vur. İkide sağ elle, üçte sol elle ortaya vur. Dörtte bekle.",
+          "bak": "Sol el kenardan ortaya geliyor mu?",
+          "kurtarma": "Sağla başlıyorsan önce yalnız sol elle birde kenarı, üçte ortayı göster.",
+          "ipucu": "Ra, don, kon, dört.",
+          "hedef": {
+            "desen": "KDD-",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "kontrol": "Sağ ve sol kenar hareketleri art arda geliyor. Son sayıda yeni ses yok.",
+          "en": {
+            "baslik": "Join the two phrases",
+            "anlatim": "Pattern DD-KKDD-. D is a clear center stroke. K is a gentle rim tap. A dash is one count of rest. If rim strokes are prohibited or you are unsure, mime each K in the air. Count to four twice. Play don, kon, three, ka in the first round. Answer immediately with ra, don, kon, four. Rest on three in the first round and four in the second. Listen to the last sound.",
+            "bak": "Is there an extra pause between ka and ra?",
+            "kurtarma": "If the join breaks, play just the transition. Right rim on four, left rim on the next one, right center on two.",
+            "ipucu": "Ka and ra come one after the other."
+          },
+          "baslik": "İki cümleyi bağla",
+          "anlatim": "Desen DD-KKDD-. D belirgin merkez vuruşu, K hafif kenar vuruşu, kısa çizgi bir sayı beklemek demek. Kenar vuruşuna izin yoksa veya emin değilsen K hareketini havada yap. İki kez dörde say. Don, kon, üç, ka diye söyleyerek çal. Hemen ardından ra, don, kon, dört diye cevap ver. İlk turda üçü, ikinci turda dördü boş bırak. Son sesi dinle.",
+          "bak": "Ka ile ra arasında fazladan bekliyor musun?",
+          "kurtarma": "Bağlantı koparsa yalnız geçişi çal. Dörtte sağ kenar, sonraki birde sol kenar, ikide sağ merkez.",
+          "ipucu": "Ka ile ra yan yana.",
+          "hedef": {
+            "desen": "DD-KKDD-",
+            "bolum": 2,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "vurmali",
+          "hedef": {
+            "desen": "DT-KKDT-",
+            "bolum": 2,
+            "tempo": 56
+          },
+          "baslik": "Soruyu ve cevabı yumuşat",
+          "anlatim": "Desen DT-KKDT-. D belirgin merkez vuruşu, T yumuşak merkez vuruşu, K hafif kenar vuruşu, kısa çizgi bir sayı beklemek demek. Kenar vuruşuna izin yoksa veya emin değilsen K hareketini havada yap. Soruda sağ elle don, sol elle tsu çal. Üçte bekle, dörtte sağ elle ka çal. Cevaba sol elle ra vurarak başla. Sağ elle don, sol elle tsu çal ve dörtte bekle.",
+          "bak": "Her donun ardından daha hafif bir tsu duyuyor musun?",
+          "kontrol": "İki kenar vuruşu art arda geliyor ve her donu hafif bir tsu izliyor.",
+          "kurtarma": "Tsu sert çıkıyorsa sol bageti deriye yakın tutup don ve tsu ikilisini yavaşça çal.",
+          "ipucu": "Sol elle tsu çalarken hareketi küçült.",
+          "en": {
+            "baslik": "Soften the question and answer",
+            "anlatim": "Pattern DT-KKDT-. D is a clear center stroke. T is a soft center stroke. K is a gentle rim tap. A dash is one count of rest. If rim strokes are prohibited or you are unsure, mime each K in the air. For the question, play don with the right hand and tsu with the left. Rest on three and play ka with the right on four. Start the answer with ra on the left. Play don with the right, tsu with the left and rest on four.",
+            "bak": "Do you hear a softer tsu after each don?",
+            "kurtarma": "If tsu sounds harsh, keep the left stick close to the head and play the don and tsu pair slowly.",
+            "ipucu": "Use a smaller motion for the left-hand tsu."
+          }
+        }
+      ]
+    }
+  ]
+}

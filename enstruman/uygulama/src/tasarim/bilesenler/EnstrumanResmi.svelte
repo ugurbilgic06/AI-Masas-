@@ -1,0 +1,51 @@
+<script lang="ts">
+  // Altı çalgı için gravür, diğerlerinde aile simgesi.
+  import type { Enstruman } from "../../icerik/tipler";
+  import { AILE_RESIM, ENSTRUMAN_CIZIM } from "../resimler";
+
+  let {
+    e,
+    olcek = 0.92,
+    zemin = true,
+  }: { e: Enstruman; olcek?: number; zemin?: boolean } = $props();
+  const cizim = $derived(ENSTRUMAN_CIZIM[e.id]);
+</script>
+
+<span class={["alan", `aile-${e.aile}`, "resim", { zemin, tanis: e.katman === "tanis" }]} aria-hidden="true">
+  {#if cizim}
+    <svg class="nesne" viewBox="0 0 600 420" style:width="{olcek * 100}%" style:height="{olcek * 100}%">{@html cizim}</svg>
+  {:else}
+    <svg
+      class="aile"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round">{@html AILE_RESIM[e.aile] ?? AILE_RESIM.telli}</svg
+    >
+  {/if}
+</span>
+
+<style>
+  .resim {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: #ffebbd;
+  }
+  .zemin {
+    background: var(--parsomen);
+    color: var(--bal-yazi);
+  }
+  .nesne {
+    overflow: visible;
+    filter: drop-shadow(-3px 4px 3px #49210359);
+  }
+  .aile {
+    width: 50%;
+    height: 50%;
+  }
+</style>

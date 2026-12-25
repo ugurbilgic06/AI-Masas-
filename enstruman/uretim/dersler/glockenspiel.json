@@ -1,0 +1,478 @@
+{
+  "dersler": [
+    {
+      "id": "glockenspiel-1",
+      "enstruman": "glockenspiel",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "İlk çınlama",
+      "en": "Your first ringing note",
+      "alt": "Çalgıyı yerleştir, Do sesini kontrol et",
+      "alt_en": "Set up and check the pitch of C",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Ön sırayı bul",
+          "anlatim": "32 çubuklu, iki sıralı, kromatik öğrenci glockenspieli kullanıyoruz. Ses aralığı F5 ile C8. Çalgıyı masaya koy. Uzun çubuklar solda, kesintisiz sıra sana yakın olsun.",
+          "bak": "Uzun çubuklar hangi tarafta?",
+          "kontrol": "Uzun çubuklar solda, aralıklı sıra arkada.",
+          "kurtarma": "Aralıklı sıra sana yakınsa çalgıyı yarım tur çevir.",
+          "ipucu": "Uzunlar solda.",
+          "en": {
+            "baslik": "Find the front row",
+            "anlatim": "We use a 32-bar chromatic student glockenspiel with two rows and a sounding range of F5 to C8. Place it on a table with the long bars on your left and the continuous row closest to you.",
+            "bak": "Which side has the long bars?",
+            "kurtarma": "If the row with gaps is closest to you, turn the instrument halfway around.",
+            "ipucu": "Long bars on the left."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Do üzerinde hazırlan",
+          "anlatim": "Ön sırada soldan say. Fa, Sol, La, Si, Do. Beşinci çubuk Do. Baskın elinle bir tokmak al. Sapı başparmağınla işaret parmağın arasında sıkmadan tut. Avucun aşağı baksın. Vurmadan Do’nun ortasını göster.",
+          "bak": "Tokmak başı hangi çubuğun üzerinde?",
+          "kontrol": "Tokmak başı ön sıradaki beşinci çubuğun ortasında, havada.",
+          "kurtarma": "Daha sağdaki Do’ya gittiysen soldaki Fa’dan yeniden say.",
+          "ipucu": "Yalnız ön sırayı say.",
+          "en": {
+            "baslik": "Get ready over C",
+            "anlatim": "Count from the left in the front row. F, G, A, B, C. Bar five is C. Take one mallet in your dominant hand. Hold the shaft loosely between thumb and index finger, palm down. Point to the middle of C without striking.",
+            "bak": "Which bar is the mallet head over?",
+            "kurtarma": "If you picked a C farther right, count again from the F on the left.",
+            "ipucu": "Count only the front row."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu dinleyerek kontrol et",
+          "anlatim": "Bu derslerde yazılı Do4, iki oktav yukarıda Do6 olarak duyulur. Önce bir piyano uygulamasından C6 dinle. Sonra beşinci çubuğun ortasına hafifçe vur, tokmağı hemen sektir. İki sesi karşılaştır. Ses kulağını rahatsız ederse dur.",
+          "bak": "Tokmak hemen ayrılıyor mu?",
+          "kontrol": "Öğrenci iki sesten birinin daha ince gelip gelmediğini söylüyor.",
+          "kurtarma": "Belirgin fark varsa piyanoda C6’yı ve çubuk sırasını kontrol et. Fark sürerse çalışmadan önce öğretmenine danış.",
+          "ipucu": "Tını değişebilir. Biri daha ince mi, dinle.",
+          "en": {
+            "baslik": "Check tuning by ear",
+            "anlatim": "In these lessons written C4 sounds two octaves higher as C6. First listen to C6 on a piano app. Then tap the middle of bar five lightly and let the mallet bounce straight off. Compare the pitches. Stop if the sound hurts your ears.",
+            "bak": "Does the mallet come straight off?",
+            "kurtarma": "If they sound clearly different, check C6 on the piano and count the bars again. If the difference persists, ask your teacher before practising.",
+            "ipucu": "Tone colour can vary. Listen for pitch."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’yu çınlat",
+          "anlatim": "Do’ya bir kez hafifçe vur. Tokmak havadayken sesin kaybolmasını dinle.",
+          "bak": "Tokmak çubuğa geri değiyor mu?",
+          "kontrol": "Tek vuruştan sonra çınlama yavaşça sönüyor.",
+          "kurtarma": "Ses hemen kesilirse tokmağı çubuğa bastırmadan sektir.",
+          "ipucu": "Bir kez vur ve dinle.",
+          "en": {
+            "baslik": "Let C ring",
+            "anlatim": "Tap C lightly once. Keep the mallet clear and listen until the sound fades.",
+            "bak": "Does the mallet touch the bar again?",
+            "kurtarma": "If the sound cuts off, let the mallet bounce without pressing down.",
+            "ipucu": "Tap once and listen.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6"
+          },
+          "hedef": {
+            "notalar": "C6",
+            "tempo": 60,
+            "sureler": "1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glockenspiel-2",
+      "enstruman": "glockenspiel",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Do ile Re komşu",
+      "en": "C and D are neighbours",
+      "alt": "Bir çubuk sağa git ve geri dön",
+      "alt_en": "Move one bar right and back",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Komşuyu göster",
+          "anlatim": "Tek tokmakla ön sırada soldan beşinci çubuk Do’yu göster. Bir çubuk sağa geç. Burası yazılı Re4, duyulan Re6. Vurmadan Do’ya dön.",
+          "bak": "Tokmak ön sırada mı kalıyor?",
+          "kontrol": "Tokmak beşinci çubuktan altıncıya gidip geri geliyor.",
+          "kurtarma": "Arka sıraya kaydıysan sana yakın sırada yan yana iki çubuk seç. Soldaki Do olsun.",
+          "ipucu": "Re, Do’nun hemen sağında.",
+          "en": {
+            "baslik": "Point to the neighbour",
+            "anlatim": "With one mallet, point to C, bar five from the left in the front row. Move one bar right to written D4, sounding D6. Return to C without striking.",
+            "bak": "Does the mallet stay in the front row?",
+            "kurtarma": "If you drifted to the back row, pick two adjacent front bars with C on the left.",
+            "ipucu": "D is just right of C."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yukarı adım",
+          "anlatim": "Her tıkta bir kez vur. Önce Do, sonra Re. Re’nin nasıl inceldiğini dinle.",
+          "bak": "Re’ye geçerken arada çubuk kalıyor mu?",
+          "kontrol": "Re, Do’dan daha ince duyuluyor.",
+          "kurtarma": "Ses kalınlaştıysa Do’dan sağa doğru ilerle.",
+          "ipucu": "Bir tık, bir ses.",
+          "en": {
+            "baslik": "Step up",
+            "anlatim": "Play one tap per click. Play C then D. Listen for the higher pitch of D.",
+            "bak": "Is there a bar between C and D?",
+            "kurtarma": "If the pitch went down, move right from C.",
+            "ipucu": "One click, one note.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6"
+          },
+          "hedef": {
+            "notalar": "C6 D6",
+            "tempo": 60,
+            "sureler": "1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re’de kal",
+          "anlatim": "Her tıkta bir nota çal. Do, Re, Re, Do. İki Re arasında tokmağı sektir.",
+          "bak": "İki Re aynı çubukta mı?",
+          "kontrol": "Ortada aynı ince ses iki kez duyuluyor.",
+          "kurtarma": "Do’ya erken dönüyorsan önce yalnız Re, Re çal.",
+          "ipucu": "İki Re, sonra sola.",
+          "en": {
+            "baslik": "Stay on D",
+            "anlatim": "Play one note per click. C, D, D, C. Let the mallet rebound between the two Ds.",
+            "bak": "Are both Ds on the same bar?",
+            "kurtarma": "If you return to C early, play just D, D first.",
+            "ipucu": "Two Ds, then left.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6"
+          },
+          "hedef": {
+            "notalar": "C6 D6 D6 C6",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glockenspiel-3",
+      "enstruman": "glockenspiel",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üç sesle dönüş",
+      "en": "A three-note turn",
+      "alt": "Mi’yi bul ve Do’ya in",
+      "alt_en": "Find E and come down to C",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Re’den Mi’ye",
+          "anlatim": "Ön sırada soldan altıncı çubuk Re’ye vur. Sonraki tıkta hemen sağındaki Mi’ye vur. Yazılı Mi4, duyulan Mi6.",
+          "bak": "Tokmak yedinci çubuğa gidiyor mu?",
+          "kontrol": "İkinci ses daha ince.",
+          "kurtarma": "Re’yi bulamazsan beşinci çubuk Do’dan bir sağa git.",
+          "ipucu": "Mi yedinci çubuk.",
+          "en": {
+            "baslik": "From D to E",
+            "anlatim": "Tap D, bar six from the left in the front row. On the next click tap E just to its right. Written E4 sounds as E6.",
+            "bak": "Does the mallet move to bar seven?",
+            "kurtarma": "To find D, move one bar right from C on bar five.",
+            "ipucu": "E is bar seven.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "D6 E6",
+            "tempo": 60,
+            "sureler": "1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sola doğru in",
+          "anlatim": "Mi, Re, Do çal. Her tıkta bir ses ver. Mi’den sonra her seferinde bir çubuk sola git.",
+          "bak": "Tokmak sola doğru mu gidiyor?",
+          "kontrol": "Sesler adım adım kalınlaşıyor.",
+          "kurtarma": "Mi’den doğrudan Do’ya geçtiysen ortadaki Re’yi tokmakla göster ve yeniden başla.",
+          "ipucu": "Yedi, altı, beş.",
+          "en": {
+            "baslik": "Descend to the left",
+            "anlatim": "Play E, D, C, one note per click. After E, move one bar left each time.",
+            "bak": "Does the mallet travel left?",
+            "kurtarma": "If you went straight from E to C, point to D between them and start again.",
+            "ipucu": "Seven, six, five.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "E6 D6 C6",
+            "tempo": 60,
+            "sureler": "1 1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’de yön değiştir",
+          "anlatim": "Her tıkta bir nota çal. Do, Re, Mi, Re, Do. Mi’ye bir kez vurup sola dön.",
+          "bak": "Mi’den sonra tokmak nereye gidiyor?",
+          "kontrol": "Ezgi bir kez yükselip başladığı sese dönüyor.",
+          "kurtarma": "Mi’yi tekrarlıyorsan önce Re, Mi, Re çal.",
+          "ipucu": "Mi’den sonra Re.",
+          "en": {
+            "baslik": "Turn at E",
+            "anlatim": "Play one note per click. C, D, E, D, C. Strike E once and turn left.",
+            "bak": "Where does the mallet go after E?",
+            "kurtarma": "If you repeat E, practise D, E, D first.",
+            "ipucu": "D comes after E.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "C6 D6 E6 D6 C6",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glockenspiel-4",
+      "enstruman": "glockenspiel",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Bir tık bekle",
+      "en": "Wait one click",
+      "alt": "Çınlama sürerken saymayı öğren",
+      "alt_en": "Keep counting as the sound rings",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önce say",
+          "anlatim": "Tokmağı bırak. Eşit aralıklarla bir, iki, üç, dört say. Birde ve üçte el çırp.",
+          "bak": "İki ve dörtte eller ayrı mı?",
+          "kontrol": "El çırpmaların arasında bir sayı duyuluyor.",
+          "kurtarma": "Sayışın hızlanırsa önce el çırpmadan say.",
+          "ipucu": "Bir ve üçte çırp.",
+          "en": {
+            "baslik": "Count first",
+            "anlatim": "Put the mallet down. Count one, two, three, four evenly. Clap on one and three.",
+            "bak": "Are the hands apart on two and four?",
+            "kurtarma": "If you speed up, count without clapping first.",
+            "ipucu": "Clap on one and three."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Do’ya iki kez vur",
+          "anlatim": "Ön sırada soldan beşinci çubuk Do’ya birde ve üçte vur. İki ve dörtte tokmağı havada tut. Çınlama sürsün.",
+          "bak": "Tokmak iki ve dörtte çubuğa değiyor mu?",
+          "kontrol": "Her vuruştan sonra bir tık boyunca yeni ses başlamıyor.",
+          "kurtarma": "Her tıkta vuruyorsan vur, bekle, vur, bekle diye say.",
+          "ipucu": "Beklerken sesi kesme.",
+          "en": {
+            "baslik": "Tap C twice",
+            "anlatim": "Tap C, bar five from the left in the front row, on one and three. Keep the mallet up on two and four. Let the sound ring.",
+            "bak": "Does the mallet touch the bar on two or four?",
+            "kurtarma": "If you tap every click, say tap, wait, tap, wait.",
+            "ipucu": "Let it ring while you wait.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6"
+          },
+          "hedef": {
+            "notalar": "C6 C6",
+            "tempo": 60,
+            "sureler": "2 2",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’ye zaman ver",
+          "anlatim": "Birde Do, ikide Re, üçte Mi çal. Dörtte tekrar vurma. Mi’yi dinle.",
+          "bak": "Dörtte tokmak havada mı?",
+          "kontrol": "Mi çınlarken dördüncü tık duyuluyor.",
+          "kurtarma": "Mi’ye iki kez vurduysan önce üçte vurup dörtte beklemeyi dene.",
+          "ipucu": "Do, Re, Mi, bekle.",
+          "en": {
+            "baslik": "Give E time",
+            "anlatim": "Play C on one, D on two and E on three. Let four go by without another tap. Listen to E.",
+            "bak": "Is the mallet up on four?",
+            "kurtarma": "If you tapped E twice, practise tapping on three and waiting on four.",
+            "ipucu": "C, D, E, wait.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "C6 D6 E6",
+            "tempo": 60,
+            "sureler": "1 1 2",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glockenspiel-5",
+      "enstruman": "glockenspiel",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Re’yi atla",
+      "en": "Skip D",
+      "alt": "Do ile Mi arasındaki mesafeyi öğren",
+      "alt_en": "Learn the distance between C and E",
+      "dk": 3,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sessiz geçiş",
+          "anlatim": "Ön sırada soldan beşinci çubuk Do’nun ortasını göster. Tokmağı Re’nin üzerinden sağa taşı. Yedinci çubuk Mi’nin ortasında havada dur.",
+          "bak": "Arada kaç çubuk var?",
+          "kontrol": "Tokmak Re’ye değmeden Mi’nin üzerine geliyor.",
+          "kurtarma": "Fazla sağa gittiysen Do’dan başlayıp iki çubuk sağa say.",
+          "ipucu": "Arada yalnız Re var.",
+          "en": {
+            "baslik": "Silent move",
+            "anlatim": "Point to the middle of C, bar five from the left in the front row. Move right over D. Hover over the middle of E on bar seven.",
+            "bak": "How many bars are in between?",
+            "kurtarma": "If you went too far, count two bars right from C.",
+            "ipucu": "Only D lies between them."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki ses arasında",
+          "anlatim": "Her tıkta bir kez vur. Do, Mi, Do, Mi. Her geçişte Re’yi atla.",
+          "bak": "Tokmak hep aynı iki noktaya mı geliyor?",
+          "kontrol": "Kalın ve ince ses sırayla duyuluyor.",
+          "kurtarma": "Re de duyuluyorsa vurmadan önce hedef çubuğun ortasına bak.",
+          "ipucu": "Beşten yediye, yediden beşe.",
+          "en": {
+            "baslik": "Between two notes",
+            "anlatim": "Tap once per click. C, E, C, E. Skip D each time.",
+            "bak": "Does the mallet return to the same two spots?",
+            "kurtarma": "If D sounds too, look at the middle of the target bar before striking.",
+            "ipucu": "Five to seven, seven to five.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "C6 E6 C6 E6",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Mi4 (E4) → E6"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Atla ve adımla dön",
+          "anlatim": "Do, Mi, Re, Do çal. Her tıkta bir ses ver. Sağa giderken Re’yi atla, sola dönerken çal.",
+          "bak": "Mi’den sonra tokmak bir çubuk mu sola gidiyor?",
+          "kontrol": "Çıkışta büyük bir ses farkı, dönüşte iki küçük adım duyuluyor.",
+          "kurtarma": "Dönüşte Re’yi atlıyorsan Mi, Re, Do inişini ayrı çal.",
+          "ipucu": "Sağa iki, sola birer çubuk.",
+          "en": {
+            "baslik": "Skip up and step back",
+            "anlatim": "Play C, E, D, C, one note per click. Skip D going right and play it coming back left.",
+            "bak": "Does the mallet move one bar left after E?",
+            "kurtarma": "If you skip D on the way back, play the E, D, C descent separately.",
+            "ipucu": "Two bars right, one at a time left.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "C6 E6 D6 C6",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glockenspiel-6",
+      "enstruman": "glockenspiel",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Küçük Çan",
+      "en": "Little Bell",
+      "alt": "İki kısa cümleyi sekiz vuruşta birleştir",
+      "alt_en": "Join two short phrases in eight beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Ön sırada soldan beşinci çubuk Do’dan başla. Her tıkta bir nota çal. Do, Mi, Re, Re.",
+          "bak": "Üçüncü ve dördüncü vuruş nerede?",
+          "kontrol": "Cümle iki Re ile bitiyor.",
+          "kurtarma": "Do’ya dönüyorsan dördüncü vuruşta da altıncı çubukta kal.",
+          "ipucu": "Re’de iki vuruş.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Start on C, bar five from the left in the front row. Play one note per click. C, E, D, D.",
+            "bak": "Where do beats three and four land?",
+            "kurtarma": "If you return to C, stay on bar six for beat four.",
+            "ipucu": "Two taps on D.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "C6 E6 D6 D6",
+            "tempo": 60,
+            "sureler": "1 1 1 1",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap",
+          "anlatim": "Birde Mi, ikide Re, üçte Do çal. Dörtte Do’nun çınlamasını dinle.",
+          "bak": "Do’ya vurunca tokmak ayrılıyor mu?",
+          "kontrol": "Do dördüncü tıkta yeniden başlamadan çınlıyor.",
+          "kurtarma": "Dörtte de vuruyorsan Do’ya vurduktan sonra içinden bekle de.",
+          "ipucu": "Mi, Re, Do, bekle.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "Play E on one, D on two and C on three. Listen to C ringing on four.",
+            "bak": "Does the mallet lift off C?",
+            "kurtarma": "If you also tap on four, silently say wait after striking C.",
+            "ipucu": "E, D, C, wait.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "E6 D6 C6",
+            "tempo": 60,
+            "sureler": "1 1 2",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Küçük Çan’ı çal",
+          "anlatim": "Dörde kadar iki kez say. Do, Mi, Re, Re çal. Ara vermeden Mi, Re, Do çal ve bir tık bekle. Çınlama sönünce ezgiyi yeniden dene.",
+          "bak": "İkinci Re’den sonra tokmak hemen sağdaki Mi’ye geçiyor mu?",
+          "kontrol": "İki cümle arasında boşluk yok. Son Do’dan sonra yeni vuruş yok. Çınlama kendiliğinden sönüyor. Önceki seslerin hafifçe sürmesi normal.",
+          "kurtarma": "Birleşme yerinde duruyorsan yalnız Re, Re, Mi geçişini eşit aralıklarla çal.",
+          "ipucu": "İki Re’den sonra Mi.",
+          "en": {
+            "baslik": "Play Little Bell",
+            "kontrol": "There is no gap between the two phrases. There are no more strikes after the final C. The sound fades naturally. Earlier notes may still ring softly.",
+            "anlatim": "Count to four twice. Play C, E, D, D. Go straight into E, D, C and wait one click. Try the tune again once the sound fades.",
+            "bak": "After the second D, does the mallet move to E just to its right?",
+            "kurtarma": "If you pause between phrases, practise just D, D, E at even intervals.",
+            "ipucu": "E follows the two Ds.",
+            "yer": "C is bar 5 from the left in the front row. Written to sounding: C4 → C6, D4 → D6, E4 → E6"
+          },
+          "hedef": {
+            "notalar": "C6 E6 D6 D6 E6 D6 C6",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1 1 2",
+            "yer": "Ön sırada soldan 5. çubuk Do. Yazılan ve duyulan: Do4 (C4) → C6, Re4 (D4) → D6, Mi4 (E4) → E6"
+          }
+        }
+      ]
+    }
+  ]
+}

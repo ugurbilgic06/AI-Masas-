@@ -1,0 +1,466 @@
+{
+  "dersler": [
+    {
+      "id": "tambora-1",
+      "enstruman": "tambora",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tamborayı kucağına al",
+      "en": "Set the tambora on your lap",
+      "alt": "İki deriyi dinle ve bagetle başla",
+      "alt_en": "Listen to both heads and start with the stick",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İki yüzü bul",
+          "anlatim": "Dominik merenguesinde kullanılan çift derili tamborayla başlayacağız. Otur ve davulu kucağına yatay yerleştir. Bir deri soluna, öbürü sağına baksın.",
+          "bak": "İki deri de açıkta mı?",
+          "kontrol": "Gövde kucakta yatay ve sabit duruyor.",
+          "kurtarma": "Davul kayarsa dur ve gövdeyi kucağında ortala.",
+          "ipucu": "Deriler iki yana baksın.",
+          "en": {
+            "baslik": "Find both heads",
+            "anlatim": "We’ll start with the double-headed tambora used in Dominican merengue. Sit down and lay the drum across your lap. One head should face left and the other right.",
+            "bak": "Are both heads clear?",
+            "kurtarma": "If the drum slips, stop and center it on your lap.",
+            "ipucu": "Face the heads out to either side."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kulakla kontrol et",
+          "anlatim": "Çalmadan önce her deriye sırayla avucunla hafifçe dokunup sesini dinle. Daha ince ses veren deri solda kalsın. Burada belirli bir nota aramıyoruz.",
+          "bak": "Hangi taraf daha tiz?",
+          "kontrol": "Soldaki deriden daha ince bir ses duyuyorsun.",
+          "kurtarma": "Sağ taraf daha tizse davulun iki ucunu yer değiştir. Farkı duyamazsan gerginliği değiştirmeden tekrar dinle.",
+          "ipucu": "Tiz taraf solda.",
+          "en": {
+            "baslik": "Check the tuning by ear",
+            "anlatim": "Before playing, tap each head lightly in turn with your palm and listen. Keep the higher-sounding head on your left. There’s no specific note to match here.",
+            "bak": "Which side sounds higher?",
+            "kurtarma": "If the right side sounds higher, turn the drum end for end. If you can’t hear a difference, listen again without adjusting the tension.",
+            "ipucu": "Higher head on the left."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bagetle ilk ses",
+          "anlatim": "Bageti sağ eline al. Yavaşça “bir ve iki ve” say. Sayılarda sağ deriye hafifçe vur. Her “ve”de bekle. D sağ deriye baget vuruşu, çizgi sus demek.",
+          "bak": "Baget yalnız deriye mi değiyor?",
+          "kontrol": "İki dolgun ses arasında boşluk duyuyorsun.",
+          "kurtarma": "Keskin bir tık duyarsan bageti çemberden uzaklaştırıp deriye yönelt.",
+          "ipucu": "Bir, bekle, iki, bekle.",
+          "en": {
+            "baslik": "First sound with the stick",
+            "anlatim": "Take the stick in your right hand. Count “one and two and” slowly. Tap the right head on the numbers. Wait on each “and”. D means a stick stroke on the right head. A dash means rest.",
+            "bak": "Does the stick touch only the head?",
+            "kurtarma": "If you hear a sharp click, aim the stick away from the rim and onto the head.",
+            "ipucu": "One, wait, two, wait."
+          },
+          "hedef": {
+            "desen": "D-D-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambora-2",
+      "enstruman": "tambora",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Bagetle iki ayrı ses",
+      "en": "Two sounds with one stick",
+      "alt": "Sağ deriden çembere geç",
+      "alt_en": "Move from the right head to the rim",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Çemberi bul",
+          "anlatim": "Sağ deriyi çevreleyen sert halka çemberdir. “Bir ve iki ve” say. Sayılarda sağ elindeki bagetle yalnız çembere hafifçe vur. Bu sesin işareti T.",
+          "bak": "Baget sert halkaya mı değiyor?",
+          "kontrol": "Kısa ve keskin bir tık duyuyorsun.",
+          "kurtarma": "Deri de ses verirse çemberi gözünle bulup tek vuruş dene.",
+          "ipucu": "Çembere hafifçe dokun.",
+          "en": {
+            "baslik": "Find the rim",
+            "anlatim": "The hard ring around the right head is the rim. Count “one and two and”. On the numbers, lightly tap just the rim with the stick in your right hand. This sound is T.",
+            "bak": "Does the stick touch the hard ring?",
+            "kurtarma": "If the head sounds too, locate the rim by sight and try one tap.",
+            "ipucu": "Tap the rim lightly."
+          },
+          "hedef": {
+            "desen": "T-T-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Deri ve çember",
+          "anlatim": "Birde sağ deriye, ikide sağ çembere bagetle vur. Aradaki ve sondaki “ve”lerde yeni vuruş yapma.",
+          "bak": "İkinci ses daha kısa mı?",
+          "kontrol": "Dolgun sesi kısa bir tık izliyor.",
+          "kurtarma": "Sesler benzerse önce deriyi, sonra sert halkayı bagetle göster. Yeniden çal.",
+          "ipucu": "Önce dolgun ses, sonra tık.",
+          "en": {
+            "baslik": "Head and rim",
+            "anlatim": "Play the right head on one and the right rim on two with the stick. Make no new stroke on either “and”.",
+            "bak": "Is the second sound shorter?",
+            "kurtarma": "If they sound alike, point to the head and then the hard ring with the stick. Play again.",
+            "ipucu": "Full tone first, then a click."
+          },
+          "hedef": {
+            "desen": "D-T-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sırayı ters çevir",
+          "anlatim": "Aynı hızda say. Bu kez birde çembere, ikide deriye vur. İki sesi de sağdaki bagetle çıkar.",
+          "bak": "İlk ses çemberden mi geliyor?",
+          "kontrol": "Tıktan sonra derinin sesi uzuyor.",
+          "kurtarma": "Eski sıraya dönersen başlamadan önce “çember, deri” de.",
+          "ipucu": "T ile başla.",
+          "en": {
+            "baslik": "Reverse the order",
+            "anlatim": "Count at the same speed. This time hit the rim on one and the head on two. Use the stick on your right for both sounds.",
+            "bak": "Does the first sound come from the rim?",
+            "kurtarma": "If you slip back, say “rim, head” before starting.",
+            "ipucu": "Start with T."
+          },
+          "hedef": {
+            "desen": "T-D-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambora-3",
+      "enstruman": "tambora",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol elin cevabı",
+      "en": "The left hand answers",
+      "alt": "Açık avuçla vur ve elleri sırala",
+      "alt_en": "Play with an open palm and alternate hands",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Sol deriyi dinle",
+          "anlatim": "Bageti bir kenara koy. “Bir ve iki ve” sayarken sayılarda sol deriye açık sol avucunla hafifçe vur. Bu vuruşa K diyeceğiz. Elin ağrırsa dur.",
+          "bak": "Avucun deriye mi geliyor?",
+          "kontrol": "Sol elin deriye değdiğinde yumuşak bir ses duyuyorsun.",
+          "kurtarma": "Çembere değersen elini deriye doğru kaydır ve daha hafif vur.",
+          "ipucu": "Sol avuç açık.",
+          "en": {
+            "baslik": "Listen to the left head",
+            "anlatim": "Set the stick aside. Count “one and two and” and tap the left head lightly with your open left palm on the numbers. We’ll call this stroke K. Stop if your hand hurts.",
+            "bak": "Does your palm land on the head?",
+            "kurtarma": "If you touch the rim, move your hand onto the head and tap more gently.",
+            "ipucu": "Keep your left palm open."
+          },
+          "hedef": {
+            "desen": "K-K-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Sağ sorar, sol cevaplar",
+          "anlatim": "Bageti yeniden sağ eline al. Birde sağ deriye bagetle vur. İkide sol deriye avucunla cevap ver. “Ve”lerde bekle.",
+          "bak": "Eller sırayla mı hareket ediyor?",
+          "kontrol": "Baget ve avuç sesleri ayrı ayrı duyuluyor.",
+          "kurtarma": "Sol el erken gelirse ilk “ve”yi yüksek sesle söyle.",
+          "ipucu": "Sağ, bekle, sol, bekle.",
+          "en": {
+            "baslik": "Right calls, left answers",
+            "anlatim": "Pick up the stick with your right hand again. On one, strike the right head with the stick. On two, answer on the left head with your palm. Wait on the “ands”.",
+            "bak": "Do the hands move in turn?",
+            "kurtarma": "If the left hand comes in early, say the first “and” aloud.",
+            "ipucu": "Right, wait, left, wait."
+          },
+          "hedef": {
+            "desen": "D-K-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çembere cevap ver",
+          "anlatim": "Birde sağ çembere bagetle vur. İkide yine sol avuçla sol deriye vur. Avuç sesini rahatça duyacak kadar hafif çal.",
+          "bak": "Çember sesi avuç sesini örtüyor mu?",
+          "kontrol": "Keskin tıktan sonra avuç sesini seçebiliyorsun.",
+          "kurtarma": "Avuç sesi kaybolursa baget vuruşunu hafiflet.",
+          "ipucu": "Tık, ardından sol el.",
+          "en": {
+            "baslik": "Answer the rim",
+            "anlatim": "Tap the right rim with the stick on one. On two, play the left head with your left palm as before. Play softly enough to hear the palm clearly.",
+            "bak": "Does the rim drown out the palm?",
+            "kurtarma": "If the palm gets lost, soften the stick stroke.",
+            "ipucu": "Click, then left hand."
+          },
+          "hedef": {
+            "desen": "T-K-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambora-4",
+      "enstruman": "tambora",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Araya sol eli ekle",
+      "en": "Add the left hand between beats",
+      "alt": "“Ve”leri eşit say ve boşlukları doldur",
+      "alt_en": "Count the “ands” evenly and fill the gaps",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk boşluğu doldur",
+          "anlatim": "“Bir ve iki ve” derken her sözcüğü eşit aralıkla söyle. Sayılarda sağ deriye bagetle vur. Yalnız ilk “ve”de sol deriye avuçla vur.",
+          "bak": "Sol el iki baget vuruşunun tam arasına geliyor mu?",
+          "kontrol": "Eşit aralıklı üç sesin ardından bir boşluk duyuyorsun.",
+          "kurtarma": "Sıkışırsan daha yavaş “sağ, sol, sağ, sus” de ve çal.",
+          "ipucu": "Son “ve” boş.",
+          "en": {
+            "baslik": "Fill the first gap",
+            "anlatim": "Say “one and two and” at even intervals. Play the right head with the stick on the numbers. Tap the left head with your palm only on the first “and”.",
+            "bak": "Does the left hand land halfway between stick strokes?",
+            "kurtarma": "If you rush, say “right, left, right, rest” more slowly and play.",
+            "ipucu": "Rest on the last “and”."
+          },
+          "hedef": {
+            "desen": "DKD-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı geciktir",
+          "anlatim": "Baget yine birde ve ikide sağ deriye vursun. İlk “ve”yi boş bırak. Sol avuç bu kez ikiden sonraki “ve”de sol deriye gelsin.",
+          "bak": "İlk boşluğu korudun mu?",
+          "kontrol": "Sondaki iki ses birbirine daha yakın.",
+          "kurtarma": "Sol el erken girerse önce sadece “iki ve” diyerek sağ ve solu sırala.",
+          "ipucu": "Bir, sus, iki, sol.",
+          "en": {
+            "baslik": "Delay the answer",
+            "anlatim": "Keep the stick on the right head on one and two. Leave the first “and” empty. This time play the left head with your left palm on the “and” after two.",
+            "bak": "Did you keep the first gap?",
+            "kurtarma": "If the left comes in early, practice just “two and” with right then left.",
+            "ipucu": "One, rest, two, left."
+          },
+          "hedef": {
+            "desen": "D-DK",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki boşluğu da doldur",
+          "anlatim": "Her sayıda sağ deriye bagetle, her “ve”de sol deriye avuçla vur. Aynı sırayı birkaç kez tekrarla.",
+          "bak": "İki el arasında bekleme süresi aynı mı?",
+          "kontrol": "Dört ses eşit aralıklarla geliyor.",
+          "kurtarma": "Başta hızlanırsan ilk “ve”den sonra durup o çifti yavaşça tekrarla.",
+          "ipucu": "Sağ sol, sağ sol.",
+          "en": {
+            "baslik": "Fill both gaps",
+            "anlatim": "Play the right head with the stick on one and two, and the left head with your palm on each “and”. Repeat a few times.",
+            "bak": "Is the time between hands even?",
+            "kurtarma": "If you rush at the start, stop after the first “and” and repeat that pair slowly.",
+            "ipucu": "Right left, right left."
+          },
+          "hedef": {
+            "desen": "DKDK",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambora-5",
+      "enstruman": "tambora",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç sesi birleştir",
+      "en": "Combine three sounds",
+      "alt": "Baget yer değiştirirken sol eli düzenli tut",
+      "alt_en": "Keep the left hand steady as the stick changes targets",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Deriden çembere",
+          "anlatim": "Birde sağ deriye bagetle vur. İlk “ve”de sol avuçla sol deriye, ikide bagetle sağ çembere vur. Son “ve”de bekle.",
+          "bak": "Çember sesi ikide mi?",
+          "kontrol": "Üçüncü ses kısa bir tık.",
+          "kurtarma": "Çemberi kaçırırsan sol eli bir tur çıkarıp sağdaki iki hedefi yeniden bul.",
+          "ipucu": "Deri, avuç, çember, sus.",
+          "en": {
+            "baslik": "From head to rim",
+            "anlatim": "On one, strike the right head with the stick. On the first “and”, tap the left head with your left palm. On two, tap the right rim with the stick. Wait on the last “and”.",
+            "bak": "Is the rim sound on two?",
+            "kurtarma": "If you miss the rim, leave out the left hand for one round and find both targets on the right again.",
+            "ipucu": "Head, palm, rim, rest."
+          },
+          "hedef": {
+            "desen": "DKT-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tıktan sonra sol el",
+          "anlatim": "Aynı sırayı çal. Bu kez son “ve”ye de sol avuç ekle. Baget birde sağ deride, ikide sağ çemberde kalsın.",
+          "bak": "Her “ve”de sol el duyuluyor mu?",
+          "kontrol": "Çember sesinin iki yanında da birer avuç sesi var.",
+          "kurtarma": "Son vuruş kaybolursa “iki ve” diyerek yalnız çember ve sol avucu çalış.",
+          "ipucu": "İki “ve” de sol el.",
+          "en": {
+            "baslik": "Left hand after the click",
+            "anlatim": "Play the same sequence. Add a left palm stroke on the last “and” too. Keep the stick strokes on the right head on one and the right rim on two.",
+            "bak": "Can you hear the left hand on each “and”?",
+            "kurtarma": "If the last stroke disappears, count “two and” and practice just the rim and left palm.",
+            "ipucu": "Left hand on both “ands”."
+          },
+          "hedef": {
+            "desen": "DKTK",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çemberden başla",
+          "anlatim": "Sol avuç her “ve”de sol deriye vursun. Sağ elin sırasını değiştir. Birde çembere, ikide deriye bagetle vur.",
+          "bak": "Tık birde mi duyuluyor?",
+          "kontrol": "İlk ses çemberden, üçüncü ses sağ deriden geliyor.",
+          "kurtarma": "Karışırsa “çember, sol, deri, sol” diye söyleyip sonra çal.",
+          "ipucu": "Tık başa geçti.",
+          "en": {
+            "baslik": "Start on the rim",
+            "anlatim": "Keep the left palm on the left head on every “and”. Reverse the right hand order. Tap the rim on one and the head on two with the stick.",
+            "bak": "Do you hear the click on one?",
+            "kurtarma": "If you get mixed up, say “rim, left, head, left” before playing.",
+            "ipucu": "The click comes first."
+          },
+          "hedef": {
+            "desen": "TKDK",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "tambora-6",
+      "enstruman": "tambora",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kısa bir soru ve cevap",
+      "en": "A short call and response",
+      "alt": "İki kalıbı dört sayıda birleştir",
+      "alt_en": "Join two patterns over four beats",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "“Bir ve iki ve” say. Sağ deriye bagetle başla, sol avuçla devam et, sağ çembere bagetle vur. İkiden sonraki “ve”yi boş bırak.",
+          "bak": "Tıktan sonra bekliyor musun?",
+          "kontrol": "Çember sesini yeni bir vuruş izlemiyor.",
+          "kurtarma": "Elin devam ederse son “ve” yerine “sus” de.",
+          "ipucu": "Sorunun sonunda bekle.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Count “one and two and”. Start with the stick on the right head, follow with the left palm, then tap the right rim with the stick. Rest on the “and” after two.",
+            "bak": "Do you wait after the click?",
+            "kurtarma": "If your hand keeps going, say “rest” instead of the last “and”.",
+            "ipucu": "Pause at the end of the call."
+          },
+          "hedef": {
+            "desen": "DKT-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı tek başına çal",
+          "anlatim": "Bu kez “üç ve dört ve” say. Üçte sağ çembere bagetle, “ve”de sol deriye avuçla, dörtte sağ deriye bagetle vur. Son “ve”de bekle.",
+          "bak": "Dörtte hangi ses geliyor?",
+          "kontrol": "Cevap tıkla başlıyor ve dolgun sesle bitiyor.",
+          "kurtarma": "Dörtte çembere dönersen önce yalnız üçte çemberi, dörtte deriyi çal.",
+          "ipucu": "Çember, sol, deri, sus.",
+          "en": {
+            "baslik": "Play the answer alone",
+            "anlatim": "Now count “three and four and”. On three, tap the right rim with the stick. On “and”, play the left head with your palm. On four, play the right head with the stick. Wait on the last “and”.",
+            "bak": "Which sound comes on four?",
+            "kurtarma": "If you return to the rim on four, first play just the rim on three and the head on four.",
+            "ipucu": "Rim, left, head, rest."
+          },
+          "hedef": {
+            "desen": "TKD-",
+            "bolum": 2,
+            "olcu_yazi": "2/4",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kalıbı bağla",
+          "anlatim": "“Bir ve iki ve üç ve dört ve” say. Bagetle sayılarda sırayla sağ deri, çember, çember, sağ deri çal. Sol avuç yalnız birden ve üçten sonraki “ve”lerde sol deriye vursun. Dörtten sonraki “ve”yi sayıp bitir.",
+          "bak": "İki ve üçte aynı tık duyuluyor mu?",
+          "kontrol": "Ortada iki çember sesi var. Başta ve sonda sağ deri duyuluyor.",
+          "kurtarma": "İki tık birbirine yaklaşırsa “iki ve üç” say. Yalnız sayılarda çembere vurup baştan dene.",
+          "ipucu": "İki, bekle, üç.",
+          "en": {
+            "baslik": "Join the two patterns",
+            "anlatim": "Count “one and two and three and four and”. On the numbers, play right head, rim, rim, right head with the stick. Tap the left head with your left palm only on the “ands” after one and three. Count the “and” after four to finish.",
+            "bak": "Do you hear the same click on two and three?",
+            "kurtarma": "If the clicks get too close, count “two and three”. Tap the rim only on the numbers, then start again.",
+            "ipucu": "Two, wait, three."
+          },
+          "hedef": {
+            "desen": "DKT-TKD-",
+            "bolum": 2,
+            "olcu_yazi": "4/4",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

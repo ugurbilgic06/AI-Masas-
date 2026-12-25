@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "bombo-leguero-1",
+      "enstruman": "bombo-leguero",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Davulu yerleştir",
+      "en": "Set up your drum",
+      "alt": "Deriyle kasnağı tanı ve sesi kontrol et.",
+      "alt_en": "Find the head and rim and check the sound.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Face the head upward",
+            "anlatim": "Start with a traditional double-headed Argentine bombo legüero. Set it on its stand with the top head parallel to the floor. Get help if it feels heavy.",
+            "bak": "Is the drum stable on the stand?",
+            "kurtarma": "If it wobbles, stop and reseat it on the stand.",
+            "ipucu": "Keep the top head facing up."
+          },
+          "baslik": "Deriyi yukarı çevir",
+          "anlatim": "İki derili geleneksel Arjantin bombo legüerosuyla başlayalım. Davulu sehpasına yerleştir. Üst deri yere paralel olsun. Davul ağırsa yardım iste.",
+          "bak": "Davul sehpada dengede mi?",
+          "kontrol": "Davul dik duruyor ve sallanmıyor.",
+          "kurtarma": "Sallanıyorsa dur ve davulu sehpaya yeniden oturt.",
+          "ipucu": "Üst deri yukarı baksın."
+        },
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Mallet and stick",
+            "anlatim": "Take the padded mallet in your left hand and the wooden stick in your right. Without striking, point to the head with your left hand and the wooden rim around it with your right.",
+            "bak": "Does the mallet point to the head and the stick to the rim?",
+            "kurtarma": "Put both down. Pick up the mallet with your left hand first.",
+            "ipucu": "Left hand on the head, right hand on the rim."
+          },
+          "baslik": "Tokmak ve baget",
+          "anlatim": "Yumuşak başlı tokmağı sol eline, tahta bageti sağ eline al. Vurmadan sol elle deriyi, sağ elle deriyi çevreleyen tahta kasnağı göster.",
+          "bak": "Tokmak deriye, baget kasnağa mı yöneliyor?",
+          "kontrol": "Sol elde tokmak, sağ elde baget görünüyor.",
+          "kurtarma": "İkisini de bırak. Önce sol eline tokmağı al.",
+          "ipucu": "Sol el deri, sağ el kasnak."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Check tension and sound",
+            "anlatim": "Before playing, look at the head and tension straps. If nothing looks slack, tap the head lightly once with the left mallet. Listen for a low sound. This drum has no fixed tuning note.",
+            "bak": "Does the head sag? Does the stroke sound low?",
+            "kurtarma": "If the head sags or a strap hangs loose, stop playing. Ask an instrument maker to adjust it.",
+            "ipucu": "Play softly. Stop if the sound hurts your ears."
+          },
+          "baslik": "Gerginliği ve sesi kontrol et",
+          "anlatim": "Çalmadan önce deriye ve gergi kayışlarına bak. Belirgin gevşeklik yoksa sol tokmakla deriye hafifçe bir kez vur. Pes sesi dinle. Bu davulun sabit bir akort notası yok.",
+          "bak": "Deride sarkma var mı? Vuruş pes mi duyuluyor?",
+          "kontrol": "Deri gergin görünüyor ve tok bir ses duyuluyor.",
+          "kurtarma": "Deri sarkıyorsa veya kayış boşta kalmışsa çalmayı bırak. Ayar için bir çalgı ustasına danış.",
+          "ipucu": "Hafif vur. Ses kulağını rahatsız ederse dur."
+        }
+      ]
+    },
+    {
+      "id": "bombo-leguero-2",
+      "enstruman": "bombo-leguero",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Düm ve tek",
+      "en": "Dum and tek",
+      "alt": "Pes deri sesini ince kasnak sesinden ayır.",
+      "alt_en": "Tell the low head sound from the higher rim sound.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Dum on the head",
+            "anlatim": "D means dum and a dash means wait one count. Count evenly to four. Tap the head lightly with the left mallet on one and three. Wait on two and four.",
+            "bak": "Does the right hand stay still?",
+            "kurtarma": "If the strokes run together, say dum, wait, dum, wait aloud.",
+            "ipucu": "Keep counting through the dash."
+          },
+          "baslik": "Deride düm",
+          "anlatim": "D harfi düm, çizgi bir sayılık bekleme demek. Dörde kadar eşit say. Bir ve üçte sol tokmakla deriye hafifçe vur. İki ve dörtte bekle.",
+          "bak": "Sağ el bekliyor mu?",
+          "kontrol": "İki pes vuruş arasında bir sayı boş kalıyor.",
+          "kurtarma": "Peş peşe vuruyorsan sesli olarak düm, bekle, düm, bekle de.",
+          "ipucu": "Çizgide saymaya devam et.",
+          "hedef": {
+            "desen": "D - D -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Tek on the rim",
+            "anlatim": "T means tek. Tap the wooden rim lightly with the right stick on one and three. Wait on two and four. Listen for a higher sound than the head makes.",
+            "bak": "Does the stick touch only wood?",
+            "kurtarma": "If you hear a low sound too, stop. Point to the rim again with the stick and tap just the wood.",
+            "ipucu": "Use a light right-hand tap."
+          },
+          "baslik": "Kasnakta tek",
+          "anlatim": "T harfi tek demek. Bir ve üçte sağ bagetle tahta kasnağa hafifçe vur. İki ve dörtte bekle. Deriye göre daha ince bir ses ara.",
+          "bak": "Baget yalnız tahtaya mı değiyor?",
+          "kontrol": "İki kısa, ince ses duyuluyor.",
+          "kurtarma": "Pes ses de gelirse dur. Bagetle kasnağı yeniden göster ve yalnız tahtaya vur.",
+          "ipucu": "Sağ el hafifçe vursun.",
+          "hedef": {
+            "desen": "T - T -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Compare the sounds",
+            "anlatim": "Strike the head with your left hand on one and the rim with your right on three. Listen on two and four without striking again.",
+            "bak": "Do you hear the low sound first and the higher one next?",
+            "kurtarma": "If they sound alike, look at the surface you are about to play before each stroke.",
+            "ipucu": "Dum, wait, tek, wait."
+          },
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Birde sol elle deriye, üçte sağ elle kasnağa vur. İki ve dörtte yeni vuruş yapmadan sesi dinle.",
+          "bak": "Önce pes, sonra ince ses geliyor mu?",
+          "kontrol": "Düm ve tek birbirinden ayırt ediliyor.",
+          "kurtarma": "Sesler benziyorsa her vuruştan önce çalacağın yüzeye bak.",
+          "ipucu": "Düm, bekle, tek, bekle.",
+          "hedef": {
+            "desen": "D - T -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bombo-leguero-3",
+      "enstruman": "bombo-leguero",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Elleri sırayla kullan",
+      "en": "Alternate hands",
+      "alt": "Beklemeden bir sesten ötekine geç.",
+      "alt_en": "Switch sounds without a gap.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "From dum to tek",
+            "anlatim": "Play the head with the left mallet on one and the rim with the right stick on two. Wait on three and four.",
+            "bak": "Does the right hand wait until two?",
+            "kurtarma": "If the hands land together, slowly say left, right first. Then play in that order.",
+            "ipucu": "Two sounds, two counts off."
+          },
+          "baslik": "Dümden teke",
+          "anlatim": "Birde sol tokmakla deriye, ikide sağ bagetle kasnağa vur. Üç ve dörtte bekle.",
+          "bak": "Sağ el ikiye kadar bekliyor mu?",
+          "kontrol": "Pes ve ince ses art arda duyuluyor.",
+          "kurtarma": "Eller birlikte iniyorsa önce yavaşça sol, sağ de. Sonra aynı sırayla çal.",
+          "ipucu": "İki ses, iki sayı boş.",
+          "hedef": {
+            "desen": "D T - -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Start on the rim",
+            "anlatim": "This time play the rim with your right hand on one and the head with your left on two. Wait on three and four.",
+            "bak": "Is the first sound high?",
+            "kurtarma": "If you start on the head again, look at the rim before saying one.",
+            "ipucu": "Right, left, wait, wait."
+          },
+          "baslik": "Kasnaktan başla",
+          "anlatim": "Bu kez birde sağ elle kasnağa, ikide sol elle deriye vur. Üç ve dörtte bekle.",
+          "bak": "İlk ses ince mi?",
+          "kontrol": "Tek sesini hemen düm izliyor.",
+          "kurtarma": "Yine deriyle başlıyorsan bir demeden önce gözünü kasnağa çevir.",
+          "ipucu": "Sağ, sol, bekle, bekle.",
+          "hedef": {
+            "desen": "T D - -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Fill four counts",
+            "anlatim": "Count to four. Play the head with your left hand on one and three and the rim with your right on two and four. Play one sound per count.",
+            "bak": "Is there an extra gap between two and three?",
+            "kurtarma": "If you pause halfway, say dum, tek, dum, tek evenly first. Then play it.",
+            "ipucu": "Switch hands on every count."
+          },
+          "baslik": "Dört sayıyı doldur",
+          "anlatim": "Dörde kadar say. Bir ve üçte sol elle deriye, iki ve dörtte sağ elle kasnağa vur. Her sayıya bir ses koy.",
+          "bak": "İki ile üç arasında fazladan boşluk var mı?",
+          "kontrol": "Düm ve tek eşit aralıklarla sırayla duyuluyor.",
+          "kurtarma": "Ortada duruyorsan önce düm, tek, düm, tek diye eşit aralıklarla söyle. Sonra çal.",
+          "ipucu": "Her sayıda el değiştir.",
+          "hedef": {
+            "desen": "D T D T",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bombo-leguero-4",
+      "enstruman": "bombo-leguero",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Boşlukta saymayı sürdür",
+      "en": "Count through rests",
+      "alt": "Aynı üç vuruşun arasındaki boşluğu taşı.",
+      "alt_en": "Move the rest between the same three strokes.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Rest on two",
+            "anlatim": "Play the head on one. Say two aloud without striking. Play the rim on three and the head on four.",
+            "bak": "Does the rim sound fall on three?",
+            "kurtarma": "If the right hand comes in early, keep both hands still as you say two.",
+            "ipucu": "Dum, wait, tek, dum."
+          },
+          "baslik": "İkide bekle",
+          "anlatim": "Birde deriye vur. İkiyi sesli say ama vurma. Üçte kasnağa, dörtte deriye vur.",
+          "bak": "Kasnak sesi üçe denk geliyor mu?",
+          "kontrol": "Boşluktan sonra tek ve düm art arda geliyor.",
+          "kurtarma": "Sağ el erken girerse iki derken iki elini de hareketsiz tut.",
+          "ipucu": "Düm, bekle, tek, düm.",
+          "hedef": {
+            "desen": "D - T D",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Rest on three",
+            "anlatim": "Play the head on one and the rim on two. Leave three empty. Return to the head with your left hand on four.",
+            "bak": "Does the left hand wait until four?",
+            "kurtarma": "If the last dum comes early, count three aloud and strike as you say four.",
+            "ipucu": "Dum, tek, wait, dum."
+          },
+          "baslik": "Üçte bekle",
+          "anlatim": "Birde deriye, ikide kasnağa vur. Üçü boş bırak. Dörtte sol elle deriye dön.",
+          "bak": "Sol el dörde kadar bekliyor mu?",
+          "kontrol": "Kasnak sesiyle son düm arasında bir sayı boş kalıyor.",
+          "kurtarma": "Son düm erken gelirse üçü yüksek sesle sayıp dört derken vur.",
+          "ipucu": "Düm, tek, bekle, düm.",
+          "hedef": {
+            "desen": "D T - D",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Rest on four",
+            "anlatim": "Play head, rim, head as you count one, two, three. Rest both hands on four.",
+            "bak": "Does the stick hit the rim on four?",
+            "kurtarma": "If you strike on four too, say dum, tek, dum, wait without playing first.",
+            "ipucu": "Count four as well."
+          },
+          "baslik": "Dörtte bekle",
+          "anlatim": "Bir, iki, üç derken sırayla deri, kasnak, deri çal. Dörtte iki elin de beklesin.",
+          "bak": "Dörtte baget kasnağa iniyor mu?",
+          "kontrol": "Üç eşit aralıklı vuruştan sonra yeni ses gelmiyor.",
+          "kurtarma": "Dörtte de vuruyorsan önce çalmadan düm, tek, düm, bekle de.",
+          "ipucu": "Dördü de say.",
+          "hedef": {
+            "desen": "D T D -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bombo-leguero-5",
+      "enstruman": "bombo-leguero",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Altı sayıda iki grup",
+      "en": "Two groups of three",
+      "alt": "Altı eşit sayıyı üçer üçer duy.",
+      "alt_en": "Hear six even counts in groups of three.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Hear each group start",
+            "anlatim": "Count evenly in two groups, one two three, four five six. Play the rim with the right stick only on one and four.",
+            "bak": "Do you wait two counts after the stroke on four too?",
+            "kurtarma": "If four comes early, say two and three separately.",
+            "ipucu": "Tek on one and four."
+          },
+          "baslik": "Grup başlarını duy",
+          "anlatim": "Bir iki üç, dört beş altı diye eşit say. Sağ bagetle yalnız bir ve dörtte kasnağa vur.",
+          "bak": "Dörtteki vuruştan sonra da iki sayı bekliyor musun?",
+          "kontrol": "Her tek sesinden sonra iki sayı boş kalıyor.",
+          "kurtarma": "Dört erken gelirse iki ve üçü ayrı ayrı söyle.",
+          "ipucu": "Bir ve dörtte tek.",
+          "hedef": {
+            "desen": "T - - T - -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Add the head on three",
+            "anlatim": "Play the rim with your right hand on one and four. Strike the head with the left mallet on three. Rest on two, five and six.",
+            "bak": "Do the hands alternate from three to four?",
+            "kurtarma": "If four is late, practise just three and four as left, right. Then count from the start.",
+            "ipucu": "Dum on three, tek on four."
+          },
+          "baslik": "Üçte deriyi ekle",
+          "anlatim": "Bir ve dörtte sağ elle kasnağı çal. Üçte sol tokmakla deriye vur. İki, beş ve altıda bekle.",
+          "bak": "Üçten dörde geçerken eller sırayla mı iniyor?",
+          "kontrol": "Üçteki dümün hemen ardından dörtte tek geliyor.",
+          "kurtarma": "Dört gecikirse yalnız üç ve dördü sol, sağ diye çalış. Sonra baştan say.",
+          "ipucu": "Üçte düm, dörtte tek.",
+          "hedef": {
+            "desen": "T - D T - -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Return to the head on five",
+            "anlatim": "Play the rim on one and four and the head on three and five. Rest on two and six. Listen for dum, tek, dum from three to five.",
+            "bak": "Are the strokes from three to five evenly spaced?",
+            "kurtarma": "If you miss five, play left, right, left while counting three, four, five. Then return to all six counts.",
+            "ipucu": "Rest on six."
+          },
+          "baslik": "Beşte deriye dön",
+          "anlatim": "Bir ve dörtte kasnağa, üç ve beşte deriye vur. İki ve altıyı boş bırak. Üçten beşe kadar düm, tek, düm seslerini dinle.",
+          "bak": "Üçten beşe kadar sesler eşit aralıklı mı?",
+          "kontrol": "Üç, dört ve beşte pes, ince, pes duyuluyor.",
+          "kurtarma": "Beşi kaçırırsan önce üç, dört, beş derken sol, sağ, sol çal. Sonra altı sayıya dön.",
+          "ipucu": "Altıda bekle.",
+          "hedef": {
+            "desen": "T - D T D -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "bombo-leguero-6",
+      "enstruman": "bombo-leguero",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "İki altılı kalıbı tek bir ritim cümlesinde birleştir.",
+      "alt_en": "Join two six-count patterns into one phrase.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Count to six. Play the rim with your right hand on one and four and the head with your left on three and five. Rest on two and six.",
+            "bak": "Do you count six after the dum on five?",
+            "kurtarma": "If you lose the order, say tek, wait, dum, tek, dum, wait.",
+            "ipucu": "The call ends on five. Count through six."
+          },
+          "baslik": "Soruyu çal",
+          "anlatim": "Altıya kadar say. Sağ elle bir ve dörtte kasnağa, sol elle üç ve beşte deriye vur. İki ve altıda bekle.",
+          "bak": "Beşteki dümden sonra altıyı sayıyor musun?",
+          "kontrol": "Soru ince sesle başlıyor ve pes sesle bitiyor.",
+          "kurtarma": "Sıra karışırsa tek, bekle, düm, tek, düm, bekle diye söyle.",
+          "ipucu": "Soru beşte biter. Altıyı da say.",
+          "hedef": {
+            "desen": "T - D T D -",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Answer with two pairs",
+            "anlatim": "Play the rim on one and the head on two. Wait on three and four. Play the rim on five and the head on six.",
+            "bak": "Does the second pair start on five?",
+            "kurtarma": "If you come in early, count three and four aloud. Come in on five with your right hand.",
+            "ipucu": "Tek, dum, wait, wait, tek, dum."
+          },
+          "baslik": "İki çiftle cevap ver",
+          "anlatim": "Birde kasnağa, ikide deriye vur. Üç ve dörtte bekle. Beşte kasnağa, altıda deriye vur.",
+          "bak": "İkinci çift beşte mi başlıyor?",
+          "kontrol": "İki vuruş çifti arasında iki sayı boş kalıyor.",
+          "kurtarma": "Erken başlıyorsan üç ve dördü sesli say. Beşte sağ elle gir.",
+          "ipucu": "Tek, düm, bekle, bekle, tek, düm.",
+          "hedef": {
+            "desen": "T D - - T D",
+            "tempo": 60,
+            "bolum": 1
+          }
+        },
+        {
+          "tur": "vurmali",
+          "en": {
+            "baslik": "Join the two",
+            "anlatim": "Count to six twice. Play the call. Rest on the first six and start the answer on the rim on the very next one. Strike the head on six of the answer and stop.",
+            "bak": "Is there an extra count between the patterns?",
+            "kurtarma": "If you stall at the change, count five, six, one, two and play dum, wait, tek, dum. Then try the whole phrase.",
+            "ipucu": "Rest on the first six and play on the second."
+          },
+          "baslik": "İkisini bağla",
+          "anlatim": "İki kez altıya kadar say. Soruyu çal. İlk altıda bekle ve hemen sonraki birde kasnakla cevaba gir. Cevabın altısında deriye vurup dur.",
+          "bak": "Araya fazladan bir sayı giriyor mu?",
+          "kontrol": "Sorunun son dümüyle cevabın ilk teki arasında yalnız bir sayı boş kalıyor.",
+          "kurtarma": "Geçişte duruyorsan beş, altı, bir, iki diye sayarak düm, bekle, tek, düm çal. Sonra tamamını dene.",
+          "ipucu": "İlk altıda bekle, ikinci altıda vur.",
+          "hedef": {
+            "desen": "T - D T D - T D - - T D",
+            "tempo": 60,
+            "bolum": 1
+          }
+        }
+      ]
+    }
+  ]
+}

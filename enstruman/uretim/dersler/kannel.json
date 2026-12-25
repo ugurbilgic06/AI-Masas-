@@ -1,0 +1,461 @@
+{
+  "dersler": [
+    {
+      "id": "kannel-1",
+      "enstruman": "kannel",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kannel ile tanış",
+      "en": "Meet the kannel",
+      "alt": "Altı teli tanı, akordu kontrol et ve Sol sesini dinle.",
+      "alt_en": "Find the six strings, check the tuning and listen to G.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kısa teller sana yakın",
+          "anlatim": "Bu derslerde Sol majör akortlu, altı telli küçük Estonya kannelini (väikekannel) kullanıyoruz. Dik otur, iki ayağını yan yana yere bas. Çalgıyı kısa teller sana yakın, burgular solda olacak şekilde masaya koy.",
+          "bak": "En uzun tel uzakta mı?",
+          "kontrol": "Gövde sabit, en kısa tel öğrenciye yakın.",
+          "kurtarma": "Çalgı kayarsa altına ince, kaymaz bir örtü ser.",
+          "ipucu": "Kısa tel yakında, burgular solda.",
+          "en": {
+            "baslik": "Short strings close to you",
+            "anlatim": "We use a six-string Estonian small kannel (väikekannel) in G major. Sit upright with both feet side by side on the floor. Set the instrument on a table with the short strings near you and the tuning pins on the left.",
+            "ipucu": "Short string near you, pins on the left.",
+            "bak": "Is the longest string farthest away?",
+            "kurtarma": "If it slides, put a thin non-slip mat under it."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Ellere dayanak bul",
+          "anlatim": "Sol elini burgulara, sağ elini tellerin bağlandığı dar uca daya. En uzun telden en kısaya doğru birden altıya say. Her tel için rahatça uzanan ayrı bir parmak seç. Şimdilik tellere dokunma.",
+          "bak": "Parmaklar tellerin üzerinde serbest mi?",
+          "kontrol": "İki el karşı uçlarda, parmaklar tellere yaslanmıyor.",
+          "kurtarma": "Uzanmak zorsa masa veya sandalye yüksekliğini değiştir. Elin yorulursa ara ver.",
+          "ipucu": "Bir tele hep aynı parmak.",
+          "en": {
+            "baslik": "Find the hand supports",
+            "anlatim": "Rest your left hand on the tuning pins and your right hand on the narrow end where the strings attach. Count from one to six from longest to shortest. Choose a different finger that reaches each string comfortably. Keep clear of the strings for now.",
+            "ipucu": "Use the same finger for each string.",
+            "bak": "Are your fingers free above the strings?",
+            "kurtarma": "If reaching feels awkward, adjust the table or chair height. Rest if your hand tires."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "Her dersin başında nota ve oktav gösteren kromatik akort cihazını aç. En uzun telden başlayıp her teli parmağınla hafifçe çekip bırak. Ses sönünce sıradakine geç. Ekranda sırayla G4, A4, B4, C5, D5, E5 ara.",
+          "bak": "Cihaz tek bir sesi gösterirken ibre ortada mı?",
+          "kontrol": "Teller tek tek duyuluyor, sesler kalından inceye çıkıyor.",
+          "kurtarma": "Ses uyuşmazsa aynı teli yalnız çal. Fark sürerse burguları çevirmeden önce öğretmeninden yardım al. Başka akorttaki çalgıyı bu seslere zorlama.",
+          "ipucu": "Sol, La, Si, Do, Re, Mi.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "At the start of each lesson, turn on a chromatic tuner that shows notes and octaves. Starting with the longest string, gently pluck and release each string. Let the sound fade before moving on. Look for G4, A4, B4, C5, D5, E5 in order.",
+            "ipucu": "G, A, B, C, D, E.",
+            "bak": "Is the needle centered while the tuner shows a single pitch?",
+            "kurtarma": "If a pitch differs, play that string alone again. If it still differs, ask your teacher before turning the pins. Never force an instrument in another tuning to these pitches."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Sol çınlasın",
+          "anlatim": "En uzaktaki birinci teli bir kez çek. Parmağını telden uzak tut. Sol sesi söndükten sonra aynı teli yeniden çal.",
+          "bak": "Parmak tele geri değiyor mu?",
+          "kontrol": "Sol sesi aniden kesilmeden hafifliyor.",
+          "kurtarma": "Ses hemen kesilirse diğer parmakların da telden uzak olduğuna bak.",
+          "ipucu": "Çek, bırak, dinle.",
+          "en": {
+            "baslik": "Let G ring",
+            "anlatim": "Pluck string one, farthest from you. Keep your finger clear. Once G fades, play it again.",
+            "ipucu": "Pluck, release, listen.",
+            "bak": "Does your finger touch the string again?",
+            "kurtarma": "If the sound cuts off, check that your other fingers are also clear."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kannel-2",
+      "enstruman": "kannel",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki tel arasında",
+      "en": "Between two strings",
+      "alt": "Sol ve La ile düzenli bir vuruş kur.",
+      "alt_en": "Keep a steady beat on G and A.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sol sesinden La'ya",
+          "anlatim": "Birinci telde Sol çal. Sana doğru bir tel ilerle. İkinci telde La çalarken Sol çınlamaya devam etsin.",
+          "bak": "İki komşu tel mi titreşiyor?",
+          "kontrol": "Sol sesinin üstüne daha ince bir La geliyor.",
+          "kurtarma": "Ses çok sıçrarsa en uzun telin hemen yanındaki teli yeniden bul.",
+          "ipucu": "La, uzaktan ikinci tel.",
+          "en": {
+            "baslik": "From G to A",
+            "anlatim": "Play G on string one. Move one string closer to you. Play A on string two while G keeps ringing.",
+            "ipucu": "A is second from the far side.",
+            "bak": "Are two adjacent strings vibrating?",
+            "kurtarma": "If the pitch jumps too far, find the string right next to the longest one again."
+          },
+          "hedef": {
+            "notalar": "G4 A4",
+            "tempo": 60,
+            "sureler": "1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Gidiş dönüş",
+          "anlatim": "La ile başla. Yavaşça dörde sayarken her sayıda bir ses çal. La, Sol, La, Sol.",
+          "bak": "Her telin kendi parmağı mı çalışıyor?",
+          "kontrol": "İki ses eşit aralıklarla sırayla duyuluyor.",
+          "kurtarma": "Dönüşte duraksarsan önce yalnız La, Sol çal. Sonra bu ikiliyi tekrarla.",
+          "ipucu": "İnce, kalın, ince, kalın.",
+          "en": {
+            "baslik": "Back and forth",
+            "anlatim": "Start on A. Play one note per count as you count slowly to four. A, G, A, G.",
+            "ipucu": "High, low, high, low.",
+            "bak": "Does each string have its own finger?",
+            "kurtarma": "If you hesitate on the return, play just A, G first. Then repeat the pair."
+          },
+          "hedef": {
+            "notalar": "A4 G4 A4 G4",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Çift Sol",
+          "anlatim": "Aynı hızda Sol, Sol, La, Sol çal. İkinci Sol için birinci teli yeniden çek.",
+          "bak": "İlk iki vuruşta aynı tel mi hareket ediyor?",
+          "kontrol": "Başta iki ayrı Sol duyuluyor, ardından ses yükselip geri dönüyor.",
+          "kurtarma": "İki Sol birleşirse her birini çalarken yüksek sesle say.",
+          "ipucu": "Bir ve ikide Sol.",
+          "en": {
+            "baslik": "Double G",
+            "anlatim": "At the same pace, play G, G, A, G. Pluck string one again for the second G.",
+            "ipucu": "G on one and two.",
+            "bak": "Does the same string move on the first two beats?",
+            "kurtarma": "If the two Gs blend, count aloud as you play each one."
+          },
+          "hedef": {
+            "notalar": "G4 G4 A4 G4",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kannel-3",
+      "enstruman": "kannel",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Üç sesli tepe",
+      "en": "A three-note hill",
+      "alt": "Si telini bul ve yön değiştir.",
+      "alt_en": "Find B and change direction.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Bir tel daha",
+          "anlatim": "Uzaktan kendine doğru ilk üç teli sırayla çek. Sol, La, Si çal. Si, La'nın sana yakın tarafındaki komşusu.",
+          "bak": "Si için uzaktan üçüncü tel mi seçildi?",
+          "kontrol": "Ses basamak basamak inceliyor.",
+          "kurtarma": "Bir basamak atlarsan çalmadan önce üç teli gözünle sırayla izle.",
+          "ipucu": "Si üçüncü telde.",
+          "en": {
+            "baslik": "One more string",
+            "anlatim": "Pluck the first three strings in order from the far side toward you. Play G, A, B. B is next to A on the side closer to you.",
+            "ipucu": "B is on string three.",
+            "bak": "Did you choose the third string from the far side for B?",
+            "kurtarma": "If you skip a step, trace the three strings in order with your eyes before playing."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4",
+            "tempo": 60,
+            "sureler": "1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Geri in",
+          "anlatim": "Üçüncü telde Si ile başla. Senden uzaklaşarak ikinci telde La, birinci telde Sol çal.",
+          "bak": "Hareket en uzun telde bitiyor mu?",
+          "kontrol": "Her yeni ses bir öncekinden kalın.",
+          "kurtarma": "Yön karışırsa önce en uzun teli bul. Oradan iki tel kendine doğru sayıp Si ile başla.",
+          "ipucu": "Si, La, Sol.",
+          "en": {
+            "baslik": "Walk back down",
+            "anlatim": "Start with B on string three. Move away from you to A on string two and G on string one.",
+            "ipucu": "B, A, G.",
+            "bak": "Does the movement end on the longest string?",
+            "kurtarma": "If you lose direction, find the longest string. Count two strings toward you and start on B."
+          },
+          "hedef": {
+            "notalar": "B4 A4 G4",
+            "tempo": 60,
+            "sureler": "1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tepede dön",
+          "anlatim": "Her vuruşa bir ses koy. Sol, La, Si, La, Sol çal. Si'yi yalnız bir kez çekip La'ya dön.",
+          "bak": "Üçüncü telden sonra ikinci tele dönüyor musun?",
+          "kontrol": "Ezgi bir kez yükseliyor ve başladığı seste bitiyor.",
+          "kurtarma": "Dönüşte Si'yi tekrarlarsan önce La, Si, La bölümünü çalış.",
+          "ipucu": "Tepede tek Si.",
+          "en": {
+            "baslik": "Turn at the top",
+            "anlatim": "Play one note per beat. Play G, A, B, A, G. Pluck B just once and return to A.",
+            "ipucu": "Just one B at the top.",
+            "bak": "Do you return to string two after string three?",
+            "kurtarma": "If you repeat B at the turn, practise A, B, A first."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 A4 G4",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kannel-4",
+      "enstruman": "kannel",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Yakındaki üç tel",
+      "en": "The three nearest strings",
+      "alt": "Do, Re ve Mi ile ince sesleri tanı.",
+      "alt_en": "Explore the higher notes C, D and E.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "En kısa telden başla",
+          "anlatim": "Sana en yakın altıncı telde Mi çal. Senden uzaklaşarak beşinci telde Re, dördüncü telde Do çal.",
+          "bak": "Sana en yakın üç teli mi kullanıyorsun?",
+          "kontrol": "Mi, Re, Do sırasıyla kalınlaşıyor.",
+          "kurtarma": "Do'yu bulamazsan en kısa teli de sayarak yakından üçüncü teli bul.",
+          "ipucu": "Yakından sayınca Mi, Re, Do.",
+          "en": {
+            "baslik": "Start on the shortest string",
+            "anlatim": "Play E on string six, closest to you. Move away from you to D on string five and C on string four.",
+            "ipucu": "From the near side, E, D, C.",
+            "bak": "Are you using the three strings closest to you?",
+            "kurtarma": "If you lose C, count from the near side with the shortest string as one. Find the third string."
+          },
+          "hedef": {
+            "notalar": "E5 D5 C5",
+            "tempo": 60,
+            "sureler": "1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Ortadaki komşular",
+          "anlatim": "Ortadaki iki teli bul. Uzak olan üçüncü tel Si, yakın olan dördüncü tel Do. Eşit vuruşlarla Si, Do, Si, Do çal.",
+          "bak": "Ortadaki tellerin iki yanında ikişer tel kalıyor mu?",
+          "kontrol": "Birbirine yakın iki farklı ses sırayla duyuluyor.",
+          "kurtarma": "Aynı sesi duyarsan Si ve Do için seçtiğin parmakları sırayla hareket ettir.",
+          "ipucu": "Si uzakta, Do yakında.",
+          "en": {
+            "baslik": "Middle neighbours",
+            "anlatim": "Find the middle pair. The farther one is string three, B. The nearer one is string four, C. Play B, C, B, C in steady time.",
+            "ipucu": "B is farther away, C is closer.",
+            "bak": "Are there two strings on either side of the middle pair?",
+            "kurtarma": "If you hear the same pitch, move your chosen fingers for B and C in turn."
+          },
+          "hedef": {
+            "notalar": "B4 C5 B4 C5",
+            "tempo": 60,
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Altı tel boyunca",
+          "anlatim": "En uzun telden en kısaya doğru her vuruşta bir tel çek. Sol, La, Si, Do, Re, Mi çal.",
+          "bak": "Si ile Do arasında elin duruyor mu?",
+          "kontrol": "Altı ses duraksamadan kalından inceye çıkıyor.",
+          "kurtarma": "Ortada takılırsan önce Si, Do, Re çal. Sonra Sol sesinden yeniden başla.",
+          "ipucu": "Her vuruşta bir tel yaklaş.",
+          "en": {
+            "baslik": "Across all six strings",
+            "anlatim": "Pluck one string per beat from longest to shortest. Play G, A, B, C, D, E.",
+            "ipucu": "Come one string closer on each beat.",
+            "bak": "Does your hand pause between B and C?",
+            "kurtarma": "If you stumble in the middle, play B, C, D first. Then start again on G."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 C5 D5 E5",
+            "tempo": 60,
+            "sureler": "1 1 1 1 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kannel-5",
+      "enstruman": "kannel",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Uzayan sesler",
+      "en": "Longer notes",
+      "alt": "Bir ve iki vuruşluk sesleri birleştir.",
+      "alt_en": "Combine one-beat and two-beat notes.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Si'ye zaman ver",
+          "anlatim": "Dörde kadar eşit say. Birde Sol, ikide La, üçte Si çal. Dörtte yeniden çekmeden Si'yi dinle.",
+          "bak": "Dörtte parmaklar tellerden uzak mı?",
+          "kontrol": "Si iki vuruş boyunca çınlıyor.",
+          "kurtarma": "Dörtte de çalıyorsan önce “Sol, La, Si, bekle” diye say.",
+          "ipucu": "Üçte çek, dörtte dinle.",
+          "en": {
+            "baslik": "Give B time",
+            "anlatim": "Count evenly to four. Play G on one, A on two and B on three. On four, listen to B without plucking again.",
+            "ipucu": "Pluck on three, listen on four.",
+            "bak": "Are your fingers clear on four?",
+            "kurtarma": "If you play on four too, say “G, A, B, wait” first."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4",
+            "tempo": 60,
+            "sureler": "1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Uzun ses başta",
+          "anlatim": "Beşinci telde Re çal, ikinci vuruşta dinle. Üçte üçüncü telde Si, dörtte dördüncü telde Do çal.",
+          "bak": "Re'den Si'ye geçerken Do telini atlıyor musun?",
+          "kontrol": "Uzun Re'den sonra iki kısa ses duyuluyor.",
+          "kurtarma": "Re'den sonra erken girersen ikinci vuruşu sesli say.",
+          "ipucu": "Re, bekle, Si, Do.",
+          "en": {
+            "baslik": "Start with a long note",
+            "anlatim": "Play D on string five and listen on beat two. Play B on string three on beat three and C on string four on beat four.",
+            "ipucu": "D, wait, B, C.",
+            "bak": "Do you skip the C string going from D to B?",
+            "kurtarma": "If you come in early after D, count beat two aloud."
+          },
+          "hedef": {
+            "notalar": "D5 B4 C5",
+            "tempo": 60,
+            "sureler": "2 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki ölçüyü bağla",
+          "anlatim": "İki kez dörde say. Sol, La, Si, bekle. Re, bekle, Si, Do. Beklerken ses çınlasın, saymaya devam et.",
+          "bak": "Si'den Re'ye geçerken dördüncü tel boşta mı kalıyor?",
+          "kontrol": "İlk ölçünün sonunda ve ikinci ölçünün başında uzun sesler duyuluyor.",
+          "kurtarma": "Re gecikirse ilk ölçünün dördüncü vuruşunda gözünle beşinci teli bul.",
+          "ipucu": "Si ve Re ikişer vuruş.",
+          "en": {
+            "baslik": "Join two bars",
+            "anlatim": "Count to four twice. G, A, B, wait. D, wait, B, C. Keep counting while the sound rings.",
+            "ipucu": "Two beats each for B and D.",
+            "bak": "Do you skip string four going from B to D?",
+            "kurtarma": "If D comes late, locate string five on beat four of the first bar."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 D5 B4 C5",
+            "tempo": 60,
+            "sureler": "1 1 2 2 1 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kannel-6",
+      "enstruman": "kannel",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıda yankı",
+      "en": "Echo by the shore",
+      "alt": "İki cümleden kısa bir ezgi çal.",
+      "alt_en": "Play a short tune in two phrases.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soruyu çal",
+          "anlatim": "Sol, La, Si, bekle. Re, bekle, Si, Do. Bu kez Do'da bitirince ezginin nasıl devam edebileceğini dinle ve düşün.",
+          "bak": "Son iki ses ortadaki iki telden mi geliyor?",
+          "kontrol": "Cümle Si'den Do'ya yükselerek bitiyor.",
+          "kurtarma": "Son ses Re olursa uzaktan dördüncü teli bulup Si, Do geçişini tekrarla.",
+          "ipucu": "Soru Do'da biter.",
+          "en": {
+            "baslik": "Play the question",
+            "anlatim": "G, A, B, wait. D, wait, B, C. This time, listen as you end on C and imagine how the tune might continue.",
+            "ipucu": "The question ends on C.",
+            "bak": "Do the last two notes come from the middle pair?",
+            "kurtarma": "If you end on D, find the fourth string from the far side and repeat B, C."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 D5 B4 C5",
+            "tempo": 60,
+            "sureler": "1 1 2 2 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yanıtı çal",
+          "anlatim": "En kısa telden başla. Mi, Re, Do, bekle. Si, La, Sol, bekle. Her yeni seste senden bir tel uzaklaş.",
+          "bak": "Do çınlarken Si için hazır mısın?",
+          "kontrol": "Sesler alçalıyor, Do ve Sol daha uzun sürüyor.",
+          "kurtarma": "Do'dan sonra kaybolursan ortadaki iki telde Do, bekle, Si çalış.",
+          "ipucu": "Yanıt Mi'den Sol sesine iner.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Start on the shortest string. E, D, C, wait. B, A, G, wait. Move one string away from you with each new note.",
+            "ipucu": "The answer descends from E to G.",
+            "bak": "Are you ready for B while C rings?",
+            "kurtarma": "If you get lost after C, practise C, wait, B on the middle pair."
+          },
+          "hedef": {
+            "notalar": "E5 D5 C5 B4 A4 G4",
+            "tempo": 60,
+            "sureler": "1 1 2 1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kıyıda yankı",
+          "anlatim": "Dört kez dörde say. Sol, La, Si, bekle. Re, bekle, Si, Do. Mi, Re, Do, bekle. Si, La, Sol, bekle. Son Sol kendi kendine sönsün.",
+          "bak": "Sorunun sonundaki Do'dan en kısa tele geçiyor musun?",
+          "kontrol": "Mi gecikmeden giriyor, ezgi başladığı Sol sesine dönüyor.",
+          "kurtarma": "Geçişte durursan yalnız Si, Do, Mi, Re çal. Sonra iki cümleyi yeniden birleştir.",
+          "ipucu": "Do'dan Mi'ye atlarken saymayı sürdür.",
+          "en": {
+            "baslik": "Echo by the shore",
+            "anlatim": "Count four groups of four beats. G, A, B, wait. D, wait, B, C. E, D, C, wait. B, A, G, wait. Let the final G fade naturally.",
+            "ipucu": "Keep counting as you skip from C to E.",
+            "bak": "Do you move from C at the end of the question to the shortest string?",
+            "kurtarma": "If you pause at the join, play just B, C, E, D. Then put both phrases together again."
+          },
+          "hedef": {
+            "notalar": "G4 A4 B4 D5 B4 C5 E5 D5 C5 B4 A4 G4",
+            "tempo": 60,
+            "sureler": "1 1 2 2 1 1 1 1 2 1 1 2"
+          }
+        }
+      ]
+    }
+  ]
+}

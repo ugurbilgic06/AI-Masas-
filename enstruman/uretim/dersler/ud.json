@@ -1,0 +1,462 @@
+{
+  "dersler": [
+    {
+      "id": "ud-1",
+      "enstruman": "ud",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Udla ilk ses",
+      "en": "Your first sound on the oud",
+      "alt": "Udu dengele, mızrabı tut ve boş Re çal.",
+      "alt_en": "Balance the oud, hold the risha and play open D.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Udu dengele",
+          "anlatim": "Bu derslerde standart Arap akortlu, altı tel gruplu, 11 telli ud kullanıyoruz. Kolsuz bir sandalyeye otur. Udu kucağında dengele. Ön yüzü dik, sapı yere paralel olsun.",
+          "ipucu": "Omuzlarını rahat bırak.",
+          "bak": "Sap aşağı kayıyor mu?",
+          "kontrol": "Ud kucakta sabit duruyor.",
+          "kurtarma": "Ud kayıyorsa sağ ayağını bir ayak sehpasına koy.",
+          "en": {
+            "baslik": "Balance the oud",
+            "anlatim": "We use an 11-string, six-course oud in standard Arabic tuning. Sit on an armless chair. Balance the oud on your lap with its face upright and its neck parallel to the floor.",
+            "ipucu": "Relax your shoulders.",
+            "bak": "Does the neck drop?",
+            "kurtarma": "If the oud slips, rest your right foot on a footstool."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Mızrabı tut",
+          "anlatim": "Mızrabı sağ başparmağınla işaret parmağın arasına al. Diğer parmaklarını mızrabın çevresine kıvır. Ucunu tellere yaklaştır.",
+          "ipucu": "Başparmağın hafif bükülü olsun.",
+          "bak": "Mızrabın ucu görünüyor mu?",
+          "kontrol": "Mızrap ucu tellere dönük.",
+          "kurtarma": "Elin kasılırsa dur, dinlen ve mızrabı daha gevşek tut.",
+          "en": {
+            "baslik": "Hold the risha",
+            "anlatim": "Hold the pick, called a risha, between your right thumb and index finger. Curl your other fingers around it. Bring the tip close to the strings.",
+            "ipucu": "Keep your thumb slightly bent.",
+            "bak": "Can you see the tip?",
+            "kurtarma": "If your hand tenses up, pause, rest and loosen your grip."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Boş Re’yi dinle",
+          "anlatim": "Önce akort cihazıyla boş telleri kontrol et. İnceden kalına C4, G3, D3, A2, F2 ve C2 duyulmalı. Udun Türk akortluysa telleri kendin zorlama, akort için bir udiye ya da çalgı yapımcısına danış. En ince çiftten başlayarak Do, Sol, Re diye say. Sol elinle tellere basma. Üçüncü çiftin iki telini tek bir aşağı vuruşla çal. Burada nota adları duyduğun sesi gösterir. Bu Re, D3’tür.",
+          "ipucu": "Boş telde sol el basmaz.",
+          "bak": "Mızrap hangi çiftten geçiyor?",
+          "kontrol": "Tek bir Re sesi çınlıyor.",
+          "kurtarma": "Başka bir ses karışırsa üçüncü çifti yeniden say ve yalnız o çifte vur.",
+          "en": {
+            "baslik": "Listen to open D",
+            "anlatim": "First check the open strings with a tuner. From highest to lowest, they should sound C4, G3, D3, A2, F2 and C2. If your oud is in Turkish tuning, don’t force the strings. Ask an oud player or luthier for help with tuning. Count from the thinnest pair, C, G, D. Play both strings of the third pair in one downstroke without pressing with your left hand. Note names here refer to sounding pitches. This D is D3.",
+            "ipucu": "Leave the strings open.",
+            "bak": "Which pair does the pick cross?",
+            "kurtarma": "If another note sounds, count back to the third pair and strike only that pair.",
+            "yer": "open D on pair 3"
+          },
+          "hedef": {
+            "notalar": "D3",
+            "tempo": 60,
+            "yer": "3. çiftte Re boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ud-2",
+      "enstruman": "ud",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Mızrapla düzenli vuruş",
+      "en": "Steady picking",
+      "alt": "Re çiftinde aşağı ve yukarı vuruşları birleştir.",
+      "alt_en": "Combine downstrokes and upstrokes on the D pair.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Aşağı vur",
+          "anlatim": "Dörde kadar say. Her sayıda boş Re çiftine aşağı vur. Mızrabı geri getirirken tellere değme.",
+          "ipucu": "Her sayıya bir ses ver.",
+          "bak": "Dönüşte bir ses daha çıkıyor mu?",
+          "kontrol": "Re sesleri eşit aralıklarla geliyor.",
+          "kurtarma": "Araya ses girerse dönüşte mızrabı tellerden uzak tut.",
+          "en": {
+            "baslik": "Play downstrokes",
+            "anlatim": "Count to four. Play open D with a downstroke on each count. Bring the pick back silently.",
+            "ipucu": "One sound per count.",
+            "bak": "Is there an extra sound on the return?",
+            "kurtarma": "If you hear an extra note, bring the pick back clear of the strings.",
+            "yer": "open D on pair 3"
+          },
+          "hedef": {
+            "notalar": "D3 D3 D3 D3",
+            "tempo": 60,
+            "yer": "3. çiftte Re boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dönüşü seslendir",
+          "anlatim": "Boş Re çiftine önce aşağı vur. İkinci sayıda aynı çifti yukarı doğru çal.",
+          "ipucu": "Aşağı, yukarı.",
+          "bak": "Yukarı çıkarken aynı çifte mi değiyorsun?",
+          "kontrol": "İki vuruşta da aynı Re duyuluyor.",
+          "kurtarma": "Yukarı vuruş boşa giderse ilk vuruştan sonra dur ve mızrabın ucunu Re çiftinin altına getir.",
+          "en": {
+            "baslik": "Sound the return stroke",
+            "anlatim": "Play open D with a downstroke. On the second count, play the same pair with an upstroke.",
+            "ipucu": "Down, up.",
+            "bak": "Do you touch the same pair on the way up?",
+            "kurtarma": "If you miss the upstroke, pause after the first stroke and bring the tip just below the D pair.",
+            "yer": "open D on pair 3"
+          },
+          "hedef": {
+            "notalar": "D3 D3",
+            "tempo": 60,
+            "yer": "3. çiftte Re boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Yön değiştir",
+          "anlatim": "Boş Re’de aşağı, yukarı, aşağı, yukarı çal. Her vuruşta metronomun bir tıkını izle.",
+          "ipucu": "Dönüşe de bir sayım ayır.",
+          "bak": "Mızrap her tıkta yön değiştiriyor mu?",
+          "kontrol": "Yukarı vuruşlar aceleye gelmiyor.",
+          "kurtarma": "Hızlanırsan önce mızrapsız say, sonra çal.",
+          "en": {
+            "baslik": "Alternate strokes",
+            "anlatim": "Play open D down, up, down, up. Match each stroke to one click of the metronome.",
+            "ipucu": "Give the return a full beat.",
+            "bak": "Does the pick change direction on each click?",
+            "kurtarma": "If you rush, count along without the pick first, then play.",
+            "yer": "open D on pair 3"
+          },
+          "hedef": {
+            "notalar": "D3 D3 D3 D3",
+            "tempo": 60,
+            "yer": "3. çiftte Re boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ud-3",
+      "enstruman": "ud",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Re’den Sol’e geçiş",
+      "en": "From D to G",
+      "alt": "İki komşu tel çiftini kulaktan ayırt et.",
+      "alt_en": "Tell two adjacent pairs apart by ear.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Boş Sol’ü bul",
+          "anlatim": "En ince Do çiftinin hemen yanındaki ikinci çifti bul. Sol elinle basmadan iki kez aşağı vur. Duyduğun Sol, G3’tür.",
+          "ipucu": "İnce uçtan ikinci çift.",
+          "bak": "Sol el tellere dokunuyor mu?",
+          "kontrol": "Sol sesi kesilmeden çınlıyor.",
+          "kurtarma": "Ses boğuksa sol elini tellerden çek ve tekrar çal.",
+          "en": {
+            "baslik": "Find open G",
+            "anlatim": "Find the second pair, next to the thinnest C pair. Play two downstrokes without pressing with your left hand. You hear G3.",
+            "ipucu": "Second pair from the thin end.",
+            "bak": "Is your left hand touching the strings?",
+            "kurtarma": "If the sound is muffled, take your left hand off the strings and try again.",
+            "yer": "open G on pair 2"
+          },
+          "hedef": {
+            "notalar": "G3 G3",
+            "tempo": 60,
+            "yer": "2. çiftte Sol boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki sesi karşılaştır",
+          "anlatim": "Üçüncü çifte aşağı vur. Sonra ikinci çifte aşağı vur. Re’den Sol’e çıkışı dinle.",
+          "ipucu": "Önce kalın, sonra ince.",
+          "bak": "Mızrap yan çifte geçiyor mu?",
+          "kontrol": "İkinci ses daha ince geliyor.",
+          "kurtarma": "Ses kalınlaşıyorsa çiftleri ince Do’dan başlayarak yeniden say.",
+          "en": {
+            "baslik": "Compare two pitches",
+            "anlatim": "Play a downstroke on the third pair, then one on the second. Listen for the rise from D to G.",
+            "ipucu": "Low, then high.",
+            "bak": "Does the pick move to the adjacent pair?",
+            "kurtarma": "If the sound gets lower, count the pairs again from high C.",
+            "yer": "open D on pair 3 / open G on pair 2"
+          },
+          "hedef": {
+            "notalar": "D3 G3",
+            "tempo": 60,
+            "yer": "3. çiftte Re boş / 2. çiftte Sol boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re’ye dön",
+          "anlatim": "Her tıkta aşağı vur. Re, Re, Sol, Sol, Re çal. Son Re’yi ilk sesle karşılaştır.",
+          "ipucu": "Çiftleri üç, üç, iki, iki, üç diye say.",
+          "bak": "Son vuruşta hangi çifttesin?",
+          "kontrol": "Başta ve sonda aynı ses duyuluyor.",
+          "kurtarma": "Geçişte duraksarsan önce yalnız Re, Sol, Re çal.",
+          "en": {
+            "baslik": "Return to D",
+            "anlatim": "Use a downstroke on each click. Play D, D, G, G, D. Compare the last D with the first sound.",
+            "ipucu": "Count pairs three, three, two, two, three.",
+            "bak": "Which pair do you finish on?",
+            "kurtarma": "If you hesitate, play just D, G, D first.",
+            "yer": "open D on pair 3 / open G on pair 2"
+          },
+          "hedef": {
+            "notalar": "D3 D3 G3 G3 D3",
+            "tempo": 60,
+            "yer": "3. çiftte Re boş / 2. çiftte Sol boş"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ud-4",
+      "enstruman": "ud",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Orta parmakla Mi",
+      "en": "E with the middle finger",
+      "alt": "Perdesiz sapta Re’den bir tam ses yukarı çık.",
+      "alt_en": "Move a whole step above D on the fretless neck.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sol eli hazırla",
+          "anlatim": "Sol başparmağını sapın arkasına, burgulara yakın uçta hafifçe daya. Elinde küçük bir top varmış gibi parmaklarını yuvarla. Orta parmağını Re çiftinin üzerinde hazırla.",
+          "ipucu": "Sapı sıkma.",
+          "bak": "Parmaklar kavisli mi?",
+          "kontrol": "Orta parmak Re çiftine yukarıdan uzanıyor.",
+          "kurtarma": "Elin yorulursa ara ver. Yeniden başlarken başparmağını gevşet.",
+          "en": {
+            "baslik": "Prepare your left hand",
+            "anlatim": "Rest your left thumb lightly behind the neck near the pegs. Curve your fingers as if holding a small ball. Get your middle finger ready over the D pair.",
+            "ipucu": "Avoid squeezing the neck.",
+            "bak": "Are your fingers curved?",
+            "kurtarma": "If your hand gets tired, take a break. Relax your thumb as you start again."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’nin yerini bul",
+          "anlatim": "Boş Re çal. Orta parmağının ucuyla Re çiftinin iki teline birlikte bas. Mi, boş Re’den bir tam ses yukarıda. Tel boyu 58 ile 61 cm arasındaysa üst eşikten gövdeye doğru yaklaşık 6,5 cm ileride dene. Tekrar vur. Bu ses Mi, yani E3.",
+          "ipucu": "Re ile Mi arasında iki yarım ses var.",
+          "bak": "Parmak ucu iki teli de kaplıyor mu?",
+          "kontrol": "Re’den Mi’ye çıkarken iki tel tek ses gibi duyuluyor.",
+          "kurtarma": "Ses çatallanırsa parmak ucunu iki telin ortasına getir ve ikisine eşit bas. Mi örnek sesten kalınsa parmağını gövdeye, inceyse burgulara doğru azıcık kaydır.",
+          "en": {
+            "baslik": "Find E",
+            "anlatim": "Play open D. Press both D strings together with the tip of your middle finger. E is a whole step above open D. If the scale length is between 58 and 61 cm, try about 6.5 cm from the nut toward the body. Pick again. This is E3.",
+            "ipucu": "D to E is two half steps.",
+            "bak": "Does your fingertip cover both strings?",
+            "kurtarma": "If you hear two pitches, center your fingertip over the pair and press evenly. If your E sounds lower than the example, slide your finger slightly toward the body. If it sounds higher, slide it slightly toward the pegs.",
+            "yer": "open D, E middle finger on pair 3"
+          },
+          "hedef": {
+            "notalar": "D3 E3",
+            "tempo": 50,
+            "yer": "3. çiftte Re boş, Mi orta parmak"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Mi’yi yeniden bul",
+          "anlatim": "Re, Mi, Re, Mi çal. Her Re’de orta parmağını kaldır. Her Mi’de aynı yere bas. Her sese bir aşağı vuruş ver.",
+          "ipucu": "Parmağın sapa yakın kalsın.",
+          "bak": "Parmak her seferinde aynı yere iniyor mu?",
+          "kontrol": "İki Mi aynı yükseklikte duyuluyor.",
+          "kurtarma": "İkinci Mi farklıysa ilk Mi’yi bulduğun noktaya bakarak yavaşça tekrarla.",
+          "en": {
+            "baslik": "Find E again",
+            "anlatim": "Play D, E, D, E. Lift your middle finger for each D and return to the same spot for each E. Use one downstroke per note.",
+            "ipucu": "Keep your finger close to the neck.",
+            "bak": "Does the finger land in the same spot each time?",
+            "kurtarma": "If the second E sounds different, watch where you found the first E and repeat slowly.",
+            "yer": "open D, E middle finger on pair 3"
+          },
+          "hedef": {
+            "notalar": "D3 E3 D3 E3",
+            "tempo": 50,
+            "yer": "3. çiftte Re boş, Mi orta parmak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ud-5",
+      "enstruman": "ud",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Yüzük parmağıyla Fa",
+      "en": "F with the ring finger",
+      "alt": "Mi ile Fa arasındaki yarım sesi duy.",
+      "alt_en": "Hear the half step between E and F.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Mi’den Fa’ya",
+          "anlatim": "Re çiftinde orta parmağınla Mi çal. Hemen yanında, gövdeye doğru yarım ses ileride yüzük parmağınla iki tele basıp çal. Bu ses Fa, yani F3.",
+          "ipucu": "Fa, Mi’ye çok yakın.",
+          "bak": "Yüzük parmağı aynı çiftte mi?",
+          "kontrol": "Mi’den Fa’ya küçük bir çıkış duyuluyor.",
+          "kurtarma": "Aralık büyük gelirse yüzük parmağını Mi’ye biraz yaklaştır.",
+          "en": {
+            "baslik": "From E to F",
+            "anlatim": "Play E with your middle finger on the D pair. Press both strings with your ring finger a half step farther toward the body and play. This is F3.",
+            "ipucu": "F is very close to E.",
+            "bak": "Is your ring finger on the same pair?",
+            "kurtarma": "If the gap sounds too wide, move your ring finger a little closer to the E position.",
+            "yer": "E middle finger, F ring finger on pair 3"
+          },
+          "hedef": {
+            "notalar": "E3 F3",
+            "tempo": 50,
+            "yer": "3. çiftte Mi orta parmak, Fa yüzük parmağı"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki aralığı dinle",
+          "anlatim": "Aynı çiftte boş Re, orta parmakla Mi, yüzük parmağıyla Fa çal. Her sese bir tık ayır.",
+          "ipucu": "Tam ses, sonra yarım ses.",
+          "bak": "Sol el aynı çiftte kalıyor mu?",
+          "kontrol": "Re’den Mi’ye çıkış, Mi’den Fa’ya çıkıştan daha büyük duyuluyor.",
+          "kurtarma": "Farkı duyamazsan önce Re ile Mi’yi, sonra Mi ile Fa’yı ayrı ayrı çal.",
+          "en": {
+            "baslik": "Listen to the two intervals",
+            "anlatim": "On the same pair, play open D, E with your middle finger and F with your ring finger. Give each note one click.",
+            "ipucu": "Whole step, then half step.",
+            "bak": "Does the left hand stay on the same pair?",
+            "kurtarma": "If the difference is hard to hear, play D to E and E to F separately.",
+            "yer": "open D, E middle finger, F ring finger on pair 3"
+          },
+          "hedef": {
+            "notalar": "D3 E3 F3",
+            "tempo": 50,
+            "yer": "3. çiftte Re boş, Mi orta parmak, Fa yüzük parmağı"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Fa’dan aşağı in",
+          "anlatim": "Re çiftinde yüzük parmağınla Fa çal. Yüzük parmağını kaldırıp orta parmağınla Mi çal. Sonra çifti boş bırakıp Re’ye vur.",
+          "ipucu": "Yüzük, orta, boş.",
+          "bak": "Re’de iki parmak da kalkıyor mu?",
+          "kontrol": "Ses basamak basamak kalınlaşıyor.",
+          "kurtarma": "Mi yerine Re duyarsan ikinci vuruştan önce orta parmağının iki tele de bastığına bak.",
+          "en": {
+            "baslik": "Step down from F",
+            "anlatim": "Play F with your ring finger on the D pair. Lift it and play E with your middle finger. Release the pair and play open D.",
+            "ipucu": "Ring, middle, open.",
+            "bak": "Are both fingers off the strings for D?",
+            "kurtarma": "If you hear D instead of E, check that your middle finger presses both strings before the second stroke.",
+            "yer": "open D, E middle finger, F ring finger on pair 3"
+          },
+          "hedef": {
+            "notalar": "F3 E3 D3",
+            "tempo": 50,
+            "yer": "3. çiftte Re boş, Mi orta parmak, Fa yüzük parmağı"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ud-6",
+      "enstruman": "ud",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Dört sesle kısa ezgi",
+      "en": "A short tune with four notes",
+      "alt": "İki küçük cümleyi birleştir ve son Re’yi uzat.",
+      "alt_en": "Join two short phrases and hold the last D.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Sol’e çık",
+          "anlatim": "Re, Mi, Fa, Sol çal. İlk üç ses üçüncü çiftte. Sol için boş ikinci çifte geç. Her tıkta bir aşağı vuruş yap.",
+          "ipucu": "Çifti yalnız Sol’de değiştir.",
+          "bak": "Mızrap ne zaman yan çifte geçiyor?",
+          "kontrol": "Ezgi kesilmeden inceliyor.",
+          "kurtarma": "Sol boğuksa yüzük parmağının komşu çifte değip değmediğine bak.",
+          "en": {
+            "baslik": "Climb to G",
+            "anlatim": "Play D, E, F, G. Play the first three notes on the third pair. Switch to the open second pair for G. Play one downstroke per click.",
+            "ipucu": "Change pairs only for G.",
+            "bak": "When does the pick move to the next pair?",
+            "kurtarma": "If G sounds muted, check whether your ring finger is touching the neighboring pair.",
+            "yer": "open D, E middle finger, F ring finger on pair 3 / open G on pair 2"
+          },
+          "hedef": {
+            "notalar": "D3 E3 F3 G3",
+            "tempo": 50,
+            "yer": "3. çiftte Re boş, Mi orta parmak, Fa yüzük parmağı / 2. çiftte Sol boş"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevabı çal",
+          "anlatim": "Re çiftine dön. Fa, Mi, Fa, Re çal. Son Re’ye bir kez vur ve iki vuruş boyunca çınlamasına izin ver.",
+          "ipucu": "Fa’dan doğrudan boş Re’ye in.",
+          "bak": "Son Re’de mızrap bekliyor mu?",
+          "kontrol": "Son ses diğerlerinden uzun sürüyor.",
+          "kurtarma": "Araya Mi girerse son Fa’dan sonra iki parmağını birlikte kaldır.",
+          "en": {
+            "baslik": "Play the answer",
+            "anlatim": "Return to the D pair. Play F, E, F, D. Pick the last D once and let it ring for two beats.",
+            "ipucu": "Go straight from F to open D.",
+            "bak": "Does the pick wait on the last D?",
+            "kurtarma": "If an extra E slips in, lift both fingers together after the last F.",
+            "yer": "open D, E middle finger, F ring finger on pair 3"
+          },
+          "hedef": {
+            "notalar": "F3 E3 F3 D3",
+            "tempo": 50,
+            "yer": "3. çiftte Re boş, Mi orta parmak, Fa yüzük parmağı",
+            "sureler": "1 1 1 2"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cümleleri birleştir",
+          "anlatim": "Önce sesleri söyle. Re, Mi, Fa, Sol, Fa, Mi, Fa, Re. Şimdi aynı sırayla çal. Sol’den sonra ara verme. Son Re’yi iki vuruş tut.",
+          "ipucu": "Sol’e çık, Fa’ya dön, Re’de bitir.",
+          "bak": "Sol’den sonra mızrap üçüncü çifte dönüyor mu?",
+          "kontrol": "Sol’den Fa’ya geçerken tempo bozulmuyor ve son Re uzuyor.",
+          "kurtarma": "Dönüş aksarsa önce Fa, Sol, Fa çal. Sonra ezgiyi baştan dene.",
+          "en": {
+            "baslik": "Join the phrases",
+            "anlatim": "Say the notes first. D, E, F, G, F, E, F, D. Now play them in order. Keep going after G. Hold the last D for two beats.",
+            "ipucu": "Climb to G, return to F and finish on D.",
+            "bak": "Does the pick return to the third pair after G?",
+            "kurtarma": "If the return is tricky, play F, G, F first. Then try the tune from the start.",
+            "yer": "open D, E middle finger, F ring finger on pair 3 / open G on pair 2"
+          },
+          "hedef": {
+            "notalar": "D3 E3 F3 G3 F3 E3 F3 D3",
+            "tempo": 50,
+            "yer": "3. çiftte Re boş, Mi orta parmak, Fa yüzük parmağı / 2. çiftte Sol boş",
+            "sureler": "1 1 1 1 1 1 1 2"
+          }
+        }
+      ]
+    }
+  ]
+}

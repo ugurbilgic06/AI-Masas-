@@ -1,0 +1,582 @@
+{
+ "dersler": [
+  {
+   "id": "autoharp-1",
+   "enstruman": "autoharp",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Telleri tanı, Do majörü duy",
+   "en": "Meet the strings and hear C major",
+   "alt": "Akort kontrolü, Fa telinde ritim, tutuş ve ilk tarama",
+   "alt_en": "Check tuning, play a rhythm on F, hold the harp and strum",
+   "dk": 9,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Çalgını tanı",
+     "anlatim": "Bu derslerde 36 telli, 21 akor düğmeli kromatik Autoharp kullanıyoruz. Çalgıyı teller yukarı bakacak şekilde masaya koy. Tellerin yanındaki nota şeridini ve akort burgularını bul.",
+     "bak": "Nota şeridini görebiliyor musun?",
+     "kontrol": "Çalgı masada sabit, teller yukarı bakıyor.",
+     "kurtarma": "Şerit görünmüyorsa tellerin gövdeye bağlandığı uca bak.",
+     "ipucu": "Şeritteki adlar tellere ait.",
+     "en": {
+      "baslik": "Meet your harp",
+      "anlatim": "We’ll use a 36-string chromatic autoharp with 21 chord buttons. Lay it strings up on a table. Find the note strip beside the strings and the tuning pins.",
+      "ipucu": "The strip names the strings.",
+      "bak": "Can you see the note strip?",
+      "kurtarma": "If you can’t see the strip, look at the end where the strings are anchored."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Çalmadan önce akordu kontrol et",
+     "anlatim": "Kromatik akort cihazını aç. Düğmelere basmadan en kalın sesli Fa telinden başla. Telleri tek tek çek. Her telde ekrandaki adı şeritle karşılaştır ve ibrenin ortada olduğunu kontrol et.",
+     "bak": "Her teli ayrı mı çekiyorsun?",
+     "kontrol": "Her çekişte tek bir tel duyuluyor.",
+     "kurtarma": "Ad uyuşmazsa veya ibre ortalanmazsa dur. Burguları rastgele çevirme. Çalmadan önce bir öğretmenden akort yardımı al.",
+     "ipucu": "Yüzünü tellere yaklaştırma.",
+     "en": {
+      "baslik": "Check tuning before playing",
+      "anlatim": "Turn on a chromatic tuner. Leave the buttons up and start with the lowest F. Pluck one string at a time. Match each displayed name to the strip and check that the needle is centered.",
+      "ipucu": "Keep your face away from the strings.",
+      "bak": "Are you plucking one string at a time?",
+      "kurtarma": "If a name differs or the needle stays off center, stop. Don’t guess which way to turn the pins. Get tuning help from a teacher before playing."
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "En pes Fa ile başla",
+     "anlatim": "Çalgı masada kalsın. Düğmelere basmadan en pes Fa telini sağ başparmağınla çek. F2 F2 F2 çal. Bir, iki ve üçte teli çek, son sesi dört boyunca da dinle.",
+     "bak": "Dörtte tel hâlâ çınlıyor mu?",
+     "kontrol": "İki kısa Fa’dan sonra uzun bir Fa duyuluyor.",
+     "kurtarma": "Yan tel de duyulursa başparmağını Fa teline daha yakın tut.",
+     "ipucu": "Üçüncü sesi iki vuruş uzat.",
+     "en": {
+      "baslik": "Start on the lowest F",
+      "anlatim": "Keep the harp on the table. With all buttons released, pluck the lowest F string with your right thumb. Play F2 F2 F2. Pluck on one, two and three, then let the last note ring through four.",
+      "bak": "Is the string still ringing on four?",
+      "kurtarma": "If another string sounds too, keep your thumb closer to the F string.",
+      "ipucu": "Hold the third note for two beats."
+     },
+     "hedef": {
+      "notalar": "F2 F2 F2",
+      "sureler": "1 1 2",
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Sol bacağından destek al",
+     "anlatim": "Otur. Çalgıyı sol bacağına oturt. Burgulu ucu sol omzuna yasla, teller dışa baksın. Sol kolunu gövdenin çevresinden uzatıp sol elini düğmelere getir.",
+     "bak": "Sağ elin düğmelerin üstündeki tellere rahatça ulaşıyor mu?",
+     "kontrol": "Gövde sol bacakta sabit ve sol el düğmelerde.",
+     "kurtarma": "Omzun yorulursa çalgıyı masaya bırakıp dinlen.",
+     "ipucu": "Ağırlığı bacağın taşısın.",
+     "en": {
+      "baslik": "Rest it on your left thigh",
+      "anlatim": "Sit down. Rest the harp on your left thigh with the tuning pin end against your left shoulder and the strings facing out. Reach your left arm around the body to the buttons.",
+      "ipucu": "Let your thigh take the weight.",
+      "bak": "Can your right hand easily reach the strings above the buttons?",
+      "kurtarma": "If your shoulder tires, set the harp on the table and rest."
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Do majörü tara",
+     "anlatim": "F ile G arasındaki sade C düğmesini bul. Sol orta parmağınla basılı tut. Sağ başparmağını akor çubuklarının üstündeki tellerde kalın seslerden ince seslere doğru bir kez gezdir. Buna tarama diyoruz. Dörde kadar sayıp sesi dinle.",
+     "bak": "Tarama başlamadan C tam indi mi?",
+     "kontrol": "Akor tek hareketle duyulup uzuyor.",
+     "kurtarma": "Sesler karışırsa C7 veya Cm yerine sade C’ye bastığını kontrol et. Düğme tam inince tara.",
+     "ipucu": "Önce bas, sonra tara.",
+     "en": {
+      "baslik": "Strum C major",
+      "anlatim": "Find the plain C button between F and G. Hold it down with your left middle finger. Sweep your right thumb once from low to high across the strings above the chord bars. That’s a strum. Count to four as you listen.",
+      "ipucu": "Press first, then strum.",
+      "bak": "Is C fully down before the strum starts?",
+      "kurtarma": "If the sound is muddled, check that you have plain C instead of C7 or Cm. Strum once the button is fully down."
+     },
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A - - -",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "autoharp-2",
+   "enstruman": "autoharp",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Dört vuruşta Do",
+   "en": "C in four beats",
+   "alt": "Do majörde bir, iki ve dört tarama",
+   "alt_en": "Strum C major once, twice and four times per bar",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "Birde çal, sesi dinle",
+     "anlatim": "C’yi sol orta parmağınla basılı tut. Birde sağ başparmağınla kalından inceye tara. İki, üç, dört derken yeniden çalmadan sesi dinle.",
+     "bak": "İkide sağ elin tellerden uzak mı?",
+     "kontrol": "Tek taramanın sesi sayarken yavaşça azalıyor.",
+     "kurtarma": "Dönüşte ikinci bir ses çıkarsa başparmağını tellerden kaldırarak geri getir.",
+     "ipucu": "Ses uzarken saymayı sürdür.",
+     "en": {
+      "baslik": "Play on one and listen",
+      "anlatim": "Hold C with your left middle finger. On one, strum low to high with your right thumb. Listen without strumming again as you count two, three, four.",
+      "ipucu": "Keep counting as the chord rings.",
+      "bak": "Is your right hand clear of the strings on two?",
+      "kurtarma": "If you hear a second stroke on the return, lift your thumb clear as you bring it back."
+     },
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A - - -",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Bir ve üçte tara",
+     "anlatim": "C’yi basılı tut. A - A - desenini çal. A işaretinde kalından inceye tara, çizgide yeniden çalmadan say. Bir ve üçte tara, iki ve dörtte elini tellerin üzerinden geri getir.",
+     "bak": "Dönüşte başparmağın tellere değiyor mu?",
+     "kontrol": "İki tarama arasında bir vuruş geçiyor.",
+     "kurtarma": "Dönüşte ses çıkarsa elini biraz daha kaldır.",
+     "ipucu": "Dörde kadar eşit aralıklarla say.",
+     "en": {
+      "baslik": "Strum on one and three",
+      "anlatim": "Hold C and play A - A -. At each A, sweep from low to high. On a dash, count without strumming. Strum on one and three and bring your hand back above the strings on two and four.",
+      "bak": "Does your thumb touch the strings on the way back?",
+      "kurtarma": "If the return makes a sound, lift your hand a little higher.",
+      "ipucu": "Count evenly to four."
+     },
+     "hedef": {
+      "vurus": "A - A -",
+      "olcu": 4,
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Her sayıda tara",
+     "anlatim": "C basılı kalsın. Bir, iki, üç, dört diye sayarken her sayıda kalından inceye bir kez tara. Aynı hızda bir tur daha çal.",
+     "bak": "Sağ başparmak her seferinde kalın taraftan mı başlıyor?",
+     "kontrol": "Taramalar arasında eşit boşluk duyuluyor.",
+     "kurtarma": "Yetişemiyorsan daha az tel üzerinden geç.",
+     "ipucu": "Dönüş sessiz olsun.",
+     "en": {
+      "baslik": "Strum on every count",
+      "anlatim": "Keep C down. Count one, two, three, four and strum low to high once per count. Play another round at the same pace.",
+      "ipucu": "Keep the return silent.",
+      "bak": "Does your right thumb start on the low side each time?",
+      "kurtarma": "If you fall behind, sweep across fewer strings."
+     },
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "autoharp-3",
+   "enstruman": "autoharp",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Do ile Sol arasında",
+   "en": "Between C and G",
+   "alt": "Do ve Sol arasında akor değişimi ve kısa bir ezgi",
+   "alt_en": "Change chords and play a short tune using C and G",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sol majörü bul",
+     "anlatim": "Sol orta parmağın C’de kalsın. Aynı sırada C ile D arasındaki sade G’ye sol işaret parmağını koy. Sırayla C’ye ve G’ye basıp bırak. Telleri henüz çalma.",
+     "bak": "G’nin yanında 7 ya da küçük m var mı?",
+     "kontrol": "Bir düğme inerken diğeri yukarıda kalıyor.",
+     "kurtarma": "G7 veya Gm’ye gittiysen C’nin sırasına dön.",
+     "ipucu": "C orta parmakta, G işaret parmağında.",
+     "en": {
+      "baslik": "Find G major",
+      "anlatim": "Keep your left middle finger on C. Place your left index finger on plain G between C and D in the same row. Press and release C and G in turn without playing the strings yet.",
+      "ipucu": "Middle finger on C, index finger on G.",
+      "bak": "Is there a 7 or a lowercase m beside G?",
+      "kurtarma": "If you landed on G7 or Gm, return to the row containing C."
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "İki akoru karşılaştır",
+     "anlatim": "C’ye basıp sağ başparmağınla bir kez tara. C’yi bırakırken G’ye bas. G tam inince aynı telleri aynı yönde tara. Her akoru birde tara ve dörde kadar dinle.",
+     "bak": "İkinci tarama G indikten sonra mı geliyor?",
+     "kontrol": "İki taramada farklı akorlar duyuluyor.",
+     "kurtarma": "G boğuksa orta parmağının C’ye hâlâ basıp basmadığına bak.",
+     "ipucu": "Sağ el aynı işi yapsın.",
+     "en": {
+      "baslik": "Compare the chords",
+      "anlatim": "Press C and strum once with your right thumb. Release C as you press G. When G is fully down, strum the same strings in the same direction. Strum each chord on one and listen through four.",
+      "ipucu": "Keep the right hand movement the same.",
+      "bak": "Does the second strum come after G is down?",
+      "kurtarma": "If G sounds muffled, check whether your middle finger is still pressing C."
+     },
+     "hedef": {
+      "akorlar": "C G",
+      "olcu": 4,
+      "vurus": "A - - -",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Do’ya dön",
+     "anlatim": "Dörde kadar üç kez say. İlk tur C, sonraki tur G, son tur C çal. Her turda yalnız birde tara. Dördü sayınca sıradaki düğmeye geç.",
+     "bak": "G’den sonra orta parmağın yeniden C’ye basıyor mu?",
+     "kontrol": "Başlangıçtaki akor sonda yeniden duyuluyor.",
+     "kurtarma": "Geçiş gecikirse önce telleri çalmadan sayarak düğmeleri değiştir.",
+     "ipucu": "Her turda tek akor.",
+     "en": {
+      "baslik": "Return to C",
+      "anlatim": "Count to four three times. Play C in the first round, G in the next and C in the last. Strum only on one each time. After counting four, move to the next button.",
+      "ipucu": "One chord per round.",
+      "bak": "Does your middle finger press C again after G?",
+      "kurtarma": "If the change is late, count and switch buttons without strumming first."
+     },
+     "hedef": {
+      "akorlar": "C G C",
+      "olcu": 4,
+      "vurus": "A - - -",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Do ile Sol arasında kısa bir ezgi",
+     "anlatim": "Düğmeleri bırak. Şeritte en tiz uçtaki C6’dan kalına doğru ilerle. Sonraki iki C sırasıyla C5 ve C4. C4’ten inceye doğru ilk G, G4’tür. Sağ başparmağınla telleri tek tek çekerek C4 G4 C4 çal. Son Do’yu iki vuruş uzat.",
+     "bak": "Dönüşte başladığın tele mi geliyorsun?",
+     "kontrol": "Ezgi tizleşip ilk sese dönüyor.",
+     "kurtarma": "Yeri şaşırırsan çalmadan önce şeritte iki teli sırayla göster.",
+     "ipucu": "Her çekişte tek tel duyulsun.",
+     "en": {
+      "baslik": "From C up to G and back",
+      "anlatim": "Release the buttons. Follow the strip from C6 at the high end toward the bass. The next two Cs are C5 and C4. The first G above C4 is G4. Pluck one string at a time with your right thumb to play C4 G4 C4. Hold the last C for two beats.",
+      "bak": "Do you return to the string you started on?",
+      "kurtarma": "If you lose your place, point to the two strings in turn on the strip before playing.",
+      "ipucu": "Sound just one string per pluck."
+     },
+     "hedef": {
+      "notalar": "C4 G4 C4",
+      "sureler": "1 1 2",
+      "tempo": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "autoharp-4",
+   "enstruman": "autoharp",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Fa majörü ekle",
+   "en": "Add F major",
+   "alt": "Üç düğmeye üç parmak, ardından üç sesli bir ezgi",
+   "alt_en": "Use three fingers for three buttons, then play a three-note tune",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yüzük parmağına yer aç",
+     "anlatim": "Sol orta parmağını C’ye, işaret parmağını G’ye koy. C’nin G’ye uzak tarafındaki komşusu F’yi bul. Sol yüzük parmağını sade F’ye koy.",
+     "bak": "Üç parmak aynı sırada mı?",
+     "kontrol": "Orta parmak diğer iki parmağın arasında C’ye değiyor.",
+     "kurtarma": "F7’ye denk geldiysen C ile aynı sıradaki F’ye dön.",
+     "ipucu": "Parmakların düğmelere hafifçe değsin.",
+     "en": {
+      "baslik": "Place your ring finger",
+      "anlatim": "Place your left middle finger on C and index finger on G. Find F next to C on the side opposite G. Rest your left ring finger on plain F.",
+      "ipucu": "Touch the buttons lightly.",
+      "bak": "Are all three fingers in the same row?",
+      "kurtarma": "If you found F7, go back to F in the same row as C."
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Fa’yı dinle",
+     "anlatim": "Sırayla C, F ve yeniden C’ye bas. Her düğme indiğinde sağ başparmağınla bir kez tara. Yeni akora geçerken önceki düğmeyi bırak. Her akoru birde tara ve dörde kadar say.",
+     "bak": "F’ye basarken C yukarı çıkıyor mu?",
+     "kontrol": "Ortadaki akorun sesi baştakinden ve sondakinden farklı.",
+     "kurtarma": "F cılızsa diğer parmaklarının baskısını kaldırıp yalnız F’ye bas.",
+     "ipucu": "F için sol yüzük parmağını kullan.",
+     "en": {
+      "baslik": "Listen to F",
+      "anlatim": "Press C, F and C again in order. Strum once with your right thumb as each button settles. Release the previous button as you change chords. Strum each chord on one and count to four.",
+      "ipucu": "Use your left ring finger for F.",
+      "bak": "Does C come up when you press F?",
+      "kurtarma": "If F sounds thin, take the pressure off the other fingers and press F alone."
+     },
+     "hedef": {
+      "akorlar": "C F C",
+      "olcu": 4,
+      "vurus": "A - - -",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "İkişer vuruşla geç",
+     "anlatim": "Bir, iki diye say. Her sayıda bir kez tara. F’de iki vuruş çal, sonra aynı şekilde C, G ve C çal.",
+     "bak": "Her yeni birde düğme değişiyor mu?",
+     "kontrol": "Akorlar ikişer taramalık gruplar halinde duyuluyor.",
+     "kurtarma": "Sıra karışırsa önce F ile C’yi, sonra G ile C’yi ayrı çalış.",
+     "ipucu": "Her akoru iki kez duy.",
+     "en": {
+      "baslik": "Change every two beats",
+      "anlatim": "Count one, two. Strum once on each count. Play two beats on F, then do the same on C, G and C.",
+      "ipucu": "Hear each chord twice.",
+      "bak": "Do you change buttons on each new one?",
+      "kurtarma": "If you lose the order, practice F to C and G to C separately."
+     },
+     "hedef": {
+      "akorlar": "F C G C",
+      "olcu": 2,
+      "vurus": "A A",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    },
+    {
+     "tur": "nota",
+     "baslik": "Üç sesi birleştir",
+     "anlatim": "Düğmeleri bırak. Şeritte C4’ten inceye doğru ilk F’yi bul. Bu tel F4. Sağ başparmağınla C4 F4 G4 C4 çal. Her sayıda tek tel çek.",
+     "bak": "Üçüncü seste F4’ten daha tiz bir ses duyuyor musun?",
+     "kontrol": "Ezgi iki adımda yükselip Do’ya dönüyor.",
+     "kurtarma": "Fa ile Sol karışırsa şeritte F ve G harflerini bulup iki teli ayrı ayrı dinle.",
+     "ipucu": "Son vuruş için gözün C4’te olsun.",
+     "en": {
+      "baslik": "Link three notes",
+      "anlatim": "Release the buttons. Find the first F above C4 on the strip. This is F4. Play C4 F4 G4 C4 with your right thumb. Pluck one string per beat.",
+      "bak": "Is the third note higher than F4?",
+      "kurtarma": "If you mix up F and G, find their letters on the strip and listen to each string separately.",
+      "ipucu": "Look toward C4 for the last beat."
+     },
+     "hedef": {
+      "notalar": "C4 F4 G4 C4",
+      "sureler": "1 1 1 1",
+      "tempo": 60
+     }
+    }
+   ]
+  },
+  {
+   "id": "autoharp-5",
+   "enstruman": "autoharp",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Bas ve orta teller",
+   "en": "Bass and middle strings",
+   "alt": "Sağ başparmakla iki ayrı tını",
+   "alt_en": "Get two tones from your right thumb",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "İki bölgeyi dinle",
+     "anlatim": "C’ye bas. Sağ başparmağınla kalın sesli tellerde kısa bir tarama yap. Sonra tel grubunun ortasında kısa bir tarama yap. İkisinde de ince seslere doğru ilerle. Birde bası, ikide ortayı tara.",
+     "bak": "İkinci tarama tel grubunun ortasından mı başlıyor?",
+     "kontrol": "İlk tarama daha pes, ikincisi daha tiz duyuluyor.",
+     "kurtarma": "İkisi benzerse ilk taramayı bas bölgesinde daha erken bitir.",
+     "ipucu": "Aynı akor, iki ayrı tını.",
+     "en": {
+      "baslik": "Listen to two ranges",
+      "anlatim": "Press C. Make a short sweep across the bass strings with your right thumb. Then make a short sweep in the middle of the string set. Move toward higher notes both times. Sweep the bass on one and the middle on two.",
+      "ipucu": "One chord, two tones.",
+      "bak": "Does the second sweep start in the middle of the string set?",
+      "kurtarma": "If they sound alike, end the first sweep sooner in the bass range."
+     },
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 2,
+      "vurus": "A A",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Bas, orta, bas, orta",
+     "anlatim": "C’yi basılı tut. Bir ve üçte bas tellerini, iki ve dörtte orta telleri tara. Dört vuruşu aynı hızda tekrarla.",
+     "bak": "Üçte yeniden bas tellerine geliyor musun?",
+     "kontrol": "Pes ve tiz sesler düzenli olarak sırayla geliyor.",
+     "kurtarma": "Elin karışırsa çalmadan önce bas, orta, bas, orta diye say.",
+     "ipucu": "Taramaları kısa tut.",
+     "en": {
+      "baslik": "Bass, middle, bass, middle",
+      "anlatim": "Hold C. Sweep the bass strings on one and three and the middle strings on two and four. Repeat the four beats at the same pace.",
+      "ipucu": "Keep the sweeps short.",
+      "bak": "Do you return to the bass strings on three?",
+      "kurtarma": "If you lose your place, say bass, middle, bass, middle before playing."
+     },
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 2
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Orta tellerde yankı",
+     "anlatim": "C’ye basıp A A - A desenini çal. Birde bas tellerini, ikide orta telleri kalından inceye tara. Üçte sesi dinle, dörtte orta telleri aynı yönde yeniden tara.",
+     "bak": "Üçte sağ elin tellerden uzak mı?",
+     "kontrol": "Ortadaki iki taramanın arasına bir boş vuruş giriyor.",
+     "kurtarma": "Erken girersen üçü sesli say, dörtte tara.",
+     "ipucu": "Bas, orta, bekle, orta.",
+     "en": {
+      "baslik": "An echo in the middle",
+      "anlatim": "Press C and play A A - A. Sweep from low to high across the bass strings on one and the middle strings on two. Listen on three, then sweep the middle strings again in the same direction on four.",
+      "bak": "Is your right hand clear of the strings on three?",
+      "kurtarma": "If you come in early, count three aloud and strum on four.",
+      "ipucu": "Bass, middle, wait, middle."
+     },
+     "hedef": {
+      "vurus": "A A - A",
+      "olcu": 4,
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Aynı kalıbı G’de çal",
+     "anlatim": "C’de bas, orta, bas, orta çal. Sonraki birde G’ye geçmiş ol. G’de de aynı dört vuruşu çal.",
+     "bak": "G’nin ilk taraması bas tellerinde mi?",
+     "kontrol": "Akor değişse de bas ve orta tellerin sırası korunuyor.",
+     "kurtarma": "G’ye geçerken duruyorsan iki akoru da daha yavaş çal.",
+     "ipucu": "Yeni akora bas tellerinde başla.",
+     "en": {
+      "baslik": "Move the pattern to G",
+      "anlatim": "Play bass, middle, bass, middle on C. Have G down by the next one. Play the same four beats on G.",
+      "ipucu": "Start the new chord on the bass strings.",
+      "bak": "Is the first sweep on G in the bass range?",
+      "kurtarma": "If you pause on the change to G, slow down both chords."
+     },
+     "hedef": {
+      "akorlar": "C G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "autoharp-6",
+   "enstruman": "autoharp",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Dört ölçülük eşlik",
+   "en": "A four-bar accompaniment",
+   "alt": "Do, Fa, Sol ve Do ile kısa bir kapanış",
+   "alt_en": "A short ending with C, F, G and C",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "akor",
+     "baslik": "İlk iki ölçüyü kur",
+     "anlatim": "Dört vuruş bir ölçü olsun. İlk ölçüde C, ikinci ölçüde F çal. Her ölçüde birden dörde kadar bas, orta, bas, orta diye tara.",
+     "bak": "İkinci ölçüde sol yüzük parmağın F’ye basıyor mu?",
+     "kontrol": "Fa’ya geçerken vuruş araları eşit kalıyor.",
+     "kurtarma": "F’ye geçmek zor gelirse her ölçünün yalnız ilk vuruşunu çalıp diğerlerini say.",
+     "ipucu": "İki ölçüde de aynı ritmi koru.",
+     "en": {
+      "baslik": "Build the first two bars",
+      "anlatim": "Count four beats per bar. Play C in bar one and F in bar two. Sweep bass, middle, bass, middle on beats one through four in each bar.",
+      "ipucu": "Keep the same rhythm in both bars.",
+      "bak": "Does your left ring finger press F in bar two?",
+      "kurtarma": "If changing to F is hard, play just the first beat of each bar and count the rest."
+     },
+     "hedef": {
+      "akorlar": "C F",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tempo": 60,
+      "tekrar": 1
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Sol ile kapanışa hazırlan",
+     "anlatim": "Üçüncü ölçüde G’ye işaret parmağınla bas. A A A A desenini bas, orta, bas, orta diye kalından inceye tara.",
+     "bak": "Dörtte orta tellerde misin?",
+     "kontrol": "G boyunca bas ve orta teller sırayla duyuluyor.",
+     "kurtarma": "Bas bölgesine dönüş gecikirse daha kısa tara.",
+     "ipucu": "Orta parmağın C’nin üzerinde hazır beklesin.",
+     "en": {
+      "baslik": "Set up the ending on G",
+      "anlatim": "In bar three press G with your index finger. Play A A A A by sweeping from low to high across bass, middle, bass, middle.",
+      "bak": "Are you on the middle strings on four?",
+      "kurtarma": "If you are late returning to the bass, shorten your strokes.",
+      "ipucu": "Keep your middle finger ready over C."
+     },
+     "hedef": {
+      "akorlar": "G",
+      "olcu": 4,
+      "vurus": "A A A A",
+      "tekrar": 1,
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "akor",
+     "baslik": "Son sesi uzat",
+     "anlatim": "Dördüncü ölçüde yalnız C’ye bas. A - - - desenini çal. Birde kalından inceye genişçe tara. İki, üç, dört diye sayarken sesi dinle.",
+     "bak": "Birden sonra sağ elin duruyor mu?",
+     "kontrol": "Son ölçü boyunca tek bir Do majör akoru çınlıyor.",
+     "kurtarma": "Fazladan ses çıkarsa taramadan sonra sağ elini tellerden uzaklaştır.",
+     "ipucu": "C’yi ölçü sonuna kadar basılı tut.",
+     "en": {
+      "baslik": "Let the last chord ring",
+      "anlatim": "In bar four press only C. Play A - - -. Make one broad sweep from low to high on one. Listen as you count two, three, four.",
+      "bak": "Does your right hand stop after beat one?",
+      "kurtarma": "If you hear an extra sound, move your right hand clear of the strings after the sweep.",
+      "ipucu": "Hold C through the end of the bar."
+     },
+     "hedef": {
+      "akorlar": "C",
+      "olcu": 4,
+      "vurus": "A - - -",
+      "tekrar": 1,
+      "tempo": 60
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Dört ölçüyü birleştir",
+     "anlatim": "Her ölçüde dörde kadar say. Sırayla C, F ve G’de birer ölçü bas, orta, bas, orta çal. Son ölçüde C’yi yalnız birde genişçe tara. Dörde kadar dinle.",
+     "bak": "F’den G’ye geçerken yüzük parmağın kalkıp işaret parmağın basıyor mu?",
+     "kontrol": "Üç ölçü boyunca düzenli taramalar duyuluyor. Son ölçüde tek akor uzuyor.",
+     "kurtarma": "F’den G’ye geçerken C de duyulursa orta parmağını C’ye bastırmadan geçişi sessizce dene.",
+     "ipucu": "Do, Fa, Sol, Do. Son Do’yu uzat.",
+     "en": {
+      "baslik": "Put all four bars together",
+      "anlatim": "Count to four in each bar. Play one bar each of C, F and G in order, using bass, middle, bass, middle. In the last bar give C one broad strum on beat one. Listen through beat four.",
+      "ipucu": "C, F, G, C. Let the last C ring.",
+      "bak": "Does your ring finger lift as your index finger presses down from F to G?",
+      "kurtarma": "If C sounds between F and G, rehearse the change silently without pressing down with your middle finger."
+     }
+    }
+   ]
+  }
+ ]
+}

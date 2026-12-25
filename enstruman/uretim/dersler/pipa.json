@@ -1,0 +1,494 @@
+{
+  "dersler": [
+    {
+      "id": "pipa-1",
+      "enstruman": "pipa",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Pipayı kucağına al",
+      "en": "Hold your pipa",
+      "alt": "Tutuş, yapay tırnaklar ve akort kontrolü",
+      "alt_en": "Posture, finger picks and a tuning check",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Tırnakları hazırla",
+          "anlatim": "Bu derslerde dört telli, perdeli modern Çin pipası kullanacağız. Sağ işaret parmağın ve başparmağın için birer pipa tırnağı hazırla. Her birini kendi tırnağının üzerine, onun kıvrımına uyacak ve parmak ucundan azıcık taşacak şekilde yerleştirip bantla.",
+          "bak": "Tırnak uçları görünüyor mu?",
+          "kontrol": "Tırnaklar parmak uçlarından hafifçe taşıyor.",
+          "kurtarma": "Parmağın uyuşursa bandı çıkarıp daha gevşek sar.",
+          "ipucu": "Uçlar azıcık taşsın.",
+          "en": {
+            "baslik": "Fit your picks",
+            "anlatim": "We'll use a modern fretted Chinese pipa with four strings. Place the picks over the nails of your right index finger and thumb. Match each pick to the curve of your nail and tape it in place with the tip extending just past your fingertip.",
+            "ipucu": "Leave just a little tip showing.",
+            "bak": "Can you see the pick tips?",
+            "kurtarma": "If your finger feels numb, remove the tape and wrap it more loosely."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sapı destekle",
+          "anlatim": "Sandalyenin ön yarısına dik otur. Pipayı kucağına dik koy. Pipanın üst ucunu hafifçe öne ve kendi soluna eğ. Sol elinle sapı sıkmadan destekle.",
+          "bak": "Pipa dik mi, omuzların rahat mı?",
+          "kontrol": "Gövde kucakta sabit, omuzlar aşağıda.",
+          "kurtarma": "Omzun kalkıyorsa gövdeyi yeniden kucağına oturt.",
+          "ipucu": "Ağırlık kucağında kalsın.",
+          "en": {
+            "baslik": "Support the neck",
+            "anlatim": "Sit upright on the front half of the chair. Stand the pipa on your lap. Tilt its head slightly forward and to your left. Support the neck loosely with your left hand.",
+            "ipucu": "Let your lap carry the weight.",
+            "bak": "Is the pipa upright with your shoulders relaxed?",
+            "kurtarma": "If your shoulder rises, settle the body back on your lap."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Telleri sessizce say",
+          "anlatim": "Sağ önkolunu gövdeye hafifçe daya. Bileğini rahat bırak. En ince tel birinci, yanındaki ikinci, sonra üçüncü ve en kalın tel dördüncü. Çalmadan sırayla göster.",
+          "bak": "En kalın telde mi bitirdin?",
+          "kontrol": "Parmak ince telden kalın tele ilerliyor.",
+          "kurtarma": "Karıştırırsan en ince teli bulup yeniden birden başla.",
+          "ipucu": "İnceden kalına say.",
+          "en": {
+            "baslik": "Count the strings silently",
+            "anlatim": "Rest your right forearm lightly on the body. Relax your wrist. The thinnest string is first, its neighbour is second, then comes the third and the thickest is fourth. Point to each without playing.",
+            "ipucu": "Count from thin to thick.",
+            "bak": "Did you finish on the thickest string?",
+            "kurtarma": "If you lose track, find the thinnest string and start at one again."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "Her çalışmadan önce kromatik akort cihazını aç. Perdeye basmadan, sağ işaret parmağını avucundan dışarı açarak her teli tek tek hafifçe çal. Kalından inceye cihazda La2 (A2), Re3 (D3), Mi3 (E3), La3 (A3) ara.",
+          "bak": "Her telde beklediğin ad ve oktav görünüyor mu?",
+          "kontrol": "Cihazda iki dış tel de La, ince tel bir oktav yukarıda.",
+          "kurtarma": "Ses sönünce tekrar dene. Akort uyuşmuyorsa devam etmeden bir öğretmenden akort yardımı al.",
+          "ipucu": "Dördüncü telden başla.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before each practice, turn on a chromatic tuner. Leave the strings open and gently pluck each one by flicking your right index finger away from your palm. From thick to thin, look for A2, D3, E3 and A3.",
+            "ipucu": "Start on string four.",
+            "bak": "Does each string show the expected name and octave?",
+            "kurtarma": "Wait for the sound to fade and try again. If tuning differs, ask a teacher to tune the pipa before continuing."
+          },
+          "hedef": {
+            "sure_sn": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipa-2",
+      "enstruman": "pipa",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İşaret parmağıyla tan",
+      "en": "The index finger stroke, tan",
+      "alt": "İnce La telinde tek ve çift vuruş",
+      "alt_en": "Single and paired strokes on high A",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "İnce La'yı duy",
+          "anlatim": "En ince teli boş bırak, yani sol elinle tele basma. Sağ işaret parmağını avucundan dışarı açıp teli bir kez çal. Bu vuruşa tan denir.",
+          "bak": "Komşu tel de duyuluyor mu?",
+          "kontrol": "Tek bir La sesi duyuluyor.",
+          "kurtarma": "İki ses gelirse parmağını yalnız ince tele getirip yavaşça dene.",
+          "ipucu": "İşaret parmağı dışarı.",
+          "en": {
+            "baslik": "Hear high A",
+            "anlatim": "Leave the thinnest string open, with no left finger pressing it. Flick your right index finger away from your palm to pluck once. This stroke is called tan.",
+            "ipucu": "Index finger out.",
+            "bak": "Can you hear the neighbouring string too?",
+            "kurtarma": "If you hear two pitches, bring your finger to the thin string alone and try slowly.",
+            "yer": "Open strings (1)"
+          },
+          "hedef": {
+            "notalar": "A3",
+            "tempo": 50,
+            "sureler": "1",
+            "yer": "Boş teller (1)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sesi dinle, yeniden çal",
+          "anlatim": "Yavaşça dört say. Birde ve üçte birinci boş tele tan vur. İkide ve dörtte sesin azalmasını dinle.",
+          "bak": "Arada yeni bir vuruş var mı?",
+          "kontrol": "Aynı ses aralıklı olarak iki kez başlıyor.",
+          "kurtarma": "Acele ediyorsan önce çalmadan bir, bekle, üç, bekle de.",
+          "ipucu": "Birde ve üçte çal.",
+          "en": {
+            "baslik": "Listen and play again",
+            "anlatim": "Count slowly to four. Play tan on open string one on beats one and three. Listen to the sound fade on two and four.",
+            "ipucu": "Play on one and three.",
+            "bak": "Is there an extra stroke in between?",
+            "kurtarma": "If you rush, say one, wait, three, wait before playing.",
+            "yer": "Open strings (1, 1)"
+          },
+          "hedef": {
+            "notalar": "A3 A3",
+            "tempo": 50,
+            "sureler": "2 2",
+            "yer": "Boş teller (1, 1)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Dört eşit tan",
+          "anlatim": "Birinci boş telde şimdi her sayıda bir tan çal. Dörde gelince dur ve La'nın sönmesini bekle.",
+          "bak": "Vuruşlar eşit aralıklı mı?",
+          "kontrol": "La düzenli aralıklarla tekrarlanıyor.",
+          "kurtarma": "Hızlanırsan saymayı yavaşlat. Elin yorulursa ara ver.",
+          "ipucu": "Her sayıya bir ses.",
+          "en": {
+            "baslik": "Four even tan strokes",
+            "anlatim": "Now play one tan on open string one per count. Stop after four and let the A fade.",
+            "ipucu": "One sound per count.",
+            "bak": "Are the strokes evenly spaced?",
+            "kurtarma": "If you speed up, slow the count. Rest if your hand tires.",
+            "yer": "Open strings (1, 1, 1, 1)"
+          },
+          "hedef": {
+            "notalar": "A3 A3 A3 A3",
+            "tempo": 50,
+            "sureler": "1 1 1 1",
+            "yer": "Boş teller (1, 1, 1, 1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipa-3",
+      "enstruman": "pipa",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Başparmakla tiao",
+      "en": "The thumb stroke, tiao",
+      "alt": "Aynı telde iki parmağı sırayla kullan",
+      "alt_en": "Alternate two fingers on one string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Başparmağı dene",
+          "anlatim": "Sağ başparmağını içe, avucuna doğru hareket ettirerek birinci boş teli bir kez çal. Bu vuruşun adı tiao.",
+          "bak": "İşaret parmağın da tele değiyor mu?",
+          "kontrol": "Başparmak hareket ederken tek La duyuluyor.",
+          "kurtarma": "İşaret parmağını telden uzak tutup tekrar dene.",
+          "ipucu": "Başparmak içeri.",
+          "en": {
+            "baslik": "Try the thumb",
+            "anlatim": "Pluck open string one once by moving your right thumb inward towards your palm. This stroke is called tiao.",
+            "ipucu": "Thumb in.",
+            "bak": "Does your index finger touch the string too?",
+            "kurtarma": "Keep your index finger clear of the string and try again.",
+            "yer": "Open strings (1)"
+          },
+          "hedef": {
+            "notalar": "A3",
+            "tempo": 50,
+            "sureler": "1",
+            "yer": "Boş teller (1)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Tan ve tiao",
+          "anlatim": "Birinci boş telde “bir” derken sağ işaret parmağınla tan, “iki” derken sağ başparmağınla tiao çal. Sonra dur.",
+          "bak": "Parmak değişince sesin gürlüğü değişiyor mu?",
+          "kontrol": "İki La benzer gürlükte duyuluyor.",
+          "kurtarma": "Baskın gelen vuruşu daha hafif çal.",
+          "ipucu": "Dışarı, içeri.",
+          "en": {
+            "baslik": "Tan and tiao",
+            "anlatim": "On open string one, play tan with your right index finger on one and tiao with your right thumb on two. Then stop.",
+            "ipucu": "Out, in.",
+            "bak": "Does the loudness change when you switch fingers?",
+            "kurtarma": "Play the louder stroke more gently.",
+            "yer": "Open strings (1, 1)"
+          },
+          "hedef": {
+            "notalar": "A3 A3",
+            "tempo": 50,
+            "sureler": "1 1",
+            "yer": "Boş teller (1, 1)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki çifti bağla",
+          "anlatim": "Birinci boş telde durmadan tan, tiao, tan, tiao çal. Her vuruşa aynı zamanı ver.",
+          "bak": "İkinci tan gecikiyor mu?",
+          "kontrol": "Çiftler arasında fazladan boşluk duyulmuyor.",
+          "kurtarma": "Önce tan, tiao, tan de. Sonra aynı hızda çal ve bir tiao ekle.",
+          "ipucu": "Çiftler arasında bekleme.",
+          "en": {
+            "baslik": "Join two pairs",
+            "anlatim": "On open string one, play tan, tiao, tan, tiao without stopping. Give each stroke equal time.",
+            "ipucu": "Keep going between pairs.",
+            "bak": "Is the second tan late?",
+            "kurtarma": "Say tan, tiao, tan first. Then play at that pace and add one tiao.",
+            "yer": "Open strings (1, 1, 1, 1)"
+          },
+          "hedef": {
+            "notalar": "A3 A3 A3 A3",
+            "tempo": 50,
+            "sureler": "1 1 1 1",
+            "yer": "Boş teller (1, 1, 1, 1)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipa-4",
+      "enstruman": "pipa",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Ortadaki iki tel",
+      "en": "The two middle strings",
+      "alt": "Re ve Mi arasında geçiş",
+      "alt_en": "Move between D and E",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Re'den Mi'ye",
+          "anlatim": "Kalın La'nın komşusu üçüncü tel Re. İnce La'nın komşusu ikinci tel Mi. İkisini de boş çal. Sağ işaret parmağınla birde Re'ye, üçte Mi'ye tan vur.",
+          "bak": "Mi biraz daha ince mi?",
+          "kontrol": "İkinci ses ilkinden bir tam ses yukarıda.",
+          "kurtarma": "La duyarsan dış telleri bırakıp ortadaki iki teli yeniden bul.",
+          "ipucu": "Üçüncü tel Re, ikinci tel Mi.",
+          "en": {
+            "baslik": "From D to E",
+            "anlatim": "String three next to low A is D. String two next to high A is E. Play both open. Use your right index finger for tan on D on beat one and E on beat three.",
+            "ipucu": "String three is D, string two is E.",
+            "bak": "Is E slightly higher?",
+            "kurtarma": "If you hear A, move off the outer strings and find the middle pair again.",
+            "yer": "Open strings (3, 2)"
+          },
+          "hedef": {
+            "notalar": "D3 E3",
+            "tempo": 50,
+            "sureler": "2 2",
+            "yer": "Boş teller (3, 2)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Her telde bir çift",
+          "anlatim": "İkinci boş telde tan ve tiao ile iki Mi çal. Üçüncü boş tele geçip aynı sırayla iki Re çal. Her sese bir vuruş ver.",
+          "bak": "Tel değişince tan ile mi başladın?",
+          "kontrol": "İki Mi'yi daha pes iki Re izliyor.",
+          "kurtarma": "Geçişte takılırsan her çiftten önce telin adını söyle.",
+          "ipucu": "Mi Mi, Re Re.",
+          "en": {
+            "baslik": "A pair on each string",
+            "anlatim": "Play two Es with tan and tiao on open string two. Move to open string three for two Ds in the same order. Give each note one beat.",
+            "ipucu": "E E, D D.",
+            "bak": "Did you start with tan after changing strings?",
+            "kurtarma": "If you stumble at the change, name the string before each pair.",
+            "yer": "Open strings (2, 2, 3, 3)"
+          },
+          "hedef": {
+            "notalar": "E3 E3 D3 D3",
+            "tempo": 50,
+            "sureler": "1 1 1 1",
+            "yer": "Boş teller (2, 2, 3, 3)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Re'ye dön",
+          "anlatim": "Boş tellerde sağ işaret parmağınla Re, Mi, Re çal. Üçüncü telden ikinciye geçip üçüncüye dön. Dönüşteki Re iki vuruş sürsün.",
+          "bak": "“Dört” derken yeniden vuruyor musun?",
+          "kontrol": "Ses yükselip başlangıç sesine dönüyor ve uzuyor.",
+          "kurtarma": "Dördüncü sayıda elini dinlendir ve Re'yi dinle.",
+          "ipucu": "Re, Mi, Re, bekle.",
+          "en": {
+            "baslik": "Return to D",
+            "anlatim": "Use your right index finger to play D, E, D on open strings. Go from string three to two and back to three. Let the returning D ring for two beats.",
+            "ipucu": "D, E, D, wait.",
+            "bak": "Do you pluck again on four?",
+            "kurtarma": "Rest your hand on count four and listen to D.",
+            "yer": "Open strings (3, 2, 3)"
+          },
+          "hedef": {
+            "notalar": "D3 E3 D3",
+            "tempo": 50,
+            "sureler": "1 1 2",
+            "yer": "Boş teller (3, 2, 3)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipa-5",
+      "enstruman": "pipa",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "İki La arasında",
+      "en": "Between two As",
+      "alt": "Dört boş telde çıkış ve iniş",
+      "alt_en": "Climb and descend on four open strings",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Oktavı dinle",
+          "anlatim": "Sağ işaret parmağınla birde en kalın boş teli, üçte en ince boş teli çal. İkisinin de adı La. İnce La bir oktav yukarıda.",
+          "bak": "Arada başka bir ses duyuluyor mu?",
+          "kontrol": "Kalın La'dan ince La'ya belirgin bir sıçrama duyuluyor.",
+          "kurtarma": "Aradaki teller de çalıyorsa ikinci vuruştan önce parmağını kaldırıp ince tele götür.",
+          "ipucu": "Yalnız iki dış tel.",
+          "en": {
+            "baslik": "Listen to the octave",
+            "anlatim": "With your right index finger, play the thickest open string on one and the thinnest on three. Both are A. The higher A is one octave above the lower one.",
+            "ipucu": "Just the outer strings.",
+            "bak": "Do you hear any pitch in between?",
+            "kurtarma": "If the middle strings sound too, lift your finger and move it to the thin string before the second stroke.",
+            "yer": "Open strings (4, 1)"
+          },
+          "hedef": {
+            "notalar": "A2 A3",
+            "tempo": 50,
+            "sureler": "2 2",
+            "yer": "Boş teller (4, 1)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Kalından inceye",
+          "anlatim": "Dördüncü boş telden başla. Her sayıda sağ işaret parmağınla bir boş tel çal. Kalın La, Re, Mi, ince La diye ilerle.",
+          "bak": "Her adımda ses inceliyor mu?",
+          "kontrol": "Sesler yükseliyor, en küçük adım Re ile Mi arasında.",
+          "kurtarma": "Bir ses tekrarlanırsa her vuruştan önce sıradaki komşu teli bul.",
+          "ipucu": "Dört, üç, iki, bir.",
+          "en": {
+            "baslik": "From low to high",
+            "anlatim": "Start on open string four. Play one open string per count with your right index finger. Go from low A to D, E and high A.",
+            "ipucu": "Four, three, two, one.",
+            "bak": "Does each pitch rise?",
+            "kurtarma": "If a pitch repeats, locate the next adjacent string before each stroke.",
+            "yer": "Open strings (4, 3, 2, 1)"
+          },
+          "hedef": {
+            "notalar": "A2 D3 E3 A3",
+            "tempo": 50,
+            "sureler": "1 1 1 1",
+            "yer": "Boş teller (4, 3, 2, 1)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İnceden kalına",
+          "anlatim": "Şimdi birinci boş telden dön. Her vuruşta tan kullanarak ince La, Mi, Re, kalın La çal. Tüm teller boş kalsın.",
+          "bak": "İnişte ortadaki iki ses seçiliyor mu?",
+          "kontrol": "Mi ve Re ayrı duyuluyor, iniş kalın La'da bitiyor.",
+          "kurtarma": "Ortada takılırsan yalnız Mi ve Re'yi çal, sonra inişi tekrarla.",
+          "ipucu": "Bir, iki, üç, dört.",
+          "en": {
+            "baslik": "From high to low",
+            "anlatim": "Now reverse from open string one. Use tan on each beat to play high A, E, D, low A. Keep all strings open.",
+            "ipucu": "One, two, three, four.",
+            "bak": "Can you pick out both middle notes on the way down?",
+            "kurtarma": "If you stumble in the middle, play just E and D, then repeat the descent.",
+            "yer": "Open strings (1, 2, 3, 4)"
+          },
+          "hedef": {
+            "notalar": "A3 E3 D3 A2",
+            "tempo": 50,
+            "sureler": "1 1 1 1",
+            "yer": "Boş teller (1, 2, 3, 4)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pipa-6",
+      "enstruman": "pipa",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Avluda yankı",
+      "en": "Echo in the courtyard",
+      "alt": "İki kısa cümleden bir ezgi kur",
+      "alt_en": "Build a tune from two short phrases",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "baslik": "Soru",
+          "anlatim": "Boş tellerde kalın La, Re, Mi, Mi, ince La çal. Her yeni tele tan ile başla. Tekrarlanan Mi'yi tiao ile çal. İnce La'yı iki vuruş dinle.",
+          "bak": "İki Mi aynı telden mi geliyor?",
+          "kontrol": "Mi tekrarlanıyor, ardından ince La uzuyor.",
+          "kurtarma": "Mi'yi atlarsan ikinci telde tan ve tiao çiftini tek başına çalış.",
+          "ipucu": "Kalın La, Re, Mi, Mi, ince La.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Play low A, D, E, E, high A on open strings. Start each new string with tan. Use tiao for the repeated E. Listen to high A for two beats.",
+            "ipucu": "Low A, D, E, E, high A.",
+            "bak": "Do both Es come from the same string?",
+            "kurtarma": "If you skip an E, practise the tan and tiao pair on string two alone.",
+            "yer": "Open strings (4, 3, 2, 2, 1)"
+          },
+          "hedef": {
+            "notalar": "A2 D3 E3 E3 A3",
+            "tempo": 50,
+            "sureler": "1 1 1 1 2",
+            "yer": "Boş teller (4, 3, 2, 2, 1)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Cevap",
+          "anlatim": "Boş tellerde ince La, Mi, Re, Re, kalın La çal. Bu kez üçüncü teldeki iki Re için tan ve tiao kullan. Diğer sesleri tan ile çal. Kalın La iki vuruş sürsün.",
+          "bak": "Tekrarı üçüncü telde mi yaptın?",
+          "kontrol": "Re iki kez duyuluyor, kalın La uzuyor.",
+          "kurtarma": "Mi'yi tekrarlıyorsan önce üçüncü telde iki Re, sonra dördüncü telde bir La çal.",
+          "ipucu": "İnce La, Mi, Re, Re, kalın La.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "Play high A, E, D, D, low A on open strings. This time use tan and tiao for the two Ds on string three. Use tan elsewhere. Give low A two beats.",
+            "ipucu": "High A, E, D, D, low A.",
+            "bak": "Did you repeat on string three?",
+            "kurtarma": "If you repeat E, play two Ds on string three followed by one A on string four.",
+            "yer": "Open strings (1, 2, 3, 3, 4)"
+          },
+          "hedef": {
+            "notalar": "A3 E3 D3 D3 A2",
+            "tempo": 50,
+            "sureler": "1 1 1 1 2",
+            "yer": "Boş teller (1, 2, 3, 3, 4)"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Avluda yankı",
+          "anlatim": "Soruyu ve cevabı boş tellerde birleştir. Kalın La, Re, Mi, Mi, ince La. İki vuruş süren ince La'dan sonra aynı tele yeniden tan vur. Mi, Re, Re, kalın La ile bitir. Yalnız Mi çiftinin ve Re çiftinin ikinci vuruşunda tiao kullan. Sondaki La'yı iki vuruş dinle.",
+          "bak": "Cevabın başında ince La yeniden duyuluyor mu?",
+          "kontrol": "Ezgi ince La'da yeniden başlayıp kalın La'ya dönüyor.",
+          "kurtarma": "Cümleler karışırsa yalnız birleşme yerini çal. İnce La, bekle, ince La, Mi.",
+          "ipucu": "Çıkarken Mi'yi, inerken Re'yi çift çal.",
+          "en": {
+            "baslik": "Echo in the courtyard",
+            "anlatim": "Join the phrases on open strings. Low A, D, E, E, high A. After two beats on high A, play tan again on that string. Finish with E, D, D, low A. Use tiao only on the second note of the E pair and the D pair. Listen to the final A for two beats.",
+            "ipucu": "Double E on the way up and D on the way down.",
+            "bak": "Does high A sound again at the start of the answer?",
+            "kurtarma": "If the phrases blur together, play just the join. High A, wait, high A, E.",
+            "yer": "Open strings (4, 3, 2, 2, 1, 1, 2, 3, 3, 4)"
+          },
+          "hedef": {
+            "notalar": "A2 D3 E3 E3 A3 A3 E3 D3 D3 A2",
+            "tempo": 50,
+            "sureler": "1 1 1 1 2 1 1 1 1 2",
+            "yer": "Boş teller (4, 3, 2, 2, 1, 1, 2, 3, 3, 4)"
+          }
+        }
+      ]
+    }
+  ]
+}

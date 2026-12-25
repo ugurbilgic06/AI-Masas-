@@ -1,0 +1,451 @@
+{
+  "dersler": [
+    {
+      "id": "kokle-1",
+      "enstruman": "kokle",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Kokleyi tanı",
+      "en": "Meet the kokle",
+      "alt": "Kucakta denge, akort kontrolü ve tek tel",
+      "alt_en": "Balance on your lap, check tuning and play one string",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Kokleyi yerleştir",
+          "anlatim": "Bu derslerde 11 telli geleneksel Letonya koklesi kullanıyoruz. Otur ve kokleyi kucağına yatay koy. Çalmadan telleri en uzundan en kısaya doğru say. En uzun tele 1 diyeceğiz.",
+          "bak": "Gövde dengede mi?",
+          "kontrol": "Kokle kucakta yatay ve sabit duruyor.",
+          "kurtarma": "Kayıyorsa düz bir masaya koy.",
+          "ipucu": "En uzun tel 1.",
+          "en": {
+            "baslik": "Settle the kokle",
+            "anlatim": "We use a traditional 11-string Latvian kokle. Sit down and lay it flat across your lap. Without playing, count from the longest string to the shortest. We'll call the longest string 1.",
+            "bak": "Is the body stable?",
+            "kurtarma": "If it slips, lay it on a flat table.",
+            "ipucu": "The longest is string 1."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Her çalışmadan önce",
+          "anlatim": "Sessiz bir yerde kromatik akort cihazını aç. Her teli tek tek çalıp göstergeyi koklenin kendi akort çizelgesiyle karşılaştır. Bunu her çalışmadan önce yap.",
+          "bak": "Nota çizelgeyle uyuşuyor mu? Gösterge ortada mı?",
+          "kontrol": "Öğrenci her teli ayrı çalıyor ve göstergeye bakıyor.",
+          "kurtarma": "Çizelgen yoksa ya da ses uyuşmuyorsa dur. Burguları çevirmeden yapımcıdan yardım al. Yanlış gerilen tel kopabilir.",
+          "ipucu": "Telleri tek tek kontrol et.",
+          "en": {
+            "baslik": "Before each session",
+            "anlatim": "Turn on a chromatic tuner in a quiet place. Sound each string separately and compare the reading with your kokle’s tuning chart. Do this before every session.",
+            "bak": "Does the note match the chart? Is the indicator centered?",
+            "kurtarma": "If the chart is missing or a note is off, stop. Ask the maker for help before turning any pegs. Too much tension can snap a string.",
+            "ipucu": "Check one string at a time."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Ortadaki teli dinle",
+          "anlatim": "İki yanında beşer tel kalan 6. teli bul. Sağ işaret parmağınla yalnız bu teli hafifçe çal. Ses kaybolana kadar dinle.",
+          "bak": "Komşu tele de dokundun mu?",
+          "kontrol": "Tek bir ses başlayıp yavaşça sönüyor.",
+          "kurtarma": "İki ses duyduysan daha küçük bir hareketle dene.",
+          "ipucu": "Ortayı bul, bir kez çal.",
+          "en": {
+            "baslik": "Listen to the middle string",
+            "anlatim": "Find string 6, with five strings on either side. Play just this string gently with your right index finger. Listen until the sound fades.",
+            "bak": "Did you touch a neighboring string too?",
+            "kurtarma": "If you hear two notes, try a smaller motion.",
+            "ipucu": "Find the middle and play once."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Bir vuruş, bir bekleyiş",
+          "bak": "İki ve dörtte tel çınlamaya devam ediyor mu?",
+          "kontrol": "Tel bir ve üçte çalıyor, aralarda yeni ses başlamıyor.",
+          "kurtarma": "Dönüşte tel duyulursa parmağını biraz kaldır.",
+          "ipucu": "Çal, dinle, çal, dinle.",
+          "en": {
+            "baslik": "One stroke, one pause",
+            "bak": "Does the string keep ringing on two and four?",
+            "kurtarma": "If you hear the string on the return, lift your finger a little.",
+            "ipucu": "Play, listen, play, listen.",
+            "anlatim": "Count to four as you play A - A -. On each A, brush just string 6 toward the shorter strings with your right index finger. On each dash, bring your finger back above the string without playing again."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 52
+          },
+          "anlatim": "A - A - desenini dörde kadar sayarak çal. A işaretinde sağ işaret parmağınla yalnız 6. teli kısa teller yönünde tara. Çizgide yeniden çalmadan parmağını telin üzerinden geri getir."
+        }
+      ]
+    },
+    {
+      "id": "kokle-2",
+      "enstruman": "kokle",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "İki komşu tel",
+      "en": "Two neighbors",
+      "alt": "Tek telden iki tele geçerek ritim çal",
+      "alt_en": "Play a rhythm moving from one string to two",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Komşuyu bul",
+          "anlatim": "Ortadaki 6. teli sağ işaret parmağınla çal. Ses sönünce kısa teller tarafındaki bitişik teli çal. Bu 7. tel.",
+          "bak": "İki tel arasında boşta tel kaldı mı?",
+          "kontrol": "Parmak yan yana iki tele sırayla dokunuyor.",
+          "kurtarma": "Yönü karıştırdıysan en uzun telden başlayarak yediye kadar say.",
+          "ipucu": "Altıdan kısa tellere doğru bir tel ilerle.",
+          "en": {
+            "baslik": "Find the neighbor",
+            "anlatim": "Play middle string 6 with your right index finger. Once it fades, play its neighbor toward the shorter strings. That's string 7.",
+            "bak": "Is there a string between the two?",
+            "kurtarma": "If you lose your bearings, count to seven from the longest string.",
+            "ipucu": "Move one string from six toward the shorter strings."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek harekette iki tel",
+          "anlatim": "A - - - deseninde birde sağ işaret parmağınla 6. telden 7. tele tek harekette tara. Kalan üç sayıda iki teli birlikte dinle.",
+          "bak": "Parmak 7. telden sonra duruyor mu?",
+          "kontrol": "İki ses üst üste duyuluyor.",
+          "kurtarma": "Üçüncü bir ses gelirse önce 7. teli tek başına bul, sonra yeniden 6’dan başla.",
+          "ipucu": "Altıdan yediye tek hareket.",
+          "en": {
+            "baslik": "Two strings in one stroke",
+            "anlatim": "For A - - -, brush from string 6 to 7 in one motion with your right index finger on one. Listen to both strings together for the remaining three counts.",
+            "bak": "Does your finger stop after string 7?",
+            "kurtarma": "If you hear a third note, locate string 7 alone, then start again at 6.",
+            "ipucu": "One stroke from six to seven."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Tek ve çift",
+          "anlatim": "A - A - deseninde birde yalnız 6. teli çal. Üçte sağ işaret parmağınla 6’dan 7’ye tara. İki ve dörtte bekleyip tınıları karşılaştır.",
+          "bak": "İkinci denemede eklenen sesi duyuyor musun?",
+          "kontrol": "Önce tek ses, ardından iki ses duyuluyor.",
+          "kurtarma": "Fark belirsizse 7. teli tek başına dinleyip tekrar dene.",
+          "ipucu": "Önce tek tel, sonra iki tel.",
+          "en": {
+            "baslik": "One and two",
+            "anlatim": "For A - A -, play just string 6 on one. On three, brush from 6 to 7 with your right index finger. Pause on two and four to compare the sounds.",
+            "bak": "Can you hear the extra note the second time?",
+            "kurtarma": "If the difference is unclear, listen to 7 alone and try again.",
+            "ipucu": "One string, then two."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 52
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokle-3",
+      "enstruman": "kokle",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sol elle susturma",
+      "en": "Muting with the left hand",
+      "alt": "Önce tararken, sonra ikinci sayıda bir teli sustur",
+      "alt_en": "Mute one string during the stroke, then try muting on beat two",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Sesi erken kes",
+          "anlatim": "Sağ işaret parmağınla ortadaki 6. teli çal. Ses sürerken sol elinin bir parmağını hafifçe o tele koy.",
+          "bak": "Dokununca ses kesiliyor mu?",
+          "kontrol": "Tel doğal olarak sönmeden ses kesiliyor.",
+          "kurtarma": "Ses sürüyorsa sol parmağın komşu telde mi diye bak.",
+          "ipucu": "Bastırmadan dokun.",
+          "en": {
+            "baslik": "Cut the sound short",
+            "anlatim": "Play middle string 6 with your right index finger. While it rings, rest a finger of your left hand lightly on that string.",
+            "bak": "Does the sound stop at contact?",
+            "kurtarma": "If it keeps ringing, check whether your left finger is on a neighboring string.",
+            "ipucu": "Touch without pressing."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız yedi çınlasın",
+          "anlatim": "Sol parmağın 6. telde kalsın. A - A - deseninde bir ve üçte sağ işaret parmağınla 6’dan 7’ye tara. Sol elini tarama yolundan uzak tut. İki ve dörtte 7. teli dinle.",
+          "bak": "Sol parmak 7. tele değiyor mu?",
+          "kontrol": "Kısa bir temas sesinden sonra yalnız 7. tel çınlıyor.",
+          "kurtarma": "İki tel de susuyorsa sol parmağını kaldırıp yalnız 6’ya yerleştir.",
+          "ipucu": "Altıya dokun, yediyi serbest bırak.",
+          "en": {
+            "baslik": "Let only seven ring",
+            "anlatim": "Keep your left finger on string 6. For A - A -, brush from 6 to 7 with your right index finger on one and three. Keep your left hand clear of the stroke. Listen to string 7 on two and four.",
+            "bak": "Does the left finger touch string 7?",
+            "kurtarma": "If both are muted, lift your left finger and place it on 6 alone.",
+            "ipucu": "Touch six and leave seven free."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Sesi geri getir",
+          "anlatim": "Sol parmağını kaldır. A - - - deseninde birde 6’dan 7’ye tara. İkide sol parmağınla yalnız 6. tele hafifçe dokun. Üç ve dörtte kalan sesi dinle.",
+          "bak": "Sağ el yeniden çalmadan ses değişti mi?",
+          "kontrol": "İki sesten biri kesilirken diğeri sürüyor.",
+          "kurtarma": "Sesler erken sönüyorsa sol parmağını 6. telin hemen üzerinde hazır tut ve ikide dokun.",
+          "ipucu": "İki sesi duy, birini kes.",
+          "en": {
+            "baslik": "Bring the note back",
+            "anlatim": "Lift your left finger. For A - - -, brush from 6 to 7 on one. On two, lightly touch only string 6 with your left finger. Listen to the remaining sound on three and four.",
+            "bak": "Did the sound change without another stroke?",
+            "kurtarma": "If the notes fade too soon, keep your left finger poised just above string 6 and touch it on two.",
+            "ipucu": "Hear two notes, stop one."
+          },
+          "hedef": {
+            "vurus": "A - - -",
+            "olcu": 4,
+            "tempo": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokle-4",
+      "enstruman": "kokle",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Dört sayıda ritim",
+      "en": "A four-count rhythm",
+      "alt": "Vuruşlar arasındaki boşluğu dinle",
+      "alt_en": "Listen to the space between strokes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Eşit aralıklar",
+          "anlatim": "A A A A desenini çal. Yavaşça bir, iki, üç, dört say. Her sayıda sağ işaret parmağınla ortadaki 6. teli bir kez çal.",
+          "bak": "Her ses sayıyla birlikte mi başlıyor?",
+          "kontrol": "Seslerin başlangıçları eşit aralıklı.",
+          "kurtarma": "Hızlanırsan önce çalmadan say.",
+          "ipucu": "Her sayıya bir ses.",
+          "en": {
+            "baslik": "Even spacing",
+            "anlatim": "Play the pattern A A A A. Count one, two, three, four slowly. Play middle string 6 once per count with your right index finger.",
+            "bak": "Does each note start with the count?",
+            "kurtarma": "If you speed up, count without playing first.",
+            "ipucu": "One note per count."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki ve dörtte bekle",
+          "anlatim": "A - A - desenini çal. Yine dörde kadar say. 6. teli yalnız bir ve üçte çal. İki ve dörtte sesin sürmesine izin ver.",
+          "bak": "Beklerken de sayıyor musun?",
+          "kontrol": "İki ve dörtte yeni bir ses başlamıyor.",
+          "kurtarma": "Beklemeyi kaçırırsan sayarken çal, bekle, çal, bekle de.",
+          "ipucu": "Bir ve üçte çal.",
+          "en": {
+            "baslik": "Wait on two and four",
+            "anlatim": "Play the pattern A - A -. Count to four again. Play string 6 only on one and three. Let it ring on two and four.",
+            "bak": "Do you keep counting while you wait?",
+            "kurtarma": "If you miss a gap, say play, wait, play, wait in time.",
+            "ipucu": "Play on one and three."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Boşluğu sessiz yap",
+          "anlatim": "A - A - deseninde bir ve üçte 6. teli çal. İki ve dörtte sol parmağınla aynı tele dokun. Sonraki vuruştan önce parmağını kaldır.",
+          "bak": "Sol parmak zamanında kalkıyor mu?",
+          "kontrol": "Her sesin ardından kısa bir sessizlik geliyor.",
+          "kurtarma": "Üçte ses çıkmazsa iki dedikten sonra sol parmağını kaldır.",
+          "ipucu": "Çal, sustur, çal, sustur.",
+          "en": {
+            "baslik": "Make the gap silent",
+            "anlatim": "For A - A -, play string 6 on one and three. Touch it with a left finger on two and four. Lift that finger before the next stroke.",
+            "bak": "Does the left finger lift in time?",
+            "kurtarma": "If three is silent, lift your left finger just after saying two.",
+            "ipucu": "Play, mute, play, mute."
+          },
+          "hedef": {
+            "vurus": "A - A -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokle-5",
+      "enstruman": "kokle",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Üç telde yankı",
+      "en": "An echo on three strings",
+      "alt": "Ortadaki telden iki yana açıl ve ses gücünü değiştir",
+      "alt_en": "Move to either side of the middle string and vary the volume",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Beşinci teli ekle",
+          "anlatim": "Ortadaki 6. telin uzun teller tarafındaki komşusu 5. tel. Sağ işaret parmağınla sırayla 5, 6 ve 7’yi çal.",
+          "bak": "Her seferinde yan tele mi geçtin?",
+          "kontrol": "Üç ayrı ses art arda duyuluyor.",
+          "kurtarma": "Başlangıcı bulamazsan en uzun telden beşe kadar say.",
+          "ipucu": "Beş, altı, yedi.",
+          "en": {
+            "baslik": "Add string five",
+            "anlatim": "String 5 is the neighbor of middle string 6 toward the longer strings. Use your right index finger to play 5, 6 and 7 in order.",
+            "bak": "Did you move one string at a time?",
+            "kurtarma": "If you lose the start, count to five from the longest string.",
+            "ipucu": "Five, six, seven."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Ortaya dön",
+          "anlatim": "A A A A desenini çal. Dörde kadar eşit say. Sağ işaret parmağınla her sayıda bir tel çal. Sıra 6, 5, 6, 7.",
+          "bak": "Üçüncü sayıda ortaya döndün mü?",
+          "kontrol": "Bir ve üçte aynı ses duyuluyor.",
+          "kurtarma": "Karışırsa önce yalnız 6, 5, 6 çal. Sonra 7’yi ekle.",
+          "ipucu": "Ortadan başla.",
+          "en": {
+            "baslik": "Return to the middle",
+            "anlatim": "Play the pattern A A A A. Count to four evenly. Play one string per count with your right index finger. The order is 6, 5, 6, 7.",
+            "bak": "Are you back in the middle on count three?",
+            "kurtarma": "If you get lost, play just 6, 5, 6 first. Then add 7.",
+            "ipucu": "Start in the middle."
+          },
+          "hedef": {
+            "vurus": "A A A A",
+            "olcu": 4,
+            "tempo": 56
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yankıyı duy",
+          "anlatim": "A A A A A A A A deseninde 6, 5, 6, 7 sırasını iki kez çal. Tekrarda aynı hızda kalıp tellere daha hafif dokun. Elin yorulursa dinlen.",
+          "bak": "Tekrarda hız aynı mı?",
+          "kontrol": "Tekrar daha hafif ama hâlâ duyuluyor.",
+          "kurtarma": "Ses kaybolursa 6. telde iki ayrı ses gücü dene.",
+          "ipucu": "Aynı hız, daha hafif ses.",
+          "en": {
+            "baslik": "Hear the echo",
+            "anlatim": "For A A A A A A A A, play strings 6, 5, 6, 7 twice. Keep the same pace and touch the strings more gently on the repeat. Rest if your hand gets tired.",
+            "bak": "Is the pace the same on the repeat?",
+            "kurtarma": "If the sound disappears, try two volume levels on string 6.",
+            "ipucu": "Same pace, softer sound."
+          },
+          "hedef": {
+            "vurus": "A A A A A A A A",
+            "olcu": 4,
+            "tempo": 56
+          }
+        }
+      ]
+    },
+    {
+      "id": "kokle-6",
+      "enstruman": "kokle",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Kıyıda yankı",
+      "en": "Echo by the shore",
+      "alt": "İki kısa cümleyi birleştir ve son sesi sustur",
+      "alt_en": "Join two short phrases and mute the final note",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Soru",
+          "anlatim": "A A A - desenini çal. Ortadaki tel 6. Sağ işaret parmağınla birde 5, ikide 6, üçte 7 çal. Dörtte 7. tel çınlasın.",
+          "bak": "Dörtte sağ el bekliyor mu?",
+          "kontrol": "Üç vuruştan sonra son ses uzuyor.",
+          "kurtarma": "Fazladan çalıyorsan dört yerine bekle de.",
+          "ipucu": "Beş, altı, yedi, bekle.",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Play the pattern A A A -. The middle string is 6. With your right index finger, play 5 on one, 6 on two and 7 on three. Let 7 ring on four.",
+            "bak": "Does your right hand wait on four?",
+            "kurtarma": "If you add a stroke, say wait instead of four.",
+            "ipucu": "Five, six, seven, wait."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Cevap",
+          "anlatim": "A A A - desenini bu kez ters tel sırasıyla çal. Birde 7, ikide 6, üçte 5. Dörtte sol elinle 5. tele hafifçe dokunup sesini kes.",
+          "bak": "Sol parmak 5. tele mi geliyor?",
+          "kontrol": "Beşinci telin sesi dörtte kesiliyor.",
+          "kurtarma": "Yanlış tele dokunursan yalnız 5. teli çalıp susturmayı dene.",
+          "ipucu": "Yedi, altı, beş, sustur.",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "Play A A A - with the strings in reverse order this time. Play 7 on one, 6 on two and 5 on three. On four, lightly touch string 5 with your left hand to stop it.",
+            "bak": "Does your left finger land on 5?",
+            "kurtarma": "If you touch the wrong string, practice playing and muting 5 alone.",
+            "ipucu": "Seven, six, five, mute."
+          },
+          "hedef": {
+            "vurus": "A A A -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kıyıda yankı",
+          "anlatim": "A A A - A A A - desenini çal. İki kez dörde kadar say. Önce 5, 6, 7 çal ve bekle. Ardından daha hafifçe 7, 6, 5 çal ve son sayıda 5. teli sol elinle sustur.",
+          "bak": "Bekledikten sonra yeniden 7’den başladın mı?",
+          "kontrol": "Sorunun sonunda ses uzuyor. Daha hafif cevabın son sesi kesiliyor.",
+          "kurtarma": "Geçişte takılırsan 7’yi çal, bir sayı bekle ve 7’yi daha hafif çal.",
+          "ipucu": "Yediyi uzat, yediyle cevap ver.",
+          "en": {
+            "baslik": "Echo by the shore",
+            "anlatim": "Play the pattern A A A - A A A -. Count to four twice. Play 5, 6, 7 and wait. Then play 7, 6, 5 more softly and mute string 5 with your left hand on the final count.",
+            "bak": "Did you start again on 7 after waiting?",
+            "kurtarma": "If the join is tricky, play 7, wait one count and play 7 more softly.",
+            "ipucu": "Hold seven, answer with seven."
+          },
+          "hedef": {
+            "vurus": "A A A - A A A -",
+            "olcu": 4,
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

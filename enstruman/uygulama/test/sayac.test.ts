@@ -1,0 +1,81 @@
+import { describe, expect, it, vi } from "vitest";
+
+// Kimliksiz günlük açılış sayacı (Mirac 21 Ara 20.13 UTC kararı). Mağaza uygulaması gibi davran: PLATFORM modül
+// yüklenirken Capacitor'dan okunur, bu yüzden içe aktarmadan önce kurulur.
+(globalThis as { Capacitor?: unknown }).Capacitor = { getPlatform: () => "android" };
+// uygulama.svelte.ts geliştirme kipinde (vitest de öyle) durumu window.__enstruman'a koyar.
+vi.stubGlobal("window", globalThis);
+
+const giden: { adres: string; govde: Record<string, unknown> | null }[] = [];
+let baglanti = true;
+vi.stubGlobal("fetch", async (adres: string, ayar?: RequestInit) => {
+  if (String(adres).endsWith("/api/sayac")) giden.push({ adres: String(adres), govde: ayar?.body ? JSON.parse(String(ayar.body)) : null });
+  if (!baglanti) throw new Error("bağlantı yok");
+  return { ok: true, json: async () => ({ ok: true }) } as Response;
+});
+
+const trGun = (t = Date.now()) => new Date(t + 3 * 3600e3).toISOString().slice(0, 10);
+
+describe("kimliksiz günlük açılış sayacı", () => {
+  it("var olan kayıt (güncelleme) yeni kurulum sayılmaz", async () => {
+    localStorage.clear();
+    localStorage.setItem("enstruman", JSON.stringify({ cihaz: "eski-cihaz-123", karsilandi: true }));
+    const { kayitYukle } = await import("../src/cekirdek/depo");
+    expect(kayitYukle().sayac_yeni).toBeUndefined();
+    localStorage.clear();
+    expect(kayitYukle().sayac_yeni).toBe(true);
+  });
+
+  it("ilk açılış bir kez 'yeni' sayılır; istekte cihaz kimliği yok; aynı gün ikinci kez gitmez", async () => {
+    localStorage.clear();
+    const { ui } = await import("../src/cekirdek/uygulama.svelte");
+    expect(ui.kayit.sayac_yeni).toBe(true);
+    await ui.gunlukSay();
+    expect(giden).toHaveLength(1);
+    expect(giden[0].adres.endsWith("/api/sayac")).toBe(true);
+    expect(giden[0].govde).toEqual({ p: "android", y: 1 });
+    expect(JSON.stringify(giden[0].govde)).not.toContain(ui.kayit.cihaz);
+    expect(ui.kayit.sayac_gun).toBe(trGun());
+    expect(ui.kayit.sayac_yeni).toBeUndefined();
+    await ui.gunlukSay();
+    expect(giden).toHaveLength(1);
+
+    // Ertesi gün bağlantı yoksa gün işaretlenmez; bağlantı gelince yeniden dener ve artık "yeni" demez.
+    ui.kayit.sayac_gun = trGun(Date.now() - 86400e3);
+    baglanti = false;
+    await ui.gunlukSay();
+    expect(giden).toHaveLength(2);
+    expect(ui.kayit.sayac_gun).toBe(trGun(Date.now() - 86400e3));
+    baglanti = true;
+    await ui.gunlukSay();
+    expect(giden).toHaveLength(3);
+    expect(giden[2].govde).toEqual({ p: "android", y: 0 });
+    expect(ui.kayit.sayac_gun).toBe(trGun());
+  });
+
+  it("hocaya giden adım bir kez ve kimliksiz sayılır; bağlantı yoksa bekler, sonra gider", async () => {
+    const { ui } = await import("../src/cekirdek/uygulama.svelte");
+    giden.length = 0;
+    await ui.hocaAdimi("onay");
+    await ui.hocaAdimi("onay");
+    expect(giden.map((x) => x.govde)).toEqual([{ p: "android", a: "onay" }]);
+    expect(JSON.stringify(giden)).not.toContain(ui.kayit.cihaz);
+    baglanti = false;
+    await ui.hocaAdimi("mikrofon_yok");
+    expect(ui.kayit.hoca_adim).toEqual({ onay: 1, mikrofon_yok: 0 });
+    baglanti = true;
+    giden.length = 0;
+    await ui.hocaAdimi(); // uygulamanın sonraki açılışı
+    await ui.hocaAdimi();
+    expect(giden.map((x) => x.govde)).toEqual([{ p: "android", a: "mikrofon_yok" }]);
+    expect(ui.kayit.hoca_adim).toEqual({ onay: 1, mikrofon_yok: 1 });
+  });
+
+  it("'Verilerimi sil' sayaçların işaretini korur (aynı telefon yeniden sayılmaz)", async () => {
+    const { yereliSil } = await import("../src/cekirdek/depo");
+    const k = yereliSil("eski-cihaz-123", trGun(), { onay: 1 });
+    expect(k.sayac_gun).toBe(trGun());
+    expect(k.sayac_yeni).toBeUndefined();
+    expect(k.hoca_adim).toEqual({ onay: 1 });
+  });
+});

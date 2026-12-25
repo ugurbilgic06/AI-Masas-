@@ -1,0 +1,451 @@
+{
+  "dersler": [
+    {
+      "id": "bowed-psaltery-1",
+      "enstruman": "bowed-psaltery",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tanışma ve ilk ses",
+      "en": "Meet the psaltery",
+      "alt": "Tutuş, akort kontrolü ve orta Do",
+      "alt_en": "Holding the instrument, checking tuning and playing middle C",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Settle the instrument",
+            "anlatim": "We’re using the 32-string chromatic Musicmakers model. Stand with the wide edge against your belly. Support the body on your left forearm at chest height. Point the tip away from you.",
+            "bak": "Is the wide edge facing you?",
+            "kurtarma": "If your arm tires, take a break. You can also sit and rest the instrument on your lap.",
+            "ipucu": "Wide edge near you, tip away."
+          },
+          "baslik": "Çalgıyı yerleştir",
+          "anlatim": "32 telli, kromatik Musicmakers modelini kullanıyoruz. Ayakta, geniş kenarı karnına yasla. Gövdeyi sol ön kolunda göğüs hizasında taşı. Sivri uç senden uzağa baksın.",
+          "bak": "Geniş kenar sana dönük mü?",
+          "kontrol": "Gövde sol kolda sabit duruyor.",
+          "kurtarma": "Kolun yorulursa ara ver. Oturup çalgıyı kucağına da alabilirsin.",
+          "ipucu": "Geniş kenar sende, uç karşıda."
+        },
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before each session, check the strings you’ll use against a piano. Today, pluck the longest string, which reaches the point. Play middle C (C4) on the piano. Listen to the two sounds in turn.",
+            "bak": "Is the string higher or lower than the piano C?",
+            "kurtarma": "If they differ, have a teacher check the tuning before bowing. Leave the peg alone if you’re unsure.",
+            "ipucu": "The longest string is middle C."
+          },
+          "baslik": "Akordu dinle",
+          "anlatim": "Her çalışmadan önce o gün kullanacağın telleri piyanoyla karşılaştır. Bugün sivri uca ulaşan en uzun teli parmağınla çekip bırak. Piyanoda orta Do’yu (C4) çal. İki sesi sırayla dinle.",
+          "bak": "Tel piyanodaki Do’dan daha ince ya da kalın mı?",
+          "kontrol": "Tel ve piyanodaki orta Do aynı yükseklikte duyuluyor.",
+          "kurtarma": "Fark duyarsan yayla çalmadan önce akordu bir öğretmene kontrol ettir. Emin olmadığın burguyu çevirme.",
+          "ipucu": "En uzun tel orta Do."
+        },
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Prepare the bow",
+            "anlatim": "Run the bow hair over the rosin block. Hold the thick end with your right fingertips. Rest the hair near your hand on the C string just beside the pin at the point.",
+            "bak": "Is the hair touching just the C string?",
+            "kurtarma": "If you touch the pin, move the hair a little along the string toward the wide edge.",
+            "ipucu": "Hair on the string beside the pin."
+          },
+          "baslik": "Yayı hazırla",
+          "anlatim": "Yay kılını reçine bloğu üzerinde gezdir. Yayın kalın ucunu sağ elinin parmak uçlarıyla tut. Kılın eline yakın bölümünü Do teline, sivri uçtaki pimin hemen yanına koy.",
+          "bak": "Kıl yalnız Do teline mi değiyor?",
+          "kontrol": "Yayın ele yakın kısmı Do telinde, kıl pime değmiyor.",
+          "kurtarma": "Pime değiyorsan kılı tel boyunca geniş kenara doğru biraz kaydır.",
+          "ipucu": "Kıl telde, pimin yanında."
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Sustain C",
+            "anlatim": "Start with the hair near your hand. Draw the bow to the right. Play C for two beats with light, even pressure until the far end of the hair reaches the string.",
+            "bak": "Does the sound last through the stroke?",
+            "kurtarma": "If the sound is rough, ease the pressure. If the bow slips silently, apply rosin to the hair.",
+            "ipucu": "Two beats in one pull."
+          },
+          "baslik": "Do’yu uzat",
+          "anlatim": "Yayın eline yakın kısmından başla. Yayı sağa çek. Kılın öbür ucu tele gelene kadar hafif ve eşit basınçla iki vuruş boyunca Do çal.",
+          "bak": "Ses yay boyunca sürüyor mu?",
+          "kontrol": "Do kesilmeden uzuyor.",
+          "kurtarma": "Ses pürüzlüyse baskıyı azalt. Yay kayıp ses vermiyorsa kıla reçine sür.",
+          "ipucu": "İki vuruş, tek çekiş.",
+          "hedef": {
+            "notalar": "C4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bowed-psaltery-2",
+      "enstruman": "bowed-psaltery",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Aynı telde yön değiştir",
+      "en": "Reverse on one string",
+      "alt": "Do telinde çekiş ve itiş",
+      "alt_en": "Pull and push on the C string",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Out and back",
+            "anlatim": "Start on C with the hair near your hand. Pull right for two beats and push left for two. Stay on the same string as you reverse.",
+            "bak": "Does the pitch change on the return?",
+            "kurtarma": "If another pitch sounds, stop. Find the longest string at the point again.",
+            "ipucu": "Pull right, push left."
+          },
+          "baslik": "Gidiş ve dönüş",
+          "anlatim": "Do telinde yayın eline yakın kısmıyla başla. İki vuruş sağa çek, iki vuruş sola it. Dönüşte aynı telde kal.",
+          "bak": "Dönüşte sesin yüksekliği değişiyor mu?",
+          "kontrol": "İki yönde de aynı Do duyuluyor.",
+          "kurtarma": "Başka ses gelirse dur. Sivri uçtaki en uzun teli yeniden bul.",
+          "ipucu": "Sağa çek, sola it.",
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Short strokes",
+            "anlatim": "This time start on C near your bow hand. Pull right for one beat and immediately push left for one. Use less of the bow.",
+            "bak": "Are the two short sounds equal?",
+            "kurtarma": "If the return runs long, shorten the pull to the right.",
+            "ipucu": "One beat out, one beat back."
+          },
+          "baslik": "Kısa yay",
+          "anlatim": "Bu kez Do telinde yayın eline yakın kısmıyla başla. Bir vuruş sağa çekip hemen bir vuruş sola it. Yayın daha azını kullan.",
+          "bak": "İki kısa ses eşit mi?",
+          "kontrol": "İki Do aynı uzunlukta duyuluyor.",
+          "kurtarma": "Dönüş uzuyorsa sağa daha kısa bir yol al.",
+          "ipucu": "Bir vuruş çek, bir vuruş it.",
+          "hedef": {
+            "notalar": "C4 C4",
+            "sureler": "1 1",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Short, short, long",
+            "anlatim": "On C, start near your hand and pull right, push left, then pull right in a long stroke. Play short notes on one and two. Start the long C on three and hold through four.",
+            "bak": "Is the bow still moving right on four?",
+            "kurtarma": "If you restart on four, count three and four aloud in one pull.",
+            "ipucu": "Three and four share a stroke."
+          },
+          "baslik": "Kısa, kısa, uzun",
+          "anlatim": "Do telinde yayın eline yakın ucundan sağa çek, sola it, sonra sağa uzun çek. Bir ve iki derken kısa sesleri çal. Üçte başlayan Do’yu dört boyunca sürdür.",
+          "bak": "Dörtte yay hâlâ sağa gidiyor mu?",
+          "kontrol": "İki kısa Do’yu tek bir uzun Do izliyor.",
+          "kurtarma": "Dörtte yeniden başlıyorsan üç ve dördü aynı çekişte yüksek sesle say.",
+          "ipucu": "Üç ve dört tek yay.",
+          "hedef": {
+            "notalar": "C4 C4 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bowed-psaltery-3",
+      "enstruman": "bowed-psaltery",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Do’dan Re’ye",
+      "en": "From C to D",
+      "alt": "Sağ kenarda komşu tele geçiş",
+      "alt_en": "Move to the next string on the right",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "Identify D",
+            "anlatim": "From C at the point, follow the right edge toward the wide end. The first pin you reach is D (D4). Pluck it and compare it with the first white key to the right of middle C on the piano.",
+            "bak": "Is there another pin on the right between C and D?",
+            "kurtarma": "If the pitches differ, check the right edge first. If they still differ, get tuning help.",
+            "ipucu": "One step along the right edge is D."
+          },
+          "baslik": "Re telini ayırt et",
+          "anlatim": "Sivri uçtaki Do’dan sağ kenar boyunca geniş kenara ilerle. Karşına çıkan ilk pim Re’ye (D4) ait. Teli çekip sesini piyanoda orta Do’nun sağındaki ilk beyaz tuşla karşılaştır.",
+          "bak": "Do ile Re arasında sağda başka pim var mı?",
+          "kontrol": "Re, Do’dan daha ince ve piyanodaki Re ile aynı yükseklikte duyuluyor.",
+          "kurtarma": "Ses tutmuyorsa önce sağ kenarı kontrol et. Fark sürerse akort için yardım al.",
+          "ipucu": "Uçtan sağa bir adım Re."
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Play D alone",
+            "anlatim": "Tilt the right side of the bow down slightly. Place the hair near your hand on the string just beside the D pin. Pull right for two beats.",
+            "bak": "Does the bow touch a neighboring string too?",
+            "kurtarma": "If two strings sound, tilt the right side down a little more and check the contact again.",
+            "ipucu": "Right side slightly down."
+          },
+          "baslik": "Re’yi tek başına çal",
+          "anlatim": "Yayın sağ tarafını hafifçe aşağı eğ. Yay kılının eline yakın kısmını Re piminin hemen yanındaki tele koy. İki vuruş sağa çek.",
+          "bak": "Yay komşu tele de değiyor mu?",
+          "kontrol": "Yalnız Re duyuluyor.",
+          "kurtarma": "İki tel birden çalıyorsa sağ tarafı biraz daha aşağı eğip teması yeniden kontrol et.",
+          "ipucu": "Sağ taraf hafif aşağıda.",
+          "hedef": {
+            "notalar": "D4",
+            "sureler": "2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Go to D and back to C",
+            "anlatim": "Start near your hand and pull right on C. Lift the moving bow, set it on D and push left. Lift again and pull right on C. Give each note two beats.",
+            "bak": "Does the bow scrape a pin as you change strings?",
+            "kurtarma": "If you catch a pin, set the bow silently on each new string before moving it.",
+            "ipucu": "Lift, place, play."
+          },
+          "baslik": "Re’ye git, Do’ya dön",
+          "anlatim": "Yayın eline yakın ucundan Do’yu sağa çek. Yay hâlâ hareket ederken telden kaldır, Re’ye koy ve sola it. Yeniden kaldırıp Do’yu sağa çek. Her ses iki vuruş sürsün.",
+          "bak": "Yay tel değiştirirken pime sürtüyor mu?",
+          "kontrol": "Ses Do’dan Re’ye yükselip aynı Do’ya dönüyor.",
+          "kurtarma": "Geçişte takılırsan her yeni tele yayı sessizce yerleştirip sonra hareket et.",
+          "ipucu": "Kaldır, yerleştir, çal.",
+          "hedef": {
+            "notalar": "C4 D4 C4",
+            "sureler": "2 2 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bowed-psaltery-4",
+      "enstruman": "bowed-psaltery",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Do, Re, Mi",
+      "en": "Three steps in pitch",
+      "alt": "Mi telini bul ve Do’ya dön",
+      "alt_en": "Find E and return to C",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "en": {
+            "baslik": "E beside D",
+            "anlatim": "Count C, D, E from the point toward you along the right edge. The string after D is E (E4). Pluck it and compare it with the second white key to the right of middle C on the piano.",
+            "bak": "Is D between C and E?",
+            "kurtarma": "Return to C and move two pins along the right. If the pitch still differs, get help with tuning.",
+            "ipucu": "Two steps along the right edge from C to E."
+          },
+          "baslik": "Re’nin yanındaki Mi",
+          "anlatim": "Uçtan sağ kenar boyunca kendine doğru Do, Re, Mi diye say. Re’den sonraki tel Mi (E4). Teli çekip piyanoda orta Do’nun sağındaki ikinci beyaz tuşla karşılaştır.",
+          "bak": "Re teli Do ile Mi arasında mı?",
+          "kontrol": "Mi piyanodaki Mi ile aynı yükseklikte duyuluyor.",
+          "kurtarma": "Do’ya dönüp sağda iki pim ilerle. Ses hâlâ farklıysa akort için yardım al.",
+          "ipucu": "Do’dan sağa iki adım Mi."
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Climb to E",
+            "anlatim": "Start near your hand. Pull right on C and push left on D. Count two beats as you pull right on E. Give C and D one beat each.",
+            "bak": "Do the pitches rise in steps?",
+            "kurtarma": "If E comes late, repeat the move from D to E slowly.",
+            "ipucu": "C, D, long E."
+          },
+          "baslik": "Mi’ye çık",
+          "anlatim": "Yayın eline yakın kısmıyla Do’yu sağa çek, Re’yi sola it. Mi’yi sağa çekerken iki vuruş say. Do ve Re birer vuruş sürsün.",
+          "bak": "Sesler sırayla inceliyor mu?",
+          "kontrol": "Do ve Re kısa, daha ince olan Mi uzun duyuluyor.",
+          "kurtarma": "Mi’ye geç kalıyorsan Re ile Mi arasındaki geçişi yavaşça tekrarla.",
+          "ipucu": "Do, Re, uzun Mi.",
+          "hedef": {
+            "notalar": "C4 D4 E4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Back to the point",
+            "anlatim": "Start near your hand and pull right on E. Move one pin toward the point and push left on D. Pull right on C at the point. Count one beat, one beat, two beats.",
+            "bak": "Does each change bring the bow closer to the point?",
+            "kurtarma": "If D disappears, play just E and D slowly first.",
+            "ipucu": "Move toward the point as the pitch drops."
+          },
+          "baslik": "Uca geri dön",
+          "anlatim": "Mi’de yayın eline yakın kısmıyla sağa çek. Uca doğru bir pim ilerleyip Re’yi sola it. Uçtaki Do’yu sağa çek. Bir, bir, iki vuruş say.",
+          "bak": "Yay her değişimde sivri uca yaklaşıyor mu?",
+          "kontrol": "Mi’den Do’ya inerken arada Re duyuluyor.",
+          "kurtarma": "Re kayboluyorsa önce yalnız Mi ve Re’yi yavaşça çal.",
+          "ipucu": "Ses kalınlaştıkça uca yaklaş.",
+          "hedef": {
+            "notalar": "E4 D4 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bowed-psaltery-5",
+      "enstruman": "bowed-psaltery",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Re’nin üzerinden geç",
+      "en": "Skip over D",
+      "alt": "Do ile Mi arasında tel atla",
+      "alt_en": "Skip a string between C and E",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "en": {
+            "baslik": "Point out both strings",
+            "anlatim": "Hold the bow clear of the strings. Point it at C at the tip, then at E two pins closer to you on the right. Look at D in between.",
+            "bak": "Is there just one pin on the right between C and E?",
+            "kurtarma": "If you lose your place, count C, D, E again from the point.",
+            "ipucu": "Skip D in the middle."
+          },
+          "baslik": "İki hedefi göster",
+          "anlatim": "Yayı tele değdirmeden tut. Sivri uçtaki Do’yu, sonra sağda sana doğru iki pim ilerideki Mi’yi yayla göster. Arada kalan Re’ye bak.",
+          "bak": "Do ile Mi arasında sağda tek pim mi var?",
+          "kontrol": "Yay Do ve Mi üzerinde sırayla duruyor, Re arada kalıyor.",
+          "kurtarma": "Yeri karıştırırsan sivri uçtan başlayıp Do, Re, Mi diye yeniden say.",
+          "ipucu": "Ortadaki Re’yi atla."
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Jump from C to E",
+            "anlatim": "Start near your hand on C and pull right for two beats. Lift off while the bow is moving. Clear D and push left on E for two beats.",
+            "bak": "Do you hear a brief D in between?",
+            "kurtarma": "If D sounds too, check that the hair is clear of the strings before moving to E.",
+            "ipucu": "Pass silently over D."
+          },
+          "baslik": "Do’dan Mi’ye sıçra",
+          "anlatim": "Do’da yayın eline yakın kısmıyla başlayıp iki vuruş sağa çek. Yay hareket ederken telden ayrıl. Re’yi havadan geç, Mi’de iki vuruş sola it.",
+          "bak": "Arada kısa bir Re duyuyor musun?",
+          "kontrol": "Do’dan sonra doğrudan Mi duyuluyor.",
+          "kurtarma": "Re de çalıyorsa yayı Mi’ye taşımadan önce kılın tellerden ayrıldığını gör.",
+          "ipucu": "Re’nin üzerinden sessiz geç.",
+          "hedef": {
+            "notalar": "C4 E4",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Skip there and back",
+            "anlatim": "Start near your hand and pull right on E. Skip D and push left on C. Skip D again and pull right on E. Count one beat, one beat, two beats.",
+            "bak": "Did you return to the same E?",
+            "kurtarma": "If you miss the return, count two pins along the right from C with your eyes before lowering the bow.",
+            "ipucu": "E, C, long E."
+          },
+          "baslik": "Git ve geri gel",
+          "anlatim": "Mi’de yayın eline yakın ucundan sağa çek. Re’yi atlayıp Do’yu sola it. Tekrar Re’yi atla ve Mi’yi sağa çek. Bir, bir, iki vuruş say.",
+          "bak": "Dönüşte aynı Mi’yi buldun mu?",
+          "kontrol": "İnce Mi, kalın Do ve yeniden uzun Mi duyuluyor.",
+          "kurtarma": "Dönüşte şaşırırsan Do’dan sağa iki pimi gözünle say, sonra yayı indir.",
+          "ipucu": "Mi, Do, uzun Mi.",
+          "hedef": {
+            "notalar": "E4 C4 E4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "bowed-psaltery-6",
+      "enstruman": "bowed-psaltery",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Uçtaki ışık",
+      "en": "Light at the tip",
+      "alt": "İki kısa cümleyi bir ezgide birleştir",
+      "alt_en": "Join two short phrases into a tune",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Question",
+            "anlatim": "Start near your hand and pull right on C. Skip D and push left on E. Move one string toward the point and pull right on D. Give C and E one beat each and D two.",
+            "bak": "Did you come back one string after E?",
+            "kurtarma": "If you went all the way to C, find the D pin between E and C.",
+            "ipucu": "C, E, long D."
+          },
+          "baslik": "Soru",
+          "anlatim": "Yayın eline yakın kısmıyla Do’yu sağa çek. Re’yi atlayıp Mi’yi sola it. Uca doğru bir tel dönüp Re’yi sağa çek. Do ve Mi birer, Re iki vuruş.",
+          "bak": "Mi’den sonra bir tel mi geri geldin?",
+          "kontrol": "Do’dan Mi’ye sıçrayışın ardından uzun Re duyuluyor.",
+          "kurtarma": "Do’ya kadar döndüysen Mi ile Do arasındaki Re pimini bul.",
+          "ipucu": "Do, Mi, uzun Re.",
+          "hedef": {
+            "notalar": "C4 E4 D4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Answer",
+            "anlatim": "This time place the hair at the far end of the bow on E. Push left on E, pull right on D and push left on C. Give E and D one beat each and C two.",
+            "bak": "Did you start by pushing left on E?",
+            "kurtarma": "If you run out of bow on C, pull a little farther right on D.",
+            "ipucu": "Left, right, long left."
+          },
+          "baslik": "Cevap",
+          "anlatim": "Bu kez Mi teline yayın elinden uzak ucundaki kılı koy. Mi’yi sola it, Re’yi sağa çek, Do’yu sola it. Mi ve Re birer, Do iki vuruş.",
+          "bak": "Mi’de sola iterek mi başladın?",
+          "kontrol": "Mi ve Re’den sonra Do iki vuruş uzuyor.",
+          "kurtarma": "Do’ya yay kalmıyorsa Re’de sağa biraz daha uzun çek.",
+          "ipucu": "Sola, sağa, uzun sola.",
+          "hedef": {
+            "notalar": "E4 D4 C4",
+            "sureler": "1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "en": {
+            "baslik": "Light at the tip",
+            "anlatim": "Start near your hand on C with a pull to the right. Reverse on each note. Play C, E, long D. Answer immediately with E, D, long C. Short notes last one beat and long ones two.",
+            "bak": "Did you push left on E after the long D?",
+            "kurtarma": "If you pause at the join, practice just the long pull right on D and the short push left on E. Then play the tune from the start.",
+            "ipucu": "The question ends on D, the answer on C."
+          },
+          "baslik": "Uçtaki ışık",
+          "anlatim": "Do’da yayın eline yakın kısmıyla sağa çekerek başla. Her notada yön değiştir. Do, Mi, uzun Re çal. Ara vermeden Mi, Re, uzun Do ile cevapla. Kısa sesler bir, uzunlar iki vuruş.",
+          "bak": "Uzun Re’den sonra Mi’ye sola iterek geçtin mi?",
+          "kontrol": "İki cümle arasında duraklama yok. Ezgi uzun Do ile bitiyor.",
+          "kurtarma": "Birleşme yerinde duruyorsan yalnız uzun Re’yi sağa çekip kısa Mi’yi sola it. Sonra ezgiyi baştan çal.",
+          "ipucu": "Soru Re’de, cevap Do’da biter.",
+          "hedef": {
+            "notalar": "C4 E4 D4 E4 D4 C4",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}

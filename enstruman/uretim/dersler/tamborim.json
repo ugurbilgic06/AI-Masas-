@@ -1,0 +1,491 @@
+{
+  "dersler": [
+    {
+      "id": "tamborim-1",
+      "enstruman": "tamborim",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Tamborimi eline al",
+      "en": "Pick up the tamborim",
+      "alt": "Tutuş, deri kontrolü ve ilk açık ses",
+      "alt_en": "Grip, head check and first open tone",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Çemberi tanı",
+          "anlatim": "Bu derslerde 6 inçlik, tek derili, zilsiz samba tamborimi ve çok çubuklu naylon baget kullanacağız. Açık tarafı kendine çevir. Derinin altını ve onu çevreleyen çemberi bul.",
+          "bak": "Öğrenci deriyi ve açık tarafı gösteriyor mu?",
+          "kontrol": "Çemberin içinden derinin altı görünüyor.",
+          "kurtarma": "İki yüzü de kapalıysa çalgının modelini kontrol et.",
+          "ipucu": "Bir yüz deri, öteki açık.",
+          "en": {
+            "baslik": "Find the rim",
+            "anlatim": "We’ll use a six-inch samba tamborim with one head, no jingles and a multi-rod nylon beater. Turn the open side toward you. Find the underside of the head and the rim around it.",
+            "bak": "Can the student show the head and the open side?",
+            "kurtarma": "If both sides are covered, check the instrument model.",
+            "ipucu": "One head, one open side."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "İki elin görevi",
+          "anlatim": "Bageti baskın eline, tamborimi diğer eline al. Başparmağını çemberin dış kenarına koy. Diğer parmaklarını içeri kıvır. Şimdilik deriye değme.",
+          "bak": "Başparmak dışarıda mı?",
+          "kontrol": "Baget bir elde, çember öbür elde sabit duruyor.",
+          "kurtarma": "Davul kayıyorsa içteki parmaklarını gövdeye yasla. Elin yorulursa ara ver.",
+          "ipucu": "Başparmak dışta, diğerleri içte.",
+          "en": {
+            "baslik": "Give each hand a job",
+            "anlatim": "Take the beater in your dominant hand and the drum in the other. Set your thumb on the outer edge of the rim. Curl the other fingers inside. Keep them off the head for now.",
+            "bak": "Is the thumb outside?",
+            "kurtarma": "If the drum slips, rest the curled fingers against the shell. Take a break if your hand tires.",
+            "ipucu": "Thumb outside, other fingers inside."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Akordu kontrol et",
+          "anlatim": "Çalmadan önce deriye bak. Gergin ve düzse merkezden biraz yana hafifçe vur. Tiz, belirgin bir ses dinle. Ses keskin olabilir, hafif çal.",
+          "bak": "Deride gevşek kıvrım var mı?",
+          "kontrol": "Deri düz görünüyor ve deneme vuruşu tiz duyuluyor.",
+          "kurtarma": "Deri gevşekse ya da ses boğuksa alttaki parmaklarını çekip kontrol et. Sorun sürerse ayar için öğretmenden yardım al.",
+          "ipucu": "Önce deriye bak, sonra tek hafif vuruş yap.",
+          "en": {
+            "baslik": "Check the tuning",
+            "anlatim": "Before playing, inspect the head. If it looks taut and smooth, tap slightly off center. Listen for a clear, high sound. It can be piercing, so play softly.",
+            "bak": "Are there loose folds in the head?",
+            "kurtarma": "If the head is loose or the sound is dull, move your fingers clear underneath and check again. If the issue persists, ask a teacher to adjust it.",
+            "ipucu": "Look first, then tap lightly once."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık sesi dinle",
+          "anlatim": "T---T--- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Her tıkta iki kutu ilerle. Çizgilerde vurma. Birde merkezin biraz yanına vur, ikide sesin sönüşünü dinle. Üçte aynı yere vur, dörtte dinle.",
+          "bak": "Baget çembere çarpıyor mu?",
+          "kontrol": "İki ayrı vuruşun tınısı birbirine benziyor.",
+          "kurtarma": "Metal sesi duyarsan hedefini merkeze yaklaştır.",
+          "ipucu": "Aynı noktaya dön.",
+          "en": {
+            "baslik": "Listen to the open tone",
+            "anlatim": "Play T---T--- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Each click spans two slots. Rest on dashes. Tap slightly off center on one and listen to the sound fade on two. Tap the same spot on three and listen on four.",
+            "bak": "Does the beater hit the rim?",
+            "kurtarma": "If you hear a metallic click, aim closer to the center.",
+            "ipucu": "Return to the same spot."
+          },
+          "hedef": {
+            "desen": "T---T---",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tamborim-2",
+      "enstruman": "tamborim",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Dört sayıda düzenli vuruş",
+      "en": "Four steady beats",
+      "alt": "Sayışla bageti eşleştir",
+      "alt_en": "Match the beater to your count",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İlk sayıda vur",
+          "anlatim": "T------- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Birde vur. Kalan üç sayıyı eşit aralıklarla sesli say. Dörtten sonra ara vermeden bire dön.",
+          "bak": "Dörtten bire geçerken sayış aksıyor mu?",
+          "kontrol": "Her turun ilk sayısında tek vuruş duyuluyor, diğer sayılar eşit aralıklarla sürüyor.",
+          "kurtarma": "Bir ile iki arasındaki süreyi dört ile bir arasında da bırak.",
+          "ipucu": "Dörtten sonra hemen yeni tur.",
+          "en": {
+            "baslik": "Mark beat one",
+            "anlatim": "Play T------- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap on one and count two, three and four aloud at even intervals. Go straight back to one after four.",
+            "bak": "Does the count stumble between four and one?",
+            "kurtarma": "Leave the same space from four to one as from one to two.",
+            "ipucu": "Go straight into the next round."
+          },
+          "hedef": {
+            "desen": "T-------",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her sayıya bir ses",
+          "anlatim": "T-T-T-T- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Birden dörde say. Her tıkta merkezin biraz yanına bir kez vur. Aradaki çizgilerde bageti beklet.",
+          "bak": "Her tıkta tek hareket var mı?",
+          "kontrol": "Vuruşlar sayılarla birlikte duyuluyor.",
+          "kurtarma": "Öne geçersen bir tur yalnız tıkları dinle.",
+          "ipucu": "Her tıkta bir T.",
+          "en": {
+            "baslik": "One sound per beat",
+            "anlatim": "Play T-T-T-T- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Count from one to four. Tap slightly off center once per click. Hold the beater still on the dashes in between.",
+            "bak": "Is there one motion per click?",
+            "kurtarma": "If you get ahead, listen to the clicks alone for one round.",
+            "ipucu": "One T per click."
+          },
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Araya boşluk koy",
+          "anlatim": "T---T--- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Bir ve üçte vur. İki ve dörtte yalnız say.",
+          "bak": "İki ve dörtte baget deriye değiyor mu?",
+          "kontrol": "Her iki vuruş arasında bir sayı boş kalıyor.",
+          "kurtarma": "Boşluğu kısaltıyorsan iki ve dördü sesli söyle.",
+          "ipucu": "Vur, bekle, vur, bekle.",
+          "en": {
+            "baslik": "Leave a gap",
+            "anlatim": "Play T---T--- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap on one and three. Count two and four without playing.",
+            "bak": "Does the beater touch the head on two or four?",
+            "kurtarma": "If the gaps get shorter, say two and four aloud.",
+            "ipucu": "Tap, wait, tap, wait."
+          },
+          "hedef": {
+            "desen": "T---T---",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tamborim-3",
+      "enstruman": "tamborim",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Susarken saymayı sürdür",
+      "en": "Count through the rests",
+      "alt": "Gecikmeden gir ve zamanında dur",
+      "alt_en": "Come in and stop on time",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki ve dörtte çal",
+          "anlatim": "--T---T- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Birde tık sesini dinle, ikide vur. Üçte dinle, dörtte vur.",
+          "bak": "İlk sayı sessiz geçiyor mu?",
+          "kontrol": "İki ve dörtte tamborim, bir ve üçte yalnız tık duyuluyor.",
+          "kurtarma": "Birde de vuruyorsan önce yalnız “iki” ve “dört” sayılarını sesli söyle.",
+          "ipucu": "Dinle, vur, dinle, vur.",
+          "en": {
+            "baslik": "Play on two and four",
+            "anlatim": "Play --T---T- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Listen to the click on one and tap on two. Listen on three and tap on four.",
+            "bak": "Does the drum stay silent on one?",
+            "kurtarma": "If you play on one, try saying only two and four aloud first.",
+            "ipucu": "Listen, tap, listen, tap."
+          },
+          "hedef": {
+            "desen": "--T---T-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki vuruşu yan yana getir",
+          "anlatim": "T-T----- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Bir ve ikide vur. Üç ve dördü çalmadan say. Yeni turun birinde ikiliye yeniden başla.",
+          "bak": "İkinci vuruştan sonra iki sayı bekliyor mu?",
+          "kontrol": "İkili vuruşların arasında iki boş tık duyuluyor.",
+          "kurtarma": "Erken girersen boşlukta üç, dört diye sesli say.",
+          "ipucu": "Bir, iki, sus, sus.",
+          "en": {
+            "baslik": "Pair the strokes",
+            "anlatim": "Play T-T----- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap on one and two. Count three and four without playing. Start the pair again on one of the next round.",
+            "bak": "Does the player wait two beats after the second stroke?",
+            "kurtarma": "If you come in early, count three and four aloud in the gap.",
+            "ipucu": "One, two, rest, rest."
+          },
+          "hedef": {
+            "desen": "T-T-----",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dördü sonraki bire bağla",
+          "anlatim": "T-T---T- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Bir ve ikide vur, üçte sus, dörtte vur. İkinci tura ara vermeden gir. İkinci turun dördünde bitir.",
+          "bak": "Tur değişirken fazladan bekliyor mu?",
+          "kontrol": "Dört, bir ve iki art arda eşit aralıklarla duyuluyor.",
+          "kurtarma": "Önce yalnız dört, bir, iki diye sayıp çal.",
+          "ipucu": "Dört ile bir komşu.",
+          "en": {
+            "baslik": "Connect four to the next one",
+            "anlatim": "Play T-T---T- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap on one and two, rest on three, then tap on four. Go straight into the second round. Finish on its fourth beat.",
+            "bak": "Is there an extra pause between rounds?",
+            "kurtarma": "Practice counting and playing just four, one, two first.",
+            "ipucu": "Four and one are neighbors."
+          },
+          "hedef": {
+            "desen": "T-T---T-",
+            "bolum": 2,
+            "tempo": 60,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tamborim-4",
+      "enstruman": "tamborim",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Açık ve boğuk ses",
+      "en": "Open and muted tones",
+      "alt": "İşaret parmağınla tınıyı değiştir",
+      "alt_en": "Change the tone with your index finger",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Temas noktasını bul",
+          "anlatim": "Bageti beklet. Tamborimi tutan elin işaret parmağını içeriden derinin altına hafifçe değdir. Sonra parmağını deriden ayır.",
+          "bak": "İşaret parmağı deriye alttan ulaşıyor mu?",
+          "kontrol": "Parmak değip ayrılırken çember sabit kalıyor.",
+          "kurtarma": "Çember oynuyorsa diğer parmaklarını iç duvara daya.",
+          "ipucu": "Yalnız işaret parmağını oynat.",
+          "en": {
+            "baslik": "Find the contact point",
+            "anlatim": "Keep the beater still. Lightly touch the underside of the head with the index finger of your drum hand. Then move the finger clear.",
+            "bak": "Can the index finger reach the underside?",
+            "kurtarma": "If the rim shifts, brace your other fingers against the inner wall.",
+            "ipucu": "Move just the index finger."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Aynı noktada iki tını",
+          "anlatim": "T---K--- desenini iki tur çal. T için işaret parmağını deriden ayırıp bagetle açık vur. K için parmağını deriye alttan hafifçe değdirip aynı yere boğuk vur. Birde açık, üçte boğuk çal. İki ve dörtte dinle. İki vuruşu da aynı hafiflikte yap ve seslerin nasıl söndüğünü karşılaştır.",
+          "bak": "İkinci vuruşta parmak deriye değiyor mu?",
+          "kontrol": "İkinci ses daha boğuk duyuluyor.",
+          "kurtarma": "Fark duymuyorsan ikinci vuruştan önce parmağını yerleştir ve vuruş boyunca teması koru.",
+          "ipucu": "Önce açık, sonra boğuk.",
+          "en": {
+            "baslik": "Two tones in one spot",
+            "anlatim": "Play T---K--- twice. For T, lift your index finger clear and tap with the beater for an open tone. For K, lightly touch the underside of the head and tap the same spot for a muted tone. Play open on one and muted on three. Listen on two and four. Keep both taps equally soft and compare how the sounds fade.",
+            "bak": "Is the finger touching the head on the second stroke?",
+            "kurtarma": "If they sound alike, place your finger before the second stroke and keep contact through it.",
+            "ipucu": "Open first, then muted."
+          },
+          "hedef": {
+            "desen": "T---K---",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık sese geri dön",
+          "anlatim": "T-K-T--- desenini iki tur çal. T için işaret parmağını deriden ayırıp bagetle açık vur. K için parmağını deriye alttan hafifçe değdirip aynı yere boğuk vur. Birde açık, ikide boğuk çal. Üçte parmağını çekip yeniden açık çal. Dörtte dinle.",
+          "bak": "Üçte işaret parmağı deriden ayrılıyor mu?",
+          "kontrol": "İlk ve üçüncü ses açık, aradaki ses boğuk duyuluyor.",
+          "kurtarma": "Üç de boğuksa ikiyle üç arasını uzatıp parmağını tamamen ayır.",
+          "ipucu": "Açık, boğuk, açık, sus.",
+          "en": {
+            "baslik": "Return to the open tone",
+            "anlatim": "Play T-K-T--- twice. For T, lift your index finger clear and tap with the beater for an open tone. For K, lightly touch the underside of the head and tap the same spot for a muted tone. Play open on one and muted on two. Lift your finger for another open tone on three. Listen on four.",
+            "bak": "Does the finger clear the head on three?",
+            "kurtarma": "If three still sounds muted, allow more time between two and three to release fully.",
+            "ipucu": "Open, muted, open, rest."
+          },
+          "hedef": {
+            "desen": "T-K-T---",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tamborim-5",
+      "enstruman": "tamborim",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Tıkların arasını duy",
+      "en": "Hear the space between clicks",
+      "alt": "Vuruşu iki eşit parçaya böl",
+      "alt_en": "Divide each beat in half",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Araya “ve” ekle",
+          "anlatim": "T-T-T-T- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. “Bir ve iki ve üç ve dört ve” diye eşit aralıklarla say. Sayılarda vur, her “ve” hecesinde sus.",
+          "bak": "Her “ve” iki sayının tam ortasına geliyor mu?",
+          "kontrol": "Her vuruştan sonra bir “ve” duyuluyor.",
+          "kurtarma": "Son “ve” hecesini atlıyorsan “dört ve bir” diye çalış.",
+          "ipucu": "Sayıda vur, arada “ve” de.",
+          "en": {
+            "baslik": "Add an “and”",
+            "anlatim": "Play T-T-T-T- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Count “one and two and three and four and” evenly. Tap on the numbers and rest on each “and”.",
+            "bak": "Is each “and” halfway between numbers?",
+            "kurtarma": "If you miss the last “and”, practice four and one.",
+            "ipucu": "Tap on numbers, say “and” in between."
+          },
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Birden sonra bir vuruş ekle",
+          "anlatim": "TTT-T-T- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Sayılarda vur. Yalnız birden sonraki “ve” hecesinde bir vuruş daha ekle.",
+          "bak": "Ek vuruş bir ile ikinin ortasında mı?",
+          "kontrol": "Bir, ve, iki eşit aralıklı duyuluyor. Üç ve dört kendi tıklarına denk geliyor.",
+          "kurtarma": "İki erken geliyorsa önce “bir ve iki” diye sayarak tıkları dinle.",
+          "ipucu": "Bir ve iki, üç, dört.",
+          "en": {
+            "baslik": "Add a stroke after one",
+            "anlatim": "Play TTT-T-T- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap on the numbers. Add one extra stroke on the “and” after one only.",
+            "bak": "Is the extra stroke halfway between one and two?",
+            "kurtarma": "If two comes early, listen to the clicks while counting one and two first.",
+            "ipucu": "One and two, three, four."
+          },
+          "hedef": {
+            "desen": "TTT-T-T-",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki kısa grup çal",
+          "anlatim": "TTT-TTT- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. “Bir ve iki” derken her hecede vur. Sonraki “ve” hecesinde sus. “Üç ve dört” derken yine üç kez vur, son “ve” hecesinde sus.",
+          "bak": "İkiden ve dörtten sonraki kutular boş mu?",
+          "kontrol": "Birbirine benzeyen iki üçlü vuruş grubu duyuluyor.",
+          "kurtarma": "Aralıksız vuruyorsan ikiden ve dörtten sonra “sus” de.",
+          "ipucu": "Bir ve iki sus, üç ve dört sus.",
+          "en": {
+            "baslik": "Play two short groups",
+            "anlatim": "Play TTT-TTT- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap on each syllable of “one and two”. Rest on the next “and”. Tap three more times on “three and four” and rest on the final “and”.",
+            "bak": "Are the slots after two and four empty?",
+            "kurtarma": "If you keep tapping, say rest after two and four.",
+            "ipucu": "One and two rest, three and four rest."
+          },
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "tamborim-6",
+      "enstruman": "tamborim",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Soru ve cevap",
+      "en": "Call and response",
+      "alt": "İki kısa deseni birleştir ve bitir",
+      "alt_en": "Join two short patterns and finish",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Soruyu çal",
+          "anlatim": "TTT---T- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. “Bir ve iki” diye üç kez vur. Ardından “ve üç ve” diye sayarken sus. Dörtte tek vuruş yap, son “ve” hecesini boş bırak.",
+          "bak": "Üçün tamamında baget bekliyor mu?",
+          "kontrol": "Başta üç yakın vuruş, boşluktan sonra tek vuruş duyuluyor.",
+          "kurtarma": "Dörde erken giriyorsan “iki ve üç ve” diye sayarken yalnız ikide vur.",
+          "ipucu": "Bir ve iki, bekle, dört.",
+          "en": {
+            "baslik": "Play the call",
+            "anlatim": "Play TTT---T- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap three times on “one and two”. Rest as you count “and three and”. Tap once on four and rest on the final “and”.",
+            "bak": "Does the beater wait through all of beat three?",
+            "kurtarma": "If four comes early, count two and three and while tapping only on two.",
+            "ipucu": "One and two, wait, four."
+          },
+          "hedef": {
+            "desen": "TTT---T-",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Cevabı çal",
+          "anlatim": "T---TTT- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. Birde vur. “Ve iki ve” diye sayarken sus. “Üç ve dört” derken üç kez vur, son “ve” hecesinde sus.",
+          "bak": "Üçlü grup üçte başlıyor mu?",
+          "kontrol": "Tek vuruştan sonra bir boşluk ve üç yakın vuruş duyuluyor.",
+          "kurtarma": "Grup erken başlıyorsa “iki ve” derken bageti beklet.",
+          "ipucu": "Bir, bekle, üç ve dört.",
+          "en": {
+            "baslik": "Play the response",
+            "anlatim": "Play T---TTT- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. Tap on one. Rest as you count “and two and”. Tap three times on “three and four” and rest on the final “and”.",
+            "bak": "Does the group of three start on three?",
+            "kurtarma": "If the group starts early, keep the beater still while saying “two and”.",
+            "ipucu": "One, wait, three and four."
+          },
+          "hedef": {
+            "desen": "T---TTT-",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki ölçüyü bağla",
+          "anlatim": "TTT---T-T---TTT- desenini iki tur çal. T için parmakların deriden uzaktayken bagetle hafifçe açık vur. İlk ölçüde “bir ve iki”, sonra “dört” çal. İkinci ölçüde “bir”, sonra “üç ve dört” çal. İkinci turun son “ve” hecesini sessiz sayıp bitir.",
+          "bak": "Ölçü değişiminde sayış sürüyor mu?",
+          "kontrol": "Üçlü grup önce başta, sonra sonda duyuluyor. Son vuruştan sonra yeni tur başlamıyor.",
+          "kurtarma": "Geçişte takılırsan ilk ölçünün dördünden ikinci ölçünün birine geç. Aradaki “ve” hecesini çalmadan say.",
+          "ipucu": "Önce soru, sonra cevap.",
+          "en": {
+            "baslik": "Join the two bars",
+            "anlatim": "Play TTT---T-T---TTT- twice. For T, keep your fingers clear of the head and tap lightly with the beater for an open tone. In bar one play “one and two”, then “four”. In bar two play “one”, then “three and four”. Finish by silently counting the last “and” of the second round.",
+            "bak": "Does the count continue across the bar line?",
+            "kurtarma": "If the transition trips you up, practice four of the first bar into one of the second. Count the “and” between them without playing it.",
+            "ipucu": "Call first, then response."
+          },
+          "hedef": {
+            "desen": "TTT---T-T---TTT-",
+            "bolum": 2,
+            "tempo": 50,
+            "olcu_yazi": "4/4",
+            "tekrar": 2
+          }
+        }
+      ]
+    }
+  ]
+}

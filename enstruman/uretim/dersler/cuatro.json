@@ -1,0 +1,528 @@
+{
+  "dersler": [
+    {
+      "id": "cuatro-1",
+      "enstruman": "cuatro",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Cuatro ve dört boş tel",
+      "en": "Meet the cuatro and its four open strings",
+      "alt": "Tutuşu ve akordu kontrol et, boş tellerle kısa bir ezgi çal.",
+      "alt_en": "Check your hold and tuning, then play a short tune on open strings.",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Cuatro nasıl tutulur?",
+          "anlatim": "Dört telli Venezuela cuatrosuyla başlayalım. Dik otur. Gövdenin kıvrımını sağ bacağına koy, çalgıyı göğsüne yasla. Sap sola ve hafif yukarı baksın.",
+          "bak": "Gövde sağ bacakta dengede mi?",
+          "kontrol": "Gövde kaymıyor, sap hafif yukarı bakıyor.",
+          "kurtarma": "Kayarsa gövdenin dar yerini bacağına yeniden oturt.",
+          "ipucu": "Sap hafif yukarı.",
+          "en": {
+            "baslik": "How to hold the cuatro",
+            "anlatim": "Start with a four-string Venezuelan cuatro. Sit upright. Rest the waist on your right thigh and the body against your chest. Point the neck to your left and slightly up.",
+            "bak": "Is the body balanced on the right thigh?",
+            "kurtarma": "If it slips, settle the narrow part back onto your thigh.",
+            "ipucu": "Neck slightly up."
+          }
+        },
+        {
+          "tur": "serbest",
+          "baslik": "Önce akordu kontrol et",
+          "anlatim": "Akort cihazını aç. Perdeye basmadan telleri tavandan yere doğru tek tek çal. Sırayla La (A3), Re (D4), Fa diyez (F#4), Si (B3) ara. Ses pesse ilgili burguyla teli azıcık ger, tizse gevşet. Yeniden dinle.",
+          "bak": "Her seferinde tek tel mi duyuluyor?",
+          "kontrol": "Ses La'dan Fa diyeze doğru yükseliyor, Si'de aşağı iniyor.",
+          "kurtarma": "Oktavdan emin değilsen burguyu çevirmeyi bırakıp yardım al. Si, Fa diyezden pes olmalı.",
+          "ipucu": "Her dersten önce akordu kontrol et.",
+          "en": {
+            "baslik": "Check tuning first",
+            "anlatim": "Turn on a tuner. Play each string without fretting, from ceiling to floor. Look for A3, D4, F#4 and B3 in order. Use the matching peg to tighten slightly if flat or loosen if sharp. Listen again.",
+            "bak": "Do you hear one string at a time?",
+            "kurtarma": "If unsure of the octave, stop turning the peg and ask for help. B should sound lower than F sharp.",
+            "ipucu": "Check tuning before each lesson."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Sesin dönüşünü dinle",
+          "anlatim": "A3 D4 F#4 B3. Sol elin tellere değmesin. Her tıkta bir boş tel çal. Tavana en yakın La ile başla, yere doğru Re, Fa diyez ve Si diye ilerle.",
+          "bak": "Ses nerede pesleşiyor?",
+          "kontrol": "Fa diyezden sonra daha pes bir Si duyuluyor.",
+          "kurtarma": "Yalnızca yere en yakın iki teli sırayla dinle. Önce Fa diyez, sonra Si.",
+          "ipucu": "En tiz ses Fa diyez.",
+          "en": {
+            "baslik": "Listen for the drop",
+            "anlatim": "A3 D4 F#4 B3. Keep your left hand clear of the strings. Play one open string per click. Start on A nearest the ceiling and move toward the floor through D, F sharp and B.",
+            "bak": "Where does the pitch drop?",
+            "kurtarma": "Listen just to the two strings nearest the floor. Play F sharp, then B.",
+            "ipucu": "F sharp is the highest sound.",
+            "yer": "Open strings from top to bottom are A, D, F sharp, B."
+          },
+          "hedef": {
+            "notalar": "A3 D4 F#4 B3",
+            "tempo": 60,
+            "yer": "Yukarıdan aşağıya boş teller La, Re, Fa diyez, Si.",
+            "sureler": "1 1 1 1"
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "La'ya dönüş",
+          "anlatim": "A3 D4 F#4 B3 D4 A3. Boş tellerde La, Re, Fa diyez çal. Ardından Si, Re, La ile dön. Her grubun ilk iki sesine birer tık, son sesine iki tık ayır.",
+          "bak": "Fa diyez ve son La aynı uzunlukta mı?",
+          "kurtarma": "Önce La, Re, Fa diyez çal ve dördüncü tıkta yeniden vurma.",
+          "ipucu": "Kısa, kısa, uzun.",
+          "kontrol": "İki grup da uzun bir sesle bitiyor.",
+          "en": {
+            "baslik": "Back to A",
+            "anlatim": "A3 D4 F#4 B3 D4 A3. Play A, D, F sharp on open strings. Return with B, D, A. Give the first two notes of each group one click each and the last note two clicks.",
+            "bak": "Are F sharp and the final A equally long?",
+            "kurtarma": "Start with A, D, F sharp and skip the attack on click four.",
+            "ipucu": "Short, short, long."
+          },
+          "hedef": {
+            "notalar": "A3 D4 F#4 B3 D4 A3",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuatro-2",
+      "enstruman": "cuatro",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Aşağı vuruş",
+      "en": "Downstrokes",
+      "alt": "Dört teli tek hareketle çal.",
+      "alt_en": "Sound all four strings in one motion.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Sağ eli yerleştir",
+          "anlatim": "Sağ önkolunu gövdenin kenarına daya. Sağ elini ses deliğinin üzerinde serbest bırak. İşaret parmağınla tellere değmeden aşağı vuruşu dene.",
+          "bak": "El ses deliğinin önünde mi?",
+          "kontrol": "Sağ el ses deliği önünde aşağı hareket ediyor.",
+          "kurtarma": "Elin köprüye kaydıysa önkolunun dayandığı yeri ayarla.",
+          "ipucu": "El rahat kalsın.",
+          "en": {
+            "baslik": "Set your right hand",
+            "anlatim": "Rest your right forearm on the rim of the body. Let your right hand hang loosely over the sound hole. Practice a downstroke with your index finger without touching the strings.",
+            "bak": "Is your hand over the sound hole?",
+            "kurtarma": "If your hand drifts toward the bridge, adjust where your forearm rests.",
+            "ipucu": "Keep the hand relaxed."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "La'dan Si'ye süpür",
+          "anlatim": "A -. Teller boş kalsın. Sağ işaret parmağının dışıyla La telinden Si teline doğru hafifçe süpür. Dört telin birlikte çınlamasını dinle. Birde aşağı vur, ikide tellere değmeden elini geri getir.",
+          "bak": "Parmak Si telini de geçiyor mu?",
+          "kontrol": "Teller kesintisiz bir vuruşla çınlıyor.",
+          "kurtarma": "Teller ayrı ayrı duyuluyorsa aralarında durmadan geç.",
+          "ipucu": "Tek hareket, tek vuruş.",
+          "en": {
+            "baslik": "Brush from A to B",
+            "anlatim": "A -. Leave the strings open. Brush lightly from A to B with the outside of your right index finger. Listen to all four strings ringing together. Strum down on one and return without touching the strings on two.",
+            "bak": "Does the finger clear the B string too?",
+            "kurtarma": "If the strings sound separate, sweep through without stopping between them.",
+            "ipucu": "One motion, one stroke."
+          },
+          "hedef": {
+            "olcu": 2,
+            "vurus": "A -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dört eşit vuruş",
+          "anlatim": "A A A A. Bir, iki, üç, dört diye say. Her sayıda boş tellere aşağı vur. Elini yukarı getirirken tellere değme.",
+          "bak": "Dönüşte de ses geliyor mu?",
+          "kontrol": "Eşit aralıklı vuruşların arasına ek ses girmiyor.",
+          "kurtarma": "Dönüşte elini tellerden biraz uzaklaştır.",
+          "ipucu": "Aşağı çal, sessiz dön.",
+          "en": {
+            "baslik": "Four even beats",
+            "anlatim": "A A A A. Count one, two, three, four. Strum down on the open strings on each count. Clear the strings on the way up.",
+            "bak": "Do you hear a stroke on the return?",
+            "kurtarma": "Move your hand slightly away from the strings on the return.",
+            "ipucu": "Play down, return silently."
+          },
+          "hedef": {
+            "olcu": 4,
+            "vurus": "A A A A",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuatro-3",
+      "enstruman": "cuatro",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Yukarı dönüş",
+      "en": "The upstroke",
+      "alt": "İşaret parmağıyla başparmağı sırayla kullan.",
+      "alt_en": "Alternate your index finger and thumb.",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Si'den La'ya dön",
+          "anlatim": "Y -. Sağ başparmağını yere en yakın Si telinin hemen altına getir. Başparmak tırnağının dışıyla Si'den La'ya doğru yukarı süpür. Teller boş kalsın. Birde yukarı çal, ikide tellere değmeden aşağı dön.",
+          "bak": "Yukarı vuruş Si'den mi başlıyor?",
+          "kontrol": "Başparmak Si'den La'ya geçerken teller çınlıyor.",
+          "kurtarma": "Tırnağın takılırsa tellere daha hafif dokun.",
+          "ipucu": "Yukarı çıkarken başparmak.",
+          "en": {
+            "baslik": "Return from B to A",
+            "anlatim": "Y -. Bring your right thumb just below B, the string nearest the floor. Brush up from B to A with the outside of your thumbnail. Keep the strings open. Strum up on one and return down clear of the strings on two.",
+            "bak": "Does the upstroke start on B?",
+            "kurtarma": "If the nail catches, use a lighter touch.",
+            "ipucu": "Thumb on the way up."
+          },
+          "hedef": {
+            "olcu": 2,
+            "vurus": "Y -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Gidiş dönüş",
+          "anlatim": "A Y A Y. Boş tellerde her tıkta yön değiştir. Sağ işaret parmağınla aşağı, sağ başparmağınla yukarı çal. Aynı çifti tekrarla.",
+          "bak": "Yukarı vuruş bir sonraki tıkı bekliyor mu?",
+          "kontrol": "Aşağı ve yukarı vuruşlar eşit aralıklarla duyuluyor.",
+          "kurtarma": "Acele ediyorsan önce tellere değmeden aşağı, yukarı diye say.",
+          "ipucu": "Her tıkta bir yön.",
+          "en": {
+            "baslik": "Down and back",
+            "anlatim": "A Y A Y. Change direction on each click on the open strings. Play down with your right index finger and up with your right thumb. Repeat the pair.",
+            "bak": "Does the upstroke wait for the next click?",
+            "kurtarma": "If you rush, say down, up without touching the strings first.",
+            "ipucu": "One direction per click."
+          },
+          "hedef": {
+            "olcu": 4,
+            "vurus": "A Y A Y",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dördüncü sayıda bekle",
+          "anlatim": "A Y A -. Boş tellerde birde aşağı, ikide yukarı, üçte aşağı çal. Dörtte teller çınlarken elini sessizce yukarı getir.",
+          "bak": "Dörtte yeni bir ses başlıyor mu?",
+          "kontrol": "Üçüncü vuruşun sesi dördüncü sayıya uzuyor.",
+          "kurtarma": "Dörtte elini tellerden uzak tutarak yukarı dön.",
+          "ipucu": "Dörtte ses uzasın.",
+          "en": {
+            "baslik": "Wait on four",
+            "anlatim": "A Y A -. On open strings play down on one, up on two and down on three. On four bring your hand up silently as the strings ring.",
+            "bak": "Does a new sound start on four?",
+            "kurtarma": "Keep your hand clear of the strings as you return on four.",
+            "ipucu": "Let it ring on four."
+          },
+          "hedef": {
+            "olcu": 4,
+            "vurus": "A Y A -",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuatro-4",
+      "enstruman": "cuatro",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Tek parmakla Re majör",
+      "en": "D major with one finger",
+      "alt": "Si telinde Re sesini bul ve akoru çal.",
+      "alt_en": "Find D on the B string and play the chord.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üçüncü perdeyi bul",
+          "anlatim": "Sol başparmağını sapın arkasında orta yükseklikte tut. Burguların yanındaki üst eşikten gövdeye doğru üç metal perde say. Sol yüzük parmağının ucuyla en alttaki Si telini üçüncü perde telinin hemen gerisinde, burgular tarafında bas.",
+          "bak": "Parmak metalin üzerinde mi, hemen gerisinde mi?",
+          "kontrol": "Yüzük parmağı en alt telde üçüncü perde telinin hemen gerisinde.",
+          "kurtarma": "Parmağın metale denk geldiyse biraz burgulara doğru kaydır. Elin ağrırsa dur ve dinlen.",
+          "ipucu": "Si teli, üçüncü perde.",
+          "en": {
+            "baslik": "Find the third fret",
+            "anlatim": "Rest your left thumb halfway up the back of the neck. From the nut near the pegs, count three metal frets toward the body. Use your left ring fingertip to press the bottom B string just behind the third fret, on the peg side.",
+            "bak": "Is the finger on the metal or just behind it?",
+            "kurtarma": "If your finger lands on the metal, slide it slightly toward the pegs. Stop and rest if your hand hurts.",
+            "ipucu": "B string, third fret."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "Aynı Re'yi iki yerde dinle",
+          "anlatim": "D4 D4. Tavandan ikinci tel olan boş Re'yi çal. Ardından en alttaki Si telini üçüncü perdeden çal. İki sesin yüksekliğini karşılaştır. Her Re'yi iki tık uzat.",
+          "bak": "İki ses aynı perdeden mi duyuluyor?",
+          "kontrol": "İki telden aynı yükseklikte Re duyuluyor.",
+          "kurtarma": "Fark duyarsan perdeyi üst eşikten yeniden say ve akordu kontrol et.",
+          "ipucu": "İkisi de Re.",
+          "en": {
+            "baslik": "Hear the same D in two places",
+            "anlatim": "D4 D4. Play the open D, second from the ceiling. Then play the bottom B string at the third fret. Compare the two pitches. Hold each D for two clicks.",
+            "bak": "Do both notes sound at the same pitch?",
+            "kurtarma": "If they differ, count again from the nut and check tuning.",
+            "ipucu": "Both are D."
+          },
+          "hedef": {
+            "notalar": "D4 D4",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki Re arasında",
+          "anlatim": "D4 F#4 D4 A3 F#4 D4. Boş Re ve boş Fa diyezi birer tık çal. Si telinin üçüncü perdesindeki Re'yi iki tık uzat. Boş La ve boş Fa diyezi birer tık çal, boş Re'yi iki tık uzat.",
+          "bak": "İki cümlenin sonu aynı yükseklikte mi?",
+          "kurtarma": "İlk cümlenin sonunda yüzük parmağını yalnız Si teline bas.",
+          "ipucu": "Önce basılı Re, sonda boş Re.",
+          "kontrol": "İki cümle de uzun bir Re ile bitiyor.",
+          "en": {
+            "baslik": "Between two Ds",
+            "anlatim": "D4 F#4 D4 A3 F#4 D4. Play open D and open F sharp for one click each. Hold D on the third fret of B for two clicks. Play open A and open F sharp for one click each, then hold open D for two clicks.",
+            "bak": "Do both phrases end at the same pitch?",
+            "kurtarma": "At the end of the first phrase, press only the B string with your ring finger.",
+            "ipucu": "Fretted D first, open D at the end."
+          },
+          "hedef": {
+            "notalar": "D4 F#4 D4 A3 F#4 D4",
+            "sureler": "1 1 2 1 1 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Re majörü çal",
+          "anlatim": "D | A - A -. Si telini üçüncü perdede yeniden bas. Diğer teller açık kalsın. Sağ işaret parmağınla dört teli aşağı süpür. Bu akor Re majör. Birde ve üçte aşağı vur, ikide ve dörtte teller çınlasın.",
+          "bak": "Fa diyez teli serbestçe çınlıyor mu?",
+          "kontrol": "Fa diyez ve en alttaki Re birlikte çınlıyor.",
+          "kurtarma": "Fa diyez boğuksa sol yüzük parmağını biraz daha kıvır.",
+          "ipucu": "Yalnız Si teline bas.",
+          "en": {
+            "baslik": "Play D major",
+            "anlatim": "D | A - A -. Fret B again at the third fret. Leave the other strings open. Brush down across all four strings with your right index finger. This chord is D major. Strum down on one and three, letting the strings ring on two and four.",
+            "bak": "Does the F sharp string ring freely?",
+            "kurtarma": "If F sharp sounds muted, curl your left ring finger a little more.",
+            "ipucu": "Fret only the B string."
+          },
+          "hedef": {
+            "akorlar": "D",
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuatro-5",
+      "enstruman": "cuatro",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Si minör ve akor değişimi",
+      "en": "B minor and a chord change",
+      "alt": "La telinde Si'yi bul, iki akor arasında geçiş yap.",
+      "alt_en": "Find B on the A string and switch between chords.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Üst tele geç",
+          "anlatim": "Sol yüzük parmağını kaldır. Üst eşikten gövdeye doğru ikinci metal perdeyi bul. Sol orta parmağının ucuyla tavana en yakın La telini bu perde telinin hemen gerisinde, burgular tarafında bas.",
+          "bak": "Orta parmak yanındaki Re teline değiyor mu?",
+          "kontrol": "Sol orta parmak yalnız en üst tele basıyor.",
+          "kurtarma": "Parmağını kıvırıp ucunu La teline daha dik yerleştir.",
+          "ipucu": "La teli, ikinci perde.",
+          "en": {
+            "baslik": "Move to the top string",
+            "anlatim": "Lift your left ring finger. Find the second metal fret counting from the nut toward the body. With your left middle fingertip press A, nearest the ceiling, just behind this fret on the peg side.",
+            "bak": "Does your middle finger touch the adjacent D string?",
+            "kurtarma": "Curl your finger so the tip lands more vertically on A.",
+            "ipucu": "A string, second fret."
+          }
+        },
+        {
+          "tur": "nota",
+          "baslik": "İki telde Si",
+          "anlatim": "B3 B3. La telinin ikinci perdesindeki Si'yi çal, ardından en alttaki boş Si'yi çal. Her sesi iki tık uzat.",
+          "bak": "En üst ve en alt tel aynı yükseklikte mi?",
+          "kontrol": "İki dış telden aynı yükseklikte Si duyuluyor.",
+          "kurtarma": "Üst tel cızırdıyorsa parmağını ikinci perde teline yaklaştır. Metale basma.",
+          "ipucu": "Alt tel boş kalsın.",
+          "en": {
+            "baslik": "B on two strings",
+            "anlatim": "B3 B3. Play B at the second fret of A, then the open bottom B. Hold each note for two clicks.",
+            "bak": "Do the top and bottom strings match in pitch?",
+            "kurtarma": "If the top string buzzes, move closer to the second fret wire without pressing on it.",
+            "ipucu": "Leave the bottom string open."
+          },
+          "hedef": {
+            "notalar": "B3 B3",
+            "sureler": "2 2",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Si minörü çal",
+          "anlatim": "Bm | A - A -. Sol orta parmağın La telinin ikinci perdesinde kalsın. Diğer teller boşken sağ işaret parmağınla dört teli birde ve üçte aşağı süpür. İkide ve dörtte Si minör çınlasın.",
+          "bak": "Boş Re duyuluyor mu?",
+          "kurtarma": "Re boğuksa orta parmağını kıvırıp La teline ucuyla bas.",
+          "ipucu": "Yalnız üst tele bas.",
+          "kontrol": "Si minörde dört tel de çınlıyor.",
+          "en": {
+            "baslik": "Play B minor",
+            "anlatim": "Bm | A - A -. Keep your left middle finger on the second fret of A. Leave the other strings open and brush down across all four with your right index finger on one and three. Let B minor ring on two and four.",
+            "bak": "Can you hear the open D?",
+            "kurtarma": "If D sounds muted, curl your middle finger and fret A with the tip.",
+            "ipucu": "Fret only the top string."
+          },
+          "hedef": {
+            "akorlar": "Bm",
+            "olcu": 4,
+            "vurus": "A - A -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Birini kaldır, diğerini koy",
+          "anlatim": "Bm D Bm | A - - -. Si minör, Re majör, Si minör çal. Her akorda birde aşağı vur, ikide dinle. Geçişlerde üçte parmağını kaldır. Dörtte Re majör için yüzük parmağını Si telinin üçüncü perdesine, Si minör için orta parmağını La telinin ikinci perdesine koy. Son akoru dört sayım uzat.",
+          "bak": "İki parmak birden basılı kalıyor mu?",
+          "kontrol": "Üst telden alt tele geçerken orta parmak kalkıyor.",
+          "kurtarma": "Akorlar arasında bekle. Önce bastığın teli tamamen bırak.",
+          "ipucu": "Her akorda tek parmak.",
+          "en": {
+            "baslik": "Lift one finger and place the other",
+            "anlatim": "Bm D Bm | A - - -. Play B minor, D major, B minor. Strum down on one and listen on two. When changing chords, lift your finger on three. On four, place your ring finger on the third fret of B for D major or your middle finger on the second fret of A for B minor. Hold the last chord for four counts.",
+            "bak": "Are both fingers staying down together?",
+            "kurtarma": "Pause between chords. Fully release the string you fretted first.",
+            "ipucu": "One finger per chord."
+          },
+          "hedef": {
+            "akorlar": "Bm D Bm",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 60
+          }
+        }
+      ]
+    },
+    {
+      "id": "cuatro-6",
+      "enstruman": "cuatro",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "İki akorla küçük bir eşlik",
+      "en": "A short two-chord accompaniment",
+      "alt": "Dördüncü sayıyı akor değişimine ayır.",
+      "alt_en": "Use beat four to change chords.",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "akor",
+          "baslik": "Re majörle başla",
+          "anlatim": "D | A Y A -. Re majör için sol yüzük parmağınla Si telinin üçüncü perdesine bas. Birde aşağı, ikide yukarı, üçte aşağı çal. Dörtte sağ elini sessizce yukarı getir.",
+          "bak": "Dörtte sağ el yeniden yukarıda mı?",
+          "kontrol": "Re majör üç kez duyuluyor, dörtte yeni vuruş yok.",
+          "kurtarma": "Yön şaşarsa açık tellerde aynı kalıbı dene.",
+          "ipucu": "Aşağı, yukarı, aşağı, bekle.",
+          "en": {
+            "baslik": "Start on D major",
+            "anlatim": "D | A Y A -. For D major, fret B at the third fret with your left ring finger. Play down on one, up on two and down on three. Bring your right hand up silently on four.",
+            "bak": "Is your right hand back up on four?",
+            "kurtarma": "If you lose direction, try the pattern on open strings.",
+            "ipucu": "Down, up, down, wait."
+          },
+          "hedef": {
+            "akorlar": "D",
+            "olcu": 4,
+            "vurus": "A Y A -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Dörtte Si minöre geç",
+          "anlatim": "D Bm | A Y A -. Re majörde aşağı, yukarı, aşağı çal. Dörtte sağ elin sessiz dönerken sol yüzük parmağını kaldır ve sol orta parmağınla La telinin ikinci perdesine bas. Yeniden bir derken Si minörü aşağı çal. İkide yukarı, üçte aşağı çal ve dörtte sessizce dön.",
+          "bak": "Saymaya yeniden başladığında akor hazır mı?",
+          "kontrol": "Si minör yeni sayımın başında duyuluyor.",
+          "kurtarma": "Geçiş gecikirse sadece üç, dört, bir diye sayarak değişimi dene.",
+          "ipucu": "Dörtte değiş, birde çal.",
+          "en": {
+            "baslik": "Switch to B minor on four",
+            "anlatim": "D Bm | A Y A -. Play down, up, down on D major. On four, as your right hand returns silently, lift your left ring finger and fret A at the second fret with your left middle finger. Strum B minor down on the next one. Strum up on two, down on three and return silently on four.",
+            "bak": "Is the new chord ready on one?",
+            "kurtarma": "If the change is late, practice it counting just three, four, one.",
+            "ipucu": "Change on four, play on one."
+          },
+          "hedef": {
+            "akorlar": "D Bm",
+            "olcu": 4,
+            "vurus": "A Y A -",
+            "tempo": 52
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "İki tur eşlik et",
+          "anlatim": "D Bm D Bm | A Y A -. Re majör ve Si minörü sırayla iki tur çal. Her akorda aşağı, yukarı, aşağı vur. Dörtte sessizce dönüp akoru değiştir. Son dörtte kapanış için Re majörü hazırla.",
+          "bak": "Akor değişirken sayım düzenli kalıyor mu?",
+          "kontrol": "Her yeni akor birinci sayıda başlıyor.",
+          "kurtarma": "Duraksıyorsan sayımı yavaşlat ve tek turla başla.",
+          "ipucu": "Dört derken akoru değiştir.",
+          "en": {
+            "baslik": "Play two rounds",
+            "anlatim": "D Bm D Bm | A Y A -. Play D major and B minor in order twice. Strum down, up, down on each chord. Return silently and change chords on four. On the final four, prepare D major for the ending.",
+            "bak": "Does the count stay steady through each change?",
+            "kurtarma": "If you hesitate, slow the count and start with one round.",
+            "ipucu": "Change chords each time you count four."
+          },
+          "hedef": {
+            "akorlar": "D Bm D Bm",
+            "olcu": 4,
+            "vurus": "A Y A -",
+            "tempo": 60
+          }
+        },
+        {
+          "tur": "akor",
+          "baslik": "Re majörle bitir",
+          "anlatim": "D | A - - -. Si telinin üçüncü perdesine yüzük parmağınla bas. Birde Re majörü aşağı çal ve dört sayım boyunca yeniden vurmadan dinle.",
+          "bak": "Son sayıya kadar teller serbestçe çınlıyor mu?",
+          "kurtarma": "Ses erken kesilirse sağ elini tellerden uzaklaştır.",
+          "ipucu": "Yüzük parmağını yerinde tut.",
+          "kontrol": "Tek vuruştan sonra akorun sesi yavaşça azalıyor.",
+          "en": {
+            "baslik": "Finish on D major",
+            "anlatim": "D | A - - -. Fret B at the third fret with your ring finger. Strum D major down on one and listen for four counts without striking again.",
+            "bak": "Do the strings ring freely through the final count?",
+            "kurtarma": "If the sound cuts off early, move your right hand away from the strings.",
+            "ipucu": "Keep your ring finger in place."
+          },
+          "hedef": {
+            "akorlar": "D",
+            "olcu": 4,
+            "vurus": "A - - -",
+            "tempo": 60
+          }
+        }
+      ]
+    }
+  ]
+}
