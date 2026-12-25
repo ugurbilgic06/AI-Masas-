@@ -377,24 +377,24 @@
    "sira": 6,
    "baslik": "Sürükleme ve dönüş",
    "en": "The drag and the return",
-   "alt": "Uzun kazıma ile kalıbı karıştır",
-   "alt_en": "Mixing long drags with the pattern",
+   "alt": "Arrastrado kalıbı ve paseo",
+   "alt_en": "The arrastrado pattern and paseo",
    "dk": 4,
    "adimlar": [
     {
      "tur": "ritim",
      "baslik": "Arrastrado: sürükle",
-     "anlatim": "Arrastrado sürüklenmiş demektir. Her sayıda bir uzun aşağı kazıma yap. Kısa kesme, çatal sayı boyunca çentiklerin üstünde yavaşça ilerlesin.",
-     "bak": "Ses sayının sonuna kadar sürüyor mu?",
-     "kontrol": "Dört uzun, geniş kazıma duyuluyor.",
-     "kurtarma": "Ses erken bitiyorsa daha yavaş kaydır.",
-     "ipucu": "Kısa değil, uzun çek.",
+     "anlatim": "Arrastrado sürüklenmiş demektir. Yazılı kalıbı dört sayıdır: bir ve üçte kısa kazı, hemen sus. İki ve dörtte uzun sürükle; çatal sayı boyunca çentiklerin üstünde yavaşça ilerlesin. Yönü biz aşağı seçtik.",
+     "bak": "İki ve dörtteki ses sayının sonuna kadar sürüyor mu?",
+     "kontrol": "Kısa, uzun, kısa, uzun sırası duyuluyor.",
+     "kurtarma": "Uzun ses erken bitiyorsa daha yavaş kaydır.",
+     "ipucu": "Kısa, sürükle, kısa, sürükle.",
      "en": {
       "baslik": "Arrastrado: drag it",
-      "anlatim": "Arrastrado means dragged. Make one long down scrape on every count. Do not cut it short; let the fork travel slowly over the notches for the whole count.",
-      "bak": "Does the sound last to the end of the count?",
-      "kurtarma": "If the sound ends early, slide more slowly.",
-      "ipucu": "Pull long, not short."
+      "anlatim": "Arrastrado means dragged. The written pattern has four counts: scrape short on one and three, then rest at once. Drag long on two and four, letting the fork travel slowly over the notches for the whole count. The downward direction is our choice.",
+      "bak": "Does the sound on two and four last to the end of the count?",
+      "kurtarma": "If the long sound ends early, slide more slowly.",
+      "ipucu": "Short, drag, short, drag."
      },
      "hedef": {
       "vurus": "A - A - A - A -",
@@ -405,17 +405,17 @@
     {
      "tur": "ritim",
      "baslik": "Sürükle, sonra paseo",
-     "anlatim": "İlk dört sayıda uzun kazımalar çal. Sonraki dört sayıda paseo kalıbına dön: bir, iki-ve, üç, dört-ve.",
+     "anlatim": "İlk dört sayıda arrastrado çal: kısa, uzun, kısa, uzun. Sonraki dört sayıda paseo kalıbına dön: bir, iki-ve, üç, dört-ve. Bu sıralama alıştırma için yazıldı.",
      "bak": "Kalıba geçerken sayı kayıyor mu?",
-     "kontrol": "Önce dört uzun ses, sonra uzun ve kısa sesler geliyor.",
+     "kontrol": "Önce kısa ve sürüklenen sesler, sonra paseo kalıbı geliyor.",
      "kurtarma": "Geçişte duruyorsan son uzun sesi biraz kısalt.",
-     "ipucu": "Önce geniş, sonra kıvrak.",
+     "ipucu": "Önce sürükle, sonra kıvrak.",
      "en": {
       "baslik": "Drag, then paseo",
-      "anlatim": "Play long scrapes for the first four counts. In the next four return to the paseo pattern: one, two-and, three, four-and.",
+      "anlatim": "Play arrastrado for the first four counts: short, long, short, long. In the next four return to the paseo pattern: one, two-and, three, four-and. This order was written for practice.",
       "bak": "Does the count slip as you change?",
       "kurtarma": "If you stop at the change, shorten the last long sound a little.",
-      "ipucu": "First wide, then nimble."
+      "ipucu": "First drag, then nimble."
      },
      "hedef": {
       "vurus": "A - A - A - A - A - A Y A - A Y",

@@ -105,42 +105,42 @@
     },
     {
      "tur": "vurmali",
-     "baslik": "2 1 2 3 çal",
-     "anlatim": "Şimdi 1 numaralı çubuğu da ekle, K o olsun. Sırayla 2, 1, 2, 3 çal. Her yeni seste bir önceki çubuğu tut. Bu dizi, saron öğreten bir sayfada da basit alıştırma olarak verilir.",
-     "bak": "2'nin iki yanına da gittin mi?",
+     "baslik": "1 2 3 1 çal",
+     "anlatim": "Şimdi 1 numaralı çubuğu da ekle, K o olsun. Sırayla 1, 2, 3, 1 çal. Son geçişte 2'nin üstünden atlıyorsun. Her yeni seste bir önceki çubuğu tut.",
+     "bak": "3'ten 1'e geçerken 2'ye değmeden atladın mı?",
      "kontrol": "Dört ses arka arkaya, birbirine karışmadan geliyor.",
-     "kurtarma": "Yön şaşırtıyorsa önce sayıları söyle: iki, bir, iki, üç.",
+     "kurtarma": "Atlayış şaşırtıyorsa önce sayıları söyle: bir, iki, üç, bir.",
      "ipucu": "Slenthem saronla aynı biçimde çalınır.",
      "en": {
-      "baslik": "Play 2 1 2 3",
-      "anlatim": "Now add key 1, which is K. Play 2, 1, 2, 3 in order, holding the previous key on every new note. A page that teaches the saron gives this same row as a simple exercise.",
-      "bak": "Did you visit both sides of key 2?",
-      "kurtarma": "If the direction confuses you, say the numbers first: two, one, two, three.",
+      "baslik": "Play 1 2 3 1",
+      "anlatim": "Now add key number 1 and call it K. Play 1, 2, 3, 1 in order. On the last move you jump over 2. With each new note, damp the key before it.",
+      "bak": "Did you jump from 3 to 1 without touching 2?",
+      "kurtarma": "If the jump confuses you, say the numbers first: one, two, three, one.",
       "ipucu": "The slenthem is played in the same way as the saron."
      },
      "hedef": {
-      "desen": "DKDT",
+      "desen": "KDTK",
       "tempo": 45,
       "bolum": 1
      }
     },
     {
      "tur": "vurmali",
-     "baslik": "3 2 1 2 çal",
-     "anlatim": "Bu kez tepeden başla: 3, 2, 1, 2. T 3, D 2, K 1 numaralı çubuktur. Her ses bir vuruş sürer. Son 2'yi bir süre çınlat, sonra tut.",
+     "baslik": "Sekiz sayılık dolaşma",
+     "anlatim": "Bu sıra ders için yazıldı: 3, 1, 2, 3, sonra 2, 1, 3, 2. T 3, D 2, K 1 numaralı çubuktur. Her ses bir vuruş sürer. Son 2'yi bir süre çınlat, sonra tut.",
      "bak": "İlk ses en tiz olan mı?",
-     "kontrol": "Ezgi iniyor ve sonunda bir basamak geri çıkıyor.",
-     "kurtarma": "Son sesten önce duraksıyorsan ilk üç sesi ayrı tekrar et.",
+     "kontrol": "Sekiz ses arka arkaya geliyor ve ezgi 2'de duruyor.",
+     "kurtarma": "Takılırsan ilk dört sesi ve son dört sesi ayrı ayrı çalış.",
      "ipucu": "Yazıda her rakam bir vuruştur.",
      "en": {
-      "baslik": "Play 3 2 1 2",
-      "anlatim": "Start from the top this time: 3, 2, 1, 2. T is 3, D is 2, K is 1. Each note lasts one beat. Let the last 2 ring for a while, then hold it.",
+      "baslik": "An eight-count walk",
+      "anlatim": "This order was written for the lesson: 3, 1, 2, 3, then 2, 1, 3, 2. T is key 3, D is key 2, K is key 1. Each note lasts one beat. Let the last 2 ring for a while, then damp it.",
       "bak": "Is the first note the highest?",
-      "kurtarma": "If you hesitate before the last note, repeat the first three on their own.",
+      "kurtarma": "If you get stuck, practise the first four notes and the last four separately.",
       "ipucu": "In the notation each number is one beat."
      },
      "hedef": {
-      "desen": "TDKD",
+      "desen": "TKDTDKTD",
       "tempo": 45,
       "bolum": 1
      }

@@ -258,21 +258,21 @@
     {
      "tur": "nota",
      "baslik": "Noktalı sesler",
-     "anlatim": "Her sesten önce yarım sayılık bir Sol var: Sol La, Sol Si, Sol Do, Sol Re, Sol Mi. Alıştıkça Sol'ü daha da kısalt. Cabrette çalanlar bu yolla dem borusu olmadan dem etkisi verir.",
-     "bak": "Kısa Sol her seferinde duyuluyor mu?",
-     "kontrol": "Alttaki Sol sürekli çalıyormuş gibi geliyor.",
-     "kurtarma": "Re ve Mi'de sağ el zaten kapalıdır; Sol için yalnız sol eli kapat.",
-     "ipucu": "Hep eve dokun, hemen çık.",
+     "anlatim": "Yarım sayılık Sol'e dokunup kaç: Sol Do, Sol Do, Sol Re. Ardından Do ve Si'yi Sol'süz, birer sayı çal. Sol Do ile bitir, son Do uzun. Alıştıkça Sol'ü daha da kısalt. Cabrette çalanlar bu yolla dem borusu olmadan dem etkisi verir.",
+     "bak": "Dört kısa Sol'ün hepsi duyuluyor mu?",
+     "kontrol": "Noktalı sesler ayrık, aradaki Do ile Si bağlı duyuluyor.",
+     "kurtarma": "Re'de sağ el zaten kapalıdır; Sol için yalnız sol eli kapat.",
+     "ipucu": "Eve dokun, hemen çık.",
      "hedef": {
-      "notalar": "G4 A4 G4 B4 G4 C5 G4 D5 G4 E5",
-      "sureler": "0.5 1.5 0.5 1.5 0.5 1.5 0.5 1.5 0.5 3.5",
+      "notalar": "G4 C5 G4 C5 G4 D5 C5 B4 G4 C5",
+      "sureler": "0.5 1.5 0.5 1.5 0.5 1.5 1 1 0.5 3.5",
       "tempo": 60
      },
      "en": {
       "baslik": "Dotted-off notes",
-      "anlatim": "Half a count of Sol comes before every note: Sol La, Sol Si, Sol Do, Sol Re, Sol Mi. As you improve, make Sol even shorter. This is how cabrette players suggest a drone without a drone pipe.",
-      "bak": "Can you hear the short Sol every time?",
-      "kurtarma": "For Re and Mi the right hand is already closed; close only the left hand to reach Sol.",
+      "anlatim": "Touch Sol for half a count and leave: Sol Do, Sol Do, Sol Re. Then play Do and Si without Sol, one count each. End with Sol Do and hold the last Do. As you improve, make Sol even shorter. This is how cabrette players suggest a drone without a drone pipe.",
+      "bak": "Can you hear all four short Sols?",
+      "kurtarma": "For Re the right hand is already closed; close only the left hand to reach Sol.",
       "ipucu": "Touch home, then leave at once."
      }
     },
