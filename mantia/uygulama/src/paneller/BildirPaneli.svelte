@@ -39,10 +39,10 @@
 
 <Yaprak baslik={t("Report a problem")} kapat={geri}>
   <p class="aciklama">{t("Tell us if your guide said something inappropriate, upsetting or wrong. The guide's last on-screen notes are sent with your report; video and audio are not.")}</p>
-  <div role="radiogroup" aria-label={t("Reason")}>
+  <div class="nedenler" role="radiogroup" aria-label={t("Reason")}>
     {#each NEDENLER as [deger, metin] (deger)}
-      <button class="satir" role="radio" aria-checked={neden === deger} onclick={() => (neden = deger)}>
-        <span class={["yuv", { sec: neden === deger }]}></span>{metin}
+      <button class={["neden", { sec: neden === deger }]} role="radio" aria-checked={neden === deger} onclick={() => (neden = deger)}>
+        <span class="yuv" aria-hidden="true"></span>{metin}
       </button>
     {/each}
   </div>
@@ -60,32 +60,59 @@
   text-wrap: pretty;
 }
 
+.nedenler {
+  display: grid;
+  gap: 0.625rem;
+}
+
+/* Her neden kabarık bir kâğıt; seçilenin yuvasına kırmızı marka oturur. */
+.neden {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
+  font-weight: 620;
+  line-height: 1.3;
+}
+
+.neden:not(:disabled):active,
+.neden.sec {
+  box-shadow: var(--basili-golge);
+  transform: translateY(2px);
+  opacity: 1;
+}
+
+.neden.sec {
+  outline: 2px solid var(--murekkep);
+  outline-offset: -2px;
+}
+
 .yuv {
   display: grid;
   flex: 0 0 1.375rem;
   place-items: center;
-  width: 1.375rem;
   height: 1.375rem;
-  border: 2px solid var(--sinir);
   border-radius: 50%;
-  background: var(--beyaz);
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
 }
 
 .yuv::after {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 1.125rem;
+  height: 1.125rem;
   border-radius: 50%;
-  background: var(--murekkep);
+  background: var(--marka-isik);
+  box-shadow: var(--secim-golge);
   content: "";
   transform: scale(0);
   transition: transform var(--hizli) var(--egri);
 }
 
-.yuv.sec {
-  border-color: var(--murekkep);
-}
-
-.yuv.sec::after {
+.sec .yuv::after {
   transform: scale(1);
 }
 

@@ -113,7 +113,8 @@ function base64(b: Blob): Promise<string> {
 
 /**
  * Görseli telefonun paylaşım menüsüyle paylaşır (Instagram, WhatsApp, TikTok, Fotoğraflar'a kaydet).
- * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme.
+ * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme. Takvim dosyası da bu yolla,
+ * metinsiz gider.
  */
 export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Promise<PaylasimSonucu> {
   const fs = eklenti<Dosyalar>("Filesystem");
@@ -121,7 +122,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   if (fs && sh) {
     try {
       const { uri } = await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" });
-      await sh.share({ text: duz(metin), files: [uri], dialogTitle: t("Share") });
+      await sh.share({ ...(metin ? { text: duz(metin) } : {}), files: [uri], dialogTitle: t("Share") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
@@ -130,7 +131,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   const dosya = new File([gorsel], ad, { type: gorsel.type });
   if (navigator.share && navigator.canShare?.({ files: [dosya] })) {
     try {
-      await navigator.share({ files: [dosya], text: duz(metin) });
+      await navigator.share({ files: [dosya], ...(metin ? { text: duz(metin) } : {}) });
       return "paylasildi";
     } catch (e) {
       return (e as Error)?.name === "AbortError" ? "vazgecildi" : "olmadi";
@@ -267,17 +268,25 @@ const PLAN_GUN = 7;
 
 export type PlanBildirimi = { zaman: Date; baslik: string; metin: string; ek: Record<string, string> };
 
-export async function planBildirimleriKur(liste: PlanBildirimi[]): Promise<boolean> {
+// Gök bildirimlerinin kendi numaraları vardır (6200-6211): sabah hatırlatmasını kurmak ya da iptal etmek onlara dokunmaz.
+// iPhone uygulama başına 64 bekleyen bildirim tutar; en çok on iki gün kurulur.
+const GOK_ID = 6200;
+export const GOK_ADET = 12;
+
+const numaralarIptal = (ilk: number, adet: number) => ({ notifications: Array.from({ length: adet }, (_, i) => ({ id: ilk + i })) });
+
+/** Numaraları ilk'ten başlayan kümeyi baştan kurar: eskiler iptal edilir, saati geçmemiş ilk `adet` bildirim yazılır. */
+async function kumeKur(ilk: number, adet: number, liste: PlanBildirimi[]): Promise<boolean> {
   const b = eklenti<Bildirimler>("LocalNotifications");
   if (!b) return false;
   try {
     if ((await b.checkPermissions()).display !== "granted") return false;
-    await b.cancel({ notifications: Array.from({ length: PLAN_GUN }, (_, i) => ({ id: PLAN_ID + i })) }).catch(() => {});
+    await b.cancel(numaralarIptal(ilk, adet)).catch(() => {});
     const simdi = Date.now();
-    const kurulacak = liste.filter((x) => x.zaman.getTime() > simdi + 60_000).slice(0, PLAN_GUN);
+    const kurulacak = liste.filter((x) => x.zaman.getTime() > simdi + 60_000).slice(0, adet);
     if (kurulacak.length)
       await b.schedule({
-        notifications: kurulacak.map((x, i) => ({ id: PLAN_ID + i, title: duz(x.baslik), body: duz(x.metin), extra: x.ek, schedule: { at: x.zaman, allowWhileIdle: true }, isExactNotification: false })),
+        notifications: kurulacak.map((x, i) => ({ id: ilk + i, title: duz(x.baslik), body: duz(x.metin), extra: x.ek, schedule: { at: x.zaman, allowWhileIdle: true }, isExactNotification: false })),
       });
     return true;
   } catch {
@@ -285,8 +294,14 @@ export async function planBildirimleriKur(liste: PlanBildirimi[]): Promise<boole
   }
 }
 
+export const planBildirimleriKur = (liste: PlanBildirimi[]) => kumeKur(PLAN_ID, PLAN_GUN, liste);
+export const gokBildirimleriKur = (liste: PlanBildirimi[]) => kumeKur(GOK_ID, GOK_ADET, liste);
+
 export async function planBildirimleriIptal() {
-  await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel({ notifications: Array.from({ length: PLAN_GUN }, (_, i) => ({ id: PLAN_ID + i })) }));
+  await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel(numaralarIptal(PLAN_ID, PLAN_GUN)));
+}
+export async function gokBildirimleriIptal() {
+  await sessiz(eklenti<Bildirimler>("LocalNotifications")?.cancel(numaralarIptal(GOK_ID, GOK_ADET)));
 }
 
 // ---------- "okumana geri bak" hatırlatmaları ----------

@@ -111,6 +111,8 @@ export type Kayit = {
   portre?: { iz: string; dil: string; veri: Portre };
   /** Sabah yorumu bildirimi: açık mı, saat (gece yarısından dakika). */
   bildirim?: { acik: boolean; dk: number };
+  /** Gök bildirimleri (yeni ay, dolunay, Güneş dönüşü) açık mı; yoksa kapalı. */
+  gokBildirimi?: boolean;
   davet_odul?: number;
   /** İlk açılışta doğum bilgisi "Şimdi değil" ile geçildi: uygulama her açılışta yeniden sormaz. */
   dogumSonra?: boolean;

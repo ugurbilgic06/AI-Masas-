@@ -6,9 +6,10 @@ import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, ty
 import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, portreGetir, sunucudaSil, uyumGetir, yorumGetir, type Durum, type Portre } from "./api";
 import { PLATFORM } from "./ortam";
 import * as magaza from "./magaza";
-import { bildirimDokunusu, bildirimDurumu, bildirimIzni, bildirimVar, disAc, geriBakBildirimleriIptal, geriBakBildirimleriKur, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
-import { bekle, rastgeleId, trGunu } from "./yardimci";
+import { bildirimDokunusu, bildirimDurumu, bildirimIzni, bildirimVar, disAc, geriBakBildirimleriIptal, geriBakBildirimleriKur, geriTusu, GOK_ADET, gokBildirimleriIptal, gokBildirimleriKur, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
+import { bekle, rastgeleId, tarihYaz, trGunu } from "./yardimci";
 import { OZELLIKLER } from "./ozellikler";
+import { gokGunleri, icsAn, icsYaz, kurulacakGunler, type GokGunu } from "./takvim";
 import { bosNo, geriBakZamani, gunuGeldi, gunuGelenler, type GeriBakSuresi } from "./geriBak";
 import { yasDenetle, yasUnut, type YasKarari } from "./yas";
 import { Okuma, type Kart, type Sembol, type Sonuc } from "../okuma/motor.svelte";
@@ -21,7 +22,7 @@ import { ayDurumu, gokOzeti, transitOzeti, yilOzeti } from "../gok/gunluk";
 import { isoTarih, tarihCoz } from "../gok/zaman";
 import { kisiselDongu } from "../gok/sayi";
 import { ISARETLER } from "../gok/temel";
-import { evreAdi } from "../icerik/anlamlar";
+import { evreAdi, evreAnlami } from "../icerik/anlamlar";
 import { dil, kucuk, t } from "../dil/dil";
 
 export type Ekran =
@@ -204,6 +205,8 @@ export function profilKaydet(dogum: Dogum, ad?: string, dogumAdi?: string) {
   kayit.profil = { ...(kayit.profil ?? {}), dogum, ...(ad !== undefined ? { ad: ad.trim().slice(0, 40) || undefined } : {}), ...(dogumAdi !== undefined ? { dogumAdi: dogumAdi.trim().slice(0, 80) || undefined } : {}) };
   delete kayit.yorum;
   kaydet();
+  // Güneş dönüşünün günü doğum bilgisine bağlıdır.
+  if (kayit.gokBildirimi) void gokBildirimiKur();
   titres("basari");
 }
 
@@ -252,6 +255,7 @@ export function anGuncelle() {
   kaydirmalar.delete("bugun");
   if (ui.ekran === "bugun") basaKaydir("bugun");
   if (kayit.bildirim?.acik) void gunlukBildirimKur();
+  if (kayit.gokBildirimi) void gokBildirimiKur();
 }
 
 /** Herkese açık günlük yorum (Güneş burcuna göre; profil yoksa seçilen burç): günde bir kez sunucudan, sonra telefonda. */
@@ -813,6 +817,29 @@ export async function kartPaylas(gorsel: Blob, ad: string, metin: string) {
   else if (sonuc === "olmadi") bildir(t("Couldn't share. Try again?"), 4500);
   return sonuc;
 }
+
+// ---------- gök takvimi ----------
+/** Gök gününün adı ve kısa anlamı: "Full Moon · Leo", tutulmada "Total lunar eclipse · Leo". */
+export function gokGunuYazisi(g: GokGunu): { ad: string; anlam: string } {
+  if (g.tur === "donus") return { ad: t("Happy solar return!"), anlam: t("The Sun returns to its exact birth position on {0}. Your astrological new year.", tarihYaz(g.an.getTime())) };
+  const cesit = g.tutulma && t(g.tutulma.cesit.charAt(0).toUpperCase() + g.tutulma.cesit.slice(1));
+  const olay = !g.tutulma ? evreAdi(g.tur) : g.tutulma.tur === "solar" ? t("{0} solar eclipse", cesit!) : t("{0} lunar eclipse", cesit!);
+  return { ad: t("{0} · {1}", olay, isaretAdi(g.isaret)), anlam: evreAnlami(g.tur) };
+}
+
+/** Günleri telefonun takvimine verir: .ics dosyası paylaşım menüsünden açılır, tarayıcıda iner. */
+export async function takvimeEkle(gunler: GokGunu[]) {
+  const olaylar = gunler.map((g) => {
+    const y = gokGunuYazisi(g);
+    return { kimlik: `${g.tur}-${icsAn(g.an).slice(0, 8)}`, an: g.an, baslik: y.ad, aciklama: `${y.anlam}\n\n${t("Mantia is for entertainment and self-reflection. Your guide is an AI.")}` };
+  });
+  const ad = gunler.length === 1 ? `mantia-${bugunTarih(gunler[0].an)}.ics` : "mantia-sky.ics";
+  const sonuc = await gorselPaylas(new Blob([icsYaz(olaylar, "Mantia")], { type: "text/calendar" }), ad, "");
+  if (sonuc === "paylasildi") titres("basari");
+  else if (sonuc === "indirildi") bildir(t("Saved"));
+  else if (sonuc === "olmadi") bildir(t("Couldn't share. Try again?"), 4500);
+}
+
 export const metniPaylas = (metin: string) => metinPaylas(metin);
 
 // ---------- günlük bildirim ----------
@@ -871,6 +898,43 @@ export async function gunlukBildirimKapat() {
   await gunlukBildirimKur();
 }
 
+// ---------- gök bildirimleri ----------
+/** Yeni ay, dolunay ve Güneş dönüşü günlerini kurar: sabah hatırlatmasının saatinde (yoksa sekizde), en çok on iki gün;
+ *  uygulama açıldıkça ileri kayar. Kapalıysa bekleyenler iptal edilir. İzin yoksa false. */
+export function gokBildirimiKur(): Promise<boolean> {
+  const is = bildirimSira.then(async () => {
+    if (!OZELLIKLER.gokBildirimleri || !kayit.gokBildirimi) {
+      await gokBildirimleriIptal();
+      return false;
+    }
+    const bas = new Date();
+    bas.setHours(0, 0, 0, 0); // bugünün olayı gece geçmişse de günü bugündür
+    const gunler = kurulacakGunler(gokGunleri(bas, benimHaritam()?.harita), Date.now(), kayit.bildirim?.dk ?? 8 * 60, GOK_ADET);
+    return gokBildirimleriKur(
+      gunler.map(({ g, zaman }) => {
+        const y = gokGunuYazisi(g);
+        return { zaman, baslik: y.ad, metin: y.anlam, ek: { ekran: "bugun" } };
+      }),
+    );
+  });
+  bildirimSira = is.catch(() => {});
+  return is;
+}
+
+let gokIstek = 0;
+/** Bildirim izni yalnız burada, kişi açarken istenir. İzin beklenirken gelen son istek geçerlidir. */
+export async function gokBildirimiDegistir(ac: boolean): Promise<boolean> {
+  const no = ++gokIstek;
+  const izin = ac && (await bildirimIzni());
+  if (no !== gokIstek) return false;
+  if (izin) kayit.gokBildirimi = true;
+  else delete kayit.gokBildirimi;
+  kaydet();
+  await gokBildirimiKur();
+  if (ac && !izin) bildir(bildirimKapaliYazisi(), 6000);
+  return izin;
+}
+
 // ---------- açılış ----------
 /** Onay metni değişince artar; eski onaylı cihazlar ilk açılış onayını yeniden görür. 1: 18+, eğlence ve
  *  yansıtma amaçlı, yapay zekâ bildirimi. */
@@ -926,6 +990,7 @@ export async function baslat() {
   ui.yuklendi = true;
   void yasBak();
   if (kayit.bildirim?.acik) void gunlukBildirimKur();
+  if (kayit.gokBildirimi) void gokBildirimiKur();
 }
 
 // ---------- günlük açılış sayacı ----------
@@ -1039,6 +1104,7 @@ export async function verileriSil() {
   const yeni = yereliSil(kayit.cihaz, kayit.acilisGun);
   for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
   void planBildirimleriIptal();
+  void gokBildirimleriIptal();
   yasUnut();
   Object.assign(kayit, yeni);
   okuma.sonuc = null;

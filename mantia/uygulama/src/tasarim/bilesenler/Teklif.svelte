@@ -4,7 +4,6 @@
   import { t } from "../../dil/dil";
   import { onMount } from "svelte";
   import { sigdir } from "../sigdir";
-  import Simge from "./Simge.svelte";
   import * as magaza from "../../cekirdek/magaza";
   import { durum, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
@@ -151,7 +150,6 @@
   <div class="ince-satir">
     {#if vazgec}
       <button class="bag" onclick={vazgec}>{t("Not now")}</button>
-      <span aria-hidden="true">·</span>
     {/if}
     <button class="bag" onclick={geriYukle} disabled={mesgul}>{t("Restore purchases")}</button>
   </div>
@@ -159,8 +157,7 @@
   <p class="yasal">{magaza.yasalMetin(dakikaMi)}</p>
   <div class="yasal baglar">
     <button class="bag" onclick={() => disAc(yasalAdres("kosullar"))}>{t("Terms")}</button>
-    <span aria-hidden="true">·</span>
-    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>{t("Privacy")}<Simge ad="disari" boyut={12} /></button>
+    <button class="bag" onclick={() => disAc(yasalAdres("gizlilik"))}>{t("Privacy")}</button>
   </div>
 </section>
 
@@ -185,12 +182,15 @@
   text-wrap: pretty;
 }
 
+/* Gömük yatakta iki dönem; seçilen, yataktan yükselen düğmedir. */
 .donem {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 0.625rem;
-  border: 2px solid var(--murekkep);
-  border-radius: var(--kucuk-yaricap);
+  margin-top: 0.75rem;
+  padding: 4px;
+  border-radius: var(--dugme-yaricap);
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
 }
 
 .donem label {
@@ -199,6 +199,7 @@
   place-items: center;
   min-height: 44px;
   padding: 0.25rem 0.75rem;
+  border-radius: calc(var(--dugme-yaricap) - 4px);
   font-size: 1rem;
   font-weight: 660;
   line-height: 1.2;
@@ -208,7 +209,8 @@
 }
 
 .donem label.sec {
-  background: var(--eylem);
+  background: var(--eylem-isik);
+  box-shadow: var(--secim-golge);
   color: var(--eylem-yazi);
 }
 
@@ -226,12 +228,12 @@
   outline-offset: 2px;
 }
 
-/* Yan yana iki kâğıt; seçilen mürekkep çerçeveli. */
+/* Yan yana iki kalın kâğıt; seçilen masadan kalkar, mürekkep kenarlı olur. */
 .planlar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(8.25rem, 1fr));
-  gap: 0.75rem;
-  margin: 0.75rem 0 0.875rem;
+  gap: 0.875rem;
+  margin: 1.25rem 0 1.125rem;
 }
 
 .plan {
@@ -242,23 +244,29 @@
   grid-template-rows: auto auto 1fr;
   gap: 0.375rem 0.5rem;
   min-width: 0;
-  padding: 0.75rem 0.8125rem 0.875rem;
-  border: 2px solid transparent;
-  border-radius: var(--yaricap);
-  background: var(--beyaz);
-  box-shadow: var(--kart-golge);
+  padding: 0.875rem 0.875rem 1rem;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  border-radius: var(--kucuk-yaricap);
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
   color: var(--murekkep);
   cursor: pointer;
   touch-action: manipulation;
-  transition: transform var(--hizli) var(--egri);
+  transition:
+    transform 220ms var(--egri),
+    box-shadow 220ms var(--egri);
 }
 
 .plan.sec {
-  border-color: var(--murekkep);
+  outline-color: var(--murekkep);
+  box-shadow: var(--yuksek-golge);
+  transform: translateY(-5px);
 }
 
 .plan:active {
-  transform: scale(0.988);
+  box-shadow: var(--basili-golge);
+  transform: translateY(1px);
 }
 
 .plan input {
@@ -278,23 +286,20 @@
   place-items: center;
   width: 1.375rem;
   height: 1.375rem;
-  border: 2px solid var(--sinir);
   border-radius: 50%;
-  background: var(--beyaz);
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
 }
 
 .yuv::after {
-  width: 0.75rem;
-  height: 0.75rem;
+  width: 1.125rem;
+  height: 1.125rem;
   border-radius: 50%;
-  background: var(--murekkep);
+  background: var(--marka-isik);
+  box-shadow: var(--secim-golge);
   content: "";
   transform: scale(0);
   transition: transform var(--hizli) var(--egri);
-}
-
-.sec .yuv {
-  border-color: var(--murekkep);
 }
 
 .sec .yuv::after {
@@ -339,7 +344,7 @@ input:focus-visible + .yuv {
 /* Uzun fiyat bölünmez, iki kâğıtta birlikte küçülür. */
 .fiyat span {
   white-space: nowrap;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 720;
   font-stretch: 88%;
   line-height: 1.1;
@@ -348,6 +353,8 @@ input:focus-visible + .yuv {
 }
 
 .fiyat small {
+  display: block;
+  color: var(--ikincil);
   line-height: 1.3;
 }
 
@@ -375,7 +382,8 @@ input:focus-visible + .yuv {
   margin: 1.125rem 0;
   padding: 1rem;
   border-radius: var(--kucuk-yaricap);
-  background: var(--keten);
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
   color: var(--murekkep);
   font-size: 1rem;
   line-height: 1.5;
@@ -387,7 +395,7 @@ input:focus-visible + .yuv {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.25rem 0.75rem;
+  gap: 0.25rem 1.5rem;
   color: var(--ikincil);
 }
 

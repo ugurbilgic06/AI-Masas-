@@ -6,6 +6,7 @@
   import { abonelikYonet, aboneMi, durum, durumYenile, geri, panelAc, planAdi, satisMumkun, ucretliKapali, ui } from "../cekirdek/uygulama.svelte";
   import { tarihYaz } from "../cekirdek/yardimci";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Bilet from "../tasarim/bilesenler/Bilet.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import { sigdir } from "../tasarim/sigdir";
@@ -14,6 +15,9 @@
   const proDk = $derived(durum.planlar?.pro_dk ?? 60);
   const kalanDk = $derived(Math.max(0, Math.floor((durum.kalan_sn ?? 0) / 60)));
   const denemeDk = $derived(Math.max(1, Math.round((durum.hak_sn ?? 180) / 60)));
+
+  /** Tabloda açıklaması açılan özellik. */
+  let acilan = $state("");
 
   const satirlar = $derived([
     { ad: t("Live readings with your guide"), not: t("Your guide reads your cup, cards or coins with you, knowing your chart."), ucretsiz: t("{0} min to try", denemeDk), plus: t("{0} min a month", plusDk), pro: t("{0} min a month", proDk) },
@@ -32,63 +36,65 @@
     <span class="ikon-dugme" aria-hidden="true"></span>
   </header>
 
-  <div class="tepe icerik">
-    <div class="dolgu">
-      <p class="ust-yazi">{t("Your guide, every month")}</p>
-      <h1 class="h1">{aboneMi() ? t("Thanks for being here.") : t("See more of your sky.")}</h1>
-    </div>
-    <span class="tabak"><Nesne tur="harita" /></span>
-  </div>
-
   <div class="icerik govde">
+    <!-- Planın açtığı masa: kartlar, fincan ve usturlap üst üste. -->
+    <div class="tepe">
+      <span class="nesne tarot"><Nesne tur="tarot" /></span>
+      <span class="nesne harita"><Nesne tur="harita" /></span>
+      <span class="nesne kahve"><Nesne tur="kahve" /></span>
+    </div>
+    <h1 class="h1">{aboneMi() ? t("Thanks for being here.") : t("See more of your sky.")}</h1>
+
     {#if aboneMi()}
-      <section class="plan yuzey">
-        <span class="ust-yazi">{planAdi(durum.plan)}</span>
-        <b class="kalan">{kalanDk} <span>{t("min")}</span></b>
-        {#if durum.inceleme}
-          <small>{t("Review access · {0} min left today", kalanDk)}</small>
-        {:else}
-          <small>{t("Live reading time left.")}{durum.yenilenme ? " " + t("Renews on {0}.", tarihYaz(durum.yenilenme)) : ""}</small>
+      <section class="plan">
+        <Bilet dk={kalanDk} ad={planAdi(durum.plan)} not={durum.inceleme ? t("Review access · {0} min left today", kalanDk) : t("Live reading time left.") + (durum.yenilenme ? " " + t("Renews on {0}.", tarihYaz(durum.yenilenme)) : "")} />
+        {#if !durum.inceleme}
           <div class="plan-eylem">
-            {#if satisMumkun()}<button class="dugme" onclick={() => panelAc("dakika")}><Simge ad="arti" boyut={18} />{t("Add minutes")}</button>{/if}
-            <button class="dugme ikincil" onclick={abonelikYonet}>{t("Manage or cancel")}<Simge ad="disari" boyut={17} /></button>
+            {#if satisMumkun()}<button class="dugme" onclick={() => panelAc("dakika")}>{t("Add minutes")}</button>{/if}
+            <button class="dugme ikincil" onclick={abonelikYonet}>{t("Manage or cancel")}</button>
           </div>
         {/if}
       </section>
-    {:else}
-      <ul class="faydalar">
-        <li><b>{t("Live readings by camera and voice")}</b></li>
-        <li><b>{t("Your chart in words")}</b></li>
-        <li><b>{t("A daily reading written for you")}</b></li>
-        <li><b>{t("Full compatibility readings")}</b></li>
-      </ul>
     {/if}
 
     {#if !aboneMi()}
       {#if ucretliKapali()}
-        <p class="bilgi yuzey" role="status"><Simge ad="bilgi" boyut={20} />{t("Paid readings aren't available where you are. Your charts, daily horoscope, star map and journal stay free.")}</p>
+        <p class="bilgi yuzey" role="status">{t("Paid readings aren't available where you are. Your charts, daily horoscope, star map and journal stay free.")}</p>
       {:else if satisMumkun()}
         <div class="teklif-yer"><Teklif baslik={t("Choose your plan")} /></div>
       {:else if ui.cevrimdisi}
-        <p class="bilgi yuzey" role="status"><Simge ad="uyari" boyut={20} />{t("Couldn't load the options. Check your connection and try again.")}</p>
+        <p class="bilgi yuzey" role="status">{t("Couldn't load the options. Check your connection and try again.")}</p>
         <button class="dugme ikincil tekrar" onclick={() => durumYenile()}>{t("Try again")}</button>
       {:else if !ui.yuklendi}
         <p class="bilgi yuzey" role="status">{t("Loading plans…")}</p>
       {:else}
-        <p class="bilgi yuzey" role="status"><Simge ad="uyari" boyut={20} />{t("Plans can't be opened on this device right now. Please try again later.")}</p>
+        <p class="bilgi yuzey" role="status">{t("Plans can't be opened on this device right now. Please try again later.")}</p>
       {/if}
     {/if}
 
     <section class="bolum" aria-labelledby="karsilastir-baslik">
       <h2 class="h3 karsilastir-baslik" id="karsilastir-baslik">{t("What each plan includes")}</h2>
-      <table class="karsilastir" {@attach sigdir("td", "thead th")}>
+      <table class="karsilastir yuzey" {@attach sigdir("td", "thead th")}>
         <thead>
           <tr><th scope="col">{t("Free")}</th><th scope="col">{t("Plus")}</th><th scope="col">{t("Pro")}</th></tr>
         </thead>
         {#each satirlar as s (s.ad)}
           <tbody>
-            <tr class="ozellik"><th scope="rowgroup" colspan="3">{s.ad}{#if s.not}<small>{s.not}</small>{/if}</th></tr>
-            <tr><td>{s.ucretsiz}</td><td>{s.plus}</td><td>{s.pro}</td></tr>
+            <tr class="ozellik">
+              <th scope="rowgroup" colspan="3">
+                {#if s.not}
+                  <button class="ipuclu" aria-expanded={acilan === s.ad} onclick={() => (acilan = acilan === s.ad ? "" : s.ad)}><span>{s.ad}</span></button>
+                  {#if acilan === s.ad}<small>{s.not}</small>{/if}
+                {:else}
+                  {s.ad}
+                {/if}
+              </th>
+            </tr>
+            <tr>
+              {#each [s.ucretsiz, s.plus, s.pro] as x, i (i)}
+                <td>{#if x === "✓"}<span class="var" role="img" aria-label="✓"><Simge ad="tamam" boyut={20} kalinlik={2.2} /></span>{:else}{x}{/if}</td>
+              {/each}
+            </tr>
           </tbody>
         {/each}
       </table>
@@ -99,98 +105,78 @@
 </div>
 
 <style>
+/* Üç nesne ortada birbirine yaslanır; fincan öndedir. */
 .tepe {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  position: relative;
+  width: min(100%, 21rem);
+  height: 9.25rem;
+  margin: -0.75rem auto 0;
 }
 
-.tepe .h1 {
-  max-width: 14ch;
-  margin-top: 0.125rem;
+.nesne {
+  position: absolute;
+}
+
+.tarot {
+  top: 0;
+  left: 30%;
+  width: 11rem;
+  animation: konur 480ms var(--egri) backwards;
+}
+
+.harita {
+  top: 1.5rem;
+  right: -2%;
+  width: 7.25rem;
+  animation: konur 480ms 90ms var(--egri) backwards;
+}
+
+.kahve {
+  top: 1.125rem;
+  left: 0;
+  width: 9.75rem;
+  animation: konur 480ms 180ms var(--egri) backwards;
+}
+
+.h1 {
+  max-width: 18ch;
+  margin: 0.375rem auto 0;
   font-size: clamp(1.875rem, 8.2vw, 2.625rem);
-}
-
-.tabak {
-  flex: 0 0 5.75rem;
-}
-
-@media (max-width: 359px) {
-  .tabak {
-    display: none;
-  }
-
-  .tepe .h1 {
-    max-width: none;
-  }
+  text-align: center;
 }
 
 .govde {
   padding-bottom: calc(2.5rem + var(--alt));
 }
 
-/* Kısa liste: planlar ve satın alma düğmesi ilk görünümde kalsın. Açıklamaları karşılaştırma tablosunda. */
-.faydalar {
-  display: grid;
-  gap: 0.1875rem;
-  margin-top: 0.75rem;
-}
-
-.faydalar b {
-  display: block;
-  font-weight: 580;
-  line-height: 1.35;
-}
-
-/* Alçak ekranda (iPhone SE) aynı bilgi yalnız tabloda. */
+/* Alçak ekranda (iPhone SE) plan ve düğme ilk görünümde kalsın diye nesneler küçülür. */
 @media (max-height: 700px) {
-  .faydalar {
-    display: none;
+  .tepe {
+    height: 9rem;
+    margin-top: -1rem;
+    zoom: 0.68;
+  }
+
+  .h1 {
+    margin-top: 0;
+    font-size: 1.625rem;
   }
 }
 
 .plan {
-  display: grid;
-  justify-items: start;
-  gap: 0.5rem;
   margin-top: 1.5rem;
-  padding: 1.25rem;
-}
-
-.kalan {
-  font-family: var(--baslik);
-  font-size: 3.5rem;
-  font-weight: 700;
-  font-stretch: 86%;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-}
-
-.kalan span {
-  color: var(--ikincil);
-  font-family: var(--govde);
-  font-size: 1.125rem;
-  font-weight: 600;
-  letter-spacing: 0;
-}
-
-.plan small {
-  color: var(--ikincil);
-  font-size: 1rem;
-  line-height: 1.5;
 }
 
 .plan-eylem {
   display: grid;
   gap: 0.75rem;
-  width: 100%;
-  margin-top: 0.875rem;
+  margin-top: 1.25rem;
 }
 
 .karsilastir {
   width: 100%;
   table-layout: fixed;
-  border-collapse: collapse;
+  border-spacing: 0;
   font-size: 1rem;
   font-variant-numeric: tabular-nums;
 }
@@ -212,15 +198,31 @@
 }
 
 .karsilastir .ozellik th {
-  padding: 0.875rem 0 0.25rem;
-  border-top: 1px solid var(--serit);
+  padding: 0.75rem 1rem 0.125rem;
+  border-top: 1px solid var(--cizgi);
   font-weight: 680;
   text-align: start;
 }
 
+.karsilastir .ipuclu {
+  width: 100%;
+  margin-block: -0.5rem;
+}
+
+.ipuclu span {
+  text-decoration: underline dotted var(--ikincil);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+}
+
+.var {
+  display: grid;
+  place-items: center;
+}
+
 .karsilastir .ozellik small {
   display: block;
-  margin-top: 0.1875rem;
+  padding-bottom: 0.25rem;
   color: var(--ikincil);
   font-size: 0.9375rem;
   font-weight: 450;
@@ -246,13 +248,10 @@
 }
 
 .karsilastir-baslik {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.75rem;
 }
 
 .bilgi {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
   margin-top: 1.625rem;
   padding: 1rem;
   color: var(--ikincil);

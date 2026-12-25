@@ -9,7 +9,7 @@
 <label class="kutu">
   <input type="checkbox" bind:checked />
   <span class="kare" aria-hidden="true">
-    <Simge ad="tamam" boyut={16} kalinlik={2.6} />
+    <Simge ad="tamam" boyut={18} kalinlik={2.6} />
   </span>
   <span class="metin">{@render children()}</span>
 </label>
@@ -18,7 +18,7 @@
 .kutu {
   position: relative;
   display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr);
+  grid-template-columns: 1.75rem minmax(0, 1fr);
   align-items: start;
   gap: 0.8125rem;
   min-height: 44px;
@@ -46,12 +46,15 @@ input {
 .kare {
   display: grid;
   place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border: 2px solid var(--sinir);
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.125rem;
+  border: 1px solid var(--sinir);
   border-radius: var(--kucuk-yaricap);
-  background: var(--beyaz);
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
   color: var(--eylem-yazi);
+  transition: transform var(--hizli) var(--egri);
 }
 
 .kare :global(svg) {
@@ -63,8 +66,9 @@ input {
 }
 
 input:checked + .kare {
-  border-color: var(--eylem);
-  background: var(--eylem);
+  border-color: transparent;
+  background: var(--eylem-isik);
+  box-shadow: var(--secim-golge);
 }
 
 input:checked + .kare :global(svg) {
@@ -78,7 +82,7 @@ input:focus-visible + .kare {
 }
 
 .kutu:active .kare {
-  border-color: var(--murekkep);
+  transform: translateY(2px);
 }
 
 .metin {
