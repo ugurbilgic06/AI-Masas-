@@ -770,7 +770,7 @@ export class CanliHoca {
     const son = this.saniyeT;
     this.saniyeT = simdi;
     if (simdi - son > ARKA_PLAN_MS) return this.cikti(son);
-    if (!this.basladi && simdi - this.cagriT > ILK_BAGLANTI_MS) return this.baglanamadi();
+    if (!this.basladi && !this.cikisT && simdi - this.cagriT > ILK_BAGLANTI_MS) return this.baglanamadi();
     if (this.ws && (this.yanitliyor || this.hal === "baglaniyor") && simdi - this.sonGelen > KOPUK_MS) {
       this.dondu ??= Math.round((simdi - this.sonGelen) / 60000);
       this.kapatKanal(false);
@@ -889,6 +889,7 @@ export class CanliHoca {
     this.cikisT = 0;
     if (cikis && Date.now() - cikis > ARKA_PLAN_MS) return this.cikti(cikis);
     if (this.saniyeT) this.saniyeT = Date.now(); // bu çıkış sayıldı, saniye sayacı bir daha saymasın
+    if (cikis) this.cagriT += Date.now() - cikis; // dışarıda geçen süre ilk bağlantının süresinden yemesin
     void this.uyanik.iste();
     if (this.hal === "bekliyor" && this.mola === "arka_plan") this.devamEt();
   }

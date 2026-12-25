@@ -162,6 +162,7 @@
       }
       gizliydi = document.hidden;
       if (!gizliydi) hoca?.gorunurluk(false);
+      if (!gizliydi) void sureyeBak();
     };
     document.addEventListener("visibilitychange", gorunurluk);
     const ekraniBirak = calisirkenAcik();
@@ -170,6 +171,7 @@
     if (donus && ui.durum.kalan_sn != null && ui.durum.kalan_sn < 15) {
       // Süre hâlâ bitmiş: çağrılamayacak hocanın şeridi yerine nedeni ve dakika seçeneği görünür.
       if (canliIste || tanis) [hocaNeden, kapanis] = [ui.aboneMi ? t("Bu ayki canlı hoca süren doldu.") : t("Ücretsiz canlı hoca süren doldu."), "kota"];
+      void sureyeBak(12);
     } else if (donus && ui.bugunDolu) {
       if (canliIste || tanis) [hocaNeden, kapanis, satinAlinca] = [ui.bugunDolu, ui.durum.ag_dolu ? "ip_tavan" : "gunluk_tavan", ui.durum.satin_alinca];
     } else if ((canliIste || tanis) && (!donus || ui.onayli)) void hocaHazirla(!donus);
@@ -454,6 +456,19 @@
   // ---------- canlı hoca ----------
 
   let yasBekliyor = false;
+
+  /**
+   * Kart "süren doldu" ya da "bugün dolu" derken süre geldiyse (satın alma sunucuya geç düştü, gün döndü) kart kalkar, hoca şeridi
+   * açılır. `kez`: on saniye arayla kaç kez bakılacağı.
+   */
+  async function sureyeBak(kez = 1) {
+    for (; kez > 0 && ekranda && !hoca && sureBitti; kez--) {
+      await ui.durumYenile();
+      if (!ekranda || hoca || !sureBitti) return;
+      if ((ui.durum.kalan_sn ?? 0) >= 15 && !ui.bugunDolu) return void hocaHazirla(false);
+      if (kez > 1) await new Promise((r) => setTimeout(r, 10_000));
+    }
+  }
 
   /** Hocayı çağırır (önce gerekirse onay ve yaş). Başka ekrandan geri dönünce çağırmaz, yalnız şeridi açar. */
   async function hocaHazirla(cagir = true) {

@@ -22,7 +22,9 @@
     new Uyanik().birak(); // iPhone sayfayı ders ortasında yeniden yüklediyse ekran açık tutulmuş kalmasın
     // Uygulama gün değişince arka plandan dönerse o gün de bir kez sayılır (kimliksiz açılış sayacı).
     durumDegisti((aktif) => {
-      if (aktif) void ui.gunlukSay();
+      if (!aktif) return;
+      void ui.gunlukSay();
+      if (ui.bugunDolu) void ui.durumYenile(); // gün ya da ağ değişmiş olabilir
     });
     geriTusu(() => {
       if (!ui.geri()) (window as unknown as { Capacitor?: { Plugins?: { App?: { minimizeApp?: () => void } } } }).Capacitor?.Plugins?.App?.minimizeApp?.();

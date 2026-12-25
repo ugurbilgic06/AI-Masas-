@@ -70,7 +70,7 @@ async function ac({ ilk = false, magaza = "tamam", dil = "tr", genislik = 390, g
   s.resim = async (ad) => { if (RESIM) { await s.waitForTimeout(500); await s.screenshot({ path: `${RESIM}/${ad}.png` }); } };
   s.tasma = () => s.evaluate(() => document.documentElement.scrollWidth > innerWidth);
   s.gorunur = async (yer) => { const k = await yer.boundingBox(); return !!k && k.y >= 0 && k.y + k.height <= 844; };
-  return { s, ctx };
+  return { s, ctx, cihaz };
 }
 const canli = (s) => s.waitForFunction(() => /Hoca (dinliyor|konuşuyor|çalıyor|düşünüyor)/.test(document.body.innerText), null, { timeout: 15000 }).then(() => true, () => false);
 const dene = async (ad, f) => (!process.env.YALNIZ || ad.includes(process.env.YALNIZ)) && f().catch((e) => sonuc(ad, false, String(e).slice(0, 200)));
@@ -173,6 +173,36 @@ async function sureBitince() {
   sonuc("dakika alınca derse dönülür ve hoca bağlanır", await canli(s));
   await ctx.close();
 }
+/** Satın alma sunucuya geç düştü: kişi derse dönmüştür, kart kendiliğinden kalkar. */
+async function gecDusen() {
+  const { s, ctx, cihaz } = await ac();
+  await s.basla();
+  await s.derse();
+  await s.dugme("Dakika al").click();
+  await s.dugme("Kapat").click();
+  await s.dugme("Dakika al").waitFor();
+  alindi(cihaz, "enstruman_ek_10");
+  await fetch(`${S}/api/durum?cihaz=${cihaz}&yokla=1&platform=android`);
+  const geldi = await s.dugme("Hocayı çağır").waitFor({ timeout: 13000 }).then(() => true, () => false);
+  sonuc("dakika sonradan gelince Dakika al kalkar, Hocayı çağır görünür", geldi && !(await s.dugme("Dakika al").count()));
+  await ctx.close();
+}
+/** Sınır doluyken arka plana giden uygulama ertesi gün öne gelir. */
+async function gunDonunce() {
+  const [ana, ders] = [await ac(), await ac()];
+  await Promise.all([ana.s.basla(), ders.s.basla()]);
+  await ders.s.derse();
+  await ders.s.dugme("Dakika al").waitFor();
+  const once = await ana.s.locator(".hoca-kart").innerText();
+  await ayar({ gunluk_tavan_sn: OLAGAN.gunluk_tavan_sn });
+  for (const x of [ana, ders]) await x.s.evaluate(() => { document.dispatchEvent(new Event("visibilitychange")); window.dispatchEvent(new Event("focus")); });
+  await ders.s.dugme("Hocayı çağır").waitFor({ timeout: 5000 }).catch(() => {});
+  await ana.s.waitForTimeout(500);
+  const sonra = await ana.s.locator(".hoca-kart").innerText();
+  sonuc("yer açılınca öne gelen uygulamada ana ekran uyarısı kalkar", /çok yoğun/.test(once) && /10 dk kaldı/.test(sonra), once + " / " + sonra);
+  sonuc("yer açılınca öne gelen derste Hocayı çağır görünür", (await ders.s.dugme("Hocayı çağır").count()) === 1 && !(await ders.s.dugme("Dakika al").count()));
+  await Promise.all([ana.ctx.close(), ders.ctx.close()]);
+}
 async function satisKapali() {
   const { s, ctx } = await ac();
   await s.basla();
@@ -231,14 +261,15 @@ try {
   await ayar({ adim_say: "0", ucretsiz_sn: "62" });
   await dene("az kalınca", azKalinca);
   await ayar({ ucretsiz_sn: "10" });
-  await dene("süre bitince", sureBitince);
+  await Promise.all([dene("süre bitince", sureBitince), dene("geç düşen dakika", gecDusen)]);
   await ayar({ adim_say: "1" });
   await dene("sayaç", sayac);
   await ayar({ adim_say: "0", satis_acik: "0" });
   await dene("satış kapalı", satisKapali);
   await ayar({ ...OLAGAN, gunluk_tavan_sn: "0" });
   await dene("günlük sınır", () => gunlukDolu("günlük sınır", "Canlı hoca bugün çok yoğun. Yarın tekrar dene.", "3b-gunluk"));
-  await ayar({ odemeli_tavan_sn: "0" });
+  await dene("gün dönünce", gunDonunce);
+  await ayar({ gunluk_tavan_sn: "0", odemeli_tavan_sn: "0" });
   await dene("ödeyen sınırı", () => gunlukDolu("ödeyenin sınırı da dolu", "Canlı hoca bugün çok yoğun. Yarın tekrar dene.", "3d-odeyen", false));
   await ayar({ ...OLAGAN, ip_gunluk_sn: "0" });
   await dene("ağ sınırı", () => gunlukDolu("ağ sınırı", "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.", "3c-ag", true, { genislik: 320 }));

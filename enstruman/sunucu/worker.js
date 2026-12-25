@@ -1254,7 +1254,7 @@ async function durum(req, env, url, ctx) {
   const { plan_gecti, ...d } = await merkez(env).cihazDurumu(cihaz, (req.cf && req.cf.country) || "", magazaPlatformu(req));
   if ((await merkez(env).ayarlar()).adim_say) d.adim_say = 1;
   // Ağın bugünkü ücretsiz süresi dolduysa uygulama bunu derse girmeden söyler. Abone ve ek dakikası olan etkilenmez.
-  if (d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15) {
+  if (d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15 && d.servis_neden !== "kurulum") {
     if (await merkez(env).agDolu(await ipKimligi(req, env), magazaPlatformu(req))) d.ag_dolu = true;
     if (d.ag_dolu || d.servis_neden === "yogun") d.satin_alinca = await merkez(env).odeyeneAcik(null, magazaPlatformu(req));
   }
