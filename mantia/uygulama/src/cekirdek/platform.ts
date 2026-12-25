@@ -13,7 +13,10 @@ type Ekran = { acikTut(o: { acik: boolean }): Promise<unknown> };
 type Uygulama = { addListener(ad: string, f: () => void): Promise<unknown> | unknown; minimizeApp(): Promise<void> };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
-type Dosyalar = { writeFile(o: { path: string; data: string; directory: "CACHE" }): Promise<{ uri: string }> };
+type Dosyalar = {
+  writeFile(o: { path: string; data: string; directory: "CACHE" }): Promise<{ uri: string }>;
+  deleteFile?(o: { path: string; directory: "CACHE" }): Promise<void>;
+};
 type Paylasim = { share(o: { text?: string; files?: string[]; dialogTitle?: string }): Promise<unknown> };
 type Izin = { display: "granted" | "denied" | "prompt" | "prompt-with-rationale" };
 type Bildirimler = {
@@ -112,7 +115,7 @@ function base64(b: Blob): Promise<string> {
 }
 
 /**
- * Görseli telefonun paylaşım menüsüyle paylaşır (Instagram, WhatsApp, TikTok, Fotoğraflar'a kaydet).
+ * Görseli ya da dosyayı (defter yedeği) telefonun paylaşım menüsüyle paylaşır (Instagram, WhatsApp, Fotoğraflar'a, Dosyalar'a kaydet).
  * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme.
  */
 export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Promise<PaylasimSonucu> {
@@ -121,7 +124,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   if (fs && sh) {
     try {
       const { uri } = await fs.writeFile({ path: ad, data: await base64(gorsel), directory: "CACHE" });
-      await sh.share({ text: duz(metin), files: [uri], dialogTitle: t("Share") });
+      await sh.share({ ...(metin ? { text: duz(metin) } : {}), files: [uri], dialogTitle: t("Share") });
       return "paylasildi";
     } catch (e) {
       return /cancel/i.test(String((e as Error)?.message ?? e)) ? "vazgecildi" : "olmadi";
@@ -130,7 +133,7 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   const dosya = new File([gorsel], ad, { type: gorsel.type });
   if (navigator.share && navigator.canShare?.({ files: [dosya] })) {
     try {
-      await navigator.share({ files: [dosya], text: duz(metin) });
+      await navigator.share({ files: [dosya], ...(metin ? { text: duz(metin) } : {}) });
       return "paylasildi";
     } catch (e) {
       return (e as Error)?.name === "AbortError" ? "vazgecildi" : "olmadi";
@@ -145,6 +148,11 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   a.remove();
   setTimeout(() => URL.revokeObjectURL(adres), 10_000);
   return "indirildi";
+}
+
+/** Paylaşmak için geçici klasöre yazılmış dosyayı siler. */
+export async function geciciDosyaSil(ad: string) {
+  await sessiz(eklenti<Dosyalar>("Filesystem")?.deleteFile?.({ path: ad, directory: "CACHE" }));
 }
 
 type Hedefli = { paylas(o: { paket: string; metin?: string; dosya?: string; tur?: string }): Promise<unknown> };

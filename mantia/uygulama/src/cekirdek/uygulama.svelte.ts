@@ -5,8 +5,9 @@ import { MediaQuery } from "svelte/reactivity";
 import { kareSil, kareYaz, kayitYaz, kayitYukle, yereliSil, type DefterKaydi, type DevamKaydi, type Dogum, type Kayit, type Kisi, type OkumaTuru } from "./depo";
 import { acilisBildir, durumGetir, gunlukGetir, ilkDurum, incelemeKoduGonder, portreGetir, sunucudaSil, uyumGetir, yorumGetir, type Durum, type Portre } from "./api";
 import { PLATFORM } from "./ortam";
+import { birlestir, YEDEK_DOSYASI, type Yedek } from "./yedek";
 import * as magaza from "./magaza";
-import { bildirimDokunusu, bildirimDurumu, bildirimIzni, bildirimVar, disAc, geriBakBildirimleriIptal, geriBakBildirimleriKur, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
+import { bildirimDokunusu, bildirimDurumu, bildirimIzni, bildirimVar, disAc, geriBakBildirimleriIptal, geriBakBildirimleriKur, geciciDosyaSil, geriTusu, kucult, metinPaylas, gorselPaylas, planBildirimleriIptal, planBildirimleriKur, titres } from "./platform";
 import { bekle, rastgeleId, trGunu } from "./yardimci";
 import { OZELLIKLER } from "./ozellikler";
 import { bosNo, geriBakZamani, gunuGeldi, gunuGelenler, type GeriBakSuresi } from "./geriBak";
@@ -219,10 +220,11 @@ export function rehberSec(id: string) {
 }
 
 // ---------- kişiler (uyum) ----------
+export const EN_COK_KISI = 30;
 export const kisiler = (): Kisi[] => kayit.kisiler ?? [];
 export function kisiKaydet(k: Omit<Kisi, "id"> & { id?: string }): Kisi {
   const yeni: Kisi = { ...k, id: k.id ?? rastgeleId(), ad: k.ad.trim().slice(0, 40) || t("Someone") };
-  kayit.kisiler = [yeni, ...kisiler().filter((x) => x.id !== yeni.id)].slice(0, 30);
+  kayit.kisiler = [yeni, ...kisiler().filter((x) => x.id !== yeni.id)].slice(0, EN_COK_KISI);
   kaydet();
   return yeni;
 }
@@ -661,7 +663,7 @@ export function sonOkumayiGizle(id: string) {
 
 // ---------- defter ----------
 export const defter = (): DefterKaydi[] => kayit.defter ?? [];
-const EN_COK_KAYIT = 300;
+export const EN_COK_KAYIT = 300;
 /** Konuşma izini taşıyan en yeni kayıt sayısı. */
 const IZ_KAYIT = 40;
 /** Yorumun tam metnini taşıyan en yeni kayıt sayısı. */
@@ -737,6 +739,19 @@ export function defterSil(id: string) {
   kareSil(id);
   kaydet();
   bildir(t("Deleted."));
+}
+
+// ---------- yedek ----------
+/** Yedekten gelenler telefondakilere eklenir. Depoya sığmazsa hiçbir şey değişmez ve null döner. */
+export function yedektenEkle(gelen: Yedek): Pick<ReturnType<typeof birlestir>, "yeniKayit" | "yeniKisi" | "sigmayan"> | null {
+  const once = $state.snapshot({ defter: kayit.defter, kisiler: kayit.kisiler }) as Pick<Kayit, "defter" | "kisiler">;
+  const r = birlestir({ defter: once.defter ?? [], kisiler: once.kisiler ?? [] }, gelen, { kayit: EN_COK_KAYIT, kisi: EN_COK_KISI });
+  kayit.defter = r.defter;
+  kayit.kisiler = r.kisiler;
+  if (kaydet()) return r;
+  kayit.defter = once.defter;
+  kayit.kisiler = once.kisiler;
+  return null;
 }
 
 // ---------- okumana geri bak ----------
@@ -1030,6 +1045,7 @@ export async function verileriSil() {
   const yeni = yereliSil(kayit.cihaz, kayit.acilisGun);
   for (const a of Object.keys(kayit) as (keyof Kayit)[]) if (!(a in yeni)) delete kayit[a];
   void planBildirimleriIptal();
+  void geciciDosyaSil(YEDEK_DOSYASI);
   yasUnut();
   Object.assign(kayit, yeni);
   okuma.sonuc = null;

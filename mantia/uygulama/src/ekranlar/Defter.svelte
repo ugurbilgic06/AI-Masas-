@@ -31,6 +31,7 @@
   import KayitNesnesi from "../tasarim/bilesenler/KayitNesnesi.svelte";
   import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Yedek from "../tasarim/bilesenler/Yedek.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   type Suzgec = "hepsi" | "okuma" | "not";
@@ -275,6 +276,7 @@
         <button class="bag" onclick={() => (yaziyor = true)}>{t("Or write a note")}</button>
       </section>
     {/if}
+    {#if OZELLIKLER.yedek}<Yedek />{/if}
   </div>
 </div>
 

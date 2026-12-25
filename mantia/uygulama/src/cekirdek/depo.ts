@@ -143,11 +143,13 @@ export function kayitYukle(): Kayit {
   return k;
 }
 
-export function kayitYaz(k: Kayit) {
+/** Yazılamadıysa (depo dolu) false: değişiklik bu oturumda bellekte kalır. */
+export function kayitYaz(k: Kayit): boolean {
   try {
     localStorage.setItem(ANAHTAR, JSON.stringify(k));
+    return true;
   } catch {
-    // Depo doluysa değişiklik bu oturumda bellekte kalır.
+    return false;
   }
 }
 

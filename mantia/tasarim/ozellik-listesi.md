@@ -127,6 +127,7 @@ Yenilemeden önce çıkarıldı, uygulandıktan sonra ekranda bakılarak işaret
 - [x] aya göre gruplar, tür, zaman, soru, özet, ayrıntı, küçük fotoğraf
 - [x] parça parça çizim, dönünce kaldığı yer, süzgeç/arama saklanır
 - [x] boş defter, boş sonuç
+- [x] (yeni) yedekle ve geri yükle: defter ve kişiler tek dosyada, var olana eklenir
 ### Ortak parçalar
 - [x] paylaşım: 6 hedef, meşgul hâli, bildirimler
 - [x] geri bak: 1 hafta/1 ay, değiştir, kaldır, izin kapalı notu
