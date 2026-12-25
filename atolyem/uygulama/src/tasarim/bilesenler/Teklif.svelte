@@ -123,6 +123,7 @@
 
   {#if mesaj}<p class="durum" role="status" aria-live="polite">{mesaj}</p>{/if}
 
+  {#if !ek}<p class="serbest">{t("Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.")}</p>{/if}
   {#if vazgec || !ek}
     <div class="ince-satir">
       {#if vazgec}<button class="bag" onclick={vazgec}>{t("Şimdilik değil")}</button>{/if}
@@ -209,6 +210,16 @@
     letter-spacing: -.52px;
   }
   .fiyat small { margin-left: 3px; white-space: nowrap; }
+
+  .serbest {
+    margin: 14px auto 0;
+    max-width: 316px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+    text-wrap: balance;
+  }
 
   .ince-satir, .baglar {
     display: flex;

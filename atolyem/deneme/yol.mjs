@@ -156,6 +156,7 @@ try {
     await uyari.getByRole("button", { name: "Planlara bak" }).click();
     await planlar(page).waitFor();
     not("uyarıdan planlara gidiliyor", await page.locator(".abonelik").isVisible());
+    not("abonelik ekranı aboneliğin zorunlu olmadığını yazar", await page.getByText("Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.").isVisible());
     await dugme(page, "Kapat").click();
     await geriCevril(page);
     await planlar(page).waitFor();

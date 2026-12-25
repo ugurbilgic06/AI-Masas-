@@ -223,6 +223,7 @@ export const EN: Record<string, Karsilik> = {
   "Tekrar dene": "Try again",
   "Ek dakika paketleri": "Extra minute packs",
   "Abonelik planları": "Subscription plans",
+  "Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.": "A subscription is optional: projects and steps are open without one.",
   "Şimdilik değil": "Not now",
   "Satın alımları geri yükle": "Restore purchases",
   "Gizlilik": "Privacy",
