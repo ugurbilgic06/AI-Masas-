@@ -48,6 +48,8 @@ export function sadelestir(s: string): string {
 // Çin ve Japon yazısında sözcükler boşlukla ayrılmaz: "溶かしバター" içindeki "バター" kelime başında durmaz. Tay yazısı
 // da ayırmaz, ama orada parça aramak yanıltır ("นม" süt, "ขนมปัง" ekmek); kelime başı aranır.
 const BITISIK_YAZI = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+// Tek Çin harfi de başlı başına bir sözcüktür ("油" yağ); tek kana harfi değildir.
+const TEK_HARF = /\p{Script=Han}/u;
 // Çin, Japon ve Kore yazısında yemek adı iki harf olabilir ("寿司", "김밥").
 const KISA_AD = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
 
@@ -76,7 +78,7 @@ function puan(p: Tarif, kelimeler: string[], rafAdlari: Map<string, string>): nu
   const raf = p.desen ? "" : " " + sadelestir([p.raf, ...(p.raflar ?? [])].map((r) => (r ? rafAdlari.get(r) ?? "" : "")).join(" "));
   let toplam = 0;
   for (const k of kelimeler) {
-    const bas = [...k].length > 1 && BITISIK_YAZI.test(k) ? k : " " + k;
+    const bas = ([...k].length > 1 ? BITISIK_YAZI : TEK_HARF).test(k) ? k : " " + k;
     const p1 = baslik.includes(bas) ? 8 : baslik.includes(k) ? 5 : 0;
     const p2 = alt.includes(bas) ? 3 : 0;
     const p3 = malzeme.includes(bas) ? 3 : 0;

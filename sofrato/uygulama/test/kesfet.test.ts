@@ -50,8 +50,8 @@ describe("keşfet araması", () => {
 
   it("Çince ve Japoncada malzemenin ortasındaki sözcük de bulunur, Taycada ve Türkçede kelime başı aranır", () => {
     const p = { ...bul("mercimek-corbasi"), baslik: "x", alt: "", malzemeler: [{ ad: "溶かしバター" }, { ad: "无盐黄油" }, { ad: "ขนมปัง" }, { ad: "pastırma" }] } as Tarif;
-    for (const sorgu of ["バター", "黄油"]) expect(tarifAra([p], raflar, { ...bosSecim(), sorgu })).toHaveLength(1);
-    for (const sorgu of ["นม", "tırma"]) expect(tarifAra([p], raflar, { ...bosSecim(), sorgu })).toHaveLength(0);
+    for (const sorgu of ["バター", "黄油", "油"]) expect(tarifAra([p], raflar, { ...bosSecim(), sorgu })).toHaveLength(1);
+    for (const sorgu of ["นม", "tırma", "タ"]) expect(tarifAra([p], raflar, { ...bosSecim(), sorgu })).toHaveLength(0);
   });
 
   it("her kelime bir yerde geçmeli; uymayan sorgu boş döner", () => {
