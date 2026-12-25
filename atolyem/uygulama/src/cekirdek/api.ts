@@ -24,7 +24,9 @@ export type Durum = {
   paketler?: Record<string, number> | null;
   taban_kalan_sn?: number;
   yenilenme?: number;
-  /** Bu ağın bugünkü ücretsiz süresi doldu (yalnız ücretsiz süresi kalan telefonda); satin_alinca: ödeyen yine girebilir. */
+  /** servis kapalı, çünkü ücretsiz dersler bugün doldu (abonede ve ek dakikası olanda gelmez); satin_alinca: ödeyen yine girebilir. */
+  ucretsiz_dolu?: boolean;
+  /** Bu ağın bugünkü ücretsiz süresi doldu (yalnız ücretsiz süresi kalan telefonda). */
   ag_dolu?: boolean;
   satin_alinca?: boolean;
   /** Kimliksiz adım sayacı açık (adimBildir); kapalıyken alan hiç gelmez. */

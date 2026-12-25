@@ -288,6 +288,7 @@ export const EN: Record<string, Karsilik> = {
   "Ders durdu.": "Lesson stopped.",
   "Ücretsiz dersler bugün doldu.": "Free lessons are full for today.",
   "Abonelikle şimdi başlayabilirsin.": "With a subscription, you can start now.",
+  "Bu ağdan bugünkü ücretsiz süre doldu.": "Today's free time on this network is used up.",
   "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.": "Today's free time on this network is used up. Please try again tomorrow.",
   "Canlı ders 18 yaş ve üzeri için.": "Live lessons are for ages 18 and up.",
   "Desen okuma 18 yaş ve üzeri için.": "Pattern reading is for ages 18 and up.",

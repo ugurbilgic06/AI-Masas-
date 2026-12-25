@@ -72,6 +72,7 @@
         ? t("Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {n}'ar dakika eklenir.", { n: davetDk() })
         : t("Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti.");
     }
+    if (teklif) return s.kod === "ip_tavan" ? t("Bu ağdan bugünkü ücretsiz süre doldu.") : "";
     if (s.neden && s.kod !== "kullanici") return s.neden;
     return "";
   });
@@ -193,8 +194,8 @@
           <button class="dugme ince davet" onclick={() => (ekAcik = true)}>{t("Ya da tek seferlik ek dakika al")}</button>
         {/if}
       {/if}
-    </div>
       <p class="dipnot">{t("Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.")}</p>
+    </div>
   {:else if ekTeklif && p}
     <div class="teklif-yer">
       <Teklif tur="ek" baslik={t("Ek dakikayla devam et.")} vazgec={() => anaSayfa()} tamam={() => (ekAlindi = true)} />

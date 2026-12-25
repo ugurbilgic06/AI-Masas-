@@ -1654,7 +1654,9 @@ async function durum(req, env, url, ctx) {
   const ayar = await merkez(env).ayarlar();
   // Ağın bugünkü ücretsiz süresi dolduysa uygulama bunu derse girmeden söyler. Abone ve ek dakikası olan etkilenmez.
   d.ag_dolu = d.plan === "ucretsiz" && !d.paket_sn && d.kalan_sn >= 15 && (await agSuresi(env, await ipKimligi(req, env))) >= ayar.ip_gunluk_sn;
-  if (d.ag_dolu) d.satin_alinca = await merkez(env).odeyeneAcik();
+  // servis kapalı ama anahtar duruyorsa neden ücretsiz derslerin bugün dolmasıdır (günlük tavan ya da azalan bütçe).
+  d.ucretsiz_dolu = d.plan === "ucretsiz" && !d.paket_sn && !d.servis && !!(await merkez(env).anahtar());
+  if (d.ag_dolu || d.ucretsiz_dolu) d.satin_alinca = await merkez(env).odeyeneAcik();
   if (ayar.adim_say) d.adim_say = 1;
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   // 2.0: satış sürüme bağlı açılabilir; uygulama sürümünü göndermeyen (1.0, 1.1) ya da eski sürüm abonelik ekranını görmez.

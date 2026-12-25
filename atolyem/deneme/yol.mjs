@@ -1,6 +1,6 @@
 // İlk ekrandan ders sonuna (yerel düzen, sahte mağaza): ilk ekrandaki tanışma cümlesi, ücretsiz dersler bugünlük kapalıyken
-// ders sonunda planlar, satın alınca dersin açılması, ağ uyarısı, planların gösterilmediği durumlar, kimliksiz adım
-// sayacının istekleri.
+// ana ekranda uyarı ve ders sonunda planlar, satın alınca dersin açılması ve uyarının kalkması, planların gösterilmediği
+// durumlar, kimliksiz adım sayacının istekleri.
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/yol.mjs [çıktı klasörü]
 // Denemede satış açılır, tavanlar değişir; sonda varsayılana döner.
 import { createRequire } from "node:module";
@@ -112,6 +112,13 @@ async function bolum(ad, kayit, f, durum) {
 }
 
 const tanisma = (page) => page.locator(".tanisma");
+const uyari = (page) => page.locator(".duyuru");
+const uyariYazisi = async (page) => ((await uyari(page).count()) ? (await uyari(page).innerText()).replace(/\s*\n\s*/g, " | ") : "");
+async function anaEkran(page) {
+  await page.goto(ADRES);
+  await page.locator(".ekran.kesfet").waitFor();
+  await bekle(2000);
+}
 
 const eskiRc = rcOku();
 try {
@@ -142,33 +149,51 @@ try {
 
   await ayar({ ...ACIK, gunluk_tavan_sn: "0" });
   await bolum("günlük tavan", {}, async (page) => {
+    const yazi = await uyariYazisi(page);
+    not("ücretsiz dersler doluysa ana ekran nedenini söyler", yazi === "Ücretsiz dersler bugün doldu. | Planlara bak" && !(await tanisma(page).count()), yazi);
+    await cek(page, "1-tavan-uyari");
+    await dugme(page, "Planlara bak").click();
+    await planlar(page).waitFor();
+    await dugme(page, "Kapat").click();
     await geriCevril(page);
     await planlar(page).waitFor();
     not("günlük tavanda ders sonunda planlar var", (await page.getByText("Ücretsiz dersler bugün doldu.").isVisible()) && (await page.getByText("Abonelikle şimdi başlayabilirsin.").isVisible()));
+    not("planların yanında yarın denmez", !(await page.getByText("Yarın tekrar dene").count()));
     await cek(page, "1-tavan");
     await planlar(page).getByRole("radio").first().click();
     await dugme(page, "Hoca ile devam et").click();
     await page.getByText("Canlı ders süren hazır.").waitFor({ timeout: 45000 });
     not("abone olunca süre hazır, planlar kalkar", !(await page.locator(".teklif").count()) && (await page.getByText("Kalan ders süresi: 45 dk.").isVisible()));
     await cek(page, "2-tavan-abone");
+    await anaEkran(page);
+    not("abonede ana ekran uyarısı yok", !(await uyari(page).count()), await uyariYazisi(page));
     not("ve ders açılıyor", await dersAcilir(page, "Canlı derse başla"));
   });
+  await bolum("ücretsiz dersler dolu, süresi biten", {}, async (page) => not("süresi bitende uyarı yok, planlar ders sonunda", !(await uyari(page).count()), await uyariYazisi(page)), { kalan_sn: 0, taban_kalan_sn: 0 });
+  await bolum("nedeni bildirmeyen sunucu", {}, async (page) => not("nedeni bildirmeyen sunucuda eski uyarı", (await uyariYazisi(page)) === "Canlı hoca şu an kapalı. Biraz sonra tekrar dene."), { ucretsiz_dolu: undefined, satin_alinca: undefined });
 
   await ayar({ ...ACIK, ip_gunluk_sn: "0" });
   await bolum("ağ tavanı", {}, async (page) => {
-    const uyari = page.locator(".duyuru");
-    not("ağ dolduysa ana ekran derse girmeden söyler", /Bu ağdan bugünkü ücretsiz süre doldu/.test(await uyari.innerText()));
+    const yazi = await uyariYazisi(page);
+    not("ağ dolduysa ana ekran derse girmeden söyler, planlar varken yarın demez", yazi === "Bu ağdan bugünkü ücretsiz süre doldu. | Planlara bak", yazi);
     await cek(page, "3-ag-uyari");
-    await uyari.getByRole("button", { name: "Planlara bak" }).click();
+    await dugme(page, "Planlara bak").click();
     await planlar(page).waitFor();
+    await bekle(500);
+    const [bag, dip] = await page.evaluate(() => [document.querySelector(".abonelik .baglar").getBoundingClientRect().bottom, document.querySelector(".abonelik .dipnot").getBoundingClientRect().top]);
+    not("koşullar ve gizlilik bağlantısı kaydırmadan görünür, zorunlu değil notu en altta", bag <= 844 && dip >= Math.max(...(await page.locator(".abonelik button").evaluateAll((l) => l.map((e) => e.getBoundingClientRect().bottom)))), `bağlantı ${Math.round(bag)}, not ${Math.round(dip)}`);
     not("uyarıdan planlara gidiliyor", await page.locator(".abonelik").isVisible());
     not("abonelik ekranı aboneliğin zorunlu olmadığını yazar", await page.getByText("Abonelik zorunlu değil: projeler ve adımlar aboneliksiz açık.").isVisible());
     await dugme(page, "Kapat").click();
     await geriCevril(page);
     await planlar(page).waitFor();
+    not("ağ tavanında ders sonu ağı söyler, yarın demez", (await page.getByText("Bu ağdan bugünkü ücretsiz süre doldu.", { exact: true }).isVisible()) && !(await page.getByText("Yarın tekrar dene").count()));
     await dugme(page, "Ya da tek seferlik ek dakika al").click();
     await dugme(page, "10 dakika al").click();
     await page.getByText("Dakikaların eklendi.").waitFor({ timeout: 45000 });
+    await ayar({ ...ACIK, ip_gunluk_sn: "0", gunluk_tavan_sn: "0" });
+    await anaEkran(page);
+    not("ek dakikası olanda ana ekran uyarısı yok", !(await uyari(page).count()), await uyariYazisi(page));
     not("ek dakika alınca da ders açılıyor", await dersAcilir(page, "Canlı derse başla"));
   });
 
@@ -215,12 +240,14 @@ try {
   });
   await fetch(`${MODEL}/ret/0/429/`);
 
-  for (const [ad, a] of [["ödeyene de kapalıyken", { gunluk_tavan_sn: "0", odemeli_tavan_sn: "0" }], ["satış kapalıyken", { gunluk_tavan_sn: "0", satis_acik: "0" }]]) {
+  const DOLU = "Ücretsiz dersler bugün doldu.", AG = "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.";
+  for (const [ad, a, yazi] of [["ödeyene de kapalıyken", { gunluk_tavan_sn: "0", odemeli_tavan_sn: "0" }, DOLU], ["satış kapalıyken", { gunluk_tavan_sn: "0", satis_acik: "0" }, DOLU], ["ağ dolu, satış kapalıyken", { ip_gunluk_sn: "0", satis_acik: "0" }, AG]]) {
     await ayar({ ...ACIK, ...a });
     await bolum(ad, {}, async (page) => {
+      not(`${ad} ana ekranda yalnız neden yazar`, (await uyariYazisi(page)) === yazi, await uyariYazisi(page));
       await geriCevril(page);
       await bekle(2500); // ders bitince durum yeniden okunur
-      not(`${ad} plan gösterilmez`, !(await page.locator(".teklif").count()) && (await page.getByText("Ders durdu.").isVisible()) && (await dugme(page, "Ana sayfaya dön").last().isVisible()));
+      not(`${ad} plan gösterilmez`, !(await page.locator(".teklif").count()) && (await page.getByText("Ders durdu.").isVisible()) && (await page.getByText("Yarın tekrar dene.").isVisible()) && (await dugme(page, "Ana sayfaya dön").last().isVisible()));
     });
   }
 } catch (e) {
