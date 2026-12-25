@@ -20,7 +20,7 @@
   const dahil = $derived<{ simge: SimgeAdi; baslik: string; yazi: string }[]>([
     { simge: "hoca", baslik: t("Canlı hoca"), yazi: t("Sesle anlatır, duruşuna ve ellerine bakar, nerede takıldığını söyler.") },
     { simge: "dalga", baslik: t("Telefon dinler"), yazi: t("Telefon notalarını, akorlarını ve ritmini analiz eder. Hocan sonuçlara göre öneriler sunabilir.") },
-    { simge: "tekrar", baslik: t("Kaldığın yerden"), yazi: t("Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.") },
+    { simge: "tekrar", baslik: t("Kaldığın yerden"), yazi: t("Hoca ilerlemeni hatırlar, bir sonraki derste oradan devam eder.") },
   ]);
   const geriDon = () => ui.geri();
 </script>

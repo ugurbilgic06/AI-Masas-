@@ -370,8 +370,8 @@ function notaDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
     const bek = beklenen[u.bi];
     const surme = (u.p.bit - u.p.bas) / bek.sure;
     if (surme < 0.75) satirlar.push({ durum: "orta", metin: t("{0} beklenenden kısa sürdü", notaAd(bek.midi as number)) });
-    if (u.p.oynama > 15) satirlar.push({ durum: "orta", metin: t("{0} uzun notada perde oynadı", notaAd(bek.midi as number)) });
-    if (u.p.gucOynama > 0.45) satirlar.push({ durum: "orta", metin: t("{0} uzun notada ses düzeyi dalgalandı", notaAd(bek.midi as number)) });
+    if (u.p.oynama > 15) satirlar.push({ durum: "orta", metin: t("Uzun {0} notasında perde oynadı", notaAd(bek.midi as number)) });
+    if (u.p.gucOynama > 0.45) satirlar.push({ durum: "orta", metin: t("Uzun {0} notasında ses düzeyi dalgalandı", notaAd(bek.midi as number)) });
   }
   // ---- hoca raporu
   const parca: string[] = [];
@@ -607,8 +607,8 @@ function vurmaliDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   if (e.fazla) satirlar.push({ durum: "orta", metin: t("{0} fazladan vuruş", e.fazla) });
   if (idx.length >= 4 && Math.abs(z.tempoOran - 1) >= 0.08) satirlar.push({ durum: "orta", metin: z.tempoOran > 1 ? t("Tempo hızlandı") : t("Tempo yavaşladı") });
   if (tini && !tini.ayri) satirlar.push({ durum: "orta", metin: t("{0} ile {1} birbirine çok benziyor", adD, adT) });
-  else if (tini && tini.pesTiz) satirlar.push({ durum: "orta", metin: t("{0} vuruşun {1} tanesi tiz çıktı", adD, tini.pesTiz) });
-  if (tini && tini.ayri && tini.tizPes) satirlar.push({ durum: "orta", metin: t("{0} vuruşun {1} tanesi pes çıktı", adT, tini.tizPes) });
+  else if (tini && tini.pesTiz) satirlar.push({ durum: "orta", metin: t("{0} vuruşlarının {1} tanesi tiz çıktı", adD, tini.pesTiz) });
+  if (tini && tini.ayri && tini.tizPes) satirlar.push({ durum: "orta", metin: t("{0} vuruşlarının {1} tanesi pes çıktı", adT, tini.tizPes) });
 
   const turSayisi = Math.max(1, Math.round(n / turBoy));
   const parca: string[] = [
@@ -783,7 +783,7 @@ function serbestDegerlendir(p: Plan, kayit: Kayit, ba: Baglam): Sonuc {
   const ortSapma = sentler.length ? sentler.reduce((s, x) => s + Math.abs(x), 0) / sentler.length : 0;
   const notalarSet = [...new Set(d.map((x) => Math.round(x.midi)))].sort((a, b) => a - b);
   const satirlar: Satir[] = [
-    { durum: aktifOran >= 0.6 ? "iyi" : "orta", metin: t("Sürenin %{0}'inde çaldın", yuz(aktifOran)) },
+    { durum: aktifOran >= 0.6 ? "iyi" : "orta", metin: t("Sürenin %{0} kadarında çaldın", yuz(aktifOran)) },
     { durum: "bilgi", metin: t("{0} vuruş, {1} farklı nota", vur.length, notalarSet.length) },
   ];
   if (ara.length >= 6) satirlar.push({ durum: duzen < 0.25 ? "iyi" : "orta", metin: duzen < 0.25 ? t("Tempo düzenli") : t("Tempo değişken") });

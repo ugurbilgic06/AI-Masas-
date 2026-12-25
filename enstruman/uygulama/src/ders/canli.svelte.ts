@@ -886,7 +886,7 @@ export class CanliHoca {
    * durduğu için süreye dönüşte ve saniye sayacında da bakılır; yoksa saatler sonra kamera ve hoca kendiliğinden açılırdı.
    */
   private cikti(son = this.cikisT || Date.now()) {
-    this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür."), "arka_plan", son);
+    this.bitir(t("Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığın yerden sürdürür."), "arka_plan", son);
   }
 
   /** `son`: dersin gerçekten bittiği an (uzun çıkışta uygulamadan çıkılan an). */

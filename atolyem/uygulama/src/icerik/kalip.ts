@@ -3,7 +3,7 @@
 // Her parçanın iki çizgisi vardır: dikiş çizgisi (kesik) ve dikiş payı eklenmiş kesim çizgisi (düz).
 // Çizimler SVG yolu ("M x y L ... Z") olarak üretilir; uygulamadaki önizleme ve PDF sayfaları aynı yolu kullanır.
 
-import { t } from "../cekirdek/dil";
+import { t, YEREL } from "../cekirdek/dil";
 
 export type KalipTuru = "kese" | "etek" | "tisort";
 export type Nokta = [number, number];
@@ -572,19 +572,23 @@ function olcuOku(o: Record<string, number>, id: string): number | undefined {
   return Number.isFinite(v) && v > 0 ? v : undefined;
 }
 
+// Uyarıdaki sınır kullanıcının seçtiği birimle yazılır.
+let uyariBirimi: Birim = "cm";
+
 function olc(o: Record<string, number>, tur: KalipTuru, id: string, uyar: string[]): number {
   const d = kalipTanimi(tur).olculer.find((x) => x.id === id)!;
   const v = olcuOku(o, id);
   if (v == null) return d.varsayilan;
   if (v < d.min || v > d.max) {
-    uyar.push(`${d.ad} (${d.min}–${d.max} cm): ${t("sınır dışındaydı, en yakın sınır kullanıldı.")}`);
+    uyar.push(`${d.ad} (${olcuYaz(d.min, uyariBirimi, YEREL)} – ${olcuYaz(d.max, uyariBirimi, YEREL)}): ${t("sınır dışındaydı, en yakın sınır kullanıldı.")}`);
     return sinirla(v, d.min, d.max);
   }
   return yuvarla(v, 0.1);
 }
 
 /** Ölçülerden kalıp. Eksik ölçüde varsayılan, sınır dışındakinde en yakın sınır kullanılır ve uyarı yazılır. */
-export function kalipYap(tur: KalipTuru, olculer: Record<string, number>): Kalip {
+export function kalipYap(tur: KalipTuru, olculer: Record<string, number>, birim: Birim = "cm"): Kalip {
+  uyariBirimi = birim;
   const uyar: string[] = [];
   if (tur === "kese") return kese(olculer, uyar);
   if (tur === "etek") return etek(olculer, uyar);

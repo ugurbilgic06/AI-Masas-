@@ -829,7 +829,7 @@
       {/if}
       {#if adim.bak || adim.kurtarma}
         <section class="kendine">
-          {#if adim.bak}<p><b>{t("Kendine bak:")}</b> {adimMetni(adim, "bak")}</p>{/if}
+          {#if adim.bak}<p><b>{t("Kendini kontrol et:")}</b> {adimMetni(adim, "bak")}</p>{/if}
           {#if adim.kurtarma}
             <button type="button" class="bag" aria-expanded={takilirsan} onclick={() => (takilirsan = !takilirsan)}>{t("Takılırsan")} <Simge ad="asagi" boyut={16} /></button>
             {#if takilirsan}<p>{adimMetni(adim, "kurtarma")}</p>{/if}
@@ -1431,6 +1431,7 @@
     font-size: 14.5px;
     line-height: 1.15;
   }
+  .yol .yol-adim { padding-inline: 4px; }
   /* Uzun adlar sözcük arasından iki satıra iner; kesilmez. */
   .yol-adim > span:last-child {
     max-width: 100%;

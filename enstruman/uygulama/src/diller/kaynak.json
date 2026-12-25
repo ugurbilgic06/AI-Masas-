@@ -398,10 +398,6 @@
    "n": "ekran: ekranlar/Calis.svelte"
   },
   {
-   "k": "Bu altı enstrümanla hemen derse başla.",
-   "n": "ekran: ekranlar/Karsilama.svelte"
-  },
-  {
    "k": "Bu alıştırmayı geç",
    "n": "ekran: ekranlar/Ders.svelte"
   },
@@ -538,6 +534,10 @@
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
+   "k": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
    "k": "Canlı hocanla daha çok çal",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
@@ -611,7 +611,7 @@
   },
   {
    "k": "Ders bilgisi alınamadı. Biraz sonra tekrar dene.",
-   "n": "sunucu iletisi · ekran: sunucu/worker.js"
+   "n": "sunucu iletisi · ekran: ekranlar/DersIndir.svelte, sunucu/worker.js"
   },
   {
    "k": "Ders bitti!",
@@ -659,11 +659,11 @@
   },
   {
    "k": "Dersler",
-   "n": "ekran: ekranlar/Enstruman.svelte"
+   "n": "ekran: ekranlar/DersIndir.svelte, ekranlar/Enstruman.svelte"
   },
   {
    "k": "Dersleri hazır",
-   "n": "ekran: icerik/test.ts"
+   "n": "ekran: ekranlar/Calis.svelte, icerik/ek.ts, icerik/kesif.ts"
   },
   {
    "k": "Dersleri yakında",
@@ -1018,7 +1018,7 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
-   "k": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.",
+   "k": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan devam eder.",
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
@@ -1178,7 +1178,7 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
-   "k": "Kendine bak:",
+   "k": "Kendini kontrol et:",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
@@ -1626,7 +1626,7 @@
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
-   "k": "Sürenin %{0}'inde çaldın",
+   "k": "Sürenin %{0} kadarında çaldın",
    "n": "{0} = yuz(aktifOran) · ekran: muzik/degerlendir.ts"
   },
   {
@@ -1703,10 +1703,14 @@
   },
   {
    "k": "Tekrar dene",
-   "n": "ekran: ekranlar/Ders.svelte, tasarim/bilesenler/Teklif.svelte"
+   "n": "ekran: ekranlar/Ders.svelte, ekranlar/DersIndir.svelte, tasarim/bilesenler/Teklif.svelte"
   },
   {
    "k": "Tekrar çal",
+   "n": "ekran: ekranlar/Ders.svelte"
+  },
+  {
+   "k": "Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.",
    "n": "ekran: ekranlar/Ders.svelte"
   },
   {
@@ -1862,11 +1866,11 @@
    "n": "ekran: cekirdek/magaza.ts"
   },
   {
-   "k": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür.",
+   "k": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığın yerden sürdürür.",
    "n": "ekran: ders/canli.svelte.ts"
   },
   {
-   "k": "Uygulamaya döndüğünde hoca kaldığınız yerden sürer.",
+   "k": "Uygulamaya döndüğünde hoca kaldığın yerden sürdürür.",
    "n": "ekran: ders/CanliKatman.svelte"
   },
   {
@@ -1880,6 +1884,14 @@
   {
    "k": "Uygunsuz ya da kırıcı",
    "n": "ekran: ders/BildirPaneli.svelte"
+  },
+  {
+   "k": "Uzun {0} notasında perde oynadı",
+   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
+  },
+  {
+   "k": "Uzun {0} notasında ses düzeyi dalgalandı",
+   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
   },
   {
    "k": "Vazgeç",
@@ -2054,7 +2066,7 @@
    "n": "ekran: ekranlar/Abonelik.svelte"
   },
   {
-   "k": "eksik",
+   "k": "eksilmiş",
    "n": "ekran: muzik/nota.ts"
   },
   {
@@ -2258,14 +2270,6 @@
    "n": "{0} = tel; {1} = k.parmak · ekran: muzik/sap.ts"
   },
   {
-   "k": "{0} uzun notada perde oynadı",
-   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
-  },
-  {
-   "k": "{0} uzun notada ses düzeyi dalgalandı",
-   "n": "{0} = notaAd(bek.midi as number) · ekran: muzik/degerlendir.ts"
-  },
-  {
    "k": "{0} vuruş duyulmadı",
    "n": "{0} = eksik · ekran: muzik/degerlendir.ts"
   },
@@ -2274,11 +2278,11 @@
    "n": "{0} = vur.length; {1} = notalarSet.length · ekran: muzik/degerlendir.ts"
   },
   {
-   "k": "{0} vuruşun {1} tanesi pes çıktı",
+   "k": "{0} vuruşlarının {1} tanesi pes çıktı",
    "n": "{0} = adT; {1} = tini.tizPes · ekran: muzik/degerlendir.ts"
   },
   {
-   "k": "{0} vuruşun {1} tanesi tiz çıktı",
+   "k": "{0} vuruşlarının {1} tanesi tiz çıktı",
    "n": "{0} = adD; {1} = tini.pesTiz · ekran: muzik/degerlendir.ts"
   },
   {

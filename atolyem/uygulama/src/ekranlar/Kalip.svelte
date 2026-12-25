@@ -66,7 +66,7 @@
     if (!tur) return null;
     const v = varsayilanOlculer(tur);
     for (const a of alanlar) if (a.cm != null && !a.disinda) v[a.o.id] = a.cm;
-    return kalipYap(tur, v);
+    return kalipYap(tur, v, birim);
   });
   const duzen = $derived(kalip ? onizlemeDuzeni(kalip) : null);
   const plan = $derived(kalip ? sayfaPlani(kalip, kagit, { birim, yerel: YEREL }) : null);
@@ -81,7 +81,7 @@
   function ozetAl() {
     const olculer = Object.fromEntries(alanlar.map((a) => [a.o.id, Math.round((a.cm ?? 0) * 10) / 10]));
     kalipHatirla(tur!, olculer, birim, kagit);
-    return kalipYap(tur!, olculer);
+    return kalipYap(tur!, olculer, birim);
   }
 
   async function pdfAl() {
