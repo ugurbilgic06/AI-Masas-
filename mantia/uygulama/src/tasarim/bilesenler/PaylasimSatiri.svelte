@@ -38,7 +38,7 @@
   <div class="hedefler">
     {#each HEDEFLER as h (h.id)}
       <button class="hedef" aria-label={h.id === "diger" ? t("More") : h.ad} onclick={() => paylas(h.id)} disabled={!!mesgul} aria-busy={mesgul === h.id}>
-        {#if h.id === "diger"}<Simge ad="paylas" boyut={21} kalinlik={2} />{:else}<MarkaSimge ad={h.id} boyut={21} />{/if}
+        {#if h.id === "diger"}<Simge ad="disari" boyut={22} />{:else}<MarkaSimge ad={h.id} boyut={21} />{/if}
       </button>
     {/each}
   </div>

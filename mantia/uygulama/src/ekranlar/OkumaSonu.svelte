@@ -1,6 +1,6 @@
 <script lang="ts">
-  // Okuma sonu: başlıkta kişinin sorusu, altında okunan şey ve bölümlerin metni (SonucMasasi), rehberin özeti, paylaşım,
-  // deftere not; süre bittiyse plan teklifi.
+  // Okuma sonu: başlıkta kişinin sorusu, altında okumanın sahnesi ve rehberin öz cümlesi (SonucMasasi), paylaşım, deftere
+  // not; süre bittiyse plan teklifi.
   import { onDestroy } from "svelte";
   import { t } from "../dil/dil";
   import { saatDakika } from "../dil/tarih";
@@ -11,6 +11,7 @@
   import { kayit } from "../cekirdek/uygulama.svelte";
   import { altigram } from "../okuma/iching";
   import { okumaPaylasimi } from "../paylasim/icerik";
+  import { belir } from "../tasarim/hareket";
   import { OZELLIKLER } from "../cekirdek/ozellikler";
   import GeriBak from "../tasarim/bilesenler/GeriBak.svelte";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
@@ -73,9 +74,6 @@
   // Okumada bir şey bulunduysa başlık kişinin sorusudur; okumanın nasıl bittiği altında yazar.
   const icerikVar = !!(s.ozet || s.kartlar.length || s.semboller.length || s.bolumler.length || ag);
   const soru = icerikVar ? (defter().find((k) => k.id === okuma.defterId)?.niyet ?? null) : null;
-  // Tek ana eylem: okuma olağan bittiyse sıradaki bölüm; kesildiyse ya da teklif varsa alttaki düğme.
-  const sakin = $derived(s.kod !== "kullanici" || teklif || ek);
-  const ilerler = $derived(!sakin && s.bolumler.filter((b) => b.tip === "parca").length > 1);
 
   const defterId = okuma.defterId;
   let not = $state(okuma.defterId ? (defter().find((k) => k.id === okuma.defterId)?.not ?? "") : "");
@@ -126,27 +124,17 @@
     {#if aciklama}<p class="aciklama">{aciklama}</p>{/if}
 
     <SonucMasasi
+      kimlik={okuma.defterId}
       tur={tur?.id ?? ""}
       bolumler={s.bolumler}
       kartlar={s.kartlar}
       cizgiler={s.cizgiler}
       semboller={s.semboller}
-      sembolBaslik={tur?.id === "cay" ? t("In your leaves") : tur?.id === "el" ? t("In your palm") : t("In your cup")}
       foto={engel && !s.bolumler.length ? null : s.kare}
-      {sakin}
+      ozet={s.ozet ?? (engel ? null : s.sonNot)}
+      {rehber}
+      imza={s.ozet || s.bolumler.length ? rehber.ad : t("{0}'s last note", rehber.ad)}
     />
-
-    {#if s.ozet}
-      <figure class="ozet">
-        <blockquote>{s.ozet}</blockquote>
-        <figcaption>{rehber.ad}</figcaption>
-      </figure>
-    {:else if s.sonNot && !engel}
-      <figure class="ozet">
-        <blockquote>{s.sonNot}</blockquote>
-        <figcaption>{t("{0}'s last note", rehber.ad)}</figcaption>
-      </figure>
-    {/if}
 
     <p class="eglence-notu">{t("For entertainment and self-reflection. Your guide is an AI and can be wrong.")}</p>
 
@@ -165,28 +153,30 @@
     {/if}
 
     {#if kayitVar}
-      <section class="bolum not">
+      <section class="yaprakta" {@attach belir}>
         <div class="not-baslik">
           <h2 class="h3">{t("Saved to your journal")}</h2>
           <button class="bag" onclick={() => git("defter")}>{t("Open journal")}</button>
         </div>
-        <textarea class="alan" rows="3" maxlength="2000" placeholder={t("How does it feel? Add a note for later.")} bind:value={not} oninput={() => (notKaydedildi = false)} onblur={notuSakla}></textarea>
-        <div class="not-eylem">
-          <button class="dugme ikincil orta" onclick={notuKaydet} disabled={notKaydedildi}>{notKaydedildi ? t("Saved") : t("Save note")}</button>
-        </div>
+        <textarea class="satirli" rows="2" maxlength="2000" aria-label={t("Your note")} placeholder={t("How does it feel? Add a note for later.")} bind:value={not} oninput={() => (notKaydedildi = false)} onblur={notuSakla}></textarea>
+        {#if not.trim() || notKaydedildi}
+          <div class="not-eylem">
+            <button class="dugme ince" onclick={notuKaydet} disabled={notKaydedildi}>{notKaydedildi ? t("Saved") : t("Save note")}</button>
+          </div>
+        {/if}
         {#if OZELLIKLER.geriBak && okuma.defterId}<GeriBak id={okuma.defterId} />{/if}
       </section>
     {/if}
 
     <div class="eylemler">
       {#if devam}
-        <button class={["dugme", { ikincil: ilerler }]} onclick={okumayaDevam}><Simge ad="devam" boyut={22} />{t("Continue where you left off")}</button>
+        <button class="dugme" onclick={okumayaDevam}>{t("Continue where you left off")}</button>
         <p class="devam-notu">{t("{0} remembers where you were. Your minutes only run while {0} is with you.", rehber.ad)}</p>
       {:else if yeniden && tur}
         <button class="dugme" onclick={() => hazirlikAc(tur.id)}>{t("Try again")}</button>
       {/if}
-      <button class={["dugme", { ikincil: devam || yeniden || teklif || ek || ilerler }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
-      <button class="bag bildir" onclick={() => panelAc("bildir")}><Simge ad="bayrak" boyut={16} />{t("Report a problem with this reading")}</button>
+      <button class={["dugme", { ikincil: devam || yeniden || teklif || ek }]} onclick={() => git("oku")}>{t("Back to readings")}</button>
+      <button class="bag bildir" onclick={() => panelAc("bildir")}>{t("Report a problem with this reading")}</button>
     </div>
   </div>
 </div>
@@ -228,27 +218,12 @@
   text-wrap: pretty;
 }
 
-.ozet {
-  margin-top: 2rem;
-}
-
-.ozet blockquote {
-  font-size: 1.3125rem;
-  font-weight: 560;
-  font-stretch: 94%;
-  line-height: 1.38;
-  letter-spacing: -0.012em;
-  white-space: pre-line;
-  text-wrap: pretty;
-  -webkit-user-select: text;
-  user-select: text;
-}
-
-.ozet figcaption {
-  margin-top: 0.625rem;
-  color: var(--ikincil);
-  font-size: 1rem;
-  font-weight: 620;
+.yaprakta {
+  margin-top: 1.75rem;
+  padding: 0.75rem 1.25rem 1.125rem;
+  border-radius: var(--yaricap);
+  background: var(--kart-isik);
+  box-shadow: var(--kart-golge);
 }
 
 .not-baslik {
@@ -268,12 +243,6 @@
   display: flex;
   justify-content: flex-end;
   margin-top: 0.75rem;
-}
-
-.not-eylem .dugme {
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
 }
 
 .eylemler {

@@ -18,6 +18,7 @@
     boyut = "orta",
     kapali = false,
     hal = null,
+    acilis = null,
   }: {
     kart: Kart;
     /** sahne: canlı okumanın ortasında, genişliği sahne verir. */
@@ -25,6 +26,8 @@
     kapali?: boolean;
     /** Rehber bu kartı ("parlak") ya da başka bir kartı ("sonuk") anlatıyor. */
     hal?: "parlak" | "sonuk" | null;
+    /** Okuma sonucu ilk açılırken: kart kapalı gelir, bu sırayla (0, 1, 2) kendiliğinden döner. Süstür, yazısı hep yerindedir. */
+    acilis?: number | null;
   } = $props();
 
   const resim = $derived(kartResmi(kart.kart));
@@ -34,12 +37,13 @@
   );
 </script>
 
-<figure class={["kart", boyut, hal, { ters: kart.ters, kapali }]}>
+<figure class={["kart", boyut, hal, { ters: kart.ters, kapali, acilis: acilis !== null }]} style:--sira={acilis}>
   <div class="govde" role="img" aria-hidden={!kapali} aria-label={kapali ? t("Face-down card") : undefined}>
     <div class="yuz">
       {#if resim}<img src={resim} alt="" draggable="false" />{/if}
       <span class="cerceve"></span>
       {#if no}<span class="no"><b>{no}</b></span>{/if}
+      <span class="parilti"></span>
     </div>
     <div class="sirt">
       <span class="cerceve"></span>
@@ -172,6 +176,19 @@
   transform: translate(-50%, -50%);
 }
 
+/* Eğilen kartın (hareket.ts egil) yüzünden ışık geçer; durunca söner. */
+.parilti {
+  position: absolute;
+  inset: 0;
+  background: var(--parilti) var(--px, 0%) 0 / 260% 100% no-repeat;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+:global(:active) > .kart .parilti {
+  opacity: 1;
+}
+
 .cerceve {
   position: absolute;
   inset: 0.3125rem;
@@ -249,6 +266,34 @@
 .ters .yuz,
 .ters .no b {
   transform: rotate(180deg);
+}
+
+.acilis .govde {
+  animation: don 760ms var(--egri) calc(260ms + var(--sira) * 320ms) backwards;
+}
+
+.acilis figcaption {
+  animation: adlan 320ms ease-out calc(760ms + var(--sira) * 320ms) backwards;
+}
+
+@keyframes don {
+  from {
+    transform: translateY(0) translateZ(0) rotateY(180deg);
+  }
+
+  45% {
+    transform: translateY(-7%) translateZ(3rem) rotateY(100deg);
+  }
+
+  to {
+    transform: translateY(0) translateZ(0) rotateY(0deg);
+  }
+}
+
+@keyframes adlan {
+  from {
+    opacity: 0;
+  }
 }
 
 figcaption {

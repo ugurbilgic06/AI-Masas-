@@ -13,7 +13,10 @@ type Ekran = { acikTut(o: { acik: boolean }): Promise<unknown> };
 type Uygulama = { addListener(ad: string, f: () => void): Promise<unknown> | unknown; minimizeApp(): Promise<void> };
 type Dokunsal = { impact(o: { style: "LIGHT" | "MEDIUM" | "HEAVY" }): Promise<void>; notification(o: { type: "SUCCESS" | "WARNING" | "ERROR" }): Promise<void> };
 
-type Dosyalar = { writeFile(o: { path: string; data: string; directory: "CACHE" }): Promise<{ uri: string }> };
+type Dosyalar = {
+  writeFile(o: { path: string; data: string; directory: "CACHE" }): Promise<{ uri: string }>;
+  deleteFile?(o: { path: string; directory: "CACHE" }): Promise<void>;
+};
 type Paylasim = { share(o: { text?: string; files?: string[]; dialogTitle?: string }): Promise<unknown> };
 type Izin = { display: "granted" | "denied" | "prompt" | "prompt-with-rationale" };
 type Bildirimler = {
@@ -112,9 +115,8 @@ function base64(b: Blob): Promise<string> {
 }
 
 /**
- * Görseli telefonun paylaşım menüsüyle paylaşır (Instagram, WhatsApp, TikTok, Fotoğraflar'a kaydet).
- * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme. Takvim dosyası da bu yolla,
- * metinsiz gider.
+ * Görseli ya da dosyayı (defter yedeği, metinsiz giden takvim dosyası) telefonun paylaşım menüsüyle paylaşır (Instagram, WhatsApp, Fotoğraflar'a, Dosyalar'a kaydet).
+ * Dosya uygulamanın geçici klasörüne yazılır; tarayıcıda Web Share, o da yoksa indirme.
  */
 export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Promise<PaylasimSonucu> {
   const fs = eklenti<Dosyalar>("Filesystem");
@@ -146,6 +148,11 @@ export async function gorselPaylas(gorsel: Blob, ad: string, metin: string): Pro
   a.remove();
   setTimeout(() => URL.revokeObjectURL(adres), 10_000);
   return "indirildi";
+}
+
+/** Paylaşmak için geçici klasöre yazılmış dosyayı siler. */
+export async function geciciDosyaSil(ad: string) {
+  await sessiz(eklenti<Dosyalar>("Filesystem")?.deleteFile?.({ path: ad, directory: "CACHE" }));
 }
 
 type Hedefli = { paylas(o: { paket: string; metin?: string; dosya?: string; tur?: string }): Promise<unknown> };

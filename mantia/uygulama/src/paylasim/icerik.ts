@@ -4,10 +4,11 @@
 
 import { t } from "../dil/dil";
 import { tarih } from "../dil/tarih";
-import type { YorumBolumu } from "../okuma/dayanak";
+import { sayiDayanaklari, type YorumBolumu } from "../okuma/dayanak";
 import { altigram, type Cizgi } from "../okuma/iching";
 import { kartResmi } from "../okuma/deste";
 import { kartAdi } from "../okuma/tarot";
+import { sayiTasi } from "../tasarim/bilesenler/Nesne.svelte";
 import { fincanMi } from "../okuma/turler";
 import { hikayeKarti, type KartIcerigi } from "./kart";
 import type { Paylasim } from "./paylas";
@@ -34,6 +35,13 @@ export type OkumaOzu = {
   /** Okumanın fotoğrafı (data: adresi): fincan ya da son kare; yalnız kameralı okumalarda. */
   foto?: string | null;
 };
+
+/** Kartta okumanın nesnesi; numerolojide yorumda ilk anılan sayının taşı. */
+function okumaNesnesi(o: OkumaOzu): string {
+  if (o.tur !== "sayi") return o.tur;
+  const sayi = (o.bolumler ?? []).flatMap((b) => sayiDayanaklari(b.yer)).find((x) => x.sayi && sayiTasi(x.sayi))?.sayi;
+  return `sayi-${sayi ?? "soru"}`;
+}
 
 /**
  * Okuma kartı: kartlar, altıgram ya da sembollerin adı başlıkta, rehberin özeti gövdede. Bölüm bölüm anlatılan yorumda
@@ -63,7 +71,7 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
         foto,
         cizgiler: ag ? o.cizgiler : undefined,
         kartlar: resimler,
-        harita: o.tur === "harita",
+        nesne: okumaNesnesi(o),
       },
       o.tur,
       `${soz ? t("{0}: {1}", o.turAd, soz) : o.turAd}\n${t("Read live with my AI guide on Mantia.")}`,
@@ -97,7 +105,7 @@ export function okumaPaylasimi(o: OkumaOzu): Promise<Paylasim> {
       foto: ag || o.tur === "el" ? null : o.foto,
       cizgiler: ag ? o.cizgiler : undefined,
       kartlar: resimler,
-      harita: o.tur === "harita",
+      nesne: okumaNesnesi(o),
     },
     o.tur,
     `${ilk}\n${t("Read live with my AI guide on Mantia.")}`,
@@ -115,7 +123,7 @@ export function gunlukPaylasimi(o: { isaretAd: string; baslik?: string; metin: s
       alt: o.kisisel ? o.isaretAd : undefined,
       metin: o.metin,
       etiketler: [o.evre, o.ay],
-      harita: true,
+      nesne: "harita",
     },
     "today",
     // Yorum gelmemişse başlık zaten "Taurus today": iki kez yazılmaz.
@@ -127,7 +135,7 @@ export function gunlukPaylasimi(o: { isaretAd: string; baslik?: string; metin: s
 export function uyumPaylasimi(o: { ben: string; o: string; ton: string; metin: string; etiketler: string[] }): Promise<Paylasim> {
   const baslik = `${o.ben} & ${o.o}`;
   return hazirla(
-    { ust: t("Compatibility"), baslik, alt: o.ton, metin: o.metin, etiketler: o.etiketler, harita: true },
+    { ust: t("Compatibility"), baslik, alt: o.ton, metin: o.metin, etiketler: o.etiketler, nesne: "harita" },
     "compatibility",
     `${t("{0}: {1}", baslik, o.ton)}\n${t("Our compatibility on Mantia.")}`,
   );
@@ -143,7 +151,7 @@ export function haritaPaylasimi(o: { gunes: string; ay: string; yukselen: string
       alt: t("Life Path {0}", o.yasamYolu),
       metin: o.yasamAnlami,
       etiketler: [o.cin],
-      harita: true,
+      nesne: "harita",
     },
     "chart",
     `${uclu.join(" · ")}\n${t("My birth chart on Mantia.")}`,
@@ -159,7 +167,7 @@ export function portrePaylasimi(o: { baslik: string; imza: string; gunes: string
       soz: o.imza,
       alt: o.baslik,
       etiketler: [t("{0} Sun", o.gunes), t("{0} Moon", o.ay), ...(o.yukselen ? [t("{0} Rising", o.yukselen)] : [])],
-      harita: true,
+      nesne: "harita",
     },
     "portrait",
     `${o.imza}\n${t("My birth chart on Mantia.")}`,

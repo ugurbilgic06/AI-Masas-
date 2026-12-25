@@ -51,6 +51,14 @@ export function ilkBuyuk(m: string): string {
   return dil() === "ka" ? m : ilk.toLocaleUpperCase(dil()) + m.slice(ilk.length);
 }
 
+/** Metnin ilk cümlesi (kişinin dilinin kurallarıyla; eski WebView'de metnin kendisi). */
+export function ilkCumle(metin: string): string {
+  try {
+    for (const { segment } of new Intl.Segmenter(dil(), { granularity: "sentence" }).segment(metin)) if (segment.trim()) return segment.trim();
+  } catch {}
+  return metin;
+}
+
 /** 125 sn → "2:05" */
 export function saat(sn: number): string {
   const t = Math.max(0, Math.round(sn));

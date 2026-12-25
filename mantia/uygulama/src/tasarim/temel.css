@@ -1290,6 +1290,8 @@ input.alan:disabled {
   --tabak-isik: radial-gradient(circle at 34% 26%, #f7f3ea 0%, #ece6da 40%, #d3cbbe 76%, #b5ab9e 100%);
   --tabak-golge: inset 0 2px 1px rgb(255 255 255 / 80%), inset 0 -3px 5px rgb(40 20 20 / 30%), 0 2px 3px rgb(6 2 4 / 45%), 8px 24px 42px rgb(6 2 4 / 62%);
   --tabak-oyuk: inset 3px 6px 12px rgb(60 34 30 / 26%), inset -2px -3px 5px rgb(255 255 255 / 60%), 0 0 0 1px rgb(255 255 255 / 40%);
+}
+
 /* Harita ve Uyum: usturlap (pirinç levha, mine çanak, sedef boncuk), zerdeçal kâğıdı, mühür taşı. Işık sol üsttendir. */
 :root {
   --pirinc-levha: conic-gradient(from 208deg, #8c672a, #d3ad5e 11%, #f4e2a8 19%, #c99e4c 30%, #8a6325 44%, #bd9142 58%, #ecd493 69%, #b98d3e 82%, #8c672a);
@@ -1335,6 +1337,8 @@ input.alan:disabled {
   --tas: linear-gradient(160deg, #f1eadc 0%, #ddd3bf 55%, #c4b89f 100%);
   --tas-golge: inset 0 1px 0 rgb(255 255 255 / 70%), inset 0 -5px 0 rgb(12 4 6 / 24%), 0 1px 2px rgb(12 4 6 / 45%), 4px 9px 14px rgb(12 4 6 / 42%);
   --tas-secili: inset 0 1px 0 rgb(255 255 255 / 70%), inset 0 -5px 0 rgb(12 4 6 / 24%), 0 2px 4px rgb(12 4 6 / 45%), 8px 20px 26px rgb(12 4 6 / 55%);
+}
+
 /* Sen, kurulum, abonelik, paneller: çekmecenin pirinç kulpu ve oyuğu, gök takviminin yaprağı, usturlap diskinin pirinci. */
 :root {
   --kulp: linear-gradient(180deg, #e3c078 0%, #b98d3e 46%, #8a6322 100%);
@@ -1371,4 +1375,57 @@ input.alan:disabled {
 
 .kok > .ekran > .ust-cubuk {
   animation: belirir 240ms ease-out backwards;
+}
+
+/* Defter, kayıt, okuma sonu: çizim kâğıdı, deri kapak, sayfa kenarı, cilt gölgesi, satırlı kâğıt. */
+:root {
+  --levha-isik: linear-gradient(168deg, #fffefb 0%, #faf8f1 50%, #efebdf 100%);
+  --kart-kalin: inset 0 0 0 1px rgb(235 204 148 / 65%), 0 1px 1px rgb(10 14 20 / 45%), 2px 3px 0 -1px rgb(20 32 43 / 60%), 3px 8px 14px rgb(10 14 20 / 30%), 6px 18px 28px rgb(10 14 20 / 20%);
+  --halka-golge: 0 0 0 1px rgb(20 10 6 / 55%), inset 0 0 0 1px rgb(20 10 6 / 45%);
+  --deri: linear-gradient(170deg, #97383d 0%, #7c2930 45%, #651f26 100%);
+  --deri-golge: inset 0 1px 0 rgb(255 214 200 / 36%), inset -1px 0 0 rgb(40 8 10 / 30%), 0 2px 3px rgb(29 42 43 / 24%), 6px 22px 40px rgb(29 42 43 / 34%);
+  --sayfa-yani: repeating-linear-gradient(90deg, #f4f0e5 0 1px, #cbc4b2 1px 2px);
+  --cilt: linear-gradient(90deg, rgb(29 42 43 / 30%) 0%, rgb(29 42 43 / 12%) 22%, rgb(29 42 43 / 3%) 62%, transparent 100%);
+  --satirli: repeating-linear-gradient(180deg, transparent 0 calc(2rem - 1px), var(--cizgi) calc(2rem - 1px) 2rem);
+  --ayrac: linear-gradient(180deg, #fffefb 0%, #fbfaf5 100%);
+  --ayrac-golge: inset 0 1px 0 rgb(255 255 255 / 95%), 2px -2px 5px rgb(29 42 43 / 16%);
+  --sayfa-golge: 0 -1px 4px rgb(29 42 43 / 17%);
+}
+
+:root[data-gorunum="koyu"] {
+  --levha-isik: linear-gradient(168deg, #f1eadd 0%, #e9e1d2 50%, #dcd2bf 100%);
+  --kart-kalin: inset 0 0 0 1px rgb(235 204 148 / 65%), 0 1px 1px rgb(12 4 6 / 60%), 2px 3px 0 -1px rgb(8 12 18 / 80%), 3px 8px 14px rgb(12 4 6 / 45%), 6px 18px 28px rgb(12 4 6 / 38%);
+  --deri: linear-gradient(170deg, #a04347 0%, #84303a 45%, #6b232c 100%);
+  --deri-golge: inset 0 1px 0 rgb(255 214 200 / 30%), 0 2px 3px rgb(12 4 6 / 45%), 6px 22px 40px rgb(12 4 6 / 58%);
+  --sayfa-yani: repeating-linear-gradient(90deg, #6d454e 0 1px, #3a1d24 1px 2px);
+  --ayrac: linear-gradient(180deg, #623842 0%, #5a323c 100%);
+  --ayrac-golge: inset 0 1px 0 rgb(255 226 214 / 16%), 2px -2px 5px rgb(12 4 6 / 34%);
+  --sayfa-golge: 0 -1px 4px rgb(12 4 6 / 34%);
+  --cilt: linear-gradient(90deg, rgb(12 4 6 / 52%) 0%, rgb(12 4 6 / 22%) 22%, rgb(12 4 6 / 6%) 62%, transparent 100%);
+}
+
+/* Defter sayfasına yazılan yazı: çerçevesiz, satır çizgilerinin üstünde. */
+textarea.satirli {
+  display: block;
+  width: 100%;
+  min-height: 4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--satirli) local;
+  color: var(--murekkep);
+  font-size: 1.0625rem;
+  line-height: 2rem;
+  resize: none;
+  caret-color: var(--vurgu-yazi);
+}
+
+textarea.satirli::placeholder {
+  color: var(--soluk);
+  opacity: 1;
+}
+
+textarea.satirli:focus-visible {
+  outline: 2px solid var(--uyumlu);
+  outline-offset: 6px;
 }

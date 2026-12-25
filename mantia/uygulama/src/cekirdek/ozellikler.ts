@@ -1,8 +1,9 @@
 // Sonradan eklenen özelliklerin anahtarları. false olan özellik ekranda hiç görünmez ve hiçbir şey hesaplamaz.
 
-export const OZELLIKLER: Record<"geriBak" | "onundekiYil" | "defterArama" | "gununKarti" | "yeniAyNiyeti", boolean> = {
-export const OZELLIKLER: Record<"geriBak" | "onundekiYil" | "defterArama" | "ikiTakvim", boolean> = {
-export const OZELLIKLER: Record<"geriBak" | "onundekiYil" | "defterArama" | "gokTakvimi" | "gokBildirimleri", boolean> = {
+export const OZELLIKLER: Record<
+  "geriBak" | "onundekiYil" | "defterArama" | "gununKarti" | "yeniAyNiyeti" | "ikiTakvim" | "gokTakvimi" | "gokBildirimleri" | "yedek",
+  boolean
+> = {
   /** Okumana geri bak: 1 hafta ya da 1 ay sonrasına hatırlatma, günü gelince Defter'in üstünde. */
   geriBak: true,
   /** Önündeki yıl: Harita'dan açılan, ay ay transitler, ev girişleri ve tutulmalar. */
@@ -19,4 +20,6 @@ export const OZELLIKLER: Record<"geriBak" | "onundekiYil" | "defterArama" | "gok
   gokTakvimi: true,
   /** Gök bildirimleri: isteyene yeni ay, dolunay ve Güneş dönüşü günü yerel bildirim. */
   gokBildirimleri: true,
+  /** Defterin ve kişilerin yedeği: Defter'in sonunda dosyaya yazma ve dosyadan geri alma. */
+  yedek: true,
 };

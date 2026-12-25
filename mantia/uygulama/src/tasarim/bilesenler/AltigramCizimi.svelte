@@ -4,7 +4,7 @@
   import { t } from "../../dil/dil";
   import type { Cizgi } from "../../okuma/iching";
 
-  let { cizgiler, genislik = 120, vurgu = null }: { cizgiler: Cizgi[]; genislik?: number; vurgu?: number | null } = $props();
+  let { cizgiler, genislik = 120, vurgu = null, kur = false }: { cizgiler: Cizgi[]; genislik?: number; vurgu?: number | null; /** İlk açılışta çizgiler alttan üste tek tek konur. */ kur?: boolean } = $props();
 
   // Altı yuva: henüz atılmamış çizgiler soluk görünür.
   const yuvalar = $derived(Array.from({ length: 6 }, (_, i) => ({ sira: i + 1, c: cizgiler[i] ?? null })).reverse());
@@ -18,7 +18,7 @@
 <svg width={genislik} height={genislik * 0.92} viewBox="0 0 100 92" role="img" aria-label={aciklama}>
   {#each yuvalar as { sira, c }, i (sira)}
     {const y = $derived(6 + i * 15)}
-    <g class={{ sonuk: vurgu != null && vurgu !== sira }}>
+    <g class={{ sonuk: vurgu != null && vurgu !== sira, kur }} style:--sira={sira}>
       {#if c === null}
         <rect x="6" {y} width="88" height="8" rx="2" class="bos" />
       {:else if c === 7 || c === 9}
@@ -43,6 +43,25 @@ g {
 
 .sonuk {
   opacity: 0.3;
+}
+
+.kur {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: konur 380ms var(--egri) calc(120ms + var(--sira) * 170ms) backwards;
+}
+
+@keyframes konur {
+  from {
+    opacity: 0;
+    transform: translateY(-9px) scaleX(0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kur {
+    animation: none;
+  }
 }
 
 .bos {
