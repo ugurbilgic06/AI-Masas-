@@ -38,6 +38,8 @@ const SESSIZ_MS = 75_000;
 /** Şef tarifi açarken vedalaşır; sözü bu kadar uzarsa beklemeden açılır. */
 const VEDA_EN_GEC_MS = 7_000;
 const EN_COK_DENEME = 2;
+/** Bu kadar yaşayan bağlantı sağlam sayılır: sonra koparsa denemeler baştan sayılır. */
+const SAGLAM_MS = 20_000;
 
 type Olay = { type: string; delta?: string; d?: string; kalan_sn?: number; ad?: string; idler?: string[]; id?: string; baslik?: string; alt?: string; not?: string; satir?: string; kod?: string; neden?: string | null; odemeli?: boolean };
 
@@ -57,6 +59,8 @@ export class Sohbet {
   private ws: WebSocket | null = null;
   private hazir = false;
   private deneme = 0;
+  /** Bu bağlantıda şefin hazır olduğu an. */
+  private hazirT = 0;
   private yanitVar = false;
   private susturuldu = false;
   private yeniYanit = true;
@@ -162,6 +166,9 @@ export class Sohbet {
     this.kanaliKapat();
     this.hazir = false;
     if (this.kapanis) return this.bitir(this.kapanis);
+    this.yanitVar = this.susturuldu = false; // yarım kalan söz bitmez: yeni bağlantıda sessizlik yeniden sayılır
+    if (this.hazirT && Date.now() - this.hazirT > SAGLAM_MS) this.deneme = 0;
+    this.hazirT = 0;
     if (this.deneme++ < EN_COK_DENEME) window.setTimeout(() => this.baglan(true), 600);
     else this.bitir({ tur: "kapat", kod: "baglanti", neden: t("Bağlantı koptu. İnternetini kontrol edip yeniden sorabilirsin.") });
   }
@@ -198,7 +205,7 @@ export class Sohbet {
       case "sofrato.hazir":
         clearTimeout(this.kanalZ);
         this.hazir = true;
-        this.deneme = 0;
+        this.hazirT = Date.now();
         this.baslaT ||= Date.now();
         this.hal = "canli";
         this.alt = "dinliyor";

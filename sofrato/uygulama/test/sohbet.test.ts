@@ -101,6 +101,37 @@ it("sunucu şefle bağlantının koptuğunu söylerse yeniden denenir, olmazsa b
   expect(bitti.mock.calls[0][0]).toMatchObject({ kod: "baglanti", neden: "Bağlantı koptu. İnternetini kontrol edip yeniden sorabilirsin." });
 });
 
+it("şefin sözü ortasında kopan sohbet yeni bağlantıda sessizlikte yine kapanır", () => {
+  kanallar[0].ac();
+  kanallar[0].hazir();
+  kanallar[0].onmessage?.({ data: JSON.stringify({ type: "response.created" }) });
+  kanallar[0].onclose?.();
+  vi.advanceTimersByTime(600);
+  kanallar[1].ac();
+  kanallar[1].hazir();
+  vi.advanceTimersByTime(120_000);
+  expect(bitti).toHaveBeenCalledOnce();
+  expect(bitti.mock.calls[0][0]).toMatchObject({ kod: "sessiz" });
+});
+
+it("bağlanır bağlanmaz kopan bağlantı sonsuza dek denenmez; uzun süren bağlantıdan sonra denemeler baştan sayılır", () => {
+  const kop = (i: number, ms: number) => {
+    kanallar[i].ac();
+    kanallar[i].hazir();
+    vi.advanceTimersByTime(ms);
+    kanallar[i].onclose?.();
+    vi.advanceTimersByTime(600);
+  };
+  kop(0, 3000);
+  kop(1, 3000);
+  kop(2, 30_000);
+  expect(kanallar).toHaveLength(4);
+  for (const i of [3, 4]) kop(i, 3000);
+  expect(kanallar).toHaveLength(5);
+  expect(bitti).toHaveBeenCalledOnce();
+  expect(bitti.mock.calls[0][0]).toMatchObject({ kod: "baglanti" });
+});
+
 it("sınır yanıtı yeniden denenmez", () => {
   kanallar[0].ac();
   kanallar[0].onmessage?.({ data: JSON.stringify({ type: "sofrato.durdu", kod: "ip_tavan", neden: null, odemeli: true }) });
