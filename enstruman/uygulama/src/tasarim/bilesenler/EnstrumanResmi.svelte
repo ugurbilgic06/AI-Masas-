@@ -1,7 +1,10 @@
 <script lang="ts">
-  // Altı çalgı için gravür, diğerlerinde aile simgesi.
+  // Sıra: SVG gravür (altı çalgı), yoksa webp çizim, yoksa aile simgesi.
   import type { Enstruman } from "../../icerik/tipler";
   import { AILE_RESIM, ENSTRUMAN_CIZIM } from "../resimler";
+
+  // Kimlik = dosya adı (src/varliklar/cizim/<id>.webp).
+  const WEBP = import.meta.glob<string>("../../varliklar/cizim/*.webp", { eager: true, query: "?url", import: "default" });
 
   let {
     e,
@@ -9,11 +12,14 @@
     zemin = true,
   }: { e: Enstruman; olcek?: number; zemin?: boolean } = $props();
   const cizim = $derived(ENSTRUMAN_CIZIM[e.id]);
+  const resim = $derived(WEBP[`../../varliklar/cizim/${e.id}.webp`]);
 </script>
 
 <span class={["alan", `aile-${e.aile}`, "resim", { zemin, tanis: e.katman === "tanis" }]} aria-hidden="true">
   {#if cizim}
     <svg class="nesne" viewBox="0 0 600 420" style:width="{olcek * 100}%" style:height="{olcek * 100}%">{@html cizim}</svg>
+  {:else if resim}
+    <img class="nesne" src={resim} alt="" decoding="async" style:width="{olcek * 100}%" style:height="{olcek * 100}%" />
   {:else}
     <svg
       class="aile"
@@ -31,6 +37,7 @@
   .resim {
     display: grid;
     place-items: center;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     width: 100%;
     height: 100%;
     background: transparent;
@@ -42,6 +49,7 @@
   }
   .nesne {
     overflow: visible;
+    object-fit: contain;
     filter: drop-shadow(-3px 4px 3px #49210359);
   }
   .aile {
