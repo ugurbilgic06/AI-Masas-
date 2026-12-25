@@ -3,6 +3,7 @@
   // Alttaki ana düğme ücretsiz derstir (Tam kurs); canlı hoca ikincil ve kalan dakikayı gösterir. Diğer enstrümanlarda
   // ana iş canlı hocayla tanışmaktır.
   import { t, yerel } from "../dil/dil";
+  import DersIndir from "./DersIndir.svelte";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { dersBasligi, enstrumanAdi, secenekAdi, tanitMetin, telAdi } from "../icerik/katalog";
   import { katmanRozeti, koken, telefonDuyar } from "../icerik/kesif";
@@ -91,6 +92,9 @@
         </section>
       {/if}
 
+      {#if e.ekDersSurumu}
+        <DersIndir id={e.id} surum={e.ekDersSurumu} />
+      {/if}
       {#if dersler.length}
         <section class="bolum">
           <div class="bolum-baslik">
@@ -129,7 +133,7 @@
             <Simge ad="hoca" boyut={20} />
             <span class="hoca-yazi">{kalanDk === 0 ? t("Canlı hoca süren bitti: dakika al") : t("Canlı hocayla çal")}{#if kalanDk}<small class="sayi">{t("{0} dk kaldı", kalanDk)}</small>{/if}</span>
           </button>
-        {:else}
+        {:else if !e.ekDersSurumu}
           <button type="button" class="dugme hoca-dugme" onclick={hoca}><Simge ad="hoca" boyut={20} />{kalanDk === 0 ? t("Dakika al") : t("Canlı hocayla tanış")}</button>
           <p class="kucuk soluk-yazi hoca-not">
             {#if kalanDk}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı", kalanDk)}{:else}{t("Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.")}{/if}

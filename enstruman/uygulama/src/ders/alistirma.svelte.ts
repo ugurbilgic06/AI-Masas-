@@ -85,7 +85,7 @@ export class Alistirma {
 
   /** Çalışı başlatır; değerlendirme bitince sonuç döner (iptal edilirse null). ek: hocanın tempo ve tekrar isteği. */
   async baslat(ek: { tempo?: number | null; tekrar?: number | null } = {}): Promise<Sonuc | null> {
-    if (this.hal === "sayim" || this.hal === "caliyor" || this.hal === "degerlendiriliyor") return null;
+    if (this.enst?.puansiz || this.hal === "sayim" || this.hal === "caliyor" || this.hal === "degerlendiriliyor") return null;
     this.ornekDurdur();
     const a = this.adim();
     const plan = a ? planKur(a, this.enst, ui.katalog, { tempo: ek.tempo ?? this.tempo, tekrar: ek.tekrar }) : null;

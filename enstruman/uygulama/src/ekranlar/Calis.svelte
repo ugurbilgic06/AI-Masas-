@@ -2,6 +2,7 @@
   // Çalış (ana sayfa): selam ve enstrüman seçici, kaldığın yerden devam (limon kart), canlı hoca (pembe kart),
   // günlük hedef ve seri, ders yolu, akort ve metronom. Öncelik sırası: devam et, hoca, ilerleme, başka ders, araç.
   import { t } from "../dil/dil";
+  import DersIndir from "./DersIndir.svelte";
   import { ui } from "../cekirdek/uygulama.svelte";
   import { planAdi } from "../cekirdek/magaza";
   import { dersBasligi, enstrumanAdi } from "../icerik/katalog";
@@ -57,6 +58,9 @@
       {/if}
     </header>
 
+    {#if e?.ekDersSurumu}
+      <DersIndir id={e.id} surum={e.ekDersSurumu} />
+    {/if}
     {#if e && siradaki}
       <section class="devam">
         <svg class="patlama" viewBox="0 0 100 100" aria-hidden="true">{@html PATLAMA}</svg>
@@ -74,7 +78,7 @@
           {yapilan ? t("Devam et") : t("Derse başla")}<Simge ad="ileri" boyut={18} />
         </button>
       </section>
-    {:else if e}
+    {:else if e && !e.ekDersSurumu}
       <section class="devam tanis">
         <span class="devam-resim"><EnstrumanResmi {e} daire={false} olcek={1} /></span>
         <p class="devam-etiket">{e.katman === "baslangic" ? t("Dersleri yakında") : t("Bu enstrümanla tanış")}</p>
@@ -84,7 +88,7 @@
           {t("Enstrümana bak")}<Simge ad="ileri" boyut={18} />
         </button>
       </section>
-    {:else}
+    {:else if !e}
       <section class="kart bos">
         <p class="soluk-yazi">{t("Önce bir enstrüman seç.")}</p>
         <button type="button" class="dugme" onclick={() => ui.sekme("kesfet")}>{t("Enstrümanları keşfet")}</button>
@@ -161,7 +165,7 @@
         <li>
           <button type="button" class={["benim-satir", { sec: b.id === e?.id }]} aria-pressed={b.id === e?.id} onclick={() => sec(b.id)}>
             <EnstrumanRozeti e={b} boyut={52} />
-            <span class="dolgu"><b>{enstrumanAdi(b)}</b><small>{t("{0}/{1} ders bitti", ui.dersleri(b.id).filter((d) => ui.dersTamamMi(d)).length, ui.dersleri(b.id).length)}</small></span>
+            <span class="dolgu"><b>{enstrumanAdi(b)}</b><small>{b.ekDersSurumu && !ui.dersleri(b.id).length ? t("Dersleri hazır") : t("{0}/{1} ders bitti", ui.dersleri(b.id).filter((d) => ui.dersTamamMi(d)).length, ui.dersleri(b.id).length)}</small></span>
             {#if b.id === e?.id}<span class="isaret-tik"><Simge ad="tamam" boyut={16} kalinlik={2.6} /></span>{/if}
           </button>
         </li>

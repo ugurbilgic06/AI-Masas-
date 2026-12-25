@@ -7,6 +7,7 @@ import { gunAnahtari, seri } from "./yardimci";
 import { dil } from "../dil/dil";
 import { varsayilanAdlandirma, type Adlandirma } from "../muzik/nota";
 import { katalogKur, type Katalog, type Enstruman, type Ders } from "../icerik/tipler";
+import { birlestir, ekYukle, paketYukle, type DersPaketi, type EkKatalog } from "../icerik/ek";
 import { dersleri } from "../icerik/katalog";
 import { yerellestir } from "../icerik/ceviri";
 import type { Koleksiyon } from "../icerik/kesif";
@@ -40,7 +41,11 @@ export type Sekme = "calis" | "kesfet" | "araclar" | "hesap";
 class Uygulama {
   kayit = $state<Kayit>(kayitYukle());
   /** Seçili dile yerelleştirilmiş katalog (önbelleğe ham hâli yazılır; dil değişince uygulama yeniden açılır). */
-  katalog = $state<Katalog>(yerellestir(katalogOnbellek() ?? katalogKur(yedekEnstruman as never, yedekDers as never)));
+  private temel = $state.raw<Katalog>(yerellestir(katalogOnbellek() ?? katalogKur(yedekEnstruman as never, yedekDers as never)));
+  private ek = $state.raw<EkKatalog | null>(null);
+  private paketler = $state.raw<Record<string, DersPaketi>>({});
+  private istekler = new Map<string, Promise<void>>();
+  katalog = $derived(birlestir(this.temel, this.ek, this.paketler));
   durum = $state<Durum>(ilkDurum());
   ekran = $state<Ekran>({ ad: "calis" });
   bildirim = $state<string | null>(null);
@@ -57,12 +62,29 @@ class Uygulama {
   async yukle() {
     void this.gunlukSay();
     void this.hocaAdimi();
+    const ek = ekYukle((v) => (this.ek = v));
     const [k, d] = await Promise.all([katalogGetir(), durumGetir(this.kayit.cihaz)]);
     if (k) {
-      this.katalog = yerellestir(k);
+      this.temel = yerellestir(k);
       katalogOnbellekYaz(k);
     }
     if (d) this.durum = d;
+    await ek;
+  }
+
+  /** Aynı çalgı açılırken tek istek. Geç gelen yanıt yeni sürümü ezemez. */
+  async dersleriYukle(id: string) {
+    const surum = this.enstruman(id)?.ekDersSurumu;
+    if (!surum || this.paketler[id]?.surum === surum) return;
+    const anahtar = id + "/" + surum;
+    const bekleyen = this.istekler.get(anahtar);
+    if (bekleyen) return bekleyen;
+    const guncel = () => this.enstruman(id)?.ekDersSurumu === surum;
+    const istek = paketYukle(id, surum, guncel).then((paket) => {
+      if (paket && guncel() && paket.surum !== this.paketler[id]?.surum) this.paketler = { ...this.paketler, [id]: paket };
+    }).finally(() => this.istekler.delete(anahtar));
+    this.istekler.set(anahtar, istek);
+    return istek;
   }
 
   /**
@@ -226,7 +248,7 @@ class Uygulama {
     const d = this.ders(dersId);
     const il = this.ilerleme(dersId);
     if (!il.tamam.includes(adim)) il.tamam = [...il.tamam, adim].sort((a, b) => a - b);
-    if (puan != null) il.puan = { ...(il.puan ?? {}), [adim]: Math.max(puan, il.puan?.[adim] ?? 0) };
+    if (puan != null && !this.enstruman(d?.enstruman)?.puansiz) il.puan = { ...(il.puan ?? {}), [adim]: Math.max(puan, il.puan?.[adim] ?? 0) };
     il.son = Date.now();
     if (d) il.adim = Math.min(adim + 1, d.adimlar.length - 1);
     this.kayit.son_ders = dersId;
@@ -315,12 +337,16 @@ class Uygulama {
     this.kaydet();
   }
 
-  /** İlk açılış bitti: seçilen enstrümanın ilk dersi (dersi yoksa tanışma) canlı hocayla açılır; geri tuşu Çalış'a götürür. */
+  /** İlk açılış bitti. İndirilecek dersler için çalgıyı, paketli içerikte ilk dersi ya da tanışmayı aç. */
   karsila(enstId: string | null) {
     if (enstId) this.enstrumanSec(enstId);
     this.kayit.karsilandi = true;
     this.kaydet();
     this.gecmis = [];
+    if (enstId && this.enstruman(enstId)?.ekDersSurumu) {
+      this.ekran = { ad: "enstruman", id: enstId };
+      return;
+    }
     this.ekran = enstId ? { ad: "ders", id: this.siradakiDers(enstId)?.id ?? `tanis-${enstId}`, canli: true } : { ad: "kesfet" };
   }
 }

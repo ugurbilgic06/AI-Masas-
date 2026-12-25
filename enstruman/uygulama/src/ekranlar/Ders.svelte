@@ -49,6 +49,9 @@
   const tanis = dersId.startsWith("tanis-");
   const ders = ui.ders(dersId);
   const e = ui.enstruman(tanis ? dersId.slice(6) : ders?.enstruman);
+  // Ek çalgıların akort, bul ve serbest adımları da puansız. Hocanın
+  // verdiği geçici alıştırma bu kuralı değiştirmez.
+  const puansiz = !!e?.puansiz;
   const il = ui.ilerleme(dersId);
   const adimlar = ders?.adimlar ?? [];
   // svelte-ignore state_referenced_locally
@@ -87,7 +90,9 @@
   const sonuc = $derived(alistirma.sonuc ?? digerSonuc);
   const calisiyor = $derived(alistirma.hal === "sayim" || alistirma.hal === "caliyor");
   const zamanli = $derived(!!adim && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "ritim" || adim.tur === "serbest" || adim.tur === "vurmali"));
-  const vDesen = $derived(adim?.tur === "vurmali" && adim.hedef?.desen ? desenCoz(adim.hedef.desen, { bolum: adim.hedef.bolum, olcu: adim.hedef.olcu_yazi, ad: adim.baslik }) : null);
+  // Ek akorlarda çalgıya özgü akor sesleri yok. Genel bir sesi örnek diye çalma.
+  const rehber = $derived(zamanli && adim?.tur !== "serbest" && !(puansiz && adim?.tur === "akor"));
+  const vDesen = $derived(adim?.tur === "vurmali" && adim.hedef?.desen ? desenCoz(adim.hedef.desen, { bolum: adim.hedef.bolum, olcu: adim.hedef.olcu_yazi, ad: adimMetni(adim, "baslik") }) : null);
   const akorAdlari = $derived(h.akorlar ? [...new Set(h.akorlar.split(/\s+/).filter(Boolean))] : []);
   const etkinAkor = $derived.by(() => {
     const p = calisPlan;
@@ -201,6 +206,7 @@
   }
 
   function hazirim() {
+    if (puansiz) alistirma.ornekDurdur();
     ui.adimTamam(dersId, no, null);
     if (no + 1 < adimlar.length) adimaGit(no + 1);
     else bitti = true;
@@ -475,7 +481,7 @@
           adimlar.forEach((_, i) => il.tamam.includes(i) || ui.adimTamam(dersId, i, null));
           bitti = true;
         },
-        dinle: async (tempo, tekrar, ek) => {
+        dinle: puansiz ? undefined : async (tempo, tekrar, ek) => {
           const hata = geciciUygula(ek);
           if (hata) return `Telefon dinlemedi: ${hata}`;
           if (adim?.tur === "akort" || adim?.tur === "bul") {
@@ -490,6 +496,7 @@
         ornek: async (tempo, tekrar, ek) => {
           const hata = geciciUygula(ek);
           if (hata) return { hata };
+          if (puansiz && !rehber) return { hata: "Bu adımda hazır örnek yok. Sözle anlat." };
           // Hocanın temposu ekranda da görünsün (öğrenci sonra aynı tempoda çalar).
           if (tempo && zamanli) alistirma.tempo = tempo;
           resimGorunsun();
@@ -498,7 +505,7 @@
         birlikte: async (tempo, tekrar, ek) => {
           const hata = geciciUygula(ek);
           if (hata) return { hata };
-          if (!zamanli || adim?.tur === "serbest") return { hata: "Bu alıştırmada birlikte çalma yok (yalnız notalı, akorlu, ritim ve vurmalı alıştırmalarda)." };
+          if (!rehber) return { hata: "Bu alıştırmada birlikte çalma yok (yalnız notalı, akorlu, ritim ve vurmalı alıştırmalarda)." };
           metronom.durdur();
           if (tempo) alistirma.tempo = tempo;
           resimGorunsun();
@@ -696,6 +703,7 @@
           {#if solak && durusAynali(adim.cizim)}<p class="kucuk soluk-yazi solak-notu">{t("Solak düzen açık: resim sana göre çevrildi. Yazıdaki sağ ve solu ters oku.")}</p>{/if}
         {/if}
         <p class="anlatim">{adimMetni(adim, "anlatim")}</p>
+        {#if puansiz}<p class="kucuk soluk-yazi">{t("Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.")}</p>{/if}
         {#if adim.ipucu}<p class="ipucu"><Simge ad="bilgi" boyut={18} /> <span>{adimMetni(adim, "ipucu")}</span></p>{/if}
       </section>
       {/if}
@@ -744,21 +752,23 @@
         {:else if adim.tur === "ritim" && h.vurus}
           {@render resim()}
           <RitimDeseni desen={h.vurus} olcu={h.olcu ?? 4} vurus={alistirma.konum} />
-        {:else if adim.tur === "akort"}
+        {:else if !puansiz && adim.tur === "akort"}
           <AkortPaneli enst={e} bitir={(r, b) => olcumBitti(r, b, b ? t("Akort tamam") : t("Akort ölçüldü"))} />
-        {:else if adim.tur === "bul" && h.notalar}
+        {:else if !puansiz && adim.tur === "bul" && h.notalar}
           {#key no}
             <BulPaneli enst={e} hedefler={h.notalar.split(/\s+/).filter(Boolean)} konum={h.konum} {solak} duyuldu={resimGorunsun} bitir={(r, b) => olcumBitti(r, b, b ? t("Buldun!") : t("Bir dahaki sefere"))} />
           {/key}
         {:else if adim.tur === "serbest"}
           {@render resim()}
-          <div class="serbest">
-            <span class="sure sayi">{calisiyor ? Math.max(0, Math.ceil((1 - alistirma.ilerleme) * (h.sure_sn ?? 60))) : (h.sure_sn ?? 60)}</span>
-            <span class="soluk-yazi">{t("saniye")}</span>
-          </div>
+          {#if !puansiz || h.sure_sn}
+            <div class="serbest">
+              <span class="sure sayi">{calisiyor ? Math.max(0, Math.ceil((1 - alistirma.ilerleme) * (h.sure_sn ?? 60))) : (h.sure_sn ?? 60)}</span>
+              <span class="soluk-yazi">{t("saniye")}</span>
+            </div>
+          {/if}
         {/if}
 
-        {#if h.yer && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "bul") && !sapVar}
+        {#if h.yer && (adim.tur === "nota" || adim.tur === "akor" || adim.tur === "bul") && (!sapVar || (puansiz && adim.tur === "bul"))}
           <p class="yer"><b>{t("Nerede:")}</b> {adimYeri(adim)}</p>
         {/if}
 
@@ -767,7 +777,7 @@
         {/if}
       </section>
 
-      {#if zamanli && adim.tur !== "serbest"}
+      {#if rehber}
         <section class="ayarlar">
           <div class="tempo">
             <button type="button" class="ikon-dugme" aria-label={t("Yavaşlat")} disabled={calisiyor} onclick={() => tempoDegistir(-5)}><Simge ad="eksi" /></button>
@@ -776,7 +786,7 @@
           </div>
           <button type="button" class={["cip", { sec: alistirma.metronomAcik }]} aria-pressed={alistirma.metronomAcik} disabled={calisiyor} onclick={() => (alistirma.metronomAcik = !alistirma.metronomAcik)}><Simge ad="metronom" boyut={16} /> {t("Metronom")}</button>
         </section>
-        {#if alistirma.metronomAcik && !ui.kayit.ayar.kulaklik}
+        {#if !puansiz && alistirma.metronomAcik && !ui.kayit.ayar.kulaklik}
           <!-- Hoparlörden gelen tık mikrofona girip vuruş sanılıyordu (Uğur, 21 Ara); ölçülen çalışta tık yalnız kulaklıkta. -->
           <p class="tik-not">{t("Sen çalarken tık yalnız kulaklıkta duyulur; hoparlörden gelen tık vuruş sanılır. Başlangıç sayımı her zaman duyulur.")}</p>
         {/if}
@@ -788,7 +798,7 @@
 
       {#if alistirma.hal === "degerlendiriliyor"}
         <p class="kart bilgi-kart" aria-live="polite">{t("Dinlediklerim değerlendiriliyor…")}</p>
-      {:else if sonuc}
+      {:else if !puansiz && sonuc}
         <SonucKarti {sonuc} />
       {/if}
 
@@ -807,7 +817,19 @@
   {#if adim && e && (gecici || (!bitti && !tanis))}
     <div class="alt-alan eylem">
       <div class="eylem-ic">
-        {#if zamanli}
+        {#if puansiz && !calisiyor}
+          {#if rehber}
+            <div class="iki">
+              <button type="button" class="dugme ikincil" onclick={ornek}>{alistirma.ornekCaliyor ? t("Durdur") : t("Dinle")}</button>
+              <button type="button" class="dugme ikincil" onclick={birlikteCal}>{t("Birlikte çal")}</button>
+            </div>
+          {/if}
+          {#if gecici}
+            <button type="button" class="dugme" onclick={geciciKaldir}>{t("Tamam")}</button>
+          {:else}
+            <button type="button" class="dugme" onclick={hazirim}>{no + 1 < adimlar.length ? t("Hazırım") : t("Dersi bitir")} <Simge ad="ileri" boyut={18} /></button>
+          {/if}
+        {:else if zamanli}
           {#if calisiyor}
             {#if adim.tur === "serbest"}
               <button type="button" class="dugme" onclick={() => alistirma.bitir()}>{t("Bitir")}</button>
@@ -870,7 +892,11 @@
         {#if ucretsizDk > 0}{t("Canlı hocayla ilk {0} dakika ücretsiz.", ucretsizDk)}{/if}
         {t("Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.")}
       </p>
-      <p>{t("Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
+      {#if puansiz}
+        <p>{t("Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.")}</p>
+      {:else}
+        <p>{t("Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Alıştırmayı çalarken seni yalnız telefon dinler; hocaya ölçüm sonucu gider.")}</p>
+      {/if}
       <button type="button" class="bag" onclick={() => disAc(yasalAdres("gizlilik", turkceMi()))}>{t("Gizlilik politikası")}</button>
       <p class="yas-satir"><span class="rozet yas">18+</span><b>{t("Canlı hocayı kullanmak için 18 yaşından büyük olmalısın.")}</b></p>
     </div>

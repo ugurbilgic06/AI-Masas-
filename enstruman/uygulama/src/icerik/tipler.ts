@@ -17,7 +17,7 @@ export type Akort = {
   not?: string;
 };
 
-export type Katman = "tam" | "baslangic" | "tanis";
+export type Katman = "ders" | "tam" | "baslangic" | "tanis";
 
 export type Enstruman = {
   id: string;
@@ -28,6 +28,9 @@ export type Enstruman = {
   sistem: string;
   katman: Katman;
   dinleme: string;
+  /** Ek derslerde dinleme türü örnek çalmak için kalır, telefon ölçümü kapalıdır. */
+  puansiz?: boolean;
+  ekDersSurumu?: string;
   etiket: string[];
   ulke: string[];
   alt: string;

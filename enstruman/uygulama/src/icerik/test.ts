@@ -145,10 +145,10 @@ export function oner(k: Katalog, y: Yanitlar, n = 3): Oneri[] {
         puan += e.katman === "tam" ? 3 : e.katman === "baslangic" ? 1 : 0;
       } else if (y.hiz === "sabir" && e.zorluk === 3) puan += 1;
       // Dersleri hazır olana ve dünyada yaygın olana küçük bir artı: hemen başlanabilir.
-      puan += e.katman === "tam" ? 1.5 : e.katman === "baslangic" ? 0.5 : 0;
+      puan += e.katman === "tam" || e.katman === "ders" ? 1.5 : e.katman === "baslangic" ? 0.5 : 0;
       if (e.etiket.includes("dunya")) puan += 0.4;
       if (e.etiket.includes("yukselen")) puan += 0.3;
-      if (e.katman === "tam") nedenler.push(t("Dersleri hazır"));
+      if (e.katman === "tam" || e.katman === "ders") nedenler.push(t("Dersleri hazır"));
       return { e, puan, nedenler: [...new Set(nedenler)].slice(0, 4) };
     })
     .sort((a, b) => b.puan - a.puan || a.e.zorluk - b.e.zorluk)

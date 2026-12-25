@@ -68,24 +68,25 @@
       "sira": 2,
       "baslik": "Sesin uzasın",
       "en": "Let the drum ring",
-      "alt": "Bileği döndür ve bageti serbestçe sektir",
-      "alt_en": "Rotate your wrist and let the mallet rebound",
+      "alt": "Baget başını kaldırıp indir ve vuruştan sonra serbestçe sekmesine izin ver",
+      "alt_en": "Raise and lower the mallet head and let it rebound after each stroke",
       "dk": 4,
       "adimlar": [
         {
           "tur": "durus",
           "baslik": "Hareketi havada dene",
-          "anlatim": "Başparmakların üstteyken sağ bileğini kapı tokmağı çevirir gibi döndür. Sonra sol bileğinle dene. Deriye dokunma.",
-          "bak": "Baget başları yukarı aşağı mı gidiyor?",
-          "kontrol": "Başlar yana savrulmadan yükselip iniyor.",
-          "kurtarma": "Hareketi küçült ve tek ele dön.",
-          "ipucu": "Bileğini döndür.",
+          "anlatim": "Başparmakların üstte kalsın. Sağ bagetin başını kaldır, sonra deriye değdirmeden sağdaki vuruş noktasına doğru indir. Sol bagetle soldaki noktada tekrarla.",
+          "bak": "Baget başı kendi vuruş noktasının üzerinde mi kalıyor?",
+          "kontrol": "Her bagetin başı yana kaymadan yükselip iniyor.",
+          "kurtarma": "Baget başı yana kayıyorsa kendi vuruş noktasının üzerine getir ve daha küçük bir hareketle tekrar dene.",
+          "ipucu": "Baget başını düz yukarı kaldır, düz aşağı indir.",
           "en": {
             "baslik": "Try the motion in the air",
-            "anlatim": "With thumbs on top, rotate your right wrist as if turning a doorknob. Then try the left wrist. Stay clear of the head.",
-            "ipucu": "Rotate your wrist.",
-            "bak": "Do the mallet heads move up and down?",
-            "kurtarma": "Make the motion smaller and go back to one hand."
+            "anlatim": "Keep your thumbs on top. Raise the right mallet head, then lower it toward the right playing spot without touching the drumhead. Repeat with the left mallet over the left spot.",
+            "ipucu": "Mallet head straight up, straight down.",
+            "bak": "Does the mallet head stay above its playing spot?",
+            "kurtarma": "If the mallet head drifts sideways, bring it back over its playing spot and try a smaller motion.",
+            "kontrol": "Each mallet head moves straight up and down without drifting sideways."
           }
         },
         {
@@ -136,17 +137,18 @@
         {
           "tur": "durus",
           "baslik": "Önce say",
-          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Deriye değmeden sağ, sol, sağ, sol hareketlerini sayılara yerleştir.",
-          "bak": "Her sayıda tek el mi iniyor?",
-          "kontrol": "Eller sırayla iniyor.",
+          "anlatim": "Bir, iki, üç, dört diye eşit aralıklarla say. Her sayıda bir bagetin başını indirip kaldır. Sağ, sol, sağ, sol sırasını izle. Deriye değme.",
+          "bak": "Her sayıda yalnız bir baget başı mı iniyor?",
+          "kontrol": "Baget başları sırayla kendi vuruş noktalarına doğru iniyor.",
           "kurtarma": "Karışırsa sadece birde sağ, ikide sol yap.",
           "ipucu": "Bir sağ, iki sol.",
           "en": {
             "baslik": "Count first",
-            "anlatim": "Count one, two, three, four evenly. Without touching the head, move right, left, right, left in time.",
+            "anlatim": "Count one, two, three, four evenly. Lower and raise one mallet head on each count. Go right, left, right, left without touching the drumhead.",
             "ipucu": "One right, two left.",
-            "bak": "Does just one hand come down on each count?",
-            "kurtarma": "If you lose track, just do right on one and left on two."
+            "bak": "Does just one mallet head come down on each count?",
+            "kurtarma": "If you lose track, just do right on one and left on two.",
+            "kontrol": "The mallet heads take turns moving down toward their own playing spots."
           }
         },
         {

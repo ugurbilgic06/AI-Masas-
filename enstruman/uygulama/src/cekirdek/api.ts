@@ -118,3 +118,21 @@ export async function sunucudaSil(cihaz: string): Promise<boolean> {
     return false;
   }
 }
+
+// Ek içerik isteği takılırsa paketli katalog ve canlı hoca beklemesin.
+async function ekAl(yol: string): Promise<unknown> {
+  const denetim = new AbortController();
+  const zaman = setTimeout(() => denetim.abort(), 12000);
+  try {
+    const r = await fetch(API + yol, { signal: denetim.signal });
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(zaman);
+  }
+}
+
+export const ekKatalogGetir = () => ekAl("/api/katalog-ek");
+export const ekDersGetir = (id: string, surum: string) =>
+  ekAl(`/api/dersler/${encodeURIComponent(id)}?v=${encodeURIComponent(surum)}`);

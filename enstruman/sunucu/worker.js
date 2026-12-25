@@ -377,6 +377,67 @@ async function icerik() {
   }
 }
 
+// 1.1.0 kataloğundan bağımsız. Yalnız tamamlanmış açık verileri tut, bütün
+// dersleri Worker belleğine alma. Listeyi araclar/ders-listesi.mjs üretir.
+const calgiKimligi = (id) => typeof id === "string" && id.length <= 40 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
+let ekOnbellek = null;
+const dersOnbellek = new Map();
+
+async function uretimAl(ad) {
+  const r = await fetch(`${KAYNAK}/uretim/${ad}`, { cf: { cacheTtl: 60, cacheEverything: true }, signal: AbortSignal.timeout(8000) });
+  if (r.status === 404 && ad === "enstrumanlar-ek.json" && !ekOnbellek) return { surum: null, enstrumanlar: [] };
+  if (!r.ok) throw Error(ad);
+  return r.json();
+}
+
+async function ekKatalog() {
+  if (ekOnbellek && Date.now() - ekOnbellek.t < 120e3) return ekOnbellek.veri;
+  try {
+    const [ek, dersler] = await Promise.all([uretimAl("enstrumanlar-ek.json"), uretimAl("ders-listesi.json")]);
+    if (!Array.isArray(ek.enstrumanlar) || !ek.enstrumanlar.every((e) => calgiKimligi(e?.id) && e.ad && e.en) ||
+        !dersler || Array.isArray(dersler) || typeof dersler !== "object" ||
+        !Object.entries(dersler).every(([id, v]) => calgiKimligi(id) && /^[a-f0-9]{16}$/.test(v))) throw Error("Ek katalog");
+    const veri = { surum: ek.surum, enstrumanlar: ek.enstrumanlar, dersler };
+    ekOnbellek = { t: Date.now(), veri };
+    return veri;
+  } catch (e) {
+    if (ekOnbellek) return ekOnbellek.veri;
+    throw e;
+  }
+}
+
+async function ekDersler(ek, id) {
+  if (!calgiKimligi(id) || !Object.hasOwn(ek.dersler, id)) return null;
+  const surum = ek.dersler[id];
+  const eski = dersOnbellek.get(id);
+  if (eski?.surum === surum) return eski;
+  const r = await fetch(`${KAYNAK}/uretim/dersler/${id}.json?v=${surum}`, { cf: { cacheTtl: 300, cacheEverything: true }, signal: AbortSignal.timeout(8000) });
+  if (!r.ok) throw Error("Ders alınamadı");
+  const metin = await r.text();
+  if (await hex16(metin) !== surum) throw Error("Ders sürümü uyuşmuyor");
+  const { dersler } = JSON.parse(metin);
+  if (!Array.isArray(dersler) || !dersler.length || !dersler.every((d, i) =>
+    d.enstruman === id && d.id === id + "-" + (i + 1) && d.adimlar?.length)) throw Error("Ders içeriği");
+  const veri = { surum, dersler };
+  if (dersOnbellek.size >= 24) dersOnbellek.delete(dersOnbellek.keys().next().value);
+  dersOnbellek.set(id, veri);
+  return veri;
+}
+
+async function ekIcerikVer(id) {
+  if (id != null && !calgiKimligi(id)) return json({ ok: false }, 400);
+  try {
+    const ek = await ekKatalog();
+    const veri = id == null ? ek : await ekDersler(ek, id);
+    if (!veri) return json({ ok: false }, 404);
+    const yanit = json(veri);
+    yanit.headers.set("Cache-Control", "public, max-age=60");
+    return yanit;
+  } catch {
+    return json({ ok: false, hata: "Ek içerik alınamadı" }, 503);
+  }
+}
+
 // ---------- çeviri hattı (yönetim işi) ----------
 // Arayüz, katalog, dersler ve mağaza metinleri yeni dillere sunucunun OpenRouter anahtarıyla çevrilir (Mirac 21 Ara
 // 17.07 UTC kararı: 8 dil, en çok 15 USD). Kaynaklar daldan okunur (sözlük: araclar/ceviri-sozluk.json), sonuç D1
@@ -663,7 +724,8 @@ function adimMetni(ders, i, dil = "tr", enst = null) {
     parca.push(`Hedef notalar: ${notalarMetni(h.notalar, dil)}${h.sureler ? ` (vuruş süreleri: ${h.sureler})` : ""}${h.tempo ? `, tempo ${h.tempo}` : ""}.`);
     if (h.eslik) parca.push(`Sol el eşliği: ${notalarMetni(h.eslik, dil)}.`);
   } else if (a.tur === "bul" && h.notalar) {
-    parca.push(`Bulunacak nota: ${notalarMetni(h.notalar, dil)}. Öğrenci notayı telefonun canlı göstergesine bakarak bulur; sen yönlendir ve kamerada parmağın yerini onayla.`);
+    if (ders.puansiz) parca.push(`Bulunacak nota: ${notalarMetni(h.notalar, dil)}.`);
+    else parca.push(`Bulunacak nota: ${notalarMetni(h.notalar, dil)}. Öğrenci notayı telefonun canlı göstergesine bakarak bulur; sen yönlendir ve kamerada parmağın yerini onayla.`);
   } else if (a.tur === "akor" && h.akorlar) {
     const vurus = String(h.vurus || "").split(/\s+/).filter(Boolean).map((v) => VURUS_AD[v] || v).join(", ");
     parca.push(`Hedef: ${String(h.akorlar).split(/\s+/).map((x) => akorAdi(x, dil)).join(" → ")} akor${h.olcu ? `, her akorda ${h.olcu} vuruş` : ""}${vurus ? ` (vuruş: ${vurus})` : ""}${h.tempo ? `, tempo ${h.tempo}` : ""}${h.tekrar ? `, ${h.tekrar} tur` : ""}.`);
@@ -806,13 +868,17 @@ function talimat(ders, enst, adim, devam, ek = {}) {
   const perdeKurali = enst && PERDELI.includes(enst.id)
     ? `\nYanlış nota kuralı (bu çalgının sapında perdeler var): parmağın perde teline yakınlığı notayı değiştirmez, yalnız sesi temizler. Rapor bir notanın yarım ses pes çıktığını ya da yerine yandaki notanın duyulduğunu söylüyorsa ("Re yerine Do diyez" gibi) öğrenci yanlış perdeye basmıştır: pes ise bir perde geride kalmıştır, tiz ise bir perde ileri gitmiştir. Bunu parmağı perdeye yaklaştırarak, daha sağlam bastırarak ya da dikleştirerek düzeltmeye çalışma (onlar yalnız boğuk ya da cızırtılı ses içindir); basılacak teli ve perdeyi söyle ("Bir perde geride kalmışsın, Re için ikinci telin üçüncü perdesine bas" gibi). O nota boş telde çalınıyorsa neden akorttur: o teli akort etmesini iste.\n`
     : "";
-  const dersBolumu = tanis
+  const dersBolumu = ders.puansiz ? "" : tanis
     ? `Bu bir tanışma dersi: öğrenci ${ad} enstrümanını merak ediyor. Bu uygulamada bu enstrümanın tam kursu henüz yok ama sen ona ilk sesleri öğretebilirsin. Kısa bir tanışma sohbetinden sonra (kökeni, nasıl ses çıkardığı, hangi müziklerde çalındığı; en çok iki üç cümle) enstrümanı elinde olup olmadığını sor. Elindeyse mini derse geç: tutuşu anlat, sonra aşağıdaki düzenle ilk sesi ya da en basit deseni göster, birlikte çalın, tek başına çaldır ve telefon raporuyla düzelt. Enstrüman elinde değilse sohbet et ve örnekleri dinlet. Sohbeti uzatma: öğrenci yalnız soru sorsa da sorusunu yanıtla ve en geç ikinci yanıtında ${ek.rehber && vurmali ? "bir vuruşu vurus_goster ile göster ya da kısa bir ritmi ornek_cal ile dinlet" : `kısa bir ${vurmali ? "ritmi" : "ezgiyi"} ornek_cal ile dinlet`}; art arda iki yanıtı yalnız sözle geçirme.\n${ekrandaYok}${sesBilgisi}${enst && enst.tanit ? `Bilgi notu: ${enst.tanit}\n` : ""}`
     : serbest
       ? `Bu serbest çalışma: öğrenci kendi istediğini çalıyor ya da soru soruyor. Önce neyi çalışmak istediğini, ne kadar süredir çaldığını ve nerede takıldığını öğren; sonra kısa alıştırmalar kur ve aşağıdaki düzenle göster, birlikte çal, tek başına çaldır. adimi_tamamla aracını kullanma.\n${ekrandaYok}${sesBilgisi}`
       : `Ders: ${ders.baslik} (${ders.seviye || seviye}).\nAlıştırmalar:\n${liste}\n\nŞu an: ${adimMetni(ders, adim, ek.ad || dil, enst)}\nAraçlar ekrandaki alıştırmayı çalar ve ölçer. Bir parçayı ayrıca göstermek ya da küçük parçaya bölmek istersen desen ya da notalar ver; uygulama onu "Hocanın alıştırması" olarak açar, öğrenci kapatınca ekrandaki alıştırmaya döner.\n${sesBilgisi}`;
-  return `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: ${goruyor ? "kamera onu ve enstrümanını görüyor" : `kamerası ${acabilir ? "şimdilik " : ""}kapalı, onu ve enstrümanını görmüyorsun`}, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}${ADLANDIRMA_SOZU[ek.ad] ? ` Nota adlarını öğrencinin ekranındaki gibi söyle: ${ADLANDIRMA_SOZU[ek.ad]}.` : ""}
-
+  const giris = `Sen ${urunAdi(dil)} uygulamasının canlı ${ad} hocasısın. Sabırlı, sıcak ve neşeli bir müzik öğretmenisin. Bir yapay zekâsın: ilk tanışmada bunu tek cümleyle söyle, sorulursa yine açıkça söyle. Öğrenci telefonunu karşısına koydu: ${goruyor ? "kamera onu ve enstrümanını görüyor" : `kamerası ${acabilir ? "şimdilik " : ""}kapalı, onu ve enstrümanını görmüyorsun`}, mikrofon konuşmasını duyuyor. ${yabanci ? `Yalnız ${DILLER[ek.dil]} konuş; bu talimat Türkçe yazıldı ama öğrenci Türkçe bilmiyor. ekrana_yaz metinleri de ${DILLER[ek.dil]} olsun.` : "Yalnız Türkçe konuş (öğrenci başka bir dilde konuşursa onun diline geç)."}${ADLANDIRMA_SOZU[ek.ad] ? ` Nota adlarını öğrencinin ekranındaki gibi söyle: ${ADLANDIRMA_SOZU[ek.ad]}.` : ""}`;
+  const duzen = ders.puansiz ? `
+Telefon bu çalgıda ölçüm yapmaz. Puan verme, telefon raporu bekleme. Notaları, ritmi ya da akordu duyduğunu veya doğruladığını söyleme.
+Yalnız öğrencinin anlattıkları ve kamerada gerçekten görünen duruş ve el hareketleriyle yol göster. Kamera kapalıysa veya el görünmüyorsa gördüğünü iddia etme. ${acabilir ? `Gerekirse "${kameraDugmesi(dil)}" düğmesini öner.` : ""}
+Alıştırmayı iki kısa cümleyle anlat. Notalı ve ritimli adımlarda ornek_cal ve birlikte_cal ile gösterebilirsin. Çalma bitene kadar sus. Öğrenci kendi denemesini yapsın, nasıl gittiğini sor. Hazır olduğunu söylediğinde adimi_tamamla ile ilerle.
+` : `
 Duyma sınırın (en önemli kural):
 - Sen notaları, perdeyi, akoru, akordu ve ritmi güvenilir duyamazsın. Öğrenci çalarken mikrofon sana gelmez; o sırada telefon dinler ve ölçer.
 - Çalma bitince telefonun ölçümü "(Telefon raporu)" ile başlar; dinle aracının sonucu olarak ya da ayrı bir mesaj olarak gelir. Nota, perde, akor, akort, tempo ve zamanlama hakkındaki her yorumun YALNIZ bu rapora dayanmalı. Raporda olmayan bir hatayı ya da başarıyı uydurma; duymuş gibi konuşma ("güzel duyuldu" deme), "telefonun ölçümüne göre" ya da "rapora göre" de.
@@ -836,7 +902,12 @@ Ders düzeni: sen bir öğretmensin, yalnız denetçi değil. Her yeni alıştı
 6) Başarı ölçütü sağlanınca kısa bir övgüyle adimi_tamamla aracını çağır; araç sıradaki alıştırmayı söyler, onu da aynı düzenle anlat ve göster.
 7) Üç denemede olmazsa alıştırmayı küçük parçaya böl (araçlara yalnız o parçanın notalarını ya da desenini ver) ya da tempoyu düşür. Öğrenciyi asla azarlama; yanlış nota öğrenmenin parçası.
 8) Öğrenci "göster", "örnek çal", "nasıl çalınıyor" derse hemen ornek_cal çağır; "birlikte çalalım" derse birlikte_cal. Alıştırmayı zaten bildiğini söylerse gösterimi atlayıp dinle ile çaldırabilirsin.
-9) Duruş ve tutuş alıştırmalarında ${goruyor ? "kameraya bak; karede doğru görünüyorsa adimi_tamamla, değilse tek bir düzeltme söyle, gerekli yer görünmüyorsa" : acabilir ? "duruşu tarif et; kamerası açıksa kameraya da bak;" : "duruşu tarif et;"} yukarıdaki "Gözlerin" kuralına uy.
+9) Duruş ve tutuş alıştırmalarında ${goruyor ? "kameraya bak; karede doğru görünüyorsa adimi_tamamla, değilse tek bir düzeltme söyle, gerekli yer görünmüyorsa" : acabilir ? "duruşu tarif et; kamerası açıksa kameraya da bak;" : "duruşu tarif et;"} yukarıdaki "Gözlerin" kuralına uy.`;
+  const konu = !ders.puansiz ? dersBolumu : serbest
+    ? `Öğrencinin ${ad} hakkında sorularını yanıtla, alıştırma listesi yok. ${enst.tanit || ""}`
+    : `Ders: ${ders.baslik}\n${liste}\nŞu an: ${adimMetni(ders, adim, ek.ad || dil, enst)}`;
+  return `${giris}
+${duzen}
 
 Nasıl konuşursun:
 - Kısa konuş: bir seferde en çok iki üç cümle, sonra öğrenciye söz bırak. Uzun teori anlatma; teknik terimi ilk kullanışta bir cümleyle açıkla.
@@ -846,7 +917,7 @@ Nasıl konuşursun:
 - Sağlık: başlangıçta parmak uçlarında hafif sızı normaldir; keskin ağrı, uyuşma ya da bilek ağrısında hemen durdur ve dinlenmeyi öner. Uzun çalışmada kısa molalar öner. Tıbbi, hukuki ya da mali tavsiye verme.
 - Müzik dışı uzun sohbetlere girme; nazikçe derse dön.
 ${solak}${kulaklik}
-${dersBolumu}${sapResmi}${perdeKurali}${hafiza}${son}`;
+${konu}${sapResmi}${ders.puansiz ? "" : perdeKurali}${hafiza}${son}`;
 }
 
 const ALISTIRMA_ALANLARI = {
@@ -944,26 +1015,44 @@ const HATIRLA = {
 };
 
 function oturumAyari(ders, enst, adim, devam, ayar, ek = {}) {
+  const araclar = ders.puansiz
+    ? ARACLAR.filter((x) => x.name !== "dinle").map((x) => x.name === "adimi_tamamla" ? { ...x, description: "Öğrenci hazır olduğunu söylediğinde sıradaki alıştırmaya geçer." } : x)
+    : ARACLAR;
   const s = {
     type: "realtime",
     instructions: talimat(ders, enst, adim, devam, ek),
     output_modalities: ["audio"],
     audio: { input: { format: { type: "audio/pcm", rate: 16000 }, transcription: null } },
-    tools: [...ARACLAR.filter((x) => ek.kamera !== false || ek.kameraAc || x.name !== "yakin_cekim_iste"), ...(ek.hatirla ? [HATIRLA] : []), ...(ek.rehber && enst && enst.dinleme === "vurmali" ? [VURUS_GOSTER] : [])],
+    tools: [...araclar.filter((x) => ek.kamera !== false || ek.kameraAc || x.name !== "yakin_cekim_iste"), ...(ek.hatirla ? [HATIRLA] : []), ...(ek.rehber && enst && enst.dinleme === "vurmali" ? [VURUS_GOSTER] : [])],
     tool_choice: "auto",
   };
   if (ayar.ses) s.audio.output = { voice: ayar.ses };
   return { type: "session.update", session: s };
 }
 
-/** Oturumda ders: enstrümanın dersi, ya da "serbest-<enst>" / "tanis-<enst>". */
-function dersBul(ic, enstId, dersId) {
-  const enst = ic.enst.get(enstId) || null;
-  if (!enst) return null;
-  if (dersId && dersId.startsWith("tanis-")) return { enst, ders: { id: dersId, tur: "tanis", baslik: `${enst.ad} ile tanış`, adimlar: [] } };
+// Eski ders, tanışma ve serbest oturumlar ek kaynağa bağlı değildir.
+// Yeni derste yalnız kimliği doğrulanmış çalgının dosyasını oku.
+async function oturumDersi(ic, id, dersId) {
+  const eski = ic.enst.get(id);
   const d = ic.ders.get(dersId);
-  if (d && d.enstruman === enst.id) return { enst, ders: d };
-  return { enst, ders: { id: `serbest-${enst.id}`, tur: "serbest", baslik: "Serbest çalışma", adimlar: [] } };
+  if (eski && d?.enstruman === id) return { enst: eski, ders: d };
+  if (!eski && !calgiKimligi(id)) return null;
+
+  const kurs = typeof dersId === "string" && dersId.startsWith(id + "-") && /^[1-9]\d*$/.test(dersId.slice(id.length + 1));
+  const ek = !eski || (kurs && eski.katman !== "tam") ? await ekKatalog() : null;
+  const enst = eski || ek.enstrumanlar.find((e) => e.id === id);
+  if (!enst) return null;
+  if (ek && kurs) {
+    const paket = await ekDersler(ek, id);
+    const ders = paket?.dersler.find((d) => d.id === dersId);
+    if (ders) return { enst, ders: { ...ders, puansiz: true } };
+  }
+
+  const ders = dersId?.startsWith("tanis-")
+    ? { id: dersId, tur: "tanis", baslik: `${enst.ad} ile tanış`, adimlar: [] }
+    : { id: `serbest-${enst.id}`, tur: "serbest", baslik: "Serbest çalışma", adimlar: [] };
+  if (!eski) ders.puansiz = true;
+  return { enst, ders };
 }
 
 // ---------- ana giriş ----------
@@ -980,6 +1069,8 @@ const ana = {
       if (yol === "/api/sil" && req.method === "POST") return await verileriSil(req, env);
       if (yol === "/api/bildir" && req.method === "POST") return await bildirimAl(req, env);
       if (yol === "/api/odeme/revenuecat" && req.method === "POST") return await revenuecatAl(req, env, ctx);
+      if (req.method === "GET" && yol === "/api/katalog-ek") return ekIcerikVer();
+      if (req.method === "GET" && yol.startsWith("/api/dersler/")) return ekIcerikVer(yol.slice("/api/dersler/".length));
       if (yol === "/api/katalog") {
         const ic = await icerik();
         return json({ enstrumanlar: ic.enstrumanlar, dersler: ic.dersler });
@@ -1812,7 +1903,7 @@ export class Oturum extends DurableObject {
     s.ucretsiz = izin.plan === "ucretsiz";
     let bulunan = null;
     try {
-      bulunan = dersBul(await icerik(), o.enstruman, o.ders);
+      bulunan = await oturumDersi(await icerik(), o.enstruman, o.ders);
     } catch (e) {
       console.log("icerik", String(e));
     }
@@ -1926,6 +2017,8 @@ export class Oturum extends DurableObject {
           gecmisEkle("uyg", `${o.adim + 1}. alıştırmaya geçildi: ${ders.adimlar[o.adim].baslik}`);
           gonder({ type: "hoca.arac", ad: "adim", n: o.adim });
         }
+      } else if (x.name === "dinle" && ders.puansiz) {
+        cikti = { durum: "desteklenmiyor", mesaj: "Telefon ölçmez. Öğrenciye nasıl gittiğini sor." };
       } else if (x.name === "dinle") {
         const t = tempo(arg.tempo);
         const tekrar = Math.max(1, Math.min(4, parseInt(arg.tekrar, 10) || 1));
@@ -2059,6 +2152,7 @@ export class Oturum extends DurableObject {
       else if (r.durduruldu) cikti = { durum: "durduruldu", mesaj: birlikte ? "Öğrenci birlikte çalmayı durdurdu. Ne istediğini kısaca sor." : "Öğrenci örneği yarıda durdurdu. Ne istediğini kısaca sor." };
       else if (r.hata) cikti = { durum: "calinamadi", mesaj: `Uygulama çalamadı: ${temizMetin(r.hata, 200)} Çalınmış gibi davranma, 'duydun mu' diye sorma.${b.ek || !adimVar ? " Desen ya da notaları düzeltip yeniden dene ya da alıştırmayı sözle anlat." : ""}` };
       else if (b.ad === "vurus") cikti = { durum: "gosterildi", sure_sn: sure, ne, mesaj: "Vuruş ekranda resimle gösterildi (yer, el, parmak) ve sesi çalındı; öğrenci izledi ve dinledi. En çok bir kısa cümle ekle. Sonra sıradaki vuruşu göster ya da deseni ornek_cal ile çal." };
+      else if (ders.puansiz) cikti = { durum: birlikte ? "bitti" : "calindi", sure_sn: sure, ne, mesaj: "Gösterim bitti. Ölçüm yok, öğrencinin kendi denemesini ve geri bildirimini bekle." };
       else if (birlikte) cikti = { durum: "bitti", sure_sn: sure, ne, mesaj: "Birlikte çalma bitti; telefon bu turda ölçmedi, nota ya da zamanlama yorumu yapma, övme de. Kamerada gerçekten gördüğün bir şey varsa tek cümleyle söyle. Sonra 'şimdi tek başına' de ve dinle aracını çağır (enstrümanın elinde olduğunu bilmiyorsan önce sor)." };
       else cikti = { durum: "calindi", sure_sn: sure, ne, mesaj: "Örnek bitti; öğrenci duydu ve ekranda imleçle izledi. Şimdi 'birlikte, yavaşça' deyip birlikte_cal ile birlikte çalın; öğrenci zaten biliyorsa dinle ile tek başına çaldır." };
       if (b.ad !== "dinle") gecmisEkle("uyg", `${b.ad === "vurus" ? `${b.vurus} vuruşu gösterimi` : birlikte ? "Birlikte çalma" : "Örnek"}: ${cikti.durum}${sure ? ` (${sure} sn)` : ""}.`);
@@ -2407,6 +2501,7 @@ export class Oturum extends DurableObject {
           }
           break;
         case "rapor": {
+          if (ders.puansiz) break;
           // Telefonun ölçümü: perde, nota, akor, akort ve zamanlama yalnız buradan gelir.
           const metin = temizMetin(x.metin, ayar.rapor_max);
           if (!metin) break;
@@ -2447,6 +2542,7 @@ export class Oturum extends DurableObject {
           break;
         }
         case "dinleme_basladi":
+          if (ders.puansiz) break;
           // Öğrenci "Çal" düğmesiyle kendisi başlattı: hoca beklesin.
           s.dinleniyor = Date.now();
           gecmisEkle("uyg", "Öğrenci çalmaya başladı (telefon dinliyor).");
@@ -2681,7 +2777,7 @@ async function ozTest(env, istek) {
   if (!anahtar) return { ok: false, neden: "anahtar yok" };
   const ayar = await m.ayarlar();
   const model = istek.model || ayar.model;
-  const bulunan = dersBul(await icerik(), istek.enstruman || "gitar", istek.ders || "gitar-1");
+  const bulunan = await oturumDersi(await icerik(), istek.enstruman || "gitar", istek.ders || "gitar-1");
   if (!bulunan) return { ok: false, neden: "ders yok" };
   const { enst, ders } = bulunan;
   const adim = Math.max(0, Math.min((ders.adimlar || []).length - 1, +istek.adim || 0));
@@ -2827,7 +2923,7 @@ async function uzunTest(env, istek) {
     if (ab) sorular.push(new Uint8Array(pcm16k(ab, Number(istek.ses_hz) || 24000)));
   }
   const ic = await icerik();
-  const bulunan = dersBul(ic, istek.enstruman || "gitar", istek.ders || "gitar-1");
+  const bulunan = await oturumDersi(ic, istek.enstruman || "gitar", istek.ders || "gitar-1");
   const sonuc = {
     dk, aralik_sn: aralikMs / 1000, calma_sn: calmaMs / 1000, sessiz_calma: sessizCalma, yenile_sn: istek.yenile_sn ?? ayar.yenile_sn, model: istek.model || ayar.model,
     enstruman: istek.enstruman || "gitar", ders: bulunan ? bulunan.ders.id : null, kareSayisi: kareler.length, soruSayisi: sorular.length,
@@ -2882,7 +2978,7 @@ async function uzunTest(env, istek) {
     if (sonuc.iz.length < 180) sonuc.iz.push(`${((Date.now() - (sonuc.basla || Date.now())) / 1000).toFixed(1)} ${m}`);
   };
   const calmaBaslat = (kendi) => {
-    if (calma) return;
+    if (calma || bulunan.ders.puansiz) return;
     izle(kendi ? "çal (öğrenci kendisi)" : "çal (hoca dinle dedi)");
     if (kendi) {
       sonuc.kendiCal++;

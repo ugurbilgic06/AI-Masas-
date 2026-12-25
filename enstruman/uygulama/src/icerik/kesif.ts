@@ -91,7 +91,7 @@ export const suzgecSayisi = (s: Suzgec) =>
 // ---------- sıralama ----------
 export type Siralama = "onerilen" | "ad" | "kolay";
 
-const KATMAN_SIRA: Record<Katman, number> = { tam: 0, baslangic: 1, tanis: 2 };
+const KATMAN_SIRA: Record<Katman, number> = { tam: 0, ders: 0.5, baslangic: 1, tanis: 2 };
 
 /** Önerilen: derslisi önce, sonra dünyada yaygın ve yükselen, sonra kolaydan zora, sonra ad. */
 const onerilenPuan = (e: Enstruman) =>
@@ -224,6 +224,7 @@ export function butceAdi(b: number): string {
 
 /** Katman rozeti: "Tam kurs · 6 ders", "Başlangıç · yakında", "Hocayla tanış". */
 export function katmanRozeti(k: Katalog, e: Enstruman): string {
+  if (e.katman === "ders") return t("Dersleri hazır");
   if (e.katman === "tam") {
     const n = k.dersler.filter((d) => d.enstruman === e.id).length;
     return n ? t("Tam kurs · {0} ders", n) : t("Tam kurs");
@@ -232,4 +233,4 @@ export function katmanRozeti(k: Katalog, e: Enstruman): string {
 }
 
 /** Telefon bu enstrümanı iyi duyar mı (akor, tek ses ya da vuruş ölçümü). */
-export const telefonDuyar = (e: Enstruman) => e.dinleme === "cok" || e.dinleme === "tek" || e.dinleme === "vurmali";
+export const telefonDuyar = (e: Enstruman) => !e.puansiz && (e.dinleme === "cok" || e.dinleme === "tek" || e.dinleme === "vurmali");

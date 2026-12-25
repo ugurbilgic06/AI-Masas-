@@ -59,7 +59,7 @@ export type CanliBaglam = {
   adimaGec(n: number): void;
   dersBitti(): void;
   /** Hoca dinle dedi: çalış başlar; telefon raporu döner (iptalde null). ek: yeni alıştırma. */
-  dinle(tempo: number | null, tekrar: number, ek: HocaAlistirmasi | null): Promise<string | null>;
+  dinle?(tempo: number | null, tekrar: number, ek: HocaAlistirmasi | null): Promise<string | null>;
   /** Göster: alıştırmayı ekranda gösterip çalar; örnek bitince sonuç. */
   ornek(tempo: number | null, tekrar: number | null, ek: HocaAlistirmasi | null): Promise<AracSonucu>;
   /** Birlikte çal: sayım, rehber ses ve imleç; telefon ölçmez. */
@@ -651,6 +651,7 @@ export class CanliHoca {
         this.b.dersBitti();
         break;
       case "dinle":
+        if (!this.b.dinle) break; // Puansız derste dinleme ve rapor yok.
         this.dinlemeBekliyor = true;
         // Hoca konuşurken durum "Hoca konuşuyor" kalır; sesi bitince konusmaBitti "Telefon dinliyor"a geçirir.
         if (this.alt !== "konusuyor" && !sesMotoru().caliyor) this.alt = "caliyor";
@@ -659,7 +660,7 @@ export class CanliHoca {
           .then(() => {
             // Bu arada ders bittiyse ya da öğrenci duraklattıysa çalış başlamaz.
             if (this.hal === "bitti" || this.hal === "bekliyor") return null;
-            const p = this.b.dinle(x.tempo ?? null, x.tekrar ?? 1, x.ek ?? null);
+            const p = this.b.dinle?.(x.tempo ?? null, x.tekrar ?? 1, x.ek ?? null);
             // Sayım başladı (ya da alıştırma ölçmüyor): bundan sonrasını caliyorMu korur.
             this.dinlemeBekliyor = false;
             if (this.hal === "canli" && this.b.caliyorMu()) this.alt = "caliyor";
