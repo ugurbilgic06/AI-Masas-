@@ -27,16 +27,16 @@
 
   const bas = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
   const tutulmaYazi = (x: Tutulma) => (x.tur === "solar" ? t("{0} solar eclipse", t(bas(x.cesit))) : t("{0} lunar eclipse", t(bas(x.cesit))));
-  const gunler = (d: Date[]) => d.map((x) => tarihYaz(x.getTime())).join(" · ");
+  const gunler = (d: Date[]) => d.map((x) => tarihYaz(x.getTime())).join(", ");
 
   /** Satırın başlığı, günü ve teması; açılınca görünen açıklama ([ad, anlam]). */
-  function yazi(o: YilOlayi): { baslik: string; alt: string; acilan: [string, string][]; not?: string } {
+  function yazi(o: YilOlayi): { baslik: string; alt: string[]; acilan: [string, string][]; not?: string } {
     if (o.tur === "transit") {
       const { transit, natal, tur, anlar } = o.yt;
       const c = transitCumlesi(transit, natal, tur);
       return {
         baslik: c.baslik,
-        alt: `${gunler(o.gunler)} · ${c.tema}`,
+        alt: [gunler(o.gunler), c.tema],
         acilan: [[cisimAdi(transit), gezegenAlani(transit)], [cisimAdi(natal), c.tema]],
         ...(anlar.length > 1 ? { not: t("Exact: {0}", anlar.map((d) => `${tarihYaz(d.getTime())} ${d.getFullYear()}`).join(" · ")) } : {}),
       };
@@ -44,12 +44,12 @@
     if (o.tur === "ev")
       return {
         baslik: t("{0} enters your house {1}", cisimAdi(o.cisim), o.ev),
-        alt: `${gunler([o.an])} · ${evAlani(o.ev)}`,
+        alt: [gunler([o.an]), evAlani(o.ev)],
         acilan: [[cisimAdi(o.cisim), gezegenAlani(o.cisim)]],
       };
     return {
       baslik: t("{0} in {1}", tutulmaYazi(o.tutulma), isaretAdi(o.tutulma.isaret)),
-      alt: gunler([o.an]) + (o.ev ? ` · ${evAlani(o.ev)}` : ""),
+      alt: [gunler([o.an]), ...(o.ev ? [evAlani(o.ev)] : [])],
       acilan: [],
       not: t("Eclipses are traditionally read as a time to close one chapter and open another."),
     };
@@ -79,10 +79,10 @@
         {#if takvim.simdi.length}
           <section class="bolum">
             <h2 class="ay-adi">{t("Now")}</h2>
-            <ul class="satirlar yuzey">
+            <ul class="cizgili">
               {#each takvim.simdi as x (x.cisim)}
                 <li>
-                  <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[x.cisim]}</span>
+                  <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[x.cisim]}</span>
                   <span class="dolgu"><b>{cisimAdi(x.cisim)}</b><small>{t("House {0}: {1}", x.ev, evAlani(x.ev))}</small></span>
                 </li>
               {/each}
@@ -91,21 +91,21 @@
         {/if}
 
         {#each takvim.aylar as a (a.bas.getTime())}
-          <section class="bolum">
+          <section class={["bolum", { sakin: !a.olaylar.length }]}>
             <h2 class="ay-adi">{tarih(a.bas, { month: "long", year: "numeric" })}</h2>
             {#if a.olaylar.length}
-              <ul class="satirlar yuzey">
+              <ul class="cizgili">
                 {#each a.olaylar as o, i (i)}
                   {const y = $derived(yazi(o))}
                   {const no = $derived(`${a.bas.getTime()}-${i}`)}
                   <li>
                     <button class="olay" aria-expanded={acik === no} onclick={() => (acik = acik === no ? "" : no)}>
                       {#if o.tur === "tutulma"}
-                        <span class="glif" aria-hidden="true"><Simge ad={o.tutulma.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
+                        <span class="im" aria-hidden="true"><Simge ad={o.tutulma.tur === "solar" ? "gunes" : "ay"} boyut={20} /></span>
                       {:else}
-                        <span class="glif isaret" aria-hidden="true">{CISIM_SEMBOL[o.tur === "ev" ? o.cisim : o.yt.transit]}</span>
+                        <span class="im isaret" aria-hidden="true">{CISIM_SEMBOL[o.tur === "ev" ? o.cisim : o.yt.transit]}</span>
                       {/if}
-                      <span class="dolgu"><b>{y.baslik}</b><small>{y.alt}</small></span>
+                      <span class="dolgu"><b>{y.baslik}</b><small class="ayrik">{#each y.alt as x (x)}<span>{x}</span>{/each}</small></span>
                       <span class={["ok", { don: acik === no }]} aria-hidden="true"><Simge ad="asagi" boyut={16} /></span>
                     </button>
                     {#if acik === no}
@@ -134,33 +134,45 @@
 }
 
 .tanitim {
-  margin-top: 0.5rem;
-  color: var(--ikincil);
-  line-height: 1.55;
+  margin-top: 0.25rem;
+  line-height: 1.5;
   text-wrap: pretty;
 }
 
 .ay-adi {
+  margin-bottom: 0.625rem;
+  font-size: 1.5rem;
+  font-weight: 660;
+  font-stretch: 90%;
+  line-height: 1.2;
+  letter-spacing: -0.018em;
+}
+
+/* Sakin ay tek satırdır: adı ve notu yan yana. */
+.sakin {
   display: flex;
-  align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 0.875rem;
-  color: var(--ikincil);
-  font-size: 0.8125rem;
-  font-weight: 710;
-  letter-spacing: 0.105em;
-  line-height: 1.4;
-  text-transform: uppercase;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--serit);
 }
 
-.ay-adi::after {
-  flex: 1;
-  height: 1px;
-  background: var(--cizgi);
-  content: "";
+.sakin .ay-adi {
+  margin-bottom: 0;
 }
 
-.satirlar li:has(.olay) {
+.sakin + .sakin {
+  margin-top: 0.75rem;
+}
+
+.bolum:not(.sakin) + .sakin {
+  margin-top: 1.25rem;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.cizgili > li:has(.olay) {
   display: block;
   padding: 0;
 }
@@ -168,15 +180,10 @@
 .olay {
   display: flex;
   align-items: flex-start;
-  gap: 0.8125rem;
+  gap: 0.75rem;
   width: 100%;
-  padding: 1rem;
+  padding-block: 0.8125rem;
   text-align: start;
-}
-
-.olay:focus-visible {
-  outline-offset: -3px;
-  border-radius: var(--kucuk-yaricap);
 }
 
 .ok {
@@ -193,15 +200,14 @@
 .acilan {
   display: grid;
   gap: 0.375rem;
-  padding: 0 1rem 1.125rem;
-  padding-inline-start: 4.0625rem;
+  padding-bottom: 1.125rem;
+  padding-inline-start: 2.375rem;
   line-height: 1.5;
 }
 
 .acilan b {
-  display: inline;
   margin-inline-end: 0.25rem;
-  color: var(--vurgu-yazi);
+  font-size: 1rem;
 }
 
 .acilan .not,

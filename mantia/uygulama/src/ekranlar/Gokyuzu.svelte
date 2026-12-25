@@ -55,8 +55,8 @@
   });
 
   // Adlar çakışmadan yerleşir (gezegen > parlak yıldız > takımyıldız); ölçüler aşağıdaki .takim-ad, .yildiz-ad, .gezegen-ad
-  // yazı boylarıyla aynı (birim çemberde), genişlik Figtree'nin harf başına ortalaması (takımyıldızda harf aralığı dahil).
-  const SVG_OLCU: EtiketOlcusu = { gezegen: { boy: 0.042, genislik: 0.6 }, yildiz: { boy: 0.036, genislik: 0.56 }, takim: { boy: 0.034, genislik: 0.74 } };
+  // yazı boylarıyla aynı (birim çemberde), genişlik yazı tipinin harf başına ortalaması (takımyıldızda harf aralığı dahil).
+  const SVG_OLCU: EtiketOlcusu = { gezegen: { boy: 0.07, genislik: 0.6 }, yildiz: { boy: 0.06, genislik: 0.56 }, takim: { boy: 0.056, genislik: 0.74 } };
   const etiketler = $derived(gok ? etiketleriYerlestir(etiketAdaylari(gok, { cisimAdi, ayR: 0.03, gezegenR: 0.014, yildizlar: true }), SVG_OLCU) : []);
   const ETIKET_SINIFI = { takim: "takim-ad", yildiz: "yildiz-ad", gezegen: "gezegen-ad" } as const;
   const yol = (n: { x: number; y: number }[]) => n.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(4)} ${p.y.toFixed(4)}`).join("");
@@ -80,7 +80,7 @@
       const h = hex.replace("#", "");
       return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
     };
-    const gok = renk("--gok", "#0b1020"), gokOrta = renk("--gok-orta", "#212b46"), gokDerin = renk("--gok-derin", "#090e1b");
+    const gok = renk("--gok", "#0b1020"), gokDerin = renk("--gok-derin", "#090e1b");
     const altin = renk("--gok-altin", "#ebcc94"), yazi = renk("--gok-yazi", "#fbf4e5"), ikincil = renk("--gok-ikincil", "#cbd0e0");
 
     x.fillStyle = gok;
@@ -90,13 +90,10 @@
     const R = 440;
     const p = (n: { x: number; y: number }) => [mx + n.x * R, my + n.y * R] as const;
 
-    const zemin = x.createRadialGradient(mx, my, 0, mx, my, R);
-    zemin.addColorStop(0, gokOrta);
-    zemin.addColorStop(1, gokDerin);
     x.save();
     x.beginPath();
     x.arc(mx, my, R, 0, Math.PI * 2);
-    x.fillStyle = zemin;
+    x.fillStyle = gokDerin;
     x.fill();
     x.clip();
 
@@ -207,15 +204,11 @@
 
       <figure class="harita">
         {#if gok}
-          <svg viewBox="-1.16 -1.16 2.32 2.32" role="img" aria-label={t("The sky over {0} on {1}", kim.dogum.yer.ad, tarihYazisi)}>
+          <svg viewBox="-1.14 -1.14 2.28 2.28" role="img" aria-label={t("The sky over {0} on {1}", kim.dogum.yer.ad, tarihYazisi)}>
             <defs>
-              <radialGradient id="gok-zemin">
-                <stop offset="0%" style="stop-color: var(--gok-orta)" />
-                <stop offset="100%" style="stop-color: var(--gok-derin)" />
-              </radialGradient>
               <clipPath id="ufuk"><circle r="1" /></clipPath>
             </defs>
-            <circle r="1" fill="url(#gok-zemin)" />
+            <circle r="1" class="zemin" />
             <g clip-path="url(#ufuk)">
               {#if cizgiler}
                 {#each gok.takimyildizlar as tk (tk.id)}
@@ -239,18 +232,18 @@
               {/if}
             </g>
             <circle r="1" class="ufuk" />
-            <text x="0" y="-1.075" class="yon" text-anchor="middle" dominant-baseline="central">{t("N")}</text>
-            <text x="0" y="1.075" class="yon" text-anchor="middle" dominant-baseline="central">{t("S")}</text>
-            <text x="-1.075" y="0" class="yon" text-anchor="middle" dominant-baseline="central">{t("E")}</text>
-            <text x="1.075" y="0" class="yon" text-anchor="middle" dominant-baseline="central">{t("W")}</text>
+            <text x="0" y="-1.07" class="yon" text-anchor="middle" dominant-baseline="central">{t("N")}</text>
+            <text x="0" y="1.07" class="yon" text-anchor="middle" dominant-baseline="central">{t("S")}</text>
+            <text x="-1.07" y="0" class="yon" text-anchor="middle" dominant-baseline="central">{t("E")}</text>
+            <text x="1.07" y="0" class="yon" text-anchor="middle" dominant-baseline="central">{t("W")}</text>
           </svg>
         {:else}
           <div class="yukleniyor" aria-busy="true"><Simge ad="gokyuzu" boyut={32} kalinlik={1.4} /></div>
         {/if}
         <figcaption>
           <h1 class="h2">{secili === "ben" ? t("The night you were born") : t("The night {0} was born", kim.ad)}</h1>
-          <p class="yer-adi">{kim.dogum.yer.ad} · {tarihYazisi}</p>
-          <p class="ince">{saatYazisi} · {koordinat}</p>
+          <p class="yer-adi">{kim.dogum.yer.ad}, {tarihYazisi}</p>
+          <p class="ince ayrik"><span>{saatYazisi}</span><span dir="ltr">{koordinat}</span></p>
         </figcaption>
       </figure>
 
@@ -276,7 +269,7 @@
 <style>
 .gece {
   background-color: var(--gok);
-  background-image: var(--harita-sahne);
+  background-image: none;
   color: var(--gok-yazi);
   --murekkep: var(--gok-yazi);
   --ikincil: var(--gok-ikincil);
@@ -294,12 +287,12 @@
 
 .bos {
   max-width: 32ch;
-  margin: 4rem auto;
+  margin-top: 2rem;
   color: var(--gok-ikincil);
   font-family: var(--baslik);
   font-size: 1.375rem;
-  line-height: 1.45;
-  text-align: center;
+  font-weight: 620;
+  line-height: 1.35;
 }
 
 .kisiler {
@@ -323,13 +316,14 @@
 }
 
 .cip.sec {
-  border-color: var(--gok-altin-cizgi);
-  background: var(--gok-altin-zemin);
-  color: var(--gok-altin);
+  border-color: var(--gok-yazi);
+  background: var(--gok-yazi);
+  color: var(--gok);
 }
 
+/* Gök kenardan kenara: adlar okunacak kadar büyük kalır. */
 .harita {
-  margin-top: 1rem;
+  margin: 0.75rem calc(-1 * var(--kenar)) 0;
 }
 
 svg,
@@ -339,6 +333,8 @@ svg,
   max-width: 34rem;
   aspect-ratio: 1;
   margin-inline: auto;
+  /* Sağdan sola dillerde de gök aynıdır: adların hizası noktasına göredir. */
+  direction: ltr;
 }
 
 .yukleniyor {
@@ -352,6 +348,10 @@ svg,
   50% {
     opacity: 0.45;
   }
+}
+
+.zemin {
+  fill: var(--gok-derin);
 }
 
 .takim {
@@ -376,26 +376,26 @@ svg,
   font-family: var(--govde);
   paint-order: stroke fill;
   stroke: var(--gok-derin);
-  stroke-width: 0.005;
+  stroke-width: 0.012;
   stroke-linejoin: round;
 }
 
 .takim-ad {
   fill: var(--gok-soluk);
-  font-size: 0.002125rem;
+  font-size: 0.0035rem;
   font-weight: 550;
   letter-spacing: 0.055em;
 }
 
 .yildiz-ad {
   fill: var(--gok-ikincil);
-  font-size: 0.00225rem;
+  font-size: 0.00375rem;
   font-weight: 480;
 }
 
 .gezegen-ad {
   fill: var(--gok-altin);
-  font-size: 0.002625rem;
+  font-size: 0.004375rem;
   font-weight: 720;
 }
 
@@ -407,13 +407,13 @@ svg,
 
 .yon {
   fill: var(--gok-altin);
-  font-size: 0.00375rem;
+  font-size: 0.005rem;
   font-weight: 750;
 }
 
 figcaption {
-  margin-top: 1.125rem;
-  text-align: center;
+  margin-top: 1rem;
+  padding-inline: var(--kenar);
 }
 
 figcaption .h2 {
@@ -422,7 +422,6 @@ figcaption .h2 {
 
 .yer-adi {
   margin-top: 0.625rem;
-  color: var(--gok-altin);
   font-size: 1.0625rem;
   font-weight: 630;
 }
@@ -436,18 +435,15 @@ figcaption .h2 {
 
 .not {
   max-width: 44ch;
-  margin: 1rem auto 0;
+  margin-top: 0.875rem;
   color: var(--gok-ikincil);
-  font-size: 1rem;
   line-height: 1.5;
-  text-align: center;
   text-wrap: pretty;
 }
 
 .denetim {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.5rem;
   margin-top: 1.375rem;
 }
@@ -455,9 +451,7 @@ figcaption .h2 {
 .kaynak {
   margin-top: 1rem;
   color: var(--gok-soluk);
-  font-size: 1rem;
   line-height: 1.5;
-  text-align: center;
   text-wrap: pretty;
 }
 </style>
