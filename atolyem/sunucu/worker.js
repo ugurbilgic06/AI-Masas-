@@ -1766,6 +1766,7 @@ async function verileriSil(req, env) {
     env.DB.prepare("UPDATE cihaz SET platform = NULL, notlar = NULL, son = ? WHERE id = ?").bind(Date.now(), cihaz),
     env.DB.prepare("DELETE FROM davet_kod WHERE cihaz = ?").bind(cihaz),
     env.DB.prepare("UPDATE desen SET veri = NULL WHERE cihaz = ?").bind(cihaz),
+    env.DB.prepare("DELETE FROM kayit WHERE tur = 'bildirim' AND json_extract(veri, '$.cihaz') = ?").bind(cihaz),
   ]);
   return json({ ok: true });
 }
