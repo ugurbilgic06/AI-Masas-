@@ -6,8 +6,6 @@
   const PARCA = 40;
   /** Çizilen kayıt sayısı: deftere dönünce liste kaydırıldığı yere kadar yine çizilir. */
   let cizilen = PARCA;
-  /** Yazılmakta olan not: başka sekmeye geçip dönünce kaldığı gibi durur. */
-  let taslak: string | null = null;
 </script>
 
 <script lang="ts">
@@ -17,7 +15,7 @@
   // Kayda dokununca ayrıntı (Kayit) açılır; üstten hızlı not eklenir. Defter büyüyünce arama ve örüntüler görünür.
   import { t } from "../dil/dil";
   import { tarih } from "../dil/tarih";
-  import { benimHaritam, defter, geriBakilacaklar, geriBakKaldir, git, hazirlikAc, kaydirmaYeri, notEkle, ui } from "../cekirdek/uygulama.svelte";
+  import { benimHaritam, defter, geriBakilacaklar, geriBakKaldir, git, hazirlikAc, kaydirmaYeri, notEkle, ui, yarimNot } from "../cekirdek/uygulama.svelte";
   import type { DefterKaydi } from "../cekirdek/depo";
   import { onMount } from "svelte";
   import { ilkCumle, sonZaman, tarihYaz } from "../cekirdek/yardimci";
@@ -38,9 +36,10 @@
   const onceki = kayitAcildi ? sakli : { suzgec: "hepsi" as Suzgec, arama: "", secili: "" };
   kayitAcildi = false;
   let suzgec = $state<Suzgec>(onceki.suzgec);
-  let yaziyor = $state(taslak !== null);
-  let not = $state(taslak ?? "");
-  $effect(() => void (taslak = yaziyor && not.trim() ? not : null));
+  // Yazılmakta olan not başka sekmeye geçip dönünce kaldığı gibi durur.
+  let yaziyor = $state(yarimNot.metin !== null);
+  let not = $state(yarimNot.metin ?? "");
+  $effect(() => void (yarimNot.metin = yaziyor && not.trim() ? not : null));
 
   const tum = $derived(defter());
   // Geri bakma zamanı gelen okumalar; defter açıkken günü gelen, uygulamaya dönünce görünür.

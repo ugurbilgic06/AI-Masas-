@@ -70,6 +70,9 @@ export const okuma = $state({
   rehberId: null as string | null,
 });
 
+/** Defterde yazılmakta olan not: yalnız bellekte. */
+export const yarimNot: { metin: string | null } = { metin: null };
+
 /** "Bildir" için rehberin son ekran notları (yalnız bellekte). */
 export const sonNotlar: { t: number; metin: string }[] = [];
 
@@ -227,7 +230,8 @@ export function rehberSec(id: string) {
 }
 
 // ---------- kişiler (uyum) ----------
-export const EN_COK_KISI = 30;
+/** Sınır dolunca listenin sonundaki kişi düşer: kimsenin ulaşmayacağı kadar yüksek (yedek dosyası da en çok 200 kişi okur). */
+export const EN_COK_KISI = 200;
 export const kisiler = (): Kisi[] => kayit.kisiler ?? [];
 export function kisiKaydet(k: Omit<Kisi, "id"> & { id?: string }): Kisi {
   const yeni: Kisi = { ...k, id: k.id ?? rastgeleId(), ad: k.ad.trim().slice(0, 40) || t("Someone") };
@@ -458,6 +462,15 @@ export function okumaBaslat(tur: TurBilgisi, s: OkumaSecenegi) {
   okuma.etkin = o;
   ui.tur = tur;
   git("okuma");
+  // Çift dokunuşun ikincisi açılan ekranda "Call" düğmesine denk gelir: hazırlık atlanır, süre istenmeden işlerdi.
+  // Yalnız aynı yere gelen dokunuş yutulur.
+  const ilk = window.event;
+  if (!(ilk instanceof MouseEvent)) return;
+  const yut = (e: MouseEvent) => {
+    if (Math.hypot(e.clientX - ilk.clientX, e.clientY - ilk.clientY) < 30) e.stopPropagation(), e.preventDefault();
+  };
+  window.addEventListener("click", yut, true);
+  window.setTimeout(() => window.removeEventListener("click", yut, true), 500);
 }
 
 /** Okumadan deftere yazılacak bir şey kaldı mı. */
@@ -471,6 +484,8 @@ function okumaBitti(s: Sonuc, oncekiKayit: string | undefined, ek: { niyet: stri
   if (s.kod === "kota") durum.kalan_sn = 0;
   else if (o && durum.kalan_sn != null) durum.kalan_sn = Math.min(durum.kalan_sn, Math.round(o.kalan));
   okuma.etkin = null;
+  // Rehber hiç çağrılmadan çıkıldı: önceden çekilen kartlar ve atılan paralar okuma sayılmaz, deftere girmez.
+  if (s.kod === "kullanici" && !s.sureDk && !o?.devamMi) s = { ...s, kartlar: [], cizgiler: [] };
   const icerik = icerikVar(s);
   if (tur && icerik && oncekiKayit && defter().some((k) => k.id === oncekiKayit)) okuma.defterId = defterGuncelle(oncekiKayit, s);
   else okuma.defterId = tur && icerik ? defterEkle(tur.id, s, ek.niyet, ek.rehber) : null;
@@ -1121,6 +1136,9 @@ export async function verileriSil() {
   Object.assign(kayit, yeni);
   okuma.sonuc = null;
   onbellek = null;
+  yarimNot.metin = null;
+  kaydirmalar.clear();
+  sonNotlar.length = 0;
   ui.sekme = "oku";
   ui.onayAdim = 1;
   git("kurulum");
