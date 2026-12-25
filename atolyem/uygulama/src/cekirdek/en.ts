@@ -167,6 +167,7 @@ export const EN: Record<string, Karsilik> = {
   "Yanlışı görünce söyler, adım bitince sıradakine geçer.": "It points out mistakes as it sees them and moves on when a step is done.",
   "Başlayalım": "Let's begin",
   "İlk {n} dakika canlı ders ücretsiz. Hesap gerekmez.": "Your first {n} minutes of live lessons are free. No account needed.",
+  "Hocan yapay zekâ: kameradan ellerine bakar, sesle anlatır.": "Your teacher is an AI that watches your hands through the camera and explains out loud.",
   "Başlamadan önce": "Before you start",
   "Görüntün ve sesin nereye gider?": "Where do your images and voice go?",
   "Canlı derste kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.":

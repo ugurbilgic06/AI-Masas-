@@ -1,5 +1,5 @@
-// İlk ekrandan ders sonuna (yerel düzen, sahte mağaza): ücretsiz dersler bugünlük kapalıyken ders sonunda planlar, satın
-// alınca dersin açılması, ağ uyarısı, planların gösterilmediği durumlar.
+// İlk ekrandan ders sonuna (yerel düzen, sahte mağaza): ilk ekrandaki tanışma cümlesi, ücretsiz dersler bugünlük kapalıyken
+// ders sonunda planlar, satın alınca dersin açılması, ağ uyarısı, planların gösterilmediği durumlar.
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/yol.mjs [çıktı klasörü]
 // Denemede satış açılır, tavanlar değişir; sonda varsayılana döner.
 import { createRequire } from "node:module";
@@ -34,7 +34,7 @@ const tarayici = await chromium.launch({
 });
 
 /** Android uygulaması taklidi: planlar ve ek dakika; satın alma sahte RevenueCat'in dosyasına yazılır. */
-async function sayfaAc(kayit = {}) {
+async function sayfaAc(kayit = {}, durum = null) {
   const cihaz = randomUUID();
   const ctx = await tarayici.newContext({ ...devices["iPhone 13"], viewport: { width: 390, height: 844 }, screen: { width: 390, height: 844 }, locale: "tr-TR", timezoneId: "Europe/Istanbul", permissions: ["camera", "microphone"] });
   await ctx.exposeFunction("__satinAl", (urun) => {
@@ -64,6 +64,12 @@ async function sayfaAc(kayit = {}) {
   }, { cihaz, kayit });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log("  SAYFA HATASI:", e.message));
+  // Sunucunun durum yanıtı gerekirse değiştirilir ({ kalan_sn: 0 }) ya da hiç gelmez ("yok").
+  if (durum) await page.route("**/api/durum?*", async (r) => {
+    if (durum === "yok") return r.abort();
+    const y = await r.fetch();
+    await r.fulfill({ response: y, json: { ...(await y.json()), ...durum } });
+  });
   await page.goto(ADRES);
   await page.locator(".ekran.kesfet").waitFor();
   await bekle(2000);
@@ -83,13 +89,13 @@ async function geriCevril(page) {
 }
 const planlar = (page) => page.getByRole("radiogroup", { name: "Abonelik planları" });
 async function dersAcilir(page, ad) {
-  await dugme(page, ad).click();
+  await dugme(page, ad).first().click();
   await dugme(page, /Hocayı çağır/).click();
   await page.locator(".kontroller").waitFor({ timeout: 20000 });
   return true;
 }
-async function bolum(ad, kayit, f) {
-  const { ctx, page } = await sayfaAc(kayit);
+async function bolum(ad, kayit, f, durum) {
+  const { ctx, page } = await sayfaAc(kayit, durum);
   try {
     await f(page);
   } catch (e) {
@@ -99,8 +105,35 @@ async function bolum(ad, kayit, f) {
   await ctx.close();
 }
 
+const tanisma = (page) => page.locator(".tanisma");
+
 const eskiRc = rcOku();
 try {
+  await ayar(ACIK);
+  await bolum("ilk ekran", {}, async (page) => {
+    const yazi = await tanisma(page).innerText();
+    not("ilk ekran ücretsiz süreyi ve hocayı söyler", /İlk 10 dakika canlı ders ücretsiz\. Hesap gerekmez\./.test(yazi) && /yapay zekâ/.test(yazi));
+    await cek(page, "0-ilk");
+    for (const [en, boy] of [[390, 844], [360, 800], [375, 667]]) {
+      await page.setViewportSize({ width: en, height: boy });
+      await bekle(300);
+      const alt = await tanisma(page).evaluate((e) => e.getBoundingClientRect().bottom);
+      const menu = await page.locator("nav").first().evaluate((e) => e.getBoundingClientRect().top);
+      not(`${en}×${boy}: kaydırmadan görünür`, alt <= menu, `alt ${Math.round(alt)}, menü ${Math.round(menu)}`);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await dersAcilir(page, "Canlı derse başla");
+    await bekle(4000);
+    await page.goto(ADRES);
+    await page.locator(".ekran.kesfet .devam").waitFor();
+    await bekle(1500);
+    not("ders yapınca kalkar", !(await tanisma(page).count()));
+  });
+  await bolum("internetsiz ilk açılış", { ilk_acilis: true }, async (page) => not("sunucu yanıtlamadan da ilk açılışta görünür", await tanisma(page).isVisible()), "yok");
+  await bolum("süresi biten", {}, async (page) => not("süresi bitende görünmez", !(await tanisma(page).count())), { kalan_sn: 0, taban_kalan_sn: 0 });
+  await bolum("süresinden harcayan", {}, async (page) => not("süresinden harcayanda görünmez", !(await tanisma(page).count())), { kalan_sn: 300, taban_kalan_sn: 300 });
+  await bolum("abone", {}, async (page) => not("abonede görünmez", !(await tanisma(page).count())), { plan: "hoca", hak_sn: 2700, kalan_sn: 2700, taban_kalan_sn: 2700 });
+
   await ayar({ ...ACIK, gunluk_tavan_sn: "0" });
   await bolum("günlük tavan", {}, async (page) => {
     await geriCevril(page);
