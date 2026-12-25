@@ -516,7 +516,7 @@ try {
       await uyu(2000);
     }
     const son = await s.deger("window.__ws.length");
-    await bas(DUGME("/^End live teacher$/"), "End live teacher");
+    await bas(DUGME("/^End live lesson$/"), "End live lesson");
     sonuc("B: canlı ders kapandı", !!(await bekle(`${adet(`k.y === "kapandi"`, son)} > 0`, 12)));
     // Hoca o sırada bir çalış başlattıysa telefon onu sonuna kadar dinler, mikrofon sonra kapanır.
     sonuc("B: ders bitince mikrofon ve kamera kapandı", !!(await bekle(`window.__iz.length > 0 && ${acikIz} === ""`, 30)), (await s.deger(acikIz)) || `${await s.deger("window.__iz.length")} izin hepsi kapalı`);

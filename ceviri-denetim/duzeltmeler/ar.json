@@ -1,0 +1,1296 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": ", tamamlandı",
+   "eski": "، اكتمل",
+   "yeni": "، اكتملت",
+   "sinif": "dilbilgisi",
+   "neden": "الخطوة dişil; fiil dişil olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "15 dakika erken",
+   "eski": "أبكر بـ 15 دقيقة",
+   "yeni": "تبكير 15 دقيقة",
+   "sinif": "dogallik",
+   "neden": "düğme eylemi; S3 ile çift"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "15 dakika geç",
+   "eski": "متأخر 15 دقيقة",
+   "yeni": "تأخير 15 دقيقة",
+   "sinif": "anlam",
+   "neden": "'15 dakika gecikmiş' demekti, düğme eylemi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliğin bulundu, açılıyor…",
+   "eski": "تم العثور على اشتراكك، جارٍ الفتح…",
+   "yeni": "تم العثور على اشتراكك، جارٍ التفعيل…",
+   "sinif": "dogallik",
+   "neden": "'açılıyor' kalıp çeviri; S807 ile aynı fiil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şef",
+   "eski": "طاهٍ للطوارئ",
+   "yeni": "شيف الطوارئ",
+   "sinif": "tutarlilik",
+   "neden": "uygulamada şef hep شيف"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.",
+   "eski": "انتهت الدقائق الـ 3 مع طاهي الطوارئ. إذا كان الطبق لا يزال معقدًا، يمكنك متابعة الطهي مع الشيف.",
+   "yeni": "انتهت الدقائق الـ3 مع شيف الطوارئ. إذا كان الطبق لا يزال يُتعبك، فيمكنك متابعة الطهي مع الشيف.",
+   "sinif": "tutarlilik",
+   "neden": "şef adı; 'karmaşık' değil 'zorluyor'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin son 30 saniyesi.",
+   "eski": "آخر 30 ثانية مع طاهي الطوارئ.",
+   "yeni": "آخر 30 ثانية مع شيف الطوارئ.",
+   "sinif": "tutarlilik",
+   "neden": "şef adı tek olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Afiyet olsun!",
+   "eski": "صحتين وهنا!",
+   "yeni": "بالهناء والشفاء!",
+   "sinif": "dogallik",
+   "neden": "Levant ağzı yerine standart Arapça"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüdeki yemekler için her şey dolabında. Afiyet olsun!",
+   "eski": "كل ما يلزم لوجبات القائمة موجود في ثلاجتك. صحتين وعافية!",
+   "yeni": "كل ما يلزم لوجبات القائمة موجود في ثلاجتك. بالهناء والشفاء!",
+   "sinif": "tutarlilik",
+   "neden": "S28 ile aynı söz, standart Arapça"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfağın ustası oldun. Afiyet olsun!",
+   "eski": "أصبحت أستاذ المطبخ. صحتين وعافية!",
+   "yeni": "أصبحت طباخًا ماهرًا. بالهناء والشفاء!",
+   "sinif": "tutarlilik",
+   "neden": "Usta unvanı uygulamada ماهر"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aktif süre",
+   "eski": "الوقت الفعلي",
+   "yeni": "وقت العمل",
+   "sinif": "anlam",
+   "neden": "الوقت الفعلي 'gerçek zaman' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Akşam yemeklerini planla, dolabında olmayanlar alışveriş listene düşsün.",
+   "eski": "خطط لوجبات العشاء، وتُضاف المكونات الناقصة من ثلاجتك إلى قائمة التسوق.",
+   "yeni": "خطط لوجبات العشاء، وما لا يوجد في ثلاجتك يُضاف إلى قائمة التسوق.",
+   "sinif": "anlam",
+   "neden": "'dolabından listeye taşınır' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu gir, ikinize de {0}'ar dk.",
+   "eski": {
+    "zero": "أدخل رمز صديقك، واحصل كل منكما على {0} دقيقة.",
+    "one": "أدخل رمز صديقك، واحصل كل منكما على دقيقة واحدة.",
+    "two": "أدخل رمز صديقك، واحصل كل منكما على دقيقتين.",
+    "few": "أدخل رمز صديقك، واحصل كل منكما على {0} دقائق.",
+    "many": "أدخل رمز صديقك، واحصل كل منكما على {0} دقيقة.",
+    "other": "أدخل رمز صديقك، واحصل كل منكما على {0} دقيقة."
+   },
+   "yeni": {
+    "zero": "أدخل رمز صديقك ليحصل كل منكما على {0} دقيقة.",
+    "one": "أدخل رمز صديقك ليحصل كل منكما على دقيقة واحدة.",
+    "two": "أدخل رمز صديقك ليحصل كل منكما على دقيقتين.",
+    "few": "أدخل رمز صديقك ليحصل كل منكما على {0} دقائق.",
+    "many": "أدخل رمز صديقك ليحصل كل منكما على {0} دقيقة.",
+    "other": "أدخل رمز صديقك ليحصل كل منكما على {0} دقيقة."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "emir واحصل ile كل منكما uyuşmuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu yaz. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "اكتب رمز صديقك. عند الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} دقيقة لكل منكما.",
+   "yeni": {
+    "zero": "اكتب رمز صديقك. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "one": "اكتب رمز صديقك. بعد الطهي مع الشيف لمدة دقيقة واحدة، ستتم إضافة {1} د لكل منكما.",
+    "two": "اكتب رمز صديقك. بعد الطهي مع الشيف لمدة دقيقتين، ستتم إضافة {1} د لكل منكما.",
+    "few": "اكتب رمز صديقك. بعد الطهي مع الشيف لمدة {0} دقائق، ستتم إضافة {1} د لكل منكما.",
+    "many": "اكتب رمز صديقك. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "other": "اكتب رمز صديقك. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "eşik 2 dakika: '2 دقيقة' yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aylık süren bitince ek dakikayla devam edersin.",
+   "eski": "عند انتهاء باقتك الشهرية، يمكنك المتابعة باستخدام الدقائق الإضافية.",
+   "yeni": "عند انتهاء دقائقك الشهرية، يمكنك المتابعة باستخدام الدقائق الإضافية.",
+   "sinif": "fiyat",
+   "neden": "باقة dakika paketi demek; karışıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Açtıklarımı alındı say ({0})",
+   "eski": "اعتبر ما فتحته تم شراؤه ({0})",
+   "yeni": "اعتبر ما فتحته مُشترى ({0})",
+   "sinif": "dilbilgisi",
+   "neden": "'اعتبر... تم شراؤه' bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bardak (cup), ons ve °F",
+   "eski": "كوب، أونصة و°F",
+   "yeni": "كوب وأونصة و°F",
+   "sinif": "bicim",
+   "neden": "Arapçada sıralama و ile"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gram, mililitre ve °C",
+   "eski": "غرام، ملليلتر، و°م",
+   "yeni": "غرام وملليلتر و°C",
+   "sinif": "bicim",
+   "neden": "tariflerde °C yazılıyor; sıralama و ile"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "القيم الغذائية",
+   "yeni": "النظام الغذائي",
+   "sinif": "anlam",
+   "neden": "Hesap'ta beslenme biçimi; 'besin değerleri' değil",
+   "elestiri": "Başlığın altında vegan, vejetaryen gibi beslenme biçimi yazar; \"besin değeri\" değil."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "لم تتحدث منذ فترة، لذا وضعتُ الشيف في وضع الاستعداد. سيعود عندما تتكلم أو تضغط على متابعة.",
+   "yeni": "لم تتحدث منذ فترة، لذا وضعتُ الشيف في وضع الاستعداد. سيعود عندما تتكلم أو تضغط على «متابعة».",
+   "sinif": "bicim",
+   "neden": "düğme adı tırnaksız anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir.",
+   "eski": "أنت صامت منذ فترة. سأضع الشيف في وضع الاستعداد خلال نصف دقيقة؛ وسيعود عندما تتحدث.",
+   "yeni": "لم تتحدث منذ فترة. سأضع الشيف في وضع الاستعداد خلال نصف دقيقة؛ وسيعود عندما تتحدث.",
+   "sinif": "tutarlilik",
+   "neden": "S88 ile aynı söz; 'suskunsun' sert, eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir yemek daha",
+   "eski": "وجبة أخرى",
+   "yeni": "طبق آخر",
+   "sinif": "tutarlilik",
+   "neden": "sofrada yemek hep طبق"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Birkaç malzeme ekle; mesela yumurta, domates, biber.",
+   "eski": "أضف بعض المكونات؛ مثل البيض، الطماطم، الفلفل.",
+   "yeni": "أضف بعض المكونات، مثل البيض والطماطم والفلفل.",
+   "sinif": "bicim",
+   "neden": "Arapçada sıralama و ile"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Boş gün kalmadı.",
+   "eski": "لم يتبقَ أيام فارغة.",
+   "yeni": "لم تتبقَّ أيام فارغة.",
+   "sinif": "dilbilgisi",
+   "neden": "özne-fiil uyumu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
+   "eski": "لم تعد هذه الوصفة موجودة على الخادم. يلزمك مسح وصفتك ضوئيًا مجددًا.",
+   "yeni": "لم تعد هذه الوصفة موجودة على الخادم. أرسل وصفتك لقراءتها من جديد.",
+   "sinif": "anlam",
+   "neden": "مسح 'silmek' de demek; okutma قراءة"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif {0} değil.",
+   "eski": "هذه الوصفة ليست {0}.",
+   "yeni": "هذه الوصفة لا تناسب نظام «{0}».",
+   "sinif": "dilbilgisi",
+   "neden": "{0} eril (نباتي), وصفة dişil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifin malzemeleri dolabında var.",
+   "eski": "مكونات هذه الوصفة متوفرة في خزانك.",
+   "yeni": "مكونات هذه الوصفة متوفرة في ثلاجتك.",
+   "sinif": "anlam",
+   "neden": "خزانك 'depon/tankın' demek; Dolap ثلاجة"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "تحتوي هذه الوصفة على {0}، وهو من الأطعمة التي تتجنبها.",
+   "yeni": "تحتوي هذه الوصفة على {0}، وهذا من ضمن ما تتجنبه.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} liste olabilir; وهو uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "ستصلك اليوم حوالي الساعة {0} رسالة إشعار قصيرة على هاتفك. يمكنك إيقافها متى شئت من الحساب.",
+   "yeni": "سيصلك اليوم حوالي الساعة {0} إشعار قصير على هاتفك. يمكنك إيقافه متى شئت من «الحساب».",
+   "sinif": "dogallik",
+   "neden": "رسالة إشعار kalıp; sekme adı tırnakta"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "ستصلك غدًا حوالي الساعة {0} رسالة إشعار قصيرة على هاتفك. يمكنك إيقافها متى شئت من الحساب.",
+   "yeni": "سيصلك غدًا حوالي الساعة {0} إشعار قصير على هاتفك. يمكنك إيقافه متى شئت من «الحساب».",
+   "sinif": "dogallik",
+   "neden": "S137 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} tarif daha okutabilirsin.",
+   "eski": {
+    "zero": "يمكنك مسح {0} وصفة إضافية اليوم.",
+    "one": "يمكنك مسح وصفة واحدة إضافية اليوم.",
+    "two": "يمكنك مسح وصفتين إضافيتين اليوم.",
+    "few": "يمكنك مسح {0} وصفات إضافية اليوم.",
+    "many": "يمكنك مسح {0} وصفة إضافية اليوم.",
+    "other": "يمكنك مسح {0} وصفة إضافية اليوم."
+   },
+   "yeni": {
+    "zero": "يمكن للشيف قراءة {0} وصفة أخرى اليوم.",
+    "one": "يمكن للشيف قراءة وصفة واحدة أخرى اليوم.",
+    "two": "يمكن للشيف قراءة وصفتين أخريين اليوم.",
+    "few": "يمكن للشيف قراءة {0} وصفات أخرى اليوم.",
+    "many": "يمكن للشيف قراءة {0} وصفة أخرى اليوم.",
+    "other": "يمكن للشيف قراءة {0} وصفة أخرى اليوم."
+   },
+   "sinif": "anlam",
+   "neden": "مسح وصفة 'tarif silmek' diye okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "eski": "نفد رصيدك لمسح الوصفات اليوم. يمكنك مسح المزيد غدًا.",
+   "yeni": "نفد رصيد قراءة الوصفات المتاح لليوم. يمكنك قراءة المزيد غدًا.",
+   "sinif": "anlam",
+   "neden": "مسح 'silmek' de demek; S142 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "يمكنك المسح مجددًا غدًا. يمكنك متابعة الطهي باستخدام وصفاتك المحفوظة.",
+   "yeni": "يمكنك قراءة وصفات جديدة غدًا. ويمكنك متابعة الطهي باستخدام وصفاتك المحفوظة.",
+   "sinif": "anlam",
+   "neden": "مسح 'silmek' de demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.",
+   "eski": "تم مسح سجل الطهي وتقدمك وذاكرة الشيف والوصفات الممسوحة وصورك.",
+   "yeni": "تم مسح سجل الطهي وتقدمك وذاكرة الشيف والوصفات التي أضفتها وصورك.",
+   "sinif": "anlam",
+   "neden": "'silinmiş tarifler' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef henüz açılmadı. Biraz sonra tekrar dene.",
+   "eski": "لم يفتح الشيف المباشر بعد. حاول مجددًا بعد قليل.",
+   "yeni": "الشيف المباشر غير متاح بعد. حاول مجددًا بعد قليل.",
+   "sinif": "dogallik",
+   "neden": "'şef açmadı' anlamsız kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.",
+   "eski": "لم يفتح الشيف المباشر بعد. يمكنك استكشاف الوصفات الآن.",
+   "yeni": "الشيف المباشر غير متاح بعد. يمكنك استكشاف الوصفات الآن.",
+   "sinif": "dogallik",
+   "neden": "'şef açmadı' anlamsız kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.",
+   "eski": "لم تفتح قراءة الوصفات بعد. أعد المحاولة بعد قليل.",
+   "yeni": "قراءة الوصفات غير متاحة بعد. أعد المحاولة بعد قليل.",
+   "sinif": "dogallik",
+   "neden": "'okuma açmadı' kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dakikası {0}",
+   "eski": "{0}/دقيقة",
+   "yeni": "{0} للدقيقة",
+   "sinif": "fiyat",
+   "neden": "para simgesi ve / sağdan sola karışıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet ödülün geldi: +{0} dk canlı şef.",
+   "eski": {
+    "zero": "وصلت مكافأة الدعوة: +{0} دقيقة مع الشيف المباشر.",
+    "one": "وصلت مكافأة الدعوة: +دقيقة واحدة مع الشيف المباشر.",
+    "two": "وصلت مكافأة الدعوة: +دقيقتان مع الشيف المباشر.",
+    "few": "وصلت مكافأة الدعوة: +{0} دقائق مع الشيف المباشر.",
+    "many": "وصلت مكافأة الدعوة: +{0} دقيقة مع الشيف المباشر.",
+    "other": "وصلت مكافأة الدعوة: +{0} دقيقة مع الشيف المباشر."
+   },
+   "yeni": {
+    "zero": "وصلت مكافأة الدعوة: {0} دقيقة مع الشيف المباشر.",
+    "one": "وصلت مكافأة الدعوة: دقيقة واحدة مع الشيف المباشر.",
+    "two": "وصلت مكافأة الدعوة: دقيقتان مع الشيف المباشر.",
+    "few": "وصلت مكافأة الدعوة: {0} دقائق مع الشيف المباشر.",
+    "many": "وصلت مكافأة الدعوة: {0} دقيقة مع الشيف المباشر.",
+    "other": "وصلت مكافأة الدعوة: {0} دقيقة مع الشيف المباشر."
+   },
+   "sinif": "bicim",
+   "neden": "artı sağdan solada sayının ters yanına düşüyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defter",
+   "eski": "دفتر الوصفات",
+   "yeni": "دفتر الطهي",
+   "sinif": "tutarlilik",
+   "neden": "'tarif defteri' değil; S465 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneyimli usta",
+   "eski": "طاهٍ خبير",
+   "yeni": "شيف خبير",
+   "sinif": "tutarlilik",
+   "neden": "uygulamada şef hep شيف"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dibi tuttu",
+   "eski": "احترق القاع",
+   "yeni": "احترق من الأسفل",
+   "sinif": "dogallik",
+   "neden": "'dip yandı': yemeğin altı kastediliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabında {0} malzeme var, ona göre önereyim.",
+   "eski": {
+    "zero": "لا توجد أي مكونات في ثلاجتك، لأقترح لك بناءً على ذلك.",
+    "one": "لديك مكوّن واحد في ثلاجتك، لأقترح لك بناءً على ذلك.",
+    "two": "لديك مكوّنان في ثلاجتك، لأقترح لك بناءً على ذلك.",
+    "few": "لديك {0} مكونات في ثلاجتك، لأقترح لك بناءً على ذلك.",
+    "many": "لديك {0} مكوناً في ثلاجتك، لأقترح لك بناءً على ذلك.",
+    "other": "لديك {0} مكوّن في ثلاجتك، لأقترح لك بناءً على ذلك."
+   },
+   "yeni": {
+    "zero": "لا توجد مكونات في ثلاجتك بعد.",
+    "one": "لديك مكوّن واحد في ثلاجتك، سأقترح عليك بناءً عليه.",
+    "two": "لديك مكوّنان في ثلاجتك، سأقترح عليك بناءً عليهما.",
+    "few": "لديك {0} مكونات في ثلاجتك، سأقترح عليك بناءً عليها.",
+    "many": "لديك {0} مكوّنًا في ثلاجتك، سأقترح عليك بناءً عليها.",
+    "other": "لديك {0} مكوّن في ثلاجتك، سأقترح عليك بناءً عليها."
+   },
+   "sinif": "dogallik",
+   "neden": "لأقترح لك bağsız; sıfır biçimi anlamsızdı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolap, {0} malzeme",
+   "eski": {
+    "zero": "الثلاجة، ولا مكون",
+    "one": "الثلاجة، مكون واحد",
+    "two": "الثلاجة، مكونان",
+    "few": "الثلاجة، {0} مكونات",
+    "many": "الثلاجة، {0} مكونًا",
+    "other": "الثلاجة، {0} مكون"
+   },
+   "yeni": {
+    "zero": "الثلاجة، بلا مكونات",
+    "one": "الثلاجة، مكون واحد",
+    "two": "الثلاجة، مكونان",
+    "few": "الثلاجة، {0} مكونات",
+    "many": "الثلاجة، {0} مكونًا",
+    "other": "الثلاجة، {0} مكون"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "ولا مكون 'ne de malzeme' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Elindekilerle ne pişirebileceğini Dolap'a sor",
+   "eski": "اسأل الثلاجة عما يمكنك طبخه بما لديك",
+   "yeni": "اسأل «الثلاجة» عما يمكنك طبخه بما لديك",
+   "sinif": "bicim",
+   "neden": "sekme adı; gerçek buzdolabı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, her şey silinir",
+   "eski": "هل أنت متأكد؟ المس مجددًا لحذف كل شيء",
+   "yeni": "هل أنت متأكد؟ اضغط مجددًا لحذف كل شيء",
+   "sinif": "tutarlilik",
+   "neden": "dokun hep اضغط (S249)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "En çok {0} fotoğraf ekleyebilirsin.",
+   "eski": "يمكنك إضافة حتى {0} من الصور كحد أقصى.",
+   "yeni": {
+    "zero": "يمكنك إضافة {0} صورة كحد أقصى.",
+    "one": "يمكنك إضافة صورة واحدة كحد أقصى.",
+    "two": "يمكنك إضافة صورتين كحد أقصى.",
+    "few": "يمكنك إضافة {0} صور كحد أقصى.",
+    "many": "يمكنك إضافة {0} صورة كحد أقصى.",
+    "other": "يمكنك إضافة {0} صورة كحد أقصى."
+   },
+   "sinif": "dogallik",
+   "neden": "حتى ile كحد أقصى yineleme"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Enerjik ve esprili. Tempoyu canlı tutar, ara sıra bir şakayla moral verir.",
+   "eski": "مفعم بالحيوية والمرح. يحافظ على الحماس ويشجعك بلطافة.",
+   "yeni": "مفعم بالحيوية والمرح. يحافظ على الحماس ويرفع معنوياتك بمزحة بين حين وآخر.",
+   "sinif": "anlam",
+   "neden": "şaka anlamı düşmüştü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerine eklendi. Mutfak'ta Favorilerim rafında.",
+   "eski": "أُضيفت إلى مفضلتك. تجدها في رف مفضلاتي داخل المطبخ.",
+   "yeni": "أُضيفت إلى مفضلاتك. تجدها في رف «مفضلاتي» داخل المطبخ.",
+   "sinif": "bicim",
+   "neden": "raf adı tırnakta, S261 ile aynı sözcük"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "كود الدعوة مسجل. عند الطهي مع الشيف لمدة {0} دقيقة، ستُضاف {1} دقيقة لكل منكما.",
+   "yeni": {
+    "zero": "رمز الدعوة الذي أدخلته مسجّل. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "one": "رمز الدعوة الذي أدخلته مسجّل. بعد الطهي مع الشيف لمدة دقيقة واحدة، ستتم إضافة {1} د لكل منكما.",
+    "two": "رمز الدعوة الذي أدخلته مسجّل. بعد الطهي مع الشيف لمدة دقيقتين، ستتم إضافة {1} د لكل منكما.",
+    "few": "رمز الدعوة الذي أدخلته مسجّل. بعد الطهي مع الشيف لمدة {0} دقائق، ستتم إضافة {1} د لكل منكما.",
+    "many": "رمز الدعوة الذي أدخلته مسجّل. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "other": "رمز الدعوة الذي أدخلته مسجّل. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "'2 دقيقة' yanlış; kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "تم قبول الكود. عند الطهي مع الشيف لمدة {0} دقيقة، ستُضاف {1} دقيقة لكل منكما.",
+   "yeni": {
+    "zero": "تم قبول الرمز. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "one": "تم قبول الرمز. بعد الطهي مع الشيف لمدة دقيقة واحدة، ستتم إضافة {1} د لكل منكما.",
+    "two": "تم قبول الرمز. بعد الطهي مع الشيف لمدة دقيقتين، ستتم إضافة {1} د لكل منكما.",
+    "few": "تم قبول الرمز. بعد الطهي مع الشيف لمدة {0} دقائق، ستتم إضافة {1} د لكل منكما.",
+    "many": "تم قبول الرمز. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "other": "تم قبول الرمز. بعد الطهي مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "'2 دقيقة' yanlış; kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "تم قبول الكود. أُضيفت {0} دقيقة لكل منكما.",
+   "yeni": {
+    "zero": "تم قبول الرمز. أُضيفت {0} دقيقة لكل منكما.",
+    "one": "تم قبول الرمز. أُضيفت دقيقة واحدة لكل منكما.",
+    "two": "تم قبول الرمز. أُضيفت دقيقتان لكل منكما.",
+    "few": "تم قبول الرمز. أُضيفت {0} دقائق لكل منكما.",
+    "many": "تم قبول الرمز. أُضيفت {0} دقيقة لكل منكما.",
+    "other": "تم قبول الرمز. أُضيفت {0} دقيقة لكل منكما."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "sayı-ad uyumu; kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "شارك كودك. عندما يُدخله صديقك ويطهو مع الشيف لمدة {0} دقيقة، ستُضاف {1} دقيقة لكل منكما.",
+   "yeni": {
+    "zero": "شارك رمزك. عندما يُدخله صديقك ويطهو مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "one": "شارك رمزك. عندما يُدخله صديقك ويطهو مع الشيف لمدة دقيقة واحدة، ستتم إضافة {1} د لكل منكما.",
+    "two": "شارك رمزك. عندما يُدخله صديقك ويطهو مع الشيف لمدة دقيقتين، ستتم إضافة {1} د لكل منكما.",
+    "few": "شارك رمزك. عندما يُدخله صديقك ويطهو مع الشيف لمدة {0} دقائق، ستتم إضافة {1} د لكل منكما.",
+    "many": "شارك رمزك. عندما يُدخله صديقك ويطهو مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما.",
+    "other": "شارك رمزك. عندما يُدخله صديقك ويطهو مع الشيف لمدة {0} دقيقة، ستتم إضافة {1} د لكل منكما."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "'2 دقيقة' yanlış; kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "KOD",
+   "eski": "الكود",
+   "yeni": "الرمز",
+   "sinif": "tutarlilik",
+   "neden": "kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kendi kodunu kullanamazsın.",
+   "eski": "لا يمكنك استخدام الكود الخاص بك.",
+   "yeni": "لا يمكنك استخدام رمزك الخاص.",
+   "sinif": "tutarlilik",
+   "neden": "kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kullanılamadı.",
+   "eski": "تعذر استخدام الكود.",
+   "yeni": "تعذر استخدام الرمز.",
+   "sinif": "tutarlilik",
+   "neden": "kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodu kopyala",
+   "eski": "نسخ الكود",
+   "yeni": "نسخ الرمز",
+   "sinif": "tutarlilik",
+   "neden": "kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodun kopyalandı.",
+   "eski": "تم نسخ الكود.",
+   "yeni": "تم نسخ الرمز.",
+   "sinif": "tutarlilik",
+   "neden": "kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodun şu an alınamadı. İnternetini kontrol edip paneli yeniden aç.",
+   "eski": "تعذر جلب الكود حاليًا. تحقق من اتصالك بالإنترنت وأعد فتح القائمة.",
+   "yeni": "تعذر جلب رمزك حاليًا. تحقق من اتصالك بالإنترنت وأعد فتح اللوحة.",
+   "sinif": "anlam",
+   "neden": "القائمة menü/liste; panel اللوحة"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş",
+   "eski": "شارك كودك",
+   "yeni": "شارك رمزك",
+   "sinif": "tutarlilik",
+   "neden": "kod hep رمز"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa olmana {0} tabak kaldı.",
+   "eski": {
+    "zero": "أصبحت طباخاً!",
+    "one": "متبقٍ طبق واحد لتصبح طباخاً.",
+    "two": "متبقٍ طبقان لتصبح طباخاً.",
+    "few": "متبقٍ {0} أطباق لتصبح طباخاً.",
+    "many": "متبقٍ {0} طبقاً لتصبح طباخاً.",
+    "other": "متبقٍ {0} طبق لتصبح طباخاً."
+   },
+   "yeni": {
+    "zero": "أصبحت طباخًا!",
+    "one": "بقي طبق واحد لتصبح طباخًا.",
+    "two": "بقي طبقان لتصبح طباخًا.",
+    "few": "بقيت {0} أطباق لتصبح طباخًا.",
+    "many": "بقي {0} طبقًا لتصبح طباخًا.",
+    "other": "بقي {0} طبق لتصبح طباخًا."
+   },
+   "sinif": "dogallik",
+   "neden": "متبقٍ cümle başında yapay; S626 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Usta olmana {0} kategori daha kaldı.",
+   "eski": {
+    "zero": "أصبحت ماهراً!",
+    "one": "متبقية فئة واحدة لتصبح ماهراً.",
+    "two": "متبقيتان فئتان لتصبح ماهراً.",
+    "few": "متبقية {0} فئات لتصبح ماهراً.",
+    "many": "متبقية {0} فئة لتصبح ماهراً.",
+    "other": "متبقية {0} فئة لتصبح ماهراً."
+   },
+   "yeni": {
+    "zero": "أصبحت ماهرًا!",
+    "one": "بقيت فئة واحدة لتصبح ماهرًا.",
+    "two": "بقيت فئتان لتصبح ماهرًا.",
+    "few": "بقيت {0} فئات لتصبح ماهرًا.",
+    "many": "بقيت {0} فئة لتصبح ماهرًا.",
+    "other": "بقيت {0} فئة لتصبح ماهرًا."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "متبقيتان فئتان bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Usta olmana {0} tabak kaldı.",
+   "eski": {
+    "zero": "أصبحت ماهراً!",
+    "one": "متبقٍ طبق واحد لتصبح ماهراً.",
+    "two": "متبقٍ طبقان لتصبح ماهراً.",
+    "few": "متبقٍ {0} أطباق لتصبح ماهراً.",
+    "many": "متبقٍ {0} طبقاً لتصبح ماهراً.",
+    "other": "متبقٍ {0} طبق لتصبح ماهراً."
+   },
+   "yeni": {
+    "zero": "أصبحت ماهرًا!",
+    "one": "بقي طبق واحد لتصبح ماهرًا.",
+    "two": "بقي طبقان لتصبح ماهرًا.",
+    "few": "بقيت {0} أطباق لتصبح ماهرًا.",
+    "many": "بقي {0} طبقًا لتصبح ماهرًا.",
+    "other": "بقي {0} طبق لتصبح ماهرًا."
+   },
+   "sinif": "dogallik",
+   "neden": "S344 ile aynı kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Karnen",
+   "eski": "تقريرك",
+   "yeni": "سجل دروسك",
+   "sinif": "dogallik",
+   "neden": "تقريرك belirsiz 'raporun'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kullanılan:",
+   "eski": "المستخدم:",
+   "yeni": "المكونات المستخدمة:",
+   "sinif": "anlam",
+   "neden": "المستخدم 'kullanıcı' diye okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kutuya uzun basıp Yapıştır'a dokun.",
+   "eski": "المس المربع مطولاً ثم اضغط على لصق.",
+   "yeni": "اضغط مطولًا على المربع، ثم اضغط على «لصق».",
+   "sinif": "tutarlilik",
+   "neden": "dokun hep اضغط; düğme adı tırnakta"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kıvam tutmadı",
+   "eski": "القوام لم يضبط",
+   "yeni": "القوام غير مضبوط",
+   "sinif": "dilbilgisi",
+   "neden": "لم يضبط ettirgen, nesnesiz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.",
+   "eski": "المس المكون ليُفتح في بحث {0}. أضفه للسلة وعُد إلى هنا؛ سيكون التالي جاهزًا.",
+   "yeni": "اضغط على المكون ليُفتح في بحث {0}. أضفه إلى السلة وعُد إلى هنا؛ سيكون التالي جاهزًا.",
+   "sinif": "tutarlilik",
+   "neden": "dokun hep اضغط; أضف إلى"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mikrofon izni olmadan şefle konuşulamaz. Telefonun ayarlarından Sofrato'ya mikrofon izni verip tekrar dene.",
+   "eski": "لا يمكنك التحدث مع الشيف دون إذن الميكروفون. امنح Sofrato إذن استخدام الميكروفون من إعدادات هاتفك ثم حاول ثانية.",
+   "yeni": "لا يمكنك التحدث مع الشيف دون إذن الميكروفون. امنح Sofrato إذن استخدام الميكروفون من إعدادات هاتفك ثم حاول مجددًا.",
+   "sinif": "tutarlilik",
+   "neden": "tekrar dene hep مجددًا"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.",
+   "eski": "أخبره بما تطبخ وأره قدرك؛ لينظر الشيف ويرشدك.",
+   "yeni": "أخبر الشيف بما تطبخه وأره قدرك؛ سينظر إليه ويرشدك.",
+   "sinif": "dilbilgisi",
+   "neden": "zamir addan önce geliyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tencereni kameraya göster, ne pişirdiğini söyle; şef kurtarma yolunu adım adım söyler.",
+   "eski": "وجّه الكاميرا نحو قدرك وأخبره بما تطبخه؛ سيخبرك الشيف بطريقة الإنقاذ خطوة بخطوة.",
+   "yeni": "وجّه الكاميرا نحو قدرك وقل ماذا تطبخ؛ سيدلّك الشيف على طريقة الإنقاذ خطوة بخطوة.",
+   "sinif": "dogallik",
+   "neden": "zamir addan önce, أخبر yinelemesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşılamadı. Bir daha dener misin?",
+   "eski": "تعذرت المشاركة. هل تجرب ثانية؟",
+   "yeni": "تعذرت المشاركة. هل تحاول مرة أخرى؟",
+   "sinif": "dogallik",
+   "neden": "تجرب ثانية 'bir saniye dene' diye okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okunamadı. Bir daha dener misin?",
+   "eski": "تعذرت قراءة الوصفة. هل تجرب ثانية؟",
+   "yeni": "تعذرت قراءة الوصفة. هل تحاول مرة أخرى؟",
+   "sinif": "dogallik",
+   "neden": "تجرب ثانية 'bir saniye' diye okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an hazırlanamadı. Bir daha dener misin?",
+   "eski": "تعذر إعداد الوصفة الآن. هل تجرب ثانية؟",
+   "yeni": "تعذر إعداد الوصفة الآن. هل تحاول مرة أخرى؟",
+   "sinif": "dogallik",
+   "neden": "تجرب ثانية 'bir saniye' diye okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
+   "eski": "تعذرت قراءة الوصفة الآن. هل تجرب ثانية بعد قليل؟",
+   "yeni": "تعذرت قراءة الوصفة الآن. هل تحاول مرة أخرى بعد قليل؟",
+   "sinif": "dogallik",
+   "neden": "تجرب ثانية 'bir saniye' diye okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "طبخت: {0}. مع شيف الذكاء الاصطناعي المباشر من Sofrato عبر: {1}",
+   "yeni": "طبخت {0} مع Sofrato، شيفي المباشر بالذكاء الاصطناعي: {1}",
+   "sinif": "dogallik",
+   "neden": "'عبر: bağlantı' bozuk; paylaşım cümlesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "أطبخ {0}. مع شيف الذكاء الاصطناعي المباشر من Sofrato: {1}",
+   "yeni": "أطبخ {0} مع Sofrato، شيفي المباشر بالذكاء الاصطناعي: {1}",
+   "sinif": "dogallik",
+   "neden": "cümle ortadan bölünmüştü; S458 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Porsiyonu artır",
+   "eski": "زيادة الحصة",
+   "yeni": "زيادة عدد الحصص",
+   "sinif": "tutarlilik",
+   "neden": "S483 ile; porsiyon büyüklüğü değil sayısı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Porsiyonu azalt",
+   "eski": "تقليل الحصة",
+   "yeni": "تقليل عدد الحصص",
+   "sinif": "tutarlilik",
+   "neden": "S483 ile; porsiyon büyüklüğü değil sayısı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.",
+   "eski": "يبقى ملفك على هذا الهاتف فقط. إذا كان لديك حساسية شديدة، فتحقق من ملصقات العبوات بنفسك أيضًا.",
+   "yeni": "يبقى ملفك على هذا الهاتف فقط. إذا كانت لديك حساسية شديدة، فتحقق من ملصقات العبوات بنفسك أيضًا.",
+   "sinif": "dilbilgisi",
+   "neden": "حساسية dişil, fiil uymuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sesini dinle",
+   "eski": "استمع لصوته",
+   "yeni": "استمع إلى صوته",
+   "sinif": "tutarlilik",
+   "neden": "S801 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "يوجد شيف ذكاء اصطناعي مباشر في Sofrato: تضع هاتفك على طاولة المطبخ، فينظر إلى قدرك ويشرح لك خطوة بخطوة بالصوت. اكتب {0} في التطبيق تحت الحساب > لدي رمز دعوة؛ وبعد أول {1} دقيقة لك، ستتم إضافة {2} دقيقة لكل منا. https://{3}/i/davet",
+   "yeni": "يوجد شيف ذكاء اصطناعي مباشر في Sofrato: تضع هاتفك على طاولة المطبخ، فينظر إلى قدرك ويشرح لك خطوة بخطوة بالصوت. اكتب {0} في التطبيق تحت الحساب > لدي رمز دعوة؛ وبعد أول {1} د لك مع الشيف، ستتم إضافة {2} د لكل منا. https://{3}/i/davet",
+   "sinif": "dilbilgisi",
+   "neden": "'2 دقيقة' yanlış; kısaltma her sayıya uyar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da · {0}/{1} adım",
+   "eski": "على Sofrato · {0}/{1} خطوة",
+   "yeni": "على Sofrato · الخطوات: {0}/{1}",
+   "sinif": "dilbilgisi",
+   "neden": "'4/10 خطوة' sayı-ad uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}/{1} adım",
+   "eski": "{0}/{1} خطوة",
+   "yeni": "الخطوات: {0}/{1}",
+   "sinif": "dilbilgisi",
+   "neden": "'3/8 خطوة' sayı-ad uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}/{1} ders",
+   "eski": "{0}/{1} درس",
+   "yeni": "الدروس: {0}/{1}",
+   "sinif": "dilbilgisi",
+   "neden": "'2/8 درس' sayı-ad uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}/{1} DAVET",
+   "eski": "{0}/{1} دعوة",
+   "yeni": "الدعوات: {0}/{1}",
+   "sinif": "dilbilgisi",
+   "neden": "'0/5 دعوة' sayı-ad uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} / {1} davet ödüllendi",
+   "eski": "{0} / {1} دعوة تمت مكافأتها",
+   "yeni": "الدعوات المُكافأة: {0} من {1}",
+   "sinif": "dilbilgisi",
+   "neden": "sayı-ad uyumsuz; bölü sağdan solada karışık"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adımın {1} tanesi bitti",
+   "eski": "اكتملت {1} من أصل {0} خطوة",
+   "yeni": "الخطوات المكتملة: {1} من أصل {0}",
+   "sinif": "dilbilgisi",
+   "neden": "'8 خطوة' sayı-ad uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sos kesildi",
+   "eski": "الصلصة تكتلت",
+   "yeni": "انفصلت الصلصة",
+   "sinif": "terim",
+   "neden": "kesilme ayrışma; تكتلت topaklanma"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süt ve yumurta",
+   "eski": "حليب وبيض",
+   "yeni": "ألبان وبيض",
+   "sinif": "terim",
+   "neden": "grupta peynir, yoğurt da var"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tamamlandı",
+   "eski": "اكتمل",
+   "yeni": "اكتملت",
+   "sinif": "dilbilgisi",
+   "neden": "الخطوات / الوصفة dişil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "اقرأ الوصفة",
+   "yeni": "قراءة الوصفة",
+   "sinif": "anlam",
+   "neden": "düğme; kullanıcıya 'tarifi oku' diyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifin \"Tariflerim\" bölümüne kaydedildi.",
+   "eski": "تم حفظ وصفتك في قسم \"وصفاتي\".",
+   "yeni": "تم حفظ وصفتك في قسم «وصفاتي».",
+   "sinif": "bicim",
+   "neden": "Arapça tırnak, öteki metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.",
+   "eski": "أسند الهاتف على طاولة المطبخ بحيث يرى القدر. أبعده عن البخار والتطاير.",
+   "yeni": "أسند الهاتف على طاولة المطبخ بحيث يرى القدر. أبعده عن البخار والرذاذ.",
+   "sinif": "dogallik",
+   "neden": "التطاير soyut; sıçrama رذاذ"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tuzu kaçtı",
+   "eski": "الملح زاد",
+   "yeni": "الملح زائد",
+   "sinif": "dogallik",
+   "neden": "الملح زاد ağız kullanımı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Umarım yemeğin kurtuldu.",
+   "eski": "أتمنى أن وجبتك قد أُنقذت.",
+   "yeni": "نأمل أن يكون طبقك قد نجا.",
+   "sinif": "dilbilgisi",
+   "neden": "أتمنى أن وجبتك قد bozuk yapı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun",
+   "eski": "اضغط على مشاركة في التطبيق، ثم نسخ الرابط",
+   "yeni": "اضغط على «مشاركة» في التطبيق، ثم «نسخ الرابط»",
+   "sinif": "bicim",
+   "neden": "düğme adları tırnakta"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
+   "eski": "وضعت الشيف في وضع الانتظار لمغادرتك التطبيق، ولا يُحتسب وقتك. سيكمل من حيث توقفتما عند التحدث أو الضغط على متابعة.",
+   "yeni": "وضعت الشيف في وضع الاستعداد لمغادرتك التطبيق، ولا يُحتسب وقتك. سيكمل من حيث توقفتما عندما تتحدث أو تضغط على «متابعة».",
+   "sinif": "tutarlilik",
+   "neden": "S88 ile aynı terim; düğme adı tırnakta"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ya da arkadaşını davet et: ikinize {0}'ar dk",
+   "eski": "أو ادعُ صديقًا: {0} دقيقة لكل منكما",
+   "yeni": {
+    "zero": "أو ادعُ صديقًا: {0} دقيقة لكل منكما",
+    "one": "أو ادعُ صديقًا: دقيقة واحدة لكل منكما",
+    "two": "أو ادعُ صديقًا: دقيقتان لكل منكما",
+    "few": "أو ادعُ صديقًا: {0} دقائق لكل منكما",
+    "many": "أو ادعُ صديقًا: {0} دقيقة لكل منكما",
+    "other": "أو ادعُ صديقًا: {0} دقيقة لكل منكما"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "sayı-ad uyumu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "لكليكما {0} دقيقة مع الشيف المباشر.",
+   "yeni": {
+    "zero": "{0} دقيقة مع الشيف المباشر لكل منكما.",
+    "one": "دقيقة واحدة مع الشيف المباشر لكل منكما.",
+    "two": "دقيقتان مع الشيف المباشر لكل منكما.",
+    "few": "{0} دقائق مع الشيف المباشر لكل منكما.",
+    "many": "{0} دقيقة مع الشيف المباشر لكل منكما.",
+    "other": "{0} دقيقة مع الشيف المباشر لكل منكما."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "sayı-ad uyumu; 'ikinize toplam' sanılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.",
+   "eski": "أول {0} دقيقة مع الشيف المباشر مجانية. دون الحاجة إلى حساب.",
+   "yeni": {
+    "zero": "أول {0} دقيقة مع الشيف المباشر مجانية. دون الحاجة إلى حساب.",
+    "one": "أول دقيقة مع الشيف المباشر مجانية. دون الحاجة إلى حساب.",
+    "two": "أول دقيقتين مع الشيف المباشر مجانًا. دون الحاجة إلى حساب.",
+    "few": "أول {0} دقائق مع الشيف المباشر مجانية. دون الحاجة إلى حساب.",
+    "many": "أول {0} دقيقة مع الشيف المباشر مجانية. دون الحاجة إلى حساب.",
+    "other": "أول {0} دقيقة مع الشيف المباشر مجانية. دون الحاجة إلى حساب."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "değer 10: '10 دقيقة' yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek ekle",
+   "eski": "إضافة وجبة",
+   "yeni": "إضافة طبق",
+   "sinif": "tutarlilik",
+   "neden": "S526 ile; sofrada yemek طبق"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek mi bozuluyor?",
+   "eski": "هل يفسد الطعام؟",
+   "yeni": "هل طبقك في خطر؟",
+   "sinif": "anlam",
+   "neden": "'yiyecek bayatlıyor mu' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek seç",
+   "eski": "اختر وجبة",
+   "yeni": "اختر طبقًا",
+   "sinif": "tutarlilik",
+   "neden": "S659 ile açılan panel"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yirmi beş yemek pişir.",
+   "eski": "اطبخ خمس وعشرين وجبة.",
+   "yeni": "اطبخ خمسًا وعشرين وجبة.",
+   "sinif": "dilbilgisi",
+   "neden": "sayı nesne: mansup olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "zamanlayıcı",
+   "eski": "المؤقت",
+   "yeni": "مؤقت",
+   "sinif": "dogallik",
+   "neden": "'10 د' altında birim gibi; belirsiz ad"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aboneliğin etkin. Mutfakta keyifli saatler!",
+   "eski": "اشتراك {0} مفعّل. طهي ممتع!",
+   "yeni": "أصبح اشتراكك في {0} فعّالًا. نتمنى لك أوقاتًا ممتعة في المطبخ!",
+   "sinif": "dogallik",
+   "neden": "طهي ممتع İngilizceden kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} açılıyor",
+   "eski": "يتم فتح {0}",
+   "yeni": "جارٍ فتح {0}",
+   "sinif": "tutarlilik",
+   "neden": "öteki sürüyor metinleri جارٍ"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
+   "eski": "تمت مكافأة جميع دعواتك الـ {0}. يمكنك مواصلة المشاركة؛ وسيحصل صديقك أيضاً على {1} دقيقة.",
+   "yeni": "تمت مكافأة جميع دعواتك ({0}). يمكنك مواصلة المشاركة؛ وسيظل صديقك يحصل على {1} د.",
+   "sinif": "dilbilgisi",
+   "neden": "sayı-ad uyumu; أيضاً 'yine'yi karşılamıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kalem alındı olarak işaretlendi.",
+   "eski": {
+    "zero": "تم تحديد {0} عنصر كتم شراؤه.",
+    "one": "تم تحديد عنصر واحد كتم شراؤه.",
+    "two": "تم تحديد عنصرين كتم شراؤهما.",
+    "few": "تم تحديد {0} عناصر كتم شراؤها.",
+    "many": "تم تحديد {0} عنصرًا كتم شراؤها.",
+    "other": "تم تحديد {0} عنصر كتم شراؤه."
+   },
+   "yeni": {
+    "zero": "وُضعت علامة «تم الشراء» على {0} عنصر.",
+    "one": "وُضعت علامة «تم الشراء» على عنصر واحد.",
+    "two": "وُضعت علامة «تم الشراء» على عنصرين.",
+    "few": "وُضعت علامة «تم الشراء» على {0} عناصر.",
+    "many": "وُضعت علامة «تم الشراء» على {0} عنصرًا.",
+    "other": "وُضعت علامة «تم الشراء» على {0} عنصر."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "كتم شراؤه bozuk yapı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarif eşleşiyor",
+   "eski": {
+    "zero": "تتطابق {0} وصفة",
+    "one": "تتطابق وصفة واحدة",
+    "two": "تتطابق وصفتان",
+    "few": "تتطابق {0} وصفات",
+    "many": "تتطابق {0} وصفة",
+    "other": "تتطابق {0} وصفة"
+   },
+   "yeni": {
+    "zero": "{0} وصفة مناسبة",
+    "one": "وصفة واحدة مناسبة",
+    "two": "وصفتان مناسبتان",
+    "few": "{0} وصفات مناسبة",
+    "many": "{0} وصفة مناسبة",
+    "other": "{0} وصفة مناسبة"
+   },
+   "sinif": "anlam",
+   "neden": "تتطابق 'birbirinin aynı' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": "{0} لم تكتمل: بقي {1} خطوة. المس للمتابعة من حيث توقفت.",
+   "yeni": "لم تكتمل وصفة {0}. الخطوات المتبقية: {1}. اضغط للمتابعة من حيث توقفت.",
+   "sinif": "dilbilgisi",
+   "neden": "sayı-ad uyumu; dokun اضغط"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} zamanlayıcısını iptal etmek için tekrar dokun",
+   "eski": "المس مجدداً لإلغاء مؤقت {0}",
+   "yeni": "اضغط مجددًا لإلغاء مؤقت {0}",
+   "sinif": "tutarlilik",
+   "neden": "dokun hep اضغط"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}, {1} kaldı. İptal etmek için dokun",
+   "eski": "{0}، تبقى {1}. المس للإلغاء",
+   "yeni": "{0}، المتبقي {1}. اضغط للإلغاء",
+   "sinif": "tutarlilik",
+   "neden": "S337 ve dokun اضغط"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adım tamamlandı",
+   "eski": "تمت الخطوة {0}",
+   "yeni": "اكتملت الخطوة {0}",
+   "sinif": "tutarlilik",
+   "neden": "S788 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.",
+   "eski": "تم استلام دفعتك، وسيظهر اشتراكك خلال بضع دقائق. إذا لم يظهر، فالمس استعادة المشتريات.",
+   "yeni": "تم استلام دفعتك، وسيظهر اشتراكك خلال بضع دقائق. إذا لم يظهر، فاضغط على «استعادة المشتريات».",
+   "sinif": "bicim",
+   "neden": "düğme adı tırnakta; dokun اضغط"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ölçüler",
+   "eski": "المقاييس",
+   "yeni": "وحدات القياس",
+   "sinif": "terim",
+   "neden": "المقاييس boyut/ölçekler; Units karşılığı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ön",
+   "eski": "أمامية",
+   "yeni": "الأمامية",
+   "sinif": "tutarlilik",
+   "neden": "yanındaki düğme الخلفية belirli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz",
+   "eski": "مجاناً",
+   "yeni": "مجاني",
+   "sinif": "dilbilgisi",
+   "neden": "plan adı; belirteç değil sıfat"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlerleme silinecek. Emin misin? Tekrar dokun",
+   "eski": "سيتم حذف التقدم. هل أنت متأكد؟ المس مجدداً",
+   "yeni": "سيتم حذف التقدم. هل أنت متأكد؟ اضغط مجددًا",
+   "sinif": "tutarlilik",
+   "neden": "dokun hep اضغط"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bağlanıyor…",
+   "eski": "جارٍ اتصال الشيف…",
+   "yeni": "جارٍ الاتصال بالشيف…",
+   "sinif": "dogallik",
+   "neden": "جارٍ اتصال الشيف 'şef arıyor'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "الشيف في الانتظار، ووقتك متوقف. عند انتهاء الوقت يعود الشيف تلقائياً؛ ويمكنك أيضاً مناداته بالصوت.",
+   "yeni": "الشيف في الانتظار، ووقتك متوقف. عند انتهاء المؤقت يعود الشيف تلقائيًا؛ ويمكنك أيضًا مناداته بالصوت.",
+   "sinif": "anlam",
+   "neden": "الوقت kullanıcının süresi sanılıyordu; zamanlayıcı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef beni hatırlasın",
+   "eski": "ليتذكرني الشيف",
+   "yeni": "دع الشيف يتذكرني",
+   "sinif": "dogallik",
+   "neden": "ليتذكرني anahtar adı olarak yapay"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.",
+   "eski": "يتفقد الشيف ثلاجتك ويقترح 4 وجبات؛ لتطبخا ما تختاره خطوة بخطوة معاً.",
+   "yeni": "يتفقد الشيف ثلاجتك ويقترح 4 أطباق؛ لتطبخا ما تختاره خطوة بخطوة معًا.",
+   "sinif": "tutarlilik",
+   "neden": "yemek burada طبق"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef neye bakacak",
+   "eski": "إلى ماذا سينظر الشيف",
+   "yeni": "ما سيتابعه الشيف",
+   "sinif": "dogallik",
+   "neden": "إلى ماذا سينظر kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.",
+   "eski": "ينظر الشيف إلى قِدرك، ويرشدك صوتياً خطوة بخطوة، ويضبط الوقت. تتجدد دقائقك في بداية كل شهر اشتراك.",
+   "yeni": "ينظر الشيف إلى قِدرك، ويرشدك صوتيًا خطوة بخطوة، ويضبط الوقت. تتجدد دقائقك في بداية كل شهر من اشتراكك.",
+   "sinif": "fiyat",
+   "neden": "شهر اشتراك belirsiz; yenilenme netleşti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "في باقتي Chef وHead Chef",
+   "yeni": "في خطتي Chef وHead Chef",
+   "sinif": "fiyat",
+   "neden": "plan hep خطة; باقة dakika paketi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
+   "eski": "محادثة اسأل الشيف محدودة ببضع دقائق. يمكنك اختيار إحدى الوصفات المقترحة أو السؤال مجددًا.",
+   "yeni": "محادثة «اسأل الشيف» محدودة ببضع دقائق. يمكنك اختيار إحدى الوصفات المقترحة أو السؤال مجددًا.",
+   "sinif": "bicim",
+   "neden": "özellik adı tırnakta"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "إذا كنت لا ترغب في الاشتراك، يمكنك شراء دقائق فقط.",
+   "yeni": "إذا كنت لا ترغب في الاشتراك، يمكنك شراء دقائق بعملية شراء لمرة واحدة.",
+   "sinif": "elestiri",
+   "neden": "Türkçe anahtar \"tek seferlik\" oldu, çeviri eski \"yalnız dakika\"da kaldı; alımın tek seferlik olduğu yazmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "قراءة الوصفات متاحة يوميًا مع {0}. يمكنك متابعة الطهي باستخدام وصفاتك المحفوظة.",
+   "yeni": "قراءة الوصفات متاحة يوميًا {0}. يمكنك متابعة الطهي باستخدام وصفاتك المحفوظة.",
+   "sinif": "elestiri",
+   "neden": "{0} \"في خطة / في خطتي\" ile geliyor; \"مع في خطة\" diye çift edat oluşuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüne bir yemek ekle ya da şefe sor.",
+   "eski": "أضف وجبة إلى قائمتك أو اسأل الشيف.",
+   "yeni": "أضف طبقًا إلى قائمتك أو اسأل الشيف.",
+   "sinif": "elestiri",
+   "neden": "Açılan düğme ve panel artık \"طبق\" diyor; burada \"وجبة\" kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tek seferlik",
+   "eski": "لمرة واحدة",
+   "yeni": "شراء لمرة واحدة",
+   "sinif": "elestiri",
+   "neden": "Rozet neyin bir kez olduğunu söylemiyor; tek ödeme/alım"
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.",
+   "eski": "عمري أكثر من 18 عاماً. تطبيق Sofrato مخصص للبالغين فقط.",
+   "yeni": "عمري 18 عامًا أو أكثر. تطبيق Sofrato مخصص للبالغين فقط.",
+   "neden": "'18'den fazla' diyor; 18 yaşındaki dışarıda kalıyor"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "soru": "'مأكولات بحرية قشرية' anlaşılır; midyeyi de kapsayan daha yerleşik ad (قشريات ومحار) aranmadı",
+   "kaynak": "bakılmadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "soru": "Çırak/Kalfa/Usta = متدرب/طباخ/ماهر; ماهر sıfat, 'معلّم' daha zanaat unvanı olurdu",
+   "kaynak": "bakılmadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aktif süre",
+   "soru": "Eleştiri turu: \"وقت العمل\" tek başına mesai/çalışma saati diye okunuyor",
+   "simdiki": "وقت العمل",
+   "oneri": "وقت العمل الفعلي",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": []
+}

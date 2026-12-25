@@ -190,6 +190,7 @@
   }
   .baslik { min-height: 84px; padding-block: 10px; }
   .secici {
+    flex-shrink: 0;
     max-width: 47%;
     border: 1px solid var(--kenarlik);
     padding: 0 12px;
@@ -200,7 +201,7 @@
     font-weight: 600;
     gap: 6px;
   }
-  .secici-ad { min-width: 0; white-space: nowrap; }
+  .secici-ad { min-width: 0; line-height: 1.15; text-align: start; }
   .secici :global(svg), .arac :global(svg) { color: var(--vurgu-yazi); }
   .devam {
     position: relative;

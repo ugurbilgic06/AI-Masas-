@@ -1,0 +1,327 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.",
+   "eski": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan sürer.",
+   "yeni": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan devam eder.",
+   "sinif": "dilbilgisi",
+   "neden": "\"Hoca sürer\" nesnesiz kalıyor; anlam eksik.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kendine bak:",
+   "eski": "Kendine bak:",
+   "yeni": "Kendini kontrol et:",
+   "sinif": "anlam",
+   "neden": "\"Kendine bak\" deyim olarak \"sağlığına dikkat et\" demek.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Sürenin %{0}'inde çaldın",
+   "eski": "Sürenin %{0}'inde çaldın",
+   "yeni": "Sürenin %{0} kadarında çaldın",
+   "sinif": "dilbilgisi",
+   "neden": "\"'inde\" eki 40, 10, 100 gibi sayılara uymuyor.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür.",
+   "eski": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığınız yerden sürdürür.",
+   "yeni": "Uygulamadan çıktığın için dersi duraklattım. Döndüğünde hoca kaldığın yerden sürdürür.",
+   "sinif": "hitap",
+   "neden": "Sen hitabının içinde \"kaldığınız\" siz gibi okunuyor.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Uygulamaya döndüğünde hoca kaldığınız yerden sürer.",
+   "eski": "Uygulamaya döndüğünde hoca kaldığınız yerden sürer.",
+   "yeni": "Uygulamaya döndüğünde hoca kaldığın yerden sürdürür.",
+   "sinif": "hitap",
+   "neden": "Sen/siz karışıyor; \"hoca sürer\" de yanlış fiil.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "eksik",
+   "eski": "eksik",
+   "yeni": "eksilmiş",
+   "sinif": "terim",
+   "neden": "dim akoru: MEB programında \"eksilmiş\"; \"eksik\" yarım sanılır.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} uzun notada perde oynadı",
+   "eski": "{0} uzun notada perde oynadı",
+   "yeni": "Uzun {0} notasında perde oynadı",
+   "sinif": "dilbilgisi",
+   "neden": "{0} nota adı; \"La uzun notada\" bozuk tamlama.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} uzun notada ses düzeyi dalgalandı",
+   "eski": "{0} uzun notada ses düzeyi dalgalandı",
+   "yeni": "Uzun {0} notasında ses düzeyi dalgalandı",
+   "sinif": "dilbilgisi",
+   "neden": "{0} nota adı; \"La uzun notada\" bozuk tamlama.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruşun {1} tanesi pes çıktı",
+   "eski": "{0} vuruşun {1} tanesi pes çıktı",
+   "yeni": "{0} vuruşlarının {1} tanesi pes çıktı",
+   "sinif": "anlam",
+   "neden": "\"Tek vuruşun 3 tanesi\" tek bir vuruş gibi okunuyor.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruşun {1} tanesi tiz çıktı",
+   "eski": "{0} vuruşun {1} tanesi tiz çıktı",
+   "yeni": "{0} vuruşlarının {1} tanesi tiz çıktı",
+   "sinif": "dilbilgisi",
+   "neden": "{0} vuruş adı; M570 ile aynı tamlama kusuru.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan yalnız dakika alabilirsin.",
+   "eski": "Abonelik istemiyorsan yalnız dakika alabilirsin.",
+   "yeni": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "sinif": "fiyat",
+   "neden": "\"yalnız dakika\" belirsiz; tek seferlik olduğu yazmıyor.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür.",
+   "eski": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığınız yerden sürdürür.",
+   "yeni": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığın yerden sürdürür.",
+   "sinif": "hitap",
+   "neden": "Sen hitabının içinde \"kaldığınız\" siz gibi okunuyor.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.",
+   "eski": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığınız yerden sürdürür.",
+   "yeni": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
+   "sinif": "hitap",
+   "neden": "Sen hitabının içinde \"kaldığınız\" siz gibi okunuyor.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "eski": "{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "yeni": "{0} konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
+   "sinif": "hitap",
+   "neden": "Sen hitabının içinde \"kaldığınız\" siz gibi okunuyor.",
+   "elestiri": "Eleştiri turunda bulundu.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "eski": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "yeni": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
+   "sinif": "hitap",
+   "neden": "Sen hitabının içinde \"kaldığınız\" siz gibi okunuyor.",
+   "elestiri": "Eleştiri turunda bulundu.",
+   "not": "Türkçe metin aynı zamanda anahtardır: koda ve bütün sözlüklere birlikte işlendi."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "sus",
+   "eski": "sus",
+   "yeni": "es",
+   "neden": "Aynı kavram M212'de \"Es\"; ikisi de doğru, tek sözcük olsa iyi."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "arttırma",
+   "eski": "arttırma",
+   "yeni": "artırma",
+   "neden": "Yaygın yazım \"artırma\"; ders içeriği ve şema okuyucu \"arttırma\"ya bağlı, birlikte değişmeli."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "ABD: sık iğne (sc), ikili trabzan (dc)",
+   "eski": "ABD: sık iğne (sc), ikili trabzan (dc)",
+   "yeni": "ABD: sık iğne (sc), çubuk (dc)",
+   "neden": "Uygulamanın kalanı \"çubuk\" diyor; satır yalnız İngilizce arayüzde görünür."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "BK: sık iğne (dc), ikili trabzan (tr)",
+   "eski": "BK: sık iğne (dc), ikili trabzan (tr)",
+   "yeni": "BK: sık iğne (dc), çubuk (tr)",
+   "neden": "Uygulamanın kalanı \"çubuk\" diyor; satır yalnız İngilizce arayüzde görünür."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu gir, ikinize de {0}'ar dk.",
+   "eski": "Arkadaşının kodunu gir, ikinize de {0}'ar dk.",
+   "yeni": "Arkadaşının kodunu gir, ikinize de {0} dk eklensin.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu yaz. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Arkadaşının kodunu yaz. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "yeni": "Arkadaşının kodunu yaz. {0} dakika şefle pişirince ikinize de {1} dakika eklenir.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
+   "eski": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
+   "yeni": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0} dakika eklenir.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "yeni": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "yeni": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1} dakika eklenir.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ya da arkadaşını davet et: ikinize {0}'ar dk",
+   "eski": "Ya da arkadaşını davet et: ikinize {0}'ar dk",
+   "yeni": "Ya da arkadaşını davet et: ikinize de {0} dk",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "İkinize de {0}'ar dakika canlı şef.",
+   "yeni": "İkinize de {0} dakika canlı şef.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {n}'ar dakika eklenir.",
+   "eski": "Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {n}'ar dakika eklenir.",
+   "yeni": "Bu cihazdaki ücretsiz canlı ders süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {n} dakika eklenir.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Ya da arkadaşını davet et: ikinize {n}'ar dk",
+   "eski": "Ya da arkadaşını davet et: ikinize {n}'ar dk",
+   "yeni": "Ya da arkadaşını davet et: ikinize de {n} dk",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Arkadaşının kodunu gir, ikinize de {n}'ar dk.",
+   "eski": "Arkadaşının kodunu gir, ikinize de {n}'ar dk.",
+   "yeni": "Arkadaşının kodunu gir, ikinize de {n} dk eklensin.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "İkinize de {n}'ar dakika canlı ders.",
+   "eski": "İkinize de {n}'ar dakika canlı ders.",
+   "yeni": "İkinize de {n} dakika canlı ders.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Arkadaşının kodunu yaz. {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.",
+   "eski": "Arkadaşının kodunu yaz. {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.",
+   "yeni": "Arkadaşının kodunu yaz. {esik} dakika ders yapınca ikinize de {dk} dakika eklenir.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenecek.",
+   "eski": "Girdiğin davet kodu kayıtlı. {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenecek.",
+   "yeni": "Girdiğin davet kodu kayıtlı. {esik} dakika ders yapınca ikinize de {dk} dakika eklenecek.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.",
+   "eski": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {esik} dakika ders yapınca ikinize de {dk}'ar dakika eklenir.",
+   "yeni": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {esik} dakika ders yapınca ikinize de {dk} dakika eklenir.",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "yeni": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2} dakika eklenir. https://{3}/i/davet",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Atölyem'de canlı el işi hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {kod} yaz; ilk {esik} dakikandan sonra ikimize de {dk}'ar dakika eklenir. {adres}",
+   "eski": "Atölyem'de canlı el işi hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {kod} yaz; ilk {esik} dakikandan sonra ikimize de {dk}'ar dakika eklenir. {adres}",
+   "yeni": "Atölyem'de canlı el işi hocası var: kameranı açıyorsun, işine bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {kod} yaz; ilk {esik} dakikandan sonra ikimize de {dk} dakika eklenir. {adres}",
+   "neden": "'ar eki 10 ve 30'a uyar; davet süresi 5, 15 ya da 20 olursa bozulur."
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tutuş, pençe eli ve eşit doğrama.",
+   "soru": "\"pençe eli\" yerleşik mi, \"pençe tutuşu\" mu? Tarif içeriği de \"pençe eli\" diyor.",
+   "kaynak": "https://www.zwilling.com/tr/magazin/bicaklar-hakkinda-her-sey/cutting-techniques.html (terim geçmiyor)"
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Kol tepesi kol oyuğundan kısa kaldı; kolu dikerken hafifçe esnet.",
+   "soru": "Kolun üst eğrisi için \"kol tepesi\" yeterince anlaşılır mı?",
+   "kaynak": "https://maol.meb.gov.tr/web/mem/alanlar/giyim/dbf/kalip_hazirlama_teknikleri.pdf (terim geçmiyor)"
+  },
+  {
+   "uygulama": "atolyem",
+   "anahtar": "Kol boyu kol tepesinden kısa olamaz; biraz uzatıldı.",
+   "soru": "A629 ile aynı: \"kol tepesi\" terimi.",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "soru": "\"konuştuklarınızı, kaldığınız yerden\" şef ve kullanıcı birlikte; bilerek çoğul bırakıldı.",
+   "kaynak": "kod: Canli.svelte"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığınız yerden sürdürecek.",
+   "soru": "S746 ile aynı; bilerek çoğul bırakıldı.",
+   "kaynak": "kod: Canli.svelte"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu gir, ikinize de {0}'ar dk.",
+   "soru": "Davet süresi canlıda kaç dakika? 10 ya da 30 ise \"'ar\" eki doğru.",
+   "kaynak": "kod: sunucu/worker.js davet_sn (varsayılan 0)"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "eksilmiş akor",
+   "adres": "https://tymm.meb.gov.tr/muzik-okullari-muziksel-isitme-okuma-yazma-dersi/unite/1058"
+  }
+ ]
+}

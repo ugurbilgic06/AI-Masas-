@@ -1,0 +1,2829 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika al; süresi dolmaz.",
+   "eski": "Pas envie d'abonnement ? Achète des minutes en une fois, elles n'expirent jamais.",
+   "yeni": "Pas envie d'abonnement ? Opte pour un achat unique de minutes : elles n'expirent jamais.",
+   "sinif": "fiyat",
+   "neden": "\"en une fois\" tek seferlik alımı anlatmıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bana uygun olanı bul",
+   "eski": "Trouve celui qui me convient",
+   "yeni": "Trouver celui qui me convient",
+   "sinif": "tutarlilik",
+   "neden": "Düğmeler mastar; \"Trouve… me\" kişi karışıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Başlangıç çalgısı yaklaşık 100 doların altında olanlar.",
+   "eski": "Instruments de débutant à environ moins de 100 $.",
+   "yeni": "Instruments de débutant à moins de 100 $ environ.",
+   "sinif": "dogallik",
+   "neden": "\"environ moins de\" bozuk söz dizimi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Başlangıç: {0}",
+   "eski": "Débuter : {0}",
+   "yeni": "Difficulté : {0}",
+   "sinif": "dogallik",
+   "neden": "\"Débuter : Début facile\" yinelemesi oluşuyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bir bölge seç ya da hepsine açık ol.",
+   "eski": "Choisis une région, ou reste ouvert à toutes.",
+   "yeni": "Choisis une région, ou garde-les toutes.",
+   "sinif": "hitap",
+   "neden": "\"ouvert\" yalnız erkeğe sesleniyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bu mağaza hesabında etkin bir Müzik Hocam aboneliği bulunamadı.",
+   "eski": "Aucun abonnement Mon Prof de Musique actif n'a été trouvé sur ce compte.",
+   "yeni": "Aucun abonnement Mon Prof de Musique actif n'a été trouvé sur ce compte de store.",
+   "sinif": "anlam",
+   "neden": "Mağaza hesabı eksikti; uygulamada hesap yok"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.",
+   "eski": null,
+   "yeni": "Le prof en direct fonctionne avec Gemini, le modèle d'IA de Google. Pendant une leçon, ta voix et les images de ta caméra sont envoyées à OpenRouter (États-Unis) et à Google, dont les serveurs peuvent se trouver à l'étranger ; Mon Prof de Musique ne les enregistre pas. Google peut conserver les données envoyées jusqu'à 55 jours selon ses propres conditions pour prévenir les abus. Ton téléphone n'attribue pas de score dans cette leçon. Tu peux couper ton micro pendant que tu t'exerces de ton côté.",
+   "sinif": "anlam",
+   "neden": "Çeviri yoktu; ortak kısım M133'ten"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Dinle, birlikte çal, sen çal",
+   "eski": "Écoute, joue ensemble, à toi",
+   "yeni": "Écoute, on joue ensemble, puis à toi",
+   "sinif": "dilbilgisi",
+   "neden": "\"joue ensemble\" tekil özneyle yanlış"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Emin değilim",
+   "eski": "Je ne suis pas sûr",
+   "yeni": "Je ne sais pas trop",
+   "sinif": "hitap",
+   "neden": "\"sûr\" yalnız eril"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hazırım",
+   "eski": "Je suis prêt",
+   "yeni": "C'est bon pour moi",
+   "sinif": "hitap",
+   "neden": "\"prêt\" yalnız eril"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hoca ilerlemeni hatırlar, bir sonraki derste oradan devam eder.",
+   "eski": "Le prof se souvient de ta progression et reprend là où tu t'es arrêté la fois suivante.",
+   "yeni": "Le prof se souvient de ta progression et reprend au même endroit à la leçon suivante.",
+   "sinif": "dogallik",
+   "neden": "\"arrêté la fois suivante\" yanlış okunuyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar · {0} dk kaldı",
+   "eski": "Ton prof te parle de son histoire et de son son, et répond à tes questions · {0} min restantes",
+   "yeni": "Ton prof te parle de son histoire et de sa sonorité, et répond à tes questions · {0} min restantes",
+   "sinif": "dogallik",
+   "neden": "\"son son\" kulak tırmalıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocan bu enstrümanın tarihini ve sesini anlatır, sorularını yanıtlar.",
+   "eski": "Ton prof te parle de son histoire et de son son, et répond à tes questions.",
+   "yeni": "Ton prof te parle de son histoire et de sa sonorité, et répond à tes questions.",
+   "sinif": "dogallik",
+   "neden": "\"son son\" kulak tırmalıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kaldığın yerden",
+   "eski": "Reprends là où tu t'es arrêté",
+   "yeni": "Reprends là où tu en étais",
+   "sinif": "hitap",
+   "neden": "\"arrêté\" yalnız eril"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kaldığın yerden devam",
+   "eski": "Reprendre là où tu t'es arrêté",
+   "yeni": "Reprendre là où tu en étais",
+   "sinif": "hitap",
+   "neden": "\"arrêté\" yalnız eril"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kalın tokmak",
+   "eski": "Maillet épais",
+   "yeni": "Mailloche épaisse",
+   "sinif": "terim",
+   "neden": "M192'de tokmak = mailloche; \"maillet\" sapıyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Pes",
+   "eski": "Trop bas",
+   "yeni": "Grave",
+   "sinif": "terim",
+   "neden": "Vuruş adı olarak da kullanılıyor; \"Trop bas\" yanlıştı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Tiz",
+   "eski": "Trop haut",
+   "yeni": "Aigu",
+   "sinif": "terim",
+   "neden": "Vuruş adı olarak da kullanılıyor; \"Trop haut\" yanlıştı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Süren işlemiyor. Hazır olunca Devam'a bas.",
+   "eski": "Ton temps ne défile pas. Appuie sur Continuer quand tu es prêt.",
+   "yeni": "Ton temps ne défile pas. Appuie sur Continuer pour reprendre.",
+   "sinif": "hitap",
+   "neden": "\"prêt\" yalnız eril"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.",
+   "eski": null,
+   "yeni": "Ton téléphone n'attribue pas de score dans cette leçon. Passe à l'étape suivante quand tu veux.",
+   "sinif": "anlam",
+   "neden": "Çeviri yoktu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Yay çekmek",
+   "eski": "Tirer un archet",
+   "yeni": "Jouer à l'archet",
+   "sinif": "terim",
+   "neden": "\"Tirer un archet\" deyim değil"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "ek dakika, süresi dolmaz.",
+   "eski": "suppl., n'expire jamais.",
+   "yeni": "suppl., n'expirent jamais.",
+   "sinif": "dilbilgisi",
+   "neden": "Özne dakikalar, çoğul olmalı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} enstrümanı göster",
+   "eski": "Afficher {0} instruments",
+   "yeni": {
+    "one": "Afficher {0} instrument",
+    "other": "Afficher {0} instruments"
+   },
+   "sinif": "bicim",
+   "neden": "1 için tekil gerekir"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} sonuç",
+   "eski": "{0} résultats",
+   "yeni": {
+    "one": "{0} résultat",
+    "other": "{0} résultats"
+   },
+   "sinif": "bicim",
+   "neden": "1 için tekil gerekir"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} gün seri",
+   "eski": "Série de {0} jours",
+   "yeni": {
+    "one": "Série de {0} jour",
+    "other": "Série de {0} jours"
+   },
+   "sinif": "bicim",
+   "neden": "1 için tekil gerekir"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} ile başla",
+   "eski": "Commencer avec {0}",
+   "yeni": "Commencer avec : {0}",
+   "sinif": "dilbilgisi",
+   "neden": "Çalgı adı tanımlıksız geliyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruş duyulmadı",
+   "eski": {
+    "one": "{0} temps non entendu",
+    "other": "{0} temps non entendus"
+   },
+   "yeni": {
+    "one": "{0} coup non entendu",
+    "other": "{0} coups non entendus"
+   },
+   "sinif": "terim",
+   "neden": "Vuruş ölçü zamanı (temps) değil; M547 \"coup\""
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruş, {1} farklı nota",
+   "eski": {
+    "one": "{0} temps, {1} notes différentes",
+    "other": "{0} temps, {1} notes différentes"
+   },
+   "yeni": {
+    "one": "{0} attaque, {1} notes différentes",
+    "other": "{0} attaques, {1} notes différentes"
+   },
+   "sinif": "terim",
+   "neden": "\"temps\" ölçü birimi; burada çalınan vuruş"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0}/{1} vuruş zamanında",
+   "eski": "{0}/{1} temps en place",
+   "yeni": "{0}/{1} coups en place",
+   "sinif": "terim",
+   "neden": "Vuruş ölçü zamanı (temps) değil"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruşlarının {1} tanesi pes çıktı",
+   "eski": "{1} des coups de {0} ont sonné grave",
+   "yeni": "Frappes {0} trop graves : {1}",
+   "sinif": "dilbilgisi",
+   "neden": "1 için bozuluyordu; \"des coups\" anlaşılmıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruşlarının {1} tanesi tiz çıktı",
+   "eski": "{1} des coups de {0} ont sonné aigu",
+   "yeni": "Frappes {0} trop aiguës : {1}",
+   "sinif": "dilbilgisi",
+   "neden": "1 için bozuluyordu; \"des coups\" anlaşılmıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Çalındığı yerler: {0}",
+   "eski": "Joué en : {0}",
+   "yeni": "Pays où l'on en joue : {0}",
+   "sinif": "dilbilgisi",
+   "neden": "\"Joué en : Japon\" bozuk"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ölçümü bitir",
+   "eski": "Terminer la mesure",
+   "yeni": "Terminer l'accordage",
+   "sinif": "anlam",
+   "neden": "\"mesure\" müzikte ölçü; \"ölçüyü bitir\" okunuyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Önce dinle, sonra hocayla birlikte çal, en son tek başına çal.",
+   "eski": "Écoute d'abord, joue ensuite avec le prof, puis joue seul.",
+   "yeni": "Écoute d'abord, joue ensuite avec le prof, puis en solo.",
+   "sinif": "hitap",
+   "neden": "\"seul\" yalnız eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": ", tamamlandı",
+   "eski": ", terminé",
+   "yeni": ", terminée",
+   "sinif": "dilbilgisi",
+   "neden": "Étape dişil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aktif süre",
+   "eski": "Temps de préparation",
+   "yeni": "Temps actif",
+   "sinif": "anlam",
+   "neden": "\"Temps de préparation\" ön hazırlık demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aradığın bu değil mi?",
+   "eski": "Ce n’est pas ce que tu cherches ?",
+   "yeni": "Ce n'est pas ce que tu cherches ?",
+   "sinif": "yazim",
+   "neden": "Kesme işareti ötekilerle aynı olsun"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir ses gelmedi, sohbeti kapattım. İstediğinde yeniden sorabilirsin.",
+   "eski": "Aucun son depuis un moment, j'ai fermé la discussion. Réessaie quand tu veux.",
+   "yeni": "Aucun son depuis un moment, j'ai fermé la discussion. Reviens poser tes questions quand tu veux.",
+   "sinif": "anlam",
+   "neden": "\"Réessaie\" hata sanılıyor; yeniden sorma daveti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sohbet bitti. İstediğinde yeniden sorabilirsin.",
+   "eski": "Discussion terminée. Réessaie quand tu veux.",
+   "yeni": "Discussion terminée. Reviens poser tes questions quand tu veux.",
+   "sinif": "anlam",
+   "neden": "\"Réessaie\" hata sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıkınca sohbet kapandı. İstediğinde yeniden sorabilirsin.",
+   "eski": "Discussion fermée suite à la sortie de l'app. Réessaie quand tu veux.",
+   "yeni": "Discussion fermée suite à la sortie de l'app. Reviens poser tes questions quand tu veux.",
+   "sinif": "anlam",
+   "neden": "\"Réessaie\" hata sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.",
+   "eski": "Ton temps gratuit avec le chef pour ce mois-ci est terminé. Il sera réinitialisé le mois prochain.",
+   "yeni": "Ton temps gratuit avec le chef pour ce mois-ci est épuisé. Il sera renouvelé le mois prochain.",
+   "sinif": "fiyat",
+   "neden": "\"réinitialisé\" yerine S824'teki \"renouvelé\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.",
+   "eski": "Ton temps gratuit avec le chef pour aujourd'hui est épuisé. Il sera rechargé demain.",
+   "yeni": "Ton temps gratuit avec le chef pour aujourd'hui est épuisé. Il sera renouvelé demain.",
+   "sinif": "fiyat",
+   "neden": "Yenilenme hep \"renouvelé\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz canlı şef süren doldu.",
+   "eski": "Ton temps de chef en direct gratuit est écoulé.",
+   "yeni": "Ton temps gratuit avec le chef en direct est écoulé.",
+   "sinif": "fiyat",
+   "neden": "\"chef en direct gratuit\" yanlış okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif {0} değil.",
+   "eski": "Cette recette n'est pas {0}.",
+   "yeni": "Cette recette ne convient pas à un régime {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "\"recette… végétarien\" uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "Cette recette contient {0}, que tu souhaites éviter.",
+   "yeni": "Ingrédients à éviter pour toi dans cette recette : {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "\"contient gluten\" tanımlıksız kalıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.",
+   "eski": "Il faut encore environ {0} minutes pour terminer cette recette.",
+   "yeni": {
+    "one": "Il faut encore environ {0} minute pour terminer cette recette.",
+    "other": "Il faut encore environ {0} minutes pour terminer cette recette."
+   },
+   "sinif": "bicim",
+   "neden": "1 için tekil gerekir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Tu as épuisé tes crédits chef pour aujourd'hui. Tu peux ajouter les ingrédients par écrit.",
+   "yeni": "Ta limite quotidienne avec le chef est atteinte. Tu peux saisir les ingrédients à la main.",
+   "sinif": "anlam",
+   "neden": "\"crédits\" satın alınan hak sanılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "La photo du frigo n'est pas encore disponible. Tu peux ajouter les ingrédients par écrit.",
+   "yeni": "La photo du frigo n'est pas encore disponible. Tu peux saisir les ingrédients à la main.",
+   "sinif": "dogallik",
+   "neden": "\"ajouter par écrit\" resmî dilekçe gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla şu an kapalı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "La photo du frigo est actuellement désactivée. Tu peux ajouter les ingrédients par écrit.",
+   "yeni": "La photo du frigo est actuellement désactivée. Tu peux saisir les ingrédients à la main.",
+   "sinif": "dogallik",
+   "neden": "\"ajouter par écrit\" resmî dilekçe gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.",
+   "eski": "La livraison n'est pas encore disponible dans ton pays. Tu peux ajouter les ingrédients à ta liste de courses et la partager.",
+   "yeni": "Les courses en ligne ne sont pas encore disponibles dans ton pays. Tu peux ajouter les ingrédients à ta liste de courses et la partager.",
+   "sinif": "anlam",
+   "neden": "Teslimat değil, market bağlantısı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme hakkın: {0} tarif.",
+   "eski": {
+    "one": "Ton solde d'essai : {0} recette.",
+    "other": "Ton solde d'essai : {0} recettes."
+   },
+   "yeni": {
+    "one": "Essai : encore {0} recette.",
+    "other": "Essai : encore {0} recettes."
+   },
+   "sinif": "dogallik",
+   "neden": "\"solde d'essai\" banka dili"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ders {0}",
+   "eski": "Leçon {0}",
+   "yeni": "Cours {0}",
+   "sinif": "tutarlilik",
+   "neden": "Uygulamada ders hep \"cours\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Doyurucu",
+   "eski": "Gourmand",
+   "yeni": "Copieux",
+   "sinif": "anlam",
+   "neden": "\"Gourmand\" doyurucu değil, keyiflik demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin?",
+   "eski": "Tu es sûr ?",
+   "yeni": "Tu confirmes ?",
+   "sinif": "hitap",
+   "neden": "\"sûr\" yalnız eril; S511 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, her şey silinir",
+   "eski": "Tu es sûr ? Appuie à nouveau pour tout effacer",
+   "yeni": "Tu confirmes ? Appuie à nouveau pour tout effacer",
+   "sinif": "hitap",
+   "neden": "\"sûr\" yalnız eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, şefin hafızası silinir",
+   "eski": "Tu es sûr ? Touche à nouveau pour effacer la mémoire du chef",
+   "yeni": "Tu confirmes ? Touche à nouveau pour effacer la mémoire du chef",
+   "sinif": "hitap",
+   "neden": "\"sûr\" yalnız eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlerleme silinecek. Emin misin? Tekrar dokun",
+   "eski": "La progression sera supprimée. Sûr ? Touche à nouveau",
+   "yeni": "La progression sera supprimée. Tu confirmes ? Touche à nouveau",
+   "sinif": "hitap",
+   "neden": "\"Sûr ?\" eril ve kopuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Silinecek. Emin misin? Tekrar dokun",
+   "eski": "Suppression en cours. Tu confirmes ? Touche à nouveau",
+   "yeni": "Suppression définitive. Tu confirmes ? Touche à nouveau",
+   "sinif": "anlam",
+   "neden": "\"Suppression en cours\" siliniyor diyordu",
+   "elestiri": "\"L'entrée\" yemek uygulamasında başlangıç yemeği diye okunur"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin olmadığım yerler",
+   "eski": "Doutes identifiés",
+   "yeni": "Points incertains",
+   "sinif": "dogallik",
+   "neden": "\"Doutes identifiés\" makine dili"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerine eklendi. Mutfak'ta Favorilerim rafında.",
+   "eski": "Ajouté à tes favoris. Retrouve-le dans Cuisine, section Favoris.",
+   "yeni": "Ajouté à tes favoris. Retrouve-le dans Cuisine, section « Mes favoris ».",
+   "sinif": "tutarlilik",
+   "neden": "Raf adı S261 ile aynı olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hatırlat",
+   "eski": "Rappeler",
+   "yeni": "Me le rappeler",
+   "sinif": "anlam",
+   "neden": "\"Rappeler\" geri ara diye okunur"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yeri hatırlatayım mı?",
+   "eski": "Veux-tu que je te rappelle où tu t'es arrêté ?",
+   "yeni": "Veux-tu que je te rappelle où tu en étais ?",
+   "sinif": "hitap",
+   "neden": "\"arrêté\" yalnız eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeye kaldığın yerden devam edebilirsin.",
+   "eski": "Tu peux reprendre la cuisine là où tu t'étais arrêté.",
+   "yeni": "Tu peux reprendre la recette là où tu en étais.",
+   "sinif": "hitap",
+   "neden": "\"arrêté\" yalnız eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kısa teknik dersler. Şef ellerine bakar, tutuşunu ve hızını yerinde düzeltir.",
+   "eski": "Des cours techniques courts. Le chef observe tes mains et corrige ta prise ainsi que ton geste en direct.",
+   "yeni": "Des cours techniques courts. Le chef observe tes mains et corrige ta prise et ta vitesse en direct.",
+   "sinif": "anlam",
+   "neden": "Hız (vitesse) \"geste\" olmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kıvam tutmadı",
+   "eski": "La texture n'a pas pris",
+   "yeni": "Texture ratée",
+   "sinif": "dogallik",
+   "neden": "Doku \"prendre\" ile söylenmez"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.",
+   "eski": "Il évalue la texture, la couleur, la dorure et lance le minuteur pendant les temps de pause.",
+   "yeni": "Il évalue la texture, la couleur, la dorure et lance le minuteur pendant les temps d'attente.",
+   "sinif": "anlam",
+   "neden": "Bekleme, mola değil; S74 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Okundu · {0} adım",
+   "eski": {
+    "one": "Numérisé · {0} étape",
+    "other": "Numérisé · {0} étapes"
+   },
+   "yeni": {
+    "one": "Recette lue · {0} étape",
+    "other": "Recette lue · {0} étapes"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma hep \"lecture\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "La numérisation de recettes est très sollicitée aujourd'hui. Réessaie demain.",
+   "yeni": "La lecture de recettes est très sollicitée aujourd'hui. Réessaie demain.",
+   "sinif": "tutarlilik",
+   "neden": "\"numérisation\" / \"lecture\" karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.",
+   "eski": "La numérisation de recettes n'est pas encore disponible. Réessaie dans un instant.",
+   "yeni": "La lecture de recettes n'est pas encore disponible. Réessaie dans un instant.",
+   "sinif": "tutarlilik",
+   "neden": "\"numérisation\" / \"lecture\" karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma şu an kapalı.",
+   "eski": "La numérisation de recettes est indisponible pour le moment.",
+   "yeni": "La lecture de recettes est indisponible pour le moment.",
+   "sinif": "tutarlilik",
+   "neden": "\"numérisation\" / \"lecture\" karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "La numérisation de recettes est ouverte tous les jours pour les membres {0}. Tu peux continuer à cuisiner avec tes recettes enregistrées.",
+   "yeni": "La lecture de recettes est disponible tous les jours {0}. Tu peux continuer à cuisiner avec tes recettes enregistrées.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} \"avec la formule…\" ile birleşmiyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Baş Şef planında",
+   "eski": "Avec la formule Head Chef",
+   "yeni": "avec la formule Head Chef",
+   "sinif": "dilbilgisi",
+   "neden": "Yalnız S566 cümlesinin içine giriyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "Dans les forfaits Chef et Head Chef",
+   "yeni": "avec les formules Chef et Head Chef",
+   "sinif": "tutarlilik",
+   "neden": "Plan hep \"formule\"; S566 içine giriyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşılamadı. Bir daha dener misin?",
+   "eski": "Échec du partage. Réessaie un instant ?",
+   "yeni": "Échec du partage. Tu veux réessayer ?",
+   "sinif": "dilbilgisi",
+   "neden": "\"Réessaie un instant ?\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an hazırlanamadı. Bir daha dener misin?",
+   "eski": "Impossible de générer la recette pour l'instant. Réessaie un instant ?",
+   "yeni": "Impossible de générer la recette pour l'instant. Tu veux réessayer ?",
+   "sinif": "dilbilgisi",
+   "neden": "\"Réessaie un instant ?\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "Je n'ai pas pu extraire assez d'étapes de la recette. Essaie de photographier la page entière, bien droite et de près ?",
+   "yeni": "Je n'ai pas pu extraire assez d'étapes de la recette. Peux-tu photographier la page entière, bien droite et de près ?",
+   "sinif": "dilbilgisi",
+   "neden": "Emir kipi soru işaretiyle bitiyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdiklerin",
+   "eski": "Plats cuisinés",
+   "yeni": "Tes plats",
+   "sinif": "anlam",
+   "neden": "\"Plats cuisinés\" hazır yemek demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdim",
+   "eski": "J'ai cuisiné",
+   "yeni": "Je l'ai cuisiné",
+   "sinif": "dilbilgisi",
+   "neden": "\"J'ai cuisiné\" nesnesiz kalıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Cuisiné : {0}. Avec mon chef IA en direct sur Sofrato : {1}",
+   "yeni": "J'ai cuisiné : {0}. Avec mon chef IA en direct sur Sofrato : {1}",
+   "sinif": "dogallik",
+   "neden": "\"Cuisiné :\" kopuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "Tu peux le dire au chef pendant la cuisson ; il se fie à ta recette.",
+   "yeni": "Tu peux le dire au chef pendant que tu cuisines ; il se fie à ta recette.",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme",
+   "eski": "Cuisson",
+   "yeni": "En cuisine",
+   "sinif": "terim",
+   "neden": "Ayar başlığı; \"Cuisson\" ısıyla pişme"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme bitti · {0}",
+   "eski": "Cuisson terminée · {0}",
+   "yeni": "Session terminée · {0}",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme bitti.",
+   "eski": "Cuisson terminée.",
+   "yeni": "Session terminée.",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme duraklatıldı.",
+   "eski": "Cuisson en pause.",
+   "yeni": "Session en pause.",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme durdu.",
+   "eski": "Cuisson arrêtée.",
+   "yeni": "Session arrêtée.",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeyi bitir",
+   "eski": "Terminer la cuisson",
+   "yeni": "Terminer la session",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeden bir gün sonra kısa bir bildirim gelir.",
+   "eski": "Une brève notification arrive le lendemain de la cuisson.",
+   "yeni": "Une brève notification arrive le lendemain de ta session de cuisine.",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeye devam et",
+   "eski": "Continuer la cuisson",
+   "yeni": "Continuer à cuisiner",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeye dön",
+   "eski": "Reprendre la cuisson",
+   "yeni": "Reprendre la recette",
+   "sinif": "terim",
+   "neden": "\"Cuisson\" ısıyla pişme; burada oturum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Serbest pişirme",
+   "eski": "Cuisson libre",
+   "yeni": "Cuisine libre",
+   "sinif": "terim",
+   "neden": "\"Cuisson libre\" anlamsız"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sabırlı ev şefi",
+   "eski": "Chef maison patient",
+   "yeni": "Cuisinière patiente",
+   "sinif": "dogallik",
+   "neden": "Ada kadın; \"Chef maison\" anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sıcak ve sakin. Acele ettirmez, tereddüt ettiğinde cesaret verir, küçük başarıları kutlar.",
+   "eski": "Chaleureux et posé. Ne te presse jamais, t'encourage en cas de doute et fête chaque petite réussite.",
+   "yeni": "Chaleureuse et posée. Elle ne te presse jamais, t'encourage en cas de doute et fête chaque petite réussite.",
+   "sinif": "dilbilgisi",
+   "neden": "Ada kadın; \"Ne te presse jamais\" emir okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra",
+   "eski": "Table",
+   "yeni": "Repas",
+   "sinif": "terim",
+   "neden": "\"Table\" mobilya okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra kur",
+   "eski": "Dresser la table",
+   "yeni": "Composer un repas",
+   "sinif": "anlam",
+   "neden": "\"Dresser la table\" tabak dizmek; özellik menü kurma"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofradan çıkar: {0}",
+   "eski": "Retirer de la table : {0}",
+   "yeni": "Retirer du repas : {0}",
+   "sinif": "tutarlilik",
+   "neden": "Sofra = repas"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofraya ekle: {0}",
+   "eski": "Ajouter à la table : {0}",
+   "yeni": "Ajouter au repas : {0}",
+   "sinif": "tutarlilik",
+   "neden": "Sofra = repas"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofraya yemek ekle",
+   "eski": "Ajouter un plat au menu",
+   "yeni": "Ajouter un plat au repas",
+   "sinif": "tutarlilik",
+   "neden": "Sofra = repas; \"menu\" haftalık menü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Menu de table Sofrato",
+   "yeni": "Liste de courses du repas Sofrato",
+   "sinif": "anlam",
+   "neden": "Paylaşılan alışveriş listesi, menü değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Özel gün sofrası",
+   "eski": "Table de fête",
+   "yeni": "Repas de fête",
+   "sinif": "tutarlilik",
+   "neden": "Sofra = repas"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Sur Sofrato, il y a un chef IA en direct : pose ton téléphone sur le plan de travail, il regarde ta casserole et te guide à la voix étape par étape. Dans l'application, saisis {0} sous Compte > J'ai un code d'invitation ; après tes {1} premières minutes, nous recevons chacun {2} minutes de plus. https://{3}/i/davet",
+   "yeni": "Sur Sofrato, il y a un chef IA en direct : pose ton téléphone sur le plan de travail, il regarde ta casserole et te guide à la voix étape par étape. Dans l'application, saisis {0} sous Compte > J'ai un code de parrainage ; après tes {1} premières minutes, nous recevons chacun {2} minutes de plus. https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "Andığı düğme S174'le aynı olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da · {0}/{1} adım",
+   "eski": "Sur Sofrato · {0}/{1} étape",
+   "yeni": "Sur Sofrato · {0}/{1} étapes",
+   "sinif": "dilbilgisi",
+   "neden": "Çoğul olmalı; S795 gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Toplam {0}",
+   "eski": "Total {0}",
+   "yeni": "Total : {0}",
+   "sinif": "yazim",
+   "neden": "İki nokta gerekli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefini kullanmak için uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp tekrar dene.",
+   "eski": "Pour utiliser le chef IA, le store d'applications doit partager ta tranche d'âge. Vérifie le paramètre d'âge de ton compte et réessaie.",
+   "yeni": "Pour utiliser le chef IA, le store de ton téléphone doit partager ta tranche d'âge. Vérifie le paramètre d'âge de ton compte de store et réessaie.",
+   "sinif": "dogallik",
+   "neden": "\"store d'applications\" yok; mağaza hesabı belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adımın {1} tanesi bitti",
+   "eski": "{1} sur {0} étapes terminées",
+   "yeni": "Étapes terminées : {1} sur {0}",
+   "sinif": "dilbilgisi",
+   "neden": "Doğal sıra; dişil uyum açık",
+   "elestiri": "{1}=1 olunca \"1 étapes sur 5 terminées\" çıkıyor; çoğulu {0} seçtiği için çoğul nesnesi çözmez"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "L'achat de minutes supplémentaires est ponctuel et n'engage aucun abonnement. Le paiement est prélevé sur ton compte {0} à la confirmation d'achat. Sans date d'expiration : tes minutes mensuelles ou gratuites sont utilisées en premier, puis tes minutes supplémentaires.",
+   "yeni": "L'achat de minutes supplémentaires est ponctuel et n'entraîne aucun abonnement. Le paiement est prélevé sur ton compte {0} à la confirmation d'achat. Sans date d'expiration : tes minutes mensuelles ou gratuites sont utilisées en premier, puis tes minutes supplémentaires.",
+   "sinif": "fiyat",
+   "neden": "\"engage aucun abonnement\" yanlış fiil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazmaya hazırlanıyor",
+   "eski": "Prépare la recette de : {0}",
+   "yeni": "Préparation de la recette : {0}",
+   "sinif": "dogallik",
+   "neden": "Öznesiz \"Prépare\" emir okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazıyorum",
+   "eski": "J'écris la recette de : {0}",
+   "yeni": "J'écris la recette : {0}",
+   "sinif": "dilbilgisi",
+   "neden": "\"recette de :\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Örneğin: Antakya'da yediğim künefe",
+   "eski": "Ex. : Le knafeh mangé à Antakya",
+   "yeni": "Ex. : le knafeh mangé à Antakya",
+   "sinif": "yazim",
+   "neden": "İki noktadan sonra küçük harf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "“{0}” tarifini şefe yazdır",
+   "eski": "Demande au chef d’écrire la recette de « {0} »",
+   "yeni": "Demander au chef d'écrire la recette de « {0} »",
+   "sinif": "tutarlilik",
+   "neden": "Düğme mastar; kesme işareti düz"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "labne",
+   "eski": {
+    "ad": "fromage à la crème",
+    "es": [
+     "labneh",
+     "cream cheese",
+     "fromage frais"
+    ]
+   },
+   "yeni": {
+    "ad": "fromage frais",
+    "es": [
+     "labneh",
+     "labné",
+     "fromage à la crème",
+     "cream cheese",
+     "fromage frais à tartiner"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "\"fromage à la crème\" Québec kullanımı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süren işlemiyor. Devam et'e dokunana kadar şef beklemede kalır; konuşman onu çağırmaz.",
+   "eski": "Ton temps ne défile plus. Le chef attend que tu touches « Continuer ». Parler ne le fera pas revenir.",
+   "yeni": "Ton temps ne défile plus. Le chef attend que tu touches « Continuer ». Parler ne le fera pas revenir.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Adım {0}: {1}",
+   "eski": "Étape {0} : {1}",
+   "yeni": "Étape {0} : {1}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Afiyet olsun!",
+   "eski": "Bon appétit !",
+   "yeni": "Bon appétit !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Alınacak:",
+   "eski": "À acheter :",
+   "yeni": "À acheter :",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?",
+   "eski": "Impossible de se connecter. Peux-tu vérifier ta connexion et réessayer ?",
+   "yeni": "Impossible de se connecter. Peux-tu vérifier ta connexion et réessayer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.",
+   "eski": "Appuie sur « Ajouter aux favoris » sur une recette qui te plaît pour la retrouver ici et dans Cuisine.",
+   "yeni": "Appuie sur « Ajouter aux favoris » sur une recette qui te plaît pour la retrouver ici et dans Cuisine.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bildirim izni kapalı: telefonun ayarlarından açabilirsin.",
+   "eski": "Notifications désactivées : tu peux les activer dans les réglages du téléphone.",
+   "yeni": "Notifications désactivées : tu peux les activer dans les réglages du téléphone.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir.",
+   "eski": "Tu es silencieux depuis un moment. Je vais mettre le chef en pause dans 30 secondes ; reparle pour le réactiver.",
+   "yeni": "Tu n'as rien dit depuis un moment. Je vais mettre le chef en pause dans 30 secondes ; reparle pour le réactiver.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "elestiri": "\"silencieux\" yalnız eril; öbürleri temizlenmiş, bu kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Birkaç malzeme ekle; mesela yumurta, domates, biber.",
+   "eski": "Ajoute quelques ingrédients, par exemple : œufs, tomates, poivrons.",
+   "yeni": "Ajoute quelques ingrédients, par exemple : œufs, tomates, poivrons.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu akşam ne pişirelim?",
+   "eski": "Qu'est-ce qu'on cuisine ce soir ?",
+   "yeni": "Qu'est-ce qu'on cuisine ce soir ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?",
+   "eski": "Ce lien ne mène pas à une publication ou à une recette. Peux-tu copier-coller le lien direct de la publication ?",
+   "yeni": "Ce lien ne mène pas à une publication ou à une recette. Peux-tu copier-coller le lien direct de la publication ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu fotoğraf açılamadı. Başka bir fotoğraf seçer misin?",
+   "eski": "Impossible d'ouvrir cette photo. Peux-tu en choisir une autre ?",
+   "yeni": "Impossible d'ouvrir cette photo. Peux-tu en choisir une autre ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu kod bulunamadı. Harfleri kontrol eder misin?",
+   "eski": "Code introuvable. Peux-tu vérifier les lettres ?",
+   "yeni": "Code introuvable. Peux-tu vérifier les lettres ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?",
+   "eski": "Impossible de trouver une recette avec ces ingrédients. Peux-tu en ajouter d'autres ?",
+   "yeni": "Impossible de trouver une recette avec ces ingrédients. Peux-tu en ajouter d'autres ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?",
+   "eski": "Cette vidéo est trop longue. Peux-tu essayer avec une vidéo de recette plus courte ?",
+   "yeni": "Cette vidéo est trop longue. Peux-tu essayer avec une vidéo de recette plus courte ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün menüde: {0}",
+   "eski": "Au menu aujourd'hui : {0}",
+   "yeni": "Au menu aujourd'hui : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün ne pişirsem?",
+   "eski": "Qu'est-ce qu'on cuisine aujourd'hui ?",
+   "yeni": "Qu'est-ce qu'on cuisine aujourd'hui ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
+   "eski": "Les recettes qui en contiennent ne seront pas mises en avant ; le chef te préviendra et te suggérera des alternatives.",
+   "yeni": "Les recettes qui en contiennent ne seront pas mises en avant ; le chef te préviendra et te suggérera des alternatives.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?",
+   "eski": "Je n'ai pas trouvé de recette à cuisiner ici. Peux-tu essayer un autre lien ?",
+   "yeni": "Je n'ai pas trouvé de recette à cuisiner ici. Peux-tu essayer un autre lien ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Le chef est très sollicité aujourd'hui. On se retrouve demain !",
+   "yeni": "Le chef est très sollicité aujourd'hui. On se retrouve demain !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet kodun var mı?",
+   "eski": "Tu as un code de parrainage ?",
+   "yeni": "Tu as un code de parrainage ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet kodun: {0}",
+   "eski": "Ton code : {0}",
+   "yeni": "Ton code : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet ödülün geldi: +{0} dk canlı şef.",
+   "eski": "Récompense de parrainage reçue : +{0} min avec le chef.",
+   "yeni": "Récompense de parrainage reçue : +{0} min avec le chef.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ders {0}: {1}",
+   "eski": "Cours {0} : {1}",
+   "yeni": "Cours {0} : {1}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ders {0}: {1}, bitti",
+   "eski": "Cours {0} : {1}, terminé",
+   "yeni": "Cours {0} : {1}, terminé",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersi bitirdin!",
+   "eski": "Cours terminé !",
+   "yeni": "Cours terminé !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabında ne var?",
+   "eski": "Qu'as-tu dans ton frigo ?",
+   "yeni": "Qu'as-tu dans ton frigo ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakikan: {0} dk. Süresi dolmaz.",
+   "eski": "Tes minutes supplémentaires : {0} min. Sans date d'expiration.",
+   "yeni": "Tes minutes supplémentaires : {0} min. Sans date d'expiration.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Eksik: {0}",
+   "eski": "Manquant : {0}",
+   "yeni": "Manquant : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Eller hamurdayken bile konuşarak sor, şef sesle yanıtlar.",
+   "eski": "Même les mains dans la pâte, pose tes questions à voix haute : le chef te répond à l'oral.",
+   "yeni": "Même les mains dans la pâte, pose tes questions à voix haute : le chef te répond à l'oral.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin olamadıklarımı aşağıda gösterdim; dokununca eklenir.",
+   "eski": "Ceux dont je ne suis pas sûr sont ci-dessous ; touche pour les ajouter.",
+   "yeni": "Ceux dont je ne suis pas sûr sont ci-dessous ; touche pour les ajouter.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf açılamadı. Başka bir fotoğraf seçer misin?",
+   "eski": "Impossible d'ouvrir la photo. Peux-tu en choisir une autre ?",
+   "yeni": "Impossible d'ouvrir la photo. Peux-tu en choisir une autre ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf okunamadı. Başka bir fotoğraf seçer misin?",
+   "eski": "Impossible de lire la photo. Peux-tu en choisir une autre ?",
+   "yeni": "Impossible de lire la photo. Peux-tu en choisir une autre ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.",
+   "eski": "La photo est traitée uniquement sur ton téléphone ; elle ne va nulle part sans ton accord.",
+   "yeni": "La photo est traitée uniquement sur ton téléphone ; elle ne va nulle part tant que tu ne la partages pas.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "elestiri": "\"sans ton accord\" onay demek; kaynak \"sen paylaşmadıkça\" (it/ro'da düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?",
+   "eski": "Photos illisibles. Peux-tu réessayer en sélectionnant jusqu'à 3 photos ?",
+   "yeni": "Photos illisibles. Peux-tu réessayer en sélectionnant jusqu'à 3 photos ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?",
+   "eski": "L'une des photos n'a pas pu être ouverte. Peux-tu en choisir une autre ?",
+   "yeni": "L'une des photos n'a pas pu être ouverte. Peux-tu en choisir une autre ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta bir yemek göremedim. Tabağı yakından ve aydınlıkta çekmeyi dener misin?",
+   "eski": "Je ne vois aucun plat sur la photo. Peux-tu prendre l'assiette de plus près et bien éclairée ?",
+   "yeni": "Je ne vois aucun plat sur la photo. Peux-tu prendre l'assiette de plus près et bien éclairée ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "Aucune recette lisible trouvée sur la photo. Peux-tu photographier toute la page de face et de plus près ?",
+   "yeni": "Aucune recette lisible trouvée sur la photo. Peux-tu photographier toute la page de face et de plus près ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?",
+   "eski": "Je ne vois pas d'aliments sur la photo. Peux-tu photographier l'intérieur du frigo bien éclairé ?",
+   "yeni": "Je ne vois pas d'aliments sur la photo. Peux-tu photographier l'intérieur du frigo bien éclairé ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece acıktın mı? Hafif bir şey bulalım.",
+   "eski": "Un petit creux cette nuit ? Trouvons quelque chose de léger.",
+   "yeni": "Un petit creux cette nuit ? Trouvons quelque chose de léger.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece modu göz yormaz; sistem seçiliyse telefonunu izler.",
+   "eski": "Le mode sombre repose les yeux ; si Système est choisi, il s'adapte à ton téléphone.",
+   "yeni": "Le mode sombre repose les yeux ; si Système est choisi, il s'adapte à ton téléphone.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Görüntün ve sesin nereye gider?",
+   "eski": "Où vont ton image et ta voix ?",
+   "yeni": "Où vont ton image et ta voix ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Günaydın! Kahvaltıya ne yapalım?",
+   "eski": "Bonjour ! Qu'est-ce qu'on prépare pour le petit-déjeuner ?",
+   "yeni": "Bonjour ! Qu'est-ce qu'on prépare pour le petit-déjeuner ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hangi malzemeler olmasın?",
+   "eski": "Quels ingrédients éviter ?",
+   "yeni": "Quels ingrédients éviter ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hedef:",
+   "eski": "Objectif :",
+   "yeni": "Objectif :",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her gün {0} civarında menündeki yemeği hatırlatırım; boş günde şef öneri hazırlar.",
+   "eski": "Chaque jour vers {0}, je te rappelle ton plat ; si rien n'est prévu, le chef te propose une idée.",
+   "yeni": "Chaque jour vers {0}, je te rappelle ton plat ; si rien n'est prévu, le chef te propose une idée.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Isıyı okumak: yumurta, pilav ve sos.",
+   "eski": "Maîtriser la cuisson : œufs, riz et sauces.",
+   "yeni": "Maîtriser la cuisson : œufs, riz et sauces.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalan süre {0}",
+   "eski": "Temps restant : {0}",
+   "yeni": "Temps restant : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalan: {0} dk",
+   "eski": "Reste : {0} min",
+   "yeni": "Reste : {0} min",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart hazırlanamadı. Başka bir fotoğraf dener misin?",
+   "eski": "Impossible de générer la carte. Peux-tu essayer une autre photo ?",
+   "yeni": "Impossible de générer la carte. Peux-tu essayer une autre photo ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaç kişi?",
+   "eski": "Combien de personnes ?",
+   "yeni": "Combien de personnes ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kullanılan:",
+   "eski": "Utilisé :",
+   "yeni": "Utilisés :",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "elestiri": "Ardından malzeme listesi gelir; çoğul ortaç gerekir (es/pt/ro böyle)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Listeden sil: {0}",
+   "eski": "Supprimer de la liste : {0}",
+   "yeni": "Supprimer de la liste : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Listeye ekle: limon, peçete…",
+   "eski": "Ajouter : citron, serviettes…",
+   "yeni": "Ajouter : citron, serviettes…",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzeme ekle: domates, yumurta…",
+   "eski": "Ajouter un ingrédient : tomate, œuf…",
+   "yeni": "Ajouter un ingrédient : tomate, œuf…",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.",
+   "eski": "Touche un ingrédient pour lancer la recherche sur {0}. Ajoute-le au panier et reviens ici : le suivant sera prêt.",
+   "yeni": "Touche un ingrédient pour lancer la recherche sur {0}. Ajoute-le au panier et reviens ici : le suivant sera prêt.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüde: {0}",
+   "eski": "Au menu : {0}",
+   "yeni": "Au menu : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüdeki yemekler için her şey dolabında. Afiyet olsun!",
+   "eski": "Tu as tout ce qu'il faut au frigo pour les plats prévus. Bon appétit !",
+   "yeni": "Tu as tout ce qu'il faut au frigo pour les plats prévus. Bon appétit !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüden çıkar: {0}",
+   "eski": "Retirer du menu : {0}",
+   "yeni": "Retirer du menu : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüne yemek ekle; dolabında olmayan malzemeler burada toplanır.",
+   "eski": "Ajoute des plats au menu : les ingrédients manquants apparaîtront ici.",
+   "yeni": "Ajoute des plats au menu : les ingrédients manquants apparaîtront ici.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "Invités, réveillon ou fête : choisis 2 à 4 plats et indique l'heure du service. Le chef synchronise tout pour la même heure.",
+   "yeni": "Invités, réveillon ou fête : choisis 2 à 4 plats et indique l'heure du service. Le chef synchronise tout pour la même heure.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı, bayram: 2-4 yemek tek planda.",
+   "eski": "Invités, réveillon, fête : 2 à 4 plats en un seul planning.",
+   "yeni": "Invités, réveillon, fête : 2 à 4 plats en un seul planning.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfakta ne kadar deneyimlisin?",
+   "eski": "Quel est ton niveau en cuisine ?",
+   "yeni": "Quel est ton niveau en cuisine ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfağın ustası oldun. Afiyet olsun!",
+   "eski": "Tu es devenu un Maître en cuisine. Bon appétit !",
+   "yeni": "Te voilà Maître en cuisine. Bon appétit !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "elestiri": "\"devenu un Maître\" yalnız eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Nasıl anlarsın?",
+   "eski": "Comment savoir ?",
+   "yeni": "Comment savoir ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Nasıl besleniyorsun?",
+   "eski": "Quel est ton régime alimentaire ?",
+   "yeni": "Quel est ton régime alimentaire ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Nasıl oldu?",
+   "eski": "C'était comment ?",
+   "yeni": "C'était comment ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.",
+   "eski": "Dis ce que tu cuisines, montre ta casserole ; le chef regarde et te guide.",
+   "yeni": "Dis ce que tu cuisines, montre ta casserole ; le chef regarde et te guide.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Notu sil: {0}",
+   "eski": "Supprimer la note : {0}",
+   "yeni": "Supprimer la note : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşılamadı. Kodunu elle yazabilirsin: {0}",
+   "eski": "Échec du partage. Tu peux écrire ton code à la main : {0}",
+   "yeni": "Échec du partage. Tu peux écrire ton code à la main : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşım kartı: {0}",
+   "eski": "Carte de partage : {0}",
+   "yeni": "Carte de partage : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plan: {0}",
+   "eski": "Planning : {0}",
+   "yeni": "Planning : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Profilime uygun: profiline uymayan {0} tarif gizli",
+   "eski": {
+    "one": "Adapté à mon profil : {0} recette non compatible masquée",
+    "other": "Adapté à mon profil : {0} recettes non compatibles masquées"
+   },
+   "yeni": {
+    "one": "Adapté à mon profil : {0} recette non compatible masquée",
+    "other": "Adapté à mon profil : {0} recettes non compatibles masquées"
+   },
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sil?",
+   "eski": "Supprimer ?",
+   "yeni": "Supprimer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süre doldu: {0}",
+   "eski": "Temps écoulé : {0}",
+   "yeni": "Temps écoulé : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süs için: {0}",
+   "eski": "Pour décorer : {0}",
+   "yeni": "Pour décorer : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sırada:",
+   "eski": "À suivre :",
+   "yeni": "À suivre :",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okunamadı. Bir daha dener misin?",
+   "eski": "Impossible de lire la recette. Peux-tu réessayer ?",
+   "yeni": "Impossible de lire la recette. Peux-tu réessayer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif tamamlandı!",
+   "eski": "Recette terminée !",
+   "yeni": "Recette terminée !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
+   "eski": "Impossible de lire la recette pour le moment. Peux-tu réessayer dans un instant ?",
+   "yeni": "Impossible de lire la recette pour le moment. Peux-tu réessayer dans un instant ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an çıkarılamadı. Biraz sonra tekrar dener misin?",
+   "eski": "Impossible d'extraire la recette pour le moment. Peux-tu réessayer dans un instant ?",
+   "yeni": "Impossible d'extraire la recette pour le moment. Peux-tu réessayer dans un instant ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifin \"Tariflerim\" bölümüne kaydedildi.",
+   "eski": "Ta recette a été enregistrée dans « Mes recettes ».",
+   "yeni": "Ta recette a été enregistrée dans « Mes recettes ».",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tariften yeterince adım çıkaramadım. Başka bir kaynak dener misin?",
+   "eski": "Je n'ai pas pu extraire assez d'étapes de la recette. Peux-tu essayer une autre source ?",
+   "yeni": "Je n'ai pas pu extraire assez d'étapes de la recette. Peux-tu essayer une autre source ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tencere, tava ve ellerin görünsün; ışık önden gelsin.",
+   "eski": "La casserole, la poêle et tes mains doivent être visibles ; la lumière doit venir de face.",
+   "yeni": "La casserole, la poêle et tes mains doivent être visibles ; la lumière doit venir de face.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Umarım yemeğin kurtuldu.",
+   "eski": "J'espère que ton plat est sauvé !",
+   "yeni": "J'espère que ton plat est sauvé !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Unvanın: {0}.",
+   "eski": "Ton rang : {0}.",
+   "yeni": "Ton rang : {0}.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ya da arkadaşını davet et: ikinize {0}'ar dk",
+   "eski": "Ou invite un ami : {0} min chacun",
+   "yeni": "Ou invite un ami : {0} min chacun",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ya da malzemeleri tek tek ara:",
+   "eski": "Ou cherche les ingrédients un par un :",
+   "yeni": "Ou cherche les ingrédients un par un :",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
+   "eski": "Le chef IA est réservé aux personnes de 18 ans et plus. D'après l'âge associé à ton compte de store, tu ne peux pas l'utiliser ; tu peux toujours consulter les recettes.",
+   "yeni": "Le chef IA est réservé aux personnes de 18 ans et plus. D'après l'âge associé à ton compte de store, tu ne peux pas l'utiliser ; tu peux toujours consulter les recettes.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek mi bozuluyor?",
+   "eski": "Un plat en danger ?",
+   "yeni": "Un plat en danger ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yeni rozet!",
+   "eski": "Nouveau badge !",
+   "yeni": "Nouveau badge !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yeni rozet: {0}",
+   "eski": "Nouveau badge : {0}",
+   "yeni": "Nouveau badge : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yeni rozetler!",
+   "eski": "Nouveaux badges !",
+   "yeni": "Nouveaux badges !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aboneliğin etkin. Mutfakta keyifli saatler!",
+   "eski": "Ton abonnement {0} est actif. Bonne cuisine !",
+   "yeni": "Ton abonnement {0} est actif. Bonne cuisine !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aramasında aç: {1}",
+   "eski": "Rechercher sur {0} : {1}",
+   "yeni": "Rechercher sur {0} : {1}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": {
+    "one": "{0} ami a utilisé ton code ; ton temps sera ajouté dès qu'il commencera à cuisiner avec le chef.",
+    "other": "{0} amis ont utilisé ton code ; ton temps sera ajouté dès qu'ils commenceront à cuisiner avec le chef."
+   },
+   "yeni": {
+    "one": "{0} ami a utilisé ton code ; ton temps sera ajouté dès qu'il commencera à cuisiner avec le chef.",
+    "other": "{0} amis ont utilisé ton code ; ton temps sera ajouté dès qu'ils commenceront à cuisiner avec le chef."
+   },
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
+   "eski": "Tes {0} parrainages ont été récompensés. Tu peux continuer à partager : tes amis gagnent toujours {1} minutes.",
+   "yeni": "Tes {0} parrainages ont été récompensés. Tu peux continuer à partager : tes amis gagnent toujours {1} minutes.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} hangi akşam pişsin?",
+   "eski": "Quel soir veux-tu cuisiner {0} ?",
+   "yeni": "Quel soir veux-tu cuisiner {0} ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Je cuisine : {0}. Avec mon chef IA en direct Sofrato : {1}",
+   "yeni": "Je cuisine : {0}. Avec mon chef IA en direct Sofrato : {1}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": {
+    "one": "{0} en cours : encore {1} étape. Touche pour reprendre.",
+    "other": "{0} en cours : encore {1} étapes. Touche pour reprendre."
+   },
+   "yeni": {
+    "one": "{0} en cours : encore {1} étape. Touche pour reprendre.",
+    "other": "{0} en cours : encore {1} étapes. Touche pour reprendre."
+   },
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}: sesi durdur",
+   "eski": "{0} : arrêter l'audio",
+   "yeni": "{0} : arrêter l'audio",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}: sesini dinle",
+   "eski": "{0} : écouter sa voix",
+   "yeni": "{0} : écouter sa voix",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.",
+   "eski": "Paiement reçu, l'abonnement apparaîtra d'ici quelques minutes. Sinon, touche « Restaurer les achats ».",
+   "yeni": "Paiement reçu, l'abonnement apparaîtra d'ici quelques minutes. Sinon, touche « Restaurer les achats ».",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Öğlene ne pişirelim?",
+   "eski": "Qu'est-ce qu'on cuisine ce midi ?",
+   "yeni": "Qu'est-ce qu'on cuisine ce midi ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İptal?",
+   "eski": "Annuler ?",
+   "yeni": "Annuler ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İstediğin dersi yeniden alabilirsin; şef her seferinde yeni bir ayrıntıya bakar.",
+   "eski": "Tu peux refaire n'importe quel cours ; le chef se concentrera à chaque fois sur un nouveau détail.",
+   "yeni": "Tu peux refaire n'importe quel cours ; le chef se concentrera à chaque fois sur un nouveau détail.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İşaretlemek zorunlu değil; istediğin an başlayabilirsin.",
+   "eski": "Pas obligatoire de cocher ; commence dès que tu veux.",
+   "yeni": "Pas obligatoire de cocher ; commence dès que tu veux.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Le chef est très demandé aujourd'hui. À demain !",
+   "yeni": "Le chef est très demandé aujourd'hui. À demain !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.",
+   "eski": "Le chef regarde ton frigo et propose 4 plats ; vous cuisinez celui de ton choix pas à pas.",
+   "yeni": "Le chef regarde ton frigo et propose 4 plats ; vous cuisinez celui de ton choix pas à pas.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ne önerir?",
+   "eski": "Que propose le chef ?",
+   "yeni": "Que propose le chef ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef not aldı: {0}",
+   "eski": "Le chef a noté : {0}",
+   "yeni": "Le chef a noté : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?",
+   "eski": "Le chef n'a pas pu répondre pour le moment. Peux-tu réessayer dans un instant ?",
+   "yeni": "Le chef n'a pas pu répondre pour le moment. Peux-tu réessayer dans un instant ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef şu an fotoğrafa bakamadı. Biraz sonra tekrar dener misin?",
+   "eski": "Le chef n'a pas pu analyser la photo pour l'instant. Peux-tu réessayer dans un instant ?",
+   "yeni": "Le chef n'a pas pu analyser la photo pour l'instant. Peux-tu réessayer dans un instant ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle bir yemeği bitirince burada durur: tarihi, fotoğrafı ve notunla.",
+   "eski": "Quand tu termines un plat avec le chef, il s'affiche ici : date, photo et note.",
+   "yeni": "Quand tu termines un plat avec le chef, il s'affiche ici : date, photo et note.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şu anki pişirmede şefin değişmez; seçimin bir sonraki pişirmede geçerli olur.",
+   "eski": "Le chef ne changera pas pour cette recette ; ton choix s'appliquera à la prochaine.",
+   "yeni": "Le chef ne changera pas pour cette recette ; ton choix s'appliquera à la prochaine.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "%{0} tasarruf",
+   "eski": "Économise {0} %",
+   "yeni": "Économise {0} %",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "%{0} uyum",
+   "eski": "{0} % de compatibilité",
+   "yeni": "{0} % de compatibilité",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Abonelik istemiyorsan dakika al; süresi dolmaz.",
+   "eski": "Pas envie d'abonnement ? Achète des minutes, elles n'expirent jamais.",
+   "yeni": "Pas envie d'abonnement ? Achète des minutes, elles n'expirent jamais.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Avuçla ortaya vur ve kaldır: derin bas.",
+   "eski": "Frappe le centre avec ta paume et relève : une basse profonde.",
+   "yeni": "Frappe le centre avec ta paume et relève : une basse profonde.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Az: 100 doların altı",
+   "eski": "Petit : moins de 100 $",
+   "yeni": "Petit : moins de 100 $",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bas davul: sağ ayak · Trampet: sol el · Hi-hat: sağ el",
+   "eski": "Grosse caisse : pied droit · Caisse claire : main gauche · Charleston : main droite",
+   "yeni": "Grosse caisse : pied droit · Caisse claire : main gauche · Charleston : main droite",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bas: avuç ortaya · Ton: parmaklar kenara, düz · Şak: parmak uçları kenara, gevşek",
+   "eski": "Basse : paume au centre · Ton : doigts à plat sur le bord · Claque : bout des doigts souple sur le bord",
+   "yeni": "Basse : paume au centre · Ton : doigts à plat sur le bord · Claque : bout des doigts souple sur le bord",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bas: avuç ön yüzün ortasına · Tiz: parmaklar üst kenara",
+   "eski": "Basse : paume au centre de la face avant · Aigu : doigts sur le bord supérieur",
+   "yeni": "Basse : paume au centre de la face avant · Aigu : doigts sur le bord supérieur",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Başka bir tel çalıyorsan ona dokun: telefon yalnız onu dinler.",
+   "eski": "Tu joues une autre corde ? Appuie dessus et le téléphone n'écoutera que celle-là.",
+   "yeni": "Tu joues une autre corde ? Appuie dessus et le téléphone n'écoutera que celle-là.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Başlamak için ne gerekir?",
+   "eski": "De quoi ai-je besoin pour commencer ?",
+   "yeni": "De quoi ai-je besoin pour commencer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Baştan sona dersleri olanlar: telefon dinler, canlı hoca düzeltir.",
+   "eski": "Cours complets : ton téléphone écoute, le prof en direct corrige.",
+   "yeni": "Cours complets : ton téléphone écoute, le prof en direct corrige.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Birlikte çalıyoruz: imleci takip et. Bu turda telefon ölçmez.",
+   "eski": "On joue ensemble : suis le curseur. Ton téléphone ne mesure pas ce tour-ci.",
+   "yeni": "On joue ensemble : suis le curseur. Ton téléphone ne mesure pas ce tour-ci.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bul: {0}/{1}",
+   "eski": "Trouver : {0}/{1}",
+   "yeni": "Trouver : {0}/{1}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bulamadık. Başka bir ad ya da ülke dene: saz, flüt, Japonya...",
+   "eski": "Rien trouvé. Essaie un autre nom ou pays : oud, flûte, Japon...",
+   "yeni": "Rien trouvé. Essaie un autre nom ou pays : oud, flûte, Japon...",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Buldun!",
+   "eski": "Trouvé !",
+   "yeni": "Trouvé !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hoca süren bitti: dakika al",
+   "eski": "Temps de prof en direct écoulé : achète des minutes",
+   "yeni": "Temps de prof en direct écoulé : achète des minutes",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ders bitti!",
+   "eski": "Leçon terminée !",
+   "yeni": "Leçon terminée !",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Dil: {0}. Değiştir",
+   "eski": "Langue : {0}. Changer",
+   "yeni": "Langue : {0}. Changer",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Duyulan: {0}",
+   "eski": "Entendu : {0}",
+   "yeni": "Entendu : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Düm: derinin ortasına yakın · Tek ve ka: parmak uçları, kenar",
+   "eski": "Doum : près du centre de la peau · Tek et ka : bout des doigts sur le bord",
+   "yeni": "Doum : près du centre de la peau · Tek et ka : bout des doigts sur le bord",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Düm: sağ el, derinin ortası · Tek: sağ el, kenar · Ka: sol el, kenar",
+   "eski": "Doum : main droite, centre de la peau · Tek : main droite, bord · Ka : main gauche, bord",
+   "yeni": "Doum : main droite, centre de la peau · Tek : main droite, bord · Ka : main gauche, bord",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Düm: sağ elde tokmak · Tek: sol elde ince çubuk",
+   "eski": "Doum : mailloche dans la main droite · Tek : fine baguette dans la main gauche",
+   "yeni": "Doum : mailloche dans la main droite · Tek : fine baguette dans la main gauche",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ek dakika tek seferlik alımdır; ödeme {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "Les minutes supplémentaires sont un achat unique facturé sur ton compte {0}. Elles n'expirent jamais : tes minutes mensuelles ou gratuites sont utilisées en premier, puis tes minutes supplémentaires.",
+   "yeni": "Les minutes supplémentaires sont un achat unique facturé sur ton compte {0}. Elles n'expirent jamais : tes minutes mensuelles ou gratuites sont utilisées en premier, puis tes minutes supplémentaires.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ekrana bak: hoca önce kendisi çalıyor.",
+   "eski": "Regarde l'écran : le prof joue d'abord.",
+   "yeni": "Regarde l'écran : le prof joue d'abord.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ellerinle ne yapmayı seversin?",
+   "eski": "Qu'aimes-tu faire avec tes mains ?",
+   "yeni": "Qu'aimes-tu faire avec tes mains ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hangi dünyanın sesi seni çekiyor?",
+   "eski": "Quels sons du monde t'attirent ?",
+   "yeni": "Quels sons du monde t'attirent ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hangi müziklerde duyulur?",
+   "eski": "Dans quels styles de musique l'entend-on ?",
+   "yeni": "Dans quels styles de musique l'entend-on ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hesap açmadan kullanırsın; ilerlemen bu telefonda saklanır.",
+   "eski": "Pas besoin de compte ; ta progression est enregistrée sur ce téléphone.",
+   "yeni": "Pas besoin de compte ; ta progression est enregistrée sur ce téléphone.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hoca not aldı: {0}",
+   "eski": "Le prof a noté : {0}",
+   "yeni": "Le prof a noté : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocanın söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle hocanın son sözleri gider; görüntü ve ses gitmez.",
+   "eski": "Signale-nous si le prof a dit quelque chose d'inapproprié, d'erroné ou de dangereux. Ses derniers propos sont envoyés avec ton signalement ; aucune image ni aucun son n'est envoyé.",
+   "yeni": "Signale-nous si le prof a dit quelque chose d'inapproprié, d'erroné ou de dangereux. Ses derniers propos sont envoyés avec ton signalement ; aucune image ni aucun son n'est envoyé.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kenar: parmaklar derinin üstünde, avuç çemberde",
+   "eski": "Bord : doigts sur la peau, paume sur le cercle",
+   "yeni": "Bord : doigts sur la peau, paume sur le cercle",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kendini kontrol et:",
+   "eski": "Vérifie par toi-même :",
+   "yeni": "Vérifie par toi-même :",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kolu bırakarak vur: derin düm.",
+   "eski": "Laisse tomber ton bras dans la frappe : un doum profond.",
+   "yeni": "Laisse tomber ton bras dans la frappe : un doum profond.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kırbaç gibi: parmak uçları deriye çarpsın, keskin ses.",
+   "eski": "Comme un fouet : laisse le bout de tes doigts claquer sur la peau pour un son sec.",
+   "yeni": "Comme un fouet : laisse le bout de tes doigts claquer sur la peau pour un son sec.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Nasıl duyulmalı?",
+   "eski": "Comment ça doit sonner ?",
+   "yeni": "Comment ça doit sonner ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Nasıl ilerlemek istersin?",
+   "eski": "Comment veux-tu progresser ?",
+   "yeni": "Comment veux-tu progresser ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Nasıl tutulur, nasıl çalınır?",
+   "eski": "Comment le tenir et en jouer ?",
+   "yeni": "Comment le tenir et en jouer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ne çalmak istersin?",
+   "eski": "Que voudrais-tu jouer ?",
+   "yeni": "Que voudrais-tu jouer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ne çalmak istiyorsun?",
+   "eski": "De quoi veux-tu jouer ?",
+   "yeni": "De quoi veux-tu jouer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Nerede çalışacaksın?",
+   "eski": "Où vas-tu pratiquer ?",
+   "yeni": "Où vas-tu pratiquer ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Nerede:",
+   "eski": "Où :",
+   "yeni": "Où :",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Orta: birkaç yüz dolar",
+   "eski": "Moyen : quelques centaines de dollars",
+   "yeni": "Moyen : quelques centaines de dollars",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Parmaklar: 1 işaret, 2 orta, 3 yüzük, 4 serçe",
+   "eski": "Doigts : 1 index, 2 majeur, 3 annulaire, 4 auriculaire",
+   "yeni": "Doigts : 1 index, 2 majeur, 3 annulaire, 4 auriculaire",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Sen çalarken tık yalnız kulaklıkta duyulur; hoparlörden gelen tık vuruş sanılır. Başlangıç sayımı her zaman duyulur.",
+   "eski": "Pendant que tu joues, le clic ne s'entend qu'au casque ; un clic par le haut-parleur serait confondu avec tes frappes. Le décompte de départ s'entend toujours.",
+   "yeni": "Pendant que tu joues, le clic ne s'entend qu'au casque ; un clic par le haut-parleur serait confondu avec tes frappes. Le décompte de départ s'entend toujours.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Sesi nasıl çıkar?",
+   "eski": "Comment en tirer un son ?",
+   "yeni": "Comment en tirer un son ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Sol el eşliği: {0}",
+   "eski": "Main gauche : {0}",
+   "yeni": "Main gauche : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Sonraki ders: {0}",
+   "eski": "Leçon suivante : {0}",
+   "yeni": "Leçon suivante : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Sürenin %{0} kadarında çaldın",
+   "eski": "Tu as joué pendant {0} % du temps",
+   "yeni": "Tu as joué pendant {0} % du temps",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.",
+   "eski": "Quand ton téléphone le demande, autorise le micro : c'est comme ça que ton prof t'entend.",
+   "yeni": "Quand ton téléphone le demande, autorise le micro : c'est comme ça que ton prof t'entend.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Telefondaki verilerin silindi. Sunucuya ulaşılamadı; internet gelince tekrar dene.",
+   "eski": "Tes données sur ce téléphone ont été supprimées. Impossible de joindre le serveur ; réessaie quand tu auras Internet.",
+   "yeni": "Tes données sur ce téléphone ont été supprimées. Impossible de joindre le serveur ; réessaie quand tu auras Internet.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Teller: dokun, adını gör, sesini duy",
+   "eski": "Cordes : touche-en une pour voir son nom et l'entendre",
+   "yeni": "Cordes : touche-en une pour voir son nom et l'entendre",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Vur ve kaldır: derin, yuvarlak ses.",
+   "eski": "Frappe et relève : un son profond et rond.",
+   "yeni": "Frappe et relève : un son profond et rond.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Vuruşlar: dokun, yerini gör, sesini duy",
+   "eski": "Frappes : touche pour voir où et entendre le son",
+   "yeni": "Frappes : touche pour voir où et entendre le son",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Zamanlama: ortalama {0} ms sapma",
+   "eski": "Rythme : écart moyen de {0} ms",
+   "yeni": "Rythme : écart moyen de {0} ms",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} ile tanış",
+   "eski": "{0} : découvrir l'instrument",
+   "yeni": "{0} : découvrir l'instrument",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} süzgecini kaldır",
+   "eski": "Retirer le filtre : {0}",
+   "yeni": "Retirer le filtre : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0}. alıştırma: {1}",
+   "eski": "Exercice {0} : {1}",
+   "yeni": "Exercice {0} : {1}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0}: derinin çembere değdiği yer",
+   "eski": "{0} : là où la peau rejoint le cercle",
+   "yeni": "{0} : là où la peau rejoint le cercle",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0}: {1}/{2} alıştırma tamam.",
+   "eski": "{0} : {1}/{2} exercices terminés.",
+   "yeni": "{0} : {1}/{2} exercices terminés.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Çalarken hoca seni duymaz; telefon notalarını ölçüp hocaya yollar.",
+   "eski": "Quand tu joues, le prof ne t'entend pas ; le téléphone mesure tes notes et les lui envoie.",
+   "yeni": "Quand tu joues, le prof ne t'entend pas ; le téléphone mesure tes notes et les lui envoie.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Çalgıya ne kadar ayırabilirsin?",
+   "eski": "Combien peux-tu consacrer à un instrument ?",
+   "yeni": "Combien peux-tu consacrer à un instrument ?",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Çok pes: teli sık",
+   "eski": "Trop bas : tends la corde",
+   "yeni": "Trop bas : tends la corde",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Çok tiz: teli gevşet",
+   "eski": "Trop haut : détends la corde",
+   "yeni": "Trop haut : détends la corde",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "İkisi de güzel; dürüst ol.",
+   "eski": "Les deux sont bien ; sois honnête.",
+   "yeni": "Les deux sont bien ; sois honnête.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "İlk önerim: {0}",
+   "eski": "Mon premier choix : {0}",
+   "yeni": "Mon premier choix : {0}",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "İmleci takip et ve hocayla birlikte çal. Hoca kameradan elini izliyor; telefon bu turda ölçmez.",
+   "eski": "Suis le curseur et joue avec le prof. Il observe tes mains à la caméra ; ton téléphone ne mesure pas ce tour-ci.",
+   "yeni": "Suis le curseur et joue avec le prof. Il observe tes mains à la caméra ; ton téléphone ne mesure pas ce tour-ci.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Solak düzen açık: resim sana göre çevrildi. Yazıdaki sağ ve solu ters oku.",
+   "eski": "Tu joues en gaucher : l'image est inversée pour toi. Dans le texte, échange droite et gauche.",
+   "yeni": "Tu joues en gaucher : l'image est inversée pour toi. Dans le texte, échange droite et gauche.",
+   "sinif": "yazım",
+   "neden": "Fransızcada : ; ! ? % öncesi bölünmez boşluk; satır başına düşmesin.",
+   "toplu": true
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "crustacés",
+   "yeni": "crustacés et mollusques",
+   "sinif": "elestiri",
+   "neden": "Alerjen: yalnız kabuklu (crustacea) diyor, midye ve kalamar dışarıda; pt/ro/ca/es'te kapsanıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliğin bulundu, açılıyor…",
+   "eski": "Abonnement trouvé, ouverture en cours…",
+   "yeni": "Abonnement trouvé, activation en cours…",
+   "sinif": "elestiri",
+   "neden": "Abonelik için \"açmak\" fiili yanlış; es/it/pt'de etkinleştirmeye çevrilmiş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "Lire la recette",
+   "yeni": "Scanner la recette",
+   "sinif": "elestiri",
+   "neden": "Tarifi uygulama okuyacak; düğme kullanıcıya \"tarifi oku\" diyor (it/ro'da düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihaza bir kerelik ücretsiz canlı şef süresi.",
+   "eski": "Temps offert avec le chef pour cet appareil (utilisation unique).",
+   "yeni": "Temps offert avec le chef, une seule fois par appareil.",
+   "sinif": "elestiri",
+   "neden": "\"utilisation unique\" tek kullanımlık demek; süre bir kez verilir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.",
+   "eski": "Le temps offert avec le chef sur cet appareil était à usage unique.",
+   "yeni": "Le temps offert avec le chef n'est accordé qu'une seule fois par appareil.",
+   "sinif": "elestiri",
+   "neden": "\"à usage unique\" tek kullanımlık demek; süre bir kez verilir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
+   "eski": "Le temps offert sur cet appareil était à usage unique. Invite un ami et vous recevrez chacun {0} minutes supplémentaires.",
+   "yeni": "Le temps offert avec le chef n'est accordé qu'une seule fois par appareil. Invite un ami et vous recevrez chacun {0} minutes supplémentaires.",
+   "sinif": "elestiri",
+   "neden": "\"à usage unique\" tek kullanımlık demek; süre bir kez verilir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "{0} minutes de chef en direct pour vous deux.",
+   "yeni": "{0} minutes de chef en direct pour chacun de vous.",
+   "sinif": "elestiri",
+   "neden": "Dakika ikisi arasında paylaşılıyor sanılıyor; her birine verilir"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} al · {1}",
+   "eski": "Obtenir {0} · {1}",
+   "yeni": "Acheter {0} · {1}",
+   "sinif": "elestiri",
+   "neden": "Ödeme düğmesi: \"Obtenir\" satın almayı belirsiz bırakıyor (es/it'de düzeltilmiş)"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "boş",
+   "eski": "à vide",
+   "yeni": "sans coup",
+   "sinif": "elestiri",
+   "neden": "Ritim deseninde vuruşsuz kutu; bu sözcük uygulamada açık tel demek (es'te düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "Tout",
+   "yeni": "De tout",
+   "sinif": "elestiri",
+   "neden": "Beslenme seçeneği \"her şeyi yerim\"; es/pt/ca'da düzeltilmiş, burada kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi var",
+   "eski": "J'ai tout",
+   "yeni": "Tout y est",
+   "sinif": "elestiri",
+   "neden": "Uygulamanın tarif yanındaki etiketi; kullanıcı ağzından \"bende hepsi var\" yanlış kişi (ca'da düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tamamlandı",
+   "eski": "Terminé",
+   "yeni": "Terminée",
+   "sinif": "elestiri",
+   "neden": "Tarif sayfasında tarifin durumu; tarif dişil, ortaç eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} Şef pişirirken ikame önerebilir.",
+   "eski": "{0} Le chef peut suggérer des alternatives pendant la cuisson.",
+   "yeni": "{0} Le chef peut suggérer des alternatives pendant que tu cuisines.",
+   "sinif": "elestiri",
+   "neden": "\"cuisson\" ısıyla pişme; oturum için öbür metinlerde bırakılmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Le chef est très occupé aujourd'hui. Réessaie demain.",
+   "yeni": "Le chef est très sollicité aujourd'hui. Réessaie demain.",
+   "sinif": "elestiri",
+   "neden": "\"Meşgul\" insan aşçı gibi okunuyor; hizmet yoğunluğu (ca/ro'da düzeltilmiş)"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Parmağını gövdeye doğru kaydır.",
+   "eski": "Fais glisser ton doigt vers le corps.",
+   "yeni": "Fais glisser ton doigt vers le corps de l'instrument.",
+   "sinif": "elestiri",
+   "neden": "\"corps/corpo\" kendi bedeni sanılabilir; çalgı gövdesi (es'te düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Si tu ne veux pas d'abonnement, tu peux acheter uniquement des minutes.",
+   "yeni": "Si tu ne veux pas d'abonnement, tu peux acheter des minutes avec un paiement unique.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi).",
+   "elestiri": "'en une seule fois' hepsini bir kerede/taksitsiz al demek; tek seferlik alım 'paiement unique' ya da 'achat unique' (Müzik Hocam'da 'achat unique')"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "Nutrition",
+   "yeni": "Alimentation",
+   "sinif": "elestiri",
+   "neden": "Başlığın altında vegan, vejetaryen gibi beslenme biçimi yazar; \"besin değeri\" değil."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.",
+   "eski": "J'ai plus de 18 ans. Sofrato est réservé aux adultes.",
+   "yeni": "J'ai 18 ans ou plus. Sofrato est réservé aux adultes.",
+   "neden": "\"plus de 18 ans\" tam 18 yaşı dışlıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
+   "eski": "Sofrato <b>n'enregistre pas</b> ton image ni ta voix ; Google peut les conserver jusqu'à 55 jours pour la prévention des abus. Seuls ton temps de cuisson et ton étape sont conservés avec un identifiant anonyme.",
+   "yeni": "… Seuls ton temps passé à cuisiner et ton étape sont conservés, avec un identifiant d'appareil aléatoire.",
+   "neden": "\"anonyme\" rastgele kimlikten güçlü iddia; \"temps de cuisson\" pişme süresi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
+   "eski": "J'ai lu {0}. Je donne mon <b>consentement explicite</b> au transfert de mon image et de ma voix vers le service d'IA à l'étranger lorsque je cuisine avec le chef.",
+   "yeni": "J'ai lu {0}. Je donne mon <b>consentement explicite</b> au transfert, à cette fin, de mon image et de ma voix vers le service d'IA à l'étranger lorsque je cuisine avec le chef.",
+   "neden": "\"bu amaçla\" eksik"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.",
+   "eski": "Tes enregistrements d'exercices et tes notes sont évalués sur ton téléphone et n'en sortent jamais. En leçon avec le prof en direct, ta voix, les images de la caméra et le rapport du téléphone lui sont envoyés ; Mon Prof de Musique ne les enregistre pas. Google peut conserver ce qui est envoyé jusqu'à 55 jours pour prévenir les abus.",
+   "yeni": "… et le rapport de mesure du téléphone lui sont envoyés …",
+   "neden": "\"ölçüm\" eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdiğin yemeğin paylaşım kartını istersen fotoğraflarına kaydetmek için.",
+   "eski": "Pour enregistrer la carte souvenir de ton plat dans tes photos si tu le souhaites.",
+   "yeni": "Pour enregistrer la carte de partage de ton plat dans tes photos si tu le souhaites.",
+   "neden": "\"carte souvenir\"; uygulamada \"Carte de partage\""
+  },
+  {
+   "uygulama": "sofrato/ios",
+   "anahtar": "NSPhotoLibraryAddUsageDescription",
+   "eski": "Pour enregistrer la carte souvenir de ton plat dans tes photos si tu le souhaites.",
+   "yeni": "Pour enregistrer la carte de partage de ton plat dans tes photos si tu le souhaites.",
+   "neden": "\"carte souvenir\"; uygulamada \"Carte de partage\""
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ton",
+   "soru": "Ton: djembede \"tonique\", congada \"son ouvert\" deniyor; \"Ton\" bırakıldı",
+   "kaynak": "https://www.thomann.fr/onlineexpert_page_congas_premiere_etape.html"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Şak",
+   "soru": "Şak: \"Claque\" mi \"Claqué\"/\"Slap\" mı; kaynakta yalnız \"slap\" görüldü",
+   "kaynak": "https://www.thomann.fr/onlineexpert_page_congas_premiere_etape.html"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "soru": "Kalfa: \"Cuisinier\" mi, zanaat basamağı \"Compagnon\" mu",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} parmak boyu",
+   "soru": "\"longueur de doigt\" (zencefil) doğal mı, \"morceau d'un doigt\" mu",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "vegan",
+   "soru": "végan/végane ikisi de sözlükte; dişil recette yanında süzgeçte eril duruyor",
+   "kaynak": "https://www.larousse.fr/dictionnaires/francais/vegane"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaman çizelgesi",
+   "soru": "Eleştiri turu: Servise doğru zaman planı; \"kronoloji/geçmiş\" diye okunur (it'de düzeltilmiş)",
+   "simdiki": "Chronologie",
+   "oneri": "Déroulé",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "Bémol (trop grave) / Dièse (trop aiguë)",
+   "adres": "https://miniwebtool.com/fr/accordeur-de-guitare/"
+  },
+  {
+   "terim": "basse, son ouvert, slap",
+   "adres": "https://www.thomann.fr/onlineexpert_page_congas_premiere_etape.html"
+  },
+  {
+   "terim": "végan, végane",
+   "adres": "https://www.larousse.fr/dictionnaires/francais/vegane"
+  }
+ ]
+}

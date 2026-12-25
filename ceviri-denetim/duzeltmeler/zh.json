@@ -1,0 +1,1483 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beş farklı kategoriden pişir.",
+   "eski": "烹饪 5 种不同类别的菜谱。",
+   "yeni": "烹饪 5 道不同类别的菜肴。",
+   "sinif": "dogallik",
+   "neden": "菜谱 pişirilmez, yemek pişirilir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir fine dining tarifi pişir.",
+   "eski": "烹饪一道精致料理菜谱。",
+   "yeni": "烹饪一道“精致料理”分类的菜肴。",
+   "sinif": "terim",
+   "neden": "菜谱 pişirilmez; Keşfet rafının adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu adla bir tarif bulamadım.",
+   "eski": "未找到该名称的菜谱。",
+   "yeni": "未找到该名称的食谱。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
+   "eski": "当前网络今日的食谱扫描次数已用完，请明天再试。",
+   "yeni": "当前网络今日的食谱识别次数已用完，请明天再试。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
+   "eski": "服务器上已无此食谱，需要重新扫描识别。",
+   "yeni": "服务器上已无此食谱，需要重新识别。",
+   "sinif": "dogallik",
+   "neden": "扫描识别 yığılma, terim 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.",
+   "eski": "没找到这道菜谱。你可以从推荐中选一个。",
+   "yeni": "没找到这道食谱。你可以从推荐中选一个。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} tarif daha okutabilirsin.",
+   "eski": "今天还可扫描 {0} 份食谱。",
+   "yeni": "今天还可识别 {0} 份食谱。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu.",
+   "eski": "今天的食谱扫描次数已用完。",
+   "yeni": "今天的食谱识别次数已用完。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "eski": "今日的食谱扫描额度已用尽，明天可再次扫描。",
+   "yeni": "今日的食谱识别额度已用尽，明天可再次识别。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defter",
+   "eski": "菜谱手帐",
+   "yeni": "烹饪手帐",
+   "sinif": "anlam",
+   "neden": "Defter tarif kitabı değil, pişirme günlüğü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme tarif okuma hakkını kullandın.",
+   "eski": "你已用完食谱扫描试用额度。",
+   "yeni": "你已用完食谱识别试用额度。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "eski": "课程会消耗实时主厨时长。请将手机立在料理台前，方便主厨看清你的双手。",
+   "yeni": "课程会消耗实时主厨时长。请将手机立在操作台前，方便主厨看清你的双手。",
+   "sinif": "tutarlilik",
+   "neden": "Tezgâh her yerde 操作台 (tariflerde de)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabına uyanlar",
+   "eski": "适合现有食材的菜谱",
+   "yeni": "适合现有食材的食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dünya mutfaklarından üç tarif pişir.",
+   "eski": "烹饪 3 道来自世界各地的菜谱。",
+   "yeni": "烹饪 3 道世界各地的菜肴。",
+   "sinif": "dilbilgisi",
+   "neden": "烹饪菜谱 olmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, her şey silinir",
+   "eski": "确定吗？再次点击将清除所有内容",
+   "yeni": "确定吗？再次轻点将清除所有内容",
+   "sinif": "tutarlilik",
+   "neden": "Dokun her yerde 轻点"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Farklı tarif",
+   "eski": "不同菜谱",
+   "yeni": "不同食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kendi tarifini şefle pişir.",
+   "eski": "与主厨一起烹饪你自己的菜谱。",
+   "yeni": "和主厨一起按你自己的食谱做菜。",
+   "sinif": "dilbilgisi",
+   "neden": "烹饪菜谱 olmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kutuya uzun basıp Yapıştır'a dokun.",
+   "eski": "长按输入框并点击“粘贴”。",
+   "yeni": "长按输入框并轻点“粘贴”。",
+   "sinif": "tutarlilik",
+   "neden": "Dokun her yerde 轻点"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeleri tezgâha diz, hazır olanı işaretle.",
+   "eski": "将食材摆上料理台，勾选已备好的项。",
+   "yeni": "将食材摆上操作台，勾选已备好的项。",
+   "sinif": "tutarlilik",
+   "neden": "Tezgâh her yerde 操作台 (tariflerde de)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.",
+   "eski": "你的烹饪记录、进度、主厨记忆、扫描的食谱和照片均已删除。",
+   "yeni": "你的烹饪记录、进度、主厨记忆、识别的食谱和照片均已删除。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Silinecek. Emin misin? Tekrar dokun",
+   "eski": "即将删除。确定吗？再次点击以确认",
+   "yeni": "即将删除。确定吗？再次轻点以确认",
+   "sinif": "tutarlilik",
+   "neden": "Dokun her yerde 轻点"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif",
+   "eski": "菜谱",
+   "yeni": "食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif ara",
+   "eski": "搜索菜谱",
+   "yeni": "搜索食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif kapakları ve şefin yüzü kıpırdar. Kapalıyken fotoğraf durur, daha az internet harcar.",
+   "eski": "开启后菜谱封面和主厨头像会动。关闭时显示静止图，更省流量。",
+   "yeni": "开启后食谱封面和主厨头像会动。关闭时显示静止图，更省流量。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif seç",
+   "eski": "选择菜谱",
+   "yeni": "选择食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun",
+   "eski": "在应用中点击“分享”，然后点击“复制链接”",
+   "yeni": "在应用中轻点“分享”，然后轻点“复制链接”",
+   "sinif": "tutarlilik",
+   "neden": "Dokun her yerde 轻点"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "明天可以再次扫描。你也可以继续使用已保存的食谱烹饪。",
+   "yeni": "明天可以再次识别。你也可以继续使用已保存的食谱烹饪。",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaten dolabında",
+   "eski": "已在食材库中",
+   "yeni": "已在冰箱中",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde 冰箱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adım",
+   "eski": {
+    "other": "{0}步"
+   },
+   "yeni": {
+    "other": "{0} 步"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adım ilerledin.",
+   "eski": {
+    "other": "已推进{0}步。"
+   },
+   "yeni": {
+    "other": "已推进 {0} 步。"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adımın {1} tanesi bitti",
+   "eski": {
+    "other": "共{0}步，已完成{1}步"
+   },
+   "yeni": {
+    "other": "共 {0} 步，已完成 {1} 步"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": {
+    "other": "{0}位好友已输入你的代码；他们开始与主厨烹饪后，你的时长就会到账。"
+   },
+   "yeni": {
+    "other": "{0} 位好友已输入你的邀请码；他们开始与主厨烹饪后，你的时长就会到账。"
+   },
+   "sinif": "terim",
+   "neden": "代码 program kodu; davet kodu 邀请码"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
+   "eski": {
+    "other": "你的{0}个邀请均已获奖励。你可以继续分享，好友仍可获得{1}分钟。"
+   },
+   "yeni": {
+    "other": "你的 {0} 个邀请均已获奖励。你可以继续分享，好友仍可获得 {1} 分钟。"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dk",
+   "eski": {
+    "other": "{0}分钟"
+   },
+   "yeni": {
+    "other": "{0} 分钟"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dk bekleme",
+   "eski": {
+    "other": "等待{0}分钟"
+   },
+   "yeni": {
+    "other": "等待 {0} 分钟"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dk bu ay",
+   "eski": {
+    "other": "本月{0}分钟"
+   },
+   "yeni": {
+    "other": "本月 {0} 分钟"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dk deneme",
+   "eski": {
+    "other": "{0}分钟试用"
+   },
+   "yeni": {
+    "other": "{0} 分钟试用"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} gün önce",
+   "eski": {
+    "other": "{0}天前"
+   },
+   "yeni": {
+    "other": "{0} 天前"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} malzeme",
+   "eski": {
+    "other": "{0}种食材"
+   },
+   "yeni": {
+    "other": "{0} 种食材"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarif",
+   "eski": {
+    "other": "{0}个食谱"
+   },
+   "yeni": {
+    "other": "{0} 个食谱"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarif eşleşiyor",
+   "eski": {
+    "other": "匹配{0}个食谱"
+   },
+   "yeni": {
+    "other": "匹配 {0} 个食谱"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazmaya hazırlanıyor",
+   "eski": "正在准备整理{0}的菜谱",
+   "yeni": "正在准备整理{0}的食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazıyorum",
+   "eski": "正在写{0}的菜谱",
+   "yeni": "正在写{0}的食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": {
+    "other": "{0}尚未完成：还剩{1}步。轻点即可继续。"
+   },
+   "yeni": {
+    "other": "{0}尚未完成：还剩 {1} 步。轻点即可继续。"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adım",
+   "eski": "第{0}步",
+   "yeni": "第 {0} 步",
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adım tamam.",
+   "eski": "第{0}步完成。",
+   "yeni": "第 {0} 步完成。",
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adım tamamlandı",
+   "eski": "第{0}步已完成",
+   "yeni": "第 {0} 步已完成",
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adımdan devam et",
+   "eski": "从第{0}步继续",
+   "yeni": "从第 {0} 步继续",
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. fotoğrafı çıkar",
+   "eski": "移除第{0}张照片",
+   "yeni": "移除第 {0} 张照片",
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına bir malzeme ekle.",
+   "eski": "先在食材库中添加一种食材吧。",
+   "yeni": "先在冰箱中添加一种食材吧。",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde 冰箱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına birkaç malzeme ekle.",
+   "eski": "先在食材库中添加几种食材吧。",
+   "yeni": "先在冰箱中添加几种食材吧。",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde 冰箱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Üç hamur işi ya da fırın tarifi pişir.",
+   "eski": "烹饪 3 道烘焙或烤箱菜谱。",
+   "yeni": "烹饪 3 道面点或烤箱菜肴。",
+   "sinif": "anlam",
+   "neden": "Hamur işi 面点; 烘焙 yalnız fırın"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": {
+    "other": "双方各得{0}分钟实时主厨时长。"
+   },
+   "yeni": {
+    "other": "双方各得 {0} 分钟实时主厨时长。"
+   },
+   "sinif": "bicim",
+   "neden": "Rakamla Çince arasında boşluk, öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.",
+   "eski": {
+    "other": "前{0}分钟实时主厨免费。无需账号。"
+   },
+   "yeni": {
+    "other": "前 {0} 分钟实时主厨免费。无需注册账户。"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Hesap her yerde 账户; boşluk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef tarifi yazıyor…",
+   "eski": "主厨正在写菜谱…",
+   "yeni": "主厨正在写食谱…",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
+   "eski": "与主厨交流的时间有限。你可以选择推荐的菜谱，或重新提问。",
+   "yeni": "每次向主厨提问限时几分钟。你可以选择推荐的食谱，或重新提问。",
+   "sinif": "anlam",
+   "neden": "Birkaç dakika sınırı söylenmiyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "“{0}” tarifini şefe yazdır",
+   "eski": "请主厨写出“{0}”的菜谱",
+   "yeni": "请主厨写出“{0}”的食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif her yerde 食谱"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.",
+   "eski": "紧急求助主厨的 3 分钟已结束。如果料理仍有困难，可以继续与主厨一起烹饪。",
+   "yeni": "紧急求助主厨的 3 分钟已用完。如果这道菜还是搞不定，可以继续和主厨一起做。",
+   "sinif": "dogallik",
+   "neden": "料理仍有困难 kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aylık süren bitince ek dakikayla devam edersin.",
+   "eski": "每月时长用完后，将使用额外购买的时长继续。",
+   "yeni": "每月时长用完后，可用额外时长继续。",
+   "sinif": "fiyat",
+   "neden": "Kendiliğinden harcanır sanılıyordu; paket adıyla aynı terim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Açtıklarımı alındı say ({0})",
+   "eski": {
+    "other": "将已打开的标记为已购 ({0})"
+   },
+   "yeni": {
+    "other": "将已打开的标为已购（{0}）"
+   },
+   "sinif": "dogallik",
+   "neden": "Yarım genişlik ayraç ve boşluk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Açıklamayı da yapıştır",
+   "eski": "同时也粘贴说明",
+   "yeni": "把说明也粘贴进来",
+   "sinif": "dogallik",
+   "neden": "同时也 yinelemeli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?",
+   "eski": "未能连接。请检查网络后再试一次好吗？",
+   "yeni": "未能连接。请检查网络后重试。",
+   "sinif": "dogallik",
+   "neden": "请…好吗 karışık kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Baş Şef planında",
+   "eski": "在 Head Chef 方案中",
+   "yeni": "Head Chef 方案",
+   "sinif": "dilbilgisi",
+   "neden": "S566 içinde 在…在…中 bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "适用于 Chef 与 Head Chef 方案",
+   "yeni": "Chef 与 Head Chef 方案",
+   "sinif": "dilbilgisi",
+   "neden": "S566 içinde cümle bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "食谱识别功能在 {0} 每天可用。你可以继续使用已保存的食谱烹饪。",
+   "yeni": "{0}每天都可识别食谱。你仍可用已保存的食谱继续烹饪。",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yerine plan yazısı girince cümle bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Başlangıç kamerası",
+   "eski": "默认相机",
+   "yeni": "默认摄像头",
+   "sinif": "tutarlilik",
+   "neden": "Kamera her yerde 摄像头"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı kamera önizlemesi",
+   "eski": "实时相机预览",
+   "yeni": "实时摄像头画面",
+   "sinif": "tutarlilik",
+   "neden": "Kamera her yerde 摄像头"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bildirim nedeni",
+   "eski": "举报原因",
+   "yeni": "反馈原因",
+   "sinif": "anlam",
+   "neden": "Nedenler arasında teknik sorun da var"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Birkaç malzeme ekle; mesela yumurta, domates, biber.",
+   "eski": "添加几种食材；例如鸡蛋、番茄、青椒。",
+   "yeni": "添加几种食材，例如鸡蛋、番茄、青椒。",
+   "sinif": "yazim",
+   "neden": "Noktalı virgül yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bitir",
+   "eski": "完成",
+   "yeni": "结束",
+   "sinif": "anlam",
+   "neden": "Sohbeti bitirme düğmesi; 完成 tamamla demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bitti",
+   "eski": "完成",
+   "yeni": "已完成",
+   "sinif": "tutarlilik",
+   "neden": "Durum yazısı; S192, S556 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ayki canlı şef süren doldu.",
+   "eski": "本月的实时主厨时长已满。",
+   "yeni": "本月的实时主厨时长已用完。",
+   "sinif": "anlam",
+   "neden": "已满 tersine, doldu/yeterli anlaşılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu kod bulunamadı. Harfleri kontrol eder misin?",
+   "eski": "未找到此邀请码。请检查字母是否正确？",
+   "yeni": "未找到此邀请码。请检查字母是否正确。",
+   "sinif": "yazim",
+   "neden": "Emir cümlesinde soru işareti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.",
+   "eski": "在此应用商店账号下未找到有效的 Sofrato 订阅。",
+   "yeni": "在此应用商店账户下未找到有效的 Sofrato 订阅。",
+   "sinif": "tutarlilik",
+   "neden": "Hesap her yerde 账户"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif {0} değil.",
+   "eski": "该食谱不符合{0}。",
+   "yeni": "该食谱不属于{0}。",
+   "sinif": "dilbilgisi",
+   "neden": "不符合纯素 bozuk; {0} beslenme türü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.",
+   "eski": "暂不支持你所在地区的超市对接。你可以将食材加入购物清单并分享。",
+   "yeni": "你所在的国家或地区暂无可用的超市链接。你可以将食材加入购物清单并分享。",
+   "sinif": "dogallik",
+   "neden": "超市对接 teknik jargon, kullanıcı anlamaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "实时主厨今天太忙了，请明天再试。",
+   "yeni": "今天使用实时主厨的人太多了，请明天再试。",
+   "sinif": "dogallik",
+   "neden": "Yoğunluk insan aşçının meşguliyeti gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "实时主厨今天太忙了，我们明天见。",
+   "yeni": "今天使用实时主厨的人太多了，我们明天见。",
+   "sinif": "dogallik",
+   "neden": "Yoğunluk insan aşçının meşguliyeti gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "主厨今天太忙啦，我们明天见。",
+   "yeni": "今天使用主厨的人太多了，我们明天见。",
+   "sinif": "dogallik",
+   "neden": "Yoğunluk insan aşçının meşguliyeti gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "今天食谱识别过于繁忙，请明天再试。",
+   "yeni": "今天使用食谱识别的人太多了，请明天再试。",
+   "sinif": "dogallik",
+   "neden": "过于繁忙 kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti",
+   "eski": "主厨语音通话时长已用完",
+   "yeni": "实时主厨时长已用完",
+   "sinif": "terim",
+   "neden": "语音通话 telefon görüşmesi demek; terim 实时主厨"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.",
+   "eski": "主厨语音通话时长已用完。增加时长后可继续交流。",
+   "yeni": "实时主厨时长已用完。增加时长后可继续与主厨交流。",
+   "sinif": "terim",
+   "neden": "语音通话 telefon görüşmesi demek; terim 实时主厨"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme süren bitti.",
+   "eski": "试用时长已结束。",
+   "yeni": "试用时长已用完。",
+   "sinif": "tutarlilik",
+   "neden": "时长 için 已用完, öbür metinler gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersi bitirdin!",
+   "eski": "完成课程！",
+   "yeni": "你完成了本课！",
+   "sinif": "anlam",
+   "neden": "Bütün kurs bitti sanılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersi yeniden al",
+   "eski": "重修本课",
+   "yeni": "重上本课",
+   "sinif": "anlam",
+   "neden": "重修 dersten kalıp tekrar almak demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İstediğin dersi yeniden alabilirsin; şef her seferinde yeni bir ayrıntıya bakar.",
+   "eski": "你可以随时重修任何课程；主厨每次都会关注新的细节。",
+   "yeni": "你可以随时重上任何一课；主厨每次都会关注新的细节。",
+   "sinif": "anlam",
+   "neden": "重修 dersten kalıp tekrar almak demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "拍摄冰箱功能尚未开启。你可以手动输入食材。",
+   "yeni": "拍摄冰箱功能尚未开放。你可以手动输入食材。",
+   "sinif": "tutarlilik",
+   "neden": "Henüz açılmadı her yerde 尚未开放"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.",
+   "eski": "食谱识别尚未开启。请稍后再试。",
+   "yeni": "食谱识别尚未开放。请稍后再试。",
+   "sinif": "tutarlilik",
+   "neden": "Henüz açılmadı her yerde 尚未开放"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "eski": "主厨推荐暂未解锁。与冰箱食材匹配的食谱仍在下方显示。",
+   "yeni": "主厨推荐尚未开放。与冰箱食材匹配的食谱仍在下方显示。",
+   "sinif": "anlam",
+   "neden": "解锁 kullanıcının kilit açması gerekir demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabın dolu. Yeni bir malzeme eklemek için birini çıkar.",
+   "eski": "冰箱已满。请先移出一件食材再添加新食材。",
+   "yeni": "冰箱已满。请先移出一种食材再添加新食材。",
+   "sinif": "dilbilgisi",
+   "neden": "Yanlış sayı sözcüğü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Doyurucu",
+   "eski": "顶饱实惠",
+   "yeni": "饱腹",
+   "sinif": "anlam",
+   "neden": "实惠 (ucuz) Türkçede yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Eksikleri al ({0})",
+   "eski": {
+    "other": "购买缺少食材 ({0})"
+   },
+   "yeni": {
+    "other": "购买缺少的食材（{0}）"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "的 eksik, ayraç yarım genişlik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?",
+   "eski": "无法识别照片。请最多选择 3 张照片再试一次？",
+   "yeni": "无法识别照片。请最多选择 3 张照片再试一次。",
+   "sinif": "yazim",
+   "neden": "Emir cümlesinde soru işareti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?",
+   "eski": "其中一张照片无法打开。请选择另一张照片再试？",
+   "yeni": "其中一张照片无法打开。请选择另一张照片。",
+   "sinif": "yazim",
+   "neden": "Emir cümlesinde soru işareti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "在照片中未找到可识别的食谱。请尝试正对整页近距离重拍？",
+   "yeni": "在照片中未找到可识别的食谱。请尝试正对整页近距离重拍。",
+   "sinif": "yazim",
+   "neden": "Emir cümlesinde soru işareti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart hazırlanamadı. Başka bir fotoğraf dener misin?",
+   "eski": "无法生成卡片。请尝试另一张照片？",
+   "yeni": "无法生成卡片。请换一张照片试试。",
+   "sinif": "yazim",
+   "neden": "Emir cümlesinde soru işareti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "未能从食谱中提取足够的步骤。请尝试平整、近距离拍下整页内容好吗？",
+   "yeni": "未能从食谱中提取足够的步骤。请将页面放平，近距离拍下整页内容。",
+   "sinif": "dogallik",
+   "neden": "请尝试…好吗 karışık kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "全部",
+   "yeni": "不限",
+   "sinif": "anlam",
+   "neden": "Beslenme seçeneği: her şeyi yer; 全部 anlamsız"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hızlı",
+   "eski": "快手料理",
+   "yeni": "快手菜",
+   "sinif": "terim",
+   "neden": "Anakarada 料理 değil, yerleşik ad 快手菜"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kartta kendi tabağının fotoğrafı olur. Tabağını masaya koy, ışığı önden al ve bir fotoğraf çek.",
+   "eski": "卡片上会展示你的料理照片。将成品放在桌上，正面迎光拍一张吧。",
+   "yeni": "卡片上会展示你的菜品照片。将成品放在桌上，让光线从前方照来，拍一张吧。",
+   "sinif": "terim",
+   "neden": "料理 yerine 菜品; ışık yönü belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kendi yemeğimi pişireceğim",
+   "eski": "我自己做想做的菜",
+   "yeni": "我要做自己想做的菜",
+   "sinif": "dogallik",
+   "neden": "Söz dizimi bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kiler",
+   "eski": "储藏室",
+   "yeni": "干货与主食",
+   "sinif": "terim",
+   "neden": "储藏室 oda adı; burada malzeme grubu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "水果与蔬菜",
+   "yeni": "水果与香草",
+   "sinif": "anlam",
+   "neden": "Yeşillik maydanoz, dereotu; sebze ayrı grup"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kullanılamadı.",
+   "eski": "邀请码无效。",
+   "yeni": "无法使用此邀请码。",
+   "sinif": "anlam",
+   "neden": "Kod geçersiz demiyor, kullanılamadı diyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kulaklıkla kullanıyorum",
+   "eski": "正在使用耳机",
+   "yeni": "我戴耳机使用",
+   "sinif": "dogallik",
+   "neden": "Ayar adı; durum bildirimi gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kullanılan:",
+   "eski": "已使用：",
+   "yeni": "用到：",
+   "sinif": "anlam",
+   "neden": "Önerinin kullandığı malzemeler; tüketildi sanılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "聚会、跨年或节日：挑选 2-4 道菜，定好上菜时间。主厨会让所有菜品准时同时出餐。",
+   "yeni": "聚会、跨年或节日：挑选 2-4 道菜，定好上菜时间。主厨会让所有菜同时上桌。",
+   "sinif": "dogallik",
+   "neden": "准时同时出餐 bozuk, lokanta dili"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı, bayram: 2-4 yemek tek planda.",
+   "eski": "客宴、跨年、节日：2-4 道菜一网打尽。",
+   "yeni": "聚会、跨年、节日：2-4 道菜，一个计划搞定。",
+   "sinif": "dogallik",
+   "neden": "一网打尽 suçluları toplamak demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfak profilim",
+   "eski": "我的厨房档案",
+   "yeni": "我的烹饪偏好",
+   "sinif": "tutarlilik",
+   "neden": "Mutfak profili öbür ekranda 烹饪偏好"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.",
+   "eski": "你的个人资料仅保存在本机。如有严重过敏，请务必自行检查食品标签。",
+   "yeni": "你的烹饪偏好仅保存在本机。如有严重过敏，请务必自行检查食品标签。",
+   "sinif": "tutarlilik",
+   "neden": "Mutfak profili öbür ekranda 烹饪偏好"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfağın ustası oldun. Afiyet olsun!",
+   "eski": "你已成为厨房的主理大师！祝好胃口！",
+   "yeni": "你已成为厨房大师！祝你好胃口！",
+   "sinif": "dogallik",
+   "neden": "主理大师 uydurma; unvan 大师"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ne pişirdiğini anlat, tencereni göster; şef bakıp yol göstersin.",
+   "eski": "说说你在做什么，把锅展示给主厨，让它看看并为你指引。",
+   "yeni": "说说你在做什么，把锅对着镜头；主厨看过后会为你指引。",
+   "sinif": "dogallik",
+   "neden": "Şef için 它, öbür yerde 他; zamirsiz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ocak başı",
+   "eski": "炉台功夫",
+   "yeni": "灶台功夫",
+   "sinif": "terim",
+   "neden": "炉台 mutfak için kullanılmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "烹饪时可以随时告诉主厨，它熟悉你正在使用的食谱。",
+   "yeni": "做菜时可以告诉主厨；主厨会以这份食谱为准。",
+   "sinif": "anlam",
+   "neden": "Tarife güvenir yerine tarifi bilir diyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeden bir gün sonra kısa bir bildirim gelir.",
+   "eski": "烹饪后一天会收到一条简短通知。",
+   "yeni": "烹饪一天后会收到一条简短通知。",
+   "sinif": "dogallik",
+   "neden": "Söz dizimi bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plan yoktu",
+   "eski": "暂无计划",
+   "yeni": "未安排",
+   "sinif": "anlam",
+   "neden": "Geçmiş gün; 暂无 şimdilik yok demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Sofrato 里有位实时 AI 主厨：把手机立在灶台上，它看着你的锅，语音一步步指导你。在应用中打开“账户”>“我有邀请码”并填入 {0}；你完成首个 {1} 分钟后，我们双方都可获得 {2} 分钟额外时长。https://{3}/i/davet",
+   "yeni": "Sofrato 里有位 AI 实时主厨：把手机立在操作台上，它会看着你的锅，用语音一步步指导你。在应用中打开“账户”>“我有邀请码”并填入 {0}；你用满 {1} 分钟后，我们俩各得 {2} 分钟。https://{3}/i/davet",
+   "sinif": "anlam",
+   "neden": "灶台 ocak demek, telefon yanar; ödül cümlesi karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süren işlemiyor. Devam et'e dokunana kadar şef beklemede kalır; konuşman onu çağırmaz.",
+   "eski": "现在不消耗时长。主厨会等到你点按“继续”才回来，说话也不会唤回主厨。",
+   "yeni": "现在不消耗时长。主厨会等到你轻点“继续”才回来，说话也不会唤回主厨。",
+   "sinif": "tutarlilik",
+   "neden": "Dokun her yerde 轻点"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süren şef bağlanınca işlemeye başlar.",
+   "eski": "主厨连接后开始计费时长。",
+   "yeni": "主厨连接后才开始计算时长。",
+   "sinif": "fiyat",
+   "neden": "计费 ücret alınıyor demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif tamamlandı!",
+   "eski": "食谱制作完成！",
+   "yeni": "这道菜完成了！",
+   "sinif": "anlam",
+   "neden": "食谱制作 tarif yazımı bitti sanılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "解析食谱",
+   "yeni": "识别食谱",
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Okundu · {0} adım",
+   "eski": {
+    "other": "已读取 · {0} 步"
+   },
+   "yeni": {
+    "other": "已识别 · {0} 步"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Tarif okuma her yerde 识别"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tuz, baharatlar, yağ, un, şeker, salça",
+   "eski": "盐、香料、食用油、面粉、糖、番茄酱",
+   "yeni": "盐、香料、食用油、面粉、糖、番茄膏",
+   "sinif": "terim",
+   "neden": "番茄酱 ketçap; malzeme sözlüğünde 番茄膏"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygunsuz yanıt ya da sorun bildir",
+   "eski": "报告不当回复或问题",
+   "yeni": "举报不当回复或反馈问题",
+   "sinif": "terim",
+   "neden": "报告 kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "甲壳类水产",
+   "yeni": "甲壳类和贝类",
+   "sinif": "anlam",
+   "neden": "甲壳类 midyeyi dışlıyordu, alerjen güvenliği"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aboneliği",
+   "eski": "{0}订阅",
+   "yeni": "{0} 订阅",
+   "sinif": "bicim",
+   "neden": "Latin plan adı bitişik yazılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aboneliğin etkin. Mutfakta keyifli saatler!",
+   "eski": "你的{0}订阅已生效。祝烹饪愉快！",
+   "yeni": "你的 {0} 订阅已生效。祝烹饪愉快！",
+   "sinif": "bicim",
+   "neden": "Latin plan adı bitişik yazılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} demet",
+   "eski": {
+    "other": "{0}把"
+   },
+   "yeni": {
+    "other": "{0}束"
+   },
+   "sinif": "terim",
+   "neden": "Demet ile avuç aynıydı (把)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} günü yenilenir.",
+   "eski": "将于{0}续订。",
+   "yeni": "将于{0}重置。",
+   "sinif": "fiyat",
+   "neden": "Yenilenen süre; 续订 yalnız abonelik demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz süren her ay yenilenir.",
+   "eski": "免费时长每月更新。",
+   "yeni": "免费时长每月重置。",
+   "sinif": "tutarlilik",
+   "neden": "Süre yenilenmesi her yerde 重置"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz süren her gün yenilenir.",
+   "eski": "免费时长每日更新。",
+   "yeni": "免费时长每日重置。",
+   "sinif": "tutarlilik",
+   "neden": "Süre yenilenmesi her yerde 重置"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.",
+   "eski": "主厨会看着你的锅，语音逐句指导并帮你计时。分钟数在每个订阅月初更新。",
+   "yeni": "主厨会看着你的锅，用语音一步步指导并帮你计时。时长在每个订阅月初重置。",
+   "sinif": "anlam",
+   "neden": "逐句 cümle cümle demek; terim 时长/重置"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} ile devam et",
+   "eski": "继续使用{0}",
+   "yeni": "选择 {0} 并继续",
+   "sinif": "fiyat",
+   "neden": "继续使用 zaten kullanılan planı sürdür demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef, yıllık",
+   "eski": "Chef，按年",
+   "yeni": "Chef（年付）",
+   "sinif": "bicim",
+   "neden": "Düğme cümlesinde virgül bozuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "我正在用我的实时AI主厨Sofrato做{0}：{1}",
+   "yeni": "我正在用我的 AI 实时主厨 Sofrato 做{0}：{1}",
+   "sinif": "bicim",
+   "neden": "S156 ile aynı ad, boşluk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.",
+   "eski": "建议由AI生成。请自行核对过敏原及熟度。",
+   "yeni": "建议由 AI 生成。请自行核对过敏原及熟度。",
+   "sinif": "bicim",
+   "neden": "Latin çevresinde boşluk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.",
+   "eski": "主厨会查看你的冰箱并推荐4道菜；选好后一步步带你一起做。",
+   "yeni": "主厨会查看你的冰箱并推荐 4 道菜；选好后一步步带你一起做。",
+   "sinif": "bicim",
+   "neden": "Rakam çevresinde boşluk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek için",
+   "eski": {
+    "other": "针对 {0} 道菜"
+   },
+   "yeni": {
+    "other": "用于 {0} 道菜"
+   },
+   "sinif": "dogallik",
+   "neden": "针对 bu bağlamda yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "主厨在等待，不消耗时长。时间到了主厨会自动回来，你也可以直接开口叫他。",
+   "yeni": "主厨在等待，不消耗时长。时间到了主厨会自动回来，你也可以直接开口呼叫主厨。",
+   "sinif": "tutarlilik",
+   "neden": "Şef yapay zekâ ve kadın olabilir; 他 atıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor, o bir şey bulur.",
+   "eski": "问问主厨，他总能想到好点子。",
+   "yeni": "问问主厨，总能想到好点子。",
+   "sinif": "tutarlilik",
+   "neden": "Şef yapay zekâ ve kadın olabilir; 他 atıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefi çağır, ne pişirdiğini söyle.",
+   "eski": "呼叫主厨，告诉他你在做什么菜。",
+   "yeni": "呼叫主厨，说说你在做什么菜。",
+   "sinif": "tutarlilik",
+   "neden": "Şef yapay zekâ ve kadın olabilir; 他 atıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin hazırladıkları",
+   "eski": "主厨准备的内容",
+   "yeni": "主厨准备的食谱",
+   "sinif": "dogallik",
+   "neden": "内容 belirsiz; liste tariflerden oluşuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin son notu",
+   "eski": "主厨的最终笔记",
+   "yeni": "主厨的最近一条笔记",
+   "sinif": "anlam",
+   "neden": "最终 kesin/nihai demek"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "havuç",
+   "eski": {
+    "ad": "胡萝卜",
+    "es": [
+     "红萝卜",
+     "红参"
+    ]
+   },
+   "yeni": {
+    "ad": "胡萝卜",
+    "es": [
+     "红萝卜"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "红参 kırmızı ginseng demek"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "zencefil",
+   "eski": {
+    "ad": "生姜",
+    "es": [
+     "姜",
+     "黄姜"
+    ]
+   },
+   "yeni": {
+    "ad": "生姜",
+    "es": [
+     "姜"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "黄姜 zerdeçal demek"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "tereyağı",
+   "eski": {
+    "ad": "黄油",
+    "es": [
+     "牛油",
+     "乳脂",
+     "白脱油"
+    ]
+   },
+   "yeni": {
+    "ad": "黄油",
+    "es": [
+     "乳脂",
+     "白脱油"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "牛油 anakarada sığır iç yağı"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "bulgur",
+   "eski": {
+    "ad": "干小麦碎",
+    "es": [
+     "碾碎干小麦",
+     "碎麦仁",
+     "布格麦"
+    ]
+   },
+   "yeni": {
+    "ad": "布格麦",
+    "es": [
+     "碾碎干小麦",
+     "碎麦仁",
+     "干小麦碎"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "Tariflerde de 布格麦; eski ad tanım gibi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "mercimek",
+   "eski": {
+    "ad": "扁豆",
+    "es": [
+     "小扁豆",
+     "红扁豆",
+     "绿扁豆"
+    ]
+   },
+   "yeni": {
+    "ad": "小扁豆",
+    "es": [
+     "扁豆",
+     "红扁豆",
+     "绿扁豆",
+     "兵豆"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "扁豆 anakarada taze fasulye türü"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kuru fasulye",
+   "eski": {
+    "ad": "白芸豆",
+    "es": [
+     "干豆",
+     "白扁豆",
+     "白豆"
+    ]
+   },
+   "yeni": {
+    "ad": "白芸豆",
+    "es": [
+     "干豆",
+     "白豆"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "白扁豆 başka bir bakliyat"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "susam",
+   "eski": {
+    "ad": "芝麻",
+    "es": [
+     "白芝麻",
+     "黑芝麻",
+     "胡麻"
+    ]
+   },
+   "yeni": {
+    "ad": "芝麻",
+    "es": [
+     "白芝麻",
+     "黑芝麻"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "胡麻 anakarada keten tohumu"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "çilek",
+   "eski": {
+    "ad": "草莓",
+    "es": [
+     "红莓",
+     "地莓"
+    ]
+   },
+   "yeni": {
+    "ad": "草莓",
+    "es": [
+     "地莓"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "红莓 kızılcık/yaban mersini türü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "营养",
+   "yeni": "饮食类型",
+   "sinif": "elestiri",
+   "neden": "Vegan/vejetaryen başlığı ve ayarı; 营养 besin değeri demek (zh-Hant'ta aynı kusur düzeltildi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "如果不想订阅，也可以只购买时长。",
+   "yeni": "如果不想订阅，也可以单次购买时长。",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aydınlatma metni",
+   "eski": "知情同意书",
+   "yeni": "隐私告知书",
+   "neden": "知情同意书 onam belgesi demek; bu yalnız bilgilendirme metni"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aydınlatma metnini",
+   "eski": "知情同意书",
+   "yeni": "隐私告知书",
+   "neden": "S50 ile aynı; açık rızadan ayrı belge"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
+   "eski": "与大厨烹饪时，摄像头的<b>几秒一帧画面</b>和<b>你的声音</b>将发送给AI进行分析：通过 OpenRouter 提供支持的 Google Gemini，<b>位于境外</b>。",
+   "yeni": "与主厨一同烹饪时，摄像头<b>每隔几秒的一帧画面</b>和<b>你的声音</b>会发送给 AI 以生成回答：经由 OpenRouter 传至 Google Gemini，<b>位于境外</b>。",
+   "neden": "大厨 terim sapması; yanıt için yerine analiz için diyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
+   "eski": "Sofrato <b>不会记录</b>你的画面与声音；Google 出于防止滥用审核目的可能会保留最多 55 天。系统仅会通过随机生成的设备 ID 记录烹饪时长与步骤。",
+   "yeni": "Sofrato <b>不会保存</b>你的画面与声音；Google 出于防止滥用的审核目的可能会保留最多 55 天。我们仅以随机设备 ID 保存你的烹饪时长与步骤。",
+   "neden": "记录 belirsiz; 保存 daha açık"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef okulu",
+   "soru": "Şef okulu burada 主厨学院, Keşfet raf adında 名厨学堂 (içerik dosyası, dokunulmadı); eşitlenmeli",
+   "kaynak": "sofrato/web/diller/zh/tarifler.json raflar/okul"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "vejetaryen",
+   "soru": "蛋奶素 doğru ama anakarada 素食 daha yaygın; vegan ile ayrım için bırakıldı",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "hardal",
+   "soru": "芥末 anakarada wasabi de anlaşılabilir; alerjen adı olarak bırakıldı",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kabak",
+   "soru": "荀瓜 yazımı 笋瓜 yanlışı olabilir, bırakıldı",
+   "kaynak": "https://www.plantnames.unimelb.edu.au/Sorting/Cucurbita.html"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "kabuklu deniz ürünü: 甲壳类 + 软体类 (贝类)",
+   "adres": "https://www.mayoclinic.org/zh-hans/diseases-conditions/shellfish-allergy/symptoms-causes/syc-20377503"
+  },
+  {
+   "terim": "mercimek: 小扁豆",
+   "adres": "https://agrovoc.fao.org/browse/agrovoc/zh/page/c_12140?clang=ar"
+  },
+  {
+   "terim": "bulgur: 碾碎的干小麦",
+   "adres": "https://www.shidianguwen.com/ying-han-ci-dian/3026628.html"
+  }
+ ]
+}

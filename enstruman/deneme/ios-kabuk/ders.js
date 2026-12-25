@@ -356,7 +356,7 @@
           await uyu(2000);
         }
         const kapanan = iletiler.length;
-        await bas(() => dugme(/^End live teacher$/), "End live teacher");
+        await bas(() => dugme(/^End live lesson$/), "End live lesson");
         sonuc("canlı ders kapandı", await bekle(() => iletiler.slice(kapanan).some((x) => /^kapandı/.test(x)), 12));
         // Hoca o sırada bir çalış başlattıysa telefon onu sonuna kadar dinler (4 tur ağır tempoda 45 sn'yi bulur), mikrofon sonra kapanır.
         const bitisT = Date.now();

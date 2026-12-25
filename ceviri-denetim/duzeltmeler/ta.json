@@ -1,0 +1,1653 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Akşam yemeklerini planla, dolabında olmayanlar alışveriş listene düşsün.",
+   "eski": "இரவு உணவுகளைத் திட்டமிடுங்கள், தேவையானவை மளிகைப் பட்டியலில் சேரும்.",
+   "yeni": "இரவு உணவுகளைத் திட்டமிடுங்கள், ஃப்ரிட்ஜில் இல்லாதவை ஷாப்பிங் பட்டியலில் சேரும்.",
+   "sinif": "tutarlilik",
+   "neden": "Dolapta olmayanlar anlamı ve liste adı eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Alınanları dolaba koy ({0})",
+   "eski": "வாங்கியவற்றைச் சேர் ({0})",
+   "yeni": "வாங்கியவற்றை ஃப்ரிட்ஜில் சேர் ({0})",
+   "sinif": "anlam",
+   "neden": "'Dolaba' eksikti, nereye eklendiği belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifin malzemeleri dolabında var.",
+   "eski": "இந்த செய்முறைக்கான பொருட்கள் ஏற்கனவே பிரிட்ஜில் உள்ளன.",
+   "yeni": "இந்தச் செய்முறைக்கான பொருட்கள் ஏற்கனவே ஃப்ரிட்ஜில் உள்ளன.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu yemekler için her şey dolabında.",
+   "eski": "இந்த உணவுகளுக்கான அனைத்தும் உங்கள் குளிர்சாதனப் பெட்டியில் உள்ளன.",
+   "yeni": "இந்த உணவுகளுக்கான அனைத்தும் உங்கள் ஃப்ரிட்ஜில் உள்ளன.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.",
+   "eski": "பிரிட்ஜ் அல்லது அலமாரியைப் படம் பிடியுங்கள், செஃப் பொருட்களைப் பட்டியலிடுவார்.",
+   "yeni": "ஃப்ரிட்ஜ் அல்லது சமையலறை அலமாரியைப் படம் பிடியுங்கள், செஃப் பொருட்களைப் பட்டியலிடுவார்.",
+   "sinif": "anlam",
+   "neden": "அலமாரி tek başına gardırop da demek; kiler belirtildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla",
+   "eski": "பிரிட்ஜைப் படம் பிடி",
+   "yeni": "ஃப்ரிட்ஜைப் படம் பிடி",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "பிரிட்ஜ் புகைப்படம் எடுக்கும் வசதி இன்னும் தொடங்கப்படவில்லை. பொருட்களைத் தட்டச்சு செய்து சேர்க்கலாம்.",
+   "yeni": "ஃப்ரிட்ஜைப் படம் பிடிக்கும் வசதி இன்னும் தொடங்கப்படவில்லை. பொருட்களைத் தட்டச்சு செய்து சேர்க்கலாம்.",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adıyla aynı olmalı; dizim bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla şu an kapalı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "பிரிட்ஜ் புகைப்படம் எடுக்கும் வசதி தற்போது முடக்கப்பட்டுள்ளது. பொருட்களைத் தட்டச்சு செய்து சேர்க்கலாம்.",
+   "yeni": "ஃப்ரிட்ஜைப் படம் பிடிக்கும் வசதி தற்போது முடக்கப்பட்டுள்ளது. பொருட்களைத் தட்டச்சு செய்து சேர்க்கலாம்.",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adıyla aynı olmalı; dizim bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabın boş.",
+   "eski": "உங்கள் அலமாரி காலியாக உள்ளது.",
+   "yeni": "உங்கள் ஃப்ரிட்ஜ் காலியாக உள்ளது.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabın değişti.",
+   "eski": "உங்கள் அலமாரி மாற்றப்பட்டது.",
+   "yeni": "உங்கள் ஃப்ரிட்ஜில் உள்ளவை மாறியுள்ளன.",
+   "sinif": "anlam",
+   "neden": "'Dolabın değiştirildi' diye okunuyordu; içindekiler değişti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabın dolu. Yeni bir malzeme eklemek için birini çıkar.",
+   "eski": "உங்கள் அலமாரி நிரம்பியுள்ளது. புதிய பொருளைச் சேர்க்க ஒன்றை நீக்கவும்.",
+   "yeni": "உங்கள் ஃப்ரிட்ஜ் நிரம்பியுள்ளது. புதிய பொருளைச் சேர்க்க ஒன்றை நீக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabına en fazla {0} malzeme ekleyebilirsin.",
+   "eski": {
+    "one": "உங்கள் அலமாரியில் அதிகபட்சமாக {0} பொருளைச் சேர்க்கலாம்.",
+    "other": "உங்கள் அலமாரியில் அதிகபட்சமாக {0} பொருட்களைச் சேர்க்கலாம்."
+   },
+   "yeni": {
+    "one": "உங்கள் ஃப்ரிட்ஜில் அதிகபட்சமாக {0} பொருளைச் சேர்க்கலாம்.",
+    "other": "உங்கள் ஃப்ரிட்ஜில் அதிகபட்சமாக {0} பொருட்களைச் சேர்க்கலாம்."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabına uyan tarifler",
+   "eski": "உங்கள் அலமாரிக்குப் பொருந்தும் குறிப்புகள்",
+   "yeni": "உங்கள் ஃப்ரிட்ஜுக்குப் பொருந்தும் செய்முறைகள்",
+   "sinif": "tutarlilik",
+   "neden": "Dolap sözcüğü; குறிப்புகள் 'notlar' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabına uyanlar",
+   "eski": "உங்களிடம் உள்ளவைக்கு ஏற்றவை",
+   "yeni": "உங்களிடம் உள்ளவற்றுக்கு ஏற்றவை",
+   "sinif": "dilbilgisi",
+   "neden": "உள்ளவைக்கு yanlış hâl eki"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabında ne var?",
+   "eski": "உங்கள் அலமாரியில் என்ன இருக்கிறது?",
+   "yeni": "உங்கள் ஃப்ரிட்ஜில் என்ன இருக்கிறது?",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabındaki malzemeler",
+   "eski": "உங்கள் அலமாரியிலுள்ள பொருட்கள்",
+   "yeni": "உங்கள் ஃப்ரிட்ஜில் உள்ள பொருட்கள்",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolap",
+   "eski": "அலமாரி",
+   "yeni": "ஃப்ரிட்ஜ்",
+   "sinif": "terim",
+   "neden": "அலமாரி önce gardırop/kitaplık anlaşılır; İngilizcesi de Fridge"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolap kahramanı",
+   "eski": "சமையலறை ஹீரோ",
+   "yeni": "ஃப்ரிட்ஜ் ஹீரோ",
+   "sinif": "tutarlilik",
+   "neden": "Rozet dolapla ilgili, mutfakla değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolap, {0} malzeme",
+   "eski": {
+    "one": "அலமாரி, {0} பொருள்",
+    "other": "அலமாரி, {0} பொருட்கள்"
+   },
+   "yeni": {
+    "one": "ஃப்ரிட்ஜ், {0} பொருள்",
+    "other": "ஃப்ரிட்ஜ், {0} பொருட்கள்"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolapta en çok {0} malzeme olabilir.",
+   "eski": {
+    "one": "அலமாரியில் அதிகபட்சம் {0} பொருள் மட்டுமே இருக்க முடியும்.",
+    "other": "அலமாரியில் அதிகபட்சம் {0} பொருட்கள் மட்டுமே இருக்க முடியும்."
+   },
+   "yeni": {
+    "one": "ஃப்ரிட்ஜில் அதிகபட்சம் {0} பொருள் மட்டுமே இருக்க முடியும்.",
+    "other": "ஃப்ரிட்ஜில் அதிகபட்சம் {0} பொருட்கள் மட்டுமே இருக்க முடியும்."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Elindekilerle ne pişirebileceğini Dolap'a sor",
+   "eski": "இருக்கும் பொருட்களை வைத்து என்ன சமைக்கலாம் என்று அலமாரியிடம் கேளுங்கள்",
+   "yeni": "இருக்கும் பொருட்களை வைத்து என்ன சமைக்கலாம் என்று ஃப்ரிட்ஜிடம் கேளுங்கள்",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?",
+   "eski": "புகைப்படத்தில் உணவுப் பொருட்கள் எதுவும் தெரியவில்லை. பிரிட்ஜின் உட்புறத்தை வெளிச்சத்தில் படம் பிடிக்கிறீர்களா?",
+   "yeni": "புகைப்படத்தில் உணவுப் பொருட்கள் எதுவும் தெரியவில்லை. ஃப்ரிட்ஜின் உட்புறத்தை வெளிச்சத்தில் படம் பிடிக்கிறீர்களா?",
+   "sinif": "tutarlilik",
+   "neden": "Dolap tek sözcük: அலமாரி/பிரிட்ஜ்/ஃப்ரிட்ஜ் karışıktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her akşamüstü menündeki yemeği ya da dolabına göre bir öneriyi hatırlatırım.",
+   "eski": "ஒவ்வொரு மாலையும் மெனு உணவையோ அல்லது ஒரு பரிந்துரையையோ நினைவூட்டுவேன்.",
+   "yeni": "ஒவ்வொரு மாலையும் மெனுவில் உள்ள உணவையோ, ஃப்ரிட்ஜில் இருப்பதற்கேற்ற ஒரு பரிந்துரையையோ நினைவூட்டுவேன்.",
+   "sinif": "anlam",
+   "neden": "'Dolabına göre' eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüdeki yemekler için her şey dolabında. Afiyet olsun!",
+   "eski": "மெனு உணவுகளுக்குத் தேவையான அனைத்தும் உள்ளன. சுவைத்து மகிழுங்கள்!",
+   "yeni": "மெனு உணவுகளுக்குத் தேவையான அனைத்தும் ஃப்ரிட்ஜில் உள்ளன. சுவைத்து மகிழுங்கள்!",
+   "sinif": "anlam",
+   "neden": "'Dolabında' eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüne yemek ekle; dolabında olmayan malzemeler burada toplanır.",
+   "eski": "மெனுவில் உணவைச் சேர்க்கவும்; இல்லாத பொருட்கள் இங்கே தொகுக்கப்படும்.",
+   "yeni": "மெனுவில் உணவைச் சேர்க்கவும்; ஃப்ரிட்ஜில் இல்லாத பொருட்கள் இங்கே தொகுக்கப்படும்.",
+   "sinif": "anlam",
+   "neden": "'Dolabında olmayan' eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaten dolabında",
+   "eski": "ஏற்கனவே இருப்பு உள்ளது",
+   "yeni": "ஏற்கனவே ஃப்ரிட்ஜில் உள்ளது",
+   "sinif": "tutarlilik",
+   "neden": "'Stokta var' gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} malzeme dolabına eklendi.",
+   "eski": {
+    "one": "{0} பொருள் சேர்க்கப்பட்டது.",
+    "other": "{0} பொருட்கள் சேர்க்கப்பட்டன."
+   },
+   "yeni": {
+    "one": "{0} பொருள் ஃப்ரிட்ஜில் சேர்க்கப்பட்டது.",
+    "other": "{0} பொருட்கள் ஃப்ரிட்ஜில் சேர்க்கப்பட்டன."
+   },
+   "sinif": "anlam",
+   "neden": "Nereye eklendiği eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına bir malzeme ekle.",
+   "eski": "முதலில் உங்கள் அஞ்சறைப்பெட்டியில் ஒரு பொருளைச் சேர்க்கவும்.",
+   "yeni": "முதலில் உங்கள் ஃப்ரிட்ஜில் ஒரு பொருளைச் சேர்க்கவும்.",
+   "sinif": "anlam",
+   "neden": "அஞ்சறைப்பெட்டி baharat kutusu demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına birkaç malzeme ekle.",
+   "eski": "முதலில் உங்கள் அஞ்சறைப்பெட்டியில் சில பொருட்களைச் சேர்க்கவும்.",
+   "yeni": "முதலில் உங்கள் ஃப்ரிட்ஜில் சில பொருட்களைச் சேர்க்கவும்.",
+   "sinif": "anlam",
+   "neden": "அஞ்சறைப்பெட்டி baharat kutusu demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin dolabına göre önerdiği bir yemeği pişir.",
+   "eski": "செஃப் பரிந்துரைத்த உணவைச் சமைக்கவும்.",
+   "yeni": "உங்கள் ஃப்ரிட்ஜில் இருப்பதற்கேற்ப செஃப் பரிந்துரைத்த ஓர் உணவைச் சமைக்கவும்.",
+   "sinif": "anlam",
+   "neden": "Rozet koşulu 'dolabına göre' eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "eski": "செஃப்பின் பரிந்துரைகள் இன்னும் தொடங்கப்படவில்லை. உங்கள் ஃப்ரிட்ஜில் உள்ளவற்றுக்குப் பொருத்தமான ரெசிபிகள் கீழே உள்ளன.",
+   "yeni": "செஃப்பின் பரிந்துரைகள் இன்னும் தொடங்கப்படவில்லை. உங்கள் ஃப்ரிட்ஜில் உள்ளவற்றுக்குப் பொருத்தமான செய்முறைகள் கீழே உள்ளன.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri şu an kapalı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "eski": "செஃப்பின் பரிந்துரைகள் இப்போது முடக்கப்பட்டுள்ளன. உங்கள் ஃப்ரிட்ஜில் உள்ளவற்றுக்குப் பொருத்தமான ரெசிபிகள் கீழே உள்ளன.",
+   "yeni": "செஃப்பின் பரிந்துரைகள் இப்போது முடக்கப்பட்டுள்ளன. உங்கள் ஃப்ரிட்ஜில் உள்ளவற்றுக்குப் பொருத்தமான செய்முறைகள் கீழே உள்ளன.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir fine dining tarifi pişir.",
+   "eski": "ஒரு ஃபைன் டைனிங் ரெசிபியைச் சமைக்கவும்.",
+   "yeni": "ஒரு ஃபைன் டைனிங் செய்முறையைச் சமைக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu adla bir tarif bulamadım.",
+   "eski": "இந்தப் பெயரில் ரெசிபி எதுவும் இல்லை.",
+   "yeni": "இந்தப் பெயரில் செய்முறை எதுவும் இல்லை.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.",
+   "eski": "இந்த ரெசிபி கிடைக்கவில்லை. பரிந்துரைகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம்.",
+   "yeni": "இந்தச் செய்முறை கிடைக்கவில்லை. பரிந்துரைகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dünya mutfaklarından üç tarif pişir.",
+   "eski": "உலக உணவுகளில் இருந்து மூன்று ரெசிபிகளைச் சமைக்கவும்.",
+   "yeni": "உலக உணவுகளில் இருந்து மூன்று செய்முறைகளைச் சமைக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Farklı tarif",
+   "eski": "வெவ்வேறு ரெசிபி",
+   "yeni": "வெவ்வேறு செய்முறைகள்",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "புகைப்படத்தில் படிக்கக்கூடிய குறிப்பு கிடைக்கவில்லை. முழுப் பக்கத்தையும் நேராகவும் அருகிலும் வைத்து எடுக்கிறீர்களா?",
+   "yeni": "புகைப்படத்தில் படிக்கக்கூடிய செய்முறை கிடைக்கவில்லை. முழுப் பக்கத்தையும் நேராகவும் அருகிலும் வைத்து எடுக்கிறீர்களா?",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kendi tarifin",
+   "eski": "உங்கள் சொந்தக் குறிப்பு",
+   "yeni": "உங்கள் சொந்தச் செய்முறை",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kendi tarifini şefle pişir.",
+   "eski": "உங்கள் சொந்த ரெசிபியை செஃப்புடன் சமைக்கவும்.",
+   "yeni": "உங்கள் சொந்தச் செய்முறையை செஃப்புடன் சமைக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.",
+   "eski": "சமையல் வரலாறு, முன்னேற்றம், செஃப் நினைவகம், ஸ்கேன் செய்த ரெசிபிகள் மற்றும் புகைப்படங்கள் நீக்கப்பட்டன.",
+   "yeni": "சமையல் வரலாறு, முன்னேற்றம், செஃப் நினைவகம், ஸ்கேன் செய்த செய்முறைகள் மற்றும் புகைப்படங்கள் நீக்கப்பட்டன.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif",
+   "eski": "ரெசிபி",
+   "yeni": "செய்முறை",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif ara",
+   "eski": "ரெசிபியைத் தேடு",
+   "yeni": "செய்முறையைத் தேடு",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif bilgisi alınamadı. Biraz sonra tekrar dene.",
+   "eski": "சமையல் குறிப்பு விவரங்களைப் பெற முடியவில்லை. சற்று நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.",
+   "yeni": "செய்முறை விவரங்களைப் பெற முடியவில்லை. சற்று நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif birkaç sayfaysa hepsini ekle (en çok {0})",
+   "eski": "சமையல் குறிப்பு பல பக்கங்கள் என்றால், அனைத்தையும் சேர்க்கவும் (அதிகபட்சம் {0})",
+   "yeni": "செய்முறை பல பக்கங்கள் என்றால், அனைத்தையும் சேர்க்கவும் (அதிகபட்சம் {0})",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "செய்முறை ஸ்கேன் {0} தினமும் கிடைக்கும். சேமித்த சமையல் குறிப்புகளுடன் சமைப்பதைத் தொடரலாம்.",
+   "yeni": "செய்முறை ஸ்கேன் {0} தினமும் கிடைக்கும். சேமித்த செய்முறைகளுடன் சமைப்பதைத் தொடரலாம்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif seç",
+   "eski": "ரெசிபியைத் தேர்ந்தெடு",
+   "yeni": "செய்முறையைத் தேர்ந்தெடு",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif silindi.",
+   "eski": "சமையல் குறிப்பு நீக்கப்பட்டது.",
+   "yeni": "செய்முறை நீக்கப்பட்டது.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif tamamlandı!",
+   "eski": "சமையல் குறிப்பு நிறைவடைந்தது!",
+   "yeni": "செய்முறை நிறைவடைந்தது!",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "நாளை மீண்டும் ஸ்கேன் செய்யலாம். சேமித்த சமையல் குறிப்புகளுடன் சமைப்பதைத் தொடரலாம்.",
+   "yeni": "நாளை மீண்டும் ஸ்கேன் செய்யலாம். சேமித்த செய்முறைகளுடன் சமைப்பதைத் தொடரலாம்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazmaya hazırlanıyor",
+   "eski": "{0} ரெசிபியை எழுதத் தயாராகிறார்",
+   "yeni": "{0} செய்முறையை எழுதத் தயாராகிறார்",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazıyorum",
+   "eski": "{0} ரெசிபியை எழுதுகிறேன்",
+   "yeni": "{0} செய்முறையை எழுதுகிறேன்",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Üç hamur işi ya da fırın tarifi pişir.",
+   "eski": "மூன்று பேஸ்ட்ரி அல்லது பேக்கிங் ரெசிபிகளைச் சமைக்கவும்.",
+   "yeni": "மூன்று பேஸ்ட்ரி அல்லது பேக்கிங் செய்முறைகளைச் சமைக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef tarifi yazıyor…",
+   "eski": "செஃப் சமையல் குறிப்பை எழுதுகிறார்…",
+   "yeni": "செஃப் செய்முறையை எழுதுகிறார்…",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
+   "eski": "செஃப்பிடம் பேசும் நேரம் சில நிமிடங்களுக்கு மட்டுமே. பரிந்துரைக்கப்பட்ட ரெசிபிகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம் அல்லது மீண்டும் கேட்கலாம்.",
+   "yeni": "செஃப்பிடம் பேசும் நேரம் சில நிமிடங்களுக்கு மட்டுமே. பரிந்துரைக்கப்பட்ட செய்முறைகளில் ஒன்றைத் தேர்ந்தெடுக்கலாம் அல்லது மீண்டும் கேட்கலாம்.",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "“{0}” tarifini şefe yazdır",
+   "eski": "“{0}” செய்வதற்கான குறிப்பை செஃப்பிடம் எழுதச் சொல்லுங்கள்",
+   "yeni": "“{0}” செய்முறையை எழுதும்படி செஃப்பிடம் கேளுங்கள்",
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Profilime uygun: profiline uymayan {0} tarif gizli",
+   "eski": {
+    "one": "என் சுயவிவரத்திற்கு ஏற்றது: பொருந்தாத {0} குறிப்பு மறைக்கப்பட்டுள்ளது",
+    "other": "என் சுயவிவரத்திற்கு ஏற்றது: பொருந்தாத {0} குறிப்புகள் மறைக்கப்பட்டுள்ளன"
+   },
+   "yeni": {
+    "one": "என் சுயவிவரத்திற்கு ஏற்றது: பொருந்தாத {0} செய்முறை மறைக்கப்பட்டுள்ளது",
+    "other": "என் சுயவிவரத்திற்கு ஏற்றது: பொருந்தாத {0} செய்முறைகள் மறைக்கப்பட்டுள்ளன"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Tarif için tek sözcük: செய்முறை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "சமைக்கும் போது செஃப்பிடம் சொல்லலாம்; அது உங்கள் சமையல் குறிப்பை அடிப்படையாகக் கொண்டது.",
+   "yeni": "சமைக்கும்போது செஃப்பிடம் சொல்லலாம்; உங்களிடம் உள்ள செய்முறையை நம்பி அவர் வழிகாட்டுவார்.",
+   "sinif": "anlam",
+   "neden": "Şef 'o şey' olmuş, 'tarifine güvenir' kaybolmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif kapakları ve şefin yüzü kıpırdar. Kapalıyken fotoğraf durur, daha az internet harcar.",
+   "eski": "ரெசிபி முகப்புகளும் செஃப்பின் முகமும் அசையும். முடக்கினால் படங்கள் அசையாது, குறைவான இணையமே செலவாகும்.",
+   "yeni": "செய்முறை அட்டைப் படங்களும் செஃப்பின் முகமும் அசையும். முடக்கினால் படங்கள் அசையாது, குறைவான இணையமே செலவாகும்.",
+   "sinif": "terim",
+   "neden": "Kapak görseli முகப்பு değil; tarif sözcüğü birleşti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme tarif okuma hakkını kullandın.",
+   "eski": "சோதனை செய்முறை ஸ்கேன் வரம்பைப் பயன்படுத்திவிட்டீர்கள்.",
+   "yeni": "சோதனைக்கான செய்முறை ஸ்கேன் வரம்பைப் பயன்படுத்திவிட்டீர்கள்.",
+   "sinif": "anlam",
+   "neden": "'Test tarifi taraması' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.",
+   "eski": "பிடித்த ரெசிபியில் \"விருப்பங்களில் சேர்\" என்பதைத் தட்டவும்; அது இங்கேயும் சமையலறையிலும் இருக்கும்.",
+   "yeni": "பிடித்த செய்முறையில் \"பிடித்தவற்றில் சேர்\" என்பதைத் தட்டவும்; அது இங்கேயும் சமையலறையிலும் இருக்கும்.",
+   "sinif": "tutarlilik",
+   "neden": "S260 düğme adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerde",
+   "eski": "விருப்பங்களில் உள்ளது",
+   "yeni": "பிடித்தவற்றில் உள்ளது",
+   "sinif": "anlam",
+   "neden": "விருப்பங்கள் 'seçenekler' diye de okunuyor; favori: பிடித்தவை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerden çıkarıldı.",
+   "eski": "விருப்பங்களிலிருந்து நீக்கப்பட்டது.",
+   "yeni": "பிடித்தவற்றிலிருந்து நீக்கப்பட்டது.",
+   "sinif": "anlam",
+   "neden": "விருப்பங்கள் 'seçenekler' diye de okunuyor; favori: பிடித்தவை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilere ekle",
+   "eski": "விருப்பங்களில் சேர்",
+   "yeni": "பிடித்தவற்றில் சேர்",
+   "sinif": "anlam",
+   "neden": "விருப்பங்கள் 'seçenekler' diye de okunuyor; favori: பிடித்தவை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerim",
+   "eski": "என் விருப்பங்கள்",
+   "yeni": "எனக்குப் பிடித்தவை",
+   "sinif": "anlam",
+   "neden": "விருப்பங்கள் 'seçenekler' diye de okunuyor; favori: பிடித்தவை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerin",
+   "eski": "உங்கள் விருப்பங்கள்",
+   "yeni": "உங்களுக்குப் பிடித்தவை",
+   "sinif": "anlam",
+   "neden": "விருப்பங்கள் 'seçenekler' diye de okunuyor; favori: பிடித்தவை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerine eklendi. Mutfak'ta Favorilerim rafında.",
+   "eski": "உங்கள் விருப்பங்களில் சேர்க்கப்பட்டது. சமையலறையில் என் விருப்பங்கள் அடுக்கில் உள்ளது.",
+   "yeni": "உங்களுக்குப் பிடித்தவற்றில் சேர்க்கப்பட்டது. சமையலறையில் ‘எனக்குப் பிடித்தவை’ அடுக்கில் உள்ளது.",
+   "sinif": "tutarlilik",
+   "neden": "S261 raf adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Henüz favorin yok.",
+   "eski": "இன்னும் விருப்பங்கள் எதுவும் இல்லை.",
+   "yeni": "பிடித்தவை இன்னும் எதுவும் இல்லை.",
+   "sinif": "anlam",
+   "neden": "'Henüz seçenek yok' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "eski": "பாடங்கள் நேரலை செஃப் நேரத்திலிருந்து கழிக்கப்படும். செஃப் உங்கள் கைகளைப் பார்க்கும்படி தொலைபேசியை மேடைக்கு எதிரே சாய்த்து வைக்கவும்.",
+   "yeni": "பாடங்கள் நேரலை செஃப் நேரத்திலிருந்து கழிக்கப்படும். செஃப் உங்கள் கைகளைப் பார்க்கும்படி ஃபோனைச் சமையல் மேடைக்கு எதிரே சாய்த்து வைக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Telefon için tek sözcük: ஃபோன்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.",
+   "eski": "புகைப்படம் உங்கள் மொபைலிலேயே செயலாக்கப்படும்; நீங்கள் பகிரும் வரை எங்கும் போகாது.",
+   "yeni": "புகைப்படம் உங்கள் ஃபோனிலேயே செயலாக்கப்படும்; நீங்கள் பகிரும் வரை எங்கும் போகாது.",
+   "sinif": "tutarlilik",
+   "neden": "Telefon için tek sözcük: ஃபோன்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kamera ve mikrofon izni olmadan canlı şef başlamaz. Telefonun ayarlarından Sofrato'ya kamera ve mikrofon izni verip tekrar dene.",
+   "eski": "கேமரா மற்றும் மைக்ரோஃபோன் அனுமதி இல்லாமல் நேரலை செஃப் தொடங்காது. போன் அமைப்புகளில் Sofrato-விற்கு அனுமதி தந்து மீண்டும் முயற்சி செய்யவும்.",
+   "yeni": "கேமரா மற்றும் மைக்ரோஃபோன் அனுமதி இல்லாமல் நேரலை செஃப் தொடங்காது. ஃபோன் அமைப்புகளில் Sofrato-விற்கு அனுமதி தந்து மீண்டும் முயற்சி செய்யவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Telefon için tek sözcük: ஃபோன்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.",
+   "eski": "உங்கள் சுயவிவரம் இந்தத் தொலைபேசியில் மட்டுமே இருக்கும். தீவிர ஒவ்வாமை இருந்தால், பொட்டல லேபிள்களை நீங்களே சரிபார்க்கவும்.",
+   "yeni": "உங்கள் சுயவிவரம் இந்த ஃபோனில் மட்டுமே இருக்கும். தீவிர ஒவ்வாமை இருந்தால், பொட்டல லேபிள்களை நீங்களும் சரிபார்க்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Telefon için tek sözcük: ஃபோன்; 'kendin de' eklendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tencereyi görecek şekilde yasla, ocağın hemen üstüne koyma.",
+   "eski": "தொலைபேசியை பாத்திரம் தெரியும்படி சாய்த்து வைக்கவும், அடுப்பின் மீது வைக்க வேண்டாம்.",
+   "yeni": "பாத்திரம் தெரியும்படி ஃபோனைச் சாய்த்து வைக்கவும், அடுப்புக்கு நேர் மேலே வைக்க வேண்டாம்.",
+   "sinif": "anlam",
+   "neden": "'Ocağın üstüne' değil 'hemen üzerine'; ஃபோன் birliği"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha koy, şef yanında.",
+   "eski": "தொலைபேசியை மேடையில் வைக்கவும், செஃப் உங்களுடன் இருப்பார்.",
+   "yeni": "ஃபோனைச் சமையல் மேடையில் வைக்கவும், செஃப் உங்களுடன் இருப்பார்.",
+   "sinif": "tutarlilik",
+   "neden": "Telefon için tek sözcük: ஃபோன்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha yasla.",
+   "eski": "தொலைபேசியை மேடையில் சாய்த்து வைக்கவும்.",
+   "yeni": "ஃபோனைச் சமையல் மேடையில் சாய்த்து வைக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Telefon için tek sözcük: ஃபோன்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.",
+   "eski": "தொலைபேசியை பாத்திரம் தெரியும்படி மேடையில் சாய்த்து வைக்கவும். நீராவி மற்றும் சிதறல்களிலிருந்து தள்ளி வைக்கவும்.",
+   "yeni": "பாத்திரம் தெரியும்படி ஃபோனைச் சமையல் மேடையில் சாய்த்து வைக்கவும். நீராவி மற்றும் சிதறல்களிலிருந்து தள்ளி வைக்கவும்.",
+   "sinif": "tutarlilik",
+   "neden": "Telefon için tek sözcük: ஃபோன்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tezgâhını hazırla",
+   "eski": "மேடையைத் தயார் செய்",
+   "yeni": "சமையல் மேடையைத் தயார் செய்",
+   "sinif": "anlam",
+   "neden": "Yalın மேடை 'sahne' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her şey tezgâhta",
+   "eski": "அனைத்தும் மேடையில் உள்ளது",
+   "yeni": "அனைத்தும் சமையல் மேடையில் உள்ளன",
+   "sinif": "anlam",
+   "neden": "Yalın மேடை 'sahne' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeleri tezgâha diz, hazır olanı işaretle.",
+   "eski": "பொருட்களை மேடையில் அடுக்கி, தயாராக இருப்பவற்றைக் குறியிடுங்கள்.",
+   "yeni": "பொருட்களைச் சமையல் மேடையில் அடுக்கி, தயாராக இருப்பவற்றைக் குறியிடுங்கள்.",
+   "sinif": "anlam",
+   "neden": "Yalın மேடை 'sahne' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Sofrato-வில் நேரலை AI செஃப் உள்ளது: தொலைபேசியை மேடையில் வைத்தால், பாத்திரத்தைப் பார்த்து குரல் மூலம் வழிகாட்டும். செயலியில் கணக்கு > அழைப்புக் குறியீடு உள்ளது என்பதற்குச் சென்று {0} என உள்ளிடவும்; உங்கள் முதல் {1} நிமிடங்களுக்குப் பிறகு நம் இருவருக்கும் {2} நிமிடங்கள் வழங்கப்படும். https://{3}/i/davet",
+   "yeni": "Sofrato-வில் நேரலை AI செஃப் உள்ளார்: ஃபோனைச் சமையல் மேடையில் வைத்தால், பாத்திரத்தைப் பார்த்து குரல் மூலம் படிப்படியாக வழிகாட்டுவார். செயலியில் கணக்கு > என்னிடம் அழைப்புக் குறியீடு உள்ளது என்பதற்குச் சென்று {0} என உள்ளிடவும்; உங்கள் முதல் {1} நிமிடங்களுக்குப் பிறகு நம் இருவருக்கும் தலா {2} நிமிடங்கள் சேரும். https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adı tam değildi; 'her birine' ve 'adım adım' eksikti",
+   "elestiri": "Şef her yerde saygılı kişi biçiminde (-ār); burada cansız biçim kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Açık",
+   "eski": "வெளிச்சம்",
+   "yeni": "லைட்",
+   "sinif": "anlam",
+   "neden": "வெளிச்சம் ışık demek; tema adı லைட்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Koyu",
+   "eski": "இருள்",
+   "yeni": "டார்க்",
+   "sinif": "anlam",
+   "neden": "இருள் karanlık demek; tema adı டார்க்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sistem",
+   "eski": "கணினி",
+   "yeni": "சிஸ்டம்",
+   "sinif": "anlam",
+   "neden": "கணினி 'bilgisayar' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece modu göz yormaz; sistem seçiliyse telefonunu izler.",
+   "eski": "இருள் பயன்முறை கண்களுக்கு இதமானது; கணினி தேர்ந்தெடுக்கப்பட்டால் உங்கள் மொபைலின் அமைப்பைப் பின்பற்றும்.",
+   "yeni": "டார்க் பயன்முறை கண்களுக்கு இதமானது; சிஸ்டம் தேர்ந்தெடுக்கப்பட்டால் உங்கள் ஃபோனின் அமைப்பைப் பின்பற்றும்.",
+   "sinif": "anlam",
+   "neden": "'Bilgisayar seçilirse' diyordu; S382 ve S513 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra",
+   "eski": "விருந்து மேஜை",
+   "yeni": "விருந்து",
+   "sinif": "anlam",
+   "neden": "Mobilya masası değil; davet sofrası: விருந்து"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra kur",
+   "eski": "மேஜையை அமை",
+   "yeni": "விருந்தைத் திட்டமிடு",
+   "sinif": "anlam",
+   "neden": "Mobilya masası değil; davet sofrası: விருந்து"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofradan çıkar: {0}",
+   "eski": "மேஜையிலிருந்து நீக்கு: {0}",
+   "yeni": "விருந்திலிருந்து நீக்கு: {0}",
+   "sinif": "anlam",
+   "neden": "Mobilya masası değil; davet sofrası: விருந்து"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Sofrato மேஜைப் பட்டியல்",
+   "yeni": "Sofrato விருந்துப் பட்டியல்",
+   "sinif": "anlam",
+   "neden": "Mobilya masası değil; davet sofrası: விருந்து"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofraya ekle: {0}",
+   "eski": "மேஜையில் சேர்: {0}",
+   "yeni": "விருந்தில் சேர்: {0}",
+   "sinif": "anlam",
+   "neden": "Mobilya masası değil; davet sofrası: விருந்து"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofraya yemek ekle",
+   "eski": "மேஜையில் உணவு சேர்",
+   "yeni": "விருந்தில் உணவு சேர்",
+   "sinif": "anlam",
+   "neden": "Mobilya masası değil; davet sofrası: விருந்து"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Haftalık menünü kur, alışveriş listesi kendiliğinden çıksın.",
+   "eski": "வாராந்திர மெனுவை அமைத்தால் மளிகைப் பட்டியல் தயாராகிவிடும்.",
+   "yeni": "வாராந்திர மெனுவை அமைத்தால் ஷாப்பிங் பட்டியல் தானாகத் தயாராகிவிடும்.",
+   "sinif": "tutarlilik",
+   "neden": "Alışveriş listesinin adı her yerde aynı olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato alışveriş listesi",
+   "eski": "Sofrato மளிகைப் பட்டியல்",
+   "yeni": "Sofrato ஷாப்பிங் பட்டியல்",
+   "sinif": "tutarlilik",
+   "neden": "Alışveriş listesinin adı her yerde aynı olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Çırak",
+   "eski": "பயிற்சியாளர்",
+   "yeni": "பழகுநர்",
+   "sinif": "anlam",
+   "neden": "பயிற்சியாளர் antrenör/eğitmen diye anlaşılır; çırak: பழகுநர்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Usta olmana {0} kategori daha kaldı.",
+   "eski": {
+    "one": "வல்லுநர் ஆக இன்னும் {0} பிரிவு மீதம் உள்ளது.",
+    "other": "வல்லுநர் ஆக இன்னும் {0} பிரிவுகள் மீதம் உள்ளன."
+   },
+   "yeni": {
+    "one": "வல்லுநர் ஆக இன்னும் {0} வகை மீதம் உள்ளது.",
+    "other": "வல்லுநர் ஆக இன்னும் {0} வகைகள் மீதம் உள்ளன."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Kategori her yerde வகை"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Nasıl besleniyorsun?",
+   "eski": "உனது உணவுமுறை என்ன?",
+   "yeni": "உங்கள் உணவுமுறை என்ன?",
+   "sinif": "hitap",
+   "neden": "உனது (sen) yerine உங்கள் (siz)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
+   "eski": "AI செஃப் 18 வயது மற்றும் அதற்கு மேற்பட்டவர்களுக்கு மட்டுமே. ஆப் ஸ்டோர் கணக்கிலுள்ள வயது விவரத்தின்படி உன்னால் இதைப் பயன்படுத்த முடியாது; ஆனால் செய்முறைகளைப் பார்க்கலாம்.",
+   "yeni": "AI செஃப் 18 வயது மற்றும் அதற்கு மேற்பட்டவர்களுக்கு மட்டுமே. ஆப் ஸ்டோர் கணக்கிலுள்ள வயது விவரத்தின்படி உங்களால் இதைப் பயன்படுத்த முடியாது; ஆனால் செய்முறைகளைப் பார்க்கலாம்.",
+   "sinif": "hitap",
+   "neden": "உன்னால் (sen) yerine உங்களால் (siz)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dinliyor",
+   "eski": "கேட்கிறது",
+   "yeni": "கேட்கிறார்",
+   "sinif": "tutarlilik",
+   "neden": "Şef için saygı kipi; S725 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Işığı ölçüyorum",
+   "eski": "வெளிச்சத்தை அளவிடுகிறது",
+   "yeni": "வெளிச்சத்தை அளவிடுகிறேன்",
+   "sinif": "dilbilgisi",
+   "neden": "Birinci kişi olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kıvamı yakından kontrol eder",
+   "eski": "பதத்தை உன்னிப்பாகக் கண்காணிக்கும்",
+   "yeni": "பதத்தை உன்னிப்பாகக் கண்காணிப்பார்",
+   "sinif": "tutarlilik",
+   "neden": "Şef için cansız çekim kullanılmıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.",
+   "eski": "பதம், நிறம், வெந்ததை கவனிக்கும்; காத்திருக்கும்போது டைமரை அமைக்கும்.",
+   "yeni": "பதம், நிறம், பொன்னிறமாவதைக் கவனிப்பார்; காத்திருக்கும்போது டைமரை அமைப்பார்.",
+   "sinif": "anlam",
+   "neden": "Kızarma 'pişme' olmuştu; cansız çekim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Seni dinliyor",
+   "eski": "உங்களைக் கவனிக்கிறார்",
+   "yeni": "நீங்கள் பேசுவதைக் கேட்கிறார்",
+   "sinif": "anlam",
+   "neden": "'Seni izliyor' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "நேரலை செஃப் இன்று மிகவும் பிஸியாக உள்ளார். நாளை மீண்டும் முயற்சிக்கவும்.",
+   "yeni": "நேரலை செஃப் சேவையை இன்று மிக அதிகமானோர் பயன்படுத்துகிறார்கள். நாளை மீண்டும் முயற்சிக்கவும்.",
+   "sinif": "anlam",
+   "neden": "İnsan şef meşgul sanılıyordu; hizmet yoğunluğu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "நேரலை செஃப் இன்று மிகவும் பிஸியாக உள்ளார். நாளை மீண்டும் சந்திப்போம்.",
+   "yeni": "நேரலை செஃப் சேவையை இன்று மிக அதிகமானோர் பயன்படுத்துகிறார்கள். நாளை மீண்டும் சந்திப்போம்.",
+   "sinif": "anlam",
+   "neden": "İnsan şef meşgul sanılıyordu; hizmet yoğunluğu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "செஃப் இன்று மிகவும் பிஸியாக இருக்கிறார். நாளை மீண்டும் சந்திப்போம்.",
+   "yeni": "செஃப் சேவையை இன்று மிக அதிகமானோர் பயன்படுத்துகிறார்கள். நாளை மீண்டும் சந்திப்போம்.",
+   "sinif": "anlam",
+   "neden": "İnsan şef meşgul sanılıyordu; hizmet yoğunluğu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kamerayla bakan canlı şef",
+   "eski": "கேமராவில் பார்க்கும் நேரலை செஃப்",
+   "yeni": "கேமரா வழியே கவனிக்கும் நேரலை செஃப்",
+   "sinif": "anlam",
+   "neden": "'Kamerada seyredilen şef' diye de okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "விருந்தினர்கள், புத்தாண்டு அல்லது பண்டிகை: 2-4 உணவுகளைத் தேர்ந்தெடுத்து, பரிமாறும் நேரத்தைக் கூறுங்கள். செஃப் அனைத்தையும் ஒரே நேரத்தில் தயார் செய்திடுவார்.",
+   "yeni": "விருந்தினர்கள், புத்தாண்டு அல்லது பண்டிகை: 2-4 உணவுகளைத் தேர்ந்தெடுத்து, பரிமாறும் நேரத்தைக் கூறுங்கள். அனைத்தும் ஒரே நேரத்தில் தயாராகும்படி செஃப் வழிகாட்டுவார்.",
+   "sinif": "anlam",
+   "neden": "Şef kendisi pişirecek sanılıyordu; செய்திடுவார் bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bakar, uyarır, zamanı tutar.",
+   "eski": "செஃப் கவனிப்பார், வழிகாட்டுவார், நேரம் பார்ப்பார்.",
+   "yeni": "செஃப் கவனிப்பார், எச்சரிப்பார், நேரம் பார்ப்பார்.",
+   "sinif": "anlam",
+   "neden": "'Uyarır', 'yol gösterir' olmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "செஃப் காத்திருக்கிறார், நேரம் குறையவில்லை. நேரம் முடிந்ததும் செஃப் தானாக வருவார்; நீங்கள் பேசியும் அழைக்கலாம்.",
+   "yeni": "செஃப் காத்திருக்கிறார், உங்கள் நேரம் குறையாது. டைமர் முடிந்ததும் செஃப் தானாக வருவார்; நீங்கள் பேசியும் அழைக்கலாம்.",
+   "sinif": "anlam",
+   "neden": "Şef süresi ile zamanlayıcı karışıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor, o bir şey bulur.",
+   "eski": "செஃப்பிடம் கேளுங்கள், அவர் ஏதேனும் செய்வார்.",
+   "yeni": "செஃப்பிடம் கேளுங்கள், அவர் ஏதாவது யோசனை சொல்வார்.",
+   "sinif": "anlam",
+   "neden": "'Bir şey yapar' diyordu; 'bulur' olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "கூடுதல் நிமிடங்கள் ஒருமுறை மட்டுமே வாங்குவது, சந்தாவைத் தொடங்காது. வாங்குதலை உறுதிப்படுத்தியதும் {0} கணக்கிலிருந்து கட்டணம் கழிக்கப்படும். காலாவதியாகாது: முதலில் மாதாந்திர அல்லது இலவச நிமிடங்களும், பிறகு கூடுதல் நிமிடங்களும் பயன்படுத்தப்படும்.",
+   "yeni": "கூடுதல் நிமிடங்கள் ஒரு முறைக் கட்டணத்தில் வாங்குபவை; இதனால் சந்தா தொடங்காது. வாங்குதலை உறுதிப்படுத்தியதும் {0} கணக்கிலிருந்து கட்டணம் கழிக்கப்படும். இவற்றுக்குக் காலாவதி இல்லை: முதலில் மாதாந்திர அல்லது இலவச நிமிடங்களும், பிறகு கூடுதல் நிமிடங்களும் பயன்படுத்தப்படும்.",
+   "sinif": "fiyat",
+   "neden": "'Yalnız bir kez alınabilir' diye okunuyordu",
+   "elestiri": "\"Ek dakika için bir kez ödemen yeter\" diyor: sınırsız hak vaadi gibi okunur. Kaynak: tek seferlik alım. \"இவை ... ஆகாது\" sayı uyumu da yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tek seferlik",
+   "eski": "ஒரு முறை",
+   "yeni": "ஒரு முறைக் கட்டணம்",
+   "sinif": "fiyat",
+   "neden": "Yalnız 'bir kez' diyordu; tek seferlik ödeme"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} ile devam et",
+   "eski": "{0} மூலம் தொடரவும்",
+   "yeni": "{0} திட்டத்தில் தொடரவும்",
+   "sinif": "fiyat",
+   "neden": "'Chef aracılığıyla' değil, Chef planıyla"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Geri yükleme yapılamadı. Biraz sonra tekrar dene.",
+   "eski": "மீட்டெடுக்க முடியவில்லை. சற்று கழித்து மீண்டும் முயற்சி செய்யவும்.",
+   "yeni": "வாங்கியவற்றை மீட்டெடுக்க முடியவில்லை. சற்று கழித்து மீண்டும் முயற்சி செய்யவும்.",
+   "sinif": "fiyat",
+   "neden": "Neyin geri yüklenemediği eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "குறியீடு ஏற்கப்பட்டது. {0} நிமிடங்கள் செஃப்புடன் சமைத்ததும் உங்கள் இருவருக்கும் {1} நிமிடங்கள் சேர்க்கப்படும்.",
+   "yeni": "குறியீடு ஏற்கப்பட்டது. {0} நிமிடங்கள் செஃப்புடன் சமைத்ததும் உங்கள் இருவருக்கும் தலா {1} நிமிடங்கள் சேர்க்கப்படும்.",
+   "sinif": "fiyat",
+   "neden": "'Her birinize' belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "குறியீடு ஏற்கப்பட்டது. உங்கள் இருவருக்கும் {0} நிமிடங்கள் சேர்க்கப்பட்டன.",
+   "yeni": "குறியீடு ஏற்கப்பட்டது. உங்கள் இருவருக்கும் தலா {0} நிமிடங்கள் சேர்க்கப்பட்டன.",
+   "sinif": "fiyat",
+   "neden": "'Her birinize' belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bildirim nedeni",
+   "eski": "அறிவிப்புக்கான காரணம்",
+   "yeni": "புகாருக்கான காரணம்",
+   "sinif": "anlam",
+   "neden": "'Telefon bildirimi nedeni' diye okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Teşekkürler, bildirimin bize ulaştı.",
+   "eski": "நன்றி, உங்கள் கருத்து எங்களுக்குக் கிடைத்தது.",
+   "yeni": "நன்றி, உங்கள் புகார் எங்களுக்குக் கிடைத்தது.",
+   "sinif": "tutarlilik",
+   "neden": "Bildirim 'görüş' olmuştu; şikâyet akışı புகார்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.",
+   "eski": "இந்த நேரத்திற்குள் முடியாது. பரிமாறும் நேரத்தை மாற்றவும் அல்லது ஒரு உணவை நீக்கவும்.",
+   "yeni": "இந்த நேரத்திற்குள் முடியாது. பரிமாறும் நேரத்தைத் தள்ளி வைக்கவும் அல்லது ஒரு உணவை நீக்கவும்.",
+   "sinif": "anlam",
+   "neden": "'İleri al' yalnız 'değiştir' olmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bıçak işleri",
+   "eski": "கத்திப் பயிற்சிகள்",
+   "yeni": "கத்தியைக் கையாளுதல்",
+   "sinif": "anlam",
+   "neden": "'Bıçak/kılıç talimleri' gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Elle yoğurmak ve tabağı şık sunmak.",
+   "eski": "கைகளால் பிசைதல் மற்றும் தட்டை அழகாகப் பரிமாறுதல்.",
+   "yeni": "கைகளால் பிசைதல் மற்றும் உணவைத் தட்டில் அழகாக அலங்கரித்தல்.",
+   "sinif": "anlam",
+   "neden": "'Tabağı servis etmek' olmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hamur ve tabak",
+   "eski": "மாவும் தட்டும்",
+   "yeni": "மாவும் தட்டு அலங்காரமும்",
+   "sinif": "anlam",
+   "neden": "தட்டும் 'dokunacak' diye de okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tabak sanatı",
+   "eski": "உணவுக் கலை",
+   "yeni": "தட்டு அலங்காரக் கலை",
+   "sinif": "anlam",
+   "neden": "'Yemek sanatı' olmuştu; sunum rozeti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "ஊட்டச்சத்து",
+   "yeni": "உணவுமுறை",
+   "sinif": "anlam",
+   "neden": "İki yerde de vegan/vejetaryen seçimi; 'besin değeri' değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ekipman",
+   "eski": "சாதனம்",
+   "yeni": "சமையல் உபகரணங்கள்",
+   "sinif": "terim",
+   "neden": "சாதனம் 'cihaz' diye geçiyor (S287)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Görüntün ve sesin nereye gider?",
+   "eski": "உங்கள் படமும் குரலும் எங்கே போகும்?",
+   "yeni": "உங்கள் வீடியோவும் குரலும் எங்கே போகும்?",
+   "sinif": "anlam",
+   "neden": "'Resmin' olmuştu; kamera görüntüsü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Listeye ekle: limon, peçete…",
+   "eski": "பட்டியலில் சேர்: எலுமிச்சை, துடைப்பான்…",
+   "yeni": "பட்டியலில் சேர்: எலுமிச்சை, டிஷ்யூ பேப்பர்…",
+   "sinif": "anlam",
+   "neden": "துடைப்பான் paspas/bez demek; peçete değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mezuniyete {0} ders kaldı",
+   "eski": {
+    "one": "பட்டமளிக்க இன்னும் {0} பாடம் உள்ளது",
+    "other": "பட்டமளிக்க இன்னும் {0} பாடங்கள் உள்ளன"
+   },
+   "yeni": {
+    "one": "பட்டம் பெற இன்னும் {0} பாடம் உள்ளது",
+    "other": "பட்டம் பெற இன்னும் {0} பாடங்கள் உள்ளன"
+   },
+   "sinif": "anlam",
+   "neden": "'Diploma vermeye' diyordu; almaya olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plan yoktu",
+   "eski": "திட்டம் எதுவும் இல்லை",
+   "yeni": "எதுவும் திட்டமிடப்படவில்லை",
+   "sinif": "anlam",
+   "neden": "Geçmiş gün için geçmiş zaman"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tutuş, pençe eli ve eşit doğrama.",
+   "eski": "பிடி, நகக் கை முறை மற்றும் சீரான நறுக்குதல்.",
+   "yeni": "கத்தியைப் பிடிக்கும் முறை, விரல்களை மடக்கிப் பிடித்தல், சீரான நறுக்குதல்.",
+   "sinif": "terim",
+   "neden": "நகக் கை முறை kalıp çeviri, anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tuzu az geldi, bir dahakine fırını 5 dakika erken aç…",
+   "eski": "உப்பு குறைவாக இருந்தது, அடுத்த முறை அவனை 5 நிமிடம் முன்பே ஆன் செய்யவும்…",
+   "yeni": "உப்பு குறைவாக இருந்தது, அடுத்த முறை ஓவனை 5 நிமிடம் முன்பே ஆன் செய்ய வேண்டும்…",
+   "sinif": "anlam",
+   "neden": "அவனை 'onu (erkek)' demek; fırın ஓவன்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yardım ve yasal",
+   "eski": "உதவி மற்றும் சட்டம்",
+   "yeni": "உதவி மற்றும் சட்டத் தகவல்கள்",
+   "sinif": "anlam",
+   "neden": "'Yardım ve kanun' diyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aboneliğin etkin. Mutfakta keyifli saatler!",
+   "eski": "{0} சந்தா செயலில் உள்ளது. நல்வாழ்த்துகள்!",
+   "yeni": "{0} சந்தா செயலில் உள்ளது. மகிழ்ச்சியாகச் சமையுங்கள்!",
+   "sinif": "anlam",
+   "neden": "'Tebrikler' olmuştu; keyifli pişirme dileği"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} için eksikler",
+   "eski": "{0} செய்முறைக்குத் தேவையானவை",
+   "yeni": "{0}: இல்லாத பொருட்கள்",
+   "sinif": "anlam",
+   "neden": "'Gerekenler' olmuştu; eksikler, S240 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} sa",
+   "eski": "{0} மணி",
+   "yeni": "{0} மணிநேரம்",
+   "sinif": "anlam",
+   "neden": "மணி 'saat 2' demek; süre மணிநேரம்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} sa {1} dk",
+   "eski": "{0} மணி {1} நிமி",
+   "yeni": "{0} மணிநேரம் {1} நிமி",
+   "sinif": "anlam",
+   "neden": "மணி 'saat 2' demek; süre மணிநேரம்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her gün {0} civarında menündeki yemeği hatırlatırım; boş günde şef öneri hazırlar.",
+   "eski": "தினமும் {0} மணிக்கு மெனு உணவை நினைவூட்டுவேன்; நாள் காலியாக இருந்தால் செஃப் பரிந்துரைப்பார்.",
+   "yeni": "தினமும் {0} மணியளவில் மெனுவில் உள்ள உணவை நினைவூட்டுவேன்; நாள் காலியாக இருந்தால் செஃப் பரிந்துரைப்பார்.",
+   "sinif": "anlam",
+   "neden": "'Civarında' eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.",
+   "eski": "பரிந்துரைகள் AI மூலம் உருவாக்கப்படுகின்றன. ஒவ்வாமைகள் மற்றும் சமையல் நிலையை நீங்களும் சரிபார்க்கவும்.",
+   "yeni": "பரிந்துரைகள் AI மூலம் உருவாக்கப்படுகின்றன. ஒவ்வாமைப் பொருட்களையும் உணவு நன்றாக வெந்ததா என்பதையும் நீங்களும் சரிபார்க்கவும்.",
+   "sinif": "anlam",
+   "neden": "'Pişmeyi' belirsizdi, güvenlik uyarısı",
+   "elestiri": "Birleşik adda ünsüz ikizleşmesi eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İptal?",
+   "eski": "ரத்துசெய்?",
+   "yeni": "ரத்துசெய்யவா?",
+   "sinif": "anlam",
+   "neden": "Soru olmalı; S510 ile aynı biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "20 dk ve altı",
+   "eski": "20 நிமி மற்றும் குறைவாக",
+   "yeni": "20 நிமி வரை",
+   "sinif": "dogallik",
+   "neden": "'20 dk ve az olarak' kalıp çeviriydi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "45 dk ve altı",
+   "eski": "45 நிமி மற்றும் குறைவாக",
+   "yeni": "45 நிமி வரை",
+   "sinif": "dogallik",
+   "neden": "'45 dk ve az olarak' kalıp çeviriydi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Afiyet olsun!",
+   "eski": "நல்விருந்து!",
+   "yeni": "சுவைத்து மகிழுங்கள்!",
+   "sinif": "dogallik",
+   "neden": "நல்விருந்து dilek olarak kullanılmaz; S413 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Boş gün kalmadı.",
+   "eski": "மீதமுள்ள காலியான நாட்கள் இல்லை.",
+   "yeni": "காலி நாட்கள் எதுவும் இல்லை.",
+   "sinif": "dogallik",
+   "neden": "Dizim bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Geri",
+   "eski": "பின்னால்",
+   "yeni": "பின்செல்",
+   "sinif": "dogallik",
+   "neden": "பின்னால் 'arkada' demek; geri düğmesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Serbest pişirme",
+   "eski": "சுயாதீன சமையல்",
+   "yeni": "விருப்பப்படி சமையல்",
+   "sinif": "dogallik",
+   "neden": "சுயாதீன 'bağımsız (kurum)' demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süzgeçleri temizle",
+   "eski": "வடிகட்டிகளை அழி",
+   "yeni": "வடிப்பான்களை அழி",
+   "sinif": "terim",
+   "neden": "வடிகட்டி mutfak süzgeci; arayüz filtresi வடிப்பான்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif süzgeçleri",
+   "eski": "செய்முறை வடிகட்டிகள்",
+   "yeni": "செய்முறை வடிப்பான்கள்",
+   "sinif": "terim",
+   "neden": "வடிகட்டி mutfak süzgeci; arayüz filtresi வடிப்பான்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adet",
+   "eski": "{0} எண்ணிக்கை",
+   "yeni": "{0}",
+   "sinif": "dogallik",
+   "neden": "எண்ணிக்கை 'sayım'; tarifte yalnız sayı yazılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tane",
+   "eski": "{0} எண்ணிக்கை",
+   "yeni": "{0}",
+   "sinif": "dogallik",
+   "neden": "எண்ணிக்கை 'sayım'; tarifte yalnız sayı yazılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} hangi akşam pişsin?",
+   "eski": "{0} எந்த மாலையில் சமைக்கப்பட வேண்டும்?",
+   "yeni": "{0}: எந்த நாள் இரவு சமைக்கலாம்?",
+   "sinif": "dogallik",
+   "neden": "Edilgen, kalıp çeviriydi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Duraklatıldı · {0}",
+   "eski": "நிறுத்தப்பட்டது · {0}",
+   "yeni": "இடைநிறுத்தப்பட்டது · {0}",
+   "sinif": "tutarlilik",
+   "neden": "Duraklatıldı ile durdu karışıyordu (S466, S467)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığın yerden sürdürür.",
+   "eski": "செயலியை விட்டு வெளியேறியதால் சமையலை நிறுத்தியுள்ளேன். நீங்கள் திரும்பும்போது செஃப் விட்ட இடத்திலிருந்து தொடங்குவார்.",
+   "yeni": "செயலியை விட்டு வெளியேறியதால் சமையலை இடைநிறுத்தியுள்ளேன். நீங்கள் திரும்பும்போது செஃப் விட்ட இடத்திலிருந்து தொடங்குவார்.",
+   "sinif": "tutarlilik",
+   "neden": "Duraklatma: இடைநிறுத்து"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeler ve adımlar birkaç saniyede hazır.",
+   "eski": "பொருட்களும் செயல்முறைகளும் சில நொடிகளில் தயாராகிவிடும்.",
+   "yeni": "பொருட்களும் படிகளும் சில நொடிகளில் தயாராகிவிடும்.",
+   "sinif": "tutarlilik",
+   "neden": "Adım her yerde படி"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, şefin hafızası silinir",
+   "eski": "நிச்சயமா? மீண்டும் தட்டினால், செஃப் நினைவகம் அழிக்கப்படும்",
+   "yeni": "நிச்சயமாகவா? மீண்டும் தட்டினால், செஃப் நினைவகம் அழிக்கப்படும்",
+   "sinif": "tutarlilik",
+   "neden": "'Emin misin?' tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Silinecek. Emin misin? Tekrar dokun",
+   "eski": "நீக்கப்படும். உறுதியா? மீண்டும் தட்டவும்",
+   "yeni": "நீக்கப்படும். நிச்சயமாகவா? மீண்டும் தட்டவும்",
+   "sinif": "tutarlilik",
+   "neden": "'Emin misin?' tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hamur eli",
+   "eski": "மாவு கைதேர்ந்தவர்",
+   "yeni": "மாவில் கைதேர்ந்தவர்",
+   "sinif": "dilbilgisi",
+   "neden": "Hâl eki eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı eli",
+   "eski": "இனிப்புக் கைதேர்ந்தவர்",
+   "yeni": "இனிப்பில் கைதேர்ந்தவர்",
+   "sinif": "dilbilgisi",
+   "neden": "Hâl eki eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adım",
+   "eski": "{0} படிகள்",
+   "yeni": {
+    "one": "{0} படி",
+    "other": "{0} படிகள்"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Tekilde çoğul ad çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adım ilerledin.",
+   "eski": "{0} படிகள் முடித்தீர்கள்.",
+   "yeni": {
+    "one": "{0} படி முடித்தீர்கள்.",
+    "other": "{0} படிகள் முடித்தீர்கள்."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Tekilde çoğul ad çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": "{0} நண்பர் உங்கள் குறியீட்டைப் பயன்படுத்தியுள்ளார்; அவர் செஃப்புடன் சமைக்கத் தொடங்கியதும் உங்கள் நேரம் சேர்க்கப்படும்.",
+   "yeni": {
+    "one": "{0} நண்பர் உங்கள் குறியீட்டைப் பயன்படுத்தியுள்ளார்; அவர் செஃப்புடன் சமைக்கத் தொடங்கியதும் உங்கள் நேரம் சேர்க்கப்படும்.",
+    "other": "{0} நண்பர்கள் உங்கள் குறியீட்டைப் பயன்படுத்தியுள்ளனர்; அவர்கள் செஃப்புடன் சமைக்கத் தொடங்கியதும் உங்கள் நேரம் சேர்க்கப்படும்."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Çoğulda tekil özne ve fiil çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kişilik",
+   "eski": "{0} நபருக்கு",
+   "yeni": {
+    "one": "{0} நபருக்கு",
+    "other": "{0} பேருக்கு"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Çoğulda '4 kişiye' பேருக்கு ile söylenir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} malzeme",
+   "eski": "{0} பொருட்கள்",
+   "yeni": {
+    "one": "{0} பொருள்",
+    "other": "{0} பொருட்கள்"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Tekilde çoğul ad çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarif",
+   "eski": "{0} செய்முறைகள்",
+   "yeni": {
+    "one": "{0} செய்முறை",
+    "other": "{0} செய்முறைகள்"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Tekilde çoğul ad çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarif eşleşiyor",
+   "eski": "{0} செய்முறைகள் பொருந்துகின்றன",
+   "yeni": {
+    "one": "{0} செய்முறை பொருந்துகிறது",
+    "other": "{0} செய்முறைகள் பொருந்துகின்றன"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Tekilde çoğul ad çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": "{0} பாதியில் உள்ளது: இன்னும் {1} படிகள். தொடர தட்டவும்.",
+   "yeni": {
+    "one": "{0} பாதியில் உள்ளது: இன்னும் {1} படி. விட்ட இடத்திலிருந்து தொடரத் தட்டவும்.",
+    "other": "{0} பாதியில் உள்ளது: இன்னும் {1} படிகள். விட்ட இடத்திலிருந்து தொடரத் தட்டவும்."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Tekilde çoğul ad çıkıyordu; 'kaldığın yerden' eksikti",
+   "elestiri": "Mastardan sonra ünsüz ikizleşmesi eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "இன்றைய செஃப் வரம்பு முடிந்தது. பொருட்களை தட்டச்சு செய்து சேர்க்கலாம்.",
+   "yeni": "இன்றைய செஃப் வரம்பு முடிந்தது. பொருட்களைத் தட்டச்சு செய்து சேர்க்கலாம்.",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.",
+   "eski": "உங்கள் நாட்டிற்கு இன்னும் மளிகைக் கடை இணைப்பு இல்லை. பொருட்களை உங்கள் ஷாப்பிங் பட்டியலில் சேர்த்து பகிரலாம்.",
+   "yeni": "உங்கள் நாட்டிற்கு இன்னும் மளிகைக் கடை இணைப்பு இல்லை. பொருட்களை உங்கள் ஷாப்பிங் பட்டியலில் சேர்த்துப் பகிரலாம்.",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bütün dersleri bitirdin.",
+   "eski": "எல்லா பாடங்களையும் முடித்துவிட்டீர்கள்.",
+   "yeni": "எல்லாப் பாடங்களையும் முடித்துவிட்டீர்கள்.",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin olamadıklarımı aşağıda gösterdim; dokununca eklenir.",
+   "eski": "உறுதியில்லாதவற்றை கீழே காட்டியுள்ளேன்; தொட்டால் சேர்க்கப்படும்.",
+   "yeni": "உறுதியில்லாதவற்றைக் கீழே காட்டியுள்ளேன்; தொட்டால் சேர்க்கப்படும்.",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hangi malzemeler olmasın?",
+   "eski": "எந்த பொருட்கள் இருக்கக்கூடாது?",
+   "yeni": "எந்தப் பொருட்கள் இருக்கக்கூடாது?",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kamerayı tencereye ve ellerine çevir. Yüzünün görünmesi gerekmez.",
+   "eski": "கேமராவை பாத்திரத்திற்கும் உங்கள் கைகளுக்கும் திருப்பவும். முகம் தெரிய வேண்டியதில்லை.",
+   "yeni": "கேமராவைப் பாத்திரத்திற்கும் உங்கள் கைகளுக்கும் திருப்பவும். முகம் தெரிய வேண்டியதில்லை.",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kur ve şefi beklet",
+   "eski": "டைமரை அமைத்து செஃப்பை காத்திருக்க வை",
+   "yeni": "டைமரை அமைத்து செஃப்பைக் காத்திருக்க வை",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sayfanın tamamı görünsün",
+   "eski": "முழு பக்கமும் தெரிய வேண்டும்",
+   "yeni": "முழுப் பக்கமும் தெரிய வேண்டும்",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Son adım",
+   "eski": "கடைசி படி",
+   "yeni": "கடைசிப் படி",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Teknik sorun",
+   "eski": "தொழில்நுட்ப சிக்கல்",
+   "yeni": "தொழில்நுட்பச் சிக்கல்",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Temel malzemeler evimde var",
+   "eski": "அடிப்படை பொருட்கள் வீட்டில் உள்ளன",
+   "yeni": "அடிப்படைப் பொருட்கள் வீட்டில் உள்ளன",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
+   "eski": "செயலியை விட்டு வெளியேறியதால் செஃப்பை காத்திருப்பில் வைத்துள்ளேன், நேரம் ஓடவில்லை. பேசினாலோ அல்லது தொடரவும் என்பதைத் தட்டினாலோ விட்ட இடத்திலிருந்து தொடங்குவார்.",
+   "yeni": "செயலியை விட்டு வெளியேறியதால் செஃப்பைக் காத்திருப்பில் வைத்துள்ளேன், நேரம் ஓடவில்லை. பேசினாலோ அல்லது தொடரவும் என்பதைத் தட்டினாலோ விட்ட இடத்திலிருந்து தொடங்குவார்.",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin bir yanıtını bildir",
+   "eski": "செஃப்பின் ஒரு பதிலை புகாரளி",
+   "yeni": "செஃப்பின் ஒரு பதிலைப் புகாரளி",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şimdilik atla",
+   "eski": "இப்போதைக்கு தவிர்",
+   "yeni": "இப்போதைக்குத் தவிர்",
+   "sinif": "yazim",
+   "neden": "Eksik ünsüz birleşimi (sandhi)"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "zencefil",
+   "eski": {
+    "ad": "இஞ்சி",
+    "es": [
+     "injii",
+     "ginger"
+    ]
+   },
+   "yeni": {
+    "ad": "இஞ்சி",
+    "es": [
+     "inji",
+     "ginger"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "injii yazımı arama yakalamaz"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "nar ekşisi",
+   "eski": {
+    "ad": "மாதுளை பாகு",
+    "es": [
+     "மாதுளை சாறு",
+     "pomegranate molasses"
+    ]
+   },
+   "yeni": {
+    "ad": "மாதுளை பாகு",
+    "es": [
+     "மாதுளைப் பாகு",
+     "pomegranate molasses"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "Eşanlam மாதுளை சாறு nar suyu demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Alerjenler",
+   "eski": "ஒவ்வாமை பொருட்கள்",
+   "yeni": "ஒவ்வாமைப் பொருட்கள்",
+   "sinif": "elestiri",
+   "neden": "Birleşik adda ünsüz ikizleşmesi eksik (öbür satırlarda düzeltildi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}, {1} kaldı. İptal etmek için dokun",
+   "eski": "{0}, {1} மீதமுள்ளது. ரத்துசெய்ய தட்டவும்",
+   "yeni": "{0}, {1} மீதமுள்ளது. ரத்துசெய்யத் தட்டவும்",
+   "sinif": "elestiri",
+   "neden": "Mastardan sonra ünsüz ikizleşmesi eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "சந்தா வேண்டாம் என்றால் நிமிடங்கள் மட்டும் வாங்கலாம்.",
+   "yeni": "சந்தா வேண்டாம் என்றால், ஒரு முறைக் கட்டணத்தில் நிமிடங்களை வாங்கலாம்.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi).",
+   "elestiri": "Rozet ve ek dakika metni \"ஒரு முறைக் கட்டணம்\" diyor; burada aynı terim başka yazım ve kalıpla geçiyor"
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aydınlatma metni",
+   "eski": "விளக்க உரை",
+   "yeni": "தனியுரிமை அறிவிப்பு",
+   "neden": "விளக்க உரை 'şerh/açıklama metni' demek; gizlilik bildirimi anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aydınlatma metnini",
+   "eski": "விளக்க உரையை",
+   "yeni": "தனியுரிமை அறிவிப்பை",
+   "neden": "S50 ile aynı; S755 içine girer"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
+   "eski": "{0} படித்துவிட்டேன். Chef உடன் சமைக்கும்போது என் வீடியோவும் ஆடியோவும் இந்த நோக்கத்திற்காக வெளிநாட்டு AI சேவைக்கு அனுப்பப்பட <b>வெளிப்படையான சம்மதம்</b> தருகிறேன்.",
+   "yeni": "{0}ப் படித்துவிட்டேன். செஃப்புடன் சமைக்கும்போது என் வீடியோவும் ஆடியோவும் இந்த நோக்கத்திற்காக வெளிநாட்டு AI சேவைக்கு அனுப்பப்பட <b>வெளிப்படையான சம்மதம்</b> தருகிறேன்.",
+   "neden": "Şef burada Latin 'Chef' yazılmış; uygulamada செஃப்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
+   "eski": "Chef-உடன் சமைக்கும் போது, கேமராவிலிருந்து <b>சில வினாடிகளுக்கு ஒரு புகைப்படமும்</b> மற்றும் உங்கள் <b>குரலும்</b> பதில் பெறுவதற்காக AI-க்கு அனுப்பப்படும்: OpenRouter வழியாக Google Gemini, <b>வெளிநாட்டில்</b>.",
+   "yeni": "செஃப்புடன் சமைக்கும்போது, கேமராவிலிருந்து <b>சில வினாடிகளுக்கு ஒரு படமும்</b> உங்கள் <b>குரலும்</b> பதில் பெறுவதற்காக AI-க்கு அனுப்பப்படும்: OpenRouter வழியாக Google Gemini, <b>வெளிநாட்டில்</b>.",
+   "neden": "Latin Chef ve fazladan மற்றும்"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
+   "eski": "Sofrato உன் வீடியோ மற்றும் ஆடியோவை <b>பதிவு செய்யாது</b>; தவறான பயன்பாட்டைச் சரிபார்க்க Google இதை 55 நாட்கள் வரை வைத்திருக்கலாம். தோராயமான சாதன ஐடியுடன் உன் சமையல் நேரமும் படிநிலையும் மட்டுமே சேமிக்கப்படும்.",
+   "yeni": "Sofrato உங்கள் வீடியோ மற்றும் ஆடியோவை <b>பதிவு செய்யாது</b>; தவறான பயன்பாட்டைச் சரிபார்க்க Google இதை 55 நாட்கள் வரை வைத்திருக்கலாம். சீரற்ற சாதன ஐடியுடன் உங்கள் சமையல் நேரமும் படிநிலையும் மட்டுமே சேமிக்கப்படும்.",
+   "neden": "உன் (sen) hitabı; தோராயமான 'yaklaşık' demek, rastgele değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
+   "eski": "கொள்முதலை உறுதிசெய்ததும் கட்டணம் {0} கணக்கில் வசூலிக்கப்படும். காலம் முடிவதற்கு 24 மணி நேரத்திற்கு முன்பே ரத்து செய்யாவிட்டால் சந்தா தானாகப் புதுப்பிக்கப்படும். மேலாண்மை மற்றும் ரத்து {1} சந்தா அமைப்புகளில் உள்ளது. பயன்படுத்தப்படாத நிமிடங்கள் அடுத்த மாதத்திற்கு மாறாது.",
+   "yeni": "கொள்முதலை உறுதிசெய்ததும் கட்டணம் {0} கணக்கில் வசூலிக்கப்படும். காலம் முடிவதற்குக் குறைந்தது 24 மணி நேரத்திற்கு முன்பே ரத்து செய்யாவிட்டால் சந்தா அதே கட்டணத்தில் தானாகப் புதுப்பிக்கப்படும். நிர்வகிப்பதும் ரத்து செய்வதும் {1} சந்தா அமைப்புகளில் உள்ளன. பயன்படுத்தப்படாத நிமிடங்கள் அடுத்த மாதத்திற்கு மாறாது.",
+   "neden": "'Aynı ücretle' ve 'en az' eksik; yenileme koşulu eksik anlatılıyor"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aktif süre",
+   "soru": "செயலில் உள்ள நேரம் 'aktif durumdaki süre' gibi; yerleşik Tamilce karşılık bulamadım",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "maydanoz",
+   "soru": "கொத்தமல்லித் தழை kişniştir, maydanoz பார்ஸ்லி; ama Tamilce tarifler de kişniş yazıyor, bilinçli uyarlama mı?",
+   "kaynak": "/home/claude/AI-Masas-/sofrato/web/diller/ta/tarifler.json"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif",
+   "soru": "Uygulamada செய்முறை seçtim; web tariflerinde ve Cookpad'de ரெசிபி de yaygın",
+   "kaynak": "https://cookpad.com/in-ta/faq"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolap",
+   "soru": "ஃப்ரிட்ஜ் kileri tam kapsamaz; அலமாரி ise gardırop çağrıştırır. İngilizcesi Fridge olduğu için bunu seçtim",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "soru": "ஓடுள்ள கடல் உணவுகள் karides, yengeç ve midyeyi kapsar; yerleşik alerjen terimi doğrulanamadı",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "soru": "Eleştiri turu: Sözcük anlamı midyeyi de kapsıyor; alerjen olduğu için örnekle kesinleştirmek güvenli",
+   "simdiki": "ஓடுள்ள கடல் உணவுகள்",
+   "oneri": "ஓடுள்ள கடல் உணவுகள் (இறால், நண்டு, சிப்பி)",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "பழகுநர் / தொழிற்பழகுநர் (çırak)",
+   "adres": "https://zeenews.india.com/tamil/tamil-nadu/tamil-nadu-govt-apprenticeship-2025-earn-rs-12000-monthly-620618"
+  }
+ ]
+}

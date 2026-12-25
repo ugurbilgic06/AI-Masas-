@@ -97,7 +97,7 @@
     if (!kk?.olculer || pdfHazirlaniyor) return;
     pdfHazirlaniyor = true;
     try {
-      const k = kalipYap(kk.tur, kk.olculer);
+      const k = kalipYap(kk.tur, kk.olculer, kk.birim);
       const birim = kk.birim ?? "cm";
       const blob = await kalipPdf(k, kk.kagit ?? "A4", birim, YEREL, MARKA);
       const s = await gorselPaylas(blob, YEREL === "tr-TR" ? `atolyem-${kk.tur}-kalibi.pdf` : `my-workshop-${kk.tur}-pattern.pdf`, `${MARKA} · ${k.ad}`);

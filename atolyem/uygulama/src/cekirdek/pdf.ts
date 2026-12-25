@@ -1,6 +1,7 @@
 // Küçük PDF yazıcı: her sayfa tek bir JPEG görselidir (DCTDecode). Kalıp sayfaları gerçek ölçüde basılır:
 // görsel sayfanın tamamını kaplar, sayfa boyu santimetre cinsinden verilir. Yazdırma ölçeği "Yok" istenir
 // (/PrintScaling /None); bunu dikkate almayan yazıcılar için ilk sayfada 5 cm'lik deneme karesi bulunur.
+import { MARKA } from "./dil";
 
 export type PdfSayfa = { jpeg: Uint8Array; px: number; py: number; /** cm */ en: number; boy: number };
 
@@ -46,7 +47,7 @@ export function pdfYap(sayfalar: PdfSayfa[], baslik = ""): Uint8Array<ArrayBuffe
   const sayfaNo = (i: number) => 4 + i * 3;
   nesne(1, `<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /PrintScaling /None >> >>`);
   nesne(2, `<< /Type /Pages /Kids [${sayfalar.map((_, i) => `${sayfaNo(i)} 0 R`).join(" ")}] /Count ${n} >>`);
-  nesne(3, `<< /Title ${utf16(baslik)} /Creator ${utf16("Atölyem")} /Producer ${utf16("Atölyem")} >>`);
+  nesne(3, `<< /Title ${utf16(baslik)} /Creator ${utf16(MARKA)} /Producer ${utf16(MARKA)} >>`);
   sayfalar.forEach((s, i) => {
     const no = sayfaNo(i);
     const w = (s.en * PT).toFixed(2);

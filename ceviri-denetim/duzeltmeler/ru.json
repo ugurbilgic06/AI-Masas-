@@ -1,0 +1,1499 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik planları",
+   "eski": "Тарифные планы",
+   "yeni": "Тарифы подписки",
+   "sinif": "tutarlilik",
+   "neden": "Abonelik planı her yerde \"тариф\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plan seç",
+   "eski": "Выбрать план",
+   "yeni": "Выбрать тариф",
+   "sinif": "tutarlilik",
+   "neden": "\"план\" haftalık menü sekmesiyle karışıyor; plan = тариф"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Planlar yükleniyor…",
+   "eski": "Загрузка планов…",
+   "yeni": "Загрузка тарифов…",
+   "sinif": "tutarlilik",
+   "neden": "plan = тариф"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Planlara bak",
+   "eski": "Посмотреть планы",
+   "yeni": "Посмотреть тарифы",
+   "sinif": "tutarlilik",
+   "neden": "plan = тариф"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "В планах Chef и Head Chef",
+   "yeni": "В тарифах Chef и Head Chef",
+   "sinif": "tutarlilik",
+   "neden": "plan = тариф"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "В тарифе «{0}» распознавание работает каждый день. Ты можешь готовить по уже сохранённым рецептам.",
+   "yeni": "{0} распознавание рецептов доступно каждый день. Продолжай готовить по уже сохранённым рецептам.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} zaten \"В тарифе…\" geliyor; \"В тарифе «В тарифе…»\" çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.",
+   "eski": "3 минуты с SOS-шефом истекли. Если с блюдом всё ещё сложно, можешь продолжить готовить с шефом.",
+   "yeni": "3 минуты с SOS-шефом истекли. Если блюдо всё ещё не получается, можешь продолжить готовить с шефом.",
+   "sinif": "dogallik",
+   "neden": "\"С блюдом сложно\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu yaz. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Введи код друга. Приготовите с шефом {0} минут — и вам обоим добавится по {1} мин.",
+   "yeni": "Введи код друга. Поготовь с шефом {0} мин — и вам обоим добавится по {1} мин.",
+   "sinif": "anlam",
+   "neden": "\"Приготовите\" ikisi birlikte pişirecek sanılıyordu; çoğul uyumu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bardak (cup), ons ve °F",
+   "eski": "Чашки (cup), унции и °F",
+   "yeni": "Стаканы (cup), унции и °F",
+   "sinif": "tutarlilik",
+   "neden": "Tariflerde ölçü \"стакан\" yazılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Başlangıç kamerası",
+   "eski": "Основная камера",
+   "yeni": "Камера по умолчанию",
+   "sinif": "anlam",
+   "neden": "\"Основная камера\" Rusçada arka kamera demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "Пищевая ценность",
+   "yeni": "Питание",
+   "sinif": "anlam",
+   "neden": "Hesap'ta beslenme biçimi başlığı; \"Пищевая ценность\" yalnız besin değeri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?",
+   "eski": "Эта ссылка не ведет на публикацию или рецепт. Скопируй и вставь прямую ссылку на пост?",
+   "yeni": "Эта ссылка не ведёт на публикацию или рецепт. Скопируй и вставь прямую ссылку на публикацию.",
+   "sinif": "dilbilgisi",
+   "neden": "Emir cümlesi soru işaretiyle bitiyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihaza bir kerelik ücretsiz canlı şef süresi.",
+   "eski": "Однократные бесплатные минуты с шефом для этого устройства.",
+   "yeni": "Бесплатные минуты с шефом — один раз на это устройство.",
+   "sinif": "dogallik",
+   "neden": "\"Однократные минуты\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif {0} değil.",
+   "eski": "Этот рецепт не {0}.",
+   "yeni": "Это блюдо не {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} \"веганское\" geliyor; рецепт ile uyuşmuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "В этом рецепте есть {0} — продукт из твоего списка исключений.",
+   "yeni": "В рецепте есть то, чего ты избегаешь: {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} birden çok malzeme olabilir; tekil \"продукт\" uymuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
+   "eski": "Рецепты с этими продуктами скрыты; шеф предупредит и предложит замену.",
+   "yeni": "Рецепты с этими продуктами не попадут в рекомендации; шеф предупредит и предложит замену.",
+   "sinif": "anlam",
+   "neden": "Tarifler gizlenmiyor, öne çıkarılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
+   "eski": "Лимит сканирования рецептов для этой сети на сегодня исчерпан. Попробуй завтра.",
+   "yeni": "Лимит распознавания рецептов для этой сети на сегодня исчерпан. Попробуй завтра.",
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
+   "eski": "Этого рецепта больше нет на сервере. Отсканируй его снова.",
+   "yeni": "Этого рецепта больше нет на сервере. Распознай его снова.",
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} tarif daha okutabilirsin.",
+   "eski": {
+    "one": "Сегодня можно отсканировать еще {0} рецепт.",
+    "few": "Сегодня можно отсканировать еще {0} рецепта.",
+    "many": "Сегодня можно отсканировать еще {0} рецептов.",
+    "other": "Сегодня можно отсканировать еще {0} рецептов."
+   },
+   "yeni": {
+    "one": "Сегодня можно распознать ещё {0} рецепт.",
+    "few": "Сегодня можно распознать ещё {0} рецепта.",
+    "many": "Сегодня можно распознать ещё {0} рецептов.",
+    "other": "Сегодня можно распознать ещё {0} рецепта."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu.",
+   "eski": "Лимит сканирования рецептов на сегодня исчерпан.",
+   "yeni": "Лимит распознавания рецептов на сегодня исчерпан.",
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "eski": "Лимит сканирования рецептов на сегодня исчерпан. Можно будет отсканировать завтра.",
+   "yeni": "Лимит распознавания рецептов на сегодня исчерпан. Завтра можно будет распознать снова.",
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme tarif okuma hakkını kullandın.",
+   "eski": "Ты использовал пробное сканирование рецептов.",
+   "yeni": "Пробное распознавание рецептов уже использовано.",
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\"; eril biçim kalktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.",
+   "eski": "История готовки, прогресс, память шефа, отсканированные рецепты и фото удалены.",
+   "yeni": "История готовки, прогресс, память шефа, распознанные рецепты и фото удалены.",
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "Прочитать рецепт",
+   "yeni": "Распознать рецепт",
+   "sinif": "tutarlilik",
+   "neden": "Bağlantı ve yazı \"taranmaz\"; tarif okuma her yerde \"распознавание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bütün dersleri bitirdin.",
+   "eski": "Ты прошёл все уроки.",
+   "yeni": "Все уроки пройдены.",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı yapay zekâ şefin",
+   "eski": "Твой AI-шеф в реальном времени",
+   "yeni": "Твой ИИ-шеф в реальном времени",
+   "sinif": "tutarlilik",
+   "neden": "Öbür metinlerde \"ИИ-шеф\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "eski": "Уроки расходуют время живого шефа. Поставь телефон напротив рабочей зоны, чтобы шеф видел твои руки.",
+   "yeni": "Уроки расходуют минуты с шефом. Поставь телефон напротив рабочей зоны, чтобы шеф видел твои руки.",
+   "sinif": "anlam",
+   "neden": "\"Живой шеф\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kamerayla bakan canlı şef",
+   "eski": "ИИ-шеф с камерой онлайн",
+   "yeni": "ИИ-шеф смотрит через камеру",
+   "sinif": "dogallik",
+   "neden": "\"ИИ-шеф с камерой онлайн\" bozuk söz dizimi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Приготовлено: {0}. С моим живым ИИ-шефом Sofrato: {1}",
+   "yeni": "Приготовлено: {0}. С моим ИИ-шефом Sofrato: {1}",
+   "sinif": "anlam",
+   "neden": "\"Живой шеф\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Готовлю {0} с живым ИИ-шефом Sofrato: {1}",
+   "yeni": "Готовлю «{0}» с ИИ-шефом Sofrato: {1}",
+   "sinif": "anlam",
+   "neden": "\"Живой шеф\" insan aşçı sanılıyor; yemek adı tırnakta"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "Каждому по {0} мин с живым шефом.",
+   "yeni": "Каждому по {0} мин с шефом.",
+   "sinif": "anlam",
+   "neden": "\"Живой шеф\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.",
+   "eski": "Первые {0} мин с живым шефом бесплатно. Без регистрации.",
+   "yeni": "Первые {0} мин с шефом — бесплатно. Без регистрации.",
+   "sinif": "anlam",
+   "neden": "\"Живой шеф\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "В Sofrato есть живой ИИ-шеф: ставишь телефон на стол, он смотрит в кастрюлю и голосом ведёт шаг за шагом. Введи {0} в приложении в разделе Профиль > Ввести инвайт-код; после первых {1} мин готовки нам обоим добавится по {2} мин. https://{3}/i/davet",
+   "yeni": "В Sofrato есть ИИ-шеф: ставишь телефон на стол, он смотрит в кастрюлю и голосом ведёт шаг за шагом. Введи {0} в приложении в разделе Профиль > У меня есть инвайт-код; после первых {1} мин готовки нам обоим добавится по {2} мин. https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "Anılan düğme adı ekrandakiyle aynı değildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dakikaların hazır.",
+   "eski": "Твои минуты готовы.",
+   "yeni": "Минуты уже на счету.",
+   "sinif": "dogallik",
+   "neden": "\"Минуты готовы\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} günü yenilenir.",
+   "eski": "Обновляется {0}.",
+   "yeni": "Обновление — {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "Önceki çoğul cümleyle \"Обновляется\" uyuşmuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defter",
+   "eski": "Книга",
+   "yeni": "Дневник",
+   "sinif": "anlam",
+   "neden": "Pişirme defteri günlük; \"книга\" yemek kitabı anlamına geliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden sil",
+   "eski": "Удалить из книги",
+   "yeni": "Удалить из дневника",
+   "sinif": "anlam",
+   "neden": "Pişirme defteri günlük; \"книга\" yemek kitabı anlamına geliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden silindi.",
+   "eski": "Удалено из книги.",
+   "yeni": "Удалено из дневника.",
+   "sinif": "anlam",
+   "neden": "Pişirme defteri günlük; \"книга\" yemek kitabı anlamına geliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterine eklendi",
+   "eski": "Добавлено в твою книгу",
+   "yeni": "Добавлено в твой дневник",
+   "sinif": "anlam",
+   "neden": "Pişirme defteri günlük; \"книга\" yemek kitabı anlamına geliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme defteri",
+   "eski": "Кулинарная книга",
+   "yeni": "Кулинарный дневник",
+   "sinif": "anlam",
+   "neden": "Pişirme defteri günlük; \"книга\" yemek kitabı anlamına geliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla",
+   "eski": "Снять холодильник",
+   "yeni": "Фото холодильника",
+   "sinif": "anlam",
+   "neden": "\"Снять холодильник\" kiralamak ya da sökmek de demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Функция фото холодильника еще недоступна. Ты можешь ввести ингредиенты текстом.",
+   "yeni": "Функция «Фото холодильника» ещё недоступна. Ты можешь ввести ингредиенты текстом.",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla şu an kapalı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Функция фото холодильника сейчас отключена. Ты можешь ввести ингредиенты текстом.",
+   "yeni": "Функция «Фото холодильника» сейчас отключена. Ты можешь ввести ингредиенты текстом.",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin?",
+   "eski": "Уверен?",
+   "yeni": "Точно?",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, her şey silinir",
+   "eski": "Уверен? Нажми еще раз, и всё удалится",
+   "yeni": "Точно? Нажми ещё раз, и всё удалится",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, şefin hafızası silinir",
+   "eski": "Уверен? Нажми ещё раз, и память шефа очистится",
+   "yeni": "Точно? Нажми ещё раз, и память шефа очистится",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Silinecek. Emin misin? Tekrar dokun",
+   "eski": "Будет удалено. Уверен? Нажми ещё раз",
+   "yeni": "Будет удалено. Точно? Нажми ещё раз",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlerleme silinecek. Emin misin? Tekrar dokun",
+   "eski": "Прогресс будет удален. Уверен(-а)? Нажми еще раз",
+   "yeni": "Прогресс будет удалён. Точно? Нажми ещё раз",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin olamadıklarımı aşağıda gösterdim; dokununca eklenir.",
+   "eski": "Ингредиенты, в которых есть сомнения, показаны ниже; нажми, чтобы добавить.",
+   "yeni": "Ниже — то, что распознано неточно; нажми, чтобы добавить.",
+   "sinif": "dogallik",
+   "neden": "\"Ингредиенты, в которых есть сомнения\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.",
+   "eski": "Фото обрабатывается только на телефоне и никуда не передается, пока ты сам не поделишься.",
+   "yeni": "Фото обрабатывается только на телефоне и никуда не передаётся, пока ты им не поделишься.",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta bir yemek göremedim. Tabağı yakından ve aydınlıkta çekmeyi dener misin?",
+   "eski": "На фото не видно блюда. Попробуй сфотографировать тарелку ближе и при хорошем свете?",
+   "yeni": "На фото не видно блюда. Попробуй сфотографировать тарелку ближе и при хорошем свете.",
+   "sinif": "dilbilgisi",
+   "neden": "Emir cümlesi soru işaretiyle bitiyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece acıktın mı? Hafif bir şey bulalım.",
+   "eski": "Проголодался ночью? Давай подберём что-нибудь лёгкое.",
+   "yeni": "Захотелось есть среди ночи? Давай подберём что-нибудь лёгкое.",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "Введенный промокод сохранен. После {0} мин готовки с шефом вы оба получите по {1} мин.",
+   "yeni": "Введённый инвайт-код сохранён. После {0} мин готовки с шефом вы оба получите по {1} мин.",
+   "sinif": "terim",
+   "neden": "\"Промокод\" değil, her yerde \"инвайт-код\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Görüntün ve sesin nereye gider?",
+   "eski": "Куда идут видео и звук?",
+   "yeni": "Куда передаются видео и звук?",
+   "sinif": "dogallik",
+   "neden": "\"Идут видео\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "Все",
+   "yeni": "Ем всё",
+   "sinif": "anlam",
+   "neden": "\"Все\" diyet sorusunda anlamsız: kısıtlama yok demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi var",
+   "eski": "Все есть",
+   "yeni": "Всё есть",
+   "sinif": "yazim",
+   "neden": "\"Все есть\" \"herkes var\" okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kahvaltı sofrası",
+   "eski": "Завтрак выходного дня",
+   "yeni": "Щедрый завтрак",
+   "sinif": "anlam",
+   "neden": "Metinde \"hafta sonu\" yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yer",
+   "eski": "Где ты остановился",
+   "yeni": "Незавершённая готовка",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yeri hatırlatayım mı?",
+   "eski": "Напомнить, где ты остановился?",
+   "yeni": "Напомнить вернуться к рецепту?",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeye kaldığın yerden devam edebilirsin.",
+   "eski": "Можно продолжить готовить с того места, где ты остановился.",
+   "yeni": "Можно продолжить готовить с того же места.",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığın yerden sürdürür.",
+   "eski": "Ты свернул приложение, поэтому готовка на паузе. Когда вернёшься, шеф продолжит с того же места.",
+   "yeni": "Приложение было свёрнуто, поэтому готовка на паузе. Когда вернёшься, шеф продолжит с того же места.",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kamerayı çevir",
+   "eski": "Перевернуть камеру",
+   "yeni": "Переключить камеру",
+   "sinif": "terim",
+   "neden": "\"Перевернуть\" fiziksel çevirmek; S345 ile aynı sözcük"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kartta kendi tabağının fotoğrafı olur. Tabağını masaya koy, ışığı önden al ve bir fotoğraf çek.",
+   "eski": "На карточке будет фото твоего блюда. Поставь его на стол, направь свет спереди и сделай снимок.",
+   "yeni": "На карточке будет фото твоего блюда. Поставь его на стол, чтобы свет падал спереди, и сделай снимок.",
+   "sinif": "dogallik",
+   "neden": "\"Направь свет спереди\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Поделись кодом. Когда друг введет его и приготовит блюдо с шефом от {0} мин, вы оба получите по {1} мин.",
+   "yeni": "Поделись кодом. Когда друг введёт его и поготовит с шефом {0} мин, вы оба получите по {1} мин.",
+   "sinif": "anlam",
+   "neden": "Yemek bitirmek değil, o kadar dakika pişirmek yeter"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş",
+   "eski": "Поделись кодом",
+   "yeni": "Поделиться кодом",
+   "sinif": "tutarlilik",
+   "neden": "Düğme; öbür düğmeler gibi mastar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tabağını paylaş",
+   "eski": "Поделись блюдом",
+   "yeni": "Поделиться блюдом",
+   "sinif": "tutarlilik",
+   "neden": "Düğme; \"Поделиться прогрессом\" ile aynı biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "Гости, Новый год или праздник: выбери 2–4 блюда и укажи время подачи. Шеф рассчитает всё к одному часу.",
+   "yeni": "Гости, Новый год или праздник: выбери 2–4 блюда и укажи время подачи. С шефом всё будет готово одновременно.",
+   "sinif": "anlam",
+   "neden": "\"К одному часу\" saat bire anlamına da geliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Nasıl besleniyorsun?",
+   "eski": "Каких привычек в питании ты придерживаешься?",
+   "yeni": "Как ты питаешься?",
+   "sinif": "dogallik",
+   "neden": "Uzun ve resmî anket dili"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "Во время готовки можешь говорить с шефом — он опирается на рецепт.",
+   "yeni": "Во время готовки скажи об этом шефу — он опирается на твой рецепт.",
+   "sinif": "anlam",
+   "neden": "Belirsiz yerleri şefe söyleme anlamı kaybolmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Profilin yalnız bu telefonda durur. Ciddi alerjin varsa paket etiketlerini kendin de kontrol et.",
+   "eski": "Профиль хранится только на этом телефоне. При сильной аллергии проверяй этикетки сам.",
+   "yeni": "Профиль хранится только на этом телефоне. При сильной аллергии обязательно проверяй состав на упаковке.",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da · {0}/{1} adım",
+   "eski": "В Sofrato · {0}/{1} шаг",
+   "yeni": "В Sofrato · {0}/{1} шагов",
+   "sinif": "dilbilgisi",
+   "neden": "\"4/10 шаг\" söz dizimi bozuk",
+   "elestiri": "Biten adım sayısı, adım numarası değil; \"{0}/{1} шагов\" ile aynı olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif kapakları ve şefin yüzü kıpırdar. Kapalıyken fotoğraf durur, daha az internet harcar.",
+   "eski": "Обложки рецептов и шеф оживают. Если отключить, картинки станут статичными и сэкономят интернет.",
+   "yeni": "Обложки рецептов и шеф оживают. Если отключить, картинки замрут и трафика уйдёт меньше.",
+   "sinif": "dogallik",
+   "neden": "\"Картинки сэкономят интернет\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Распознавание рецептов перегружено. Попробуй завтра.",
+   "yeni": "Распознавание рецептов сегодня перегружено. Попробуй завтра.",
+   "sinif": "anlam",
+   "neden": "\"Bugün\" eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha yasla.",
+   "eski": "Обопри телефон на стол.",
+   "yeni": "Установи телефон на столе.",
+   "sinif": "dogallik",
+   "neden": "\"Обопри на стол\" yanlış fiil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.",
+   "eski": "Обопри телефон на стол так, чтобы была видна кастрюля. Береги от пара и брызг.",
+   "yeni": "Установи телефон на столе так, чтобы была видна кастрюля. Береги его от пара и брызг.",
+   "sinif": "dogallik",
+   "neden": "\"Обопри на стол\" yanlış fiil; nesne eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Temizle",
+   "eski": "Сбросить",
+   "yeni": "Очистить",
+   "sinif": "terim",
+   "neden": "Liste ve menü temizleniyor; S99, S176 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tutuş, pençe eli ve eşit doğrama.",
+   "eski": "Правильный хват, «лапа» и ровная нарезка.",
+   "yeni": "Хват ножа, рука-«коготь» и ровная нарезка.",
+   "sinif": "terim",
+   "neden": "Ders içeriği bu tekniğe \"коготь\" diyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ hata yapabilir. Bıçakta, ocakta ve kızgın yağda dikkat senin elinde.",
+   "eski": "ИИ может ошибаться. Будь осторожен с ножами, плитой и горячим маслом.",
+   "yeni": "ИИ может ошибаться. Соблюдай осторожность с ножами, плитой и горячим маслом.",
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek kitabındaki, defterindeki ya da ekran görüntüsündeki tarifin fotoğrafını çek.",
+   "eski": "Сфотографируй рецепт из книги, блокнота или сделай скриншот.",
+   "yeni": "Сфотографируй рецепт из книги, тетради или со скриншота.",
+   "sinif": "anlam",
+   "neden": "Ekran görüntüsü al demiyor; ondaki tarif çekilecek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adım ilerledin.",
+   "eski": {
+    "one": "Ты прошел {0} шаг.",
+    "few": "Ты прошел {0} шага.",
+    "many": "Ты прошел {0} шагов.",
+    "other": "Ты прошел {0} шагов."
+   },
+   "yeni": {
+    "one": "Пройден {0} шаг.",
+    "few": "Пройдено {0} шага.",
+    "many": "Пройдено {0} шагов.",
+    "other": "Пройдено {0} шага."
+   },
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle {0} dakika pişirdin.",
+   "eski": {
+    "one": "Ты готовил с шефом {0} минуту.",
+    "few": "Ты готовил с шефом {0} минуты.",
+    "many": "Ты готовил с шефом {0} минут.",
+    "other": "Ты готовил с шефом {0} минут."
+   },
+   "yeni": {
+    "one": "Готовка с шефом: {0} минута.",
+    "few": "Готовка с шефом: {0} минуты.",
+    "many": "Готовка с шефом: {0} минут.",
+    "other": "Готовка с шефом: {0} минуты."
+   },
+   "sinif": "hitap",
+   "neden": "Eril biçim kadın kullanıcıya uymuyor; cinsiyetsiz yazıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} avuç",
+   "eski": {
+    "one": "{0} горсть",
+    "few": "{0} горсти",
+    "many": "{0} горстей",
+    "other": "{0} горстей"
+   },
+   "yeni": {
+    "one": "{0} горсть",
+    "few": "{0} горсти",
+    "many": "{0} горстей",
+    "other": "{0} горсти"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} bardak (ABD ölçüsü, 240 ml)",
+   "eski": {
+    "one": "{0} стакан",
+    "few": "{0} стакана",
+    "many": "{0} стаканов",
+    "other": "{0} стаканов"
+   },
+   "yeni": {
+    "one": "{0} стакан",
+    "few": "{0} стакана",
+    "many": "{0} стаканов",
+    "other": "{0} стакана"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dal",
+   "eski": {
+    "one": "{0} веточка",
+    "few": "{0} веточки",
+    "many": "{0} веточек",
+    "other": "{0} веточек"
+   },
+   "yeni": {
+    "one": "{0} веточка",
+    "few": "{0} веточки",
+    "many": "{0} веточек",
+    "other": "{0} веточки"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} demet",
+   "eski": {
+    "one": "{0} пучок",
+    "few": "{0} пучка",
+    "many": "{0} пучков",
+    "other": "{0} пучков"
+   },
+   "yeni": {
+    "one": "{0} пучок",
+    "few": "{0} пучка",
+    "many": "{0} пучков",
+    "other": "{0} пучка"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dilim",
+   "eski": {
+    "one": "{0} ломтик",
+    "few": "{0} ломтика",
+    "many": "{0} ломтиков",
+    "other": "{0} ломтиков"
+   },
+   "yeni": {
+    "one": "{0} ломтик",
+    "few": "{0} ломтика",
+    "many": "{0} ломтиков",
+    "other": "{0} ломтика"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} diş",
+   "eski": {
+    "one": "{0} зубчик",
+    "few": "{0} зубчика",
+    "many": "{0} зубчиков",
+    "other": "{0} зубчиков"
+   },
+   "yeni": {
+    "one": "{0} зубчик",
+    "few": "{0} зубчика",
+    "many": "{0} зубчиков",
+    "other": "{0} зубчика"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} libre (lb)",
+   "eski": {
+    "one": "{0} фунт (lb)",
+    "few": "{0} фунта (lb)",
+    "many": "{0} фунтов (lb)",
+    "other": "{0} фунтов (lb)"
+   },
+   "yeni": {
+    "one": "{0} фунт (lb)",
+    "few": "{0} фунта (lb)",
+    "many": "{0} фунтов (lb)",
+    "other": "{0} фунта (lb)"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} ons (oz)",
+   "eski": {
+    "one": "{0} унция (oz)",
+    "few": "{0} унции (oz)",
+    "many": "{0} унций (oz)",
+    "other": "{0} унций (oz)"
+   },
+   "yeni": {
+    "one": "{0} унция (oz)",
+    "few": "{0} унции (oz)",
+    "many": "{0} унций (oz)",
+    "other": "{0} унции (oz)"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} paket",
+   "eski": {
+    "one": "{0} упаковка",
+    "few": "{0} упаковки",
+    "many": "{0} упаковок",
+    "other": "{0} упаковок"
+   },
+   "yeni": {
+    "one": "{0} упаковка",
+    "few": "{0} упаковки",
+    "many": "{0} упаковок",
+    "other": "{0} упаковки"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tutam",
+   "eski": {
+    "one": "{0} щепотка",
+    "few": "{0} щепотки",
+    "many": "{0} щепоток",
+    "other": "{0} щепоток"
+   },
+   "yeni": {
+    "one": "{0} щепотка",
+    "few": "{0} щепотки",
+    "many": "{0} щепоток",
+    "other": "{0} щепотки"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Kesirli miktar tekil tamlayan ister: \"1½ стакана\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} parmak boyu",
+   "eski": {
+    "one": "{0} шт. размером с палец",
+    "few": "{0} шт. размером с палец",
+    "many": "{0} шт. размером с палец",
+    "other": "{0} шт. размером с палец"
+   },
+   "yeni": {
+    "one": "{0} кусочек длиной с палец",
+    "few": "{0} кусочка длиной с палец",
+    "many": "{0} кусочков длиной с палец",
+    "other": "{0} кусочка длиной с палец"
+   },
+   "sinif": "dogallik",
+   "neden": "\"шт. размером с палец\" doğal değil; ölçü uzunluk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kalem alındı olarak işaretlendi.",
+   "eski": {
+    "one": "{0} пункт отмечен как купленный.",
+    "few": "{0} пункта отмечено как купленные.",
+    "many": "{0} пунктов отмечено как купленные.",
+    "other": "{0} пункта отмечено как купленные."
+   },
+   "yeni": {
+    "one": "Отмечено как купленное: {0} пункт.",
+    "few": "Отмечено как купленное: {0} пункта.",
+    "many": "Отмечено как купленное: {0} пунктов.",
+    "other": "Отмечено как купленное: {0} пункта."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "\"Отмечено… купленные\" uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": "{0} не завершено: еще {1} шагов. Нажми, чтобы продолжить.",
+   "yeni": "«{0}»: осталось шагов — {1}. Нажми, чтобы продолжить.",
+   "sinif": "dilbilgisi",
+   "neden": "\"Еще 1 шагов\" çıkıyordu; çoğul ilk değere bağlı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Örneğin: Antakya'da yediğim künefe",
+   "eski": "Например: Кюнефе, как в Антакье",
+   "yeni": "Например: кюнефе, как в Антакье",
+   "sinif": "yazim",
+   "neden": "İki noktadan sonra küçük harf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "Шеф ждет, время не тратится. По истечении таймера шеф вернется сам или позови его голосом.",
+   "yeni": "Шеф ждёт, время не тратится. Когда таймер сработает, шеф вернётся сам; можно и позвать его голосом.",
+   "sinif": "dilbilgisi",
+   "neden": "Cümle kuruluşu bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son pişirmendeki ekran notları gider; görüntü ve ses gitmez.",
+   "eski": "Сообщи нам, если шеф сказал что-то неуместное, неверное или опасное. С жалобой отправятся заметки с экрана последней готовки; фото и аудио не передаются.",
+   "yeni": "Сообщи нам, если шеф сказал что-то неуместное, неверное или опасное. С жалобой отправятся заметки с экрана последней готовки; видео и звук не передаются.",
+   "sinif": "anlam",
+   "neden": "Görüntü video demek, fotoğraf değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri",
+   "eski": "Советы шефа",
+   "yeni": "Рекомендации шефа",
+   "sinif": "tutarlilik",
+   "neden": "Önerilen tarifler; S907, S908 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "eski": "Рекомендации шефа ещё не открылись. Рецепты из твоих продуктов — ниже.",
+   "yeni": "Рекомендации шефа пока недоступны. Рецепты из твоих продуктов — ниже.",
+   "sinif": "dogallik",
+   "neden": "\"Рекомендации не открылись\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şu anki pişirmede şefin değişmez; seçimin bir sonraki pişirmede geçerli olur.",
+   "eski": "Шеф не изменится в процессе; выбор применится к следующей готовке.",
+   "yeni": "Для текущей готовки шеф не изменится; выбор применится к следующей.",
+   "sinif": "dogallik",
+   "neden": "\"Не изменится в процессе\" belirsiz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "“{0}” tarifini şefe yazdır",
+   "eski": "Попроси шефа написать рецепт «{0}»",
+   "yeni": "Попросить шефа написать рецепт «{0}»",
+   "sinif": "tutarlilik",
+   "neden": "Düğme; mastar olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "Тебя долго не было слышно, я поставил шефа на паузу. Начни говорить или нажми «Продолжить», и он вернется.",
+   "yeni": "Тебя долго не было слышно, я поставил шефа на паузу. Начни говорить или нажми «Продолжить», и он вернётся.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir.",
+   "eski": "Тебя долго не слышно. Через полминуты я поставлю шефа на паузу; начни говорить, и он вернется.",
+   "yeni": "Тебя долго не слышно. Через полминуты я поставлю шефа на паузу; начни говорить, и он вернётся.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir yemek daha",
+   "eski": "Еще одно блюдо",
+   "yeni": "Ещё одно блюдо",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Birkaç malzeme daha eklemeyi dene.",
+   "eski": "Попробуй добавить еще пару ингредиентов.",
+   "yeni": "Попробуй добавить ещё пару ингредиентов.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu malzemeler zaten listende.",
+   "eski": "Эти ингредиенты уже в твоем списке.",
+   "yeni": "Эти ингредиенты уже в твоём списке.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?",
+   "eski": "Не получилось ничего придумать из этих продуктов. Добавишь еще?",
+   "yeni": "Не получилось ничего придумать из этих продуктов. Добавишь ещё?",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Сегодня около {0} на телефон придет короткое уведомление. Его можно отключить в Профиле в любой момент.",
+   "yeni": "Сегодня около {0} на телефон придёт короткое уведомление. Его можно отключить в Профиле в любой момент.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Шеф сегодня очень занят. Ждем тебя завтра.",
+   "yeni": "ИИ-шеф сегодня перегружен. Ждём тебя завтра.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi",
+   "elestiri": "\"Очень занят\" insan aşçının işi çok gibi okunuyor; hizmet yoğunluğu anlatılmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme bitti",
+   "eski": "Пробный период завершен",
+   "yeni": "Пробный период завершён",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "Доп. минуты — это разовая покупка, она не оформляет подписку. Оплата списывается со счета {0} после подтверждения покупки. Они не сгорают: сначала расходуются ежемесячные или бесплатные минуты, а затем дополнительные.",
+   "yeni": "Доп. минуты — это разовая покупка, она не оформляет подписку. Оплата списывается со счёта {0} после подтверждения покупки. Они не сгорают: сначала расходуются ежемесячные или бесплатные минуты, а затем дополнительные.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Elindekileri ekle, neler pişirebileceğini birlikte bulalım. İstersen şef de önersin.",
+   "eski": "Добавь продукты, и мы подберем блюда. Или попроси совета у шефа.",
+   "yeni": "Добавь продукты, и мы подберём блюда. Или попроси совета у шефа.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hafif",
+   "eski": "Легкое",
+   "yeni": "Лёгкое",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her gün {0} civarında menündeki yemeği hatırlatırım; boş günde şef öneri hazırlar.",
+   "eski": "Каждый день около {0} я напоминаю о блюде из меню, а если день свободен — шеф подберет идею.",
+   "yeni": "Каждый день около {0} я напоминаю о блюде из меню, а если день свободен — шеф подберёт идею.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart hazırlanıyor…",
+   "eski": "Карточка создается…",
+   "yeni": "Карточка создаётся…",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeler hazırsa şefin seni bekliyor.",
+   "eski": "Если продукты готовы, шеф ждет тебя.",
+   "yeni": "Если продукты готовы, шеф ждёт тебя.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Restoranda yediğin ya da bir yerde gördüğün yemeğin fotoğrafını çek. Şef tarifini tahmin eder, seninle pişirir.",
+   "eski": "Сфотографируй блюдо из ресторана или увиденное где-то еще. Шеф разгадает рецепт и приготовит вместе с тобой.",
+   "yeni": "Сфотографируй блюдо из ресторана или увиденное где-то ещё. Шеф разгадает рецепт и приготовит вместе с тобой.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif açıklamada yazıyorsa daha doğru okunur",
+   "eski": "Если рецепт есть в описании, он распознается точнее",
+   "yeni": "Если рецепт есть в описании, он распознаётся точнее",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifini çıkarıyor. Yarım dakika kadar sürebilir.",
+   "eski": "Распознаем рецепт. Это займет около полминуты.",
+   "yeni": "Распознаём рецепт. Это займёт около полминуты.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "TikTok'ta, YouTube'da ya da Instagram'da gördüğün tarifi getir. Şef adımlara ayırır, sonra seninle pişirir.",
+   "eski": "Добавь рецепт из TikTok, YouTube или Instagram. Шеф разобьет его по шагам и поможет приготовить.",
+   "yeni": "Добавь рецепт из TikTok, YouTube или Instagram. Шеф разобьёт его по шагам и поможет приготовить.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefini kullanmak için uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp tekrar dene.",
+   "eski": "Чтобы использовать ИИ-шефа, магазину приложений нужно предоставить данные о твоем возрасте. Проверь настройки возраста в аккаунте магазина и попробуй снова.",
+   "yeni": "Чтобы использовать ИИ-шефа, магазину приложений нужно предоставить данные о твоём возрасте. Проверь настройки возраста в аккаунте магазина и попробуй снова.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Завтра около {0} на телефон придет короткое уведомление. Его можно отключить в Профиле в любой момент.",
+   "yeni": "Завтра около {0} на телефон придёт короткое уведомление. Его можно отключить в Профиле в любой момент.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "ve {0} yemek daha",
+   "eski": {
+    "one": "и еще {0} блюдо",
+    "few": "и еще {0} блюда",
+    "many": "и еще {0} блюд",
+    "other": "и еще {0} блюда"
+   },
+   "yeni": {
+    "one": "и ещё {0} блюдо",
+    "few": "и ещё {0} блюда",
+    "many": "и ещё {0} блюд",
+    "other": "и ещё {0} блюда"
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": {
+    "one": "{0} друг ввел твой код; время начислится, когда он начнет готовить с шефом.",
+    "few": "{0} друга ввели твой код; время начислится, когда они начнут готовить с шефом.",
+    "many": "{0} друзей ввели твой код; время начислится, когда они начнут готовить с шефом.",
+    "other": "{0} друзей ввели твой код; время начислится, когда они начнут готовить с шефом."
+   },
+   "yeni": {
+    "one": "{0} друг ввёл твой код; время начислится, когда он начнёт готовить с шефом.",
+    "few": "{0} друга ввели твой код; время начислится, когда они начнут готовить с шефом.",
+    "many": "{0} друзей ввели твой код; время начислится, когда они начнут готовить с шефом.",
+    "other": "{0} друзей ввели твой код; время начислится, когда они начнут готовить с шефом."
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
+   "eski": "Награды за все {0} приглашений получены! Можешь делиться дальше: друзья все равно получат по {1} мин.",
+   "yeni": "Награды за все {0} приглашений получены! Можешь делиться дальше: друзья всё равно получат по {1} мин.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yıldız",
+   "eski": {
+    "one": "{0} звезда",
+    "few": "{0} звезды",
+    "many": "{0} звезд",
+    "other": "{0} звезды"
+   },
+   "yeni": {
+    "one": "{0} звезда",
+    "few": "{0} звезды",
+    "many": "{0} звёзд",
+    "other": "{0} звезды"
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} zamanlayıcısını iptal etmek için tekrar dokun",
+   "eski": "Нажми еще раз, чтобы отменить таймер «{0}»",
+   "yeni": "Нажми ещё раз, чтобы отменить таймер «{0}»",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk yemeğini bitir.",
+   "eski": "Приготовь свое первое блюдо.",
+   "yeni": "Приготовь своё первое блюдо.",
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "bezelye",
+   "eski": {
+    "ad": "зеленый горошек",
+    "es": [
+     "горошек",
+     "горох"
+    ]
+   },
+   "yeni": {
+    "ad": "зелёный горошек",
+    "es": [
+     "горошек",
+     "горох"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "füme et",
+   "eski": {
+    "ad": "копченое мясо",
+    "es": [
+     "копчености",
+     "копченое филе"
+    ]
+   },
+   "yeni": {
+    "ad": "копчёное мясо",
+    "es": [
+     "копчености",
+     "копченое филе"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kaşar",
+   "eski": {
+    "ad": "твердый сыр",
+    "es": [
+     "кашар",
+     "сыр кашкавал",
+     "сыр"
+    ]
+   },
+   "yeni": {
+    "ad": "твёрдый сыр",
+    "es": [
+     "кашар",
+     "сыр кашкавал",
+     "сыр"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "çörek otu",
+   "eski": {
+    "ad": "черный тмин",
+    "es": [
+     "нигелла",
+     "чернушка",
+     "семена черного тмина"
+    ]
+   },
+   "yeni": {
+    "ad": "чёрный тмин",
+    "es": [
+     "нигелла",
+     "чернушка",
+     "семена черного тмина"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "bal",
+   "eski": {
+    "ad": "мед",
+    "es": [
+     "мёд",
+     "медок"
+    ]
+   },
+   "yeni": {
+    "ad": "мёд",
+    "es": [
+     "мёд",
+     "медок"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "karabiber",
+   "eski": {
+    "ad": "черный перец",
+    "es": [
+     "молотый черный перец",
+     "черный перец горошком",
+     "перец черный"
+    ]
+   },
+   "yeni": {
+    "ad": "чёрный перец",
+    "es": [
+     "молотый черный перец",
+     "черный перец горошком",
+     "перец черный"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "nane",
+   "eski": {
+    "ad": "сушеная мята",
+    "es": [
+     "мята сухая",
+     "мята"
+    ]
+   },
+   "yeni": {
+    "ad": "сушёная мята",
+    "es": [
+     "мята сухая",
+     "мята"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Uygulamanın yarısı ё ile yazılı; yazım birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "ракообразные",
+   "yeni": "ракообразные и моллюски",
+   "sinif": "elestiri",
+   "neden": "\"Ракообразные\" midye, kalamar gibi yumuşakçaları dışlar; alerjen eksik kalıyor (öbür dillerde düzeltildi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Шеф сегодня очень занят. Попробуй завтра.",
+   "yeni": "ИИ-шеф сегодня перегружен. Попробуй завтра.",
+   "sinif": "elestiri",
+   "neden": "\"Очень занят\" insan aşçının işi çok gibi okunuyor; hizmet yoğunluğu anlatılmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Шеф сегодня очень занят. До встречи завтра!",
+   "yeni": "ИИ-шеф сегодня перегружен. До встречи завтра!",
+   "sinif": "elestiri",
+   "neden": "\"Очень занят\" insan aşçının işi çok gibi okunuyor; hizmet yoğunluğu anlatılmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Меню застолья Sofrato",
+   "yeni": "Список покупок для застолья Sofrato",
+   "sinif": "elestiri",
+   "neden": "Paylaşılan alışveriş listesinin başlığı; \"меню\" yazıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı eli",
+   "eski": "Сладкоежка",
+   "yeni": "Мастер десертов",
+   "sinif": "elestiri",
+   "neden": "\"Сладкоежка\" tatlı yemeyi seven demek; rozet tatlı pişirene veriliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "Овощи, фрукты и зелень",
+   "yeni": "Фрукты и зелень",
+   "sinif": "elestiri",
+   "neden": "Sebze ayrı grup (\"Овощи\"); burada \"Овощи\" yinelenmiş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet ettiğin kişinin kodunu kullanamazsın.",
+   "eski": "Нельзя использовать код того, кого ты пригласил.",
+   "yeni": "Нельзя использовать код того, кто пришёл по твоему приглашению.",
+   "sinif": "elestiri",
+   "neden": "\"Ты пригласил\" eril; öbür metinler cinsiyetsiz yapıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sıcak ve sakin. Acele ettirmez, tereddüt ettiğinde cesaret verir, küçük başarıları kutlar.",
+   "eski": "Тёплый и спокойный. Не торопит, поддержит в сомнениях и похвалит за успехи.",
+   "yeni": "Тёплая и спокойная. Не торопит, поддержит в сомнениях и похвалит за успехи.",
+   "sinif": "elestiri",
+   "neden": "Ada kadın adı (Lehçede dişil yapıldı); sıfat eril kaldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Unvanın",
+   "eski": "Твой уровень",
+   "yeni": "Твоё звание",
+   "sinif": "elestiri",
+   "neden": "\"Уровень\" Hesap'taki \"Мой уровень\" ile karışıyor; öbür cümleler \"звание\" diyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Unvanın: {0}.",
+   "eski": "Твой уровень: {0}.",
+   "yeni": "Твоё звание: {0}.",
+   "sinif": "elestiri",
+   "neden": "\"Уровень\" yerine öbür cümlelerdeki \"звание\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Если не хочешь оформлять подписку, можно просто купить минуты.",
+   "yeni": "Если не хочешь оформлять подписку, минуты можно купить разово.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek tercihin",
+   "eski": "Пищевые предпочтения",
+   "yeni": "Какое блюдо хочешь",
+   "sinif": "elestiri",
+   "neden": "Seçenekler Hızlı/Hafif/Doyurucu/Tatlı; 'Пищевые предпочтения' diyet tercihi okunuyor. Bu turda el, hu, hr, sl'de düzeltilen kusurun aynısı burada kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "Код принят. Вам обоим добавлено {0} мин.",
+   "yeni": "Код принят. Вам обоим добавлено по {0} мин.",
+   "sinif": "elestiri",
+   "neden": "'по' eksik: dakika ikisine toplam sanılıyor; öbür kod iletisinde 'по {1} мин' var"
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.",
+   "eski": "Мне больше 18 лет. Sofrato могут использовать только взрослые.",
+   "yeni": "Мне исполнилось 18 лет. Sofrato могут использовать только взрослые.",
+   "neden": "\"Больше 18 лет\" tam 18 yaşındakini dışlıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
+   "eski": "Оплата списывается со счета {0} после подтверждения покупки. Подписка продлевается автоматически по той же цене, если не отменена как минимум за 24 часа до окончания текущего периода. Управление и отмена — в настройках подписок {1}. Неиспользованные минуты не переносятся.",
+   "yeni": "Оплата списывается со счёта {0} после подтверждения покупки. Подписка продлевается автоматически по той же цене, если не отменена как минимум за 24 часа до окончания текущего периода. Управление и отмена — в настройках подписок {1}. Неиспользованные минуты не переносятся.",
+   "neden": "Yalnız ё yazımı (счёта)"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} bardak (ABD ölçüsü, 240 ml)",
+   "soru": "Kod: ½ ve ¾ için \"one\" biçimi seçiliyor, \"½ стакан\" çıkıyor; Rusça \"½ стакана\" ister. olcu.ts yaz(): ru, uk ve benzeri dillerde \"other\" seçilmeli. Çeviriyle çözülemez.",
+   "kaynak": "sofrato/uygulama/src/icerik/olcu.ts"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tutuş, pençe eli ve eşit doğrama.",
+   "soru": "\"коготь\" terimi dış kaynaktan doğrulanamadı; uygulamanın ders içeriğine uyduruldu.",
+   "kaynak": "sofrato/web/diller/ru/tarifler.json"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sabırlı ev şefi",
+   "soru": "Eleştiri turu: Ada'nın açıklaması bu turda dişil yapıldı, unvanı eril kaldı. 'повар' eril ad olarak dilbilgisine aykırı değil, 'повариха' ise biraz konuşma dili",
+   "simdiki": "Терпеливый домашний повар",
+   "oneri": "Терпеливая домашняя повариха",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": []
+}

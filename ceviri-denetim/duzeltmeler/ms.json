@@ -1,0 +1,899 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "15 dakika erken",
+   "eski": "15 minit awal",
+   "yeni": "15 minit lebih awal",
+   "sinif": "dogallik",
+   "neden": "\"15 minit awal\" eksik; karşılaştırma yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "15 dakika geç",
+   "eski": "15 minit lewat",
+   "yeni": "15 minit lebih lewat",
+   "sinif": "dogallik",
+   "neden": "\"lebih\" eksik; S2 ile eş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik şu an bu cihazda açılamıyor. Biraz sonra tekrar dene.",
+   "eski": "Langganan tidak dapat dimulakan pada peranti ini buat masa ini. Cuba lagi sebentar lagi.",
+   "yeni": "Langganan tidak dapat dibuka pada peranti ini buat masa ini. Cuba sebentar lagi.",
+   "sinif": "dogallik",
+   "neden": "\"lagi sebentar lagi\" yinelemesi; açılmak = dibuka"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef henüz açılmadı. Biraz sonra tekrar dene.",
+   "eski": "Cef langsung belum tersedia. Cuba lagi sebentar lagi.",
+   "yeni": "Cef langsung belum tersedia. Cuba sebentar lagi.",
+   "sinif": "dogallik",
+   "neden": "\"lagi sebentar lagi\" yinelemesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef şu an kapalı. Biraz sonra tekrar dene.",
+   "eski": "Cef langsung ditutup buat masa ini. Cuba lagi sebentar lagi.",
+   "yeni": "Cef langsung ditutup buat masa ini. Cuba sebentar lagi.",
+   "sinif": "dogallik",
+   "neden": "\"lagi sebentar lagi\" yinelemesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Geri yükleme yapılamadı. Biraz sonra tekrar dene.",
+   "eski": "Pemulihan gagal. Sila cuba lagi sebentar lagi.",
+   "yeni": "Pembelian tidak dapat dipulihkan. Cuba sebentar lagi.",
+   "sinif": "fiyat",
+   "neden": "Neyin geri yüklenemediği belirsizdi; yineleme"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliğin bulundu, açılıyor…",
+   "eski": "Langganan anda ditemui, memulakan…",
+   "yeni": "Langganan anda ditemui, sedang diaktifkan…",
+   "sinif": "dogallik",
+   "neden": "\"memulakan\" nesnesiz kalmıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "Dalam pelan Chef dan Head Chef",
+   "yeni": "dalam pelan Chef dan Head Chef",
+   "sinif": "bicim",
+   "neden": "Cümle içine giriyor, küçük harfle başlamalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "Pengimbasan resipi untuk {0} dibuka setiap hari. Anda boleh terus memasak dengan resipi yang disimpan.",
+   "yeni": "Pengimbasan resipi tersedia setiap hari {0}. Anda boleh terus memasak dengan resipi yang disimpan.",
+   "sinif": "dilbilgisi",
+   "neden": "\"untuk dalam pelan\" bozuk birleşiyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Birkaç malzeme ekle; mesela yumurta, domates, biber.",
+   "eski": "Tambah beberapa bahan; contohnya telur, tomato, lada.",
+   "yeni": "Tambah beberapa bahan; contohnya telur, tomato, lada benggala.",
+   "sinif": "terim",
+   "neden": "\"lada\" karabiber/acı biber anlaşılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bitir",
+   "eski": "Selesai",
+   "yeni": "Tamatkan",
+   "sinif": "anlam",
+   "neden": "Düğme sohbeti bitirir; \"Selesai\" durum gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sohbet bitti",
+   "eski": "Sembang selesai",
+   "yeni": "Sembang tamat",
+   "sinif": "dogallik",
+   "neden": "Sohbet için \"tamat\"; S93 ile tutarlı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sohbet bitti. İstediğinde yeniden sorabilirsin.",
+   "eski": "Sembang selesai. Boleh tanya lagi bila-bila masa.",
+   "yeni": "Sembang telah tamat. Boleh tanya lagi bila-bila masa.",
+   "sinif": "dogallik",
+   "neden": "Sohbet için \"tamat\"; S527 ile tutarlı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihaza bir kerelik ücretsiz canlı şef süresi.",
+   "eski": "Masa cef langsung percuma sekali guna untuk peranti ini.",
+   "yeni": "Masa cef langsung percuma, sekali sahaja untuk peranti ini.",
+   "sinif": "anlam",
+   "neden": "\"sekali guna\" = kullan-at"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.",
+   "eski": "Masa cef langsung percuma pada peranti ini hanya untuk sekali sahaja.",
+   "yeni": "Masa cef langsung percuma pada peranti ini hanya diberikan sekali.",
+   "sinif": "dilbilgisi",
+   "neden": "\"hanya ... sahaja\" çift sınırlama"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
+   "eski": "Masa cef langsung percuma pada peranti ini hanya untuk sekali sahaja. Jemput rakan dan anda berdua akan menerima tambahan {0} minit.",
+   "yeni": "Masa cef langsung percuma pada peranti ini hanya diberikan sekali. Jemput rakan dan anda berdua masing-masing akan menerima tambahan {0} minit.",
+   "sinif": "anlam",
+   "neden": "Dakika her birine; ayrıca \"hanya ... sahaja\"",
+   "elestiri": "\"ikinize de\" düşmüş; kimin alacağı belirsiz, öbür davet metinleri \"anda berdua masing-masing\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "Kod jemputan telah disimpan. Selepas memasak selama {0} minit bersama cef, anda berdua akan menerima {1} minit tambahan.",
+   "yeni": "Kod jemputan telah disimpan. Selepas memasak selama {0} minit bersama cef, anda berdua masing-masing akan menerima {1} minit tambahan.",
+   "sinif": "anlam",
+   "neden": "Dakikanın her birine verildiği belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "Kod diterima. Selepas memasak selama {0} minit bersama cef, anda berdua akan menerima {1} minit tambahan.",
+   "yeni": "Kod diterima. Selepas memasak selama {0} minit bersama cef, anda berdua masing-masing akan menerima {1} minit tambahan.",
+   "sinif": "anlam",
+   "neden": "Dakikanın her birine verildiği belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "Kod diterima. {0} minit telah ditambah untuk anda berdua.",
+   "yeni": "Kod diterima. Anda berdua masing-masing mendapat tambahan {0} minit.",
+   "sinif": "anlam",
+   "neden": "Dakikanın her birine verildiği belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Kongsi kod anda. Apabila rakan memasukkan kod anda dan memasak selama {0} minit bersama cef, anda berdua akan menerima {1} minit tambahan.",
+   "yeni": "Kongsi kod anda. Apabila rakan memasukkan kod anda dan memasak selama {0} minit bersama cef, anda berdua masing-masing akan menerima {1} minit tambahan.",
+   "sinif": "anlam",
+   "neden": "Dakikanın her birine verildiği belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": "{0} rakan telah memasukkan kod anda; masa akan ditambah apabila mereka mula memasak dengan cef.",
+   "yeni": "{0} rakan telah memasukkan kod anda; masa anda akan ditambah apabila mereka mula memasak dengan cef.",
+   "sinif": "anlam",
+   "neden": "Kimin süresinin ekleneceği eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "Resipi ini mengandungi {0}, yang berada dalam senarai elakan anda.",
+   "yeni": "Resipi ini mengandungi {0}, bahan yang anda elakkan.",
+   "sinif": "dogallik",
+   "neden": "\"senarai elakan\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Hari ini sekitar {0}, anda akan menerima pemberitahuan ringkas pada telefon. Matikannya pada bila-bila masa daripada Akaun.",
+   "yeni": "Hari ini sekitar {0}, anda akan menerima pemberitahuan ringkas pada telefon. Anda boleh mematikannya pada bila-bila masa di Akaun.",
+   "sinif": "anlam",
+   "neden": "\"Matikannya\" kapatma buyruğu gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Esok sekitar {0}, anda akan menerima pemberitahuan ringkas pada telefon. Matikannya pada bila-bila masa daripada Akaun.",
+   "yeni": "Esok sekitar {0}, anda akan menerima pemberitahuan ringkas pada telefon. Anda boleh mematikannya pada bila-bila masa di Akaun.",
+   "sinif": "anlam",
+   "neden": "\"Matikannya\" kapatma buyruğu gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} tarif daha okutabilirsin.",
+   "eski": "Anda boleh mengimbas {0} lagi resipi hari ini.",
+   "yeni": "Anda boleh mengimbas {0} resipi lagi hari ini.",
+   "sinif": "dilbilgisi",
+   "neden": "Söz dizimi: \"{0} lagi resipi\" yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.",
+   "eski": "Penyepaduan pasar raya belum tersedia di negara anda. Anda boleh menambah bahan ke senarai beli-belah dan berkongsinya.",
+   "yeni": "Pautan pasar raya belum tersedia di negara anda. Anda boleh menambah bahan ke senarai beli-belah dan berkongsi senarai itu.",
+   "sinif": "dilbilgisi",
+   "neden": "\"berkongsinya\" yanlış; \"penyepaduan\" teknik kalıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
+   "eski": "Resipi yang mengandungi bahan ini tidak dipaparkan; cef akan memberi amaran dan mencadangkan pengganti.",
+   "yeni": "Resipi yang mengandungi bahan ini tidak diketengahkan; cef akan memberi amaran dan mencadangkan pengganti.",
+   "sinif": "anlam",
+   "neden": "\"dipaparkan\" hiç gösterilmez demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defter",
+   "eski": "Buku resipi",
+   "yeni": "Jurnal",
+   "sinif": "anlam",
+   "neden": "\"Buku resipi\" yemek kitabı; bu pişirme günlüğü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden sil",
+   "eski": "Padam dari buku resipi",
+   "yeni": "Padam daripada jurnal",
+   "sinif": "anlam",
+   "neden": "Defter yemek kitabı değil günlük; edat"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden silindi.",
+   "eski": "Dihapuskan dari buku resipi.",
+   "yeni": "Dipadam daripada jurnal.",
+   "sinif": "anlam",
+   "neden": "Defter yemek kitabı değil günlük; edat"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterine eklendi",
+   "eski": "Ditambah ke buku resipi anda",
+   "yeni": "Ditambah ke jurnal anda",
+   "sinif": "anlam",
+   "neden": "Defter yemek kitabı değil günlük"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme defteri",
+   "eski": "Buku masakan",
+   "yeni": "Jurnal masakan",
+   "sinif": "anlam",
+   "neden": "\"Buku masakan\" yemek kitabı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersi bitirdin!",
+   "eski": "Anda telah menamatkan pelajaran!",
+   "yeni": "Pelajaran selesai!",
+   "sinif": "anlam",
+   "neden": "Bütün öğrenimi bitirmiş gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Derse başla",
+   "eski": "Mula pelajaran",
+   "yeni": "Mulakan pelajaran",
+   "sinif": "dilbilgisi",
+   "neden": "Geçişli eylem \"mulakan\" olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hazırlığa başla",
+   "eski": "Mula sedia",
+   "yeni": "Mulakan penyediaan",
+   "sinif": "dilbilgisi",
+   "neden": "\"Mula sedia\" bozuk; \"Penyediaan\" başlığıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla",
+   "eski": "Ambil gambar peti",
+   "yeni": "Imbas peti sejuk",
+   "sinif": "terim",
+   "neden": "\"peti\" tek başına sandık; resipi imbasıyla tutarlı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla henüz açılmadı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Fungsi ambil gambar peti belum dibuka lagi. Anda boleh menambah bahan secara bertulis.",
+   "yeni": "Fungsi imbas peti sejuk belum tersedia. Anda boleh menambah bahan dengan menaip.",
+   "sinif": "terim",
+   "neden": "\"peti\" sandık; düğme adıyla eş, \"secara bertulis\" tuhaf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabı fotoğrafla şu an kapalı. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Fungsi ambil gambar peti ditutup buat masa ini. Anda boleh menambah bahan dengan menaip.",
+   "yeni": "Fungsi imbas peti sejuk ditutup buat masa ini. Anda boleh menambah bahan dengan menaip.",
+   "sinif": "terim",
+   "neden": "\"peti\" sandık; düğme adıyla eş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabın dolu. Yeni bir malzeme eklemek için birini çıkar.",
+   "eski": "Peti sejuk anda penuh. Keluarkan satu bahan untuk menambah yang baru.",
+   "yeni": "Peti sejuk anda penuh. Keluarkan satu bahan untuk menambah yang baharu.",
+   "sinif": "yazim",
+   "neden": "Uygulamada ve ölçünlü dilde \"baharu\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaten dolabında",
+   "eski": "Sudah ada di pantri",
+   "yeni": "Sudah ada dalam peti sejuk",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"peti sejuk\"; \"pantri\" kiler"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına bir malzeme ekle.",
+   "eski": "Mula-mula, tambah satu bahan ke pantri anda.",
+   "yeni": "Mula-mula, tambah satu bahan ke peti sejuk anda.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"peti sejuk\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına birkaç malzeme ekle.",
+   "eski": "Mula-mula, tambah beberapa bahan ke pantri anda.",
+   "yeni": "Mula-mula, tambah beberapa bahan ke peti sejuk anda.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"peti sejuk\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika al",
+   "eski": "Dapatkan minit tambahan",
+   "yeni": "Beli minit tambahan",
+   "sinif": "fiyat",
+   "neden": "Satın alma açık değildi; S641 ile eş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "Minit tambahan ialah pembelian sekali dan tidak memulakan langganan. Pembayaran dicaj ke akaun {0} anda sebaik sahaja pembelian disahkan. Ia tidak luput: minit bulanan atau percuma anda digunakan dahulu, diikuti dengan minit tambahan.",
+   "yeni": "Minit tambahan ialah pembelian dengan bayaran sekali dan tidak memulakan langganan. Pembayaran dicaj ke akaun {0} anda sebaik sahaja pembelian disahkan. Ia tidak luput: minit bulanan atau percuma anda digunakan dahulu, diikuti dengan minit tambahan.",
+   "sinif": "fiyat",
+   "neden": "\"pembelian sekali\" belirsiz; tek ödeme demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tek seferlik",
+   "eski": "Sekali sahaja",
+   "yeni": "Bayaran sekali",
+   "sinif": "fiyat",
+   "neden": "\"Yalnız bir kez\" anlaşılıyordu; tek ödeme"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Eksik: {0}",
+   "eski": "Kurang: {0}",
+   "yeni": "Tiada: {0}",
+   "sinif": "anlam",
+   "neden": "\"Kurang\" yetersiz demek; öbür metinler \"tiada\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Elle yoğurmak ve tabağı şık sunmak.",
+   "eski": "Menguli dengan tangan dan menghidang pinggan dengan kemas.",
+   "yeni": "Menguli dengan tangan dan menghias hidangan dengan kemas.",
+   "sinif": "anlam",
+   "neden": "\"menghidang pinggan\" tabağı ikram etmek oluyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hamur ve tabak",
+   "eski": "Doh dan hidangan",
+   "yeni": "Doh dan hiasan hidangan",
+   "sinif": "anlam",
+   "neden": "Konu tabak sunumu, yemek değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tabak sanatı",
+   "eski": "Seni hidangan",
+   "yeni": "Seni hiasan hidangan",
+   "sinif": "anlam",
+   "neden": "Tabak süsleme sanatı; \"hidangan\" yalnız yemek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerine eklendi. Mutfak'ta Favorilerim rafında.",
+   "eski": "Ditambah ke kegemaran. Ada di rak Kegemaran Saya di Dapur.",
+   "yeni": "Ditambah ke kegemaran. Ada di rak \"Kegemaran saya\" di Dapur.",
+   "sinif": "tutarlilik",
+   "neden": "Raf adı S261 ile harfi harfine aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf ekle",
+   "eski": "Tambah gambar",
+   "yeni": "Tambah foto",
+   "sinif": "tutarlilik",
+   "neden": "Aynı ekranda \"foto\" kullanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yeni fotoğraf çek",
+   "eski": "Ambil gambar baharu",
+   "yeni": "Ambil foto baharu",
+   "sinif": "tutarlilik",
+   "neden": "Aynı ekranda \"Ambil foto\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. fotoğraf",
+   "eski": "Gambar ke-{0}",
+   "yeni": "Foto ke-{0}",
+   "sinif": "tutarlilik",
+   "neden": "S793 \"foto ke-{0}\" ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta bir yemek göremedim. Tabağı yakından ve aydınlıkta çekmeyi dener misin?",
+   "eski": "Tiada makanan kelihatan dalam gambar. Boleh cuba tangkap pinggan dari dekat dan di tempat terang?",
+   "yeni": "Tiada makanan kelihatan dalam gambar. Boleh cuba ambil gambar pinggan dari dekat dan di tempat terang?",
+   "sinif": "dogallik",
+   "neden": "\"tangkap pinggan\" tabağı yakala demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?",
+   "eski": "Tiada makanan kelihatan dalam gambar. Boleh cuba tangkap bahagian dalam peti di tempat terang?",
+   "yeni": "Tiada makanan kelihatan dalam gambar. Boleh cuba ambil gambar bahagian dalam peti sejuk di tempat terang?",
+   "sinif": "dogallik",
+   "neden": "\"tangkap\" tek başına yakala; \"peti\" sandık"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "Langkah yang diperoleh daripada resipi tidak mencukupi. Cuba tangkap seluruh halaman secara tegak dan dekat?",
+   "yeni": "Langkah yang diperoleh daripada resipi tidak mencukupi. Boleh cuba ambil gambar seluruh halaman secara lurus dan dekat?",
+   "sinif": "dogallik",
+   "neden": "\"tangkap halaman\" bozuk; düz = lurus"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta okunabilir bir tarif bulamadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "Tiada resipi yang jelas dalam foto. Boleh cuba ambil gambar keseluruhan halaman secara tegak dan dekat?",
+   "yeni": "Tiada resipi yang jelas dalam foto. Boleh cuba ambil gambar keseluruhan halaman secara lurus dan dekat?",
+   "sinif": "anlam",
+   "neden": "\"tegak\" dik demek; düz = lurus"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yazılar net ve düz olsun, ışık önden gelsin",
+   "eski": "Pastikan teks jelas dan tegak, cahaya dari arah depan",
+   "yeni": "Pastikan teks jelas dan lurus, cahaya dari arah depan",
+   "sinif": "anlam",
+   "neden": "\"tegak\" dik demek; düz = lurus"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraftan tahmin edilen tarif",
+   "eski": "Resipi dijangka daripada gambar",
+   "yeni": "Resipi anggaran daripada gambar",
+   "sinif": "anlam",
+   "neden": "\"dijangka\" beklenen demek, tahmin edilen değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece modu göz yormaz; sistem seçiliyse telefonunu izler.",
+   "eski": "Mod gelap lebih selesa untuk mata; mengikut tetapan telefon jika memilih sistem.",
+   "yeni": "Mod gelap lebih selesa untuk mata; jika Sistem dipilih, ia mengikut tetapan telefon.",
+   "sinif": "dilbilgisi",
+   "neden": "Cümle öznesiz ve kopuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hatırlat",
+   "eski": "Peringatkan",
+   "yeni": "Ingatkan saya",
+   "sinif": "dogallik",
+   "neden": "\"Peringatkan\" uyar demek; öbürlerinde \"ingatkan\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yer",
+   "eski": "Bahagian terakhir anda",
+   "yeni": "Tempat anda berhenti",
+   "sinif": "anlam",
+   "neden": "\"Son parçanız\" gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yeri hatırlatayım mı?",
+   "eski": "Ingin saya peringatkan bahagian terakhir anda?",
+   "yeni": "Mahu saya ingatkan tempat anda berhenti?",
+   "sinif": "anlam",
+   "neden": "\"bahagian terakhir anda\" anlamsız"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Listeden sil: {0}",
+   "eski": "Padam dari senarai: {0}",
+   "yeni": "Padam daripada senarai: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "Listeden silmede \"daripada\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüden çıkar: {0}",
+   "eski": "Keluarkan dari menu: {0}",
+   "yeni": "Keluarkan daripada menu: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "S516 gibi \"daripada\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Galeriden seç",
+   "eski": "Pilih dari galeri",
+   "yeni": "Pilih daripada galeri",
+   "sinif": "dilbilgisi",
+   "neden": "Seçmede \"daripada\" gerekir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "Tetamu, tahun baharu atau hari raya: pilih 2-4 hidangan, tetapkan waktu hidang. Cef akan siapkan semuanya tepat pada masanya.",
+   "yeni": "Tetamu, tahun baharu atau hari raya: pilih 2-4 hidangan, tetapkan waktu hidang. Cef akan siapkan semuanya serentak.",
+   "sinif": "anlam",
+   "neden": "Hepsi aynı saate; \"zamanında\" değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı, bayram: 2-4 yemek tek planda.",
+   "eski": "Tetamu, tahun baharu, perayaan: 2-4 hidangan dalam satu pelan.",
+   "yeni": "Tetamu, tahun baharu, perayaan: 2-4 hidangan dalam satu rancangan.",
+   "sinif": "tutarlilik",
+   "neden": "\"pelan\" abonelik planı; menü planı \"rancangan\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plan: {0}",
+   "eski": "Pelan: {0}",
+   "yeni": "Rancangan: {0}",
+   "sinif": "tutarlilik",
+   "neden": "\"pelan\" abonelik planı; burada zaman planı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfağın ustası oldun. Afiyet olsun!",
+   "eski": "Anda kini Pakar di dapur. Selamat menikmati!",
+   "yeni": "Anda kini Pakar di dapur. Selamat menjamu selera!",
+   "sinif": "tutarlilik",
+   "neden": "\"Selamat menikmati\" Endonezce kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ocak başı",
+   "eski": "Di atas dapur",
+   "yeni": "Kawalan api",
+   "sinif": "anlam",
+   "neden": "\"Di atas dapur\" ocağın/mutfağın üstünde demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Porsiyonu artır",
+   "eski": "Tambah hidangan",
+   "yeni": "Tambah bilangan hidangan",
+   "sinif": "anlam",
+   "neden": "\"Yemek ekle\" düğmesiyle aynıydı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Porsiyonu azalt",
+   "eski": "Kurangkan hidangan",
+   "yeni": "Kurangkan bilangan hidangan",
+   "sinif": "anlam",
+   "neden": "Porsiyon sayısı olduğu belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kişilik",
+   "eski": "Hidangan {0} orang",
+   "yeni": "Untuk {0} orang",
+   "sinif": "dogallik",
+   "neden": "\"Hidangan {0} orang\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Servis günü",
+   "eski": "Hari hidangan",
+   "yeni": "Hari hidang",
+   "sinif": "tutarlilik",
+   "neden": "\"Hari hidangan\" yemek günü; S504 \"Waktu hidang\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Senarai hidangan Sofrato",
+   "yeni": "Senarai beli-belah jamuan Sofrato",
+   "sinif": "anlam",
+   "neden": "Sofranın alışveriş listesi, yemek listesi değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sözünü kes",
+   "eski": "Sampuk",
+   "yeni": "Mencelah",
+   "sinif": "dogallik",
+   "neden": "\"Sampuk\" kaba; S862 ile aynı eylem"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sıcak ve sakin. Acele ettirmez, tereddüt ettiğinde cesaret verir, küçük başarıları kutlar.",
+   "eski": "Mesra dan tenang. Tidak terburu-buru, memberi semangat saat ragu, dan meraikan kejayaan kecil.",
+   "yeni": "Mesra dan tenang. Tidak mendesak, memberi semangat apabila anda ragu-ragu, dan meraikan kejayaan kecil.",
+   "sinif": "anlam",
+   "neden": "Acele ettirmez = mendesak; \"saat ragu\" Endonezce"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif kapakları ve şefin yüzü kıpırdar. Kapalıyken fotoğraf durur, daha az internet harcar.",
+   "eski": "Kulit resipi dan wajah cef bergerak. Apabila dimatikan, gambar kekal pegun dan jimat data.",
+   "yeni": "Gambar resipi dan wajah cef bergerak. Apabila dimatikan, gambar kekal pegun dan menjimatkan data.",
+   "sinif": "dogallik",
+   "neden": "\"Kulit resipi\" tarif derisi gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
+   "eski": "Resipi tidak dapat dibaca buat masa ini. Cuba lagi sebentar?",
+   "yeni": "Resipi tidak dapat dibaca buat masa ini. Boleh cuba sebentar lagi?",
+   "sinif": "anlam",
+   "neden": "\"Cuba lagi sebentar\" kısa süre dene demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "Baca resipi",
+   "yeni": "Imbas resipi",
+   "sinif": "anlam",
+   "neden": "\"Baca resipi\" tarifi oku; işlem taratma"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı ve fırın",
+   "eski": "Pencuci mulut dan bakar",
+   "yeni": "Pencuci mulut dan bakeri",
+   "sinif": "dilbilgisi",
+   "neden": "\"Pencuci mulut dan bakar\" bozuk",
+   "elestiri": "Tatlı her yerde \"pencuci mulut\"; \"manisan\" şekerleme de demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Üç hamur işi ya da fırın tarifi pişir.",
+   "eski": "Masak tiga resipi pastri atau bakar.",
+   "yeni": "Masak tiga resipi pastri atau bakeri.",
+   "sinif": "dilbilgisi",
+   "neden": "\"pastri atau bakar\" ad-sıfat karışık"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu mağaza hesabında etkin bir Sofrato aboneliği bulunamadı.",
+   "eski": "Tiada langganan Sofrato yang aktif ditemui pada akaun kedai ini.",
+   "yeni": "Tiada langganan Sofrato yang aktif ditemui pada akaun gedung ini.",
+   "sinif": "tutarlilik",
+   "neden": "Mağaza S644 ve S645'te \"gedung\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "hardal",
+   "eski": "sawi",
+   "yeni": "mustard",
+   "sinif": "terim",
+   "neden": "\"sawi\" yeşil yapraklı sebze, hardal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "kerang-kerangan",
+   "yeni": "makanan laut bercangkerang",
+   "sinif": "terim",
+   "neden": "\"kerang-kerangan\" karides ve yengeci dışlayabiliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kuruyemiş",
+   "eski": "kekacang",
+   "yeni": "kacang pokok",
+   "sinif": "terim",
+   "neden": "\"kekacang\" baklagil ve yer fıstığını da kapsıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} geliyor…",
+   "eski": "{0} sedang tiba…",
+   "yeni": "{0} sedang menyambung…",
+   "sinif": "dogallik",
+   "neden": "\"sedang tiba\" doğal değil; S851 ile eş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
+   "eski": "{0} mengingati perbualan anda, akan menyambung dari tempat anda berhenti.",
+   "yeni": "{0} mengingati perbualan anda dan akan menyambung dari tempat anda berhenti.",
+   "sinif": "dilbilgisi",
+   "neden": "İki yüklem virgülle bağlanmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
+   "eski": "{0} mengingati perbualan anda di langkah ke-{1}, akan menyambung dari tempat anda berhenti.",
+   "yeni": "{0} mengingati perbualan anda di langkah ke-{1} dan akan menyambung dari tempat anda berhenti.",
+   "sinif": "dilbilgisi",
+   "neden": "İki yüklem virgülle bağlanmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} parmak boyu",
+   "eski": "{0} ruas jari",
+   "yeni": "sepanjang {0} jari",
+   "sinif": "anlam",
+   "neden": "\"ruas jari\" tek boğum; ölçü parmak boyu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "Cef sedang menunggu, masa anda dijeda. Apabila masa tamat, cef akan kembali secara automatik; anda juga boleh memanggilnya dengan bercakap.",
+   "yeni": "Cef sedang menunggu, masa anda dijeda. Apabila pemasa tamat, cef akan kembali secara automatik; anda juga boleh memanggilnya dengan bercakap.",
+   "sinif": "anlam",
+   "neden": "\"masa tamat\" şef süresi bitti gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.",
+   "eski": "Cef melihat kuali anda, membimbing langkah demi langkah dengan suara, dan menjaga masa. Minit anda diperbaharui pada setiap awal bulan langganan.",
+   "yeni": "Cef melihat periuk anda, membimbing langkah demi langkah dengan suara dan menjaga masa. Minit anda diperbaharui pada setiap awal bulan langganan.",
+   "sinif": "terim",
+   "neden": "Tencere = periuk, \"kuali\" tava"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin söylediği uygunsuz, yanlış ya da tehlikeli bir şeyi bize bildir. Bildirimle birlikte son pişirmendeki ekran notları gider; görüntü ve ses gitmez.",
+   "eski": "Laporkan apa-apa yang tidak wajar, salah atau berbahaya yang dikatakan oleh cef. Laporan ini hanya menyertakan nota skrin daripada sesi terakhirmu; imej dan audio tidak disertakan.",
+   "yeni": "Laporkan apa-apa yang tidak wajar, salah atau berbahaya yang dikatakan oleh cef. Laporan ini hanya menyertakan nota skrin daripada sesi terakhir anda; imej dan audio tidak disertakan.",
+   "sinif": "hitap",
+   "neden": "\"-mu\" samimi; uygulama \"anda\" diyor"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "marul",
+   "eski": {
+    "ad": "selada",
+    "es": [
+     "daun salad",
+     "lettuce",
+     "salad"
+    ]
+   },
+   "yeni": {
+    "ad": "daun salad",
+    "es": [
+     "selada",
+     "lettuce",
+     "salad"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "\"selada\" daha çok Endonezce; Malezya'da salad"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kuru fasulye",
+   "eski": {
+    "ad": "kacang putih",
+    "es": [
+     "kacang haricot",
+     "kacang cannellini",
+     "white beans"
+    ]
+   },
+   "yeni": {
+    "ad": "kacang haricot",
+    "es": [
+     "kacang putih",
+     "kacang cannellini",
+     "white beans"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "\"kacang putih\" Malezya'da çerez karışımı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Jika tidak mahu langganan, anda boleh beli minit sahaja.",
+   "yeni": "Jika tidak mahu langganan, anda boleh beli minit dengan bayaran sekali.",
+   "sinif": "elestiri",
+   "neden": "Türkçe anahtar \"tek seferlik\" oldu, çeviri eski \"yalnız dakika\"da kaldı; alımın tek seferlik olduğu yazmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifin okunuyor",
+   "eski": "Membaca resipi anda",
+   "yeni": "Mengimbas resipi anda",
+   "sinif": "elestiri",
+   "neden": "Düğme \"Imbas resipi\" yapıldı, süren durum \"Membaca\" kaldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Okundu · {0} adım",
+   "eski": {
+    "other": "Dibaca · {0} langkah"
+   },
+   "yeni": {
+    "other": "Diimbas · {0} langkah"
+   },
+   "sinif": "elestiri",
+   "neden": "Düğme \"Imbas resipi\" yapıldı, sonuç \"Dibaca\" kaldı"
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
+   "eski": "Semasa memasak bersama cef, <b>satu bingkai setiap beberapa saat</b> dari kamera dan <b>suaramu</b> dihantar ke AI untuk respons: Google Gemini melalui OpenRouter, <b>di luar negara</b>.",
+   "yeni": "Semasa memasak bersama cef, <b>satu bingkai setiap beberapa saat</b> dari kamera dan <b>suara anda</b> dihantar ke AI untuk respons: Google Gemini melalui OpenRouter, <b>di luar negara</b>.",
+   "neden": "\"suaramu\" hitabı bozuyor; uygulama hep \"anda\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
+   "eski": "Sofrato <b>tidak menyimpan</b> video dan suara anda; Google mungkin menyimpannya sehingga 55 hari untuk semakan penyalahgunaan. Hanya masa memasak dan langkah anda yang disimpan dengan ID peranti rawak.",
+   "yeni": "Sofrato <b>tidak merakam</b> video dan suara anda; Google mungkin menyimpannya sehingga 55 hari untuk semakan penyalahgunaan. Hanya masa memasak dan langkah anda yang disimpan dengan ID peranti rawak.",
+   "neden": "Kaydetmez = merakam; S883 ve S916 ile aynı olur"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
+   "eski": "Saya telah membaca {0}. Saya memberikan <b>persetujuan nyata</b> untuk memindahkan video dan suara saya ke perkhidmatan AI di luar negara bagi tujuan ini semasa memasak dengan cef.",
+   "yeni": "Saya telah membaca {0}. Saya memberikan <b>keizinan nyata</b> untuk memindahkan video dan suara saya ke perkhidmatan AI di luar negara bagi tujuan ini semasa memasak dengan cef.",
+   "neden": "Açık rıza S452'de \"keizinan nyata\", burada \"persetujuan nyata\""
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "soru": "Kalfa = \"Tukang Masak\" (aşçı) seviye olarak zayıf; \"Mahir\" daha uygun olabilir (S344 ile birlikte)",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sos kesildi",
+   "soru": "\"pecah minyak\" kesilen santan için kullanılıyor, ama sambalda istenen durum; bıraktım",
+   "kaynak": "https://says.com/my/makan/cara-untuk-mengelakkan-santan-pecah-minyak"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef",
+   "soru": "\"Cef langsung\": canlı anlamı ilk bakışta zayıf olabilir; terim her yerde tutarlı, bıraktım",
+   "kaynak": "bakılmadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "soru": "\"makanan laut bercangkerang\" karides, yengeç ve midyeyi kapsar; resmî etiket sözcüğü görülemedi",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "hardal",
+   "soru": "Alerjen etiketinde \"mustard\" mı \"biji sawi\" mi yaygın, resmî kaynak görülemedi",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "kacang pokok (tree nuts)",
+   "adres": "https://ahaslides.com/ms/blog/9-major-food-allergens"
+  },
+  {
+   "terim": "kacang putih = çerez karışımı",
+   "adres": "https://timeout.com/kuala-lumpur/restaurants/guide-to-kacang-putih"
+  },
+  {
+   "terim": "salad (marul bitkisi)",
+   "adres": "https://www.utusan.com.my/gaya/2024/03/mudahnya-tanam-salad"
+  }
+ ]
+}

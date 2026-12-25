@@ -1,0 +1,1251 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arka",
+   "eski": "Darrere",
+   "yeni": "Posterior",
+   "sinif": "terim",
+   "neden": "Kamera için \"Darrere\" zarf; \"Davantera\" ile uyumlu sıfat gerekli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aylık süren bitince ek dakikayla devam edersin.",
+   "eski": "Quan se t'acabin els minuts mensuals, continuaràs amb els minuts extra.",
+   "yeni": "Quan se t'acabin els minuts mensuals, podràs continuar amb minuts extra.",
+   "sinif": "fiyat",
+   "neden": "Ek dakika kendiliğinden geliyormuş gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bağlantı koptu. İnternetini kontrol edip yeniden sorabilirsin.",
+   "eski": "S'ha perdut la connexió. Comprova internet i torna-ho a preguntar.",
+   "yeni": "S'ha perdut la connexió. Comprova que tens internet i torna-ho a preguntar.",
+   "sinif": "dogallik",
+   "neden": "\"Comprova internet\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.",
+   "eski": "Toca \"Afegeix a preferits\" en una recepta que t'agradi perquè aparegui aquí i a Cuina.",
+   "yeni": "Toca «Afegeix a preferits» en una recepta que t'agradi perquè aparegui aquí i a Cuina.",
+   "sinif": "bicim",
+   "neden": "Katalanca tırnak « »; öbür metinlerle aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bildirim nedeni",
+   "eski": "Motiu de la notificació",
+   "yeni": "Motiu de l'avís",
+   "sinif": "anlam",
+   "neden": "\"notificació\" telefon bildirimi; burada şikâyet"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "Fa una estona que no respons, he posat el xef en espera. Tornarà quan parlis o toquis Continua.",
+   "yeni": "Fa una estona que no dius res i he posat el xef en espera. Tornarà quan parlis o toquis Continua.",
+   "sinif": "dilbilgisi",
+   "neden": "Virgülle bağlanmış iki cümle; \"sessizdin\" anlamı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir.",
+   "eski": "Fa una estona que no respons. En mig minut posaré el xef en espera; tornarà quan parlis.",
+   "yeni": "Fa una estona que no dius res. En mig minut posaré el xef en espera; tornarà quan parlis.",
+   "sinif": "anlam",
+   "neden": "\"cevap vermiyorsun\" değil \"sessizsin\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Birine dokununca tarif açılır, sohbet biter.",
+   "eski": "En tocar-ne una s'obre la recepta i s'acaba el xat.",
+   "yeni": "En tocar-ne una s'obre la recepta i s'acaba la conversa.",
+   "sinif": "tutarlilik",
+   "neden": "Sohbet her yerde \"conversa\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bitti",
+   "eski": "Completat",
+   "yeni": "Completada",
+   "sinif": "dilbilgisi",
+   "neden": "Ders (lliçó) dişil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihaza bir kerelik ücretsiz canlı şef süresi.",
+   "eski": "Temps gratuït de xef en directe d'un sol ús per a aquest dispositiu.",
+   "yeni": "Temps gratuït de xef en directe, una sola vegada per dispositiu.",
+   "sinif": "fiyat",
+   "neden": "\"d'un sol ús\" tek kullanımlık eşya demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.",
+   "eski": "El temps gratuït de xef en directe d'aquest dispositiu era d'un sol ús.",
+   "yeni": "El temps gratuït de xef en directe només es dona una vegada per dispositiu.",
+   "sinif": "fiyat",
+   "neden": "\"d'un sol ús\" tek kullanımlık eşya demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
+   "eski": "El temps gratuït de xef en directe d'aquest dispositiu era d'un sol ús. Si convides un amic, sumareu {0} minuts cadascun.",
+   "yeni": "El temps gratuït de xef en directe només es dona una vegada per dispositiu. Si convides un amic, sumareu {0} minuts cadascun.",
+   "sinif": "fiyat",
+   "neden": "\"d'un sol ús\" tek kullanımlık eşya demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif {0} değil.",
+   "eski": "Aquesta recepta no és {0}.",
+   "yeni": "Aquest plat no és {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "\"recepta\" dişil, {0} eril (vegà) geliyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "Aquesta recepta conté {0}, que és a la teva llista d'evitats.",
+   "yeni": "Aquesta recepta conté {0}, que tens entre els ingredients que evites.",
+   "sinif": "dilbilgisi",
+   "neden": "\"llista d'evitats\" bozuk; {0} liste olabilir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu yemekler için her şey dolabında.",
+   "eski": "Tens tot el necessari a la nevera per a aquests plats.",
+   "yeni": "Tens al rebost tot el que cal per a aquests plats.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Alınanları dolaba koy ({0})",
+   "eski": "Posa el que has comprat a la nevera ({0})",
+   "yeni": "Posa al rebost el que has comprat ({0})",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
+   "eski": "Les receptes que en continguin no es mostraran; el xef t'avisarà i suggerirà alternatives.",
+   "yeni": "Les receptes que en continguin no sortiran entre les destacades; el xef t'avisarà i et suggerirà alternatives.",
+   "sinif": "anlam",
+   "neden": "\"hiç gösterilmez\" diyordu; yalnız vitrine çıkmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "El xef en directe està molt ocupat avui. Torna-ho a provar demà.",
+   "yeni": "Avui hi ha molta demanda del xef en directe. Torna-ho a provar demà.",
+   "sinif": "anlam",
+   "neden": "Meşgul insan aşçı gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "El xef en directe està molt ocupat avui. Demà hi tornarem a ser.",
+   "yeni": "Avui hi ha molta demanda del xef en directe. Demà hi tornarem a ser.",
+   "sinif": "anlam",
+   "neden": "Meşgul insan aşçı gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "El xef està molt ocupat avui. Tornem a ser aquí demà.",
+   "yeni": "Avui hi ha molta demanda del xef. Demà hi tornarem a ser.",
+   "sinif": "anlam",
+   "neden": "Meşgul insan gibi okunuyordu; zaman da bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti",
+   "eski": "Se t'ha acabat el temps de xat amb el xef",
+   "yeni": "Se t'ha acabat el temps de xef en directe",
+   "sinif": "tutarlilik",
+   "neden": "\"temps de xat\" başka bir şey sanılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "eski": "Les lliçons es resten del teu temps de xef en directe. Recolta el telèfon davant del marbre perquè el xef pugui veure't les mans.",
+   "yeni": "Les lliçons es resten del teu temps de xef en directe. Recolza el telèfon de cara al marbre perquè el xef et pugui veure les mans.",
+   "sinif": "yazim",
+   "neden": "\"Recolta\" hasat et demek; doğrusu \"Recolza\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabına uyanlar",
+   "eski": "Segons la teva nevera",
+   "yeni": "Segons el teu rebost",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolap kahramanı",
+   "eski": "Heroi de la nevera",
+   "yeni": "Heroi del rebost",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika al",
+   "eski": "Aconsegueix minuts extra",
+   "yeni": "Compra minuts extra",
+   "sinif": "fiyat",
+   "neden": "\"Aconsegueix\" ücretli olduğunu gizliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin?",
+   "eski": "N'estàs segur?",
+   "yeni": "Segur?",
+   "sinif": "hitap",
+   "neden": "Yalnız erile sesleniyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, her şey silinir",
+   "eski": "N'estàs segur? Toca de nou i s'eliminarà tot",
+   "yeni": "Segur? Toca de nou i s'eliminarà tot",
+   "sinif": "hitap",
+   "neden": "Yalnız erile sesleniyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, şefin hafızası silinir",
+   "eski": "N'estàs segur? Toca un altre cop per esborrar la memòria del xef",
+   "yeni": "Segur? Toca de nou i s'esborrarà la memòria del xef",
+   "sinif": "hitap",
+   "neden": "Yalnız erile sesleniyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Silinecek. Emin misin? Tekrar dokun",
+   "eski": "S'eliminarà. N'estàs segur? Toca de nou",
+   "yeni": "S'eliminarà. Segur? Toca de nou",
+   "sinif": "hitap",
+   "neden": "Yalnız erile sesleniyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlerleme silinecek. Emin misin? Tekrar dokun",
+   "eski": "S'esborrarà el progrés. N'estàs segur? Toca un altre cop",
+   "yeni": "S'esborrarà el progrés. Segur? Toca de nou",
+   "sinif": "hitap",
+   "neden": "Yalnız erile sesleniyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Favorilerine eklendi. Mutfak'ta Favorilerim rafında.",
+   "eski": "S'ha afegit a preferits. Ho trobaràs a la prestatgeria Preferits de Cuina.",
+   "yeni": "S'ha afegit a preferits. Ho trobaràs a Cuina, a «Els meus preferits».",
+   "sinif": "tutarlilik",
+   "neden": "Rafın ekrandaki adıyla aynı değildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Geri yükleme yapılamadı. Biraz sonra tekrar dene.",
+   "eski": "No s'ha pogut restaurar. Torna-ho a provar d'aquí a una estona.",
+   "yeni": "No s'han pogut restaurar les compres. Torna-ho a provar d'aquí a una estona.",
+   "sinif": "fiyat",
+   "neden": "Neyin geri yüklenemediği söylenmiyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "El codi d'invitació és vàlid. Quan cuinis {0} minuts amb el xef, rebreu {1} minuts cadascun.",
+   "yeni": "El codi d'invitació ja està registrat. Quan cuinis {0} minuts amb el xef, rebreu {1} minuts cadascun.",
+   "sinif": "anlam",
+   "neden": "\"geçerli\" değil \"kayıtlı\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Görüntün ve sesin nereye gider?",
+   "eski": "On van la teva imatge i veu?",
+   "yeni": "On van la teva imatge i la teva veu?",
+   "sinif": "dilbilgisi",
+   "neden": "Ortak iyelik uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "Tot",
+   "yeni": "De tot",
+   "sinif": "anlam",
+   "neden": "Beslenme seçeneği: \"her şeyi yerim\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi var",
+   "eski": "Ho tinc tot",
+   "yeni": "Ho tens tot",
+   "sinif": "hitap",
+   "neden": "Uygulama kullanıcıya söylüyor; birinci kişi yanlıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Işığı ölçüyorum",
+   "eski": "Mesurant la llum",
+   "yeni": "S'està mesurant la llum",
+   "sinif": "tutarlilik",
+   "neden": "Süren işler uygulamada \"S'està…\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Karnen",
+   "eski": "L'expedient",
+   "yeni": "El teu expedient",
+   "sinif": "dogallik",
+   "neden": "İyelik eksikti; \"L'expedient\" dava dosyası gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart hazırlanamadı. Başka bir fotoğraf dener misin?",
+   "eski": "No s'ha pogut preparar la fitxa. Pots provar amb una altra foto?",
+   "yeni": "No s'ha pogut preparar la targeta. Pots provar amb una altra foto?",
+   "sinif": "tutarlilik",
+   "neden": "Paylaşım kartı onaylı metinde \"targeta\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart hazırlanıyor…",
+   "eski": "S'està preparant la fitxa…",
+   "yeni": "S'està preparant la targeta…",
+   "sinif": "tutarlilik",
+   "neden": "Paylaşım kartı \"targeta\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart indirildi.",
+   "eski": "Fitxa descarregada.",
+   "yeni": "Targeta descarregada.",
+   "sinif": "tutarlilik",
+   "neden": "Paylaşım kartı \"targeta\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kartta kendi tabağının fotoğrafı olur. Tabağını masaya koy, ışığı önden al ve bir fotoğraf çek.",
+   "eski": "A la fitxa hi haurà la foto del teu plat. Posa'l a taula, amb la llum de cara, i fes una foto.",
+   "yeni": "A la targeta hi haurà la foto del teu plat. Posa'l a taula, amb llum frontal, i fes una foto.",
+   "sinif": "tutarlilik",
+   "neden": "\"targeta\"; \"llum de cara\" ters ışık sanılabilir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kiler",
+   "eski": "Celler",
+   "yeni": "Productes de rebost",
+   "sinif": "terim",
+   "neden": "\"Celler\" şarap mahzeni demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kullanılan:",
+   "eski": "Utilitzat:",
+   "yeni": "Utilitzats:",
+   "sinif": "dilbilgisi",
+   "neden": "Ardından çoğul malzeme gelir; \"Utilitzat\" uymuyor",
+   "elestiri": "Ardından malzeme listesi gelir; çoğul ortaç gerekir (es/pt/ro böyle)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.",
+   "eski": "Veu la textura, el color i el daurat; i posa el temporitzador mentre esperes.",
+   "yeni": "Veu la textura, el color i el daurat; posa el temporitzador mentre esperes.",
+   "sinif": "yazim",
+   "neden": "\"; i\" noktalaması bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzeme ekle",
+   "eski": "Afegeix ingredient",
+   "yeni": "Afegeix un ingredient",
+   "sinif": "dilbilgisi",
+   "neden": "Tanımlık eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzeme ekle: domates, yumurta…",
+   "eski": "Afegeix ingredient: tomàquet, ou…",
+   "yeni": "Afegeix un ingredient: tomàquet, ou…",
+   "sinif": "dilbilgisi",
+   "neden": "Tanımlık eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Not ve fotoğraf ekle",
+   "eski": "Afegeix nota i foto",
+   "yeni": "Afegeix una nota i una foto",
+   "sinif": "dilbilgisi",
+   "neden": "Tanımlık eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüdeki yemekler için her şey dolabında. Afiyet olsun!",
+   "eski": "Tens tot el que cal a la nevera per als plats del menú. Bon profit!",
+   "yeni": "Tens al rebost tot el que cal per als plats del menú. Bon profit!",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "Fruita i verdures",
+   "yeni": "Fruita i herbes",
+   "sinif": "terim",
+   "neden": "Yeşillik = otlar; \"verdures\" Sebze ile çakışıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "L'he cuinat: {0}. Amb el meu xef d'IA en directe a Sofrato: {1}",
+   "yeni": "He cuinat {0} amb Sofrato, el meu xef d'IA en directe: {1}",
+   "sinif": "dilbilgisi",
+   "neden": "\"L'he cuinat: X\" bozuk cümle; S759 ile aynı kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "Pots parlar amb el xef mentre cuines; seguirà la teva recepta.",
+   "yeni": "Pots aclarir-ho amb el xef mentre cuines; farà cas de la recepta que tens.",
+   "sinif": "anlam",
+   "neden": "Emin olunmayan yeri şefe söylemek kastediliyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme",
+   "eski": "Cocció",
+   "yeni": "Mentre cuines",
+   "sinif": "anlam",
+   "neden": "\"Cocció\" fırınlama/haşlama süreci; ayar başlığı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Planlara bak",
+   "eski": "Veure els plans",
+   "yeni": "Mostra els plans",
+   "sinif": "tutarlilik",
+   "neden": "Düğmeler emir kipinde; \"Veure\" mastar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarife bak",
+   "eski": "Veure la recepta",
+   "yeni": "Mostra la recepta",
+   "sinif": "tutarlilik",
+   "neden": "Düğmeler emir kipinde; \"Veure\" mastar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Llista de la taula de Sofrato",
+   "yeni": "Sofrato: llista de la compra per a la taula",
+   "sinif": "anlam",
+   "neden": "\"Llista de la taula\" ne listesi belli değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "A Sofrato hi ha un xef d'IA en directe: deixes el mòbil al marbre, mira la teva olla i et guia pas a pas per veu. Introdueix {0} a Compte > Tinc un codi d'invitació; després dels teus primers {1} minuts, tots dos rebrem {2} minuts més. https://{3}/i/davet",
+   "yeni": "A Sofrato hi ha un xef d'IA en directe: deixes el mòbil al marbre, el xef mira la teva olla i et guia pas a pas amb la veu. Introdueix {0} a Compte > Tinc un codi d'invitació; després dels teus primers {1} minuts, rebrem {2} minuts més cadascun. https://{3}/i/davet",
+   "sinif": "anlam",
+   "neden": "Dakika her birine; tencereye bakan da belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süt ve yumurta",
+   "eski": "Llet i ous",
+   "yeni": "Làctics i ous",
+   "sinif": "terim",
+   "neden": "Grupta peynir, yoğurt, tereyağı da var"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sıradaki ders",
+   "eski": "Següent lliçó",
+   "yeni": "Lliçó següent",
+   "sinif": "dogallik",
+   "neden": "Sıfat önde İspanyolca kalıbı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifin \"Tariflerim\" bölümüne kaydedildi.",
+   "eski": "S'ha guardat la recepta a «Les meves receptes».",
+   "yeni": "S'ha desat la recepta a «Les meves receptes».",
+   "sinif": "terim",
+   "neden": "Kaydetmek = \"desar\"; nokta ve terim tutarlılığı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "El lector de receptes està sempre disponible amb {0}. Pots continuar cuinant amb les receptes que ja tens guardades.",
+   "yeni": "{0}, el lector de receptes està disponible cada dia. Pots continuar cuinant amb les receptes que ja tens desades.",
+   "sinif": "dilbilgisi",
+   "neden": "\"amb Al pla Head Chef\" çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın yeniden okutabilirsin. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "Podràs tornar a escanejar receptes demà. Mentrestant, pots cuinar les que ja tens guardades.",
+   "yeni": "Podràs tornar a escanejar receptes demà. Mentrestant, pots cuinar les que ja tens desades.",
+   "sinif": "terim",
+   "neden": "Kaydetmek = \"desar\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha koy, şef yanında.",
+   "eski": "Posa el mòbil al marbre, el xef està a punt.",
+   "yeni": "Posa el mòbil al marbre: tens el xef al costat.",
+   "sinif": "anlam",
+   "neden": "\"şef yanında\" yerine \"şef hazır\" diyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süzgeçleri temizle",
+   "eski": "Neteja els filtres",
+   "yeni": "Esborra els filtres",
+   "sinif": "terim",
+   "neden": "Arayüzde temizlemek \"esborra\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Temizle",
+   "eski": "Neteja",
+   "yeni": "Esborra",
+   "sinif": "terim",
+   "neden": "Arayüzde temizlemek \"esborra\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulama dili",
+   "eski": "Llengua de l'aplicació",
+   "yeni": "Idioma de l'aplicació",
+   "sinif": "tutarlilik",
+   "neden": "Aynı ekranda başlık \"Idioma\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ya da arkadaşını davet et: ikinize {0}'ar dk",
+   "eski": "O convida una amistat: {0} min per a cadascú",
+   "yeni": "O convida un amic: {0} min per a cadascú",
+   "sinif": "tutarlilik",
+   "neden": "Öbür davet metinleri \"un amic\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek mi bozuluyor?",
+   "eski": "Se't fa malbé el menjar?",
+   "yeni": "No et surt bé el plat?",
+   "sinif": "anlam",
+   "neden": "\"fer-se malbé\" çürümek, bayatlamak demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yeni",
+   "eski": "Nou",
+   "yeni": "Nova",
+   "sinif": "dilbilgisi",
+   "neden": "Tarif (recepta) kartındaki etiket, dişil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yeniden pişir",
+   "eski": "Torna a cuinar",
+   "yeni": "Torna-ho a cuinar",
+   "sinif": "anlam",
+   "neden": "\"Pişirmeye dön\" düğmesiyle aynıydı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "marisc de closca",
+   "yeni": "marisc",
+   "sinif": "terim",
+   "neden": "\"marisc\" hem kabuklu hem yumuşakça; \"de closca\" kafa karıştırıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "soya",
+   "eski": "soia",
+   "yeni": "soja",
+   "sinif": "terim",
+   "neden": "Resmî alerjen listesi ve tarifler \"soja\" yazıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} bağlantısı",
+   "eski": "Enllaç de {0}",
+   "yeni": "Enllaç: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "\"de Instagram\" yanlış (d'Instagram)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dakika al",
+   "eski": {
+    "one": "Aconsegueix {0} minut",
+    "other": "Aconsegueix {0} minuts"
+   },
+   "yeni": {
+    "one": "Compra {0} minut",
+    "other": "Compra {0} minuts"
+   },
+   "sinif": "fiyat",
+   "neden": "Satın alma düğmesi; \"Aconsegueix\" belirsiz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
+   "eski": {
+    "one": "La teva {0} invitació ha estat recompensada. Pots seguir compartint; el teu amic igualment rebrà {1} minuts.",
+    "other": "Les teves {0} invitacions han estat recompensades. Pots seguir compartint; el teu amic igualment rebrà {1} minuts."
+   },
+   "yeni": {
+    "one": "S'ha recompensat {0} invitació teva. Pots continuar compartint; el teu amic continuarà rebent {1} minuts.",
+    "other": "S'han recompensat les teves {0} invitacions. Pots continuar compartint; el teu amic continuarà rebent {1} minuts."
+   },
+   "sinif": "dogallik",
+   "neden": "\"igualment rebrà\" ve \"seguir\" İspanyolca kalıbı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kalem alındı olarak işaretlendi.",
+   "eski": {
+    "one": "S'ha marcat {0} article com a comprat.",
+    "other": "S'han marcat {0} articles com a comprats."
+   },
+   "yeni": {
+    "one": "S'ha marcat {0} producte com a comprat.",
+    "other": "S'han marcat {0} productes com a comprats."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Liste kalemi S741'de \"producte\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} malzeme dolabına eklendi.",
+   "eski": {
+    "one": "S'ha afegit {0} ingredient a la nevera.",
+    "other": "S'han afegit {0} ingredients a la nevera."
+   },
+   "yeni": {
+    "one": "S'ha afegit {0} ingredient al rebost.",
+    "other": "S'han afegit {0} ingredients al rebost."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabında {0} malzeme var, ona göre önereyim.",
+   "eski": {
+    "one": "Tens {0} ingredient a la nevera, et faré propostes a partir d'això.",
+    "other": "Tens {0} ingredients a la nevera, et faré propostes a partir d'això."
+   },
+   "yeni": {
+    "one": "Tens {0} ingredient al rebost; et faré propostes a partir d'això.",
+    "other": "Tens {0} ingredients al rebost; et faré propostes a partir d'això."
+   },
+   "sinif": "tutarlilik",
+   "neden": "\"Rebost\"; iki cümle virgülle bağlanmıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.",
+   "eski": "Falten uns {0} minuts per acabar aquesta recepta.",
+   "yeni": {
+    "one": "Falta aproximadament {0} minut per acabar aquesta recepta.",
+    "other": "Falten uns {0} minuts per acabar aquesta recepta."
+   },
+   "sinif": "bicim",
+   "neden": "Çoğul yoktu: \"uns 1 minuts\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} silmeyi onayla",
+   "eski": "Confirma l'eliminació de {0}",
+   "yeni": "Confirma que vols eliminar {0}",
+   "sinif": "dilbilgisi",
+   "neden": "Ünlü önünde \"de\" düşmeli (d'); yapı bundan kaçınıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazmaya hazırlanıyor",
+   "eski": "Preparant-se per escriure la recepta: {0}",
+   "yeni": "S'està preparant per escriure la recepta: {0}",
+   "sinif": "tutarlilik",
+   "neden": "Süren işler uygulamada \"S'està…\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": {
+    "one": "{0} ha quedat a mitges: queda {1} pas. Toca per continuar on ho vas deixar.",
+    "other": "{0} ha quedat a mitges: queden {1} passos. Toca per continuar on ho vas deixar."
+   },
+   "yeni": {
+    "one": "{0} ha quedat a mitges. Passos que falten: {1}. Toca per continuar on ho vas deixar.",
+    "other": "{0} ha quedat a mitges. Passos que falten: {1}. Toca per continuar on ho vas deixar."
+   },
+   "sinif": "bicim",
+   "neden": "Çoğul yemek adına göre seçiliyor: \"queden 1 passos\" çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} zamanlayıcısını iptal etmek için tekrar dokun",
+   "eski": "Toca de nou per cancel·lar el temporitzador de {0}",
+   "yeni": "Toca de nou per cancel·lar el temporitzador «{0}»",
+   "sinif": "dilbilgisi",
+   "neden": "Ünlü önünde \"de\" düşmeli (d')"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adımdan devam et",
+   "eski": "Continua pel pas {0}",
+   "yeni": "Continua des del pas {0}",
+   "sinif": "dogallik",
+   "neden": "\"pel pas\" adımın içinden demek; öbür metinler \"des de\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödemen alındı, aboneliğin açılıyor…",
+   "eski": "Hem rebut el pagament, activant la subscripció…",
+   "yeni": "Hem rebut el pagament. S'està activant la subscripció…",
+   "sinif": "tutarlilik",
+   "neden": "S809 ile aynı kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önceki pişirmelerini, puanlarını ve sevdiklerini bilir; işine yarayacak şeyleri not alır.",
+   "eski": "Coneix les teves cuines anteriors, valoracions i preferències; pren nota de tot allò que pugui ser útil.",
+   "yeni": "Recorda els plats que has cuinat, les teves valoracions i el que t'agrada; pren nota de tot allò que et pugui ser útil.",
+   "sinif": "anlam",
+   "neden": "\"cuines anteriors\" önceki mutfakların demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Örneğin: Antakya'da yediğim künefe",
+   "eski": "Per exemple: künefe que vaig menjar a Antioquia",
+   "yeni": "Per exemple: el künefe que vaig menjar a Antioquia",
+   "sinif": "dilbilgisi",
+   "neden": "Tanımlık eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.",
+   "eski": {
+    "one": "El primer {0} minut de xef en directe és gratuït. Sense compte.",
+    "other": "Els primers {0} minuts de xef en directe són gratuïts. Sense compte."
+   },
+   "yeni": {
+    "one": "El primer {0} minut de xef en directe és gratuït. No cal cap compte.",
+    "other": "Els primers {0} minuts de xef en directe són gratuïts. No cal cap compte."
+   },
+   "sinif": "dogallik",
+   "neden": "\"Sense compte\" dikkatsizce/hesapsızca gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 3 dakikada tencerene bakar, kurtarma yolunu söyler.",
+   "eski": "El xef mirarà la teva olla en 3 minuts i et dirà com salvar-la.",
+   "yeni": "El xef et dedica 3 minuts: mira l'olla i et diu com salvar el plat.",
+   "sinif": "anlam",
+   "neden": "\"3 dakika sonra bakar\" ve \"tencereyi kurtarır\" diyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef anlatımını buna göre ayarlar.",
+   "eski": "El xef adaptarà les seves explicacions.",
+   "yeni": "El xef hi adaptarà les explicacions.",
+   "sinif": "anlam",
+   "neden": "\"buna göre\" kaybolmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bağlanıyor…",
+   "eski": "Connectant amb el xef…",
+   "yeni": "S'està connectant amb el xef…",
+   "sinif": "tutarlilik",
+   "neden": "Süren işler uygulamada \"S'està…\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "El xef està esperant, el teu temps no corre. Quan acabi el temps, tornarà tot sol; també pots cridar-lo parlant.",
+   "yeni": "El xef està esperant i el teu temps no corre. Quan acabi el compte enrere, tornarà tot sol; també pots cridar-lo parlant.",
+   "sinif": "anlam",
+   "neden": "\"temps\" canlı şef süresi sanılıyordu; bekleme süresi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.",
+   "eski": "El xef mira què tens a la nevera i et proposa 4 plats; cuineu pas a pas el que triïs.",
+   "yeni": "El xef mira què tens al rebost i et proposa 4 plats; cuinareu plegats el que triïs, pas a pas.",
+   "sinif": "anlam",
+   "neden": "\"birlikte\" yoktu; dolap \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef konuşurken sözünü kesebilirsin.",
+   "eski": "Pots tallar el xef mentre parla.",
+   "yeni": "Pots interrompre el xef mentre parla.",
+   "sinif": "dogallik",
+   "neden": "\"tallar el xef\" şefi kesmek gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin sözünü kes",
+   "eski": "Talla el xef",
+   "yeni": "Interromp el xef",
+   "sinif": "dogallik",
+   "neden": "\"Talla el xef\" şefi kes demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef okulu mezunu",
+   "eski": "Graduat a l'escola de xefs",
+   "yeni": "Graduació a l'escola de xefs",
+   "sinif": "hitap",
+   "neden": "Yalnız erile sesleniyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor, o bir şey bulur.",
+   "eski": "Pregunta al xef, ell trobarà alguna cosa.",
+   "yeni": "Pregunta al xef: ja trobarà alguna cosa.",
+   "sinif": "dogallik",
+   "neden": "\"ell trobarà\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin dolabına göre önerdiği bir yemeği pişir.",
+   "eski": "Cuina un plat que el xef et suggereixi amb el que tens a la nevera.",
+   "yeni": "Cuina un plat que el xef et suggereixi amb el que tens al rebost.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri henüz açılmadı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "eski": "Els suggeriments del xef encara no estan disponibles. A sota tens les receptes que coincideixen amb el que tens a la nevera.",
+   "yeni": "Els suggeriments del xef encara no estan disponibles. A sota tens les receptes que coincideixen amb el que tens al rebost.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri şu an kapalı. Dolabındakilerle eşleşen tarifler yine aşağıda.",
+   "eski": "Els suggeriments del xef estan desactivats ara mateix. A sota tens les receptes que coincideixen amb el que tens a la nevera.",
+   "yeni": "Els suggeriments del xef estan desactivats ara mateix. A sota tens les receptes que coincideixen amb el que tens al rebost.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap uygulamada \"Rebost\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle sofrayı yönet",
+   "eski": "Gestiona la taula amb el xef",
+   "yeni": "Prepara la taula amb el xef",
+   "sinif": "dogallik",
+   "neden": "\"Gestiona la taula\" restoran yönetimi gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle sohbet",
+   "eski": "Xat amb el xef",
+   "yeni": "Conversa amb el xef",
+   "sinif": "tutarlilik",
+   "neden": "Sesli görüşme; uygulamada \"conversa\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şimdilik atla",
+   "eski": "Omet de moment",
+   "yeni": "Omet-ho de moment",
+   "sinif": "dilbilgisi",
+   "neden": "Nesne eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şu anki pişirmede şefin değişmez; seçimin bir sonraki pişirmede geçerli olur.",
+   "eski": "El xef no canviarà durant aquesta cocció; la tria s'aplicarà a la propera recepta.",
+   "yeni": "El xef no canviarà mentre cuines aquesta recepta; la tria s'aplicarà a la propera.",
+   "sinif": "dogallik",
+   "neden": "\"aquesta cocció\" haşlama/pişme süreci"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kabak",
+   "eski": {
+    "ad": "calabassó",
+    "es": [
+     "calabassons",
+     "carbassó",
+     "carbassons"
+    ]
+   },
+   "yeni": {
+    "ad": "carbassó",
+    "es": [
+     "carbassons",
+     "calabassó",
+     "calabassons"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "Sözlükteki ve tariflerdeki biçim \"carbassó\""
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "brokoli",
+   "eski": {
+    "ad": "bròcoli",
+    "es": [
+     "bròculi",
+     "bròquils"
+    ]
+   },
+   "yeni": {
+    "ad": "bròquil",
+    "es": [
+     "bròquils",
+     "bròcoli",
+     "bròculi"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "Tarifler \"bròquil\" yazıyor"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "lahana",
+   "eski": {
+    "ad": "col",
+    "es": [
+     "cols",
+     "repolle"
+    ]
+   },
+   "yeni": {
+    "ad": "col",
+    "es": [
+     "cols",
+     "col de cabdell"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "\"repolle\" İspanyolca"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kıyma",
+   "eski": {
+    "ad": "carn picada",
+    "es": [
+     "picada"
+    ]
+   },
+   "yeni": {
+    "ad": "carn picada",
+    "es": [
+     "carn capolada"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "\"picada\" Katalan mutfağında bademli sos"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kabartma tozu",
+   "eski": {
+    "ad": "llevat químic",
+    "es": [
+     "pols de coure",
+     "llevat en pols",
+     "impulsor"
+    ]
+   },
+   "yeni": {
+    "ad": "llevat químic",
+    "es": [
+     "llevat en pols",
+     "impulsor"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "\"pols de coure\" bakır tozu demek"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "zerdeçal",
+   "eski": {
+    "ad": "cúrcuma",
+    "es": [
+     "polvo de cúrcuma"
+    ]
+   },
+   "yeni": {
+    "ad": "cúrcuma",
+    "es": [
+     "cúrcuma en pols"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "\"polvo\" İspanyolca"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "vanilin",
+   "eski": {
+    "ad": "vainillina",
+    "es": [
+     "sucre vanil·lat",
+     "aroma de vainilla"
+    ]
+   },
+   "yeni": {
+    "ad": "vanil·lina",
+    "es": [
+     "vainillina",
+     "sucre vanil·lat",
+     "aroma de vainilla"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Katalanca yazım \"vanil·lina\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "Els minuts extra són una compra única i no inicien cap subscripció. El pagament es carregarà al teu compte de {0} quan confirmis la compra. No caduquen: primer es gasten els minuts mensuals o gratuïts, i després els minuts extra.",
+   "yeni": "Els minuts extra són una compra única i no inicien cap subscripció. El pagament es carregarà al teu compte ({0}) quan confirmis la compra. No caduquen: primer es gasten els minuts mensuals o gratuïts, i després els minuts extra.",
+   "sinif": "dilbilgisi",
+   "neden": "iPhone'da \"compte de Apple\" çıkıyordu (d'Apple olmalı)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödemen alındı, dakikaların birkaç dakika içinde görünür.",
+   "eski": "Hem rebut el pagament. Els minuts apareixeran d'aquí a una estona.",
+   "yeni": "Hem rebut el pagament. Els teus minuts apareixeran en pocs minuts.",
+   "sinif": "anlam",
+   "neden": "\"birkaç dakika içinde\" kaybolmuştu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aramayı temizle",
+   "eski": "Neteja la cerca",
+   "yeni": "Esborra la cerca",
+   "sinif": "elestiri",
+   "neden": "Düzeltme bu anahtara gelecekti, başka anahtara gitmiş; hâlâ \"Neteja\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliğin bulundu, açılıyor…",
+   "eski": "S'ha trobat la teva subscripció, s'està obrint…",
+   "yeni": "S'ha trobat la teva subscripció. S'està activant…",
+   "sinif": "elestiri",
+   "neden": "Abonelik için \"açmak\" fiili yanlış; es/it/pt'de etkinleştirmeye çevrilmiş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "Llegeix la recepta",
+   "yeni": "Escaneja la recepta",
+   "sinif": "elestiri",
+   "neden": "Tarifi uygulama okuyacak; düğme kullanıcıya \"tarifi oku\" diyor (it/ro'da düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sıcak ve sakin. Acele ettirmez, tereddüt ettiğinde cesaret verir, küçük başarıları kutlar.",
+   "eski": "Acollidor i tranquil. No et fa anar amb presses, t'anima si dubtes i celebra cada petit èxit.",
+   "yeni": "Acollidora i tranquil·la. No et fa anar amb presses, t'anima si dubtes i celebra cada petit èxit.",
+   "sinif": "elestiri",
+   "neden": "Şef Ada kadın; sıfatlar eril kalmış (fr'de düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sabırlı ev şefi",
+   "eski": "Xef de casa pacient",
+   "yeni": "Xefa de casa pacient",
+   "sinif": "elestiri",
+   "neden": "Şef Ada kadın, unvan eril; ro'da ayrıca şef her yerde \"chef\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme bitti · {0}",
+   "eski": "Cocció acabada · {0}",
+   "yeni": "Has acabat de cuinar · {0}",
+   "sinif": "elestiri",
+   "neden": "\"Cocció\" ısıyla pişme; burada oturum. Aynı gerekçeyle ayar başlığı düzeltilmiş, bunlar kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme bitti.",
+   "eski": "Cocció acabada.",
+   "yeni": "Has acabat de cuinar.",
+   "sinif": "elestiri",
+   "neden": "\"Cocció\" ısıyla pişme; burada oturum. Aynı gerekçeyle ayar başlığı düzeltilmiş, bunlar kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme duraklatıldı.",
+   "eski": "Cocció en pausa.",
+   "yeni": "La recepta està en pausa.",
+   "sinif": "elestiri",
+   "neden": "\"Cocció\" ısıyla pişme; burada oturum. Aynı gerekçeyle ayar başlığı düzeltilmiş, bunlar kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme durdu.",
+   "eski": "Cocció aturada.",
+   "yeni": "La recepta s'ha aturat.",
+   "sinif": "elestiri",
+   "neden": "\"Cocció\" ısıyla pişme; burada oturum. Aynı gerekçeyle ayar başlığı düzeltilmiş, bunlar kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tamamlandı",
+   "eski": "Completat",
+   "yeni": "Completada",
+   "sinif": "elestiri",
+   "neden": "Tarif sayfasında tarifin durumu; tarif dişil, ortaç eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mikrofon kapalı",
+   "eski": "Micròfon apagat",
+   "yeni": "Micròfon silenciat",
+   "sinif": "elestiri",
+   "neden": "Aynı durumun öbür metni \"silenciat\", düğme \"Silencia el micròfon\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Temel malzemeler evimde var",
+   "eski": "Tinc els ingredients bàsics",
+   "yeni": "Tinc a casa els ingredients bàsics",
+   "sinif": "elestiri",
+   "neden": "\"evimde\" eksik (öbür dillerde var)"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "susam",
+   "eski": {
+    "ad": "sèsam",
+    "es": [
+     "llavors de sèsam",
+     "ajonjolí"
+    ]
+   },
+   "yeni": {
+    "ad": "sèsam",
+    "es": [
+     "llavors de sèsam",
+     "llavor de sèsam"
+    ]
+   },
+   "sinif": "elestiri",
+   "neden": "\"ajonjolí\" İspanyolca"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Si no vols subscriure't, pots comprar només minuts.",
+   "yeni": "Si no vols subscriure't, pots comprar minuts amb un pagament únic.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "Nutrició",
+   "yeni": "Alimentació",
+   "sinif": "elestiri",
+   "neden": "Başlığın altında vegan, vejetaryen gibi beslenme biçimi yazar; \"besin değeri\" değil."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.",
+   "eski": "Tinc més de 18 anys. Només els adults poden fer servir Sofrato.",
+   "yeni": "Tinc 18 anys o més. Només els adults poden fer servir Sofrato.",
+   "neden": "\"més de 18\" 18 yaşındakini dışlıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
+   "eski": "Sofrato <b>no grava</b> la teva imatge ni la teva veu; Google pot conservar-les fins a 55 dies per a controls d'ús indegut. Només es desen el temps de cocció i el pas actual amb un identificador de dispositiu aleatori.",
+   "yeni": "Sofrato <b>no grava</b> la teva imatge ni la teva veu; Google pot conservar-les fins a 55 dies per a controls d'ús indegut. Només es desen el temps que cuines i el pas on ets, amb un identificador de dispositiu aleatori.",
+   "neden": "\"temps de cocció\" yemeğin pişme süresi demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
+   "eski": "El pagament es carregarà al teu compte de {0} quan confirmis la compra. La subscripció es renovarà automàticament pel mateix preu si no es cancel·la almenys 24 hores abans de la fi del període. Pots gestionar-la i cancel·lar-la a la configuració de subscripcions de {1}. Els minuts no utilitzats no s'acumulen per al mes següent.",
+   "yeni": "El pagament es carregarà al teu compte ({0}) quan confirmis la compra. La subscripció es renovarà automàticament pel mateix preu si no es cancel·la almenys 24 hores abans de la fi del període. Pots gestionar-la i cancel·lar-la a la configuració de subscripcions ({1}). Els minuts no utilitzats no s'acumulen per al mes següent.",
+   "neden": "\"de Apple\" ve \"de App Store\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
+   "eski": "He llegit el document {0}. Dono el meu <b>consentiment exprés</b> perquè la meva imatge i veu es transfereixin al servei d'intel·ligència artificial a l'estranger amb aquest propòsit mentre cuino amb el xef.",
+   "yeni": "He llegit {0}. Dono el meu <b>consentiment exprés</b> perquè la meva imatge i la meva veu es transfereixin al servei d'intel·ligència artificial a l'estranger amb aquest propòsit mentre cuino amb el xef.",
+   "neden": "{0} = \"la informació de privacitat\"; \"document la informació\" bozuk"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "soru": "Kalfa için tarihsel lonca terimi \"oficial\"; ama tarif kartında \"resmî\" sanılır, \"Cuiner\" bırakıldı",
+   "kaynak": "https://www.enciclopedia.cat/tradicionari/els-oficis-artesans"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kahvaltı sofrası",
+   "soru": "\"Esmorzar de forquilla\" etli, ağır Katalan kahvaltısı; rozet için hoş ama anlamı dar, bırakıldı",
+   "kaynak": "aranmadı"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "susam",
+   "soru": "Eşanlam \"ajonjolí\" İspanyolca olabilir; bırakıldı",
+   "kaynak": "aranmadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaman çizelgesi",
+   "soru": "Eleştiri turu: Servise doğru zaman planı; \"kronoloji/geçmiş\" diye okunur (it'de düzeltilmiş)",
+   "simdiki": "Cronologia",
+   "oneri": "Planificació",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "carbassó",
+   "adres": "https://www.enciclopedia.cat/gran-enciclopedia-catalana/carbasso"
+  },
+  {
+   "terim": "carbassó",
+   "adres": "https://alicia.cat/wp-content/uploads/2023/04/Productes-de-temporada_Carbasso.pdf"
+  },
+  {
+   "terim": "soja, fruits secs, crustacis, mol·luscs",
+   "adres": "https://salutpublica.gencat.cat/web/.content/minisite/aspcat/proteccio_salut/aliments_i_establiments_alimentaris/establiments-minoristes/guia-breu-info-alimentaria.pdf"
+  },
+  {
+   "terim": "vanil·lina",
+   "adres": "https://www.uv.es/777FRM1NiU!NgQHWzFQHw==/sabersenaccio/sabersenaccio.iec.cat/el-gust-dun-segle/index.html"
+  },
+  {
+   "terim": "aprenent, oficial, mestre",
+   "adres": "https://www.enciclopedia.cat/tradicionari/els-oficis-artesans"
+  }
+ ]
+}

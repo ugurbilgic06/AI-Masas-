@@ -1,0 +1,859 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliği yönet ya da iptal et",
+   "eski": "Hallitse tai peruuta tilausta",
+   "yeni": "Hallitse tilausta tai peruuta se",
+   "sinif": "dilbilgisi",
+   "neden": "İki fiil farklı hâl ister, ortak nesne olmuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şef",
+   "eski": "Hätäapu-kokki",
+   "yeni": "Hätäapukokki",
+   "sinif": "yazim",
+   "neden": "Bileşik sözcük Fincede bitişik yazılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.",
+   "eski": "Hätäapu-kokin 3 minuuttia kului loppuun. Jos ruoanlaitto takkuaa vielä, voit jatkaa kokkaamista kokin kanssa.",
+   "yeni": "Hätäapukokin 3 minuuttia on käytetty. Jos ruoanlaitto vielä takkuaa, voit jatkaa kokkaamista kokin kanssa.",
+   "sinif": "dogallik",
+   "neden": "\"kului loppuun\" kalıp çeviri; bitişik yazım"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin son 30 saniyesi.",
+   "eski": "Hätäapu-kokilla on jäljellä 30 sekuntia.",
+   "yeni": "Hätäapukokilla on jäljellä 30 sekuntia.",
+   "sinif": "yazim",
+   "neden": "Bitişik yazım"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "Ravintoarvot",
+   "yeni": "Ruokavalio",
+   "sinif": "anlam",
+   "neden": "Ekranda vegan/vejetaryen var; \"Ravintoarvot\" besin değeri demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.",
+   "eski": "Napauta suosikkireseptissä \"Lisää suosikkeihin\", niin se löytyy täältä ja Keittiöstä.",
+   "yeni": "Napauta mieleisessäsi reseptissä ”Lisää suosikkeihin”, niin se löytyy täältä ja Keittiöstä.",
+   "sinif": "anlam",
+   "neden": "Beğenilen tarif henüz favori değil; Fince tırnak ”"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "Olet ollut hetken hiljaa, laitoin kokin tauolle. Se palaa, kun puhut tai napautat Jatka.",
+   "yeni": "Olet ollut hetken hiljaa, joten laitoin kokin tauolle. Se palaa, kun puhut tai napautat Jatka.",
+   "sinif": "dilbilgisi",
+   "neden": "İki cümle virgülle bağlanmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
+   "eski": "Tämän verkon reseptien lukukerrat tälle päivälle ovat täynnä. Yritä huomenna uudelleen.",
+   "yeni": "Tämän verkon reseptiskannaukset on käytetty tältä päivältä. Yritä huomenna uudelleen.",
+   "sinif": "dogallik",
+   "neden": "\"lukukerrat ovat täynnä\" Fincede söylenmez; terim: skannaus"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.",
+   "eski": "Ei ehdi tähän aikaan. Siirrä tarjoiluaikaa myöhemmäksi tai poista yksi ruoka.",
+   "yeni": "Ei ehdi valmiiksi tähän aikaan mennessä. Siirrä tarjoiluaikaa myöhemmäksi tai poista yksi ruoka.",
+   "sinif": "dogallik",
+   "neden": "Neyin yetişmediği eksik kalıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
+   "eski": "Tätä reseptiä ei enää ole palvelimella. Lue reseptisi uudelleen.",
+   "yeni": "Tätä reseptiä ei enää ole palvelimella. Skannaa reseptisi uudelleen.",
+   "sinif": "anlam",
+   "neden": "\"Lue\" kullanıcı tarifi okusun gibi anlaşılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif {0} değil.",
+   "eski": "Tämä resepti ei ole {0}.",
+   "yeni": "Tämä resepti ei sovi ruokavalioosi ({0}).",
+   "sinif": "dilbilgisi",
+   "neden": "\"ei ole kasvis\" bozuktu; vegaaninen/kasvis ile uyuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "Tämä resepti sisältää ainesosaa {0}, jota vältät.",
+   "yeni": "Tässä reseptissä on jotain, mitä vältät: {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} liste olabilir; tekil \"ainesosaa … jota\" uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} tarif daha okutabilirsin.",
+   "eski": {
+    "one": "Voit lukea tänään vielä {0} reseptin.",
+    "other": "Voit lukea tänään vielä {0} reseptiä."
+   },
+   "yeni": {
+    "one": "Voit skannata tänään vielä {0} reseptin.",
+    "other": "Voit skannata tänään vielä {0} reseptiä."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Tarif okutma her yerde \"skannata\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu.",
+   "eski": "Tämän päivän reseptien lukukertasi ovat täynnä.",
+   "yeni": "Tämän päivän reseptiskannauksesi on käytetty.",
+   "sinif": "dogallik",
+   "neden": "\"lukukertasi ovat täynnä\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "eski": "Tämän päivän reseptien lukukertasi ovat täynnä. Voit lukea niitä taas huomenna.",
+   "yeni": "Tämän päivän reseptiskannauksesi on käytetty. Voit skannata lisää huomenna.",
+   "sinif": "dogallik",
+   "neden": "\"lukukertasi ovat täynnä\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Päivittäiset kokkikyselysi tulivat täyteen. Voit lisätä ainekset kirjoittamalla.",
+   "yeni": "Tämän päivän kokkikyselysi on käytetty. Voit lisätä ainekset kirjoittamalla.",
+   "sinif": "dogallik",
+   "neden": "\"kyselysi tulivat täyteen\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.",
+   "eski": "Tämän päivän kokkiehdotuksesi ovat täynnä. Voit kysyä taas huomenna.",
+   "yeni": "Tämän päivän kokin ehdotukset on käytetty. Voit kysyä uudelleen huomenna.",
+   "sinif": "dogallik",
+   "neden": "\"ehdotuksesi ovat täynnä\" doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bulunduğun ülke için henüz market bağlantısı yok. Malzemeleri alışveriş listene ekleyip paylaşabilirsin.",
+   "eski": "Kauppaintegraatio ei ole vielä saatavilla maassasi. Voit lisätä ainekset ostoslistallesi ja jakaa sen.",
+   "yeni": "Maassasi ei ole vielä linkkiä ruokakauppaan. Voit lisätä ainekset ostoslistallesi ja jakaa sen.",
+   "sinif": "dogallik",
+   "neden": "\"Kauppaintegraatio\" teknik jargon"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
+   "eski": "Näitä sisältäviä reseptejä ei suositella; kokki varoittaa ja ehdottaa korvaavia vaihtoehtoja.",
+   "yeni": "Näitä sisältäviä reseptejä ei nosteta esiin; kokki varoittaa ja ehdottaa korvaavia vaihtoehtoja.",
+   "sinif": "anlam",
+   "neden": "\"ei suositella\" tavsiye edilmez demek; kastedilen vitrin"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bölüm",
+   "eski": "Osa",
+   "yeni": "Osio",
+   "sinif": "anlam",
+   "neden": "Menü/Alışveriş sekmesi adı; \"Osa\" parça demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Live-kokki on tänään hyvin varattu. Yritä huomenna uudelleen.",
+   "yeni": "Live-kokilla on tänään ruuhkaa. Yritä huomenna uudelleen.",
+   "sinif": "anlam",
+   "neden": "\"varattu\" rezervasyon ya da meşgul insan gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Live-kokki on tänään hyvin varattu. Palaamme huomenna asiaan.",
+   "yeni": "Live-kokilla on tänään ruuhkaa. Nähdään taas huomenna.",
+   "sinif": "anlam",
+   "neden": "\"varattu\" rezervasyon gibi; \"palaamme asiaan\" konuyu görüşürüz demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef henüz açılmadı. Tarifleri şimdiden inceleyebilirsin.",
+   "eski": "Live-kokki ei ole vielä auki. Voit tutustua resepteihin jo nyt.",
+   "yeni": "Live-kokki ei ole vielä käytettävissä. Voit tutustua resepteihin jo nyt.",
+   "sinif": "tutarlilik",
+   "neden": "Kişi \"auki\" olmaz; S160 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef şu an kapalı. Biraz sonra tekrar dene.",
+   "eski": "Live-kokki on juuri nyt suljettu. Yritä hetken kuluttua uudelleen.",
+   "yeni": "Live-kokki on juuri nyt poissa käytöstä. Yritä hetken kuluttua uudelleen.",
+   "sinif": "dogallik",
+   "neden": "\"Kokki on suljettu\" kapatılmış aşçı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dakikaların hazır.",
+   "eski": "Minuuttisi ovat valmiina.",
+   "yeni": "Minuuttisi ovat käytettävissä.",
+   "sinif": "dogallik",
+   "neden": "Dakika için \"valmiina\" denmez"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defter",
+   "eski": "Muistikirja",
+   "yeni": "Kokkauspäiväkirja",
+   "sinif": "tutarlilik",
+   "neden": "Defter S465'te böyle; \"Muistikirja\" boş not defteri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden sil",
+   "eski": "Poista muistikirjasta",
+   "yeni": "Poista päiväkirjasta",
+   "sinif": "tutarlilik",
+   "neden": "Defter adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden silindi.",
+   "eski": "Poistettu muistikirjasta.",
+   "yeni": "Poistettu päiväkirjasta.",
+   "sinif": "tutarlilik",
+   "neden": "Defter adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterine eklendi",
+   "eski": "Lisätty muistikirjaasi",
+   "yeni": "Lisätty päiväkirjaasi",
+   "sinif": "tutarlilik",
+   "neden": "Defter adıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme hakkın: {0} tarif.",
+   "eski": {
+    "one": "Kokeiluoikeutesi: {0} resepti.",
+    "other": "Kokeiluoikeutesi: {0} reseptiä."
+   },
+   "yeni": {
+    "one": "Kokeilua jäljellä: {0} resepti.",
+    "other": "Kokeilua jäljellä: {0} reseptiä."
+   },
+   "sinif": "dogallik",
+   "neden": "\"Kokeiluoikeutesi\" anlaşılmıyor; sayı kalan haktır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme tarif okuma hakkını kullandın.",
+   "eski": "Olet käyttänyt kokeilureseptien lukuoikeutesi.",
+   "yeni": "Olet jo käyttänyt kokeilun reseptiskannaukset.",
+   "sinif": "dogallik",
+   "neden": "\"kokeilureseptien lukuoikeus\" deneme tarifleri gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ders {0}",
+   "eski": "Tunti {0}",
+   "yeni": "Oppitunti {0}",
+   "sinif": "tutarlilik",
+   "neden": "\"Tunti 5\" saat gibi; başka yerde Oppitunti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "eski": "Oppitunnit kuluttavat live-kokkiaikaasi. Aseta puhelin työtasoa vasten niin, että kokki näkee kätesi.",
+   "yeni": "Oppitunnit kuluttavat live-kokkiaikaasi. Aseta puhelin pystyyn työtason toiselle puolelle, jotta kokki näkee kätesi.",
+   "sinif": "anlam",
+   "neden": "Telefon tezgâha değil karşısına konacak"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dibi tuttu",
+   "eski": "Pohjaanpalanut",
+   "yeni": "Paloi pohjaan",
+   "sinif": "yazim",
+   "neden": "\"Pohjaanpalanut\" bitişik yanlış; ötekiler gibi durum"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Düşünüyor",
+   "eski": "Mietitään",
+   "yeni": "Miettii",
+   "sinif": "tutarlilik",
+   "neden": "Şefin durumu; Kuuntelee, Puhuu ile aynı kip"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraftan {0} malzeme eklendi.",
+   "eski": {
+    "one": "Kuvasta lisättiin {0} aines.",
+    "other": "Kuvasta lisättiin {0} ainesta."
+   },
+   "yeni": {
+    "one": "Kuvasta lisättiin {0} ainesosa.",
+    "other": "Kuvasta lisättiin {0} ainesosaa."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Sayılı malzeme her yerde \"ainesosa\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "Kutsukoodisi on tallennettu. Kun kokkaat kokin kanssa {0} minuuttia, teille kummallekin lisätään {1} minuuttia.",
+   "yeni": "Syöttämäsi kutsukoodi on tallennettu. Kun kokkaat kokin kanssa {0} minuuttia, teille kummallekin lisätään {1} minuuttia.",
+   "sinif": "anlam",
+   "neden": "Kendi kodu değil, girdiği arkadaş kodu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "Kaikki",
+   "yeni": "Sekaruoka",
+   "sinif": "anlam",
+   "neden": "Beslenme seçeneği; \"Kaikki\" süzgeç gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her akşamüstü menündeki yemeği ya da dolabına göre bir öneriyi hatırlatırım.",
+   "eski": "Muistutan joka iltapäivä menusi ruoasta tai ehdotuksesta kaappisi mukaan.",
+   "yeni": "Muistutan joka iltapäivä menusi ruoasta tai ehdotan jotain kaappisi sisällön mukaan.",
+   "sinif": "dilbilgisi",
+   "neden": "\"ehdotuksesta kaappisi mukaan\" bozuk kuruluş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "eski": "Kokki",
+   "yeni": "Kisälli",
+   "sinif": "terim",
+   "neden": "Kalfa = kisälli; \"Kokki\" şefle karışıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa olmana {0} tabak kaldı.",
+   "eski": {
+    "one": "Vielä {0} annos Kokki-tasolle.",
+    "other": "Vielä {0} annosta Kokki-tasolle."
+   },
+   "yeni": {
+    "one": "Vielä {0} annos Kisälli-tasolle.",
+    "other": "Vielä {0} annosta Kisälli-tasolle."
+   },
+   "sinif": "terim",
+   "neden": "Seviye adı kisälli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kartta kendi tabağının fotoğrafı olur. Tabağını masaya koy, ışığı önden al ve bir fotoğraf çek.",
+   "eski": "Kortissa näkyy kuva annoksestasi. Aseta se pöydälle, ota valo edestä ja napsauta kuva.",
+   "yeni": "Kortissa näkyy kuva annoksestasi. Aseta annos pöydälle niin, että valo tulee edestä, ja ota kuva.",
+   "sinif": "anlam",
+   "neden": "\"Aseta se\" fotoğrafı gösteriyordu; \"ota valo\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kiler",
+   "eski": "Kuivakaappi",
+   "yeni": "Kuiva-aineet",
+   "sinif": "terim",
+   "neden": "\"Kuivakaappi\" kurutma dolabı; malzeme grubu kuiva-aineet"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Jaa koodisi. Kun kaverisi syöttää koodin sovellukseen ja kokkaa kokin kanssa {0} minuuttia, saatte molemmat {1} minuuttia.",
+   "yeni": "Jaa koodisi. Kun ystäväsi syöttää koodin sovellukseen ja kokkaa kokin kanssa {0} minuuttia, saatte molemmat {1} minuuttia.",
+   "sinif": "tutarlilik",
+   "neden": "Davette her yerde \"ystävä\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "Voit puhua kokille ruokaa laittaessasi; se tukeutuu reseptiisi.",
+   "yeni": "Voit kertoa näistä kokille kokatessasi; kokki luottaa omaan reseptiisi.",
+   "sinif": "anlam",
+   "neden": "Emin olunmayan yerler söylenecek; genel konuşma değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Sofratossa on reaaliaikainen tekoälykokki: aseta puhelin pöydälle, ja se katsoo kattilaasi ja opastaa ääneen vaihe vaiheelta. Kirjoita sovelluksessa Tili > Minulla on kutsukoodi -kohtaan {0}. Ensimmäisen {1} minuutin jälkeen me molemmat saamme {2} lisäminuuttia: https://{3}/i/davet",
+   "yeni": "Sofratossa on live-tekoälykokki: aseta puhelin työtasolle, niin kokki katsoo kattilaasi ja opastaa ääneen vaihe vaiheelta. Kirjoita sovelluksessa Tili > Minulla on kutsukoodi -kohtaan {0}. Ensimmäisten {1} minuutin jälkeen saamme kumpikin {2} lisäminuuttia. https://{3}/i/davet",
+   "sinif": "dilbilgisi",
+   "neden": "\"Ensimmäisen 5 minuutin\" sayı uyumu; live-kokki terimi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süren şef bağlanınca işlemeye başlar.",
+   "eski": "Aikasi alkaa kulua, kun kokki yhdistää.",
+   "yeni": "Aikasi alkaa kulua, kun yhteys kokkiin muodostuu.",
+   "sinif": "dogallik",
+   "neden": "\"kokki yhdistää\" kalıp çeviri; S541 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tabak sanatı",
+   "eski": "Annostaide",
+   "yeni": "Esillepanon taituri",
+   "sinif": "terim",
+   "neden": "Tabak düzeni = esillepano; \"Annostaide\" uydurma"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "Reseptien skannaus on avoinna joka päivä tilauksella {0}. Voit jatkaa kokkaamista tallentamillasi resepteillä.",
+   "yeni": "Reseptien skannaus on käytössä joka päivä {0}. Voit jatkaa kokkaamista tallentamillasi resepteillä.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} zaten \"Head Chef -tilauksessa\"; çift oluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "Lue resepti",
+   "yeni": "Skannaa resepti",
+   "sinif": "anlam",
+   "neden": "\"Lue resepti\" tarifi sen oku demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı eli",
+   "eski": "Makeannälkään",
+   "yeni": "Jälkiruokataituri",
+   "sinif": "anlam",
+   "neden": "\"Makeannälkään\" tatlı krizi için demek; rozet adı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha yasla.",
+   "eski": "Nojaa puhelin pöytää vasten.",
+   "yeni": "Aseta puhelin pystyyn työtasolle.",
+   "sinif": "dogallik",
+   "neden": "\"pöytää vasten\" masaya yaslama; tezgâh = työtaso"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.",
+   "eski": "Nojaa puhelin pöydälle niin, että se näkee kattilan. Pidä se suojassa höyryltä ja roiskeilta.",
+   "yeni": "Aseta puhelin pystyyn työtasolle niin, että se näkee kattilan. Pidä se suojassa höyryltä ja roiskeilta.",
+   "sinif": "dilbilgisi",
+   "neden": "\"Nojaa pöydälle\" yanlış hâl"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tencereni kameraya göster, ne pişirdiğini söyle; şef kurtarma yolunu adım adım söyler.",
+   "eski": "Näytä kattilaasi kameralle ja kerro, mitä teet; kokki neuvoo pelastusohjeet vaihe vaiheelta.",
+   "yeni": "Näytä kattilasi kameralle ja kerro, mitä kokkaat; kokki neuvoo vaihe vaiheelta, miten ruoan voi pelastaa.",
+   "sinif": "dilbilgisi",
+   "neden": "\"kattilaasi\" yanlış hâl; \"neuvoo pelastusohjeet\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yardım ve yasal",
+   "eski": "Ohjeet ja laki",
+   "yeni": "Ohjeet ja lakitiedot",
+   "sinif": "dogallik",
+   "neden": "\"laki\" kanun demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yazılar net ve düz olsun, ışık önden gelsin",
+   "eski": "Pidä teksti selkeänä ja suorassa, valon tullessa edestä",
+   "yeni": "Teksti terävänä ja suorassa, valo edestä",
+   "sinif": "dogallik",
+   "neden": "\"valon tullessa edestä\" ağır, kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek tercihin",
+   "eski": "Ruokavaliotoiveesi",
+   "yeni": "Ruokatoiveesi",
+   "sinif": "anlam",
+   "neden": "Hızlı/Hafif/Tatlı seçimi, diyet değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "äyriäiset",
+   "yeni": "äyriäiset ja nilviäiset",
+   "sinif": "anlam",
+   "neden": "\"äyriäiset\" midyeyi dışlar; alerjen güvenliği"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "vegan",
+   "eski": "vegaani",
+   "yeni": "vegaaninen",
+   "sinif": "dilbilgisi",
+   "neden": "\"vegaani\" kişi; yemek için sıfat vegaaninen"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adım ilerledin.",
+   "eski": "Etenit {0} vaiheen.",
+   "yeni": {
+    "one": "Etenit {0} vaiheen.",
+    "other": "Etenit {0} vaihetta."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "\"5 vaiheen\" yanlış; sayıya göre hâl"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": {
+    "one": "{0} kaveri syötti koodisi; aika lisätään, kun he aloittavat kokkauksen kokin kanssa.",
+    "other": "{0} kaveria syötti koodisi; aika lisätään, kun he aloittavat kokkauksen kokin kanssa."
+   },
+   "yeni": {
+    "one": "{0} ystävä syötti koodisi; saat lisäaikaa, kun hän alkaa kokata kokin kanssa.",
+    "other": "{0} ystävää syötti koodisi; saat lisäaikaa, kun he alkavat kokata kokin kanssa."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Tekilde \"he\" yanlış; ystävä terimi, süre kimin belli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} bardak (ABD ölçüsü, 240 ml)",
+   "eski": {
+    "one": "{0} kuppi",
+    "other": "{0} kuppia"
+   },
+   "yeni": {
+    "one": "{0} cup",
+    "other": "{0} cup"
+   },
+   "sinif": "terim",
+   "neden": "\"kuppi\" Fincede 1,5 dl kahve fincanı; S59 da Cup"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
+   "eski": "Kaikki {0} kutsuasi on palkittu. Voit jatkaa jakamista; kaverisi saa silti {1} minuuttia.",
+   "yeni": "Kaikki {0} kutsuasi on palkittu. Voit jatkaa jakamista; ystäväsi saa silti {1} minuuttia.",
+   "sinif": "tutarlilik",
+   "neden": "Davette her yerde \"ystävä\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kişilik",
+   "eski": "{0}:lle",
+   "yeni": "{0} hengelle",
+   "sinif": "dogallik",
+   "neden": "\"4:lle\" kime belli değil; tarif dili hengelle"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} malzeme alışveriş listene eklendi.",
+   "eski": {
+    "one": "{0} aines lisätty ostoslistallesi.",
+    "other": "{0} ainesta lisätty ostoslistallesi."
+   },
+   "yeni": {
+    "one": "{0} ainesosa lisätty ostoslistallesi.",
+    "other": "{0} ainesosaa lisätty ostoslistallesi."
+   },
+   "sinif": "tutarlilik",
+   "neden": "Sayılı malzeme her yerde \"ainesosa\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Kokkailen ruokaa {0}. Reaaliaikainen tekoälykokkini Sofrato: {1}",
+   "yeni": "Kokkaan parhaillaan: {0}. Apunani Sofraton tekoälykokki: {1}",
+   "sinif": "dogallik",
+   "neden": "\"Kokkailen ruokaa X\" bozuk; S458 kalıbıyla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": "{0} jäi kesken: vielä {1} vaihetta. Napauta jatkaaksesi siitä, mihin jäit.",
+   "yeni": "{0} jäi kesken, vaiheita jäljellä: {1}. Napauta ja jatka siitä, mihin jäit.",
+   "sinif": "dilbilgisi",
+   "neden": "\"vielä 1 vaihetta\" yanlış; sayıdan bağımsız yapıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek için",
+   "eski": {
+    "one": "{0} aterialle",
+    "other": "{0} aterialle"
+   },
+   "yeni": {
+    "one": "{0} ruokaan",
+    "other": "{0} ruokaan"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Yemek = ruoka; \"ateria\" Sofra'nın adı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis {1} {2}",
+   "eski": {
+    "one": "{0} ruokalaji, tarjoilu {1} klo {2}",
+    "other": "{0} ruokalajia, tarjoilu {1} klo {2}"
+   },
+   "yeni": {
+    "one": "{0} ruokalaji, tarjoilu: {1} klo {2}",
+    "other": "{0} ruokalajia, tarjoilu: {1} klo {2}"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "{1} yalın gün adı; iki nokta olmadan hâl eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
+   "eski": "{0} muistaa askeleen {1} keskustelunne ja jatkaa siitä mihin jäitte.",
+   "yeni": "{0} muistaa vaiheen {1} keskustelunne ja jatkaa siitä mihin jäitte.",
+   "sinif": "terim",
+   "neden": "Tarif adımı her yerde \"vaihe\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ölçüler",
+   "eski": "Mitat",
+   "yeni": "Mittayksiköt",
+   "sinif": "anlam",
+   "neden": "\"Mitat\" boyut demek; metrik/cup ayarı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz canlı şef süren doldu.",
+   "eski": "Ilmainen aikasi reaaliaikaisen kokin kanssa päättyi.",
+   "yeni": "Ilmainen live-kokkiaikasi on päättynyt.",
+   "sinif": "tutarlilik",
+   "neden": "Terim live-kokki; \"reaaliaikainen kokki\" insan gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "Molemmat saavat {0} minuuttia aikaa reaaliaikaisen kokin kanssa.",
+   "yeni": "Molemmat saavat {0} minuuttia live-kokkiaikaa.",
+   "sinif": "tutarlilik",
+   "neden": "Terim live-kokki"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.",
+   "eski": "Ensimmäiset {0} minuuttia kokin kanssa ovat ilmaisia. Tiliä ei tarvita.",
+   "yeni": "Ensimmäiset {0} minuuttia live-kokin kanssa ovat ilmaisia. Tiliä ei tarvita.",
+   "sinif": "tutarlilik",
+   "neden": "\"canlı şef\" eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bağlanıyor…",
+   "eski": "Kokki yhdistää…",
+   "yeni": "Yhdistetään kokkiin…",
+   "sinif": "dogallik",
+   "neden": "\"Kokki yhdistää\" nesnesiz, kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "Kokki odottaa, aikaa ei kulu. Ajan päätyttyä kokki palaa automaattisesti; voit myös kutsua hänet puhumalla.",
+   "yeni": "Kokki odottaa, aikaa ei kulu. Ajan päätyttyä kokki palaa automaattisesti; voit myös kutsua sen puhumalla.",
+   "sinif": "tutarlilik",
+   "neden": "Yapay zekâ şefe öteki iletilerde \"se\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Kokilla on tänään kiire. Palaamme huomenna asiaan.",
+   "yeni": "Kokilla on tänään ruuhkaa. Nähdään taas huomenna.",
+   "sinif": "dogallik",
+   "neden": "\"Palaamme asiaan\" konuyu sonra görüşürüz demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
+   "eski": "Kysy kokilta -keskustelu on rajattu muutamaan minuuttiin. Voit valita ehdotetuista resepteistä tai kysyä uudelleen.",
+   "yeni": "Kysy kokilta -keskustelu on rajattu muutamaan minuuttiin. Voit valita jonkin ehdotetuista resepteistä tai kysyä uudelleen.",
+   "sinif": "dilbilgisi",
+   "neden": "\"valita\" nesnesiz kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor, o bir şey bulur.",
+   "eski": "Kysy kokilta, hän keksii kyllä jotain.",
+   "yeni": "Kysy kokilta, niin jotain löytyy.",
+   "sinif": "tutarlilik",
+   "neden": "Yapay zekâ şefe \"hän\"; insan sanılmasın"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin dolabına göre önerdiği bir yemeği pişir.",
+   "eski": "Kokkaa kokin kaappisi sisällön mukaan ehdottama ruoka.",
+   "yeni": "Kokkaa ruoka, jota kokki ehdotti kaappisi perusteella.",
+   "sinif": "dogallik",
+   "neden": "Yığılmış sıfat öbeği okunmuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin hazırladıkları",
+   "eski": "Kokin valmistelemat",
+   "yeni": "Kokin laatimat reseptit",
+   "sinif": "dogallik",
+   "neden": "\"Kokin valmistelemat\" yarım kalıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle bir yemeği bitirince burada durur: tarihi, fotoğrafı ve notunla.",
+   "eski": "Kun saat ruoan valmiiksi kokin kanssa, se säilyy täällä: päivämäärä, kuva ja muistiinpanosi.",
+   "yeni": "Kun saat ruoan valmiiksi kokin kanssa, se tallentuu tänne päivämäärän, kuvan ja muistiinpanojesi kera.",
+   "sinif": "dogallik",
+   "neden": "\"säilyy täällä\" kopuk; kayıt anlamı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle sofrayı yönet",
+   "eski": "Hallitse ateriaa kokin kanssa",
+   "yeni": "Valmista ateria kokin kanssa",
+   "sinif": "dogallik",
+   "neden": "\"Hallitse ateriaa\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle tanış",
+   "eski": "Tapaa keittiömestari",
+   "yeni": "Tapaa kokki",
+   "sinif": "terim",
+   "neden": "Yalnız burada \"keittiömestari\"; öteki yerlerde kokki"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "Hedelmät ja vihannekset",
+   "yeni": "Hedelmät ja yrtit",
+   "sinif": "elestiri",
+   "neden": "Yeşillik ot demek; sebze ayrı grup (Kasvikset). Öbür dillerde düzeltildi, burada kaldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ön",
+   "eski": "Etu",
+   "yeni": "Etukamera",
+   "sinif": "elestiri",
+   "neden": "'Etu' tek başına sözcük değil, bileşik ön eki (kamera seçeneği)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arka",
+   "eski": "Taka",
+   "yeni": "Takakamera",
+   "sinif": "elestiri",
+   "neden": "'Taka' tek başına sözcük değil, bileşik ön eki (kamera seçeneği)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha koy, şef yanında.",
+   "eski": "Laita puhelin pöydälle, kokki on mukanasi.",
+   "yeni": "Laita puhelin työtasolle, kokki on mukanasi.",
+   "sinif": "elestiri",
+   "neden": "Tezgâh öbür iletilerde 'työtaso'; 'pöytä' masa"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Az ve öz konuşur. Bir tekniği istediğinde nedenini tek cümleyle söyler.",
+   "eski": "Puhuu ytimekkäästi. Kun hän ehdottaa tekniikkaa, hän perustelee sen yhdellä lauseella.",
+   "yeni": "Puhuu ytimekkäästi. Kun kokki pyytää käyttämään tiettyä tekniikkaa, se perustelee sen yhdellä lauseella.",
+   "sinif": "elestiri",
+   "neden": "İstemek 'ehdottaa' (önermek) olmuş; yapay zekâ şefe 'hän' denmiş, öbür yerlerde 'se'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef de bu dilde konuşur.",
+   "eski": "Kokki puhuu myös tällä kielellä.",
+   "yeni": "Myös kokki puhuu tätä kieltä.",
+   "sinif": "elestiri",
+   "neden": "'şef bu dili de konuşur' anlamına geliyor; vurgu 'şef de'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Jos et halua tilausta, voit ostaa vain minuutteja.",
+   "yeni": "Jos et halua tilausta, voit ostaa minuutteja kertaostoksena.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.",
+   "eski": "Olen yli 18-vuotias. Sofrato on tarkoitettu vain aikuisille.",
+   "yeni": "Olen vähintään 18-vuotias. Sofrato on tarkoitettu vain aikuisille.",
+   "neden": "\"yli 18\" 18 yaşındakini dışlıyor; S644 \"18 vuotta täyttäneille\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
+   "eski": "Olen lukenut tekstin {0}. Annan <b>nimenomaisen suostumukseni</b> kuva- ja äänidatani siirtämiseen ulkomaiseen tekoälypalveluun tätä tarkoitusta varten, kun kokkaan kokin kanssa.",
+   "yeni": "Olen lukenut {0}. Annan <b>nimenomaisen suostumukseni</b> kuva- ja äänidatani siirtämiseen ulkomaiseen tekoälypalveluun tätä tarkoitusta varten, kun kokkaan kokin kanssa.",
+   "neden": "{0}=S51 zaten hâlli: \"tekstin Tietosuojaselosteen\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aydınlatma metnini",
+   "eski": "Tietosuojaselosteen",
+   "yeni": "tietosuojaselosteen",
+   "neden": "Cümle ortasında geçiyor, küçük harf olmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
+   "eski": "Kun kokkaat kokin kanssa, kamerasta otettu <b>kuvaruutu muutaman sekunnin välein</b> ja <b>äänesi</b> lähetetään tekoälylle vastauksia varten: OpenRouterin kautta Google Geminiin, <b>ulkomailla</b>.",
+   "yeni": "Kun kokkaat kokin kanssa, kamerasta otettu <b>kuva muutaman sekunnin välein</b> ja <b>äänesi</b> lähetetään tekoälylle vastauksia varten: OpenRouterin kautta Google Geminille, <b>ulkomaille</b>.",
+   "neden": "\"kuvaruutu\" ekran demek; lähetetään yönelme hâli ister"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdiğin yemeğin paylaşım kartını istersen fotoğraflarına kaydetmek için.",
+   "eski": "Jos haluat tallentaa kokkaamasi ruuan jakokortin kuviisi.",
+   "yeni": "Kuvakirjastoa käytetään, jos haluat tallentaa kokkaamasi ruoan jakokortin kuviisi.",
+   "neden": "Yarım cümle: \"kaydetmek istersen\" ile bitiyor"
+  },
+  {
+   "uygulama": "sofrato/ios",
+   "anahtar": "NSPhotoLibraryAddUsageDescription",
+   "eski": "Jos haluat tallentaa kokkaamasi ruuan jakokortin kuviisi.",
+   "yeni": "Kuvakirjastoa käytetään, jos haluat tallentaa kokkaamasi ruoan jakokortin kuviisi.",
+   "neden": "S460 ile aynı metin, yarım cümle"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "soru": "\"Kisälli\" dil bilgimle yazıldı (oppipoika–kisälli–mestari); kaynak sayfası açılamadı.",
+   "kaynak": "https://en.wiktionary.org/wiki/kis%C3%A4lli (açılamadı)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tutuş, pençe eli ve eşit doğrama.",
+   "soru": "\"kaariote\" pençe eli için yerleşik terim mi? Bulunamadı, değiştirilmedi.",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plan",
+   "soru": "Alt menüde \"Suunnitelma\" (11 harf) 320 px'te sığıyor mu, ekranla bakılmalı.",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "äyriäiset / nilviäiset (ayrı alerjen grupları)",
+   "adres": "https://www.ruokavirasto.fi/globalassets/henkiloasiakkaat/tietoa-elintarvikkeista/elintarvikealan-toiminta-yksityishenkilona/taulukko_1-_allergioita_tai_intoleransseja_aiheuttavat_aineet.pdf"
+  }
+ ]
+}

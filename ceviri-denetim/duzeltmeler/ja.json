@@ -1,0 +1,959 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.",
+   "eski": null,
+   "yeni": "AI先生はGoogleのAIモデル「Gemini」で動作します。レッスン中、声とカメラ映像は海外にあるOpenRouter（米国）およびGoogleのサーバーに送信されますが、わたしの音楽先生がこれらを記録することはありません。Googleは不正利用を防ぐため、独自の規約に基づき送信内容を最大55日間保管する場合があります。このレッスンではスマホは採点しません。ひとりで練習するときはマイクをオフにできます。",
+   "sinif": "anlam",
+   "neden": "Eksik çeviri; ortak cümleler M133 ile aynı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.",
+   "eski": null,
+   "yeni": "このレッスンではスマホは採点しません。準備ができたら次のステップに進んでください。",
+   "sinif": "anlam",
+   "neden": "Eksik çeviri"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kendi dilinde konuş, anında geri bildirim al. Telefonun dinlediği dersler, akort ve metronom hep ücretsiz.",
+   "eski": "自分の言葉で話し、すぐにフィードバックを受けられます。スマホが聴き取るレッスン、チューナー、メトロノームはずっと無料です。",
+   "yeni": "自分の言語で話し、すぐにフィードバックを受けられます。スマホが聴き取るレッスン、チューナー、メトロノームはずっと無料です。",
+   "sinif": "anlam",
+   "neden": "\"Kendi sözlerinle\" diyordu; kendi dilinde olmalı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "boş",
+   "eski": "開放",
+   "yeni": "弾かない",
+   "sinif": "anlam",
+   "neden": "Ritimde boş vuruş; \"açık tel\" yazıyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} fazladan vuruş",
+   "eski": {
+    "other": "余分な拍が{0}回"
+   },
+   "yeni": {
+    "other": "余分な音が{0}回"
+   },
+   "sinif": "terim",
+   "neden": "拍 ölçü vuruşudur; burada çalınan vuruş"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruş duyulmadı",
+   "eski": {
+    "other": "{0}拍が聴き取れませんでした"
+   },
+   "yeni": {
+    "other": "{0}回分の音が聴き取れませんでした"
+   },
+   "sinif": "terim",
+   "neden": "拍 ölçü vuruşudur; burada çalınan vuruş"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruş, {1} farklı nota",
+   "eski": {
+    "other": "{0}拍、{1}種類の音"
+   },
+   "yeni": {
+    "other": "{0}打、{1}種類の音"
+   },
+   "sinif": "terim",
+   "neden": "拍 yerine çalınan vuruş sayısı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0}/{1} vuruş zamanında",
+   "eski": "{0}/{1} 拍が正確",
+   "yeni": "{0}/{1}打 タイミング正確",
+   "sinif": "terim",
+   "neden": "拍 yanlış; zamanında olduğu da belirsizdi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruşlarının {1} tanesi pes çıktı",
+   "eski": "{0}ストロークのうち{1}回が低く響きました",
+   "yeni": "{0}のうち{1}回が低く響きました",
+   "sinif": "anlam",
+   "neden": "{0} vuruşun adı; \"ストローク\" bozuk okunuyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} vuruşlarının {1} tanesi tiz çıktı",
+   "eski": "{0}ストロークのうち{1}回が高く響きました",
+   "yeni": "{0}のうち{1}回が高く響きました",
+   "sinif": "anlam",
+   "neden": "{0} vuruşun adı; \"ストローク\" bozuk okunuyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Telefon sorunca mikrofona izin ver: hoca seni ancak öyle duyar.",
+   "eski": "スマホに聞かれたらマイクを許可してください。先生にあなたの声が届きます。",
+   "yeni": "許可を求められたらマイクを許可してください。許可しないと、先生に音が届きません。",
+   "sinif": "anlam",
+   "neden": "\"Ancak öyle duyar\" anlamı kayıptı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hedef",
+   "eski": "目標",
+   "yeni": "目的",
+   "sinif": "terim",
+   "neden": "Çalma amacı süzgeci; 目標 günlük hedef demek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hedefine göre",
+   "eski": "目標別",
+   "yeni": "目的別",
+   "sinif": "terim",
+   "neden": "Çalma amacı süzgeci; 目標 günlük hedef demek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hocayla tanış",
+   "eski": "AI先生と知り合う",
+   "yeni": "AI先生に会う",
+   "sinif": "dogallik",
+   "neden": "知り合う yapay zekâ hoca için doğal değil"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bu enstrümanın başlangıç dersleri hazırlanıyor. Şimdilik canlı hocayla tanışabilir, sorularını sorabilirsin.",
+   "eski": "この楽器の入門レッスンは準備中です。今はAI先生と知り合い、質問することができます。",
+   "yeni": "この楽器の入門レッスンは準備中です。今はAI先生に会って、質問することができます。",
+   "sinif": "dogallik",
+   "neden": "知り合い kalıp çeviri"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocayla tanış",
+   "eski": "先生と知る",
+   "yeni": "先生と楽器を知る",
+   "sinif": "dogallik",
+   "neden": "\"先生と知る\" eksik cümle"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocanın alıştırması",
+   "eski": "先生の練習",
+   "yeni": "先生からの練習",
+   "sinif": "anlam",
+   "neden": "\"Hocanın kendi çalışması\" gibi okunuyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Baştan sona dersleri olanlar: telefon dinler, canlı hoca düzeltir.",
+   "eski": "フルコース対応：スマホが聴き取り、AI先生が指導します。",
+   "yeni": "本格コース対応：スマホが聴き取り、AI先生が指導します。",
+   "sinif": "dogallik",
+   "neden": "フルコース çok tabaklı yemek demek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocayla baştan sona",
+   "eski": "先生と学ぶフルコース",
+   "yeni": "先生と学ぶ本格コース",
+   "sinif": "dogallik",
+   "neden": "フルコース çok tabaklı yemek demek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Tam kurs",
+   "eski": "フルコース",
+   "yeni": "本格コース",
+   "sinif": "dogallik",
+   "neden": "フルコース çok tabaklı yemek demek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Tam kurs · {0} ders",
+   "eski": "フルコース · {0}レッスン",
+   "yeni": "本格コース · {0}レッスン",
+   "sinif": "dogallik",
+   "neden": "フルコース çok tabaklı yemek demek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocayla baştan sona ders",
+   "eski": "先生と学ぶフルレッスン",
+   "yeni": "先生と最初から最後まで学ぶ",
+   "sinif": "dogallik",
+   "neden": "フルレッスン belirsiz; baştan sona"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hoca sürenin son 30 saniyesi.",
+   "eski": "AI先生の残り時間はあと30秒です。",
+   "yeni": "AI先生の利用時間は残り30秒です。",
+   "sinif": "dogallik",
+   "neden": "残り ve あと yinelemesi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kesik çizgiler ara (koma) perdeleridir.",
+   "eski": "点線は中間の（微分音）フレットです。",
+   "yeni": "点線は微分音（コマ）のフレットです。",
+   "sinif": "dogallik",
+   "neden": "中間の（微分音） kırık ifade"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Orta: birkaç yüz dolar",
+   "eski": "普通：数百ドル程度",
+   "yeni": "中くらい：数百ドル程度",
+   "sinif": "dogallik",
+   "neden": "Bütçe için 普通 uymuyor; M341 ile aynı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Sürenin %{0} kadarında çaldın",
+   "eski": "全体の{0}%の時間で演奏しました",
+   "yeni": "全体の{0}%の時間、演奏していました",
+   "sinif": "dogallik",
+   "neden": "Bozuk söz dizimi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Yükselenler",
+   "eski": "注目上昇中",
+   "yeni": "人気上昇中",
+   "sinif": "dogallik",
+   "neden": "注目上昇中 kullanılmayan ifade"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Tek",
+   "eski": "テック",
+   "yeni": "テク",
+   "sinif": "tutarlilik",
+   "neden": "Tek vuruşu sözlükte テク; yazım birleştirildi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Düm: derinin ortasına yakın · Tek ve ka: parmak uçları, kenar",
+   "eski": "ドゥム：皮の中央付近 · テックとカ：指先で縁",
+   "yeni": "ドゥム：打面の中央付近 · テクとカ：指先でふち",
+   "sinif": "tutarlilik",
+   "neden": "Tek vuruşu sözlükte テク; yazım birleştirildi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Düm: sağ el, derinin ortası · Tek: sağ el, kenar · Ka: sol el, kenar",
+   "eski": "ドゥム：右手、皮の中央 · テック：右手、縁 · カ：左手、縁",
+   "yeni": "ドゥム：右手、打面の中央 · テク：右手、ふち · カ：左手、ふち",
+   "sinif": "tutarlilik",
+   "neden": "Tek vuruşu sözlükte テク; yazım birleştirildi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Düm: sağ elde tokmak · Tek: sol elde ince çubuk",
+   "eski": "ドゥム：右手にマレット · テック：左手に細いスティック",
+   "yeni": "ドゥム：右手にマレット · テク：左手に細いスティック",
+   "sinif": "tutarlilik",
+   "neden": "Tek vuruşu sözlükte テク; yazım birleştirildi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bas: avuç ortaya · Ton: parmaklar kenara, düz · Şak: parmak uçları kenara, gevşek",
+   "eski": "ベース：手のひらを中央に · トーン：指を伸ばして縁に · スラップ：指先を軽く縁に",
+   "yeni": "ベース：手のひらを中央に · トーン：指を伸ばしてふちに · スラップ：力を抜いた指先をふちに",
+   "sinif": "tutarlilik",
+   "neden": "縁/ふち karışıktı; \"gevşek\" hafif olmuştu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bas: avuç ön yüzün ortasına · Tiz: parmaklar üst kenara",
+   "eski": "ベース：手のひらを前面の中央に · 高音：指を上部の縁に",
+   "yeni": "ベース：手のひらを前面の中央に · 高音：指を上のふちに",
+   "sinif": "tutarlilik",
+   "neden": "縁/ふち karışıktı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Pes kudüm",
+   "eski": "低音クドゥム",
+   "yeni": "低音クデュム",
+   "sinif": "terim",
+   "neden": "Çalgı kataloğundaki ad クデュム"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Tiz kudüm",
+   "eski": "高音クドゥム",
+   "yeni": "高音クデュム",
+   "sinif": "terim",
+   "neden": "Çalgı kataloğundaki ad クデュム"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Devam et",
+   "eski": "再開",
+   "yeni": "続ける",
+   "sinif": "anlam",
+   "neden": "İlk kurulumda 再開 (yeniden başlat) yanlıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "しばらく応答がなかったため、シェフを一時停止しました。話しかけるか「再開」をタップすると戻ります。",
+   "yeni": "しばらく応答がなかったため、シェフを一時停止しました。話しかけるか「続ける」をタップすると戻ります。",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adı S199 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süren işlemiyor. Devam et'e dokunana kadar şef beklemede kalır; konuşman onu çağırmaz.",
+   "eski": "時間は消費されません。「再開」をタップするまでシェフは待機します。話しかけても再開しません。",
+   "yeni": "時間は消費されません。「続ける」をタップするまでシェフは待機します。話しかけても再開しません。",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adı S199 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
+   "eski": "アプリを離れたためシェフを待機させました。利用時間は消費されません。話しかけるか「再開」をタップすると続きから再開します。",
+   "yeni": "アプリを離れたためシェフを待機させました。利用時間は消費されません。話しかけるか「続ける」をタップすると続きから再開します。",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adı S199 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika",
+   "eski": "追加分",
+   "yeni": "追加時間",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika al",
+   "eski": "追加分を購入",
+   "yeni": "追加時間を購入",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika paketleri",
+   "eski": "追加分パッケージ",
+   "yeni": "追加時間パッケージ",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika paketleri yüklenemedi. İnternetini kontrol edip tekrar dene.",
+   "eski": "追加分パッケージを読み込めませんでした。通信環境を確認して、もう一度お試しください。",
+   "yeni": "追加時間パッケージを読み込めませんでした。通信環境を確認して、もう一度お試しください。",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "追加分の購入は1回限りで、定期購入にはなりません。購入を確定すると{0}アカウントに請求されます。有効期限はありません。月間または無料の時間が先に消費され、その後に購入分が使われます。",
+   "yeni": "追加時間は買い切りで、サブスクリプションは開始されません。購入を確定すると{0}アカウントに請求されます。有効期限はありません。月間または無料の時間が先に消費され、その後に追加時間が消費されます。",
+   "sinif": "fiyat",
+   "neden": "\"1回限り\" yalnız bir kez alınır gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakikan: {0} dk. Süresi dolmaz.",
+   "eski": "追加分：{0}分（有効期限なし）",
+   "yeni": "追加時間：{0}分（有効期限なし）",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakikayla hemen devam edebilirsin.",
+   "eski": "追加分ですぐに再開できます。",
+   "yeni": "追加時間ですぐに再開できます。",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aylık süren bitince ek dakikayla devam edersin.",
+   "eski": "今月の時間がなくなっても、追加分でそのまま続けられます。",
+   "yeni": "今月の時間がなくなっても、追加時間でそのまま続けられます。",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yalnız ek dakika al",
+   "eski": "追加分のみ購入",
+   "yeni": "追加時間のみ購入",
+   "sinif": "fiyat",
+   "neden": "追加分 belirsizdi; ek dakika = 追加時間"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tek seferlik",
+   "eski": "1回のみ",
+   "yeni": "買い切り",
+   "sinif": "fiyat",
+   "neden": "\"1回のみ\" bir kez alınabilir gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "定期購入せずに、時間枠（分）のみの購入も可能です。",
+   "yeni": "サブスクリプションが不要な場合は、買い切りで時間を追加できます。",
+   "sinif": "fiyat",
+   "neden": "時間枠（分） anlaşılmıyordu; terim birleştirildi",
+   "elestiri": "\"1回限りの購入\" yalnız bir kez satın alınabilir diye okunabiliyor (oysa paket yeniden alınabilir). Rozet ve ek dakika metni aynı şey için 買い切り diyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliği yönet ya da iptal et",
+   "eski": "定期購入の管理・解約",
+   "yeni": "サブスクリプションの管理・解約",
+   "sinif": "tutarlilik",
+   "neden": "Abonelik terimi サブスクリプション"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.",
+   "eski": "お支払いを受け付けました。数分以内に定期購入が反映されます。反映されない場合は「購入履歴を復元」をタップしてください。",
+   "yeni": "お支払いを受け付けました。数分以内にサブスクリプションが反映されます。反映されない場合は「購入履歴を復元」をタップしてください。",
+   "sinif": "tutarlilik",
+   "neden": "Abonelik terimi サブスクリプション"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödemen alındı, dakikaların birkaç dakika içinde görünür.",
+   "eski": "お支払いが完了しました。数分以内に反映されます。",
+   "yeni": "お支払いが完了しました。数分以内に時間が反映されます。",
+   "sinif": "fiyat",
+   "neden": "Neyin görüneceği yazmıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dakika al",
+   "eski": {
+    "other": "{0}分購入"
+   },
+   "yeni": {
+    "other": "{0}分を購入"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Nesne eki eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelikle her ay canlı şef süren olur.",
+   "eski": "サブスクリプションに登録すると、毎月ライブシェフの通話時間が付与されます。",
+   "yeni": "サブスクリプションに登録すると、毎月ライブシェフ時間が付与されます。",
+   "sinif": "tutarlilik",
+   "neden": "通話時間 telefon görüşmesi gibi; terim birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti",
+   "eski": "シェフとの会話時間が終了しました",
+   "yeni": "ライブシェフ時間が終了しました",
+   "sinif": "tutarlilik",
+   "neden": "Canlı şef süresi terimi birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.",
+   "eski": "シェフとの会話時間が終了しました。時間を追加すれば、またお話しできます。",
+   "yeni": "ライブシェフ時間が終了しました。時間を追加すれば、またシェフと話せます。",
+   "sinif": "tutarlilik",
+   "neden": "Canlı şef süresi terimi birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dakikaların hazır.",
+   "eski": "時間の準備ができました。",
+   "yeni": "時間を利用できるようになりました。",
+   "sinif": "dogallik",
+   "neden": "\"Zamanın hazırlığı bitti\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme süren bitti.",
+   "eski": "無料体験期間が終了しました。",
+   "yeni": "無料トライアルの時間を使い切りました。",
+   "sinif": "anlam",
+   "neden": "Dakika bitti; dönem bitti deniyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "ChefプランとHead Chefプランで利用可能",
+   "yeni": "ChefプランとHead Chefプラン",
+   "sinif": "dilbilgisi",
+   "neden": "S566 içine girince cümle bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "本日はシェフの予約が大変混み合っています。また明日お待ちしています。",
+   "yeni": "本日はシェフが大変混み合っています。また明日お待ちしています。",
+   "sinif": "anlam",
+   "neden": "Olmayan \"rezervasyon\" sözü eklenmişti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "フルーツ・野菜",
+   "yeni": "フルーツ・ハーブ",
+   "sinif": "anlam",
+   "neden": "Yeşillik otlardır; \"sebze\" grubuyla karışıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Çok yönlü",
+   "eski": "マルチプレイヤー",
+   "yeni": "オールラウンダー",
+   "sinif": "anlam",
+   "neden": "マルチプレイヤー çok oyunculu oyun demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "調理中にシェフへ質問できます。登録したレシピをもとに案内します。",
+   "yeni": "違う点は調理中にシェフへ伝えられます。手元のレシピを優先します。",
+   "sinif": "anlam",
+   "neden": "\"Soru sorabilirsin\" yanlış; düzeltme söylenir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aktif süre",
+   "eski": "調理時間",
+   "yeni": "作業時間",
+   "sinif": "anlam",
+   "neden": "Aktif süre; 調理時間 toplam süre sanılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?",
+   "eski": "写真に食材が見当たりませんでした。庫内を明るい場所で撮り直してみてください。",
+   "yeni": "写真に食材が見当たりませんでした。庫内を明るくして撮り直してみてください。",
+   "sinif": "anlam",
+   "neden": "Dolabı aydınlık yere taşı gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "お互いにライブシェフ{0}分をプレゼント。",
+   "yeni": "2人ともライブシェフ{0}分がもらえます。",
+   "sinif": "anlam",
+   "neden": "Birbirinize hediye edin gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "コードが適用されました。シェフと{0}分間調理すると、お二人に{1}分が付与されます。",
+   "yeni": "コードが適用されました。シェフと{0}分間調理すると、お二人にそれぞれ{1}分が付与されます。",
+   "sinif": "anlam",
+   "neden": "Kişi başı olduğu belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "コードが適用されました。お二人に{0}分が付与されました。",
+   "yeni": "コードが適用されました。お二人にそれぞれ{0}分が付与されました。",
+   "sinif": "anlam",
+   "neden": "Kişi başı olduğu belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "SofratoにはリアルタイムAIシェフがいます。スマホを調理台に置くだけで鍋を見ながら音声で手順を教えてくれます。アプリの「アカウント > 招待コードを入力」で{0}を入力してください。最初の{1}分を使用後、お互いに{2}分ずつ追加されます。https://{3}/i/davet",
+   "yeni": "SofratoにはライブAIシェフがいます。スマホを調理台に置くだけで、鍋を見ながら音声で手順を教えてくれます。アプリの「アカウント > 招待コードを持っています」で{0}を入力してください。最初の{1}分を使用後、お互いに{2}分ずつ追加されます。https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "Anılan düğme adı S174 ile aynı değildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "{0}を作りました。リアルタイムAIシェフのSofratoと一緒に: {1}",
+   "yeni": "{0}を作りました。ライブAIシェフのSofratoと一緒に: {1}",
+   "sinif": "tutarlilik",
+   "neden": "ライブAIシェフ terimi birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Servis",
+   "eski": "配膳",
+   "yeni": "食事開始",
+   "sinif": "terim",
+   "neden": "Yemeğin sofraya geliş saati için tek terim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Servis günü",
+   "eski": "提供日",
+   "yeni": "食事の日",
+   "sinif": "terim",
+   "neden": "提供日 lokanta dili; evde yemek günü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Servis saati",
+   "eski": "提供時間",
+   "yeni": "食事の開始時間",
+   "sinif": "terim",
+   "neden": "Yemeğin sofraya geliş saati için tek terim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.",
+   "eski": "この時間には間に合いません。開始時間を遅らせるか、料理を1品減らしてください。",
+   "yeni": "この時間には間に合いません。食事の開始時間を遅らせるか、料理を1品減らしてください。",
+   "sinif": "tutarlilik",
+   "neden": "Yemeğin sofraya geliş saati için tek terim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis bugün {1}",
+   "eski": {
+    "other": "{0}品・配膳 今日 {1}"
+   },
+   "yeni": {
+    "other": "{0}品・食事開始 今日 {1}"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Yemeğin sofraya geliş saati için tek terim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis yarın {1}",
+   "eski": {
+    "other": "{0}品・配膳 明日 {1}"
+   },
+   "yeni": {
+    "other": "{0}品・食事開始 明日 {1}"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Yemeğin sofraya geliş saati için tek terim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis {1} {2}",
+   "eski": {
+    "other": "{0}品・配膳 {1} {2}"
+   },
+   "yeni": {
+    "other": "{0}品・食事開始 {1} {2}"
+   },
+   "sinif": "tutarlilik",
+   "neden": "Yemeğin sofraya geliş saati için tek terim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "15 dakika erken",
+   "eski": "15分前倒し",
+   "yeni": "15分早める",
+   "sinif": "dogallik",
+   "neden": "S3 ile eş biçim; 前倒し iş dili"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Porsiyon sayısı",
+   "eski": "人数分",
+   "yeni": "人数",
+   "sinif": "dogallik",
+   "neden": "人数分 tek başına etiket olmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Porsiyonu artır",
+   "eski": "人数分を増やす",
+   "yeni": "人数を増やす",
+   "sinif": "dogallik",
+   "neden": "人数分を増やす bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Porsiyonu azalt",
+   "eski": "人数分を減らす",
+   "yeni": "人数を減らす",
+   "sinif": "dogallik",
+   "neden": "人数分を減らす bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gerek yok",
+   "eski": "必要ありません",
+   "yeni": "通知しない",
+   "sinif": "dogallik",
+   "neden": "Hatırlat düğmesinin karşılığı; \"gerekli değil\" kaba duruyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Haftanı planla",
+   "eski": "今週の計画を立てる",
+   "yeni": "1週間の献立を立てる",
+   "sinif": "dogallik",
+   "neden": "Yemek menüsü; genel plan sanılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Haftayı doldur",
+   "eski": "1週間の予定を埋める",
+   "yeni": "1週間分の献立を埋める",
+   "sinif": "dogallik",
+   "neden": "予定 randevu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hareketli görseller",
+   "eski": "動くアニメーション",
+   "yeni": "画像のアニメーション",
+   "sinif": "dogallik",
+   "neden": "\"Hareketli animasyon\" yinelemesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kahvaltı sofrası",
+   "eski": "朝食テーブル",
+   "yeni": "朝ごはんの食卓",
+   "sinif": "dogallik",
+   "neden": "朝食テーブル mobilya gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kur ve şefi beklet",
+   "eski": "タイマーをセットしてシェフを待機",
+   "yeni": "タイマーをセットし、シェフを待機させる",
+   "sinif": "dilbilgisi",
+   "neden": "Şefi beklet: ettirgen gerekli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfağın ustası oldun. Afiyet olsun!",
+   "eski": "キッチンの達人になりました。召し上がれ！",
+   "yeni": "キッチンの達人になりました。これからもお料理を楽しんでください！",
+   "sinif": "dogallik",
+   "neden": "召し上がれ kutlamaya uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tamam, hatırlatma açık.",
+   "eski": "はい、リマインダーを設定しました。",
+   "yeni": "了解しました。リマインダーはオンです。",
+   "sinif": "tutarlilik",
+   "neden": "S554 ve S555 ile aynı söyleyiş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} avuç",
+   "eski": {
+    "other": "ひとつかみ{0}つ分"
+   },
+   "yeni": {
+    "other": "{0}つかみ"
+   },
+   "sinif": "dogallik",
+   "neden": "\"ひとつかみ2つ分\" tuhaf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle tanış",
+   "eski": "シェフと会う",
+   "yeni": "シェフに会う",
+   "sinif": "dogallik",
+   "neden": "と会う randevulaşma gibi; doğalı に会う"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
+   "eski": "このレシピはサーバーから削除されました。もう一度スキャンしてください。",
+   "yeni": "このレシピはサーバーから削除されました。もう一度読み取ってください。",
+   "sinif": "tutarlilik",
+   "neden": "İşlem 読み取り; スキャン başka yerde yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "eski": "本日のレシピ読み取り上限に達しました。明日またスキャンできます。",
+   "yeni": "本日のレシピ読み取り上限に達しました。明日また読み取れます。",
+   "sinif": "tutarlilik",
+   "neden": "İşlem 読み取り; スキャン başka yerde yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bağlanılamadı. İnternetini kontrol edip tekrar dener misin?",
+   "eski": "接続できませんでした。通信環境を確認して、もう一度試してみますか？",
+   "yeni": "接続できませんでした。通信環境を確認して、もう一度お試しください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu malzemelerle bir öneri çıkaramadım. Birkaç malzeme daha ekler misin?",
+   "eski": "これらの食材からはレシピを提案できませんでした。食材をもう少し追加してみますか？",
+   "yeni": "これらの食材からはレシピを提案できませんでした。食材をもう少し追加してみてください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraflardan biri açılamadı. Başka bir fotoğraf seçer misin?",
+   "eski": "写真の1つを開けませんでした。別の写真を選んでいただけますか？",
+   "yeni": "写真の1枚を開けませんでした。別の写真を選んでください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart hazırlanamadı. Başka bir fotoğraf dener misin?",
+   "eski": "カードを作成できませんでした。別の写真でお試しいただけますか？",
+   "yeni": "カードを作成できませんでした。別の写真でお試しください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşılamadı. Bir daha dener misin?",
+   "eski": "共有できませんでした。もう一度お試しいただけますか？",
+   "yeni": "共有できませんでした。もう一度お試しください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okunamadı. Bir daha dener misin?",
+   "eski": "レシピを読み取れませんでした。もう一度お試しいただけますか？",
+   "yeni": "レシピを読み取れませんでした。もう一度お試しください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an hazırlanamadı. Bir daha dener misin?",
+   "eski": "現在レシピを準備できませんでした。もう一度お試しいただけますか？",
+   "yeni": "現在レシピを準備できませんでした。もう一度お試しください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
+   "eski": "現在レシピを読み取れませんでした。しばらくしてからもう一度お試しいただけますか？",
+   "yeni": "現在レシピを読み取れませんでした。しばらくしてからもう一度お試しください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tariften yeterince adım çıkaramadım. Sayfanın tamamını, düz ve yakından çekmeyi dener misin?",
+   "eski": "レシピから十分な手順を読み取れませんでした。ページ全体を正面から近くで撮影していただけますか？",
+   "yeni": "レシピから十分な手順を読み取れませんでした。ページ全体を平らにして、近くから撮影してみてください。",
+   "sinif": "dogallik",
+   "neden": "Soru kalıbı Japonca hata iletisinde doğal değil; ötekilerle eşitlendi"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kuş üzümü",
+   "eski": {
+    "ad": "カランス",
+    "es": [
+     "干しぶどう",
+     "小粒レーズン"
+    ]
+   },
+   "yeni": {
+    "ad": "カレンズ",
+    "es": [
+     "カランツ",
+     "カランス",
+     "干しぶどう",
+     "小粒レーズン"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "Tarif metinleri カレンズ diyor; カランス yaygın değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "甲殻類",
+   "yeni": "甲殻類・貝類",
+   "sinif": "elestiri",
+   "neden": "甲殻類 yalnız karides/yengeç türüdür, midyeyi kapsamaz; alerjisi olan yanılır. Kaynak: Japonya Gıda Güvenliği Komisyonu (fsc.go.jp, Allergy_kaisetsushiryo.pdf) 甲殻類 ile 軟体類'yi ayrı sayar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "栄養",
+   "yeni": "食事スタイル",
+   "sinif": "elestiri",
+   "neden": "Vegan/vejetaryen başlığı ve ayarı; 栄養 besin değeri demek (zh-Hant'ta aynı kusur düzeltildi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "すべて",
+   "yeni": "制限なし",
+   "sinif": "elestiri",
+   "neden": "Yalnız beslenme sorusunun yanıtı olarak kullanılıyor; 'すべて' soruya uymuyor (zh 不限)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfak profilim",
+   "eski": "マイキッチン設定",
+   "yeni": "自分のキッチンプロフィール",
+   "sinif": "elestiri",
+   "neden": "Aynı kavram iki adla geçiyor (キッチンのプロフィール / マイキッチン設定)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yakından bak",
+   "eski": "近くで見る",
+   "yeni": "アップで",
+   "sinif": "elestiri",
+   "neden": "320 pt ekranda düğmede \"見/る\" diye bölünüyordu."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
+   "eski": "購入を確定すると{0}アカウントに請求されます。期間終了の24時間前までにキャンセルしない限り、定期購入は同額で自動更新されます。管理や解約は{1}の定期購入設定から行えます。未使用の時間は翌月に繰り越されません。",
+   "yeni": "購入を確定すると{0}アカウントに請求されます。期間終了の24時間前までにキャンセルしない限り、サブスクリプションは同額で自動更新されます。管理や解約は{1}のサブスクリプション設定から行えます。未使用の時間は翌月に繰り越されません。",
+   "neden": "定期購入 ve サブスクリプション karışık; ekranın kalanı サブスクリプション"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "soru": "甲殻類 yalnız karides ve yengeç; Türkçe etiket midye gibi yumuşakçaları da kapsıyorsa 甲殻類・貝類 olmalı",
+   "kaynak": "sofrato/web/diller/ja/tarifler.json; resmî kaynak açılıp okunmadı"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "pastırma",
+   "soru": "パストラミ pastırmanın tam karşılığı değil; パストゥルマ eşanlamda var, ad değişsin mi",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "nar ekşisi",
+   "soru": "ザクロエキス takviye ürünü sanılabilir; ザクロモラセス daha mı yaygın",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Tek",
+   "soru": "テク/ドゥム yazımı uygulama kataloğuna göre birleştirildi; dış Japonca kaynakla doğrulanamadı",
+   "kaynak": "bulunamadı (arama Japonca kaynak vermedi)"
+  }
+ ],
+ "kaynaklar": []
+}

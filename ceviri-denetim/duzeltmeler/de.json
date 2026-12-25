@@ -1,0 +1,1818 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Bana uygun olanı bul",
+   "eski": "Das passende für mich finden",
+   "yeni": "Das Passende für mich finden",
+   "sinif": "yazim",
+   "neden": "İsimleşmiş sıfat büyük harfle yazılır"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Başlangıç çalgısı yaklaşık 100 doların altında olanlar.",
+   "eski": "Einsteigerinstrumente für grob unter 100 $.",
+   "yeni": "Einsteigerinstrumente für weniger als etwa 100 $.",
+   "sinif": "dogallik",
+   "neden": "\"für grob unter\" Almancada yanlış kuruluş"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Baştan sona dersleri olanlar: telefon dinler, canlı hoca düzeltir.",
+   "eski": "Komplette Kurse: dein Handy hört zu, dein Live-Lehrer korrigiert.",
+   "yeni": "Komplette Kurse: Dein Handy hört zu, dein Live-Lehrer korrigiert.",
+   "sinif": "yazim",
+   "neden": "İki noktadan sonra tam cümle büyük başlar"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hoca süren bitti",
+   "eski": "Deine Live-Lehrer-Zeit ist abgelaufen",
+   "yeni": "Deine Live-Lehrer-Zeit ist aufgebraucht",
+   "sinif": "tutarlilik",
+   "neden": "M102 ile aynı; \"abgelaufen\" dakikaların tarihi geçmiş gibi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hoca süren bitti: dakika al",
+   "eski": "Live-Lehrer-Zeit abgelaufen: Minuten holen",
+   "yeni": "Live-Zeit aufgebraucht: Minuten kaufen",
+   "sinif": "fiyat",
+   "neden": "\"holen\" satın almayı gizliyor; \"abgelaufen\" yanıltıcı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı hoca, Google'ın yapay zekâ modeli Gemini ile çalışır. Ders sırasında sesin ve kamera karelerin yurt dışına, OpenRouter (ABD) ve Google sunucularına gider; Müzik Hocam bunları kaydetmez. Google, gönderilenleri kötüye kullanımı önlemek için kendi koşullarına göre 55 güne kadar saklayabilir. Bu derste telefon puan vermez. Kendi başına çalışırken mikrofonunu kapatabilirsin.",
+   "eski": null,
+   "yeni": "Der Live-Lehrer nutzt Googles KI-Modell Gemini. Während einer Lektion werden deine Stimme und Kamerabilder an Server von OpenRouter (USA) und Google im Ausland gesendet; Mein Musiklehrer speichert sie nicht. Google kann die gesendeten Daten gemäß den eigenen Bedingungen bis zu 55 Tage lang aufbewahren, um Missbrauch zu verhindern. In dieser Lektion vergibt dein Handy keine Punkte. Wenn du allein übst, kannst du das Mikrofon stummschalten.",
+   "sinif": "anlam",
+   "neden": "Eksik çeviri; ortak cümleler M133 ile aynı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Canlı yapay zekâ hocanla kendi dilinde çalış. Çalarken sesin ve duruşun hakkında geri bildirim alabilirsin.",
+   "eski": "Übe mit deiner KI-Lehrkraft live in deiner Sprache. Beim Spielen kannst du Rückmeldungen zu Klang und Haltung bekommen.",
+   "yeni": "Übe live mit deinem KI-Lehrer in deiner Sprache. Beim Spielen kannst du Feedback zu Klang und Haltung bekommen.",
+   "sinif": "tutarlilik",
+   "neden": "Her yerde \"KI-Lehrer\"; burada \"Lehrkraft\" idi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Dakika al",
+   "eski": "Minuten holen",
+   "yeni": "Minuten kaufen",
+   "sinif": "fiyat",
+   "neden": "\"holen\" ücretli olduğunu söylemiyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Derin düm.",
+   "eski": "Ein tiefes Düm.",
+   "yeni": "Ein tiefes Doum.",
+   "sinif": "tutarlilik",
+   "neden": "Vuruş adı öteki satırlarda \"Doum\""
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Dinle",
+   "eski": "Zuhören",
+   "yeni": "Anhören",
+   "sinif": "anlam",
+   "neden": "Düğme sesi çalar; \"Zuhören\" birini dinlemek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Dinle, birlikte çal, sen çal",
+   "eski": "Zuhören, zusammen spielen, du bist dran",
+   "yeni": "Anhören, zusammen spielen, du bist dran",
+   "sinif": "tutarlilik",
+   "neden": "M176 düğmesiyle aynı"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Dinlediklerim değerlendiriliyor…",
+   "eski": "Werte das Gehörte aus…",
+   "yeni": "Das Gehörte wird ausgewertet…",
+   "sinif": "dogallik",
+   "neden": "Öznesiz fiil emir gibi okunuyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Dinliyorum",
+   "eski": "Höre zu",
+   "yeni": "Ich höre zu",
+   "sinif": "dogallik",
+   "neden": "\"Höre zu\" emir gibi okunuyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "En çok dakika",
+   "eski": "Meiste Minuten",
+   "yeni": "Die meisten Minuten",
+   "sinif": "dilbilgisi",
+   "neden": "Üstünlük derecesi tanımlık ister"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Eserler, nota, incelik",
+   "eski": "Repertoire, Noten, Feinheit",
+   "yeni": "Stücke, Noten, Feinheiten",
+   "sinif": "dogallik",
+   "neden": "\"Feinheit\" tekil anlamsız kalıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Hocayla tanış",
+   "eski": "Mit dem Lehrer kennenlernen",
+   "yeni": "Lehrer kennenlernen",
+   "sinif": "dilbilgisi",
+   "neden": "\"Mit dem Lehrer kennenlernen\" yanlış kuruluş"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Kolu bırakarak vur: derin düm.",
+   "eski": "Lass den Arm in den Schlag fallen: ein tiefes Düm.",
+   "yeni": "Lass den Arm in den Schlag fallen: ein tiefes Doum.",
+   "sinif": "tutarlilik",
+   "neden": "Vuruş adı öteki satırlarda \"Doum\""
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Parmak ucuyla şaklat, hemen kaldır.",
+   "eski": "Mit der Fingerspitze aufschnalzen und sofort abheben.",
+   "yeni": "Die Fingerspitze aufschnalzen lassen und sofort abheben.",
+   "sinif": "dilbilgisi",
+   "neden": "\"Mit der Fingerspitze aufschnalzen\" yanlış"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Pes",
+   "eski": "Zu tief",
+   "yeni": "Tief",
+   "sinif": "anlam",
+   "neden": "Vuruş adı olarak da kullanılıyor; \"Zu tief\" yanlış"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Tiz",
+   "eski": "Zu hoch",
+   "yeni": "Hoch",
+   "sinif": "anlam",
+   "neden": "Vuruş adı olarak da kullanılıyor; \"Zu hoch\" yanlış"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Telefon bu derste puan vermez. Hazır olduğunda sonraki adıma geç.",
+   "eski": null,
+   "yeni": "In dieser Lektion vergibt dein Handy keine Punkte. Geh zum nächsten Schritt, wenn du bereit bist.",
+   "sinif": "anlam",
+   "neden": "Çevirisi yoktu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Telefon notalarını, akorlarını ve ritmini analiz eder. Hocan sonuçlara göre öneriler sunabilir.",
+   "eski": "Dein Handy analysiert Töne, Akkorde und Rhythmus. Deine Lehrkraft kann dir anhand der Ergebnisse Tipps geben.",
+   "yeni": "Dein Handy analysiert Töne, Akkorde und Rhythmus. Dein Lehrer kann dir anhand der Ergebnisse Tipps geben.",
+   "sinif": "tutarlilik",
+   "neden": "Her yerde \"Lehrer\""
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Yay çekmek",
+   "eski": "Bogen streichen",
+   "yeni": "Mit dem Bogen streichen",
+   "sinif": "terim",
+   "neden": "Yay sürmek \"mit dem Bogen streichen\" denir"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Yükselen",
+   "eski": "Aufsteigend",
+   "yeni": "Im Trend",
+   "sinif": "anlam",
+   "neden": "\"Aufsteigend\" artan sıralama demek"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Zorluk beni korkutmaz",
+   "eski": "Schwierigkeit schreckt mich nicht",
+   "yeni": "Schwierigkeiten schrecken mich nicht",
+   "sinif": "dogallik",
+   "neden": "Tekil ve tanımlıksız kullanım aksıyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "ek dakika, süresi dolmaz.",
+   "eski": "extra, verfällt nicht.",
+   "yeni": "extra, verfallen nicht.",
+   "sinif": "dilbilgisi",
+   "neden": "Özne \"Minuten\" çoğul"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "ek dakikan var, süresi dolmaz.",
+   "eski": "extra verfügbar, verfällt nicht.",
+   "yeni": "extra verfügbar, verfallen nicht.",
+   "sinif": "dilbilgisi",
+   "neden": "Özne \"Minuten\" çoğul"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} al · {1}",
+   "eski": "{0} holen · {1}",
+   "yeni": "{0} kaufen · {1}",
+   "sinif": "fiyat",
+   "neden": "Ödeme düğmesi satın almayı açık söylemeli"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} enstrümanı göster",
+   "eski": "{0} Instrumente anzeigen",
+   "yeni": {
+    "one": "{0} Instrument anzeigen",
+    "other": "{0} Instrumente anzeigen"
+   },
+   "sinif": "bicim",
+   "neden": "Tek sonuçta \"1 Instrumente\" çıkıyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "{0} sonuç",
+   "eski": "{0} Ergebnisse",
+   "yeni": "{0} Treffer",
+   "sinif": "bicim",
+   "neden": "Tek sonuçta \"1 Ergebnisse\" çıkıyordu"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Çalış ekranına dön",
+   "eski": "Zurück zu Üben",
+   "yeni": "Zurück zu „Üben“",
+   "sinif": "yazim",
+   "neden": "Sekme adı tırnaksız okunmuyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ücretsiz deneme",
+   "eski": "Kostenlose Probezeit",
+   "yeni": "Kostenlose Testphase",
+   "sinif": "terim",
+   "neden": "\"Probezeit\" işe giriş deneme süresi çağrıştırır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliğin bulundu, açılıyor…",
+   "eski": "Abo gefunden, wird geöffnet…",
+   "yeni": "Abo gefunden, wird aktiviert…",
+   "sinif": "anlam",
+   "neden": "Abonelik \"geöffnet\" olmaz; S807 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Akşam yemeklerini planla, dolabında olmayanlar alışveriş listene düşsün.",
+   "eski": "Plane dein Abendessen; fehlende Zutaten landen direkt auf deiner Einkaufsliste.",
+   "yeni": "Plane deine Abendessen; fehlende Zutaten landen direkt auf deiner Einkaufsliste.",
+   "sinif": "anlam",
+   "neden": "Haftanın yemekleri, çoğul"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Alınacak:",
+   "eski": "Einkaufsliste:",
+   "yeni": "Zu kaufen:",
+   "sinif": "anlam",
+   "neden": "Eksik malzemelerin başı, liste adı değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arka",
+   "eski": "Rückseite",
+   "yeni": "Hinten",
+   "sinif": "anlam",
+   "neden": "Kamera seçimi; \"Rückseite\" arka yüz demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ön",
+   "eski": "Vorderseite",
+   "yeni": "Vorne",
+   "sinif": "anlam",
+   "neden": "Kamera seçimi; \"Vorderseite\" ön yüz demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu yaz. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Gib den Code deines Freundes ein. Nach {0} Minuten Kochen mit dem Chef erhalten beide je {1} Minuten gutgeschrieben.",
+   "yeni": "Gib den Code deines Freundes ein. Nach {0} Minuten Kochen mit dem Chef erhaltet ihr beide je {1} Minuten gutgeschrieben.",
+   "sinif": "dogallik",
+   "neden": "\"beide\" kime ait belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aylık süren bitince ek dakikayla devam edersin.",
+   "eski": "Wenn deine monatliche Zeit abgelaufen ist, geht es mit Zusatzminuten weiter.",
+   "yeni": "Wenn deine monatliche Zeit aufgebraucht ist, geht es mit Zusatzminuten weiter.",
+   "sinif": "tutarlilik",
+   "neden": "Süre bitti: her yerde \"aufgebraucht\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Açtıklarımı alındı say ({0})",
+   "eski": "Geöffnete als erledigt markieren ({0})",
+   "yeni": "Geöffnete als gekauft markieren ({0})",
+   "sinif": "tutarlilik",
+   "neden": "S742 \"als gekauft markiert\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Baş Şef planında",
+   "eski": "Im Head-Chef-Plan",
+   "yeni": "im Head-Chef-Plan",
+   "sinif": "dilbilgisi",
+   "neden": "S566 cümlesinin ortasına giriyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "In den Chef- und Head Chef-Plänen",
+   "yeni": "in den Chef- und Head-Chef-Plänen",
+   "sinif": "dilbilgisi",
+   "neden": "S566 cümlesinin ortasına giriyor; tire eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "Die Rezepterkennung ist mit {0} täglich verfügbar. Du kannst mit deinen gespeicherten Rezepten weiterkochen.",
+   "yeni": "Die Rezepterkennung ist {0} täglich verfügbar. Du kannst mit deinen gespeicherten Rezepten weiterkochen.",
+   "sinif": "dilbilgisi",
+   "neden": "\"mit Im Head-Chef-Plan\" çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bildirim izni kapalı. İstersen telefonun ayarlarından Sofrato'nun bildirimlerini açabilirsin.",
+   "eski": "Mitteilungen sind deaktiviert. Du kannst Benachrichtigungen für Sofrato in den Einstellungen aktivieren.",
+   "yeni": "Benachrichtigungen sind deaktiviert. Du kannst sie für Sofrato in den Einstellungen aktivieren.",
+   "sinif": "tutarlilik",
+   "neden": "Bir cümlede iki ayrı terim vardı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bildirim izni kapalı: telefonun ayarlarından açabilirsin.",
+   "eski": "Mitteilungen deaktiviert: Du kannst sie in den Einstellungen aktivieren.",
+   "yeni": "Benachrichtigungen deaktiviert: Du kannst sie in den Einstellungen aktivieren.",
+   "sinif": "tutarlilik",
+   "neden": "Tek terim: Benachrichtigung"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Heute gegen {0} erhältst du eine kurze Mitteilung auf deinem Handy. Du kannst sie jederzeit unter „Konto“ deaktivieren.",
+   "yeni": "Heute gegen {0} erhältst du eine kurze Benachrichtigung auf deinem Smartphone. Du kannst sie jederzeit unter „Konto“ deaktivieren.",
+   "sinif": "tutarlilik",
+   "neden": "Tek terim: Benachrichtigung ve Smartphone"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Morgen gegen {0} erhältst du eine kurze Mitteilung auf deinem Handy. Du kannst sie jederzeit unter „Konto“ deaktivieren.",
+   "yeni": "Morgen gegen {0} erhältst du eine kurze Benachrichtigung auf deinem Smartphone. Du kannst sie jederzeit unter „Konto“ deaktivieren.",
+   "sinif": "tutarlilik",
+   "neden": "Tek terim: Benachrichtigung ve Smartphone"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.",
+   "eski": "Das Foto wird nur auf deinem Handy verarbeitet und nirgendwohin übertragen, außer du teilst es.",
+   "yeni": "Das Foto wird nur auf deinem Smartphone verarbeitet und nirgendwohin übertragen, außer du teilst es.",
+   "sinif": "tutarlilik",
+   "neden": "Uygulamada hep \"Smartphone\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "Du warst eine Weile still, ich habe den Chef pausiert. Sprich einfach oder tippe auf Weiter, um fortzufahren.",
+   "yeni": "Du warst eine Weile still, ich habe den Chef pausiert. Sprich einfach oder tippe auf „Weiter“, um fortzufahren.",
+   "sinif": "yazim",
+   "neden": "S539 ve S631 gibi tırnaklı düğme adı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ayki canlı şef süren doldu.",
+   "eski": "Deine Live-Chef-Zeit für diesen Monat ist abgelaufen.",
+   "yeni": "Deine Live-Chef-Zeit für diesen Monat ist aufgebraucht.",
+   "sinif": "tutarlilik",
+   "neden": "Süre bitti: S104 gibi \"aufgebraucht\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ayki süren doldu.",
+   "eski": "Deine Zeit für diesen Monat ist abgelaufen.",
+   "yeni": "Deine Zeit für diesen Monat ist aufgebraucht.",
+   "sinif": "tutarlilik",
+   "neden": "Süre bitti: S104 gibi \"aufgebraucht\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti",
+   "eski": "Deine Live-Chef-Zeit ist abgelaufen",
+   "yeni": "Deine Live-Chef-Zeit ist aufgebraucht",
+   "sinif": "tutarlilik",
+   "neden": "Süre bitti: S104 gibi \"aufgebraucht\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.",
+   "eski": "Deine Live-Chef-Zeit ist abgelaufen. Füge Zeit hinzu, um weiterzusprechen.",
+   "yeni": "Deine Live-Chef-Zeit ist aufgebraucht. Füge Zeit hinzu, um weiterzusprechen.",
+   "sinif": "tutarlilik",
+   "neden": "Süre bitti: S104 gibi \"aufgebraucht\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz canlı şef süren doldu.",
+   "eski": "Deine kostenlose Live-Chef-Zeit ist abgelaufen.",
+   "yeni": "Deine kostenlose Live-Chef-Zeit ist aufgebraucht.",
+   "sinif": "tutarlilik",
+   "neden": "Süre bitti: S104 gibi \"aufgebraucht\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünkü ücretsiz canlı şef süren bitti. Yarın yenilenir.",
+   "eski": "Deine kostenlose Live-Chef-Zeit für heute ist abgelaufen. Morgen geht es weiter.",
+   "yeni": "Deine kostenlose Live-Chef-Zeit für heute ist aufgebraucht. Morgen geht es weiter.",
+   "sinif": "tutarlilik",
+   "neden": "Süre bitti: S104 gibi \"aufgebraucht\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu bağlantı bir gönderiye ya da tarife gitmiyor. Gönderinin kendi bağlantısını kopyalayıp yapıştırır mısın?",
+   "eski": "Dieser Link führt zu keinem Beitrag oder Rezept. Kopierst du bitte den direkten Beitragslink?",
+   "yeni": "Dieser Link führt zu keinem Beitrag oder Rezept. Bitte kopiere den Link des Beitrags selbst und füge ihn ein.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu video çok uzun. Daha kısa bir tarif videosu dener misin?",
+   "eski": "Dieses Video ist zu lang. Probierst du ein kürzeres Rezeptvideo?",
+   "yeni": "Dieses Video ist zu lang. Probiere bitte ein kürzeres Rezeptvideo.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Burada pişirilecek bir tarif bulamadım. Başka bir bağlantı dener misin?",
+   "eski": "Hier konnte ich kein kochbares Rezept finden. Probierst du einen anderen Link?",
+   "yeni": "Hier konnte ich kein kochbares Rezept finden. Probiere bitte einen anderen Link.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf okunamadı. Başka bir fotoğraf seçer misin?",
+   "eski": "Foto konnte nicht gelesen werden. Wählst du ein anderes Foto aus?",
+   "yeni": "Foto konnte nicht gelesen werden. Bitte wähle ein anderes Foto.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta bir yemek göremedim. Tabağı yakından ve aydınlıkta çekmeyi dener misin?",
+   "eski": "Ich konnte kein Essen auf dem Foto erkennen. Fotografierst du den Teller näher und bei gutem Licht?",
+   "yeni": "Ich konnte kein Essen auf dem Foto erkennen. Fotografiere den Teller aus der Nähe und bei gutem Licht.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?",
+   "eski": "Ich konnte keine Lebensmittel erkennen. Fotografierst du das Innere bei besserem Licht?",
+   "yeni": "Ich konnte keine Lebensmittel erkennen. Fotografiere das Innere des Kühlschranks bei besserem Licht.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kart hazırlanamadı. Başka bir fotoğraf dener misin?",
+   "eski": "Karte konnte nicht erstellt werden. Möchtest du ein anderes Foto versuchen?",
+   "yeni": "Karte konnte nicht erstellt werden. Bitte versuche es mit einem anderen Foto.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşılamadı. Bir daha dener misin?",
+   "eski": "Konnte nicht geteilt werden. Versuchst du es noch einmal?",
+   "yeni": "Konnte nicht geteilt werden. Bitte versuche es noch einmal.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okunamadı. Bir daha dener misin?",
+   "eski": "Rezept konnte nicht gelesen werden. Versuchst du es noch einmal?",
+   "yeni": "Rezept konnte nicht gelesen werden. Bitte versuche es noch einmal.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an hazırlanamadı. Bir daha dener misin?",
+   "eski": "Das Rezept konnte gerade nicht erstellt werden. Versuchst du es noch einmal?",
+   "yeni": "Das Rezept konnte gerade nicht erstellt werden. Bitte versuche es noch einmal.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an okunamadı. Biraz sonra tekrar dener misin?",
+   "eski": "Das Rezept konnte gerade nicht gelesen werden. Versuchst du es gleich noch einmal?",
+   "yeni": "Das Rezept konnte gerade nicht gelesen werden. Bitte versuche es gleich noch einmal.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif şu an çıkarılamadı. Biraz sonra tekrar dener misin?",
+   "eski": "Rezept konnte gerade nicht erstellt werden. Versuchst du es gleich noch einmal?",
+   "yeni": "Rezept konnte gerade nicht erstellt werden. Bitte versuche es gleich noch einmal.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef şu an cevap veremedi. Biraz sonra tekrar dener misin?",
+   "eski": "Der Chef konnte gerade nicht antworten. Versuchst du es gleich noch einmal?",
+   "yeni": "Der Chef konnte gerade nicht antworten. Bitte versuche es gleich noch einmal.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef şu an fotoğrafa bakamadı. Biraz sonra tekrar dener misin?",
+   "eski": "Der Chef konnte das Foto gerade nicht analysieren. Versuchst du es gleich noch einmal?",
+   "yeni": "Der Chef konnte das Foto gerade nicht analysieren. Bitte versuche es gleich noch einmal.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tariften yeterince adım çıkaramadım. Başka bir kaynak dener misin?",
+   "eski": "Aus dem Rezept ließen sich nicht genug Schritte ableiten. Probierst du eine andere Quelle?",
+   "yeni": "Aus dem Rezept ließen sich nicht genug Schritte ableiten. Probiere bitte eine andere Quelle.",
+   "sinif": "dogallik",
+   "neden": "\"dener misin\" kalıbı Almancada niyet sorusu gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.",
+   "eski": "Schafft es nicht bis dahin. Verschiebe die Servierzeit oder entferne ein Gericht.",
+   "yeni": "Bis dahin wird das nicht fertig. Verschiebe die Servierzeit nach hinten oder entferne ein Gericht.",
+   "sinif": "dilbilgisi",
+   "neden": "Özne yoktu; saatin ileri alınacağı belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün menüde",
+   "eski": "Heute auf dem Menü",
+   "yeni": "Heute auf dem Speiseplan",
+   "sinif": "dogallik",
+   "neden": "\"auf dem Menü\" İngilizce kalıbı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün menüde: {0}",
+   "eski": "Heute auf dem Menü: {0}",
+   "yeni": "Heute auf dem Speiseplan: {0}",
+   "sinif": "dogallik",
+   "neden": "\"auf dem Menü\" İngilizce kalıbı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüde: {0}",
+   "eski": "Auf dem Menü: {0}",
+   "yeni": "Im Menü: {0}",
+   "sinif": "dogallik",
+   "neden": "\"auf dem Menü\" İngilizce kalıbı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüden çıkar: {0}",
+   "eski": "Vom Menü entfernen: {0}",
+   "yeni": "Aus dem Menü entfernen: {0}",
+   "sinif": "dogallik",
+   "neden": "\"Vom Menü\" yanlış edat"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Haftalık menünü kur, alışveriş listesi kendiliğinden çıksın.",
+   "eski": "Erstelle dein Wochenmenü, die Einkaufsliste entsteht von selbst.",
+   "yeni": "Erstelle deinen Wochenplan, die Einkaufsliste entsteht von selbst.",
+   "sinif": "tutarlilik",
+   "neden": "S304 ve S305 \"Wochenplan\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Haftalık menüyü aç",
+   "eski": "Wochenmenü öffnen",
+   "yeni": "Wochenplan öffnen",
+   "sinif": "tutarlilik",
+   "neden": "S304 ve S305 \"Wochenplan\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bütün listeyi {0} ile aç",
+   "eski": "Ganze Liste mit {0} öffnen",
+   "yeni": "Ganze Liste bei {0} öffnen",
+   "sinif": "dogallik",
+   "neden": "{0} market adı: \"bei REWE\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} ile al",
+   "eski": "Mit {0} kaufen",
+   "yeni": "Bei {0} kaufen",
+   "sinif": "dogallik",
+   "neden": "{0} market adı: \"bei REWE\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı yapay zekâ şefin",
+   "eski": "Dein KI-Live-Chef",
+   "yeni": "Dein Live-KI-Chef",
+   "sinif": "tutarlilik",
+   "neden": "Öteki satırlarda \"Live-KI-Chef\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet kodu yalnız yeni başlayanlar için.",
+   "eski": "Der Einladungscode gilt nur für Neulinge.",
+   "yeni": "Der Einladungscode gilt nur für neue Nutzer.",
+   "sinif": "dogallik",
+   "neden": "\"Neulinge\" küçümseyici"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin.",
+   "eski": "Einladungstext kopiert. Du kannst ihn nun teilen.",
+   "yeni": "Einladungstext kopiert. Du kannst ihn einfügen, wo du möchtest.",
+   "sinif": "anlam",
+   "neden": "Kaynak: istediğin yere yapıştır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defter",
+   "eski": "Kochbuch",
+   "yeni": "Kochtagebuch",
+   "sinif": "anlam",
+   "neden": "Pişirme günlüğü; \"Kochbuch\" yemek kitabı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme defteri",
+   "eski": "Kochbuch",
+   "yeni": "Kochtagebuch",
+   "sinif": "anlam",
+   "neden": "Pişirme günlüğü; \"Kochbuch\" yemek kitabı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden sil",
+   "eski": "Aus Kochbuch löschen",
+   "yeni": "Aus Kochtagebuch löschen",
+   "sinif": "anlam",
+   "neden": "Pişirme günlüğü; \"Kochbuch\" yemek kitabı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden silindi.",
+   "eski": "Aus dem Kochbuch gelöscht.",
+   "yeni": "Aus dem Kochtagebuch gelöscht.",
+   "sinif": "anlam",
+   "neden": "Pişirme günlüğü; \"Kochbuch\" yemek kitabı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterine eklendi",
+   "eski": "Zu deinem Kochbuch hinzugefügt",
+   "yeni": "Zu deinem Kochtagebuch hinzugefügt",
+   "sinif": "anlam",
+   "neden": "Pişirme günlüğü; \"Kochbuch\" yemek kitabı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme bitti",
+   "eski": "Testversion beendet",
+   "yeni": "Testphase beendet",
+   "sinif": "terim",
+   "neden": "Süreli deneme; \"Testversion\" kısıtlı sürüm demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dk deneme",
+   "eski": "{0} Min. Testversion",
+   "yeni": "{0} Min. Testzeit",
+   "sinif": "terim",
+   "neden": "Süreli deneme; \"Testversion\" kısıtlı sürüm demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz deneme",
+   "eski": "Kostenlose Testversion",
+   "yeni": "Kostenlose Testphase",
+   "sinif": "terim",
+   "neden": "Süreli deneme; \"Testversion\" kısıtlı sürüm demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "eski": "Lektionen verbrauchen deine Live-Chef-Zeit. Lehne dein Smartphone an die Arbeitsplatte, damit der Chef deine Hände sehen kann.",
+   "yeni": "Lektionen verbrauchen deine Live-Chef-Zeit. Stell dein Smartphone gegenüber der Arbeitsfläche auf, damit der Chef deine Hände sehen kann.",
+   "sinif": "anlam",
+   "neden": "Telefon tezgâhın karşısına konur, tezgâha dayanmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tencereyi görecek şekilde yasla, ocağın hemen üstüne koyma.",
+   "eski": "Lehne das Smartphone mit Blick auf den Topf an, nicht direkt über den Herd stellen.",
+   "yeni": "Lehne das Smartphone so an, dass es den Topf sieht, aber nicht direkt über dem Herd.",
+   "sinif": "dilbilgisi",
+   "neden": "Yarım kalmış emir kipi karışımı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha koy, şef yanında.",
+   "eski": "Leg das Smartphone auf die Arbeitsplatte, der Chef ist bei dir.",
+   "yeni": "Stell das Smartphone auf die Arbeitsplatte, der Chef ist bei dir.",
+   "sinif": "anlam",
+   "neden": "\"Leg\" telefonu yatırmak demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha yasla.",
+   "eski": "Lehne das Smartphone an die Arbeitsplatte an.",
+   "yeni": "Stell das Smartphone auf die Arbeitsplatte.",
+   "sinif": "anlam",
+   "neden": "Telefon tezgâhın kenarına dayanmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dikkat et",
+   "eski": "Beachte",
+   "yeni": "Darauf achten",
+   "sinif": "dogallik",
+   "neden": "\"Beachte\" başlık olarak eksik kalıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Düşünüyor",
+   "eski": "Überlegt...",
+   "yeni": "Überlegt",
+   "sinif": "bicim",
+   "neden": "Üç nokta kaynakta yok, biçimi yanlıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Konuşuyor",
+   "eski": "Spricht...",
+   "yeni": "Spricht",
+   "sinif": "bicim",
+   "neden": "Üç nokta kaynakta yok, biçimi yanlıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Seni dinliyor",
+   "eski": "Hört zu...",
+   "yeni": "Hört dir zu",
+   "sinif": "anlam",
+   "neden": "\"Seni\" eksikti; üç nokta kaynakta yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika al",
+   "eski": "Zusatzminuten holen",
+   "yeni": "Zusatzminuten kaufen",
+   "sinif": "fiyat",
+   "neden": "\"holen\" ücretli olduğunu söylemiyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yalnız ek dakika al",
+   "eski": "Nur Zusatzminuten holen",
+   "yeni": "Nur Zusatzminuten kaufen",
+   "sinif": "fiyat",
+   "neden": "\"holen\" ücretli olduğunu söylemiyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dakika al",
+   "eski": {
+    "one": "{0} Minute holen",
+    "other": "{0} Minuten holen"
+   },
+   "yeni": {
+    "one": "{0} Minute kaufen",
+    "other": "{0} Minuten kaufen"
+   },
+   "sinif": "fiyat",
+   "neden": "\"holen\" ücretli olduğunu söylemiyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika paketleri yüklenemedi. İnternetini kontrol edip tekrar dene.",
+   "eski": "Zusatzminuten-Pakete konnten nicht geladen werden. Bitte Internetverbindung prüfen und erneut versuchen.",
+   "yeni": "Zusatzminuten-Pakete konnten nicht geladen werden. Prüfe deine Internetverbindung und versuche es erneut.",
+   "sinif": "hitap",
+   "neden": "Öteki iletiler \"du\" ile"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakikan: {0} dk. Süresi dolmaz.",
+   "eski": "Deine Zusatzminuten: {0} Min. Verfallen nicht.",
+   "yeni": "Deine Zusatzminuten: {0} Min. Sie verfallen nicht.",
+   "sinif": "dilbilgisi",
+   "neden": "Cümlenin öznesi yoktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece acıktın mı? Hafif bir şey bulalım.",
+   "eski": "Später Hunger? Lass uns etwas Leichtes finden.",
+   "yeni": "Noch so spät Hunger? Lass uns etwas Leichtes finden.",
+   "sinif": "anlam",
+   "neden": "\"Später Hunger?\" anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece modu göz yormaz; sistem seçiliyse telefonunu izler.",
+   "eski": "Der Dunkelmodus schont die Augen; bei 'System' passt er sich deinem Smartphone an.",
+   "yeni": "Der Dunkelmodus schont die Augen; bei „System“ passt er sich deinem Smartphone an.",
+   "sinif": "yazim",
+   "neden": "Almanca tırnak"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "Der eingegebene Einladungscode ist gespeichert. Wenn du {0} Minuten mit dem Chef kochst, erhalten beide {1} Minuten gutgeschrieben.",
+   "yeni": "Der eingegebene Einladungscode ist gespeichert. Wenn du {0} Minuten mit dem Chef kochst, erhaltet ihr beide je {1} Minuten gutgeschrieben.",
+   "sinif": "dogallik",
+   "neden": "\"beide\" kime ait belirsizdi; \"je\" eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "Code akzeptiert. Wenn du {0} Minuten mit dem Chef kochst, erhalten beide {1} Minuten.",
+   "yeni": "Code akzeptiert. Wenn du {0} Minuten mit dem Chef kochst, erhaltet ihr beide je {1} Minuten.",
+   "sinif": "dogallik",
+   "neden": "\"beide\" kime ait belirsizdi; \"je\" eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "Code akzeptiert. Beiden wurden {0} Minuten gutgeschrieben.",
+   "yeni": "Code akzeptiert. Euch beiden wurden je {0} Minuten gutgeschrieben.",
+   "sinif": "dogallik",
+   "neden": "\"Beiden\" kime ait belirsizdi; \"je\" eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Teile deinen Code. Wenn dein Freund ihn eingibt und {0} Minuten mit dem Chef kocht, erhalten beide je {1} Minuten.",
+   "yeni": "Teile deinen Code. Wenn dein Freund ihn eingibt und {0} Minuten mit dem Chef kocht, erhaltet ihr beide je {1} Minuten.",
+   "sinif": "dogallik",
+   "neden": "\"beide\" kime ait belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gün serisi",
+   "eski": "Tages-Serie",
+   "yeni": "Tage in Folge",
+   "sinif": "dogallik",
+   "neden": "\"Tages-Serie\" yapay; S827 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Görüntün ve sesin nereye gider?",
+   "eski": "Wohin gehen dein Video und Ton?",
+   "yeni": "Wohin gehen Bild und Ton?",
+   "sinif": "dilbilgisi",
+   "neden": "\"dein Video und Ton\" uyumsuz; S518 \"Bild und Ton\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hangi malzemeler olmasın?",
+   "eski": "Welche Zutaten magst du nicht?",
+   "yeni": "Welche Zutaten meidest du?",
+   "sinif": "anlam",
+   "neden": "Alerji de var; \"magst\" değil. S363 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "eski": "Koch",
+   "yeni": "Geselle",
+   "sinif": "terim",
+   "neden": "Lehrling, Geselle, Meister üçlüsü; \"Koch\" seviye değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa olmana {0} tabak kaldı.",
+   "eski": {
+    "one": "Noch {0} Gericht bis zum Koch.",
+    "other": "Noch {0} Gerichte bis zum Koch."
+   },
+   "yeni": {
+    "one": "Noch {0} Gericht bis zum Gesellen.",
+    "other": "Noch {0} Gerichte bis zum Gesellen."
+   },
+   "sinif": "terim",
+   "neden": "S343 ile aynı seviye adı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kameraya yakından göster",
+   "eski": "Zeig es nah in die Kamera",
+   "yeni": "Halte es nah an die Kamera",
+   "sinif": "dogallik",
+   "neden": "\"nah in die Kamera\" aksıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kamerayı çevir",
+   "eski": "Kamera drehen",
+   "yeni": "Kamera wechseln",
+   "sinif": "tutarlilik",
+   "neden": "S345 \"gewechselt\"; \"drehen\" elle çevirmek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Karnen",
+   "eski": "Deine Übersicht",
+   "yeni": "Dein Zeugnis",
+   "sinif": "anlam",
+   "neden": "Okul karnesi: Zeugnis"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kur ve şefi beklet",
+   "eski": "Einstellen und Chef pausieren",
+   "yeni": "Timer stellen, Chef pausieren",
+   "sinif": "anlam",
+   "neden": "\"Einstellen und Chef\" işe almak gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kısa teknik dersler. Şef ellerine bakar, tutuşunu ve hızını yerinde düzeltir.",
+   "eski": "Kurze Techniklektionen. Der Chef schaut auf deine Hände und korrigiert Griff sowie Tempo direkt vor Ort.",
+   "yeni": "Kurze Techniklektionen. Der Chef schaut auf deine Hände und korrigiert Griff und Tempo sofort.",
+   "sinif": "dogallik",
+   "neden": "\"vor Ort\" sözcük sözcük çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "Obst und Gemüse",
+   "yeni": "Obst und Kräuter",
+   "sinif": "anlam",
+   "neden": "Yeşillik ot demek; Gemüse ayrı grup"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "Gäste, Silvester oder Festtage: Wähle 2–4 Gerichte und die Servierzeit. Der Chef kocht alles pünktlich auf den Punkt.",
+   "yeni": "Gäste, Silvester oder Festtage: Wähle 2–4 Gerichte und die Servierzeit. Der Chef sorgt dafür, dass alles gleichzeitig fertig ist.",
+   "sinif": "anlam",
+   "neden": "Şef kendisi pişirmiyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşılamadı. Kodunu elle yazabilirsin: {0}",
+   "eski": "Konnte nicht geteilt werden. Du kannst deinen Code manuell eingeben: {0}",
+   "yeni": "Konnte nicht geteilt werden. Du kannst deinen Code auch selbst verschicken: {0}",
+   "sinif": "anlam",
+   "neden": "Kod girilmiyor, arkadaşa yazılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşım kartı: {0}",
+   "eski": "Teilkarte: {0}",
+   "yeni": "Karte zum Teilen: {0}",
+   "sinif": "anlam",
+   "neden": "\"Teilkarte\" parça kart demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeye başla",
+   "eski": "Kochvorgang starten",
+   "yeni": "Kochen starten",
+   "sinif": "dogallik",
+   "neden": "\"Kochvorgang\" resmî dil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığın yerden sürdürür.",
+   "eski": "Ich habe den Kochvorgang pausiert, da du die App verlassen hast. Wenn du zurückkehrst, macht der Chef genau dort weiter.",
+   "yeni": "Ich habe das Kochen pausiert, da du die App verlassen hast. Wenn du zurückkehrst, macht der Chef genau dort weiter.",
+   "sinif": "dogallik",
+   "neden": "\"Kochvorgang\" resmî dil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sesin geliyor",
+   "eski": "Ton ist an",
+   "yeni": "Du bist zu hören",
+   "sinif": "anlam",
+   "neden": "\"Ton ist an\" hoparlör açık demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Sofrato Tafelliste",
+   "yeni": "Sofrato-Tafelliste",
+   "sinif": "yazim",
+   "neden": "Bileşik adda tire gerekir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da",
+   "eski": "Auf Sofrato",
+   "yeni": "Mit Sofrato",
+   "sinif": "dogallik",
+   "neden": "Uygulama için \"auf\" uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da · {0}/{1} adım",
+   "eski": "Auf Sofrato · Schritt {0}/{1}",
+   "yeni": "Mit Sofrato · {0}/{1} Schritte",
+   "sinif": "anlam",
+   "neden": "Biten adım sayısı, adım numarası değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Ich koche {0}. Mit meinem Live-KI-Chef auf Sofrato: {1}",
+   "yeni": "Ich koche {0}. Mit meinem Live-KI-Chef Sofrato: {1}",
+   "sinif": "tutarlilik",
+   "neden": "S458 ile aynı kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Bei Sofrato gibt es einen Live-KI-Chef: Du stellst das Smartphone auf die Arbeitsplatte, er schaut in deinen Topf und erklärt Schritt für Schritt per Sprache. Gib in der App unter Konto > Einladungscode einfach {0} ein; nach deinen ersten {1} Min. erhalten wir beide jeweils {2} Min. geschenkt. https://{3}/i/davet",
+   "yeni": "Bei Sofrato gibt es einen Live-KI-Chef: Du stellst das Smartphone auf die Arbeitsplatte, er schaut in deinen Topf und erklärt Schritt für Schritt per Sprache. Gib in der App unter Konto > „Ich habe einen Einladungscode“ einfach {0} ein; nach deinen ersten {1} Min. erhalten wir beide jeweils {2} Min. geschenkt. https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "Düğmenin adı (S174) aynen anılmalı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süt ve yumurta",
+   "eski": "Milch & Ei",
+   "yeni": "Milch und Eier",
+   "sinif": "dogallik",
+   "neden": "Grup adında \"Ei\" tekil aksıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif kapakları ve şefin yüzü kıpırdar. Kapalıyken fotoğraf durur, daha az internet harcar.",
+   "eski": "Rezeptbilder und das Gesicht des Chefs bewegen sich. Wenn deaktiviert, bleiben Bilder statisch und sparen Daten.",
+   "yeni": "Rezeptbilder und das Gesicht des Chefs bewegen sich. Ausgeschaltet bleiben die Bilder still und es werden weniger Daten verbraucht.",
+   "sinif": "dogallik",
+   "neden": "Resimler veri tasarrufu yapıyor gibiydi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı eli",
+   "eski": "Süße Händchen",
+   "yeni": "Händchen für Süßes",
+   "sinif": "dilbilgisi",
+   "neden": "Deyim \"ein Händchen für\"; ek uyumu yanlıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tuzu az geldi, bir dahakine fırını 5 dakika erken aç…",
+   "eski": "Zu wenig Salz, nächstes Mal den Ofen 5 Minuten früher anheizen…",
+   "yeni": "Zu wenig Salz, nächstes Mal den Ofen 5 Minuten früher einschalten…",
+   "sinif": "terim",
+   "neden": "\"anheizen\" sobayı yakmak"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefini kullanmak için uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp tekrar dene.",
+   "eski": "Um den KI-Chef zu nutzen, muss der App Store deine Altersgruppe teilen. Bitte prüfe die Alterseinstellungen in deinem Store-Konto und versuche es erneut.",
+   "yeni": "Damit du den KI-Chef nutzen kannst, muss der Store deine Altersgruppe teilen. Bitte prüfe die Alterseinstellungen in deinem Store-Konto und versuche es erneut.",
+   "sinif": "anlam",
+   "neden": "Android kullanıcısı da görüyor",
+   "elestiri": "Askıda mastar: şefi kullanan mağaza gibi okunuyor (sv'de düzeltildi, burada kaldı)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarım dakika kadar sürebilir. Uygulamayı açık tut.",
+   "eski": "Kann etwa eine halbe Minute dauern. Bitte App geöffnet lassen.",
+   "yeni": "Kann etwa eine halbe Minute dauern. Lass die App geöffnet.",
+   "sinif": "hitap",
+   "neden": "S85 ile aynı hitap"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaten dolabında",
+   "eski": "Bereits in der Vorratskammer",
+   "yeni": "Bereits im Kühlschrank",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"Kühlschrank\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına bir malzeme ekle.",
+   "eski": "Füge zuerst eine Zutat zu deiner Vorratskammer hinzu.",
+   "yeni": "Füge zuerst eine Zutat zu deinem Kühlschrank hinzu.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"Kühlschrank\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına birkaç malzeme ekle.",
+   "eski": "Füge zuerst ein paar Zutaten zu deiner Vorratskammer hinzu.",
+   "yeni": "Füge zuerst ein paar Zutaten zu deinem Kühlschrank hinzu.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"Kühlschrank\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": {
+    "one": "{0} Freund hat deinen Code eingegeben; deine Zeit wird gutgeschrieben, sobald ihr mit dem Chef kocht.",
+    "other": "{0} Freunde haben deinen Code eingegeben; deine Zeit wird gutgeschrieben, sobald ihr mit dem Chef kocht."
+   },
+   "yeni": {
+    "one": "{0} Freund hat deinen Code eingegeben; deine Zeit wird gutgeschrieben, sobald er mit dem Chef kocht.",
+    "other": "{0} Freunde haben deinen Code eingegeben; deine Zeit wird gutgeschrieben, sobald sie mit dem Chef kochen."
+   },
+   "sinif": "anlam",
+   "neden": "Şefle pişirecek olan arkadaş, \"ihr\" değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} demet",
+   "eski": {
+    "one": "{0} Bund",
+    "other": "{0} Bünde"
+   },
+   "yeni": {
+    "one": "{0} Bund",
+    "other": "{0} Bund"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Ölçüde çoğul olmaz: 2 Bund Petersilie"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kişilik",
+   "eski": "Für {0}",
+   "yeni": "Für {0} Pers.",
+   "sinif": "anlam",
+   "neden": "\"Für 4\" yarım kalıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazmaya hazırlanıyor",
+   "eski": "Bereitet sich vor, das Rezept für {0} zu schreiben",
+   "yeni": "Rezept für {0} wird vorbereitet",
+   "sinif": "dogallik",
+   "neden": "Uzun ve yapay durum yazısı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": "{0} ist unvollständig: noch {1} Schritte. Tippe, um fortzufahren.",
+   "yeni": "{0} ist noch nicht fertig. Verbleibende Schritte: {1}. Tippe, um fortzufahren.",
+   "sinif": "dogallik",
+   "neden": "\"unvollständig\" yapay; \"1 Schritte\" de çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis bugün {1}",
+   "eski": {
+    "one": "{0} Gericht, serviert heute um {1}",
+    "other": "{0} Gerichte, serviert heute um {1}"
+   },
+   "yeni": {
+    "one": "{0} Gericht, Servierzeit heute um {1}",
+    "other": "{0} Gerichte, Servierzeit heute um {1}"
+   },
+   "sinif": "anlam",
+   "neden": "\"serviert\" yemek verilmiş gibi okunuyor",
+   "elestiri": "YENİ hâli bozuk: '2 Gerichte, Servieren heute um' dilbilgisine uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis yarın {1}",
+   "eski": {
+    "one": "{0} Gericht, serviert morgen um {1}",
+    "other": "{0} Gerichte, serviert morgen um {1}"
+   },
+   "yeni": {
+    "one": "{0} Gericht, Servierzeit morgen um {1}",
+    "other": "{0} Gerichte, Servierzeit morgen um {1}"
+   },
+   "sinif": "anlam",
+   "neden": "\"serviert\" yemek verilmiş gibi okunuyor",
+   "elestiri": "YENİ hâli bozuk: çıplak mastar 'Servieren morgen um'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis {1} {2}",
+   "eski": {
+    "one": "{0} Gericht, serviert {1} um {2}",
+    "other": "{0} Gerichte, serviert {1} um {2}"
+   },
+   "yeni": {
+    "one": "{0} Gericht, Servierzeit {1} um {2}",
+    "other": "{0} Gerichte, Servierzeit {1} um {2}"
+   },
+   "sinif": "anlam",
+   "neden": "\"serviert\" yemek verilmiş gibi okunuyor",
+   "elestiri": "YENİ hâli bozuk: çıplak mastar 'Servieren Samstag um'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk tabak",
+   "eski": "Erster Teller",
+   "yeni": "Erstes Gericht",
+   "sinif": "tutarlilik",
+   "neden": "Tabak rozetlerinde \"Gericht\" (S79)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.",
+   "eski": "Die ersten {0} Minuten Live-Chef kostenlos. Kein Konto erforderlich.",
+   "yeni": "Die ersten {0} Minuten mit dem Live-Chef sind kostenlos. Kein Konto erforderlich.",
+   "sinif": "fiyat",
+   "neden": "Yüklemi eksikti, ne bedava belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 18 yaş ve üstü için.",
+   "eski": "Chef ist ab 18 Jahren.",
+   "yeni": "Der Chef ist ab 18 Jahren.",
+   "sinif": "dilbilgisi",
+   "neden": "Tanımlık eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 3 dakikada tencerene bakar, kurtarma yolunu söyler.",
+   "eski": "Der Chef wirft in 3 Minuten einen Blick in deinen Topf und sagt dir, wie du es rettest.",
+   "yeni": "Der Chef schaut 3 Minuten lang in deinen Topf und sagt dir, wie du das Essen rettest.",
+   "sinif": "anlam",
+   "neden": "\"in 3 Minuten\" üç dakika sonra demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bakar, uyarır, zamanı tutar.",
+   "eski": "Der Chef schaut zu, gibt Tipps und stoppt die Zeit.",
+   "yeni": "Der Chef schaut zu, warnt dich und behält die Zeit im Blick.",
+   "sinif": "anlam",
+   "neden": "Uyarır eksikti; \"stoppt die Zeit\" süreyi durdurur gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef tencerene bakar, sesle adım adım anlatır, zamanı tutar. Dakikaların her abonelik ayının başında yenilenir.",
+   "eski": "Der Chef wirft einen Blick in deinen Topf, führt dich Schritt für Schritt per Sprache und stoppt die Zeit. Deine Minuten erneuern sich zu Beginn jedes Abo-Monats.",
+   "yeni": "Der Chef wirft einen Blick in deinen Topf, führt dich Schritt für Schritt per Sprache und behält die Zeit im Blick. Deine Minuten erneuern sich zu Beginn jedes Abo-Monats.",
+   "sinif": "anlam",
+   "neden": "\"stoppt die Zeit\" dakikaları durdurur gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bağlanıyor…",
+   "eski": "Chef verbindet…",
+   "yeni": "Chef wird verbunden…",
+   "sinif": "dilbilgisi",
+   "neden": "\"Chef verbindet\" nesnesiz kalıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "Der Chef wartet, deine Zeit läuft nicht weiter. Nach Ablauf kehrt er automatisch zurück; du kannst ihn auch jederzeit rufen.",
+   "yeni": "Der Chef wartet, deine Zeit läuft nicht weiter. Nach Ablauf des Timers kehrt er automatisch zurück; du kannst ihn auch jederzeit rufen.",
+   "sinif": "anlam",
+   "neden": "Hangi sürenin dolduğu belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef dolabına bakıp 4 yemek önerir; seçtiğini adım adım birlikte pişirirsiniz.",
+   "eski": "Der Chef schaut in deinen Kühlschrank und schlägt 4 Gerichte vor; kocht eure Auswahl Schritt für Schritt gemeinsam.",
+   "yeni": "Der Chef schaut in deinen Kühlschrank und schlägt 4 Gerichte vor; deine Auswahl kocht ihr Schritt für Schritt gemeinsam.",
+   "sinif": "dilbilgisi",
+   "neden": "Emir gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef fotoğrafa bakıyor…",
+   "eski": "Chef schaut sich das Foto an …",
+   "yeni": "Chef schaut sich das Foto an…",
+   "sinif": "bicim",
+   "neden": "Öteki satırlarda boşluksuz üç nokta"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle sofrayı yönet",
+   "eski": "Tafel mit dem Chef managen",
+   "yeni": "Tafel mit dem Chef meistern",
+   "sinif": "dogallik",
+   "neden": "\"managen\" iş dili"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "şefe sor",
+   "eski": "chef fragen",
+   "yeni": "Chef fragen",
+   "sinif": "yazim",
+   "neden": "Almancada ad büyük harfle yazılır"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "mantar",
+   "eski": {
+    "ad": "Pilz",
+    "es": [
+     "Pilze",
+     "Champignon",
+     "Champignons",
+     "Speisepilz"
+    ]
+   },
+   "yeni": {
+    "ad": "Pilze",
+    "es": [
+     "Pilz",
+     "Champignon",
+     "Champignons",
+     "Speisepilz"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "bezelye",
+   "eski": {
+    "ad": "Erbse",
+    "es": [
+     "Erbsen",
+     "Gartenerbse"
+    ]
+   },
+   "yeni": {
+    "ad": "Erbsen",
+    "es": [
+     "Erbse",
+     "Gartenerbse"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "taze fasulye",
+   "eski": {
+    "ad": "Grüne Bohne",
+    "es": [
+     "Grüne Bohnen",
+     "Buschbohnen",
+     "Stangenbohnen",
+     "Fisolen"
+    ]
+   },
+   "yeni": {
+    "ad": "Grüne Bohnen",
+    "es": [
+     "Grüne Bohne",
+     "Buschbohnen",
+     "Stangenbohnen",
+     "Fisolen"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "karides",
+   "eski": {
+    "ad": "Garnele",
+    "es": [
+     "Garnelen",
+     "Prawns",
+     "Shrimps",
+     "Krabben"
+    ]
+   },
+   "yeni": {
+    "ad": "Garnelen",
+    "es": [
+     "Garnele",
+     "Prawns",
+     "Shrimps",
+     "Krabben"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "yumurta",
+   "eski": {
+    "ad": "Ei",
+    "es": [
+     "Eier",
+     "Hühnerei",
+     "Hühnereier"
+    ]
+   },
+   "yeni": {
+    "ad": "Eier",
+    "es": [
+     "Ei",
+     "Hühnerei",
+     "Hühnereier"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "mercimek",
+   "eski": {
+    "ad": "Linse",
+    "es": [
+     "Linsen",
+     "Rote Linsen",
+     "Tellerlinsen"
+    ]
+   },
+   "yeni": {
+    "ad": "Linsen",
+    "es": [
+     "Linse",
+     "Rote Linsen",
+     "Tellerlinsen"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "nohut",
+   "eski": {
+    "ad": "Kichererbse",
+    "es": [
+     "Kichererbsen"
+    ]
+   },
+   "yeni": {
+    "ad": "Kichererbsen",
+    "es": [
+     "Kichererbse"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "bisküvi",
+   "eski": {
+    "ad": "Keks",
+    "es": [
+     "Kekse",
+     "Plätzchen"
+    ]
+   },
+   "yeni": {
+    "ad": "Kekse",
+    "es": [
+     "Keks",
+     "Plätzchen"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "zeytin",
+   "eski": {
+    "ad": "Olive",
+    "es": [
+     "Oliven",
+     "Schwarze Oliven",
+     "Grüne Oliven"
+    ]
+   },
+   "yeni": {
+    "ad": "Oliven",
+    "es": [
+     "Olive",
+     "Schwarze Oliven",
+     "Grüne Oliven"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "asma yaprağı",
+   "eski": {
+    "ad": "Weinblatt",
+    "es": [
+     "Weinblätter",
+     "Weinlaub"
+    ]
+   },
+   "yeni": {
+    "ad": "Weinblätter",
+    "es": [
+     "Weinblatt",
+     "Weinlaub"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "karanfil",
+   "eski": {
+    "ad": "Nelke",
+    "es": [
+     "Nelken",
+     "Gewürznelke",
+     "Gewürznelken"
+    ]
+   },
+   "yeni": {
+    "ad": "Nelken",
+    "es": [
+     "Nelke",
+     "Gewürznelke",
+     "Gewürznelken"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "çilek",
+   "eski": {
+    "ad": "Erdbeere",
+    "es": [
+     "Erdbeeren"
+    ]
+   },
+   "yeni": {
+    "ad": "Erdbeeren",
+    "es": [
+     "Erdbeere"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "ceviz",
+   "eski": {
+    "ad": "Walnuss",
+    "es": [
+     "Walnüsse",
+     "Walnusskerne"
+    ]
+   },
+   "yeni": {
+    "ad": "Walnüsse",
+    "es": [
+     "Walnuss",
+     "Walnusskerne"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "fındık",
+   "eski": {
+    "ad": "Haselnuss",
+    "es": [
+     "Haselnüsse",
+     "Haselnusskerne"
+    ]
+   },
+   "yeni": {
+    "ad": "Haselnüsse",
+    "es": [
+     "Haselnuss",
+     "Haselnusskerne"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "yer fıstığı",
+   "eski": {
+    "ad": "Erdnuss",
+    "es": [
+     "Erdnüsse",
+     "Erdnusskerne"
+    ]
+   },
+   "yeni": {
+    "ad": "Erdnüsse",
+    "es": [
+     "Erdnuss",
+     "Erdnusskerne"
+    ]
+   },
+   "sinif": "dogallik",
+   "neden": "Dolap ve listede çoğul söylenir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "Nährwerte",
+   "yeni": "Ernährung",
+   "sinif": "elestiri",
+   "neden": "Diyet seçimi ve vegan/vejetaryen etiketlerinin başlığı; 'Nährwerte' besin değeri demek (da/nb'de düzeltildi)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "Alle",
+   "yeni": "Alles",
+   "sinif": "elestiri",
+   "neden": "Yalnız beslenme seçeneği olarak kullanılıyor: her şeyi yerim; 'Alle' herkes/hepsi (kişiler)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bunları içeren tarifler vitrine çıkmaz; şef uyarır ve ikame önerir.",
+   "eski": "Rezepte mit diesen Zutaten werden ausgeblendet; der Chef warnt dich und schlägt Alternativen vor.",
+   "yeni": "Rezepte mit diesen Zutaten werden nicht hervorgehoben; der Chef warnt dich und schlägt Alternativen vor.",
+   "sinif": "elestiri",
+   "neden": "Tarifler gizlenmiyor, yalnız öne çıkarılmıyor; alerjisi olan yanlış güvenir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "Krebstiere",
+   "yeni": "Krebs- und Weichtiere",
+   "sinif": "elestiri",
+   "neden": "Alerjen: 'Krebstiere' midye ve kalamarı dışlıyor (AB listesinde Weichtiere ayrı); nl/nb'de genişletildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme süren bitti.",
+   "eski": "Deine Testphase ist abgelaufen.",
+   "yeni": "Deine Testzeit ist aufgebraucht.",
+   "sinif": "elestiri",
+   "neden": "Dakikalar tükendi; 'abgelaufen' öteki süre metinlerinde 'aufgebraucht' yapıldı, burada kaldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ayki ücretsiz canlı şef süren bitti. Yeni ayda yenilenir.",
+   "eski": "Deine kostenlose Live-Chef-Zeit für diesen Monat ist vorbei. Sie erneuert sich im nächsten Monat.",
+   "yeni": "Deine kostenlose Live-Chef-Zeit für diesen Monat ist aufgebraucht. Sie erneuert sich im nächsten Monat.",
+   "sinif": "elestiri",
+   "neden": "Öteki süre metinleriyle aynı fiil: aufgebraucht"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Dein Chef-Guthaben für heute ist aufgebraucht. Du kannst Zutaten manuell eintippen.",
+   "yeni": "Dein Tageslimit für den Chef ist erreicht. Du kannst Zutaten manuell eintippen.",
+   "sinif": "elestiri",
+   "neden": "'Chef-Guthaben' canlı şef dakikası sanılır; öteki kotalar 'Tageslimit'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Der Live-Chef ist heute sehr beschäftigt. Versuche es morgen wieder.",
+   "yeni": "Der Live-Chef ist heute stark ausgelastet. Versuche es morgen wieder.",
+   "sinif": "elestiri",
+   "neden": "'Sehr beschäftigt' meşgul insan aşçı gibi; tarif okumada 'stark ausgelastet'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Der Live-Chef ist heute sehr gefragt. Morgen sind wir wieder für dich da.",
+   "yeni": "Der Live-Chef ist heute stark ausgelastet. Morgen sind wir wieder für dich da.",
+   "sinif": "elestiri",
+   "neden": "Aynı durum için tek söyleyiş: 'stark ausgelastet'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Der Chef ist heute sehr beschäftigt. Wir sind morgen wieder für dich da.",
+   "yeni": "Der Chef ist heute stark ausgelastet. Wir sind morgen wieder für dich da.",
+   "sinif": "elestiri",
+   "neden": "'Sehr beschäftigt' meşgul insan aşçı gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kutuya uzun basıp Yapıştır'a dokun.",
+   "eski": "Halte das Feld gedrückt und tippe auf Einfügen.",
+   "yeni": "Halte das Feld gedrückt und tippe auf „Einfügen“.",
+   "sinif": "elestiri",
+   "neden": "Düğme adı burada tırnaksız; aynı dilde öteki cümlelerde tırnaklı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun",
+   "eski": "Tippe in der App auf Teilen und dann auf Link kopieren",
+   "yeni": "Tippe in der App auf „Teilen“ und dann auf „Link kopieren“",
+   "sinif": "elestiri",
+   "neden": "Düğme adı burada tırnaksız; aynı dilde öteki cümlelerde tırnaklı; 'dann auf Link kopieren' okunmuyor"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "İnce çubuk",
+   "eski": "Dünner Schlägel",
+   "yeni": "Dünner Stock",
+   "sinif": "elestiri",
+   "neden": "Aynı çubuk vuruş özetinde 'dünner Stock', burada 'Schlägel' (tokmak)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Wenn du kein Abo möchtest, kannst du einfach nur Minuten kaufen.",
+   "yeni": "Wenn du kein Abo möchtest, kannst du Minuten als Einmalkauf holen.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan aylık dakikalar sonraki aya geçmez.",
+   "eski": "Die Zahlung wird bei Kaufbestätigung über dein {0}-Konto abgerechnet. Das Abo verlängert sich automatisch zum gleichen Preis, wenn du nicht mindestens 24 Stunden vor Ablauf kündigst. Verwalten und kündigen kannst du es in deinen {1}-Abo-Einstellungen. Nicht genutzte monatliche Minuten verfallen am Monatsende.",
+   "yeni": "Die Zahlung wird bei Kaufbestätigung über dein {0}-Konto abgerechnet. Das Abo verlängert sich automatisch zum gleichen Preis, wenn du nicht mindestens 24 Stunden vor Ablauf kündigst. Verwalten und kündigen kannst du es in deinen {1}-Abo-Einstellungen. Nicht genutzte monatliche Minuten werden nicht in den nächsten Monat übertragen.",
+   "neden": "\"Ay sonu\" abonelik ayıyla çelişir; kaynak \"sonraki aya geçmez\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
+   "eski": "Die Zahlung erfolgt nach Kaufbestätigung über dein {0}-Konto. Das Abo verlängert sich automatisch zum gleichen Preis, wenn es nicht mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums gekündigt wird. Verwaltung und Kündigung in den {1}-Abo-Einstellungen. Nicht genutzte Minuten verfallen am Monatsende.",
+   "yeni": "Die Zahlung erfolgt nach Kaufbestätigung über dein {0}-Konto. Das Abo verlängert sich automatisch zum gleichen Preis, wenn es nicht mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums gekündigt wird. Verwaltung und Kündigung in den {1}-Abo-Einstellungen. Nicht genutzte Minuten werden nicht in den nächsten Monat übertragen.",
+   "neden": "\"Ay sonu\" abonelik ayıyla çelişir; kaynak \"sonraki aya geçmez\""
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Alıştırma kayıtların ve notaların telefonda değerlendirilir, telefondan çıkmaz. Canlı hocayla derste sesin, kamera kareleri ve telefonun ölçüm raporu hocaya gider; Müzik Hocam bunları kaydetmez. Google, kötüye kullanımı önlemek için gönderilenleri 55 güne kadar saklayabilir.",
+   "eski": "Deine Übungsaufnahmen und Töne werden direkt auf deinem Handy ausgewertet und verlassen es nicht. In einer Live-Lektion gehen deine Stimme, Kamerabilder und der Handy-Bericht an den Lehrer; Mein Musiklehrer speichert sie nicht. Google kann gesendete Daten bis zu 55 Tage aufbewahren, um Missbrauch zu verhindern.",
+   "yeni": "Deine Übungsaufnahmen und Töne werden direkt auf deinem Handy ausgewertet und verlassen es nicht. In einer Live-Lektion gehen deine Stimme, Kamerabilder und der Messbericht deines Handys an den Lehrer; Mein Musiklehrer speichert sie nicht. Google kann gesendete Daten bis zu 55 Tage aufbewahren, um Missbrauch zu verhindern.",
+   "neden": "\"Handy-Bericht\" ölçüm raporu olduğunu söylemiyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez.",
+   "eski": "Das Mikrofon wird verwendet, damit du dem Chef Fragen stellen kannst. Sofrato speichert den Ton nicht.",
+   "yeni": "Das Mikrofon wird verwendet, damit du dem Chef per Sprache Fragen stellen kannst. Sofrato speichert den Ton nicht.",
+   "neden": "\"Sesle\" eksik; J2 iPhone yazısı da aynı"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "Düm",
+   "soru": "Vuruş adı \"Doum\"da birleştirildi (4 satırda öyleydi); Almancada \"Dum\" ve \"Düm\" de yazılıyor olabilir.",
+   "kaynak": "bulunamadı (1 arama, sayfa okunmadı)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef",
+   "soru": "\"Chef\" Almancada patron demek, aşçı \"Koch/Küchenchef\". Plan ve marka adı olduğu için bütün metinlerde bırakıldı; karar ürün sahibinin.",
+   "kaynak": "kaynak aranmadı, genel dil bilgisi"
+  },
+  {
+   "uygulama": "muzik-hocam",
+   "anahtar": "majör",
+   "soru": "Kod kök ile türü boşlukla birleştiriyor: \"C Dur\" çıkıyor; Almancada \"C-Dur\" yazılır, sözlükten düzelmez.",
+   "kaynak": "enstruman/uygulama/src/muzik/nota.ts satır 94"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "taze nane",
+   "soru": "\"Minze\" ve \"Pfefferminze\" hem taze (Z72) hem kuru nanede (Z100) eş anlamlı; hangisi seçilecek belirsiz.",
+   "kaynak": "malzemeler.json"
+  }
+ ],
+ "kaynaklar": []
+}

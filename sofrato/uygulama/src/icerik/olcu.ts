@@ -6,7 +6,7 @@
 // yemek kaşığı 15 ml, tatlı kaşığı 5 ml (İngilizce teaspoon; 500 g una 1-1,5 tatlı kaşığı tuz ancak böyle tutar). Bardakla
 // ölçülen kuru malzeme (un, şeker, pirinç...) metrikte gramla yazılır.
 import { sayiYereli } from "../dil/bicim";
-import { m, sagdanMi, tn } from "../dil/dil";
+import { dil, m, sagdanMi, tn } from "../dil/dil";
 import type { Malzeme, Tarif } from "./tipler";
 
 export type OlcuSistemi = "tr" | "metrik" | "abd";
@@ -170,8 +170,9 @@ function sayiDil(x: number): string {
   if (k) return !tam ? k : sagdanMi() ? `\u2066${tamYazi}${k}\u2069` : `${tamYazi}${k}`;
   return new Intl.NumberFormat(sayiYereli(), { maximumFractionDigits: 2 }).format(x);
 }
-// Birden küçük miktar tekil okunur ("½ cup", "¾ cup").
-const yaz = (anahtar: string, x: number) => tn(anahtar, x > 0 && x < 1 ? 1 : x, sayiDil(x));
+// Birden küçük miktar tekil okunur ("½ cup", "¾ cup"). Bu dillerde ise kesirden sonra adın ayrı biçimi gelir ("½ стакана").
+const KESIR_BICIMLI = new Set(["ru", "uk", "cs", "sk", "pl"]);
+const yaz = (anahtar: string, x: number) => tn(anahtar, x > 0 && x < 1 && !KESIR_BICIMLI.has(dil()) ? 1 : x, sayiDil(x));
 const ceyrek = (x: number) => Math.max(0.25, Math.round(x * 4) / 4);
 /** ABD ölçü kapları çeyrek, üçte bir ve yarımdır: en yakınına, tam ortadaysa büyüğüne. */
 const KAPLAR = [0, 0.25, 0.33, 0.5, 0.67, 0.75, 1];

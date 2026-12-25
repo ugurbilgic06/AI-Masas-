@@ -1,0 +1,1027 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu gir, ikinize de {0}'ar dk.",
+   "eski": "Introdu codul prietenului tău, câte {0} min pentru amândoi.",
+   "yeni": "Introdu codul prietenului tău și primiți câte {0} min fiecare.",
+   "sinif": "dogallik",
+   "neden": "\"câte … pentru amândoi\" bozuk; her birine demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Arkadaşının kodunu yaz. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Scrie codul prietenului tău. După ce gătești {0} minute cu chef-ul, amândoi primiți câte {1} minute.",
+   "yeni": "Scrie codul prietenului tău. După ce gătești {0} minute cu chef-ul, amândoi primiți câte {1} min.",
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de minute\" gerekir; \"min\" her sayıya uyar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Açtıklarımı alındı say ({0})",
+   "eski": "Marchează ca luate pe cele deschise ({0})",
+   "yeni": "Marchează cele deschise ca luate ({0})",
+   "sinif": "dilbilgisi",
+   "neden": "Söz dizimi bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bardak (cup), ons ve °F",
+   "eski": "Cup, uncii și °F",
+   "yeni": "Căni (cup), uncii și °F",
+   "sinif": "tutarlilik",
+   "neden": "Tariflerde ölçü \"cană\" yazılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.",
+   "eski": "Apasă pe „Adaugă la favorite” la o rețetă care îți place; va rămâne aici și în Bucătărie.",
+   "yeni": "Atinge „Adaugă la favorite” la o rețetă care îți place; va rămâne aici și în Bucătărie.",
+   "sinif": "tutarlilik",
+   "neden": "Dokunma fiili çoğunlukla \"atinge\"; tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "Nu ai mai vorbit de ceva timp, așa că l-am pus pe chef în pauză. Revine când vorbești sau apeși Continuă.",
+   "yeni": "Nu ai mai vorbit de ceva timp, așa că l-am pus pe chef în pauză. Revine când vorbești sau atingi Continuă.",
+   "sinif": "tutarlilik",
+   "neden": "Dokunma fiili çoğunlukla \"atinge\"; tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizsin. Yarım dakika içinde şefi beklemeye alacağım; konuşunca geri gelir.",
+   "eski": "Ești în tăcere de ceva vreme. În 30 de secunde îl pun pe chef în pauză; va reveni când vorbești.",
+   "yeni": "Nu ai mai vorbit de ceva timp. Peste o jumătate de minut îl pun pe chef în pauză; revine când vorbești.",
+   "sinif": "dogallik",
+   "neden": "\"Ești în tăcere\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ayki canlı şef süren doldu.",
+   "eski": "Timpul tău cu chef-ul live pentru luna aceasta a expirat.",
+   "yeni": "Timpul tău cu chef-ul live pentru luna aceasta s-a terminat.",
+   "sinif": "anlam",
+   "neden": "\"a expirat\" geçerliliği bitti demek; süre kullanılıp bitti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ayki süren doldu.",
+   "eski": "Timpul tău pentru luna aceasta a expirat.",
+   "yeni": "Timpul tău pentru luna aceasta s-a terminat.",
+   "sinif": "anlam",
+   "neden": "\"a expirat\" geçerliliği bitti demek; süre kullanılıp bitti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ağdan bugünkü ücretsiz süre doldu. Yarın tekrar dene.",
+   "eski": "Timpul gratuit de azi pentru această rețea a expirat. Încearcă din nou mâine.",
+   "yeni": "Timpul gratuit de azi pentru această rețea s-a terminat. Încearcă din nou mâine.",
+   "sinif": "anlam",
+   "neden": "\"a expirat\" geçerliliği bitti demek; süre kullanılıp bitti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
+   "eski": "Limita de citire a rețetelor pentru această rețea a fost atinsă astăzi. Încearcă din nou mâine.",
+   "yeni": "Limita de scanare a rețetelor pentru această rețea a fost atinsă astăzi. Încearcă din nou mâine.",
+   "sinif": "tutarlilik",
+   "neden": "Özellik her yerde \"scanare\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihaza bir kerelik ücretsiz canlı şef süresi.",
+   "eski": "Timp gratuit unic cu chef-ul live pentru acest dispozitiv.",
+   "yeni": "Timp gratuit cu chef-ul live, acordat o singură dată pe acest dispozitiv.",
+   "sinif": "dogallik",
+   "neden": "\"Timp gratuit unic\" kalıp çeviri, anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti.",
+   "eski": "Timpul gratuit cu chef-ul live pe acest dispozitiv a fost doar o dată.",
+   "yeni": "Timpul gratuit cu chef-ul live s-a acordat o singură dată pe acest dispozitiv.",
+   "sinif": "dilbilgisi",
+   "neden": "\"a fost doar o dată\" bozuk cümle"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu cihazdaki ücretsiz canlı şef süresi tek seferlikti. Bir arkadaşını davet edersen ikinize de {0}'ar dakika eklenir.",
+   "eski": "Timpul gratuit cu chef-ul live pe acest dispozitiv a fost doar o dată. Dacă inviți un prieten, primiți amândoi câte {0} minute.",
+   "yeni": {
+    "one": "Timpul gratuit cu chef-ul live s-a acordat o singură dată pe acest dispozitiv. Dacă inviți un prieten, primiți amândoi câte {0} minut.",
+    "few": "Timpul gratuit cu chef-ul live s-a acordat o singură dată pe acest dispozitiv. Dacă inviți un prieten, primiți amândoi câte {0} minute.",
+    "other": "Timpul gratuit cu chef-ul live s-a acordat o singură dată pe acest dispozitiv. Dacă inviți un prieten, primiți amândoi câte {0} de minute."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Bozuk cümle; 20 ve üstünde \"de minute\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif {0} değil.",
+   "eski": "Această rețetă nu este {0}.",
+   "yeni": "Această rețetă nu este potrivită pentru regimul {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "\"rețetă nu este vegetarian\" cinsiyet uyumsuzluğu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifi bitirmene yaklaşık {0} dakika kaldı.",
+   "eski": "Mai ai aproximativ {0} minute până termini această rețetă.",
+   "yeni": {
+    "one": "Mai ai aproximativ {0} minut până termini această rețetă.",
+    "few": "Mai ai aproximativ {0} minute până termini această rețetă.",
+    "other": "Mai ai aproximativ {0} de minute până termini această rețetă."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de minute\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "Această rețetă conține {0}, ingredient pe care îl eviți.",
+   "yeni": "Această rețetă conține {0}, de pe lista ta de ingrediente evitate.",
+   "sinif": "dilbilgisi",
+   "neden": "Birden çok malzemede tekil \"ingredient\" uymuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu.",
+   "eski": "Ți-ai consumat limita de scanare a rețetelor pentru azi.",
+   "yeni": "Ai atins limita de scanare a rețetelor pentru azi.",
+   "sinif": "dogallik",
+   "neden": "\"a consuma limita\" denmez; limite ulaşılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "eski": "Ți-ai consumat limita de scanare a rețetelor pentru azi. Poți scana din nou mâine.",
+   "yeni": "Ai atins limita de scanare a rețetelor pentru azi. Poți scana din nou mâine.",
+   "sinif": "dogallik",
+   "neden": "\"a consuma limita\" denmez; limite ulaşılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Ți-ai epuizat limita de chef pentru azi. Poți adăuga ingredientele tastându-le.",
+   "yeni": "Ai atins limita de solicitări către chef pentru azi. Poți adăuga ingredientele tastându-le.",
+   "sinif": "dogallik",
+   "neden": "\"limita de chef\" anlaşılmıyor (chef = keyif)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Chef-ul live este foarte ocupat astăzi. Încearcă din nou mâine.",
+   "yeni": "Chef-ul live este foarte solicitat astăzi. Încearcă din nou mâine.",
+   "sinif": "anlam",
+   "neden": "\"ocupat\" meşgul insan gibi; hizmet yoğunluğu \"solicitat\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Chef-ul live este foarte ocupat astăzi. Ne vedem din nou mâine.",
+   "yeni": "Chef-ul live este foarte solicitat astăzi. Ne vedem din nou mâine.",
+   "sinif": "anlam",
+   "neden": "\"ocupat\" meşgul insan gibi; hizmet yoğunluğu \"solicitat\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Chef-ul este foarte ocupat astăzi. Ne revedem mâine.",
+   "yeni": "Chef-ul este foarte solicitat astăzi. Ne revedem mâine.",
+   "sinif": "anlam",
+   "neden": "\"ocupat\" meşgul insan gibi; hizmet yoğunluğu \"solicitat\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti",
+   "eski": "Timpul tău cu chef-ul în direct s-a terminat",
+   "yeni": "Timpul tău cu chef-ul live s-a terminat",
+   "sinif": "tutarlilik",
+   "neden": "Her yerde \"chef-ul live\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.",
+   "eski": "Timpul cu chef-ul în direct s-a terminat. Adaugă timp pentru a vorbi din nou cu chef-ul.",
+   "yeni": "Timpul tău cu chef-ul live s-a terminat. Adaugă timp pentru a vorbi din nou cu chef-ul.",
+   "sinif": "tutarlilik",
+   "neden": "Her yerde \"chef-ul live\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dakikaların hazır.",
+   "eski": "Minutele tale sunt gata.",
+   "yeni": "Minutele tale te așteaptă.",
+   "sinif": "anlam",
+   "neden": "\"sunt gata\" dakikaların bitti diye okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet yazısı kopyalandı. İstediğin yere yapıştırabilirsin.",
+   "eski": "Mesajul de invitație a fost copiat. Îl poți trimite unde dorești.",
+   "yeni": "Mesajul de invitație a fost copiat. Îl poți lipi unde dorești.",
+   "sinif": "anlam",
+   "neden": "Yapıştır; \"trimite\" gönder demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme tarif okuma hakkını kullandın.",
+   "eski": "Ți-ai folosit scanarea gratuită de probă a rețetelor.",
+   "yeni": "Ți-ai folosit scanările de probă pentru rețete.",
+   "sinif": "dogallik",
+   "neden": "\"scanarea gratuită de probă a rețetelor\" yığma tamlama"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolabına en fazla {0} malzeme ekleyebilirsin.",
+   "eski": "Poți adăuga cel mult {0} ingrediente în frigider.",
+   "yeni": {
+    "one": "Poți adăuga cel mult {0} ingredient în frigider.",
+    "few": "Poți adăuga cel mult {0} ingrediente în frigider.",
+    "other": "Poți adăuga cel mult {0} de ingrediente în frigider."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "40 sayısında \"de ingrediente\" zorunlu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dolapta en çok {0} malzeme olabilir.",
+   "eski": "Pot fi cel mult {0} ingrediente în frigider.",
+   "yeni": {
+    "one": "În frigider poate fi cel mult {0} ingredient.",
+    "few": "În frigider pot fi cel mult {0} ingrediente.",
+    "other": "În frigider pot fi cel mult {0} de ingrediente."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "40 sayısında \"de ingrediente\" zorunlu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "Minutele suplimentare sunt o achiziție unică și nu încep un abonament. Plata se debitează din contul {0} la confirmarea achiziției. Nu expiră: se consumă mai întâi minutele lunare sau gratuite, apoi cele suplimentare.",
+   "yeni": "Minutele suplimentare sunt o achiziție unică și nu activează un abonament. Suma se debitează din contul {0} la confirmarea achiziției. Nu expiră: se consumă mai întâi minutele lunare sau gratuite, apoi cele suplimentare.",
+   "sinif": "fiyat",
+   "neden": "\"nu încep un abonament\" kalıp; hesaptan tutar çekilir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Eksik: {0}",
+   "eski": "Lipsesc: {0}",
+   "yeni": "Lipsă: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "Tek malzemede çoğul \"Lipsesc\" uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Elle yoğurmak ve tabağı şık sunmak.",
+   "eski": "Frământat manual și plating elegant.",
+   "yeni": "Frământare manuală și aranjare elegantă în farfurie.",
+   "sinif": "terim",
+   "neden": "\"plating\" çevrilmemiş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hamur ve tabak",
+   "eski": "Aluat și plating",
+   "yeni": "Aluat și aranjare în farfurie",
+   "sinif": "terim",
+   "neden": "\"plating\" çevrilmemiş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, her şey silinir",
+   "eski": "Sigur? Apasă din nou și totul se va șterge",
+   "yeni": "Sigur? Atinge din nou și totul se va șterge",
+   "sinif": "tutarlilik",
+   "neden": "Dokunma fiili çoğunlukla \"atinge\"; tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, şefin hafızası silinir",
+   "eski": "Ești sigur? Apasă din nou și memoria chef-ului va fi ștearsă",
+   "yeni": "Sigur? Atinge din nou și memoria chef-ului va fi ștearsă",
+   "sinif": "hitap",
+   "neden": "\"Ești sigur?\" yalnız erkeğe; öbürleri \"Sigur?\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin olamadıklarımı aşağıda gösterdim; dokununca eklenir.",
+   "eski": "Ingredientele incerte sunt afișate mai jos; atinge pentru a le adăuga.",
+   "yeni": "Ingredientele de care nu eram sigur sunt mai jos; atinge pentru a le adăuga.",
+   "sinif": "anlam",
+   "neden": "\"Ingredientele incerte\" belirsiz malzeme demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.",
+   "eski": "Fotografia este procesată doar pe telefonul tău; nu ajunge nicăieri fără acordul tău.",
+   "yeni": "Fotografia este procesată doar pe telefonul tău; nu ajunge nicăieri dacă nu o distribui tu.",
+   "sinif": "anlam",
+   "neden": "Paylaşmadıkça; onay değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraflar okunamadı. En çok 3 fotoğraf seçip tekrar dener misin?",
+   "eski": "Fotografiile nu au putut fi citite. Poți selecta cel mult 3 fotografii și să încerci din nou?",
+   "yeni": "Fotografiile nu au putut fi citite. Alegi cel mult 3 fotografii și încerci din nou?",
+   "sinif": "dilbilgisi",
+   "neden": "\"Poți selecta … și să încerci\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gece acıktın mı? Hafif bir şey bulalım.",
+   "eski": "Ți-e foame la noapte? Hai să găsim ceva ușor.",
+   "yeni": "Te-a apucat foamea noaptea? Hai să găsim ceva ușor.",
+   "sinif": "anlam",
+   "neden": "\"Ți-e foame la noapte?\" bu gece acıkacak mısın demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "Codul de invitație introdus este înregistrat. După ce gătești {0} minute cu chef-ul, amândoi veți primi câte {1} minute.",
+   "yeni": "Codul de invitație introdus este înregistrat. După ce gătești {0} minute cu chef-ul, amândoi veți primi câte {1} min.",
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de minute\" gerekir; \"min\" her sayıya uyar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "Cod acceptat. După ce gătești {0} minute cu chef-ul, amândoi veți primi câte {1} minute.",
+   "yeni": "Cod acceptat. După ce gătești {0} minute cu chef-ul, amândoi veți primi câte {1} min.",
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de minute\" gerekir; \"min\" her sayıya uyar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "Cod acceptat. Amândoi ați primit câte {0} minute.",
+   "yeni": {
+    "one": "Cod acceptat. Amândoi ați primit câte {0} minut.",
+    "few": "Cod acceptat. Amândoi ați primit câte {0} minute.",
+    "other": "Cod acceptat. Amândoi ați primit câte {0} de minute."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de minute\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodunu paylaş. Arkadaşın uygulamada kodunu girip {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenir.",
+   "eski": "Distribuie codul. Când prietenul tău îl introduce și gătește {0} minute cu chef-ul, amândoi primiți câte {1} minute.",
+   "yeni": "Distribuie codul. Când prietenul tău îl introduce și gătește {0} minute cu chef-ul, amândoi primiți câte {1} min.",
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de minute\" gerekir; \"min\" her sayıya uyar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Pe Sofrato ai un chef AI live: pui telefonul pe blat, el se uită în oală și te ghidează vocal, pas cu pas. Scrie {0} în aplicație la Cont > Am cod de invitație; după primele tale {1} minute, amândoi primim câte {2} minute. https://{3}/i/davet",
+   "yeni": "Pe Sofrato ai un chef AI live: pui telefonul pe blat, el se uită în oală și te ghidează vocal, pas cu pas. Scrie {0} în aplicație la Cont > Am un cod de invitație; după primele tale {1} minute, amândoi primim câte {2} min. https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "Düğme adı birebir değildi (S174); \"de minute\" sorunu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} davetin de ödüllendi. Paylaşmaya devam edebilirsin; arkadaşın yine {1} dakika kazanır.",
+   "eski": "Toate cele {0} invitații au fost recompensate. Poți continua să distribui; prietenul tău primește în continuare {1} minute.",
+   "yeni": {
+    "one": "Invitația ta ({0}) a fost recompensată. Poți continua să distribui; prietenul tău primește în continuare {1} min.",
+    "few": "Toate cele {0} invitații au fost recompensate. Poți continua să distribui; prietenul tău primește în continuare {1} min.",
+    "other": "Toate cele {0} de invitații au fost recompensate. Poți continua să distribui; prietenul tău primește în continuare {1} min."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de\" gerekir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ya da arkadaşını davet et: ikinize {0}'ar dk",
+   "eski": "Sau invită un prieten: câte {0} min pentru amândoi",
+   "yeni": "Sau invită un prieten: primiți câte {0} min fiecare",
+   "sinif": "dogallik",
+   "neden": "\"câte … pentru amândoi\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "Câte {0} minute cu chef-ul live pentru amândoi.",
+   "yeni": {
+    "one": "Câte {0} minut cu chef-ul live pentru fiecare.",
+    "few": "Câte {0} minute cu chef-ul live pentru fiecare.",
+    "other": "Câte {0} de minute cu chef-ul live pentru fiecare."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "Her birine; 20 ve üstünde \"de minute\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlk {0} dakika canlı şef ücretsiz. Hesap gerekmez.",
+   "eski": "Primele {0} minute cu chef-ul live sunt gratuite. Nu este nevoie de cont.",
+   "yeni": {
+    "one": "Primul minut ({0}) cu chef-ul live este gratuit. Nu este nevoie de cont.",
+    "few": "Primele {0} minute cu chef-ul live sunt gratuite. Nu este nevoie de cont.",
+    "other": "Primele {0} de minute cu chef-ul live sunt gratuite. Nu este nevoie de cont."
+   },
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de minute\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Haftalık menünü kur, alışveriş listesi kendiliğinden çıksın.",
+   "eski": "Configurează meniul săptămânal și lista de cumpărături se creează automat.",
+   "yeni": "Fă-ți meniul săptămânal, iar lista de cumpărături se creează singură.",
+   "sinif": "dogallik",
+   "neden": "\"Configurează\" teknik ayar dili"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi var",
+   "eski": "Am tot",
+   "yeni": "Ai totul",
+   "sinif": "dogallik",
+   "neden": "\"Am tot\" yarım kalmış gibi",
+   "elestiri": "Uygulamanın tarif yanındaki etiketi; kullanıcı ağzından \"bende hepsi var\" yanlış kişi (ca'da düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her akşamüstü menündeki yemeği ya da dolabına göre bir öneriyi hatırlatırım.",
+   "eski": "În fiecare după-amiază îți reamintesc preparatul din meniu sau o sugestie bazată pe frigider.",
+   "yeni": "În fiecare după-amiază îți amintesc de preparatul din meniu sau îți propun ceva cu ce ai în frigider.",
+   "sinif": "dilbilgisi",
+   "neden": "\"îți reamintesc … o sugestie\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her gün {0} civarında menündeki yemeği hatırlatırım; boş günde şef öneri hazırlar.",
+   "eski": "În fiecare zi pe la {0} îți reamintesc meniul; în zilele libere, chef-ul îți pregătește o sugestie.",
+   "yeni": "În fiecare zi pe la {0} îți amintesc de preparatul din meniu; în zilele fără plan, chef-ul îți pregătește o sugestie.",
+   "sinif": "anlam",
+   "neden": "\"zilele libere\" izin günü demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "eski": "Bucătar",
+   "yeni": "Calfă",
+   "sinif": "terim",
+   "neden": "Çırak-kalfa-usta: ucenic-calfă-maestru; \"Bucătar\" aşçı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa olmana {0} tabak kaldı.",
+   "eski": {
+    "one": "Mai ai {0} preparat până la titlul de Bucătar.",
+    "few": "Mai ai {0} preparate până la titlul de Bucătar.",
+    "other": "Mai ai {0} de preparate până la titlul de Bucătar."
+   },
+   "yeni": {
+    "one": "Mai ai {0} preparat până la titlul de Calfă.",
+    "few": "Mai ai {0} preparate până la titlul de Calfă.",
+    "other": "Mai ai {0} de preparate până la titlul de Calfă."
+   },
+   "sinif": "terim",
+   "neden": "Kalfa = calfă"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kullanılan:",
+   "eski": "Folosit:",
+   "yeni": "Folosite:",
+   "sinif": "dilbilgisi",
+   "neden": "Malzemeler çoğul"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kısa teknik dersler. Şef ellerine bakar, tutuşunu ve hızını yerinde düzeltir.",
+   "eski": "Lecții scurte de tehnică. Chef-ul îți urmărește mâinile și îți corectează priza și viteza pe loc.",
+   "yeni": "Lecții scurte de tehnică. Chef-ul îți urmărește mâinile și îți corectează pe loc prinderea și ritmul.",
+   "sinif": "terim",
+   "neden": "\"priza\" elektrik prizi gibi okunuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tutuş, pençe eli ve eşit doğrama.",
+   "eski": "Priza cuțitului, tehnica gheară și tăiere uniformă.",
+   "yeni": "Prinderea cuțitului, mâna în formă de gheară și tăierea uniformă.",
+   "sinif": "dilbilgisi",
+   "neden": "\"tehnica gheară\" ve \"priza\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bekleme ve zamanlayıcıları şef tutar",
+   "eski": "Chef-ul are grijă de timpii de așteptare și cronometre",
+   "yeni": "Chef-ul are grijă de timpii de așteptare și de temporizatoare",
+   "sinif": "terim",
+   "neden": "Geri sayım: temporizator; cronometru kronometre demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zamanlayıcı",
+   "eski": "Cronometru",
+   "yeni": "Temporizator",
+   "sinif": "terim",
+   "neden": "Geri sayım: temporizator; cronometru kronometre demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "zamanlayıcı",
+   "eski": "cronometru",
+   "yeni": "temporizator",
+   "sinif": "terim",
+   "neden": "Geri sayım: temporizator; cronometru kronometre demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} zamanlayıcısını iptal etmek için tekrar dokun",
+   "eski": "Atinge din nou pentru a anula cronometrul {0}",
+   "yeni": "Atinge din nou pentru a anula temporizatorul {0}",
+   "sinif": "terim",
+   "neden": "Geri sayım: temporizator; cronometru kronometre demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Çalışan zamanlayıcılar",
+   "eski": "Cronometre active",
+   "yeni": "Temporizatoare active",
+   "sinif": "terim",
+   "neden": "Geri sayım: temporizator; cronometru kronometre demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef adımları bu sıraya göre söyler, zamanlayıcıları kurar.",
+   "eski": "Chef-ul îți va indica pașii în această ordine și va seta cronometrele.",
+   "yeni": "Chef-ul îți va indica pașii în această ordine și va seta temporizatoarele.",
+   "sinif": "terim",
+   "neden": "Geri sayım: temporizator; cronometru kronometre demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bekliyor, süren işlemiyor. Süre dolunca şef kendiliğinden döner; konuşarak da çağırabilirsin.",
+   "eski": "Chef-ul așteaptă, timpul tău nu se consumă. Când expiră timpul, chef-ul revine automat; îl poți chema și vorbind.",
+   "yeni": "Chef-ul așteaptă, timpul tău nu se consumă. Când sună temporizatorul, chef-ul revine automat; îl poți chema și vorbind.",
+   "sinif": "anlam",
+   "neden": "\"Când expiră timpul\" canlı süre bitince sanılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.",
+   "eski": "Apasă pe ingredient pentru a-l căuta în {0}. Adaugă-l în coș și revino aici; următorul va fi gata.",
+   "yeni": "Atinge un ingredient pentru a-l căuta în {0}. Adaugă-l în coș și revino aici; următorul va fi gata.",
+   "sinif": "tutarlilik",
+   "neden": "Dokunma fiili çoğunlukla \"atinge\"; tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Süren işlemiyor. Devam et'e dokunana kadar şef beklemede kalır; konuşman onu çağırmaz.",
+   "eski": "Timpul tău nu se consumă. Chef-ul așteaptă până când apeși pe „Continuă”. Nu va reveni dacă vorbești.",
+   "yeni": "Timpul tău nu se consumă. Chef-ul așteaptă până când atingi „Continuă”. Nu va reveni dacă vorbești.",
+   "sinif": "tutarlilik",
+   "neden": "Dokunma fiili çoğunlukla \"atinge\"; tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
+   "eski": "Am pus chef-ul în așteptare pentru că ai ieșit din aplicație; timpul tău nu curge. Când vorbești sau apeși Continuă, veți relua de unde ați rămas.",
+   "yeni": "Am pus chef-ul în așteptare pentru că ai ieșit din aplicație; timpul tău nu se consumă. Când vorbești sau atingi Continuă, veți relua de unde ați rămas.",
+   "sinif": "tutarlilik",
+   "neden": "Dokunma fiili çoğunlukla \"atinge\"; tek biçim"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "Oaspeți, Revelion sau sărbători: alege 2-4 preparate, setează ora de servire. Chef-ul le pregătește pe toate la timp.",
+   "yeni": "Oaspeți, Revelion sau sărbători: alege 2-4 preparate, setează ora de servire. Chef-ul le coordonează ca să fie gata toate la aceeași oră.",
+   "sinif": "anlam",
+   "neden": "Hepsi aynı saate yetişir; anlam eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfağa geç",
+   "eski": "Mergi la bucătărie",
+   "yeni": "Mergi în bucătărie",
+   "sinif": "dilbilgisi",
+   "neden": "\"la bucătărie\" yanlış edat"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ne canın çektiğini söyle. Örneğin: hafif bir akşam yemeği, elimde tavuk ve pirinç var ya da tatlı bir şey.",
+   "eski": "Spune-mi ce ai poftă. De exemplu: o cină ușoară, am pui și orez sau ceva dulce.",
+   "yeni": "Spune-mi ce poftă ai. De exemplu: o cină ușoară, am pui și orez sau ceva dulce.",
+   "sinif": "dilbilgisi",
+   "neden": "\"ce ai poftă\" bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "Îi poți spune chef-ului în timp ce gătești; se bazează pe rețeta ta.",
+   "yeni": "Poți să-i spui chef-ului în timp ce gătești; se ia după rețeta pe care o ai.",
+   "sinif": "dilbilgisi",
+   "neden": "Nesnesiz \"Îi poți spune\" ve \"se bazează\" anlamı kaydırıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Restoranda yediğin ya da bir yerde gördüğün yemeğin fotoğrafını çek. Şef tarifini tahmin eder, seninle pişirir.",
+   "eski": "Fă o fotografie mâncării pe care o mănânci la restaurant sau pe care o vezi undeva. Chef-ul îi va ghici rețeta și o va găti cu tine.",
+   "yeni": "Fotografiază un preparat pe care l-ai mâncat la restaurant sau l-ai văzut undeva. Chef-ul îi ghicește rețeta și îl gătește cu tine.",
+   "sinif": "anlam",
+   "neden": "Yediğin/gördüğün geçmiş; şimdiki zaman yazılmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sesin geliyor",
+   "eski": "Te auzi",
+   "yeni": "Te auzim",
+   "sinif": "anlam",
+   "neden": "\"Te auzi\" kendini duyuyorsun demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Meniul mesei Sofrato",
+   "yeni": "Lista Sofrato pentru masă",
+   "sinif": "anlam",
+   "neden": "Paylaşılan alışveriş listesi başlığı; menü değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tamam, hatırlatma açık.",
+   "eski": "Gata, memento-ul este activat.",
+   "yeni": "Gata, notificarea este activată.",
+   "sinif": "tutarlilik",
+   "neden": "Hatırlatma her yerde \"notificare\"; \"memento-ul\" yazımı da yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "Scanarea rețetelor este deschisă zilnic cu {0}. Poți continua să gătești cu rețetele salvate.",
+   "yeni": "{0} poți scana rețete în fiecare zi. Poți continua să gătești cu rețetele salvate.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} \"În planul…\" geliyor; \"cu În planul\" çıkıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifi oku",
+   "eski": "Citește rețeta",
+   "yeni": "Scanează rețeta",
+   "sinif": "tutarlilik",
+   "neden": "Uygulama okur; kullanıcı okuyacak sanılıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı eli",
+   "eski": "Iubitor de dulce",
+   "yeni": "Mână de cofetar",
+   "sinif": "anlam",
+   "neden": "Tatlı yapan el; tatlı seven değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı ve fırın",
+   "eski": "Deserturi și copt",
+   "yeni": "Dulciuri și patiserie",
+   "sinif": "dogallik",
+   "neden": "\"Deserturi și copt\" uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tek seferlik",
+   "eski": "O singură dată",
+   "yeni": "Plată unică",
+   "sinif": "fiyat",
+   "neden": "\"O singură dată\" yalnız bir kez alınır sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Temel malzemeler evimde var",
+   "eski": "Am ingredientele de bază",
+   "yeni": "Am acasă ingredientele de bază",
+   "sinif": "anlam",
+   "neden": "\"evimde\" eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tuzu az geldi, bir dahakine fırını 5 dakika erken aç…",
+   "eski": "A fost puțin cam dulce, data viitoare preîncălzesc cuptorul mai devreme…",
+   "yeni": "A fost cam nesărat, data viitoare pornesc cuptorul cu 5 minute mai devreme…",
+   "sinif": "anlam",
+   "neden": "\"dulce\" tatlı demek; 5 dakika eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun",
+   "eski": "Atinge Partajează în aplicație, apoi Copiază linkul",
+   "yeni": "Atinge Distribuie în aplicație, apoi Copiază linkul",
+   "sinif": "tutarlilik",
+   "neden": "Paylaş her yerde \"Distribuie\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
+   "eski": "Chef-ul AI este pentru persoane de peste 18 ani. Conform vârstei din contul magazinului, nu îl poți folosi; poți însă explora rețetele.",
+   "yeni": "Chef-ul AI este pentru persoane de cel puțin 18 ani. Conform vârstei din contul magazinului, nu îl poți folosi; poți însă explora rețetele.",
+   "sinif": "anlam",
+   "neden": "18 yaş dahil; \"peste 18\" dışlıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 18 yaş ve üstü için.",
+   "eski": "Chef-ul este pentru persoane de peste 18 ani.",
+   "yeni": "Chef-ul este pentru persoane de cel puțin 18 ani.",
+   "sinif": "anlam",
+   "neden": "18 yaş dahil; \"peste 18\" dışlıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kabuklu deniz ürünü",
+   "eski": "crustacee",
+   "yeni": "crustacee și moluște",
+   "sinif": "anlam",
+   "neden": "\"crustacee\" midyeyi dışlıyor (alerjen)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kuruyemiş",
+   "eski": "nuci și alune",
+   "yeni": "nucifere",
+   "sinif": "anlam",
+   "neden": "\"alune\" yer fıstığıyla karışıyor; alerjen terimi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adımın {1} tanesi bitti",
+   "eski": "{1} din {0} pași finalizați",
+   "yeni": {
+    "one": "{1} din {0} pas finalizat",
+    "few": "{1} din {0} pași finalizați",
+    "other": "{1} din {0} de pași finalizați"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "20 ve üstünde \"de pași\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kalem",
+   "eski": {
+    "one": "{0} articol",
+    "few": "{0} articole",
+    "other": "{0} de articole"
+   },
+   "yeni": {
+    "one": "{0} produs",
+    "few": "{0} produse",
+    "other": "{0} de produse"
+   },
+   "sinif": "tutarlilik",
+   "neden": "S742'de \"produs\"; aynı kavram"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} parmak boyu",
+   "eski": {
+    "one": "{0} lungime de deget",
+    "few": "{0} lungimi de deget",
+    "other": "{0} de lungimi de deget"
+   },
+   "yeni": {
+    "one": "{0} bucată cât degetul",
+    "few": "{0} bucăți cât degetul",
+    "other": "{0} de bucăți cât degetul"
+   },
+   "sinif": "dogallik",
+   "neden": "\"lungime de deget\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": "{0} a rămas neterminat: încă {1} pași. Atinge pentru a continua de unde ai rămas.",
+   "yeni": "Ai lăsat neterminat: {0}. Pași rămași: {1}. Atinge pentru a continua de unde ai rămas.",
+   "sinif": "dilbilgisi",
+   "neden": "Yemek adının cinsiyeti ve \"1 pași\" uyumsuzluğu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifler aynı, anlatış farklı. Her şefin kendi sesi ve tarzı var.",
+   "eski": "Rețetele sunt aceleași, stilul e diferit. Fiecare bucătar are propria voce și propriul fel de a fi.",
+   "yeni": "Rețetele sunt aceleași, stilul e diferit. Fiecare chef are propria voce și propriul fel de a fi.",
+   "sinif": "tutarlilik",
+   "neden": "Şef her yerde \"chef\"; \"bucătar\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin",
+   "eski": "Bucătarul tău",
+   "yeni": "Chef-ul tău",
+   "sinif": "tutarlilik",
+   "neden": "Şef her yerde \"chef\"; \"bucătar\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefini seç",
+   "eski": "Alege-ți bucătarul",
+   "yeni": "Alege-ți chef-ul",
+   "sinif": "tutarlilik",
+   "neden": "Şef her yerde \"chef\"; \"bucătar\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle tanış",
+   "eski": "Fă cunoștință cu bucătarul",
+   "yeni": "Fă cunoștință cu chef-ul",
+   "sinif": "tutarlilik",
+   "neden": "Şef her yerde \"chef\"; \"bucătar\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şu anki pişirmede şefin değişmez; seçimin bir sonraki pişirmede geçerli olur.",
+   "eski": "Bucătarul nu se schimbă în timpul gătitului curent; alegerea se va aplica la următoarea sesiune.",
+   "yeni": "Chef-ul nu se schimbă în timpul gătitului curent; alegerea se va aplica data viitoare când gătești.",
+   "sinif": "tutarlilik",
+   "neden": "Şef her yerde \"chef\"; \"bucătar\" insan aşçı sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin her ay mutfağında.",
+   "eski": "Chef-ul tău este în bucătărie în fiecare lună.",
+   "yeni": "Chef-ul tău, în bucătăria ta, în fiecare lună.",
+   "sinif": "dogallik",
+   "neden": "\"este în bucătărie\" abonelik vaadi gibi değil, yer bildiriyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle dakika",
+   "eski": "Minute cu chef",
+   "yeni": "Minute cu chef-ul",
+   "sinif": "anlam",
+   "neden": "\"cu chef\" keyifle demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Aboneliğin bulundu, açılıyor…",
+   "eski": "Abonamentul a fost găsit, se deschide…",
+   "yeni": "Abonamentul a fost găsit, se activează…",
+   "sinif": "elestiri",
+   "neden": "Abonelik için \"açmak\" fiili yanlış; es/it/pt'de etkinleştirmeye çevrilmiş"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sıcak ve sakin. Acele ettirmez, tereddüt ettiğinde cesaret verir, küçük başarıları kutlar.",
+   "eski": "Cald și calm. Nu te grăbește, te încurajează când eziți și se bucură de micile reușite.",
+   "yeni": "Caldă și calmă. Nu te grăbește, te încurajează când eziți și se bucură de micile reușite.",
+   "sinif": "elestiri",
+   "neden": "Şef Ada kadın; sıfatlar eril kalmış (fr'de düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sabırlı ev şefi",
+   "eski": "Bucătar de casă răbdător",
+   "yeni": "Chef de casă, cu răbdare",
+   "sinif": "elestiri",
+   "neden": "Şef Ada kadın, unvan eril; ro'da ayrıca şef her yerde \"chef\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "Toate",
+   "yeni": "De toate",
+   "sinif": "elestiri",
+   "neden": "Beslenme seçeneği \"her şeyi yerim\"; es/pt/ca'da düzeltilmiş, burada kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Okundu · {0} adım",
+   "eski": {
+    "one": "Citit · {0} pas",
+    "few": "Citit · {0} pași",
+    "other": "Citit · {0} de pași"
+   },
+   "yeni": {
+    "one": "Citită · {0} pas",
+    "few": "Citită · {0} pași",
+    "other": "Citită · {0} de pași"
+   },
+   "sinif": "elestiri",
+   "neden": "Okunan tarif dişil; ortaç eril kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tamamlandı",
+   "eski": "Finalizat",
+   "yeni": "Finalizată",
+   "sinif": "elestiri",
+   "neden": "Tarif sayfasında tarifin durumu; tarif dişil, ortaç eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Neşeli genç şef",
+   "eski": "Tânăr bucătar vesel",
+   "yeni": "Chef tânăr și vesel",
+   "sinif": "elestiri",
+   "neden": "Şef her yerde \"chef\"; \"bucătar\" insan aşçı (öbürleri düzeltilmiş)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kalem alındı olarak işaretlendi.",
+   "eski": {
+    "one": "{0} produs a fost marcat ca cumpărat.",
+    "few": "{0} produse au fost marcate ca cumpărate.",
+    "other": "{0} de produse au fost marcate ca cumpărate."
+   },
+   "yeni": {
+    "one": "{0} produs a fost marcat drept cumpărat.",
+    "few": "{0} produse au fost marcate drept cumpărate.",
+    "other": "{0} de produse au fost marcate drept cumpărate."
+   },
+   "sinif": "elestiri",
+   "neden": "\"ca cumpărat\" kakofoni (ca+cu); Rumencede \"drept\" denir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Dacă nu vrei un abonament, poți cumpăra doar minute.",
+   "yeni": "Dacă nu vrei un abonament, poți cumpăra minute cu o plată unică.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "Valori nutriționale",
+   "yeni": "Alimentație",
+   "sinif": "elestiri",
+   "neden": "Başlığın altında vegan, vejetaryen gibi beslenme biçimi yazar; \"besin değeri\" değil."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
+   "eski": "Am citit {0}. Îmi dau <b>acordul explicit</b> ca imaginea și vocea mea să fie transmise către serviciul de inteligență artificială din străinătate în acest scop atunci când gătesc cu șeful.",
+   "yeni": "Am citit {0}. Îmi dau <b>acordul explicit</b> ca imaginea și vocea mea să fie transmise către serviciul de inteligență artificială din străinătate în acest scop atunci când gătesc cu chef-ul.",
+   "neden": "\"șeful\" iş yerindeki patron demek; uygulamada \"chef-ul\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
+   "eski": "Când gătești cu șeful, <b>un cadru la câteva secunde</b> de la cameră și <b>vocea ta</b> merg către AI pentru răspuns: Google Gemini prin OpenRouter, <b>în străinătate</b>.",
+   "yeni": "Când gătești cu chef-ul, <b>un cadru la câteva secunde</b> de la cameră și <b>vocea ta</b> merg către AI pentru răspuns: Google Gemini prin OpenRouter, <b>în străinătate</b>.",
+   "neden": "\"șeful\" patron demek; uygulamada \"chef-ul\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato görüntünü ve sesini <b>kaydetmez</b>; Google kötüye kullanım denetimi için 55 güne kadar tutabilir. Yalnız pişirme süren ve adımın, rastgele bir cihaz kimliğiyle tutulur.",
+   "eski": "Sofrato <b>nu înregistrează</b> imaginea și vocea ta; Google le poate păstra până la 55 de zile pentru prevenirea abuzurilor. Doar durata și etapa de gătire sunt salvate, asociate cu un ID anonim de dispozitiv.",
+   "yeni": "Sofrato <b>nu înregistrează</b> imaginea și vocea ta; Google le poate păstra până la 55 de zile pentru prevenirea abuzurilor. Doar durata și etapa de gătire sunt salvate, asociate cu un ID aleatoriu de dispozitiv.",
+   "neden": "Türkçesi \"rastgele\"; çeviri \"anonim\" diyor, hukuken farklı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "18 yaşından büyüğüm. Sofrato'yu yalnız yetişkinler kullanabilir.",
+   "eski": "Am peste 18 ani. Sofrato poate fi folosit doar de adulți.",
+   "yeni": "Am cel puțin 18 ani. Sofrato poate fi folosit doar de adulți.",
+   "neden": "\"peste 18\" tam 18 yaşı dışlayabilir"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek kaşığı",
+   "soru": "20 ve üstünde kısaltmayla \"de lg./de lgt./de buc.\" mi, \"de\"siz mi (S707, S767, S783 de); mevcut bırakıldı",
+   "kaynak": "bakılmadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "soru": "\"Calfă\" çeviri bilgisine dayanıyor; açılan bir sözlükten doğrulanmadı",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "kuruyemiş",
+   "soru": "\"nucifere\" alerjen listesinde geçiyor; AB metnindeki adı görülemedi",
+   "kaynak": "https://infocons.ro/declararea-unui-numar-de-14-alergeni-alimentari-pe-etichetele-produselor-alimentare-este-obligatorie/"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamada Paylaş'a, sonra Bağlantıyı kopyala'ya dokun",
+   "soru": "TikTok, YouTube, Instagram'ın Rumence düğmesi her birinde \"Distribuie\" mi",
+   "kaynak": "https://support.tiktok.com/ro/using-tiktok/exploring-videos (yalnız \"Distribuirea\" görüldü)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaman çizelgesi",
+   "soru": "Eleştiri turu: Servise doğru zaman planı; \"kronoloji/geçmiş\" diye okunur (it'de düzeltilmiş)",
+   "simdiki": "Cronologie",
+   "oneri": "Program",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "temporizator / cronometru",
+   "adres": "https://help.motorola.com/hc/3413/13/global/ro-ro/CGjcb0611131435.html"
+  },
+  {
+   "terim": "nucifere, crustacee, moluște",
+   "adres": "https://infocons.ro/declararea-unui-numar-de-14-alergeni-alimentari-pe-etichetele-produselor-alimentare-este-obligatorie/"
+  }
+ ]
+}

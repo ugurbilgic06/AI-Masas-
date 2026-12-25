@@ -1,0 +1,912 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şef",
+   "eski": "Gyorssegély séf",
+   "yeni": "SOS-séf",
+   "sinif": "anlam",
+   "neden": "\"Gyorssegély\" para yardımı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin 3 dakikası doldu. Yemek hâlâ zorluyorsa şefle pişirmeye devam edebilirsin.",
+   "eski": "A gyorssegély séf 3 perce lejárt. Ha az étel még mindig nem stimmel, folytathatod a főzést a séffel.",
+   "yeni": "Az SOS-séf 3 perce lejárt. Ha még mindig gond van az étellel, folytathatod a főzést a séffel.",
+   "sinif": "anlam",
+   "neden": "S18 ile aynı ad; \"stimmel\" yemeğe uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şefin son 30 saniyesi.",
+   "eski": "A gyorssegély séf utolsó 30 másodperce.",
+   "yeni": "Az SOS-séf utolsó 30 másodperce.",
+   "sinif": "tutarlilik",
+   "neden": "S18 ile aynı ad"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Akşam yemeği hatırlatması",
+   "eski": "Vacsora emlékeztető",
+   "yeni": "Vacsoraemlékeztető",
+   "sinif": "yazim",
+   "neden": "Birleşik yazılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Baş Şef planında",
+   "eski": "A Head Chef csomagban",
+   "yeni": "a Head Chef csomagban",
+   "sinif": "dilbilgisi",
+   "neden": "Yalnız S566 cümlesinin içine girer"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "Chef és Head Chef csomagokban",
+   "yeni": "a Chef és a Head Chef csomagban",
+   "sinif": "dilbilgisi",
+   "neden": "Yalnız S566 içine girer; tanımlık eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "A receptbeolvasás {0} csomaggal minden nap elérhető. A mentett receptekkel továbbra is főzhetsz.",
+   "yeni": "A receptbeolvasás {0} minden nap elérhető. A mentett receptekkel továbbra is főzhetsz.",
+   "sinif": "dilbilgisi",
+   "neden": "\"csomagban csomaggal\" diye bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beslenme",
+   "eski": "Tápérték",
+   "yeni": "Táplálkozás",
+   "sinif": "anlam",
+   "neden": "Ayarda diyet seçimi; \"Tápérték\" besin değeri demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hepsi",
+   "eski": "Mind",
+   "yeni": "Vegyes",
+   "sinif": "anlam",
+   "neden": "\"Nasıl besleniyorsun?\" yanıtı; \"Mind\" anlamsız kalıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Beğendiğin bir tarifte \"Favorilere ekle\"ye dokun; burada ve Mutfak'ta dursun.",
+   "eski": "Koppints a „Hozzáadás a kedvencekhez” gombra a tetsző recepteknél, hogy itt és a Konyhában is elérd őket.",
+   "yeni": "Koppints a „Hozzáadás a kedvencekhez” gombra a neked tetsző recepteknél, hogy itt és a Konyhában is elérd őket.",
+   "sinif": "dogallik",
+   "neden": "\"a tetsző recepteknél\" eksik ve tuhaf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifi bulamadım. Önerilerden birini seçebilirsin.",
+   "eski": "Nem találtam ezt a receptet. Válassz az ajánlatok közül.",
+   "yeni": "Nem találtam ezt a receptet. Válassz a javaslatok közül.",
+   "sinif": "terim",
+   "neden": "\"ajánlat\" ticari teklif; öneri \"javaslat\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef önerisi hakkın doldu. Yarın yeniden sorabilirsin.",
+   "eski": "Mára elfogyott a séfajánlási kereted. Holnap újra kérdezhetsz.",
+   "yeni": "Mára elfogytak a séf javaslatai. Holnap újra kérdezhetsz.",
+   "sinif": "dogallik",
+   "neden": "\"séfajánlási keret\" uydurma birleşik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yeniden öner",
+   "eski": "Új ajánlat",
+   "yeni": "Új javaslatok",
+   "sinif": "terim",
+   "neden": "\"Új ajánlat\" yeni teklif/kampanya gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin hazırladıkları",
+   "eski": "A séf ajánlatai",
+   "yeni": "A séf javaslatai",
+   "sinif": "terim",
+   "neden": "\"ajánlat\" ticari teklif gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefin önerileri",
+   "eski": "A séf ajánlatai",
+   "yeni": "A séf javaslatai",
+   "sinif": "terim",
+   "neden": "S907, S908 ile aynı sözcük"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifin malzemeleri dolabında var.",
+   "eski": "A recept hozzávalói már megvannak a kamrádban.",
+   "yeni": "A recept hozzávalói már megvannak a hűtődben.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"hűtő\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Zaten dolabında",
+   "eski": "Már a kamrádban van",
+   "yeni": "Már a hűtődben van",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"hűtő\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına bir malzeme ekle.",
+   "eski": "Előbb adj hozzá egy hozzávalót a kamrádhoz.",
+   "yeni": "Előbb adj hozzá egy hozzávalót a hűtődhöz.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"hűtő\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önce dolabına birkaç malzeme ekle.",
+   "eski": "Előbb adj hozzá pár hozzávalót a kamrádhoz.",
+   "yeni": "Előbb adj hozzá pár hozzávalót a hűtődhöz.",
+   "sinif": "tutarlilik",
+   "neden": "Dolap her yerde \"hűtő\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "Ez a recept {0}-t tartalmaz, ami a kerülendőid között szerepel.",
+   "yeni": "Ez a recept olyat is tartalmaz, amit kerülsz: {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "\"{0}-t\" eki \"tej-t\", \"hal-t\" diye bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Mára elfogytak a séfkereteid. A hozzávalókat beírva is hozzáadhatod.",
+   "yeni": "Mára elérted a séf napi korlátját. A hozzávalókat beírva is hozzáadhatod.",
+   "sinif": "dogallik",
+   "neden": "\"séfkereteid\" anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Buzdolabını ya da kileri çek, şef malzemeleri yazsın.",
+   "eski": "Fotózd le a hűtőt vagy a kamrát, és a séf leírja a hozzávalókat.",
+   "yeni": "Fotózd le a hűtőt vagy a kamrát, és a séf felírja a hozzávalókat.",
+   "sinif": "anlam",
+   "neden": "\"leírja\" betimler; listeye yazar \"felírja\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Az élő séf ma nagyon elfoglalt. Próbáld újra holnap.",
+   "yeni": "Az élő séfet ma nagyon sokan használják. Próbáld újra holnap.",
+   "sinif": "anlam",
+   "neden": "\"elfoglalt\" meşgul insan aşçı gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Az élő séf ma nagyon elfoglalt. Holnap újra itt vagyunk.",
+   "yeni": "Az élő séfet ma nagyon sokan használják. Holnap újra itt vagyunk.",
+   "sinif": "anlam",
+   "neden": "\"elfoglalt\" meşgul insan aşçı gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "A séf ma nagyon elfoglalt. Holnap újra itt vagyunk.",
+   "yeni": "A séfet ma nagyon sokan használják. Holnap újra itt vagyunk.",
+   "sinif": "anlam",
+   "neden": "\"elfoglalt\" meşgul insan aşçı gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti",
+   "eski": "Lejárt az élő séf időd",
+   "yeni": "Elfogyott az élő séfidőd",
+   "sinif": "yazim",
+   "neden": "\"séfidő\" bitişik; öbür satırlarla aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.",
+   "eski": "Lejárt az élő séf időd. Ha hosszabbítasz, újra beszélhetsz a séffel.",
+   "yeni": "Elfogyott az élő séfidőd. Ha adsz hozzá időt, újra beszélhetsz a séffel.",
+   "sinif": "yazim",
+   "neden": "\"séfidő\" bitişik; \"hosszabbítasz\" süre eklemek değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ücretsiz canlı şef süren doldu.",
+   "eski": "Az ingyenes élő séf időd lejárt.",
+   "yeni": "Elfogyott az ingyenes élő séfidőd.",
+   "sinif": "yazim",
+   "neden": "\"séfidő\" bitişik; sözcük birliği"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet kodu yalnız yeni başlayanlar için.",
+   "eski": "A meghívókód csak kezdőknek szól.",
+   "yeni": "A meghívókód csak új felhasználóknak szól.",
+   "sinif": "anlam",
+   "neden": "\"kezdők\" mutfakta acemi demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme tarif okuma hakkını kullandın.",
+   "eski": "Kihasználtad a próba receptbeolvasási lehetőségedet.",
+   "yeni": "Már felhasználtad a próbabeolvasásodat.",
+   "sinif": "dogallik",
+   "neden": "Eski cümle kalıp çeviri ve eksik ekli"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dinliyor",
+   "eski": "Hallgat",
+   "yeni": "Figyel rád",
+   "sinif": "anlam",
+   "neden": "\"Hallgat\" \"susuyor\" diye de okunur"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} dinliyor",
+   "eski": "{0} hallgat",
+   "yeni": "{0} figyel rád",
+   "sinif": "anlam",
+   "neden": "\"hallgat\" \"susuyor\" diye de okunur"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} bakıyor",
+   "eski": "{0} figyel",
+   "yeni": "{0} nézi",
+   "sinif": "tutarlilik",
+   "neden": "\"dinliyor\" ile karışmasın; kameraya bakıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika paketleri",
+   "eski": "Extra perc csomagok",
+   "yeni": "Extra perccsomagok",
+   "sinif": "yazim",
+   "neden": "Birleşik yazılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika paketleri yüklenemedi. İnternetini kontrol edip tekrar dene.",
+   "eski": "Nem sikerült betölteni az extra perc csomagokat. Ellenőrizd az internetkapcsolatot, és próbáld újra.",
+   "yeni": "Nem sikerült betölteni az extra perccsomagokat. Ellenőrizd az internetkapcsolatot, és próbáld újra.",
+   "sinif": "yazim",
+   "neden": "Birleşik yazılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika",
+   "eski": "Extra perc",
+   "yeni": "Extra percek",
+   "sinif": "dogallik",
+   "neden": "Başlık çoğul olmalı; öbür satırlarda \"extra percek\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "Az extra perc egyszeri vásárlás, nem indít előfizetést. A fizetés a vásárlás megerősítésekor a(z) {0}-fiókodból történik. Nem jár le: először a havi vagy az ingyenes perceid fogynak, utána az extra perceid.",
+   "yeni": "Az extra percek vásárlása egyszeri, nem indít előfizetést. A fizetés a vásárlás megerősítésekor történik a következő fiókodból: {0}. Az extra percek nem járnak le: először a havi vagy az ingyenes perceid fogynak, utána az extra perceid.",
+   "sinif": "fiyat",
+   "neden": "\"Nem jár le\" öznesizdi; a(z) belirsizliği kalktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakikan: {0} dk. Süresi dolmaz.",
+   "eski": "Extra perceid: {0} perc. Nem jár le.",
+   "yeni": "Extra perceid: {0} perc. Nem járnak le.",
+   "sinif": "dilbilgisi",
+   "neden": "Özne çoğul"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Elindekilerle ne pişirebileceğini Dolap'a sor",
+   "eski": "Kérdezd meg a Hűtőt, mit főzhetsz az otthoni dolgokból",
+   "yeni": "Kérdezd meg a Hűtőt, mit főzhetsz abból, ami otthon van",
+   "sinif": "dogallik",
+   "neden": "\"otthoni dolgokból\" tuhaf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Girdiğin davet kodu kayıtlı. {0} dakika şefle pişirince ikinize de {1}'ar dakika eklenecek.",
+   "eski": "A megadott meghívókód érvényes. Miután {0} percet főztél a séffel, mindketten kaptok {1}-{1} percet.",
+   "yeni": "A megadott meghívókódot rögzítettük. Miután {0} percet főztél a séffel, mindketten kaptok {1}-{1} percet.",
+   "sinif": "anlam",
+   "neden": "\"kayıtlı\"; \"geçerli\" değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Haftayı doldur",
+   "eski": "Hét feltöltése",
+   "yeni": "Hét kitöltése",
+   "sinif": "anlam",
+   "neden": "\"feltöltése\" dosya yükleme gibi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "eski": "Szakács",
+   "yeni": "Haladó",
+   "sinif": "terim",
+   "neden": "Çırak ile usta arası düzey; tarif düzeyinde \"Szakács\" olmuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa olmana {0} tabak kaldı.",
+   "eski": "Még {0} tányér, hogy Szakács legyél.",
+   "yeni": "Még {0} tányér, hogy Haladó legyél.",
+   "sinif": "tutarlilik",
+   "neden": "S343 ile aynı ad"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaçındığım malzemeler",
+   "eski": "Elkerült hozzávalók",
+   "yeni": "Kerülendő hozzávalók",
+   "sinif": "anlam",
+   "neden": "\"Elkerült\" geçmişte kaçınılmış demek; S129 ailesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kodun kopyalandı.",
+   "eski": "A kódodat másoltuk.",
+   "yeni": "Kód kimásolva.",
+   "sinif": "dogallik",
+   "neden": "\"A kódodat másoltuk\" özneyi yanlış veriyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kur ve şefi beklet",
+   "eski": "Időzítő indítása és a séf szüneteltetése",
+   "yeni": "Indítás, a séf várjon",
+   "sinif": "bicim",
+   "neden": "Düğme çok uzundu, 320 px'e sığmaz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüde: {0}",
+   "eski": "A menün: {0}",
+   "yeni": "A menüben: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "Yemek listesi \"menüben\"; \"menün\" yanlış ek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Menüdeki yemekler için her şey dolabında. Afiyet olsun!",
+   "eski": "Minden van a hűtődben a menühöz. Jó étvágyat!",
+   "yeni": "Minden megvan a hűtődben a menühöz. Jó étvágyat!",
+   "sinif": "dilbilgisi",
+   "neden": "\"Minden van\" bozuk; \"megvan\" gerekir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "Gyümölcs és zöldség",
+   "yeni": "Gyümölcs és zöldfűszer",
+   "sinif": "anlam",
+   "neden": "Yeşillik otlardır; \"zöldség\" ayrı sebze grubu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdim: {0}. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Megfőztem: {0}. Az élő AI-séfemmel, a Sofratóval: {1}",
+   "yeni": "Megfőztem: {0}. Az élő MI-séfemmel, a Sofratóval: {1}",
+   "sinif": "tutarlilik",
+   "neden": "Yapay zekâ onaylı metinde de \"MI\""
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "A Sofratóban élő AI-séf van: leteszed a telefont a pultra, ránéz az edényedre, és szóban, lépésről lépésre vezet. Írd be az alkalmazásban a Fiók > Van meghívókódom mezőbe: {0}; az első {1} perced után mindketten kapunk {2}-{2} percet. https://{3}/i/davet",
+   "yeni": "A Sofratóban élő MI-séf van: leteszed a telefont a pultra, a séf ránéz az edényedre, és szóban, lépésről lépésre vezet. Írd be az alkalmazásban a Fiók > Van meghívókódom mezőbe: {0}; az első {1} perced után mindketten kapunk {2}-{2} percet. https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "\"MI\" birliği; bakanın şef olduğu belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
+   "eski": "Az AI séf 18 éven felülieknek szól. Az áruházi fiókodban megadott kor alapján nem használhatod, de a recepteket továbbra is böngészheted.",
+   "yeni": "Az MI-séf 18 éven felülieknek szól. Az áruházi fiókodban megadott kor alapján nem használhatod, de a recepteket továbbra is böngészheted.",
+   "sinif": "tutarlilik",
+   "neden": "\"MI\" birliği ve tireli yazım"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefini kullanmak için uygulama mağazasının yaş aralığını paylaşması gerekiyor. Mağaza hesabındaki yaş ayarına bakıp tekrar dene.",
+   "eski": "Az AI séf használatához az alkalmazásáruháznak meg kell osztania a korosztályodat. Ellenőrizd a korbeállítást az áruházi fiókodban, és próbáld újra.",
+   "yeni": "Az MI-séf használatához az alkalmazásáruháznak meg kell osztania a korosztályodat. Ellenőrizd a korbeállítást az áruházi fiókodban, és próbáld újra.",
+   "sinif": "tutarlilik",
+   "neden": "\"MI\" birliği ve tireli yazım"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "Főzés közben kérdezhetsz a séftől; a meglévő receptedre támaszkodik.",
+   "yeni": "Főzés közben szólhatsz a séfnek; a te receptedet veszi alapul.",
+   "sinif": "anlam",
+   "neden": "\"Söyleyebilirsin\"; \"sorabilirsin\" değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme defteri",
+   "eski": "Szakácskönyvem",
+   "yeni": "Főzési napló",
+   "sinif": "anlam",
+   "neden": "Defter günlük; \"Szakácskönyvem\" yemek kitabı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra",
+   "eski": "Menü",
+   "yeni": "Lakoma",
+   "sinif": "tutarlilik",
+   "neden": "Sofra ile haftalık menü aynı sözcüktü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra kur",
+   "eski": "Menü összeállítása",
+   "yeni": "Lakoma tervezése",
+   "sinif": "tutarlilik",
+   "neden": "Haftalık menüyle karışıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofradan çıkar: {0}",
+   "eski": "Eltávolítás a menüből: {0}",
+   "yeni": "Eltávolítás a lakomából: {0}",
+   "sinif": "tutarlilik",
+   "neden": "S414 ile birebir aynıydı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Sofrato menülista",
+   "yeni": "Sofrato bevásárlólista a lakomához",
+   "sinif": "anlam",
+   "neden": "Paylaşılan alışveriş listesinin başlığı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofraya ekle: {0}",
+   "eski": "Hozzáadás a menühöz: {0}",
+   "yeni": "Hozzáadás a lakomához: {0}",
+   "sinif": "tutarlilik",
+   "neden": "Haftalık menüye ekle ile aynıydı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofraya yemek ekle",
+   "eski": "Fogás hozzáadása a menühöz",
+   "yeni": "Fogás hozzáadása a lakomához",
+   "sinif": "tutarlilik",
+   "neden": "Haftalık menüyle karışıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle sofrayı yönet",
+   "eski": "Irányítsd a menüt a séffel",
+   "yeni": "Főzd meg a lakomát a séffel",
+   "sinif": "dogallik",
+   "neden": "\"Irányítsd a menüt\" kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tabağının fotoğrafını ekle",
+   "eski": "Fotózd le a tányérodat",
+   "yeni": "Add hozzá az ételed fotóját",
+   "sinif": "anlam",
+   "neden": "Fotoğraf ekleme düğmesi; yalnız çekmek değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif kapakları ve şefin yüzü kıpırdar. Kapalıyken fotoğraf durur, daha az internet harcar.",
+   "eski": "A receptborítók és a séf arca mozognak. Kikapcsolva a képek állnak, és kevesebb adatot fogyasztanak.",
+   "yeni": "A receptborítók és a séf arca mozog. Kikapcsolva állóképek láthatók, és kevesebb adat fogy.",
+   "sinif": "dogallik",
+   "neden": "\"a képek állnak\" ve özne-yüklem uyumu tuhaf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı eli",
+   "eski": "Édesszájú",
+   "yeni": "Desszertmester",
+   "sinif": "anlam",
+   "neden": "\"Édesszájú\" tatlı düşkünü; rozet tatlı yapana"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tencereyi görecek şekilde yasla, ocağın hemen üstüne koyma.",
+   "eski": "Tászd a telefont úgy, hogy rálásson az edényre; ne tedd közvetlenül a tűzhely fölé.",
+   "yeni": "Támaszd meg a telefont úgy, hogy rálásson az edényre; ne tedd közvetlenül a tűzhely fölé.",
+   "sinif": "yazim",
+   "neden": "\"Tászd\" diye sözcük yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha yasla.",
+   "eski": "Tászd a telefont a pultra.",
+   "yeni": "Támaszd meg a telefont a pulton.",
+   "sinif": "yazim",
+   "neden": "\"Tászd\" diye sözcük yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Telefonu tezgâha, tencereyi görecek şekilde yasla. Buhardan ve sıçramadan uzak tut.",
+   "eski": "Tászd a telefont a pultra úgy, hogy lássa az edényt. Tartsd távol a gőztől és a fröccsenéstől.",
+   "yeni": "Támaszd meg a telefont a pulton úgy, hogy lássa az edényt. Tartsd távol a gőztől és a fröccsenéstől.",
+   "sinif": "yazim",
+   "neden": "\"Tászd\" diye sözcük yok"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Temel malzemeler evimde var",
+   "eski": "Alapvető hozzávalók vannak otthon",
+   "yeni": "Az alapvető hozzávalók megvannak otthon",
+   "sinif": "dilbilgisi",
+   "neden": "Belirli tanımlık ve \"megvan\" gerekir"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tencereni kameraya göster, ne pişirdiğini söyle; şef kurtarma yolunu adım adım söyler.",
+   "eski": "Mutasd meg a lábast a kamerának, mondd el, mit főzöl, és a séf lépésről lépésre elmondja a mentőötletet.",
+   "yeni": "Mutasd meg az edényt a kamerának, mondd el, mit főzöl, és a séf lépésről lépésre elmondja, hogyan mentheted meg az ételt.",
+   "sinif": "dogallik",
+   "neden": "\"elmondja a mentőötletet\" adım adım ile uymuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 3 dakikada tencerene bakar, kurtarma yolunu söyler.",
+   "eski": "A séf 3 perc alatt ránéz a lábasodra, és elmondja, hogyan mentheted meg.",
+   "yeni": "A séf 3 perc alatt megnézi, mi van az edényben, és elmondja, hogyan mentheted meg az ételt.",
+   "sinif": "anlam",
+   "neden": "Tencereyi kurtarmak gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tuzu kaçtı",
+   "eski": "Elsózódott",
+   "yeni": "Túl sós lett",
+   "sinif": "dogallik",
+   "neden": "\"Elsózódott\" kullanılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yakından bak",
+   "eski": "Közelebbről megnéz",
+   "yeni": "Nézd meg közelről",
+   "sinif": "dilbilgisi",
+   "neden": "Düğmede çekimsiz üçüncü kişi fiil duruyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek mi bozuluyor?",
+   "eski": "Kezd elromlani az étel?",
+   "yeni": "Baj van az étellel?",
+   "sinif": "anlam",
+   "neden": "\"elromlani\" yemeğin bayatlaması demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aboneliği",
+   "eski": "{0} előfizetés",
+   "yeni": "{0}-előfizetés",
+   "sinif": "yazim",
+   "neden": "Marka adıyla tireli; S121 ile aynı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aboneliğin etkin. Mutfakta keyifli saatler!",
+   "eski": "A(z) {0} előfizetésed aktív. Jó főzést!",
+   "yeni": "{0}-előfizetésed aktív. Jó főzést!",
+   "sinif": "yazim",
+   "neden": "Tireli yazım; a(z) gereksiz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aramasında aç: {1}",
+   "eski": "Megnyitás a(z) {0} keresésében: {1}",
+   "yeni": "Megnyitás a(z) {0} keresőjében: {1}",
+   "sinif": "tutarlilik",
+   "neden": "S408 ile aynı; \"keresésében\" tuhaf"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": "{0} barátod megadta a kódodat; amint elkezdenek főzni a séffel, megkapod az idődet.",
+   "yeni": "{0} barátod megadta a kódodat; amint elkezd főzni a séffel, megkapod a perceidet.",
+   "sinif": "dilbilgisi",
+   "neden": "Sayıdan sonra tekil; yüklem çoğuldu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} bardak (ABD ölçüsü, 240 ml)",
+   "eski": "{0} bögre",
+   "yeni": "{0} csésze",
+   "sinif": "tutarlilik",
+   "neden": "Ayarda \"Csésze (cup)\"; \"bögre\" başka ölçü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} seçimini kaldır",
+   "eski": "\"{0}\" kijelölés törlése",
+   "yeni": "„{0}” kijelölésének törlése",
+   "sinif": "yazim",
+   "neden": "Macar tırnağı ve iyelik eki"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} {1}. adımda konuştuklarınızı hatırlıyor, kaldığın yerden sürdürecek.",
+   "eski": "{0} emlékszik a(z) {1}. lépésben megbeszéltekre, onnan folytatja, ahol abbahagytátok.",
+   "yeni": "{0} emlékszik a megbeszéltekre ({1}. lépés), és onnan folytatja, ahol abbahagytátok.",
+   "sinif": "dilbilgisi",
+   "neden": "a(z) ve sıra sayısı cümleyi bozuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adım, toplam {1} adım",
+   "eski": "{0}. lépés a(z) {1} lépésből",
+   "yeni": "{0}. lépés, összesen {1} lépés",
+   "sinif": "dilbilgisi",
+   "neden": "a(z) sorunu; \"3 adımdan 2.\" okunmuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}. adımdan devam et",
+   "eski": "Folytatás a(z) {0}. lépéstől",
+   "yeni": "Folytatás innen: {0}. lépés",
+   "sinif": "dilbilgisi",
+   "neden": "a(z) sorunu kalktı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ön",
+   "eski": "Elülső",
+   "yeni": "Előlapi",
+   "sinif": "terim",
+   "neden": "\"Hátlapi\" karşılığı; telefon kamerasında yerleşik ad"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İkinize de {0}'ar dakika canlı şef.",
+   "eski": "Mindkettőtöknek {0} perc élő séf jár.",
+   "yeni": "Mindkettőtöknek {0}-{0} perc élő séf jár.",
+   "sinif": "anlam",
+   "neden": "Her birine; toplam gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İlerleme sıfırlandı.",
+   "eski": "A haladás visszaállítva.",
+   "yeni": "A haladás nullázva.",
+   "sinif": "anlam",
+   "neden": "\"visszaállítva\" geri getirildi demek, ters anlam"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "İptal?",
+   "eski": "Mégse?",
+   "yeni": "Törlés?",
+   "sinif": "anlam",
+   "neden": "\"Mégse?\" vazgeç demek, ters anlam"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef neye bakacak",
+   "eski": "Mit nézzen a séf?",
+   "yeni": "Mire figyel majd a séf",
+   "sinif": "dogallik",
+   "neden": "Soru gibi ve kip yanlıştı; başlık"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef okulu mezunu",
+   "eski": "Séfsuli-végzett",
+   "yeni": "A Séfsuli végzettje",
+   "sinif": "dogallik",
+   "neden": "\"Séfsuli-végzett\" uydurma birleşik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef okuluna dön",
+   "eski": "Vissza a Séfsulihoz",
+   "yeni": "Vissza a Séfsuliba",
+   "sinif": "dilbilgisi",
+   "neden": "Okula dönülür: -ba eki"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
+   "eski": "A Kérdezd a séfet beszélgetés néhány percre korlátozott. Választhatsz az ajánlott receptekből, vagy kérdezhetsz újra.",
+   "yeni": "A „Kérdezd a séfet” beszélgetés néhány percre korlátozott. Választhatsz a javasolt receptekből, vagy kérdezhetsz újra.",
+   "sinif": "yazim",
+   "neden": "Düğme adı tırnaksız cümleyi bozuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefi bildir",
+   "eski": "Séf jelentése",
+   "yeni": "Séf bejelentése",
+   "sinif": "anlam",
+   "neden": "\"jelentése\" anlamı/raporu demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefi durdurdun",
+   "eski": "Szünetet adtál a séfnek",
+   "yeni": "Megállítottad a séfet",
+   "sinif": "anlam",
+   "neden": "Şefe mola verdin gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "tavuk",
+   "eski": {
+    "ad": "csirkehús",
+    "es": [
+     "csirke",
+     "tökmell",
+     "csirkemell"
+    ]
+   },
+   "yeni": {
+    "ad": "csirkehús",
+    "es": [
+     "csirke",
+     "csirkemell",
+     "csirkecomb"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "\"tökmell\" diye sözcük yok"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "et suyu",
+   "eski": {
+    "ad": "húsleves alaplé",
+    "es": [
+     "alaplé",
+     "húsleves",
+     "csontlé"
+    ]
+   },
+   "yeni": {
+    "ad": "húsalaplé",
+    "es": [
+     "alaplé",
+     "húsleves",
+     "csontlé",
+     "húsleves alaplé"
+    ]
+   },
+   "sinif": "terim",
+   "neden": "Yerleşik ad; öbürü yazım hatalı birleşik"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "ceviz",
+   "eski": {
+    "ad": "dió",
+    "es": [
+     "dióbél",
+     "daráltdió"
+    ]
+   },
+   "yeni": {
+    "ad": "dió",
+    "es": [
+     "dióbél",
+     "darált dió"
+    ]
+   },
+   "sinif": "yazim",
+   "neden": "Ayrı yazılır"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "Kód elfogadva. Miután {0} percet főztél a séffel, mindketten {1} percet kaptok.",
+   "yeni": "Kód elfogadva. Miután {0} percet főztél a séffel, mindketten {1}-{1} percet kaptok.",
+   "sinif": "elestiri",
+   "neden": "Her birine olduğu belirsiz; öbür davet iletileri '{1}-{1} perc'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "Kód elfogadva. Mindketten kaptatok {0} percet.",
+   "yeni": "Kód elfogadva. Mindketten kaptatok {0}-{0} percet.",
+   "sinif": "elestiri",
+   "neden": "Her birine olduğu belirsiz; öbür davet iletileri '{0}-{0}'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek tercihin",
+   "eski": "Étrendi preferenciád",
+   "yeni": "Milyen ételt szeretnél?",
+   "sinif": "elestiri",
+   "neden": "Seçenekler Hızlı/Hafif/Doyurucu/Tatlı; 'Étrendi preferenciád' diyet demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
+   "eski": "Mivel kiléptél az alkalmazásból, a séfet várakozásra állítottam, az időd nem ketyeg. Ha megszólalsz, vagy a Folytatásra koppintasz, onnan folytatja, ahol abbahagytátok.",
+   "yeni": "Mivel kiléptél az alkalmazásból, a séfet várakozásra állítottam, az időd nem fogy. Ha megszólalsz, vagy a Folytatásra koppintasz, onnan folytatja, ahol abbahagytátok.",
+   "sinif": "elestiri",
+   "neden": "Aynı kavram öbür iletilerde 'nem fogy'; 'nem ketyeg' sapıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Ha nem szeretnél előfizetni, vásárolhatsz csak perceket is.",
+   "yeni": "Ha nem szeretnél előfizetni, egyszeri vásárlással is vehetsz perceket.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hafıza yalnız bu telefonda durur. Şefle konuşurken bağlam olarak gider, sunucumuzda saklanmaz.",
+   "eski": "A memória csak ezen a telefonon tárolódik. A séffel való beszélgetés során kontextusként szolgál, nem mentjük a szervereinkre.",
+   "yeni": "A memória csak ezen a telefonon tárolódik. Amikor a séffel beszélsz, kontextusként elküldjük, de a szervereinken nem tároljuk.",
+   "neden": "Hafızanın gönderildiği söylenmiyor; Türkçede açık"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaştığım bağlantının, yazının ve fotoğrafların tarifi ya da malzemeleri çıkarmak için yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum. Sofrato fotoğrafları saklamaz; Google kötüye kullanım denetimi için 55 güne kadar tutabilir.",
+   "eski": "<b>Kifejezett hozzájárulásomat</b> adom ahhoz, hogy a megosztott hivatkozást, szöveget és fotókat a recept vagy a hozzávalók kinyerése céljából egy külföldi mesterségesintelligencia-szolgáltatásnak továbbítsák. A Sofrato nem tárolja a fotókat; a Google legfeljebb 55 napig megőrizheti őket a visszaélések megelőzése céljából.",
+   "yeni": "<b>Kifejezett hozzájárulásomat</b> adom ahhoz, hogy a megosztott hivatkozást, szöveget és fotókat a recept vagy a hozzávalók kinyerése céljából egy külföldi mesterségesintelligencia-szolgáltatásnak továbbítsák. A Sofrato nem tárolja a fotókat; a Google legfeljebb 55 napig megőrizheti őket a visszaélések ellenőrzése céljából.",
+   "neden": "Denetim, önleme (megelőzés) değil; S518 de aynı"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "roka",
+   "soru": "Eşanlam \"borsómustár\" mı \"borsmustár\" mı; ikincisi doğru görünüyor",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tutuş, pençe eli ve eşit doğrama.",
+   "soru": "\"karomtartás\" pençe tutuşu için yerleşik mi",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato/malzemeler",
+   "anahtar": "kaşar",
+   "soru": "\"kasar sajt\" Macar kullanıcıya tanıdık mı, \"kaskaval\" daha mı iyi",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra",
+   "soru": "Sofra için \"Lakoma\" biraz şatafatlı olabilir; menüden ayırmak için seçildi",
+   "kaynak": "kaynak aranmadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 18 yaş ve üstü için.",
+   "soru": "Eleştiri turu: '18 éven felüli' 18 yaşındakini dışlıyor gibi okunabilir; hr, sl ve el'de düzeltildi",
+   "simdiki": "A séf 18 éven felülieknek szól.",
+   "oneri": "A séf csak 18. életévüket betöltötteknek szól.",
+   "kaynak": "bulunamadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
+   "soru": "Eleştiri turu: '18 éven felüli' 18 yaşındakini dışlıyor gibi okunabilir",
+   "simdiki": "Az MI-séf 18 éven felülieknek szól. Az áruházi fiókodban megadott kor alapján nem használhatod, de a recepteket továbbra is böngészheted.",
+   "oneri": "Az MI-séf csak 18. életévüket betöltötteknek szól. Az áruházi fiókodban megadott kor alapján nem használhatod, de a recepteket továbbra is böngészheted.",
+   "kaynak": "bulunamadı"
+  }
+ ],
+ "kaynaklar": []
+}

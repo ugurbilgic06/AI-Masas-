@@ -1,0 +1,1171 @@
+{
+ "duzeltme": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ara verdin",
+   "eski": "Uzeo si pauzu",
+   "yeni": "Na pauzi si",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Baş Şef planında",
+   "eski": "U planu Head Chef",
+   "yeni": "u planu Head Chef",
+   "sinif": "dilbilgisi",
+   "neden": "S566 cümlesinin içine küçük harfle girer"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef ve Baş Şef planlarında",
+   "eski": "U planovima Chef i Head Chef",
+   "yeni": "u planovima Chef i Head Chef",
+   "sinif": "dilbilgisi",
+   "neden": "S566 cümlesinin içine küçük harfle girer"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma {0} her gün açık. Kaydettiğin tariflerle pişirmeye devam edebilirsin.",
+   "eski": "Učitavanje recepata dostupno je svaki dan uz plan {0}. Možeš nastaviti kuhati sa spremljenim receptima.",
+   "yeni": "Očitavanje recepata svaki je dan dostupno {0}. Možeš nastaviti kuhati sa spremljenim receptima.",
+   "sinif": "dilbilgisi",
+   "neden": "'uz plan U planu…' bozukluğu; učitavanje yükleme demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bir süredir sessizdin, şefi beklemeye aldım. Konuşunca ya da Devam et'e dokununca geri gelir.",
+   "eski": "Neko vrijeme se nisi javljao/la, pa je chef na čekanju. Vratit će se čim progovoriš ili dodirneš Nastavi.",
+   "yeni": "Neko se vrijeme ne čuješ pa je chef na čekanju. Vratit će se čim progovoriš ili dodirneš „Nastavi”.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi",
+   "elestiri": "Düğme adı öbür iletide tırnaklı („Nastavi”); burada tırnaksız"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Birine dokununca tarif açılır, sohbet biter.",
+   "eski": "Dodirnite jedan i recept će se otvoriti, a razgovor završiti.",
+   "yeni": "Dodirni jedan i recept će se otvoriti, a razgovor završiti.",
+   "sinif": "hitap",
+   "neden": "siz hitabı sen yapıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu saate yetişmez. Servis saatini ileri al ya da bir yemek çıkar.",
+   "eski": "Neće stići na vrijeme. Pomakni posluživanje unaprijed ili ukloni jedno jelo.",
+   "yeni": "Neće biti gotovo na vrijeme. Odgodi posluživanje ili ukloni jedno jelo.",
+   "sinif": "anlam",
+   "neden": "'unaprijed' öne almak gibi anlaşılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarifte {0} var; kaçındıkların arasında.",
+   "eski": "Ovaj recept sadrži {0}, što želiš izbjegavati.",
+   "yeni": "Sastojci koje izbjegavaš, a ima ih u receptu: {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın halde gelir, 'sadrži riba' bozuk"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Danas oko {0} stiže ti kratka obavijest na telefon. Možeš je isključiti u postavkama računa.",
+   "yeni": "Danas oko {0} stiže ti kratka obavijest na telefon. Možeš je isključiti kad god želiš pod Račun.",
+   "sinif": "anlam",
+   "neden": "'istediğin an' eksikti; sekme adı Račun"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yarın {0} civarında telefonuna kısa bir bildirim gelir. Hesap'tan istediğin an kapatırsın.",
+   "eski": "Sutra oko {0} stiže ti kratka obavijest na telefon. Možeš je isključiti u postavkama računa.",
+   "yeni": "Sutra oko {0} stiže ti kratka obavijest na telefon. Možeš je isključiti kad god želiš pod Račun.",
+   "sinif": "anlam",
+   "neden": "'istediğin an' eksikti; sekme adı Račun"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün çok deneme yaptın. Yarın tekrar dene.",
+   "eski": "Imao/la si previše pokušaja danas. Pokušaj ponovo sutra.",
+   "yeni": "Previše pokušaja za danas. Pokušaj ponovo sutra.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün çok liste açtın. Malzemeleri tek tek arayabilirsin.",
+   "eski": "Danas imaš previše otvorenih popisa. Sastojke možeš pretraživati jedan po jedan.",
+   "yeni": "Danas je otvoreno previše popisa. Sastojke možeš pretraživati jedan po jedan.",
+   "sinif": "anlam",
+   "neden": "açık liste sayısı değil, bugün açılanlar"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu ağdan bugünkü tarif okuma hakkı doldu. Yarın tekrar dene.",
+   "eski": "Iskorišten je današnji limit za skeniranje recepata s ove mreže. Pokušaj ponovo sutra.",
+   "yeni": "Današnja očitavanja recepata s ove mreže su iskorištena. Pokušaj ponovo sutra.",
+   "sinif": "tutarlilik",
+   "neden": "okutma terimi uygulama boyunca 'očitati' yapıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bu tarif artık sunucuda yok. Tarifini yeniden okutman gerekiyor.",
+   "eski": "Ovaj recept više nije na poslužitelju. Trebaš ga ponovo skenirati.",
+   "yeni": "Ovaj recept više nije na poslužitelju. Trebaš ga ponovo očitati.",
+   "sinif": "tutarlilik",
+   "neden": "okutma terimi uygulama boyunca 'očitati' yapıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugün {0} tarif daha okutabilirsin.",
+   "eski": {
+    "one": "Danas možeš skenirati još {0} recept.",
+    "few": "Danas možeš skenirati još {0} recepta.",
+    "other": "Danas možeš skenirati još {0} recepata."
+   },
+   "yeni": {
+    "one": "Danas možeš očitati još {0} recept.",
+    "few": "Danas možeš očitati još {0} recepta.",
+    "other": "Danas možeš očitati još {0} recepata."
+   },
+   "sinif": "tutarlilik",
+   "neden": "okutma terimi uygulama boyunca 'očitati' yapıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu.",
+   "eski": "Iskoristio/la si današnje skeniranje recepata.",
+   "yeni": "Današnja očitavanja recepata su iskorištena.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük tarif okuma hakkın doldu. Yarın yeniden okutabilirsin.",
+   "eski": "Iskoristio/la si današnji limit za skeniranje recepata. Možeš ponovo skenirati sutra.",
+   "yeni": "Današnja očitavanja recepata su iskorištena. Možeš ponovo očitati sutra.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bugünlük şef hakkın doldu. Malzemeleri yazarak ekleyebilirsin.",
+   "eski": "Iskoristio/la si današnje upite za chefa. Sastojke možeš dodati tipkanjem.",
+   "yeni": "Današnji upiti chefu su iskorišteni. Sastojke možeš dodati tipkanjem.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Deneme tarif okuma hakkını kullandın.",
+   "eski": "Iskoristio/la si probno skeniranje recepata.",
+   "yeni": "Probno očitavanje recepata je iskorišteno.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme geçmişin, ilerlemen, şefin hafızası, okuttuğun tarifler ve fotoğrafların silindi.",
+   "eski": "Povijest kuhanja, napredak, memorija chefa, skenirani recepti i tvoje fotografije su izbrisani.",
+   "yeni": "Povijest kuhanja, napredak, memorija chefa, očitani recepti i tvoje fotografije su izbrisani.",
+   "sinif": "tutarlilik",
+   "neden": "okutma terimi uygulama boyunca 'očitati' yapıldı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Učitavanje recepata danas je preopterećeno. Pokušaj ponovno sutra.",
+   "yeni": "Očitavanje recepata danas je preopterećeno. Pokušaj ponovno sutra.",
+   "sinif": "terim",
+   "neden": "učitavanje yükleme demek, okuma değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma henüz açılmadı. Biraz sonra tekrar dene.",
+   "eski": "Učitavanje recepata još nije dostupno. Pokušaj ponovno malo kasnije.",
+   "yeni": "Očitavanje recepata još nije dostupno. Pokušaj ponovno malo kasnije.",
+   "sinif": "terim",
+   "neden": "učitavanje yükleme demek, okuma değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarif okuma şu an kapalı.",
+   "eski": "Učitavanje recepata trenutno je nedostupno.",
+   "yeni": "Očitavanje recepata trenutno nije dostupno.",
+   "sinif": "terim",
+   "neden": "učitavanje yükleme demek, okuma değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bütün dersleri bitirdin.",
+   "eski": "Završio si sve lekcije.",
+   "yeni": "Sve su lekcije završene.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Bütün listeyi {0} ile aç",
+   "eski": "Otvori cijeli popis u {0}",
+   "yeni": "Otvori cijeli popis u trgovini {0}",
+   "sinif": "dilbilgisi",
+   "neden": "market adı yalın gelir, edattan sonra bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeye dokun, {0} aramasında açılsın. Sepete ekleyip buraya dön; sıradaki hazır olur.",
+   "eski": "Dodirni sastojak da ga potražiš u {0}. Dodaj u košaricu i vrati se ovamo; sljedeći te već čeka.",
+   "yeni": "Dodirni sastojak da ga potražiš u trgovini {0}. Dodaj u košaricu i vrati se ovamo; sljedeći te već čeka.",
+   "sinif": "dilbilgisi",
+   "neden": "market adı yalın gelir, edattan sonra bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} aramasında aç: {1}",
+   "eski": "Pretraži u {0}: {1}",
+   "yeni": "Potraži u trgovini {0}: {1}",
+   "sinif": "dilbilgisi",
+   "neden": "market adı yalın gelir, edattan sonra bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} ile al",
+   "eski": "Kupi putem {0}",
+   "yeni": "Kupi u trgovini {0}",
+   "sinif": "dilbilgisi",
+   "neden": "market adı yalın gelir, edattan sonra bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın tekrar dene.",
+   "eski": "Chef uživo danas ima puno posla. Pokušaj ponovo sutra.",
+   "yeni": "Usluga chefa uživo danas je preopterećena. Pokušaj ponovo sutra.",
+   "sinif": "anlam",
+   "neden": "insan aşçı meşgul ya da işe başlamamış gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Chef uživo je danas zauzet. Vidimo se sutra.",
+   "yeni": "Usluga chefa uživo danas je preopterećena. Vidimo se sutra.",
+   "sinif": "anlam",
+   "neden": "insan aşçı meşgul ya da işe başlamamış gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef henüz açılmadı. Biraz sonra tekrar dene.",
+   "eski": "Chef uživo još nije počeo s radom. Pokušaj malo kasnije.",
+   "yeni": "Chef uživo još nije dostupan. Pokušaj malo kasnije.",
+   "sinif": "anlam",
+   "neden": "insan aşçı meşgul ya da işe başlamamış gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef bugün çok yoğun. Yarın yine buradayız.",
+   "eski": "Chef je danas jako zauzet. Vidimo se opet sutra.",
+   "yeni": "Usluga chefa danas je preopterećena. Vidimo se opet sutra.",
+   "sinif": "anlam",
+   "neden": "insan aşçı meşgul ya da işe başlamamış gibi okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti",
+   "eski": "Vrijeme za razgovor sa chefom je isteklo",
+   "yeni": "Vrijeme sa chefom uživo je isteklo",
+   "sinif": "tutarlilik",
+   "neden": "canlı şef süresi öbür iletilerdeki adıyla"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Canlı şef süren bitti. Süre ekleyince şefle yeniden konuşabilirsin.",
+   "eski": "Vrijeme za razgovor sa chefom je isteklo. Dodaj još vremena za nastavak razgovora.",
+   "yeni": "Vrijeme sa chefom uživo je isteklo. Dodaj vrijeme pa možeš ponovno razgovarati sa chefom.",
+   "sinif": "tutarlilik",
+   "neden": "canlı şef süresi öbür iletilerdeki adıyla"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Davet ettiğin kişinin kodunu kullanamazsın.",
+   "eski": "Ne možeš iskoristiti kod osobe koju si pozvao/la.",
+   "yeni": "Ne možeš iskoristiti kod osobe koja je došla na tvoj poziv.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defter",
+   "eski": "Kuharica",
+   "yeni": "Dnevnik",
+   "sinif": "anlam",
+   "neden": "Kuharica yemek kitabı ya da kadın aşçı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden sil",
+   "eski": "Ukloni iz kuharice",
+   "yeni": "Ukloni iz dnevnika",
+   "sinif": "anlam",
+   "neden": "Kuharica yemek kitabı ya da kadın aşçı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterden silindi.",
+   "eski": "Uklonjeno iz kuharice.",
+   "yeni": "Uklonjeno iz dnevnika.",
+   "sinif": "anlam",
+   "neden": "Kuharica yemek kitabı ya da kadın aşçı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Defterine eklendi",
+   "eski": "Dodano u kuharicu",
+   "yeni": "Dodano u dnevnik",
+   "sinif": "anlam",
+   "neden": "Kuharica yemek kitabı ya da kadın aşçı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirme defteri",
+   "eski": "Kuharica",
+   "yeni": "Dnevnik kuhanja",
+   "sinif": "anlam",
+   "neden": "Kuharica yemek kitabı ya da kadın aşçı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dersler canlı şef sürenden düşer. Şef ellerini görebilsin diye telefonu tezgâhın karşısına yasla.",
+   "eski": "Lekcije troše tvoje vrijeme sa chefom uživo. Prisloni telefon nasuprot radne plohe kako bi ti chef vidio ruke.",
+   "yeni": "Lekcije troše tvoje vrijeme sa chefom uživo. Nasloni telefon nasuprot radnoj ploči kako bi ti chef vidio ruke.",
+   "sinif": "dilbilgisi",
+   "neden": "nasuprot yönelme hâli ister"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Her şey tezgâhta",
+   "eski": "Sve je na radnoj plohi",
+   "yeni": "Sve je na radnoj ploči",
+   "sinif": "tutarlilik",
+   "neden": "tezgâh hep 'radna ploča'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Malzemeleri tezgâha diz, hazır olanı işaretle.",
+   "eski": "Složi sastojke na radnu plohu i označi pripremljene.",
+   "yeni": "Složi sastojke na radnu ploču i označi pripremljene.",
+   "sinif": "tutarlilik",
+   "neden": "tezgâh hep 'radna ploča'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tezgâhını hazırla",
+   "eski": "Pripremi radnu površinu",
+   "yeni": "Pripremi radnu ploču",
+   "sinif": "tutarlilik",
+   "neden": "tezgâh hep 'radna ploča'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Dibi tuttu",
+   "eski": "Zagoreno dno",
+   "yeni": "Zagorjelo je na dnu",
+   "sinif": "dogallik",
+   "neden": "'Zagoreno dno' yemek için doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ek dakika tek seferlik bir alımdır, abonelik başlatmaz. Ödeme, satın almayı onayladığında {0} hesabından alınır. Süresi dolmaz: önce aylık ya da ücretsiz dakikan, sonra ek dakikan harcanır.",
+   "eski": "Kupnja dodatnih minuta je jednokratna i ne pokreće pretplatu. Plaćanje se tereti s računa {0} nakon potvrde kupnje. Minute ne istječu: prvo se troše mjesečne ili besplatne minute, a zatim dodatne.",
+   "yeni": "Kupnja dodatnih minuta je jednokratna i ne pokreće pretplatu. Iznos se naplaćuje s računa {0} kad potvrdiš kupnju. Minute ne istječu: prvo se troše mjesečne ili besplatne minute, a zatim dodatne.",
+   "sinif": "fiyat",
+   "neden": "'Plaćanje se tereti s računa' bozuk cümle"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin?",
+   "eski": "Jesi li siguran?",
+   "yeni": "Sigurno?",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin misin? Tekrar dokun, her şey silinir",
+   "eski": "Jesi li siguran? Dodirni opet i sve će se obrisati",
+   "yeni": "Sigurno? Dodirni opet i sve će se obrisati",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Emin olamadıklarımı aşağıda gösterdim; dokununca eklenir.",
+   "eski": "One u koje nisam siguran prikazani su dolje; dodirni ih za dodavanje.",
+   "yeni": "Oni u koje nisam siguran prikazani su dolje; dodirni ih za dodavanje.",
+   "sinif": "dilbilgisi",
+   "neden": "zamir cinsiyeti yanlıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğraf yalnız telefonunda işlenir; sen paylaşmadıkça hiçbir yere gitmez.",
+   "eski": "Fotografija se obrađuje samo na tvom uređaju; nigdje se ne šalje bez tvog dijeljenja.",
+   "yeni": "Fotografija se obrađuje samo na tvom telefonu; nigdje se ne šalje ako je ne podijeliš.",
+   "sinif": "dogallik",
+   "neden": "'bez tvog dijeljenja' kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Fotoğrafta yiyecek göremedim. Dolabın içini aydınlıkta çekmeyi dener misin?",
+   "eski": "Na fotografiji ne vidim hranu. Možeš li slikati unutrašnjost na boljem svjetlu?",
+   "yeni": "Na fotografiji ne vidim hranu. Možeš li slikati unutrašnjost hladnjaka na boljem svjetlu?",
+   "sinif": "anlam",
+   "neden": "neyin içi olduğu yazmıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Geri yükleme yapılamadı. Biraz sonra tekrar dene.",
+   "eski": "Vraćanje nije uspjelo. Pokušaj ponovno uskoro.",
+   "yeni": "Obnova kupnji nije uspjela. Pokušaj ponovno malo kasnije.",
+   "sinif": "fiyat",
+   "neden": "'Vraćanje' iade gibi okunuyor; düğme Obnovi kupnje"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Gördüğünü pişir",
+   "eski": "Skuhaj viđeno",
+   "yeni": "Skuhaj što vidiš",
+   "sinif": "dogallik",
+   "neden": "'viđeno' başlık olarak yapay"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hamur eli",
+   "eski": "Mekana ruka",
+   "yeni": "Ruka za tijesto",
+   "sinif": "dogallik",
+   "neden": "'Mekana ruka' hamurla ilgisiz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tatlı eli",
+   "eski": "Slatka ruka",
+   "yeni": "Ruka za slastice",
+   "sinif": "dogallik",
+   "neden": "'Slatka ruka' tatlı yapma becerisini anlatmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Hamur ve tabak",
+   "eski": "Tijesto i tanjur",
+   "yeni": "Tijesto i serviranje",
+   "sinif": "anlam",
+   "neden": "'tijesto i tanjur' tabaklamayı anlatmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yer",
+   "eski": "Gdje si stao",
+   "yeni": "Nastavak kuhanja",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yerden devam et",
+   "eski": "Nastavi gdje si stao",
+   "yeni": "Nastavi s istog mjesta",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kaldığın yeri hatırlatayım mı?",
+   "eski": "Želiš li podsjetnik gdje si stao?",
+   "yeni": "Želiš li podsjetnik za nastavak kuhanja?",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirmeye kaldığın yerden devam edebilirsin.",
+   "eski": "Možeš nastaviti kuhati tamo gdje si stao.",
+   "yeni": "Možeš nastaviti kuhati s istog mjesta.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa",
+   "eski": "Kuhar",
+   "yeni": "Kalfa",
+   "sinif": "terim",
+   "neden": "çırak-kalfa-usta üçlüsü: šegrt, kalfa, majstor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kalfa olmana {0} tabak kaldı.",
+   "eski": {
+    "one": "Još {0} tanjur do titule kuhara.",
+    "few": "Još {0} tanjura do titule kuhara.",
+    "other": "Još {0} tanjura do titule kuhara."
+   },
+   "yeni": {
+    "one": "Još {0} tanjur do titule kalfe.",
+    "few": "Još {0} tanjura do titule kalfe.",
+    "other": "Još {0} tanjura do titule kalfe."
+   },
+   "sinif": "terim",
+   "neden": "çırak-kalfa-usta üçlüsü: šegrt, kalfa, majstor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfağın ustası oldun. Afiyet olsun!",
+   "eski": "Postao si majstor kuhinje. Dobar tek!",
+   "yeni": "Sad si majstor kuhinje. Dobar tek!",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kartta kendi tabağının fotoğrafı olur. Tabağını masaya koy, ışığı önden al ve bir fotoğraf çek.",
+   "eski": "Na kartici će biti tvoje jelo. Stavi ga na stol, osvijetli sprijeda i uslikaj.",
+   "yeni": "Na kartici je fotografija tvog jela. Stavi tanjur na stol, okreni ga prema svjetlu i fotografiraj.",
+   "sinif": "anlam",
+   "neden": "kartta fotoğraf olduğu ve ışık yönü belirsizdi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kendi yemeğimi pişireceğim",
+   "eski": "Kuhat ću po svome",
+   "yeni": "Kuhat ću svoje jelo",
+   "sinif": "anlam",
+   "neden": "'po svome' kendi bildiğim gibi demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kıvamı, rengi, kızarmayı görür; beklemede zamanlayıcıyı kurar.",
+   "eski": "Vidi gustoću, boju i pečenje; po potrebi postavlja mjerač vremena.",
+   "yeni": "Vidi gustoću, boju i zapečenost; dok čekaš, postavlja mjerač vremena.",
+   "sinif": "anlam",
+   "neden": "kızarma ve beklemede anlamı kaymıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Meyve ve yeşillik",
+   "eski": "Voće i povrće",
+   "yeni": "Voće i začinsko bilje",
+   "sinif": "anlam",
+   "neden": "sebze ayrı grup; burası meyve ve yeşillik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mikrofon izni olmadan şefle konuşulamaz. Telefonun ayarlarından Sofrato'ya mikrofon izni verip tekrar dene.",
+   "eski": "Bez dozvole za mikrofon ne možeš razgovarati sa chefom. Omogući mikrofon za Sofrato u postavkama telefona i pokušaj ponovno.",
+   "yeni": "Bez dopuštenja za mikrofon ne možeš razgovarati sa chefom. Omogući mikrofon za Sofrato u postavkama telefona i pokušaj ponovno.",
+   "sinif": "tutarlilik",
+   "neden": "izin hep 'dopuštenje'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Misafir, yılbaşı ya da bayram: 2-4 yemek seç, servis saatini söyle. Şef hepsini aynı saate yetiştirir.",
+   "eski": "Gosti, Nova godina ili blagdani: odaberi 2–4 jela i vrijeme posluživanja. Chef će sve tempirati točno na vrijeme.",
+   "yeni": "Gosti, Nova godina ili blagdani: odaberi 2–4 jela i vrijeme posluživanja. Chef će uskladiti da sve bude gotovo u isto vrijeme.",
+   "sinif": "anlam",
+   "neden": "hepsinin aynı saate yetişmesi eksikti"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Mutfak profilim",
+   "eski": "Moj kulinarski profil",
+   "yeni": "Moj kuharski profil",
+   "sinif": "tutarlilik",
+   "neden": "S433 ile aynı ad"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Not ve fotoğraf ekle",
+   "eski": "Dodaj bilješku i fotku",
+   "yeni": "Dodaj bilješku i fotografiju",
+   "sinif": "tutarlilik",
+   "neden": "fotku argosu, öbür yerlerde fotografija"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdiğin her yemek, notun ve fotoğrafın burada.",
+   "eski": "Svako jelo koje skuhaš, tvoje bilješke i fotke nalaze se ovdje.",
+   "yeni": "Svako jelo koje skuhaš, tvoje bilješke i fotografije nalaze se ovdje.",
+   "sinif": "tutarlilik",
+   "neden": "fotke argosu, öbür yerlerde fotografija"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Paylaşılamadı. Kodunu elle yazabilirsin: {0}",
+   "eski": "Dijeljenje nije uspjelo. Možeš ručno unijeti kôd: {0}",
+   "yeni": "Dijeljenje nije uspjelo. Možeš ručno upisati kod: {0}",
+   "sinif": "tutarlilik",
+   "neden": "kod/kôd yazımı ve davet kodu adı birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Senin kodun",
+   "eski": "Tvoj kôd",
+   "yeni": "Tvoj kod",
+   "sinif": "tutarlilik",
+   "neden": "kod/kôd yazımı ve davet kodu adı birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato'da canlı yapay zekâ şef var: telefonu tezgâha koyuyorsun, tencerene bakıp sesle adım adım anlatıyor. Uygulamada Hesap > Davet kodum var kısmına {0} yaz; ilk {1} dakikandan sonra ikimize de {2}'ar dakika eklenir. https://{3}/i/davet",
+   "eski": "Sofrato ima AI chefa uživo: postaviš telefon na radnu ploču, a on gleda tvoj lonac i glasom te vodi korak po korak. U aplikaciji pod Račun > Imam kôd pozivnice unesi {0}; nakon tvojih prvih {1} min oboje dobivamo po {2} min. https://{3}/i/davet",
+   "yeni": "Sofrato ima AI chefa uživo: postaviš telefon na radnu ploču, a on gleda tvoj lonac i glasom te vodi korak po korak. U aplikaciji pod Račun > Imam pozivni kod unesi {0}; nakon tvojih prvih {1} min oboje dobivamo po {2} min. https://{3}/i/davet",
+   "sinif": "tutarlilik",
+   "neden": "anılan düğme adı S174 ile aynı değildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} arkadaşın kodunu girdi; şefle pişirmeye başlayınca süren eklenecek.",
+   "eski": {
+    "one": "{0} prijatelj je unio tvoj kôd; minute se dodaju čim počne kuhati sa chefom.",
+    "few": "{0} prijatelja su unijela tvoj kôd; minute se dodaju čim počnu kuhati sa chefom.",
+    "other": "{0} prijatelja je unijelo tvoj kôd; minute se dodaju čim počnu kuhati sa chefom."
+   },
+   "yeni": {
+    "one": "{0} prijatelj je unio tvoj kod; minute se dodaju čim počne kuhati sa chefom.",
+    "few": "{0} prijatelja su unijela tvoj kod; minute se dodaju čim počnu kuhati sa chefom.",
+    "other": "{0} prijatelja je unijelo tvoj kod; minute se dodaju čim počnu kuhati sa chefom."
+   },
+   "sinif": "tutarlilik",
+   "neden": "kod/kôd yazımı ve davet kodu adı birleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirirken şefe söyleyebilirsin; elindeki tarife güvenir.",
+   "eski": "Tijekom kuhanja možeš reći chefu; on prati tvoj recept.",
+   "yeni": "Tijekom kuhanja možeš reći chefu što je točno; on se drži recepta koji imaš.",
+   "sinif": "anlam",
+   "neden": "şefe ne söyleneceği belli değildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plan yoktu",
+   "eski": "Nema plana",
+   "yeni": "Nije bilo plana",
+   "sinif": "anlam",
+   "neden": "geçmiş gün; şimdiki zaman yanlış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Plana sadık",
+   "eski": "Vjerni planer",
+   "yeni": "Vjernost planu",
+   "sinif": "anlam",
+   "neden": "'Vjerni planer' sadık planlayıcı demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sipariş ve ödeme marketin kendi sayfasında yapılır.",
+   "eski": "Narudžba i plaćanje vrše se izravno na stranici trgovine.",
+   "yeni": "Narudžba i plaćanje obavljaju se izravno na stranici trgovine.",
+   "sinif": "dogallik",
+   "neden": "'vrše se' bürokratik kalıp"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra kur",
+   "eski": "Postavi gozbu",
+   "yeni": "Planiraj gozbu",
+   "sinif": "dogallik",
+   "neden": "'postavi gozbu' denmez"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofrato sofra listesi",
+   "eski": "Sofrato popis gozbe",
+   "yeni": "Sofrato popis za gozbu",
+   "sinif": "dogallik",
+   "neden": "'popis gozbe' doğal değil"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Tarifin \"Tariflerim\" bölümüne kaydedildi.",
+   "eski": "Tvoj recept je spremljen u \"Moji recepti\".",
+   "yeni": "Tvoj recept je spremljen u „Moji recepti”.",
+   "sinif": "yazim",
+   "neden": "Hırvatça tırnak"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "TikTok'ta, YouTube'da ya da Instagram'da gördüğün tarifi getir. Şef adımlara ayırır, sonra seninle pişirir.",
+   "eski": "Donesi recept koji si vidio/la na TikToku, YouTubeu ili Instagramu. Chef će ga podijeliti na korake i kuhati s tobom.",
+   "yeni": "Donesi recept s TikToka, YouTubea ili Instagrama. Chef će ga podijeliti na korake i kuhati s tobom.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için pişirmeyi duraklattım. Döndüğünde şef kaldığın yerden sürdürür.",
+   "eski": "Pauzirao sam kuhanje jer si izašao iz aplikacije. Kad se vratiš, chef nastavlja gdje ste stali.",
+   "yeni": "Kuhanje je pauzirano zbog izlaska iz aplikacije. Kad se vratiš, chef nastavlja gdje ste stali.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Uygulamadan çıktığın için şefi beklemeye aldım, süren işlemiyor. Konuşunca ya da Devam et'e dokununca kaldığın yerden sürdürür.",
+   "eski": "Stavio sam chefa na čekanje jer si izašao iz aplikacije, vrijeme ne teče. Progovori ili dodirni Nastavi kako biste nastavili gdje ste stali.",
+   "yeni": "Chef je na čekanju zbog izlaska iz aplikacije; vrijeme ti ne teče. Progovori ili dodirni „Nastavi” i nastavljate gdje ste stali.",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi; siz kipi de vardı",
+   "elestiri": "Düğme adı tırnaksız: 'dodirni Nastavi i nastavljate' okunmuyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapay zekâ şefi 18 yaş ve üstü için. Mağaza hesabındaki yaş bilgisine göre kullanamıyorsun; tarifleri yine inceleyebilirsin.",
+   "eski": "AI chef namijenjen je starijima od 18 godina. Prema dobi na računu trgovine ne možeš ga koristiti, ali i dalje možeš pregledavati recepte.",
+   "yeni": "AI chef namijenjen je osobama s navršenih 18 godina. Prema dobi na računu trgovine ne možeš ga koristiti, ali i dalje možeš pregledavati recepte.",
+   "sinif": "anlam",
+   "neden": "'starijima od 18' 18 yaşı dışlıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 18 yaş ve üstü için.",
+   "eski": "Chef je namijenjen starijima od 18 godina.",
+   "yeni": "Chef je namijenjen osobama s navršenih 18 godina.",
+   "sinif": "anlam",
+   "neden": "'starijima od 18' 18 yaşı dışlıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yapıştırdığın yazı",
+   "eski": "Tekst koji si zalijepio/la",
+   "yeni": "Zalijepljeni tekst",
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "yıl",
+   "eski": "god",
+   "yeni": "god.",
+   "sinif": "yazim",
+   "neden": "kısaltma noktası eksik"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} / {1} davet ödüllendi",
+   "eski": "{0} od {1} nagrađenih pozivnica",
+   "yeni": "Nagrađene pozivnice: {0} od {1}",
+   "sinif": "anlam",
+   "neden": "ödüllenen sayısı yanlış okunuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} adım ilerledin.",
+   "eski": {
+    "one": "Prešao/la si {0} korak.",
+    "few": "Prešao/la si {0} koraka.",
+    "other": "Prešao/la si {0} koraka."
+   },
+   "yeni": {
+    "one": "Napredak: {0} korak.",
+    "few": "Napredak: {0} koraka.",
+    "other": "Napredak: {0} koraka."
+   },
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} bağlantısı",
+   "eski": "Poveznica za {0}",
+   "yeni": "Poveznica: {0}",
+   "sinif": "anlam",
+   "neden": "'za' bağlantı platform için demek oluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} ekle",
+   "eski": "Dodaj {0}",
+   "yeni": "Dodaj: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} çıkar",
+   "eski": "Ukloni {0}",
+   "yeni": "Ukloni: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} sil",
+   "eski": "Izbriši {0}",
+   "yeni": "Izbriši: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} silmeyi onayla",
+   "eski": "Potvrdi brisanje za {0}",
+   "yeni": "Potvrdi brisanje: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} seçimini kaldır",
+   "eski": "Ukloni odabir za {0}",
+   "yeni": "Ukloni odabir: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} tarifini yazıyorum",
+   "eski": "Pišem recept za {0}",
+   "yeni": "Pišem recept: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} pişiriyorum. Canlı yapay zekâ şefim Sofrato ile: {1}",
+   "eski": "Kuham {0}. Uz Sofrato, mog AI chefa uživo: {1}",
+   "yeni": "Kuham: {0}. Uz Sofrato, mog AI chefa uživo: {1}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} hangi akşam pişsin?",
+   "eski": "Koju večer kuhamo {0}?",
+   "yeni": "Za koju večer planiraš ovo jelo: {0}?",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} menüne eklendi.",
+   "eski": "{0} je dodano na tvoj jelovnik.",
+   "yeni": "Dodano na tvoj jelovnik: {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "cinsiyet uyumu yemek adına göre bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} zaten listende.",
+   "eski": "{0} je već na tvom popisu.",
+   "yeni": "Već je na tvom popisu: {0}.",
+   "sinif": "dilbilgisi",
+   "neden": "çoğul malzeme adında 'je' bozuluyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} zamanlayıcısını iptal etmek için tekrar dokun",
+   "eski": "Dodirni ponovno za otkazivanje mjerača {0}",
+   "yeni": "Dodirni ponovno za otkazivanje mjerača vremena: {0}",
+   "sinif": "dilbilgisi",
+   "neden": "{0} yalın gelir; iki nokta ile hâl uyumu düzeldi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0}, {1} kaldı. İptal etmek için dokun",
+   "eski": "{0}, još {1}. Dodirni za poništavanje",
+   "yeni": "{0}, još {1}. Dodirni za otkazivanje",
+   "sinif": "tutarlilik",
+   "neden": "iptal hep 'otkazati'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yarım kaldı: {1} adım daha. Kaldığın yerden devam etmek için dokun.",
+   "eski": "{0} nije dovršeno: još {1} kor. Dodirni za nastavak.",
+   "yeni": "Nedovršeno: {0}. Preostalo koraka: {1}. Dodirni za nastavak.",
+   "sinif": "dilbilgisi",
+   "neden": "'kor.' kısaltması ve cinsiyet uyumu bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} ile devam et",
+   "eski": "Nastavi s {0}",
+   "yeni": "Nastavi s planom {0}",
+   "sinif": "fiyat",
+   "neden": "'s Chef' bozuk; plan olduğu belli oldu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} kişilik",
+   "eski": "Za {0} osoba",
+   "yeni": {
+    "one": "Za {0} osobu",
+    "few": "Za {0} osobe",
+    "other": "Za {0} osoba"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "çoğul biçimleri yoktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} yemek, servis {1} {2}",
+   "eski": {
+    "one": "{0} jelo, posluživanje {1} u {2}",
+    "few": "{0} jela, posluživanje {1} u {2}",
+    "other": "{0} jela, posluživanje {1} u {2}"
+   },
+   "yeni": {
+    "one": "{0} jelo, posluživanje: {1} u {2}",
+    "few": "{0} jela, posluživanje: {1} u {2}",
+    "other": "{0} jela, posluživanje: {1} u {2}"
+   },
+   "sinif": "dilbilgisi",
+   "neden": "gün adı yalın gelir, 'u' olmadan bozuktu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Önceki pişirmelerini, puanlarını ve sevdiklerini bilir; işine yarayacak şeyleri not alır.",
+   "eski": "Zna tvoja prošla kuhanja, ocjene i što voliš te bilježi korisne sitnice.",
+   "yeni": "Pamti tvoja prijašnja kuhanja, ocjene i ono što voliš te bilježi korisne sitnice.",
+   "sinif": "dogallik",
+   "neden": "'zna prošla kuhanja' yapay"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Öneriler yapay zekâ ile hazırlanır. Alerjenleri ve pişmeyi sen de kontrol et.",
+   "eski": "Prijedloge stvara umjetna inteligencija. Svakako provjeri alergene i stupanj kuhanja.",
+   "yeni": "Prijedloge stvara umjetna inteligencija. Svakako provjeri alergene i je li jelo gotovo.",
+   "sinif": "dogallik",
+   "neden": "'stupanj kuhanja' kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Örneğin: Antakya'da yediğim künefe",
+   "eski": "Primjer: Künefe iz restorana",
+   "yeni": "Na primjer: künefe iz Antakye",
+   "sinif": "anlam",
+   "neden": "yer adı düşmüş, örnek zayıflamıştı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Üç hamur işi ya da fırın tarifi pişir.",
+   "eski": "Skuhaj ili ispeci tri recepta od tijesta.",
+   "yeni": "Pripremi tri recepta od tijesta ili iz pećnice.",
+   "sinif": "anlam",
+   "neden": "fırın tarifleri dışarıda kalıyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef 3 dakikada tencerene bakar, kurtarma yolunu söyler.",
+   "eski": "Chef će u 3 minute pogledati tvoj lonac i reći kako ga spasiti.",
+   "yeni": "Chef u 3 minute pogleda tvoj lonac i kaže ti kako spasiti jelo.",
+   "sinif": "anlam",
+   "neden": "tencereyi kurtarmak anlamına geliyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şef anlatımını buna göre ayarlar.",
+   "eski": "Chef prilagođava upute prema ovome.",
+   "yeni": "Chef tome prilagođava upute.",
+   "sinif": "dogallik",
+   "neden": "'prema ovome' kalıp çeviri"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sor konuşması birkaç dakikayla sınırlı. Önerilen tariflerden birini seçebilir ya da yeniden sorabilirsin.",
+   "eski": "Razgovor s opcijom Pitaj chefa ograničen je na nekoliko minuta. Možeš odabrati jedan od predloženih recepata ili pitati ponovno.",
+   "yeni": "Razgovor u opciji „Pitaj chefa” ograničen je na nekoliko minuta. Možeš odabrati jedan od predloženih recepata ili pitati ponovno.",
+   "sinif": "yazim",
+   "neden": "özellik adı tırnaksız cümleyi bozuyordu"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle pişir",
+   "eski": "Kuhaj s chefom",
+   "yeni": "Kuhaj sa chefom",
+   "sinif": "tutarlilik",
+   "neden": "her yerde 'sa chefom'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle {0} dakika pişirdin.",
+   "eski": {
+    "one": "S chefom si kuhao/la {0} minutu.",
+    "few": "S chefom si kuhao/la {0} minute.",
+    "other": "S chefom si kuhao/la {0} minuta."
+   },
+   "yeni": {
+    "one": "Kuhanje sa chefom: {0} minuta.",
+    "few": "Kuhanje sa chefom: {0} minute.",
+    "other": "Kuhanje sa chefom: {0} minuta."
+   },
+   "sinif": "hitap",
+   "neden": "eril ya da kesik çizgili hitap nötrleştirildi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. {0} dakika şefle pişirince ikinize de {1} dakika eklenecek.",
+   "eski": "Kod je prihvaćen. Nakon kuhanja sa chefom od {0} min, oboma će se dodati {1} min.",
+   "yeni": "Kod je prihvaćen. Nakon kuhanja sa chefom od {0} min, oboma će se dodati po {1} min.",
+   "sinif": "elestiri",
+   "neden": "'po' eksik: {1} dakika ikisine toplam sanılıyor; öbür davet iletilerinde 'po {1} min'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kod kabul edildi. İkinize de {0} dakika eklendi.",
+   "eski": "Kod je prihvaćen. Oboma je dodano {0} min.",
+   "yeni": "Kod je prihvaćen. Oboma je dodano po {0} min.",
+   "sinif": "elestiri",
+   "neden": "'po' eksik: dakika ikisine toplam sanılıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek mi bozuluyor?",
+   "eski": "Jelo propada?",
+   "yeni": "Nešto ne ide s jelom?",
+   "sinif": "elestiri",
+   "neden": "'propada' yemeğin bayatlaması/çürümesi; burada pişerken ters giden yemek (Acil şef başlığı)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sıcak ve sakin. Acele ettirmez, tereddüt ettiğinde cesaret verir, küçük başarıları kutlar.",
+   "eski": "Topao i smiren. Ne požuruje te, ohrabruje kad oklijevaš i slavi male uspjehe.",
+   "yeni": "Topla i smirena. Ne požuruje te, ohrabruje kad oklijevaš i slavi male uspjehe.",
+   "sinif": "elestiri",
+   "neden": "Ada kadın adı; sıfatlar eril kalmış"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Kullanılan:",
+   "eski": "Iskorišteno:",
+   "yeni": "Koristi:",
+   "sinif": "elestiri",
+   "neden": "'Iskorišteno' tüketildi/hakkı bitti demek; önerilen yemeğin kullanacağı malzemeler"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Yemek tercihin",
+   "eski": "Prehrambene preferencije",
+   "yeni": "Kakvo jelo želiš",
+   "sinif": "elestiri",
+   "neden": "Seçenekler Hızlı/Hafif/Doyurucu/Tatlı; 'Prehrambene preferencije' diyet seçimi demek"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Açık",
+   "eski": "Svijetla",
+   "yeni": "Svijetli",
+   "sinif": "elestiri",
+   "neden": "Başlık 'Izgled' eril; sıfat uyumsuz (Slovencede aynı düzeltme yapıldı)"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Koyu",
+   "eski": "Tamna",
+   "yeni": "Tamni",
+   "sinif": "elestiri",
+   "neden": "Başlık 'Izgled' eril; sıfat uyumsuz"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödemen alındı, abonelik birkaç dakika içinde görünür. Görünmezse Satın alımları geri yükle'ye dokun.",
+   "eski": "Uplata je primljena, pretplata će biti vidljiva za nekoliko minuta. Ako se ne pojavi, dodirni Obnovi kupnje.",
+   "yeni": "Uplata je primljena, pretplata će biti vidljiva za nekoliko minuta. Ako se ne pojavi, dodirni „Obnovi kupnje”.",
+   "sinif": "elestiri",
+   "neden": "İki emir yan yana: düğme adı tırnaksız anlaşılmıyor"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Abonelik istemiyorsan tek seferlik dakika alabilirsin.",
+   "eski": "Ako ne želiš pretplatu, možeš kupiti samo minute.",
+   "yeni": "Ako ne želiš pretplatu, minute možeš kupiti jednokratno.",
+   "sinif": "elestiri",
+   "neden": "Tek seferlik alım olduğu yazmıyordu (Türkçe metin de böyle düzeltildi)."
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sabırlı ev şefi",
+   "eski": "Strpljivi domaći chef",
+   "yeni": "Strpljiva domaća kuharica",
+   "sinif": "elestiri",
+   "neden": "Ada'nın açıklaması bu turda dişil yapıldı, unvanı eril kaldı"
+  }
+ ],
+ "oneri": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "{0} okudum. Şefle pişirirken görüntümün ve sesimin bu amaçla yurt dışındaki yapay zekâ hizmetine aktarılmasına <b>açık rıza</b> veriyorum.",
+   "eski": "Pročitao/la sam {0}. Dajem <b>izričit pristanak</b> da se moja slika i zvuk tijekom kuhanja sa šefom prenesu servisu umjetne inteligencije u inozemstvu u tu svrhu.",
+   "yeni": "{0} – pročitano. Dajem <b>izričit pristanak</b> da se moja slika i zvuk tijekom kuhanja sa chefom u tu svrhu prenesu usluzi umjetne inteligencije u inozemstvu.",
+   "neden": "'šefom' öbür yerde 'chefom'; pročitao/la ve 'servis' pürüzlü"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Ödeme, satın almayı onayladığında {0} hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse aynı ücretle kendiliğinden yenilenir. Yönetme ve iptal {1} abonelik ayarlarındadır. Kullanılmayan dakikalar sonraki aya geçmez.",
+   "eski": "Plaćanje se naplaćuje s računa {0} nakon potvrde kupnje. Pretplata se automatski obnavlja po istoj cijeni ako se ne otkaže najmanje 24 sata prije kraja tekućeg razdoblja. Upravljanje i otkazivanje dostupni su u postavkama pretplate na usluzi {1}. Neiskorištene minute ne prenose se u sljedeći mjesec.",
+   "yeni": "Iznos se naplaćuje s računa {0} nakon potvrde kupnje. Pretplata se automatski obnavlja po istoj cijeni ako se ne otkaže najmanje 24 sata prije kraja tekućeg razdoblja. Upravljanje i otkazivanje dostupni su u postavkama pretplate na usluzi {1}. Neiskorištene minute ne prenose se u sljedeći mjesec.",
+   "neden": "'Plaćanje se naplaćuje' anlam yinelemesi"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefle pişirirken kameradan <b>birkaç saniyede bir kare</b> ve <b>sesin</b>, yanıt için yapay zekâya gider: OpenRouter üzerinden Google Gemini, <b>yurt dışında</b>.",
+   "eski": "Tijekom kuhanja s chefom, <b>jedan kadar svakih nekoliko sekundi</b> s kamere i <b>tvoj glas</b> šalju se umjetnoj inteligenciji za odgovor: Google Gemini putem OpenRoutera, <b>u inozemstvu</b>.",
+   "yeni": "Tijekom kuhanja sa chefom, <b>jedan kadar svakih nekoliko sekundi</b> s kamere i <b>tvoj glas</b> šalju se umjetnoj inteligenciji za odgovor: Google Gemini putem OpenRoutera, <b>u inozemstvu</b>.",
+   "neden": "'s chefom' yerine her yerde 'sa chefom'"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Pişirdiğin yemeğin paylaşım kartını istersen fotoğraflarına kaydetmek için.",
+   "eski": "Kako bi karticu pripremljenog jela po želji mogao spremiti u fotografije.",
+   "yeni": "Za spremanje kartice pripremljenog jela u tvoje fotografije, ako to želiš.",
+   "neden": "'mogao' yalnız eril"
+  },
+  {
+   "uygulama": "sofrato/ios",
+   "anahtar": "NSPhotoLibraryAddUsageDescription",
+   "eski": "Kako bi karticu pripremljenog jela po želji mogao spremiti u fotografije.",
+   "yeni": "Za spremanje kartice pripremljenog jela u tvoje fotografije, ako to želiš.",
+   "neden": "'mogao' yalnız eril"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Şefe sesle soru sorabilmen için mikrofon kullanılır. Sofrato sesi kaydetmez.",
+   "eski": "Mikrofon se koristi kako bi chefu mogao postavljati pitanja glasom. Sofrato ne snima zvuk.",
+   "yeni": "Mikrofon se koristi za postavljanje pitanja chefu glasom. Sofrato ne snima zvuk.",
+   "neden": "'mogao' yalnız eril"
+  },
+  {
+   "uygulama": "sofrato/ios",
+   "anahtar": "NSMicrophoneUsageDescription",
+   "eski": "Mikrofon se koristi kako bi chefu mogao postavljati pitanja glasom. Sofrato ne snima zvuk.",
+   "yeni": "Mikrofon se koristi za postavljanje pitanja chefu glasom. Sofrato ne snima zvuk.",
+   "neden": "'mogao' yalnız eril"
+  }
+ ],
+ "emin_degil": [
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Acil şef",
+   "soru": "'Hitni chef' anlaşılıyor ama yerleşik bir söz değil; bırakıldı",
+   "kaynak": "bakılmadı"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Satın alımları geri yükle",
+   "soru": "'Obnovi kupnje' yaygın, ama 'obnavlja se' yenilenmeyle aynı fiil; bırakıldı",
+   "kaynak": "https://help.openai.com/hr-hr/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+  },
+  {
+   "uygulama": "sofrato",
+   "anahtar": "Sofra",
+   "soru": "Sofra = 'Gozba' (ziyafet) biraz büyük kaçıyor; tutarlı olduğu için bırakıldı",
+   "kaynak": "bakılmadı"
+  }
+ ],
+ "kaynaklar": [
+  {
+   "terim": "kalfa / šegrt / majstor",
+   "adres": "https://povcast.ffzg.unizg.hr/wp-content/uploads/2024/06/Nastavni-materijal_Cuvari-tradicije-majstori-buducnosti.pdf"
+  },
+  {
+   "terim": "Obnovi kupnje",
+   "adres": "https://help.openai.com/hr-hr/articles/20001056-troubleshooting-chatgpt-subscription-access-and-account-changes"
+  }
+ ]
+}
