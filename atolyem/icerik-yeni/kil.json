@@ -1,0 +1,2031 @@
+{
+ "surum": 1,
+ "not": "Kil atölyesine yeni dersler (taslak). Kimlikler ve adım sırası kil.en.json ile aynıdır; biri değişirse öteki de değişir. Hiçbir ders gerçek malzemeyle denenmedi.",
+ "projeler": [
+  {
+   "id": "kil-mermer-damla",
+   "baslik": "Mermer desenli damla küpe",
+   "alt": "Beyaz polimer kilde gri ve siyah damarlar; her çift kendine özgü çıkar",
+   "seviye": "Başlangıç",
+   "sure_dk": 60,
+   "renk": "#D9D6D1",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: beyaz (20 g), gri (4 g), siyah (1 g)",
+    "Sırlı düz fayans (20 × 20 cm, çalışma ve pişirme zemini)",
+    "Yalnız kil için ayrılmış merdane ve iki 3 mm çıta",
+    "Damla biçimli kesici (25 × 35 mm)",
+    "İnce uzun kil bıçağı",
+    "Cetvel ve kürdan",
+    "Islak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "4 ara halka (dıştan 8 mm, tel kalınlığı 1 mm)",
+    "2 küpe kancası (nikelsiz)",
+    "2 düz uçlu takı pensesi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Killeri ayrı ayrı yoğur",
+     "anlatim": "Fayansı masaya koy. Çiğ polimer kil plastiği ve cilalı masayı bozabilir, hep fayansta çalış. Önce beyazı, sonra griyi, en son siyahı avucunda 2-3 dakika yoğur. Her renkten sonra ellerini ıslak mendille sil. Kil katlanınca çatlamıyorsa hazırdır. Buradaki aletleri bundan sonra yiyecekte kullanma.",
+     "kontrol": "Beyaz topu ışığa yakın tutmasını iste, üzerinde toz ya da gri leke olmamalı. Kirlenmişse lekeli yeri kürdanla kazıyıp atmasını söyle.",
+     "hedef": "3 ayrı yumuşak top"
+    },
+    {
+     "baslik": "Damar rulolarını hazırla",
+     "anlatim": "Beyazı fayansta avucunla ileri geri yuvarla, 10 cm boyunda bir rulo yap. Griyi de aynı boyda bir ruloya uzat. Siyahı incecik, iplik gibi yuvarla ve 10 cm'lik iki parça kes. Kil bıçağının keskin kenarını aşağı tut, parmaklarını kenardan uzak tutarak dümdüz bastır. Griyi ve iki siyah ipliği beyaz rulonun çevresine aralıklı yapıştır.",
+     "kontrol": "Üç koyu çizgi beyazın farklı yanlarında durmalı. Siyah iplik griden kalınsa bütün mermer koyulaşır; siyahı biraz daha inceltmesini söyle.",
+     "hedef": "10 cm beyaz rulo, 3 koyu çizgi"
+    },
+    {
+     "baslik": "Bur, katla, dört kez yinele",
+     "anlatim": "Ruloyu iki ucundan tut, bir ucu öne öbür ucu arkaya çevirerek şeker kâğıdı gibi bur. İkiye katla, yeniden 10 cm'ye yuvarla. Bunu toplam 4 kez yap. Sonra ruloyu avucunda bir top hâline getir. Damarlar ince ama ayrı ayrı seçilmeli. Kararsız kalırsan erken dur, çünkü fazla karışan desen geri gelmez.",
+     "kontrol": "Topun yüzünde beyaz alanlar geniş, damarlar ince mi diye bak. Yüzey tek düze griye dönmeye başladıysa burmayı hemen kestir ve o hâliyle açtır.",
+     "hedef": "4 burma ve katlama"
+    },
+    {
+     "baslik": "3 mm kalınlıkta aç",
+     "anlatim": "Topu fayansın ortasına bastırıp yassılt. Çıtaları kilin iki yanına, merdanenin iki ucu üstlerine binecek kadar aralıklı koy. Merdaneyi ortadan yukarı, sonra ortadan aşağı yuvarla. Merdane çıtalara oturunca kil 3 mm olur. Yaklaşık 9 × 5 cm'lik bir levha çıkar. Hava kabarcığı görürsen kürdanla del ve üstünden bir kez daha geç.",
+     "kontrol": "Levhayı yandan, çıtayla aynı hizadan göstersin. Bir ucu kalınsa merdane o yanda çıtaya değmiyordur; o ucu ayrıca açmasını iste.",
+     "hedef": "3 mm, yaklaşık 9 × 5 cm"
+    },
+    {
+     "baslik": "İki damla kes",
+     "anlatim": "Kesiciyi basmadan levhanın üstünde gezdir, damarı güzel iki yer seç. Damlaların arasında en az 5 mm kalsın. Kesiciyi dümdüz bastır, hafifçe oynatıp kaldır. Damlalara dokunma, çevredeki fazlalığı kürdanla kaldırıp çek. Kenardaki çapakları parmak ucunla okşayarak düzelt.",
+     "kontrol": "İki damla fayansa yapışık ve düz durmalı. Kesicinin içinde kil kaldıysa ucuyla itmek biçimi bozar; geniş yanından parmakla yavaşça bastırıp çıkarmasını söyle.",
+     "hedef": "İki damla, her biri 25 × 35 mm"
+    },
+    {
+     "baslik": "Askı deliğini aç",
+     "anlatim": "Cetveli damlanın sivri ucuna daya. Ucun 4 mm altına, tam ortaya kürdanla nokta koy. Kürdanı dik tut, çevirerek fayansa kadar batır ve deliği 2 mm genişlet. Çevirerek geri çıkar. İkinci damlada aynı ölçüyü kullan.",
+     "kontrol": "Deliğin iki yanında kalan kil eşit mi, yakından bak. Delik bir kenara kaydıysa parmakla kapatıp yüzeyi düzeltmesini, ortadan yeniden delmesini iste.",
+     "hedef": "Uçtan 4 mm içeride 2 mm delik"
+    },
+    {
+     "baslik": "Paketteki ayarla pişir",
+     "anlatim": "Kil paketini kameraya göster; sıcaklık ve süre yalnız oradan alınır. Pencereyi aç, çocukları uzak tut. Termometreyi fırının orta rafına koyup ısıt. Termometre paketteki sayıda durunca fayansı tepsiyle içeri ver ve süreyi başlat. O sayıyı aşma. Duman ya da keskin koku olursa fırını kapat, odayı havalandır. Süre bitince eldivenle tepsiyi al, altlığa koy, tamamen soğuyana kadar elleme.",
+     "kontrol": "Paketteki sayı ile termometrenin gösterdiğini yan yana okut, ikisini de ekrana yaz. Termometre yüksekse kapağı aralayıp düşmesini beklemesini, küpeleri ondan sonra koymasını söyle.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Halkaları ve kancayı tak",
+     "anlatim": "Soğuyan damlaları yana iterek fayanstan ayır. Ara halkayı iki penseyle kesiğin iki yanından tut. Bir ucu kendine, öbürünü ileri çevirerek aç; yanlara çekersen yuvarlaklığı bozulur. İlk halkayı damladan geçirip kapat. İkinci halkayı hem ilk halkadan hem kancadan geçirip kapat. İki halka, damlanın yüzünü öne döndürür. Öbür küpeyi de böyle yap. Küçük parçaları çocuklardan uzak tut.",
+     "kontrol": "Küpeyi kancasından sallatıp yüzünün öne baktığını gör. Halkanın kesiğinde ışık sızıyorsa damla düşer; uçları penseyle biraz öteye geçirip geri getirerek kapattır.",
+     "hedef": "Küpe başına 2 halka, 1 kanca"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-terrazzo-yarimay",
+   "baslik": "Terrazzo yarım daire küpe",
+   "alt": "Krem zemine gömülü renkli kırıklar; tek daireden bir çift yarım daire",
+   "seviye": "Orta",
+   "sure_dk": 85,
+   "renk": "#E8D9C5",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Krem polimer kil (25 g)",
+    "Polimer kil: kiremit, hardal ve koyu yeşil (her biri 5 g)",
+    "Sırlı düz fayans (20 × 20 cm)",
+    "Pişirme kâğıdı (2 yaprak, 20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane ve iki 3 mm çıta",
+    "Yuvarlak kesici (4 cm çap)",
+    "İnce uzun kil bıçağı",
+    "Cetvel, kürdan ve ıslak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "Su zımparası (400 ve 800 kum)",
+    "Geniş bir kap su ve pamuklu bez",
+    "4 ara halka (dıştan 8 mm, tel kalınlığı 1 mm)",
+    "2 küpe kancası (nikelsiz)",
+    "2 düz uçlu takı pensesi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Renkleri açıktan koyuya yoğur",
+     "anlatim": "Çalışma alanına fayansı yerleştir, çiğ kili plastik ya da cilalı yüzeye koyma. Kremi 3 dakika yoğur ve bir pişirme kâğıdına kaldır. Sonra hardal, kiremit ve yeşili sırayla yoğur; aralarda elini ıslak mendille temizle. Kil ufalanıyorsa avucunda ısıtmayı sürdür. Kil için kullandığın alet mutfağa geri dönmez.",
+     "kontrol": "Dört topu yan yana dizdir. Kremde yeşil iz varsa sıra atlanmıştır; izli kısmı koparıp ellerini sildikten sonra yeniden yoğurmasını iste.",
+     "hedef": "4 temiz top"
+    },
+    {
+     "baslik": "Renkli kırıkları doğra",
+     "anlatim": "Üç renkli topu parmağınla fayansta ayrı ayrı ezip yaklaşık 1 mm incelt. 15 dakika açıkta beklet, biraz sertleşince kenarları daha net kesilir. Kil bıçağını iki ucundan tut, parmaklarını keskin kenardan uzak tutup aşağı bastır. Her rengi 2-4 mm'lik düzensiz üçgen ve dörtgenlere böl. Kırıkları karıştırma, üç küçük yığın yap.",
+     "kontrol": "Kırıkların boyuna cetvelle birlikte bak, irili ufaklı ve köşeli olmalı. Hepsi eş kareyse taş gibi görünmez; birkaçını çaprazdan bir kez daha böldür.",
+     "hedef": "2-4 mm köşeli parçalar"
+    },
+    {
+     "baslik": "Krem zemini aç",
+     "anlatim": "Krem topu fayansın ortasında yassılt. Çıtaları iki yanına koy, merdaneyi çıtaların üstünde yuvarlayarak 3 mm'lik bir levha aç. Her birkaç geçişte levhayı çeyrek tur döndür ki yuvarlak kalsın. Yaklaşık 7 cm genişlikte olması yeter.",
+     "kontrol": "Merdane yuvarlanırken iki çıtaya da değiyor mu izle. Levha uzun bir dile dönüştüyse döndürmeyi unutmuştur; yandan ortaya doğru açmasını söyle.",
+     "hedef": "3 mm, 7 cm genişlik"
+    },
+    {
+     "baslik": "Kırıkları göm",
+     "anlatim": "Kürdanın ucuyla kırıkları tek tek al, levhanın üstüne üç rengi dağıtarak koy. Aralarında 1-3 mm krem kalsın. Toplam 40-50 kırık yeterli, artanı sakla. Üstünü ikinci pişirme kâğıdıyla ört. Avucunla bastır, sonra merdaneyi çıtaların üstünde her yöne yuvarla. Kırıklar zemine gömülüp yüzey yeniden 3 mm'ye inince dur.",
+     "kontrol": "Kâğıdı kaldırtıp yüzeye yandan bak. Kabarık duran kırık varsa pişince düşebilir; kâğıdı örtüp yalnız o yerin üstünden merdaneyle yeniden geçir.",
+     "hedef": "40-50 kırık, düz yüzey"
+    },
+    {
+     "baslik": "Daireyi kes ve ikiye böl",
+     "anlatim": "Kesiciyi kırıkların dengeli dağıldığı yere dümdüz bastır, çevredeki kili çekip al. Dairenin karşılıklı iki kenarına, çapın geçtiği yere kürdanla çentik koy. Orta, cetvelle iki yandan da 2 cm içeride kalır. Bıçağı iki çentiğin üstüne yatır ve tek hamlede aşağı bastır; ileri geri sürme. İki yarımı bıçağın ucuyla birbirinden 1 cm uzaklaştır.",
+     "kontrol": "Yarımların yüksekliklerini cetvelle karşılaştırt, ikisi de 2 cm olmalı. Biri belirgin küçükse kalan levhadan yeni daire kesmesini öner.",
+     "hedef": "2 yarım daire, 4 × 2 cm"
+    },
+    {
+     "baslik": "Düz kenara delik aç",
+     "anlatim": "Küpeler düz kenar üstte asılacak. Düz kenarın ortasını, köşeden 2 cm ölçerek bul. Oradan 4 mm içeride kürdanı dik batır, çevirerek 2 mm'lik bir delik aç. Kesik kenarları parmak ucunla yumuşat, köşelerin sivriliğini al.",
+     "kontrol": "Deliğin yuvarlak kenarda değil düz kenarda olduğuna bak. Yanlış yana açıldıysa deliği krem kille doldurup düzletmesini, sonra karşıya açmasını söyle.",
+     "hedef": "Düz kenardan 4 mm içeride"
+    },
+    {
+     "baslik": "Termometreyle pişir",
+     "anlatim": "Paketin arkasındaki sıcaklık ve süreyi kameraya tut. İki farklı kil markası kullandıysan paketleri karşılaştır, ayarlar uyuşmuyorsa birlikte pişirme. Pencereyi arala. Fırını termometreyle ısıt, sayı oturunca fayansı tepsiye koyup orta rafa ver. Paketteki sıcaklığın üstüne çıkma, başından ayrılma. Bitince fırın eldiveni tak, tepsiyi altlığa al. Sıcak kil yumuşaktır; soğuyana kadar kaldırma.",
+     "kontrol": "Termometrenin fırının içinde, tepsinin yanında durduğunu görmek iste. Yalnız fırının düğmesine güveniyorsa gerçek ısının farklı olabileceğini söyleyip termometreyi okut.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Suyun içinde zımparala",
+     "anlatim": "Küpeler tamamen soğuyunca yana iterek fayanstan ayır. Kaba su koy. 400 kum su zımparasını ıslat, küpenin yüzünü suyun içinde küçük dairelerle 2 dakika sürt. Böylece kırıkların kenarı netleşir ve havaya toz kalkmaz; kuru zımpara yapma. Aynısını 800 kumla yinele. Bezle kurula. Kaptaki suyu lavaboya değil, bezden süzerek dök ve bezdeki tortuyu çöpe at.",
+     "kontrol": "Kuruladıktan sonra yüzeyi ışığa eğdirip bak. Çizikler görünüyorsa 800 kum kısa sürmüştür; ıslak olarak 1 dakika daha sürtmesini söyle.",
+     "hedef": "400, sonra 800 kum"
+    },
+    {
+     "baslik": "Küpeyi tamamla",
+     "anlatim": "Her ara halkayı iki penseyle tut, uçlarından birini öne birini arkaya kaydırarak aç. Bir halkayı küpenin deliğine tak ve kapat. İkinciyi bu halkaya ve kancaya birlikte geçirip kapat. Yarım dairenin yuvarlak yanı aşağıda kalmalı. Küçük metal parçaları çocukların erişmeyeceği yerde tut.",
+     "kontrol": "İki küpeyi yan yana astırıp düz kenarların yatay durduğuna bak. Biri eğik duruyorsa delik ortadan kaçmıştır; halka deliğin ortasına oturmamış olabilir, önce halkayı çevirterek dene.",
+     "hedef": "Düz kenar üstte bir çift"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-aplike-cicek",
+   "baslik": "Kabartma çiçekli yuvarlak küpe",
+   "alt": "Adaçayı yeşili diskin üstüne minik kil parçalarıyla işlenen beyaz çiçekler",
+   "seviye": "Orta",
+   "sure_dk": 95,
+   "renk": "#A9BFA2",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: adaçayı yeşili (20 g), beyaz (5 g), koyu yeşil (3 g), sarı (2 g)",
+    "Sırlı düz fayans (20 × 20 cm)",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane ve iki 3 mm çıta",
+    "Yuvarlak kesici (3 cm çap)",
+    "İnce uzun kil bıçağı",
+    "2 kürdan ve cetvel",
+    "Yuvarlak başlı büyük toplu iğne",
+    "Islak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "4 ara halka (dıştan 8 mm, tel kalınlığı 1 mm)",
+    "2 küpe kancası (nikelsiz)",
+    "2 düz uçlu takı pensesi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Dört rengi yumuşat",
+     "anlatim": "Pişirme kâğıdını hazır killere yer olarak ayır, işi fayansta yap. Beyazı yoğur, kâğıda koy, elini ıslak mendille sil. Sarı, adaçayı ve koyu yeşille sürdür. Büyük parça 3 dakika, küçükler 1 dakika ister. Çiğ kili ağzına götürme, iş bitince ellerini sabunla yıka. Kil aletlerin yiyeceğe değmesin.",
+     "kontrol": "Beyazdan bir parçayı iki parmağı arasında ezdir. Kenarı yarılıyorsa taç yapraklar da çatlar; 1 dakika daha yoğurmasını söyle."
+    },
+    {
+     "baslik": "İki disk kes ve işaretle",
+     "anlatim": "Adaçayı kili fayansta, iki çıtanın üstünde yuvarlanan merdaneyle 3 mm aç. Yuvarlak kesiciyle aralıklı iki disk kes, artığı çek. Her diskin üst kenarını seç. Ortada, üstten 4 mm aşağıda kürdanla 2 mm'lik askı deliğini aç. Deliğin tam altında, üst kenardan 13 mm aşağıya nokta koy. Üst kenardan 21 mm aşağıda da ortadan 6 mm sola ve 6 mm sağa birer nokta koy.",
+     "kontrol": "Her diskte bir delik ve üçgen dizili üç nokta sayılmalı. Üst nokta deliğe yapışıksa cetvelin sıfırı kaymıştır; noktayı parmakla silip 13 mm'yi yeniden ölçtür.",
+     "hedef": "2 disk, disk başına 3 nokta"
+    },
+    {
+     "baslik": "Yaprakları ve ortaları böl",
+     "anlatim": "Beyazı 3 mm kalınlıkta, en az 9 cm boyunda ruloya çevir. Kil bıçağıyla 3 mm'lik 30 parça kes; parmaklarını kenardan uzak tut, bıçağı aşağı bastır. Sarıdan 2 mm kalınlıkta rulo yapıp 2 mm'lik 6 parça kes. Koyu yeşilden 2 mm kalınlıkta rulo yapıp 3 mm'lik 12 parça kes. Her parçayı parmak ucunda küçük bir topa çevir.",
+     "kontrol": "Topları renk renk saydır: 30, 6, 12. Beyazlar gözle belli ölçüde farklıysa büyükleri yeniden kesmesini iste, yoksa çiçek yamuk olur.",
+     "hedef": "30 beyaz, 6 sarı, 12 yeşil"
+    },
+    {
+     "baslik": "Beş taç yaprağı yerleştir",
+     "anlatim": "Beyaz topun bir yanını iki parmağınla hafif sıkıp damla yap. Sivri ucu işaret noktasına gelecek biçimde kürdanla alıp diske koy. Kürdanın yan yüzüyle ortadan dışa doğru bir kez bastır; hem yassılır hem yapışır, ortasında ince bir oluk kalır. Beş damlayı yıldız gibi eşit aralıkla diz. Her çiçek yaklaşık 10 mm olur. Altı çiçeği de böyle yap.",
+     "kontrol": "Bir çiçeği yakından göstersin, beş yaprağın uçları ortada buluşmalı. Dört yaprakla yer dolduysa damlalar fazla ezilmiştir; sonraki çiçekte daha hafif bastırmasını söyle.",
+     "hedef": "Disk başına 3 çiçek, 5'er yaprak"
+    },
+    {
+     "baslik": "Ortayı ve yeşilleri ekle",
+     "anlatim": "Her çiçeğin göbeğine bir sarı top koy, toplu iğnenin yuvarlak başıyla bastır. İğneyi sapından tut, sivri ucu parmağına dönük olmasın. Sarıya üç dört küçük nokta batır. Yeşil topları iki ucundan sivrilt, çiçeklerin dış boşluklarına, disk başına 6 tane koy. Kürdanın yanıyla ortalarına birer damar çiz. Askı deliğinin üstünü boş bırak.",
+     "kontrol": "Parçaların kenarına yandan bak, altında gölge görünen parça tutmamıştır. Varsa üstüne kürdanın yanıyla hafifçe bastırmasını, tırnağını kullanmamasını söyle.",
+     "hedef": "3 sarı orta, 6 yeşil yaprak"
+    },
+    {
+     "baslik": "Pişmeden önce son düzeltme",
+     "anlatim": "Diskin kenarındaki parmak izlerini kuru parmak ucuyla okşayarak sil. Kürdanı askı deliğinden bir kez daha çevirerek geçir, kabartma yaparken daralmış olabilir. Toz ya da tüy varsa ıslak mendilin köşesiyle al. Diskleri fayanstan kaldırma, fayansla birlikte pişecekler.",
+     "kontrol": "Delikten fayansın rengi görünüyor mu, sor ve baktır. Tıkalıysa pişince açmak zorlaşır; kürdanı bir daha dik geçirmesini iste."
+    },
+    {
+     "baslik": "Paketi oku ve pişir",
+     "anlatim": "Açık renkler fazla ısıda sararır. Paketteki sıcaklık ve süreyi kameraya göster, o sayıların üstüne çıkma. Mutfağın penceresini aç. Termometreyi rafa koy, fırın o sıcaklığa gelip sabitlenince fayansı tepsiyle orta rafa yerleştir, üst rezistansa yaklaştırma. Çocuklar uzakta dursun. Süre dolunca eldivenle çıkar, altlığın üstünde tamamen soğumasını bekle, sıcakken yaprakları elleme.",
+     "kontrol": "Süre ölçeri kurduğunu ve hangi rafa koyduğunu sor. Beyazlar pişerken kahveye dönüyorsa fırını kapatıp termometreyi okumasını, ısıyı paketin sayısına indirmesini söyle.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Sağlamlığı dene, kancayı tak",
+     "anlatim": "Soğuk diskin üstünde parmağını hafifçe gezdir, oynayan parça olmamalı. Diski yana iterek fayanstan ayır. Ara halkayı iki pense arasında uçlarını ters yönlere çevirerek aç. Birinciyi diske, ikinciyi birinci halkaya ve kancaya geçir, kapat. Tırnakla kanırtma, ince taç yapraklar kırılabilir. Küpeleri ve boş toplu iğneyi çocuklardan uzak bir kutuya koy.",
+     "kontrol": "Çiçekler iki küpede de öne bakmalı. Disk yan duruyorsa ikinci halka atlanmıştır; araya bir halka daha taktır.",
+     "hedef": "Öne bakan 2 küpe"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-keten-dokulu-baklava",
+   "baslik": "Keten dokulu baklava küpe",
+   "alt": "Kumaş izi basılmış kiremit rengi baklavalar, çukurlarında koyu boya",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#B9683F",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Kiremit rengi polimer kil (30 g)",
+    "Kaba dokulu keten kumaş (12 × 12 cm, temiz ve havsız)",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "Karton (5 × 6 cm) ve kurşun kalem",
+    "Makas ve cetvel",
+    "Yalnız kil için ayrılmış merdane ve iki 3 mm çıta",
+    "İnce uzun kil bıçağı",
+    "Kürdan",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "Koyu kahverengi akrilik boya (2 ml) ve küçük fırça",
+    "Nemli pamuklu bez",
+    "4 ara halka (dıştan 10 mm, tel kalınlığı 1 mm)",
+    "2 küpe kancası (nikelsiz)",
+    "2 düz uçlu takı pensesi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Karton baklavayı çiz",
+     "anlatim": "Kartona 44 mm boyunda dik bir çizgi çiz. Ortasını, 22 mm'yi işaretle. O noktadan sola 16 mm, sağa 16 mm ölçüp nokta koy. Çizginin iki ucunu bu iki noktaya cetvelle birleştir. Ortaya çıkan baklava 32 mm eninde olur. Makasla çizgiden kes, ucunu gövdenden uzağa tut. Dik çizgi üzerinde üst köşeden 6 mm aşağıya nokta koy ve kürdanla del.",
+     "kontrol": "Kartonu dik çizgisinden katlatıp iki yanın üst üste geldiğine bak. Taşan yan varsa yalnız fazlalığı makasla aldırt, kısa yanı büyütmeye çalışmasın.",
+     "hedef": "32 × 44 mm şablon"
+    },
+    {
+     "baslik": "Kili yoğurup yassılt",
+     "anlatim": "Pişirme kâğıdını masaya ser, kili hep bunun üstünde tut; çiğ hâli plastik örtüye zarar verebilir. Kili dört parçaya bölüp her birini yumuşat, sonra birleştirip 2 dakika daha yoğur. Topu katlaya katlaya değil, avuçta yuvarlayarak kapat ki içine hava girmesin. Avucunla bastır, 1 cm kalınlığa indir. Merdane ve bıçak artık kil aletidir, mutfakta kullanılmaz.",
+     "kontrol": "Yassı parçanın kenarına yaklaşsın. Derin yarık varsa kil soğuktur; bütün parçayı birkaç dakika kapalı avuçta ısıtmasını söyle.",
+     "hedef": "Yarıksız 1 cm yassı parça"
+    },
+    {
+     "baslik": "3 mm aç ve kumaşı bas",
+     "anlatim": "Kili iki çıtanın arasına al, merdaneyle 3 mm'ye indir; levha en az 8 × 6 cm olsun. Çıtaları kaldır. Keteni kırışıksız ört. Merdaneyi alttan üste tek bir kez, sıkıca bastırarak geçir. Geri dönersen iki iz üst üste biner. Kumaşı bir köşesinden tutup kendine doğru yatık çekerek soy.",
+     "kontrol": "Işığı yandan vurdur, iplik izleri bütün levhada görünmeli. İz yer yer silikse ikinci kez basma; kili yeniden toplayıp açtırarak baştan bastır.",
+     "hedef": "Tek geçişte net iplik izi"
+    },
+    {
+     "baslik": "Baklavaları kes",
+     "anlatim": "Kartonu dokunun üstüne bastırmadan koy. Kil bıçağının keskin kenarını kartonun bir yanına daya, parmak uçlarını geride tut ve dümdüz aşağı bastır. Dört kenarda da böyle yap; bıçağı sürüklersen köşe uzar. Askı noktasını kartondaki delikten kürdanla işaretle. Şablonu kaydırıp ikinciyi kes. Çevredeki artık kili soy, baklavaları yerinde bırak.",
+     "kontrol": "İki baklavanın köşelerine bakıp cetvelle boylarını ölçtür. Köşe çekilip incelmişse kil bıçağa yapışmıştır; bıçağı silip ucu parmakla geri ittir.",
+     "hedef": "32 × 44 mm iki parça"
+    },
+    {
+     "baslik": "Deliği aç, kenarı düzelt",
+     "anlatim": "Kürdanı işaretli yere dik koy, döndürerek alta kadar in. Deliği 2 mm genişlet. Kenarlardaki keskinliği parmak ucunla alttan üste hafifçe sıvazla. Dokulu yüze parmak basma, izi silinir. Kâğıdı kenarından tutup parçalarla birlikte tepsiye kaydır, düz dursun.",
+     "kontrol": "Deliğin üst köşeye olan payını sor, cetvelde merkezden 6 mm okunmalı. Köşede ince bir şerit kaldıysa deliği kapatıp biraz aşağıdan açtır.",
+     "hedef": "Köşeden 6 mm içeride delik"
+    },
+    {
+     "baslik": "Isıyı ölçerek pişir",
+     "anlatim": "Kilin paketini kameraya yaklaştır, sıcaklığı ve süreyi oku. Pencere açık olsun. Termometreyi orta rafta tut, fırın paketteki sayıya gelip 5 dakika orada kalınca tepsiyi ver. Daha çabuk olsun diye ısıyı yükseltme; yanan kil zararlı duman çıkarır. Süre bitince fırını kapat, eldivenle tepsiyi altlığa koy. Çocukları sıcak tepsiye yaklaştırma. Soğuyana kadar parçalar yumuşak kalır, bükme.",
+     "kontrol": "Okuduğu iki sayıyı sana söyletip ekrana yaz, sonra termometreyi okut. Sayılar tutmuyorsa düğmeyi az az çevirip yeniden 5 dakika beklemesini iste.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Dokuyu boyayla ortaya çıkar",
+     "anlatim": "Parça tamamen soğuyunca fırçayla kahverengi boyayı bütün dokulu yüze ince sür, çukurlara girsin. 20 saniye bekle. Nemli bezi parmağına düz sar, bastırmadan yüzeyi sil. Tepeler kiremit rengine dönsün, çukurlar koyu kalsın. Bezin temiz yerini çevirerek kullan. Sonra 30 dakika kurut.",
+     "kontrol": "Yüzeyi yandan ışıkta inceleyip iplik aralarının koyu, üstlerinin açık olduğunu gör. Boya tepede kuruduysa bezi biraz daha ıslatıp dairesel ovdur; çukurlar da silindiyse yeniden sürsün.",
+     "hedef": "Açık tepe, koyu çukur"
+    },
+    {
+     "baslik": "Asılacak hâle getir",
+     "anlatim": "Bir ara halkanın kesiğini iki pensenin arasına al, uçları birini öne birini arkaya iterek arala. Baklavanın deliğinden geçirip uçları hizaya getir. İkinci halkayı birinciye ve kancaya takıp kapat. Öbür küpeyi yap. Küçük halkaları yere düşürme, küçük çocuk yutabilir. Küpeleri ıslatma, yalnız kuru bezle sil.",
+     "kontrol": "Baklava halkada serbestçe sallanmalı. Halka kile sıkışıyorsa delik dardır; halkayı çıkarıp kürdanı delikte çevirterek genişletmesini, zorla çekmemesini söyle.",
+     "hedef": "Dokulu yüzü önde bir çift"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-renk-gecisli-cubuk",
+   "baslik": "Renk geçişli ince uzun küpe",
+   "alt": "Mercandan kreme yumuşakça açılan 14 × 40 mm küpeler; geçiş yalnız merdaneyle",
+   "seviye": "Orta",
+   "sure_dk": 95,
+   "renk": "#D98E7B",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: mercan (20 g) ve krem (20 g)",
+    "Sırlı düz fayans (20 × 20 cm)",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane ve iki 3 mm çıta",
+    "İnce uzun kil bıçağı",
+    "Karton (3 × 5 cm), kurşun kalem ve makas",
+    "Cetvel ve kürdan",
+    "Islak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "4 ara halka (dıştan 8 mm, tel kalınlığı 1 mm)",
+    "2 küpe kancası (nikelsiz)",
+    "2 düz uçlu takı pensesi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "İki rengi eşit yumuşat",
+     "anlatim": "Önce kremi 3 dakika, sonra mercanı 3 dakika yoğur; arada elini ıslak mendille sil. İki kil aynı yumuşaklıkta olmalı, yoksa biri öbürünü iter. Sert kalanı biraz daha yoğur. Fayansı zemin olarak kullan, çiğ kili plastik yüzeyde bırakma. Bu iş için kullandığın merdaneyi ve bıçağı mutfak aletlerinden ayır.",
+     "kontrol": "İki rengi yan yana koyup parmağıyla aynı güçte bastırmasını iste, izler benzer derinlikte olmalı. Birinin izi sığsa o renge 1 dakika daha yoğurma ver."
+    },
+    {
+     "baslik": "İki 5 cm kare kes",
+     "anlatim": "Kremi fayansta çıtaların arasında 3 mm aç; en az 5 × 5 cm yer çıksın. Cetvelle ölç, kil bıçağını iki ucundan tut, parmaklarını keskin yandan uzakta tutup bastırarak 5 × 5 cm kare kes. Kareyi pişirme kâğıdına al. Fayansı sil, mercandan da aynı kareyi kes.",
+     "kontrol": "Kareleri üst üste tutturup kenarlarına bak. Biri küçük kaldıysa merdaneyle ezip büyütmek onu inceltir; artıkları katıp kareyi yeniden kesmesini söyle.",
+     "hedef": "5 × 5 cm iki kare, 3 mm"
+    },
+    {
+     "baslik": "Üçgenleri karşılıklı diz",
+     "anlatim": "Her kareyi bir köşeden çapraz köşeye kes, ikişer üçgenin olur. Bir mercan ve bir krem üçgeni uzun kenarlarından birleştirip kare yap: mercanın 5 cm'lik düz kenarı solda, kreminki sağda dursun. Birleşim yerini parmağınla sıkıştır. Kalan ikisiyle aynı yönde ikinci kareyi kur ve ilkinin tam üstüne koy. Kalınlık 6 mm olur.",
+     "kontrol": "Sol kenar boydan boya mercan, sağ kenar krem mi bak. Üst karede renkler ters duruyorsa geçiş hiç oluşmaz; üst kareyi kaldırtıp çevirerek koydur.",
+     "hedef": "Solda mercan, sağda krem"
+    },
+    {
+     "baslik": "Katla ve aç, 20 kez",
+     "anlatim": "Merdaneyi alttan yukarı ve geri yuvarla, yanlara değil. Kil 3 mm'ye inince boyu yaklaşık 10 cm olur. Alt kenarı üst kenara katla: mercan yine mercanın, krem kremin üstüne gelmeli. Kat yerinden açık uca doğru aç ki hava kaçsın. Eni 5 cm'yi aşarsa yanlardan cetvelle it. Bunu yaklaşık 20 kez yinele. Önce çizgi çizgi görünür, sonra geçiş yumuşar.",
+     "kontrol": "Beş katlamada bir levhayı göstersin. Mercan ile krem yer değiştirdiyse sağdan sola katlamıştır; katlamayı hep alttan yukarı yapmasını söyle.",
+     "hedef": "20 katlama, çizgisiz geçiş"
+    },
+    {
+     "baslik": "Şablonu hazırla ve çubukları kes",
+     "anlatim": "Kartona 14 × 40 mm dikdörtgen çiz, makasla kes. Üst kısa kenarın ortasında, 4 mm içeride delik yeri işaretle. Kil levhasının renkleri soldan sağa değişir. Şablonu uzun kenarı bu yönde yatık koy, iki yanda da 5 mm pay kalsın. Kil bıçağını dört kenara bastırarak kes. Şablonu sağa sola kaydırmadan yukarı al, araya 1 cm boşluk bırakıp ikinciyi kes.",
+     "kontrol": "İki çubuğu yan yana koydur, koyudan açığa aynı yerde değişmeli. Biri daha koyuysa sağa sola kaymıştır; levhanın kalan yerinden aynı hizada yeniden kestir.",
+     "hedef": "14 × 40 mm iki çubuk"
+    },
+    {
+     "baslik": "Köşeleri yuvarla ve del",
+     "anlatim": "Dört köşeyi parmak ucunla içeri doğru hafifçe bastırıp yuvarla. Kenarlara parmağını sürterek bıçak izini gider. Krem ucu üst say. Üst kenarın ortasında, 4 mm içeride kürdanla 2 mm'lik delik aç. Çubukları altından bıçakla ayır, bıçağı fayansa yatık ve kendinden uzağa kaydır. Pişirme kâğıdına düz yatır.",
+     "kontrol": "İki delik de krem uçta mı bak. Biri mercan uçtaysa o deliği aynı renkle kapatıp öbür uca açmasını, yoksa çiftin ters asılacağını anlat.",
+     "hedef": "Krem uçta 2 mm delik"
+    },
+    {
+     "baslik": "Açık rengi yakmadan pişir",
+     "anlatim": "Kâğıdı parçalarla tepsiye koy. Kil paketinde yazan sıcaklığı ve süreyi kameraya göster ve yalnız onu uygula. Odanın penceresini aç. Fırının ortasındaki termometre o sayıda sabit kalınca tepsiyi sür. Süreyi kur, fırını gözden ırak bırakma, sıcaklığı aşma. Eldivenle çıkarıp altlığa koy. Çocuk ya da ev hayvanı yaklaşmasın. Soğuyana dek kâğıttan ayırma.",
+     "kontrol": "Kaçta koyduğunu ve kaçta çıkaracağını söylet, ikisini ekrana yaz. Krem uç sararıyorsa ısı fazladır; termometreyi okutup fırını paketin sayısına düşürt.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Çubukları kancaya bağla",
+     "anlatim": "Soğuyan parçanın arkasını parmağınla yokla, pürüz varsa kürdanla kazı. İki penseyle bir ara halkayı burarak aç, deliğe geçir ve kapat. Buna ikinci halkayı tak, kapatmadan önce kancayı da içine al. İkinci küpeyi hazırla ve ikisini aynı hizada tut. Artan küçük metal parçaları kapaklı kutuya kaldır, çocuk eline geçmesin.",
+     "kontrol": "Kancalardan tutup boylarını karşılaştırsın. Biri aşağıda duruyorsa bir halka eksik ya da fazladır; iki yanda da halkaları saydır.",
+     "hedef": "Eş boyda 2 küpe"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-minik-kiraz-kupe",
+   "baslik": "Minik kiraz çifti küpe",
+   "alt": "Telden saplı 11 mm kirazlar ve damarlı küçük yapraklar",
+   "seviye": "Orta",
+   "sure_dk": 85,
+   "renk": "#B3202C",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: koyu kırmızı (10 g) ve yeşil (3 g)",
+    "Pişirme kâğıdı (2 yaprak, 20 × 20 cm)",
+    "İnce uzun kil bıçağı ve cetvel",
+    "2 kürdan",
+    "Islak mendil",
+    "4 düz başlı takı çivisi (40 mm boyunda, 0,7 mm kalın)",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "Su bazlı parlak vernik (5 ml) ve küçük yumuşak fırça",
+    "Yan keski ve koruyucu gözlük",
+    "Yuvarlak uçlu takı pensesi",
+    "Düz uçlu takı pensesi",
+    "4 ara halka (dıştan 8 mm, tel kalınlığı 1 mm)",
+    "2 küpe kancası (nikelsiz)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kırmızı ve yeşili hazırla",
+     "anlatim": "Bir pişirme kâğıdını çalışma yüzeyi yap; çiğ kili masaya ya da plastiğe değdirme. Önce yeşili 1 dakika, sonra kırmızıyı 2 dakika yoğur. Kırmızı ele çok boya bırakır, yeşile yeniden dokunmadan önce ıslak mendille iyice sil. Ufak parçaları ve metalleri küçük çocuktan uzak bir tepsiye topla. Kil aletini yiyecekte kullanma.",
+     "kontrol": "Kırmızı topta parmak izi kalıp kenarı çatlamıyorsa hazırdır. Yüzeyi pul pul görünüyorsa avucunda ısıtıp yoğurmayı uzatmasını iste.",
+     "hedef": "Kırmızı ve yeşil birer top"
+    },
+    {
+     "baslik": "Dört eş kiraz yuvarla",
+     "anlatim": "Kırmızıyı 10 mm kalınlıkta, en az 36 mm boyunda düzgün bir ruloya çevir. Uçlarını düz kes. Cetvelle 9 mm'de bir çizik at, kil bıçağını çiziklere dümdüz bastırarak 4 parça kes. Parmakların keskin kenardan uzakta dursun. Her parçayı iki avcunun arasında önce sıkıca, sonra hafif basınçla yuvarla. Yaklaşık 11 mm çapında top olur.",
+     "kontrol": "Dört topu yan yana dizip bir cetvelin önünde göster dedir. Biri iriyse kil koparmak yerine topu yeniden ruloya sokup eşit kesmek daha kolaydır, bunu söyle.",
+     "hedef": "4 top, yaklaşık 11 mm"
+    },
+    {
+     "baslik": "Sapı içinden geçir",
+     "anlatim": "Kürdanın ucuyla topun üstüne küçük bir çukur aç; kirazın sap yeri burası. Topu iki parmağınla bastırmadan tut. Takı çivisini alttan, topun tam ortasından yukarı doğru döndürerek it. Ucu üstteki çukurdan çıksın; çıkış yerinde parmağın olmasın. Çivinin düz başı alta hafifçe gömülünce dur. Ezilen yeri avucunda nazikçe düzelt.",
+     "kontrol": "Kirazı telinden çevirtip bak, tel ortadan çıkmalı ve baş altta görünmeli. Yandan çıktıysa çiviyi geri çekip deliği yuvarlayarak kapatmasını, yeniden denemesini söyle.",
+     "hedef": "Üstte 29 mm tel"
+    },
+    {
+     "baslik": "İki yaprak yap",
+     "anlatim": "Yeşilden 7 mm'lik iki top ayır. Her birinin bir ucunu sivrilt, kâğıdın üstünde parmağınla 2 mm kalana dek bastır. Yaprak yaklaşık 12 mm uzun, 8 mm geniş olsun. Kürdanın yanıyla ortasına boydan bir damar, yanlara üçer kısa damar bastır. Geniş ucun 4 mm içine kürdanla 2 mm'lik delik aç.",
+     "kontrol": "Yaprağın deliği geniş uçta ve çevresi kapalı mı, yakınlaştır. Delik kenarı yarıldıysa yaprak düşer; parçayı yeniden toplayıp daha kalın bırakarak yapmasını iste.",
+     "hedef": "12 × 8 mm iki yaprak"
+    },
+    {
+     "baslik": "Oluklu kâğıtta pişir",
+     "anlatim": "İkinci kâğıdı akordeon gibi katlayıp tepsiye koy, kirazları oluklara yan yatır ki altları ezilmesin. Yaprakları düz yere yerleştir. Kilin paketindeki sıcaklığı ve en kalın parçaya, yani 11 mm'ye göre süreyi kameraya oku. Pencereyi aç. Termometre o sıcaklığı gösterince tepsiyi fırına koy, sayıyı geçme. Eldivenle altlığa al. Tel de kızgın olur; hepsi soğuyana kadar dokunma, çocuğu yaklaştırma.",
+     "kontrol": "Kâğıdın fırının ısıtıcısına ya da duvarına değmediğini baktır. Kenarı yukarı kıvrıldıysa tepsiyi fırına vermeden önce kâğıdı küçültüp düzeltmesini söyle.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Kirazları parlat",
+     "anlatim": "Kirazlar soğuyunca telinden tut. Pencere açıkken fırçanın ucuna az vernik al, topa ince bir kat sür. Fırçayı çok dolaştırma, köpürür. Artan çiğ kırmızı kili kâğıda yapıştır, telin boş ucunu ona 5 mm batır; kiraz baş aşağı havada dursun. Yaprakları mat bırak. Vernik kabında yazan süre kadar kurut; yazmıyorsa 2 saat bekle.",
+     "kontrol": "Yüzeyde tek bir ışık yansıması görünmeli. Altta damla toplandıysa fırçayı kâğıda silip boş ucuyla o damlayı aldır.",
+     "hedef": "Tek ince parlak kat"
+    },
+    {
+     "baslik": "Uzun ve kısa sap bük",
+     "anlatim": "Koruyucu gözlüğünü tak. İki kirazın telinden, yan keskiyle uçtan 5 mm kes; ucu aşağı ve kendinden uzağa tut, parça fırlamasın. Şimdi iki uzun, iki kısa sap var. Her telin son 9 mm'sini düz penseyle yana, dik açıyla bük. Yuvarlak penseyle ucu tut, bileğini geriye çevirerek teli kendi üstüne halka yap. Halka tam kapansın.",
+     "kontrol": "Kirazları çift çift koydur, her çiftte bir sap öbüründen 5 mm uzun olmalı. Halka açık kaldıysa düz penseyle ucunu gövdeye doğru hafifçe bastırt.",
+     "hedef": "20 mm ve 15 mm saplar"
+    },
+    {
+     "baslik": "Çiftleri topla",
+     "anlatim": "Bir ara halkayı düz ve yuvarlak penseyle iki yanından tutup uçlarını ters yönlere çevir. İçine sırayla uzun saplı kirazı, yaprağı, kısa saplı kirazı tak ve kapat. İkinci halkayı bu halkaya ve kancaya geçirip kapat. Öbür küpede de aynı sırayı kullan. Küpeler gerçek kiraz gibi görünür, çocukların ulaşacağı yere bırakma.",
+     "kontrol": "Küpeyi hafifçe salla dedir; iki kiraz ve yaprak ayrı ayrı oynamalı. Yaprak arkada sıkıştıysa halkanın sırası karışmıştır, yaprağı iki sapın arasına aldır.",
+     "hedef": "Küpe başına 2 kiraz, 1 yaprak"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-portakal-dilimi",
+   "baslik": "Portakal dilimli çanta süsü",
+   "alt": "İlk millefiori çubuğu: içi dilim desenli rulo; kesildikçe aynı portakal çıkar",
+   "seviye": "Orta",
+   "sure_dk": 110,
+   "renk": "#F08A24",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: açık turuncu (25 g), beyaz (20 g), koyu turuncu (15 g)",
+    "Sırlı düz fayans (20 × 20 cm)",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane",
+    "Çıtalar: iki 1 mm, iki 1,5 mm (düz karton şeritler olur)",
+    "İnce uzun kil bıçağı ve cetvel",
+    "Kürdan ve ıslak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "İnce takı zinciri (8 cm, bakla deliği en az 2 mm)",
+    "4 ara halka (dıştan 8 mm, tel kalınlığı 1 mm)",
+    "Yaylı kanca (3 cm boyunda)",
+    "2 düz uçlu takı pensesi"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Çubuğun içini hazırla",
+     "anlatim": "Millefiori çubuğu, deseni içinde boydan boya uzanan bir rulodur; her kesikte aynı resim çıkar. Beyazı, açık turuncuyu, koyu turuncuyu bu sırayla yoğur; her birine 3 dakika ver, arada elini sil. Çiğ kili fayansta tut. Açık turuncudan 20 mm kalın, 4 cm boyunda düzgün bir silindir yap. İki ucunu fayansa hafifçe vurup düzleştir. Kil aletleri mutfağa dönmesin.",
+     "kontrol": "Silindirin iki ucunu cetvelle karşılaştır. Bir uç inceyse yuvarlarken elini hep aynı yana bastırıyordur; kalın uca doğru yuvarlatarak eşitlet.",
+     "hedef": "20 mm kalın, 4 cm boy"
+    },
+    {
+     "baslik": "Beyaz ve koyu levhayı aç",
+     "anlatim": "Beyaz kili 1 mm çıtaların arasında merdaneyle aç, en az 17 cm boyunda ve 4 cm eninde olsun. Kil bıçağını parmaklarından uzak tutarak bastır: 4 cm uzunluğunda, 24 mm eninde 4 şerit ve 4 × 7 cm bir parça kes. Pişirme kâğıdına al. Koyu turuncuyu 1,5 mm çıtalarla açıp 4 × 8 cm bir parça kes.",
+     "kontrol": "Kâğıtta dört küçük beyaz, bir büyük beyaz, bir koyu parça sayılmalı. Beyaz elde yırtılıyorsa çok inceltmiştir; toplayıp çıtanın üstünde yeniden açtır.",
+     "hedef": "4 şerit, 2 sargı parçası"
+    },
+    {
+     "baslik": "Silindiri sekiz dilime ayır",
+     "anlatim": "Silindiri yatır. Bıçağı boyuna, tam ortadan bastırıp iki yarıma ayır. Araya bir beyaz şerit koy, yarımları kapat, taşan beyazı kes. Silindiri uçtan bakınca saat gibi düşün: ilk çizgi 12-6 yönünde. Çubuğu çevirip 3-9 yönünden kes, ikinci şeridi koy. Sonra iki çapraz yönden kesip üçüncü ve dördüncü şeridi ekle. Her seferinde hafif sıkıştır.",
+     "kontrol": "Ucu kameraya döndürt, beyaz çizgiler ortada buluşup 8 dilim vermeli. Dilimlerden biri çok inceyse kesik merkezden geçmemiştir; sonraki kesikte bıçağı orta noktadan hizalat.",
+     "hedef": "4 kesik, 8 dilim"
+    },
+    {
+     "baslik": "Kabuğu sar",
+     "anlatim": "4 × 7 cm beyazı çubuğun çevresine sar, 4 cm'lik kenar çubuğun boyuna gelsin. Üst üste bindiği yere bıçakla çizgi bas, fazlalığı al, uçları yan yana getirip parmağınla kapat. Aynı biçimde koyu turuncuyu sar. Sararken bir uçtan başla ve kili bastırarak ilerle ki hava kalmasın. Çubuk yaklaşık 26 mm kalın olur. Fayansta çok hafif yuvarla, ek yeri kaybolsun.",
+     "kontrol": "Uçta dıştan içe koyu turuncu, beyaz, dilimler sıralanmalı. Kabuk ile iç arasında karanlık bir aralık varsa hava kalmıştır; orayı kürdanla dıştan delip sıktır.",
+     "hedef": "Yaklaşık 26 mm kalın çubuk"
+    },
+    {
+     "baslik": "Çubuğu 20 mm'ye incelt",
+     "anlatim": "Çubuğu bir elinle ortasından sar, her yandan eşit sık ve çeyrek tur çevir. Ortadan uçlara doğru böyle ilerle. İçi yumuşayıp uzamaya başlayınca fayansta avucunla hafifçe yuvarla. 20 mm kalınlığa inince dur; boyu yaklaşık 6,5 cm olur. İki uçtan 1 cm'lik bozuk kısmı kes. Kalan çubuğu 30 dakika dinlendir, serinleyince desen bıçakta ezilmez.",
+     "kontrol": "Uçlar kesildikten sonra yeni yüzü göster dedir. Dilimler bir yana çökmüşse tek yönden sıkmıştır; sonraki çubukta her sıkışta çeyrek tur döndürmesini hatırlat.",
+     "hedef": "20 mm kalın, 6,5 cm boy"
+    },
+    {
+     "baslik": "Üç dilim kes ve del",
+     "anlatim": "Çubuğun boyuna 4 mm aralıkla üç çizik at. Bıçağı dik tut, parmakların arkada kalsın, hafif ileri geri hareketle aşağı in. Her kesikten sonra çubuğu çeyrek tur döndür, altı yassılmasın. Dilimleri kâğıda yatır. Bir beyaz çizginin üstünde, dış kenardan 4 mm içeride kürdanla 2 mm'lik delik aç. Kalan çubuğu pişirme kâğıdına sarıp serin yerde sakla.",
+     "kontrol": "Üç dilimi yan yana baktır, 4 mm kalınlıkta ve yuvarlak olmalılar. Desen sürüklenip bulanıksa bıçak kirlidir; her kesikten önce ıslak mendille sildir.",
+     "hedef": "4 mm'lik 3 dilim"
+    },
+    {
+     "baslik": "Dilimleri fırınla",
+     "anlatim": "Kil paketinin ısı ve süre yazan yanını göster, başka sayı kullanma. Dilimleri kâğıdıyla tepsiye al. Camı aç, termometre fırının ortasında paketteki dereceyi gösterene kadar bekle. Tepsiyi yerleştir, saat kur, dereceyi yükseltme. Koyu duman görürsen fırını kapatıp odadan çık, havalanmasını bekle. Sürenin sonunda eldivenle tepsiyi altlığa bırak ve soğut. Küçük çocuk mutfakta olmasın.",
+     "kontrol": "Pişirmeden önce termometrenin derecesini iki kez, birkaç dakika arayla okutup karşılaştır. İkinci okuma oynadıysa fırın daha oturmamıştır, tepsiyi elinde bekletmesin.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Zincire üç katta diz",
+     "anlatim": "Bir ara halkayı iki penseyle burarak aç; zincirin en üst baklasını ve yaylı kancayı takıp kapat. Zinciri düz yatır. Öbür üç halkayla birer dilim bağla: ilki kancadan 2 cm, ikincisi 5 cm, üçüncüsü 8 cm aşağıdaki baklaya. Halkaları sıkıca kapat. Süsü çanta fermuarına tak. Yenecek gibi durur, küçük çocuğun eline verme.",
+     "kontrol": "Kancadan kaldırtıp dilimlerin üst üste yığılmadığını gör. İkisi çakışıyorsa bakla arası az sayılmıştır; cetvelle 3 cm aralık bırakıp yerini değiştirt.",
+     "hedef": "3 dilim, aralarında 3 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-cicek-cubuk-kolye",
+   "baslik": "Millefiori çiçekli kolye ucu",
+   "alt": "Beş yapraklı çiçek çubuğundan kesilen dilimlerle kaplı lacivert, 4 cm yuvarlak uç",
+   "seviye": "İleri",
+   "sure_dk": 150,
+   "renk": "#23345C",
+   "kategori": [
+    "polimer",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: lacivert (45 g), koyu pembe (25 g), açık pembe (15 g), sarı (5 g)",
+    "Sırlı düz fayans (20 × 20 cm)",
+    "Pişirme kâğıdı (2 yaprak, 20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane",
+    "Çıtalar: iki 1,5 mm, iki 2 mm, iki 3 mm",
+    "İnce uzun kil bıçağı ve cetvel",
+    "Yuvarlak kesici (4 cm çap)",
+    "Kürdan ve ıslak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "1 ara halka (dıştan 10 mm, tel kalınlığı 1 mm)",
+    "2 düz uçlu takı pensesi",
+    "Mumlu pamuk ip (1 mm kalın, 80 cm)",
+    "Makas"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Renkleri yoğur, iki rulo yap",
+     "anlatim": "Çiğ kili plastikten uzakta, fayansta çalış. Sarı, açık pembe, koyu pembe, lacivert sırasıyla yoğur; her birinden sonra ellerini ıslak mendille sil. Hepsi aynı yumuşaklıkta olsun. Açık pembeden 7 mm kalın, 16 cm uzun bir rulo yuvarla. Sarıdan 7 mm kalın, 3 cm uzun bir rulo yap; bu çiçeğin göbeği.",
+     "kontrol": "Ruloları cetvelin yanında görmek iste. Pembe rulo dalgalıysa tek parmakla değil, düz avuçla ve uçlara doğru açılarak yuvarlamasını söyle.",
+     "hedef": "7 mm'lik 16 cm ve 3 cm rulo"
+    },
+    {
+     "baslik": "Yaprak rulosunu kapla ve böl",
+     "anlatim": "Koyu pembeyi 1,5 mm çıtalarla merdanenin altında aç, 3 × 16 cm bir şerit kes. Kil bıçağının keskin yanını parmaklarından uzak tut. Açık pembe ruloyu şeridin içine sar, bindiği yeri kesip kenarları birleştir. Kalınlık 10 mm olur; hafifçe yuvarla, uzatma. Uçları düzelt, 3 cm'lik 5 parça kes. Her parçanın ucunda açık göbek, koyu halka görünür.",
+     "kontrol": "Beş parçayı uçlarından göstersin. Birinde halka yarım kaldıysa şerit dar gelmiştir; açık yere koyu pembe ince bir şerit yamat.",
+     "hedef": "3 cm'lik 5 yaprak"
+    },
+    {
+     "baslik": "Çiçeği topla, araları doldur",
+     "anlatim": "Sarı ruloyu dik tut, çevresine 5 yaprağı boyuna yasla; komşu yapraklar birbirine değsin. Lacivertten 6 mm kalın, 15 cm uzun rulo yapıp 3 cm'lik 5 parça kes. Her birini iki parmağınla sıkıp üçgen çubuk yap. Üçgenin sivri kenarını dışarıdan iki yaprağın arasındaki oluğa yerleştir. Çubuğu avucunda hafifçe sık, dışı yuvarlak olsun.",
+     "kontrol": "Uca bakınca sarının çevresinde 5 pembe, dış aralarda 5 lacivert üçgen sayılmalı. Yapraklardan biri içeri çöktüyse sarı göbek incedir; hemen ayırıp göbeği kalınlaştırt.",
+     "hedef": "5 yaprak, 5 lacivert dolgu"
+    },
+    {
+     "baslik": "Laciverti sar",
+     "anlatim": "Lacivertin bir bölümünü 2 mm çıtalarla aç, 3 × 10 cm şerit kes. Çiçek çubuğunun çevresine havayı iterek sar, bindiği yeri bıçakla kesip uçları yan yana kapat. Çubuk yaklaşık 31 mm kalın ve 3 cm boyunda, tombul bir silindir olur. Artan laciverti atma, kolyenin tabanı olacak. Çubuğu 10 dakika dinlendir.",
+     "kontrol": "Ek yerinde çıkıntı var mı, silindiri döndürterek bak. İki kat binmişse çiçek yamulur; üstteki fazlalığı aldırıp parmakla düzelttir.",
+     "hedef": "31 mm kalın, 3 cm boy"
+    },
+    {
+     "baslik": "Kalınlığı yarıya indir",
+     "anlatim": "Çubuğu iki avucunun arasında ortasından sık, çeyrek tur çevir, yeniden sık. Acele etme: önce belin incelmesi, sonra uçların uzaması gerekir. Boyu 6 cm'yi geçince fayansta düz avuçla, hafif basınçla yuvarla. 15,5 mm kalınlığa gelince boyu yaklaşık 12 cm olur. İki uçtan 1,5 cm kes, desen orada bozuktur. Kalanı 30 dakika serin yerde dinlendir.",
+     "kontrol": "Kesilen yeni yüzde beş yaprak da aynı büyüklükte mi bak. Uçta yalnız lacivert görünüyorsa daha içeriden kestir; bozuk uçlar normaldir, çubuğu atmasın.",
+     "hedef": "15,5 mm kalın, 9 cm sağlam çubuk"
+    },
+    {
+     "baslik": "Yedi dilimle tabanı kapla",
+     "anlatim": "Artan laciverti 2 mm çıtalarla 6 × 6 cm aç, fayansta bırak. Çubuktan 2 mm'lik 7 dilim kes; bıçağı dik indir, parmaklarını geride tut, her kesikte çubuğu çeyrek tur çevir. Bir dilimi tabanın ortasına koy, 6 dilimi çevresine dokunacak biçimde diz. Üstünü pişirme kâğıdıyla ört. 3 mm çıtalara geçip merdaneyi her yöne hafifçe yuvarla. Aralar kapanıp yüzey düzleşince dur.",
+     "kontrol": "Kâğıt kalkınca dilim kenarları birbirine kaynamış görünmeli. Arada çukur kaldıysa oraya minik bir lacivert top koydurup yeniden kâğıtla geçirt.",
+     "hedef": "1 orta, 6 çevre; 3 mm kalın"
+    },
+    {
+     "baslik": "Yuvarlağı kes ve del",
+     "anlatim": "Kesiciyi ortadaki çiçek tam merkeze gelecek biçimde dümdüz bastır. Çevredeki parçayı soy, kenarı parmak ucunla yumuşat. Kenarda kalan yarım çiçekler desenin parçasıdır. Üstü seç, kenardan 5 mm içeride kürdanla 2 mm'lik delik aç. Bıçağı fayansa yatık tutup kendinden uzağa kaydırarak parçayı ayır, temiz pişirme kâğıdına al.",
+     "kontrol": "Orta çiçek kenarlara eşit uzaklıkta mı, tepeden göster dedir. Kaldırırken yamulduysa kâğıt üstünde cetvelin düz yanıyla kenarı iterek yuvarlaklığını geri getirt.",
+     "hedef": "4 cm yuvarlak, 1 delik"
+    },
+    {
+     "baslik": "Termometre hazır olunca pişir",
+     "anlatim": "Dört rengin paketlerini kameraya sırayla göster; hepsinde aynı sıcaklık yazmalı, yazmıyorsa birlikte pişirme. Süreyi paketteki kalınlık bilgisinden, 3 mm'ye göre oku. Mutfağı havalandır. Termometre o dereceye oturunca kâğıdı tepsiyle fırına sür. Dereceyi aşma, çocukları uzak tut. Süre dolunca eldiven tak, tepsiyi altlığa çıkar. Parça oda sıcaklığına inene kadar kaldırma.",
+     "kontrol": "Hangi paketten hangi süreyi okuduğunu sor ve ekrana yaz. Paketler farklı söylüyorsa ortalama aldırma; aynı ayarı isteyen renklerle yeni parça yapması gerektiğini açıkça söyle.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "İpe geçir ve boyu ayarla",
+     "anlatim": "Ara halkayı iki pensenin arasında uçları ters yöne çevrilecek biçimde aç, delikten geçirip kapat. İpi halkadan geçir, iki ucu bir araya getir. İki ucu birlikte tutup bir ilmek yap, uçları içinden geçir ve çek: tek düğüm. Düğüm uçtan 4 cm içeride olsun, ipi başından geçirip dene. Fazlayı makasla kes. Kolyeyle uyuma; küçük çocuğa takma, ip boyna dolanabilir.",
+     "kontrol": "Kolye ucunun öne baktığını ve düğümün çekince kaymadığını gör. Düğüm açılıyorsa aynı yere ikinci bir düğüm attırıp mumlu ipi parmağıyla ısıtarak sıktır.",
+     "hedef": "Baştan geçen kolye ipi"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-simit-miknatis",
+   "baslik": "Susamlı simit mıknatısı",
+   "alt": "Krem peçete üstünde 5 cm burgulu simit; susamları da kilden",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#B8722C",
+   "kategori": [
+    "polimer",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: karamel rengi (20 g) ve krem (40 g)",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane ve iki 3 mm çıta",
+    "İnce uzun kil bıçağı ve cetvel",
+    "Kürdan ve ıslak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "Akrilik boya: kızıl kahverengi (2 ml)",
+    "Yumuşak küçük fırça ve kâğıt havlu",
+    "Yassı ferrit mıknatıs (20 mm çap, 3 mm kalın)",
+    "Jel hızlı yapıştırıcı (1 küçük tüp) ve tek kullanımlık eldiven",
+    "İnce zımpara (240 kum) ve nemli bez"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kremle karameli yoğur",
+     "anlatim": "Pişirme kâğıdını ser; çiğ polimer kil cilalı masada iz bırakabilir. Kremi 3 dakika, karameli 2 dakika yoğur, arada ellerini ıslak mendille sil. Karamelden 15 g kadar, yani dörtte üçünü simit için ayır. Kremden bezelye kadar bir parçayı susamlara sakla. Kullandığın hiçbir alet sonradan hamura ya da yiyeceğe girmesin.",
+     "kontrol": "Ayrılan üç parçayı saydır: simit, susam, peçete. Krem ele yapışıyorsa kâğıdın üstünde 10 dakika bekletip serinletmesini söyle.",
+     "hedef": "3 ayrı parça"
+    },
+    {
+     "baslik": "Kare peçeteyi kes",
+     "anlatim": "Kremi iki çıtanın arasında merdaneyle 3 mm aç, en az 6 × 6 cm yer çıksın. Cetvelle 55 mm'lik bir kare işaretle. Kil bıçağını keskin yanı aşağıda, parmaklarından uzak tutup bastır, çevredeki fazlalığı soy. Karenin dört kenarında, kenardan 3 mm içeriye kürdanla sık noktalardan bir dikiş hattı bas. Kareyi bıçakla ayırma, kâğıdın üstünde kalsın.",
+     "kontrol": "Kenarları cetvelle ölçtürüp dördünün de 55 mm olduğunu gör. Baklavaya döndüyse köşelerden birini parmakla geri itip gönye gibi düzelttir.",
+     "hedef": "55 mm kare"
+    },
+    {
+     "baslik": "İki ruloyu bur",
+     "anlatim": "Karameli ikiye böl, her birini 5 mm kalın, 16 cm uzun ruloya çevir. İki ruloyu yan yana koy. Sol elin sol ucu kendine, sağ elin sağ ucu ileri doğru yuvarlasın; ip gibi birbirine dolanır. Burgu aralıkları 1 cm'ye yakın olsun. Uçları iki yandan bıçakla kesip boyu yaklaşık 13 cm'ye getir.",
+     "kontrol": "Burgu baştan sona aynı sıklıkta mı izle. Ortası gevşekse uçlardan değil, gevşek yerin iki yanından tutarak biraz daha burdur.",
+     "hedef": "13 cm burgulu ip"
+    },
+    {
+     "baslik": "Halkayı peçeteye yerleştir",
+     "anlatim": "Burguyu halka yap, iki kesik ucu burunları karşı karşıya gelecek biçimde birleştir. Parmak ucunla hafifçe sıkıştır, sonra kürdanla burgu çizgisini ek yerinin üstünden devam ettir. Halkayı peçetenin ortasına koy; dıştan yaklaşık 5 cm olmalı. Çevresinde altı yerden, burgunun çukurlarına hafifçe bastır, kile yapışsın.",
+     "kontrol": "Ek yerini bulmaya çalış; kalın bir yumru varsa uçlar üst üste binmiştir. Halkayı açtırıp fazla ucu kestirerek yeniden birleştirt.",
+     "hedef": "5 cm çapında halka"
+    },
+    {
+     "baslik": "Kırk susam yap",
+     "anlatim": "Ayırdığın kremi yaklaşık 1,5 mm kalın, 8 cm uzun bir ruloya çevir. Bıçakla 2 mm'lik 40 parçaya böl. Bir parçayı parmak ucunla hafif yuvarla, tek ucu sivri minik bir damla olsun. Kürdanın ucunu ıslak mendile değdir, susamı al, simidin üstüne değişik yönlerde koy ve hafif bastır. Yan yüzlere de birkaç tane serpiştir.",
+     "kontrol": "Susamlar rastgele yönlere bakmalı ve gömülmeden durmalı. Hepsi sıra sıra dizildiyse birkaçını kürdanla çevirtip aralarını değiştirmesini söyle.",
+     "hedef": "8 cm rulodan 40 susam"
+    },
+    {
+     "baslik": "Paket ayarında pişir",
+     "anlatim": "Mıknatısı şimdi takma, ısı gücünü azaltır. Paketteki sıcaklığı oku, süreyi en kalın yere, peçeteyle birlikte 13 mm'ye göre seç ve kameraya göster. Pencere açıkken, termometre fırında o sayıya oturduktan sonra tepsiyi koy. Daha yüksek ısı kullanma. Çocuklar yaklaşmasın. Bitince eldivenle al, altlıkta bırak; tamamen soğumadan parmağınla deneme.",
+     "kontrol": "Mıknatısın fırına girmediğini sor. Paket yalnız belli bir kalınlık için süre veriyorsa hesabı birlikte yapıp sonucu ekrana yaz, sıcaklığı değiştirtme.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Kızarmış renk ver",
+     "anlatim": "Simit soğudu. Fırçaya çok az kahverengi boya al, çoğunu kâğıt havluya sil; fırça neredeyse kuru olsun. Kılları simidin yalnız yüksek yerlerinde gezdir. Peçeteye ve susamlara değerse nemli bezle hemen sil. İki ince kat, dolgun tek kattan daha fırından çıkmış görünür. 30 dakika kurut.",
+     "kontrol": "Burgu çukurları açık, sırtları daha koyu görünmeli. Boya bant gibi durduysa fırça ıslaktı; kurumadan bezle dağıttırıp fırçayı havluya daha çok sildir.",
+     "hedef": "Koyu sırt, açık çukur"
+    },
+    {
+     "baslik": "Mıknatısı yapıştır",
+     "anlatim": "Peçetenin arkasını ortada zımparayla birkaç kez çiz. Bunu ıslak bezin üstünde yap, tozu bezle al. Pencereyi aç, tek kullanımlık eldiveni tak. Mıknatısın üstüne pirinç kadar jel yapıştırıcı koy, ortaya bastırıp 30 saniye tut. Deriye değerse çekme, ılık sabunlu suyla ayır. 24 saat kurut. Mıknatıs yutulursa tehlikelidir, 6 yaşından küçüklerin erişmeyeceği yükseğe as; kalp pili olan taşımasın.",
+     "kontrol": "Ertesi gün buzdolabında kayıp kaymadığını sor. Mıknatıs yerinden çıkıyorsa eski yapıştırıcıyı ıslak zımparayla alıp daha az jelle yinelemesini söyle.",
+     "hedef": "24 saat kuruma"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-yumurtali-tost",
+   "baslik": "Yumurtalı tost mıknatısı",
+   "alt": "5,5 cm minik ekmek, üstünde parlak sarılı göz yumurta; buzdolabı için",
+   "seviye": "Başlangıç",
+   "sure_dk": 80,
+   "renk": "#E9B949",
+   "kategori": [
+    "polimer",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: açık bej (40 g), kahverengi (12 g), beyaz (6 g), sarı (2 g)",
+    "Sırlı düz fayans (20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane ve iki 5 mm çıta",
+    "İnce uzun kil bıçağı ve cetvel",
+    "Eski, temiz bir diş fırçası",
+    "Kürdan ve ıslak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "Akrilik boya: açık kahverengi ve siyah (her biri 1 ml)",
+    "Küçük yumuşak fırça ve kâğıt havlu",
+    "Su bazlı parlak vernik (2 ml)",
+    "Yassı ferrit mıknatıs (20 mm çap, 3 mm kalın)",
+    "Jel hızlı yapıştırıcı (1 küçük tüp) ve tek kullanımlık eldiven"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Renkleri kirletmeden yoğur",
+     "anlatim": "Fayansı önüne al, çiğ kil başka plastik eşyaya değmesin. Beyaz, sarı, bej, kahverengi sırasıyla yoğur. Bej 3 dakika, ötekiler 1 dakika ister. Her renkten sonra elini ve fayansı ıslak mendille sil. Diş fırçası da dahil bütün aletleri bundan sonra yalnız kil için sakla; ağza ya da yiyeceğe girmez.",
+     "kontrol": "Beyaz ile sarıyı yan yana göstersin. Beyazda bej kırıntı varsa kürdanla ayıklatıp ellerini sildikten sonra beyazı yeniden yoğurt."
+    },
+    {
+     "baslik": "Ekmeği kes",
+     "anlatim": "Bej kili 5 mm çıtaların arasında merdaneyle aç, en az 5 × 5 cm olsun. Cetvelle 45 mm'lik kare işaretle. Bıçağın keskin ağzını aşağı ver, parmaklarını uzakta tutarak dört kenara bastır. Artığı çek. Üstteki iki köşeyi parmağınla içeri bastırıp yuvarla, alttaki ikisi köşeli kalsın; tost ekmeği biçimi budur.",
+     "kontrol": "Köşelere bak: iki yuvarlak, iki köşeli. Dördü de yuvarlandıysa alttaki ikisini bıçağın düz yanıyla dışarıdan iterek köşelendirt.",
+     "hedef": "45 mm, 5 mm kalın ekmek"
+    },
+    {
+     "baslik": "Kabuğu çevir",
+     "anlatim": "Kahverengiden 5 mm kalın, 19 cm uzun rulo yap. Alt köşelerin birinden başla, ruloyu ekmeğin kenarına yaslayarak bütün çevreyi dolan. Başladığın yere gelince fazlayı bıçakla kes, iki ucu birleştir. Kabuğu dışarıdan fayansın üstünde parmağınla ekmeğe doğru bastır. Ek yerini parmak ucunla sürterek kaybet.",
+     "kontrol": "Kabuk ile ekmek arasına yakından bak. Aralık varsa rulo yaslanmamıştır; cetvelin düz yanını kabuğa dayayıp dışarıdan içeri ittir.",
+     "hedef": "Dıştan 55 mm tost"
+    },
+    {
+     "baslik": "Ekmek gözeneklerini bas",
+     "anlatim": "Diş fırçasını dik tut, kıllarını bej yüze kısa kısa vur. Sürtme, çizgi olur. Arada fırçayı çevir ki iz yinelenmesin. Kürdanın ucuyla 10-12 yere biraz daha büyük, sığ delik aç. Kabuğun üstüne de birkaç hafif vuruş yap. Fırçaya kil yapışırsa ıslak mendile silip sürdür.",
+     "kontrol": "Işığı yandan ver, yüzey sünger gibi pütürlü görünmeli. Fırça yönü belli oluyorsa sürtüyordur; izi parmakla kapatıp yalnız vurarak yinelemesini söyle.",
+     "hedef": "Bütün bej yüzde pütür"
+    },
+    {
+     "baslik": "Göz yumurtayı kur",
+     "anlatim": "Beyazdan 4 g kadar, yani üçte ikisini al, top yap ve parmaklarınla 2 mm'ye indir. Kenarını yer yer dışarı çekip dalgalı yap; eni 35-40 mm olsun. Ekmeğin üstüne koy, ortadan dışa bastırıp yapıştır. Sarıdan 10 mm'lik top yuvarla, akın biraz yanına koy. Tepesini ezmeden yalnız kenarından bastır, kubbe gibi dursun.",
+     "kontrol": "Yumurtaya yandan bak, sarı akın üstünde kubbe yapmalı. Sarı yassılıp pul olduysa kaldırıp yeniden top yaptır; bu kez avuç değil, parmak ucu kullansın.",
+     "hedef": "35-40 mm ak, kubbeli sarı"
+    },
+    {
+     "baslik": "Beyazı koruyarak pişir",
+     "anlatim": "Kil paketinin arkasını kameraya tut; oradaki sıcaklık sınırdır, süreyi en kalın yere, yaklaşık 10 mm'ye göre oku. Mutfak penceresini aç, çocukları dışarıda tut. Termometre fırının ortasında o sıcaklığı gösterince fayansı tepsiyle içeri al. Isıyı artırma. Bitince fırın eldiveniyle altlığa taşı, fayans uzun süre sıcak kalır. En az 45 dakika soğumaya bırak.",
+     "kontrol": "Fayansın soğuyup soğumadığını sor, görüntüden anlaşılmaz. Emin değilse eliyle yoklamasın, bekleme süresini 15 dakika uzatmasını söyle.",
+     "hedef": "Paketteki sıcaklık ve süre"
+    },
+    {
+     "baslik": "Kızart, biber serp, parlat",
+     "anlatim": "Fırçaya az açık kahverengi boya al, kâğıt havluya iyice sil. Neredeyse kuru fırçayı ekmeğin kenarlarına ve yumurta akının ucuna gezdir. Kürdanın ucunu siyah boyaya değdirip yumurtaya 8-10 minik nokta koy. 30 dakika kurut. Sonra pencere açıkken yalnız sarıya bir kat vernik sür, kabında yazdığı kadar kurut.",
+     "kontrol": "Ekmeğin ortası açık, kenarı koyu mu bak. Her yer aynı kahveyse boya fazladır; ıslak mendille ortadan silip kurumasını beklet.",
+     "hedef": "Koyu kenar, parlak sarı"
+    },
+    {
+     "baslik": "Mıknatısı arkaya tak",
+     "anlatim": "Tostu yandan iterek fayanstan ayır, yüzü aşağı, katlanmış kâğıt havlunun üstüne yatır. Pencereyi aç ve eldiven giy. Mıknatısın ortasına pirinç kadar jel yapıştırıcı sık, tostun arkasına, biraz üst yarıya bastır ve 30 saniye tut. Yapıştırıcı deriye gelirse zorlama, ılık sabunlu suyla çöz. 24 saat beklet. Mıknatısı ve yenecek gibi görünen tostu küçük çocuktan uzak, yüksek yere as; kalp pili takılı biri yaklaştırmasın.",
+     "kontrol": "Mıknatısın kenarından jel taştı mı baktır. Taştıysa kuru kâğıt havluyla aldırt; parmakla silerse mıknatıs parmağına yapışır.",
+     "hedef": "24 saat kuruma"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-uyuyan-kedi",
+   "baslik": "Kıvrılıp uyuyan kedi",
+   "alt": "İçi folyo dolgulu, yaklaşık 5,5 cm gri kedi; kuyruğu çenesine dolanır",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#8C8F96",
+   "kategori": [
+    "polimer",
+    "figur"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: gri (45 g), beyaz (3 g), pembe (1 g)",
+    "Alüminyum folyo (20 × 20 cm)",
+    "Sırlı düz fayans (20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane ve iki 5 mm çıta",
+    "İnce uzun kil bıçağı ve cetvel",
+    "Mutfak terazisi (1 g duyarlı)",
+    "Pişirme kâğıdı (2 parça, 10 × 10 cm)",
+    "2 kürdan",
+    "İnce içecek pipeti (6 mm çap, 5 cm parça)",
+    "Islak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "İnce zımpara (400 kum), bir kap su ve bez"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Folyo çekirdeği sıkıştır",
+     "anlatim": "Folyoyu gevşek bir topa çevir, sonra avucunda her yandan sıkarak 3 cm uzun, 2 cm kalın bir yumurta yap. Fayansta yuvarlayıp sivri kıvrımları yatır; kenarı elini çizebilir, dikkat et. Folyo gövdeyi hafifletir, kilin her yanda benzer kalınlıkta pişmesini sağlar. Folyonun içinde boşluk kalırsa kil sonradan çöker, iyice sık.",
+     "kontrol": "Çekirdeği cetvelin yanına koydur. Parmağıyla bastırınca içeri göçüyorsa gevşektir; yeniden sıkmasını, küçülürse üstüne folyo eklememesini, kili biraz kalın sarmasını söyle.",
+     "hedef": "3 × 2 cm sıkı yumurta"
+    },
+    {
+     "baslik": "Kili yoğurup paylaştır",
+     "anlatim": "Beyazı, pembeyi, sonra griyi yoğur; aralarda ıslak mendil kullan. Teraziye pişirme kâğıdını koyup sıfırla. Griden gövde için 25 g, baş için 8 g, kuyruk için 4 g, iki pati için toplam 2 g, iki kulak için toplam 1 g ayır. Kalan 5 g yedek. Kili plastik kaba koyma, fayansta beklet. Aletlerin mutfaktaki yiyeceğe dönmeyecek.",
+     "kontrol": "Beş ayrı parçayı sayıp en büyüğünü sor. Baş ile gövde aynı boydaysa tartı karışmıştır; kâğıdı sıfırlatıp yeniden tarttır.",
+     "hedef": "Beş gri pay, 5 g yedek"
+    },
+    {
+     "baslik": "Gövdeyi sar",
+     "anlatim": "25 g griyi 5 mm çıtaların arasında merdaneyle aç, yaklaşık 5 × 5 cm olur. Çekirdeği ortasına koy, kenarları yukarı topla. Üst üste binen kili bıçakla al, parmakların ağzından uzak dursun. Ek yerlerini parmağınla ileri geri sürerek kapat. Avucunda nazikçe yuvarla. Fayansın ortasına temiz pişirme kâğıdı koy; gövdeyi eki alta gelecek biçimde üstüne oturt, hafif bastır. Yaklaşık 4 × 3 cm oval bir gövde olur.",
+     "kontrol": "Gövdeyi yerine oturtmadan önce altını da göstersin. Folyo parlıyorsa orası incelmiştir; yedek griden yama koyup kenarını sıvazlat.",
+     "hedef": "4 × 3 cm oval gövde"
+    },
+    {
+     "baslik": "Başı ve kulakları yerleştir",
+     "anlatim": "8 g griyi yuvarla, yaklaşık 2 cm'lik top olur, hafifçe yassılt. Gövdenin dar ucuna, kâğıda da değecek biçimde bastır; kedi başını yere koymuş gibi dursun. Birleşim çizgisini arkadan kürdanın yanıyla gövdeye sıva. 1 g'yi ikiye böl, iki küçük üçgen yap. Başın üstüne 8 mm arayla koy, arka diplerini kürdanla başa yedir.",
+     "kontrol": "Kedinin karşıdan hâline bak, kulaklar aynı yükseklikte mi. Baş öne düşüyorsa yalnız ucundan tutmuştur; gövdeye daha çok yaslatıp birleşimi genişletmesini iste.",
+     "hedef": "Yerde duran baş, 2 kulak"
+    },
+    {
+     "baslik": "Uyuyan yüzü işle",
+     "anlatim": "Beyazdan nohutun yarısı kadar iki top yap, başın ön altına yan yana yassılt; bunlar yanaklar. Üst ortalarına 2 mm'lik pembe bir burun koy. Pipeti eğik tut, yalnız alt kenarının izini bastırıp yanakların üstüne iki kapalı göz yayı çiz. Yaylar U gibi, uçları yukarı baksın. Kulak içlerine incecik pembe üçgen ekle.",
+     "kontrol": "Göz yaylarının ikisi de U biçiminde mi yakından bak. Tam daire çıktıysa pipet dik tutulmuştur; izi parmakla silip pipeti yatırarak yeniden bastır.",
+     "hedef": "2 göz yayı, 1 burun"
+    },
+    {
+     "baslik": "Kuyruğu ve patileri sar",
+     "anlatim": "4 g'yi 5 mm kalın, 8 cm uzun bir ruloya çevir, bir ucunu incelt. Kalın ucu gövdenin arkasına yapıştır, birleşimi kürdanla sıva. Kuyruğu kâğıdın üstünde, gövdenin yanından dolaştır, ince ucu çenenin önüne getir. 2 g'yi ikiye bölüp iki oval pati yap, çenenin iki yanına koy, uçlarına kürdanla ikişer çizgi bas. Sırtına birkaç kısa tüy çizgisi çiz.",
+     "kontrol": "Kuyruk boyunca gövdeyle arasında boşluk var mı yandan bak. Havada duran yer varsa pişince kırılır; orayı parmakla hem gövdeye hem kâğıda bastırt.",
+     "hedef": "8 cm kuyruk, 2 pati"
+    },
+    {
+     "baslik": "Kalınlığa göre pişir",
+     "anlatim": "Paketteki sıcaklığı ve kalınlığa göre süreyi kameraya göster. En kalın kil baştır, yaklaşık 2 cm; süreyi buna göre hesapla, dereceyi ise hiç artırma. Havalandırmayı aç ya da pencereyi arala. Termometre fırında o dereceye oturunca fayansı tepsiyle koy. Çocuk ve evcil hayvan yaklaşmasın. Süre bitince eldivenle altlığa al. Büyük parça yavaş soğur, 1 saat dokunma.",
+     "kontrol": "Süreyi nasıl hesapladığını anlattır, sonucu ekrana yaz. Süre kısalsın diye dereceyi yükseltmeyi düşünüyorsa durdur; kalın parçada yalnız süre değişir.",
+     "hedef": "Paketteki sıcaklık, 2 cm'ye göre süre"
+    },
+    {
+     "baslik": "Tabanı düzelt, kontrol et",
+     "anlatim": "Kediyi gövdesinden tut, kuyruktan değil; pişirme kâğıdını altından soy. Düz yere koy. Sallanıyorsa tabanını suyla ıslattığın 400 kum zımparada küçük dairelerle sürt; ıslak çalış ki toz uçmasın. Bezle kurula. Kulaklar ve kuyruk ince olduğundan süs olarak kullan, küçük çocuğa oyuncak diye verme.",
+     "kontrol": "Düz masada parmakla dokundurup sallanmaya bak. Bir çatlak görüyorsa bu genellikle hava ya da hızlı soğumadandır; ince çatlağı griyle doldurup yeniden paket ayarında pişirebilir.",
+     "hedef": "Düz duran kedi"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-minik-kaktus-saksi",
+   "baslik": "Minik saksıda kaktüs",
+   "alt": "Su istemeyen 5 cm masa süsü: dilimli kaktüs, pembe çiçek, kiremit saksı",
+   "seviye": "Orta",
+   "sure_dk": 110,
+   "renk": "#5E8C61",
+   "kategori": [
+    "polimer",
+    "figur",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: kiremit (20 g), yeşil (12 g), koyu kahverengi (4 g), pembe (2 g)",
+    "Alüminyum folyo (15 × 15 cm)",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "İnce uzun kil bıçağı ve cetvel",
+    "3 ahşap kürdan",
+    "Islak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "Beyaz akrilik boya (1 ml)",
+    "Küçük bir kâğıt parçası (deneme için, 5 × 5 cm)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Killeri bölüştür",
+     "anlatim": "Pişirme kâğıdını ser, bütün işi üstünde yap; çiğ kil masanın cilasını yumuşatabilir. Pembe, yeşil, kiremit, kahverengi sırasıyla yoğur, arada elini ıslak mendille temizle. Kiremidin dörtte üçünü, yaklaşık 15 g, saksı için top yap; kalan 5 g saksının ağzına gidecek. Kil bittiğinde ellerini sabunla yıka, aletleri yiyecekten uzak tut.",
+     "kontrol": "Büyük kiremit topta derin kırışık var mı bak. Varsa saksı oradan yarılır; kırışığı parmakla kapatıp topu avuçlarında yeniden yuvarlat.",
+     "hedef": "15 g saksı topu, 5 g yedek"
+    },
+    {
+     "baslik": "Saksıyı çimdikle",
+     "anlatim": "Kiremit topu bir avucunda tut, öbür elinin başparmağını ortasına bastır, dipte 4 mm kil kalsın. Başparmak içeride, işaret parmağı dışarıda, topu azar azar çevirerek duvarı çimdikle. Duvar her yerde 4 mm'ye yakın olsun. Tabanını masaya hafif vurup düzleştir. Ağzı 3 cm, boyu 2,5 cm olan, altı biraz dar bir kap çıkar.",
+     "kontrol": "Saksının ağzına tepeden bak, duvar kalınlığı çevrede aynı mı. Ağız dalgalanıp açıldıysa hızlı çimdiklemiştir; iki avucuyla dıştan toplatıp daraltmasını söyle.",
+     "hedef": "3 cm ağız, 2,5 cm boy"
+    },
+    {
+     "baslik": "Ağzını ve toprağını yap",
+     "anlatim": "5 g kiremitten 3 mm kalın, 10 cm uzun rulo yap. Saksının üst kenarının dışına dola, fazlasını kil bıçağıyla kes; parmakların bıçağın önünde durmasın. Folyoyu sıkı bir topa çevirip saksının içine bastır, üstten 5 mm boşluk kalsın. Kahverengiyi 4 mm kalın yuvarlak yapıp folyonun üstüne kapat. Kürdanla küçük küçük karıştırır gibi kazı, toprak görünsün.",
+     "kontrol": "Toprağın kenarında folyo parlıyor mu yakından göster dedir. Görünüyorsa kahverengiyi saksının duvarına kadar parmak ucuyla yaydırt.",
+     "hedef": "Folyosu görünmeyen toprak"
+    },
+    {
+     "baslik": "Kaktüsü dilimle",
+     "anlatim": "Yeşili önce top, sonra avucunda bir ucu biraz dar, 28 mm uzun, 20 mm kalın bir yumurta yap. Kürdanı boylamasına yatır, tepeden dibe doğru bastırıp oluk aç. Karşısına bir daha, sonra aralarına birer tane; dört oluk olur. Her aranın ortasına bir oluk daha bas, toplam 8. Oluklar tepede birleşsin, yaklaşık 2 mm derin olsun.",
+     "kontrol": "Kaktüse tepeden bak, 8 oluk yıldız gibi eşit açılmalı. İki oluk yapışık düştüyse yanlış olanı parmakla silip aranın ortasına yeniden bastır.",
+     "hedef": "8 oluk, 28 × 20 mm gövde"
+    },
+    {
+     "baslik": "Kürdanla saksıya sabitle",
+     "anlatim": "Kürdandan 3 cm'lik parça kır, kıymık parmağına batmasın diye kırık ucu aşağıda tut. Yarısını, 15 mm'yi kaktüsün altına ortadan sok. Başka bir kürdanla toprağın ortasından folyoya 15 mm derin yol aç. Kaktüsü bu yola oturt, toprağa değene kadar bastır. Tabanın çevresindeki kahverengiyi kürdanla kaktüse yasla. Ahşap parça içeride kalacak.",
+     "kontrol": "Saksıyı döndürterek kaktüsün her yandan dik durduğunu gör. Eğikse zorlayıp bükmesin; çıkarıp folyodaki yolu dik açarak yeniden taktır.",
+     "hedef": "15 mm kaktüste, 15 mm saksıda"
+    },
+    {
+     "baslik": "Pembe çiçeği kondur",
+     "anlatim": "Pembeden 3 mm'lik 5 top, bir de 2 mm'lik top yuvarla. Büyükleri damla yapıp kaktüsün tepesine, sivri uçları ortada, yıldız gibi diz. Her birine kürdanın yanıyla hafifçe bas; dış uçlar biraz kalkık kalsın. Ortalarına küçük topu koy, kürdanın ucuyla birkaç kez del. Parçalar minik; yakında küçük çocuk varsa hepsini erişemeyeceği yere kaldır.",
+     "kontrol": "Beş yaprağın dibi tepedeki olukların birleşimini kapatmalı. Yaprak kaldırınca kopuyorsa yalnız ucundan değmiştir; dip kısmına kürdanın yanıyla yeniden bastır.",
+     "hedef": "5 yaprak, 1 göbek"
+    },
+    {
+     "baslik": "Dik konumda pişir",
+     "anlatim": "Saksıyı kâğıdıyla tepsinin ortasına dik koy. Paketi göster: dereceyi aynen al, süreyi kaktüsün kalınlığına, 20 mm'ye göre bul. Fırının üstünde en az 5 cm boşluk olan rafı seç, kaktüs ısıtıcıya yaklaşmasın. Pencereyi aç. Termometre dereceye oturunca tepsiyi ver, yükseltme, başından ayrılma. Eldivenle çıkar, altlıkta 1 saat soğut. Çocukları fırından uzak tut.",
+     "kontrol": "Tepsi içeri girmeden kaktüsün tepesiyle üst ısıtıcı arasını sor. Yakınsa çiçek kararır; termometreyi de yanına alarak bir alt rafa indirt.",
+     "hedef": "Paketteki sıcaklık, 20 mm'ye göre süre"
+    },
+    {
+     "baslik": "Dikenleri noktala",
+     "anlatim": "Kaktüs tamamen soğuyunca kürdanın ucunu beyaz boyaya 1 mm batır. Önce deneme kâğıdına iki üç nokta koy, fazla boya orada kalsın. Sonra olukların arasındaki sırtlara, 4 mm arayla dik sıralar hâlinde nokta kondur. Her üç dört noktada boyayı yenile. Bir yanı bitince 10 dakika bekle, sonra çevir. Toplam 30 dakika kurut. Süsü sulama; tozunu kuru bir kâğıtla al.",
+     "kontrol": "Noktalar sırtlarda mı, oluklarda mı bak. Bir nokta akıp çizgi olduysa boya kurumadan ıslak mendilin köşesiyle sildirip daha az boyayla yeniden koydur.",
+     "hedef": "8 sırtta 4 mm aralı noktalar"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-cakil-not-tutucu",
+   "baslik": "Çakıl taşı not tutucu",
+   "alt": "Granit görünümlü 5 cm kil taş, üstünde kartı tutan sarmal alüminyum tel",
+   "seviye": "Orta",
+   "sure_dk": 110,
+   "renk": "#9A9C9B",
+   "kategori": [
+    "polimer",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Polimer kil: beyaz (20 g), açık gri (12 g), siyah (4 g)",
+    "Alüminyum folyo (30 × 30 cm)",
+    "Alüminyum süs teli (2 mm kalın, 22 cm)",
+    "Yan keski ve koruyucu gözlük",
+    "Yuvarlak uçlu takı pensesi",
+    "Pişirme kâğıdı (2 yaprak, 20 × 20 cm)",
+    "Yalnız kil için ayrılmış merdane ve iki 5 mm çıta",
+    "İnce uzun kil bıçağı ve cetvel",
+    "Islak mendil",
+    "Fırın, fırın tepsisi ve fırın termometresi",
+    "Fırın eldiveni ve ısıya dayanıklı altlık",
+    "Su zımparası (400 ve 800 kum), geniş bir kap su ve pamuklu bez",
+    "Jel hızlı yapıştırıcı (1 küçük tüp) ve tek kullanımlık eldiven",
+    "Not kartı (7 × 10 cm)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Folyodan yassı çekirdek yap",
+     "anlatim": "Folyoyu topla, avucunda ve masada sıkıca bastırarak 4 cm uzun, 3 cm geniş, 1,5 cm yüksek yassı bir yumurta yap. Kıvrım uçları keskindir, parmağını üstünde kaydırma; ucu merdaneyle ezerek yatır. Çekirdek ne kadar sıkı olursa tel sonradan o kadar sağlam oturur.",
+     "kontrol": "Çekirdeği masaya vurdurup sesini dinle, sıkıysa tok ses çıkar. Üç ölçüyü cetvelde okut; yüksek kaldıysa avuçla değil, masaya bastırarak yassıltmasını söyle.",
+     "hedef": "4 × 3 × 1,5 cm"
+    },
+    {
+     "baslik": "Granit karışımını doğra",
+     "anlatim": "Pişirme kâğıdını ser, kili çıplak masaya değdirme. Beyazı, griyi, siyahı ayrı ayrı 2 dakika yoğur, aralarda elini sil. Her rengi kil bıçağıyla 3 mm'lik kırıntılara doğra; bıçağı iki ucundan tut, parmakların ağzın altına girmesin. Kırıntıları kâğıtta bir araya getir, parmaklarını aralarında gezdirip karıştır. Yoğurma, renkler ayrı kalsın.",
+     "kontrol": "Yığında beyaz çoğunlukta, siyah seyrek mi bak. Siyahlar iri kaldıysa taş benekli hayvan gibi olur; siyahları yarıya indirecek kadar yeniden doğrat.",
+     "hedef": "3 renk, 3 mm kırıntı"
+    },
+    {
+     "baslik": "Benekli levhayı aç",
+     "anlatim": "Kırıntıları avucunla kâğıtta sıkıştırıp tek bir yassı kütle yap. Kenarlardan ortaya bastır ki dağılmasın. Üstüne ikinci pişirme kâğıdını koy, iki yana 5 mm çıtaları yerleştir. Merdaneyi önce hafif, sonra daha güçlü yuvarla. Yaklaşık 6 × 6 cm levha çıkar. Aralarda delik kaldıysa artan kırıntıyı oraya bastır.",
+     "kontrol": "Levhanın bir köşesini kaldırt, bütün hâlde gelmeli. Kırıntılar ayrılıyorsa kil soğuk kalmıştır; kâğıdın üstünden iki avuçla 1 dakika ısıtıp yeniden bastır.",
+     "hedef": "6 × 6 cm, 5 mm kalın"
+    },
+    {
+     "baslik": "Çekirdeği sarıp taş biçimi ver",
+     "anlatim": "Çekirdeği levhanın ortasına koy, kenarları üstünde topla. Fazla kıvrımları bıçakla al, ağzını parmağından uzağa çevir. Ek yerlerini bastırarak kapat; sürtersen benekler çizgi olur. Taşı iki avucunda her yönden hafifçe sıkıp yuvarla. Eki alta gelsin. Kâğıda bastırarak tabanını düzleştir. Yaklaşık 5 × 4 cm, 2,5 cm yüksek bir çakıl olur.",
+     "kontrol": "Taşı masaya bırak, parmakla dürtünce yuvarlanmamalı. Devriliyorsa taban dardır; üstünden avuçla dik bastırıp alanı büyütmesini iste.",
+     "hedef": "5 × 4 × 2,5 cm"
+    },
+    {
+     "baslik": "Tel sarmalını kıvır",
+     "anlatim": "Koruyucu gözlük tak. Tel uzunsa yan keskiyle 22 cm'de kes; kesilecek ucu yere ve kendinden uzağa çevir. Penseyle bir ucundan 6 mm genişliğinde küçük bir halka kıvır. Halkayı düz yatır, teli onun çevresine parmağınla bitişik dola. Düz 11,5 cm tel kalınca dur, yaklaşık üç tur olur. Sarmalın ortası sapın üstüne gelsin diye sapı dibinden hafifçe geri bük.",
+     "kontrol": "Turlar birbirine değiyor mu yandan bak, kart o aralıkta sıkışacak. Turlar açık duruyorsa penseyle değil, iki parmakla yandan bastırarak yaklaştır.",
+     "hedef": "11,5 cm sap, yaklaşık 3 tur"
+    },
+    {
+     "baslik": "Tel yuvasını aç ve pişir",
+     "anlatim": "Telin düz ucunu taşın tepesine, ortaya dik batır; 1,5 cm insin, sonra çevirerek çıkar. Yuva açık kalsın. Paketteki dereceyi ve kile göre süreyi kameraya göster. Pencereyi aç, termometre dereceye oturunca taşı kâğıdıyla tepside fırına koy. Dereceyi aşma, çocukları uzak tut. Sonunda eldivenle altlığa al. Folyo ısıyı tutar, 1 saat soğumadan taşı alma.",
+     "kontrol": "Yuvanın dik olduğunu, teli takıp iki yandan göstererek kanıtlasın. Tel yatıksa pişmeden kapatıp yeniden açtır; pişince düzeltmek için kırmak gerekir.",
+     "hedef": "1,5 cm yuva, paketteki ayar"
+    },
+    {
+     "baslik": "Suyun altında pürüzü al",
+     "anlatim": "Soğuk taşı bir kap suya sok. 400 kum zımparayı ıslat, taşı her yönden küçük dairelerle 3 dakika sürt; kil kırıntılarının arası netleşir. 800 kumla 3 dakika daha geç. Hep ıslak çalış, kuru zımparanın tozunu solumak zararlıdır. Bezle kurula, yuvanın içindeki suyun da kuruması için taşı 2 saat bekletip sonra yapıştır.",
+     "kontrol": "Taşı çevirterek mat ve kaygan bir yüzey ara. Bir yerde düzlük oluştuysa hep aynı noktayı zımparalıyordur; taşı elinde döndürerek çalışmasını hatırlat.",
+     "hedef": "400, sonra 800 kum"
+    },
+    {
+     "baslik": "Teli yapıştır, kartı tak",
+     "anlatim": "Pencereyi aç, tek kullanımlık eldiven giy. Telin düz ucundaki 1,5 cm'ye ince jel yapıştırıcı sür. Yuvaya sok, sarmalın yüzünü taşın geniş yanına çevir ve 1 dakika dik tut. Deriye bulaşırsa çekme, ılık sabunlu suda gevşet. 24 saat dokunma. Sonra not kartının kenarını sarmalın iki turu arasına kaydır. Teli çocuğun göz hizasında bir yere koyma.",
+     "kontrol": "Kart takılıyken taş yerinde duruyor mu bak. Öne eğiliyorsa sarmal merkezden kaçmıştır; yapıştırıcı kuruduktan sonra sapı parmakla geriye doğru azıcık büktür.",
+     "hedef": "10 cm açık sap, dik duran kart"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-kavanoz-kalemlik",
+   "baslik": "Kavanozdan oluklu kalemlik",
+   "alt": "Cam kavanozu kille kapla, çubukla oluk aç. Kuruması 2-3 gün sürer, çatlak onarımı derste",
+   "seviye": "Başlangıç",
+   "sure_dk": 100,
+   "renk": "#C67B5C",
+   "kategori": [
+    "firinsiz",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (400 g)",
+    "Düz kenarlı, temiz ve kapaksız cam kavanoz (dış çapı 7 cm, boyu 9 cm)",
+    "Merdane ve 5 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm)",
+    "Cetvel ve kurşun kalem",
+    "Maket bıçağı ve kesim altlığı",
+    "Beyaz tutkal (PVA, 1 yemek kaşığı) ve düz fırça",
+    "Tahta çöp şiş (3 mm kalın)",
+    "Küçük su kabı, sünger ve nemli bez",
+    "Streç film",
+    "180 kum ince zımpara ve toz maskesi",
+    "Kiremit rengi akrilik boya (30 ml)",
+    "Su bazlı mat cila (20 ml)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kavanozu yokla",
+     "anlatim": "Kavanozu ışığa tut, ağzında kırık ya da çatlak ara. Kusurlu camı kullanma, elini keser. Etiketi ve yağı sıcak suyla temizleyip kurula. Kavanozu ayakta tutup cetvelle boyunu ölç: 9 cm. Genişliği 7 cm. Kavanozun farklıysa çevresine bir kâğıt şerit sar, ölç ve 3. adımda bu ölçüye 3 cm ekle.",
+     "kontrol": "Kavanozun ağzını ışığa doğru yavaşça çevirmesini iste. Camda çentik görünüyorsa başka kavanoz bulmasını, kapak dişi çıkıntı yapıyorsa düz yerden ölçmesini söyle.",
+     "hedef": "Çap 7 cm, boy 9 cm"
+    },
+    {
+     "baslik": "Kili 5 mm aç",
+     "anlatim": "Kilin 300 gramını al, kalanını onarım için streç filme sar. Kili 2 dakika yoğur, uzun bir sucuk yap ve pişirme kâğıdının ortasına koy. İki çıtayı 12 cm arayla, kilin iki yanına uzunlamasına yatır. Merdanenin iki ucu çıtaların üstünde gezsin. Ortadan uçlara doğru aç: en az 27 cm uzun, 10 cm geniş bir plaka olsun.",
+     "kontrol": "Plakayı yandan göstermesini iste. Merdane çıtadan düşüp bir kenarı inceltmişse kili toplayıp yeniden açmasını söyle, ince yer ilk çatlayan yer olur.",
+     "hedef": "27 × 10 cm, 5 mm kalın"
+    },
+    {
+     "baslik": "Şeridi kes",
+     "anlatim": "Kâğıtla birlikte kili kesim altlığına al. Cetvel ve kalemin ucuyla 25 × 8,5 cm bir dikdörtgen çiz. Cetveli çizgiye bastır, maket bıçağını dik tut ve kendinden uzağa doğru kes. Cetveli tutan parmakların kenardan geride dursun. Bıçağın kapağını hemen kapat. Artan kili de filme sar.",
+     "kontrol": "Şeridin yanına cetvel koydurup iki kenarını ölçtür. Köşeler yamuk çıktıysa defterin köşesini gönye gibi dayayıp düzeltmesini öner.",
+     "hedef": "25 × 8,5 cm şerit"
+    },
+    {
+     "baslik": "Tutkalla ve sar",
+     "anlatim": "Tutkalı fırçayla kavanozun dış yanına ince sür, ağızdan 5 mm aşağısını boş bırak. Kavanozu şeridin kısa ucuna yan yatır: dibi şeridin uzun alt kenarıyla aynı hizada olsun. Kavanozu şerit boyunca yuvarla, öbür elinle kâğıdı kaldırarak kili cama yatır ve kâğıdı geriye soy. Arada kabarcık kalırsa avucunla ek yerine doğru it. Şeridin uçları yaklaşık 3 cm üst üste biner.",
+     "kontrol": "Kavanozun dibini kameraya çevirmesini iste. Kil dipten taşıyorsa kavanoz sallanır, taşan yeri düz masaya hafifçe bastırıp içeri itmesini söyle."
+    },
+    {
+     "baslik": "Ek yerini kapat",
+     "anlatim": "Üst üste binen yerin ortasından bıçakla yukarıdan aşağı kes, camda kaymasın diye hafif bastır ve parmaklarını uzak tut. Üstteki ve alttaki fazlayı çek. Şimdi iki uç yan yana gelir. İki ucu çöp şişle çiz, parmağınla ıslat, birbirine it. Dikişin üstüne incecik bir kil fitili koyup parmağınla iki yana sıva. Islak süngerle düzelt.",
+     "kontrol": "Dikişi yakın çekimde göstermesini iste. Uçlar arasında koyu bir çizgi seçiliyorsa kuruyunca açılır, oraya biraz daha kil sıvamasını söyle."
+    },
+    {
+     "baslik": "Dikey oluklar aç",
+     "anlatim": "Kavanozu ayağa kaldır. Çöp şişi boydan boya dik tutup kile yan yatmış hâlde 2 mm göm ve kaldır. Şişi 1 cm yana kaydırıp yinele. Çevre yaklaşık 25 cm olduğundan 25 oluk çıkar. Son üç oluğa gelince kalan boşluğa bak ve araları göz kararı eşitle. Oluklar hem süs olur hem küçük çatlakları gizler.",
+     "kontrol": "Kavanozu yavaşça döndürmesini iste. Oluklar bir yana yatıyorsa cetveli dik dayayıp onun yanından bastırmasını, cama kadar indiyse daha hafif bastırmasını söyle.",
+     "hedef": "1 cm arayla yaklaşık 25 oluk"
+    },
+    {
+     "baslik": "Yavaş kurut",
+     "anlatim": "Kil kururken küçülür, cam küçülmez. Bu yüzden ince çatlaklar olağandır. Hızlı kurursa çoğalırlar. İlk 12 saat üstünü streç filmle gevşekçe ört. Sonra filmi al ve 36-60 saat daha beklet. Kalorifere, güneşe, saç kurutma makinesine yaklaştırma. Kuruyan kilin rengi her yerde açılır ve yanağına değince serin gelmez.",
+     "kontrol": "Kilin koyu kalan yeri olup olmadığını sor, yanağına değdirip serinliği kendisi söylesin. Hâlâ serinse 12 saat daha bekletmesini söyle. Süreyi ekrana yaz.",
+     "hedef": "Toplam 48-72 saat"
+    },
+    {
+     "baslik": "Çatlakları onar",
+     "anlatim": "Sakladığın kilden fındık kadar bir parçayı birkaç damla suyla ez, yoğurt kıvamında bir macun yap. Çatlağı parmağınla hafif nemlendir, macunu çöp şişin ucuyla içine bas ve üstünü ıslak parmakla sil. Çok ıslatma, yanından yeniden çatlar. 12 saat kurut. Yeni çatlak açıldıysa bir kez daha doldur.",
+     "kontrol": "Doldurduğu çatlakları tek tek göstermesini iste. Macun yüzeyde kabarık duruyorsa ıslak parmağıyla şimdi indirmesini söyle, kuruyunca daha zor zımparalanır.",
+     "hedef": "Macun, sonra 12 saat"
+    },
+    {
+     "baslik": "Zımparala ve boya",
+     "anlatim": "Pencereyi aç, toz maskesi tak. Yalnız üst kenarı ve onarılan yerleri zımparayla hafifçe düzelt. Tozu üfleme, nemli bezle sil ve 10 dakika kurut. Kiremit rengi boyayı fırçayla oluk yönünde ince sür. 30 dakika sonra ikinci katı sür. Camın üstte açık kalan bandını nemli bezle temiz tut.",
+     "kontrol": "Oluk diplerine yakından bakmasını iste. İçeride beyaz çizgi kaldıysa fırçanın ucunu dik tutup oraya az boya sürmesini, boya birikip göllendiyse kuru fırçayla çekmesini söyle."
+    },
+    {
+     "baslik": "Cilala ve kullan",
+     "anlatim": "Boya 2 saat kuruyunca pencere açıkken cilayı ince bir kat sür, 24 saat beklet. Cila kili su geçirmez yapmaz. Kalemliği ıslak yere koyma, içine su doldurma ve yıkama. Tozunu kuru bezle al. Kalemleri koyarken kavanozu düşürmemek için bir elinle gövdeden tut.",
+     "kontrol": "Bitmiş kalemliği kalemlerle birlikte göstermesini iste. Cila süt gibi beyaz duruyorsa daha kurumamıştır, kalemleri koymadan önce beklemesini söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-kuru-cicek-vazosu",
+   "baslik": "Fitil örme kuru çiçek vazosu",
+   "alt": "12 kil fitilini üst üste diz, dışında halkalar kalsın. 3-4 günde kurur, su konmaz",
+   "seviye": "Orta",
+   "sure_dk": 120,
+   "renk": "#D9C7A8",
+   "kategori": [
+    "firinsiz",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz ya da krem kil (500 g)",
+    "Cetvel ve kurşun kalem",
+    "Maket bıçağı",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "Çatal (kili çizmek için)",
+    "Küçük su kabı ve sünger",
+    "Streç film",
+    "180 kum ince zımpara ve toz maskesi",
+    "Nemli bez",
+    "Su bazlı mat cila (20 ml) ve yumuşak fırça",
+    "Kurutulmuş çiçek ya da ot (7 dal, en az 25 cm)",
+    "Makas"
+   ],
+   "adimlar": [
+    {
+     "baslik": "8 cm tabanı hazırla",
+     "anlatim": "Pişirme kâğıdına cetvelle ölçerek 8 cm çapında bir daire çiz: ortaya bir nokta koy, her yöne 4 cm işaretle, noktaları birleştir. Kilden 4 cm'lik bir top yuvarla, kalanını filme sar. Topu dairenin ortasında avucunla bastırarak 7 mm kalınlığa indir ve daireyi doldur. Taşan yeri maket bıçağıyla, parmaklarını uzak tutarak kes. Kapağını kapat.",
+     "kontrol": "Tabana tepeden baktır, sonra yandan göstermesini iste. Ortası kenardan inceyse topu toplayıp yeniden bastırsın, ince taban kururken yukarı kıvrılır.",
+     "hedef": "8 cm çap, 7 mm kalın"
+    },
+    {
+     "baslik": "İlk altı fitili yuvarla",
+     "anlatim": "Fitil, ince uzun kil sucuğudur. Ceviz kadar kili masada, parmakların açık, ortadan uçlara doğru ileri geri yuvarla. Kalınlığı 1 cm, boyu en az 22 cm olsun. Altı tane yap. Üstlerine streç film ört, beklerken kurumasınlar. Fitil yassılaşırsa bir çeyrek döndürüp daha hafif bastır.",
+     "kontrol": "Fitilleri yan yana dizdirip kalınlıklarına baktır. Bir yer incelmişse o fitili toplayıp yeniden yuvarlamasını, yüzeyi çatlıyorsa avuçlarını nemlendirmesini söyle.",
+     "hedef": "6 fitil, 1 cm kalın, 22 cm"
+    },
+    {
+     "baslik": "İlk halkayı oturt",
+     "anlatim": "Tabanın kenarında 1 cm'lik bandı çatalla çiz ve parmağınla ıslat. İlk fitili bu banda, tabanın dış kenarıyla hizalı yatır. İki ucun buluştuğu yeri eğik kes, uçları birbirine bastır. Şimdi yalnız iç yüzde çalış: fitilin alt kenarını parmağınla aşağı, tabana doğru sıva. Dışına dokunma, yuvarlak halka görünsün.",
+     "kontrol": "İçeriyi tepeden göstermesini iste. Fitille taban arasında ince bir yarık duruyorsa sıvamayı sürdürsün, vazo en çok bu köşeden ayrılır."
+    },
+    {
+     "baslik": "Altı kat yüksel",
+     "anlatim": "Halkanın üstünü çatalla hafif çiz, ıslat ve ikinci fitili tam üstüne koy. İç yüzde iki fitili parmağınla birbirine sıva, bu sırada öbür elini dıştan destek yap. Altı kat olunca dur. Her katın ek yerini bir öncekinden üç parmak yana kaydır. Bastırınca kat başına yaklaşık 8 mm yükselirsin.",
+     "kontrol": "Vazoyu göz hizasından göstermesini iste. Duvar dışa açılıyorsa fitil fazla uzundur, ek yerinden küçük bir parça kesip halkayı daraltmasını söyle.",
+     "hedef": "6 kat, yaklaşık 5,5 cm"
+    },
+    {
+     "baslik": "20 dakika dinlendir",
+     "anlatim": "Islak kil kendi ağırlığıyla çöker. Vazoyu açıkta 20 dakika beklet. En üst fitilin üstüne nemli bez koy ki yeni kat tutsun. Beklerken altı fitil daha yuvarla: hepsi 1 cm kalın ve 22 cm uzun olsun, fazlasını dizerken keseceksin.",
+     "kontrol": "Duvarın alttan şişip şişmediğini sor ve yandan göstermesini iste. Alt katlar yassılmışsa 10 dakika daha beklemesini, iki eliyle gövdeyi hafifçe toplamasını söyle.",
+     "hedef": "20 dakika"
+    },
+    {
+     "baslik": "Ağza doğru daralt",
+     "anlatim": "Yedinci fitili alttakinden 2 mm içeri koy. Her katta yine 2 mm içeri kay. Fitil halkadan uzun kalır: ucunu üst üste bindiği yerden kes. Bir katta yaklaşık 1,3 cm keseceksin, sonrakinde bir o kadar daha. Her katı çiz, ıslat ve içeriden sıva. Eller artık sığmaz, iki parmağınla çalış. On ikinci katta dur.",
+     "kontrol": "Ağzı cetvelle ölçtür. İç açıklık yaklaşık 3,5 cm olmalı. Bir katta içeri fazla kaydıysa üstüne devam etmeden o fitili alıp yeniden koymasını söyle.",
+     "hedef": "12 kat, ağız yaklaşık 3,5 cm"
+    },
+    {
+     "baslik": "Ağzı ve dibi düzelt",
+     "anlatim": "Nemli süngerle ağız fitilinin üstünü yumuşat, parmak izlerini halkalar boyunca sil. Süngeri iyice sık, akan su fitilleri gevşetir. Vazoyu kâğıtla birlikte çevirip karşıdan bak. Eğikse iki elinle gövdeyi doğrult. Tabanı masaya hafifçe bastır.",
+     "kontrol": "Vazoyu masada tam bir tur döndürmesini iste. Bir yana yatıyorsa şimdi doğrultsun, kuruyunca düzelmez. Ağız kenarı sivriyse süngerle yuvarlatsın."
+    },
+    {
+     "baslik": "Kurut ve yokla",
+     "anlatim": "İlk 12 saat üstünü streç filmle gevşek ört, sonra açık bırak. Bir gün dolunca kâğıdı soy ve vazoyu yan yatır, dibi de hava alsın. Toplam 72-96 saat sürer. İçini pencereye doğru tutup yokla. Halkaların arasında çatlak varsa kil ve suyla yaptığın yoğurt kıvamındaki macunu içeriden bas, 12 saat daha kurut.",
+     "kontrol": "Dibin rengini gövdeyle karşılaştırmasını iste. Dip daha koyuysa içi nemlidir, yan yatık bir gün daha beklesin. Süreyi ekrana yaz.",
+     "hedef": "72-96 saat"
+    },
+    {
+     "baslik": "Zımpara ve cila",
+     "anlatim": "Pencereyi aç ve toz maskesi tak. Yalnız ağız kenarını ve batan yerleri zımparayla birkaç kez sıyır. Tozu nemli bezle topla, üfleme. 10 dakika sonra fırçayla dışına ince bir kat mat cila sür. Fırçanın ucunu halka aralarında gezdir. 24 saat beklet, odayı havalandır.",
+     "kontrol": "Halka aralarını yakından göstermesini iste. Cila aralarda beyaz birikmişse fırçayı beze silip fazlasını hemen çekmesini söyle."
+    },
+    {
+     "baslik": "Dalları yerleştir",
+     "anlatim": "Dalları masada yan yana koy, makasla en uzunu 25 cm, en kısası 18 cm olacak biçimde kes. Kuru dal ufalanır, gözünden uzakta kes. Önce uzun üç dalı ortaya, sonra kısa dört dalı çevresine koy. Vazoya hiçbir zaman su koyma, taze çiçek için kullanma. Kuru çiçek çabuk tutuşur: mumdan, ateşten ve ısıtıcıdan uzak dursun.",
+     "kontrol": "Vazoyu birkaç adım geriden göstermesini iste. Dallar bir yana ağır basıp devirecek gibiyse en uzunu kısaltsın ya da karşı yana bir dal kaydırsın.",
+     "hedef": "3 uzun, 4 kısa dal"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-ay-duvar-askisi",
+   "baslik": "Ayın halleri duvar askısı",
+   "alt": "Hilal, yarım ay ve dolunaydan beş parçalı askı. Parçalar 2 günde kurur",
+   "seviye": "Orta",
+   "sure_dk": 110,
+   "renk": "#8E8BA8",
+   "kategori": [
+    "firinsiz",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (400 g)",
+    "8 cm çaplı yuvarlak kurabiye kalıbı ya da ince kenarlı bardak",
+    "Merdane ve 5 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm, 2 yaprak)",
+    "Maket bıçağı ve cetvel",
+    "İçecek pipeti (6 mm kalın)",
+    "Eski diş fırçası",
+    "Küçük su kabı ve sünger",
+    "İki düz kesme tahtası (en az 25 × 30 cm)",
+    "180 kum ince zımpara, toz maskesi ve nemli bez",
+    "Gri akrilik boya (10 ml) ve kuru bez",
+    "Yuvarlak tahta çubuk (1 cm kalın, 30 cm)",
+    "Pamuk ip (2 mm kalın, 2 m)",
+    "Makas",
+    "Duvarda sağlam duran bir askı kancası"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Plakayı aç",
+     "anlatim": "Kilin 350 gramını 2 dakika yoğur, kalanını sıkıca sarıp onarıma sakla. Pişirme kâğıdının üstünde top yap, avucunla yassılt. Çıtaları 20 cm arayla iki yana koy, merdaneyi onların üstünde gezdir. Her iki geçişte kâğıdı bir çeyrek döndürürsen plaka kareye yaklaşır. 18 × 18 cm olunca dur.",
+     "kontrol": "Plakanın yanına cetvel koydurup ölçtür. Bir yönde uzayıp öbüründe dar kaldıysa kâğıdı döndürüp dar yöne doğru açmasını söyle.",
+     "hedef": "18 × 18 cm, 5 mm"
+    },
+    {
+     "baslik": "Dört daire kes",
+     "anlatim": "Kalıbı plakanın bir köşesine dik bastır, hafifçe sağa sola oynat ve kaldır. Yanına, altına ve çaprazına üç daire daha kes: aralarında 5 mm kalsın. Bardak kullanıyorsan önce ağzında kırık olmadığına bak ve üstüne avucunla yüklenme. Çevredeki fazla kili çek, daireleri kâğıtta bırak.",
+     "kontrol": "Dört dairenin tepeden görünmesini iste. Biri oval olduysa ıslak parmakla kenarından toplayıp yuvarlatsın, çekiştirerek kaldırmasın.",
+     "hedef": "4 daire, 8 cm"
+    },
+    {
+     "baslik": "Ay biçimlerini çıkar",
+     "anlatim": "Birinci daire dolunay, ona dokunma. İkinciyi cetvel boyunca ortasından kes: iki yarım ay olur. Bıçağı dik tut, parmaklarını cetvelin gerisinde tut, işin bitince kapağını tak. Üçüncü dairede kalıbı 3 cm yana kaydırıp bastır, geriye 3 cm genişlikte bir hilal kalır. Dördüncüde aynısını yap.",
+     "kontrol": "Parçaları saydır: 1 dolunay, 2 yarım ay, 2 hilal. Hilalin ortası 3 cm'den inceyse kırılır, artan kilden yeni bir daire açıp daha az kaydırmasını söyle.",
+     "hedef": "5 parça: 1 + 2 + 2"
+    },
+    {
+     "baslik": "Delikleri aç",
+     "anlatim": "Hilalleri ve yarım ayları uçları yukarı ve aşağı gelecek biçimde düşün. Her parçada üst uçtan 1 cm aşağıya, kilin eninin ortasına pipeti dik bastır, çevirerek çek. Alt uçtan 1 cm yukarıya ikinci deliği aç. En alta gelecek hilalde yalnız üst delik olsun. Pipette kalan kili üfleme, sıkarak çıkar.",
+     "kontrol": "Deliklerin kenara uzaklığını cetvelle gösterttir. 8 mm'den yakınsa deliği kille doldurup biraz içeriden yeniden açsın, yoksa ip kenarı koparır.",
+     "hedef": "9 delik, uçtan 1 cm"
+    },
+    {
+     "baslik": "Ay yüzeyi dokusu ver",
+     "anlatim": "Diş fırçasını dik tutup kılları yüzeye hafif hafif vur, ince noktalar oluşsun. Birkaç yere parmak ucunla 1-2 mm derin çukur bas ve kenarını yumuşat. Deliklerin çevresini 1 cm boş bırak. Kesik kenarları sıkılmış süngerle bir kez dön, sivrilikleri al.",
+     "kontrol": "Yüzeyi yandan ışık alacak biçimde tutmasını iste. Fırça kili sürüyüp çizik yapıyorsa kaydırmadan, dik vurmasını söyle."
+    },
+    {
+     "baslik": "Düz kurut",
+     "anlatim": "Parçaları kâğıtla birlikte bir kesme tahtasına al ve 12 saat açıkta tut. Üstlerine temiz pişirme kâğıdı, onun üstüne ikinci tahtayı koy. İki tahtayı birlikte tutup ters çevir, üstteki tahtayı ve kâğıdı kaldır. Her 12 saatte böyle çevir. 48 saatte bütün parçalar açık renk alır. Çevirmezsen kenarları tabak gibi kalkar.",
+     "kontrol": "Bir parçayı göz hizasında yandan göstermesini iste. Kenar yeni kalkıyorsa tahtayı 6 saat üstünde ağırlık gibi bıraksın, tamamen kuruduysa zorlayıp bükmesin.",
+     "hedef": "48 saat, 12 saatte bir çevir"
+    },
+    {
+     "baslik": "Onar ve temizle",
+     "anlatim": "Çatlak varsa ayırdığın kili suyla ezip yoğurt kıvamına getir, çatlağa parmağınla bas ve 12 saat kurut. Kuru parçalarda pencereyi açıp maske tak, kenarları zımparayla hafifçe yuvarlat. Delik içini zımparayı ince rulo yapıp bir kez dönerek temizle. Tozu nemli bezle al.",
+     "kontrol": "Pamuk ipin ucunu bir delikten geçirtip göstermesini iste. İp takılıyorsa delikteki pürüzü rulo zımparayla almasını, parmağıyla zorlamamasını söyle."
+    },
+    {
+     "baslik": "Çukurları grileştir",
+     "anlatim": "Gri boyadan nohut kadar alıp aynı miktarda suyla incelt. Boyayı bir parçaya nemli süngerle sür, 10 saniye bekle, kuru bezle üstünü sil. Gri yalnız noktalarda ve çukurlarda kalır. Beş parçada da yinele, 1 saat kurut. Koyu istersen aynı işi bir kez daha yap.",
+     "kontrol": "Boyalı parçayla boyasız olanı yan yana göstermesini iste. Yüzey tümden gri kaldıysa boya kurumadan silememiştir, bezi hafif nemlendirip yeniden silsin.",
+     "hedef": "Sür, 10 saniye, sil"
+    },
+    {
+     "baslik": "Parçaları bağla",
+     "anlatim": "İpten 5 tane 25 cm, 1 tane 60 cm kes. Parçaları masaya sırala: hilal, yarım ay, dolunay, yarım ay, hilal. Kısa ipi üstteki parçanın alt deliğinden ve alttakinin üst deliğinden geçir. Parçalar arasında 2 cm kalınca arkada iki kez düğümle. Dört aralığı böyle bağla. Beşinci ipi en üst delikten geçirip çubuğun ortasına aynı düğümle bağla. Uçları 1 cm bırakıp kes.",
+     "kontrol": "Masada dizili hâlini tepeden göstermesini iste. Aralıklar farklıysa düğümü ikinci kez sıkmadan 2 cm'ye ayarlamasını söyle, sıkılmış düğüm zor çözülür.",
+     "hedef": "4 aralık, her biri 2 cm"
+    },
+    {
+     "baslik": "Askıyı duvara as",
+     "anlatim": "60 cm ipin uçlarını çubuğun iki ucundan 2 cm içeriye ikişer düğümle bağla, üstte üçgen bir askı oluşur. Düğümleri çekerek dene. Askıyı duvardaki kancaya tak. Yatağın, beşiğin ve kapı arkasının üstüne asma, düşerse kırılır. Banyo ve nemli duvar da olmaz, kil nem çeker.",
+     "kontrol": "Karşıdan bütün askıyı göstermesini iste. Çubuk eğik duruyorsa askı ipini kancada kaydırmasını, parçalar yan dönüyorsa deliklerden geçen ipin burgusunu açmasını söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-yaprak-baskili-tabak",
+   "baslik": "Yaprak baskılı anahtar tabağı",
+   "alt": "Gerçek yaprağın damarları kile geçer. 2-3 günde kurur, yiyecek için değildir",
+   "seviye": "Başlangıç",
+   "sure_dk": 70,
+   "renk": "#7D9471",
+   "kategori": [
+    "firinsiz",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (500 g)",
+    "Kalın damarlı taze yaprak (10-13 cm uzun, asma ya da dut gibi)",
+    "Merdane ve 6 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm, 2 yaprak)",
+    "16 cm çaplı tabak (daire çizmek için) ve kurşun kalem",
+    "Maket bıçağı",
+    "Ağzı 18-20 cm geniş, sığ bir kâse",
+    "Kürdan ve ağır bir kitap",
+    "Küçük su kabı, sünger ve nemli bez",
+    "180 kum ince zımpara ve toz maskesi",
+    "Yeşil akrilik boya (10 ml) ve yumuşak fırça",
+    "Kuru pamuklu bez",
+    "Su bazlı mat cila (15 ml)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Yaprağı seç ve hazırla",
+     "anlatim": "Yaprağın arka yüzüne dokun: damarlar kabarık gelmeli. Yırtık, kurumuş ya da dikenli olanı alma. Tanımadığın bitkiyi koparma, bazıları deriyi yakar. Yaprağı yıka, bezle iyice kurula. Sapını 1 cm bırakıp kalanını kopar. Düz durmuyorsa 10 dakika ağır bir kitabın altında beklet.",
+     "kontrol": "Yaprağın arka yüzünü kameraya yaklaştırmasını iste. Damarlar düz görünüyorsa iz silik çıkar, daha kalın damarlı bir yaprak aramasını söyle.",
+     "hedef": "10-13 cm, damarı kabarık"
+    },
+    {
+     "baslik": "6 mm plaka aç",
+     "anlatim": "Kilin 400 gramını yoğur, 100 gramını sarıp ayır. Pişirme kâğıdına koy, iki yanına 20 cm arayla çıtaları yatır. Merdaneyi önce ileri geri, sonra kâğıdı çeyrek döndürüp yine ileri geri sür. Merdane çıtalara değince kil 6 mm olur. En az 17 cm geniş bir yuvarlak elde et. Üstünü nemli süngerle bir kez sil.",
+     "kontrol": "16 cm'lik tabağı plakanın üstüne tutup kenarda pay kaldığını göstermesini iste. Bir yan eksik kalıyorsa o yöne doğru biraz daha açtır.",
+     "hedef": "En az 17 cm geniş, 6 mm"
+    },
+    {
+     "baslik": "Yaprağı bas",
+     "anlatim": "Yaprağı plakanın ortasına damarlı arka yüzü kile gelecek biçimde yatır. Sap kenara baksın. Üstüne ikinci pişirme kâğıdını ört. Merdaneyi saptan uca doğru, bastırarak tek seferde geçir. Geri gelme, yaprak kayarsa iz çift çıkar. Kâğıdı kaldır, köşede kalan yerleri parmağınla bastır.",
+     "kontrol": "Yaprağın bütün kenarı kile gömülmüş mü diye yandan baktır. Bir ucu havadaysa kaldırmadan parmak ucuyla o ucu bastırmasını söyle.",
+     "hedef": "Tek geçiş, damarlı yüz altta"
+    },
+    {
+     "baslik": "Yaprağı kaldır, daireyi kes",
+     "anlatim": "Kürdanın ucunu sapın altına sok, yaprağı saptan uca doğru yatık çekerek soy. Tabağı, iz ortada kalacak biçimde plakaya hafifçe koy ve çevresini kalemle çiz. Tabağı kaldır. Bıçağı dik tut, çizgiyi küçük parçalar halinde kes. Kâğıdı döndür, elini bıçağın önüne koyma. Biter bitmez bıçağın kapağını tak.",
+     "kontrol": "İzi yandan ışıkta göstermesini iste. İnce damarlar çıkmadıysa kili yoğurup baştan basabilir. Parça kopmuş yaprak kalmışsa kürdanla almasını söyle."
+    },
+    {
+     "baslik": "Kenarı yuvarlat",
+     "anlatim": "Süngeri ıslat ve iyice sık. Kesik kenarın üstünden bir tur, altından bir tur geç. Sonra parmağınla kenarı okşar gibi yuvarlat. Yaprak izine su değdirme, damarlar silinir. Kenarda çatlak görürsen bir damla suyla hemen sıva.",
+     "kontrol": "Kenarı tam bir tur döndürerek göstermesini iste. Keskin bir çapak kalmışsa kuruyunca kırılır, sıkılmış süngerle bir tur daha geçmesini öner."
+    },
+    {
+     "baslik": "Kâsede biçim ver",
+     "anlatim": "Kâsenin içine ikinci pişirme kâğıdını buruşturup yay. İki elini kili taşıyan kâğıdın altına sok, daireyi kâğıtla birlikte kaldırıp kâsenin ortasına indir. Alttaki kendi kâğıdı kalabilir. Ortasına sıkılmış süngerle hafifçe bas: kenarlar yaklaşık 3 cm yükselsin, orta düz otursun.",
+     "kontrol": "Kâseye yandan ve tepeden baktır. Kenarda kıvrım toplandıysa o yerin altındaki kâğıdı düzeltmesini, izin üstüne parmakla basmamasını söyle.",
+     "hedef": "Kenar yaklaşık 3 cm yüksek"
+    },
+    {
+     "baslik": "Çevirerek kurut",
+     "anlatim": "Kâseyi güneş almayan havadar bir yere koy, 24 saat elleme. Tabak kendi biçimini tutunca kâseden çıkar, kâğıtları soy ve ters çevirip düz yere koy. 24-48 saat daha beklet. Çatlak açılırsa ayırdığın kili suyla ezip macun yap, parmağınla doldur ve 12 saat kurut.",
+     "kontrol": "Kâseden çıkarırken tabağı iki eliyle altından tutmasını söyle. Ortası hâlâ koyu renkse nemlidir, ters durumda bir gün daha bekletsin. Süreyi ekrana yaz.",
+     "hedef": "Toplam 48-72 saat"
+    },
+    {
+     "baslik": "Kenarı zımparala",
+     "anlatim": "Pencere açık olsun ve toz maskesi tak. Zımparayı kenarda daireler çizerek gezdir, yaprak izine değdirme. Kuru fırçayla damarların arasındaki tozu tabağın dışına süpür, sonra her yeri nemli bezle sil. Masadaki tozu da nemli bezle topla. Boyamadan önce 15 dakika kurut.",
+     "kontrol": "Damarların dibine yakından bakmasını iste. Orada toz kaldıysa boya topaklanır, fırçayla bir kez daha süpürmesini söyle."
+    },
+    {
+     "baslik": "Damarları renklendir",
+     "anlatim": "Yeşil boyayı eşit miktarda suyla karıştır. Fırçayla yalnız yaprak izinin içine sür, damarlara girsin. 20 saniye bekle, kuru bezi parmağına sarıp yüzeyi hafifçe sil. Renk çukurlarda koyu, düz yerde açık kalır. Taşan boyayı nemli bezle al. 2 saat kurut.",
+     "kontrol": "Bitmiş izi tepeden göstermesini iste. Damarlar da silindiyse bezi çok bastırmıştır, boyayı yeniden sürüp bu kez avuç içi kadar geniş bir bez yüzeyiyle silmesini söyle.",
+     "hedef": "Sür, 20 saniye, hafifçe sil"
+    },
+    {
+     "baslik": "Cilala",
+     "anlatim": "Pencereyi aç. Fırçayla önce üste ince bir kat mat cila sür, 1 saat sonra tabağı çevirip altını sür. 24 saat beklet. Tabak anahtar, yüzük ve bozuk para içindir. Cila onu yiyeceğe uygun ya da su geçirmez yapmaz: meyve, şeker koyma, suya sokma, kuru bezle sil.",
+     "kontrol": "Bitmiş tabağı içinde anahtarla göstermesini iste. Tabak sallanıyorsa altını zımparayla birkaç kez sıyırıp o yeri yeniden cilalamasını söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-yuzuk-konileri",
+   "baslik": "Üç konili yüzük standı",
+   "alt": "Folyo çekirdekli üç koni ve altlığı. Kuruması 3-4 gün, yüzük ve ince bileklik için",
+   "seviye": "Orta",
+   "sure_dk": 100,
+   "renk": "#D8A48F",
+   "kategori": [
+    "firinsiz",
+    "ev",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (400 g)",
+    "Alüminyum folyo (30 cm genişlikte rulodan 1 m)",
+    "Merdane ve 8 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm)",
+    "Cetvel, kurşun kalem ve iki kalın kitap",
+    "Maket bıçağı",
+    "Çatal (kili çizmek için)",
+    "Küçük su kabı, sünger ve streç film",
+    "180 kum ince zımpara, toz maskesi ve nemli bez",
+    "Kâğıt bant (2 cm geniş)",
+    "Pembe-kahve akrilik boya (10 ml) ve ince düz fırça",
+    "Su bazlı mat cila (15 ml)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Folyo çekirdekleri sık",
+     "anlatim": "Folyodan 20 cm, 30 cm ve 40 cm uzun üç parça kopar. Kenarı ince keser, parmağını üstünden kaydırma. Her birini avucunda sıkıp masada yuvarlayarak koni yap. Tabanları 2 cm, boyları 4,5 cm, 6,5 cm ve 8,5 cm olsun. Uçları küt kalsın. Tabanı masaya vurarak düzle. Folyo hem kili azaltır hem kurumayı hızlandırır.",
+     "kontrol": "Üç koniyi cetvelin yanında dizdir. Folyo bastırınca içine çöküyorsa gevşektir, masada daha sert yuvarlamasını söyle, yoksa üstündeki kil çatlar.",
+     "hedef": "4,5 - 6,5 - 8,5 cm"
+    },
+    {
+     "baslik": "Kil toplarını yuvarla",
+     "anlatim": "Üç top yap: 2,5 cm, 2,8 cm ve 3 cm çapında. Topu iki kitabın arasına koyup kitapların aralığını cetvelle ölçersen çapı kolay okursun. Kullanmadığın topların üstünü streç filmle ört. Kalan kili sar, altlık için lazım.",
+     "kontrol": "Topların büyükten küçüğe sıralı görünmesini iste. Üçü de aynı duruyorsa ölçmeden yuvarlamıştır, en kısa koninin topundan biraz kil almasını söyle.",
+     "hedef": "2,5 - 2,8 - 3 cm top"
+    },
+    {
+     "baslik": "Konileri kapla",
+     "anlatim": "En küçük topu avucunda bastırıp yaklaşık 4 mm kalın bir pide yap. En kısa folyo koninin sivri ucunu pidenin ortasına koy ve kili tepeden tabana doğru sıvazlayarak indir. Açık kalan yeri kendi kiliyle kapat, tabanı da ört. Sonra koniyi masada yatırıp ileri geri yuvarla: yüzey düzelir, kil folyoya yapışır. Öbür iki koniyi de böyle kapla.",
+     "kontrol": "Her koniyi ucundan tutup döndürerek göstermesini iste. Folyo parlıyorsa orayı minik bir kil yamasıyla kapatıp yeniden yuvarlamasını söyle.",
+     "hedef": "Koniler 5 - 7 - 9 cm"
+    },
+    {
+     "baslik": "Tabanlarını ölç",
+     "anlatim": "Konileri dik koy ve bastırarak otur. Tabanları yaklaşık 3 cm, uçları 1 cm kalın olmalı. Yüzük geçsin diye ucu parmaklarınla incelt, sivri bırakma. Bir yüzüğün varsa sınama için hemen takma, kile yapışır. Islak parmakla yüzeyi tepeden aşağı bir kez sil.",
+     "kontrol": "Konileri göz hizasından baktır. Biri yana eğikse iki parmağıyla gövdeyi doğrultup tabanını masaya yeniden bastırmasını söyle.",
+     "hedef": "Taban 3 cm, uç 1 cm"
+    },
+    {
+     "baslik": "Altlığı aç ve kes",
+     "anlatim": "Kilden 280 gram kadarını pişirme kâğıdında 8 mm çıtaların arasında aç. 15 × 7 cm dikdörtgen çiz ve cetvel boyunca maket bıçağıyla kes, parmakların bıçağın yolunda olmasın. Köşeleri bir bozuk para kadar yuvarlat. Kenarları sıkılmış süngerle düzelt. Bıçağın kapağını kapat.",
+     "kontrol": "Altlığın iki kenarını cetvelle okutmasını iste. Kil 15 cm'ye yetmediyse çıta yerine göz kararı kalın açmıştır, merdaneyi çıtalara değdirerek yeniden açsın.",
+     "hedef": "15 × 7 cm, 8 mm"
+    },
+    {
+     "baslik": "Yerleri çiz ve yapıştır",
+     "anlatim": "Altlığın uzun ortasına kalemle ince bir çizgi çek. Soldan 3 cm, 7,5 cm ve 12 cm'ye nokta koy, bunlar konilerin merkezi. Noktaların çevresini ve koni tabanlarını çatalla çiz, parmağınla ıslat. Sola kısa, ortaya uzun, sağa orta koniyi koy, hafifçe burarak bastır. Artan kilden ip inceliğinde fitil yap, koninin dibine dola ve iki yana sıva.",
+     "kontrol": "Koni diplerini yandan göstermesini iste. Dipte gölge gibi bir aralık seçiliyorsa koniyi zorlamadan fitille doldurup sıvamasını söyle.",
+     "hedef": "Merkezler 3 - 7,5 - 12 cm"
+    },
+    {
+     "baslik": "Ağır ağır kurut",
+     "anlatim": "İlk 12 saat koniler ve altlık streç filmin altında, gevşekçe örtülü dursun. Sonra filmi al. Bir gün sonra standı kâğıttan ayırıp yan yatır, altı da kurusun. Toplam 72-96 saat bekle. Folyonun üstünde kılcal çatlak olağandır: kili suyla ezip yap, parmağınla içine sür, 12 saat daha kurut.",
+     "kontrol": "Standın altını göstermesini iste. Alt yüz üstten koyu görünüyorsa yan yatık bırakmayı sürdürsün. Konilerden tutup kaldırıyorsa altlığından tutmasını söyle.",
+     "hedef": "72-96 saat"
+    },
+    {
+     "baslik": "Pürüzleri al",
+     "anlatim": "Pencereyi aç, toz maskesini tak. Zımparayı koninin çevresine sarıp aşağı yukarı birkaç kez çek. Yüzük takılmasın diye uçları özellikle düzelt. Altlığın kenarını da sıyır. Çıkan tozu üflemeden nemli bezle sil, 15 dakika kurumasını bekle.",
+     "kontrol": "Bir yüzüğü ya da ip halkasını kısa koniye geçirip çıkarmasını iste. Takılıyorsa takıldığı yeri zımparalatıp yeniden denet."
+    },
+    {
+     "baslik": "Uçları boya",
+     "anlatim": "Her koninin ucundan 1,5 cm aşağıya kâğıt bandı düz bir halka gibi sar ve kenarını tırnağınla bastır. Bandın üstünde kalan ucu pembe-kahve boyayla ince sür, 20 dakika sonra ikinci katı sür. Boya parmağa gelmeyecek kadar kuruyunca bandı aşağı doğru yavaşça soy.",
+     "kontrol": "Bant kenarını yakından göstermesini iste. Boya altına sızmışsa kuruyunca zımparanın köşesiyle hafifçe kazımasını, bandı bir dahaki sefere tırnakla bastırmasını söyle.",
+     "hedef": "Uçta 1,5 cm renk"
+    },
+    {
+     "baslik": "Cilala ve dene",
+     "anlatim": "Boya 1 saat kuruyunca odayı havalandırarak bütün standa ince bir kat cila sür. 24 saat beklet, yoksa yüzük yapışır. Yüzükleri konilere, ince bilekliği uzun koniye tak. Stand banyoda ya da lavabo kenarında durmasın, ıslak yüzüğü önce kurula.",
+     "kontrol": "Standı yüzüklerle göstermesini iste. Parmak izi çıkıyorsa cila yumuşaktır, yüzükleri çıkarıp bir gün daha beklemesini söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-gunes-saksi-cubugu",
+   "baslik": "Güneş saksı süsü",
+   "alt": "Çubuğa takılı iki kil güneş, iç mekân saksıları için. 2 günde kurur",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#E8B04A",
+   "kategori": [
+    "firinsiz",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (250 g)",
+    "Tahta çöp şiş (3 mm kalın, 25 cm, 2 adet)",
+    "9 cm ve 5 cm çaplı iki yuvarlak kalıp ya da ağzı bu ölçüde iki kap",
+    "Merdane ve 5 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm)",
+    "Maket bıçağı, cetvel ve kurşun kalem",
+    "Çatal (kili çizmek için)",
+    "Küçük su kabı, sünger, su bardağı ve ince bir kitap",
+    "180 kum ince zımpara, toz maskesi ve nemli bez",
+    "Sarı ve turuncu akrilik boya (her biri 10 ml) ve fırça",
+    "Beyaz tutkal (PVA)",
+    "Su bazlı mat cila (15 ml)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Dört daire kes",
+     "anlatim": "Kili 2 dakika yoğur, pişirme kâğıdında 5 mm çıtaların arasında 20 cm uzun, 10 cm geniş aç. Büyük kalıpla yan yana iki daire kes. Artanı topla, yeniden 5 mm aç ve küçük kalıpla iki daire kes. Kalan kili ıslak bezle sarıp sakla. Kalıp yerine kap kullanıyorsan ağzı sağlam olsun.",
+     "kontrol": "Daireleri saydır: iki büyük, iki küçük. Büyükler sığmadıysa plaka 20 cm'den kısadır, kili toplayıp uzun yöne açmasını söyle.",
+     "hedef": "2 adet 9 cm, 2 adet 5 cm"
+    },
+    {
+     "baslik": "Işınları işaretle",
+     "anlatim": "Küçük kalıbı büyük dairenin tam ortasına koyup iz çıkacak kadar hafifçe dokundur, kesme. Kenarda bu izden dışa 2 cm'lik bir halka kalır. Kalemle büyük dairenin kenarını önce dörde, sonra her aralığı ikiye böl: sekiz nokta olur. Noktalar ışınların ucudur. İki noktanın ortasına, iç çemberin üstüne birer nokta daha koy.",
+     "kontrol": "Dışta sekiz, iç çemberde sekiz nokta saydır. Aralıklar belirgin farklıysa noktayı ıslak parmakla silip yeniden koymasını söyle, kil henüz yumuşak.",
+     "hedef": "8 dış, 8 iç nokta"
+    },
+    {
+     "baslik": "Işınları kes",
+     "anlatim": "Bir dış noktadan yanındaki iç noktaya, oradan sonraki dış noktaya düz kes: V biçiminde küçük bir parça çıkar. Sekiz aralıkta yinele. Bıçağı dik ve kısa hareketle bastır, kâğıdı döndür, tutan elin bıçağın karşısında olmasın. Kapağını kapat. Işın uçlarını ıslak parmakla yuvarlat. İkinci güneşi de böyle kes.",
+     "kontrol": "Güneşe tepeden baktır. Işınlardan birinin dibi iğne gibi incelmişse yanındaki boşluğa biraz kil sıvayıp kalınlaştırmasını söyle, yoksa kurutunca kopar.",
+     "hedef": "8 ışın, her biri 2 cm"
+    },
+    {
+     "baslik": "Çubuğu göm",
+     "anlatim": "Çöp şişin sivri ucu dışarıda kalsın, o uç toprağa girecek. Küt ucunu iki ışın arasındaki bir boşluktan içeri uzat: ucu merkezi 1 cm geçsin. Şişi 2 mm kadar gömülene dek bastır. Şişin kilde yatan parçası 3,5 cm olur. Sivri uç gözüne gelmesin, masada dışa bakacak biçimde bırak.",
+     "kontrol": "Şişin güneşin tam ekseninde olduğunu tepeden göstermesini iste. Yana kaçıyorsa çıkarıp izi kapatsın ve cetveli kılavuz koyup yeniden bastırsın.",
+     "hedef": "3,5 cm gömülü"
+    },
+    {
+     "baslik": "Küçük daireyi kapat",
+     "anlatim": "Güneşin ortasını ve küçük dairenin bir yüzünü çatalla çiz, parmağınla ıslat. Küçük daireyi çizik yüzü altta, iç çembere denk koy. Ortadan kenara doğru bastır, hava çıksın. Çubuğun girdiği yere mercimek kadar kil koyup sıva. Dairenin kenarını süngerle yumuşat. İkinci çubuk ve güneşte aynısını yap.",
+     "kontrol": "Çubuğun giriş yerini yakından göstermesini iste. Çevresinde delik kalmışsa oraya kil sıvamasını söyle, güneş en çok oradan döner ve düşer."
+    },
+    {
+     "baslik": "Desen bas",
+     "anlatim": "Kalemin arka ucunu küçük dairenin kenarı boyunca 1 mm bas, aralarında yarım santim bırak. Her ışının ortasına, dibinden ucuna doğru kalemin yan yüzüyle tek bir oluk bas. Bastırırken altındaki çubuğu hissedersen dur.",
+     "kontrol": "Noktaların derinliğini yandan ışıkta göstermesini iste. Çubuk yüzeye çıkmışsa üstüne ince bir kil yaması koyup süngerle düzeltmesini söyle."
+    },
+    {
+     "baslik": "Yatık kurut",
+     "anlatim": "Güneşleri çubuklarıyla birlikte kâğıdın üstünde yatık bırak. 12 saat sonra altından destekleyip çevir, çubuktan tutup kaldırma. 48 saat bekle. Işınlar kalkmaya başlarsa üstüne kâğıt serip ince bir kitap koy. Çatlak çıkarsa sakladığın kili suyla macun yapıp doldur, 12 saat kurut.",
+     "kontrol": "Güneşi yandan göstermesini iste. Çubuğu avucuyla tutup kaldırmaya çalışıyorsa durdur, kil kurumadan bu yük eki ayırır.",
+     "hedef": "48 saat"
+    },
+    {
+     "baslik": "Eki sağlamlaştır",
+     "anlatim": "Kuruyunca çubuğu parmaklarınla hafif çevir. Oynuyorsa çek, ucuna tutkal sür, yerine sok ve 1 saat bekle. Oynamıyorsa giriş yerine bir damla tutkal akıt. Pencereyi aç, toz maskesi tak, ışın kenarlarını zımparayla yumuşat. Tozu nemli bezle sil.",
+     "kontrol": "Güneşi sapından tutup yavaşça baş aşağı çevirmesini iste. Baş kısmı kayıyorsa tutkal daha tutmamıştır, yatırıp beklemesini söyle."
+    },
+    {
+     "baslik": "Boya ve cilala",
+     "anlatim": "Işınları turuncuya, ortayı sarıya boya. 30 dakika sonra arkasını sarıya boya, 1 saat kurut. Pencere açıkken önüne ve arkasına ince birer kat cila sür, 24 saat beklet. Arada güneşleri bardağa çubuğundan dikebilirsin.",
+     "kontrol": "Ön ve arkayı göstermesini iste. Oluklarda beyaz kalmışsa fırçanın ucuyla boya itsin. Sarı saydam duruyorsa ikinci kat sürmesini söyle.",
+     "hedef": "24 saat cila kuruması"
+    },
+    {
+     "baslik": "Saksıya dik",
+     "anlatim": "Çubuğun sivri ucunu saksının kenarına yakın, toprağa 8 cm batır. Kil toprağa değmesin, güneş en az 5 cm yukarıda dursun. Sularken suyu toprağa ver, güneşi ıslatma. Dışarıda kullanma, cila yağmura dayanmaz. Sivri uç yüzünden küçük çocukların eline verme.",
+     "kontrol": "Saksıyı yandan göstermesini iste. Güneş yana yatıyorsa çubuğu saksının dibine kadar değil, birkaç santim öteden yeniden batırmasını söyle.",
+     "hedef": "8 cm toprakta"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-dantel-yildiz-susler",
+   "baslik": "Dantel izli yılbaşı yıldızları",
+   "alt": "Dantelle desenlenmiş altı yıldız, kabartması altın rengi. 2 günde kurur",
+   "seviye": "Başlangıç",
+   "sure_dk": 70,
+   "renk": "#C9A24B",
+   "kategori": [
+    "firinsiz",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (400 g)",
+    "7 cm'lik yıldız kurabiye kalıbı (uçtan uca, kolları geniş)",
+    "Kabartmalı pamuklu dantel (en az 24 × 17 cm, temiz)",
+    "Merdane ve 5 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm)",
+    "İçecek pipeti (4 mm kalın)",
+    "Cetvel",
+    "Tel ızgara (fırın teli gibi)",
+    "Küçük su kabı ve sünger",
+    "180 kum ince zımpara, toz maskesi ve nemli bez",
+    "Altın rengi su bazlı akrilik boya (10 ml), düz kuru fırça ve kâğıt havlu",
+    "Saten kurdele (5 mm geniş, 1,2 m) ve makas"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Danteli dene",
+     "anlatim": "Danteli ütüsüz, düz ve kuru kullan. Fındık kadar kili parmağınla yassılt, danteli üstüne koyup avucunla bas ve kaldır. İz belirgin çıkıyorsa hazırsın. Kabartma az ise dantelin ters yüzünü dene. Değerli ya da eski aile dantelini kullanma, kil iplik aralarına girer ve zor çıkar.",
+     "kontrol": "Deneme parçasını yandan gelen ışıkta göstermesini iste. Desen seçilmiyorsa daha kalın iplikli bir dantel bulmasını söyle, ince tül iz bırakmaz."
+    },
+    {
+     "baslik": "Kili dikdörtgen aç",
+     "anlatim": "340 gram kili yoğur, kalanını nemli beze sarıp sakla. Pişirme kâğıdında kalın bir dikdörtgene benzet, iki yanına çıtaları 20 cm arayla koy. Merdaneyi uzun yönde sürerek 23 × 16 cm'ye getir. Hava kabarcığı görürsen pipetin kenarıyla küçük bir çizik at, havayı parmağınla dışarı it.",
+     "kontrol": "Cetveli iki kenara tutmasını iste. Köşeler yuvarlak kalıp ölçü tutmuyorsa kenardaki kili köşeye doğru avucuyla itip bir kez daha açsın.",
+     "hedef": "23 × 16 cm, 5 mm"
+    },
+    {
+     "baslik": "Deseni bas",
+     "anlatim": "Danteli plakanın üstüne kırışıksız ser. Merdaneyi bir uçtan öbürüne orta kuvvetle bir kez geçir. İplikler kile gömülür ama plaka fazla incelmez. Danteli bir köşesinden tutup yatık biçimde yavaşça soy. Yapışırsa çekme, 5 dakika bekleyip yeniden dene.",
+     "kontrol": "Desenin her yerde aynı derinlikte olduğuna yandan baktır. Bir şerit silik kaldıysa danteli aynı yere oturtmak zordur, yıldızları o şeridin dışından kesmesini söyle.",
+     "hedef": "Merdane bir kez geçer"
+    },
+    {
+     "baslik": "Altı yıldız kes",
+     "anlatim": "Kalıbı plakaya üç yan yana, iki sıra olacak biçimde yerleştirmeyi önce havada dene. Kalıbın kenarını suya batırıp silkele, kile dik bastır, kıpırdatmadan kaldır. Yıldızların arasında yaklaşık yarım santim bırak. Çevredeki kili çek. Yıldızı eline alma, kolları bükülür.",
+     "kontrol": "Altı yıldızı birlikte göstermesini iste. Kalıbın içinde kalan varsa sallamasın, ıslak parmakla uçlarından hafifçe itip kâğıda düşürsün.",
+     "hedef": "6 yıldız, 3 × 2 dizili"
+    },
+    {
+     "baslik": "Kurdele deliği aç",
+     "anlatim": "Her yıldızda bir kol seç. Ucundan cetvelle 2 cm aşağı, kolun tam ortasına pipeti dik bastır ve çevirerek çıkar. Delik 4 mm olur, kuruyunca biraz daralır. Uca daha yakın açma, orası ince kalır. Kesik kenarları sıkılmış süngerin köşesiyle okşa, desenin üstüne su değdirme.",
+     "kontrol": "Deliğin iki yanında kalan kile yakından baktır. Bir yan kibrit çöpünden inceyse deliği kapatıp merkeze doğru yeniden açmasını söyle.",
+     "hedef": "Uçtan 2 cm, 4 mm delik"
+    },
+    {
+     "baslik": "Izgarada kurut",
+     "anlatim": "Yıldızları kâğıtta 6 saat bırak, biraz sertleşsinler. Sonra altlarına parmaklarını düz sokup tel ızgaraya al. 12 saatte bir çevir. Toplam 36-48 saat sürer. Çevirmeyi unutursan kollar yukarı kalkar. İnce çatlak için sakladığın kili suyla ezip macun yap, doldur ve 12 saat kurut.",
+     "kontrol": "Bir yıldızı masaya koyup yandan göstermesini iste. Kollar kalkmış ama kil hâlâ serinse ters çevirip üstüne ince bir kitap koymasını söyle.",
+     "hedef": "36-48 saat, 12 saatte bir çevir"
+    },
+    {
+     "baslik": "Kenarları temizle",
+     "anlatim": "Pencereyi aç, toz maskesi tak. Zımparayı küçük bir parça katla, yalnız yan kenarlarda gezdir. Desenli yüze değdirme, kabartma silinir. Altı yıldızı bitirince hepsini ve masayı nemli bezle sil. Tozu elinle silkeleme. 15 dakika kurut.",
+     "kontrol": "Yıldızı ucundan değil ortasından tuttuğuna bak. Zımpara yaparken kolundan tutuyorsa kol kırılabilir, parmaklarını göbeğe kaydırmasını söyle."
+    },
+    {
+     "baslik": "Kabartmayı altınla",
+     "anlatim": "Bu yöntemin adı kuru fırça. Kuru fırçanın ucuna çok az altın boya al, kâğıt havluya sürte sürte neredeyse bitir. Fırçayı yatık tutup desenin üstünden hafifçe geçir: boya yalnız yüksek yerlere tutunur, çukurlar beyaz kalır. Arkayı boyamadan bırak. 1 saat kurut.",
+     "kontrol": "Fırçayı havluya sildikten sonra göstermesini iste. Çukurlara da boya dolmuşsa fırça ıslaktır, havluya daha çok sürtüp öbür yıldızda yeniden denesin."
+    },
+    {
+     "baslik": "Kurdeleyi tak",
+     "anlatim": "Kurdeleden makasla 6 parça kes, her biri 20 cm. Birini ikiye katla, katlı ucu delikten geçir, açık uçları bu halkanın içinden çekip sıkıştır. Uçları birlikte düğümle. Yıldızı takınca kurdele yaklaşık 8 cm'lik bir ilmek olur. Kurdele uçlarını eğik kes, daha az saçaklanır.",
+     "kontrol": "Kurdeleden tutup yıldızı sarkıtmasını iste. Kurdele delikten geçmiyorsa ucunu eğik kesmesini söyle, sert itmek kolu çatlatır.",
+     "hedef": "6 kurdele, 20 cm"
+    },
+    {
+     "baslik": "As ve sakla",
+     "anlatim": "Yıldızları ağacın sağlam dallarına as, ampulün üstüne yaslama ve mumun yanına koyma. Düşünce kırılır, küçük parçaları çocuktan ve hayvandan uzak tut. Mevsim bitince her birini kâğıt havluya sar, kuru bir kutuda yatık sakla. Nemli bodrumda bırakma, kil yumuşar.",
+     "kontrol": "Asılı yıldızı göstermesini iste. Dal ağırlıktan eğiliyorsa yıldızı gövdeye yakın, kalın yere kaydırmasını söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-tuz-hamuru-evler",
+   "baslik": "Tuz hamurundan minik evler",
+   "alt": "Un, tuz ve sudan sekiz asma süs. Fırında 3 saat kurur, evcil hayvandan uzak durmalı",
+   "seviye": "Başlangıç",
+   "sure_dk": 85,
+   "renk": "#D7B58A",
+   "kategori": [
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Sade buğday unu (200 g) ve tezgâh için 1 yemek kaşığı",
+    "İnce sofra tuzu (100 g)",
+    "Oda sıcaklığında su (100 ml)",
+    "Mutfak terazisi, ölçü kabı, geniş kâse ve kaşık",
+    "Merdane ve 6 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm) ve fırın tepsisi",
+    "Karton (5 × 8 cm), cetvel, kurşun kalem ve makas",
+    "Sofra bıçağı ve içecek pipeti (6 mm kalın)",
+    "Ev fırını, fırın eldiveni ve tel ızgara",
+    "180 kum ince zımpara, toz maskesi, bir nemli ve bir kuru bez",
+    "Akrilik boya (kırmızı, mavi, beyaz; her biri 10 ml) ve ince fırça",
+    "Su bazlı mat cila (20 ml)",
+    "Pamuk ip (1,6 m)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Önce hayvanları uzaklaştır",
+     "anlatim": "Tuz hamuru çok tuzludur. Köpek ya da kedi hamuru veya bitmiş süsü yerse ağır tuz zehirlenmesi geçirebilir. İş bitene kadar hayvanları mutfağa alma, artıkları kapaklı çöpe at. Bir parça yutarlarsa bekleme, hemen veteriner ara. Çocuk da çiğ hamuru ağzına almasın, çiğ un hasta edebilir. Hamur sonrası ellerini yıka.",
+     "kontrol": "Evde hayvan ya da küçük çocuk olup olmadığını sor. Varsa süsleri nereye asacağını şimdiden kararlaştırsın, yere yakın bir dal ya da alçak kapı kolu olmaz.",
+     "hedef": "Hayvan mutfakta değil"
+    },
+    {
+     "baslik": "Hamuru yoğur",
+     "anlatim": "200 g unu ve 100 g tuzu tart, kâsede kaşıkla karıştır. 100 ml suyun önce dörtte üçünü dök, karıştır. Kalanını azar azar ekle, un toplanınca dur, hepsi gerekmeyebilir. Tezgâha biraz un serp, hamuru avuç dibinle itip katlayarak 8 dakika yoğur. Tuz tanesi hafif hissedilir, bu olağandır.",
+     "kontrol": "Hamurdan bir top yapıp parmağıyla bastırmasını iste. Kenarı yarılıyorsa ellerini ıslatıp iki dakika daha yoğursun. Masaya yapışıyorsa bir tatlı kaşığı un eklesin.",
+     "hedef": "200 g un, 100 g tuz, 100 ml su"
+    },
+    {
+     "baslik": "Ev şablonunu çiz",
+     "anlatim": "5 × 8 cm kartonu dik tut. Alttan 5 cm yukarıya iki yanda birer işaret koy. Üst kenarın ortasını, yani 2,5 cm'yi işaretle. Ortadaki noktayı iki yan işarete cetvelle birleştir: altta kare gövde, üstte 3 cm yüksek çatı olur. İki üst köşeyi makasla kes, parmaklarını makasın ağzından uzak tut.",
+     "kontrol": "Şablonu düz tutup göstermesini iste. Çatı bir yana kaymışsa kartonu boyuna ikiye katlayıp iki yanı birlikte kesmesini söyle.",
+     "hedef": "Gövde 5 cm, çatı 3 cm"
+    },
+    {
+     "baslik": "Hamuru 6 mm aç",
+     "anlatim": "Hamuru pişirme kâğıdına koy, çıtaları 21 cm arayla iki yana yatır. Merdaneyi çıtalara değene dek gezdir: en az 21 cm geniş, 17 cm uzun bir plaka olsun. Merdaneye yapışırsa üstüne parmak ucunla un sür. Tuz hamuru lastik gibi geri çekilirse 5 dakika dinlendir, sonra sürdür.",
+     "kontrol": "Plakanın yandan görünüşünü iste. Ortası kabarık kalmışsa merdane çıtalara değmemiştir, orta yerden kenarlara doğru birkaç geçiş daha yaptır.",
+     "hedef": "21 × 17 cm, 6 mm"
+    },
+    {
+     "baslik": "Sekiz ev kes",
+     "anlatim": "Şablonu bir köşeye koy, sofra bıçağının ucunu dik bastırarak çevresini kes. Tutan parmakların şablonun ortasında, bıçaktan uzakta dursun. Dört evi yan yana, dördünü altlarına sığdır. Yer daralırsa artanı topla, yeniden aç. Aradaki hamuru çek ama evleri kâğıttan kaldırma, biçimleri uzar.",
+     "kontrol": "Sekiz evi tepeden saydır. Kenarlar tırtıklıysa bıçağı sürüklemiştir, kısa kısa dik bastırmasını ve pürüzü ıslak parmakla silmesini söyle.",
+     "hedef": "8 ev, 5 × 8 cm"
+    },
+    {
+     "baslik": "Delik ve pencere",
+     "anlatim": "Çatının tepesinden 1,5 cm aşağıya pipeti bastırıp deliği aç. Gövdeye kalem ucuyla bir kapı ve iki pencere çiz, 1-2 mm derin olsun, hamuru delme. Çatıya yan yana kısa çizgiler atarsan kiremit gibi durur. Tüm kenarları ıslak parmağınla yuvarlat.",
+     "kontrol": "Deliğin karşıya geçtiğini, ışığın göründüğünü göstermesini iste. Delik tepeye fazla yakınsa ip çatıyı koparır, hamurla kapatıp daha aşağıya açtır.",
+     "hedef": "Tepeden 1,5 cm"
+    },
+    {
+     "baslik": "Fırında kurut",
+     "anlatim": "Fırını alt üst ısıtmada 100 °C'ye getir. Evleri kâğıdıyla tepsiye al, orta rafa koy. 1 saat 30 dakika sonra eldivenle tepsiyi çıkar, evleri katlı kuru bezle çevir ve 1 saat 30 dakika daha tut. Kabarırsa ısı fazladır, 80 °C'ye indir. Mutfaktan uzaklaşma. Fırını kapat, eldivenle çıkardığın evleri ızgarada 1 saat soğut.",
+     "kontrol": "Soğuyan evin altına tırnağıyla bastırmasını iste ve ne hissettiğini sor. İz kalıyorsa içi yumuşaktır, 100 °C'de 30 dakika daha tutmasını söyle.",
+     "hedef": "100 °C, 3 saat, bir kez çevir"
+    },
+    {
+     "baslik": "Pürüzü al",
+     "anlatim": "Evler tamamen soğuyunca pencereyi aç ve maske tak. Kenarlardaki sivri yerleri zımparayla hafifçe düzelt. Tozu üfleme, iyice sıkılmış nemli bezle sil. Süsü suyun altına tutma, tuz çözülür ve yüzey yapış yapış olur. Masadaki kırıntıları da topla ki hayvan yalamasın.",
+     "kontrol": "Kırıntıların nereye atıldığını sor. Masada ya da yerde toz kalmışsa nemli bezle toplayıp kapaklı çöpe atmasını iste."
+    },
+    {
+     "baslik": "Boya ve iki kat cilala",
+     "anlatim": "Çatıyı kırmızıya, kapıyı maviye, pencere çizgilerini beyaza boya, gövdeyi hamur renginde bırak. 1 saat kurut. Pencere açıkken ön ve yanlara cila sür, 2 saat sonra çevirip arkayı sür. Ertesi gün aynı işi yinele. Cila nemi yavaşlatır, süsü yenebilir ya da su geçirmez yapmaz.",
+     "kontrol": "Yan kenarları ve delik içini göstermesini iste. Cila atlanan yer varsa mat ve kuru görünür, nem oradan girer, fırçanın ucuyla kapatmasını söyle.",
+     "hedef": "Her yüze 2 kat"
+    },
+    {
+     "baslik": "İpleri tak, güvenle as",
+     "anlatim": "İpten makasla sekiz parça kes, her biri 20 cm. Delikten geçir, uçlarını iki kez düğümle. Evleri hayvanın sıçrayarak da erişemeyeceği bir yere as. Ağacın alt dalları uygun değildir. Yumuşayan ya da küflenen süsü çöpe at. Saklarken kâğıda sar, kapaklı kuru kutuya koy.",
+     "kontrol": "Asacağı yeri kameraya göstermesini iste. Köpek ya da kedi koltuktan, masadan oraya uzanabiliyorsa başka bir yer seçtir.",
+     "hedef": "8 ip, 20 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-benekli-boncuk-kolye",
+   "baslik": "Taş benekli boncuk kolye",
+   "alt": "Ortadan yana küçülen yedi kil boncuk, düğümlü ip. Boncuklar 2 günde kurur",
+   "seviye": "Orta",
+   "sure_dk": 95,
+   "renk": "#B9B4AA",
+   "kategori": [
+    "firinsiz",
+    "taki"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (100 g)",
+    "Cetvel ve maket bıçağı",
+    "Tahta çöp şiş (3 mm kalın, 25 cm, 2 adet)",
+    "Ağzı 15-20 cm geniş kâse",
+    "Küçük su kabı",
+    "240 kum ince zımpara, toz maskesi ve nemli bez",
+    "Siyah ve kahverengi akrilik boya (her biri 5 ml)",
+    "Eski diş fırçası, tek kullanımlık eldiven ve gazete kâğıdı",
+    "Su bazlı mat cila (10 ml) ve küçük yumuşak fırça",
+    "Mumlu pamuk ip (2 mm kalın, 1,1 m)",
+    "Makas ve şeffaf bant"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Kili paylaştır",
+     "anlatim": "Kilden 60 gram kadarını 2 dakika yoğur, 2 cm kalın düzgün bir sucuk yap. Maket bıçağıyla bir parça 2 cm, iki parça 1,3 cm, iki parça 8 mm ve iki parça 5 mm uzun kes. Bıçağı yukarıdan bastır, parmakların yanda kalsın, sonra kapağını tak. Bekleyen parçaların üstünü nemli bezle ört.",
+     "kontrol": "Yedi parçayı boy sırasına dizdir. İki eş parçadan biri belirgin büyükse ucundan biraz kesip öbürüne benzetmesini söyle.",
+     "hedef": "7 parça: 1 + 2 + 2 + 2"
+    },
+    {
+     "baslik": "Boncukları yuvarla",
+     "anlatim": "Bir parçayı iki avucunun arasında önce sert, sonra çok hafif daireler çizerek yuvarla. Yüzey düzelince dur. Çaplar yaklaşık 2,2 cm, 2 cm, 1,7 cm ve 1,4 cm çıkmalı. Yuvarlanma izi kalırsa avucunu bir damla suyla nemlendir. Eş boncukları yan yana koyup kıyasla.",
+     "kontrol": "Boncukları cetvelin önünde göstermesini iste. Biri yumurta gibi olduysa avucunu daha az bastırıp dönüşü genişletmesini söyle.",
+     "hedef": "2,2 - 2 - 1,7 - 1,4 cm"
+    },
+    {
+     "baslik": "Delikleri aç",
+     "anlatim": "Boncukları 20 dakika beklet, biraz sertleşsinler. Birini masaya koy, iki parmağınla yanından tut. Çöp şişin sivri ucunu tepesinden, burarak dik indir. Avucunun içinde delme, eline batar. Uç alttan görününce boncuğu çevir ve öbür taraftan geri sok, delik iki yanda da temiz kalır.",
+     "kontrol": "Deliğin iki yüzde de ortada olduğunu göstermesini iste. Kaçıksa kil yumuşakken boncuğu yeniden yuvarlayıp baştan delsin.",
+     "hedef": "20 dakika bekle, iki yandan del"
+    },
+    {
+     "baslik": "Şişte kurut",
+     "anlatim": "Boncukları iki şişe diz, birbirine değmesinler. Şişleri kâsenin ağzına köprü gibi yatır. Bir saat sonra her boncuğu şişin üstünde bir tur çevir, akşama kadar üç kez yinele. Yoksa kil büzülürken şişe yapışır. Toplam 36-48 saat bekle. Kuruyan boncuk açık renk olur.",
+     "kontrol": "Bir boncuğu şişin üstünde döndürüp göstermesini iste. Dönmüyorsa zorla çekmesin, şişi boncuktan geçirip ileri geri burarak gevşetsin.",
+     "hedef": "36-48 saat, ilk gün çevir"
+    },
+    {
+     "baslik": "Çatlağı kapat, düzelt",
+     "anlatim": "Çatlak varsa ayırdığın kili suyla yoğurt gibi ez, parmağınla içine bas ve 12 saat kurut. Sonra pencereyi aç, toz maskesi tak. Boncuğu zımparanın içine alıp parmak uçlarınla döndür. Delik ağzındaki çapağı da al. Tozu nemli bezle sil, boncuğu suya batırma.",
+     "kontrol": "Boncuğu yandan ışıkta çevirmesini iste. Yüzeyde düz bir faset oluşmuşsa hep aynı yere bastırmıştır, zımparayı avuçta yuvarlayarak yapmasını söyle."
+    },
+    {
+     "baslik": "Benekleri serp",
+     "anlatim": "Masaya gazete ser, eldiven tak, boncukları yeniden şişlere diz. Siyahla kahverengiyi karıştır, birkaç damla suyla incelt. Diş fırçasını buna batır, gazeteye silkele. Fırçayı boncuklardan 15 cm uzakta tut ve başparmağınla kılları kendine doğru çek: ince benekler sıçrar. Şişi çevir, yinele. 1 saat kurut.",
+     "kontrol": "Önce gazetede deneme izi göstermesini iste. Büyük damlalar düşüyorsa fırça fazla ıslaktır, gazeteye birkaç kez daha silkelemesini söyle.",
+     "hedef": "15 cm uzaktan"
+    },
+    {
+     "baslik": "Cilala",
+     "anlatim": "Odayı havalandır. Boncuklar şişteyken küçük fırçayla ince bir kat mat cila sür, şişi çevirerek ilerle. Delik ağızlarını cilayla doldurma. İlk 10 dakikada boncukları bir kez kıpırdat ki yapışmasınlar. 24 saat beklet.",
+     "kontrol": "Boncukların alt yanını göstermesini iste. Orada damla birikmişse kurumadan fırçanın ucuyla almasını söyle, kurursa sarkık bir iz kalır.",
+     "hedef": "24 saat"
+    },
+    {
+     "baslik": "Orta boncuğu yerleştir",
+     "anlatim": "İpin bir ucuna 2 cm şeffaf bant sarıp eğik kes, ucu sertleşir ve delikten kolay geçer. En büyük boncuğu ipin ortasına getir. İki yanına basit düğüm at: ipi halka yap, ucu içinden geçir. Düğümü sıkmadan önce halkayı parmağınla boncuğa kaydır, sonra çek. Boncuk iki düğüm arasında durur.",
+     "kontrol": "İpi iki ucundan tutup sarkıtmasını iste. Düğümle boncuk arasında boşluk varsa halkayı sıkmadan önce boncuğa dayamasını hatırlat."
+    },
+    {
+     "baslik": "Öbürlerini diz",
+     "anlatim": "Bir yana sırasıyla 2 cm, 1,7 cm ve 1,4 cm boncukları diz, her birinin arkasına aynı düğümü at. Öbür yanda aynı sırayı kur. Her düğüm yaklaşık 1,5 cm ip yer. Toplam sekiz düğüm olur. Boncuk düğümün üstünden kayıyorsa aynı yere ikinci bir ilmek at.",
+     "kontrol": "Kolyeyi masada düz yatırıp göstermesini iste. İki yan aynı sırada değilse son düğümü çöp şişin ucuyla gevşetip boncuğu değiştirmesini söyle.",
+     "hedef": "7 boncuk, 8 düğüm"
+    },
+    {
+     "baslik": "Bağla ve tak",
+     "anlatim": "İki ucu üst üste getir, başından geçecek yaklaşık 70 cm'lik bir halka ölç ve ikisini birlikte düğümle. Uçları 2 cm bırakıp bandı kes. Kolye suya, tere ve parfüme dayanmaz: duşta, sporda ve uykuda çıkar. İp ve küçük boncuk boğulma tehlikesidir, küçük çocuğa takma ve verme.",
+     "kontrol": "Kolyeyi önce elinde açıp başından geçip geçmediğini denetmesini iste. Dar geliyorsa ucu kesmeden düğümü çözüp halkayı büyütsün.",
+     "hedef": "Halka yaklaşık 70 cm"
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-makas-kirpi",
+   "baslik": "Dikenleri makasla açılan kirpi",
+   "alt": "Dikenler tek tek yapıştırılmaz, makas ucuyla kaldırılır. 3 günde kurur",
+   "seviye": "Başlangıç",
+   "sure_dk": 75,
+   "renk": "#8B6B4E",
+   "kategori": [
+    "firinsiz",
+    "figur"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (250 g)",
+    "Alüminyum folyo (30 × 30 cm)",
+    "Sivri uçlu küçük makas (temiz)",
+    "Kürdan ve cetvel",
+    "Pişirme kâğıdı (20 × 20 cm)",
+    "Küçük su kabı",
+    "Nemli bez",
+    "Akrilik boya (kahverengi, krem ve siyah; her biri 10 ml)",
+    "Orta boy yuvarlak fırça ve ince fırça",
+    "Kâğıt havlu",
+    "Su bazlı mat cila (10 ml)"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Makası bir parçada dene",
+     "anlatim": "Ceviz kadar kili yuvarla. Makası sapı sana bakacak biçimde, kile neredeyse yatık tut. Ağzını 1 cm aç, uçlarını 5 mm batır ve kapat: üçgen bir diken kalkar, sivri ucu makasın sapına bakar. Çıkarken makası kapalı tut. Kili tutan parmakların makasın yanında dursun, önünde değil. On diken yapınca elin alışır.",
+     "kontrol": "Deneme parçasını yandan göstermesini iste. Dikenler kopuyorsa makası çok derin ve dik sokuyordur, daha yatık tutup daha az batırmasını söyle.",
+     "hedef": "10 deneme dikeni"
+    },
+    {
+     "baslik": "Folyo çekirdeği yap",
+     "anlatim": "Folyoyu avuçlarında sıkarak yumurta biçimine getir: 5 cm uzun, 3,5 cm geniş, 2,5 cm yüksek. Kenarı eli çizebilir, bastır ama sürtme. Altını masaya bastırıp düzle. Bir ucu ötekinden biraz ince olsun, burası yüz tarafı.",
+     "kontrol": "Çekirdeği cetvelle ölçtür. Parmakla bastırınca eziliyorsa yeterince sıkışmamıştır, masada bastırarak yuvarlamasını söyle.",
+     "hedef": "5 × 3,5 × 2,5 cm"
+    },
+    {
+     "baslik": "Kalın kille kapla",
+     "anlatim": "Kili 5,5 cm'lik bir top yapıp avucunda 1 cm kalın bir pideye çevir. Folyoyu ortasına koy, kili çevresinden kapat, ekleri sıva. Sırtta kil 1 cm kalmalı, dikenler bu kalınlıktan çıkacak. Altı ince olabilir, fazlasını oradan al. Gövde yaklaşık 7 cm uzun olur. Pişirme kâğıdına otur, tabanı bastır.",
+     "kontrol": "Kürdanı sırta dik batırıp folyoya değince parmağıyla işaretlemesini ve cetvele tutmasını iste. 8 mm'den azsa oraya kil eklesin, yoksa makas folyoya çarpar.",
+     "hedef": "Sırtta 1 cm kil"
+    },
+    {
+     "baslik": "Burnu uzat",
+     "anlatim": "İnce uçtaki kili üç parmağınla hafifçe öne doğru çek ve koni yap: yaklaşık 1,5 cm çıkıntı. Yüzü kürdanla gövdeden ayır: burun ucundan 2 cm geride, sırtın üstünden iki yana inen sığ bir çizgi çiz. Bu çizginin önü pürüzsüz kalacak. Islak parmakla yüzü düzelt.",
+     "kontrol": "Yandan bakmasını iste. Burun aşağı sarkıyorsa altına küçük bir kâğıt havlu topu koyup destekletsin.",
+     "hedef": "Yüz payı 2 cm"
+    },
+    {
+     "baslik": "Diken sıralarını kes",
+     "anlatim": "Kirpinin yüzü senden uzağa baksın, makas kuyruk tarafından gelsin. İlk sırayı yüz çizgisinin hemen arkasında, bir yandan öbür yana kes. Dikenlerin arasında 5 mm bırak. 8 mm geriye, kuyruğa doğru gel, ikinci sırayı birincinin aralarına denk getir. Altı sıra yap. Yanlarda masaya 1 cm kala dur. Makas yapışırsa ucunu nemli bezle sil.",
+     "kontrol": "Altı sırayı arkadan göstermesini iste. Makasın gövdesi önceki dikenleri eziyorsa ters yönden çalışıyordur, yüzden kuyruğa doğru ilerlemesini söyle.",
+     "hedef": "6 sıra, 8 mm arayla"
+    },
+    {
+     "baslik": "Dikenleri düzelt",
+     "anlatim": "Kürdanın ucunu her dikenin altına sok, hafif yukarı kaldır. Hepsini dikmeye çalışma, kuyruğa doğru yatık durmaları doğaldır. Kopan dikenin yerine makasla yanından yeni bir tane kaldır ya da minik bir kil konisi yapıp ıslatarak yapıştır. Parmağınla bastırma.",
+     "kontrol": "Yandan ışıkta gölgelerine baktır. Dibi incelip sallanan diken varsa kürdanla dibine azıcık ıslak kil itmesini söyle."
+    },
+    {
+     "baslik": "Kulakları ve yüzü ekle",
+     "anlatim": "İki nohut yarısı kadar kili bastırıp minik yuvarlak kulak yap. Yüz çizgisinin iki yanına, çizip ıslatarak yapıştır. Mercimek kadar bir topu burun ucuna koy. Kürdanın küt yanını batırıp iki göz çukuru aç, 1-2 mm yeter. Gözler burun ucundan yaklaşık 1,3 cm geride dursun.",
+     "kontrol": "Yüzü karşıdan göstermesini iste. Gözler eşit yükseklikte değilse birini kille kapatıp yeniden açsın."
+    },
+    {
+     "baslik": "Üç gün kurut",
+     "anlatim": "Kirpiyi havadar yerde, güneşten uzakta bırak. Dikenler ince olduğundan önce kurur, gövde geriden gelir. İlk gün üstünü nemli olmayan bir kâğıt havluyla ört ki dikenler çok hızlı kurumasın. İkinci gün kâğıdı soyup yan çevir, yan yatarken dikenlerin altına katlı havlu koy. 72 saatte kurur. Çatlağı sulu kille doldur, 12 saat bekle.",
+     "kontrol": "Altının rengini dikenlerle karşılaştırmasını iste. Alt hâlâ griyse ya da serin geliyorsa bir gün daha versin. Süreyi ekrana yaz.",
+     "hedef": "72 saat"
+    },
+    {
+     "baslik": "Boya",
+     "anlatim": "Kuru dikenleri kazıyıp düzeltmeye çalışma, kırılır ve toz çıkar. Kahverengiyi biraz suyla incelt, orta fırçayla dikenlere sür ve diplerine it. 30 dakika kurut. Yüzü ve karnı kreme boya. Kuru fırçaya az krem al, kâğıt havluya sil, diken uçlarına hafifçe dokundur. Gözleri ve burnu ince fırçayla siyah yap.",
+     "kontrol": "Diken diplerini yakından göstermesini iste. Beyaz çukurlar kalmışsa daha sulu kahverengiyi fırça ucuyla damlatıp aksın."
+    },
+    {
+     "baslik": "Cilala ve yerleştir",
+     "anlatim": "1 saat sonra pencereyi aç. İnce cilayı fırçayla vurarak sür, dikenlerin arasında birikirse kâğıt havlunun köşesiyle çek. 24 saat beklet. Kurumuş dikenler sert ve sivridir: kirpiyi altından tut. Küçük çocuk ve evcil hayvan erişmesin, kopan diken yutulabilir. Kitap rafı iyi bir yerdir.",
+     "kontrol": "Bitmiş kirpiyi yandan göstermesini iste. Bir diken koptuysa ucuna azıcık sulu kil sürüp geri koymasını, kuruyunca boyamasını söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  },
+  {
+   "id": "kil-noktali-cerceve",
+   "baslik": "Nokta desenli fotoğraf çerçevesi",
+   "alt": "10 × 10 cm fotoğraf için raf çerçevesi. 3 günde kurur, fotoğraf arkadan değişir",
+   "seviye": "Orta",
+   "sure_dk": 110,
+   "renk": "#A7BBC7",
+   "kategori": [
+    "firinsiz",
+    "ev"
+   ],
+   "etiket": [],
+   "bolge": "",
+   "malzemeler": [
+    "Fırın istemeyen beyaz kil (500 g)",
+    "Merdane ve 6 mm kalınlığında 2 tahta çıta (30 cm)",
+    "Pişirme kâğıdı (30 × 40 cm, 2 yaprak)",
+    "İnce karton (20 × 30 cm, şablon ve arkalık için)",
+    "Cetvel, silgisiz yuvarlak kurşun kalem ve makas",
+    "Maket bıçağı",
+    "İki düz kesme tahtası (en az 20 × 25 cm)",
+    "Küçük su kabı ve sünger",
+    "180 kum ince zımpara, toz maskesi, bir nemli ve bir kuru bez",
+    "Açık mavi akrilik boya (20 ml) ve düz fırça",
+    "Su bazlı mat cila (15 ml)",
+    "Beyaz tutkal (PVA) ve 6 mandal",
+    "10 × 10 cm fotoğraf"
+   ],
+   "adimlar": [
+    {
+     "baslik": "Şablonu kes",
+     "anlatim": "Kartona 15 × 15 cm kare çiz. İçine her kenardan 3 cm bırakarak ikinci bir kare çiz: 9 × 9 cm olur. Dış kareyi makasla kes. İç kareyi maket bıçağıyla, cetvel boyunca, kesme tahtasında çıkar. Parmaklarını cetvelin gerisinde tut, bıçağı kendine doğru değil yana çek ve kapağını kapat. Kalan kartondan arkalık için 12 × 12 cm kes.",
+     "kontrol": "Fotoğrafı şablon deliğinin arkasına tutup göstermesini iste. Fotoğrafın kenarı delikten görünüyorsa iç kare büyük çizilmiştir, yeni şablon yaptır.",
+     "hedef": "Dış 15 cm, iç 9 cm"
+    },
+    {
+     "baslik": "Geniş plakayı aç",
+     "anlatim": "Kilin 420 gramını 3 dakika yoğur, kalanını sıkı sar. Pişirme kâğıdında kalın bir kareye benzet. Çıtaları 20 cm arayla koy, merdaneyle aç ve kâğıdı her geçişte çeyrek döndür. En az 17 × 17 cm olunca dur. Kâğıdın altına hemen kesme tahtasını kaydır, bundan sonra tahtayla taşı.",
+     "kontrol": "Şablonu plakanın üstünde tutup dört yanda pay kaldığını göstermesini iste. Bir köşe eksikse kili o köşeye doğru çapraz açmasını söyle.",
+     "hedef": "17 × 17 cm, 6 mm"
+    },
+    {
+     "baslik": "Dışı ve pencereyi kes",
+     "anlatim": "Şablonu kilin ortasına koy, bastırma. Önce dört dış kenarı, sonra iç pencereyi kes: bıçağı köşeye dik sapla, köşeden ortaya doğru çek, öbür köşeden de ortaya gel. Böyle köşeler taşmaz. Elini çizginin yanında, bıçaktan uzakta tut. Şablonu kaldır, ortadaki kareyi ucundan bıçakla kaldırıp al. Bıçağın kapağını tak.",
+     "kontrol": "Pencere köşelerine yakından baktır. Kesik, köşeyi geçip çerçeveye girmişse çatlak oradan başlar, ıslak parmakla sıvamasını iste.",
+     "hedef": "Çubuk genişliği 3 cm"
+    },
+    {
+     "baslik": "Kenarları yumuşat",
+     "anlatim": "Süngeri ıslatıp iyice sık. Dış ve iç kesik kenarların üst köşesini tek yönde sil. İç köşelere parmak ucunla dokun. Cetveli çerçevenin her kenarına hafifçe yasla, bombeli yeri cetvelle iterek düzelt. Çerçeveyi elle kaldırma, uzayıp yamulur.",
+     "kontrol": "Tepeden tam karşıdan baktır. İki köşegeni cetvelle ölçtür. Biri uzunsa çerçeve baklava gibi kaymıştır, uzun köşelerden içeri iterek düzeltmesini söyle."
+    },
+    {
+     "baslik": "Noktaları bas",
+     "anlatim": "Çerçeve çubuğunun ortasından, dış kenardan 1,5 cm içeride cetvelle silik bir çizgi çiz. Bu çizgi 12 cm kenarlı bir karedir. Önce dört köşesine kalemin küt arkasını 2 mm bas. Sonra köşeden başlayıp 1,5 cm arayla işaretle ve bas. Kenar başına aralarda 7 nokta, toplam 32 nokta çıkar. Çizgiyi ıslak parmakla sil.",
+     "kontrol": "Bir kenardaki noktaları saydır. İki köşe dışında 7 çıkmıyorsa aralıklar kaymıştır, basmadan önce cetvelle yeni işaret koymasını öner.",
+     "hedef": "32 nokta, 1,5 cm arayla"
+    },
+    {
+     "baslik": "İki tahtayla düz kurut",
+     "anlatim": "Çerçeveyi tahtanın üstünde 12 saat açıkta bırak. Üstüne temiz pişirme kâğıdı ve ikinci tahtayı koy, sıkıca tutup çevir, sonra üstteki tahtayı kaldır. 12 saatte bir çevir. İkinci gün çevirdikten sonra tahtayı 2 saat üstünde tut, köşeler yatsın. 72 saatte kurur ve her yönde birkaç milimetre küçülür, bu beklenir.",
+     "kontrol": "Çerçeveyi göz hizasında tahtanın üstünde göstermesini iste. Bir köşe kalkıyorsa ve kil hâlâ serinse tahtayı üstünde 6 saat bıraktırıp yeniden bakın.",
+     "hedef": "72 saat, 12 saatte bir çevir"
+    },
+    {
+     "baslik": "Köşeleri onar, zımparala",
+     "anlatim": "Çatlak en çok iç köşede çıkar. Sakladığın kili suyla yoğurt gibi ez, çatlağa bas, 12 saat kurut. Sonra pencereyi aç ve toz maskesi tak. Çerçeveyi tahtaya koy, zımparayı kenar boyunca sür. Arkasını da dümdüz et, arkalık oraya yapışacak. Tozu nemli bezle sil, 15 dakika beklet.",
+     "kontrol": "Çerçeveyi iki eliyle, karşılıklı kenarlardan tuttuğuna bak. Tek köşesinden kaldırıyorsa kırılabilir, tahtaya geri koymasını söyle."
+    },
+    {
+     "baslik": "Boya ve cila",
+     "anlatim": "Ön yüzü ve kenarları açık maviye boya, boyayı noktaların içine fırça ucuyla it. 30 dakika sonra ikinci katı sür, 1 saat kurut. Pencere açıkken ince bir kat cila geç ve 24 saat beklet. Arkayı boyama, cilalama da: tutkal çıplak kile daha iyi tutunur.",
+     "kontrol": "Noktaların içine yandan ışıkla baktır. İçlerinde boya kabarcığı varsa kurumadan fırçayı yatık tutup patlatmasını ve boyayı yaymasını söyle.",
+     "hedef": "2 kat boya, 24 saat cila"
+    },
+    {
+     "baslik": "Arkalığı cep gibi yapıştır",
+     "anlatim": "Çerçeveyi kuru bezin üstüne yüzükoyun koy. 12 × 12 cm kartonu pencerenin arkasına ortala. Kartonun yalnız sol, sağ ve alt kenarına 5 mm genişlikte tutkal sür, üst kenar açık kalsın. Yerine bastır, içe taşan tutkalı sil. Üç kenarı ikişer mandalla çerçeveye tuttur, 2 saat sonra mandalları al. 11 cm geniş bir cep oluşur.",
+     "kontrol": "Hangi kenarın açık kaldığını göstermesini iste. Tutkal üst kenara da sürüldüyse kurumadan kaldırıp silsin, yoksa fotoğraf girmez.",
+     "hedef": "3 kenar tutkal, üst açık"
+    },
+    {
+     "baslik": "Fotoğrafı koy, rafa daya",
+     "anlatim": "Tutkal tam kurusun diye bir gece bekle. Fotoğrafı üstteki açıklıktan içeri kaydır. Çerçeveyi rafta, alt kenarı duvardan 4-5 cm önde olacak biçimde duvara yasla. Kayıyorsa altına ince bir bez koy. Duvara asma, kil ve karton askı yükü için yapılmadı. Islak bezle silme.",
+     "kontrol": "Çerçeveye önden baktır. Fotoğrafın bir kenarında boşluk görünüyorsa çerçeveyi hafifçe eğip fotoğrafı cebin ortasına kaydırmasını söyle."
+    }
+   ],
+   "eklendi": "2026-12-25"
+  }
+ ]
+}

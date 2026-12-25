@@ -1,4 +1,177 @@
 {
+"boncuk-mantar-miknatis": [
+"toplam boncuk: 80 + 20 + 32 + 2 == 134",
+"ilk dört sıra: 4 + 8 + 10 + 12 == 34",
+"beş benek beyazı: 5 * 2 * 2 == 20",
+"sap boncukları: 6 + 6 + 6 + 2 * 8 == 32 + 2",
+"en, cm: 14 * 5 / 10 == 7"
+],
+"boncuk-karo-bardak-altligi": [
+"bütün kare: 19 * 19 == 361",
+"renk toplamı: 72 + 164 + 84 + 41 == 361",
+"çerçeve: 4 * 19 - 4 == 72",
+"9. iç sıra: 3 + 2 + 7 + 2 + 3 == 17",
+"kenar, cm: 19 * 5 / 10 == 9.5"
+],
+"boncuk-portakal-anahtarlik": [
+"renk toplamı: 53 + 43 + 38 == 134",
+"C sırası: 1 + 1 + 4 + 1 + 1 + 1 + 1 + 1 + 4 + 1 + 1 == 17",
+"sıra toplamı: 17 * 4 + 15 * 2 + 13 + 11 + 7 + 2 + 3 == 134",
+"en, cm: 17 * 5 / 10 == 8.5"
+],
+"boncuk-kar-tanesi-susu": [
+"uçtan uca: 7 + 7 + 1 + 1 + 1 == 17",
+"bütün boncuklar: 57 + 52 == 109",
+"mavi: 1 + 4 * (1 + 2 + 2) + 16 + 4 * (1 + 4) == 57",
+"beyaz: 4 * 7 + 4 * 2 + 4 * 4 == 52",
+"çap, cm: 17 * 5 / 10 == 8.5"
+],
+"boncuk-gecmeli-kalpli-kutu": [
+"bütün boncuk: 120 + 4 * 83 == 320 + 132",
+"mercan: 4 * (11 + 4 + 6 + 4 + 2 + 6) == 132",
+"taban: 12 * 12 - 8 * 3 == 120",
+"panoya sığma, çivi: 12 + 2 + 12 <= 29",
+"kenar, cm: 12 * 5 / 10 == 6"
+],
+"boncuk-kiraz-canta-susu": [
+"koyu yeşil: 14 + 18 == 32",
+"açık yeşil: 2 * 20 == 40",
+"tel, cm: 2 * 30 + 2 * 20 <= 120",
+"uzun sap ve kiraz iki tele sığar, mm: 2 * (18 * 3 + 14) < 300"
+],
+"boncuk-ahsap-canta-sapi": [
+"boncuk sayısı: 14 + 6 == 20",
+"boncuklu boy, cm: 20 * 16 / 10 == 32",
+"her uçta kalan ip, cm: 60 - 32 == 28",
+"dört kat ip deliğe sığar, mm: 1.5 * 2.42 < 5"
+],
+"boncuk-telli-kalp-susu": [
+"boncuk: 16 + 16 == 32",
+"dizi boyu, cm: 32 * 4 / 10 < 13",
+"iki uç ve dizi, cm: 13 + 2 * 8.5 == 30",
+"düz ve kavisli boncuk: 2 * (8 + 8) == 32"
+],
+"boncuk-sacakli-telefon-susu": [
+"lila: 5 + 10 + 15 + 20 + 15 + 10 + 5 == 80",
+"beyaz: 7 * 10 + 7 == 77",
+"4. saçak: 20 + 10 == 30",
+"misina yeter, mm: 2 * (157 * 1.5 + 7 * 4) + 7 * 30 + 100 < 1500"
+],
+"boncuk-renk-gecisli-bileklik": [
+"23'lük sıra: 3 + 3 + 3 + 5 + 3 + 3 + 3 == 23",
+"26'lık sıra bütün boncuklar: 6 + 6 + 6 + 8 == 26",
+"16 cm bilek için boy, cm: 23 * 0.8 + 0.4 >= 16 + 2.5",
+"ip yeter, cm: 26 * 0.8 + 2 * 10 < 45"
+],
+"boncuk-dugumlu-inci-bileklik": [
+"düğüm sayısı: 21 - 1 == 20",
+"16 cm bilek için boy, cm: 21 * 0.8 + 2.5 >= 16 + 2.5",
+"18 cm bilek için boy, cm: 24 * 0.8 + 2.5 >= 18 + 2.5",
+"ip yeter, cm: 24 * 0.8 + 23 * 1 + 30 < 100"
+],
+"boncuk-uc-katli-bileklik": [
+"bakır dizi, cm: 50 * 3 / 10 == 15",
+"inci dizi, cm: 30 * 5 / 10 == 15",
+"gül kurusu dizi, cm: 25 * 6 / 10 == 15",
+"tel, cm: 3 * 25 == 75",
+"en uzun boy, cm: 18 + 4 == 22"
+],
+"boncuk-cicekli-serit-bileklik": [
+"çiçek yaprağı: 1 + 2 + 2 + 1 == 6",
+"16 çiçeğin beyazı: 16 * 6 <= 110",
+"16 çiçeğin yeşili: 2 * 15 + 2 + 2 <= 40",
+"misina yarısı, cm: 150 / 2 == 75",
+"bir uç yeter, cm: 16 * 2 + 20 < 75"
+],
+"boncuk-v-desen-bileklik": [
+"katlanan ip: 2*110 == 2.2*100",
+"bir sıradaki düğüm: 3+3+1 == 7",
+"dört sıradaki düğüm: 4*7 == 28",
+"bilekten düğümlü boy: 16-2 == 14",
+"56 V, sekizde 2 cm: 56/8*2 == 14"
+],
+"boncuk-sarmal-merdiven": [
+"toplam düğüm: 6*25 == 150",
+"düğümlü boy: 6*2.5 == 15",
+"ip yetiyor (düğüm başına 1.5 cm): 12+15+25*1.5+12 <= 100",
+"göbek ve çalışan ip: 1+5 == 6"
+],
+"boncuk-kare-dugum-bileklik": [
+"boşluklardaki düğüm: 8*2 == 16",
+"toplam kare düğüm: 8+16+8 == 32",
+"düğümlü boy mm (düğüm 3 mm): 9*6+32*3 == 150",
+"omurga ipi yetiyor: 20+15+20 <= 60",
+"omurga delikten geçer: 2*0.8 <= 2",
+"en dar hâl: 15+1.5 == 16.5",
+"ince bilekte en dar hâl: 16.5-4*0.3 <= 15.5"
+],
+"boncuk-dort-telli-orgu": [
+"kol sayısı: 2*2 == 4",
+"ip yetiyor (örgü payı 1.5 kat): 1.8+3+14*1.5+15 <= 50",
+"ilik düğmeyi alır (çevre mm): 2*18 >= 2*15",
+"iki kol düğme halkasından geçer: 2*1.5 <= 4",
+"bilekten örgü boyu: 16-2 == 14"
+],
+"boncuk-peyote-serit": [
+"kuşak boncuğu: 10*3 == 30",
+"toplam sıra: 10*10 == 100",
+"A krem (4 kuşak, uzatma 7 sıra, halka 15+2, sap 3): 4*30+7*3+2+15+3 <= 170",
+"B ve C (3'er bant): 3*30 <= 100",
+"boy cm (sıra 1.5 mm): 100*1.5/10 == 15",
+"ilk ip (sıra başına 1.5 cm): 25+50*1.5 <= 130",
+"halka çevresi mm: 15*2 >= 3.14*8"
+],
+"boncuk-sekiz-orgu-inci": [
+"toplam inci: 4+25*3 == 27+52",
+"gri sayısı: 26+1 == 27",
+"beyaz sayısı: 26*2 == 52",
+"şerit cm (kare 5.66 mm): 26*5.66/10 == 14.7",
+"17 cm bilekte beyaz: (26+2*2)*2 <= 65",
+"ip yarısı yetiyor: 26*0.8+30 <= 120/2"
+],
+"boncuk-tugla-dizim-kupe": [
+"üçgen: 7+6+5+4+3+2 == 27",
+"püskül: 3+5+7+9+7+5+3 == 39",
+"krem püskül boncuğu: 39-7 == 32",
+"iki küpe: 2*(27+4+39) == 140",
+"kiremit yetiyor: 2*(27+4) <= 70",
+"krem yetiyor: 2*32 <= 70"
+],
+"boncuk-tel-sarma-yuzuk": [
+"kalıp çevresi: 5.5+0.3 == 5.8",
+"iki yan: 2*20 == 40",
+"bir yanın teli (gövde, yuva, sarım, tutma): 5.8+1.5*3.5+3*0.7+5 <= 20",
+"üç şerit farkı kapatır: 0.6+0.3 == 3*0.3",
+"tel delikten geçer: 0.8 <= 1"
+],
+"boncuk-damla-kolye-ucu": [
+"tel kolları: 5+25 == 30",
+"uzun kol yetiyor (halka, boyun, koni, payı): 4*0.4+4*0.9+6*2+5 <= 25",
+"tel delikten geçer: 0.6 <= 1",
+"zincir halkadan geçer: 3 <= 4"
+],
+"boncuk-sallantili-kupe": [
+"boncuk yüksekliği: 4+8+4 == 16",
+"kalan tel: 50-16 == 34",
+"kesilen parça: 34-10 == 24",
+"halka çevresi: 3*3.14 <= 10",
+"krem boncuk: 2*2 == 4"
+],
+"boncuk-gozluk-zinciri": [
+"bir tekrar mm: 10*2+8 == 28",
+"boncuklu boy mm: 25*28+10*2 == 72*10",
+"kum boncuk: 25*10+10 == 260",
+"tel: 72+2*14 == 100",
+"iki tel kıskaçtan geçer: 2*0.4 <= 2"
+],
+"boncuk-aralikli-ip-kolye": [
+"boncuk sayısı: 1+5+5 == 11",
+"düğüm sayısı: 11*2 == 22",
+"boncuklu boy: 11*1+10*3 == 41",
+"en uzun: 41+15+15 == 71",
+"en kısa: 41+15 == 56",
+"ip yetiyor (düğüm başına 1 cm): 41+22+2*(15+10) <= 140"
+],
 "boya-ton-karti": [
 "bantlar arası en: 30 - 2*1 == 28",
 "kareler: 2 + 5*4 + 4*1 + 2 == 28",
@@ -260,6 +433,116 @@
 "U'nun kısa bacağı, yıldız kalınlığı 1,5: 5-1.5 >= 2*1.5",
 "kâğıt köşegeni 42 cm: 10+24+5 <= 42"
 ],
+"cicek-sonil-gul": [
+"küçük zincir: 2+4*6+4 == 30",
+"büyük zincir: 2+3*8+4 == 30",
+"taç yaprak: 4+2*3+2*3 == 16",
+"çanak zinciri: 2+5*4+8 == 30",
+"üçlü yaprak teli: 4.5+3*7+4.5 == 30",
+"bant (cm): 15+35+2*20 <= 100",
+"yeşil tel: 3+1+2 == 6"
+],
+"cicek-sonil-aycicegi": [
+"taç yaprak: 6*2 == 12",
+"aralıklar: 4+4*2 == 12",
+"halka çapı: (14-1.5)/3.14 == 4",
+"sap teli: 5+25 == 30",
+"kol: 2+3 == 5",
+"göbek teli: 5+25 == 30",
+"göbek diski çapı 5 ile 6 arası (alan): 3.14*2.5*2.5 <= (25+30-4-2)*0.55",
+"yeşil yaprak: 30/2-4 == 11",
+"yeşil tel: 1+3+2 == 6"
+],
+"cicek-sonil-kaktus": [
+"gövde teli (kalem 2 cm, tel 0,6 cm): 10 + 11*(2+0.6)*3.14 <= 4*30 - 3*2",
+"gövde boyu: 11*0.5 == 5.5",
+"kol teli: 5+25 == 30",
+"kol turu (kurşun kalem 0,7 cm): 5*(0.7+0.6)*3.14 <= 25-4",
+"pembe: 1.5+4*3+1.5 == 15",
+"sarı bacak gövde, saksı ve kıvrıma yeter: 0.6+5.5+5.5+2 <= 30/2-0.5",
+"yeşil tel: 4+2 == 6"
+],
+"cicek-sonil-sac-taci": [
+"süs bölümü: 2*8.5 == 17",
+"kısa parça: 2*2+2 == 6",
+"çift yaprak teli: 5+2*10+5 == 30",
+"pembe tel: 1+5*5+4 == 30",
+"sarı parça: 5+10 == 15",
+"tomurcuk bölümün içinde: 7.5+2/2 <= 8.5",
+"iki tur ayak (sarılı taç kesiti 1,4 x 0,7 cm): 2*2*(1.4+0.7) <= 10",
+"yeşil tel: 2+2 == 4"
+],
+"cicek-sonil-para-cicegi": [
+"uzun tel: 9+21 == 30",
+"kısa tel: 7+8 == 15",
+"büyük yaprakta görünen sap: 9-4 == 5",
+"küçük yaprakta görünen sap: 7-4 == 3",
+"gövde: 2+3+6 == 11",
+"yaprak: 5+4 == 9",
+"çakıl yeter (ağız 6,4, dip 4,6, derinlik 5 cm): 3.14*5/12*(6.4*6.4+6.4*4.6+4.6*4.6) <= 150"
+],
+"cicek-kumas-celenk": [
+"her renkten şerit: (40/2.5)*(36/18) == 32",
+"toplam: 3*32 == 96",
+"bölümler: 8*12 == 96",
+"bölüm boyu: 25*3.14/8 == 9.8",
+"düğüm başına yer (mm): 98/12 >= 8",
+"papatya ortası: 8-2*2.5 == 3",
+"beyaz keçe: 3*8 <= 30",
+"tel (cm): 3*30 <= 100"
+],
+"cicek-biberiye-pecete": [
+"iki tur ve iki uç: 2*6*3.14 + 2*3 <= 45",
+"kalın tel (cm): 4*45 <= 200",
+"biberiye: 4*4 == 16",
+"dal aralığı: 6*3.14/4 == 4.7",
+"dallar biner: 8 > 4.7",
+"lavanta: 4*3 == 12",
+"ince tel, tur 4 cm (cm): 3*2+(4*3+4)*4+3 <= 100",
+"kurdele (cm): 4*30 == 120",
+"peçete: 40/4 == 10"
+],
+"cicek-sungersiz-masa": [
+"dal: 9+5+8+5 == 27",
+"bant: 20+2*3+1 == 27",
+"bant toplamı: 2*27 <= 60",
+"gül ağızdan yükselir: 18-8 == 10",
+"dışa uzanan yeşil: 20-6 == 14",
+"su (ml, iç çap 18): 9*9*3.14*(8-1.5-1) <= 1500"
+],
+"cicek-tek-dal-dizisi": [
+"dizi eni: 10+4*15+10 == 80",
+"aslanağzı ağızdan yükselir: 45-22 == 23",
+"şişe: 1+2+2 == 5",
+"2 cm kesme payı: 45+2 == 47",
+"her sap şişesinden uzun: 22 > 12",
+"gerbera payı: 36+2 == 38"
+],
+"cicek-cam-fanus": [
+"cam payı: (11-9)/2 == 1",
+"kil: 100*4/5 == 80",
+"sap: 5+5+3+6 == 19",
+"tepe: 2.5-2+14 == 14.5",
+"kubbe hacmi x yoğunluk (g): 3.14*2.5*(3*3*3+2.5*2.5)/6*1.7 <= 80",
+"kapatmaya pay: 18-14.5 >= 3"
+],
+"cicek-pres-ayrac": [
+"kart: 15/5 == 3",
+"folyo: (21/7)*(40/20) == 6",
+"folyo payı: (7-5)/2 == 1",
+"son en: 5+2*0.5 == 6",
+"son boy: 18+2*0.5 == 19",
+"çiçek: 3*3 == 9",
+"yaprak: 3*2 == 6",
+"kurdele: 3*25 == 75",
+"bant: 3*4*2 <= 30"
+],
+"cicek-suda-koklendirme": [
+"boğum: 3*2 == 6",
+"sürgün yeter: 3*15 <= 45",
+"toprak (ml), 12 cm saksı, derinlik 9: 3.14*9/12*(11*11+11*8+8*8) <= 700",
+"kökün altında toprak ve kök: 4+5 <= 10-1"
+],
 "cizim-ton-kure": [
 "kutular ve kenar boşlukları kâğıt eni: 5*3 + 2*3 == 21",
 "ışık noktası merkezden en çok 2 cm uzakta (karesi): 2*1.4*1.4 <= 2*2",
@@ -346,6 +629,98 @@
 "iç içe karelerin en küçüğü: 5 - 4*2*0.5 == 1",
 "üst kenar kâğıtta: 6 + 3*5 + 2*1 == 23"
 ],
+"cizim-yandan-yuz": [
+"başın boyu: 24 - 8 == 16",
+"göz ortada: 8 + 16/2 == 16",
+"iki bölüm eşit: 17 - 12.5 == 21.5 - 17",
+"kaştan arkaya: 17 - 5.2 == 11.8",
+"gözden kulağa: 11.4 - 8.4 == 3",
+"toplam nokta: 7 + 6 + 5 == 18"
+],
+"cizim-dudak-burun": [
+"burun ucu dairesinin altı: 19 - 2 == 17",
+"burun eni: 2*(2.6 + 1.2) == 7.6",
+"ağız eni: 2*5.5 == 11",
+"üst dudak: 14 - 12.2 == 1.8",
+"alt dudak: 12.2 - 9.8 == 2.4",
+"kanat daireleri büyükle kesişir: 2.6 < 2 + 1.2"
+],
+"cizim-ayakta-insan": [
+"figürün boyu: 8*3 == 24",
+"üst çizgi: 3 + 24 == 27",
+"kalça ortada: 3 + 24/2 == 15",
+"bel eni: 2*1.6 == 3.2",
+"kalça eni: 2*2.3 == 4.6",
+"el boyu: 15 - 13 == 2",
+"eklem sayısı: 6*2 == 12"
+],
+"cizim-kose-bina-sokak": [
+"bina boyu: 18 - 6 == 12",
+"sol yüzün üst ucu: 8 + (18 - 8)*(7 - 1)/12 == 13",
+"sağ yüzün üst ucu: 8 + (18 - 8)*(28 - 22)/15 == 12",
+"sağ yüzün alt ucu: 8 - 2*(28 - 22)/15 == 7.2",
+"pencere sayısı: 2*(2 + 3) == 10"
+],
+"cizim-kusbakisi-kahve": [
+"tabağın eni: 2*3.5 == 7",
+"tabağın altı ile küçük tabağın üstü ayrı: 13.5 - 3.5 > 6.2 + 2.7",
+"fincan tabağı deftere değmez: 6 + 3.5 < 10.3",
+"küçük tabak kâğıtta: 10.7 + 2.7 < 14.8",
+"harf boyu: 19.1 - 18.4 == 0.7"
+],
+"cizim-dort-agac": [
+"meşe köknara değmez: 4.5 + 1.6 + 1.4 < 11.5 - 2.6",
+"söğüt kâğıtta: 25.2 + 2.8 < 29.7",
+"meşenin tepesi: 11 + 4/2 == 13",
+"kavağın boyu yerden: 17 - 4 == 13",
+"söğüt uçları yerden 1 cm yukarıda: 5 - 4 == 1"
+],
+"cizim-yaprak-damar": [
+"yaprağın boyu: 24 - 7 == 17",
+"yaprağın eni: 2*5 == 10",
+"damar sayısı: 7*2 == 14",
+"son damar noktası: 8 + 6*2 == 20",
+"son damar uçtan önce kenara varır: 20 + 3 < 24"
+],
+"cizim-kaplumbaga": [
+"kabuk eni: 21.5 - 8 == 13.5",
+"yerden tepeye: 14.8 - 5 == 9.8",
+"etek plakası: 5 + 1 == 6",
+"şerit yüksekliği ortada: 8.7 - 7.2 == 1.5",
+"baş: 11.4 - 9.4 == 2",
+"ön bacak: 10.8 - 8.2 == 2.6"
+],
+"cizim-bakir-cezve": [
+"ağız: 2*4 == 8",
+"boyun eni: 2*3.3 == 6.6",
+"karın eni: 2*5 == 10",
+"sol karın kenarı ilk şeridin solunda: 10 - 5 < 5.5",
+"boyundaki parlak şerit orantılı: 6.7 + (7 - 5)*6.6/10 == 8",
+"sap kâğıtta: 25.3 < 29.7"
+],
+"cizim-gun-batimi-tepeler": [
+"çerçevenin eni: 21 - 2*2 == 17",
+"çerçevenin boyu: 14.8 - 2*2.4 == 10",
+"çerçevenin üst kenarı: 2.4 + 10 == 12.4",
+"güneşin alt ucu arka tepenin ardında: 8 - 0.9 < 7.4",
+"turuncu ile pembe biner: 10 - 9.5 == 0.5"
+],
+"cizim-limonlu-karo": [
+"karo yarımı: 8 / 2 == 4",
+"ızgara eni: 2.5 + 2*8 == 18.5",
+"ızgara boyu: 2.8 + 3*8 == 26.8",
+"ızgara kâğıda sığar: 26.8 < 29.7",
+"göz sayısı: 2*3 == 6",
+"köşegenin karesi: 11.3*11.3 <= 8*8 + 8*8"
+],
+"cizim-gece-cicekleri": [
+"çerçevenin eni: 14.8 - 2*1.4 == 12",
+"çerçevenin boyu: 21 - 2*2 == 17",
+"papatya: 6*2 == 12",
+"papatya ile yaban gülü değmez (kareler): 5.4*5.4 + 4.7*4.7 > 5.2*5.2",
+"yaban gülü çerçevenin içinde: 10.4 + 2.4 < 14.8 - 1.4",
+"gülün eni: 2*1.5 == 3"
+],
 "deri-sarac-dikisi": [
 "iç dikdörtgen boyu: 152 - 2*4 == 144",
 "iç dikdörtgen eni: 40 - 2*4 == 32",
@@ -387,7 +762,8 @@
 "vida çiftleri kattan eş uzak: 70 - 15 == 125 - 70",
 "iç vida çifti: 70 - 50 == 90 - 70",
 "dil yuvası boyu: 80 - 60 + 5 == 25",
-"en uzun bel: 130 - 22 == 108"
+"en uzun bel: 130 - 22 == 108",
+"perçin iki kat deriyi sıkar: 2*3.5 - 6 == 1"
 ],
 "deri-valiz-etiketi": [
 "delik: 2*20 + 15 - 2 == 53",
@@ -453,7 +829,8 @@
 "alt kenar, mm: 4 + 22*4 + 4 == 96",
 "yan kenar, mm: 4 + 38*4 + 6 == 162",
 "delik: 38 + 22 + 38 + 1 == 99",
-"şerit dikdörtgeni: 2*(12/4 + 8/4) == 10"
+"şerit dikdörtgeni: 2*(12/4 + 8/4) == 10",
+"şerit yeter, mm (arka iniş, telefonun altı, ön çıkış, çekme ucu): 162 + 8 + 162 + 30 <= 38*10"
 ],
 "deri-anahtar-cani": [
 "iki yanda delik: 2*(2 + 1 + 20) == 46",
@@ -473,7 +850,9 @@
 "dört köşe: 4*29 == 116",
 "uzun yanda pay, mm: (460 - 420) / 2 == 20",
 "kısa yanda pay 2 cm'ye yakın, mm: (340 - 297) / 2 <= 22",
-"bir köşenin ipi, cm: (14+14)*4*4/10 + 40 <= 90"
+"bir köşenin ipi, cm: (14+14)*4*4/10 + 40 <= 90",
+"köşegen cetvele sığar, cm: 46*46 + 34*34 <= 60*60",
+"iki kare ve bir yedek, cm: 3*7 <= 24"
 ],
 "deri-kalemlik": [
 "deri boyu, mm: 236 + 2 == 238",
@@ -487,7 +866,7 @@
 "dikdörtgen çevresi: 2*(15/5 + 25/5) == 16",
 "takviye, mm: 5 + 25 + 5 == 35",
 "dört uç: 4*16 == 64",
-"ip, mm: 16*5*4 + 400 <= 800",
+"ip, mm (çevre ve ikinci kez dikilen 3 aralık): (16 + 3)*5*4 + 400 <= 800",
 "deri eni yeter, cm: 2*2.5 + 3.5 <= 10"
 ],
 "deri-omuz-cantasi": [
@@ -727,7 +1106,7 @@
 ],
 "dokuma-bulut-pano": [
 "çizgi sayısı: (26.5 - 3.5) / 1 + 1 == 24",
-"çözgü yeter: 24 * 2 * (40 + 2) + 40 <= 22 * 100",
+"çözgü yeter: 24 * 2 * (40 + 2) + 15 + 40 <= 22 * 100",
 "yün şerit: 4 * 35 == 1.4 * 100",
 "halka: 3 * 24 / 2 == 36",
 "halka sırası ipi, halka başına 5 cm: 23 + 12 * 5 + 10 <= 100"
@@ -762,7 +1141,8 @@
 "çözgü yeter: 22 * 18 + 21 * 0.5 + 2 * 15 <= 6 * 100",
 "kart sığar: 10.5 - 2 * 0.5 >= 8.5",
 "2 cm düğme 7 cm cebin içinde kalır: 5.5 + 2 / 2 <= 7",
-"yeşil ip, 1 cm'de 5 sıra: 14 * 5 * 10.5 * 1.2 + 2 * 40 <= 14 * 100"
+"yeşil ip, 1 cm'de 5 sıra: 14 * 5 * 10.5 * 1.2 + 2 * 40 <= 14 * 100",
+"hardal uç: ortaya 5,25 + iki tur halka + 1 cm geçiş + 3 cm gizleme + tutma payı: 5.25 + 2*5 + 1 + 3 + 8 <= 30"
 ],
 "dokuma-pipet-bileklik": [
 "pipet parçası: 3 * 20 / 10 >= 5",
@@ -1024,7 +1404,7 @@
 "iki etiket ve paylar (mm): 4 + 2*70 + 4 == 148",
 "etiket boyu (mm): 27 + 13 == 40",
 "çerçeve eni (mm): 70 - 2*3 == 64",
-"çerçeve boyu (mm): 40 - 2*3 == 34",
+"gölge harf arasına sığar (mm): 5 > 1 + 2",
 "başlangıç payı (mm): (70 - 30)/2 == 20"
 ],
 "kaligrafi-tebesir-pano": [
@@ -1112,6 +1492,165 @@
 "enine yaprak çevreyi örter: 2*(5.5 + 2.5) + 4 == 20",
 "yandan taşma: (10 - 8)/2 == 1"
 ],
+"kil-mermer-damla": [
+"levha alanı iki damlaya yeter mm2: 90*50 >= 2*25*35",
+"kil gramı levhaya yeter (1,8 g/cm3): (20+4+1)/1.8 >= 9*5*0.3",
+"halkanın içi delikten uca uzaklığı aşar: 8 - 2*1 > 4"
+],
+"kil-terrazzo-yarimay": [
+"yarım yükseklik: 4/2 == 2",
+"halkanın içi delik uzaklığından büyük: 8 - 2*1 > 4",
+"krem levha 7 cm daireye yeter (g): 25 >= 3.14*3.5*3.5*0.3*1.8"
+],
+"kil-aplike-cicek": [
+"taç yaprak sayısı: 2*3*5 == 30",
+"beyaz rulo boyu mm: 30*3 == 90",
+"yeşil yaprak: 2*6 == 12",
+"çiçek diskin içinde kalır mm: 21 + 10/2 < 30",
+"üst çiçek deliğe değmez mm: 13 - 10/2 > 4 + 2/2"
+],
+"kil-keten-dokulu-baklava": [
+"yarım boy: 2*22 == 44",
+"en: 16+16 == 32",
+"iki baklava 8 cm levhaya sığar mm: 2*32 <= 80",
+"halkanın içi delikten köşeye uzaklığı aşar: 10-2*1 > 6"
+],
+"kil-renk-gecisli-cubuk": [
+"çubuk levha enine sığar mm: 40 + 2*5 == 50",
+"üst üste kalınlık mm: 2*3 == 6",
+"6 mm'den 3 mm'ye açınca boy cm: 5*6/3 == 10",
+"kare başına kil yeter g: 20 >= 5*5*0.3*1.8"
+],
+"kil-minik-kiraz-kupe": [
+"kiraz ruloluğu mm: 4*9 == 36",
+"topun üstünde kalan tel mm: 40-11 == 29",
+"uzun sap: 29-9 == 20",
+"kısa sap: 29-5-9 == 15",
+"kırmızı kil yeter g: 10 >= 4*3.14*0.5*0.5*0.9*1.8"
+],
+"kil-portakal-dilimi": [
+"4 tam kesik: 2*4 == 8",
+"beyaz levha boyu mm: 4*24 + 70 <= 170",
+"çubuk kalınlığı (şeritlerle iç 21): 21 + 2*1 + 2*1.5 == 26",
+"incelince boy en az cm: 4*26*26/(20*20) >= 6.5",
+"dilim aralığı cm: 5-2 == 8-5"
+],
+"kil-cicek-cubuk-kolye": [
+"yaprak parçaları cm: 5*3 <= 16",
+"kaplı yaprak mm: 7 + 2*1.5 == 10",
+"çubuk mm: 7 + 2*10 + 2*2 == 31",
+"yarıya inince boy cm: 3*(31/15.5)*(31/15.5) == 12",
+"sağlam boy cm: 12 - 2*1.5 == 9"
+],
+"kil-simit-miknatis": [
+"susam rulosu mm: 40*2 == 80",
+"halka orta çapı 40 mm, çevresi en çok 13 cm: 3.14*4 <= 13",
+"simit dış çapı mm: 40 + 2*5 == 50",
+"kalınlık mm: 2*5 + 3 == 13",
+"peçetede yer mm: 55 >= 50"
+],
+"kil-yumurtali-tost": [
+"tost dış eni mm: 45 + 2*5 == 55",
+"kabuk rulosu çevreye yeter mm: 190 >= 4*45",
+"yumurta akı g: 6*2/3 == 4",
+"ekmek kili yeter g: 40 >= 5*5*0.5*1.8"
+],
+"kil-uyuyan-kedi": [
+"gri paylar g: 25+8+4+2+1+5 == 45",
+"gövde boyu cm: 3 + 2*0.5 == 4",
+"gövde kalınlığı cm: 2 + 2*0.5 == 3",
+"kuyruk kili yeter g: 4 >= 3.14*0.25*0.25*8*1.8"
+],
+"kil-minik-kaktus-saksi": [
+"saksı topu g: 20*3/4 == 15",
+"ağız rulosu mm: 100 >= 3.14*30",
+"kürdan mm: 15 + 15 == 30",
+"saksı ve kaktüs boyu cm: 2.5 + 28/10 >= 5"
+],
+"kil-cakil-not-tutucu": [
+"sap cm: 10 + 1.5 == 11.5",
+"sarmala kalan tel üç tura yakın cm: 22 - 11.5 <= 3.14*(0.8+1.2+1.6)",
+"taş boyu cm: 4 + 2*0.5 == 5",
+"taş yüksekliği cm: 1.5 + 2*0.5 == 2.5",
+"kil levhaya yeter g: 20+12+4 >= 6*6*0.5*1.8"
+],
+"kil-kavanoz-kalemlik": [
+"cam çevresi: 3.14*7 <= 22",
+"bindirme: 25 - 22 == 3",
+"camda açık kalan: 9 - 8.5 == 0.5",
+"oluk sayısı: 3.14*(7+2*0.5) // 1 == 25",
+"kuruma: 12 + 36 == 48"
+],
+"kil-kuru-cicek-vazosu": [
+"taban fitili: 3.14*(8-1) <= 22",
+"boy: 12*0.8 + 0.7 <= 10.5",
+"altıncı kat: 6*0.8 + 0.7 == 5.5",
+"kat başına kısalma: 3.14*2*0.2 <= 1.3",
+"ağız: 8 - 2*1 - 6*2*0.2 <= 3.7"
+],
+"kil-ay-duvar-askisi": [
+"ip toplamı: 5*25 + 60 <= 200",
+"delik: 4*2 + 1 == 9",
+"iki daire yan yana: 2*8 + 0.5 <= 18",
+"askı boyu: 5*8 + 4*2 == 48",
+"bir düğüm ipi: 2*(1+2+1) + 2*8 <= 25"
+],
+"kil-yaprak-baskili-tabak": [
+"kil: 400 + 100 == 500",
+"kesme payı: 17 - 16 >= 1",
+"plaka ağırlığı: 3.14*8.5*8.5*0.6*1.7 <= 400",
+"yaprak sığar: 13 + 1 <= 16",
+"kuruma: 24 + 48 == 72"
+],
+"kil-yuzuk-konileri": [
+"folyo: 20 + 30 + 40 <= 100",
+"ilk koni kenardan: 3 - 3/2 == 1.5",
+"koni aralığı: 7.5 - 3 - 3 == 1.5",
+"son koni: 12 + 3/2 + 1.5 == 15",
+"altlık kili: 15*7*0.8*1.7 <= 280"
+],
+"kil-gunes-saksi-cubugu": [
+"ışın boyu: 9/2 - 5/2 == 2",
+"gömülü çubuk: 5/2 + 1 == 3.5",
+"açıkta kalan çubuk: 25 - 3.5 - 8 >= 5",
+"plaka: 2*9 + 1 <= 20",
+"kil: (20*10*0.5)*1.7 <= 250"
+],
+"kil-dantel-yildiz-susler": [
+"üç yıldız ve iki ara: 3*7 + 2*0.5 <= 23",
+"iki sıra: 2*7 + 0.5 <= 16",
+"kil: 23*16*0.5*1.7 <= 340",
+"kurdele: 6*20 == 120",
+"ilmek: 20/2 - 2 == 8"
+],
+"kil-tuz-hamuru-evler": [
+"hamur: 200 + 100 + 100 == 400",
+"ev boyu: 5 + 3 == 8",
+"dört ev yan yana: 4*5 <= 21",
+"iki sıra: 2*8 <= 17",
+"ip: 8*20 == 160"
+],
+"kil-benekli-boncuk-kolye": [
+"boncuk sayısı: 1 + 2 + 2 + 2 == 7",
+"sucuk: 2 + 2*1.3 + 2*0.8 + 2*0.5 == 7.2",
+"kil: 3.14*1*1*7.2*1.7 <= 60",
+"ip: 70 + 8*1.5 + 2*6 <= 110",
+"dizili boncuklar: 2.2 + 2*2 + 2*1.7 + 2*1.4 == 12.4"
+],
+"kil-makas-kirpi": [
+"gövde: 5 + 2*1 == 7",
+"diken sıraları: 5*0.8 == 4",
+"sırt: 2 + 5*0.8 <= 7 + 1.5",
+"diken derinliği: 5 < 8",
+"kil: 4.19*5.5*5.5*5.5/8*1.7 <= 250"
+],
+"kil-noktali-cerceve": [
+"pencere: 15 - 2*3 == 9",
+"nokta karesi: 15 - 2*1.5 == 12",
+"nokta sayısı: 4*12/1.5 == 32",
+"kenar noktaları: 4 + 4*7 == 32",
+"cep: 12 - 2*0.5 == 11"
+],
 "makrome-dugum-ornekleyici": [
 "uç sayısı: 8*2 == 16",
 "kesilen ip (cm): 8*180 + 50 <= 1500",
@@ -1123,7 +1662,8 @@
 "örnekte giden ip: 100 - 48 == 52",
 "düğüm başına: 52/10 == 5.2",
 "örnek kesim: (20*5.2 + 16)*2 == 240",
-"toplam ip (cm): 60 + 200 <= 300"
+"toplam ip (cm): 60 + 200 <= 300",
+"şerit karta sığar (üst düğüm + şerit + alt düğüm + uç): 1 + 10 + 1 + 2 <= 15"
 ],
 "makrome-halka-sus": [
 "uç sayısı: 10*2 == 20",
@@ -1135,11 +1675,12 @@
 ],
 "makrome-burgulu-dal": [
 "bacaklar: 50 + 110 == 160",
-"krem ip (cm): 10*160 + 60 <= 1700",
+"krem ip (cm): 10*160 + 90 <= 1800",
 "tarçın ip (cm): 8*160 <= 1300",
 "nokta aralığı: 8*3.5 == 28",
 "saçak uçları: 9*4 == 36",
-"orta burgu: 26/2 == 13"
+"orta burgu: 26/2 == 13",
+"askı ipi iki başa yetişir (baş başına 17 cm sarım ve düğüm): 90 - 2*17 >= 40"
 ],
 "makrome-baklava-serit": [
 "uçlar: 6*2 == 12",
@@ -1150,11 +1691,13 @@
 ],
 "makrome-buyuk-pano": [
 "uçlar: 24*2 == 48",
-"ip (cm): 24*280 + 100 <= 7000",
+"ip (cm): 24*280 + 150 <= 7000",
 "ikinci sıra: 11*4 + 2*2 == 48",
 "son sıra: 2*22 + 4 == 48",
 "düğüm toplamı: 12*13/2 == 78",
-"çubuk: 36 + 2*12 == 60"
+"çubuk: 36 + 2*12 == 60",
+"askı ipi (baş başına 26 cm sarım ve düğüm): 150 - 2*26 >= 60",
+"V ipi en çok (çubuk ucundan ortaya iki kol): (65 + 60/2)*2 <= 200"
 ],
 "makrome-boncuklu-aski": [
 "uçlar: 4*2 == 8",
@@ -1204,6 +1747,184 @@
 "toplam bağ: 18*5 == 90",
 "toplam boy: 4 + 10 + 4 == 18"
 ],
+"makrome-raf-askisi": [
+"kesilen ip (cm): 4*220 <= 900",
+"bitmiş boyun 4 katı: 4*(6 + 28 + 8 + 12) <= 220",
+"ön bacak eğik kenara yetiyor: 25*25 + 12*12 <= 28*28",
+"tahtanın yarı eni ve kalınlığı: 12/2 + 1.5 <= 8",
+"askı aralığı: 40 - 2*5 == 30"
+],
+"makrome-duvar-cebi": [
+"kesilen ip (cm): 12*200 + 2*60 + 50 <= 2600",
+"toplam düğüm: 8*6 + 8*5 == 88",
+"ağ boyu (cm): 16*2 == 32",
+"ön + arka: 12 + 20 == 32",
+"4 kat kuralı: 4*(32 + 8) <= 200"
+],
+"makrome-ayna-askisi": [
+"kesilen ip (cm): 16*160 + 2*180 <= 3000",
+"halka dışında kalan ayna: (20 - 14)/2 == 3",
+"uç sayısı: 16*2 == 32",
+"uçlar gruplara bölünüyor: 32/4 == 8",
+"şeridin bir ucu yetiyor: 12*5.2 + 10 <= 180/2"
+],
+"makrome-yarim-ay": [
+"kesilen ip (cm): 13*100 + 160 + 80 + 40 + 30 <= 1700",
+"uç sayısı: 14*2 == 28",
+"bir sıradaki bağ: 28 - 1 == 27",
+"4 kat kuralı: 4*(10 + 8) <= 100",
+"taşıyıcı bacak: 110 + 50 == 160"
+],
+"makrome-gokkusagi": [
+"halat (cm): 27 + 32 + 37 <= 100",
+"yeşil ip yetiyor: 19*14 <= 320",
+"hardal ip yetiyor: 24*14 <= 400",
+"kiremit ip yetiyor: 29*14 + 30 <= 550",
+"orta kemerin halatı: 24 + 2*4 == 32"
+],
+"makrome-perde-bagi": [
+"kesilen ip (cm): 4*270 <= 1100",
+"düğüm sayısı: 15*2 + 15*1 == 45",
+"şerit boyu (cm): 30*1.5 == 45",
+"4 kat kuralı: 4*(45 + 2*4) <= 270",
+"çalışan uç yetiyor: 15*5.2 + 15*2 + 10 <= 133"
+],
+"makrome-pecete-halkasi": [
+"bir parçanın boyu (cm): 2*8 == 16",
+"parça sayısı: 4*12 == 48",
+"kesilen ip (cm): 48*16 <= 800",
+"4 kat kuralı: 4*4 <= 16"
+],
+"makrome-sise-kilifi": [
+"kesilen ip (cm): 12*130 + 40 + 60 <= 1700",
+"ağ boyu (cm): 8*(1.5 + 1) == 20",
+"omuzdan masaya (cm): 20 + 0.5 + 1.5 == 22",
+"4 kat kuralı: 4*22 <= 130",
+"bir turdaki düğüm: 24/4 == 6"
+],
+"makrome-file-canta": [
+"kesilen ip (cm): 16*180 <= 2900",
+"uç sayısı: 16*2 == 32",
+"bir turdaki düğüm: 32/4 == 8",
+"toplam düğüm: 2*11 + 6*8 + 8 == 78",
+"4 kat kuralı: 4*(27 + 1 + 8) <= 180"
+],
+"makrome-yildiz-sus": [
+"kesilen ip (cm): 15*60 <= 1000",
+"uç sayısı: 15*2 == 30",
+"bağ sayısı: 5*(2 + 2 + 1) == 25",
+"kol ucu ve askı 4 kat: 4*(5 + 6) <= 60"
+],
+"makrome-canta-sapi": [
+"kesilen ip (cm): 2*650 <= 1350",
+"bir bölüm (cm): 4*1.5 + 1.5 == 7.5",
+"askı boyu (cm): 10*7.5 == 75",
+"düğüm sayısı: 10*4 == 40",
+"4 kat kuralı: 4*(75 + 3) <= 650"
+],
+"makrome-servis-altligi": [
+"kesilen ip (cm): 32*130 + 2*60 <= 4300",
+"düğüm sayısı: 4*8 + 3*7 == 53",
+"ağ boyu (cm): 7*(1.5 + 1.5) == 21",
+"4 kat kuralı: 4*(21 + 1.5 + 2 + 2*3) <= 130",
+"taşıyıcı: 32 + 2*14 == 60"
+],
+"mozaik-bardak-alti": [
+"bir sıra: 8*10 + 7*2 == 94",
+"kenar payıyla taban mm: 94 + 2*3 == 100",
+"halkalar: 28 + 20 + 12 + 4 == 64",
+"iki taban: 2*64 == 128",
+"turkuaz yeter: 2*(28+12) <= 84",
+"beyaz yeter: 2*(20+4) <= 52"
+],
+"mozaik-seritli-tepsi": [
+"sol bölüm mm: 2 + 4*20 + 3*2 + 2 == 90",
+"sağ bölüm mm: 2 + 9*20 + 8*2 + 2 == 200",
+"uzunluk mm: 90 + 10 + 200 == 300",
+"en mm: 9*20 + 8*2 + 2*2 == 200",
+"şerit aralığı mm: (196 - 16*10) / 15 == 2.4",
+"toplam karo: 36 + 81 + 16 == 133"
+],
+"mozaik-ayna-cercevesi": [
+"dış sıra mm: 13*20 + 12*3 + 2*2 == 300",
+"çerçeve eni mm: 2 + 43 + 5 == 50",
+"iki sıra mm: 2*20 + 3 == 43",
+"karo sayısı: 4*4 + 4*9*2 == 88",
+"kenarda her renk: 9*2 / 3 == 6",
+"koyu yeşil yeter: 4*4 <= 18"
+],
+"mozaik-bantli-saksi": [
+"çevre mm: 377 // 12 == 31",
+"artan mm: 377 - 31*12 == 5",
+"kuşak yüksekliği mm: 4*10 + 3*2 == 46",
+"toplam karo: 4*31 == 124",
+"üst bant sığar mm: 30 + 46 + 25 <= 120",
+"lacivert yeter: 2*31 <= 66"
+],
+"mozaik-kapi-numarasi": [
+"en mm: 16*10 + 15*2 + 2*5 == 200",
+"boy mm: 11*10 + 10*2 + 2*5 == 140",
+"iki hane sütunu: 3 + 4 + 2 + 4 + 3 == 16",
+"üç hane sütunu: 3*4 + 4*1 == 16",
+"8 rakamı: 3*4 + 4*2 == 20",
+"28 örneği zemin: 16*11 - (16 + 20) == 140"
+],
+"mozaik-foto-cercevesi": [
+"en mm: 14*10 + 13*2 + 2*2 == 170",
+"boy mm: 18*10 + 17*2 + 2*3 == 220",
+"yan kol mm: 2 + 34 + 4 == 40",
+"üst kol mm: 3 + 34 + 3 == 40",
+"toplam karo: 14*18 - 8*12 == 156",
+"mavi: 16 + 2*3*8 + 2*3*12 == 136"
+],
+"mozaik-yelkenli-pano": [
+"karolu kare mm: 12*10 + 11*2 == 142",
+"levha mm: 142 + 2*4 == 150",
+"ızgara mm: 12*12 == 144",
+"bant eni mm: 3*50 - 2*2 == 146",
+"açık mavi: 12+8+7+8+7+6+11+4 == 63",
+"toplam karo: 63 + 6 + 15 + 4 + 14 + 18 + 24 == 144"
+],
+"mozaik-cam-portakal": [
+"gözler: 8 + 1 + 2 == 11",
+"kabuk eni mm: 10*(5 - 4.2) == 8",
+"yan boşluk cm: (13 - 2*5) / 2 == 1.5",
+"yaprak üstü sığar cm: 8 + 5 + 3 <= 17"
+],
+"mozaik-cam-gunbatimi-fener": [
+"renk kuşağı cm: 3*4 == 12",
+"bant yeri cm: 14 - 12 == 2",
+"kuruma saati: 2 + 2 + 24 == 28"
+],
+"mozaik-cam-noktali-vazo": [
+"bölmeler: 2*2*2 == 8",
+"beyaz: 8*8 == 64",
+"turkuaz: 8*12 == 96",
+"altın sıralar: 8*4*2 == 64",
+"toplam nokta: 8 + 64 + 96 + 64 == 232",
+"çiçek bölmeye sığar mm: 2*12 + 3 <= 30"
+],
+"mozaik-cam-ucan-balon": [
+"balon çapı cm: 2*6 == 12",
+"orta dilim cm: 2*1.2 == 2.4",
+"yan dilim cm: 3.6 - 1.2 == 2.4",
+"kenar dilim cm: 6 - 3.6 == 2.4",
+"kâğıda sığar cm: 9 + 6 + 3 + 2 <= 29.7"
+],
+"mozaik-cam-buzlu-sise": [
+"çevre cm: 7.5 * 3.14 == 23.55",
+"iki halka ve bindirme cm: 2*(23.6 + 1) <= 100",
+"ara cm: 13 - (3 + 1) == 9",
+"üst halka gövdede cm: 13 + 1 <= 16",
+"kuruma saati: 1 + 1 + 24 == 26"
+],
+"mozaik-cam-dag-panosu": [
+"en cm: 18 + 2*1 == 20",
+"boy cm: 23 + 2*1 == 25",
+"güneş üstü sığar cm: 19 + 2.5 <= 23",
+"güneş dağa değmez cm: 19 - 2.5 > 15",
+"gözler: 1 + 4 + 2 + 2 + 2 == 11"
+],
 "mum-teneke-lavanta": [
 "esans: 240*6/100 == 14.4",
 "merkez: 3.75*2 == 7.5",
@@ -1212,8 +1933,8 @@
 ],
 "mum-egik-dokum": [
 "eğik katın ortalama yüksekliği: (1+5)/2 == 3",
-"ilk kat gramı: 3.14*3.5*3.5*3*0.87 >= 100",
-"toplam yükseklik: (100+100)/0.87/(3.14*3.5*3.5) <= 6.1",
+"ilk kat için 110 g yeter: 3.14*3.5*3.5*3*0.9 <= 110",
+"toplam yükseklik: 3 + 100/0.87/(3.14*3.5*3.5) <= 6.1",
 "tepeyi örtme: 6 - 5 == 1"
 ],
 "mum-genis-iki-fitil": [
@@ -1231,7 +1952,8 @@
 "mum-kabarcikli-kup": [
 "suyun mum karşılığı: 150*0.87 <= 131",
 "toplam mum: 130+10 == 140",
-"fitil boyu: 2+6+8 == 16"
+"fitil boyu: 2+6+8 == 16",
+"2 mm boşlukla kapta kalan: 140 - (150 - 6*6*0.2)*0.87 >= 10"
 ],
 "mum-oluklu-sutun": [
 "esans: 210*5/100 == 10.5",
@@ -1240,10 +1962,11 @@
 "fitil boyu: 2+12+8 == 22"
 ],
 "mum-balmumu-daldirma": [
-"fitil: 3+10+5 == 18",
+"fitil: 3+10+12 == 25",
 "daldırış: 8+17 == 25",
 "balmumu derinliği: 450/0.87/(3.14*3.5*3.5) >= 13",
-"iki mumdan sonra derinlik: 13 - 2*3.14*1*1*10/(3.14*3.5*3.5) >= 10"
+"iki mumdan sonra derinlik: 13 - 2*3.14*1*1*10/(3.14*3.5*3.5) >= 10",
+"erimiş mumla ağız arası: 18 - 450/0.87/(3.14*3.5*3.5) >= 4"
 ],
 "mum-asmali-koku": [
 "mum toplamı: 60+60 == 120",
@@ -1272,10 +1995,11 @@
 "mum: 3*60+5 == 185",
 "esans: 60*6/100 == 3.6",
 "mum yüksekliği: (60+3.6)/0.87/(3.14*2.5*2.5) <= 3.75",
-"kavanozlar kutuya sığar: 3*5.6 <= 19"
+"kavanozlar kutuya sığar: 3*5.6 <= 19",
+"kart kutuya sığar: 6.5 < 7"
 ],
 "mum-fitil-testi": [
-"mum: 3*130 == 390",
+"mum: 3*130+10 == 400",
 "mum yüksekliği: 130/0.87/(3.14*3*3) <= 5.4",
 "altlık boyu: 3*7+2*10 <= 45",
 "toplam yakma saati: 4*3 == 12"
@@ -1325,6 +2049,8 @@
 "sabun-terrazzo-dilim": [
 "renkli ve beyaz baz g: 3 * 20 + 240 == 300",
 "blok yüksekliği cm: 300 / 1.07 / (15 * 6) <= 3.15",
+"dört beyaz döküm g: 4 * 60 == 240",
+"60 g dökümün kalınlığı mm: 60 / 1.07 / (15 * 6) * 10 <= 6.3",
 "dilim sayısı: 15 / 3 == 5",
 "disk kalınlığı cm: 20 / 1.07 / (3.14 * 2.5 * 2.5) <= 1"
 ],
@@ -1378,7 +2104,7 @@
 "çatı: 2+4+6+8+10+12+14 == 56",
 "mavi duvar: 7*12 - 8 - 14 == 62",
 "kapı: 2 + 3*4 == 14",
-"kumaş kasnağa yeter: 8 + 2*3 <= 15"
+"kumaş, 1 cm halka kalınlığıyla yeter: 8 + 1 + 2*2.5 <= 15"
 ],
 "nakis-kar-tanesi-sus": [
 "çarpılar: 33 + 4 + 16 + 32 == 85",
@@ -1396,7 +2122,8 @@
 "üç yaprağın toplam eni: 2*2.8 + 1.6 == 7.2",
 "iki sıranın boyu: 2*4 + 2*0.5 == 9",
 "köşeler kasnağın içinde: 3.6*3.6 + 4.5*4.5 < 6.5*6.5",
-"yaprakçıklar: 3*2 + 1 == 7"
+"yaprakçıklar: 3*2 + 1 == 7",
+"uç yaprakçık damarın içinde kalır: 3.3 + 0.7 <= 4"
 ],
 "nakis-kir-cicekleri": [
 "kumaş eni: 10 + 2*5 == 20",
@@ -1426,7 +2153,7 @@
 "nakis-ay-yildiz": [
 "hilalin en kalın yeri: 3 - 2.6 + 0.6 == 1",
 "yıldızın uzun kolu: 2*0.8 == 1.6",
-"kumaş arkaya yeter: 13 + 2*3 <= 20",
+"kumaş, 1 cm halka kalınlığıyla yeter: 13 + 1 + 2*2.5 <= 20",
 "uzak yıldız kasnağın içinde: 3*3 + 2.4*2.4 < 5.5*5.5"
 ],
 "nakis-mendil-kose": [
@@ -1447,7 +2174,9 @@
 "ızgara: 4*2.5 == 10",
 "merkezler: 5 + 4 + 4 == 13",
 "yaylar: 5*4 + 4*2 + 4*1 == 32",
-"bir yön ipi: 16*3.93 + 3*5 + 10 <= 100"
+"bir yön ipi: 16*3.93 + 3*5 + 10 <= 100",
+"geri dikiş ipi: 3*(4*10 - 4) + 2*15 <= 2*75",
+"lacivert toplam: 2*75 + 50 <= 250"
 ],
 "nakis-dirsek-yamasi": [
 "kalıp boyu: 5 + 4 + 5 == 14",
@@ -1466,6 +2195,7 @@
 "5 destek kumaşa sığar: 5*3 <= 15",
 "destek yıldızı aşar: 3 >= 2 + 2*0.4",
 "mulina: 5*40 <= 250",
+"dikiş ipliği: 3*30 + 5*25 <= 300",
 "kollar: 4 + 4 == 8"
 ],
 "nakis-blackwork-pano": [
@@ -1473,7 +2203,8 @@
 "kenar: 40/5.5 <= 7.3",
 "çerçeve: 4*20 == 80",
 "elmaslar: 4*5 + 4*3 == 20 + 12",
-"kumaş kasnaktan taşar: 13 + 2*3 <= 20"
+"kumaş kasnaktan taşar: 13 + 2*3 <= 20",
+"çift kat büzgü ipi: 3.14*(13 + 2*3 - 2*1) + 15 <= 150/2"
 ],
 "nakis-punch-yastik": [
 "halkalar: 4*3.5 == 14",
@@ -1503,7 +2234,8 @@
 "kesim: 45 + 2*3 == 51",
 "kumaş: 50 + 2*5 == 60",
 "bir renk ip: 12*6 <= 90",
-"file: 45 - 2*1 == 43"
+"file: 45 - 2*1 == 43",
+"bir kare ipi: 15*15*(2*1 + 0.5) <= 600"
 ],
 "nakis-kurdele-gul": [
 "çubuk ipi: 3*40 <= 150",
@@ -1589,7 +2321,10 @@
 "kol yeri: 2*31 == 62",
 "kareler: 4+2+2 == 8",
 "boy: 2*24 == 48",
-"bağcık: 60-1 == 59"
+"bağcık: 60-1 == 59",
+"9 turluk kenar: 9*3 + 9-1 == 35",
+"9 turluk omuz ve boyun: 20+15 == 35",
+"9 turluk dış kenar: 8*35 + 4*15 == 340"
 ],
 "tig-granny-bebek-battaniye": [
 "7. tur grup: 7*4 == 28",
@@ -1687,14 +2422,16 @@
 "sıralar: 36 * 4 == 144",
 "boy, 10 cm'de 16 sıra: 144 / 16 * 10 == 90",
 "katlama: 25 + 40 + 25 == 90",
-"bindirme: 25 + 25 - 40 == 10"
+"bindirme: 25 + 25 - 40 == 10",
+"yan dikiş ipi (cm), 1 cm aralık, dikiş başına 3 cm: 40 * 3 + 2 * 15 <= 150"
 ],
 "sis-delikli-dalga-atki": [
 "en ilmekleri: 3 + 18 + 18 + 3 == 42",
 "delikli sıra: 18 - 3 - 3 + 6 == 18",
 "sıralar: 4 + 65 * 4 + 4 == 268",
 "boy, 10 cm'de 20 sıra: 268 / 20 * 10 == 134",
-"iğne: 2 * 5 + 2 * 10 == 30"
+"iğne: 2 * 5 + 2 * 10 == 30",
+"deneme: 3 * (2 + 1) == 9"
 ],
 "tig-tunus-ilk-bez": [
 "gidiş ilmekleri: 1 + 30 + 1 == 32",
@@ -1707,7 +2444,8 @@
 "en ilmekleri: 1 + 14 * 2 + 1 == 30",
 "sıralar: 13 + 13 + 8 == 34",
 "boy, 10 cm'de 14 sıra: 34 / 14 * 10 >= 24",
-"kapatma, ilk ilmek tığda: 1 + 13 + 2 + 1 + 13 == 30"
+"kapatma, ilk ilmek tığda: 1 + 13 + 2 + 1 + 13 == 30",
+"kapatılan dik ipler: 13 + 2 + 1 + 13 == 30 - 1"
 ],
 "tig-mozaik-servis": [
 "desen ilmekleri: 15 * 4 + 3 == 63",
@@ -1722,5 +2460,85 @@
 "sıra sonucu: 1 + 3 * (5 + 3 + 5 + 1) + 5 + 3 + 5 + 1 == 57",
 "sıralar: 11 * 6 == 66",
 "uzun kenar: 66 * 2 == 132"
+],
+"sepet-ilk-ahsap-taban": [
+"çözgü toplamı 6 m içinde: 17 * 32 <= 600",
+"üst kenara kalan boy üç aralık ve paya yeter: 32 - 11 - 6 >= 3 * 2.2 + 1 + 2",
+"delik sayısı tek: 17 % 2 == 1",
+"28 sıra 2 mm çubuk 6 cm duvara sığar: 28 * 2 <= 60"
+],
+"sepet-rattan-nihale": [
+"kol çubukları 3,5 m içinde: 8 * 40 <= 350",
+"kol sayısı: 8 * 2 == 16",
+"bitmiş çap: 13 + 2 * 2.5 == 18",
+"halka ve sokma payı kalan boya sığar: 20 - 13 / 2 >= 12"
+],
+"sepet-hac-tabanli": [
+"taban çubukları 1 m içinde: 6 * 13 <= 100",
+"çözgü sayısı: 11 * 2 + 1 == 23",
+"çözgü boyu 7 m içinde: 23 * 28 <= 700",
+"kenara kalan boy beş aralığa yeter: 28 - 5 - 8 >= 5 * 1.95 + 1 + 2",
+"üst ağızda çözgü aralığı 2 cm altında: 14 * 3.14 / 23 <= 2"
+],
+"sepet-cizgili-tepsi": [
+"çözgü 10,5 m içinde: 36 * 27 <= 1050",
+"çizgi sayısı: 36 / 3 == 12",
+"üst kenara kalan boy dört aralığa yeter: 27 - 9 - 0.6 - 4 >= 4 * 2.2 + 1 + 2",
+"üç çubuktan ikisi doğal: 2 * 10 == 20"
+],
+"sepet-oval-ekmeklik": [
+"taban çubukları 2,2 m içinde: 7 * 14 + 3 * 28 <= 220",
+"kol sayısı: 7 * 2 + 3 * 2 == 20",
+"çözgü sayısı: 10 * 1 + 4 * 2 + 6 * 2 == 30",
+"çözgü boyu 8,5 m içinde: 30 * 26 <= 850",
+"üstte kalan boy: 26 - 5 - 7 == 14"
+],
+"sepet-gazete-rulosu": [
+"şerit sayısı: 4 * 2 * 5 == 40",
+"çözgü ve örgü: 17 + 23 == 40",
+"taban işaretleri çevreye sığar: 17 * 2.6 <= 14 * 3.1416 + 0.3",
+"örgü boyu 23 rulodan çıkar: 14 * 50 <= 23 * (35 - 2.5)",
+"tutkal: 50 <= 100"
+],
+"sepet-kagit-ip-altlik": [
+"kâğıt ip: 3 * 3 == 9",
+"çap 15 cm alanı 180 cm örgüyle dolar: 3.1416 * 15 * 15 / 4 <= 180",
+"tur sayısı: 7 * 2 * 1 + 1 == 15"
+],
+"sepet-kraft-serit-kutu": [
+"şerit eni kâğıda sığar: 8 * 8 + 6 == 70",
+"kısa şerit sayısı: 4 * 1 + 4 * 2 == 12",
+"uzun ve kısa parça 100 cm'ye sığar: 40 + 53 <= 100",
+"kısa şerit boyu: 12 + 2 * (8 + 6) == 40",
+"üst uç üç halka boyu: 3 * 2 == 6"
+],
+"sepet-halat-kase": [
+"taban turları: 6 * 2 * 0.8 <= 10",
+"ağız çapı: 10 + 2 * 8 * 0.4 >= 16",
+"halat, taban ve ortalama 13 cm çaplı 8 tur: 0.98 + 8 * 0.41 <= 5.5",
+"iplik, 4,3 m dikişte 1,5 cm arayla 5 cm: 4.3 / 1.5 * 5 <= 18"
+],
+"sepet-halat-saksi-kilifi": [
+"karton boyu, 13 cm çap ve bindirme: 13 * 3.1416 + 1.2 <= 42.1",
+"çizgiler kartona sığar: 2 + 11 * 3.4 + 2.6 == 42",
+"birleşim yerindeki aralık da aynı: 2 + 2.6 - 1.2 == 3.4",
+"iplik: 12 * 110 <= 1400",
+"halat, 14 cm orta çapta 12 tur: 12 * 0.44 <= 6",
+"yükseklik: 12 * 1 == 12"
+],
+"sepet-jut-supla": [
+"çap: 14 * 2 == 28",
+"halka aralığı: 20 * 4.4 == 88",
+"çevre: 28 * 3.1416 <= 88.1",
+"halkalar için halat: 20 * 7 == 140",
+"toplam halat 8,5 m içinde: 28 * 28 * 3.1416 / 4 + 20 * 7 <= 850",
+"bitmiş çap, en geniş halkayla: 28 + 2 * 2.5 == 33"
+],
+"sepet-duvar-cebi": [
+"taban boyu: 8 + 2 * 2 == 12",
+"taban eni: 2 + 2 * 2 == 6",
+"halat, askı ve 14 duvar turu 5,5 m içinde: 35 + 64 + 14 * 28 + 10 <= 550",
+"ağız sarımı 3 mm iple: 93 * 3 <= 280",
+"renkli ip: 2 * 3.5 == 7"
 ]
 }
