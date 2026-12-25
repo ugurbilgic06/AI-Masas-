@@ -1290,4 +1290,49 @@ input.alan:disabled {
   --tabak-isik: radial-gradient(circle at 34% 26%, #f7f3ea 0%, #ece6da 40%, #d3cbbe 76%, #b5ab9e 100%);
   --tabak-golge: inset 0 2px 1px rgb(255 255 255 / 80%), inset 0 -3px 5px rgb(40 20 20 / 30%), 0 2px 3px rgb(6 2 4 / 45%), 8px 24px 42px rgb(6 2 4 / 62%);
   --tabak-oyuk: inset 3px 6px 12px rgb(60 34 30 / 26%), inset -2px -3px 5px rgb(255 255 255 / 60%), 0 0 0 1px rgb(255 255 255 / 40%);
+/* Harita ve Uyum: usturlap (pirinç levha, mine çanak, sedef boncuk), zerdeçal kâğıdı, mühür taşı. Işık sol üsttendir. */
+:root {
+  --pirinc-levha: conic-gradient(from 208deg, #8c672a, #d3ad5e 11%, #f4e2a8 19%, #c99e4c 30%, #8a6325 44%, #bd9142 58%, #ecd493 69%, #b98d3e 82%, #8c672a);
+  --pirinc-halka: conic-gradient(from 28deg, #a47a33, #e3c274 14%, #f6e7b4 22%, #cfa552 35%, #956c2b 50%, #c79c4b 63%, #eed698 72%, #b98d3e 86%, #a47a33);
+  --pirinc-kazi: #3d2807;
+  --pirinc-isik: #fbeec2;
+  --pirinc-tel: #e8cb84;
+  --pirinc-golge: inset 0 1px 1px rgb(255 247 218 / 90%), inset 0 -2px 3px rgb(61 40 7 / 60%), 0 2px 3px rgb(29 42 43 / 34%), 8px 18px 26px rgb(29 42 43 / 34%);
+  --pirinc-kabarik: inset 0 1px 1px rgb(255 247 218 / 95%), inset 0 -1px 2px rgb(61 40 7 / 55%), 0 1px 2px rgb(61 40 7 / 70%), 1px 3px 5px rgb(61 40 7 / 45%);
+  --mine: radial-gradient(circle at 36% 26%, #2f618d 0%, #1b4468 34%, #12304b 68%, #0c2236 100%);
+  --mine-golge: inset 0 4px 9px rgb(4 10 18 / 78%), inset 0 0 0 1px rgb(61 40 7 / 70%), 0 1px 0 rgb(255 247 218 / 75%);
+  --mine-renk: #1b4468;
+  --mine-soluk: #a9c3d8;
+  --mine-kirmizi: #ff9c86;
+  --mine-mavi: #a4d0f4;
+  --boncuk: radial-gradient(circle at 34% 26%, #ffffff 0%, #f8f2e4 32%, #dfd3ba 74%, #b5a581 100%);
+  --boncuk-altin: radial-gradient(circle at 34% 26%, #fffbe6 0%, #ffe08a 30%, #e0aa3c 72%, #9c6c1b 100%);
+  --boncuk-kirmizi: radial-gradient(circle at 34% 26%, #ffc9bd 0%, #d6483f 26%, #a3262a 66%, #6e1318 100%);
+  --boncuk-mavi: radial-gradient(circle at 34% 26%, #d7ecfb 0%, #5b95c6 26%, #2d5e86 66%, #173a59 100%);
+  --boncuk-yazi: #1d2a2b;
+  --boncuk-golge: 0 1px 1px rgb(4 10 18 / 45%), 2px 4px 5px rgb(4 10 18 / 45%);
+  --boncuk-secili: 0 0 0 2px #fbeec2, 0 2px 3px rgb(4 10 18 / 50%), 3px 6px 9px rgb(4 10 18 / 50%);
+  --zerdecal: linear-gradient(168deg, #f7dc96 0%, #efca73 52%, #e2b658 100%);
+  --zerdecal-yazi: #5a1512;
+  --zerdecal-cizgi: #a3262a;
+  --zerdecal-secili: #fbeec2;
+  --tas: linear-gradient(160deg, #fdfbf3 0%, #ece5d3 55%, #d6ccb4 100%);
+  --tas-golge: inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -5px 0 rgb(29 42 43 / 16%), 0 1px 2px rgb(29 42 43 / 30%), 4px 9px 14px rgb(29 42 43 / 26%);
+  --tas-secili: inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -5px 0 rgb(29 42 43 / 16%), 0 2px 4px rgb(29 42 43 / 26%), 8px 20px 26px rgb(29 42 43 / 34%);
+  --tas-yazi: #1d2a2b;
+  --marka-kirmizi: linear-gradient(170deg, #c23b3a 0%, #a3262a 56%, #8b1d21 100%);
+  --kubbe: radial-gradient(circle at 34% 24%, rgb(255 255 255 / 48%) 0%, transparent 46%);
+  --kazi: inset 0 2px 3px rgb(60 6 8 / 55%), 0 1px 0 rgb(255 255 255 / 70%);
+  --atlas: linear-gradient(118deg, rgb(255 255 255 / 34%) 0%, transparent 26%, rgb(0 0 0 / 16%) 44%, rgb(255 255 255 / 26%) 62%, transparent 82%);
+  /* Tabak resminin gölgesi kare kenarda kesilmesin: dışa doğru erir. */
+  --tabak-solma: radial-gradient(54% 58% at 50% 48%, #000 85%, transparent 100%);
+  --gece: linear-gradient(170deg, #24547d 0%, #173a59 48%, #0f2539 100%);
+}
+
+:root[data-gorunum="koyu"] {
+  --pirinc-golge: inset 0 1px 1px rgb(255 247 218 / 80%), inset 0 -2px 3px rgb(61 40 7 / 65%), 0 2px 3px rgb(12 4 6 / 55%), 8px 18px 28px rgb(12 4 6 / 58%);
+  --zerdecal: linear-gradient(168deg, #e6c67c 0%, #d9b25c 52%, #c69c46 100%);
+  --tas: linear-gradient(160deg, #f1eadc 0%, #ddd3bf 55%, #c4b89f 100%);
+  --tas-golge: inset 0 1px 0 rgb(255 255 255 / 70%), inset 0 -5px 0 rgb(12 4 6 / 24%), 0 1px 2px rgb(12 4 6 / 45%), 4px 9px 14px rgb(12 4 6 / 42%);
+  --tas-secili: inset 0 1px 0 rgb(255 255 255 / 70%), inset 0 -5px 0 rgb(12 4 6 / 24%), 0 2px 4px rgb(12 4 6 / 45%), 8px 20px 26px rgb(12 4 6 / 55%);
 }

@@ -3,9 +3,12 @@
   import { t } from "../dil/dil";
   import type { Kisi, Yer } from "../cekirdek/depo";
   import { geri, git, kisiKaydet, kisiler, kisiSil, ui } from "../cekirdek/uygulama.svelte";
-  import { tarihCoz, tzGecerli } from "../gok/zaman";
+  import { cisimKonumu } from "../gok/harita";
+  import { ISARET_SEMBOL } from "../gok/temel";
+  import { tarihCoz, tzGecerli, yereldenUtc } from "../gok/zaman";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
   import DogumFormu from "../tasarim/bilesenler/DogumFormu.svelte";
+  import SofraTabagi from "../tasarim/bilesenler/SofraTabagi.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   const eski = kisiler().find((k) => k.id === ui.kisiId) ?? null;
@@ -36,6 +39,8 @@
     if (new Date(d.yil, d.ay - 1, d.gun) > bugun) return t("That date is in the future.");
     return null;
   });
+  /** Tarih girilince tabağa o günün Güneş burcu işlenir. */
+  const glif = $derived(tarih && !tarihHatasi ? ISARET_SEMBOL[cisimKonumu("sun", yereldenUtc(tarih, (!saatYok && saat) || "12:00", yer && tzGecerli(yer.tz) ? yer.tz : "UTC")).isaret] : "");
   const hazir = $derived(!!ad.trim() && !!tarih && !tarihHatasi && (saatYok || /^\d{2}:\d{2}$/.test(saat)) && !!yer && tzGecerli(yer.tz));
   const eksik = $derived(
     !ad.trim() ? t("Add their name.") : !tarih ? t("Add their date of birth.") : !(saatYok || saat) ? t("Add their birth time, or tick “I don't know”.") : !yer ? t("Choose the city they were born in.") : null,
@@ -74,6 +79,7 @@
   </header>
 
   <div class="akis icerik">
+    <div class="tabak-yeri"><SofraTabagi {glif} /></div>
     <label class="alan-etiket" for="ks-ad">{t("Name")}</label>
     <input id="ks-ad" class="alan" maxlength="40" autocomplete="off" bind:value={ad} placeholder={t("Their name or a nickname")} />
 
@@ -120,6 +126,15 @@
   scroll-padding-block: 1rem;
 }
 
+.tabak-yeri {
+  width: min(46%, 11rem);
+  margin: -0.75rem auto 0;
+}
+
+.tabak-yeri + .alan-etiket {
+  margin-top: 0.25rem;
+}
+
 .alt-alan {
   display: grid;
   gap: 0.625rem;
@@ -144,9 +159,7 @@
 }
 
 .gizlilik {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--serit);
+  margin-top: 1.75rem;
 }
 
 .eylemler {
