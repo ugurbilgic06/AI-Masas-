@@ -25,41 +25,23 @@
         <Marka boyut={38} />
         {#if diller.length > 1}
           <button class="dil-dugme" onclick={() => panelAc("dil")} aria-label={`${t("Language")}: ${dilAdi}`}>
-            <Simge ad="dunya" boyut={18} />
             <span>{dilAdi}</span>
           </button>
         {/if}
       </header>
 
-      <!-- Masanın kendisi: fincan, kartlar ve harita tabağı. -->
-      <div class="masa" aria-hidden="true">
-        <span class="fincan"><Nesne tur="kahve" /></span>
-        <span class="kartlar"><Nesne tur="tarot" /></span>
-        <span class="tabak"><Nesne tur="harita" /></span>
-      </div>
+      <!-- Masanın kendisi: fincan, kartlar, usturlap ve paralar tek karede. -->
+      <div class="masa"><Nesne tur="sahne" /></div>
 
       <section class="bas">
         <p class="slogan">{t("Your cup, your cards, your sky.")}</p>
         <h1 class="h1">{t("A live guide that reads with you.")}</h1>
-        <ul class="nasil">
-          <li>
-            <b>{t("Show your coffee cup, tea leaves, tarot cards, coins or palm.")}</b>
-            <small>{t("Your guide looks through the camera and talks it through with you, out loud.")}</small>
-          </li>
-          <li>
-            <b>{t("Your birth chart, read three ways.")}</b>
-            <small>{t("Western, Vedic and Chinese astrology, plus numerology and the night sky you were born under.")}</small>
-          </li>
-          <li>
-            <b>{t("Your sky, every day.")}</b>
-            <small>{t("The Moon, retrogrades and the transits touching your own chart.")}</small>
-          </li>
-        </ul>
+        <p class="alt-yazi">{t("Your guide looks through the camera and talks it through with you, out loud.")}</p>
       </section>
     </div>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={() => (ui.onayAdim = 2)}>{t("Begin")}<Simge ad="ileri" boyut={22} /></button>
+      <button class="dugme" onclick={() => (ui.onayAdim = 2)}>{t("Begin")}</button>
       <small>{t("Your first {0} live minutes are free. No account needed.", ucretsizDk)}</small>
     </div>
   </div>
@@ -151,6 +133,8 @@
   justify-content: space-between;
   gap: 1rem;
   max-width: var(--okuma-genislik);
+  position: relative;
+  z-index: 1;
   min-height: 4.25rem;
   margin-inline: auto;
   padding: 0.625rem var(--kenar);
@@ -161,8 +145,12 @@
   align-items: center;
   gap: 0.4375rem;
   min-width: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 99px;
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
   color: var(--murekkep);
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 640;
   white-space: nowrap;
 }
@@ -172,35 +160,23 @@
   text-overflow: ellipsis;
 }
 
-/* Fincan masanın başına, kartlar sonuna doğru taşar; harita tabağı ikisinin arasında, önde. */
+/* Sahne ekranın iki kenarından hafifçe taşar: masaya eğilip bakıyormuş gibi. */
 .masa {
-  position: relative;
-  width: 100%;
-  max-width: 29rem;
-  aspect-ratio: 390 / 236;
-  margin-inline: auto;
+  width: min(112%, 31rem, calc(var(--ekran) * 0.56));
+  margin: -2.25rem 50% -1.25rem;
+  transform: translateX(-50%);
+  animation: yaklas 1100ms var(--egri) backwards;
 }
 
-.masa span {
-  position: absolute;
+:global([dir="rtl"]) .masa {
+  transform: translateX(50%);
 }
 
-.fincan {
-  top: 0;
-  inset-inline-start: -9%;
-  width: 57%;
-}
-
-.kartlar {
-  top: -4%;
-  inset-inline-end: -3%;
-  width: 54%;
-}
-
-.tabak {
-  bottom: 0;
-  inset-inline-start: 47%;
-  width: 27%;
+@keyframes yaklas {
+  from {
+    opacity: 0;
+    scale: 1.12;
+  }
 }
 
 .slogan {
@@ -225,32 +201,27 @@
   margin-top: 0.25rem;
 }
 
-.nasil,
 .maddeler {
   margin-top: 1.25rem;
 }
 
-.nasil li,
 .maddeler li {
   padding-block: 0.875rem;
   border-top: 1px solid var(--serit);
 }
 
-.nasil b {
-  display: block;
+.alt-yazi {
+  max-width: 34ch;
+  margin-top: 0.75rem;
+  color: var(--ikincil);
   font-size: 1.0625rem;
-  font-weight: 690;
-  line-height: 1.3;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
-.nasil small {
-  display: block;
-  margin-top: 0.25rem;
-  color: var(--ikincil);
-  font-size: 1rem;
-  line-height: 1.45;
-  text-wrap: pretty;
+.giris .bas {
+  position: relative;
+  padding-top: 0;
 }
 
 .adimlar {

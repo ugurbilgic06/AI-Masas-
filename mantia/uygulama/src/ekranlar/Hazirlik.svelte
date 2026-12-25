@@ -18,13 +18,14 @@
   import Nesne from "../tasarim/bilesenler/Nesne.svelte";
   import RehberYuzu from "../tasarim/bilesenler/RehberYuzu.svelte";
   import OnayKutusu from "../tasarim/bilesenler/OnayKutusu.svelte";
+  import Acilir from "../tasarim/bilesenler/Acilir.svelte";
+  import { kondur } from "../tasarim/hareket";
   import { sigdir } from "../tasarim/sigdir";
 
   const tur = $derived(ui.tur as TurBilgisi);
   const rehber = $derived(rehberBul(kayit.ayar.rehber));
-  // Masadaki nesne ana ekrandaki gibidir: harita tabağında kişinin gezegenleri, numeroloji kâğıdında yaşam yolu sayısı.
+  // Numeroloji taşında ana ekrandaki gibi yaşam yolu sayısı yazar.
   const k = benimHaritam();
-  const noktalar = k ? (["sun", "moon", "venus", "mars"] as const).map((c) => 180 - k.harita.cisimler[c].boylam) : undefined;
   const mesaj = $derived(servisMesaji());
   const kalanDk = $derived(durum.kalan_sn == null ? null : Math.floor(durum.kalan_sn / 60));
   // Numeroloji ve harita sohbeti doğum bilgisinden okunur: profil yoksa önce o istenir (dakikalar boşa gitmesin).
@@ -94,10 +95,9 @@
   <div class="kaydir">
     <div class="icerik">
       <header class="giris">
+        <span class={["nesne-yeri", tur.id]} {@attach kondur}><Nesne tur={tur.id} sayi={k?.sayilar.yasamYolu ?? "?"} canli /></span>
         <h1 class="h1" {@attach sigdir()}>{tur.ad()}</h1>
-        <span class={["nesne-yeri", tur.id]}><Nesne tur={tur.id} {noktalar} sayi={k?.sayilar.yasamYolu ?? "?"} /></span>
         <p class="kisa">{tur.kisa()}</p>
-        <p class="gelenek">{tur.gelenek()}</p>
       </header>
 
       {#if tur.id === "tarot"}
@@ -130,7 +130,7 @@
         </section>
       {:else if elMi}
         <section class="bolum el-onay yuzey" bind:this={elBolumu} aria-labelledby="hz-el">
-          <h2 id="hz-el" class="h3"><Simge ad="kilit" boyut={19} />{t("Your hand, your choice")}</h2>
+          <h2 id="hz-el" class="h3">{t("Your hand, your choice")}</h2>
           {#if elKapali()}
             <p>{t("Palm reading isn't available in your state. Your other readings work as usual.")}</p>
           {:else}
@@ -149,19 +149,13 @@
 
       <section class="bolum">
         <label class="h3 niyet-baslik" for="hz-niyet">{tur.kamera ? t("Your question or intention") : t("What would you like to talk about?")}</label>
-        <textarea id="hz-niyet" class="alan" rows="3" maxlength="300" placeholder={t("Optional. You can also just say it out loud.")} bind:value={niyet}></textarea>
+        <textarea id="hz-niyet" class="alan" rows="2" maxlength="300" placeholder={t("Optional. You can also just say it out loud.")} bind:value={niyet}></textarea>
         <div class="oneriler">
           {#each ONERILER as o, i (i)}
             <button class="cip" onclick={() => (niyet = o())}>{o()}</button>
           {/each}
         </div>
       </section>
-
-      <ol class="adimlar">
-        {#each tur.hazirlik() as adim, i (i)}
-          <li><span class="no" aria-hidden="true">{i + 1}</span><span>{adim}</span></li>
-        {/each}
-      </ol>
 
       <section class="rehber" aria-label={t("Your guide")}>
         <RehberYuzu {rehber} boyut={54} />
@@ -170,13 +164,25 @@
           <b>{rehber.ad}</b>
           <small>{rehber.unvan()}</small>
         </div>
-        <button class="bag" onclick={() => panelAc("rehberSec")}>{t("Change")}</button>
+        <button class="dugme ince" onclick={() => panelAc("rehberSec")}>{t("Change")}</button>
       </section>
 
-      <p class="dil-ipucu">{t("Talk in any language you like. {0} answers in yours.", rehber.ad)}</p>
-      {#if hafizaVar()}
-        <p class="dil-ipucu">{t("{0} remembers your earlier readings from your journal.", rehber.ad)}</p>
-      {/if}
+      <div class="ayrintilar yuzey">
+        <Acilir baslik={t("Get ready")}>
+          <ol class="adimlar">
+            {#each tur.hazirlik() as adim, i (i)}
+              <li><span class="no" aria-hidden="true">{i + 1}</span><span>{adim}</span></li>
+            {/each}
+          </ol>
+        </Acilir>
+        <Acilir baslik={t("More")}>
+          <p class="gelenek">{tur.gelenek()}</p>
+          <p class="dil-ipucu">{t("Talk in any language you like. {0} answers in yours.", rehber.ad)}</p>
+          {#if hafizaVar()}
+            <p class="dil-ipucu">{t("{0} remembers your earlier readings from your journal.", rehber.ad)}</p>
+          {/if}
+        </Acilir>
+      </div>
       {#if !kayit.son_tur && !profilGerek && !kapali}
         <p class="dil-ipucu">{sesli ? t("Your phone will ask for the microphone so your guide can hear you.") : t("Your phone will ask for the camera and microphone so your guide can see and hear you.")}</p>
       {/if}
@@ -189,7 +195,6 @@
     {/if}
     {#if profilGerek}
       <button class="dugme" onclick={() => ayril("kurulum")}>
-        <Simge ad="harita" boyut={22} />
         {t("Add your birth details")}
       </button>
       <small>{tur.id === "sayi" ? t("Your numbers come from your birth date and full birth name.") : t("Your guide reads with your chart, and Today becomes about you.")}</small>
@@ -199,7 +204,6 @@
       <button class="dugme" onclick={() => ayril("abonelik")}>{t("Get minutes")}</button>
     {:else}
       <button class="dugme" disabled={kapali || !elHazir} onclick={basla}>
-        <Simge ad={sesli ? "mik" : "kamera"} boyut={22} />
         {tur.kamera ? t("Start live reading") : t("Start conversation")}
       </button>
       {#if elMi && elKapali()}
@@ -255,53 +259,47 @@
 }
 
 .giris {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-  align-items: center;
-  gap: 0 0.75rem;
+  text-align: center;
 }
 
-/* Nesne masanın kenarına doğru hafifçe taşar. */
+/* Nesne masadan alınıp öne konur: ekranın yarısı onundur. */
 .nesne-yeri {
-  justify-self: end;
-  width: calc(100% + 0.75rem);
-  max-width: 15rem;
-  margin-block: 0.25rem 1rem;
-  margin-inline-end: -0.75rem;
+  display: block;
+  width: min(72%, 18rem);
+  margin: -0.75rem auto 0.25rem;
 }
 
 .nesne-yeri.kahve,
 .nesne-yeri.tarot {
-  width: calc(100% + 1.75rem);
-  margin-inline-end: -1.75rem;
+  width: min(88%, 21rem);
 }
 
-.nesne-yeri.el,
-.nesne-yeri.sayi {
-  width: 90%;
-  margin-inline-end: 0;
-}
-
-.kisa,
-.gelenek {
-  grid-column: 1 / -1;
+.nesne-yeri.sayi,
+.nesne-yeri.el {
+  width: min(62%, 15rem);
 }
 
 .kisa {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.35;
-  text-wrap: pretty;
+  max-width: 32ch;
+  margin: 0.5rem auto 0;
+  color: var(--ikincil);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  text-wrap: balance;
 }
 
 .gelenek {
-  margin-top: 0.375rem;
   color: var(--ikincil);
   text-wrap: pretty;
 }
 
-.adimlar {
-  margin-top: 1.75rem;
+.ayrintilar {
+  margin-top: 1.5rem;
+  padding: 0.25rem 1rem;
+}
+
+.ayrintilar :global(.acilir + .acilir) {
+  border-top: 1px solid var(--cizgi);
 }
 
 .adimlar li {
@@ -309,7 +307,6 @@
   grid-template-columns: 1.25rem minmax(0, 1fr);
   gap: 0.75rem;
   padding-block: 0.8125rem;
-  border-top: 1px solid var(--serit);
   line-height: 1.45;
 }
 
@@ -362,24 +359,26 @@
   font-weight: 560;
 }
 
+/* Hazır sorular tek sırada, yana kaydırılır: ekranı doldurmaz. */
 .oneriler {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.75rem;
+  margin: 0.25rem calc(var(--kenar) * -1) 0;
+  padding: 0.5rem var(--kenar) 0.875rem;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .oneriler .cip {
-  text-align: start;
+  flex: none;
+  max-width: 78vw;
 }
 
 .rehber {
   display: flex;
   align-items: center;
   gap: 0.875rem;
-  margin-top: 1.75rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--serit);
+  margin-top: 1rem;
 }
 
 .rehber b {
@@ -394,7 +393,7 @@
   margin-top: 0.125rem;
 }
 
-.rehber .bag {
+.rehber .dugme {
   flex: none;
   max-width: 40%;
 }
@@ -423,12 +422,6 @@
   color: var(--uyari);
   font-size: 1rem;
   font-weight: 580;
-}
-
-@media (max-width: 359px) {
-  .giris {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.66fr);
-  }
 }
 
 @media (max-height: 560px) {

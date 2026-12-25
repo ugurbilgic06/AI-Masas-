@@ -26,7 +26,9 @@
   class={{ yonlu: !!ad && YONLU.has(ad) }}
 >
   {#each parcalar as s}
-    {#if s.p}
+    {#if s.f}
+      <path d={s.f} fill="currentColor" fill-rule="evenodd" stroke="none" />
+    {:else if s.p}
       <path d={s.p} />
     {:else if s.r}
       <rect x={s.r[0]} y={s.r[1]} width={s.r[2]} height={s.r[3]} rx={s.r[4]} />

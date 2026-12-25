@@ -1,13 +1,13 @@
 <script lang="ts">
-  // Rehberin yüzü: kendi renginde, kenarı porselen çizgili bir tabak ve simgesi (ay, yıldız, kuyruklu yıldız). Konuşurken halka nefes alır.
+  // Rehberin yüzü: mine işli madalyon (ay, yıldız, kuyruklu yıldız); tasarim/nesneler/uret.py ile çizilir. Konuşurken halka nefes alır.
   import type { Rehber } from "../../okuma/rehberler";
-  import Simge from "./Simge.svelte";
+  import { nesneResmi } from "./Nesne.svelte";
 
   let { rehber, boyut = 44, konusuyor = false }: { rehber: Rehber; boyut?: number; konusuyor?: boolean } = $props();
 </script>
 
 <span class={["yuz", rehber.id, { konusuyor }]} style:--boyut={`${boyut}px`} aria-hidden="true">
-  <Simge ad={rehber.simge} boyut={Math.round(boyut * 0.5)} kalinlik={1.7} />
+  <img src={nesneResmi(`rehber-${rehber.id}`, boyut <= 48)} alt="" draggable="false" />
 </span>
 
 <style>
@@ -18,18 +18,12 @@
   place-items: center;
   width: var(--boyut);
   height: var(--boyut);
-  border-radius: 50%;
-  background: var(--selene);
-  box-shadow: var(--rehber-golge);
-  color: var(--gok-yazi);
 }
 
-.orion {
-  background: var(--orion);
-}
-
-.nova {
-  background: var(--nova);
+/* Resimde madalyonun çevresinde gölge payı vardır: madalyonun kendisi kutuyu doldurur. */
+img {
+  width: 116%;
+  max-width: none;
 }
 
 .yuz::after {
@@ -37,9 +31,6 @@
   border-radius: 50%;
   content: "";
   pointer-events: none;
-}
-
-.yuz::after {
   inset: -5px;
   border: 2px solid var(--kamera-vurgu);
   opacity: 0;

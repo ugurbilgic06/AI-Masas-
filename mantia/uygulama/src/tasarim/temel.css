@@ -47,18 +47,28 @@
   --anahtar-dugme: #fbfaf5;
   --anahtar-acik: #a3262a;
 
-  --sayfa-isik: repeating-linear-gradient(0deg, rgb(127 159 160 / 24%) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(127 159 160 / 24%) 0 1px, transparent 1px 3px);
-  --kart-isik: linear-gradient(var(--beyaz), var(--beyaz));
-  --sicak-kart: linear-gradient(var(--beyaz), var(--beyaz));
-  --eylem-isik: linear-gradient(#1d2a2b, #1d2a2b);
+  --sayfa-isik: var(--ortu-isik), url('./nesne/ortu-acik.webp');
+  --kart-isik: linear-gradient(168deg, #fffefb 0%, #faf8f1 46%, #f3f0e6 100%);
+  --sicak-kart: var(--kart-isik);
+  --marka-isik: linear-gradient(170deg, #c23b3a 0%, #a3262a 56%, #8b1d21 100%);
+  --eylem-isik: linear-gradient(170deg, #33484a 0%, #1d2a2b 58%, #172223 100%);
   --bos-isik: none;
-  --panel-isik: linear-gradient(var(--beyaz), var(--beyaz));
-  --kart-golge: 0 4px 9px rgb(29 42 43 / 16%);
-  --yuksek-golge: 0 9px 22px rgb(29 42 43 / 24%);
-  --menu-golge: 0 -2px 0 rgb(29 42 43 / 12%);
-  --dugme-golge: none;
-  --alt-golge: 0 -4px 12px rgb(29 42 43 / 12%);
-  --secim-golge: none;
+  --panel-isik: var(--kart-isik);
+  --kart-golge: inset 0 1px 0 rgb(255 255 255 / 90%), 0 1px 1px rgb(29 42 43 / 14%), 0 4px 6px rgb(29 42 43 / 10%), 4px 14px 24px rgb(29 42 43 / 17%);
+  --yuksek-golge: inset 0 1px 0 rgb(255 255 255 / 90%), 0 2px 3px rgb(29 42 43 / 16%), 6px 22px 44px rgb(29 42 43 / 30%);
+  --menu-golge: inset 0 1px 0 rgb(255 255 255 / 90%), 0 -1px 1px rgb(29 42 43 / 8%), 0 -8px 22px rgb(29 42 43 / 15%);
+  --dugme-golge: inset 0 1px 0 rgb(255 255 255 / 26%), inset 0 -4px 0 rgb(0 0 0 / 38%), 0 1px 2px rgb(29 42 43 / 32%), 3px 8px 14px rgb(29 42 43 / 26%);
+  --alt-golge: inset 0 1px 0 rgb(255 255 255 / 90%), 0 -8px 22px rgb(29 42 43 / 15%);
+  /* Derinlik: örtünün üstüne düşen ışık, kâğıt düğme, basılınca kalan gölge, oyuk (alan ve seçim yatağı). */
+  --ortu-isik: radial-gradient(120% 70% at 12% -6%, rgb(255 255 255 / 46%) 0%, transparent 58%), radial-gradient(120% 60% at 100% 108%, rgb(29 42 43 / 17%) 0%, transparent 62%);
+  --kagit-dugme: inset 0 1px 0 rgb(255 255 255 / 95%), inset 0 -3px 0 rgb(29 42 43 / 9%), 0 1px 2px rgb(29 42 43 / 20%), 2px 6px 12px rgb(29 42 43 / 15%);
+  --basili-golge: inset 0 1px 0 rgb(255 255 255 / 20%), 0 1px 2px rgb(29 42 43 / 30%);
+  --oyuk: inset 0 1px 3px rgb(29 42 43 / 26%), inset 0 0 0 1px rgb(29 42 43 / 10%), 0 1px 0 rgb(255 255 255 / 55%);
+  --oyuk-zemin: rgb(29 42 43 / 9%);
+  --nesne-isik: none;
+  --buhar: rgb(255 255 255 / 78%);
+  --parilti: linear-gradient(115deg, transparent 38%, rgb(255 252 240 / 50%) 50%, transparent 62%);
+  --secim-golge: inset 0 1px 0 rgb(255 255 255 / 95%), 0 1px 2px rgb(29 42 43 / 26%), 1px 4px 8px rgb(29 42 43 / 18%);
   /* Masadaki nesneler (kod ile çizilir): porselen, telve, pirinç, çay, çizim kâğıdı ve mavisi, örtünün şeridi. */
   --serit: #7f9fae;
   --serit-doku: linear-gradient(90deg, transparent 5px, var(--serit) 5px calc(100% - 5px), transparent calc(100% - 5px));
@@ -98,6 +108,7 @@
   --gok-kirmizi: #e99685;
   --ay: #f5e5bf;
   --ay-karanlik: #141b2e;
+  --ay-golge: 0 1px 2px rgb(12 16 28 / 35%), 1px 4px 9px rgb(12 16 28 / 28%);
   --yildiz: #f6ebd1;
   --yildiz-tozu: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='229' height='151' viewBox='0 0 229 151'%3E%3Cg fill='%23f5e4bf'%3E%3Ccircle cx='19' cy='22' r='.8' opacity='.48'/%3E%3Ccircle cx='88' cy='12' r='.55' opacity='.31'/%3E%3Ccircle cx='172' cy='42' r='.8' opacity='.4'/%3E%3Ccircle cx='206' cy='17' r='1' opacity='.56'/%3E%3Ccircle cx='48' cy='107' r='.7' opacity='.4'/%3E%3Ccircle cx='131' cy='91' r='.55' opacity='.35'/%3E%3Ccircle cx='214' cy='130' r='.8' opacity='.5'/%3E%3Ccircle cx='106' cy='139' r='1' opacity='.35'/%3E%3Ccircle cx='17' cy='79' r='.55' opacity='.3'/%3E%3C/g%3E%3C/svg%3E");
 
@@ -165,11 +176,13 @@
   --sol: env(safe-area-inset-left, 0px);
   --sag: env(safe-area-inset-right, 0px);
   --kenar: clamp(1rem, 5.13vw, 2.25rem);
-  --menu: calc(max(4rem, 64px) + var(--alt));
+  --menu: calc(max(4.875rem, 78px) + var(--alt));
   --egri: cubic-bezier(0.22, 0.72, 0.28, 1);
   --hizli: 140ms;
-  --yaricap: 0.3125rem;
-  --kucuk-yaricap: 0.25rem;
+  /* Kâğıdın köşesi keskin, elle basılan şeyin köşesi yumuşaktır. */
+  --yaricap: 0.375rem;
+  --kucuk-yaricap: 0.5rem;
+  --dugme-yaricap: 0.875rem;
   --okuma-genislik: 44rem;
 }
 
@@ -226,18 +239,26 @@
   --anahtar-dugme: #371a22;
   --anahtar-acik: #f2b84b;
 
-  --sayfa-isik: repeating-linear-gradient(0deg, rgb(255 226 214 / 4%) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, rgb(255 226 214 / 4%) 0 1px, transparent 1px 3px);
-  --kart-isik: linear-gradient(var(--beyaz), var(--beyaz));
-  --sicak-kart: linear-gradient(var(--beyaz), var(--beyaz));
-  --eylem-isik: linear-gradient(#f9f0e6, #f9f0e6);
+  --sayfa-isik: var(--ortu-isik), url('./nesne/ortu-koyu.webp');
+  --kart-isik: linear-gradient(168deg, #5b333d 0%, #4d2a33 48%, #45252d 100%);
+  --sicak-kart: var(--kart-isik);
+  --marka-isik: linear-gradient(170deg, #ffd57c 0%, #f2b84b 56%, #d99a2e 100%);
+  --eylem-isik: linear-gradient(170deg, #fffaf2 0%, #f6eadd 60%, #ecdccb 100%);
   --bos-isik: none;
-  --panel-isik: linear-gradient(var(--beyaz), var(--beyaz));
-  --kart-golge: 0 4px 9px rgb(12 4 6 / 38%);
-  --yuksek-golge: 0 9px 22px rgb(12 4 6 / 50%);
-  --menu-golge: 0 -2px 0 rgb(12 4 6 / 30%);
-  --dugme-golge: none;
-  --alt-golge: 0 -4px 12px rgb(12 4 6 / 30%);
-  --secim-golge: none;
+  --panel-isik: var(--kart-isik);
+  --kart-golge: inset 0 1px 0 rgb(255 226 214 / 14%), 0 1px 1px rgb(12 4 6 / 35%), 0 4px 6px rgb(12 4 6 / 25%), 4px 14px 24px rgb(12 4 6 / 40%);
+  --yuksek-golge: inset 0 1px 0 rgb(255 226 214 / 14%), 0 2px 3px rgb(12 4 6 / 40%), 6px 22px 44px rgb(12 4 6 / 58%);
+  --menu-golge: inset 0 1px 0 rgb(255 226 214 / 14%), 0 -8px 22px rgb(12 4 6 / 38%);
+  --dugme-golge: inset 0 1px 0 rgb(255 255 255 / 90%), inset 0 -4px 0 rgb(120 76 62 / 34%), 0 1px 2px rgb(12 4 6 / 45%), 3px 8px 14px rgb(12 4 6 / 38%);
+  --alt-golge: inset 0 1px 0 rgb(255 226 214 / 14%), 0 -8px 22px rgb(12 4 6 / 38%);
+  --ortu-isik: radial-gradient(120% 70% at 12% -6%, rgb(255 206 176 / 15%) 0%, transparent 58%), radial-gradient(120% 60% at 100% 108%, rgb(10 2 4 / 42%) 0%, transparent 62%);
+  --kagit-dugme: inset 0 1px 0 rgb(255 226 214 / 18%), inset 0 -3px 0 rgb(12 4 6 / 24%), 0 1px 2px rgb(12 4 6 / 38%), 2px 6px 12px rgb(12 4 6 / 30%);
+  --basili-golge: inset 0 1px 0 rgb(255 255 255 / 40%), 0 1px 2px rgb(12 4 6 / 50%);
+  --oyuk: inset 0 1px 3px rgb(12 4 6 / 55%), inset 0 0 0 1px rgb(12 4 6 / 22%), 0 1px 0 rgb(255 226 214 / 8%);
+  --oyuk-zemin: rgb(12 4 6 / 26%);
+  --nesne-isik: brightness(0.9) saturate(1.04);
+  --buhar: rgb(255 240 228 / 46%);
+  --secim-golge: inset 0 1px 0 rgb(255 255 255 / 80%), 0 1px 2px rgb(12 4 6 / 45%), 1px 4px 8px rgb(12 4 6 / 35%);
 
   --serit: #7d4a4c;
   --levha: #e9e1d2;
@@ -366,6 +387,7 @@ button {
   touch-action: manipulation;
   transition:
     transform var(--hizli) var(--egri),
+    box-shadow var(--hizli) var(--egri),
     opacity var(--hizli) var(--egri);
 }
 
@@ -435,6 +457,8 @@ hr {
   padding: var(--ust) var(--sag) 0 var(--sol);
   background-color: var(--kagit);
   background-image: var(--sayfa-isik);
+  background-size: 100% 100%, 100% 100%, 144px 144px;
+  background-attachment: scroll;
   color: var(--murekkep);
   overscroll-behavior-y: contain;
   scroll-padding-block: calc(1rem + var(--ust)) calc(1.5rem + var(--alt));
@@ -523,9 +547,10 @@ button.ikon-dugme {
   width: 100%;
   min-height: 3.625rem;
   padding: 0.9375rem 1.25rem;
-  border: 2px solid var(--eylem);
-  border-radius: var(--kucuk-yaricap);
-  background: var(--eylem);
+  border: 0;
+  border-radius: var(--dugme-yaricap);
+  background: var(--eylem-isik);
+  box-shadow: var(--dugme-golge);
   color: var(--eylem-yazi);
   font-size: 1.0625rem;
   font-weight: 730;
@@ -535,13 +560,16 @@ button.ikon-dugme {
   text-wrap: balance;
 }
 
+/* Basılan düğme masaya iner: gölgesi kısalır, kalınlığı kapanır. */
 .dugme:not(:disabled):active {
-  transform: scale(0.98) translateY(1px);
-  opacity: 0.94;
+  transform: translateY(3px);
+  box-shadow: var(--basili-golge);
+  opacity: 1;
 }
 
 .dugme.ikincil {
-  background: var(--saydam);
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
   color: var(--murekkep);
 }
 
@@ -549,11 +577,10 @@ button.ikon-dugme {
   width: auto;
   min-height: 44px;
   padding: 0.625rem 0.875rem;
-  border-color: var(--saydam);
   border-radius: var(--kucuk-yaricap);
-  background: var(--saydam);
-  box-shadow: none;
-  color: var(--vurgu-yazi);
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
+  color: var(--murekkep);
   font-size: 1rem;
   font-weight: 680;
 }
@@ -563,9 +590,8 @@ button.ikon-dugme {
 }
 
 .dugme:disabled {
-  border-color: var(--pasif);
   background: var(--pasif);
-  box-shadow: none;
+  box-shadow: var(--oyuk);
   color: var(--pasif-yazi);
 }
 
@@ -678,7 +704,7 @@ button.ikon-dugme {
   min-width: 0;
   border: 0;
   border-radius: var(--yaricap);
-  background: var(--beyaz);
+  background: var(--kart-isik);
   box-shadow: var(--kart-golge);
 }
 
@@ -736,7 +762,7 @@ button.yuzey:not(:disabled):active {
   margin: 0 calc(-1 * var(--sag)) 0 calc(-1 * var(--sol));
   --yan: max(var(--kenar), calc((100% - var(--sol) - var(--sag) - var(--okuma-genislik)) / 2 + var(--kenar)));
   padding: 0.875rem calc(var(--yan) + var(--sag)) calc(0.875rem + var(--alt)) calc(var(--yan) + var(--sol));
-  background: var(--beyaz);
+  background: var(--kart-isik);
   box-shadow: var(--alt-golge);
 }
 
@@ -773,13 +799,15 @@ button.yuzey:not(:disabled):active {
   grid-auto-flow: column;
   gap: 0;
   max-width: 100%;
-  padding: 0;
-  border: 2px solid var(--murekkep);
-  border-radius: var(--kucuk-yaricap);
-  background: var(--saydam);
+  padding: 4px;
+  border: 0;
+  border-radius: var(--dugme-yaricap);
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
 }
 
 .segment button {
+  border-radius: calc(var(--dugme-yaricap) - 4px);
   display: grid;
   place-items: center;
   min-width: 44px;
@@ -796,7 +824,9 @@ button.yuzey:not(:disabled):active {
 
 /* Yazı seçilince kalınlaşmaz: sütunlar yazıya göre açıldığından öteki sekmeler yerinden oynardı. */
 .segment button.sec {
-  background: var(--eylem);
+  border-radius: calc(var(--dugme-yaricap) - 4px);
+  background: var(--eylem-isik);
+  box-shadow: var(--secim-golge);
   color: var(--eylem-yazi);
 }
 
@@ -818,6 +848,7 @@ button.yuzey:not(:disabled):active {
   inset: 6px 0;
   border-radius: 99px;
   background: var(--ikincil);
+  box-shadow: var(--oyuk);
   content: "";
 }
 
@@ -830,6 +861,7 @@ button.yuzey:not(:disabled):active {
   height: 24px;
   border-radius: 50%;
   background: var(--anahtar-dugme);
+  box-shadow: var(--secim-golge);
   transition: transform var(--hizli) var(--egri);
 }
 
@@ -862,15 +894,23 @@ button.yuzey:not(:disabled):active {
 button.cip {
   min-width: 44px;
   min-height: 44px;
-  border: 1px solid var(--sinir);
-  background: var(--beyaz);
+  border: 0;
+  border-radius: 99px;
+  background: var(--kart-isik);
+  box-shadow: var(--kagit-dugme);
   font-size: 0.9375rem;
+}
+
+button.cip:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: var(--basili-golge);
+  opacity: 1;
 }
 
 .cip.altin,
 button.cip.sec {
-  border-color: var(--eylem);
-  background: var(--eylem);
+  background: var(--eylem-isik);
+  box-shadow: var(--dugme-golge);
   color: var(--eylem-yazi);
 }
 
@@ -900,6 +940,7 @@ select.alan {
   border: 1px solid var(--sinir);
   border-radius: var(--kucuk-yaricap);
   background: var(--beyaz);
+  box-shadow: var(--oyuk);
   color: var(--murekkep);
   font-size: 1.0625rem;
   font-weight: 450;
@@ -1074,6 +1115,35 @@ input.alan:disabled {
   .bolum {
     margin-top: 2.5rem;
   }
+}
+
+/* Ekran açılırken içindekiler sırayla masaya konur. Yalnız ilk çizimde oynar; kayma ve opaklık bitince iz bırakmaz. */
+@keyframes konur {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+.ekran > .icerik > *,
+.ekran .kaydir > .icerik > * {
+  animation: konur 420ms var(--egri) backwards;
+}
+
+.ekran .icerik > :nth-child(2) {
+  animation-delay: 50ms;
+}
+
+.ekran .icerik > :nth-child(3) {
+  animation-delay: 100ms;
+}
+
+.ekran .icerik > :nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.ekran .icerik > :nth-child(n + 5) {
+  animation-delay: 190ms;
 }
 
 @media (prefers-reduced-motion: reduce) {

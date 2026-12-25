@@ -1,16 +1,25 @@
-// Tek çizgi kalınlığında simge seti (24×24, çizgi). Emoji kullanılmaz.
+// İşaretler (24×24). Düğme işaretleri (geri, kapat, tamam…) fırçayla çizilmiş gibidir: ortası dolgun, uçları incelen darbeler.
+// Geri kalanı canlı ekranın çizgi simgeleridir. Ekranlarda süs simge yoktur: okuma türleri Nesne ile, yazı düğmeleri yazıyla.
 
-type Parca = { p?: string; r?: [number, number, number, number, number]; c?: [number, number, number]; e?: [number, number, number, number] };
+/** Fırça darbesi: başlangıç, büküm ve bitiş noktası; en: en kalın yeri. İki ucu incelir. */
+const darbe = (x1: number, y1: number, bx: number, by: number, x2: number, y2: number, en = 2.5): string => {
+  const u = Math.hypot(x2 - x1, y2 - y1) || 1;
+  const [nx, ny] = [(-(y2 - y1) / u) * en, ((x2 - x1) / u) * en];
+  const k = (v: number) => +v.toFixed(2);
+  return `M${x1} ${y1}Q${k(bx + nx)} ${k(by + ny)} ${x2} ${y2}Q${k(bx - nx)} ${k(by - ny)} ${x1} ${y1}Z`;
+};
+
+type Parca = { f?: string; p?: string; r?: [number, number, number, number, number]; c?: [number, number, number]; e?: [number, number, number, number] };
 
 export const SIMGELER = {
-  geri: [{ p: "M14.5 5.5 8 12l6.5 6.5" }],
-  ileri: [{ p: "M4.5 12h15M13.5 6l6 6-6 6" }],
-  sag: [{ p: "m9.5 5.5 6.5 6.5-6.5 6.5" }],
-  asagi: [{ p: "m5 9 7 7 7-7" }],
+  geri: [{ f: darbe(3.5, 12, 12, 11.4, 21, 12.4) }, { f: darbe(3.2, 12.2, 6.6, 9.8, 10.6, 5) }, { f: darbe(3.2, 11.8, 6.6, 14, 10.8, 19) }],
+  ileri: [{ f: darbe(3, 12.4, 12, 11.4, 20.5, 12) }, { f: darbe(20.8, 12.2, 17.4, 9.8, 13.4, 5) }, { f: darbe(20.8, 11.8, 17.4, 14, 13.2, 19) }],
+  sag: [{ f: darbe(9, 5, 13.4, 8.6, 16.2, 12.3) }, { f: darbe(16.2, 11.7, 13.4, 15.2, 8.8, 19) }],
+  asagi: [{ f: darbe(5, 9, 8.6, 13.4, 12.3, 16.2) }, { f: darbe(11.7, 16.2, 15.2, 13.4, 19, 8.8) }],
   mik: [{ r: [9, 3, 6, 11.5, 3] }, { p: "M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3" }],
   "mik-kapali": [{ r: [9, 3, 6, 11.5, 3] }, { p: "M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M3.5 3.5l17 17" }],
-  kapat: [{ p: "m6.5 6.5 11 11M17.5 6.5l-11 11" }],
-  tamam: [{ p: "m5 12.5 4.5 4.5L19 7.5" }],
+  kapat: [{ f: darbe(5.5, 5.2, 12.6, 11.2, 18.8, 19) }, { f: darbe(18.6, 5.4, 11.4, 11.4, 5.2, 18.6) }],
+  tamam: [{ f: darbe(4.2, 12.2, 7.6, 14.2, 9.8, 18.8, 2.9) }, { f: darbe(9.4, 18.8, 13, 10.6, 20.4, 4.8, 2.7) }],
   yakin: [{ c: [10.5, 10.5, 6.5] }, { p: "m15.5 15.5 5 5M10.5 8v5M8 10.5h5" }],
   liste: [{ p: "M9 6.5h11M9 12h11M9 17.5h11" }, { c: [4.6, 6.5, 0.9] }, { c: [4.6, 12, 0.9] }, { c: [4.6, 17.5, 0.9] }],
   ayar: [{ p: "M4 7.5h9.5M18.5 7.5H20M4 16.5h3.5M12.5 16.5H20" }, { c: [16, 7.5, 2.3] }, { c: [10, 16.5, 2.3] }],
@@ -21,11 +30,11 @@ export const SIMGELER = {
   isik: [{ c: [12, 12, 4] }, { p: "M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" }],
   kamera: [{ r: [2.5, 6.5, 13.5, 11, 2] }, { p: "m16 10.5 5.5-3v9l-5.5-3" }],
   bayrak: [{ p: "M5.5 21V4M5.5 4.5h11l-2.2 3.8 2.2 3.7h-11" }],
-  disari: [{ p: "M13.5 5.5H18.5V10.5M18.5 5.5l-8 8M16.5 13.5v5h-11v-11h5" }],
+  disari: [{ f: darbe(5.4, 18.8, 12.6, 12.2, 18.6, 5.2) }, { f: darbe(8.2, 6.4, 13.6, 4.9, 19, 5) }, { f: darbe(18.9, 5, 19, 10.4, 17.6, 16) }],
   devam: [{ p: "M8 5.5v13l10.5-6.5z" }],
   foto: [{ p: "M4 8.5h3l1.6-2.2h6.8L17 8.5h3V19H4z" }, { c: [12, 13.6, 3.1] }],
   paylas: [{ p: "M12 14.5V3.5M7.5 8 12 3.5 16.5 8" }, { p: "M8.5 10.5H6v10h12v-10h-2.5" }],
-  arti: [{ p: "M12 5v14M5 12h14" }],
+  arti: [{ f: darbe(12, 3.8, 12.3, 12, 11.8, 20.2) }, { f: darbe(3.8, 12.2, 12, 11.7, 20.2, 12) }],
   uyari: [{ p: "M10.3 4.2a2 2 0 0 1 3.4 0L22 18.3a1.8 1.8 0 0 1-1.6 2.7H3.6A1.8 1.8 0 0 1 2 18.3L10.3 4.2ZM12 9v5M12 17.4v.1" }],
   bilgi: [{ c: [12, 12, 9] }, { p: "M12 11v5.5M12 7.6v.1" }],
   zamanlayici: [{ c: [12, 14, 8] }, { p: "M10 2h4M12 2v4M18 8l2-2M12 10v4l3 2" }],
@@ -37,7 +46,7 @@ export const SIMGELER = {
   dunya: [{ c: [12, 12, 9] }, { p: "M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" }],
   kilit: [{ r: [5, 10.5, 14, 10, 2.5] }, { p: "M8 10.5V8a4 4 0 0 1 8 0v2.5" }],
   zil: [{ p: "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15l1.5-2Z" }, { p: "M10 20.5a2 2 0 0 0 4 0" }],
-  ara: [{ c: [10.5, 10.5, 7.5] }, { p: "m16 16 5 5" }],
+  ara: [{ f: "M10.4 3.2a7.2 7.2 0 1 1-.4 14.4A7.2 7.2 0 0 1 10.4 3.2Zm.4 1.5a5.9 5.9 0 1 0-.6 11.4 5.7 5.7 0 0 0 .6-11.4Z" }, { f: darbe(14.8, 14.8, 18.4, 17.8, 21.2, 21.4, 2.7) }],
   sil: [
     { p: "M3.5 6.5h17M9 6.5V4.7A1.7 1.7 0 0 1 10.7 3h2.6A1.7 1.7 0 0 1 15 4.7v1.8" },
     { p: "m5.5 6.5.9 12.3A2.4 2.4 0 0 0 8.8 21h6.4a2.4 2.4 0 0 0 2.4-2.2l.9-12.3M10 10.5v6.4M14 10.5v6.4" },

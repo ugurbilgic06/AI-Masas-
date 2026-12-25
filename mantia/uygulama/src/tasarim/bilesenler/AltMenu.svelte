@@ -1,10 +1,19 @@
 <script lang="ts">
-  // Alt menü: beş sekme. Etkin sekmeye yeniden dokununca sayfa başa kayar.
+  // Alt menü: masanın kenarındaki beş eşya (fincan, o günün Ay'ı, usturlap, defter, rehberin madalyonu). Seçilen eşya kalkar.
+  // Etkin sekmeye yeniden dokununca sayfa başa kayar.
   import { t } from "../../dil/dil";
-  import { SEKMELER, basaKaydir, git, type Sekme } from "../../cekirdek/uygulama.svelte";
+  import { SEKMELER, basaKaydir, git, kayit, ui, type Sekme } from "../../cekirdek/uygulama.svelte";
+  import { rehberBul } from "../../okuma/rehberler";
+  import { ayDurumu } from "../../gok/gunluk";
   import { sigdir } from "../sigdir";
+  import AyEvresi from "./AyEvresi.svelte";
+  import Nesne from "./Nesne.svelte";
+  import RehberYuzu from "./RehberYuzu.svelte";
 
   let { aktif }: { aktif: Sekme } = $props();
+
+  const rehber = $derived(rehberBul(kayit.ayar.rehber));
+  const ay = $derived(ayDurumu(new Date(ui.an)));
 
   const adlar: Record<Sekme, string> = {
     oku: t("Read"),
@@ -29,6 +38,11 @@
         aria-current={sekme === aktif ? "page" : undefined}
         onclick={() => sekmeAc(sekme)}
       >
+        <span class={["esya", sekme]} aria-hidden="true">
+          {#if sekme === "bugun"}<AyEvresi aci={ay.aci} aydinlik={ay.aydinlik} boyut={27} />
+          {:else if sekme === "sen"}<RehberYuzu {rehber} boyut={28} />
+          {:else}<Nesne tur={sekme === "oku" ? "kahve" : sekme} kucuk />{/if}
+        </span>
         <span class="sekme-adi">{adlar[sekme]}</span>
       </button>
     {/each}
@@ -59,9 +73,11 @@
 .sekme {
   position: relative;
   display: grid;
+  grid-template-rows: 2.375rem auto;
+  align-content: center;
   place-items: center;
   min-width: 44px;
-  padding: 0.375rem 0.1875rem;
+  padding: 0.25rem 0.1875rem;
   color: var(--ikincil);
 }
 
@@ -69,14 +85,36 @@
   outline-offset: -4px;
 }
 
+.esya {
+  display: grid;
+  place-items: center;
+  width: 2.625rem;
+  opacity: 0.78;
+  filter: saturate(0.55);
+  transition:
+    transform 320ms var(--egri),
+    opacity 200ms var(--egri),
+    filter 200ms var(--egri);
+}
+
+.oku.esya {
+  width: 3rem;
+}
+
+.etkin .esya {
+  opacity: 1;
+  filter: none;
+  transform: translateY(-3px) scale(1.14);
+}
+
 .sekme-adi {
   position: relative;
   max-width: 100%;
-  padding-block: 0.3125rem;
+  padding-block: 0.125rem 0.375rem;
   overflow: hidden;
-  font-size: 0.9375rem;
-  font-weight: 560;
-  line-height: 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.125rem;
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -93,8 +131,9 @@
 .etkin .sekme-adi::after {
   position: absolute;
   inset: auto 0 0;
-  width: 1.75rem;
-  height: 0.25rem;
+  width: 1.125rem;
+  height: 0.1875rem;
+  border-radius: 99px;
   margin-inline: auto;
   background: var(--vurgu);
   content: "";
