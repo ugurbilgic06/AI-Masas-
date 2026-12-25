@@ -1,0 +1,102 @@
+{
+ "dersler": [
+  {
+   "id": "igba-1",
+   "enstruman": "igba",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Omuzda taşınan haberci",
+   "en": "A messenger on the shoulder",
+   "alt": "Igbayı tanı, sesinin nasıl değiştiğini öğren",
+   "alt_en": "Meet the igba and learn how its sound is changed",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "serbest",
+     "baslik": "İçi oyulmuş ağaç",
+     "anlatim": "Igba, Nijerya'daki Igbo halkının davuludur. Ustalar maun gibi sert bir ağacın gövdesini oyar ve bir ucunu hayvan derisiyle kapatır. Evde boş bir karton rulo bul, bir ucunu avucunla kapat: davulun yapısı buna benzer.",
+     "bak": "Rulonun yalnız bir ucu mu kapalı?",
+     "kontrol": "İçi boş gövdeyi ve kapalı ucu gösterebiliyorsun.",
+     "kurtarma": "Rulo yoksa bir bardağın ağzını avucunla kapat.",
+     "ipucu": "Boş ağaç, tek deri.",
+     "en": {
+      "baslik": "A hollowed tree",
+      "anlatim": "The igba is a drum of the Igbo people of Nigeria. Makers hollow out the trunk of a hard wood such as mahogany and cover one end with animal hide. Find an empty cardboard tube and close one end with your palm: the drum is built in a similar way.",
+      "bak": "Is only one end of the tube closed?",
+      "kurtarma": "No tube? Cover the mouth of a cup with your palm.",
+      "ipucu": "Hollow wood, one skin."
+     }
+    },
+    {
+     "tur": "durus",
+     "baslik": "Kayış omuzdan geçer",
+     "anlatim": "Davulcu igbayı bir omuz kayışıyla taşır. Deriye parmaklarıyla vurur, bazen bir eline özel bir çubuk alır. Büyük olanlar genellikle elle, küçükler çubukla çalınır. Bir çantayı omzuna çapraz as ve iki elini önünde serbest bırak.",
+     "bak": "İki elin de çantanın üstüne uzanabiliyor mu?",
+     "kontrol": "Çanta omzunda duruyor, iki elin boşta.",
+     "kurtarma": "Askı boynunu sıkıyorsa uzat ya da çıkar.",
+     "ipucu": "Omuz taşır, eller konuşur.",
+     "en": {
+      "baslik": "The strap goes over the shoulder",
+      "anlatim": "The drummer carries the igba on a shoulder strap. The fingers beat the skin, and sometimes one hand uses a special stick. Large ones are mostly played by hand and small ones with a stick. Hang a bag across your shoulder and keep both hands free in front.",
+      "bak": "Can both hands reach the top of the bag?",
+      "kurtarma": "If the strap presses on your neck, lengthen it or take it off.",
+      "ipucu": "The shoulder carries, the hands talk."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Çakılan mandal, yükselen ses",
+     "anlatim": "Derinin gerginliği sesi belirler. Davulcu kenardaki mandalları çekiçle biraz daha içeri çakınca deri gerilir ve ses incelir. Bir lastiği iki parmağın arasında hafifçe ger, çek ve sonra biraz daha gerip yeniden dinle. Lastiği yüzüne yaklaştırma.",
+     "bak": "Lastik gerilince sesi inceldi mi?",
+     "kontrol": "Gergin ve gevşek ses arasındaki farkı duydun.",
+     "kurtarma": "Ses çıkmıyorsa lastiği kulağından uzakta, boş bir kutuya geçir.",
+     "ipucu": "Daha gergin, daha ince.",
+     "en": {
+      "baslik": "Pegs go in, pitch goes up",
+      "anlatim": "The tightness of the skin sets the sound. When the drummer hammers the pegs at the edge a little deeper, the skin tightens and the pitch rises. Stretch a rubber band gently between two fingers, pluck it, stretch it a bit more and listen again. Keep it away from your face.",
+      "bak": "Did the band sound higher when tighter?",
+      "kurtarma": "If you hear nothing, stretch the band over an empty box.",
+      "ipucu": "Tighter means higher."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "İki haber, iki kalıp",
+     "anlatim": "Igba danslara ve törenlere eşlik eder, iyi ve kötü haberi de duyururdu. Kendi işaretini kur: bir, iki ve üçte çırp, dörtte sus, sonra birde çırp ve üç sayı bekle. Bu bizim oyunumuzdur, gerçek bir Igbo işareti değildir.",
+     "bak": "Uzun bekleyişte saymayı sürdürüyor musun?",
+     "kontrol": "Üç çırpışlı cümleyi tek çırpışlı cümle izliyor.",
+     "kurtarma": "Şaşırırsan iki cümleyi ayrı ayrı çalış.",
+     "ipucu": "Kalıp değişir, haber değişir.",
+     "hedef": {
+      "vurus": "X X X - X - - -",
+      "tempo": 66,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "Two messages, two patterns",
+      "anlatim": "The igba accompanied dances and ceremonies, and also announced good and bad news. Make your own signal: clap on one, two and three, rest on four, then clap on one and wait three counts. This is our game, not a real Igbo signal.",
+      "bak": "Do you keep counting in the long wait?",
+      "kurtarma": "If you get lost, practise the two phrases separately.",
+      "ipucu": "A new pattern, a new message."
+     }
+    },
+    {
+     "tur": "serbest",
+     "baslik": "Konuşan davulu ara",
+     "anlatim": "Topluluklarda igba çoğu zaman öne geçer ve ustalar onunla söz söyler gibi çalar. Bir Igbo dans müziği kaydı bul. Dansçıların hareketi değişmeden hemen önce davulun ne yaptığını dinle.",
+     "bak": "Davulda ani bir değişiklik duydun mu?",
+     "kontrol": "Davulun değiştiği en az bir an yakaladın.",
+     "kurtarma": "Kaçırıyorsan aynı kısa bölümü iki kez dinle.",
+     "ipucu": "Davul söyler, dansçı uyar.",
+     "en": {
+      "baslik": "Listen for the talking",
+      "anlatim": "In ensembles the igba often leads, and skilled players make it talk. Find a recording of Igbo dance music. Listen to what the drum does just before the dancers change their movement.",
+      "bak": "Did you hear a sudden change in the drum?",
+      "kurtarma": "If you miss it, play the same short part twice.",
+      "ipucu": "The drum speaks, the dancers follow."
+     }
+    }
+   ]
+  }
+ ]
+}

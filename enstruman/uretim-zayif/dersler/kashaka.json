@@ -1,0 +1,450 @@
+{
+  "dersler": [
+    {
+      "id": "kashaka-1",
+      "enstruman": "kashaka",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Bir top avuçta",
+      "en": "One ball in the palm",
+      "alt": "Tutuş ve hışırtı sesi",
+      "alt_en": "Grip and the rattling sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "İpi parmaklarının arasına al",
+          "anlatim": "Kashaka, iple bağlı iki küçük toptan oluşan Batı Afrika çalgısıdır. Topların içinde tane vardır. Bir topu avcuna koy, ipi parmaklarının arasından geçir. Öbür top serbestçe sarksın.",
+          "bak": "Öbür top elinin dışında sallanabiliyor mu?",
+          "kontrol": "Avcundaki top rahat, ip parmaklarının arasında.",
+          "kurtarma": "Avcun geriliyorsa tutuşunu gevşet, sıkman gerekmez.",
+          "ipucu": "Biri evde, biri dışarıda.",
+          "en": {
+            "baslik": "String between the fingers",
+            "anlatim": "The kashaka is a West African instrument: two small balls joined by a string, with grains inside. Rest one ball in your palm and pass the string between your fingers. Let the other ball hang freely.",
+            "bak": "Can the other ball swing outside your hand?",
+            "kurtarma": "If your palm feels tight, loosen it; you do not need to squeeze.",
+            "ipucu": "One at home, one outside."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Taneleri konuştur",
+          "anlatim": "T hışırtıdır: elini küçük küçük salla, içteki taneler ses versin. Topları birbirine çarptırma. Bir, iki, üç, dört say ve her sayıda bir kez salla.",
+          "bak": "Yalnız tane sesi mi geliyor?",
+          "kontrol": "Her sayıda kısa bir hışırtı var, sert tık sesi yok.",
+          "kurtarma": "Toplar çarpışıyorsa hareketi küçült.",
+          "ipucu": "Az hareket yeter.",
+          "hedef": {
+            "desen": "TTTTTTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Make the grains speak",
+            "anlatim": "T is the rattle: shake your hand in small moves so the grains inside sound. Do not let the balls hit. Count one, two, three, four and shake once on each number.",
+            "bak": "Do you hear only the grains?",
+            "kurtarma": "If the balls collide, make the movement smaller.",
+            "ipucu": "A small move is enough."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Taneler sussun",
+          "anlatim": "Birde, ikide ve üçte T çal, dörtte elini durdur. Taneler durunca sessizlik başlar. Bunun için bileğini yumuşakça yavaşlat, birden sıkma.",
+          "bak": "Dördüncü sayıda taneler gerçekten durdu mu?",
+          "kontrol": "Üç hışırtı, ardından temiz bir boşluk duyuyorsun.",
+          "kurtarma": "Taneler susmuyorsa üçüncü sallamayı küçült.",
+          "ipucu": "Durmak da bir hareket.",
+          "hedef": {
+            "desen": "TTT-TTT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Let the grains rest",
+            "anlatim": "Play T on one, two and three, then stop your hand on four. Silence begins when the grains settle. Slow your wrist gently instead of clenching it.",
+            "bak": "Did the grains really stop on four?",
+            "kurtarma": "If they keep sounding, make the third shake smaller.",
+            "ipucu": "Stopping is a movement too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kashaka-2",
+      "enstruman": "kashaka",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Tak sesini bul",
+      "en": "Find the clack",
+      "alt": "Serbest topu elinin çevresinden geçir",
+      "alt_en": "Swing the free ball around your hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Yavaş salıncak",
+          "anlatim": "Yüzünden uzakta, boş bir yerde dur. Bileğini yana çevir: serbest top elinin çevresinden dolaşıp avcundaki topa değsin. Çok yavaş dene. Top parmağına çarparsa dur ve daha küçük salla.",
+          "bak": "Top elinin dış yanından mı geçiyor?",
+          "kontrol": "Serbest top en az bir kez öbür topa değip ses çıkardı.",
+          "kurtarma": "Top yarı yolda kalıyorsa bileğini biraz daha çevir.",
+          "ipucu": "İten kol değil, bilek.",
+          "en": {
+            "baslik": "Slow swing",
+            "anlatim": "Stand in a clear space, away from your face. Turn your wrist sideways so the free ball travels around your hand and touches the ball in your palm. Try it very slowly. If it hits your finger, stop and swing smaller.",
+            "bak": "Does the ball pass around the outside of your hand?",
+            "kurtarma": "If the ball stops halfway, turn your wrist a little more.",
+            "ipucu": "The wrist moves it, not the arm."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Dörtte bir tak",
+          "anlatim": "D iki topun çarpışma sesidir. Birde bileğini çevirip D çal, sonra iki, üç, dörtte bekle. Beklerken serbest topun sakinleşmesine izin ver.",
+          "bak": "Tak sesi tam birde mi geliyor?",
+          "kontrol": "Her dört sayının başında tek bir tok ses var.",
+          "kurtarma": "Ses geç geliyorsa bileğini birden az önce çevir.",
+          "ipucu": "Top yola biraz erken çıkar.",
+          "hedef": {
+            "desen": "D---D---",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One clack in four",
+            "anlatim": "D is the sound of the two balls hitting. Turn your wrist and play D on one, then wait through two, three and four. Let the free ball calm down while you wait.",
+            "bak": "Does the clack land right on one?",
+            "kurtarma": "If it is late, turn your wrist just before one.",
+            "ipucu": "The ball leaves a little early."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Gidiş ve dönüş",
+          "anlatim": "Top bir yana giderken birde D, geri dönerken üçte D çalsın. İki ve dörtte sus. Aynı bilek hareketini iki yöne de eşit yap.",
+          "bak": "İki yöndeki ses birbirine yakın mı?",
+          "kontrol": "Bir ve üçte iki ayrı tak duyuyorsun.",
+          "kurtarma": "Dönüş zayıfsa yalnız dönüş hareketini birkaç kez yap.",
+          "ipucu": "Git, bekle, dön, bekle.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 55,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "There and back",
+            "anlatim": "Let the ball play D on one as it goes to one side and D on three as it comes back. Rest on two and four. Make the wrist turn equal in both directions.",
+            "bak": "Do both directions sound alike?",
+            "kurtarma": "If the return is weak, practise only the return a few times.",
+            "ipucu": "Go, wait, return, wait."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kashaka-3",
+      "enstruman": "kashaka",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Tak ve hışırtı",
+      "en": "Clack and rattle",
+      "alt": "İki sesi tek elde birleştir",
+      "alt_en": "Join both sounds in one hand",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İki tak, iki hışırtı",
+          "anlatim": "Temel tekniği çal: birde ve ikide topları çarptır, yani D. Üç ve dörtte küçük küçük salla, yani T. D büyük, T küçük harekettir.",
+          "bak": "Üçte hareketin gerçekten küçülüyor mu?",
+          "kontrol": "İki sert, iki yumuşak ses sırayla dönüyor.",
+          "kurtarma": "Üçte top yine çarpıyorsa ikiden sonra elini yavaşlat.",
+          "ipucu": "Büyük, büyük, küçük, küçük.",
+          "hedef": {
+            "desen": "DDTTDDTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two clacks, two rattles",
+            "anlatim": "Play the basic technique: on one and two make the balls hit, that is D. On three and four shake lightly, that is T. D is a big move, T a small one.",
+            "bak": "Does your movement really get smaller on three?",
+            "kurtarma": "If the ball still hits on three, slow your hand after two.",
+            "ipucu": "Big, big, small, small."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Bir tak, üç hışırtı",
+          "anlatim": "Birde D, iki, üç ve dörtte T çal. Tak sesi her dörtlünün başını gösterir. Hışırtılar birbirine eşit kalsın.",
+          "bak": "Yalnız birde mi çarpışma var?",
+          "kontrol": "Bir sert sesi üç yumuşak ses izliyor.",
+          "kurtarma": "Fazladan tak geliyorsa ipi parmaklarında yeniden düzelt.",
+          "ipucu": "Baş belli, gerisi hafif.",
+          "hedef": {
+            "desen": "DTTTDTTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "One clack, three rattles",
+            "anlatim": "Play D on one and T on two, three and four. The clack marks the start of each four. Keep the rattles equal.",
+            "bak": "Is there a hit only on one?",
+            "kurtarma": "If extra clacks appear, settle the string between your fingers again.",
+            "ipucu": "Clear start, light rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Taklar arkaya geçsin",
+          "anlatim": "Birde T, ikide D, üçte T, dörtte D çal. Vurgu bu kez iki ve dörtte. Sayıları sesli söyle, bir sayısını hafif bırak.",
+          "bak": "Sert ses iki ve dörtte mi?",
+          "kontrol": "Yumuşak ve sert sesler sırayla geliyor, ilk ses yumuşak.",
+          "kurtarma": "Bire tak kaçıyorsa hareketi hışırtıyla başlat.",
+          "ipucu": "Hafif başla, sonra tak.",
+          "hedef": {
+            "desen": "TDTDTDTD",
+            "tempo": 55,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Clacks move to the back",
+            "anlatim": "Play T on one, D on two, T on three, D on four. The accent is now on two and four. Say the numbers aloud and keep one light.",
+            "bak": "Is the hard sound on two and four?",
+            "kurtarma": "If a clack slips onto one, begin the movement with a rattle.",
+            "ipucu": "Start light, then clack."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kashaka-4",
+      "enstruman": "kashaka",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Hışırtıyı ikiye böl",
+      "en": "Split the rattle",
+      "alt": "İleri ve geri iki küçük sallama",
+      "alt_en": "Two small shakes in one count",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "İleri-geri",
+          "anlatim": "Bir-ve, iki-ve, üç-ve, dört-ve diye say. Sayıda elini ileri, ve'de geri salla: hepsi T. Topların çarpışmasın diye hareketi küçük tut.",
+          "bak": "İleri ve geri sallama aynı uzunlukta mı?",
+          "kontrol": "Sekiz yumuşak hışırtı kesintisiz akıyor.",
+          "kurtarma": "Bileğin yorulursa bırak, elini salla ve dinlen.",
+          "ipucu": "Küçük, eşit, gevşek.",
+          "hedef": {
+            "desen": "TTTTTTTT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Forward and back",
+            "anlatim": "Count one-and, two-and, three-and, four-and. Shake forward on the number and back on the and: all T. Keep it small so the balls do not hit.",
+            "bak": "Are the forward and backward shakes equally long?",
+            "kurtarma": "If your wrist gets tired, stop, loosen your hand and rest.",
+            "ipucu": "Small, even, loose."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Başa bir tak koy",
+          "anlatim": "Birde D çal, bir-ve boş kalsın. İkide ve ve'sinde T çal. Üçte D, boşluk, dörtte ve ve'sinde yine T çal. Her taktan sonra top için zaman var.",
+          "bak": "Taktan sonraki boşluğu bırakıyor musun?",
+          "kontrol": "Bir sert ses, iki hızlı yumuşak ses dönüyor.",
+          "kurtarma": "Yetişmiyorsa yalnız ilk iki sayıyı döndür.",
+          "ipucu": "Tak, hışır-hışır.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Put a clack in front",
+            "anlatim": "Play D on one and leave its and empty. Play T on two and its and. Play D on three, a gap, then T on four and its and. After each clack the ball has time to travel.",
+            "bak": "Do you leave the gap after the clack?",
+            "kurtarma": "If it is too fast, loop only the first two counts.",
+            "ipucu": "Clack, shh-shh."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Boş ve'yi bul",
+          "anlatim": "Birde D, bir-ve'de T çal. İkide sus, iki-ve'de T çal. Üçte D, dörtte T çal, onların ve'leri boş. İkinin üstünde ses yok, arkasında var.",
+          "bak": "İkide elin sessiz mi?",
+          "kontrol": "İki sayısının hemen ardından bir hışırtı geliyor.",
+          "kurtarma": "Kaçırırsan kalıbı önce ağzınla söyle.",
+          "ipucu": "Sessiz iki, sesli ve.",
+          "hedef": {
+            "desen": "DT-TD-T-",
+            "tempo": 45,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Find the lone and",
+            "anlatim": "Play D on one and T on its and. Rest on two and play T on the and after two. Play D on three and T on four, leaving their ands empty. There is no sound on two, only just after it.",
+            "bak": "Is your hand silent on two?",
+            "kurtarma": "If you miss it, speak the pattern first.",
+            "ipucu": "Silent two, sounding and."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kashaka-5",
+      "enstruman": "kashaka",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Öbür el de öğrensin",
+      "en": "Teach the other hand",
+      "alt": "Tutuşu değiştir, üçlü salınımı dene",
+      "alt_en": "Switch hands and try a swing of three",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "El değiştir",
+          "anlatim": "Kashakayı öbür eline al, topu avcuna yerleştir, ipi yine parmak arasına geçir. Birde D, iki ve üçte sus, dörtte T çal. Bu el yavaş öğrenebilir, acele etme.",
+          "bak": "Yeni elinde de tak sesi temiz mi?",
+          "kontrol": "Başta sert, sonda yumuşak bir ses var.",
+          "kurtarma": "Top elinin çevresinden dönmüyorsa sesi bırak, yalnız hareketi yap.",
+          "ipucu": "Yeni el, küçük başlangıç.",
+          "hedef": {
+            "desen": "D--TD--T",
+            "tempo": 55,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Switch hands",
+            "anlatim": "Move the kashaka to your other hand, settle the ball in your palm and pass the string between the fingers again. Play D on one, rest on two and three, T on four. This hand may learn slowly, so take your time.",
+            "bak": "Is the clack clean in the new hand too?",
+            "kurtarma": "If the ball does not travel around, forget the sound and practise only the movement.",
+            "ipucu": "New hand, small start."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçerli salla",
+          "anlatim": "Aynı elde kal. Bir-iki-üç diye üçerli say: birde D, iki ve üçte T çal. Bunu dört kez döndür. Vals gibi bir salınım duyarsın.",
+          "bak": "Her üçlünün başında tek tak var mı?",
+          "kontrol": "Sert, yumuşak, yumuşak sırası bozulmadan dönüyor.",
+          "kurtarma": "Dörtlüye kayıyorsan üç sayısını yüksek sesle söyle.",
+          "ipucu": "Bir büyük, iki küçük.",
+          "hedef": {
+            "desen": "DTTDTTDTTDTT",
+            "tempo": 40,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Swing in three",
+            "anlatim": "Stay in the same hand. Count in threes: D on one, T on two and three. Go round four times. You will hear a waltz-like swing.",
+            "bak": "Is there one clack at the start of each three?",
+            "kurtarma": "If you drift into four, say the number three aloud.",
+            "ipucu": "One big, two small."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üçlüde nefes",
+          "anlatim": "Yine üçerli say. İlk üçlüde birde D, üçte T çal, ikide sus. İkinci üçlüde birde ve ikide T çal, üçte sus. Altı sayıyı iki kez yap.",
+          "bak": "İki boşluğun yeri farklı mı?",
+          "kontrol": "İlk üçlünün ortası, ikincinin sonu sessiz.",
+          "kurtarma": "Karışıyorsa her üçlüyü ayrı döndür.",
+          "ipucu": "Orta boş, sonra son boş.",
+          "hedef": {
+            "desen": "D-TTT-D-TTT-",
+            "tempo": 40,
+            "bolum": 3
+          },
+          "en": {
+            "baslik": "Breathe inside three",
+            "anlatim": "Count in threes again. In the first three play D on one, rest on two, T on three. In the second play T on one and two and rest on three. Do the six counts twice.",
+            "bak": "Are the two gaps in different places?",
+            "kurtarma": "If it gets mixed up, loop each three alone.",
+            "ipucu": "Middle empty, then end empty."
+          }
+        }
+      ]
+    },
+    {
+      "id": "kashaka-6",
+      "enstruman": "kashaka",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Avuç içinde küçük parça",
+      "en": "A small piece in your palm",
+      "alt": "Giriş, orta bölüm ve kapanış",
+      "alt_en": "Opening, middle and close",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Giriş: uzaktan gel",
+          "anlatim": "Bu parça bu ders için yazıldı. İlk dört sayıda yalnız T çal, sesin çok hafif olsun. Sonraki dörtte bir ve üçte D, iki ve dörtte T çal.",
+          "bak": "Hışırtıdan taka geçiş yumuşak mı?",
+          "kontrol": "Önce yalnız taneler, sonra çarpışmalar duyuluyor.",
+          "kurtarma": "Geçişte duruyorsan dördüncü hışırtıda bileğini hazırla.",
+          "ipucu": "Hafif başla.",
+          "hedef": {
+            "desen": "TTTTDTDT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Opening: arrive from afar",
+            "anlatim": "This piece was written for this lesson. For the first four counts play only T, very softly. For the next four play D on one and three and T on two and four.",
+            "bak": "Is the change from rattle to clack smooth?",
+            "kurtarma": "If you stop at the change, prepare your wrist on the fourth rattle.",
+            "ipucu": "Begin softly."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Orta: soru ve cevap",
+          "anlatim": "Soru: birde ve ikide D çal, üç ve dörtte sus. Cevap: birde, ikide ve üçte T çal, dörtte sus. Sert ses sorsun, yumuşak ses cevap versin.",
+          "bak": "Sorudan sonra iki sayı bekledin mi?",
+          "kontrol": "Soru ve cevap farklı seslerle ayrılıyor.",
+          "kurtarma": "Bekleyiş kısalıyorsa serbest topu izleyerek say.",
+          "ipucu": "Sor, bekle, yanıtla.",
+          "hedef": {
+            "desen": "DD--TTT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Middle: question and answer",
+            "anlatim": "Question: play D on one and two, rest on three and four. Answer: play T on one, two and three, rest on four. Let the hard sound ask and the soft sound reply.",
+            "bak": "Did you wait two counts after the question?",
+            "kurtarma": "If the wait gets short, watch the free ball while you count.",
+            "ipucu": "Ask, wait, answer."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kapanış",
+          "anlatim": "Bir-ve diye say. Birde ve ikide D çal, ve'leri boş. Üçte, üç-ve'de ve dörtte T çal. Dörtlüyü tekrarla, sonra birde tek bir D ile bitir ve elini kapatıp sesi kes.",
+          "bak": "Son taktan sonra sessizlik var mı?",
+          "kontrol": "Parça tek ve net bir tak ile bitiyor.",
+          "kurtarma": "Son D kaçıyorsa tekrarları yavaşlat.",
+          "ipucu": "Son ses tek başına kalsın.",
+          "hedef": {
+            "desen": "D-D-TTT-D-D-TTT-D-------",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The close",
+            "anlatim": "Count with ands. Play D on one and two and leave their ands empty. Play T on three, on its and, and on four. Repeat the four counts, then finish with a single D on one and close your hand to stop the sound.",
+            "bak": "Is there silence after the last clack?",
+            "kurtarma": "If you miss the last D, slow the repeats down.",
+            "ipucu": "Leave the last sound on its own."
+          }
+        }
+      ]
+    }
+  ]
+}

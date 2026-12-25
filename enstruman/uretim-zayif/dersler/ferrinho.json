@@ -1,0 +1,466 @@
+{
+  "dersler": [
+    {
+      "id": "ferrinho-1",
+      "enstruman": "ferrinho",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Demiri omzuna yasla",
+      "en": "Lean the iron on your shoulder",
+      "alt": "Oturuş, tutuş ve aşağı sürtüş",
+      "alt_en": "Seat, grip and the down scrape",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Otur ve dik tut",
+          "anlatim": "Ferrinho, Yeşil Burun'un sürtülerek çalınan demir çubuğudur. Sandalyeye otur. Çubuğun alt ucunu bacağına ya da sandalyeye koy, üst ucunu sol omzuna yasla. Sol elinle sabitle. Kenarları keskin bir demir kullanma.",
+          "bak": "Çubuk iki yerden destek alıyor mu?",
+          "kontrol": "Demir sol omzuna yaslı, sol elin onu kaydırmadan tutuyor.",
+          "kurtarma": "Omzun acıyorsa çubuğu indir ve ucuna kumaş koy.",
+          "ipucu": "Altı bacakta, üstü omuzda.",
+          "en": {
+            "baslik": "Sit and hold it upright",
+            "anlatim": "The ferrinho is the scraped iron bar of Cape Verde. Sit on a chair. Rest the lower end on your thigh or on the chair and lean the top on your left shoulder. Steady it with your left hand. Do not use iron with sharp edges.",
+            "bak": "Is the bar supported in two places?",
+            "kurtarma": "If your shoulder hurts, lower the bar and put cloth under the end.",
+            "ipucu": "Bottom on the thigh, top on the shoulder."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Sürteceğin parçayı seç",
+          "anlatim": "Ustalar mutfak bıçağı ya da metal bir çivi kullanır. Sen bıçak kullanma: ucu yuvarlak, keskin olmayan kısa bir metal çubuk al. Sağ elinde yatay tut ve demirin tırtıklı kenarına değdir.",
+          "bak": "Metal parça demire yandan mı değiyor?",
+          "kontrol": "Sağ elindeki parça yatay ve sol elinden uzakta.",
+          "kurtarma": "Parmağın demirle parça arasında kalıyorsa tutuşunu geriye al.",
+          "ipucu": "Kör metal, güvenli el.",
+          "en": {
+            "baslik": "Choose your scraper",
+            "anlatim": "Experienced players use a kitchen knife or a metal peg. Do not use a knife yourself: take a short metal rod with a round, blunt end. Hold it level in your right hand and touch it to the ridged edge of the iron.",
+            "bak": "Does the scraper meet the iron from the side?",
+            "kurtarma": "If a finger sits between the iron and the scraper, move your grip back.",
+            "ipucu": "Blunt metal, safe hand."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı çek",
+          "anlatim": "A aşağı sürtüştür. Birde sağ elini demir boyunca aşağı kaydır, iki, üç ve dörtte sus ve elini yukarı taşı. Bastırma, metal kendi ağırlığıyla sürtünsün.",
+          "bak": "Ses kısa bir cızırtı gibi mi?",
+          "kontrol": "Her birde tek bir sürtme sesi duyuyorsun.",
+          "kurtarma": "Parça takılıyorsa daha az bastır.",
+          "ipucu": "Kaydır, vurma.",
+          "hedef": {
+            "vurus": "A - - - A - - -",
+            "tempo": 70,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Scrape down",
+            "anlatim": "A is a downward scrape. On one slide your right hand down along the iron. Stay silent on two, three and four and bring the hand back up. Do not press; let the metal rub with its own weight.",
+            "bak": "Is the sound a short rasp?",
+            "kurtarma": "If the scraper catches, press less.",
+            "ipucu": "Slide, do not hit."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İki aşağı sürtüş",
+          "anlatim": "Şimdi bir ve üçte A çal. İki ve dörtte elini sessizce yukarı getir. Ses kulağına sert gelirse daha hafif sürt ve ara ver.",
+          "bak": "Yukarı dönüş sessiz mi?",
+          "kontrol": "Bir ve üçte aynı uzunlukta iki ses var.",
+          "kurtarma": "Dönüşte ses çıkıyorsa parçayı demirden biraz ayır.",
+          "ipucu": "Aşağı sesli, yukarı sessiz.",
+          "hedef": {
+            "vurus": "A - A - A - A -",
+            "tempo": 70,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Two down scrapes",
+            "anlatim": "Now play A on one and three. On two and four bring your hand up silently. If it sounds harsh to your ears, scrape more lightly and take a break.",
+            "bak": "Is the way back silent?",
+            "kurtarma": "If the return makes a sound, lift the scraper slightly off the iron.",
+            "ipucu": "Down sounds, up is silent."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferrinho-2",
+      "enstruman": "ferrinho",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Yukarı da ses versin",
+      "en": "Let the up-stroke sound",
+      "alt": "Aşağı ve yukarı sürtüşü birleştir",
+      "alt_en": "Join down and up scrapes",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız yukarı",
+          "anlatim": "Y yukarı sürtüştür. Bir ve üçte sus, elini aşağı hazırla. İki ve dörtte demir boyunca yukarı kaydır.",
+          "bak": "Ses iki ve dörtte mi geliyor?",
+          "kontrol": "Yukarı giderken temiz bir sürtme sesi var.",
+          "kurtarma": "Yukarı yön zayıfsa bileğini gevşet, omzunu kaldırma.",
+          "ipucu": "Hazırlan, yukarı.",
+          "hedef": {
+            "vurus": "- Y - Y - Y - Y",
+            "tempo": 70,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Up only",
+            "anlatim": "Y is an upward scrape. Rest on one and three while your hand gets ready below. On two and four slide up along the iron.",
+            "bak": "Does the sound come on two and four?",
+            "kurtarma": "If the upward stroke is weak, loosen your wrist and keep your shoulder down.",
+            "ipucu": "Get ready, up."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Aşağı, yukarı",
+          "anlatim": "Bir A, iki Y, üç A, dört Y. Elin artık boş dönmüyor, iki yönde de ses çıkarıyor. İki yönün sesi olabildiğince benzesin.",
+          "bak": "Yönler arasında durak var mı?",
+          "kontrol": "Dört ses eşit aralıkla geliyor.",
+          "kurtarma": "Yukarı sesler kısalıyorsa hareketi biraz uzat.",
+          "ipucu": "İki yön, tek akış.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Down, up",
+            "anlatim": "One A, two Y, three A, four Y. Your hand no longer returns empty; it sounds both ways. Make the two directions as alike as you can.",
+            "bak": "Is there a pause between directions?",
+            "kurtarma": "If the up-strokes are too short, lengthen the movement a little.",
+            "ipucu": "Two directions, one flow."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yön değişirken sus",
+          "anlatim": "Birde A, ikide Y çal, üçte sus, dörtte Y çal. Üçte elin sessizce aşağı insin ki dörtte yukarı gidebilsin.",
+          "bak": "Üçte elin hareket ediyor ama ses çıkmıyor mu?",
+          "kontrol": "İki ses, bir boşluk, bir ses duyuyorsun.",
+          "kurtarma": "Dörtte yönü şaşırırsan yukarı sözünü söyle.",
+          "ipucu": "El durmaz, ses durur.",
+          "hedef": {
+            "vurus": "A Y - Y A Y - Y",
+            "tempo": 80,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Silent change of direction",
+            "anlatim": "Play A on one, Y on two, rest on three, Y on four. On three your hand moves down silently so it can go up on four.",
+            "bak": "Is your hand moving on three without a sound?",
+            "kurtarma": "If you mix up the direction on four, say the word up.",
+            "ipucu": "The hand keeps moving; the sound stops."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferrinho-3",
+      "enstruman": "ferrinho",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Funaná'nın vurgusu",
+      "en": "The funaná accent",
+      "alt": "Kesintisiz akışta iki sesi öne çıkar",
+      "alt_en": "Bring out two sounds in a steady flow",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Sekize kadar ak",
+          "anlatim": "Funaná dansında ferrinho vuruşları küçük parçalara böler. Sekize kadar say: tek sayılarda A, çift sayılarda Y çal. Sekizden sonra durmadan bire dön.",
+          "bak": "Sekizden bire geçerken durmuyor musun?",
+          "kontrol": "Sürtme sesi kesintisiz bir şerit gibi.",
+          "kurtarma": "Kolun yorulursa bırak ve dinlen, sonra daha yavaş başla.",
+          "ipucu": "Tekler aşağı, çiftler yukarı.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y A Y A Y A Y A Y",
+            "tempo": 110,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Flow to eight",
+            "anlatim": "In the funaná dance the ferrinho splits the beats into small parts. Count to eight: A on odd numbers, Y on even numbers. Go straight from eight back to one.",
+            "bak": "Do you pass from eight to one without stopping?",
+            "kurtarma": "If your arm gets tired, stop and rest, then begin more slowly.",
+            "ipucu": "Odd down, even up."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dörde ve sekize vurgu",
+          "anlatim": "Aynı akışta yalnız dört ve sekizi biraz daha güçlü çal. İkisi de yukarı sürtüştür. Funaná'da vurgu tam buraya, ikinci ve dördüncü vuruşun ardına düşer. Öbür sesler hafif kalsın.",
+          "bak": "Güçlü ses hep yukarı yönde mi?",
+          "kontrol": "Dört ve sekiz öne çıkıyor, akış bozulmuyor.",
+          "kurtarma": "Vurguda yavaşlıyorsan bastırmak yerine hareketi hızlandır.",
+          "ipucu": "Üç hafif, bir güçlü.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y",
+            "tempo": 110,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Accent four and eight",
+            "anlatim": "In the same flow play only four and eight a little stronger. Both are up-strokes. This is where the funaná accent falls, just after the second and fourth beats. Keep the other sounds light.",
+            "bak": "Is the strong sound always going up?",
+            "kurtarma": "If the accent slows you down, move faster instead of pressing.",
+            "ipucu": "Three light, one strong."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Vurguyu yalnız bırak",
+          "anlatim": "Birde A, ikide sus, üçte A, dörtte güçlü bir Y çal. Beşte A, altıda sus, yedide A, sekizde yine güçlü Y. Boşluk vurguyu daha belirgin yapar.",
+          "bak": "Dört ve sekiz belirgin mi?",
+          "kontrol": "Hafif, boşluk, hafif, güçlü sırası dönüyor.",
+          "kurtarma": "Boşluğu dolduruyorsan altı ve iki sayılarını fısıldayıp sus.",
+          "ipucu": "Boşluk vurguyu parlatır.",
+          "hedef": {
+            "vurus": "A - A Y A - A Y",
+            "tempo": 110,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Give the accent room",
+            "anlatim": "Play A on one, rest on two, A on three and a strong Y on four. A on five, rest on six, A on seven and a strong Y on eight. The gap makes the accent stand out.",
+            "bak": "Do four and eight stand out?",
+            "kurtarma": "If you fill the gap, whisper two and six and stay silent.",
+            "ipucu": "The gap makes the accent shine."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferrinho-4",
+      "enstruman": "ferrinho",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Küçük değişiklikler",
+      "en": "Small variations",
+      "alt": "İki vuruşluk kalıbı çeşitle",
+      "alt_en": "Vary a pattern two beats long",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Önü dolu, arkası boş",
+          "anlatim": "Funaná'da kalıp iki vuruşta bir tekrar eder, yani dört küçük sayıda. Bu alıştırmada birde A, ikide Y çal, üçte sus, dörtte güçlü Y çal. Dört sayıyı dört kez döndür.",
+          "bak": "Vurgu hâlâ dörtte mi?",
+          "kontrol": "Aynı kısa kalıp dört kez değişmeden dönüyor.",
+          "kurtarma": "Üçte ses kaçıyorsa eli demirden ayırıp indir.",
+          "ipucu": "Kısa kalıp, çok tekrar.",
+          "hedef": {
+            "vurus": "A Y - Y A Y - Y A Y - Y A Y - Y",
+            "tempo": 110,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Full front, empty back",
+            "anlatim": "In funaná the pattern repeats every two beats, which is four small counts. In this exercise play A on one, Y on two, rest on three and a strong Y on four. Go round four times.",
+            "bak": "Is the accent still on four?",
+            "kurtarma": "If a sound slips out on three, lift the scraper off as you move down.",
+            "ipucu": "Short pattern, many repeats."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Yalnız iki ses",
+          "anlatim": "Birde A, dörtte Y çal, iki ve üçte sus. Akış azaldı ama vurgu yerinde kaldı. İçinden dört sayıyı saymayı bırakma.",
+          "bak": "Dörtteki sesten hemen sonra bir geliyor mu?",
+          "kontrol": "Yan yana iki ses, sonra uzun bir boşluk var.",
+          "kurtarma": "Boşlukta kayboluyorsan ayağını bir ve üçte vur.",
+          "ipucu": "Az ses, sağlam sayı.",
+          "hedef": {
+            "vurus": "A - - Y A - - Y",
+            "tempo": 110,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Only two sounds",
+            "anlatim": "Play A on one and Y on four, resting on two and three. There is less flow but the accent stays in place. Keep counting to four inside.",
+            "bak": "Does one come right after the sound on four?",
+            "kurtarma": "If you get lost in the gap, tap your foot on one and three.",
+            "ipucu": "Few sounds, solid count."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kalıpları birbirine ekle",
+          "anlatim": "İlk dört sayıda A Y A Y diye ak. İkinci dörtte A çal, sus, A çal, Y çal. Üçüncü dörtte A Y, sus, Y. Son dörtte birde A, dörtte Y çal. Her dörtlünün sonundaki Y güçlü olsun.",
+          "bak": "Dört değişik dörtlük duydun mu?",
+          "kontrol": "Kalıp değişse de her dörtlük güçlü bir yukarı sesle bitiyor.",
+          "kurtarma": "Takıldığın dörtlüğü üç kez döndür, sonra sıraya ekle.",
+          "ipucu": "İçi değişir, sonu aynı.",
+          "hedef": {
+            "vurus": "A Y A Y A - A Y A Y - Y A - - Y",
+            "tempo": 105,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Join the patterns",
+            "anlatim": "In the first four counts flow A Y A Y. In the second play A, rest, A, Y. In the third A, Y, rest, Y. In the last play A on one and Y on four. Make the Y that ends each four strong.",
+            "bak": "Did you hear four different groups?",
+            "kurtarma": "Loop the group where you stumble three times, then put it back.",
+            "ipucu": "The inside changes, the end stays."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferrinho-5",
+      "enstruman": "ferrinho",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Dans hızına doğru",
+      "en": "Toward dancing speed",
+      "alt": "Gevşek kalarak hızlan",
+      "alt_en": "Get faster while staying loose",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "ritim",
+          "baslik": "Rahat hızda ısın",
+          "anlatim": "Funaná hızlı bir danstır, ama önce yavaş ısın. Birde A, ikide Y, üçte A çal, dörtte sus. Boş sayıda omzunu ve bileğini gevşet.",
+          "bak": "Dörtte omzun aşağıda mı?",
+          "kontrol": "Üç ses ve bir gevşeme anı duyuyorsun.",
+          "kurtarma": "Gerginlik başlarsa bırak ve kolunu salla.",
+          "ipucu": "Boşluk gevşemek içindir.",
+          "hedef": {
+            "vurus": "A Y A - A Y A -",
+            "tempo": 90,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Warm up at ease",
+            "anlatim": "Funaná is a fast dance, but warm up slowly first. Play A on one, Y on two, A on three and rest on four. Use the empty count to loosen your shoulder and wrist.",
+            "bak": "Is your shoulder low on four?",
+            "kurtarma": "If tension starts, stop and shake out your arm.",
+            "ipucu": "The gap is for loosening."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Biraz hızlan",
+          "anlatim": "Dört sayılık kalıbı daha hızlı çal: birde A, ikide sus, üçte A, dörtte güçlü Y. Hızlanınca hareketi küçült, demirin daha kısa bir bölümünü kullan.",
+          "bak": "Hareketin gerçekten küçüldü mü?",
+          "kontrol": "Hız arttı ama vurgu yerinden oynamadı.",
+          "kurtarma": "Sesler birbirine giriyorsa önceki hıza dön.",
+          "ipucu": "Hızlı el, kısa yol.",
+          "hedef": {
+            "vurus": "A - A Y A - A Y A - A Y A - A Y",
+            "tempo": 150,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A little faster",
+            "anlatim": "Play the four-count pattern faster: A on one, rest on two, A on three, a strong Y on four. As you speed up, make the movement smaller and use a shorter part of the iron.",
+            "bak": "Did your movement really get smaller?",
+            "kurtarma": "If the sounds run together, go back to the earlier speed.",
+            "ipucu": "Fast hand, short path."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Dur ve yeniden gir",
+          "anlatim": "Sekiz sayı boyunca tekte A, çiftte Y çal. Sonraki dört sayıda tamamen sus. Ardından birde A, ikide Y, üçte A, dörtte güçlü Y ile geri gel. Sustuğunda da saymayı sürdür.",
+          "bak": "Geri dönüşün tam birde mi?",
+          "kontrol": "Uzun sessizlikten sonra akış aynı hızda başlıyor.",
+          "kurtarma": "Erken giriyorsan boş sayıları yüksek sesle say.",
+          "ipucu": "Sessizlikte de tempo sürer.",
+          "hedef": {
+            "vurus": "A Y A Y A Y A Y - - - - A Y A Y",
+            "tempo": 130,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Stop and come back",
+            "anlatim": "For eight counts play A on odd and Y on even numbers. For the next four stay completely silent. Then return with A on one, Y on two, A on three and a strong Y on four. Keep counting while you are silent.",
+            "bak": "Do you come back exactly on one?",
+            "kurtarma": "If you enter early, count the empty beats aloud.",
+            "ipucu": "The tempo goes on in silence."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ferrinho-6",
+      "enstruman": "ferrinho",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Akordeona eşlik eder gibi",
+      "en": "As if with the accordion",
+      "alt": "Değişime kulak ver, kısa parçayı çal",
+      "alt_en": "Follow changes and play a short piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Önderi dinle",
+          "anlatim": "Funaná'da ferrinho, gaita denen akordeona eşlik eder. Yönü akordeon belirler, demiri çalan ona uyar. Bir funaná kaydı aç, sesi kısık tut ve demirin cızırtısını akordeondan ayır.",
+          "bak": "Demirin sürekli akan sesini buldun mu?",
+          "kontrol": "Akordeon değişirken demirin nasıl sürdüğünü anlatabiliyorsun.",
+          "kurtarma": "Bulamıyorsan yalnız gaita ve ferro çalan sade bir kayıt seç.",
+          "ipucu": "Eşlik eden önce dinler.",
+          "en": {
+            "baslik": "Listen to the leader",
+            "anlatim": "In funaná the ferrinho accompanies an accordion called the gaita. The accordion leads and the iron player adapts. Play a funaná recording at low volume and pick out the rasp of the iron.",
+            "bak": "Did you find the iron's steady sound?",
+            "kurtarma": "If you cannot, choose a simple recording with only gaita and ferro.",
+            "ipucu": "An accompanist listens first."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "İşaretle kalıp değiştir",
+          "anlatim": "Akordeon değişti diye düşün. İlk sekiz sayıda birde A, dörtte Y, beşte A, sekizde Y çal. Sonraki sekizde tekte A, çiftte Y ile tam akışa geç. Dokuzuncu sayıda, yani yeni birde değiş.",
+          "bak": "Değişim tam sayı başında mı oluyor?",
+          "kontrol": "Seyrek bölümden dolu bölüme takılmadan geçiyorsun.",
+          "kurtarma": "Geç kalıyorsan yedi ve sekizde şimdi diye fısılda.",
+          "ipucu": "Değişime önceden hazırlan.",
+          "hedef": {
+            "vurus": "A - - Y A - - Y A Y A Y A Y A Y",
+            "tempo": 115,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "Change on the cue",
+            "anlatim": "Imagine the accordion changes. For the first eight counts play A on one, Y on four, A on five, Y on eight. For the next eight switch to the full flow, A on odd and Y on even. Change on the new one.",
+            "bak": "Does the change happen right at the new start?",
+            "kurtarma": "If you are late, whisper now on seven and eight.",
+            "ipucu": "Prepare before the change."
+          }
+        },
+        {
+          "tur": "ritim",
+          "baslik": "Kısa eşlik parçası",
+          "anlatim": "Bu ders için yazılmış eşliktir. Önce iki kez A, sus, A, Y çal. Sonra iki kez A, Y, sus, Y çal. Ardından sekiz sayı tekte A, çiftte Y ile ak. Bitişte birde tek bir A çal ve üç sayı sus.",
+          "bak": "Bitişten sonra tam sessizlik var mı?",
+          "kontrol": "Üç bölümü ve tek sesli bitişi duyabiliyorsun.",
+          "kurtarma": "Bölümleri önce ayrı ayrı, sonra art arda çal.",
+          "ipucu": "İki kalıp, bir akış, tek son.",
+          "hedef": {
+            "vurus": "A - A Y A - A Y A Y - Y A Y - Y A Y A Y A Y A Y A - - -",
+            "tempo": 120,
+            "olcu": 4
+          },
+          "en": {
+            "baslik": "A short accompaniment",
+            "anlatim": "This accompaniment was written for this lesson. First play A, rest, A, Y twice. Then A, Y, rest, Y twice. Next flow for eight counts, A on odd and Y on even. To end, play a single A on one and rest for three.",
+            "bak": "Is there full silence after the ending?",
+            "kurtarma": "Play the sections separately first, then one after another.",
+            "ipucu": "Two patterns, one flow, one ending."
+          }
+        }
+      ]
+    }
+  ]
+}

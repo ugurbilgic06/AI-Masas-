@@ -1,0 +1,445 @@
+{
+  "dersler": [
+    {
+      "id": "sakara-drum-1",
+      "enstruman": "sakara-drum",
+      "seviye": "Çırak",
+      "sira": 1,
+      "baslik": "Toprak halkayı dizine koy",
+      "en": "Rest the clay ring on your leg",
+      "alt": "Tutuş ve açık ses",
+      "alt_en": "Grip and the open sound",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "durus",
+          "baslik": "Otur ve dik tut",
+          "anlatim": "Sakara, Yorubaların pişmiş toprak gövdeli, keçi derili davuludur. Otur, davulu bacağının üstünde dik tut. Tutan elinin parmakları deriye değebilsin. Toprak gövde kırılır, sıkıca kavra.",
+          "bak": "Deri yana bakıyor ve parmakların ona ulaşıyor mu?",
+          "kontrol": "Davul bacağında dik duruyor, öbür elin boşta.",
+          "kurtarma": "Davul kayıyorsa onu gövdene biraz yaklaştır.",
+          "ipucu": "Bir el tutar, öbürü vurur.",
+          "en": {
+            "baslik": "Sit and hold it upright",
+            "anlatim": "The sakara is a Yoruba drum with a fired clay body and a goatskin head. Sit down and hold it upright on top of your leg. The fingers of the holding hand should be able to touch the skin. Clay breaks, so grip it firmly.",
+            "bak": "Is the skin facing sideways and within reach of your fingers?",
+            "kurtarma": "If the drum slides, bring it a little closer to your body.",
+            "ipucu": "One hand holds, the other strikes."
+          }
+        },
+        {
+          "tur": "durus",
+          "baslik": "Çubuğu al",
+          "anlatim": "Boştaki eline düz, ince çubuğu al. Tutan elinin parmaklarını deriden çek: deri artık serbest. Çubuğu derinin önüne getir ama henüz vurma.",
+          "bak": "Parmakların deriden gerçekten ayrı mı?",
+          "kontrol": "Çubuk derinin karşısında, deriye hiçbir şey değmiyor.",
+          "kurtarma": "Parmakların deriye yaslanıyorsa yalnız halkayı kavra.",
+          "ipucu": "Boş deri, hazır çubuk.",
+          "en": {
+            "baslik": "Pick up the stick",
+            "anlatim": "Take the straight, thin stick in your free hand. Lift the fingers of the holding hand off the skin so it is free. Bring the stick in front of the skin but do not strike yet.",
+            "bak": "Are your fingers really off the skin?",
+            "kurtarma": "If your fingers lean on the skin, grip only the ring.",
+            "ipucu": "Free skin, ready stick."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Açık sesi çal",
+          "anlatim": "D, parmakların deriye değmezken yaptığın vuruştur. Bir ve üçte çubukla D çal, iki ve dörtte bekle. Çubuk vurur vurmaz deriden geri gelsin.",
+          "bak": "Ses vuruştan sonra biraz sürüyor mu?",
+          "kontrol": "Bir ve üçte açık bir ses duyuyorsun.",
+          "kurtarma": "Ses kısaysa çubuğu deriye bastırma, sektir.",
+          "ipucu": "Çubuk değer ve döner.",
+          "hedef": {
+            "desen": "D-D-D-D-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Play the open sound",
+            "anlatim": "D is a stroke with your fingers off the skin. Play D with the stick on one and three and wait on two and four. Let the stick come straight back off the skin.",
+            "bak": "Does the sound ring on a little after the stroke?",
+            "kurtarma": "If it sounds short, do not press the stick in; let it bounce.",
+            "ipucu": "The stick touches and returns."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sakara-drum-2",
+      "enstruman": "sakara-drum",
+      "seviye": "Çırak",
+      "sira": 2,
+      "baslik": "Parmakla sesi incelt",
+      "en": "Raise the sound with your fingers",
+      "alt": "Basılı ses ve açık ses",
+      "alt_en": "Pressed and open sounds",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Bas, sonra vur",
+          "anlatim": "T basılı vuruştur: önce tutan elinin parmaklarıyla deriye bas, sonra çubukla vur. Bastırınca ses incelir. Bir ve üçte T çal, iki ve dörtte sus.",
+          "bak": "Bu ses açık sesten daha ince mi?",
+          "kontrol": "İki elin görevi ayrı: biri basıyor, biri vuruyor.",
+          "kurtarma": "Fark duyulmuyorsa parmaklarını biraz daha bastır.",
+          "ipucu": "Önce bas, sonra vur.",
+          "hedef": {
+            "desen": "T-T-T-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Press, then strike",
+            "anlatim": "T is a pressed stroke: first press the skin with the fingers of the holding hand, then strike with the stick. Pressing raises the pitch. Play T on one and three, rest on two and four.",
+            "bak": "Is this sound higher than the open one?",
+            "kurtarma": "If you hear no difference, press a little more firmly.",
+            "ipucu": "Press first, then strike."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "İki açık, iki basılı",
+          "anlatim": "Bir ve ikide D, üç ve dörtte T çal. İkiden üçe geçerken parmakların deriye insin, dörtten bire dönerken kalksın. Çubuk hep aynı güçle vursun.",
+          "bak": "Parmakların tam zamanında inip kalkıyor mu?",
+          "kontrol": "İki kalın sesi iki ince ses izliyor.",
+          "kurtarma": "Geç kalıyorsan ikiden sonra bas diye fısılda.",
+          "ipucu": "Değişimi parmaklar yapar.",
+          "hedef": {
+            "desen": "DDTTDDTT",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Two open, two pressed",
+            "anlatim": "Play D on one and two, T on three and four. Your fingers come down between two and three and lift between four and one. Keep the stick strokes equally strong.",
+            "bak": "Do your fingers move down and up in time?",
+            "kurtarma": "If you are late, whisper press after two.",
+            "ipucu": "The fingers make the change."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Her vuruşta değiştir",
+          "anlatim": "Bir açık, iki basılı, üç açık, dört basılı. Parmakların her sayıda konum değiştirsin. Elin yorulursa bırak ve dinlen.",
+          "bak": "Açık seslerde parmakların tamamen kalkıyor mu?",
+          "kontrol": "Kalın ve ince sesler tek tek sırayla geliyor.",
+          "kurtarma": "Sesler birbirine benziyorsa tempoyu düşür.",
+          "ipucu": "Kalk, bas, kalk, bas.",
+          "hedef": {
+            "desen": "DTDTDTDT",
+            "tempo": 55,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Change on every stroke",
+            "anlatim": "One open, two pressed, three open, four pressed. Your fingers change position on every count. If your hand gets tired, stop and rest.",
+            "bak": "Do your fingers lift completely for the open sounds?",
+            "kurtarma": "If the sounds become alike, slow down.",
+            "ipucu": "Lift, press, lift, press."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sakara-drum-3",
+      "enstruman": "sakara-drum",
+      "seviye": "Çırak",
+      "sira": 3,
+      "baslik": "Sessizken hazırlan",
+      "en": "Prepare in the silence",
+      "alt": "Boş sayıyı parmak değişimine ayır",
+      "alt_en": "Use rests to move your fingers",
+      "dk": 4,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Boşlukta bas",
+          "anlatim": "Birde D çal, ikide sus ve parmaklarını deriye indir. Üçte T çal, dörtte sus ve parmaklarını kaldır. Sessiz sayılar hazırlık zamanıdır.",
+          "bak": "Parmakların ses çıkarmadan iniyor mu?",
+          "kontrol": "Kalın ve ince ses arasında temiz bir boşluk var.",
+          "kurtarma": "Parmak değişirken ses çıkıyorsa daha yumuşak dokun.",
+          "ipucu": "Sus, ama hazırlan.",
+          "hedef": {
+            "desen": "D-T-D-T-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Press in the gap",
+            "anlatim": "Play D on one, rest on two and lower your fingers to the skin. Play T on three, rest on four and lift them. The silent counts are your preparation time.",
+            "bak": "Do your fingers land without a noise?",
+            "kurtarma": "If the change makes a sound, touch more softly.",
+            "ipucu": "Silent, but getting ready."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Üç vuruş, bir nefes",
+          "anlatim": "Birde D, ikide T, üçte D çal, dörtte sus. Sonraki dörtte birde T, ikide D, üçte T çal ve dörtte sus. İkinci yarı birincinin tersidir.",
+          "bak": "İkinci yarının ince sesle başladığını duydun mu?",
+          "kontrol": "İki yarı aynı ritimde ama ters seslerle geliyor.",
+          "kurtarma": "Karışıyorsa her yarıyı ayrı ayrı üç kez çal.",
+          "ipucu": "Aynı ritim, ters sesler.",
+          "hedef": {
+            "desen": "DTD-TDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Three strokes, one breath",
+            "anlatim": "Play D on one, T on two, D on three, rest on four. In the next four play T on one, D on two, T on three and rest on four. The second half is the reverse of the first.",
+            "bak": "Did you hear the second half start high?",
+            "kurtarma": "If it gets mixed up, play each half three times alone.",
+            "ipucu": "Same rhythm, opposite sounds."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Uzun sessizlik",
+          "anlatim": "Birde T çal, ikide D çal, üç ve dörtte sus. Sonra bir, iki ve üçte D çal, dörtte sus. Uzun boşlukta çubuğu havada sakin tut.",
+          "bak": "Üç ve dördü tam sayabildin mi?",
+          "kontrol": "İki sesten sonra uzun, üç sesten sonra kısa boşluk var.",
+          "kurtarma": "Boşluk kısalıyorsa sayıları sesli söyle.",
+          "ipucu": "Beklemeyi de say.",
+          "hedef": {
+            "desen": "TD--DDD-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "The long silence",
+            "anlatim": "Play T on one, D on two, rest on three and four. Then play D on one, two and three and rest on four. Hold the stick calmly in the air during the long gap.",
+            "bak": "Did you count three and four fully?",
+            "kurtarma": "If the gap shrinks, say the numbers aloud.",
+            "ipucu": "Count the waiting too."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sakara-drum-4",
+      "enstruman": "sakara-drum",
+      "seviye": "Çırak",
+      "sira": 4,
+      "baslik": "Çubuk hızlansın",
+      "en": "A quicker stick",
+      "alt": "Bir sayıya iki vuruş",
+      "alt_en": "Two strokes per count",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Açık çiftler",
+          "anlatim": "Bir-ve, iki-ve, üç-ve, dört-ve diye say. Bir-ve ile üç-ve çiftlerinde D çal, iki ve dörtte ve'leriyle birlikte sus. Çubuk iki kez hafifçe sekiyor gibi olsun.",
+          "bak": "İki vuruş arası eşit mi?",
+          "kontrol": "İki hızlı ses, sonra bir sayılık sessizlik var.",
+          "kurtarma": "Kolun geriliyorsa daha hafif vur.",
+          "ipucu": "Çift, sus, çift, sus.",
+          "hedef": {
+            "desen": "DD--DD--",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Open pairs",
+            "anlatim": "Count one-and, two-and, three-and, four-and. Play D on both halves of one and three, and stay silent through two and four with their ands. Let the stick feel like two light bounces.",
+            "bak": "Are the two strokes evenly spaced?",
+            "kurtarma": "If your arm tightens, strike more lightly.",
+            "ipucu": "Pair, rest, pair, rest."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Tek ve çift",
+          "anlatim": "Birde tek D çal, ve'si boş kalsın. İkide ve ve'sinde iki T çal. Üçte tek D, dörtte ve ve'sinde yine iki T çal. Parmakların çift vuruş boyunca basılı kalsın.",
+          "bak": "Çiftin ikinci sesi de ince mi?",
+          "kontrol": "Uzun kalın ses, iki kısa ince ses sırası dönüyor.",
+          "kurtarma": "İkinci T kalın çıkıyorsa parmağını erken kaldırıyorsun.",
+          "ipucu": "Uzun, kısa-kısa.",
+          "hedef": {
+            "desen": "D-TTD-TT",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Single and pair",
+            "anlatim": "Play a single D on one and leave its and empty. Play two T strokes on two and its and. Single D on three, two T strokes on four and its and. Keep your fingers pressed for the whole pair.",
+            "bak": "Is the second sound of the pair high too?",
+            "kurtarma": "If the second T comes out low, you are lifting too soon.",
+            "ipucu": "Long, short-short."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Çift içinde değişim",
+          "anlatim": "Birde D, bir-ve'de T çal. İkide D çal, ve'si boş. Üçte D, üç-ve'de T çal. Dörtte sus. Parmakların bu kez çiftin ortasında deriye iniyor.",
+          "bak": "D'den T'ye geçiş duyuluyor mu?",
+          "kontrol": "Hızlı çift kalından inceye çıkıyor.",
+          "kurtarma": "Yetişemiyorsan yalnız ilk çifti yavaşça tekrarla.",
+          "ipucu": "Kalından inceye.",
+          "hedef": {
+            "desen": "DTD-DT--",
+            "tempo": 45,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "Change inside the pair",
+            "anlatim": "Play D on one and T on its and. Play D on two and leave its and empty. Play D on three and T on its and. Rest on four. This time your fingers press in the middle of the pair.",
+            "bak": "Can you hear the change from D to T?",
+            "kurtarma": "If you cannot keep up, repeat only the first pair slowly.",
+            "ipucu": "From low to high."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sakara-drum-5",
+      "enstruman": "sakara-drum",
+      "seviye": "Çırak",
+      "sira": 5,
+      "baslik": "Davul konuşur",
+      "en": "The drum talks",
+      "alt": "Sözün iniş çıkışını sese çevir",
+      "alt_en": "Turn speech melody into drum sounds",
+      "dk": 5,
+      "adimlar": [
+        {
+          "tur": "serbest",
+          "baslik": "Kendi sözünü dinle",
+          "anlatim": "Yoruba dilinde sesin yüksekliği anlam taşır; sakara bu iniş çıkışları taklit ederek konuşabilir. Şimdi kendi dilinde kısa bir selam söyle ve sesinin nerede yükseldiğini dinle.",
+          "bak": "Sesinin yükseldiği heceyi buldun mu?",
+          "kontrol": "Selamında bir alçak ve bir yüksek yer gösterebiliyorsun.",
+          "kurtarma": "Fark duyulmuyorsa sözü soru gibi söyle.",
+          "ipucu": "Önce söz, sonra davul.",
+          "en": {
+            "baslik": "Listen to your own words",
+            "anlatim": "In Yoruba the pitch of the voice carries meaning, and the sakara can talk by copying those rises and falls. Now say a short greeting in your own language and hear where your voice goes up.",
+            "bak": "Did you find the syllable where your voice rises?",
+            "kurtarma": "If you hear no change, say it like a question.",
+            "ipucu": "Words first, drum second."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Soru gibi yüksel",
+          "anlatim": "Bu bir alıştırmadır, Yoruba sözü değildir. Bir ve ikide D, üçte T çal, dörtte sus. Sesin sonda yükselsin, tıpkı bir soru gibi. İki kez çal.",
+          "bak": "Son ses öncekilerden yukarıda mı?",
+          "kontrol": "Her üçlü ince sesle bitiyor.",
+          "kurtarma": "Son ses yükselmiyorsa üçten önce parmaklarını indir.",
+          "ipucu": "Sonda yüksel.",
+          "hedef": {
+            "desen": "DDT-DDT-",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Rise like a question",
+            "anlatim": "This is an exercise, not a Yoruba phrase. Play D on one and two, T on three, rest on four. Let the sound rise at the end like a question. Play it twice.",
+            "bak": "Is the last sound higher than the ones before?",
+            "kurtarma": "If it does not rise, lower your fingers before three.",
+            "ipucu": "Rise at the end."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Yanıt gibi in",
+          "anlatim": "Şimdi bir ve ikide T, üçte D çal, dörtte sus. Sonra birde T, ikide D çal, üç ve dörtte sus. Ses her seferinde aşağı insin.",
+          "bak": "Bitiş sakin duyuluyor mu?",
+          "kontrol": "İki cümle de kalın sesle kapanıyor.",
+          "kurtarma": "Bitişte parmağın basılı kalıyorsa onu erken kaldır.",
+          "ipucu": "Sonda in.",
+          "hedef": {
+            "desen": "TTD-TD--",
+            "tempo": 60,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "Fall like an answer",
+            "anlatim": "Now play T on one and two, D on three, rest on four. Then T on one, D on two and rest on three and four. Let the sound fall each time.",
+            "bak": "Does the ending sound calm?",
+            "kurtarma": "If your fingers stay pressed at the end, lift them sooner.",
+            "ipucu": "Fall at the end."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sakara-drum-6",
+      "enstruman": "sakara-drum",
+      "seviye": "Çırak",
+      "sira": 6,
+      "baslik": "Öncü ve topluluk",
+      "en": "Leader and group",
+      "alt": "Hızı koru, sonra kısa parçayı çal",
+      "alt_en": "Hold the pace, then play a short piece",
+      "dk": 6,
+      "adimlar": [
+        {
+          "tur": "vurmali",
+          "baslik": "Hızı sen belirle",
+          "anlatim": "Sakara topluluğunda öncü davul hızı belirler. Öncü sensin: birde D, ikide T, üçte ve üç-ve'de D, dörtte T çal. Kalan ve'ler boş. Dört sayıyı hiç yavaşlamadan iki kez çal.",
+          "bak": "İkinci tekrar birinciyle aynı hızda mı?",
+          "kontrol": "Kalıp başa dönerken takılmıyor.",
+          "kurtarma": "Hızlanıyorsan ayağınla sayıları tut.",
+          "ipucu": "Öncü acele etmez.",
+          "hedef": {
+            "desen": "D-T-DDT-D-T-DDT-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "You set the pace",
+            "anlatim": "In a sakara ensemble the lead drum sets the pace. You lead: D on one, T on two, D on three and its and, T on four. The other ands stay empty. Play the four counts twice without slowing.",
+            "bak": "Is the repeat at the same speed?",
+            "kurtarma": "If you rush, keep the counts with your foot.",
+            "ipucu": "A leader does not hurry."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Öncü kalıbı ters çevirir",
+          "anlatim": "Öncü davul kalıbı değiştirsin: birde T, ikide D, üçte ve üç-ve'de T, dörtte D çal. Hız aynı kalsın, yalnız kalın ve ince seslerin yeri değişsin. İki kez çal.",
+          "bak": "Hız önceki adımla aynı mı?",
+          "kontrol": "Ritim aynı, sesler tersine dönmüş duyuluyor.",
+          "kurtarma": "Kafan karışırsa yalnız ilk iki sayıyı tekrarla.",
+          "ipucu": "Sesler değişir, hız değişmez.",
+          "hedef": {
+            "desen": "T-D-TTD-T-D-TTD-",
+            "tempo": 50,
+            "bolum": 2
+          },
+          "en": {
+            "baslik": "The leader flips the pattern",
+            "anlatim": "Let the lead drum change the pattern: T on one, D on two, T on three and its and, D on four. Keep the speed; only the places of low and high change. Play it twice.",
+            "bak": "Is the speed the same as in the last step?",
+            "kurtarma": "If you get confused, repeat only the first two counts.",
+            "ipucu": "Sounds change, speed does not."
+          }
+        },
+        {
+          "tur": "vurmali",
+          "baslik": "Kısa parça",
+          "anlatim": "Bu parça bu ders için yazıldı. İlk dört sayı soru: bir ve ikide D, üçte T, dörtte sus. İkinci dört sayı yanıt: bir ve ikide T, üçte D, dörtte sus. Son dört sayıda D, T, D çal ve dörtte sus.",
+          "bak": "Soru, yanıt ve bitiş ayrı duyuluyor mu?",
+          "kontrol": "On iki sayı boyunca hız değişmedi.",
+          "kurtarma": "Takıldığın dörtlüğü ayrı çal, sonra birleştir.",
+          "ipucu": "Yüksel, in, bitir.",
+          "hedef": {
+            "desen": "DDT-TTD-DTD-",
+            "tempo": 65,
+            "bolum": 1
+          },
+          "en": {
+            "baslik": "A short piece",
+            "anlatim": "This piece was written for this lesson. First four counts, the question: D on one and two, T on three, rest on four. Next four, the answer: T on one and two, D on three, rest on four. In the last four play D, T, D and rest on four.",
+            "bak": "Can you hear question, answer and ending?",
+            "kurtarma": "Practise the four counts where you stumble, then join them.",
+            "ipucu": "Rise, fall, finish."
+          }
+        }
+      ]
+    }
+  ]
+}

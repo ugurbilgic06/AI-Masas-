@@ -1,0 +1,445 @@
+{
+ "dersler": [
+  {
+   "id": "umuduri-1",
+   "enstruman": "umuduri",
+   "seviye": "Çırak",
+   "sira": 1,
+   "baslik": "Yayı tut, teli titret",
+   "en": "Hold the bow, wake the string",
+   "alt": "Tutuş ve iki ana ses",
+   "alt_en": "Hold and the two main sounds",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Yay sol elde",
+     "anlatim": "Umuduri, Ruanda ve Burundi'nin tek telli müzik yayıdır. Yayı sol elinle gövdenin önünde dik tut. Su kabağını gövdene yasla. Kabak sesi büyütür.",
+     "bak": "Yay dik duruyor mu?",
+     "kontrol": "Yay sol elde dik, kabak gövdene değiyor.",
+     "kurtarma": "Yay yana yatıyorsa kabağı gövdene yeniden yasla.",
+     "ipucu": "Sol el tutar, sağ el vurur.",
+     "en": {
+      "baslik": "Bow in the left hand",
+      "anlatim": "The umuduri is a one-string musical bow from Rwanda and Burundi. Hold it upright in front of your body with your left hand. Rest the gourd against your body. The gourd makes the sound louder.",
+      "bak": "Is the bow upright?",
+      "kurtarma": "If the bow leans over, settle the gourd against your body again.",
+      "ipucu": "Left hand holds, right hand strikes."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun parça: kalın ses",
+     "anlatim": "Bir ilmek teli iki eşit olmayan parçaya böler. Üstteki parça uzundur ve kalın ses verir. D bu sestir. İnce çubuğu sağ eline al, dörde kadar say ve her sayıda üst parçaya hafifçe vur.",
+     "bak": "Çubuk ilmeğin üstündeki tele mi değiyor?",
+     "kontrol": "Dört eşit aralıklı kalın ses duyuyorsun.",
+     "kurtarma": "Ses boğuksa çubuğu tele değdirip hemen geri çek.",
+     "ipucu": "Vur ve hemen çekil.",
+     "hedef": {
+      "desen": "DDDD",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Long part: low sound",
+      "anlatim": "A loop divides the string into two unequal parts. The upper part is longer and gives the low sound. D means this sound. Take the thin stick in your right hand, count to four and lightly strike the upper part on each count.",
+      "bak": "Does the stick touch the string above the loop?",
+      "kurtarma": "If the sound is muffled, let the stick bounce straight off the string.",
+      "ipucu": "Strike and leave at once."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Kısa parça: ince ses",
+     "anlatim": "Şimdi ilmeğin altındaki kısa parçaya vur. Ses daha ince çıkar. T bu sestir. Dörde kadar say ve her sayıda bir kez vur. Yüzünü gergin telden uzak tut.",
+     "bak": "Çubuk ilmeğin altına mı vuruyor?",
+     "kontrol": "Dört ses de önceki alıştırmadan daha ince.",
+     "kurtarma": "Ses aynı kaldıysa çubuğu ilmeğin altına indir.",
+     "ipucu": "Kısa tel, ince ses.",
+     "hedef": {
+      "desen": "TTTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Short part: high sound",
+      "anlatim": "Now strike the short part below the loop. The sound is higher. T means this sound. Count to four and strike once on each count. Keep your face away from the tight string.",
+      "bak": "Is the stick striking below the loop?",
+      "kurtarma": "If the sound did not change, move the stick below the loop.",
+      "ipucu": "Short string, high sound."
+     }
+    }
+   ]
+  },
+  {
+   "id": "umuduri-2",
+   "enstruman": "umuduri",
+   "seviye": "Çırak",
+   "sira": 2,
+   "baslik": "Kalın ve ince yan yana",
+   "en": "Low and high side by side",
+   "alt": "İki parça arasında geçiş ve sus",
+   "alt_en": "Moving between the two parts, and rests",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "İkişer ikişer",
+     "anlatim": "İki kez üst parçaya, iki kez alt parçaya vur. D kalın, T ince sestir. İki ses arasındaki uzaklık genellikle bir dörtlü ya da beşlidir, yani kolayca ayırt edilir.",
+     "bak": "Üçüncü vuruşta ses inceliyor mu?",
+     "kontrol": "İki kalın, iki ince ses duyuyorsun.",
+     "kurtarma": "Karışırsa vururken kalın, kalın, ince, ince de.",
+     "ipucu": "Önce yukarı, sonra aşağı.",
+     "hedef": {
+      "desen": "DDTTDDTT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Two and two",
+      "anlatim": "Strike the upper part twice, then the lower part twice. D is low, T is high. The two sounds are usually a fourth or a fifth apart, so they are easy to tell apart.",
+      "bak": "Does the sound get higher on beat three?",
+      "kurtarma": "If you mix them up, say low, low, high, high as you strike.",
+      "ipucu": "Upper part first, then lower."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Bir kalın, bir ince",
+     "anlatim": "Her sayıda parça değiştir: birde kalın, ikide ince, üçte kalın, dörtte ince. Aynı kalıbı iki kez çal. Kolun değil, elin küçük hareketi yeter.",
+     "bak": "El küçük mü hareket ediyor?",
+     "kontrol": "Sesler kalın ve ince diye sırayla değişiyor.",
+     "kurtarma": "Yetişemiyorsan daha yavaş say.",
+     "ipucu": "Küçük hareket, eşit sayım.",
+     "hedef": {
+      "desen": "DTDTDTDT",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "One low, one high",
+      "anlatim": "Change parts on every count: low on one, high on two, low on three, high on four. Play the pattern twice. A small movement of the hand is enough, not the whole arm.",
+      "bak": "Is the hand movement small?",
+      "kurtarma": "If you cannot keep up, count more slowly.",
+      "ipucu": "Small movement, even counting."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Susarak dinle",
+     "anlatim": "Birde kalın çal, ikide sus. Üçte ince çal, dörtte sus. Çizgi sus demektir. Sustuğun sayıda telin nasıl söndüğünü dinle ve saymayı bırakma.",
+     "bak": "İki ve dörtte çubuk havada mı?",
+     "kontrol": "Her sesten sonra bir sayılık boşluk var.",
+     "kurtarma": "Boşluğa vuruyorsan o sayıyı fısıldayarak söyle.",
+     "ipucu": "Sus da sayılır.",
+     "hedef": {
+      "desen": "D-T-D-T-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Listen in the rests",
+      "anlatim": "Play low on one and rest on two. Play high on three and rest on four. A dash means rest. During the rests, listen to the string fade and keep counting.",
+      "bak": "Is the stick in the air on two and four?",
+      "kurtarma": "If you strike in the gap, whisper that number.",
+      "ipucu": "A rest is counted too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "umuduri-3",
+   "enstruman": "umuduri",
+   "seviye": "Çırak",
+   "sira": 3,
+   "baslik": "Parmakla üçüncü ses",
+   "en": "A third sound with a finger",
+   "alt": "Uzun parçayı parmakla kısaltmak",
+   "alt_en": "Shortening the long part with a finger",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Parmağı tele yaklaştır",
+     "anlatim": "Sol elinle yayı tutmayı sürdür. İşaret ya da orta parmağını üstteki uzun parçaya değdir. Parmak teli kısaltır ve üçüncü bir ses çıkar. Sertçe sıkma, parmağın acırsa dinlen.",
+     "bak": "Parmak uzun parçaya mı değiyor?",
+     "kontrol": "Parmağın tele değiyor, yay hâlâ dik.",
+     "kurtarma": "Yay kayıyorsa önce tutuşu düzelt, sonra parmağı uzat.",
+     "ipucu": "Öteki parmaklar yayı bırakmaz.",
+     "en": {
+      "baslik": "Bring a finger to the string",
+      "anlatim": "Keep holding the bow with your left hand. Touch the long upper part with your index or middle finger. The finger shortens the string and a third sound appears. Do not squeeze hard, and rest if your finger hurts.",
+      "bak": "Is the finger touching the long part?",
+      "kurtarma": "If the bow slips, fix the hold first, then reach with the finger.",
+      "ipucu": "The other fingers keep the bow."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Açık tel, basılı tel",
+     "anlatim": "K, parmak üst parçaya değerken çıkan sestir. Birde parmaksız çal, ikide parmağını değdirip çal. Sonra ikisini tekrarla. Basılı ses, açık kalın sesten biraz incedir.",
+     "bak": "Parmak ikide ve dörtte tele değiyor mu?",
+     "kontrol": "İkinci ve dördüncü ses biraz daha ince.",
+     "kurtarma": "Ses cızırdıyorsa parmağı biraz daha sıkı değdir.",
+     "ipucu": "Parmak vuruştan az önce gelir.",
+     "hedef": {
+      "desen": "DKDK",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Open string, stopped string",
+      "anlatim": "K is the sound with your finger touching the upper part. Play without the finger on one, then with it on two. Repeat both. The stopped sound is a little higher than the open low sound.",
+      "bak": "Does the finger touch the string on two and four?",
+      "kurtarma": "If it buzzes, press the finger a little more firmly.",
+      "ipucu": "The finger arrives just before the stick."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Üç basamak",
+     "anlatim": "Üç sesi sırayla çal: birde açık kalın D, ikide parmaklı K, üçte alttaki ince T. Dörtte sus ve parmağını kaldır. Kalıbı iki kez çal.",
+     "bak": "Ses her adımda yükseliyor mu?",
+     "kontrol": "Üç basamaklı bir çıkış ve bir sus duyuyorsun.",
+     "kurtarma": "Üçüncü ses gecikirse çubuğu ilmeğe yakın tut.",
+     "ipucu": "Açık, parmaklı, alt.",
+     "hedef": {
+      "desen": "DKT-DKT-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Three steps",
+      "anlatim": "Play the three sounds in order: open low D on one, stopped K on two, the high lower part T on three. Rest on four and lift your finger. Play the pattern twice.",
+      "bak": "Does the sound rise at each step?",
+      "kurtarma": "If the third sound is late, keep the stick near the loop.",
+      "ipucu": "Open, stopped, lower."
+     }
+    }
+   ]
+  },
+  {
+   "id": "umuduri-4",
+   "enstruman": "umuduri",
+   "seviye": "Çırak",
+   "sira": 4,
+   "baslik": "Sayıyı ikiye böl",
+   "en": "Split the beat",
+   "alt": "Bir sayıda iki vuruş",
+   "alt_en": "Two strokes in one count",
+   "dk": 4,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Bir ve iki ve",
+     "anlatim": "Şimdi her sayıya iki vuruş düşüyor. Bir ve, iki ve, üç ve, dört ve diye say. Hepsini üst parçada kalın çal. Çubuğu gevşek tut, elin yorulursa dinlen.",
+     "bak": "Ve derken de vuruyor musun?",
+     "kontrol": "Sekiz kalın ses eşit aralıkla geliyor.",
+     "kurtarma": "Dağılırsa önce yalnız sayılara vur, sonra ve'leri ekle.",
+     "ipucu": "Gevşek el, küçük sıçrama.",
+     "hedef": {
+      "desen": "DDDDDDDD",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "One and two and",
+      "anlatim": "Now there are two strokes in each count. Say one and, two and, three and, four and. Play them all low on the upper part. Hold the stick loosely, and rest if your hand gets tired.",
+      "bak": "Do you also strike on the word and?",
+      "kurtarma": "If it falls apart, strike only the numbers first, then add the ands.",
+      "ipucu": "Loose hand, small bounce."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Uzun ve kısa",
+     "anlatim": "Birde tek kalın ses çal ve bekle. İkide hızlıca iki ince ses çal: iki ve. Üçte ve dörtte aynısını yinele. Kısa sesler acele etmesin.",
+     "bak": "İnce sesler iki ve sözüne denk geliyor mu?",
+     "kontrol": "Bir uzun, iki kısa ses duyuyorsun.",
+     "kurtarma": "Kısa sesler sıkışırsa sayıyı yavaşlat.",
+     "ipucu": "Uzun, kısa kısa.",
+     "hedef": {
+      "desen": "D-TTD-TT",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Long and short",
+      "anlatim": "Play one low sound on one and let it ring. On two play two quick high sounds: two and. Repeat the same on three and four. Do not rush the short sounds.",
+      "bak": "Do the high sounds match the words two and?",
+      "kurtarma": "If the short sounds crowd together, slow the count.",
+      "ipucu": "Long, short short."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Parmakla kısa sesler",
+     "anlatim": "Birde kalın D, ve'de parmaklı K çal. İkide ince T çal ve ve'de bekle. Üç ve dörtte aynısını yinele. Parmak yalnız K için tele değer.",
+     "bak": "Parmak yalnız K'de mi değiyor?",
+     "kontrol": "Kalın, orta, ince ve boşluk sırası iki kez geliyor.",
+     "kurtarma": "Parmak geç kalırsa önce DK'yi tek başına çalış.",
+     "ipucu": "Parmak hafifçe konup kalkar.",
+     "hedef": {
+      "desen": "DKT-DKT-",
+      "tempo": 50,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "Short sounds with the finger",
+      "anlatim": "Play low D on one and stopped K on the and. Play high T on two and wait on its and. Repeat on three and four. The finger touches the string only for K.",
+      "bak": "Does the finger touch only for K?",
+      "kurtarma": "If the finger is late, practise D and K alone first.",
+      "ipucu": "The finger lands lightly and lifts."
+     }
+    }
+   ]
+  },
+  {
+   "id": "umuduri-5",
+   "enstruman": "umuduri",
+   "seviye": "Çırak",
+   "sira": 5,
+   "baslik": "Çıngırak da katılsın",
+   "en": "The rattle joins in",
+   "alt": "İnzebe adlı çıngırakla kabağa vurmak",
+   "alt_en": "Striking the gourd with the inzebe rattle",
+   "dk": 5,
+   "adimlar": [
+    {
+     "tur": "durus",
+     "baslik": "Sağ elde iki eşya",
+     "anlatim": "İnzebe bir çıngıraktır. Çalan kişi ince çubuğu da inzebeyi de sağ elinde tutar. İkisini birlikte kavra. Kavraması zor gelirse şimdilik yalnız çıngırağı al.",
+     "bak": "İki eşya da elinden kaymadan duruyor mu?",
+     "kontrol": "Çubuk ve çıngırak sağ elinde, yay sol elinde.",
+     "kurtarma": "Çubuk düşüyorsa kavrayışı değiştirip yeniden dene.",
+     "ipucu": "Önce kavra, sonra çal.",
+     "en": {
+      "baslik": "Two things in the right hand",
+      "anlatim": "The inzebe is a rattle. The player holds both the thin stick and the inzebe in the right hand. Grip them together. If that feels hard, take only the rattle for now.",
+      "bak": "Do both stay in your hand without slipping?",
+      "kurtarma": "If the stick falls, change your grip and try again.",
+      "ipucu": "Grip first, play later."
+     }
+    },
+    {
+     "tur": "ritim",
+     "baslik": "Kabağa hafif dokunuş",
+     "anlatim": "İnzebenin sapının altıyla su kabağına hafifçe vur. X bir dokunuştur. Birde ve üçte vur, ikide ve dörtte sus. Kabak kırılabilir, güç kullanma.",
+     "bak": "Sapın altı mı kabağa değiyor?",
+     "kontrol": "Kabak sesiyle çıngırak sesi aynı anda geliyor.",
+     "kurtarma": "Ses çok sertse eli kabağa yakın tut.",
+     "ipucu": "Dokun, dövme.",
+     "hedef": {
+      "vurus": "X - X - X - X -",
+      "tempo": 60,
+      "olcu": 4
+     },
+     "en": {
+      "baslik": "A light tap on the gourd",
+      "anlatim": "Lightly strike the gourd with the underside of the inzebe handle. X is one tap. Tap on one and three, rest on two and four. The gourd can crack, so do not use force.",
+      "bak": "Is it the underside of the handle that touches the gourd?",
+      "kurtarma": "If it is too hard, keep your hand close to the gourd.",
+      "ipucu": "Tap, do not pound."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Tel, kabak, tel, kabak",
+     "anlatim": "Yalnız bu alıştırmada K, inzebeyle kabağa vuruştur, parmak yok. Birde üst parçada kalın D, ikide kabak, üçte altta ince T, dörtte yine kabak çal. Bu kalıp bizim alıştırmamızdır.",
+     "bak": "Tel ve kabak sırayla mı geliyor?",
+     "kontrol": "Her tel sesinden sonra bir kabak vuruşu var.",
+     "kurtarma": "Karışırsa tel, kabak, tel, kabak diye söyle.",
+     "ipucu": "Bir tel, bir kabak.",
+     "hedef": {
+      "desen": "DKTKDKTK",
+      "tempo": 50,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "String, gourd, string, gourd",
+      "anlatim": "In this exercise only, K is a tap on the gourd with the inzebe, with no finger on the string. Play low D on one, gourd on two, high T on three and gourd again on four. This pattern is our own exercise.",
+      "bak": "Do string and gourd take turns?",
+      "kurtarma": "If you get lost, say string, gourd, string, gourd.",
+      "ipucu": "One string, one gourd."
+     }
+    }
+   ]
+  },
+  {
+   "id": "umuduri-6",
+   "enstruman": "umuduri",
+   "seviye": "Çırak",
+   "sira": 6,
+   "baslik": "Anlatıya eşlik",
+   "en": "Backing a story",
+   "alt": "Soru, cevap ve küçük bir parça",
+   "alt_en": "Question, answer and a small piece",
+   "dk": 6,
+   "adimlar": [
+    {
+     "tur": "vurmali",
+     "baslik": "Soru ve cevap",
+     "anlatim": "İlk dört sayı soru: D D T sus. Son dört sayı cevap: T K D sus. Cevap kalın sese iner ve bitmiş gibi duyulur. K'de parmağını üst parçaya değdir.",
+     "bak": "Cevap kalın sesle mi bitiyor?",
+     "kontrol": "Soru ince, cevap kalın sesle bitiyor.",
+     "kurtarma": "Uzun geliyorsa soruyu ve cevabı ayrı ayrı çalış.",
+     "ipucu": "Soru yukarıda, cevap aşağıda.",
+     "hedef": {
+      "desen": "DDT-TKD-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "Question and answer",
+      "anlatim": "The first four counts ask: D D T rest. The last four answer: T K D rest. The answer comes down to the low sound and feels finished. For K, touch the upper part with your finger.",
+      "bak": "Does the answer end low?",
+      "kurtarma": "If it feels long, practise question and answer separately.",
+      "ipucu": "Question up, answer down."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Dönen eşlik",
+     "anlatim": "Müzik yayı umuduri, Ruanda'da öykü anlatan şarkılara eşlik eder. Bu alıştırma kalıbını dört kez aynı hızda çal: birde D, ikide iki kısa T, üçte K, dörtte sus.",
+     "bak": "Her dönüş aynı hızda mı?",
+     "kontrol": "Kalıp dört kez aynı biçimde geliyor.",
+     "kurtarma": "Bir dönüşte şaşırırsan susu bekle, sonraki birde gir.",
+     "ipucu": "Sus, yeni dönüşün kapısıdır.",
+     "hedef": {
+      "desen": "D-TTK---D-TTK---D-TTK---D-TTK---",
+      "tempo": 60,
+      "bolum": 2
+     },
+     "en": {
+      "baslik": "A turning accompaniment",
+      "anlatim": "In Rwanda the umuduri musical bow accompanies songs that tell a story. Play this exercise pattern four times at one speed: D on one, two short T on two, K on three, rest on four.",
+      "bak": "Is every round at the same speed?",
+      "kurtarma": "If you slip, wait for the rest and come in on the next one.",
+      "ipucu": "The rest is the door to the next round."
+     }
+    },
+    {
+     "tur": "vurmali",
+     "baslik": "Küçük parça",
+     "anlatim": "Bu küçük parçayı ders için yazdık. Dört ölçü var: D K T sus, D K T sus, T T K K, D sus D sus. Bitince son kalın sesin sönmesini dinle.",
+     "bak": "Son ölçüde iki kalın ses mi var?",
+     "kontrol": "Dört ölçüyü durmadan çalıp kalın sesle bitiriyorsun.",
+     "kurtarma": "Takıldığın ölçüyü tek başına üç kez çal, sonra birleştir.",
+     "ipucu": "Acele etme, sonu dinle.",
+     "hedef": {
+      "desen": "DKT-DKT-TTKKD-D-",
+      "tempo": 60,
+      "bolum": 1
+     },
+     "en": {
+      "baslik": "A small piece",
+      "anlatim": "We wrote this small piece for the lesson. It has four bars: D K T rest, D K T rest, T T K K, D rest D rest. At the end, listen to the last low sound fade.",
+      "bak": "Are there two low sounds in the last bar?",
+      "kurtarma": "Play the bar that trips you three times alone, then join it up.",
+      "ipucu": "No rush, listen to the end."
+     }
+    }
+   ]
+  }
+ ]
+}
