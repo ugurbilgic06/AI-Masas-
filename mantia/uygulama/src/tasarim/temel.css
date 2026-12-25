@@ -1257,3 +1257,41 @@ input.alan:disabled {
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+/* Sen, kurulum, abonelik, paneller: çekmecenin pirinç kulpu ve oyuğu, gök takviminin yaprağı, usturlap diskinin pirinci. */
+:root {
+  --kulp: linear-gradient(180deg, #e3c078 0%, #b98d3e 46%, #8a6322 100%);
+  --kulp-golge: inset 0 1px 0 rgb(255 244 214 / 80%), inset 0 -1px 1px rgb(74 48 8 / 45%), 0 2px 3px rgb(29 42 43 / 34%), 1px 5px 7px rgb(29 42 43 / 20%);
+  --cekmece-yuva: inset 0 2px 5px rgb(29 42 43 / 34%), inset 0 0 0 1px rgb(29 42 43 / 12%), 0 1px 0 rgb(255 255 255 / 55%);
+  --cekmece-yuz: inset 0 1px 0 rgb(255 255 255 / 90%), inset 0 -2px 0 rgb(29 42 43 / 7%), 0 2px 3px rgb(29 42 43 / 22%);
+  --disk-golge: inset 0 2px 6px rgb(4 10 20 / 55%), 0 1px 2px rgb(29 42 43 / 32%), 3px 9px 14px rgb(29 42 43 / 28%);
+}
+
+:root[data-gorunum="koyu"] {
+  --kulp: linear-gradient(180deg, #e2bd74 0%, #ab7f35 46%, #75521c 100%);
+  --kulp-golge: inset 0 1px 0 rgb(255 236 196 / 60%), inset 0 -1px 1px rgb(40 22 4 / 60%), 0 2px 3px rgb(12 4 6 / 50%), 1px 5px 7px rgb(12 4 6 / 36%);
+  --cekmece-yuva: inset 0 2px 6px rgb(12 4 6 / 60%), inset 0 0 0 1px rgb(12 4 6 / 26%), 0 1px 0 rgb(255 226 214 / 8%);
+  --cekmece-yuz: inset 0 1px 0 rgb(255 226 214 / 16%), inset 0 -2px 0 rgb(12 4 6 / 22%), 0 2px 3px rgb(12 4 6 / 42%);
+  --disk-golge: inset 0 2px 6px rgb(4 10 20 / 60%), 0 1px 2px rgb(12 4 6 / 50%), 3px 9px 14px rgb(12 4 6 / 42%);
+}
+
+/* Ekran gelişi: üst çubuk belirir, alttaki kâğıt masanın kenarından yükselir. Ortadaki içerik zaten sırayla konur (konur). */
+@keyframes alttan-gel {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes belirir {
+  from {
+    opacity: 0;
+  }
+}
+
+.kok > .ekran > .alt-alan {
+  animation: alttan-gel 320ms var(--egri) backwards;
+}
+
+.kok > .ekran > .ust-cubuk {
+  animation: belirir 240ms ease-out backwards;
+}

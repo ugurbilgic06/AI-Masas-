@@ -1,7 +1,8 @@
 <script lang="ts">
   // Kök: açık ekranı, alt menüyü, paneli ve kısa bildirimi çizer. Görünüm varsayılan olarak telefonun gündüz/gece ayarını izler.
   import { onMount, tick } from "svelte";
-  import { fade } from "svelte/transition";
+  import { fly } from "svelte/transition";
+  import { cubicOut } from "svelte/easing";
   import { t } from "./dil/dil";
   import Onay from "./ekranlar/Onay.svelte";
   import Kurulum from "./ekranlar/Kurulum.svelte";
@@ -20,6 +21,7 @@
   import Abonelik from "./ekranlar/Abonelik.svelte";
   import Sen from "./ekranlar/Sen.svelte";
   import AltMenu from "./tasarim/bilesenler/AltMenu.svelte";
+  import Nesne from "./tasarim/bilesenler/Nesne.svelte";
   import Marka from "./tasarim/bilesenler/Marka.svelte";
   import BildirPaneli from "./paneller/BildirPaneli.svelte";
   import RehberSecPaneli from "./paneller/RehberSecPaneli.svelte";
@@ -28,6 +30,7 @@
   import IncelemePaneli from "./paneller/IncelemePaneli.svelte";
   import { ONAY_SURUM, baslat, bolgeKapali, geceMi, kapaliIncelemeGirisi, kayit, okuma, panelAc, sekmeMi, ui, yasBak } from "./cekirdek/uygulama.svelte";
   import { GECE_ZEMIN, GOK_CUBUK, GUNDUZ_ZEMIN, KAMERA_CUBUK } from "./cekirdek/yardimci";
+  import { hareketAz } from "./tasarim/hareket";
   import { durumCubugu } from "./cekirdek/platform";
 
   onMount(() => void baslat());
@@ -101,6 +104,7 @@
     <div class="ekran kapali">
       <div class="icerik">
         <Marka boyut={38} />
+        <span class="kapali-nesne"><Nesne tur="tabak" /></span>
         <h1 class="h2">{t("Mantia isn't available in your region")}</h1>
         <p>{t("We're sorry, Mantia isn't offered in every country. If you're travelling, it will work again once you're back in a country where it's available.")}</p>
         {#if kapaliIncelemeGirisi()}
@@ -112,6 +116,7 @@
     <div class="ekran kapali">
       <div class="icerik">
         <Marka boyut={38} />
+        <span class="kapali-nesne"><Nesne tur="tabak" /></span>
         {#if ui.yas === "kucuk"}
           <h1 class="h2">{t("Mantia is for adults")}</h1>
           <p>{t("The age range shared by your app store is under 18, so Mantia can't open on this phone.")}</p>
@@ -171,7 +176,7 @@
   {/if}
 
   {#if ui.bildirim}
-    <p class={["bildirim", { menulu: sekme }]} role="status" transition:fade={{ duration: 160 }}>{ui.bildirim}</p>
+    <p class={["bildirim", { menulu: sekme }]} role="status" transition:fly={{ y: hareketAz() ? 0 : 28, duration: hareketAz() ? 0 : 240, easing: cubicOut }}>{ui.bildirim}</p>
   {/if}
 </div>
 
@@ -195,8 +200,10 @@
   padding-block: 2rem;
 }
 
-.kapali .h2 {
-  margin-top: 1.5rem;
+/* Kapalı kapı: masada yalnız boş tabak. */
+.kapali-nesne {
+  width: min(62%, 14rem);
+  margin: 0.5rem 0 0 -0.5rem;
 }
 
 .kapali .dugme {
@@ -216,6 +223,7 @@
   font-size: 0.875rem;
 }
 
+/* Masaya bırakılan kâğıt fiş. */
 .bildirim {
   position: fixed;
   z-index: 60;
@@ -225,13 +233,14 @@
   width: fit-content;
   max-width: min(32rem, calc(100% - 2 * var(--kenar) - var(--sol) - var(--sag)));
   margin-inline: auto;
-  padding: 0.9375rem 1.125rem;
-  border-radius: var(--kucuk-yaricap);
-  background: var(--eylem);
+  padding: 0.875rem 1.25rem;
+  border-radius: var(--yaricap);
+  background: var(--kart-isik);
   box-shadow: var(--yuksek-golge);
-  color: var(--eylem-yazi);
+  color: var(--murekkep);
   font-size: 1rem;
-  font-weight: 590;
+  font-weight: 620;
+  rotate: -0.7deg;
   line-height: 1.4;
   text-align: center;
   text-wrap: balance;

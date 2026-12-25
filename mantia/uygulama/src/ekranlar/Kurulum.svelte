@@ -5,11 +5,14 @@
   import type { Yer } from "../cekirdek/depo";
   import { benimHaritam, dogumSonra, donusYap, geri, isaretAdi, kayit, profilKaydet, profilVar, ui } from "../cekirdek/uygulama.svelte";
   import { buyukUclu } from "../gok/kisi";
-  import { ISARET_SEMBOL } from "../gok/temel";
-  import { tarihCoz } from "../gok/zaman";
-  import { tzGecerli } from "../gok/zaman";
+  import { CISIM_SEMBOL, ISARET_SEMBOL, isaretBul } from "../gok/temel";
+  import { saatCoz, tarihCoz, tzGecerli } from "../gok/zaman";
+  import { cisimBoylami } from "../gok/harita";
+  import { MakeTime } from "astronomy-engine";
   import Simge from "../tasarim/bilesenler/Simge.svelte";
+  import Acilir from "../tasarim/bilesenler/Acilir.svelte";
   import DogumFormu from "../tasarim/bilesenler/DogumFormu.svelte";
+  import Tabak from "../tasarim/bilesenler/Tabak.svelte";
   import { sigdir } from "../tasarim/sigdir";
 
   const duzenleme = profilVar();
@@ -34,12 +37,33 @@
   });
   const hazir = $derived(!!tarih && !tarihHatasi && (saatYok || /^\d{2}:\d{2}$/.test(saat)) && !!yer && tzGecerli(yer.tz));
   const eksik = $derived(hazir ? null : !tarih ? t("Add your date of birth.") : tarihHatasi ? tarihHatasi : !(saatYok || saat) ? t("Add your birth time, or tick “I don't know”.") : t("Choose the city you were born in."));
-  /** Eksik alana iner; yazılan alansa klavyeyi de açar. */
-  function eksigeGit() {
-    const alan = document.querySelector<HTMLInputElement>(!tarih || tarihHatasi ? ".form input[type=date]" : !(saatYok || saat) ? ".form input[type=time]" : ".form input[type=search], .form .secili button");
+  // İlerleme: üç cevap için üç tabak. Cevap gelince tabağı masaya konur; içinde cevabın kendisi durur (o günün Güneş burcu,
+  // o saatin yelkovanı, o yerin dünyadaki noktası).
+  const dk = $derived(saatYok ? null : saatCoz(saat));
+  const tarihTamam = $derived(!!tarih && !tarihHatasi);
+  const gunes = $derived.by(() => {
+    if (!tarihTamam) return "";
+    const an = Date.parse(`${tarih}T00:00Z`);
+    // Güneş o gün burç değiştirdiyse saat ve yer bilinmeden burcu söylenmez.
+    const [a, b] = [an - 14 * 3600e3, an + 36 * 3600e3].map((x) => isaretBul(cisimBoylami("sun", MakeTime(new Date(x)))));
+    return a === b ? ISARET_SEMBOL[a] : CISIM_SEMBOL.sun;
+  });
+  type Soru = "tarih" | "saat" | "yer";
+  const adimlar = $derived<{ id: Soru; ad: string; tamam: boolean }[]>([
+    { id: "tarih", ad: t("Date of birth"), tamam: tarihTamam },
+    { id: "saat", ad: t("Time of birth"), tamam: saatYok || dk !== null },
+    { id: "yer", ad: t("Place of birth"), tamam: !!yer },
+  ]);
+  const siradaki = $derived(adimlar.find((a) => !a.tamam)?.id);
+
+  /** Sorunun alanına iner; yazılan alansa klavyeyi de açar. */
+  function soruyaGit(soru: Soru) {
+    const alan = document.querySelector<HTMLInputElement>({ tarih: ".form input[type=date]", saat: ".form input[type=time]", yer: ".form input[type=search], .form .secili button" }[soru]);
     alan?.scrollIntoView({ block: "center", behavior: "smooth" });
     alan?.focus({ preventScroll: true });
   }
+
+  const eksigeGit = () => soruyaGit(siradaki ?? "yer");
 
   function kaydetVeGoster() {
     if (!hazir || !yer) return;
@@ -52,65 +76,56 @@
   const uclu = $derived(k ? buyukUclu(k) : null);
 </script>
 
-<!-- Masadaki porselen tabak: ortasında burcun işareti. -->
-{#snippet tabak(isaret: string)}
-  <span class="tabak">
-    <svg viewBox="-60 -60 120 120" aria-hidden="true">
-      <circle r="58" class="porselen" />
-      <circle r="53" class="mavi" stroke-width="3.5" stroke-dasharray="2.2 5.2" />
-      <circle r="48" class="kirmizi" stroke-width="1.2" />
-      <circle r="38" class="cukur" />
-    </svg>
-    <span class="isaret">{isaret}</span>
-  </span>
-{/snippet}
-
 {#if goster && k && uclu}
   <div class="ekran acilis">
     <div class="icerik ozet">
       <h1 class="h1">{kayit.profil?.ad ? t("{0}, this is your sky", kayit.profil.ad) : t("This is your sky")}</h1>
-      <ul class="uclu" {@attach sigdir("b")}>
+      <ul class="uclu" {@attach sigdir("b", "small")}>
         <li class="gunes">
-          {@render tabak(ISARET_SEMBOL[uclu.gunes])}
+          <Tabak boyut="100%"><span class="isaret">{ISARET_SEMBOL[uclu.gunes]}</span></Tabak>
           <span class="ad"><b>{isaretAdi(uclu.gunes)}</b><small>{t("Sun")}</small></span>
         </li>
         <li>
-          {@render tabak(ISARET_SEMBOL[uclu.ay])}
+          <Tabak boyut="100%"><span class="isaret">{ISARET_SEMBOL[uclu.ay]}</span></Tabak>
           <span class="ad"><b>{isaretAdi(uclu.ay)}{k.ayBelirsiz ? "?" : ""}</b><small>{t("Moon")}</small></span>
         </li>
         <li>
-          {@render tabak(uclu.yukselen ? ISARET_SEMBOL[uclu.yukselen] : "?")}
+          <Tabak boyut="100%"><span class="isaret">{uclu.yukselen ? ISARET_SEMBOL[uclu.yukselen] : "?"}</span></Tabak>
           <span class="ad"><b>{uclu.yukselen ? isaretAdi(uclu.yukselen) : t("Unknown")}</b><small>{t("Rising")}</small></span>
         </li>
       </ul>
       <p class="cumle">
         {t("Your Sun shows how you shine, your Moon how you feel, and your rising sign how you meet the world.")}
       </p>
-      <dl class="diger yuzey">
-        <div>
-          <dt>{t("Chinese zodiac")}</dt>
-          <dd>{cinYilAdi(k.cin.sutun.element, k.cin.sutun.hayvan)}</dd>
-        </div>
-        <div>
-          <dt>{t("Vedic Moon")}</dt>
-          <dd>{t("{0} · {1}", isaretAdi(k.vedik.ay.isaret), k.vedik.ay.naksatra.ad)}</dd>
-        </div>
-        <div>
-          <dt>{t("Life Path")}</dt>
-          <dd>{k.sayilar.yasamYolu}</dd>
-        </div>
-        <div>
-          <dt>{t("Day Master")}</dt>
-          <dd>{kutupluElement(k.bazi.gunUstasi.yang, k.bazi.gunUstasi.element)}</dd>
-        </div>
-      </dl>
+      <div class="fazlasi yuzey">
+        <Acilir baslik={t("More")}>
+          <dl class="diger">
+            <div>
+              <dt>{t("Chinese zodiac")}</dt>
+              <dd>{cinYilAdi(k.cin.sutun.element, k.cin.sutun.hayvan)}</dd>
+            </div>
+            <div>
+              <dt>{t("Vedic Moon")}</dt>
+              <dd>{t("{0} · {1}", isaretAdi(k.vedik.ay.isaret), k.vedik.ay.naksatra.ad)}</dd>
+            </div>
+            <div>
+              <dt>{t("Life Path")}</dt>
+              <dd>{k.sayilar.yasamYolu}</dd>
+            </div>
+            <div>
+              <dt>{t("Day Master")}</dt>
+              <dd>{kutupluElement(k.bazi.gunUstasi.yang, k.bazi.gunUstasi.element)}</dd>
+            </div>
+          </dl>
+        </Acilir>
+      </div>
       {#if k.saatBilinmiyor}
         <p class="alan-notu">{t("Without a birth time there's no rising sign. You can add it later under You.")}</p>
       {/if}
     </div>
 
     <div class="alt-alan">
-      <button class="dugme" onclick={donusYap}>{duzenleme ? t("Done") : ui.donus === "oku" || !ui.donus ? t("Enter Mantia") : t("Continue")}<Simge ad="ileri" boyut={22} /></button>
+      <button class="dugme" onclick={donusYap}>{duzenleme ? t("Done") : ui.donus === "oku" || !ui.donus ? t("Enter Mantia") : t("Continue")}</button>
     </div>
   </div>
 {:else}
@@ -129,27 +144,49 @@
       {/if}
     </header>
 
+    <div class="ilerleme icerik">
+      {#each adimlar as a (a.id)}
+        <button class={["yer", { siradaki: siradaki === a.id }]} aria-label={a.ad} aria-current={siradaki === a.id ? "step" : undefined} onclick={() => soruyaGit(a.id)}>
+          {#if a.tamam}
+            <span class="konan">
+              <Tabak boyut="3.75rem" kirmizi={a.id === "saat"}>
+                {#if a.id === "tarih"}<span class="isaret">{gunes}</span>
+                {:else if a.id === "saat"}
+                  {#if dk === null}<span class="isaret">?</span>
+                  {:else}
+                    <svg class="cizim" viewBox="-20 -20 40 40"><path d="M0 0v-8.5" transform={`rotate(${(dk / 720) * 360})`} stroke-width="2.6" /><path d="M0 0v-13" transform={`rotate(${(dk % 60) * 6})`} stroke-width="1.6" /><path d="M0-16v-1.5M0 16v1.5M16 0h1.5M-16 0h-1.5" /><circle r="1.4" /></svg>
+                  {/if}
+                {:else if yer}
+                  <svg class="cizim" viewBox="-20 -20 40 40"><circle r="13" /><ellipse rx="5.5" ry="13" /><path d="M-13 0h26M-11.2-6.6h22.4M-11.2 6.6h22.4" /><circle class="nokta" cx={(yer.boylam / 180) * 12 * Math.cos((yer.enlem * Math.PI) / 180)} cy={(-yer.enlem / 90) * 12} r="2.8" /></svg>
+                {/if}
+              </Tabak>
+            </span>
+          {/if}
+        </button>
+      {/each}
+    </div>
+
     <div class="akis icerik">
       <h1 class="h1">{duzenleme ? t("Edit your birth details") : t("When and where were you born?")}</h1>
-      <p class="giris-notu">{t("Mantia calculates your charts on this phone. Your birth details aren't sent anywhere unless you ask for a reading.")}</p>
 
-      <label class="alan-etiket" for="kurulum-ad">{t("What should your guide call you?")}</label>
-      <input id="kurulum-ad" class="alan" type="text" maxlength="40" autocomplete="given-name" placeholder={t("First name or nickname (optional)")} bind:value={ad} />
+      <div class="soru">
+        <label class="alan-etiket" for="kurulum-ad">{t("What should your guide call you?")}</label>
+        <input id="kurulum-ad" class="alan" type="text" maxlength="40" autocomplete="given-name" placeholder={t("First name or nickname (optional)")} bind:value={ad} />
+      </div>
 
-      <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer />
-      {#if tarihHatasi}
-        <p class="hata" role="alert">{tarihHatasi}</p>
-      {/if}
+      <DogumFormu bind:tarih bind:saat bind:saatYok bind:yer hata={tarihHatasi ?? ""} />
 
       {#if ayrinti}
-        <label class="alan-etiket" for="kurulum-dogum-adi">{t("Full name at birth")}</label>
-        <input id="kurulum-dogum-adi" class="alan" type="text" maxlength="80" autocomplete="name" bind:value={dogumAdi} />
-        <p class="alan-notu">{t("Used only for numerology (Expression and Soul Urge numbers).")}</p>
+        <div class="soru">
+          <label class="alan-etiket" for="kurulum-dogum-adi">{t("Full name at birth")}</label>
+          <input id="kurulum-dogum-adi" class="alan" type="text" maxlength="80" autocomplete="name" bind:value={dogumAdi} />
+          <p class="alan-notu">{t("Used only for numerology (Expression and Soul Urge numbers).")}</p>
+        </div>
       {:else}
-        <button type="button" class="bag numeroloji" onclick={() => (ayrinti = true)}>
-          <Simge ad="arti" boyut={18} />{t("Add your birth name for numerology")}
-        </button>
+        <button type="button" class="cip numeroloji" onclick={() => (ayrinti = true)}>{t("Add your birth name for numerology")}</button>
       {/if}
+
+      <p class="giris-notu">{t("Mantia calculates your charts on this phone. Your birth details aren't sent anywhere unless you ask for a reading.")}</p>
     </div>
 
     <div class="alt-alan">
@@ -183,29 +220,100 @@
 
 .h1 {
   max-width: 17ch;
-  margin-top: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* Sorular arasında bol yer: her biri kendi başına okunur. */
+.form-ekrani .soru,
+.form-ekrani :global(.form .soru) {
+  margin-top: 2rem;
+}
+
+.form-ekrani :global(.alan-etiket) {
+  margin: 0 0 0.625rem;
+  font-size: 1.25rem;
+  font-weight: 670;
+  font-stretch: 94%;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.form-ekrani :global(input.alan) {
+  min-height: 3.75rem;
+  font-size: 1.1875rem;
+}
+
+.numeroloji {
+  margin-top: 1.5rem;
 }
 
 .giris-notu {
   max-width: 52ch;
-  margin-top: 0.875rem;
-  margin-bottom: 1.5rem;
+  margin-top: 1.75rem;
   color: var(--ikincil);
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 0.9375rem;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
-.hata {
-  margin-top: 0.625rem;
-  color: var(--tehlike);
-  font-size: 1rem;
-  font-weight: 600;
+/* Üç tabak yeri: cevap gelene dek örtüde boş iz, gelince tabak. Sırası gelen izin kenarı kırmızıdır. */
+.ilerleme {
+  display: flex;
+  flex: none;
+  justify-content: center;
+  gap: 1.25rem;
+  padding-block: 0 0.875rem;
 }
 
-.numeroloji {
-  margin-top: 0.875rem;
-  text-align: start;
+.yer {
+  position: relative;
+  flex: none;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  background: var(--oyuk-zemin);
+  box-shadow: var(--oyuk);
+}
+
+.yer.siradaki {
+  outline: 2px dashed var(--vurgu);
+  outline-offset: -5px;
+}
+
+.yer:not(:disabled):active {
+  transform: translateY(2px);
+  opacity: 1;
+}
+
+.konan {
+  position: absolute;
+  inset: 0;
+  animation: tabak-konur 420ms var(--egri);
+}
+
+@keyframes tabak-konur {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.18);
+  }
+}
+
+.konan .isaret {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.cizim {
+  width: 58%;
+  fill: none;
+  stroke: var(--levha-yazi);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+
+.cizim .nokta {
+  fill: var(--levha-iz);
+  stroke: var(--porselen-ust);
 }
 
 .alt-alan {
@@ -221,16 +329,16 @@
 /* Üç tabak: Güneş büyük, Ay ve yükselen yanında üst üste. */
 .uclu {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
-  gap: 0.875rem 1rem;
-  max-width: 27rem;
-  margin-top: 1.25rem;
+  gap: 1.25rem 1.125rem;
+  max-width: 28rem;
+  margin-top: 1.75rem;
 }
 
 .uclu li {
   display: grid;
-  grid-template-columns: minmax(0, 4.25rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 5rem) minmax(0, 1fr);
   align-items: center;
   gap: 0.75rem;
 }
@@ -240,41 +348,25 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.tabak {
-  position: relative;
-  display: grid;
-  place-items: center;
-  container-type: inline-size;
+.uclu li {
+  animation: tabak-konur 520ms var(--egri) backwards;
 }
 
-.tabak svg {
-  width: 100%;
-  filter: var(--nesne-golge);
+.uclu li:nth-child(2) {
+  animation-delay: 160ms;
 }
 
-.tabak .isaret {
-  position: absolute;
-  color: var(--levha-yazi);
-  font-size: 38cqi;
+.uclu li:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+.uclu .isaret {
+  font-size: 1.75rem;
   line-height: 1;
 }
 
-.porselen {
-  fill: var(--porselen-ust);
-}
-
-.cukur {
-  fill: var(--porselen-alt);
-}
-
-.mavi {
-  fill: none;
-  stroke: var(--levha-cizgi);
-}
-
-.kirmizi {
-  fill: none;
-  stroke: var(--levha-iz);
+.uclu .gunes .isaret {
+  font-size: 4.25rem;
 }
 
 .uclu .ad {
@@ -295,7 +387,7 @@
 }
 
 .uclu .gunes b {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
 }
 
 .uclu small {
@@ -318,7 +410,7 @@
   text-wrap: pretty;
 }
 
-.diger {
+.fazlasi {
   margin-top: 1.25rem;
   padding: 0.25rem 1rem;
 }
@@ -373,7 +465,6 @@
   }
 
   .acilis .alt-alan {
-  z-index: 1;
     position: static;
   }
 }

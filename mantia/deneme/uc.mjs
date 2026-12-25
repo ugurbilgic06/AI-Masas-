@@ -546,6 +546,7 @@ try {
       await bas();
       not("geri tuşu: okuma öncesi → Oku", (await ekranAdi(page)) === "oku");
       await page.locator("nav").getByRole("button", { name: /You/ }).click();
+      await page.getByRole("button", { name: "Help and legal" }).click(); // bildirme düğmesi yardım çekmecesinde
       await page.getByRole("button", { name: /Report a problem/ }).click();
       await page.getByRole("dialog").waitFor();
       await bas();
