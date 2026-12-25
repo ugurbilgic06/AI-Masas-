@@ -24,8 +24,9 @@
   // Telefonun interneti var ama hoca bağlanamadı (model yoğun ya da kapalı).
   const hocaYok = s.kod === "yogun" || s.kod === "hoca_yok";
   const duraklatildi = s.kod === "arka_plan" || s.kod === "mola";
-  // Süre bitince ek dakika alınırsa derse dönülebilir.
-  let ekAlindi = $state(false);
+  // Süre bitince ek dakika alınırsa ya da abone olunursa derse dönülebilir.
+  let alindi = $state(false);
+  const ekAlindi = $derived(alindi || (kota && (durum.kalan_sn ?? 0) >= 15));
   const engelVar = $derived(engel && !(kota && ekAlindi));
   const teklif = $derived(kota && !ekAlindi && !aboneMi() && satisMumkun());
   // Abonenin aylık süresi bitince ek dakika ana teklif olur; abone olmayana planların altında ikinci yol.
@@ -175,7 +176,7 @@
       {#if ekIkincil}
         {#if ekAcik}
           <div class="ek-yer">
-            <Teklif tur="ek" baslik={t("Tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al; süresi dolmaz.")} tamam={() => (ekAlindi = true)} />
+            <Teklif tur="ek" baslik={t("Tek seferlik ek dakika")} aciklama={t("Abonelik istemiyorsan dakika al; süresi dolmaz.")} tamam={() => (alindi = true)} />
           </div>
         {:else}
           <button class="dugme ince davet" onclick={() => (ekAcik = true)}>{t("Ya da tek seferlik ek dakika al")}</button>
@@ -184,7 +185,7 @@
     </div>
   {:else if ekTeklif && p}
     <div class="teklif-yer">
-      <Teklif tur="ek" baslik={t("Ek dakikayla devam et.")} vazgec={() => anaSayfa()} tamam={() => (ekAlindi = true)} />
+      <Teklif tur="ek" baslik={t("Ek dakikayla devam et.")} vazgec={() => anaSayfa()} tamam={() => (alindi = true)} />
     </div>
   {:else}
     <div class="alt-alan">

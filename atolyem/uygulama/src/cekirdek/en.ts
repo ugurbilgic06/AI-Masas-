@@ -212,6 +212,9 @@ export const EN: Record<string, Karsilik> = {
   "Ödemen alındı, dakikaların ekleniyor…": "Payment received, adding your minutes…",
   "Ödemen alındı, aboneliğin açılıyor…": "Payment received, activating your subscription…",
   "Satın alma tamamlanamadı. Biraz sonra tekrar dene.": "The purchase couldn't be completed. Try again a little later.",
+  "Ödemen onay bekliyor. Onaylanınca kendiliğinden eklenir; yeniden satın alma.": "Your payment is waiting for approval. Your purchase will be added automatically once it's approved, so don't buy it again.",
+  "Ödemenin sonucu henüz belli değil. Alındıysa kendiliğinden eklenir; yeniden satın almadan önce birkaç dakika bekle.":
+    "We don't know yet whether your payment went through. If it did, your purchase will be added automatically. Wait a few minutes before buying again.",
   "Aboneliğin bulundu, açılıyor…": "Subscription found, activating…",
   "Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.": "No active My Workshop subscription was found on this store account.",
   "Geri yükleme yapılamadı. Biraz sonra tekrar dene.": "Couldn't restore purchases. Try again a little later.",

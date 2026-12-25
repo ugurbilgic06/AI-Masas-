@@ -5,7 +5,7 @@
   import { onMount } from "svelte";
   import Simge from "./Simge.svelte";
   import * as magaza from "../../cekirdek/magaza";
-  import { durum, ekBekle, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
+  import { durum, geriYukle as geriYukleAkisi, kayit, satinAl, teklifteTazele } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
   import { disAc } from "../../cekirdek/platform";
 
@@ -61,6 +61,7 @@
     const yillik = ek ? undefined : paketler.find((p) => bilgi(p).yillik);
     secili = (yillik ?? paketler[0])?.identifier ?? null;
     yukleniyor = false;
+    if (hazir) void teklifteTazele();
   }
   onMount(() => void yukle());
 
@@ -68,31 +69,25 @@
     if (!secilen || mesgul) return;
     mesgul = true;
     mesaj = "";
-    const onceki = durum.paket_sn ?? 0;
-    const s = await magaza.satinAl(secilen);
-    if (s === "tamam" && ek) {
-      mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
-      if (await ekBekle(onceki, (m) => (mesaj = m))) {
+    try {
+      if (await satinAl(secilen, tur, (m) => (mesaj = m))) {
         mesaj = "";
-        tamam?.();
+        if (ek) tamam?.();
       }
-    } else if (s === "tamam") {
-      mesaj = t("Ödemen alındı, aboneliğin açılıyor…");
-      await planBekle((m) => (mesaj = m));
-    } else if (s === "hata") mesaj = t("Satın alma tamamlanamadı. Biraz sonra tekrar dene.");
-    mesgul = false;
+    } finally {
+      mesgul = false;
+    }
   }
 
   async function geriYukle() {
     if (mesgul) return;
     mesgul = true;
     mesaj = "";
-    const s = await magaza.geriYukle();
-    if (s === "bulundu") {
-      mesaj = t("Aboneliğin bulundu, açılıyor…");
-      await planBekle((m) => (mesaj = m));
-    } else mesaj = s === "yok" ? t("Bu mağaza hesabında etkin bir Atölyem aboneliği bulunamadı.") : t("Geri yükleme yapılamadı. Biraz sonra tekrar dene.");
-    mesgul = false;
+    try {
+      if (await geriYukleAkisi((m) => (mesaj = m))) mesaj = "";
+    } finally {
+      mesgul = false;
+    }
   }
 </script>
 

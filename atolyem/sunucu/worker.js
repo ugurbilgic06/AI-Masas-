@@ -1605,6 +1605,8 @@ function adimIstek(req, env, url, ctx) {
 async function durum(req, env, url, ctx) {
   const cihaz = url.searchParams.get("cihaz") || "";
   if (!cihazMi(cihaz)) return json({ ok: false, hata: "cihaz" }, 400);
+  // Yoklama ("yokla", aşağıda) RevenueCat'i kendisi okur: aynı istekte iki kez beklenmez.
+  if (url.searchParams.get("yokla") !== "1") await yeniBitenPlan(env, cihaz);
   // Vardan paneli: uygulamanın açılışı o gün için tekil sayılır (yalnız sayı kalır, bkz. Merkez.acilisSay).
   // ilk=1: bu kurulumun ilk açılışı (2.0.2+); ilk=0: değil; yoksa bilinmiyor (eski sürüm).
   const pf = KOKEN_PLATFORM[req.headers.get("Origin") || ""];
@@ -1621,7 +1623,7 @@ async function durum(req, env, url, ctx) {
   const desen = await desenHakki(env, ayar, cihaz, d.plan).catch(() => ({ acik: false }));
   // 2.0: satış sürüme bağlı açılabilir; uygulama sürümünü göndermeyen (1.0, 1.1) ya da eski sürüm abonelik ekranını görmez.
   if (ayar.satis_surum && surumKucuk(url.searchParams.get("surum") || "0", ayar.satis_surum)) Object.assign(d, { satis: false, rc: null, paketler: null });
-  return json({ ok: true, surum: SURUM, ...d, desen });
+  return json({ ok: true, surum: SURUM, ...d, desen, okunamadi: yokla && rcOkunamayan.has(cihaz) });
 }
 
 /** "1.2.0" < "2.0.0" gibi sürüm karşılaştırması (sayı olmayan parça 0 sayılır). */
@@ -2444,7 +2446,10 @@ const cihazMi = (x) => typeof x === "string" && /^[a-zA-Z0-9-]{16,64}$/.test(x);
 const sayiMi = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const RC_API = "https://api.revenuecat.com/v1/subscribers/";
 const RC_ARALIK_MS = 3000; // aynı cihaz için RevenueCat'e en sık bu aralıkla sorulur
+const RC_SURE_MS = 8000; // RevenueCat bu sürede yanıt vermezse okunamadı sayılır
 const bekle = (ms) => new Promise((r) => setTimeout(r, ms));
+// RevenueCat'ten son okuması sonuçlanmayan cihazlar: uygulama "satın alma yok" ile "şu an öğrenilemedi"yi ayırabilsin (durum, okunamadi).
+const rcOkunamayan = new Set();
 
 // Abonelik ayı: satın alma anından başlar, her ay aynı gün yenilenir (ay kısaysa ayın son günü).
 function ayBasi(bas, simdi, ileri = 0) {
@@ -2462,13 +2467,17 @@ function ayBasi(bas, simdi, ileri = 0) {
 async function rcMusteri(ayar, cihaz) {
   const anahtar = ayar.rc_ios || ayar.rc_android;
   if (!anahtar) return null;
-  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" } });
+  if (rcOkunamayan.size > 5000) rcOkunamayan.clear();
+  rcOkunamayan.add(cihaz);
+  const r = await fetch(RC_API + encodeURIComponent(cihaz), { headers: { Authorization: "Bearer " + anahtar, Accept: "application/json" }, signal: AbortSignal.timeout(RC_SURE_MS) }).catch((e) => ({ status: String(e) }));
   if (!r.ok) {
     console.log("revenuecat", r.status);
     return null;
   }
   const j = await r.json().catch(() => null);
-  return j && j.subscriber ? j.subscriber : null;
+  if (!j || !j.subscriber) return null;
+  rcOkunamayan.delete(cihaz);
+  return j.subscriber;
 }
 
 // Bakım denemesi: iki genel anahtarla RevenueCat'ten müşteri okunabiliyor mu (anahtar ve yanıt içeriği kaydedilmez).
@@ -2498,7 +2507,7 @@ function rcPlan(abone, simdi) {
     const bitis = Math.max(ms(y.expires_date), ms(y.grace_period_expires_date));
     if (!suresiz && bitis <= simdi) continue;
     const bas = ms(y.purchase_date) || simdi;
-    return { plan, bas, bitis: suresiz ? bas + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
+    return { plan, bas, bitis: suresiz ? simdi + 31 * 86400e3 : bitis, urun: y.product_identifier || null };
   }
   return null;
 }
@@ -2523,9 +2532,28 @@ async function rcEsitle(env, cihaz, yeniOlabilir = false) {
       "INSERT INTO cihaz (id, son, plan, plan_bitis, plan_bas, plan_urun, plan_olay_ms) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET plan = excluded.plan, plan_bitis = excluded.plan_bitis, plan_bas = excluded.plan_bas, plan_urun = excluded.plan_urun"
     ).bind(cihaz, simdi, p.plan, p.bitis, p.bas, p.urun, simdi).run();
   else if (k && k.plan !== "ucretsiz")
-    await env.DB.prepare("UPDATE cihaz SET plan = 'ucretsiz', plan_bitis = MIN(COALESCE(plan_bitis, ?), ?) WHERE id = ?").bind(simdi, simdi, cihaz).run();
-  await paketleriIsle(env, await merkez(env).ayarlar(), cihaz, abone).catch((e) => console.log("paket", String(e)));
-  return { plan: p ? p.plan : "ucretsiz", abone };
+    await env.DB.prepare("UPDATE cihaz SET plan = ?, plan_bitis = MIN(COALESCE(plan_bitis, ?), ?) WHERE id = ?").bind(yenilenmesiBeklenen(abone, simdi) ? k.plan : "ucretsiz", simdi, simdi, cihaz).run();
+  // Dakika yazılamadıysa sonuç "hata"dır: bildirim yeniden istenir (revenuecatAl), uygulama yeniden sorar.
+  const yazildi = await paketleriIsle(env, await merkez(env).ayarlar(), cihaz, abone).then(() => true, (e) => console.log("paket", String(e)));
+  return { plan: p ? p.plan : "ucretsiz", abone, hata: !yazildi };
+}
+
+/** Mağaza yenilenmeyi birkaç saat geç işleyebilir. İptal edilmemiş abonelik son bir günde bittiyse plan adı silinmez (süresi
+ *  yine biter): uygulama her açıldığında yeniden okunur, yenilenme görünür görünmez plan açılır (yeniBitenPlan). */
+function yenilenmesiBeklenen(abone, simdi) {
+  return Object.values(abone.subscriptions || {}).some((a) => {
+    const bitis = Date.parse((a && a.expires_date) || "") || 0;
+    return bitis <= simdi && bitis > simdi - 86400e3 && !a.unsubscribe_detected_at && !a.billing_issues_detected_at && !a.refunded_at;
+  });
+}
+
+/** Planı bitmiş görünen abone yenilenmiş, bildirimi gecikmiş ya da kaybolmuş olabilir: durum söylenmeden ve ders açılmadan
+ *  önce RevenueCat'ten okunur (gerçekten bittiyse plan adı silinir, bir daha sorulmaz). Yanıt uzarsa kullanıcı bekletilmez. */
+async function yeniBitenPlan(env, cihaz) {
+  if (!cihazMi(cihaz)) return;
+  const simdi = Date.now();
+  const c = await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ? AND plan <> 'ucretsiz' AND COALESCE(plan_bitis, 0) <= ?").bind(cihaz, simdi).first();
+  if (c) await Promise.race([rcEsitle(env, cihaz).catch((e) => console.log("rc", String(e))), bekle(4000)]);
 }
 
 // ---------- ek dakika paketleri ----------
@@ -2549,9 +2577,11 @@ async function paketleriIsle(env, ayar, cihaz, abone) {
   for (const [urun, liste] of Object.entries(abone.non_subscriptions || {})) {
     const sn = harita.get(String(urun).split(":")[0]);
     if (!sn) continue;
-    for (const p of (Array.isArray(liste) ? liste : [liste]).slice(-50)) {
+    // En yeni 50 alım: RevenueCat'in sırası belgede yazmıyor, tarihe göre dizilir.
+    const zamani = (p) => Date.parse((p && p.purchase_date) || "") || Date.now();
+    for (const p of (Array.isArray(liste) ? liste : [liste]).slice().sort((x, y) => zamani(y) - zamani(x)).slice(0, 50)) {
       if (!p || !p.id) continue;
-      const zaman = Date.parse(p.purchase_date || "") || Date.now();
+      const zaman = zamani(p);
       ifadeler.push(
         env.DB.prepare(
           "INSERT INTO paket (id, cihaz, urun, sn, harcanan, zaman, bitis, ortam) VALUES (?, ?, ?, ?, 0, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET cihaz = excluded.cihaz WHERE paket.cihaz <> excluded.cihaz"
@@ -2614,11 +2644,14 @@ async function revenuecatAl(req, env, ctx) {
   for (const id of kimlikler) {
     const s = await rcEsitle(env, id, true);
     if (!s) continue;
-    islenen++;
     // Az önce başka bir istekle okunduysa, bildirimdeki değişiklik kaçmasın diye kısa süre sonra yeniden okunur.
-    if (s.atlandi) ctx.waitUntil(bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id)).catch((x) => console.log("rc", String(x))));
-    if (id === e.app_user_id && s.abone) asil = s.abone;
+    const son = s.atlandi ? await bekle(RC_ARALIK_MS + 500).then(() => rcEsitle(env, id)) : s;
+    if (son && !son.atlandi && !son.hata) islenen++;
+    if (id === e.app_user_id && son && son.abone) asil = son.abone;
   }
+  // Okunamayan ya da yazılamayan kimlik kaldıysa 503: RevenueCat bildirimi 2,5 dakikadan başlayarak beş kez daha gönderir
+  // (200 dönülürse bir daha göndermez). Okunanlar işlendi; yinelenen bildirim satın almayı ikinci kez saymaz.
+  if (islenen < kimlikler.length) return json({ ok: false, hata: "sonra" }, 503);
   // Gelir monitörü için kayıt: yalnız ürünü RevenueCat'te doğrulanan bilinen cihaz. Ürünsüz olay (ör. TRANSFER) bilinen cihazla yazılır.
   const bilinen = cihazMi(e.app_user_id) && (await env.DB.prepare("SELECT 1 AS v FROM cihaz WHERE id = ?").bind(e.app_user_id).first());
   if (bilinen) {
@@ -2654,6 +2687,7 @@ async function canliBaglan(req, env, url) {
   for (const k of [...u.searchParams.keys()]) if (k.startsWith("_")) u.searchParams.delete(k);
   u.searchParams.set("_ip", await ipKimligi(req, env));
   u.searchParams.set("_id", id.toString());
+  await yeniBitenPlan(env, u.searchParams.get("cihaz") || "");
   return env.OTURUM.get(id).fetch(new Request(u.toString(), req));
 }
 
@@ -2849,7 +2883,10 @@ export class Merkez extends DurableObject {
     };
     if (c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi) {
       // Abone: dakikalar abonelik ayının başında yenilenir. Ay başındaki toplam kullanım saklanır; veri silme sayacı sıfırlamaz.
-      const bas = ayBasi(c.plan_bas || simdi, simdi);
+      // App Store yenilemeyi dönem başlamadan bir güne kadar önce tahsil edebilir: yeni dönem başlayana dek eski ay sürer.
+      const planBas = c.plan_bas || simdi, erken = planBas > simdi;
+      let bas = ayBasi(planBas, simdi);
+      if (erken) bas = c.donem_bas <= simdi && c.donem_bas > planBas - 32 * 86400e3 ? c.donem_bas : ayBasi(planBas, planBas, -1);
       let sn0 = c.donem_sn0;
       if (c.donem_bas !== bas || sn0 == null) {
         sn0 = c.kullanilan_sn || 0;
@@ -2865,7 +2902,7 @@ export class Merkez extends DurableObject {
         donem: "abonelik",
         plan: c.plan,
         plan_bitis: c.plan_bitis,
-        yenilenme: ayBasi(c.plan_bas || simdi, simdi, 1),
+        yenilenme: erken ? planBas : ayBasi(planBas, simdi, 1),
         servis: !this.tavanDoldu(a, await this.gunSuresi(), true) && !!(await this.anahtar()),
         ...ortak,
       };
@@ -2887,7 +2924,7 @@ export class Merkez extends DurableObject {
       donem: a.ucretsiz_donem,
       plan: "ucretsiz",
       servis: !this.tavanDoldu(a, await this.gunSuresi(), pk.sn > 0) && !!(await this.anahtar()) && (pk.sn > 0 || !(await this.butceAz(a))),
-      plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz" && (c.plan_bitis || 0) > simdi - 7 * 86400e3),
+      plan_gecti: !!(c && c.plan && c.plan !== "ucretsiz"),
       ...ortak,
     };
   }
