@@ -27,6 +27,8 @@ export type Durum = {
   /** Bu ağın bugünkü ücretsiz süresi doldu (yalnız ücretsiz süresi kalan telefonda); satin_alinca: ödeyen yine girebilir. */
   ag_dolu?: boolean;
   satin_alinca?: boolean;
+  /** Kimliksiz adım sayacı açık (adimBildir); kapalıyken alan hiç gelmez. */
+  adim_say?: 1;
   desen?: DesenHakki;
 };
 
@@ -66,12 +68,57 @@ export function adimSay(ad: "basla" | "onay" | "proje" | "hazirlik" | "izin" | "
   void fetch(`${API}/api/adim?cihaz=${encodeURIComponent(adimCihazi)}&ad=${ad}`, { keepalive: true, cache: "no-store" }).catch(() => {});
 }
 
+/** Kimliksiz adımlar: istek yalnız adımın adını taşır, kurulum başına bir kez gider. Sunucu sayacı açmadıysa hiçbir şey
+ *  gönderilmez ve işaretlenmez. İşaret telefonda durur (0 bekliyor, 1 ulaştı); ulaşmayan bir sonraki açılışta yeniden denenir. */
+export type Adim = "baglanamadi" | "sure_bitti" | "teklif" | "urun_yok" | "satin_al" | "vazgec" | "alim_hata";
+const ADIM_KAYDI = "atolyem.adim";
+let adimIsaret: Partial<Record<Adim, 0 | 1>> | null = null;
+let adimAcik = false;
+let bekleyenDenendi = false;
+
+function isaretler() {
+  if (!adimIsaret) {
+    try {
+      adimIsaret = JSON.parse(localStorage.getItem(ADIM_KAYDI) || "{}") as Partial<Record<Adim, 0 | 1>>;
+    } catch {
+      adimIsaret = {};
+    }
+  }
+  return adimIsaret;
+}
+
+async function adimYolla(ad: Adim) {
+  const isaretle = (n: 0 | 1) => {
+    isaretler()[ad] = n;
+    try {
+      localStorage.setItem(ADIM_KAYDI, JSON.stringify(isaretler()));
+    } catch {}
+  };
+  isaretle(0);
+  try {
+    if ((await fetch(`${API}/api/adim?ad=${ad}`, { keepalive: true, cache: "no-store" })).ok) isaretle(1);
+  } catch {}
+}
+
+export function adimBildir(ad: Adim) {
+  if (adimAcik && !(ad in isaretler())) void adimYolla(ad);
+}
+
+function adimAyari(acik: boolean) {
+  adimAcik = acik;
+  if (!acik || bekleyenDenendi) return;
+  bekleyenDenendi = true;
+  for (const ad of Object.keys(isaretler()) as Adim[]) if (!isaretler()[ad]) void adimYolla(ad);
+}
+
 export async function durumGetir(cihaz: string, yokla = false, ilk = false): Promise<Durum | null> {
   adimCihazi = cihaz;
   try {
     const r = await fetch(durumAdresi(cihaz, yokla, ilk), { cache: "no-store" });
     const j = (await r.json()) as Durum;
-    return j.ok ? j : null;
+    if (!j.ok) return null;
+    adimAyari(j.adim_say === 1);
+    return j;
   } catch {
     return null;
   }

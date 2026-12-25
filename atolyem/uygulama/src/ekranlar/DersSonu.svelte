@@ -6,6 +6,7 @@
   import Kutlama from "../tasarim/bilesenler/Kutlama.svelte";
   import Teklif from "../tasarim/bilesenler/Teklif.svelte";
   import { aboneMi, anaSayfa, davetDk, davetHakkiVar, ders, dersBaslat, durum, ekDkKalan, ekSatisMumkun, hatirlatmaAc, hatirlatmaIstemedi, hatirlatmaSor, ilerlemeOku, kalanDk, panelAc, paylasimAc, projeBasladi, satisMumkun } from "../cekirdek/uygulama.svelte";
+  import { adimBildir } from "../cekirdek/api";
   import { gunAdi, hatirlatmaZamani, saatDakika, tarihYaz } from "../cekirdek/yardimci";
   import { SERBEST } from "../icerik/tipler";
   import type { Sonuc } from "../ders/motor.svelte";
@@ -26,6 +27,8 @@
   // Telefonun interneti var ama hoca bağlanamadı (model yoğun ya da kapalı).
   const hocaYok = s.kod === "yogun" || s.kod === "hoca_yok";
   const duraklatildi = s.kod === "arka_plan" || s.kod === "mola";
+  if (kota && !aboneMi()) adimBildir("sure_bitti");
+  else if (!s.sureDk && (hocaYok || s.kod === "baglanti")) adimBildir("baglanamadi");
   let ekAlindi = $state(false);
   // Süresi biten kişiye bu ekrandayken süre geldiyse (abonelik, ek dakika, davet) derse dönülür. Biten dersin son yarım
   // dakikası sunucuya geç yazılabilir: bir dakikadan azı sayılmaz.

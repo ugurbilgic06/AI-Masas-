@@ -4,6 +4,7 @@
   // mağazanın istediği yasal bilgi. Ders sonu ve Abonelik ekranı aynı bileşeni kullanır; satın alma akışı tek yerde durur.
   import { onMount } from "svelte";
   import Simge from "./Simge.svelte";
+  import { adimBildir } from "../../cekirdek/api";
   import * as magaza from "../../cekirdek/magaza";
   import { durum, ekBekle, kayit, planBekle } from "../../cekirdek/uygulama.svelte";
   import { PLATFORM, yasalAdres } from "../../cekirdek/ortam";
@@ -64,12 +65,22 @@
   }
   onMount(() => void yukle());
 
+  // Kimliksiz adım sayacı yalnız abonelik planlarını sayar, ek dakikayı saymaz.
+  $effect(() => {
+    if (!ek && !yukleniyor) adimBildir(paketler.length ? "teklif" : "urun_yok");
+  });
+  function dugmeyeBasti() {
+    if (!ek) adimBildir("satin_al");
+    void al();
+  }
+
   async function al() {
     if (!secilen || mesgul) return;
     mesgul = true;
     mesaj = "";
     const onceki = durum.paket_sn ?? 0;
     const s = await magaza.satinAl(secilen);
+    if (!ek && s !== "tamam") adimBildir(s === "vazgecti" ? "vazgec" : "alim_hata");
     if (s === "tamam" && ek) {
       mesaj = t("Ödemen alındı, dakikaların ekleniyor…");
       if (await ekBekle(onceki, (m) => (mesaj = m))) {
@@ -118,7 +129,7 @@
         </button>
       {/each}
     </div>
-    <button class="dugme" disabled={!secilen || mesgul} onclick={al}>{dugmeYazi}</button>
+    <button class="dugme" disabled={!secilen || mesgul} onclick={dugmeyeBasti}>{dugmeYazi}</button>
   {/if}
 
   {#if mesaj}<p class="durum" role="status" aria-live="polite">{mesaj}</p>{/if}

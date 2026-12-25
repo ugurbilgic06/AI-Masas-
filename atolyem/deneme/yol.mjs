@@ -1,5 +1,6 @@
 // İlk ekrandan ders sonuna (yerel düzen, sahte mağaza): ilk ekrandaki tanışma cümlesi, ücretsiz dersler bugünlük kapalıyken
-// ders sonunda planlar, satın alınca dersin açılması, ağ uyarısı, planların gösterilmediği durumlar.
+// ders sonunda planlar, satın alınca dersin açılması, ağ uyarısı, planların gösterilmediği durumlar, kimliksiz adım
+// sayacının istekleri.
 // Önce: atolyem/deneme/baslat.sh. Çalıştırma: NODE_PATH=$(npm root -g) node atolyem/deneme/yol.mjs [çıktı klasörü]
 // Denemede satış açılır, tavanlar değişir; sonda varsayılana döner.
 import { createRequire } from "node:module";
@@ -12,6 +13,7 @@ const D = process.env.ATOLYEM_DENEME || "/tmp/atolyem-deneme"; // baslat.sh ile 
 const ADRES = "http://127.0.0.1:5173/";
 const S = "http://127.0.0.1:8787";
 const KOD = "yerel-test-kodu-1234";
+const MODEL = "http://127.0.0.1:8790";
 const RC = `${D}/kayit/rc-durum.json`;
 const CIKTI = process.argv[2] || `${D}/yol`;
 fs.mkdirSync(CIKTI, { recursive: true });
@@ -27,7 +29,7 @@ async function ayar(alanlar) {
   if (r.status !== 303) throw new Error("ayar kaydedilemedi: " + r.status);
 }
 const rcOku = () => JSON.parse(fs.existsSync(RC) ? fs.readFileSync(RC, "utf8") || "{}" : "{}");
-const ACIK = { satis_acik: "1", satis_surum: "-", rc_android: "goog_yerel_deneme", ucretsiz_sn: "600", hoca_dk: "45", ip_gunluk_sn: "1000000", gunluk_tavan_sn: "1000000", odemeli_tavan_sn: "1000000" };
+const ACIK = { adim_say: "0", satis_acik: "1", satis_surum: "-", rc_android: "goog_yerel_deneme", ucretsiz_sn: "600", hoca_dk: "45", ip_gunluk_sn: "1000000", gunluk_tavan_sn: "1000000", odemeli_tavan_sn: "1000000" };
 
 const tarayici = await chromium.launch({
   args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${D}/kamera.y4m`],
@@ -56,8 +58,12 @@ async function sayfaAc(kayit = {}, durum = null) {
     const bilgi = async () => ({ customerInfo: { entitlements: { active: {} } } });
     window.Capacitor = { getPlatform: () => "android", Plugins: { Purchases: {
       configure: async () => {},
-      getOfferings: async () => ({ current, all: { default: current, ek_dakika: ek } }),
-      purchasePackage: async ({ aPackage }) => (await window.__satinAl(aPackage.product.identifier), {}),
+      getOfferings: async () => window.__magazaBos ? { current: null, all: {} } : ({ current, all: { default: current, ek_dakika: ek } }),
+      purchasePackage: async ({ aPackage }) => {
+        if (window.__magaza) throw window.__magaza;
+        await window.__satinAl(aPackage.product.identifier);
+        return {};
+      },
       restorePurchases: bilgi,
       getCustomerInfo: bilgi,
     } } };
@@ -166,6 +172,49 @@ try {
     not("ek dakika alınca da ders açılıyor", await dersAcilir(page, "Canlı derse başla"));
   });
 
+  // Kimliksiz adımlar: süresi biten telefon planı görür, vazgeçer, alım hata verir. Sayaç kapalıyken istek gitmez.
+  for (const acik of ["0", "1"]) {
+    await ayar({ ...ACIK, ucretsiz_sn: "0", adim_say: acik });
+    await bolum("adım sayacı", {}, async (page) => {
+      const giden = [];
+      page.on("request", (r) => /\/api\/adim\?ad=/.test(r.url()) && giden.push(r.url().split("/api/adim")[1]));
+      const devamEt = dugme(page, "Yıllık planla devam et");
+      await dugme(page, "Canlı derse başla").first().click();
+      for (const hata of [{ userCancelled: true }, { code: "2" }, { code: "2" }]) {
+        await page.evaluate((h) => (window.__magaza = h), hata);
+        await devamEt.click();
+        await bekle(400);
+      }
+      await page.goto(ADRES);
+      await page.locator(".ekran.kesfet").waitFor();
+      await bekle(1500);
+      await dugme(page, "Canlı derse başla").first().click();
+      await devamEt.waitFor();
+      await bekle(500);
+      const kayitli = await page.evaluate(() => localStorage.getItem("atolyem.adim"));
+      const beklenen = ["sure_bitti", "teklif", "satin_al", "vazgec", "alim_hata"].map((x) => `?ad=${x}`);
+      if (acik === "1") not("sayaç açıkken her adım bir kez, yalnız adıyla gider", giden.join() === beklenen.join() && !/:0/.test(kayitli), giden.join(" "));
+      else not("sayaç kapalıyken istek ve işaret yok", !giden.length && kayitli === null);
+    });
+  }
+
+  await bolum("adım sayacı: mağaza boş, hoca kapalı", {}, async (page) => {
+    const giden = [];
+    page.on("request", (r) => /\/api\/adim\?ad=/.test(r.url()) && giden.push(r.url().split("?")[1]));
+    await page.evaluate(() => (window.__magazaBos = true));
+    await dugme(page, "Canlı derse başla").first().click();
+    await page.getByText("Abonelik seçenekleri yüklenemedi.").waitFor();
+    await ayar({ ucretsiz_sn: "600" });
+    await fetch(`${MODEL}/ret/9/402/openrouter_credits`);
+    await page.goto(ADRES);
+    await page.locator(".ekran.kesfet").waitFor();
+    await bekle(1500);
+    await geriCevril(page);
+    await bekle(300);
+    not("mağaza ürün vermeyince ve hoca bağlanamayınca", giden.join() === "ad=sure_bitti,ad=urun_yok,ad=baglanamadi", giden.join(" "));
+  });
+  await fetch(`${MODEL}/ret/0/429/`);
+
   for (const [ad, a] of [["ödeyene de kapalıyken", { gunluk_tavan_sn: "0", odemeli_tavan_sn: "0" }], ["satış kapalıyken", { gunluk_tavan_sn: "0", satis_acik: "0" }]]) {
     await ayar({ ...ACIK, ...a });
     await bolum(ad, {}, async (page) => {
@@ -178,7 +227,8 @@ try {
   not("deneme hatasız bitti", false, String((e && e.stack) || e));
 } finally {
   fs.writeFileSync(RC, JSON.stringify(eskiRc));
-  await ayar({ satis_acik: "0", ucretsiz_sn: "600", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
+  await fetch(`${MODEL}/ret/0/429/`).catch(() => {});
+  await ayar({ adim_say: "0", satis_acik: "0", ucretsiz_sn: "600", ip_gunluk_sn: "2400", gunluk_tavan_sn: "18000", odemeli_tavan_sn: "180000" }).catch(() => {});
   await tarayici.close();
 }
 const kalan = sonuc.filter((x) => !x).length;
