@@ -95,6 +95,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Az bişmiş yumurta riskli ola bilər; hamilələr, kiçik uşaqlar, yaşlılar və immuniteti zəif olanlar yumurtanı tam bişmiş yeməlidir."
+   ],
    "malzemeler": [
     {
      "ad": "yumurta",
@@ -474,7 +477,8 @@
    ],
    "guvenlik": [
     "Çiy balıqdan sonra əllərini və taxtanı sabunla yu.",
-    "Bişmə qərarı xarici görünüşə görə verilməz; çəngəl testi və ya termometr istifadə olunur."
+    "Bişmə qərarı xarici görünüşə görə verilməz; çəngəl testi və ya termometr istifadə olunur.",
+    "Balığı bişirənə qədər soyuducuda saxla; istidə qalan balıqda yaranan histamin bişirməklə yox olmur."
    ]
   },
   {
@@ -506,6 +510,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "1 yaşından kiçik körpələrə bal verilmir, hətta bişmiş yeməkdə də."
    ],
    "malzemeler": [
     {
@@ -873,7 +880,8 @@
     }
    ],
    "guvenlik": [
-    "Süd qaynayarkən qazanın yanından ayrılma; daşa bilər."
+    "Süd qaynayarkən qazanın yanından ayrılma; daşa bilər.",
+    "Ən geci 2 saata (çox isti havada 1 saata) soyuducuya qoy; hələ ilıqdırsa, kiçik qablara böl."
    ]
   },
   {
@@ -998,7 +1006,7 @@
     }
    ],
    "guvenlik": [
-    "Sousdakı yumurta tam bişmir. Hamilələr və immuniteti zəif olanlar üçün yumurtanın tam bişməsi tövsiyə olunur."
+    "Sousdakı yumurta tam bişmir. Hamilələr və immuniteti zəif olanlar üçün yumurtanın tam bişməsi tövsiyə olunur. Eyni qayda kiçik uşaqlara və yaşlılara da aiddir."
    ]
   },
   {
@@ -1536,7 +1544,8 @@
     }
    ],
    "guvenlik": [
-    "İsti qaymağı və kremi tökərkən özündən kənara doğru tök; sıçrasa, yandırar."
+    "İsti qaymağı və kremi tökərkən özündən kənara doğru tök; sıçrasa, yandırar.",
+    "Ən geci 2 saata (çox isti havada 1 saata) soyuducuya qoy."
    ]
   },
   {
@@ -1699,7 +1708,8 @@
    ],
    "guvenlik": [
     "Toyuq tam bişməlidir: ən qalın yerində 74 °C, kəsildikdə çəhrayı qalmamalıdır.",
-    "Çiy toyuğa dəyən lövhə və bıçağı yumadan tərəvəz doğrama."
+    "Çiy toyuğa dəyən lövhə və bıçağı yumadan tərəvəz doğrama.",
+    "1 yaşından kiçik körpələrə bal verilmir, hətta bişmiş yeməkdə də."
    ]
   },
   {
@@ -2190,6 +2200,9 @@
    "diyet": [
     "vegan"
    ],
+   "guvenlik": [
+    "Ən geci 2 saata (çox isti havada 1 saata) soyuducuya qoy; hələ ilıqdırsa, kiçik qablara böl."
+   ],
    "malzemeler": [
     {
      "ad": "təzə lobya",
@@ -2580,7 +2593,7 @@
     }
    ],
    "guvenlik": [
-    "Sarısı axıcı olan yumurta tam bişməmiş sayılır. Hamilələr, körpələr və immuniteti zəif olanlar üçün sarısı bərkiyənə qədər 4-5 dəqiqə bişir."
+    "Sarısı axıcı olan yumurta tam bişməmiş sayılır. Hamilələr, körpələr və immuniteti zəif olanlar üçün sarısı bərkiyənə qədər 4-5 dəqiqə bişir. Eyni qayda kiçik uşaqlara və yaşlılara da aiddir."
    ]
   },
   {
@@ -3002,7 +3015,8 @@
     }
    ],
    "guvenlik": [
-    "Soba 220 °C: qəlibi çıxararkən soba əlcəyindən istifadə et."
+    "Soba 220 °C: qəlibi çıxararkən soba əlcəyindən istifadə et.",
+    "Ən geci 2 saata (çox isti havada 1 saata) soyuducuya qoy."
    ]
   },
   {
@@ -3999,7 +4013,8 @@
     "yer fıstığı",
     "soya",
     "yumurta",
-    "balık"
+    "balık",
+    "gluten"
    ],
    "diyet": [],
    "malzemeler": [
@@ -4088,7 +4103,7 @@
    "adimlar": [
     {
      "baslik": "Əriştəni islat",
-     "anlatim": "Əriştəni isti kran suyunda 10-15 dəqiqə, əyilən, amma hələ də diri olana qədər saxla və süz. Tavada bişməyə davam edəcək.",
+     "anlatim": "Əriştəni isti suda 10-15 dəqiqə, əyilən, amma hələ də diri olana qədər saxla və süz. Tavada bişməyə davam edəcək.",
      "kontrol": "Əriştə əyilir, amma diridirmi?",
      "hedef": "10-15 dəq",
      "bekle_dk": 10,
@@ -4131,14 +4146,15 @@
     },
     {
      "baslik": "Cücərti və fındıqla süfrəyə ver",
-     "anlatim": "Lobya cücərtisini və doğranmış yaşıl soğanı əlavə et, 30 saniyə qarışdır. Boşqaba çək, əzilmiş fındıq və limon dilimi ilə süfrəyə ver.",
+     "anlatim": "Lobya cücərtisini və doğranmış yaşıl soğanı əlavə et, 2 dəqiqə qarışdır. Boşqaba çək, əzilmiş fındıq və limon dilimi ilə süfrəyə ver.",
      "kontrol": "Boşqabı kameraya göstər.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Yerfındığı allergiyası varsa, fındığı tamamilə çıxar və tavanı yaxşıca yu.",
-    "Toyuq tam bişməlidir; zolaqlarda çəhrayılıq qalmamalıdır."
+    "Toyuq tam bişməlidir; zolaqlarda çəhrayılıq qalmamalıdır (74 °C).",
+    "Lobya cücərtisini yaxşıca bişir; hamilələr, kiçik uşaqlar, yaşlılar və immuniteti zəif olanlar çiy və ya az bişmiş cücərti yeməməlidir."
    ]
   },
   {
@@ -4468,9 +4484,9 @@
     },
     {
      "baslik": "Çevir və tamamla",
-     "anlatim": "Çevir, ət tərəfini 30-60 saniyə bişir. Ən qalın yerində temperatur 60-63 °C olmalıdır; ət şəffaflığını itirib çəngəllə asanlıqla ayrılmalıdır.",
+     "anlatim": "Çevir, ət tərəfini 30-60 saniyə bişir. Ən qalın yerində temperatur 63 °C olmalıdır; ət şəffaflığını itirib çəngəllə asanlıqla ayrılmalıdır.",
      "kontrol": "Ət şəffaflığını itirdimi, çəngəllə asanlıqla ayrılırmı?",
-     "hedef": "60-63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4589,7 +4605,7 @@
     },
     {
      "baslik": "Ət tərəfini bişir",
-     "anlatim": "Çevir, ət tərəfini 2-3 dəqiqə bişir. Termometri ən qalın yerinə yandan sal: 54-57 °C çəhrayı, 65 °C və yuxarısı tam bişmişdir.",
+     "anlatim": "Çevir, ət tərəfini 2-3 dəqiqə bişir. Termometri ən qalın yerinə yandan sal: 54-57 °C çəhrayı, 74 °C və yuxarısı tam bişmişdir.",
      "kontrol": "Termometr neçə dərəcə göstərir?",
      "hedef": "istənilən °C",
      "bak": true,
@@ -4618,14 +4634,15 @@
     {
      "baslik": "Dilimlə və servis et",
      "anlatim": "Ördəyi 1 sm qalınlıqda çəpinə dilimlə. Sousu boşqaba yay, dilimləri yelpik kimi düz.",
-     "kontrol": "Kəsik bərabər çəhrayıdırmı? Boşqabı kameraya göstər.",
+     "kontrol": "Kəsik istədiyin bişmə dərəcəsindədirmi? Boşqabı kameraya göstər.",
      "bak": true,
      "foto": true
     }
    ],
    "guvenlik": [
-    "Quş əti üçün təhlükəsiz temperatur tövsiyəsi 74 °C-dir; restoranlarda ördək döşü çəhrayı servis edilir. Hamilələr və immuniteti zəif olanlar tam bişmiş yeməlidir.",
-    "İsti yağı moykaya tökmə; soyuduqda ağzı bağlı bir qabda at."
+    "Quş əti üçün təhlükəsiz temperatur tövsiyəsi 74 °C-dir; restoranlarda ördək döşü çəhrayı servis edilir. Hamilələr və immuniteti zəif olanlar tam bişmiş yeməlidir. Eyni qayda kiçik uşaqlara və yaşlılara da aiddir.",
+    "İsti yağı moykaya tökmə; soyuduqda ağzı bağlı bir qabda at.",
+    "1 yaşından kiçik körpələrə bal verilmir, hətta bişmiş yeməkdə də."
    ]
   },
   {
@@ -4772,7 +4789,7 @@
    ],
    "guvenlik": [
     "Qəliblər çox isti olur; tərs çevirərkən soba əlcəyindən istifadə et.",
-    "Ortasında tam bişməmiş yumurta var; hamilələr və immuniteti zəif olanlar üçün 2-3 dəqiqə artıq bişir."
+    "Ortasında tam bişməmiş yumurta var; hamilələr və immuniteti zəif olanlar üçün 2-3 dəqiqə artıq bişir. Eyni qayda kiçik uşaqlara və yaşlılara da aiddir."
    ]
   },
   {
@@ -6322,6 +6339,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Ən geci 2 saata (çox isti havada 1 saata) soyuducuya qoy; hələ ilıqdırsa, kiçik qablara böl."
+   ],
    "malzemeler": [
     {
      "ad": "baldo düyü",
@@ -6470,6 +6490,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Ən geci 2 saata (çox isti havada 1 saata) soyuducuya qoy; hələ ilıqdırsa, kiçik qablara böl."
    ],
    "malzemeler": [
     {
@@ -6626,7 +6649,8 @@
     "Sürtgəc və ya iti bıçaq",
     "Tənzif",
     "Şüşə bankalar",
-    "Soyuq boşqab"
+    "Soyuq boşqab",
+    "Dərin qazan və banka maşası"
    ],
    "alerjen": [],
    "diyet": [
@@ -6717,7 +6741,7 @@
     },
     {
      "baslik": "Bankalara yığ",
-     "anlatim": "İsti mürəbbəni isti bankalara ağzından 1 sm qalana qədər doldur. Ağızlarını təmiz parça ilə sil, qapaqlarını möhkəm bağla, tərs çevirib soyumağa qoy.",
+     "anlatim": "İsti mürəbbəni isti bankalara ağzından 1 sm qalana qədər doldur. Ağızlarını təmiz parça ilə sil, qapaqlarını möhkəm bağla. Bağlı bankaları qapaqlarının üstünü örtən qaynar suda 10 dəqiqə saxla, sonra çıxarıb dik vəziyyətdə soyut. 300 metrdən hündür yerlərdə 15, 1800 metrdən hündür yerlərdə 20 dəqiqə saxla. Bu müddətlər ən çoxu yarım litrlik bankalar üçündür.",
      "kontrol": "Banka ağızları təmizdirmi, qapaqlar möhkəmdirmi?",
      "bak": true,
      "foto": true
@@ -6745,7 +6769,8 @@
     "İti bıçaq",
     "Tənzif",
     "Şüşə bankalar",
-    "Soyuq boşqab"
+    "Soyuq boşqab",
+    "Dərin qazan və banka maşası"
    ],
    "alerjen": [],
    "diyet": [
@@ -6830,7 +6855,7 @@
     },
     {
      "baslik": "Bankalara yığ",
-     "anlatim": "İsti mürəbbəni isti bankalara ağzında 1 sm boşluq qalana qədər doldur. Ağızlarını sil, qapaqları möhkəm bağla, tərs çevirib soyumağa qoy.",
+     "anlatim": "İsti mürəbbəni isti bankalara ağzında 1 sm boşluq qalana qədər doldur. Ağızlarını sil, qapaqları möhkəm bağla. Bağlı bankaları qapaqlarının üstünü örtən qaynar suda 10 dəqiqə saxla, sonra çıxarıb dik vəziyyətdə soyut. 300 metrdən hündür yerlərdə 15, 1800 metrdən hündür yerlərdə 20 dəqiqə saxla. Bu müddətlər ən çoxu yarım litrlik bankalar üçündür.",
      "kontrol": "Banka ağızları təmizdirmi, qapaqlar möhkəmdirmi?",
      "bak": true,
      "foto": true
@@ -6992,6 +7017,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Ən geci 2 saata (çox isti havada 1 saata) soyuducuya qoy; hələ ilıqdırsa, kiçik qablara böl."
    ],
    "malzemeler": [
     {
@@ -7193,7 +7221,7 @@
     }
    ],
    "guvenlik": [
-    "İçi kremli omlet tam bişməmiş yumurta ehtiva edir; hamilələr və immuniteti zəif olanlar üçün tam bişir."
+    "İçi kremli omlet tam bişməmiş yumurta ehtiva edir; hamilələr və immuniteti zəif olanlar üçün tam bişir. Eyni qayda kiçik uşaqlara və yaşlılara da aiddir."
    ]
   },
   {
@@ -7296,7 +7324,7 @@
     }
    ],
    "guvenlik": [
-    "Sarısı axıcı yumurta tam bişməyib; hamilələr, körpələr və immuniteti zəif olanlar bərk qaynadılmış yeməlidir."
+    "Sarısı axıcı yumurta tam bişməyib; hamilələr, körpələr və immuniteti zəif olanlar bərk qaynadılmış yeməlidir. Eyni qayda kiçik uşaqlara və yaşlılara da aiddir."
    ]
   },
   {
@@ -7731,7 +7759,9 @@
     "Kağız dəsmal",
     "Maşa və ya çəngəl"
    ],
-   "alerjen": [],
+   "alerjen": [
+    "süt"
+   ],
    "diyet": [],
    "malzemeler": [
     {

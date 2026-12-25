@@ -95,6 +95,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Az pişmiş yumurta riskli olabilir; hamileler, küçük çocuklar, yaşlılar ve bağışıklığı zayıf olanlar yumurtayı tam pişmiş yemeli."
+   ],
    "malzemeler": [
     {
      "ad": "yumurta",
@@ -450,7 +453,8 @@
    ],
    "guvenlik": [
     "Çiğ balıktan sonra ellerini ve tahtayı sabunla yıka.",
-    "Pişme kararı görüntüyle verilmez; çatal testi ya da termometre kullanılır."
+    "Pişme kararı görüntüyle verilmez; çatal testi ya da termometre kullanılır.",
+    "Balığı pişirene kadar buzdolabında tut; sıcakta bekleyen palamutta oluşan histamin pişirmekle yok olmaz."
    ]
   },
   {
@@ -482,6 +486,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "1 yaşından küçük bebeklere bal verilmez, pişmiş yemekte bile."
    ],
    "malzemeler": [
     {
@@ -826,7 +833,8 @@
     }
    ],
    "guvenlik": [
-    "Süt kaynarken tencerenin başından ayrılma; taşabilir."
+    "Süt kaynarken tencerenin başından ayrılma; taşabilir.",
+    "En geç 2 saatte (çok sıcak havada 1 saatte) buzdolabına koy; hâlâ ılıksa küçük kaplara böl."
    ]
   },
   {
@@ -944,7 +952,7 @@
     }
    ],
    "guvenlik": [
-    "Sostaki yumurta tam pişmez. Hamileler ve bağışıklığı zayıf olanlar için yumurtanın tam pişmesi önerilir."
+    "Sostaki yumurta tam pişmez. Hamileler ve bağışıklığı zayıf olanlar için yumurtanın tam pişmesi önerilir. Aynısı küçük çocuklar ve yaşlılar için de geçerli."
    ]
   },
   {
@@ -1452,7 +1460,8 @@
     }
    ],
    "guvenlik": [
-    "Sıcak kremayı ve muhallebiyi dökerken kendinden uzağa dök; sıçrarsa yakar."
+    "Sıcak kremayı ve muhallebiyi dökerken kendinden uzağa dök; sıçrarsa yakar.",
+    "En geç 2 saatte (çok sıcak havada 1 saatte) buzdolabına koy."
    ]
   },
   {
@@ -1603,7 +1612,8 @@
    ],
    "guvenlik": [
     "Tavuk tam pişmeli: en kalın yerinde 74 °C, kesitte pembe kalmamalı.",
-    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama."
+    "Çiğ tavuğa değen tahta ve bıçağı yıkamadan sebze doğrama.",
+    "1 yaşından küçük bebeklere bal verilmez, pişmiş yemekte bile."
    ]
   },
   {
@@ -2070,6 +2080,9 @@
    "diyet": [
     "vegan"
    ],
+   "guvenlik": [
+    "En geç 2 saatte (çok sıcak havada 1 saatte) buzdolabına koy; hâlâ ılıksa küçük kaplara böl."
+   ],
    "malzemeler": [
     {
      "ad": "taze fasulye",
@@ -2433,7 +2446,7 @@
     }
    ],
    "guvenlik": [
-    "Sarısı akışkan yumurta tam pişmemiştir. Hamileler, bebekler ve bağışıklığı zayıf olanlar için sarı katılaşana kadar 4-5 dakika pişir."
+    "Sarısı akışkan yumurta tam pişmemiştir. Hamileler, bebekler ve bağışıklığı zayıf olanlar için sarı katılaşana kadar 4-5 dakika pişir. Aynısı küçük çocuklar ve yaşlılar için de geçerli."
    ]
   },
   {
@@ -2833,7 +2846,8 @@
     }
    ],
    "guvenlik": [
-    "Fırın 220 °C: kalıbı alırken fırın eldiveni kullan."
+    "Fırın 220 °C: kalıbı alırken fırın eldiveni kullan.",
+    "En geç 2 saatte (çok sıcak havada 1 saatte) buzdolabına koy."
    ]
   },
   {
@@ -3762,7 +3776,8 @@
     "yer fıstığı",
     "soya",
     "yumurta",
-    "balık"
+    "balık",
+    "gluten"
    ],
    "diyet": [],
    "malzemeler": [
@@ -3838,7 +3853,7 @@
    "adimlar": [
     {
      "baslik": "Erişteyi ıslat",
-     "anlatim": "Erişteyi sıcak musluk suyunda 10-15 dakika, bükülebilir ama hâlâ diri olana kadar ıslat ve süz. Tavada pişmeye devam edecek.",
+     "anlatim": "Erişteyi sıcak suda 10-15 dakika, bükülebilir ama hâlâ diri olana kadar ıslat ve süz. Tavada pişmeye devam edecek.",
      "kontrol": "Erişte bükülüyor ama diri mi?",
      "hedef": "10-15 dk",
      "bekle_dk": 10,
@@ -3881,14 +3896,15 @@
     },
     {
      "baslik": "Filiz ve fıstıkla servis et",
-     "anlatim": "Fasulye filizi ve doğranmış taze soğanı ekle, 30 saniye çevir. Tabağa al, ezilmiş fıstık ve limon dilimiyle servis et.",
+     "anlatim": "Fasulye filizi ve doğranmış taze soğanı ekle, 2 dakika çevir. Tabağa al, ezilmiş fıstık ve limon dilimiyle servis et.",
      "kontrol": "Tabağı kameraya göster.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Yer fıstığı alerjisi varsa fıstığı tamamen çıkar ve tavayı iyice yıka.",
-    "Tavuk tam pişmeli; şeritlerde pembe kalmamalı."
+    "Tavuk tam pişmeli; şeritlerde pembe kalmamalı (74 °C).",
+    "Fasulye filizini iyice pişir; hamileler, küçük çocuklar, yaşlılar ve bağışıklığı zayıf olanlar çiğ ya da az pişmiş filiz yememeli."
    ]
   },
   {
@@ -4193,9 +4209,9 @@
     },
     {
      "baslik": "Çevir ve bitir",
-     "anlatim": "Çevir, et tarafını 30-60 saniye pişir. En kalın yerinde 60-63 °C olmalı; et opaklaşıp çatalla kolayca ayrılır.",
+     "anlatim": "Çevir, et tarafını 30-60 saniye pişir. En kalın yerinde 63 °C olmalı; et opaklaşıp çatalla kolayca ayrılır.",
      "kontrol": "Et opaklaştı mı, çatalla kolay ayrılıyor mu?",
-     "hedef": "60-63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4306,7 +4322,7 @@
     },
     {
      "baslik": "Et tarafını pişir",
-     "anlatim": "Çevir, et tarafını 2-3 dakika pişir. Termometreyi en kalın yere yandan sok: 54-57 °C pembe, 65 °C ve üstü tam pişmiş.",
+     "anlatim": "Çevir, et tarafını 2-3 dakika pişir. Termometreyi en kalın yere yandan sok: 54-57 °C pembe, 74 °C ve üstü tam pişmiş.",
      "kontrol": "Termometre kaç gösteriyor?",
      "hedef": "istenen °C",
      "bak": true,
@@ -4335,14 +4351,15 @@
     {
      "baslik": "Dilimle ve tabakla",
      "anlatim": "Ördeği 1 cm kalınlıkta çapraz dilimle. Sosu tabağa yay, dilimleri yelpaze gibi diz.",
-     "kontrol": "Kesit eşit pembe mi? Tabağı kameraya göster.",
+     "kontrol": "Kesit istediğin pişme derecesinde mi? Tabağı kameraya göster.",
      "bak": true,
      "foto": true
     }
    ],
    "guvenlik": [
-    "Kanatlı eti için güvenli öneri 74 °C'dir; ördek göğsü restoranlarda pembe servis edilir. Hamileler ve bağışıklığı zayıf olanlar tam pişmiş yemeli.",
-    "Sıcak yağı lavaboya dökme; soğuyunca kapalı bir kapta at."
+    "Kanatlı eti için güvenli öneri 74 °C'dir; ördek göğsü restoranlarda pembe servis edilir. Hamileler ve bağışıklığı zayıf olanlar tam pişmiş yemeli. Aynısı küçük çocuklar ve yaşlılar için de geçerli.",
+    "Sıcak yağı lavaboya dökme; soğuyunca kapalı bir kapta at.",
+    "1 yaşından küçük bebeklere bal verilmez, pişmiş yemekte bile."
    ]
   },
   {
@@ -4480,7 +4497,7 @@
    ],
    "guvenlik": [
     "Kalıplar çok sıcaktır; ters çevirirken fırın eldiveni kullan.",
-    "Ortası tam pişmemiş yumurta içerir; hamileler ve bağışıklığı zayıf olanlar için 2-3 dakika fazla pişir."
+    "Ortası tam pişmemiş yumurta içerir; hamileler ve bağışıklığı zayıf olanlar için 2-3 dakika fazla pişir. Aynısı küçük çocuklar ve yaşlılar için de geçerli."
    ]
   },
   {
@@ -5918,6 +5935,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "En geç 2 saatte (çok sıcak havada 1 saatte) buzdolabına koy; hâlâ ılıksa küçük kaplara böl."
+   ],
    "malzemeler": [
     {
      "ad": "baldo pirinç",
@@ -6055,6 +6075,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "En geç 2 saatte (çok sıcak havada 1 saatte) buzdolabına koy; hâlâ ılıksa küçük kaplara böl."
    ],
    "malzemeler": [
     {
@@ -6199,7 +6222,8 @@
     "Rende ya da keskin bıçak",
     "Tülbent",
     "Cam kavanozlar",
-    "Soğuk tabak"
+    "Soğuk tabak",
+    "Derin tencere ve kavanoz maşası"
    ],
    "alerjen": [],
    "diyet": [
@@ -6285,7 +6309,7 @@
     },
     {
      "baslik": "Kavanozla",
-     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını temiz bezle sil, kapakları sıkıca kapat, ters çevirip soğumaya bırak.",
+     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını temiz bezle sil, kapakları sıkıca kapat. Kapalı kavanozları, su kapakların üstünü örtecek şekilde kaynar suda 10 dakika tut, sonra çıkarıp dik olarak soğut. 300 metreden yüksek yerlerde 15, 1.800 metreden yüksek yerlerde 20 dakika tut. Süreler en çok yarım litrelik kavanozlar içindir.",
      "kontrol": "Kavanoz ağızları temiz mi, kapaklar sıkı mı?",
      "bak": true,
      "foto": true
@@ -6313,7 +6337,8 @@
     "Keskin bıçak",
     "Tülbent",
     "Cam kavanozlar",
-    "Soğuk tabak"
+    "Soğuk tabak",
+    "Derin tencere ve kavanoz maşası"
    ],
    "alerjen": [],
    "diyet": [
@@ -6394,7 +6419,7 @@
     },
     {
      "baslik": "Kavanozla",
-     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını sil, kapakları sıkıca kapat, ters çevirip soğumaya bırak.",
+     "anlatim": "Sıcak reçeli sıcak kavanozlara ağzına 1 cm kalana kadar doldur. Ağızlarını sil, kapakları sıkıca kapat. Kapalı kavanozları, su kapakların üstünü örtecek şekilde kaynar suda 10 dakika tut, sonra çıkarıp dik olarak soğut. 300 metreden yüksek yerlerde 15, 1.800 metreden yüksek yerlerde 20 dakika tut. Süreler en çok yarım litrelik kavanozlar içindir.",
      "kontrol": "Kavanoz ağızları temiz mi, kapaklar sıkı mı?",
      "bak": true,
      "foto": true
@@ -6548,6 +6573,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "En geç 2 saatte (çok sıcak havada 1 saatte) buzdolabına koy; hâlâ ılıksa küçük kaplara böl."
    ],
    "malzemeler": [
     {
@@ -6739,7 +6767,7 @@
     }
    ],
    "guvenlik": [
-    "İçi kremamsı omlet tam pişmemiş yumurta içerir; hamileler ve bağışıklığı zayıf olanlar için tamamen pişir."
+    "İçi kremamsı omlet tam pişmemiş yumurta içerir; hamileler ve bağışıklığı zayıf olanlar için tamamen pişir. Aynısı küçük çocuklar ve yaşlılar için de geçerli."
    ]
   },
   {
@@ -6839,7 +6867,7 @@
     }
    ],
    "guvenlik": [
-    "Sarısı akışkan yumurta tam pişmemiştir; hamileler, bebekler ve bağışıklığı zayıf olanlar katı haşlanmış yemeli."
+    "Sarısı akışkan yumurta tam pişmemiştir; hamileler, bebekler ve bağışıklığı zayıf olanlar katı haşlanmış yemeli. Aynısı küçük çocuklar ve yaşlılar için de geçerli."
    ]
   },
   {
@@ -7262,7 +7290,9 @@
     "Kâğıt havlu",
     "Maşa ya da çatal"
    ],
-   "alerjen": [],
+   "alerjen": [
+    "süt"
+   ],
    "diyet": [],
    "malzemeler": [
     {

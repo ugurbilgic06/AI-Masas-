@@ -95,6 +95,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "A nem teljesen átsült tojás kockázatos lehet; várandósok, kisgyerekek, idősek és legyengült immunrendszerűek csak teljesen megfőzött vagy átsütött tojást egyenek."
+   ],
    "malzemeler": [
     {
      "ad": "tojás",
@@ -474,7 +477,8 @@
    ],
    "guvenlik": [
     "A nyers hal kezelése után alaposan moss kezet és vágódeszkát szappannal.",
-    "A hal átsültségét ne ránézésre ítéld meg; használj villatesztet vagy maghőmérőt."
+    "A hal átsültségét ne ránézésre ítéld meg; használj villatesztet vagy maghőmérőt.",
+    "Tartsd a halat a hűtőben a sütésig; a melegben álló halban képződő hisztamin sütéstől sem bomlik le."
    ]
   },
   {
@@ -506,6 +510,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "1 évesnél fiatalabb babának ne adj mézet, főtt ételben sem."
    ],
    "malzemeler": [
     {
@@ -873,7 +880,8 @@
     }
    ],
    "guvenlik": [
-    "Amíg a tej forr, ne hagyd magára a lábast; könnyen kifuthat."
+    "Amíg a tej forr, ne hagyd magára a lábast; könnyen kifuthat.",
+    "Legkésőbb 2 órán belül (nagy melegben 1 órán belül) tedd a hűtőbe; ha még langyos, oszd el kis edényekbe."
    ]
   },
   {
@@ -998,7 +1006,7 @@
     }
    ],
    "guvenlik": [
-    "A szószban lévő tojás nem fő meg teljesen. Várandósoknak és legyengült immunrendszerűeknek a tojás alapos hőkezelése ajánlott."
+    "A szószban lévő tojás nem fő meg teljesen. Várandósoknak és legyengült immunrendszerűeknek a tojás alapos hőkezelése ajánlott. Ugyanez vonatkozik a kisgyerekekre és az idősekre is."
    ]
   },
   {
@@ -1536,7 +1544,8 @@
     }
    ],
    "guvenlik": [
-    "A forró tejszínt és a vaníliakrémet magadtól elfelé öntsd; ha kifröccsen, égési sérülést okozhat."
+    "A forró tejszínt és a vaníliakrémet magadtól elfelé öntsd; ha kifröccsen, égési sérülést okozhat.",
+    "Legkésőbb 2 órán belül (nagy melegben 1 órán belül) tedd a hűtőbe."
    ]
   },
   {
@@ -1699,7 +1708,8 @@
    ],
    "guvenlik": [
     "A csirkének teljesen át kell sülnie: a legvastagabb pontján érje el a 74 °C-ot, belül ne maradjon rózsaszín.",
-    "A nyers csirkével érintkezett vágódeszkán és késsel ne vágj zöldséget alapos mosogatás nélkül."
+    "A nyers csirkével érintkezett vágódeszkán és késsel ne vágj zöldséget alapos mosogatás nélkül.",
+    "1 évesnél fiatalabb babának ne adj mézet, főtt ételben sem."
    ]
   },
   {
@@ -2190,6 +2200,9 @@
    "diyet": [
     "vegan"
    ],
+   "guvenlik": [
+    "Legkésőbb 2 órán belül (nagy melegben 1 órán belül) tedd a hűtőbe; ha még langyos, oszd el kis edényekbe."
+   ],
    "malzemeler": [
     {
      "ad": "zöldbab",
@@ -2580,7 +2593,7 @@
     }
    ],
    "guvenlik": [
-    "A folyós tojássárgája nincs teljesen átsülve. Várandósoknak, kisbabáknak és legyengült immunrendszerűeknek addig főzd, amíg a sárgája meg nem szilárdul (4-5 perc)."
+    "A folyós tojássárgája nincs teljesen átsülve. Várandósoknak, kisbabáknak és legyengült immunrendszerűeknek addig főzd, amíg a sárgája meg nem szilárdul (4-5 perc). Ugyanez vonatkozik a kisgyerekekre és az idősekre is."
    ]
   },
   {
@@ -3002,7 +3015,8 @@
     }
    ],
    "guvenlik": [
-    "A sütő 220 °C-os: a forma kivételéhez használj sütőkesztyűt."
+    "A sütő 220 °C-os: a forma kivételéhez használj sütőkesztyűt.",
+    "Legkésőbb 2 órán belül (nagy melegben 1 órán belül) tedd a hűtőbe."
    ]
   },
   {
@@ -3999,7 +4013,8 @@
     "yer fıstığı",
     "soya",
     "yumurta",
-    "balık"
+    "balık",
+    "gluten"
    ],
    "diyet": [],
    "malzemeler": [
@@ -4088,7 +4103,7 @@
    "adimlar": [
     {
      "baslik": "Áztasd be a tésztát",
-     "anlatim": "Áztasd a tésztát forró csapvízben 10-15 percig, amíg hajlítható, de még kissé rugalmas nem lesz, majd szűrd le. A serpenyőben még tovább fog puhulni.",
+     "anlatim": "Áztasd a tésztát forró vízben 10-15 percig, amíg hajlítható, de még kissé rugalmas nem lesz, majd szűrd le. A serpenyőben még tovább fog puhulni.",
      "kontrol": "Hajlítható a tészta, de még rugalmas maradt?",
      "hedef": "10-15 perc",
      "bekle_dk": 10,
@@ -4131,14 +4146,15 @@
     },
     {
      "baslik": "Tálald csírával és mogyoróval",
-     "anlatim": "Add hozzá a babcsírát és a felaprított újhagymát, majd forgasd át 30 másodpercig. Szedd tányérra, és tálald durvára tört mogyoróval és citromgerezddel.",
+     "anlatim": "Add hozzá a babcsírát és a felaprított újhagymát, majd forgasd át 2 percig. Szedd tányérra, és tálald durvára tört mogyoróval és citromgerezddel.",
      "kontrol": "Mutasd a tányért a kamerának.",
      "foto": true
     }
    ],
    "guvenlik": [
     "Földimogyoró-allergia esetén teljesen hagyd el a mogyorót, és alaposan mosd el a serpenyőt.",
-    "A csirkének teljesen át kell sülnie; a csíkok belseje ne maradjon rózsaszín."
+    "A csirkének teljesen át kell sülnie; a csíkok belseje ne maradjon rózsaszín (74 °C).",
+    "A csírát alaposan süsd át; várandósok, kisgyerekek, idősek és legyengült immunrendszerűek ne egyenek nyers vagy félig sült csírát."
    ]
   },
   {
@@ -4468,9 +4484,9 @@
     },
     {
      "baslik": "Fordítsd meg és fejezd be",
-     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 30-60 másodpercig. A legvastagabb ponton 60-63 °C-osnak kell lennie; a hús opálossá válik, és villával könnyen szétválasztható.",
+     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 30-60 másodpercig. A legvastagabb ponton 63 °C-osnak kell lennie; a hús opálossá válik, és villával könnyen szétválasztható.",
      "kontrol": "Opálos lett a hús? Könnyen szétválik villával?",
-     "hedef": "60-63 °C",
+     "hedef": "63 °C",
      "bak": true,
      "foto": true
     },
@@ -4589,7 +4605,7 @@
     },
     {
      "baslik": "Süsd meg a húsos oldalát",
-     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 2-3 percig. Szúrd a maghőmérőt oldalról a legvastagabb részébe: 54-57 °C a rózsaszín (medium), 65 °C felett teljesen átsült.",
+     "anlatim": "Fordítsd meg, és süsd a húsos oldalát 2-3 percig. Szúrd a maghőmérőt oldalról a legvastagabb részébe: 54-57 °C a rózsaszín (medium), 74 °C felett teljesen átsült.",
      "kontrol": "Mit mutat a maghőmérő?",
      "hedef": "kívánt °C",
      "bak": true,
@@ -4618,14 +4634,15 @@
     {
      "baslik": "Szeleteld és tálald",
      "anlatim": "Szeleteld fel a kacsamellet átlósan, körülbelül 1 cm vastag darabokra. Terítsd el a mártást a tányéron, és legyezőszerűen rendezd el rajta a hússzeleteket.",
-     "kontrol": "Egyenletesen rózsaszín a belseje? Mutasd a tányért a kamerának!",
+     "kontrol": "Olyan a belseje, amilyenre sütni szeretted volna? Mutasd a tányért a kamerának!",
      "bak": true,
      "foto": true
     }
    ],
    "guvenlik": [
-    "Szárnyasoknál a biztonságos belső hőmérséklet 74 °C; az éttermekben a kacsamell rózsaszínre (medium) készül. Várandósok és gyenge immunrendszerűek teljesen átsütve fogyasszák.",
-    "A forró zsiradékot soha ne öntsd a lefolyóba; várd meg, míg kihűl, majd zárt edényben dobd ki."
+    "Szárnyasoknál a biztonságos belső hőmérséklet 74 °C; az éttermekben a kacsamell rózsaszínre (medium) készül. Várandósok és gyenge immunrendszerűek teljesen átsütve fogyasszák. Ugyanez vonatkozik a kisgyerekekre és az idősekre is.",
+    "A forró zsiradékot soha ne öntsd a lefolyóba; várd meg, míg kihűl, majd zárt edényben dobd ki.",
+    "1 évesnél fiatalabb babának ne adj mézet, főtt ételben sem."
    ]
   },
   {
@@ -4772,7 +4789,7 @@
    ],
    "guvenlik": [
     "A formák forrók; kiborításkor mindig használj sütőkesztyűt.",
-    "A közepe lágy tojást tartalmaz; várandósoknak és gyenge immunrendszerűeknek süsd 2-3 perccel tovább."
+    "A közepe lágy tojást tartalmaz; várandósoknak és gyenge immunrendszerűeknek süsd 2-3 perccel tovább. Ugyanez vonatkozik a kisgyerekekre és az idősekre is."
    ]
   },
   {
@@ -6322,6 +6339,9 @@
    "diyet": [
     "vejetaryen"
    ],
+   "guvenlik": [
+    "Legkésőbb 2 órán belül (nagy melegben 1 órán belül) tedd a hűtőbe; ha még langyos, oszd el kis edényekbe."
+   ],
    "malzemeler": [
     {
      "ad": "Baldo rizs",
@@ -6470,6 +6490,9 @@
    ],
    "diyet": [
     "vegan"
+   ],
+   "guvenlik": [
+    "Legkésőbb 2 órán belül (nagy melegben 1 órán belül) tedd a hűtőbe; ha még langyos, oszd el kis edényekbe."
    ],
    "malzemeler": [
     {
@@ -6626,7 +6649,8 @@
     "Reszelő vagy éles kés",
     "Gézlap (tüllkendő)",
     "Befőttesüvegek",
-    "Hideg kistányér"
+    "Hideg kistányér",
+    "Mély fazék és befőttesüveg-fogó"
    ],
    "alerjen": [],
    "diyet": [
@@ -6717,7 +6741,7 @@
     },
     {
      "baslik": "Töltsd üvegekbe",
-     "anlatim": "Töltsd a forró lekvárt a forró üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld le a peremeket egy tiszta kendővel, zárd le szorosan a fedőket, fordítsd fejre az üvegeket, és így hagyd őket kihűlni.",
+     "anlatim": "Töltsd a forró lekvárt a forró üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld le a peremeket egy tiszta kendővel, zárd le szorosan a fedőket. Tedd a lezárt üvegeket 10 percre forrásban lévő vízbe úgy, hogy a víz ellepje a fedőket, majd vedd ki, és állítva hagyd kihűlni. 300 méter tengerszint feletti magasság fölött 15, 1800 méter fölött 20 percig tartsd benne. Az idők legfeljebb fél literes üvegekre vonatkoznak.",
      "kontrol": "Tiszta az üvegek pereme, szorosak a fedők?",
      "bak": true,
      "foto": true
@@ -6745,7 +6769,8 @@
     "Éles kés",
     "Gézlap",
     "Befőttesüvegek",
-    "Hideg kistányér"
+    "Hideg kistányér",
+    "Mély fazék és befőttesüveg-fogó"
    ],
    "alerjen": [],
    "diyet": [
@@ -6830,7 +6855,7 @@
     },
     {
      "baslik": "Töltsd üvegekbe",
-     "anlatim": "Töltsd a forró lekvárt a meleg üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld tisztára a peremeket, zárd le szorosan a fedőkkel, fordítsd fejre az üvegeket, és így hagyd őket kihűlni.",
+     "anlatim": "Töltsd a forró lekvárt a meleg üvegekbe úgy, hogy a perem alatt 1 cm hely maradjon. Töröld tisztára a peremeket, zárd le szorosan a fedőkkel. Tedd a lezárt üvegeket 10 percre forrásban lévő vízbe úgy, hogy a víz ellepje a fedőket, majd vedd ki, és állítva hagyd kihűlni. 300 méter tengerszint feletti magasság fölött 15, 1800 méter fölött 20 percig tartsd benne. Az idők legfeljebb fél literes üvegekre vonatkoznak.",
      "kontrol": "Tiszta az üvegek pereme, és jól zárnak a fedők?",
      "bak": true,
      "foto": true
@@ -6992,6 +7017,9 @@
    ],
    "diyet": [
     "vejetaryen"
+   ],
+   "guvenlik": [
+    "Legkésőbb 2 órán belül (nagy melegben 1 órán belül) tedd a hűtőbe; ha még langyos, oszd el kis edényekbe."
    ],
    "malzemeler": [
     {
@@ -7193,7 +7221,7 @@
     }
    ],
    "guvenlik": [
-    "A krémes belsejű omlett nem teljesen átsült tojást tartalmaz; várandósok és gyenge immunrendszerűek számára süsd teljesen át."
+    "A krémes belsejű omlett nem teljesen átsült tojást tartalmaz; várandósok és gyenge immunrendszerűek számára süsd teljesen át. Ugyanez vonatkozik a kisgyerekekre és az idősekre is."
    ]
   },
   {
@@ -7296,7 +7324,7 @@
     }
    ],
    "guvenlik": [
-    "A folyós sárgájú tojás nem teljesen átsült; várandósoknak, csecsemőknek és gyenge immunrendszerűeknek keményre főzve ajánlott."
+    "A folyós sárgájú tojás nem teljesen átsült; várandósoknak, csecsemőknek és gyenge immunrendszerűeknek keményre főzve ajánlott. Ugyanez vonatkozik a kisgyerekekre és az idősekre is."
    ]
   },
   {
@@ -7731,7 +7759,9 @@
     "Papírtörlő",
     "Csipesz vagy villa"
    ],
-   "alerjen": [],
+   "alerjen": [
+    "süt"
+   ],
    "diyet": [],
    "malzemeler": [
     {
