@@ -248,6 +248,75 @@ async function katalog(env, dil) {
 // Uygulama (21 Ara 2026'dan sonraki yapılar) Türkiye gününe göre günde en çok bir kez {p: platform, ilk} gönderir. İstekte cihaz kimliği
 // yoktur; yalnız gün ve platform başına toplam tutulur (400 gün, gizlilik metni "Günlük açılış sayısı"). Sayaç
 // şişirilmesin diye aynı ağdan günde en çok ACILIS_AG_GUNLUK istek sayılır (IP'nin günlük özeti, desen_sayac'ta 2 gün).
+// ---------- Vardan paneli: açılışı kim yaptı (dışarıdan / biz / robot) ----------
+// Sayılan her açılış üç sınıftan birine de yazılır: "biz" (panel_ekip tablosundaki ekip ağları), "robot" (mağaza incelemesi,
+// deneme çiftlikleri, CI ve kendi sunucularımız: Google, Apple, Microsoft, Hetzner ağları) ya da "dis". IP saklanmaz; yalnız
+// gün, platform ve sınıf başına toplam tutulur. Eski aktif/yeni toplamları değişmez.
+const AYRIM_BAS = "2026-12-24";
+const ROBOT_ASN = [15169, 396982, 19527, 714, 6185, 8075, 24940];
+function ipSayisi(s) {
+  const v6 = s.includes(":");
+  let p;
+  if (v6) {
+    const [bas, son] = s.split("::");
+    const b = bas ? bas.split(":") : [], e = son ? son.split(":") : [];
+    p = son === undefined ? b : [...b, ...Array(Math.max(0, 8 - b.length - e.length)).fill("0"), ...e];
+  } else p = s.split(".");
+  if (p.length !== (v6 ? 8 : 4)) return null;
+  let n = 0n;
+  for (const x of p) n = (n << (v6 ? 16n : 8n)) | BigInt(parseInt(x, v6 ? 16 : 10) || 0);
+  return { bit: v6 ? 128 : 32, n };
+}
+// ag: "1.2.3.4", "1.2.3.0/24" ya da "2a02:abcd:12:3400::/56".
+function ekipAginda(ip, ag) {
+  const [adres, uzunluk] = String(ag).split("/");
+  const x = ipSayisi(ip), y = ipSayisi(adres);
+  if (!x || !y || x.bit !== y.bit) return false;
+  const kay = BigInt(x.bit - (uzunluk === undefined ? x.bit : +uzunluk));
+  return x.n >> kay === y.n >> kay;
+}
+// Hata sayımı bozmaz: sınıf bulunamazsa ayrıma yazılmaz.
+async function ayrimSinifi(req, env) {
+  try {
+    const ip = req.headers.get("CF-Connecting-IP") || "";
+    const ekip = (await env.DB.prepare("SELECT ag FROM panel_ekip").all()).results || [];
+    if (ekip.some((r) => ekipAginda(ip, r.ag))) return "biz";
+    return ROBOT_ASN.includes(Number(req.cf?.asn)) ? "robot" : "dis";
+  } catch (e) {
+    console.log("ayrim", String(e));
+    return null;
+  }
+}
+async function ayrimYaz(env, g, platform, sinif, aktif, yeni) {
+  if (!sinif || (!aktif && !yeni)) return;
+  try {
+    await env.DB.prepare(
+      "INSERT INTO panel_ayrim (gun, platform, sinif, aktif, yeni) VALUES (?, ?, ?, ?, ?) ON CONFLICT(gun, platform, sinif) DO UPDATE SET aktif = aktif + excluded.aktif, yeni = yeni + excluded.yeni"
+    ).bind(g, platform, sinif, aktif, yeni).run();
+  } catch (e) {
+    console.log("ayrim", String(e));
+  }
+}
+// Panel özeti: gün → { dis, biz, robot: { aktif: {ios, android}, yeni: {ios, android} } }; ölçümden önceki gün null.
+async function ayrimOku(env, ilk) {
+  let satirlar;
+  try {
+    satirlar = (await env.DB.prepare("SELECT gun, platform, sinif, aktif, yeni FROM panel_ayrim WHERE gun >= ?").bind(ilk).all()).results || [];
+  } catch {
+    return () => null;
+  }
+  return (g) => {
+    if (g < AYRIM_BAS) return null;
+    const o = Object.fromEntries(["dis", "biz", "robot"].map((s) => [s, { aktif: { ios: 0, android: 0 }, yeni: { ios: 0, android: 0 } }]));
+    for (const r of satirlar) {
+      if (r.gun !== g || !o[r.sinif]) continue;
+      o[r.sinif].aktif[r.platform] = r.aktif;
+      o[r.sinif].yeni[r.platform] = r.yeni;
+    }
+    return o;
+  };
+}
+
 const ACILIS_PLATFORM = ["ios", "android", "web"];
 const ACILIS_AG_GUNLUK = 300;
 
@@ -265,6 +334,7 @@ async function acilisSay(req, env, url) {
   if ((ag?.n || 0) > ACILIS_AG_GUNLUK) return json({ ok: true });
   await env.DB.prepare("INSERT INTO acilis (gun, platform, aktif, yeni) VALUES (?, ?, 1, ?) ON CONFLICT(gun, platform) DO UPDATE SET aktif = aktif + 1, yeni = yeni + excluded.yeni")
     .bind(gn, p, ilk).run();
+  await ayrimYaz(env, gn, p, await ayrimSinifi(req, env), 1, ilk);
   return json({ ok: true });
 }
 
@@ -340,7 +410,8 @@ async function panelOzeti(env) {
     gunler.push({ gun: g, aktif: acilisSayi(g, "aktif"), yeni: acilisSayi(g, "yeni"), kullanim });
   }
   // butce: şefin OpenRouter anahtarı; sınır dolunca şef herkese kapanır. Ölçüm yoksa null.
-  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, butce: await merkez(env).butce(), gunler, adlar: PANEL_ADLAR };
+  const ayrim = await ayrimOku(env, gun(pencere));
+  return { v: 2, olcum_ts: simdi, olcum_bas: olcumBas, ekip_dahil: true, ayrim_bas: AYRIM_BAS, butce: await merkez(env).butce(), gunler: gunler.map((x) => ({ ...x, ayrim: ayrim(x.gun) })), adlar: PANEL_ADLAR };
 }
 
 // ---------- porsiyon (uygulamadaki icerik/olcu.ts ile aynı kural) ----------
