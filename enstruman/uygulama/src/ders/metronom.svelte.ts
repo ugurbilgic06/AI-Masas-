@@ -1,4 +1,5 @@
-// Metronom: tıklar ses saatinde önceden planlanır (her 25 ms'de önümüzdeki 150 ms), ekrandaki vuruş saatle eşlenir.
+// Metronom: tıklar ses saatinde önceden planlanır (her 25 ms'de önümüzdeki 150 ms; ekran
+// gizliyken tarayıcı zamanlayıcıyı saniyede bire düşürdüğü için 2,5 saniye), ekrandaki vuruş saatle eşlenir.
 
 import { sesMotoru } from "./ses";
 import { Uyanik } from "../cekirdek/platform";
@@ -28,14 +29,17 @@ export class Metronom {
     void this.uyanik.iste();
     this.z = window.setInterval(() => this.planla(), 25);
     this.planla();
+    document.addEventListener("visibilitychange", this.gizlenince);
   }
+
+  private readonly gizlenince = () => this.planla();
 
   private planla() {
     const motor = sesMotoru();
     const simdi = motor.simdi;
     const ses = ui.kayit.ayar.metronom ?? 0.8;
     // Kesintiden sonra ses saati baştan başlamış olabilir.
-    if (this.sonraki > simdi + 3) this.sonraki = simdi + 0.12;
+    if (this.sonraki > simdi + 5) this.sonraki = simdi + 0.12;
     // Arka planda zamanlayıcı durup ses saati yürüdüyse kaçan vuruşlar üst üste çalınmaz: atlanır, ölçü yerinde kalır.
     if (simdi - this.sonraki > 0.06) {
       const kacan = Math.ceil((simdi - this.sonraki) / (60 / this.tempo));
@@ -43,7 +47,7 @@ export class Metronom {
       this.sayac += kacan;
       this.planlanan = [];
     }
-    while (this.sonraki < simdi + 0.15) {
+    while (this.sonraki < simdi + (document.hidden ? 2.5 : 0.15)) {
       const i = this.sayac % Math.max(1, this.olcu);
       motor.tik(this.sonraki, i === 0 && this.olcu > 1, ses);
       this.planlanan.push({ t: this.sonraki, i });
@@ -55,6 +59,7 @@ export class Metronom {
 
   durdur() {
     clearInterval(this.z);
+    document.removeEventListener("visibilitychange", this.gizlenince);
     if (this.calisiyor) {
       sesMotoru().planliDurdur();
       this.uyanik.birak();

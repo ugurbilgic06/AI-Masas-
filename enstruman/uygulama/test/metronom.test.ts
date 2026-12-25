@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // kaçan vuruşlar dönüşte üst üste çalınmaz, vuruş düzeni de bozulmaz.
 
 let saat = 0;
+let belge: EventTarget & { hidden: boolean };
 const tik = vi.fn((_zaman: number, _vurgulu: boolean) => {});
 vi.mock("../src/ders/ses", () => ({ sesMotoru: () => ({ get simdi() { return saat; }, tik, planliDurdur() {} }) }));
 vi.mock("../src/cekirdek/platform", () => ({ Uyanik: class { iste = async () => {}; birak() {} } }));
@@ -20,6 +21,8 @@ const yuru = (ms: number) => {
 beforeEach(() => {
   vi.useFakeTimers();
   vi.stubGlobal("window", globalThis);
+  belge = Object.assign(new EventTarget(), { hidden: false });
+  vi.stubGlobal("document", belge);
   saat = 0;
   tik.mockClear();
 });
@@ -40,6 +43,24 @@ describe("metronom", () => {
     expect(z.length).toBeGreaterThanOrEqual(8);
     for (let i = 1; i < z.length; i++) expect(z[i] - z[i - 1]).toBeCloseTo(0.5, 6);
     expect(tik.mock.calls.map((c) => c[1]).slice(0, 5)).toEqual([true, false, false, false, true]);
+  });
+
+  it("ekran gizliyken zamanlayıcı saniyede bire düşse de vuruş atlamaz", async () => {
+    const { Metronom } = await import("../src/ders/metronom.svelte");
+    const m = new Metronom();
+    m.degistir(120);
+    m.baslat();
+    yuru(1000);
+    belge.hidden = true;
+    belge.dispatchEvent(new Event("visibilitychange"));
+    for (let i = 0; i < 20; i++) {
+      saat += 0.975;
+      yuru(25);
+    }
+    m.durdur();
+    const z = tik.mock.calls.map((c) => c[0]);
+    for (let i = 1; i < z.length; i++) expect(z[i] - z[i - 1]).toBeCloseTo(0.5, 6);
+    expect(z.length).toBeGreaterThanOrEqual(42);
   });
 
   it("ses saati bir dakika ilerlemişken dönünce kaçan vuruşlar üst üste çalınmaz", async () => {
